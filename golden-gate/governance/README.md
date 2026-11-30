@@ -10,6 +10,7 @@ This directory is the project-wide, versioned coordination layer. The current de
 | Architecture contract | [GG-ARCH-2.0](ARCHITECTURE.md) | [GG-ARCH-2.0 RO](ARCHITECTURE.ro.md) |
 | Roadmap / evidence gates | [Roadmap](ROADMAP.md) | [Foaie de parcurs](ROADMAP.ro.md) |
 | Cross-session checkpoint | [Handover](HANDOVER.md) | [Handover RO](HANDOVER.ro.md) |
+| External research and credits | [Register](EXTERNAL-RESEARCH.md) | [Registru](EXTERNAL-RESEARCH.ro.md) |
 
 Revision history: **2026-11-30 · GG-ARCH-2.0** — establish the shared HAO-only adaptation contract and installer/update research direction, without modifying software or promoting experimental builds.
 

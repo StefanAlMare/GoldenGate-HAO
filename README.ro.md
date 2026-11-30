@@ -238,6 +238,14 @@ Aceasta este **o intervenție demonstrată pe calculatorul respectiv**, nu un re
 
 **Dortania, Acidanthera și ceilalți contributori originali** — OpenCore Legacy Patcher, OpenCore și alte componente esențiale creditate în [NOTICE.md](NOTICE.md).
 
+### Cercetare externă independentă
+
+**[KGP (kgp-macPro)](https://github.com/kgp-macPro/HAO-X299)** — portare independentă Intel X299 / Radeon VII, investigații de generare KC pe Intel și grafică, precum și atribuirea reciprocă a muncii noastre MacBookPro9,1.
+
+**[henriquejsza](https://github.com/henriquejsza/hao-patcher/tree/vostro3520)** — adaptare independentă Dell Vostro 3520 / Intel Iris Xe și investigații SystemKC pe Intel.
+
+Vezi [registrul cercetării externe și creditelor](golden-gate/governance/EXTERNAL-RESEARCH.ro.md) pentru reviziile exacte, dovezi și condiții de licențiere. Acestea sunt referințe de cercetare creditate, nu afirmații că am importat cod sau am reprodus independent suportul.
+
 > **Proiect de cercetare independent și experimental.** Nu este afiliat Apple și nu redistribuie IPSW-uri, instalatoare sau imagini macOS. Reușita pe un singur MacBookPro9,1 nu garantează compatibilitatea altor modele Intel.
 
 <div align="center">

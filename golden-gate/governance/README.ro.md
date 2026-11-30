@@ -10,6 +10,7 @@ Acest director este stratul versionat de coordonare a întregului proiect. Ramur
 | Contract de arhitectură | [GG-ARCH-2.0](ARCHITECTURE.md) | [GG-ARCH-2.0 RO](ARCHITECTURE.ro.md) |
 | Foaie de parcurs / criterii | [Roadmap](ROADMAP.md) | [Foaie de parcurs](ROADMAP.ro.md) |
 | Checkpoint între sesiuni | [Handover](HANDOVER.md) | [Handover RO](HANDOVER.ro.md) |
+| Cercetare externă și credite | [Register](EXTERNAL-RESEARCH.md) | [Registru](EXTERNAL-RESEARCH.ro.md) |
 
 Istoricul reviziilor: **2026-11-30 · GG-ARCH-2.0** — stabilește contractul comun de adaptare exclusiv în HAO și direcția de cercetare installer/update, fără modificarea software-ului sau promovarea build-urilor experimentale.
 

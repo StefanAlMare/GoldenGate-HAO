@@ -238,6 +238,14 @@ The [original HAO gallery](docs/gallery.md) illustrates the **13-inch MacBookPro
 
 **Dortania, Acidanthera and other upstream contributors** — essential OCLP, OpenCore and related technologies; see [NOTICE.md](NOTICE.md).
 
+### Independent external research
+
+**[KGP (kgp-macPro)](https://github.com/kgp-macPro/HAO-X299)** — independent Intel X299 / Radeon VII port, Intel KC build and graphics investigations, and reciprocal attribution of our MacBookPro9,1 work.
+
+**[henriquejsza](https://github.com/henriquejsza/hao-patcher/tree/vostro3520)** — independent Dell Vostro 3520 / Intel Iris Xe adaptation and Intel SystemKC investigations.
+
+See the [external research and credits register](golden-gate/governance/EXTERNAL-RESEARCH.md) for exact revisions, evidence and licensing gates. These are credited research references, not claims of imported code or independently reproduced support.
+
 > **Independent research preview.** Not affiliated with or endorsed by Apple. No Apple IPSWs, installers or macOS images are redistributed here. Success on this one test computer does not establish support for every Intel Mac.
 
 <div align="center">
