@@ -1,4 +1,12 @@
-# Contributing to hao-patcher
+# Contributing to Golden Gate — HAO
+
+[Română](CONTRIBUTING.ro.md)
+
+**Read first:** [AGENTS.md](AGENTS.md), [GG-ARCH-2.0](golden-gate/governance/ARCHITECTURE.md) and the [roadmap](golden-gate/governance/ROADMAP.md) from the current default branch. These owner-approved project rules govern our adaptation, including HAO-only compatibility changes, immutable original OCLP inputs, no automatic EFI writes, authorized target-only operations, and independent validation. Follow the [checkpoint protocol](golden-gate/governance/HANDOVER.md) and maintain bilingual project documentation.
+
+The following inherited HAO development guidance and existing evidence policy are retained. The architecture contract governs our adaptation if an older builder-specific instruction needs clarification; the historical prohibition on unsafe host disk mutations is not authorization to write to a destination.
+
+## Inherited HAO development guidance
 
 Bug reports and pull requests are welcome. Please describe the macOS build, the
 hardware and the exact image recipe you used, because most problems depend on all

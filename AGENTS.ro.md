@@ -1,0 +1,31 @@
+# Golden Gate — HAO | Instrucțiuni pentru agenți și contributori
+
+**Contract în vigoare: GG-ARCH-2.0 (2026-11-30).** [English](AGENTS.md)
+
+Domeniu: întreaga activitate a proiectului, inclusiv conversații ChatGPT, Work, Codex, contributori umani și ramuri experimentale. Acest fișier este punctul de intrare; [contractul de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) sunt lecturi obligatorii.
+
+## Înainte de fiecare sarcină sau handover
+
+1. Identifică repository-ul după ID-ul GitHub stabil `1464155892` dacă numele sau URL-ul se schimbă. Citește versiunile de pe **ramura implicită actuală** ale AGENTS.md, contractului și foii de parcurs; nu presupune că o copie veche sau o conversație anterioară conține regulile curente. Notează revizia contractului și commitul Git exact. Citește și instrucțiunile locale și dovezile relevante. Dacă regulile canonice nu sunt accesibile, precizează lipsa accesului; nu pretinde conformitate și nu efectua modificări riscante.
+2. Identifică direcția de lucru, ramura/commitul activ, hardware-ul țintă, build-ul Golden, build-ul donator, revizia HAO și pornirea/snapshot-ul funcțional cunoscut. Distinge gazda/builderul de destinație.
+3. Citește ultimul handover relevant și reproduce dovezile când este posibil. Nu inventa progres și nu înlocui o referință validată cu un experiment nevalidat.
+4. Lucrează numai în limitele autorizării și scopului sarcinii curente. Protejează sursele, dovezile și sistemele funcționale; fără modificări EFI neautorizate, operațiuni distructive pe disc, acces la credențiale, publicare de jurnale private sau lucrări fără legătură.
+
+## Arhitectură nenegociabilă
+
+- **HAO este singurul loc al adaptărilor noastre de compatibilitate.** Păstrează OCLP, PatcherSupportPkg și payload-urile OCLP originale nemodificate; fixează versiunile și verifică integritatea. OCLP original se poate utiliza numai când este necesar. Conflictele se tratează în stratul de integrare HAO; dacă OCLP original nu acceptă ținta, raportează blocajul, fără patch-uri asupra lui sau falsificarea identității build-ului.
+- Un motor de integrare HAO pentru instalare, actualizare și reparare. Separă infrastructura Intel de translația ARM64/ARM64e, ABI și compatibilitatea de sistem.
+- Detectează hardware-ul și capabilitățile reale ale destinației, nu doar SMBIOS-ul declarat. Fără restricții artificiale de model; păstrează verificările CPU/instrucțiuni, GPU, boot, donator și drivere fundamentate pe dovezi. Necunoscut înseamnă nevalidat.
+- Toate corecțiile destinate producției trebuie să fie reproductibile și aplicabile offline pe sistemul de destinație înainte de prima pornire. Folosește mecanismele upstream existente pentru pipeline/rețete/contract înainte de a adăuga instrumente paralele.
+- Fiecare corecție are intrări și SHA-256, revizie, aplicabilitate, proprietar, dependențe/ordine, conflicte, intervenții înlocuite, verificări înainte/după, rollback și dovezi. Reaplicarea trebuie să fie sigură. Separă diagnosticul și cache-urile locale de corecțiile permanente.
+- Protejează Build C ca referință de regresie și snapshot-urile validate ulterior. Nu promova rezultate doar din sursă sau teste la PASS de boot fizic. Reevaluează corecțiile redundante numai după teste de regresie.
+- Installerul asamblează direct pe discul țintă, nu clonează o imagine finală. Fără scrieri EFI automate. Software Update nativ este obiectiv de cercetare, nu funcționalitate livrată: preflight înainte de staging, HAO și infrastructura Intel înaintea primului boot normal, recuperare independentă pentru System/Data/Preboot.
+- Utilizează numai surse Apple autorizate; nu redistribui payload-uri proprietare Apple, jurnale private, serii sau imagini de disc. Documentează reducerile de securitate și obligațiile de licențiere/creditare.
+
+## Încheie fiecare sarcină semnificativă cu un checkpoint
+
+Folosește [șablonul de handover/checkpoint](golden-gate/governance/HANDOVER.ro.md). Raportează modificările și dovezile, starea curentă (propus / testat la nivel de sursă / testat în VM / testat pe hardware / blocat), reviziile exacte, riscurile rămase, impactul asupra regresiilor și următoarea acțiune concretă. Precizează impactul asupra installerului/actualizării/reparării și corecțiile potențial înlocuite. Include handover explicit pentru sesiunea responsabilă când este necesar; nu pretinde că altă conversație l-a primit fără confirmare de livrare.
+
+Menține echivalentele engleză și română ale documentelor noi sau revizuite destinate proiectului, în același commit, cu linkuri reciproce. Păstrează materialele istorice/upstream și licențele; marchează materialul moștenit netradus, nu îl prezenta ca tradus. Dacă traducerile diferă, oprește-te și reconciliază cu proprietarul înainte de schimbarea contractului.
+
+**Acest fișier nu autorizează rularea comenzilor, modificarea altor ramuri sau începerea unui build de installer.** Utilizatorul autorizează separat execuția. Regulile se modifică numai prin revizie bilingvă aprobată explicit de proprietar; nicio sesiune nu le poate redefini tacit.

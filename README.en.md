@@ -1,7 +1,5 @@
-# Golden Gate on MacBookPro9,1
+# Golden Gate — HAO
 
-The repository's **main page is now the complete English presentation**:
+[English project homepage](README.md) · [Prezentare integrală în română](README.ro.md)
 
-**[English homepage](README.md) · [Prezentare integrală în română](README.ro.md)**
-
-Additional resources: [Engineering dossier](golden-gate/ENGINEERING.md) · [Stage 1 evidence](golden-gate/STAGE-1.md) · [Photo gallery](golden-gate/GALLERY.md).
+[Agent instructions](AGENTS.md) · [Architecture](golden-gate/governance/ARCHITECTURE.md) · [Roadmap](golden-gate/governance/ROADMAP.md) · [First hardware reference](golden-gate/ENGINEERING.md)

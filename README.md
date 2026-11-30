@@ -1,20 +1,37 @@
 <div align="center">
 
-# GOLDEN GATE
-### Bringing macOS 27 to the dual-GPU MacBook Pro 15″ (2012)
+# GOLDEN GATE — HAO
+### Universal Intel compatibility, installer and update research
 
-**An independent, hardware-tested adaptation of [lythka's HAO project](https://github.com/lythka/hao-patcher) for MacBookPro9,1.**
+**An independent development of [lythka's HAO project](https://github.com/lythka/hao-patcher), from the first hardware-tested MacBookPro9,1 adaptation toward a universal Intel platform.**
 
 **ENGLISH** &nbsp; | &nbsp; [**ROMÂNĂ — COMPLETE EDITION**](README.ro.md)
 
-![Stage](https://img.shields.io/badge/STAGE%201-DESKTOP%20VERIFIED-247a5a?style=flat-square)
-![System](https://img.shields.io/badge/macOS%2027.2.1-26B131-315d85?style=flat-square)
-![Hardware](https://img.shields.io/badge/MacBookPro9%2C1-15%E2%80%B3%20Mid%202012-505866?style=flat-square)
-![Maturity](https://img.shields.io/badge/STATUS-EXPERIMENTAL-b77d31?style=flat-square)
+![HAO](https://img.shields.io/badge/HAO-Intel_compatibility-315d85?style=flat-square) ![Installer](https://img.shields.io/badge/INSTALLER-EARLY_RESEARCH-b77d31?style=flat-square) ![Updates](https://img.shields.io/badge/SOFTWARE_UPDATE-NOT_VALIDATED-b77d31?style=flat-square) ![Hardware](https://img.shields.io/badge/MBP9%2C1-DESKTOP_VERIFIED-247a5a?style=flat-square)
 
-**[The vision](#the-vision) · [Hardware in action](#hardware-in-action) · [Development](#the-development-story) · [Technical foundation](#engineering-foundation) · [Open challenges](#what-remains-open) · [Gallery](#visual-gallery)**
+**[Project direction](#project-direction) · [Engineering rules](AGENTS.md) · [Architecture contract](golden-gate/governance/ARCHITECTURE.md) · [Development roadmap](golden-gate/governance/ROADMAP.md) · [MacBookPro9,1 evidence](#stage-c--toolchain-macports-and-desktop-compatibility-2325-november-2026)**
 
 </div>
+
+## Project direction
+
+**Golden Gate — HAO is no longer scoped to one Mac model.** The goal is to develop HAO as a system-level ARM-to-Intel compatibility layer and a common integration engine for original Intel Macs and Intel Hackintosh systems, subject to verified CPU, boot, driver and security capabilities. MacBookPro9,1 remains the first documented physical reference platform, not the boundary of the project.
+
+| Workstream | Status |
+|:--|:--|
+| HAO system compatibility | Experimental development and hardware validation |
+| Hardware detection and profile selection | Architecture defined; generalization not validated |
+| Clean installer on a blank SSD | **Early research**; evaluate upstream Recovery installer and direct assembly |
+| Optional, original OCLP | Architecture rule; cross-platform integration not validated |
+| Native macOS Software Update and upgrades | Research objective; OTA support not demonstrated |
+
+The intended installer assembles the operating system directly on the selected target, rather than cloning a complete prebuilt disk image. One HAO integration engine should eventually support install, update and repair. OCLP and its original payloads remain unmodified and optional. A working system on one computer is not proof of universal compatibility.
+
+**For every contributor and AI-assisted session:** read [AGENTS.md](AGENTS.md) and the [architecture contract](golden-gate/governance/ARCHITECTURE.md) from the current default branch before proposing or executing work. The rules are versioned separately from this public overview; [Romanian rules](AGENTS.ro.md) and the [Romanian contract](golden-gate/governance/ARCHITECTURE.ro.md) are equivalent. See the [roadmap](golden-gate/governance/ROADMAP.md) for verified milestones and validation gates.
+
+## First physical reference platform — MacBookPro9,1
+
+The following preserved record documents the project's original hardware adaptation and Build A–C evidence. It is not a statement of general installer availability.
 
 > [!IMPORTANT]
 > **A working desktop, not yet a finished distribution.** On **19 November 2026**, Golden Gate 27.2.1 (26B131) reached Setup Assistant, account creation and the desktop on a real **15-inch Mid 2012 MacBook Pro**, booting from an external USB SSD. Restart and sign-in were subsequently confirmed. On **20 November**, a second image received focused repairs verified on the laptop. **Stage 1 is complete; the project remains experimental.**
@@ -67,7 +84,7 @@ The two Stage 1 highlights below are from **20 November 2026** on the 15-inch Ma
 
 This is not a model-name substitution. It requires a compatible Intel kernel environment, boot and driver infrastructure, an ARM application translation layer, legacy graphics acceleration, and **real graphics switching between two GPUs**.
 
-The project was initiated and directed by **[StefanAlMare](https://github.com/StefanAlMare)** to answer that technical question on real hardware. The goal is to **boot, configure and use Golden Gate on MacBookPro9,1**, document reproducible achievements, and investigate the remaining compatibility boundaries. The laptop's working Tahoe/OCLP installation has been retained independently.
+The project was initiated and directed by **[StefanAlMare](https://github.com/StefanAlMare)** to answer that technical question on real hardware. The initial goal was to **boot, configure and use Golden Gate on MacBookPro9,1**, document reproducible achievements, and investigate the remaining compatibility boundaries. The expanded project direction is documented above. The laptop's working Tahoe/OCLP installation has been retained independently.
 
 ## The test platform
 
@@ -207,9 +224,9 @@ The [original HAO gallery](docs/gallery.md) illustrates the **13-inch MacBookPro
 | [Gallery](golden-gate/GALLERY.md) | Eleven real MacBookPro9,1 screenshots, including Build C Weather, with bilingual captions |
 | [Notices](NOTICE.md) | Licensing and upstream attribution |
 
-## Next chapter
+## Historical next steps on MacBookPro9,1
 
-**Stage 1 closed on 20 November 2026.** Build C has now restored Weather's launch and major display features, plus battery/sound icon orientation. Next: complete Weather's small map preview, investigate the still-missing Wi-Fi/Bluetooth icons, NTFS/exFAT mounts, battery usage graphs and Control Center, then continue GMUX/Thunderbolt and HAO ABI validation.
+**Historical milestone: Stage 1 closed on 20 November 2026.** Build C has now restored Weather's launch and major display features, plus battery/sound icon orientation. Next: complete Weather's small map preview, investigate the still-missing Wi-Fi/Bluetooth icons, NTFS/exFAT mounts, battery usage graphs and Control Center, then continue GMUX/Thunderbolt and HAO ABI validation.
 
 ## People and credits
 

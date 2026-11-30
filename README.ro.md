@@ -1,20 +1,37 @@
 <div align="center">
 
-# GOLDEN GATE
-### macOS 27 pe MacBook Pro 15″ din 2012, cu două plăci grafice
+# GOLDEN GATE — HAO
+### Compatibilitate Intel universală, installer și cercetare pentru actualizări
 
-**O adaptare independentă pentru MacBookPro9,1, verificată pe hardware real, pornind de la [proiectul HAO al lui lythka](https://github.com/lythka/hao-patcher).**
+**O dezvoltare independentă a [proiectului HAO al lui lythka](https://github.com/lythka/hao-patcher), de la prima adaptare MacBookPro9,1 verificată pe hardware real către o platformă Intel universală.**
 
 [**ENGLISH**](README.md) &nbsp; | &nbsp; **ROMÂNĂ — VERSIUNE COMPLETĂ**
 
-![Etapa](https://img.shields.io/badge/ETAPA%201-DESKTOP%20VALIDAT-247a5a?style=flat-square)
-![Sistem](https://img.shields.io/badge/macOS%2027.2.1-26B131-315d85?style=flat-square)
-![Model](https://img.shields.io/badge/MODEL-MacBookPro9%2C1-505866?style=flat-square)
-![Stadiu](https://img.shields.io/badge/STADIU-EXPERIMENTAL-b77d31?style=flat-square)
+![HAO](https://img.shields.io/badge/HAO-compatibilitate_Intel-315d85?style=flat-square) ![Installer](https://img.shields.io/badge/INSTALLER-CERCETARE_INCIPIENTĂ-b77d31?style=flat-square) ![Actualizări](https://img.shields.io/badge/SOFTWARE_UPDATE-NEVALIDAT-b77d31?style=flat-square) ![Hardware](https://img.shields.io/badge/MBP9%2C1-DESKTOP_VALIDAT-247a5a?style=flat-square)
 
-**[Ideea](#viziunea) · [Hardware](#hardware-în-funcțiune) · [Dezvoltarea](#parcursul-proiectului) · [Arhitectura](#baza-tehnică) · [Probleme](#ce-rămâne-de-rezolvat) · [Fotografii](#galeria-foto)**
+**[Direcția proiectului](#direcția-proiectului) · [Reguli de lucru](AGENTS.ro.md) · [Contract de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) · [Foaie de parcurs](golden-gate/governance/ROADMAP.ro.md) · [Dosar hardware MacBookPro9,1](golden-gate/ENGINEERING.md)**
 
 </div>
+
+## Direcția proiectului
+
+**Golden Gate — HAO nu mai este limitat la un singur model de Mac.** Obiectivul este dezvoltarea HAO drept strat de compatibilitate ARM–Intel la nivelul sistemului și motor comun de integrare pentru Mac-uri Intel originale și Hackintosh-uri Intel, în funcție de capabilitățile CPU, de boot, drivere și securitate validate. MacBookPro9,1 rămâne prima platformă fizică documentată de referință, nu limita proiectului.
+
+| Direcție | Stadiu |
+|:--|:--|
+| Compatibilitate HAO la nivel de sistem | Dezvoltare experimentală și validare hardware |
+| Detectarea hardware-ului și selectarea profilului | Arhitectură definită; generalizare nevalidată |
+| Installer curat pe SSD gol | **Cercetare incipientă**; evaluarea installerului Recovery upstream și asamblării directe |
+| OCLP original, opțional | Regulă de arhitectură; integrare multiplatformă nevalidată |
+| Actualizări și upgrade-uri macOS native | Obiectiv de cercetare; OTA nedemonstrat |
+
+Installerul urmărit asamblează sistemul de operare direct pe destinația selectată, fără clonarea unei imagini de disc complete, pregătite anterior. Un singur motor HAO trebuie să deservească instalarea, actualizarea și repararea. OCLP și componentele originale ale acestuia rămân nemodificate și opționale. Un sistem funcțional pe un calculator nu dovedește compatibilitatea universală.
+
+**Pentru fiecare contributor și sesiune asistată de AI:** citește [AGENTS.md](AGENTS.md) și [contractul de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) de pe ramura implicită actuală, înainte de a propune sau executa lucrări. Regulile sunt versionate separat de prezentarea publică; [regulile în română](AGENTS.ro.md) și [contractul în engleză](golden-gate/governance/ARCHITECTURE.md) sunt echivalente. Consultă [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) pentru rezultate verificate și criterii de validare.
+
+## Prima platformă fizică de referință — MacBookPro9,1
+
+În continuare este păstrată documentația adaptării hardware inițiale și a dovezilor Build A–C. Aceasta nu reprezintă o declarație de disponibilitate a installerului universal.
 
 > [!IMPORTANT]
 > **Un desktop funcțional, dar nu încă o distribuție finalizată.** Pe **19 noiembrie 2026**, macOS Golden Gate 27.2.1 (26B131) a ajuns la Setup Assistant, configurarea contului și desktop pe un **MacBook Pro real de 15″, Mid 2012**, pornind de pe SSD USB extern. Autentificarea a reușit și după restart. Pe **20 noiembrie**, a doua imagine a primit reparații verificate pe laptop. **Etapa 1 este încheiată; proiectul rămâne experimental.**
