@@ -9,7 +9,7 @@
 
 ![HAO](https://img.shields.io/badge/HAO-Intel_compatibility-315d85?style=flat-square) ![Installer](https://img.shields.io/badge/INSTALLER-EARLY_RESEARCH-b77d31?style=flat-square) ![Updates](https://img.shields.io/badge/SOFTWARE_UPDATE-NOT_VALIDATED-b77d31?style=flat-square) ![Hardware](https://img.shields.io/badge/MBP9%2C1-DESKTOP_VERIFIED-247a5a?style=flat-square)
 
-**[Project direction](#project-direction) · [Engineering rules](AGENTS.md) · [Architecture contract](golden-gate/governance/ARCHITECTURE.md) · [Development roadmap](golden-gate/governance/ROADMAP.md) · [MacBookPro9,1 evidence](#stage-c--toolchain-macports-and-desktop-compatibility-2325-november-2026)**
+**[Project direction](#project-direction) · [Engineering rules](AGENTS.md) · [Architecture contract](golden-gate/governance/ARCHITECTURE.md) · [Development roadmap](golden-gate/governance/ROADMAP.md) · [MacBookPro9,1 evidence](golden-gate/build-c/README.md)**
 
 </div>
 
