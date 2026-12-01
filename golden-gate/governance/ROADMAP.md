@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Roadmap and evidence gates
 
-[Română](ROADMAP.ro.md) · [GG-ARCH-2.1](ARCHITECTURE.md) · [Agent instructions](../../AGENTS.md)
+[Română](ROADMAP.ro.md) · [GG-ARCH-2.2](ARCHITECTURE.md) · [Agent instructions](../../AGENTS.md)
 
 **Baseline, 2026-11-30:** public hardware evidence through Build C (2026-11-25) on MacBookPro9,1: desktop/restart, toolchain x86_64, ARM64/Universal 2 compilation, 15/173 active MacPorts inventory, Weather launch and main map, and battery/sound icon orientation. See [Build C](../build-c/README.md), [chronology](../build-c/CHRONOLOGY.md), [engineering evidence](../ENGINEERING.md). The small weather map, Wi-Fi/Bluetooth icons, some graphics/storage and Control Center paths remain open in that record. Later experimental builds require their own evidence; no claim of validated universal installation or OTA.
 
@@ -23,3 +23,5 @@ No gate is closed by the existence of an upstream feature alone. Record exact co
 Under GG-ARCH-2.1, these criteria are acceptance gates, not a mandatory sequence for every experiment. Reuse evidence and test proportionately to changes. No technical gate is closed by this policy revision.
 
 **2026-12-01 checkpoint:** RT2 Runtime Reconcile v1 is preserved as an implementation milestone, with 20/20 reported synthetic tests and logical/isolated-directory rollback. Physical integration into the common engine, HAO update and actual recovery remain open. No production gate is closed.
+
+**Mandatory GG-ARCH-2.2 rule:** every material checkpoint includes the next prioritized technical action, rationale, expected result and decision criterion. For blockers, propose a repair, a discriminating test or a feasible alternative rather than merely describing the problem. Execute useful actions within authorization; otherwise prepare a concrete handover. This policy revision does not change gate status.

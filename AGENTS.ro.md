@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Instrucțiuni pentru agenți și contributori
 
-**Contract în vigoare: GG-ARCH-2.1 (2026-12-01).** [English](AGENTS.md)
+**Contract în vigoare: GG-ARCH-2.2 (2026-12-01).** [English](AGENTS.md)
 
 Domeniu: întreaga activitate a proiectului, inclusiv conversații ChatGPT, Work, Codex, contributori umani și ramuri experimentale. Acest fișier este punctul de intrare; [contractul de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) sunt lecturi obligatorii.
 
@@ -30,6 +30,15 @@ Domeniu: întreaga activitate a proiectului, inclusiv conversații ChatGPT, Work
 - Pentru o actualizare autorizată, detectează versiunile curente și candidate, verifică proveniența și integritatea față de surse de încredere, evaluează modificările reale ABI/capabilități, regenerează artefactele dependente și reconciliază planul/bonul. Simpla diferență față de o valoare istorică declanșează reconcilierea, nu revenirea forțată la versiunea veche, rescrierea manuală a scriptului ori o confirmare redundantă. Nu accepta tacit octeți arbitrari. Păstrează autorizarea, autentificarea, identitatea codului, controlul accesului și verificările reale de compatibilitate tehnică; nu slăbi o legătură UUID/offset specifică unui kernel, regenereaz-o pentru kernelul efectiv.
 - Verificările trebuie să fie proporționale cu riscul și interfața modificată. Reutilizează dovezile PASS valide; nu repeta matrici complete de teste fără motiv concret. Nu impune o succesiune artificială de pași lucrărilor independente. Continuă diagnosticul, lucrul asupra sursei, compilarea și testele izolate sigure, autorizate, dacă alt traseu este blocat. Suspendă numai scrierea sau activarea nesigură afectată de un risc concret de încredere, țintă, integritate ori compatibilitate, explică exact condiția și caută activ o cale sigură de continuare. Criteriile pentru producție și primul boot rămân valabile.
 - Urmărește reviziile HAO upstream curente și permite actualizările controlate independente HAO/macOS. Separă detectarea, intrările verificate, adaptarea compatibilității, staging-ul, activarea și rollback-ul; actualizează dinamic manifestele devenite vechi în limitele autorizării. Nu instala artefacte neverificate și nu modifica OCLP/PSP originale, EFI sau politica de autentificare pentru a obține un PASS.
+
+## Condiție esențială — raport plus progres concret
+
+**Condiție esențială: fiecare raport semnificativ trebuie să conducă la o acțiune de continuare.** Obiectivul proiectului este dezvoltarea, nu raportarea de dragul raportării. Un raport, diagnostic, rezultat al cercetării sau checkpoint este incomplet dacă doar descrie ce s-a întâmplat, fără a identifica o direcție utilă de continuare.
+
+- Explică ce s-a schimbat, ce demonstrează dovezile și impactul asupra direcției efective de lucru. Recomandă apoi cel mai util pas concret sau o direcție de rezolvare, cu argument tehnic și prioritate. Identifică, după caz, componenta afectată, sursa/revizia relevantă, modificarea propusă ori testul care diferențiază ipotezele și rezultatul așteptat sau criteriul de decizie.
+- La un eșec sau blocaj, investighează o cauză plauzibilă și propune o reparație punctuală, un test care diferențiază explicațiile concurente sau o cale alternativă fezabilă; nu repeta doar eroarea ori același pas eșuat. Dacă dovezile sunt insuficiente, identifică exact informația lipsă și modul în care obținerea ei permite progresul. Marchează ipotezele ca atare; nu inventa o soluție sau o validare doar pentru a completa raportul.
+- Când scopul și autorizarea permit, execută acțiunile utile în aceeași sarcină și raportează rezultatele reale. În caz contrar, livrează un handover scurt, gata de utilizare, către sesiunea activă responsabilă (Current Golden pentru analiză/dezvoltare, Current Work pentru implementarea Work). Păstrează limitele existente de monitorizare read-only, autorizare, licențiere, OCLP/PSP și EFI. Nu pretinde livrarea unui handover fără confirmare.
+- Prioritizează modificările care accelerează activitatea curentă, separă acțiunile imediate de cercetarea viitoare pentru installer/update și continuă direcțiile independente sigure când alta este blocată. Nu introduce un ritual nou de raportare, nu repeta teste validate fără motiv și nu întrerupe o investigație eficientă doar pentru a produce un raport. Monitorizarea condițională rămâne fără notificări dacă nu există o schimbare semnificativă ori o acțiune nouă utilă.
 
 ## Încheie fiecare sarcină semnificativă cu un checkpoint
 

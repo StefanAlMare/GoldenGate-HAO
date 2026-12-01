@@ -2,9 +2,11 @@
 
 [Română](CONTRIBUTING.ro.md)
 
-**Read first:** [AGENTS.md](AGENTS.md), [GG-ARCH-2.1](golden-gate/governance/ARCHITECTURE.md) and the [roadmap](golden-gate/governance/ROADMAP.md) from the current default branch. These owner-approved project rules govern our adaptation, including HAO-only compatibility changes, immutable original OCLP inputs, no automatic EFI writes, authorized target-only operations, and independent validation. Follow the [checkpoint protocol](golden-gate/governance/HANDOVER.md) and maintain bilingual project documentation.
+**Read first:** [AGENTS.md](AGENTS.md), [GG-ARCH-2.2](golden-gate/governance/ARCHITECTURE.md) and the [roadmap](golden-gate/governance/ROADMAP.md) from the current default branch. These owner-approved project rules govern our adaptation, including HAO-only compatibility changes, immutable original OCLP inputs, no automatic EFI writes, authorized target-only operations, and independent validation. Follow the [checkpoint protocol](golden-gate/governance/HANDOVER.md) and maintain bilingual project documentation.
 
 **Mandatory development rule:** dynamically discover and reconcile the authorized target and versions. Do not use historical UID/GID, UUID, hashes or revisions as permanent blockers. Reuse evidence and test proportionately to risk; keep safe independent work moving. Preserve actual authorization, integrity and compatibility checks under the contract.
+
+**Essential condition:** each material report must include the recommended technical next action, not merely findings. For blockers, propose a repair, a discriminating test or a reasoned alternative. Carry out authorized useful actions or deliver a usable handover; do not repeat tests and reports without new value.
 
 The following inherited HAO development guidance and existing evidence policy are retained. The architecture contract governs our adaptation if an older builder-specific instruction needs clarification; the historical prohibition on unsafe host disk mutations is not authorization to write to a destination.
 

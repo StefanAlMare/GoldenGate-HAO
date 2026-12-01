@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Agent and contributor instructions
 
-**Effective contract: GG-ARCH-2.1 (2026-12-01).** [Română](AGENTS.ro.md)
+**Effective contract: GG-ARCH-2.2 (2026-12-01).** [Română](AGENTS.ro.md)
 
 Scope: all project work, including ChatGPT conversations, Work, Codex, human contributors and experimental branches. This file is the entry point; the normative [architecture contract](golden-gate/governance/ARCHITECTURE.md) and [roadmap](golden-gate/governance/ROADMAP.md) are mandatory companion reads.
 
@@ -30,6 +30,15 @@ Scope: all project work, including ChatGPT conversations, Work, Codex, human con
 - For an authorized update, discover current and candidate versions, verify provenance and integrity against trusted sources, evaluate actual ABI/capability changes, regenerate dependent artifacts and reconcile the plan/receipt. A historical mismatch alone calls for reconciliation, not a forced downgrade, a newly hand-written script or another redundant confirmation. Do not silently trust arbitrary bytes. Preserve real authorization, authentication, code identity, access controls and technical compatibility checks; do not weaken a kernel-specific UUID/offset binding, regenerate it for the actual kernel instead.
 - Checks must be proportionate to the risk and the changed interface. Reuse valid passing evidence; do not repeat entire test matrices without a concrete reason. Do not impose an artificial serial chain on independent work. Continue safe authorized diagnostics, source work, builds and isolated tests while another path is blocked. Suspend only the affected unsafe write or activation for a concrete trust, target, integrity or compatibility risk, explain the exact condition and pursue a safe way forward. Production and first-boot acceptance gates remain in force.
 - Follow current upstream HAO revisions and enable controlled independent HAO/macOS updates. Separate discovery, verified inputs, compatibility adaptation, staging, activation and rollback; refresh stale manifests dynamically within the authorized scope. Do not install unverified artifacts or modify original OCLP/PSP, EFI or authentication policy to make a test pass.
+
+## Essential condition — report plus concrete forward action
+
+**Essential condition: every material report must lead to forward action.** The project's objective is development, not reporting for its own sake. A report, diagnosis, research finding or checkpoint is incomplete if it merely describes what happened without identifying a useful way to continue.
+
+- Explain what changed, what the evidence supports, and its impact on the actual current workstream. Then recommend the most useful concrete next step or solution direction, with technical reasoning and priority. Identify the affected component, relevant source/revision, proposed change or discriminating test, and expected result or decision criterion where applicable.
+- For a failure or blocker, investigate a plausible cause and propose a targeted repair, a test distinguishing competing explanations, or a feasible alternative path; do not just repeat the error or recommend the same failed step. If evidence is insufficient, identify the specific missing evidence and how obtaining it advances the work. Label hypotheses as such; never invent a solution or validation merely to fill a report.
+- When the scope and authorization permit, carry out useful next actions in the same task and report their actual results. Otherwise deliver a concise, ready-to-use handover to the active responsible session (Current Golden for analysis/development, Current Work for Work implementation). Preserve existing read-only monitoring, authorization, licensing, OCLP/PSP and EFI boundaries. Do not claim a handover was delivered unless confirmed.
+- Prioritize changes that accelerate the current work, distinguish immediate actions from future installer/update research, and continue safe independent directions when another is blocked. Do not impose a new reporting ritual, repeat validated tests without reason or interrupt an effective investigation merely to produce a report. Conditional monitoring remains quiet when no material change or useful new action exists.
 
 ## End every material task with a checkpoint
 

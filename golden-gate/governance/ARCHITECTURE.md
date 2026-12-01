@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Architecture contract
 
-**GG-ARCH-2.1 · effective 2026-12-01** · [Română](ARCHITECTURE.ro.md) · [Agent entry point](../../AGENTS.md) · [Roadmap](ROADMAP.md)
+**GG-ARCH-2.2 · effective 2026-12-01** · [Română](ARCHITECTURE.ro.md) · [Agent entry point](../../AGENTS.md) · [Roadmap](ROADMAP.md)
 
 This is the normative design and working contract for the independent Golden Gate adaptation of lythka's HAO. Universal means capability-based support developed and tested across Intel hardware, not an assertion that all Intel systems already work.
 
@@ -79,5 +79,14 @@ Start with an Intel target without OCLP root patches to isolate HAO. Then valida
 ## 9. Cross-session working protocol
 
 Read the canonical contract at the start of every task. Use [AGENTS.md](../../AGENTS.md), the [roadmap](ROADMAP.md) and the [checkpoint template](HANDOVER.md). Keep a verified chronology and provide focused handovers with the exact source revision, changes, evidence, unresolved risks and next step. For work in progress, compare upstream AIR/ASTC/argument-buffer/Metal solutions against both Intel and NVIDIA paths, not automatic imports. Preserve Build C and any independently verified later baselines; continue ongoing runtime investigations unless a concrete risk requires intervention.
+
+### 9.1 Reporting must accelerate development
+
+**Essential condition: every material report must lead to forward action.** The project's objective is development, not reporting for its own sake. A report, diagnosis, research finding or checkpoint is incomplete if it merely describes what happened without identifying a useful way to continue.
+
+- Explain what changed, what the evidence supports, and its impact on the actual current workstream. Then recommend the most useful concrete next step or solution direction, with technical reasoning and priority. Identify the affected component, relevant source/revision, proposed change or discriminating test, and expected result or decision criterion where applicable.
+- For a failure or blocker, investigate a plausible cause and propose a targeted repair, a test distinguishing competing explanations, or a feasible alternative path; do not just repeat the error or recommend the same failed step. If evidence is insufficient, identify the specific missing evidence and how obtaining it advances the work. Label hypotheses as such; never invent a solution or validation merely to fill a report.
+- When the scope and authorization permit, carry out useful next actions in the same task and report their actual results. Otherwise deliver a concise, ready-to-use handover to the active responsible session (Current Golden for analysis/development, Current Work for Work implementation). Preserve existing read-only monitoring, authorization, licensing, OCLP/PSP and EFI boundaries. Do not claim a handover was delivered unless confirmed.
+- Prioritize changes that accelerate the current work, distinguish immediate actions from future installer/update research, and continue safe independent directions when another is blocked. Do not impose a new reporting ritual, repeat validated tests without reason or interrupt an effective investigation merely to produce a report. Conditional monitoring remains quiet when no material change or useful new action exists.
 
 Project owner approves architecture revisions; update the English and Romanian versions together. This contract does not authorize implementation work by itself.

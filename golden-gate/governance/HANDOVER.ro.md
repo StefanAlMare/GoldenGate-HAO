@@ -6,7 +6,7 @@ Utilizează după fiecare sarcină semnificativă, înainte de schimbarea sesiun
 
 | Câmp | Completează |
 |:--|:--|
-| Contract / commit canonic | GG-ARCH-2.1 / SHA exact citit de pe ramura implicită |
+| Contract / commit canonic | GG-ARCH-2.2 / SHA exact citit de pe ramura implicită |
 | Dată și direcție responsabilă / sesiune destinatară | Dată UTC sau cu fus; HAO / installer / update / validare |
 | Scop și autorizare | Ce este permis, ce rămâne nemodificat |
 | Ramură sursă / commituri | SHA înainte și după; revizii upstream |
@@ -19,9 +19,11 @@ Utilizează după fiecare sarcină semnificativă, înainte de schimbarea sesiun
 | Dovezi | Comenzi/ID teste, ieșiri/hash-uri exacte și linkuri; elimină datele private |
 | Regresii și limite | Ce a trecut, ce a eșuat sau nu a fost testat; fără PASS nefundamentat |
 | Impact installer / update / repair | Aplicabilitate offline, condiții înainte de primul boot, migrare/rollback |
-| Următoarea acțiune concretă | Test sau decizie, criterii de succes și de oprire |
+| Următoarea acțiune concretă (obligatorie) | Recomandare tehnică prioritară; componentă, modificare/test sau alternativă, argument, rezultat așteptat și criteriu de decizie; dacă e blocat, ce dovadă lipsește și cum se obține |
 | Destinația handover-ului | Sesiunea/persoana responsabilă; text de copiat dacă nu există livrare directă |
 
 Sesiunea destinatară trebuie să recitească regulile canonice actuale și să reconcilieze reviziile, scopul și dovezile înainte de execuție. Handover-ul nu autorizează automat execuția. Păstrează dovezile finalizate și snapshot-urile funcționale. Dacă nu există modificări relevante, evită alertele repetitive.
 
 Nu repeta verificări fără motiv tehnic; notează dovezile reutilizate, verificările punctuale necesare și lucrările independente care pot continua. O diferență față de valorile istorice nu este în sine un blocaj de securitate.
+
+**Nu încheia cu un simplu raport.** Dacă acțiunea este autorizată, execut-o și consemnează rezultatul real; altfel, furnizează handover-ul utilizabil pentru Current Golden sau Current Work, conform responsabilității. Evită propuneri generice, teste repetitive și alerte fără valoare nouă. Nu inventa cauze sau rezultate.

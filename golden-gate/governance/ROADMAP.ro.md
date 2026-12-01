@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Foaie de parcurs și criterii de validare
 
-[English](ROADMAP.md) · [GG-ARCH-2.1](ARCHITECTURE.ro.md) · [Instrucțiuni agenți](../../AGENTS.ro.md)
+[English](ROADMAP.md) · [GG-ARCH-2.2](ARCHITECTURE.ro.md) · [Instrucțiuni agenți](../../AGENTS.ro.md)
 
 **Referință, 2026-11-30:** dovezi hardware publice până la Build C (2026-11-25) pe MacBookPro9,1: desktop/restart, toolchain x86_64, compilare ARM64/Universal 2, inventar MacPorts 15/173 active, pornirea Vremea și harta mare, orientarea iconurilor baterie/sunet. Vezi [Build C](../build-c/README.ro.md), [cronologia](../build-c/CHRONOLOGY.ro.md), [dosarul tehnic](../ENGINEERING.md). Mini-harta Vremea, iconurile Wi-Fi/Bluetooth, unele căi grafice/de stocare și Control Center rămân deschise în documentația respectivă. Build-urile experimentale ulterioare necesită propriile dovezi; fără afirmație de instalare universală sau OTA validate.
 
@@ -23,3 +23,5 @@ Niciun prag nu se închide doar prin existența unei funcționalități upstream
 Conform GG-ARCH-2.1, criteriile sunt praguri de acceptare, nu o succesiune obligatorie pentru fiecare experiment. Reutilizează dovezile și testează proporțional cu modificările. Niciun prag tehnic nu este declarat închis prin această revizie de politică.
 
 **Checkpoint 2026-12-01:** RT2 Runtime Reconcile v1 este păstrat ca milestone de implementare, cu 20/20 teste sintetice raportate și rollback logic/în director izolat. Integrarea fizică în motorul comun, actualizarea HAO și recuperarea efectivă rămân deschise. Niciun prag de producție nu este închis.
+
+**Regulă obligatorie GG-ARCH-2.2:** fiecare checkpoint semnificativ include următoarea acțiune tehnică prioritară, argumentul, rezultatul urmărit și criteriul de decizie. La blocaje, propune o rezolvare, un test diferențiator sau o alternativă fezabilă, nu doar o constatare. Execută acțiunile utile în limitele autorizării; altfel pregătește handover-ul concret. Nu se modifică stadiul pragurilor prin această revizie de politică.

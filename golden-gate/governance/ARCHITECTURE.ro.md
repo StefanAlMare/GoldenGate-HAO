@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Contract de arhitectură
 
-**GG-ARCH-2.1 · în vigoare din 2026-12-01** · [English](ARCHITECTURE.md) · [Instrucțiuni agenți](../../AGENTS.ro.md) · [Foaie de parcurs](ROADMAP.ro.md)
+**GG-ARCH-2.2 · în vigoare din 2026-12-01** · [English](ARCHITECTURE.md) · [Instrucțiuni agenți](../../AGENTS.ro.md) · [Foaie de parcurs](ROADMAP.ro.md)
 
 Acesta este contractul normativ de proiectare și lucru al adaptării independente Golden Gate a proiectului HAO al lui lythka. Universal înseamnă suport bazat pe capabilități, dezvoltat și testat pe platforme Intel, nu afirmația că toate sistemele Intel funcționează deja.
 
@@ -79,5 +79,14 @@ Recovery nu trebuie să depindă de instalarea HAO reparată. Rollback-ul trebui
 ## 9. Protocol de lucru între sesiuni
 
 Citește contractul canonic la începutul fiecărei sarcini. Folosește [AGENTS.ro.md](../../AGENTS.ro.md), [foaia de parcurs](ROADMAP.ro.md) și [șablonul checkpoint](HANDOVER.ro.md). Menține cronologia verificată și furnizează handover-uri punctuale cu revizia sursă exactă, modificări, dovezi, riscuri nerezolvate și pasul următor. Pentru lucrările în curs, compară soluțiile upstream AIR/ASTC/argument buffers/Metal pe căile Intel și NVIDIA, fără import automat. Protejează Build C și orice referințe ulterioare validate independent; continuă investigațiile runtime în desfășurare dacă nu există risc concret care impune intervenția.
+
+### 9.1 Raportarea trebuie să accelereze dezvoltarea
+
+**Condiție esențială: fiecare raport semnificativ trebuie să conducă la o acțiune de continuare.** Obiectivul proiectului este dezvoltarea, nu raportarea de dragul raportării. Un raport, diagnostic, rezultat al cercetării sau checkpoint este incomplet dacă doar descrie ce s-a întâmplat, fără a identifica o direcție utilă de continuare.
+
+- Explică ce s-a schimbat, ce demonstrează dovezile și impactul asupra direcției efective de lucru. Recomandă apoi cel mai util pas concret sau o direcție de rezolvare, cu argument tehnic și prioritate. Identifică, după caz, componenta afectată, sursa/revizia relevantă, modificarea propusă ori testul care diferențiază ipotezele și rezultatul așteptat sau criteriul de decizie.
+- La un eșec sau blocaj, investighează o cauză plauzibilă și propune o reparație punctuală, un test care diferențiază explicațiile concurente sau o cale alternativă fezabilă; nu repeta doar eroarea ori același pas eșuat. Dacă dovezile sunt insuficiente, identifică exact informația lipsă și modul în care obținerea ei permite progresul. Marchează ipotezele ca atare; nu inventa o soluție sau o validare doar pentru a completa raportul.
+- Când scopul și autorizarea permit, execută acțiunile utile în aceeași sarcină și raportează rezultatele reale. În caz contrar, livrează un handover scurt, gata de utilizare, către sesiunea activă responsabilă (Current Golden pentru analiză/dezvoltare, Current Work pentru implementarea Work). Păstrează limitele existente de monitorizare read-only, autorizare, licențiere, OCLP/PSP și EFI. Nu pretinde livrarea unui handover fără confirmare.
+- Prioritizează modificările care accelerează activitatea curentă, separă acțiunile imediate de cercetarea viitoare pentru installer/update și continuă direcțiile independente sigure când alta este blocată. Nu introduce un ritual nou de raportare, nu repeta teste validate fără motiv și nu întrerupe o investigație eficientă doar pentru a produce un raport. Monitorizarea condițională rămâne fără notificări dacă nu există o schimbare semnificativă ori o acțiune nouă utilă.
 
 Proprietarul proiectului aprobă reviziile de arhitectură; actualizează simultan versiunile engleză și română. Contractul nu autorizează singur lucrări de implementare.
