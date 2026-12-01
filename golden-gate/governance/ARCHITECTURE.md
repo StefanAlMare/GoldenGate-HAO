@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Architecture contract
 
-**GG-ARCH-2.0 · effective 2026-11-30** · [Română](ARCHITECTURE.ro.md) · [Agent entry point](../../AGENTS.md) · [Roadmap](ROADMAP.md)
+**GG-ARCH-2.1 · effective 2026-12-01** · [Română](ARCHITECTURE.ro.md) · [Agent entry point](../../AGENTS.md) · [Roadmap](ROADMAP.md)
 
 This is the normative design and working contract for the independent Golden Gate adaptation of lythka's HAO. Universal means capability-based support developed and tested across Intel hardware, not an assertion that all Intel systems already work.
 
@@ -27,7 +27,18 @@ Define ownership of each modified file/hook; detect conflicts and specify determ
 
 Inventory on the destination: CPUID and instruction sets (including AVX requirements of the chosen backend), GPU PCI IDs and topology/GMUX, storage, USB, audio, network, ACPI, real platform and declared SMBIOS/Board-ID separately, T2 and boot environment. Evidence-based conditions are mandatory; remove only unjustified model restrictions. Unknown profile = unvalidated. No OCLP root patch does not mean no Intel foundation.
 
-Pin a compatibility matrix for each supported combination: Golden build, Intel donor, HAO runtime and ABI contract, original OCLP and PatcherSupportPkg, KDK and MetallibSupportPkg where applicable, required instruction sets, boot/security conditions and artifact hashes/provenance. Do not assume compatibility across builds or copy arbitrary donor binaries.
+Maintain and dynamically refresh a versioned compatibility matrix for each supported combination: Golden build, Intel donor, HAO runtime and ABI contract, original OCLP and PatcherSupportPkg, KDK and MetallibSupportPkg where applicable, required instruction sets, boot/security conditions and artifact hashes/provenance. Do not assume compatibility across builds or copy arbitrary donor binaries.
+
+### 3.1 Dynamic security and updates
+
+**Mandatory policy: dynamic security, updates and development velocity.** Security must enable legitimate development and updates, not freeze a historical machine state.
+
+- Discover the actual authorized target, OS/build, runtime/ABI, hardware, volume group, snapshot, paths and account/role at run time. Do not hard-code a developer's UID/GID, UUID, disk identifier, machine, old snapshot, runtime hash or upstream revision as a permanent eligibility gate. Keep exact identities and hashes as evidence, provenance and transaction-scoped guards. Put real version-specific constraints in versioned manifests/contracts.
+- For an authorized update, discover current and candidate versions, verify provenance and integrity against trusted sources, evaluate actual ABI/capability changes, regenerate dependent artifacts and reconcile the plan/receipt. A historical mismatch alone calls for reconciliation, not a forced downgrade, a newly hand-written script or another redundant confirmation. Do not silently trust arbitrary bytes. Preserve real authorization, authentication, code identity, access controls and technical compatibility checks; do not weaken a kernel-specific UUID/offset binding, regenerate it for the actual kernel instead.
+- Checks must be proportionate to the risk and the changed interface. Reuse valid passing evidence; do not repeat entire test matrices without a concrete reason. Do not impose an artificial serial chain on independent work. Continue safe authorized diagnostics, source work, builds and isolated tests while another path is blocked. Suspend only the affected unsafe write or activation for a concrete trust, target, integrity or compatibility risk, explain the exact condition and pursue a safe way forward. Production and first-boot acceptance gates remain in force.
+- Follow current upstream HAO revisions and enable controlled independent HAO/macOS updates. Separate discovery, verified inputs, compatibility adaptation, staging, activation and rollback; refresh stale manifests dynamically within the authorized scope. Do not install unverified artifacts or modify original OCLP/PSP, EFI or authentication policy to make a test pass.
+
+Resolve System/Data/Preboot relationships, physical storage, mounted target and active/selected snapshot from current live or offline metadata. Resolve actual accounts and roles dynamically; privilege checks reflect the authorized operation rather than a fixed personal UID/GID. Revalidate the discovered identities before writes; stop the transaction if the target changes or becomes ambiguous. A manifest is immutable during its transaction, not across future legitimate updates. Do not establish trust by merely hashing whatever is installed. Preserve independently verified provenance and genuine format/ABI constraints (including kernel-specific stamped tables), regenerating them for new supported inputs. Permit read-only discovery, builds and isolated experiments on unvalidated configurations without treating experimental success as production acceptance.
 
 ## 4. Reproducible recipes and regression control
 
@@ -36,6 +47,10 @@ Reuse upstream `pipeline/`, `patches/`, `contract.json` and their existing forma
 Record stable recipe ID/revision, demonstrated cause, source commit, exact input/output checksums and affected System/Data paths, applicability, file/hook ownership, dependencies/order, conflicts and superseded fixes, preconditions, postconditions, tests, cache/KC/snapshot regeneration, rollback. Safe reapplication is required; preserve APFS metadata, compressed files and hardlink groups. Separate temporary probes, generated caches and user-specific data. Use the existing validation metadata correctly; source tests, VM tests and real boot tests are distinct.
 
 Reevaluate older symptom-level fixes when a general correction lands. Remove only after a controlled comparison shows no regression on relevant CPU/GPU/hardware paths. Prefer cause-level fixes over increasing workaround count. Protect known-good baselines.
+
+### 4.1 Development velocity
+
+Use the smallest meaningful check set for the changed boundary. Independent work may proceed concurrently within authorization. A failed test or stale historical pin is not a blanket stop for safe diagnostics. Repeat broader tests only when dependencies changed, evidence is insufficient or risk warrants it. Production gates are not a mandatory sequence for every experiment.
 
 ## 5. Installer
 
@@ -47,11 +62,15 @@ A target disk must be identified unambiguously; no destructive write without aut
 
 Separate discovery/offering of Apple updates, compatibility preflight **before any staging**, payload download/authentication, staging, update boot and data migration, offline HAO/Intel integration, conditional original OCLP, regeneration of caches/KC/Preboot/snapshot, pre-boot verification, first boot and health check. Retain the previous system until the new one is validated where feasible.
 
+Before an authorized update, dynamically resolve installed and candidate versions and identities, verify provenance and contract differences, rebuild dependent inputs and generate the current plan. A transaction manifest stays stable during execution but does not freeze the next update.
+
 The new target must be compatible before its first normal boot. Do not rely solely on a post-login helper. Research catalog/offering, architecture-specific OTA payload applicability, installer execution and migration separately. Recommend avoiding automatic or uncontrolled staging until validated. A full installer upgrade preserving Data is a useful milestone, **not proof of native OTA**. No assertion of OTA support until demonstrated between two named compatible builds.
 
 ## 7. Recovery, integrity and security
 
 Recovery must not depend on the HAO installation being repaired. Rollback must address System snapshots, Data/migrations, Preboot/KCs and HAO receipts; a System snapshot alone does not guarantee recoverability. Test the actual recovery procedure. Preserve file integrity, record hashes; project verification is not Apple's original cryptographic system seal. Document SIP, AMFI, authenticated-root, Secure Boot, T2, FileVault, firmware and other security implications separately. Do not conceal reduced protections. Use authorized Apple sources; do not redistribute Apple proprietary artifacts or private evidence.
+
+**Dynamic security:** apply section 3.1. Distinguish authorization, integrity and real compatibility from historical values. Do not turn experimental restrictions into global policy.
 
 ## 8. Validation order and gates
 

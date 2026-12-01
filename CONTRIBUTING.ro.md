@@ -2,7 +2,9 @@
 
 [English](CONTRIBUTING.md)
 
-**Citește mai întâi:** [AGENTS.ro.md](AGENTS.ro.md), [GG-ARCH-2.0](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) de pe ramura implicită actuală. Regulile de proiect aprobate de proprietar guvernează adaptarea noastră, inclusiv modificări de compatibilitate exclusiv în HAO, intrări OCLP originale imuabile, fără scrieri EFI automate, operațiuni autorizate exclusiv pe destinație și validare independentă. Respectă [protocolul checkpoint](golden-gate/governance/HANDOVER.ro.md) și menține documentația proiectului bilingvă.
+**Citește mai întâi:** [AGENTS.ro.md](AGENTS.ro.md), [GG-ARCH-2.1](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) de pe ramura implicită actuală. Regulile de proiect aprobate de proprietar guvernează adaptarea noastră, inclusiv modificări de compatibilitate exclusiv în HAO, intrări OCLP originale imuabile, fără scrieri EFI automate, operațiuni autorizate exclusiv pe destinație și validare independentă. Respectă [protocolul checkpoint](golden-gate/governance/HANDOVER.ro.md) și menține documentația proiectului bilingvă.
+
+**Regulă obligatorie de dezvoltare:** detectează și reconciliază dinamic ținta și versiunile autorizate. Nu folosi UID/GID, UUID, hash-uri sau revizii istorice drept blocaje permanente. Reutilizează dovezile și testează proporțional cu riscul; continuă lucrările independente sigure. Respectă verificările reale de autorizare, integritate și compatibilitate conform contractului.
 
 Ghidul HAO moștenit și politica de dovezi sunt păstrate mai jos și în [versiunea engleză](CONTRIBUTING.md). Contractul de arhitectură guvernează adaptarea noastră dacă o instrucțiune veche specifică builderului necesită clarificare; interdicția istorică asupra modificărilor nesigure ale discurilor gazdei nu constituie autorizare de scriere pe destinație.
 

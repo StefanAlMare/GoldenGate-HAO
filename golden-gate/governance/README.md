@@ -7,10 +7,12 @@ This directory is the project-wide, versioned coordination layer. The current de
 | Document | English | Română |
 |:--|:--|:--|
 | Agent entry point | [AGENTS](../../AGENTS.md) | [AGENTS RO](../../AGENTS.ro.md) |
-| Architecture contract | [GG-ARCH-2.0](ARCHITECTURE.md) | [GG-ARCH-2.0 RO](ARCHITECTURE.ro.md) |
+| Architecture contract | [GG-ARCH-2.1](ARCHITECTURE.md) | [GG-ARCH-2.1 RO](ARCHITECTURE.ro.md) |
 | Roadmap / evidence gates | [Roadmap](ROADMAP.md) | [Foaie de parcurs](ROADMAP.ro.md) |
 | Cross-session checkpoint | [Handover](HANDOVER.md) | [Handover RO](HANDOVER.ro.md) |
 | External research and credits | [Register](EXTERNAL-RESEARCH.md) | [Registru](EXTERNAL-RESEARCH.ro.md) |
+
+**Current contract: GG-ARCH-2.1 (2026-12-01)** — dynamic security and updates, real target discovery/reconciliation, risk-proportionate checks and continuous development. Preserve authorization, integrity, original OCLP/PSP and validation criteria.
 
 Revision history: **2026-11-30 · GG-ARCH-2.0** — establish the shared HAO-only adaptation contract and installer/update research direction, without modifying software or promoting experimental builds.
 

@@ -1,21 +1,23 @@
 # Golden Gate — HAO | Roadmap and evidence gates
 
-[Română](ROADMAP.ro.md) · [GG-ARCH-2.0](ARCHITECTURE.md) · [Agent instructions](../../AGENTS.md)
+[Română](ROADMAP.ro.md) · [GG-ARCH-2.1](ARCHITECTURE.md) · [Agent instructions](../../AGENTS.md)
 
 **Baseline, 2026-11-30:** public hardware evidence through Build C (2026-11-25) on MacBookPro9,1: desktop/restart, toolchain x86_64, ARM64/Universal 2 compilation, 15/173 active MacPorts inventory, Weather launch and main map, and battery/sound icon orientation. See [Build C](../build-c/README.md), [chronology](../build-c/CHRONOLOGY.md), [engineering evidence](../ENGINEERING.md). The small weather map, Wi-Fi/Bluetooth icons, some graphics/storage and Control Center paths remain open in that record. Later experimental builds require their own evidence; no claim of validated universal installation or OTA.
 
 | Gate | Objective | Acceptance criterion | Status |
 |:--|:--|:--|:--|
 | GG-I00 | Contract and fix inventory | Approved bilingual rules, versioned inventory of proven vs experimental fixes | Contract published; inventory open |
-| GG-I01 | Common HAO integration engine | Same deterministic recipes apply installed/offline/update target; pre/post checks, safe reapplication, rollback | Open |
+| GG-I01 | Common HAO integration engine | Same deterministic recipes with dynamic target discovery and manifest reconciliation, applied installed/offline/update target; pre/post checks, safe reapplication, rollback | Open |
 | GG-I02 | Hardware planning | Physical target inventory, exact compatible input matrix, optional original OCLP decision, unknown targets blocked from unsupported operations | Open |
 | GG-I03 | Clean installer prototype | Boot independent Intel Recovery; assemble fresh APFS target, KC/Preboot/snapshot; no full disk clone; explicit disk authorization | Early research |
 | GG-I04 | No-root Intel physical validation | Clean install, new user, restart and regression suite without OCLP root patches | Open |
 | GG-I05 | MacBookPro9,1 legacy validation | Same flow with original OCLP, HD 4000/GT650M/GMUX and preserved baseline | Open |
 | GG-I06 | Hackintosh validation | Physical targets with and without OCLP roots, hardware and security gates | Open |
-| GG-I07 | Independent HAO update | Versioned HAO replacement, repeatability, health check, recovery | Open |
+| GG-I07 | Independent HAO update | Dynamic HAO version discovery, verified provenance, ABI compatibility, versioned replacement without historical hard-coded identities, repeatability, health check, recovery | Open |
 | GG-I08 | macOS update preserving Data | Two named builds, preflight, Intel/HAO prior to first normal boot, preserved accounts/data and tested rollback | Research |
 | GG-I09 | Native Software Update | Prove catalog/OTA staging and complete update via macOS Software Update on Intel, with first boot and recovery | Research |
 | GG-I10 | Major upgrade and support expansion | Compatible major upgrade demonstrated; additional CPU/GPU, T2 and non-AVX gates independently validated | Research |
 
 No gate is closed by the existence of an upstream feature alone. Record exact commit/build/hardware/evidence in a checkpoint; do not invent validation. GG-I00–I02 can advance alongside runtime research without interrupting existing experiments. GG-I03 and subsequent execution require the owner's separate authorization. Update both language versions when changing gate status.
+
+Under GG-ARCH-2.1, these criteria are acceptance gates, not a mandatory sequence for every experiment. Reuse evidence and test proportionately to changes. No technical gate is closed by this policy revision.

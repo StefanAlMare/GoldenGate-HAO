@@ -1,21 +1,23 @@
 # Golden Gate — HAO | Foaie de parcurs și criterii de validare
 
-[English](ROADMAP.md) · [GG-ARCH-2.0](ARCHITECTURE.ro.md) · [Instrucțiuni agenți](../../AGENTS.ro.md)
+[English](ROADMAP.md) · [GG-ARCH-2.1](ARCHITECTURE.ro.md) · [Instrucțiuni agenți](../../AGENTS.ro.md)
 
 **Referință, 2026-11-30:** dovezi hardware publice până la Build C (2026-11-25) pe MacBookPro9,1: desktop/restart, toolchain x86_64, compilare ARM64/Universal 2, inventar MacPorts 15/173 active, pornirea Vremea și harta mare, orientarea iconurilor baterie/sunet. Vezi [Build C](../build-c/README.ro.md), [cronologia](../build-c/CHRONOLOGY.ro.md), [dosarul tehnic](../ENGINEERING.md). Mini-harta Vremea, iconurile Wi-Fi/Bluetooth, unele căi grafice/de stocare și Control Center rămân deschise în documentația respectivă. Build-urile experimentale ulterioare necesită propriile dovezi; fără afirmație de instalare universală sau OTA validate.
 
 | Prag | Obiectiv | Criteriu de acceptare | Stadiu |
 |:--|:--|:--|:--|
 | GG-I00 | Contract și inventarul corecțiilor | Reguli bilingve aprobate, inventar versionat al corecțiilor demonstrate vs experimentale | Contract publicat; inventar deschis |
-| GG-I01 | Motor comun de integrare HAO | Aceleași rețete deterministe aplicate pe sistem instalat/offline/țintă update; verificări înainte/după, reaplicare sigură, rollback | Deschis |
+| GG-I01 | Motor comun de integrare HAO | Aceleași rețete deterministe, detectare dinamică și reconciliere manifest, pe sistem instalat/offline/țintă update; verificări înainte/după, reaplicare sigură, rollback | Deschis |
 | GG-I02 | Planificare hardware | Inventarul fizic al țintei, matricea intrărilor compatibile, decizie OCLP original opțional, blocarea operațiunilor neacceptate pe ținte necunoscute | Deschis |
 | GG-I03 | Prototip installer curat | Boot Recovery Intel independent; asamblare pe țintă APFS nouă, KC/Preboot/snapshot; fără clonă de disc completă; autorizarea explicită a discului | Cercetare incipientă |
 | GG-I04 | Validare Intel fizică fără root patch | Instalare curată, utilizator nou, restart și teste de regresie fără root patch OCLP | Deschis |
 | GG-I05 | Validare legacy MacBookPro9,1 | Același flux cu OCLP original, HD 4000/GT650M/GMUX și păstrarea referinței | Deschis |
 | GG-I06 | Validare Hackintosh | Ținte fizice cu și fără root patch OCLP, criterii hardware și securitate | Deschis |
-| GG-I07 | Actualizare HAO independentă | Înlocuire HAO versionată, repetabilitate, verificarea funcționării, recuperare | Deschis |
+| GG-I07 | Actualizare HAO independentă | Detectare dinamică a versiunii HAO, proveniență verificată, compatibilitate ABI, înlocuire versionată fără valori istorice fixe, repetabilitate, verificarea funcționării, recuperare | Deschis |
 | GG-I08 | Update macOS cu păstrarea Data | Două build-uri identificate, preflight, Intel/HAO înaintea primului boot normal, păstrarea conturilor/datelor și rollback testat | Cercetare |
 | GG-I09 | Software Update nativ | Demonstrarea catalogului/staging OTA și update-ului complet din Software Update macOS pe Intel, cu primul boot și recuperare | Cercetare |
 | GG-I10 | Upgrade major și extindere suport | Upgrade major compatibil demonstrat; familii CPU/GPU suplimentare, T2 și non-AVX validate separat | Cercetare |
 
 Niciun prag nu se închide doar prin existența unei funcționalități upstream. Consemnează commitul/build-ul/hardware-ul/dovezile exacte într-un checkpoint; nu inventa validare. GG-I00–I02 pot avansa în paralel cu cercetarea runtime fără întreruperea experimentelor existente. Execuția GG-I03 și a etapelor ulterioare necesită autorizarea separată a proprietarului. Actualizează ambele limbi la schimbarea stadiului unui prag.
+
+Conform GG-ARCH-2.1, criteriile sunt praguri de acceptare, nu o succesiune obligatorie pentru fiecare experiment. Reutilizează dovezile și testează proporțional cu modificările. Niciun prag tehnic nu este declarat închis prin această revizie de politică.

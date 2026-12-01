@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Agent and contributor instructions
 
-**Effective contract: GG-ARCH-2.0 (2026-11-30).** [Română](AGENTS.ro.md)
+**Effective contract: GG-ARCH-2.1 (2026-12-01).** [Română](AGENTS.ro.md)
 
 Scope: all project work, including ChatGPT conversations, Work, Codex, human contributors and experimental branches. This file is the entry point; the normative [architecture contract](golden-gate/governance/ARCHITECTURE.md) and [roadmap](golden-gate/governance/ROADMAP.md) are mandatory companion reads.
 
@@ -21,6 +21,15 @@ Scope: all project work, including ChatGPT conversations, Work, Codex, human con
 - Preserve Build C as regression reference and subsequent verified snapshots. Never promote source-only or test-only results to physical-boot PASS. Reevaluate redundant fixes only after regression tests.
 - Installer is direct assembly on the target disk, not a cloned finished image. No automatic EFI writes. Native Software Update is a research goal, not a delivered feature: preflight before staging, HAO and Intel foundation before normal first boot, independently recoverable System/Data/Preboot.
 - Use only authorized Apple sources; do not redistribute proprietary Apple payloads, private logs, serials or disk images. Document security reductions and license/credit obligations.
+
+## Mandatory development policy
+
+**Mandatory policy: dynamic security, updates and development velocity.** Security must enable legitimate development and updates, not freeze a historical machine state.
+
+- Discover the actual authorized target, OS/build, runtime/ABI, hardware, volume group, snapshot, paths and account/role at run time. Do not hard-code a developer's UID/GID, UUID, disk identifier, machine, old snapshot, runtime hash or upstream revision as a permanent eligibility gate. Keep exact identities and hashes as evidence, provenance and transaction-scoped guards. Put real version-specific constraints in versioned manifests/contracts.
+- For an authorized update, discover current and candidate versions, verify provenance and integrity against trusted sources, evaluate actual ABI/capability changes, regenerate dependent artifacts and reconcile the plan/receipt. A historical mismatch alone calls for reconciliation, not a forced downgrade, a newly hand-written script or another redundant confirmation. Do not silently trust arbitrary bytes. Preserve real authorization, authentication, code identity, access controls and technical compatibility checks; do not weaken a kernel-specific UUID/offset binding, regenerate it for the actual kernel instead.
+- Checks must be proportionate to the risk and the changed interface. Reuse valid passing evidence; do not repeat entire test matrices without a concrete reason. Do not impose an artificial serial chain on independent work. Continue safe authorized diagnostics, source work, builds and isolated tests while another path is blocked. Suspend only the affected unsafe write or activation for a concrete trust, target, integrity or compatibility risk, explain the exact condition and pursue a safe way forward. Production and first-boot acceptance gates remain in force.
+- Follow current upstream HAO revisions and enable controlled independent HAO/macOS updates. Separate discovery, verified inputs, compatibility adaptation, staging, activation and rollback; refresh stale manifests dynamically within the authorized scope. Do not install unverified artifacts or modify original OCLP/PSP, EFI or authentication policy to make a test pass.
 
 ## End every material task with a checkpoint
 

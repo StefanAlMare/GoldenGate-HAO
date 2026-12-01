@@ -6,12 +6,13 @@ Use after every material task, before switching sessions or starting implementat
 
 | Field | Fill in |
 |:--|:--|
-| Contract / canonical commit | GG-ARCH-2.0 / exact SHA read from default branch |
+| Contract / canonical commit | GG-ARCH-2.1 / exact SHA read from default branch |
 | Date and responsible workstream / receiving session | UTC or offset-aware date; HAO / installer / update / validation |
 | Scope and authorization | What is allowed, what must remain unchanged |
 | Source branch / commits | Before and after SHAs; upstream revisions |
 | Target / host | Physical hardware, declared SMBIOS separately, CPU/GPU; builder if applicable |
 | Build matrix | Golden, donor, HAO, original OCLP/PSP, KDK/metallib where relevant |
+| Dynamic discovery and security | Discovered target/roles, provenance, legitimate UID/UUID/hash/revision changes, reconciled plan, transaction-scoped checks and concrete risk if blocked |
 | Baseline and rollback | Known-good snapshot and recoverable System/Data/Preboot |
 | Result status | Proposed / source-tested / VM-tested / hardware-tested / blocked |
 | Changes | Recipe IDs/revisions, file ownership, dependencies, conflicts, supersedes |
@@ -22,3 +23,5 @@ Use after every material task, before switching sessions or starting implementat
 | Handover destination | Responsible session or person; deliverable to copy if no direct delivery |
 
 The receiving session must re-read current canonical rules and reconcile revisions, scope and evidence before executing. A handover is not automatic execution authorization. Preserve completed evidence and known-good snapshots. If nothing relevant changed, avoid repetitive alerts.
+
+Do not repeat checks without a technical reason; record reused evidence, necessary focused checks and independent work that can continue. A difference from historical identities is not in itself a security blocker.

@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Instrucțiuni pentru agenți și contributori
 
-**Contract în vigoare: GG-ARCH-2.0 (2026-11-30).** [English](AGENTS.md)
+**Contract în vigoare: GG-ARCH-2.1 (2026-12-01).** [English](AGENTS.md)
 
 Domeniu: întreaga activitate a proiectului, inclusiv conversații ChatGPT, Work, Codex, contributori umani și ramuri experimentale. Acest fișier este punctul de intrare; [contractul de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) sunt lecturi obligatorii.
 
@@ -21,6 +21,15 @@ Domeniu: întreaga activitate a proiectului, inclusiv conversații ChatGPT, Work
 - Protejează Build C ca referință de regresie și snapshot-urile validate ulterior. Nu promova rezultate doar din sursă sau teste la PASS de boot fizic. Reevaluează corecțiile redundante numai după teste de regresie.
 - Installerul asamblează direct pe discul țintă, nu clonează o imagine finală. Fără scrieri EFI automate. Software Update nativ este obiectiv de cercetare, nu funcționalitate livrată: preflight înainte de staging, HAO și infrastructura Intel înaintea primului boot normal, recuperare independentă pentru System/Data/Preboot.
 - Utilizează numai surse Apple autorizate; nu redistribui payload-uri proprietare Apple, jurnale private, serii sau imagini de disc. Documentează reducerile de securitate și obligațiile de licențiere/creditare.
+
+## Politică obligatorie de dezvoltare
+
+**Politică obligatorie: securitate și actualizări dinamice, ritm de dezvoltare.** Securitatea trebuie să permită dezvoltarea și actualizările legitime, nu să înghețe o stare istorică a calculatorului.
+
+- Detectează la rulare ținta autorizată reală, OS/build-ul, runtime-ul/ABI, hardware-ul, grupul de volume, snapshot-ul, căile și contul/rolul. Nu fixa UID/GID-ul unui dezvoltator, UUID-ul, identificatorul discului, calculatorul, snapshot-ul vechi, hash-ul runtime-ului sau revizia upstream drept criteriu permanent de eligibilitate. Păstrează identitățile și hash-urile exacte ca dovezi, proveniență și verificări limitate tranzacției. Condițiile tehnice reale specifice versiunii aparțin manifestelor/contractelor versionate.
+- Pentru o actualizare autorizată, detectează versiunile curente și candidate, verifică proveniența și integritatea față de surse de încredere, evaluează modificările reale ABI/capabilități, regenerează artefactele dependente și reconciliază planul/bonul. Simpla diferență față de o valoare istorică declanșează reconcilierea, nu revenirea forțată la versiunea veche, rescrierea manuală a scriptului ori o confirmare redundantă. Nu accepta tacit octeți arbitrari. Păstrează autorizarea, autentificarea, identitatea codului, controlul accesului și verificările reale de compatibilitate tehnică; nu slăbi o legătură UUID/offset specifică unui kernel, regenereaz-o pentru kernelul efectiv.
+- Verificările trebuie să fie proporționale cu riscul și interfața modificată. Reutilizează dovezile PASS valide; nu repeta matrici complete de teste fără motiv concret. Nu impune o succesiune artificială de pași lucrărilor independente. Continuă diagnosticul, lucrul asupra sursei, compilarea și testele izolate sigure, autorizate, dacă alt traseu este blocat. Suspendă numai scrierea sau activarea nesigură afectată de un risc concret de încredere, țintă, integritate ori compatibilitate, explică exact condiția și caută activ o cale sigură de continuare. Criteriile pentru producție și primul boot rămân valabile.
+- Urmărește reviziile HAO upstream curente și permite actualizările controlate independente HAO/macOS. Separă detectarea, intrările verificate, adaptarea compatibilității, staging-ul, activarea și rollback-ul; actualizează dinamic manifestele devenite vechi în limitele autorizării. Nu instala artefacte neverificate și nu modifica OCLP/PSP originale, EFI sau politica de autentificare pentru a obține un PASS.
 
 ## Încheie fiecare sarcină semnificativă cu un checkpoint
 
