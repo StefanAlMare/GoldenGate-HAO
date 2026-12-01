@@ -1,0 +1,87 @@
+{
+  "contract": "GG-ARCH-2.1",
+  "canonical_commit": "f7f2ab7df34a078270eb88c024465dd65f303620",
+  "old": {
+    "usr/lib/hao/libhao.dylib": "59e5fdf95a166a5b30dbc6250eb3842400c3d24818d858fe69a16878c9021fcc",
+    "usr/lib/hao/libhao_identity.dylib": "84bb5a455ca934036dd8a7394b02b221f0b755c94e507111d7d4a3b4e4e244b1",
+    "usr/lib/hao/libhao_swift_compat.dylib": null,
+    "usr/libexec/hao": "f0865a17c4c410c840699aea514acd49786f21ae141c79423c51e54b6b6a8260"
+  },
+  "new": {
+    "usr/lib/hao/libhao.dylib": "c21458e39a1c66eeea3b5d8d4dd4dc2c872d494bface8b3c732d4100b5a47c04",
+    "usr/lib/hao/libhao_identity.dylib": "e1ba1b183734c5aa660a3eabca24aeca859a3fa2ee91b0b65875045eb8457e9b",
+    "usr/lib/hao/libhao_swift_compat.dylib": "633f8284c55cd275405a830ac57d9550cebf6b9524dbca5bbc6b043ea6ce5780",
+    "usr/libexec/hao": "d838eee06c923edbd3324c2569c726928dd29b0d128573a4ceaa3154b1ca5dbb"
+  },
+  "upstream_revision": "3c5826934ab00b204ca90de5a1fdbf27ddb0636a",
+  "historical_forward": {
+    "state": "runtime-snapshot-ready",
+    "preserved_snapshots": 27,
+    "new_snapshot_count": 28,
+    "hardware_validated_by_apply": false,
+    "psp_original": 165
+  },
+  "aot": {
+    "current_generation_headers": 960,
+    "prior_generation_headers": 2,
+    "auto_marker_current": true,
+    "targeted_checks": {
+      "weather": {
+        "after": "valid",
+        "before": "valid",
+        "regenerated": false
+      },
+      "xcrun": {
+        "after": "valid",
+        "before": "valid",
+        "regenerated": false
+      }
+    }
+  },
+  "lanes": {
+    "clt": "blocked-in-this-lane",
+    "air": "capture-only-built",
+    "astc": "trace-helper-prepared"
+  },
+  "sources": [
+    {
+      "name": "GoldenGate-D-R145-Runtime-R4-apply-20261201-125104-72678.tar.gz",
+      "sha256": "ee51d8aec12280b1ab0858245a1ca2a7f924bfbd282bc329491da77e2e14a03b"
+    },
+    {
+      "name": "GoldenGate-RT2-Dynamic-20261201-140306-2232.tar.gz",
+      "sha256": "c46e0aeda49e493e6ccae2138bb66b571f10fae03f3cebb795867732300de4a7"
+    },
+    {
+      "name": "GoldenGate-D-R145-RT1-LiveTest-20261201-131750-1299.tar.gz",
+      "sha256": "1c94ee996fdf57f355327d8923b2361c5fa446e9c57a71adaf2b6440d06d724e"
+    }
+  ],
+  "limitations": "Historical receipts replay only; no source files of installed binaries in receipts; no new APFS operation. Private device and account data omitted.",
+  "historical_live": {
+    "runtime_probes": {
+      "arm64": {
+        "compile_rc": 0,
+        "pass": true,
+        "pass_result": true,
+        "run_rc": 0,
+        "sign_rc": 0
+      },
+      "x86_64": {
+        "compile_rc": 0,
+        "pass": true,
+        "pass_result": true,
+        "run_rc": 0,
+        "sign_rc": 0
+      }
+    },
+    "identity_pass": true,
+    "psp_matches_installed_reference": {
+      "matches": 166,
+      "mismatches": [],
+      "total": 166
+    },
+    "weather_schema_rejects": 68,
+    "xcrun_path_probe_rc": 1
+  }
+}

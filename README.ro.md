@@ -31,6 +31,14 @@ Installerul urmărit asamblează sistemul de operare direct pe destinația selec
 
 ## Prima platformă fizică de referință — MacBookPro9,1
 
+## 1 decembrie 2026 — GG-I07: RT2 Runtime Reconcile v1
+
+**Milestone de dezvoltare — prototip testat la nivel de sursă, pragul rămâne deschis.** Prima componentă comună de reconciliere runtime păstrată pentru Install / Update / Repair conform GG-ARCH-2.1, nu un installer paralel.
+
+[Milestone, surse și dovezi](golden-gate/milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md) · [Arhiva ZIP originală](golden-gate/milestones/gg-i07/rt2-reconcile-v1/GoldenGate-GG-I07-RT2-Reconcile-v1.zip) · [Milestone în engleză](golden-gate/milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md).
+
+Jurnalul de teste furnizat consemnează 20/20 teste sintetice reușite, inclusiv trecerea A→B→C cu identități schimbate, aplicare idempotentă și rollback la nivel de octeți în director izolat. Bonurile istorice RT1 raportează pornire fizică și probe ARM64/x86_64 pe MBP9,1, dar adaptorul v1 nu a executat o tranzacție APFS fizică și nu a demonstrat recuperarea fizică. Detectarea dinamică, reconcilierea provenienței și ABI, planificarea reutilizării/regenerării AOT și payload-ul privat direct/invers sunt componentele reutilizabile. Integrarea în engine și update-ul/rollback-ul fizic rămân deschise. Nu sunt publicate binare Apple originale sau jurnale private; OCLP/PSP originale și EFI nu sunt modificate. Build C rămâne referința de regresie.
+
 În continuare este păstrată documentația adaptării hardware inițiale și a dovezilor Build A–C. Aceasta nu reprezintă o declarație de disponibilitate a installerului universal.
 
 > [!IMPORTANT]

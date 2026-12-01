@@ -7,13 +7,13 @@
 | Prag | Obiectiv | Criteriu de acceptare | Stadiu |
 |:--|:--|:--|:--|
 | GG-I00 | Contract și inventarul corecțiilor | Reguli bilingve aprobate, inventar versionat al corecțiilor demonstrate vs experimentale | Contract publicat; inventar deschis |
-| GG-I01 | Motor comun de integrare HAO | Aceleași rețete deterministe, detectare dinamică și reconciliere manifest, pe sistem instalat/offline/țintă update; verificări înainte/după, reaplicare sigură, rollback | Deschis |
+| GG-I01 | Motor comun de integrare HAO | Aceleași rețete deterministe, detectare dinamică și reconciliere manifest, pe sistem instalat/offline/țintă update; verificări înainte/după, reaplicare sigură, rollback | Deschis; componentă candidat GG-I07 publicată |
 | GG-I02 | Planificare hardware | Inventarul fizic al țintei, matricea intrărilor compatibile, decizie OCLP original opțional, blocarea operațiunilor neacceptate pe ținte necunoscute | Deschis |
 | GG-I03 | Prototip installer curat | Boot Recovery Intel independent; asamblare pe țintă APFS nouă, KC/Preboot/snapshot; fără clonă de disc completă; autorizarea explicită a discului | Cercetare incipientă |
 | GG-I04 | Validare Intel fizică fără root patch | Instalare curată, utilizator nou, restart și teste de regresie fără root patch OCLP | Deschis |
 | GG-I05 | Validare legacy MacBookPro9,1 | Același flux cu OCLP original, HD 4000/GT650M/GMUX și păstrarea referinței | Deschis |
 | GG-I06 | Validare Hackintosh | Ținte fizice cu și fără root patch OCLP, criterii hardware și securitate | Deschis |
-| GG-I07 | Actualizare HAO independentă | Detectare dinamică a versiunii HAO, proveniență verificată, compatibilitate ABI, înlocuire versionată fără valori istorice fixe, repetabilitate, verificarea funcționării, recuperare | Deschis |
+| GG-I07 | Actualizare HAO independentă | Detectare dinamică a versiunii HAO, proveniență verificată, compatibilitate ABI, înlocuire versionată fără valori istorice fixe, repetabilitate, verificarea funcționării, recuperare | **Prototip testat la nivel de sursă** — [RT2 Reconcile v1](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md); prag deschis |
 | GG-I08 | Update macOS cu păstrarea Data | Două build-uri identificate, preflight, Intel/HAO înaintea primului boot normal, păstrarea conturilor/datelor și rollback testat | Cercetare |
 | GG-I09 | Software Update nativ | Demonstrarea catalogului/staging OTA și update-ului complet din Software Update macOS pe Intel, cu primul boot și recuperare | Cercetare |
 | GG-I10 | Upgrade major și extindere suport | Upgrade major compatibil demonstrat; familii CPU/GPU suplimentare, T2 și non-AVX validate separat | Cercetare |
@@ -21,3 +21,5 @@
 Niciun prag nu se închide doar prin existența unei funcționalități upstream. Consemnează commitul/build-ul/hardware-ul/dovezile exacte într-un checkpoint; nu inventa validare. GG-I00–I02 pot avansa în paralel cu cercetarea runtime fără întreruperea experimentelor existente. Execuția GG-I03 și a etapelor ulterioare necesită autorizarea separată a proprietarului. Actualizează ambele limbi la schimbarea stadiului unui prag.
 
 Conform GG-ARCH-2.1, criteriile sunt praguri de acceptare, nu o succesiune obligatorie pentru fiecare experiment. Reutilizează dovezile și testează proporțional cu modificările. Niciun prag tehnic nu este declarat închis prin această revizie de politică.
+
+**Checkpoint 2026-12-01:** RT2 Runtime Reconcile v1 este păstrat ca milestone de implementare, cu 20/20 teste sintetice raportate și rollback logic/în director izolat. Integrarea fizică în motorul comun, actualizarea HAO și recuperarea efectivă rămân deschise. Niciun prag de producție nu este închis.

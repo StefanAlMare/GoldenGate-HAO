@@ -31,6 +31,14 @@ The intended installer assembles the operating system directly on the selected t
 
 ## First physical reference platform — MacBookPro9,1
 
+## 1 December 2026 — GG-I07: RT2 Runtime Reconcile v1
+
+**Development milestone — source-tested prototype, gate still open.** This is the first preserved common runtime-reconciliation adapter for Install / Update / Repair under GG-ARCH-2.1, not a second installer.
+
+[Milestone, source and evidence](golden-gate/milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md) · [Original ZIP](golden-gate/milestones/gg-i07/rt2-reconcile-v1/GoldenGate-GG-I07-RT2-Reconcile-v1.zip) · [Romanian milestone](golden-gate/milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md).
+
+The supplied test log records 20/20 passing synthetic tests, including revision A→B→C with changed identities, idempotent application and isolated byte rollback. The historical RT1 receipts report physical boot and ARM64/x86_64 probes on the MBP9,1, but the new v1 adapter itself has not performed a physical APFS transaction or proven physical recovery. Dynamic discovery, provenance and ABI reconciliation, AOT reuse/regeneration planning and a private forward/inverse payload are the reusable parts. Full engine integration and physical update/rollback remain open. No original Apple binaries or private logs are published; original OCLP/PSP and EFI are not changed. Build C remains the regression reference.
+
 The following preserved record documents the project's original hardware adaptation and Build A–C evidence. It is not a statement of general installer availability.
 
 > [!IMPORTANT]

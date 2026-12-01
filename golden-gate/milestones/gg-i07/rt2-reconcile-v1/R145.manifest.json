@@ -1,0 +1,61 @@
+{
+  "abi": {
+    "aot_format": 8,
+    "cpu_profile": "hao-x86_64-avx-cx16-v1",
+    "interface_format": 2,
+    "native_cache": "262FA161F25B34F2B18BC7ED4369D620"
+  },
+  "artifacts": {
+    "usr/lib/hao/libhao.dylib": {
+      "deps": [
+        "/usr/lib/libobjc.A.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "ids": [
+        "@rpath/libhao.dylib"
+      ],
+      "rpaths": [],
+      "sha256": "59e5fdf95a166a5b30dbc6250eb3842400c3d24818d858fe69a16878c9021fcc",
+      "type": 6,
+      "uuid": "C1882145-308C-39D5-9396-0ACE4AF7CE3B"
+    },
+    "usr/lib/hao/libhao_identity.dylib": {
+      "deps": [
+        "/usr/lib/libobjc.A.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "ids": [
+        "@rpath/libhao_identity.dylib"
+      ],
+      "rpaths": [],
+      "sha256": "84bb5a455ca934036dd8a7394b02b221f0b755c94e507111d7d4a3b4e4e244b1",
+      "type": 6,
+      "uuid": "34D77EE7-3DA8-3F65-9198-11A08F0D145F"
+    },
+    "usr/lib/hao/libhao_swift_compat.dylib": null,
+    "usr/libexec/hao": {
+      "deps": [
+        "@rpath/libhao.dylib",
+        "@rpath/libhao_identity.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "ids": [],
+      "rpaths": [
+        "@executable_path",
+        "/usr/lib/hao"
+      ],
+      "sha256": "f0865a17c4c410c840699aea514acd49786f21ae141c79423c51e54b6b6a8260",
+      "type": 2,
+      "uuid": "C7B1875A-CCD1-3850-A848-223C01166040"
+    }
+  },
+  "build": "26B131",
+  "provenance": {
+    "archive_sha256": "ee51d8aec12280b1ab0858245a1ca2a7f924bfbd282bc329491da77e2e14a03b",
+    "scope": "historical byte identities, not signed upstream release manifest",
+    "source": "R4 offline apply receipt / Runtime-ABI.json"
+  },
+  "recipe": "gg-i07-runtime-reconcile-v1",
+  "revision": "R14.5-local-baseline (exact source tree not recorded in R4 receipt)",
+  "schema": 1
+}

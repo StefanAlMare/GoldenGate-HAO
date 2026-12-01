@@ -1,0 +1,87 @@
+{
+  "abi": {
+    "aot_format": 8,
+    "cpu_profile": "hao-x86_64-avx-cx16-v1",
+    "interface_format": 2,
+    "native_cache": "262FA161F25B34F2B18BC7ED4369D620"
+  },
+  "artifacts": {
+    "usr/lib/hao/libhao.dylib": {
+      "deps": [
+        "/usr/lib/libobjc.A.dylib",
+        "/usr/lib/libffi.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "ids": [
+        "@rpath/libhao.dylib"
+      ],
+      "rpaths": [],
+      "sha256": "c21458e39a1c66eeea3b5d8d4dd4dc2c872d494bface8b3c732d4100b5a47c04",
+      "type": 6,
+      "uuid": "F7D0E51B-2A5F-3484-B371-9AF9E81A72CC"
+    },
+    "usr/lib/hao/libhao_identity.dylib": {
+      "deps": [
+        "/usr/lib/libobjc.A.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "ids": [
+        "@rpath/libhao_identity.dylib"
+      ],
+      "rpaths": [],
+      "sha256": "e1ba1b183734c5aa660a3eabca24aeca859a3fa2ee91b0b65875045eb8457e9b",
+      "type": 6,
+      "uuid": "70D02CFE-8CCF-384A-85BB-85E207C4293E"
+    },
+    "usr/lib/hao/libhao_swift_compat.dylib": {
+      "deps": [
+        "/usr/lib/libSystem.B.dylib",
+        "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+        "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+        "/usr/lib/swift/libswiftAccelerate.dylib",
+        "/usr/lib/swift/libswiftCore.dylib",
+        "/usr/lib/swift/libswiftCoreFoundation.dylib",
+        "/usr/lib/swift/libswiftDispatch.dylib",
+        "/usr/lib/swift/libswiftIOKit.dylib",
+        "/usr/lib/swift/libswiftMetal.dylib",
+        "/usr/lib/swift/libswiftObjectiveC.dylib",
+        "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+        "/usr/lib/swift/libswiftXPC.dylib",
+        "/usr/lib/swift/libswift_Builtin_float.dylib",
+        "/usr/lib/swift/libswiftos.dylib",
+        "/usr/lib/swift/libswiftsimd.dylib"
+      ],
+      "ids": [
+        "@rpath/libhao_swift_compat.dylib"
+      ],
+      "rpaths": [],
+      "sha256": "633f8284c55cd275405a830ac57d9550cebf6b9524dbca5bbc6b043ea6ce5780",
+      "type": 6,
+      "uuid": "0D5EE596-4122-330D-B2EB-73AF6CB881BB"
+    },
+    "usr/libexec/hao": {
+      "deps": [
+        "@rpath/libhao.dylib",
+        "@rpath/libhao_identity.dylib",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "ids": [],
+      "rpaths": [
+        "@executable_path",
+        "/usr/lib/hao"
+      ],
+      "sha256": "d838eee06c923edbd3324c2569c726928dd29b0d128573a4ceaa3154b1ca5dbb",
+      "type": 2,
+      "uuid": "ADE596F3-F600-3606-B823-27EF0464069A"
+    }
+  },
+  "build": "26B131",
+  "provenance": {
+    "archive_sha256": "ee51d8aec12280b1ab0858245a1ca2a7f924bfbd282bc329491da77e2e14a03b",
+    "scope": "historical byte identities, not signed upstream release manifest",
+    "source": "R4 offline apply receipt / Runtime-ABI.json"
+  },
+  "recipe": "gg-i07-runtime-reconcile-v1",
+  "revision": "3c5826934ab00b204ca90de5a1fdbf27ddb0636a",
+  "schema": 1
+}

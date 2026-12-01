@@ -7,13 +7,13 @@
 | Gate | Objective | Acceptance criterion | Status |
 |:--|:--|:--|:--|
 | GG-I00 | Contract and fix inventory | Approved bilingual rules, versioned inventory of proven vs experimental fixes | Contract published; inventory open |
-| GG-I01 | Common HAO integration engine | Same deterministic recipes with dynamic target discovery and manifest reconciliation, applied installed/offline/update target; pre/post checks, safe reapplication, rollback | Open |
+| GG-I01 | Common HAO integration engine | Same deterministic recipes with dynamic target discovery and manifest reconciliation, applied installed/offline/update target; pre/post checks, safe reapplication, rollback | Open; GG-I07 candidate component published |
 | GG-I02 | Hardware planning | Physical target inventory, exact compatible input matrix, optional original OCLP decision, unknown targets blocked from unsupported operations | Open |
 | GG-I03 | Clean installer prototype | Boot independent Intel Recovery; assemble fresh APFS target, KC/Preboot/snapshot; no full disk clone; explicit disk authorization | Early research |
 | GG-I04 | No-root Intel physical validation | Clean install, new user, restart and regression suite without OCLP root patches | Open |
 | GG-I05 | MacBookPro9,1 legacy validation | Same flow with original OCLP, HD 4000/GT650M/GMUX and preserved baseline | Open |
 | GG-I06 | Hackintosh validation | Physical targets with and without OCLP roots, hardware and security gates | Open |
-| GG-I07 | Independent HAO update | Dynamic HAO version discovery, verified provenance, ABI compatibility, versioned replacement without historical hard-coded identities, repeatability, health check, recovery | Open |
+| GG-I07 | Independent HAO update | Dynamic HAO version discovery, verified provenance, ABI compatibility, versioned replacement without historical hard-coded identities, repeatability, health check, recovery | **Source-tested prototype** — [RT2 Reconcile v1](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md); gate open |
 | GG-I08 | macOS update preserving Data | Two named builds, preflight, Intel/HAO prior to first normal boot, preserved accounts/data and tested rollback | Research |
 | GG-I09 | Native Software Update | Prove catalog/OTA staging and complete update via macOS Software Update on Intel, with first boot and recovery | Research |
 | GG-I10 | Major upgrade and support expansion | Compatible major upgrade demonstrated; additional CPU/GPU, T2 and non-AVX gates independently validated | Research |
@@ -21,3 +21,5 @@
 No gate is closed by the existence of an upstream feature alone. Record exact commit/build/hardware/evidence in a checkpoint; do not invent validation. GG-I00–I02 can advance alongside runtime research without interrupting existing experiments. GG-I03 and subsequent execution require the owner's separate authorization. Update both language versions when changing gate status.
 
 Under GG-ARCH-2.1, these criteria are acceptance gates, not a mandatory sequence for every experiment. Reuse evidence and test proportionately to changes. No technical gate is closed by this policy revision.
+
+**2026-12-01 checkpoint:** RT2 Runtime Reconcile v1 is preserved as an implementation milestone, with 20/20 reported synthetic tests and logical/isolated-directory rollback. Physical integration into the common engine, HAO update and actual recovery remain open. No production gate is closed.
