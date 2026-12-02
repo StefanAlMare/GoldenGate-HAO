@@ -25,3 +25,16 @@ Conform GG-ARCH-2.1, criteriile sunt praguri de acceptare, nu o succesiune oblig
 **Checkpoint 2026-12-01:** RT2 Runtime Reconcile v1 este păstrat ca milestone de implementare, cu 20/20 teste sintetice raportate și rollback logic/în director izolat. Integrarea fizică în motorul comun, actualizarea HAO și recuperarea efectivă rămân deschise. Niciun prag de producție nu este închis.
 
 **Regulă obligatorie GG-ARCH-2.2:** fiecare checkpoint semnificativ include următoarea acțiune tehnică prioritară, argumentul, rezultatul urmărit și criteriul de decizie. La blocaje, propune o rezolvare, un test diferențiator sau o alternativă fezabilă, nu doar o constatare. Execută acțiunile utile în limitele autorizării; altfel pregătește handover-ul concret. Nu se modifică stadiul pragurilor prin această revizie de politică.
+
+## Prag permanent de dezvoltare — Build E0 și evoluție controlată (2026-12-02)
+
+Addendum aprobat de proprietar la [GG-ARCH-2.2 §10](ARCHITECTURE.ro.md#10-evoluție-controlată-și-compatibilitate-dinamică). Prioritate imediată: finalizează Build E din intrări originale, validează asamblarea offline, protejează C/D și EFI și încearcă prima pornire fizică pe MacBookPro9,1. Conservă inventarul E0 integral, manifestul, hash-urile, logurile și referința recuperabilă independent înaintea corecțiilor experimentale. O pornire eșuată este o referință diagnostică păstrată, nu PASS hardware.
+
+| Milestone | Dovezi obligatorii | Stadiu la adoptare |
+|:--|:--|:--|
+| Asamblare E | Intrări originale verificate, manifest complet, zero coliziuni PSP active nerezolvate, artefacte dependente regenerate, verificare offline și destinație autorizată recuperabilă | Deschis |
+| Referința E0 | Inventar integral înaintea corecțiilor și stare recuperabilă; rezultat separat al primei porniri fizice și dovezi ale eșecului, dacă este cazul | Deschis |
+| Evoluție controlată (GG-I00/I01/I05) | Fiecare intervenție în istoricul permanent; rețete active separate; teste diferențiale funcționale/de regresie și rollback fără reziduuri în toate straturile afectate | Obligatoriu, continuu |
+| Reconciliere dinamică (GG-I07/I08/I09/I10) | Verificări versiuni/capabilități/ABI/simboluri/dependențe reale, necesitate și retragere rețete, artefacte regenerate, validare funcțională și recuperare; Installer/Update/Repair reproductibil offline | Obligatoriu, deschis |
+
+OCLP/PSP originale, inclusiv payload-urile instalate, trebuie să rămână identice octet cu octet; HAO deține adaptările, semantica nativă macOS este păstrată, EFI rămâne sub controlul proprietarului. Nu restaura preventiv experimentele C/D. Regula strategică adaugă cerințe de evidență, nu o afirmație de validare tehnică finalizată.

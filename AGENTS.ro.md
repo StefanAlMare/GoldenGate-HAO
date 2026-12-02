@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Instrucțiuni pentru agenți și contributori
 
-**Contract în vigoare: GG-ARCH-2.2 (2026-12-01).** [English](AGENTS.md)
+**Contract în vigoare: GG-ARCH-2.2 (2026-12-01), cu addendum strategic obligatoriu din 2026-12-02.** [English](AGENTS.md)
 
 Domeniu: întreaga activitate a proiectului, inclusiv conversații ChatGPT, Work, Codex, contributori umani și ramuri experimentale. Acest fișier este punctul de intrare; [contractul de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) sunt lecturi obligatorii.
 
@@ -30,6 +30,17 @@ Domeniu: întreaga activitate a proiectului, inclusiv conversații ChatGPT, Work
 - Pentru o actualizare autorizată, detectează versiunile curente și candidate, verifică proveniența și integritatea față de surse de încredere, evaluează modificările reale ABI/capabilități, regenerează artefactele dependente și reconciliază planul/bonul. Simpla diferență față de o valoare istorică declanșează reconcilierea, nu revenirea forțată la versiunea veche, rescrierea manuală a scriptului ori o confirmare redundantă. Nu accepta tacit octeți arbitrari. Păstrează autorizarea, autentificarea, identitatea codului, controlul accesului și verificările reale de compatibilitate tehnică; nu slăbi o legătură UUID/offset specifică unui kernel, regenereaz-o pentru kernelul efectiv.
 - Verificările trebuie să fie proporționale cu riscul și interfața modificată. Reutilizează dovezile PASS valide; nu repeta matrici complete de teste fără motiv concret. Nu impune o succesiune artificială de pași lucrărilor independente. Continuă diagnosticul, lucrul asupra sursei, compilarea și testele izolate sigure, autorizate, dacă alt traseu este blocat. Suspendă numai scrierea sau activarea nesigură afectată de un risc concret de încredere, țintă, integritate ori compatibilitate, explică exact condiția și caută activ o cale sigură de continuare. Criteriile pentru producție și primul boot rămân valabile.
 - Urmărește reviziile HAO upstream curente și permite actualizările controlate independente HAO/macOS. Separă detectarea, intrările verificate, adaptarea compatibilității, staging-ul, activarea și rollback-ul; actualizează dinamic manifestele devenite vechi în limitele autorizării. Nu instala artefacte neverificate și nu modifica OCLP/PSP originale, EFI sau politica de autentificare pentru a obține un PASS.
+
+## Regulă permanentă obligatorie — evoluție controlată de la Build E0
+
+**Decizia proprietarului, 2026-12-02 — addendum permanent la GG-ARCH-2.2.** Vezi [Arhitectură §10](golden-gate/governance/ARCHITECTURE.ro.md#10-evoluție-controlată-și-compatibilitate-dinamică).
+
+- Prioritate imediată: finalizarea Build E curat și prima pornire fizică pe MacBookPro9,1. Înaintea corecțiilor experimentale, inventariază integral sistemul inițial și conservă o referință E0 recuperabilă, cu manifest, hash-uri și loguri. O primă pornire eșuată furnizează dovezi ale primei incompatibilități, nu o bază validată. Nu importa preventiv reparațiile Build C/D.
+- Păstrează OCLP, PSP și payload-urile instalate originale, octet cu octet, pe întreaga durată a dezvoltării; adaptările noastre aparțin exclusiv HAO. Restabilește comportamentul nativ macOS, nu modifica funcționalitatea fundamentală și nu masca incompatibilitățile. EFI rămâne sub controlul proprietarului.
+- Înregistrează fiecare intervenție, inclusiv experimentele temporare, eșuate și retrase: ID/revizie, problemă, cauză demonstrată (sau ipoteză explicit nedemonstrată), soluție, fișiere/hookuri/dependențe afectate, hash-uri înainte/după, aplicabilitate reală, teste funcționale/de regresie, conflicte/corecții înlocuite, rollback și stadiul efectiv al validării. Separă registrul istoric de manifestul rețetelor active.
+- Testează diferențial fiecare corecție sau grup interdependent. Retrage corecțiile redundante după validare. Retrage experimentele eșuate fără reziduuri în System, Data, Preboot, shared cache, kernel collections, stuburi sau AOT; păstrează dovezile în afara instalării active.
+- Proiectează fiecare corecție din prima zi ca rețetă offline, versionată, reutilizabilă pentru Installer/Update/Repair. La actualizări HAO, macOS/Golden, OCLP sau PSP, reconciliază dinamic capabilitățile reale, ABI-ul, simbolurile și dependențele, stabilește necesitatea în continuare, regenerează artefactele incompatibile, retrage corecțiile rezolvate upstream și validează funcționalitatea și recuperarea. UUID-urile, hash-urile și offseturile istorice documentează proveniența și integritatea tranzacției, nu eligibilitatea permanentă; bindingurile tehnice reale rămân verificate pentru intrările curente.
+- Întreaga stare funcțională trebuie să poată fi reprodusă offline din intrări originale și rețete HAO versionate, fără clonarea unui sistem deja reparat sau modificări manuale nedocumentate. Compatibilitatea viitoare necesită dovezi, nu presupuneri.
 
 ## Condiție esențială — raport plus progres concret
 

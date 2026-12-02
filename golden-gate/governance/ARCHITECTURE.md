@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Architecture contract
 
-**GG-ARCH-2.2 · effective 2026-12-01** · [Română](ARCHITECTURE.ro.md) · [Agent entry point](../../AGENTS.md) · [Roadmap](ROADMAP.md)
+**GG-ARCH-2.2 · effective 2026-12-01 · mandatory addendum 2026-12-02** · [Română](ARCHITECTURE.ro.md) · [Agent entry point](../../AGENTS.md) · [Roadmap](ROADMAP.md)
 
 This is the normative design and working contract for the independent Golden Gate adaptation of lythka's HAO. Universal means capability-based support developed and tested across Intel hardware, not an assertion that all Intel systems already work.
 
@@ -88,5 +88,31 @@ Read the canonical contract at the start of every task. Use [AGENTS.md](../../AG
 - For a failure or blocker, investigate a plausible cause and propose a targeted repair, a test distinguishing competing explanations, or a feasible alternative path; do not just repeat the error or recommend the same failed step. If evidence is insufficient, identify the specific missing evidence and how obtaining it advances the work. Label hypotheses as such; never invent a solution or validation merely to fill a report.
 - When the scope and authorization permit, carry out useful next actions in the same task and report their actual results. Otherwise deliver a concise, ready-to-use handover to the active responsible session (Current Golden for analysis/development, Current Work for Work implementation). Preserve existing read-only monitoring, authorization, licensing, OCLP/PSP and EFI boundaries. Do not claim a handover was delivered unless confirmed.
 - Prioritize changes that accelerate the current work, distinguish immediate actions from future installer/update research, and continue safe independent directions when another is blocked. Do not impose a new reporting ritual, repeat validated tests without reason or interrupt an effective investigation merely to produce a report. Conditional monitoring remains quiet when no material change or useful new action exists.
+
+## 10. Controlled evolution and dynamic compatibility
+
+**Permanent owner-approved strategic rule, effective 2026-12-02.** This section supplements GG-ARCH-2.2 and is mandatory across all workstreams and future builds.
+
+### 10.1 Development zero point: Build E0
+
+Finish assembling Build E from verified original sources and perform its first physical boot on MacBookPro9,1. Before any experimental correction, inventory and preserve the complete initial configuration as Build E0: System and Data, Preboot/Cryptex, shared cache, kernel collections and bindings, HAO runtime, stub/interface identities and AOT, installed OCLP/PSP, and a read-only record of EFI. Record the manifest, hashes, logs, actual hardware and source revisions, and an independently recoverable reference. Record the pre-boot state and first-boot results separately. If boot fails, preserve E0 and its failure evidence, identify the first demonstrated incompatibility, and keep validation open. E0 naming is not a hardware PASS. Do not preemptively import historical C/D repairs; reuse verified tools and evidence rather than their repaired payloads. Keep Build C recoverable independently and Build D as backup.
+
+### 10.2 Integrity and native semantics
+
+OCLP and PatcherSupportPkg, including every installed original payload, remain original byte for byte throughout the project. Verify protected content after relevant assembly stages and at final acceptance. Resolve every conflicting write before activation; HAO owns all local adaptations, including separate compatibility adapters, not edits to protected payloads. Preserve native macOS functionality and semantics: a correction must restore expected behavior, not conceal an incompatibility by changing fundamental functionality or weakening security/authentication. EFI is exclusively owner-controlled.
+
+### 10.3 Permanent intervention ledger and active manifest
+
+Record every intervention, even a temporary experiment, failed or withdrawn attempt, with a stable ID/revision, problem, demonstrated cause and proposed/actual solution, affected files/hooks/dependencies and owning layer, hashes before/after (including absence or deletion), real applicability, functional and regression tests, conflicts and superseded fixes, rollback mechanism, actual result and validation stage. Mark unproven causes as hypotheses. Retain the append-only historical evidence separately from the versioned active recipe manifest. The active manifest describes only the applied, reconciled state; failed/withdrawn recipes remain historical evidence, not active inputs.
+
+### 10.4 Differential development and retirement
+
+Do not stack repairs without understanding their interactions. Test each correction or a justified interdependent group against its immediate recorded baseline; compare observed behavior and before/after deltas. When a new solution makes an earlier repair redundant, retire it after regression validation. Roll back failed experiments without residual changes to System, Data, Preboot, shared cache, KC, stubs or AOT, restoring dependent artifacts and verifying recovery. Keep logs, research, backups and failed evidence outside the active system. Preserve verified baselines and do not accumulate unverified modifications.
+
+### 10.5 Dynamic evolution and reproducible target state
+
+Every correction is designed from day one as a reusable versioned offline recipe in the common GG-I01 Install/Update/Repair engine. For each HAO, macOS/Golden, OCLP or PSP update, discover actual versions and hardware capabilities, check ABI/symbol/dependency compatibility, determine whether each active recipe is still necessary, regenerate affected artifacts, retire upstream-resolved fixes after validation, and validate function and rollback/recovery. Historical UUIDs, hashes or offsets are evidence and transaction-scoped integrity guards, not permanent eligibility restrictions. Genuine current ABI/format/security/kernel binding constraints still require verification and regeneration for new inputs. Future compatibility is demonstrated by reconciliation and tests, never assumed.
+
+The entire functional Golden Gate state must be reproducible offline from authentic original components and versioned HAO recipes, with explicit inputs, order and verified outputs, without cloning an already repaired system or relying on undocumented manual interventions. Immediate priority remains clean Build E assembly, first physical boot and preserving E0 before experimental development; no acceptance gate is closed by this addendum alone.
 
 Project owner approves architecture revisions; update the English and Romanian versions together. This contract does not authorize implementation work by itself.

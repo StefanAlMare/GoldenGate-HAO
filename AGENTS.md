@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Agent and contributor instructions
 
-**Effective contract: GG-ARCH-2.2 (2026-12-01).** [Română](AGENTS.ro.md)
+**Effective contract: GG-ARCH-2.2 (2026-12-01), with mandatory 2026-12-02 strategic addendum.** [Română](AGENTS.ro.md)
 
 Scope: all project work, including ChatGPT conversations, Work, Codex, human contributors and experimental branches. This file is the entry point; the normative [architecture contract](golden-gate/governance/ARCHITECTURE.md) and [roadmap](golden-gate/governance/ROADMAP.md) are mandatory companion reads.
 
@@ -30,6 +30,17 @@ Scope: all project work, including ChatGPT conversations, Work, Codex, human con
 - For an authorized update, discover current and candidate versions, verify provenance and integrity against trusted sources, evaluate actual ABI/capability changes, regenerate dependent artifacts and reconcile the plan/receipt. A historical mismatch alone calls for reconciliation, not a forced downgrade, a newly hand-written script or another redundant confirmation. Do not silently trust arbitrary bytes. Preserve real authorization, authentication, code identity, access controls and technical compatibility checks; do not weaken a kernel-specific UUID/offset binding, regenerate it for the actual kernel instead.
 - Checks must be proportionate to the risk and the changed interface. Reuse valid passing evidence; do not repeat entire test matrices without a concrete reason. Do not impose an artificial serial chain on independent work. Continue safe authorized diagnostics, source work, builds and isolated tests while another path is blocked. Suspend only the affected unsafe write or activation for a concrete trust, target, integrity or compatibility risk, explain the exact condition and pursue a safe way forward. Production and first-boot acceptance gates remain in force.
 - Follow current upstream HAO revisions and enable controlled independent HAO/macOS updates. Separate discovery, verified inputs, compatibility adaptation, staging, activation and rollback; refresh stale manifests dynamically within the authorized scope. Do not install unverified artifacts or modify original OCLP/PSP, EFI or authentication policy to make a test pass.
+
+## Mandatory permanent rule — controlled evolution from Build E0
+
+**Owner decision, 2026-12-02 — permanent addendum to GG-ARCH-2.2.** See [Architecture §10](golden-gate/governance/ARCHITECTURE.md#10-controlled-evolution-and-dynamic-compatibility).
+
+- Immediate priority: complete clean Build E and its first physical boot on MacBookPro9,1. Before experimental corrections, inventory the complete initial system and preserve a recoverable E0 reference, with manifest, hashes and logs. A failed first boot is evidence of the first incompatibility, not a validated baseline. Do not preemptively import Build C/D repairs.
+- Preserve original OCLP, PSP and installed payloads byte for byte throughout development; our adaptations belong exclusively to HAO. Restore native macOS behavior rather than alter fundamental functionality or mask incompatibilities. EFI remains owner-controlled.
+- Record every intervention, including temporary, failed and withdrawn experiments: ID/revision, problem, demonstrated cause (or explicitly unproven hypothesis), solution, affected files/hooks/dependencies, before/after hashes, real applicability, functional/regression tests, conflicts/supersedes, rollback and actual validation status. Keep the historical ledger separate from the active recipe manifest.
+- Test each correction or interdependent group differentially. Retire redundant repairs after validation. Withdraw failed experiments without residual changes to System, Data, Preboot, shared cache, kernel collections, stubs or AOT; preserve evidence outside the active installation.
+- Design each correction from day one as an offline, versioned, reusable Install/Update/Repair recipe. On HAO, macOS/Golden, OCLP or PSP updates, dynamically reconcile actual capabilities, ABI, symbols and dependencies, determine continuing necessity, regenerate incompatible artifacts, retire upstream-resolved fixes and validate behavior and recovery. Historical UUIDs, hashes and offsets document provenance and transaction integrity, not permanent eligibility; real technical bindings remain verified for the current inputs.
+- The complete functional state must be reproducible offline from original inputs and versioned HAO recipes, without cloning an already repaired system or undocumented manual changes. Future compatibility requires evidence, not assumptions.
 
 ## Essential condition — report plus concrete forward action
 

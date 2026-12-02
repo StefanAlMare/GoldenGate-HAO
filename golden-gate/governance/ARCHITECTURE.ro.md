@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Contract de arhitectură
 
-**GG-ARCH-2.2 · în vigoare din 2026-12-01** · [English](ARCHITECTURE.md) · [Instrucțiuni agenți](../../AGENTS.ro.md) · [Foaie de parcurs](ROADMAP.ro.md)
+**GG-ARCH-2.2 · în vigoare din 2026-12-01 · addendum obligatoriu 2026-12-02** · [English](ARCHITECTURE.md) · [Instrucțiuni agenți](../../AGENTS.ro.md) · [Foaie de parcurs](ROADMAP.ro.md)
 
 Acesta este contractul normativ de proiectare și lucru al adaptării independente Golden Gate a proiectului HAO al lui lythka. Universal înseamnă suport bazat pe capabilități, dezvoltat și testat pe platforme Intel, nu afirmația că toate sistemele Intel funcționează deja.
 
@@ -88,5 +88,31 @@ Citește contractul canonic la începutul fiecărei sarcini. Folosește [AGENTS.
 - La un eșec sau blocaj, investighează o cauză plauzibilă și propune o reparație punctuală, un test care diferențiază explicațiile concurente sau o cale alternativă fezabilă; nu repeta doar eroarea ori același pas eșuat. Dacă dovezile sunt insuficiente, identifică exact informația lipsă și modul în care obținerea ei permite progresul. Marchează ipotezele ca atare; nu inventa o soluție sau o validare doar pentru a completa raportul.
 - Când scopul și autorizarea permit, execută acțiunile utile în aceeași sarcină și raportează rezultatele reale. În caz contrar, livrează un handover scurt, gata de utilizare, către sesiunea activă responsabilă (Current Golden pentru analiză/dezvoltare, Current Work pentru implementarea Work). Păstrează limitele existente de monitorizare read-only, autorizare, licențiere, OCLP/PSP și EFI. Nu pretinde livrarea unui handover fără confirmare.
 - Prioritizează modificările care accelerează activitatea curentă, separă acțiunile imediate de cercetarea viitoare pentru installer/update și continuă direcțiile independente sigure când alta este blocată. Nu introduce un ritual nou de raportare, nu repeta teste validate fără motiv și nu întrerupe o investigație eficientă doar pentru a produce un raport. Monitorizarea condițională rămâne fără notificări dacă nu există o schimbare semnificativă ori o acțiune nouă utilă.
+
+## 10. Evoluție controlată și compatibilitate dinamică
+
+**Regulă strategică permanentă aprobată de proprietar, în vigoare din 2026-12-02.** Această secțiune completează GG-ARCH-2.2 și este obligatorie pentru toate direcțiile de lucru și build-urile viitoare.
+
+### 10.1 Punctul zero al dezvoltării: Build E0
+
+Finalizează asamblarea Build E din surse originale verificate și efectuează prima pornire fizică pe MacBookPro9,1. Înaintea oricărei corecții experimentale, inventariază și conservă configurația inițială integrală ca Build E0: System și Data, Preboot/Cryptex, shared cache, kernel collections și bindinguri, runtime HAO, identități stub/unități de interfață și AOT, OCLP/PSP instalate și o evidență read-only a EFI. Consemnează manifestul, hash-urile, logurile, hardware-ul real, reviziile surselor și o referință recuperabilă independent. Înregistrează separat starea înainte de boot și rezultatul primei porniri. Dacă pornirea eșuează, conservă E0 și dovezile eșecului, identifică prima incompatibilitate demonstrată și menține validarea deschisă. Denumirea E0 nu echivalează cu PASS hardware. Nu importa preventiv reparațiile istorice C/D; reutilizează instrumentele și dovezile verificate, nu payload-urile reparate. Păstrează Build C recuperabil independent și Build D drept backup.
+
+### 10.2 Integritate și semantică nativă
+
+OCLP și PatcherSupportPkg, inclusiv fiecare payload original instalat, rămân originale octet cu octet pe întreaga durată a proiectului. Verifică conținutul protejat după etapele relevante ale asamblării și la acceptarea finală. Rezolvă fiecare scriere conflictuală înaintea activării; HAO deține toate adaptările locale, inclusiv adaptoarele de compatibilitate separate, nu editările payload-urilor protejate. Păstrează funcționalitatea și semantica nativă macOS: corecția trebuie să restabilească comportamentul așteptat, nu să ascundă incompatibilitatea prin schimbarea funcționalității fundamentale sau slăbirea securității/autentificării. EFI este exclusiv sub controlul proprietarului.
+
+### 10.3 Registrul permanent al intervențiilor și manifestul activ
+
+Înregistrează fiecare intervenție, chiar și experimentele temporare sau încercările eșuate/retrase, cu ID/revizie stabilă, problemă, cauză demonstrată și soluție propusă/efectivă, fișiere/hookuri/dependențe afectate și strat responsabil, hash-uri înainte/după (inclusiv absența ori ștergerea), aplicabilitate reală, teste funcționale și de regresie, conflicte și corecții înlocuite, mecanism de rollback, rezultat efectiv și stadiu de validare. Marchează cauzele nedemonstrate ca ipoteze. Păstrează evidența istorică cumulativă, fără rescrierea istoricului, separat de manifestul versionat al rețetelor active. Manifestul activ descrie exclusiv starea aplicată și reconciliată; rețetele eșuate/retrase rămân dovezi istorice, nu intrări active.
+
+### 10.4 Dezvoltare diferențială și retragerea corecțiilor
+
+Nu suprapune reparații fără înțelegerea interacțiunilor. Testează fiecare corecție sau grup interdependent justificat diferențial față de referința imediată înregistrată; compară comportamentul observat și diferențele înainte/după. Când o soluție nouă face redundantă o reparație anterioară, retrage-o după validarea regresiilor. Retrage experimentele eșuate fără reziduuri în System, Data, Preboot, shared cache, KC, stuburi sau AOT, restaurând artefactele dependente și verificând recuperarea. Păstrează logurile, cercetarea, backupurile și dovezile eșecului în afara sistemului activ. Conservă referințele verificate și nu acumula modificări neverificate.
+
+### 10.5 Evoluție dinamică și stare-țintă reproductibilă
+
+Fiecare corecție este proiectată din prima zi ca rețetă offline versionată și reutilizabilă în motorul comun GG-I01 Installer/Update/Repair. La fiecare actualizare HAO, macOS/Golden, OCLP sau PSP, descoperă versiunile și capabilitățile hardware reale, verifică compatibilitatea ABI/simboluri/dependențe, stabilește dacă fiecare rețetă activă mai este necesară, regenerează artefactele afectate, retrage corecțiile rezolvate upstream după validare și validează funcționalitatea și rollback-ul/recuperarea. UUID-urile, hash-urile sau offseturile istorice sunt dovezi și garanții ale integrității tranzacției, nu restricții permanente de eligibilitate. Constrângerile reale actuale de ABI/format/securitate și binding kernel necesită în continuare verificare și regenerare pentru intrările noi. Compatibilitatea viitoare se demonstrează prin reconciliere și teste, nu se presupune.
+
+Întreaga stare funcțională Golden Gate trebuie să poată fi reprodusă offline din componente originale autentice și rețete HAO versionate, cu intrări explicite, ordine și ieșiri verificate, fără clonarea unui sistem deja reparat sau intervenții manuale nedocumentate. Prioritatea imediată rămâne asamblarea Build E curat, prima pornire fizică și conservarea E0 înaintea dezvoltării experimentale; acest addendum nu închide singur niciun prag de acceptare.
 
 Proprietarul proiectului aprobă reviziile de arhitectură; actualizează simultan versiunile engleză și română. Contractul nu autorizează singur lucrări de implementare.

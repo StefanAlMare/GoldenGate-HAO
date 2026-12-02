@@ -25,3 +25,16 @@ Under GG-ARCH-2.1, these criteria are acceptance gates, not a mandatory sequence
 **2026-12-01 checkpoint:** RT2 Runtime Reconcile v1 is preserved as an implementation milestone, with 20/20 reported synthetic tests and logical/isolated-directory rollback. Physical integration into the common engine, HAO update and actual recovery remain open. No production gate is closed.
 
 **Mandatory GG-ARCH-2.2 rule:** every material checkpoint includes the next prioritized technical action, rationale, expected result and decision criterion. For blockers, propose a repair, a discriminating test or a feasible alternative rather than merely describing the problem. Execute useful actions within authorization; otherwise prepare a concrete handover. This policy revision does not change gate status.
+
+## Permanent development gate — Build E0 and controlled evolution (2026-12-02)
+
+Owner-approved addendum to [GG-ARCH-2.2 §10](ARCHITECTURE.md#10-controlled-evolution-and-dynamic-compatibility). Immediate priority: complete Build E from original inputs, validate its offline assembly, protect C/D and EFI, and attempt its first physical boot on MacBookPro9,1. Preserve the full E0 inventory, manifest, hashes, logs and independent recovery reference before experimental corrections. A boot failure is a preserved diagnostic baseline, not a hardware PASS.
+
+| Milestone | Required evidence | Status at adoption |
+|:--|:--|:--|
+| E assembly | Verified original inputs, complete manifest, no unresolved active PSP collisions, regenerated dependent artifacts, offline verification and recoverable authorized target | Open |
+| E0 reference | Complete pre-correction inventory and recoverable state; separate first physical boot result and failure evidence if applicable | Open |
+| Controlled evolution (GG-I00/I01/I05) | Every intervention in permanent history; active recipes separate; differential functional/regression tests and residue-free rollback across all affected layers | Mandatory, ongoing |
+| Dynamic reconciliation (GG-I07/I08/I09/I10) | Actual version/capability/ABI/symbol/dependency checks, recipe necessity and retirement, regenerated artifacts, behavior and recovery validation; reproducible offline Install/Update/Repair | Mandatory, open |
+
+Original OCLP/PSP including installed payloads must remain byte-identical; HAO owns adaptations, native macOS semantics are preserved, EFI remains owner-controlled. Do not preemptively restore C/D experiments. This strategic rule adds evidence requirements, not a claim of completed technical validation.

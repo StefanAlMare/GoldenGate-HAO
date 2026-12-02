@@ -22,6 +22,24 @@ Use after every material task, before switching sessions or starting implementat
 | Next concrete action (mandatory) | Prioritized technical recommendation; component, change/test or alternative, rationale, expected result and decision criterion; if blocked, specific missing evidence and how to obtain it |
 | Handover destination | Responsible session or person; deliverable to copy if no direct delivery |
 
+## Mandatory E0 / controlled-evolution fields (2026-12-02)
+
+In addition to the fields above, apply the permanent owner-approved [GG-ARCH-2.2 §10](ARCHITECTURE.md#10-controlled-evolution-and-dynamic-compatibility) rule to every intervention, including failed, temporary and withdrawn experiments.
+
+| Field | Fill in |
+|:--|:--|
+| E0 / immediate baseline | Full pre-correction inventory, manifest/hash/log references and independent recovery; first physical boot result separately, first demonstrated failure if not bootable |
+| Permanent ledger | Stable intervention ID/revision, problem, demonstrated cause or unproven hypothesis, proposed/actual solution, files/hooks/dependencies and owner |
+| Differential delta | Before/after hashes including absent/deleted paths; actual applicability; exact change set relative to preceding baseline |
+| Active manifest | Recipe versions and order, active/held/withdrawn/superseded status; separate historical ledger; conflicts resolved before activation |
+| Original integrity / native semantics | OCLP/PSP including installed payload verification before and after; native macOS behavior restored; EFI unchanged unless separately owner-authorized |
+| Functional and regression evidence | Differential tests, actual results and stage of validation; distinguish preflight, offline assembly, first physical boot and production acceptance |
+| Withdrawal / recovery | Rollback procedure and verification of no residual changes in System, Data, Preboot/Cryptex, cache, KC, stubs or AOT; preserve historical evidence independently |
+| Update reconciliation | Actual versions/capabilities/ABI/symbols/dependencies, ongoing recipe necessity, incompatible artifacts regenerated, upstream-resolved and redundant recipes retired after tests; verified recovery |
+| Reproducibility | Versioned original inputs and HAO recipe manifest for the shared offline Install/Update/Repair engine, no repaired-system clone or undocumented manual changes |
+
+Immediate priority: complete Build E and conserve E0 before experimental correction. First boot failure must be preserved and diagnosed, not reported as validation. Record and retire failed/redundant experiments without residuals; do not promote historical UUID/hash/offset values to permanent eligibility gates.
+
 The receiving session must re-read current canonical rules and reconcile revisions, scope and evidence before executing. A handover is not automatic execution authorization. Preserve completed evidence and known-good snapshots. If nothing relevant changed, avoid repetitive alerts.
 
 Do not repeat checks without a technical reason; record reused evidence, necessary focused checks and independent work that can continue. A difference from historical identities is not in itself a security blocker.
