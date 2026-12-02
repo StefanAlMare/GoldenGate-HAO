@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Foaie de parcurs și criterii de validare
 
-[English](ROADMAP.md) · [GG-ARCH-2.2](ARCHITECTURE.ro.md) · [Instrucțiuni agenți](../../AGENTS.ro.md)
+[English](ROADMAP.md) · [GG-ARCH-2.3](ARCHITECTURE.ro.md) · [Instrucțiuni agenți](../../AGENTS.ro.md)
 
 **Referință, 2026-11-30:** dovezi hardware publice până la Build C (2026-11-25) pe MacBookPro9,1: desktop/restart, toolchain x86_64, compilare ARM64/Universal 2, inventar MacPorts 15/173 active, pornirea Vremea și harta mare, orientarea iconurilor baterie/sunet. Vezi [Build C](../build-c/README.ro.md), [cronologia](../build-c/CHRONOLOGY.ro.md), [dosarul tehnic](../ENGINEERING.md). Mini-harta Vremea, iconurile Wi-Fi/Bluetooth, unele căi grafice/de stocare și Control Center rămân deschise în documentația respectivă. Build-urile experimentale ulterioare necesită propriile dovezi; fără afirmație de instalare universală sau OTA validate.
 
@@ -37,4 +37,8 @@ Addendum aprobat de proprietar la [GG-ARCH-2.2 §10](ARCHITECTURE.ro.md#10-evolu
 | Evoluție controlată (GG-I00/I01/I05) | Fiecare intervenție în istoricul permanent; rețete active separate; teste diferențiale funcționale/de regresie și rollback fără reziduuri în toate straturile afectate | Obligatoriu, continuu |
 | Reconciliere dinamică (GG-I07/I08/I09/I10) | Verificări versiuni/capabilități/ABI/simboluri/dependențe reale, necesitate și retragere rețete, artefacte regenerate, validare funcțională și recuperare; Installer/Update/Repair reproductibil offline | Obligatoriu, deschis |
 
-OCLP/PSP originale, inclusiv payload-urile instalate, trebuie să rămână identice octet cu octet; HAO deține adaptările, semantica nativă macOS este păstrată, EFI rămâne sub controlul proprietarului. Nu restaura preventiv experimentele C/D. Regula strategică adaugă cerințe de evidență, nu o afirmație de validare tehnică finalizată.
+OCLP/PSP originale, inclusiv payload-urile instalate, trebuie să rămână identice octet cu octet; HAO și OpenCore/EFI sunt cele două straturi normale de adaptare; păstrează macOS original, inclusiv semantica nativă, iar EFI rămâne sub controlul proprietarului. Nu restaura preventiv experimentele C/D. Regula strategică adaugă cerințe de evidență, nu o afirmație de validare tehnică finalizată.
+
+## Prag permanent GG-ARCH-2.3 — HAO și OpenCore/EFI (2026-12-02)
+
+Aplică [Arhitectură §11](ARCHITECTURE.ro.md#11-două-straturi-de-compatibilizare--păstrarea-macos-oclp-și-psp-originale). Pentru GG-I00/I01/I02/I03/I05/I06/I07–I10, inventariază și reconciliază separat rețetele HAO și profilurile OpenCore/EFI, cu versiuni, proveniență, aplicabilitate hardware/kernel/ABI, conflicte, teste și recuperare independentă. Planifică blocările, injectarea de kext-uri și patch-urile OpenCore fără a scrie EFI automat. Confirmă integritatea OCLP/PSP și păstrarea fișierelor macOS originale. Orice excepție macOS necesită justificarea insuficienței ambelor straturi, aprobarea explicită separată, delta minimă și rollback demonstrat. Reconcilierea la update/upgrade trebuie să includă OpenCore și artefactele dependente. Aceste cerințe sunt obligatorii; niciun prag tehnic nu este declarat închis prin revizia de politică.

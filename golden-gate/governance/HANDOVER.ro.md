@@ -6,7 +6,7 @@ Utilizează după fiecare sarcină semnificativă, înainte de schimbarea sesiun
 
 | Câmp | Completează |
 |:--|:--|
-| Contract / commit canonic | GG-ARCH-2.2 / SHA exact citit de pe ramura implicită |
+| Contract / commit canonic | GG-ARCH-2.3 / SHA exact citit de pe ramura implicită |
 | Dată și direcție responsabilă / sesiune destinatară | Dată UTC sau cu fus; HAO / installer / update / validare |
 | Scop și autorizare | Ce este permis, ce rămâne nemodificat |
 | Ramură sursă / commituri | SHA înainte și după; revizii upstream |
@@ -36,9 +36,19 @@ Pe lângă câmpurile de mai sus, aplică regula permanentă [GG-ARCH-2.2 §10](
 | Dovezi funcționale și regresii | Teste diferențiale, rezultate efective și stadiu de validare; separă preflight, asamblare offline, prima pornire fizică și acceptare de producție |
 | Retragere / recuperare | Procedură rollback și verificarea absenței reziduurilor în System, Data, Preboot/Cryptex, cache, KC, stuburi sau AOT; conservă independent dovezile istorice |
 | Reconciliere actualizare | Versiuni/capabilități/ABI/simboluri/dependențe reale, necesitatea continuă a rețetelor, artefacte incompatibile regenerate, corecții rezolvate upstream și redundante retrase după teste; recuperare verificată |
-| Reproductibilitate | Intrări originale versionate și manifest rețete HAO pentru motorul comun offline Installer/Update/Repair, fără clonă de sistem reparat sau modificări manuale nedocumentate |
+| Reproductibilitate | Intrări originale versionate și manifest rețete HAO, profiluri OpenCore/EFI aprobate și eventuale diferențe macOS excepționale aprobate explicit pentru motorul comun offline Installer/Update/Repair, fără clonă de sistem reparat sau modificări manuale nedocumentate |
 
 Prioritate imediată: finalizează Build E și conservă E0 înaintea corecțiilor experimentale. Eșecul primei porniri trebuie conservat și diagnosticat, nu raportat ca validare. Înregistrează și retrage experimentele eșuate/redundante fără reziduuri; nu transforma UUID-urile/hash-urile/offseturile istorice în praguri permanente de eligibilitate.
+
+## Câmpuri obligatorii GG-ARCH-2.3 — cele două straturi
+
+| Câmp | Completează |
+|:--|:--|
+| Alegerea stratului | HAO sau OpenCore/EFI; motiv, alternative, semantica nativă păstrată |
+| Profil OpenCore/EFI | Release/schema config, diferențe/hash-uri, kext-uri/drivere, ordine, aplicabilitate, conflicte, backup EFI bootabil, test și aprobare specifică; fără scrieri automate |
+| Integritate macOS/OCLP/PSP | Originale și proveniență înainte/după; separă intrările autentice de starea hibridă asamblată |
+| Excepție macOS | Numai dacă este necesară: dovada insuficienței ambelor straturi, aprobarea separată explicită, delta minimă, preimagine, impact securitate/update și rollback; niciodată OCLP/PSP |
+| Reconciliere | Registru și manifest activ pentru ambele straturi, revizii OpenCore/HAO/macOS/OCLP/PSP, dependențe regenerate, retrageri și regresii verificate |
 
 Sesiunea destinatară trebuie să recitească regulile canonice actuale și să reconcilieze reviziile, scopul și dovezile înainte de execuție. Handover-ul nu autorizează automat execuția. Păstrează dovezile finalizate și snapshot-urile funcționale. Dacă nu există modificări relevante, evită alertele repetitive.
 

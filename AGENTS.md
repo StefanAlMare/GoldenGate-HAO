@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Agent and contributor instructions
 
-**Effective contract: GG-ARCH-2.2 (2026-12-01), with mandatory 2026-12-02 strategic addendum.** [Română](AGENTS.ro.md)
+**Effective contract: GG-ARCH-2.3 (2026-12-02), retaining the permanent E0 rule.** [Română](AGENTS.ro.md)
 
 Scope: all project work, including ChatGPT conversations, Work, Codex, human contributors and experimental branches. This file is the entry point; the normative [architecture contract](golden-gate/governance/ARCHITECTURE.md) and [roadmap](golden-gate/governance/ROADMAP.md) are mandatory companion reads.
 
@@ -13,8 +13,8 @@ Scope: all project work, including ChatGPT conversations, Work, Codex, human con
 
 ## Non-negotiable architecture
 
-- **HAO is the sole locus for our compatibility adaptations.** Keep OCLP, PatcherSupportPkg and original upstream OCLP payloads immutable; version and verify them. Original OCLP may be invoked only when required. Conflicts belong in the HAO integration layer; if original OCLP cannot support a target, report a blocker rather than patching it or spoofing build identity.
-- One HAO integration engine for install, update and repair. Keep Intel platform foundation distinct from ARM64/ARM64e translation, ABI and system compatibility.
+- **HAO and OpenCore through EFI are the two normal intervention layers.** Apply [Architecture §11](golden-gate/governance/ARCHITECTURE.md#11-two-compatibility-layers--preserve-original-macos-oclp-and-psp). Prefer HAO for system/userspace compatibility and OpenCore for preboot/kernel/drivers or where HAO is unsuitable. OCLP, PSP and their installed original payloads remain immutable; original OCLP is used only when needed. If it cannot support the target, report the blocker without modifying it or spoofing build identity.
+- One HAO integration engine for install, update and repair, reconciling HAO recipes and planning owner-approved OpenCore/EFI profiles without automatic EFI deployment. Keep Intel platform foundation distinct from ARM64/ARM64e translation, ABI and system compatibility.
 - Detect actual target hardware and capabilities, not only declared SMBIOS. No artificial model restrictions; keep evidence-based CPU/instruction, GPU, boot, donor and driver checks. Unknown means unvalidated.
 - All production fixes must be reproducible and usable offline against a destination system before first boot. Use existing upstream pipeline/recipe/contract mechanisms before adding parallel tooling.
 - Every fix has inputs and SHA-256, revision, applicability, ownership, dependencies/order, conflicts, supersedes, pre/post checks, rollback and evidence. Repeated application must be safe. Separate diagnostics and local cache seeds from durable fixes.
@@ -29,18 +29,22 @@ Scope: all project work, including ChatGPT conversations, Work, Codex, human con
 - Discover the actual authorized target, OS/build, runtime/ABI, hardware, volume group, snapshot, paths and account/role at run time. Do not hard-code a developer's UID/GID, UUID, disk identifier, machine, old snapshot, runtime hash or upstream revision as a permanent eligibility gate. Keep exact identities and hashes as evidence, provenance and transaction-scoped guards. Put real version-specific constraints in versioned manifests/contracts.
 - For an authorized update, discover current and candidate versions, verify provenance and integrity against trusted sources, evaluate actual ABI/capability changes, regenerate dependent artifacts and reconcile the plan/receipt. A historical mismatch alone calls for reconciliation, not a forced downgrade, a newly hand-written script or another redundant confirmation. Do not silently trust arbitrary bytes. Preserve real authorization, authentication, code identity, access controls and technical compatibility checks; do not weaken a kernel-specific UUID/offset binding, regenerate it for the actual kernel instead.
 - Checks must be proportionate to the risk and the changed interface. Reuse valid passing evidence; do not repeat entire test matrices without a concrete reason. Do not impose an artificial serial chain on independent work. Continue safe authorized diagnostics, source work, builds and isolated tests while another path is blocked. Suspend only the affected unsafe write or activation for a concrete trust, target, integrity or compatibility risk, explain the exact condition and pursue a safe way forward. Production and first-boot acceptance gates remain in force.
-- Follow current upstream HAO revisions and enable controlled independent HAO/macOS updates. Separate discovery, verified inputs, compatibility adaptation, staging, activation and rollback; refresh stale manifests dynamically within the authorized scope. Do not install unverified artifacts or modify original OCLP/PSP, EFI or authentication policy to make a test pass.
+- Follow current upstream HAO revisions and enable controlled independent HAO/macOS updates. Separate discovery, verified inputs, compatibility adaptation, staging, activation and rollback; refresh stale manifests dynamically within the authorized scope. Do not install unverified artifacts, modify original OCLP/PSP or change authentication policy to make a test pass. Any OpenCore/EFI deployment requires specific owner authorization.
 
 ## Mandatory permanent rule — controlled evolution from Build E0
 
 **Owner decision, 2026-12-02 — permanent addendum to GG-ARCH-2.2.** See [Architecture §10](golden-gate/governance/ARCHITECTURE.md#10-controlled-evolution-and-dynamic-compatibility).
 
 - Immediate priority: complete clean Build E and its first physical boot on MacBookPro9,1. Before experimental corrections, inventory the complete initial system and preserve a recoverable E0 reference, with manifest, hashes and logs. A failed first boot is evidence of the first incompatibility, not a validated baseline. Do not preemptively import Build C/D repairs.
-- Preserve original OCLP, PSP and installed payloads byte for byte throughout development; our adaptations belong exclusively to HAO. Restore native macOS behavior rather than alter fundamental functionality or mask incompatibilities. EFI remains owner-controlled.
+- Preserve original OCLP/PSP and their installed payloads byte for byte. Preserve original macOS by default: HAO and OpenCore/EFI are normal instruments, direct changes to original Apple files are exceptional, only after evaluating both alternatives and separate explicit owner approval. EFI remains owner-controlled. Restore native semantics without masking incompatibilities.
 - Record every intervention, including temporary, failed and withdrawn experiments: ID/revision, problem, demonstrated cause (or explicitly unproven hypothesis), solution, affected files/hooks/dependencies, before/after hashes, real applicability, functional/regression tests, conflicts/supersedes, rollback and actual validation status. Keep the historical ledger separate from the active recipe manifest.
 - Test each correction or interdependent group differentially. Retire redundant repairs after validation. Withdraw failed experiments without residual changes to System, Data, Preboot, shared cache, kernel collections, stubs or AOT; preserve evidence outside the active installation.
 - Design each correction from day one as an offline, versioned, reusable Install/Update/Repair recipe. On HAO, macOS/Golden, OCLP or PSP updates, dynamically reconcile actual capabilities, ABI, symbols and dependencies, determine continuing necessity, regenerate incompatible artifacts, retire upstream-resolved fixes and validate behavior and recovery. Historical UUIDs, hashes and offsets document provenance and transaction integrity, not permanent eligibility; real technical bindings remain verified for the current inputs.
-- The complete functional state must be reproducible offline from original inputs and versioned HAO recipes, without cloning an already repaired system or undocumented manual changes. Future compatibility requires evidence, not assumptions.
+- The complete functional state must be reproducible offline from original inputs, versioned HAO recipes, owner-approved OpenCore/EFI profiles and any explicitly approved exceptional macOS deltas, without cloning an already repaired system or undocumented manual changes. Future compatibility requires evidence, not assumptions.
+
+## Canonical obligation — the two instruments
+
+For each incompatibility choose and justify HAO or OpenCore/EFI, prioritizing preservation of original files. EFI proposals may include blocking drivers/kexts/modules, new kexts and OpenCore patches, with a manifest, tests and rollback; no automatic or unauthorized writes. Apply the macOS exception only under §11. Record and reconcile every change at update/upgrade; monitoring remains READ-ONLY.
 
 ## Essential condition — report plus concrete forward action
 

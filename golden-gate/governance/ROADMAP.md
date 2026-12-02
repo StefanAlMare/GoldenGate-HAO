@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Roadmap and evidence gates
 
-[Română](ROADMAP.ro.md) · [GG-ARCH-2.2](ARCHITECTURE.md) · [Agent instructions](../../AGENTS.md)
+[Română](ROADMAP.ro.md) · [GG-ARCH-2.3](ARCHITECTURE.md) · [Agent instructions](../../AGENTS.md)
 
 **Baseline, 2026-11-30:** public hardware evidence through Build C (2026-11-25) on MacBookPro9,1: desktop/restart, toolchain x86_64, ARM64/Universal 2 compilation, 15/173 active MacPorts inventory, Weather launch and main map, and battery/sound icon orientation. See [Build C](../build-c/README.md), [chronology](../build-c/CHRONOLOGY.md), [engineering evidence](../ENGINEERING.md). The small weather map, Wi-Fi/Bluetooth icons, some graphics/storage and Control Center paths remain open in that record. Later experimental builds require their own evidence; no claim of validated universal installation or OTA.
 
@@ -37,4 +37,8 @@ Owner-approved addendum to [GG-ARCH-2.2 §10](ARCHITECTURE.md#10-controlled-evol
 | Controlled evolution (GG-I00/I01/I05) | Every intervention in permanent history; active recipes separate; differential functional/regression tests and residue-free rollback across all affected layers | Mandatory, ongoing |
 | Dynamic reconciliation (GG-I07/I08/I09/I10) | Actual version/capability/ABI/symbol/dependency checks, recipe necessity and retirement, regenerated artifacts, behavior and recovery validation; reproducible offline Install/Update/Repair | Mandatory, open |
 
-Original OCLP/PSP including installed payloads must remain byte-identical; HAO owns adaptations, native macOS semantics are preserved, EFI remains owner-controlled. Do not preemptively restore C/D experiments. This strategic rule adds evidence requirements, not a claim of completed technical validation.
+Original OCLP/PSP including installed payloads must remain byte-identical; HAO and OpenCore/EFI are the two normal adaptation layers; preserve original macOS, including native semantics, and keep EFI owner-controlled. Do not preemptively restore C/D experiments. This strategic rule adds evidence requirements, not a claim of completed technical validation.
+
+## Permanent GG-ARCH-2.3 gate — HAO and OpenCore/EFI (2026-12-02)
+
+Apply [Architecture §11](ARCHITECTURE.md#11-two-compatibility-layers--preserve-original-macos-oclp-and-psp). For GG-I00/I01/I02/I03/I05/I06/I07–I10, inventory and reconcile HAO recipes and OpenCore/EFI profiles separately, with versions, provenance, hardware/kernel/ABI applicability, conflicts, tests and independent recovery. Plan blocking, kext injection and OpenCore patches without automatic EFI writes. Confirm OCLP/PSP integrity and preservation of original macOS files. Every macOS exception requires proof that both layers are insufficient, separate explicit approval, minimal delta and demonstrated rollback. Update/upgrade reconciliation must include OpenCore and dependent artifacts. These requirements are mandatory; no technical gate is closed by this policy revision.

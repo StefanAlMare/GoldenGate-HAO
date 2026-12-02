@@ -6,7 +6,7 @@ Use after every material task, before switching sessions or starting implementat
 
 | Field | Fill in |
 |:--|:--|
-| Contract / canonical commit | GG-ARCH-2.2 / exact SHA read from default branch |
+| Contract / canonical commit | GG-ARCH-2.3 / exact SHA read from default branch |
 | Date and responsible workstream / receiving session | UTC or offset-aware date; HAO / installer / update / validation |
 | Scope and authorization | What is allowed, what must remain unchanged |
 | Source branch / commits | Before and after SHAs; upstream revisions |
@@ -36,9 +36,19 @@ In addition to the fields above, apply the permanent owner-approved [GG-ARCH-2.2
 | Functional and regression evidence | Differential tests, actual results and stage of validation; distinguish preflight, offline assembly, first physical boot and production acceptance |
 | Withdrawal / recovery | Rollback procedure and verification of no residual changes in System, Data, Preboot/Cryptex, cache, KC, stubs or AOT; preserve historical evidence independently |
 | Update reconciliation | Actual versions/capabilities/ABI/symbols/dependencies, ongoing recipe necessity, incompatible artifacts regenerated, upstream-resolved and redundant recipes retired after tests; verified recovery |
-| Reproducibility | Versioned original inputs and HAO recipe manifest for the shared offline Install/Update/Repair engine, no repaired-system clone or undocumented manual changes |
+| Reproducibility | Versioned original inputs and HAO recipe manifest, owner-approved OpenCore/EFI profiles and any explicitly approved exceptional macOS deltas for the shared offline Install/Update/Repair engine, no repaired-system clone or undocumented manual changes |
 
 Immediate priority: complete Build E and conserve E0 before experimental correction. First boot failure must be preserved and diagnosed, not reported as validation. Record and retire failed/redundant experiments without residuals; do not promote historical UUID/hash/offset values to permanent eligibility gates.
+
+## Mandatory GG-ARCH-2.3 fields — the two layers
+
+| Field | Fill in |
+|:--|:--|
+| Layer selection | HAO or OpenCore/EFI; rationale, alternatives, native semantics preserved |
+| OpenCore/EFI profile | Release/config schema, diffs/hashes, kexts/drivers, order, applicability, conflicts, bootable EFI backup, test and specific approval; no automatic writes |
+| macOS/OCLP/PSP integrity | Originals and provenance before/after; distinguish authentic inputs from assembled hybrid state |
+| macOS exception | Only if necessary: proof both layers are insufficient, separate explicit approval, minimal delta, original preimage, security/update impact and rollback; never OCLP/PSP |
+| Reconciliation | Ledger and active manifest for both layers, OpenCore/HAO/macOS/OCLP/PSP revisions, regenerated dependencies, retirement and regression verification |
 
 The receiving session must re-read current canonical rules and reconcile revisions, scope and evidence before executing. A handover is not automatic execution authorization. Preserve completed evidence and known-good snapshots. If nothing relevant changed, avoid repetitive alerts.
 
