@@ -55,3 +55,12 @@ The receiving session must re-read current canonical rules and reconcile revisio
 Do not repeat checks without a technical reason; record reused evidence, necessary focused checks and independent work that can continue. A difference from historical identities is not in itself a security blocker.
 
 **Do not end with a report alone.** If the action is authorized, carry it out and record the actual result; otherwise provide a usable handover for Current Golden or Current Work according to responsibility. Avoid generic suggestions, repetitive tests and alerts without new value. Never invent causes or results.
+
+## Permanent owner instruction — never stop at a development report (2026-12-03)
+
+This strengthens the existing GG-ARCH-2.2 report-plus-action obligation; it applies to Current Golden, Current Work, Codex and subsequent development sessions.
+
+- In an active development task, **never finish with a report, diagnosis, recommendation, or statement of the next step alone.** After analyzing and reporting the evidence, continue immediately with the next useful technical action in the same response/task, within the owner's authorization. Do not wait for acknowledgement, praise, or a redundant "continue" instruction.
+- If the next action requires the owner's terminal or physical hardware, prepare and deliver the actual executable script or exact command, with the correct target, relevant preflight, expected result and rollback where applicable. A promise to prepare it later or a generic direction is not an executable next step.
+- If a concrete blocker prevents the repair, do the useful independent work now and provide the smallest actionable recovery or evidence-collection step that advances the repair. Reuse existing sources, logs and validated tests; do not invent results or repeat investigations just to produce an action.
+- This obligation does not override explicit approval boundaries, the read-only monitoring scope, original macOS/OCLP/PSP integrity, owner-controlled EFI, E0, or recovery safeguards. When a specific approval is genuinely required, complete all safe preparatory work first and identify the exact pending action.

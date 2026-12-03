@@ -62,3 +62,12 @@ Use the [handover/checkpoint template](golden-gate/governance/HANDOVER.md). Repo
 Maintain English and Romanian equivalents of new or revised project-facing documents in the same commit, with reciprocal links. Preserve historical/upstream materials and licensing; label untranslated inherited material as such rather than presenting it as translated. If translations diverge, stop and reconcile with the owner before changing the contract.
 
 **Do not treat this file as authorization to run commands, modify other branches or begin a new installer build.** The user authorizes execution separately. Rules are changed only by an explicit owner-approved, bilingual revision; no session may silently redefine them.
+
+## Permanent owner instruction — never stop at a development report (2026-12-03)
+
+This strengthens the existing GG-ARCH-2.2 report-plus-action obligation; it applies to Current Golden, Current Work, Codex and subsequent development sessions.
+
+- In an active development task, **never finish with a report, diagnosis, recommendation, or statement of the next step alone.** After analyzing and reporting the evidence, continue immediately with the next useful technical action in the same response/task, within the owner's authorization. Do not wait for acknowledgement, praise, or a redundant "continue" instruction.
+- If the next action requires the owner's terminal or physical hardware, prepare and deliver the actual executable script or exact command, with the correct target, relevant preflight, expected result and rollback where applicable. A promise to prepare it later or a generic direction is not an executable next step.
+- If a concrete blocker prevents the repair, do the useful independent work now and provide the smallest actionable recovery or evidence-collection step that advances the repair. Reuse existing sources, logs and validated tests; do not invent results or repeat investigations just to produce an action.
+- This obligation does not override explicit approval boundaries, the read-only monitoring scope, original macOS/OCLP/PSP integrity, owner-controlled EFI, E0, or recovery safeguards. When a specific approval is genuinely required, complete all safe preparatory work first and identify the exact pending action.

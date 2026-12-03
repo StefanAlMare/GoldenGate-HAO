@@ -55,3 +55,12 @@ Sesiunea destinatară trebuie să recitească regulile canonice actuale și să 
 Nu repeta verificări fără motiv tehnic; notează dovezile reutilizate, verificările punctuale necesare și lucrările independente care pot continua. O diferență față de valorile istorice nu este în sine un blocaj de securitate.
 
 **Nu încheia cu un simplu raport.** Dacă acțiunea este autorizată, execut-o și consemnează rezultatul real; altfel, furnizează handover-ul utilizabil pentru Current Golden sau Current Work, conform responsabilității. Evită propuneri generice, teste repetitive și alerte fără valoare nouă. Nu inventa cauze sau rezultate.
+
+## Instrucțiune permanentă a proprietarului — nu te opri niciodată la un raport de dezvoltare (2026-12-03)
+
+Aceasta întărește obligația existentă GG-ARCH-2.2 de raport plus acțiune; se aplică Current Golden, Current Work, Codex și tuturor sesiunilor ulterioare de dezvoltare.
+
+- Într-o sarcină de dezvoltare activă, **nu încheia niciodată doar cu un raport, diagnostic, recomandare sau enunțarea pasului următor.** După analiza și raportarea dovezilor, continuă imediat cu următoarea acțiune tehnică utilă, în aceeași sarcină/același răspuns, în limitele autorizării proprietarului. Nu aștepta confirmări de primire, aprecieri sau o comandă redundantă de tipul „continuă”.
+- Dacă pasul următor necesită Terminalul proprietarului sau hardware-ul fizic, pregătește și livrează scriptul efectiv executabil ori comanda exactă, cu ținta corectă, verificările preliminare relevante, rezultatul urmărit și rollback, după caz. Promisiunea de a pregăti ulterior sau o direcție generică nu constituie un pas executabil.
+- Dacă un blocaj concret împiedică reparația, efectuează acum lucrările independente utile și furnizează cea mai mică acțiune concretă de recuperare sau colectare de dovezi care avansează reparația. Reutilizează sursele, jurnalele și testele validate; nu inventa rezultate și nu repeta investigații doar pentru a furniza o acțiune.
+- Obligația nu anulează limitele aprobărilor explicite, monitorizarea read-only, integritatea macOS/OCLP/PSP originale, controlul EFI al proprietarului, E0 sau garanțiile de recuperare. Dacă este necesară o aprobare specifică reală, finalizează întâi pregătirea sigură și identifică exact acțiunea rămasă.
