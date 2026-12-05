@@ -1,198 +1,78 @@
 <div align="center">
 
 # GOLDEN GATE — HAO
-### Compatibilitate Intel universală, installer și cercetare pentru actualizări
 
-**O dezvoltare independentă a [proiectului HAO al lui lythka](https://github.com/lythka/hao-patcher), de la prima adaptare MacBookPro9,1 verificată pe hardware real către o platformă Intel universală.**
+### Compatibilitate macOS pe Intel, construită pentru evoluție
 
-[**ENGLISH**](README.md) &nbsp; | &nbsp; **ROMÂNĂ — VERSIUNE COMPLETĂ**
+Dezvoltare independentă a [lythka's HAO](https://github.com/lythka/hao-patcher) — de la MacBookPro9,1 către compatibilitate Intel universală.
 
-![HAO](https://img.shields.io/badge/HAO-compatibilitate_Intel-315d85?style=flat-square) ![Installer](https://img.shields.io/badge/INSTALLER-CERCETARE_INCIPIENTĂ-b77d31?style=flat-square) ![Actualizări](https://img.shields.io/badge/SOFTWARE_UPDATE-NEVALIDAT-b77d31?style=flat-square) ![Hardware](https://img.shields.io/badge/MBP9%2C1-DESKTOP_VALIDAT-247a5a?style=flat-square)
+[**ENGLISH**](README.md) &nbsp; | &nbsp; **ROMÂNĂ**
 
-**[Direcția proiectului](#direcția-proiectului) · [Reguli de lucru](AGENTS.ro.md) · [Contract de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) · [Foaie de parcurs](golden-gate/governance/ROADMAP.ro.md) · [Dosar hardware MacBookPro9,1](golden-gate/ENGINEERING.md)**
+![Build E](https://img.shields.io/badge/BUILD-E%20%2F%20K1-247a5a?style=flat-square) ![macOS](https://img.shields.io/badge/macOS-27.2.1%20%2F%2026B131-315d85?style=flat-square) ![Installer](https://img.shields.io/badge/INSTALLER-NEVALIDAT-b77d31?style=flat-square) ![Update](https://img.shields.io/badge/OTA-NEVALIDAT-b77d31?style=flat-square)
+
+**Checkpoint public: 5 decembrie 2026 · 02:40 EET**
+
+[**Starea actuală**](#starea-actuală) · [**Filozofia proiectului**](#filozofia-proiectului) · [**Build-uri A–E**](#build-uri-ae) · [**Cronologie**](#cronologia-dezvoltării) · [**Registru**](#registrul-viu-al-problemelor) · [**Galerie**](#galerie-foto) · [**Dosare tehnice**](#dosare-tehnice)
 
 </div>
 
-## 5 decembrie 2026 — Build E: recuperarea desktopului prin HAO
+## Starea actuală
 
-**Checkpoint fizic nou — MacBookPro9,1, Golden 27.2.1 (26B131).** Proiectul a trecut deliberat de la experimentele mai ample Build D la Build E construit din intrări originale, concentrând compatibilizarea în HAO. Proprietarul raportează recuperarea pictogramelor aplicațiilor/Finder/Dock, vizibilitatea simbolurilor Wi-Fi și Bluetooth din bara de meniu și a imaginilor widgeturilor desktop. Aborturile Binary Archive ale agentului IconServices al utilizatorului au fost eliminate în fereastra g2 raportată; K1 a recuperat cazul framebuffer NVIDIA demonstrat. Control Center este următorul blocaj activ; simbolul Wi-Fi rămâne inexact, iar acoperirea generală Intel/Metal nu este certificată.
+**Build E / K1 este referința activă de dezvoltare.** Pe MacBookPro9,1 (15″, Mid 2012, Ivy Bridge, Intel HD 4000 + NVIDIA GeForce GT 650M, GMUX), sistemul pornește cu imagine și ajunge la desktop. Reparațiile g2 și K1 au restabilit funcții vizibile prin HAO, fără modificări raportate ale macOS original, OCLP, PSP sau EFI în aceste tranzacții.
 
-| Milestone | Domeniul dovezii |
-|---|---|
-| Pornire cu imagine / login desktop | Fizic Build E, g2 și K1 |
-| Capacitate APFS după restaurare | 51,3 → 255,85 GB; boot ulterior confirmat |
-| Binary Archive | g2, 84/84 probe izolate raportate; bucla fizică de crash eliminată |
-| Framebuffer Kepler | K1, oracol fizic controlat GT 650M 4/4 atașamente; 341/417 pixeli pentru simboluri Bluetooth/Wi-Fi |
-| Pictograme și imagini widgeturi | Vizibilitate confirmată de proprietar pe K1; captura se va adăuga când este furnizată |
-| Control Center / Wi-Fi auto-join și wake / SecurityAgent | Rămân deschise; fără certificare generală a desktopului |
+| Realizare | Rezultat raportat | Limită rămasă |
+|---|---|---|
+| Boot și autentificare | ✅ Imagine și desktop | SecurityAgent și stabilitate extinsă |
+| Capacitate SSD | ✅ 51,3 → 255,85 GB APFS | Automatizare în installer |
+| Binary Archive | ✅ g2: 84/84 teste izolate; agentul IconServices nu mai intră în bucla de crash | Nu certifică toate arhivele Metal |
+| Grafică NVIDIA | ✅ K1: 4/4 atașamente în oracolul controlat; simboluri Bluetooth/Wi-Fi 341/417 pixeli alfa | Acoperirea grafică Intel/generală rămâne deschisă |
+| Desktop | ✅ Pictograme Finder, Dock, Aplicații și Setări vizibile; imagini widgeturi și simboluri menubar recuperate, conform proprietarului | Control Center, starea Wi-Fi și stabilitatea de durată |
+| Update și upgrade | ◇ Strategia HAO comună și prototipul GG-I07 | Fără OTA sau upgrade macOS validat fizic |
 
-**O singură variabilă de compatibilizare întreținută.** Build D a demonstrat funcționalități importante, dar experimentele în HAO, componentele originale OS și OCLP/PSP îngreunau întreținerea ulterioară. E recuperează funcționalitățile prin HAO, păstrând fișierele macOS originale și intrările OCLP/PSP originale, cu profil EFI separat sub controlul proprietarului atunci când hardware-ul îl necesită. Aceasta este baza pentru viitoarele actualizări HAO independente, update-uri și upgrade-uri macOS — nu o afirmație că OTA, installerul universal sau o imagine Apple integral stock bootabilă au fost deja demonstrate. Cache-urile derivate HAO și metadatele APFS/boot sunt artefacte gestionate, nu permisiune de a edita cod Apple original.
+**ACUM — GG-ISSUE-25: Control Center.** Separăm defectele Metal/AIR de Swift ABI, păstrând g2/K1 și boot-ul funcțional. Verificarea cauzală individuală a corecției booleene IconServices R4 rămâne deschisă.
 
-[**Build E — rezultate actuale**](golden-gate/build-e/README.ro.md) · [**Cronologie tehnică datată**](golden-gate/build-e/CHRONOLOGY.ro.md) · [**Registru viu de bifare**](golden-gate/governance/ISSUES.ro.md) · [**Arhitectură și ciclu de viață**](golden-gate/governance/ARCHITECTURE.ro.md)
+[Dosar fizic Build E](golden-gate/build-e/README.ro.md) · [Registru detaliat](golden-gate/governance/ISSUES.ro.md)
+
+> Rezultatele E recente sunt consemnate din bonurile executorului și observațiile proprietarului. Jurnalele brute K1 și noua captură E nu sunt încă publicate; nu prezentăm rezultatele ca audit integral independent sau compatibilitate universală.
 
 ---
 
-*Secțiunile istorice de mai jos păstrează rezultatele A/B/C și cercetarea inițială; starea actuală este în registrul viu.*
+## Filozofia proiectului
 
-## Direcția proiectului
+**Scopul nu este doar să pornim Golden Gate astăzi, ci să putem actualiza și dezvolta sistemul mâine.**
 
-**Golden Gate — HAO nu mai este limitat la un singur model de Mac.** Obiectivul este dezvoltarea HAO drept strat de compatibilitate ARM–Intel la nivelul sistemului și motor comun de integrare pentru Mac-uri Intel originale și Hackintosh-uri Intel, în funcție de capabilitățile CPU, de boot, drivere și securitate validate. MacBookPro9,1 rămâne prima platformă fizică documentată de referință, nu limita proiectului.
+![Strategia D către E](golden-gate/images/project/strategy-ro.svg)
 
-| Direcție | Stadiu |
-|:--|:--|
-| Compatibilitate HAO la nivel de sistem | Dezvoltare experimentală și validare hardware |
-| Detectarea hardware-ului și selectarea profilului | Arhitectură definită; generalizare nevalidată |
-| Installer curat pe SSD gol | **Cercetare incipientă**; evaluarea installerului Recovery upstream și asamblării directe |
-| OCLP original, opțional | Regulă de arhitectură; integrare multiplatformă nevalidată |
-| Actualizări și upgrade-uri macOS native | Obiectiv de cercetare; OTA nedemonstrat |
+Build D a demonstrat funcționalități importante prin experimente în mai multe straturi, inclusiv HAO, macOS și componente OCLP/PSP (exemplul documentat PSP 3802). Build E recuperează aceste realizări din intrări originale, fără a restaura integral modificările D. Nu presupunem că matricea tuturor funcțiilor D și E este identică.
 
-Installerul urmărit asamblează sistemul de operare direct pe destinația selectată, fără clonarea unei imagini de disc complete, pregătite anterior. Un singur motor HAO trebuie să deservească instalarea, actualizarea și repararea. OCLP și componentele originale ale acestuia rămân nemodificate și opționale. Un sistem funcțional pe un calculator nu dovedește compatibilitatea universală.
+- **macOS, OCLP și PSP originale:** intrări și payload-uri protejate; nu edităm fișierele originale în direcția E actuală.
+- **HAO:** singura variabilă software de compatibilizare întreținută curent. Reparații la frontiere comune, nu patch-uri individuale pentru fiecare aplicație. Un pachet major modular, cu rețete, dependențe și rollback reconciliate.
+- **OpenCore/EFI:** fundație hardware separată, sub controlul proprietarului. Păstrăm semantica nativă, verificările de securitate și posibilitatea de recuperare.
+- **Actualizări:** un singur motor GG-I01/GG-I07 pentru instalare, verificare, reparație, actualizarea HAO și, în perspectivă, update/upgrade macOS cu Data păstrată. Regenerăm numai artefactele efectiv afectate și retragem reparațiile redundante demonstrate.
 
-**Pentru fiecare contributor și sesiune asistată de AI:** citește [AGENTS.md](AGENTS.md) și [contractul de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) de pe ramura implicită actuală, înainte de a propune sau executa lucrări. Regulile sunt versionate separat de prezentarea publică; [regulile în română](AGENTS.ro.md) și [contractul în engleză](golden-gate/governance/ARCHITECTURE.md) sunt echivalente. Consultă [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) pentru rezultate verificate și criterii de validare.
+Aceasta este o strategie de compatibilizare sistemică, nu o afirmație că discul HAO este identic cu o instalare Apple stock sau că OTA funcționează deja.
 
-## Prima platformă fizică de referință — MacBookPro9,1
+[Contract GG-ARCH-2.3 + E0 + addendum 5 decembrie](golden-gate/governance/ARCHITECTURE.ro.md) · [Foaie de parcurs](golden-gate/governance/ROADMAP.ro.md)
 
-## 1 decembrie 2026 — GG-I07: RT2 Runtime Reconcile v1
+---
 
-**Milestone de dezvoltare — prototip testat la nivel de sursă, pragul rămâne deschis.** Prima componentă comună de reconciliere runtime păstrată pentru Install / Update / Repair conform GG-ARCH-2.1, nu un installer paralel.
+## Build-uri A–E
 
-[Milestone, surse și dovezi](golden-gate/milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md) · [Arhiva ZIP originală](golden-gate/milestones/gg-i07/rt2-reconcile-v1/GoldenGate-GG-I07-RT2-Reconcile-v1.zip) · [Milestone în engleză](golden-gate/milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md).
+![Evoluția build-urilor A–E](golden-gate/images/project/timeline-ro.svg)
 
-Jurnalul de teste furnizat consemnează 20/20 teste sintetice reușite, inclusiv trecerea A→B→C cu identități schimbate, aplicare idempotentă și rollback la nivel de octeți în director izolat. Bonurile istorice RT1 raportează pornire fizică și probe ARM64/x86_64 pe MBP9,1, dar adaptorul v1 nu a executat o tranzacție APFS fizică și nu a demonstrat recuperarea fizică. Detectarea dinamică, reconcilierea provenienței și ABI, planificarea reutilizării/regenerării AOT și payload-ul privat direct/invers sunt componentele reutilizabile. Integrarea în engine și update-ul/rollback-ul fizic rămân deschise. Nu sunt publicate binare Apple originale sau jurnale private; OCLP/PSP originale și EFI nu sunt modificate. Build C rămâne referința de regresie.
-
-În continuare este păstrată documentația adaptării hardware inițiale și a dovezilor Build A–C. Aceasta nu reprezintă o declarație de disponibilitate a installerului universal.
-
-> [!IMPORTANT]
-> **Un desktop funcțional, dar nu încă o distribuție finalizată.** Pe **19 noiembrie 2026**, macOS Golden Gate 27.2.1 (26B131) a ajuns la Setup Assistant, configurarea contului și desktop pe un **MacBook Pro real de 15″, Mid 2012**, pornind de pe SSD USB extern. Autentificarea a reușit și după restart. Pe **20 noiembrie**, a doua imagine a primit reparații verificate pe laptop. **Etapa 1 este încheiată; proiectul rămâne experimental.**
-
-<!-- GOLDEN-GATE-C-20261123-START -->
-## Etapa C — toolchain, MacPorts și compatibilitate desktop (23–25 noiembrie 2026)
-
-> **Realizare nouă pe MacBookPro9,1 real din 2012:** Apple CLT **27.2 / Clang 21** compilează și execută prin HAO **programe native x86_64 în C, C++, LTO și make**. Au trecut și **compilările directe Clang pentru ARM64 și Universal 2**. Xcode **27.2 (27B52)** a produs **cinci proiecte x86_64** și **10/10 builduri ARM64/Universal 2** (C, C++17, Objective-C, Swift, AppKit), cu arhitecturile verificate prin Mach-O și `lipo`.
-
-![Clang](https://img.shields.io/badge/Clang_21-x86__64_ARM64_Universal_2-247a5a?style=flat-square) ![Xcode](https://img.shields.io/badge/Xcode_27.2-10%2F10_ARM%2BUniversal-247a5a?style=flat-square) ![MacPorts](https://img.shields.io/badge/MacPorts_2.12.7-15_BASIC_173_active-247a5a?style=flat-square)
-
-| Rezultatul etapei C | Starea demonstrată |
-|:--|:--|
-| **CLT Intel** | C, C++, `-flto`, `make` și Python 3.14.10 x86_64 **PASS** |
-| **Clang arhitecturi suplimentare** | **ARM64-direct PASS** · **Universal2-direct PASS** |
-| **Xcode** | **5 proiecte Intel + 10/10 ARM64/Universal 2** cu `xcodebuild` și Swift Build 6.4.2 nativ Intel |
-| **MacPorts 2.12.7** | Am făcut posibilă compilarea pachetelor din surse cu CLT adaptat. **Toate cele 15/15 porturi BASIC selectate sunt instalate și active; inventarul din 24 noiembrie cuprinde 173 de porturi active în total (inclusiv pachete auxiliare/dependențe).** Raportul confirmă instalarea; proveniența compilării din surse și testele individuale de execuție rămân necertificate. |
-| **HAO / APFS** | Repararea hardlinkurilor comprimate, **84 fișiere System + 3 configurații Data**, boot confirmat din snapshotul CLT nou |
-| **Vremea (25 nov.)** | **Pornește stabil pe ultimul snapshot C, fără închidere spontană**; fundalul animat, prognozele, harta meteo mare și panourile testate funcționează. **Miniatura hărții de pe pagina principală rămâne neterminată.** | Captură și observație directă a operatorului; fără certificare completă a tuturor straturilor meteo |
-| **Pictograme baterie și sunet** | Orientarea corectă confirmată după restart (capătul bateriei spre dreapta; undele difuzorului spre dreapta). | Nu certifică procentul bateriei sau rezolvarea altor pictograme |
-
-**[Realizările Vremea și bara de meniu — 25 noiembrie](golden-gate/build-c/WEATHER-MENUBAR-20261125.ro.md)** · **[English](golden-gate/build-c/WEATHER-MENUBAR-20261125.md)**
-
-**Documentația și dovezile, în ordinea execuției:** [**Prezentarea build-ului C (RO)**](golden-gate/build-c/README.ro.md) · [English](golden-gate/build-c/README.md) · [Cronologie](golden-gate/build-c/CHRONOLOGY.ro.md) · [Probe Clang (RO)](golden-gate/build-c/TOOLCHAIN-EVIDENCE.ro.md) · [EN](golden-gate/build-c/TOOLCHAIN-EVIDENCE.md) · [Xcode — 15 proiecte](golden-gate/build-c/XCODE.ro.md) · [Registrul MacPorts](golden-gate/build-c/MACPORTS.ro.md).
-
-*Fotografiile și descrierile A/B de mai jos sunt dovezi istorice din etapa 1. Buildurile Xcode prin CLI și inventarul celor 173 de porturi MacPorts active sunt documentate; `⌘B` interactiv, execuția nativă Apple Silicon, verificarea individuală a compilării/funcționării porturilor și installerul general necesită teste distincte.*
-<!-- GOLDEN-GATE-C-20261123-END -->
-
-<!-- MBP91-PHOTO-SECTION-START -->
-## Fotografii — Golden Gate pe MacBookPro9,1 real
-
-Cele două capturi A/B evidențiate mai jos sunt din **20 noiembrie 2026**, de pe MacBookPro9,1 de 15″. Galeria completă include acum și **Vremea pe Build C, din 25 noiembrie**.
-
-<table>
-<tr>
-<td width="50%" align="center" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="Desktop Golden Gate 27.2.1 pe MacBookPro9,1" /></a><br /><strong>Golden Gate 27.2.1: desktop funcțional</strong><br /><sub>macOS 27.2.1 (26B131) · MacBookPro9,1</sub></td>
-<td width="50%" align="center" valign="top"><a href="golden-gate/images/mbp91/10-nvidia-gt650m-dual-display.webp"><img src="golden-gate/images/mbp91/10-nvidia-gt650m-dual-display.webp" width="100%" alt="NVIDIA GT 650M controlează ecranul intern și extern" /></a><br /><strong>GT 650M: ambele monitoare pe NVIDIA</strong><br /><sub>Ecran intern 1680×1050 + extern 1920×1080</sub></td>
-</tr>
-</table>
-
-**[Vezi toate cele 11 capturi →](golden-gate/GALLERY.md)** (zece imagini A/B și Vremea funcțională pe Build C).
-
-<!-- MBP91-PHOTO-SECTION-END -->
-
-## Viziunea
-
-**Dacă autorul HAO a demonstrat că Golden Gate poate porni pe MacBook Pro-ul de 13″ din 2012, putem extinde soluția la versiunea de 15″, cu o arhitectură grafică mai complexă?**
-
-[lythka](https://github.com/lythka), creatorul original **HAO**, demonstrase Golden Gate pe **MacBookPro9,2**, cu Ivy Bridge și Intel HD Graphics 4000. **MacBookPro9,1**, varianta de 15″, folosește aceeași generație Intel, dar are și **NVIDIA GeForce GT 650M**, plus **GMUX**, multiplexorul fizic de comutare grafică.
-
-Așadar, nu este vorba doar despre schimbarea unui identificator. Era nevoie de un mediu kernel Intel compatibil, drivere vechi, execuția programelor ARM prin HAO și **comutarea reală între două procesoare grafice**.
-
-Proiectul a fost inițiat și coordonat de **[StefanAlMare](https://github.com/StefanAlMare)** pentru a testa această posibilitate pe hardware real. Scopul este **pornirea și utilizarea Golden Gate pe MacBookPro9,1**, documentarea etapelor și investigarea limitelor rămase. Instalarea funcțională Tahoe/OCLP a fost păstrată separat, pentru comparație și recuperare.
-
-## Configurația testată
-
-| Componentă | Configurație |
-|---|---|
-| **Calculator** | MacBook Pro 15-inch, Mid 2012 — MacBookPro9,1 |
-| **Procesor** | Intel Core i7-3615QM, Ivy Bridge |
-| **Grafică integrată** | Intel HD Graphics 4000 |
-| **Grafică dedicată** | NVIDIA GeForce GT 650M, 512 MB |
-| **Multiplexor video** | Apple GMUX |
-| **Display intern** | 1680 × 1050 |
-| **macOS țintă** | Golden Gate 27.2.1, build **26B131** |
-| **Donator Intel** | Tahoe 26.7.3, build **25G342** |
-| **Boot și patching** | OpenCore, OpenCore Legacy Patcher, HAO |
-| **Suport de test** | SSD USB extern de 256 GB; imagine APFS inițială de **80 GiB** |
-
-## Hardware în funcțiune
-
-**Nu ne-am oprit la o imagine bootabilă.** Hardware-ul principal funcționează, iar sistemul cu două plăci grafice a demonstrat comutare reală în utilizare.
-
-| Domeniu | Ce am observat pe MacBookPro9,1 |
-|---|---|
-| **Intel HD 4000 / ecran intern** | Ecranul intern funcționează la rezoluția nativă și este controlat de **Intel** în configurația obișnuită, fără monitor extern. |
-| **NVIDIA GT 650M** | Recunoscută și utilizabilă. Un test Metal explicit de umplere și recitire a returnat corect **16/16 pixeli** pe GT 650M. |
-| **GMUX + monitor extern** | La conectarea monitorului extern prin conexiunea video directă funcțională, **ambele ecrane sunt controlate de NVIDIA**. |
-| **GMUX după deconectare** | După scoaterea monitorului prin conexiunea directă funcțională, **ecranul intern revine la Intel HD 4000**. |
-| **Comutare la cererea aplicației** | Lansarea **Photos / Poze** poate activa **NVIDIA pe ecranul intern și fără monitor extern**. |
-| **Monitor extern** | Funcționează prin adaptor direct mini DisplayPort–HDMI, inclusiv după reconectare. |
-| **Hub Thunderbolt** | Monitorul HDMI conectat prin hub a afișat imagine dacă era prezent de la pornire. **La o deconectare anterioară prin hub, ambele ecrane au rămas negre**; acest scenariu este încă deschis. |
-| **Conectivitate** | **Wi-Fi, Bluetooth și Ethernet funcționează.** Lipsesc **simbolurile Wi-Fi și Bluetooth din bara de meniu**, dar conexiunile și comenzile accesibile prin clic funcționează. |
-| **Dispozitive și iluminare** | **Tastatură, mouse, trackpad, iluminare tastatură și ecran, taste de luminozitate și de volum** funcționale. |
-| **USB și audio** | Porturile și dispozitivele USB, precum și sunetul, funcționează în configurația probată. |
-| **Baterie** | Sistemul citește informațiile bateriei, iar panoul Baterie se deschide după corecție; **graficele de utilizare încă nu sunt corecte**. |
-
-### GMUX face efectiv comutarea
-
-Cele două GPU nu apar doar într-o listă de dispozitive. **Comutarea a fost observată direct:** Intel controlează ecranul intern în utilizare obișnuită; cu un monitor extern, **NVIDIA controlează ambele ecrane**; după deconectarea directă, ecranul intern revine la Intel. **Photos poate solicita NVIDIA chiar fără monitor extern.**
-
-Această funcționare este un rezultat important față de demonstrația originală pe MacBookPro9,2, modelul de 13″ cu un singur GPU. Totuși, testul Metal cu 16 pixeli **nu verifică toate shaderele**, unele transparențe NVIDIA prezintă artefacte, iar **deconectarea HDMI din hubul Thunderbolt a produs anterior pierderea imaginii**.
-
-[**Probe hardware și NVIDIA**](golden-gate/STADIUL-1.md) · [**Interpretarea tehnică**](golden-gate/ENGINEERING.md)
-
-## Desktop și aplicații
-
-**Situația actuală în Build C (25 noiembrie): Vremea pornește fără să se mai închidă singură și afișează fundalul animat, prognozele și harta meteo mare.** Miniatura hărții de pe pagina principală rămâne incompletă. Aceasta înlocuiește observația istorică A/B potrivit căreia aplicația nu pornea; nu certifică toate funcțiile.
-
-Desktopul utilizabil include **Finder, Dock, gestionarea ferestrelor, Configurări sistem și Photos**, alături de celelalte aplicații încercate. Imaginea B a primit și reparații confirmate:
-
-| Componentă | Intervenție | Rezultat pe MacBookPro9,1 |
+| Build | Perioadă documentată | Realizarea principală |
 |---|---|---|
-| **Finder / IconServices** | Agent Intel nativ din Tahoe 25G422 | Patru cereri de pictograme au trecut de la **73 de erori fiecare la zero**; Finder receptiv după restart |
-| **Dock** | Corecție SkyLight pentru starea butonului mouse-ului | Mărirea pictogramelor, etichetele și reapariția automată funcționează |
-| **Tragerea ferestrelor** | Corecție SkyLight pentru starea tastei Opțiune | Ferestrele se deplasează normal, fără mozaicare necerută |
-| **Configurări → Baterie** | Corecție de compatibilitate Foundation/Swift pentru <code>DateComponents</code> | Panoul nu mai cade la deschidere și selecția perioadelor funcționează; **graficele rămân incorecte** |
+| **[A](golden-gate/ISTORIC-A-B.md)** | 17–19 nov. 2026 | Primul boot Intel: profil hardware, fundație kernel Intel, HAO și SSD extern; Setup Assistant și desktop recuperate după excluderea automontării NTFS/exFAT. |
+| **[B](golden-gate/REGISTRU-TEHNIC-B.md)** | 19–20 nov. 2026 | Funcționare dual-GPU și comutare directă observate. Corecții istorice Finder, Dock, tragerea ferestrelor și Baterie; 16/16 pixeli NVIDIA în proba Metal simplă. |
+| **[C](golden-gate/build-c/README.ro.md)** | 21–25 nov. 2026 | 77 hardlink-uri recuperate; Clang, LTO, Xcode CLI și MacPorts în domeniul testat. Animația Vremea și harta mare recuperate; mini-harta incompletă. |
+| **[D](golden-gate/build-e/CHRONOLOGY.ro.md)** | 30 nov.–1 dec. 2026 | Cercetare framebuffer Kepler, DestinationRead, AIR și ABI Swift/Metal; rezultate controlate importante, dar modificările în HAO și straturile intrărilor protejate îngreunau întreținerea. |
+| **[E](golden-gate/build-e/README.ro.md)** | 2–5 dec. 2026 | E0 cu intrări originale, imagine login recuperată, APFS extins, corecția arhivelor g2 și recuperarea desktopului K1. Compatibilizarea sistemică HAO este direcția activă. |
 
-**Vremea funcționează acum pe ultimul snapshot C**, singurul element încă nefinalizat din testele actuale fiind miniatura hărții de pe pagina principală. Pictogramele bateriei și sunetului au acum orientarea corectă după repornire. Unele interacțiuni din **Centrul de control** pot produce în continuare erori Swift. [Raportul din 25 noiembrie](golden-gate/build-c/WEATHER-MENUBAR-20261125.ro.md).
+Build-urile anterioare rămân referințe de cercetare și regresie, nu pachete de copiat automat peste E.
 
-[**Registrul reparațiilor imaginii B**](golden-gate/REGISTRU-TEHNIC-B.md)
+## Cronologia dezvoltării
 
-## Baza tehnică
-
-Am combinat mai multe straturi de compatibilitate:
-
-| Strat | De ce este necesar |
-|---|---|
-| **Golden Gate 26B131** | System și Data macOS 27, Darwin 27, aplicațiile și frameworkurile |
-| **Donori Intel Tahoe** | Extensii kernel x86_64, resurse Boot/Recovery, DriverKit și servicii native selectate |
-| **HAO Runtime** | Execuție ARM pe Intel, stubs și HaoExec |
-| **OpenCore Legacy Patcher** | Intel Ivy Bridge, NVIDIA Kepler, Metal și compatibilitate cu hardware vechi |
-| **OpenCore / profil GMUX** | EFI specific 9,1, legăturile kernel și configurația dual-GPU |
-| **Validare** | SHA256, verificări BootKC/SystemKC, <code>ocvalidate</code>, recitirea integrală a imaginii și probe fizice |
-
-Adaptarea locală a pornit de la [HAO Patcher **6bd75aa**](https://github.com/lythka/hao-patcher/commit/6bd75aab112d1078acd8e75180eb510672461365) și [HAO Runtime **1547dcb**](https://github.com/lythka/hao-runtime/commit/1547dcb4e19a2ab0843086e3288223f998507a4c).
-
-**Limită tehnică:** bootstrap-ul HAO construit local nu este identic cu pachetul complet al autorului: unele interface units, biblioteci thunk externe și providerul async opțional nu au fost reproduse. Această diferență este documentată, dar **nu demonstrează singură cauza unei anumite probleme grafice sau de interfață**.
-
-[**Dosarul de inginerie**](golden-gate/ENGINEERING.md) · [**Arhiva etapelor de construire**](golden-gate/etape-a/INDEX.md)
-
-## Parcursul proiectului
+De la adaptarea hardware până la checkpointul E/K1. Orele explicite sunt ora României; păstrăm și încercările eșuate pentru a evita repetarea lor.
 
 | Data | Etapa | Rezultat |
 |---|---|---|
@@ -202,83 +82,165 @@ Adaptarea locală a pornit de la [HAO Patcher **6bd75aa**](https://github.com/ly
 | **19 nov.** | **Primul desktop** | După investigarea automontării, Setup Assistant, configurarea contului, desktopul și autentificarea după repornire au funcționat |
 | **19 nov.** | **Proba GPU** | Ecran intern pe HD 4000; test NVIDIA Metal 4 × 4 cu **16/16 pixeli** corecți |
 | **20 nov.** | **Imaginea B / închiderea etapei 1** | Eliminarea a două suprascrieri Kepler ImageIO/CMPhoto (**38 → 36** operații); reparații Finder, Dock, ferestre și Baterie confirmate |
+| 2026-11-21–25 | C | 77 hardlink-uri comprimate recuperate; staging istoric 84/84 System + 3/3 Data. Dovezi Clang/linker/LTO, x86_64/ARM64/Universal 2, Xcode CLI și MacPorts 15/173. Vremea stabilă, animația și harta mare; mini-harta și unele funcții menubar rămâneau deschise. |
+| 2026-11-30–12-01 | D / R12–R14 | Cercetare Kepler atașamente/DestinationRead și AIR; oracol controlat de randare. Experimentele D au inclus modificări în mai multe straturi (inclusiv PSP 3802). Se păstrează dovezile algoritmice utile, nu payload-ul istoric modificat. |
+| 2026-12-01 | GG-I07 RT2 | 20/20 teste sintetice de reconciliere runtime raportate; fără certificarea update-ului/recuperării fizice. |
+| 2026-12-02 | E0 / strategie | Reasamblare din intrări originale, conservare independentă E0 și C/D. GG-ARCH-2.3: HAO și OpenCore/EFI controlat separat; OCLP/PSP și macOS originale ca intrări protejate. Obiectiv nou: compatibilizare sistemică HAO și actualizări. |
+| 2026-12-03 | E / login și Metal | R4R1 a recuperat imaginea login prin conversia descriptorilor. Activarea globală prematură R5 a regresat boot; R5R1 a corectat activarea la cerere. Archive R6 a fost încercat și retras deliberat prin R7/R7R1. Experimentele ulterioare cache/identity aveau limite de proveniență și boot; nu sunt reactivate automat. |
+| 2026-12-04, dimineață/după-amiază | E / probe martor | Desktop B3A1398D…; diagnosticul a separat pictogramele generice, simbolurile SwiftUI invizibile, crash-urile serviciilor și presiunea CPU. A/B Kepler controlat a recuperat 4/4 atașamente și simboluri; activarea timpurie a contat, cea tardivă a eșuat. Martorul Intel măsurat separat. Nu toate cererile ControlCenter au cauză comună demonstrată. |
+| 2026-12-04, 18:57 EET | TAKEOVER-FINAL | Claude a raportat inventar read-only de preluare cu 778 intrări, definiții R2 confirmate după reboot, reconcilierea scriptului de livrare suprascris și dovezile lipsă. Fără obligație de inventar general al fiecărui fișier mare. |
+| 2026-12-04, 19:40 EET | GG-ICON-XPC-R3 | 30.718 refuzuri listener în 93 secunde raportate la agentul utilizatorului; clientul nativ afectat. Candidat rezultat îngust __ISProcessIsRoot; fără dovadă cauzală fizică. Captura incompletă R1 invalidată ca dovadă a cauzei. |
+| 2026-12-04, înainte de 22:20 EET | APFS / GG-ICON-XPC-R4 | Extindere container 51,3 → 255,85 GB după corecția geometriei GPT, păstrând identitatea partiției; integritate PASS, boot ulterior confirmat. Definiții v2 aplicate; zero refuzuri nu demonstra corecția booleană cât timp agentul IconServices se închidea în Metal. |
+| 2026-12-04, 22:39 EET | GG-METAL-ARCHIVE-R1 | Ambele GPU au reprodus Target device architecture is nil în sliceIDForDevice cu arhive exclusiv Apple-GPU. Identificarea adaptorului efectiv din cache; nu era o simplă lipsă a fișierului de pe disc. |
+| 2026-12-04, 23:16 EET | GG-METAL-ARCHIVE-R2.1 | Gardă compilată, delimitată la inițializator/fabrică; teste izolate Intel și NVIDIA PASS. Ruta veche loadFromURL exclusă din cauza SIGSEGV la eliberare dublă. Preferă ruta identity la cerere pentru proba fizică, fără rebuild cache. |
+| 2026-12-05, 00:33–00:47 EET | g2 / GG-METAL-ARCHIVE-R3 | 84/84 teste izolate raportate înaintea aplicării. Finalizarea snapshot/Preboot a eșuat inițial în stare intermediară; finalizată la 00:47 fără ștergerea snapshoturilor istorice. Checkpoint boot 8020E1F3…; fără modificări raportate ale intrărilor originale protejate sau Cryptex. |
+| 2026-12-05, 01:10–01:40 EET | g2 fizic | Agent utilizator stabil după bucla de crash; zero crash-uri sliceIDForDevice în bootul raportat, Dock funcțional dar pictograme încă goale. 454 mesaje precondiție RenderBox și 447 compilator în domeniul raportat de 60 min; motiv pipeline privat, neatribuit în ansamblu gărzii. |
+| 2026-12-05, 01:49 EET și ulterior | GG-METAL-KEPLER-R1 / K1 | Build PASS, preflight/aplicare PASS raportate; snapshot 89B73D94-33AA-4ACE-AEEB-6F25F4ADE73A, rollback g2 conservat. Trei fișiere HAO modificate, componente originale neatinse conform bonului. |
+| 2026-12-05, 02:11 EET | K1 — oracol fizic | NVIDIA repetabil 4/4, 341/417 pixeli; martor g2/kill-switch 0/4. Intel 0/4 preexistent în acest oracol; comportament Binary Archive neschimbat. Nu deduce verdict general Intel din acest test. |
+| 2026-12-05, până la 02:40 EET | Milestone desktop / pas următor | Confirmare proprietar Finder, Dock, Aplicații, Setări, bara de meniu și imagini widgeturi desktop; Bluetooth/Wi-Fi vizibile, colțuri active funcționale. Control Center încă FAIL, icon Wi-Fi incorect, SecurityAgent separat. Următoarea sarcină GG-CONTROLCENTER-R1; registru public și checkpoint al strategiei de update. |
 
-### De la bara blocată la configurarea inițială
+[Dosarul cronologic Build E](golden-gate/build-e/CHRONOLOGY.ro.md) · [Cronologia completă Build C](golden-gate/build-c/CHRONOLOGY.ro.md) · [Istoricul A/B](golden-gate/ISTORIC-A-B.md)
 
-Primele porniri se opreau la circa **60% din bara Apple**, deși funcționau procesarea tastaturii, traficul de rețea și discul. Jurnalele arătau așteptări asociate cu **DiskImages, Disk Arbitration, FSKit și discul RAM de configurare**.
+---
 
-O serie de probe a izolat comportamentul automontării volumelor NTFS și exFAT. Când **ambele volume interne au fost excluse de la automontare**, prin reguli <code>ro,noauto</code> distincte pentru UUID, configurarea s-a deschis și MacBook-ul a ajuns la desktop.
+## Galerie foto
 
-Aceasta este **o intervenție demonstrată pe calculatorul respectiv**, nu un remediu universal pentru FSKit. Capturile nu au identificat definitiv volumul cererii de montare.
+Capturi autentice, datate, de pe MacBookPro9,1 — nu imagini generate și nu imagini ale MacBookPro9,2 din proiectul upstream.
 
-### Imaginea A și imaginea B
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="Desktop pe A/B" /></a><br /><strong>A/B · 20 noiembrie</strong><br />Desktop și H.264 raportat</td>
+<td width="50%" align="center" valign="top"><a href="golden-gate/images/mbp91/10-nvidia-gt650m-dual-display.webp"><img src="golden-gate/images/mbp91/10-nvidia-gt650m-dual-display.webp" width="100%" alt="NVIDIA și două ecrane" /></a><br /><strong>A/B · 20 noiembrie</strong><br />NVIDIA, ambele afișaje</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="golden-gate/images/mbp91/05-intel-hd4000-internal-display.webp"><img src="golden-gate/images/mbp91/05-intel-hd4000-internal-display.webp" width="100%" alt="Intel HD 4000" /></a><br /><strong>A/B · 20 noiembrie</strong><br />Intel HD 4000, afișaj intern</td>
+<td width="50%" align="center" valign="top"><a href="golden-gate/images/mbp91/11-weather-working-build-c-20261125.webp"><img src="golden-gate/images/mbp91/11-weather-working-build-c-20261125.webp" width="100%" alt="Vremea funcțională pe Build C" /></a><br /><strong>Build C · 25 noiembrie</strong><br />Vremea, prognoze și harta mare</td>
+</tr>
+</table>
 
-**A** a demonstrat prima pornire USB și primul desktop. **B** a păstrat Intel și NVIDIA, dar a eliminat două suprascrieri Kepler ImageIO/CMPhoto, reducând profilul de la **38 la 36 de operații**. Ulterior, pe B au fost aplicate și verificate reparațiile de interfață.
+**[Vezi toate cele 11 capturi autentice](golden-gate/GALLERY.md)** · Captura nouă Build E/K1 va fi adăugată după primirea ei. Capturile istorice de mai sus nu sunt prezentate ca dovezi E.
 
-[**Istoricul complet A/B**](golden-gate/ISTORIC-A-B.md) · [**Etapele 2–13**](golden-gate/etape-a/INDEX.md)
+---
 
-## Probleme consemnate istoric înainte de Build E
+## Registrul viu al problemelor
 
-| Problemă | Stadiu |
-|---|---|
-| **Pictogramele Wi-Fi și Bluetooth** | **Nu sunt vizibile în bara de meniu**, deși dispozitivele și zonele de control funcționează |
-| **NTFS și exFAT** | **Volumele nu au putut fi montate cu succes** în configurația Golden Gate documentată |
-| **Graficele bateriei** | Eroarea de deschidere a panoului este **rezolvată**, dar **graficele de consum și utilizare încă nu sunt corecte** |
-| **Miniatura hărții din Vremea** | **Aplicația pornește și funcționează** pe Build C; miniatura hărții meteo din pagina principală încă nu este gata |
-| **Control Center și interfață** | Unele căderi Swift, simboluri incomplete și indicatori de aplicații active inconsistenți |
-| **Thunderbolt / video extern** | HDMI prin hub funcționează la pornire, dar o deconectare anterioară a lăsat ambele ecrane negre; conexiunea directă a funcționat |
-| **Randarea NVIDIA** | Unele transparențe și contururi prezintă artefacte |
-| **Compatibilitatea HAO** | Este necesară evaluarea diferențelor dintre bootstrap-ul local și pachetul ABI extern complet al autorului |
+![Starea celor 50 de intrări](golden-gate/images/project/progress-ro.svg)
 
-**Există deja hardware și aplicații funcționale; problemele rămase sunt sarcini tehnice delimitate.**
+43 de puncte principale și 7 subprobleme. **7 închideri delimitate**, 31 puncte active sau parțiale, 8 realizări istorice de reverificat pe E și 4 obiective planificate. Nu este un procent al compatibilității macOS. Lista completă este afișată direct mai jos, cu ID-uri stabile: tăiem numai ce este confirmat și redeschidem același ID dacă apare o regresie.
 
-## Galeria foto
+### Rezolvate în configurația actuală
 
-**Sunt publicate 11 capturi autentice de pe MacBookPro9,1:** zece din 20 noiembrie și realizarea Vremea din Build C, din 25 noiembrie. Galeria documentează desktopul, cele două GPU, monitoarele, conectivitatea, audio, camera, stocarea și aplicația Vremea funcțională. Cele două imagini principale sunt afișate mai sus, iar galeria completă permite deschiderea fiecărei capturi și include explicații în engleză și română. Vom putea adăuga fotografii suplimentare cu comutarea grafică la cererea aplicațiilor și reparațiile viitoare.
+| ID | Problemă rezolvată | Dovadă delimitată |
+|---|---|---|
+| GG-ISSUE-01 | ~~Ecran negru înainte de login~~ | ✅ Boot cu imagine pe E/K1. |
+| GG-ISSUE-04 | ~~Container APFS restaurat subdimensionat~~ | ✅ 51,3 → 255,85 GB; integritate și boot ulterior. |
+| GG-ISSUE-07 | ~~Pictograme generice sau absente în Finder/aplicații~~ | ✅ Vizibilitatea pictogramelor Finder/aplicații confirmată de proprietar pe K1. |
+| GG-ISSUE-14A | ~~Kepler lowering: oracol atașamente și simboluri~~ | ✅ Martor controlat NVIDIA: 4/4 atașamente. |
+| GG-ISSUE-16A | ~~Abort Binary Archive sliceIDForDevice~~ | ✅ Agent IconServices stabilizat; fără recurență în fereastra de boot raportată. |
+| GG-ISSUE-23A | ~~Lipsa vizibilității simbolurilor Wi-Fi / Bluetooth~~ | ✅ Simboluri vizibile; corectitudinea Wi-Fi rămâne deschisă. |
+| GG-ISSUE-33A | ~~Lipsa imaginilor widgeturilor desktop~~ | ✅ Imagini widgeturi desktop vizibile; alte erori widgeturi rămân deschise. |
 
-**[Vezi toate cele 11 capturi autentice](golden-gate/GALLERY.md)**
+### Probleme rămase — ordinea de lucru
 
-[Galeria originală HAO](docs/gallery.md) prezintă **MacBookPro9,2** și nu este folosită drept dovadă vizuală pentru 9,1.
+P0: boot și recuperare · P1: desktop · P2A: Metal/GPU · P2B: Swift/ABI · P3: funcționalități · P4: compatibilitate și ciclu de viață. O regresie la pornire trece imediat înaintea celorlalte lucrări.
 
-## Harta documentației
+| ID · Prioritate | Problemă / obiectiv | Stare |
+|---|---|---|
+| GG-ISSUE-02 · P0 | Login loop / SecurityAgent / Setup Assistant | ◐ Parțial |
+| GG-ISSUE-02A · P0 | Căderi SecurityAgent | ○ Deschis |
+| GG-ISSUE-03 · P0 | Instabilitate WindowServer | ◐ Parțial |
+| GG-ISSUE-05 · P0 | Reziduuri ale reparațiilor eșuate sau redundante | ◐ Parțial |
+| GG-ISSUE-06 · P0 | Proveniența runtime-ului, definițiilor și cache-urilor | ◐ Parțial |
+| GG-ISSUE-07A · P1 | Rezultat boolean îngust IconServices | △ Neverificat |
+| GG-ISSUE-08 · P1 | Finder lent / cursor ocupat | ◐ Parțial |
+| GG-ISSUE-09 · P1 | Dock nu reapare la margine | ◐ Parțial |
+| GG-ISSUE-11 · P1 | Indicator aplicații active în Dock | ○ Deschis |
+| GG-ISSUE-12 · P1 | Crash-uri Dock și dock.extra | ◐ Parțial |
+| GG-ISSUE-14 · P2A | Inițializare Metal/framebuffer și DestinationRead | ◐ Parțial |
+| GG-ISSUE-15 · P2A | Compatibilitate AIR și compilare shader | ◐ Parțial |
+| GG-ISSUE-16 · P2A | ABI descriptori Metal și compatibilitate arhive | ◐ Parțial |
+| GG-ISSUE-16B · P2A | Activarea providerului grafic comun HAO | ◐ Parțial |
+| GG-ISSUE-17 · P2A | Transparențe și artefacte NVIDIA | ○ Deschis |
+| GG-ISSUE-18 · P2A | Comutare GMUX și flicker | ◐ Parțial |
+| GG-ISSUE-19 · P2A | Ecran negru la deconectarea HDMI din hub Thunderbolt | ○ Deschis |
+| GG-ISSUE-20 · P2B | Swift ABI: Optional, metadate, witness, callback-uri | ◐ Parțial |
+| GG-ISSUE-21 · P2B | Consum CPU / latență HAO | ○ Deschis |
+| GG-ISSUE-22 · P2B | Căderi servicii de fundal | ○ Deschis |
+| GG-ISSUE-23 · P3 | Simboluri Wi-Fi / Bluetooth în bara de meniu | ◐ Parțial |
+| GG-ISSUE-25 · P3 | **Control Center nefuncțional** | ▶ În lucru |
+| GG-ISSUE-28 · P3 | Mini-harta Vremea | ○ Deschis |
+| GG-ISSUE-30 · P3 | Grafice istoric baterie și precizie indicatori | ○ Deschis |
+| GG-ISSUE-31 · P3 | Conectare automată Wi-Fi la login | ○ Deschis |
+| GG-ISSUE-32 · P3 | Reconectare Wi-Fi după wake | ○ Deschis |
+| GG-ISSUE-33 · P3 | Crash-uri widgeturi și extensii de sistem | ◐ Parțial |
+| GG-ISSUE-34 · P4 | Montare NTFS / exFAT și interacțiunea cu boot | ○ Deschis |
+| GG-ISSUE-36 · P4 | Xcode GUI / First Launch | ◐ Parțial |
+| GG-ISSUE-37 · P4 | Xcode Simulator / CoreSimulatorService | ○ Deschis |
+| GG-ISSUE-40 · P4 | Actualizare independentă HAO | ◐ Parțial |
+
+### Realizări istorice — nu le reinventăm
+
+Aceste reparații sunt demonstrate pe build-uri anterioare. Reutilizăm soluțiile și dovezile; reverificăm punctual funcționalitatea pe E, fără să le declarăm automat rezolvate în configurația actuală.
+
+| ID · Prioritate | Problemă / obiectiv | Stare |
+|---|---|---|
+| GG-ISSUE-10 · P1 | Etichete și mărirea Dock | ↺ PASS istoric |
+| GG-ISSUE-13 · P1 | Tragerea ferestrelor / stare falsă Opțiune | ↺ PASS istoric |
+| GG-ISSUE-24 · P3 | Orientare pictograme baterie / sunet | ↺ PASS istoric |
+| GG-ISSUE-26 · P3 | Crash la lansarea Vremea | ↺ PASS istoric |
+| GG-ISSUE-27 · P3 | Animația și harta mare Vremea | ↺ PASS istoric |
+| GG-ISSUE-29 · P3 | Crash panou Baterie | ↺ PASS istoric |
+| GG-ISSUE-35 · P4 | CLT, Clang, linker și LTO | ↺ PASS istoric |
+| GG-ISSUE-38 · P4 | Compatibilitate MacPorts | ↺ PASS istoric |
+
+### Obiective de dezvoltare și distribuție
+
+| ID · Prioritate | Problemă / obiectiv | Stare |
+|---|---|---|
+| GG-ISSUE-39 · P4 | Installer universal / extindere APFS post-restaurare | ◇ Planificat |
+| GG-ISSUE-41 · P4 | Software Update nativ / OTA / upgrade macOS | ◇ Planificat |
+| GG-ISSUE-42 · P4 | Reconcilierea dinamică a familiilor de cache | ◇ Planificat |
+| GG-ISSUE-43 · P4 | Restabilirea nivelului maxim fezabil de securitate | ◇ Planificat |
+
+[Registrul detaliat cu dovezi și dependențe](golden-gate/governance/ISSUES.ro.md) · [Registrul structurat](golden-gate/governance/ISSUES.json)
+
+---
+
+## Ce urmează
+
+1. **Control Center:** prima frontieră rămasă Metal/AIR/Swift, fără pierderea desktopului funcțional.
+2. **Interfață completă:** reevaluarea Dock, ferestrelor, widgeturilor, Vremea și Baterie după corecțiile comune; validarea individuală a problemelor.
+3. **Hardware și servicii:** Wi-Fi corect, auto-join și wake, GMUX/HDMI, stocare, stabilitate și performanță.
+4. **Ciclu de viață:** consolidare HAO modulară, installer pe SSD gol (inclusiv redimensionare APFS dinamică), actualizare HAO independentă, apoi update/upgrade macOS cu păstrarea Data și rollback demonstrat.
+
+Niciun build viitor nu trebuie exclus numai pe baza unui UUID, hash sau identificator istoric. Reconcilierea se bazează pe capabilități și dependențe reale. Fără rebuilduri și audituri integrale dacă intrările relevante nu s-au schimbat.
+
+## Dosare tehnice
+
+Pagina principală arată evoluția și starea proiectului. Detaliile ABI, hash-urile, inventarele, comenzile, snapshoturile, testele și criteriile de rollback sunt în documentele de mai jos.
 
 | Document | Conținut |
 |---|---|
-| [Dosarul tehnic](golden-gate/ENGINEERING.md) | Platforma, componentele, probele și limitele |
-| [Stadiul 1](golden-gate/STADIUL-1.md) | Prima pornire, desktop și NVIDIA Metal |
-| [Istoric A/B](golden-gate/ISTORIC-A-B.md) | Cronologia completă a dezvoltării |
-| [Registru tehnic B](golden-gate/REGISTRU-TEHNIC-B.md) | Reparații, teste retrase și hash-uri |
-| [Etapele 2–13](golden-gate/etape-a/INDEX.md) | Scripturi istorice și surse de construire |
-| [Kit pentru volume](golden-gate/kit-volume/Citeste.md) | Inventar și probe NTFS/exFAT |
-| [Galeria foto](golden-gate/GALLERY.md) | 11 capturi reale MacBookPro9,1, inclusiv Vremea pe Build C, cu explicații bilingve |
-| [Credite și licențe](NOTICE.md) | Atribuiri upstream |
-
-## Pași istorici de continuare (înainte de Build E)
-
-**Etapa 1 s-a încheiat la 20 noiembrie 2026.** Build C a restabilit pornirea și funcțiile principale din Vremea, precum și orientarea pictogramelor bateriei și sunetului. Urmează miniatura hărții din Vremea, simbolurile încă lipsă Wi-Fi/Bluetooth, NTFS/exFAT, graficele bateriei și Control Center, apoi validările GMUX/Thunderbolt și HAO ABI.
+| [Inginerie A/B](golden-gate/ENGINEERING.md) | Hardware, primul boot și frontierele serviciilor native |
+| [Cronologie și registru A/B](golden-gate/ISTORIC-A-B.md) | [Registru reparații](golden-gate/REGISTRU-TEHNIC-B.md) · încercări și măsurători originale |
+| [Dosar Build C](golden-gate/build-c/README.ro.md) | Clang, Xcode, LTO, MacPorts, Vremea, APFS |
+| [Dosar Build E](golden-gate/build-e/README.ro.md) | Milestone actual, genealogie HAO activă, domeniul dovezilor și recuperare |
+| [Cronologie detaliată E](golden-gate/build-e/CHRONOLOGY.ro.md) | Intervenții datate, încercări eșuate, teste și milestone-uri |
+| [Registru detaliat al problemelor](golden-gate/governance/ISSUES.ro.md) | Dovezi și dependențe per problemă; [JSON structurat](golden-gate/governance/ISSUES.json) |
+| [Contract arhitectural](golden-gate/governance/ARCHITECTURE.ro.md) | GG-ARCH-2.3 / E0 / addendum 5 dec. |
+| [Foaie de parcurs](golden-gate/governance/ROADMAP.ro.md) | Installer, update, upgrade și criterii de acceptare |
+| [Instrucțiuni agenți](AGENTS.ro.md) | Coordonare, istoric surse, validare și rollback |
+| [Șablon handover](golden-gate/governance/HANDOVER.ro.md) | Bonuri, delta problemelor și curățare |
+| [Reconciliere runtime RT2](golden-gate/milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md) | 20/20 teste sintetice prototip; update fizic deschis |
+| [Cercetare externă și credite](golden-gate/governance/EXTERNAL-RESEARCH.ro.md) | Revizii sursă, proveniență și criterii licențiere |
+| [Arhivă construcție inițială](golden-gate/etape-a/INDEX.md) | Scripturi și înregistrări istorice |
+| [Prezentarea detaliată anterioară](golden-gate/HISTORICAL-OVERVIEW.ro.md) | Prezentare arhivată, fără pierderea informațiilor |
 
 ## Autori și credite
 
-**[lythka](https://github.com/lythka)** — creatorul și autorul principal al **HAO**, al bazei Golden Gate pe Intel și al demonstrației MacBookPro9,2.
+[**lythka**](https://github.com/lythka/hao-patcher) — creatorul HAO și autorul fundației Golden Gate pe Intel. [**StefanAlMare**](https://github.com/StefanAlMare) — direcția proiectului, adaptarea MacBookPro9,1, testele fizice și confirmările. Codex (OpenAI) — asistență de implementare anterioară; ChatGPT — coordonarea actuală; Claude — implementare și cercetare punctuală. Dortania, Acidanthera și ceilalți contributori upstream sunt creditați în [NOTICE.md](NOTICE.md).
 
-**[StefanAlMare](https://github.com/StefanAlMare)** — inițiativa, coordonarea tehnică și adaptarea **MacBookPro9,1**, testele fizice și confirmarea rezultatelor.
+Cercetare externă independentă: [KGP / HAO-X299](https://github.com/kgp-macPro/HAO-X299), [henriquejsza / Vostro 3520](https://github.com/henriquejsza/hao-patcher/tree/vostro3520) și ceilalți autori din [registrul cercetării externe](golden-gate/governance/EXTERNAL-RESEARCH.ro.md). Referințele nu echivalează cu import de cod sau suport demonstrat de noi.
 
-**Codex (OpenAI)** — contribuție de implementare asistată la integrarea locală, instrumentele de construire, diagnostic și reparații, validate ulterior pe laptop.
+> **Cercetare independentă, experimentală.** Proiectul nu este afiliat Apple. Nu redistribuie IPSW-uri, instalatoare, imagini macOS sau componente Apple proprietare. Reușita pe MacBookPro9,1 nu demonstrează compatibilitatea universală Intel.
 
-**Dortania, Acidanthera și ceilalți contributori originali** — OpenCore Legacy Patcher, OpenCore și alte componente esențiale creditate în [NOTICE.md](NOTICE.md).
-
-### Cercetare externă independentă
-
-**[KGP (kgp-macPro)](https://github.com/kgp-macPro/HAO-X299)** — portare independentă Intel X299 / Radeon VII, investigații de generare KC pe Intel și grafică, precum și atribuirea reciprocă a muncii noastre MacBookPro9,1.
-
-**[henriquejsza](https://github.com/henriquejsza/hao-patcher/tree/vostro3520)** — adaptare independentă Dell Vostro 3520 / Intel Iris Xe și investigații SystemKC pe Intel.
-
-Vezi [registrul cercetării externe și creditelor](golden-gate/governance/EXTERNAL-RESEARCH.ro.md) pentru reviziile exacte, dovezi și condiții de licențiere. Acestea sunt referințe de cercetare creditate, nu afirmații că am importat cod sau am reprodus independent suportul.
-
-> **Proiect de cercetare independent și experimental.** Nu este afiliat Apple și nu redistribuie IPSW-uri, instalatoare sau imagini macOS. Reușita pe un singur MacBookPro9,1 nu garantează compatibilitatea altor modele Intel.
-
-<div align="center">
-
-[**Read in English**](README.md) · [**Dosar tehnic**](golden-gate/ENGINEERING.md) · [**HAO original**](https://github.com/lythka/hao-patcher)
-
-</div>
