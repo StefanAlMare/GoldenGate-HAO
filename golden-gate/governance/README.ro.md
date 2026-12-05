@@ -7,12 +7,17 @@ Acest director este stratul versionat de coordonare a întregului proiect. Ramur
 | Document | English | Română |
 |:--|:--|:--|
 | Punct de intrare agenți | [AGENTS](../../AGENTS.md) | [AGENTS RO](../../AGENTS.ro.md) |
-| Contract de arhitectură | [GG-ARCH-2.2](ARCHITECTURE.md) | [GG-ARCH-2.2 RO](ARCHITECTURE.ro.md) |
+| Contract de arhitectură | [GG-ARCH-2.3](ARCHITECTURE.md) | [GG-ARCH-2.3 RO](ARCHITECTURE.ro.md) |
 | Foaie de parcurs / criterii | [Roadmap](ROADMAP.md) | [Foaie de parcurs](ROADMAP.ro.md) |
 | Checkpoint între sesiuni | [Handover](HANDOVER.md) | [Handover RO](HANDOVER.ro.md) |
 | Cercetare externă și credite | [Register](EXTERNAL-RESEARCH.md) | [Registru](EXTERNAL-RESEARCH.ro.md) |
+| Registrul viu al problemelor | [Issues](ISSUES.md) | [Probleme](ISSUES.ro.md) |
+| Build E | [Checkpoint](../build-e/README.md) | [Checkpoint RO](../build-e/README.ro.md) |
+| Cronologie Build E | [Chronology](../build-e/CHRONOLOGY.md) | [Cronologie](../build-e/CHRONOLOGY.ro.md) |
 
-**Contract curent: GG-ARCH-2.2 (2026-12-01)** — condiție esențială: raport plus acțiune concretă de continuare, rezolvarea activă a blocajelor și progres în limitele autorizării. Păstrează integral politica de securitate și actualizări dinamice din GG-ARCH-2.1.
+**Contract curent: GG-ARCH-2.3 (2026-12-02), E0 și addendum 2026-12-05** — [strategia Build E](../build-e/README.ro.md), [registrul viu al problemelor](ISSUES.ro.md) și [cronologia](../build-e/CHRONOLOGY.ro.md). Păstrează toate garanțiile anterioare.
+
+**Revizie anterioară: GG-ARCH-2.2 (2026-12-01)** — condiție esențială: raport plus acțiune concretă de continuare, rezolvarea activă a blocajelor și progres în limitele autorizării. Păstrează integral politica de securitate și actualizări dinamice din GG-ARCH-2.1.
 
 **Revizie anterioară: GG-ARCH-2.1 (2026-12-01)** — securitate și actualizări dinamice, detectare/reconciliere a identității reale, verificări proporționale cu riscul și continuitatea dezvoltării. Păstrează autorizarea, integritatea, OCLP/PSP originale și criteriile de validare.
 

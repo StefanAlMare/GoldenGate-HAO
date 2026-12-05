@@ -13,6 +13,27 @@
 
 </div>
 
+## 5 decembrie 2026 — Build E: recuperarea desktopului prin HAO
+
+**Checkpoint fizic nou — MacBookPro9,1, Golden 27.2.1 (26B131).** Proiectul a trecut deliberat de la experimentele mai ample Build D la Build E construit din intrări originale, concentrând compatibilizarea în HAO. Proprietarul raportează recuperarea pictogramelor aplicațiilor/Finder/Dock, vizibilitatea simbolurilor Wi-Fi și Bluetooth din bara de meniu și a imaginilor widgeturilor desktop. Aborturile Binary Archive ale agentului IconServices al utilizatorului au fost eliminate în fereastra g2 raportată; K1 a recuperat cazul framebuffer NVIDIA demonstrat. Control Center este următorul blocaj activ; simbolul Wi-Fi rămâne inexact, iar acoperirea generală Intel/Metal nu este certificată.
+
+| Milestone | Domeniul dovezii |
+|---|---|
+| Pornire cu imagine / login desktop | Fizic Build E, g2 și K1 |
+| Capacitate APFS după restaurare | 51,3 → 255,85 GB; boot ulterior confirmat |
+| Binary Archive | g2, 84/84 probe izolate raportate; bucla fizică de crash eliminată |
+| Framebuffer Kepler | K1, oracol fizic controlat GT 650M 4/4 atașamente; 341/417 pixeli pentru simboluri Bluetooth/Wi-Fi |
+| Pictograme și imagini widgeturi | Vizibilitate confirmată de proprietar pe K1; captura se va adăuga când este furnizată |
+| Control Center / Wi-Fi auto-join și wake / SecurityAgent | Rămân deschise; fără certificare generală a desktopului |
+
+**O singură variabilă de compatibilizare întreținută.** Build D a demonstrat funcționalități importante, dar experimentele în HAO, componentele originale OS și OCLP/PSP îngreunau întreținerea ulterioară. E recuperează funcționalitățile prin HAO, păstrând fișierele macOS originale și intrările OCLP/PSP originale, cu profil EFI separat sub controlul proprietarului atunci când hardware-ul îl necesită. Aceasta este baza pentru viitoarele actualizări HAO independente, update-uri și upgrade-uri macOS — nu o afirmație că OTA, installerul universal sau o imagine Apple integral stock bootabilă au fost deja demonstrate. Cache-urile derivate HAO și metadatele APFS/boot sunt artefacte gestionate, nu permisiune de a edita cod Apple original.
+
+[**Build E — rezultate actuale**](golden-gate/build-e/README.ro.md) · [**Cronologie tehnică datată**](golden-gate/build-e/CHRONOLOGY.ro.md) · [**Registru viu de bifare**](golden-gate/governance/ISSUES.ro.md) · [**Arhitectură și ciclu de viață**](golden-gate/governance/ARCHITECTURE.ro.md)
+
+---
+
+*Secțiunile istorice de mai jos păstrează rezultatele A/B/C și cercetarea inițială; starea actuală este în registrul viu.*
+
 ## Direcția proiectului
 
 **Golden Gate — HAO nu mai este limitat la un singur model de Mac.** Obiectivul este dezvoltarea HAO drept strat de compatibilitate ARM–Intel la nivelul sistemului și motor comun de integrare pentru Mac-uri Intel originale și Hackintosh-uri Intel, în funcție de capabilitățile CPU, de boot, drivere și securitate validate. MacBookPro9,1 rămâne prima platformă fizică documentată de referință, nu limita proiectului.
@@ -196,7 +217,7 @@ Aceasta este **o intervenție demonstrată pe calculatorul respectiv**, nu un re
 
 [**Istoricul complet A/B**](golden-gate/ISTORIC-A-B.md) · [**Etapele 2–13**](golden-gate/etape-a/INDEX.md)
 
-## Ce rămâne de rezolvat
+## Probleme consemnate istoric înainte de Build E
 
 | Problemă | Stadiu |
 |---|---|
@@ -232,7 +253,7 @@ Aceasta este **o intervenție demonstrată pe calculatorul respectiv**, nu un re
 | [Galeria foto](golden-gate/GALLERY.md) | 11 capturi reale MacBookPro9,1, inclusiv Vremea pe Build C, cu explicații bilingve |
 | [Credite și licențe](NOTICE.md) | Atribuiri upstream |
 
-## Ce urmează
+## Pași istorici de continuare (înainte de Build E)
 
 **Etapa 1 s-a încheiat la 20 noiembrie 2026.** Build C a restabilit pornirea și funcțiile principale din Vremea, precum și orientarea pictogramelor bateriei și sunetului. Urmează miniatura hărții din Vremea, simbolurile încă lipsă Wi-Fi/Bluetooth, NTFS/exFAT, graficele bateriei și Control Center, apoi validările GMUX/Thunderbolt și HAO ABI.
 

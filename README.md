@@ -13,6 +13,27 @@
 
 </div>
 
+## 5 December 2026 — Build E: HAO-only desktop recovery
+
+**New physical checkpoint — MacBookPro9,1, Golden 27.2.1 (26B131).** The project deliberately moved from the broader Build D experiments to a clean-input Build E, concentrating compatibility changes in HAO. The owner reports restored application/Finder/Dock icons, visible Wi-Fi and Bluetooth menu-bar symbols and desktop widget imagery. Binary Archive aborts in the user IconServicesAgent were eliminated in the reported g2 observation window; K1 recovered the demonstrated NVIDIA framebuffer case. Control Center is the next active blocker; the Wi-Fi symbol remains inaccurate, and general Intel/Metal coverage is not yet certified.
+
+| Milestone | Evidence scope |
+|---|---|
+| Boot with image / desktop login | Physical Build E, g2 and K1 |
+| APFS restoration capacity | 51.3 → 255.85 GB; subsequent boot confirmed |
+| Binary Archive | g2, 84/84 isolated tests reported; physical crash loop eliminated |
+| Kepler framebuffer | K1, physical controlled GT 650M attachment oracle 4/4; 341/417 pixels for Bluetooth/Wi-Fi glyphs |
+| Icons and widget imagery | Owner-confirmed visible on K1; screenshot to be added when supplied |
+| Control Center / Wi-Fi auto-join and wake / SecurityAgent | Still open; no blanket desktop certification |
+
+**One maintainable compatibility variable.** Build D established important functionality, but experiments across HAO, original OS components and OCLP/PSP made future maintenance harder. E recovers that functionality with changes in HAO, preserving original macOS files and original OCLP/PSP inputs, with an independently owner-controlled EFI profile where hardware requires it. This is the foundation for future independent HAO updates, macOS updates and upgrades—not a claim that OTA, a universal installer or a fully stock bootable Apple image has already been demonstrated. HAO-derived caches and APFS/boot metadata are managed artifacts, not permission to edit original Apple code.
+
+[**Build E — current results**](golden-gate/build-e/README.md) · [**Dated engineering chronology**](golden-gate/build-e/CHRONOLOGY.md) · [**Living issue checklist**](golden-gate/governance/ISSUES.md) · [**Architecture and lifecycle**](golden-gate/governance/ARCHITECTURE.md)
+
+---
+
+*The historical sections below retain A/B/C evidence and early research; current status is in the living register.*
+
 ## Project direction
 
 **Golden Gate — HAO is no longer scoped to one Mac model.** The goal is to develop HAO as a system-level ARM-to-Intel compatibility layer and a common integration engine for original Intel Macs and Intel Hackintosh systems, subject to verified CPU, boot, driver and security capabilities. MacBookPro9,1 remains the first documented physical reference platform, not the boundary of the project.
@@ -196,7 +217,7 @@ This documents **a working configuration on one physical Mac**, not a universal 
 
 [**Complete A/B history**](golden-gate/ISTORIC-A-B.md) · [**Build archive, steps 2–13**](golden-gate/etape-a/INDEX.md)
 
-## What remains open
+## Historical open issues before Build E
 
 | Workstream | Current status |
 |---|---|
@@ -232,7 +253,7 @@ The [original HAO gallery](docs/gallery.md) illustrates the **13-inch MacBookPro
 | [Gallery](golden-gate/GALLERY.md) | Eleven real MacBookPro9,1 screenshots, including Build C Weather, with bilingual captions |
 | [Notices](NOTICE.md) | Licensing and upstream attribution |
 
-## Historical next steps on MacBookPro9,1
+## Historical next steps on MacBookPro9,1 (before Build E)
 
 **Historical milestone: Stage 1 closed on 20 November 2026.** Build C has now restored Weather's launch and major display features, plus battery/sound icon orientation. Next: complete Weather's small map preview, investigate the still-missing Wi-Fi/Bluetooth icons, NTFS/exFAT mounts, battery usage graphs and Control Center, then continue GMUX/Thunderbolt and HAO ABI validation.
 

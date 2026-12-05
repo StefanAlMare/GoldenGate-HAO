@@ -74,3 +74,16 @@ Aceasta întărește obligația existentă GG-ARCH-2.2 de raport plus acțiune; 
 - Finalizează această verificare înainte de a livra proprietarului orice comandă de reparație sau de a solicita un test fizic. Verifică și etapele ulterioare previzibile (inclusiv compilare/linkare, instalare, selectare snapshot, boot și rollback, după caz), nu doar linia care eșuează imediat. Validează local diferența nouă în măsura posibilului; nu obliga niciodată proprietarul să redescopere o eroare cunoscută prin încercări succesive.
 - Consemnează precedentul concret și decizia în bonul intervenției/checkpoint: sursa exactă sau referința istorică, ce ai reutilizat, ce ai evitat deliberat, ce ai schimbat și de ce este necesar orice test nou. Este suficientă o evidență concisă; nu transforma verificarea într-o sarcină care se termină doar cu un raport și nu întrerupe lucrările independente sigure.
 - Dacă dovezile istorice relevante nu sunt accesibile, precizează exact lipsa, folosește înregistrările verificate disponibile și recuperează strict dovezile lipsă necesare; nu pretinde că verificarea a fost finalizată și nu aplica o reparație speculativă nesigură. Continuă imediat lucrările independente autorizate. Păstrează toate garanțiile privind originalele, EFI, autorizarea și recuperarea.
+
+## Delta obligatorie registru probleme și curățare — 5 decembrie 2026
+
+| Câmp | Conținut obligatoriu |
+|---|---|
+| ID-uri probleme | Stare înainte/după pentru GG-ISSUE afectate, domeniu, distincție fizic/izolat/istoric; redeschidere la regresie |
+| Cauză comună / dependențe | Frontiera demonstrată și simptome dependente măsurate separat; atribuiri rămase |
+| Residual artifacts & cleanup | Activ necesar / înlocuit / eșuat / rollback / necunoscut, cale, dovadă, verificare dependențe, retragere și rollback; sursele istorice utile în afara căilor active |
+| Verificări proporționale | Bonuri reutilizate, dependențe efectiv schimbate, motivul oricărui rehash/rebuild costisitor sau test repetat |
+| Coordonare | Thread Claude existent/nou, model chat general, model thread, Effort, Ultracode ON/OFF; checkpointuri de lectură incrementală efectivă și lacune restante |
+| Publicare | Delta cronologiei și registrului bilingv; fără stări nesusținute, loguri private sau payload-uri Apple |
+
+Continuă către următoarea acțiune executabilă. Nu transforma documentarea sau auditul integral în întreruperea unei intervenții active sigure.

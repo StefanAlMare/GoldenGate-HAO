@@ -1,0 +1,957 @@
+{
+  "schema": 1,
+  "checkpoint": "2026-12-05T02:40:00+02:00",
+  "build": "26B131",
+  "reference": "Build E / K1",
+  "hardware": "MacBookPro9,1",
+  "evidence_level": "executor_receipts_and_owner_observations; primary K1 logs and screenshot not published",
+  "next_issue": "GG-ISSUE-25",
+  "status_policy": {
+    "resolved": "Scope-specific current physical or owner-confirmed visual evidence only; reopen stable ID on regression.",
+    "historical": "Prior build result; targeted current-build recheck.",
+    "dependencies": "Investigative associations, not automatically proven causal links."
+  },
+  "counts": {
+    "main": 43,
+    "sub": 7,
+    "closed": 3,
+    "closedSub": 4
+  },
+  "issues": [
+    {
+      "id": "GG-ISSUE-01",
+      "priority": "P0",
+      "title": {
+        "en": "Black screen before login",
+        "ro": "Ecran negru înainte de login"
+      },
+      "first_documented": "2026-12-03",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "E K1 boots with image; protect the working boot path.",
+        "ro": "E K1 pornește cu imagine; protejează traseul funcțional."
+      },
+      "evidence": "R4R1 → g2 → K1",
+      "dependencies": []
+    },
+    {
+      "id": "GG-ISSUE-02",
+      "priority": "P0",
+      "title": {
+        "en": "Login loop / SecurityAgent / Setup Assistant",
+        "ro": "Login loop / SecurityAgent / Setup Assistant"
+      },
+      "first_documented": "2026-11-18",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Desktop login recovered; fresh account creation and SecurityAgent regressions remain separate.",
+        "ro": "Login la desktop recuperat; crearea unui cont nou și regresiile SecurityAgent rămân separate."
+      },
+      "evidence": "E physical login",
+      "dependencies": [
+        "GG-ISSUE-01",
+        "GG-ISSUE-02A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-02A",
+      "priority": "P0",
+      "title": {
+        "en": "SecurityAgent failures",
+        "ro": "Căderi SecurityAgent"
+      },
+      "first_documented": "2026-12-03",
+      "status": "OPEN",
+      "scope": {
+        "en": "Reproduce only the remaining authentication failure; preserve authentication semantics.",
+        "ro": "Reproduce numai eșecul de autentificare rămas; păstrează semantica autentificării."
+      },
+      "evidence": "E diagnostic / owner report",
+      "dependencies": [
+        "GG-ISSUE-01"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-03",
+      "priority": "P0",
+      "title": {
+        "en": "WindowServer instability",
+        "ro": "Instabilitate WindowServer"
+      },
+      "first_documented": "2026-12-03",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "No crash in the reported g2 observation window; sustained dual-GPU regression testing still open.",
+        "ro": "Zero crash-uri în fereastra g2 raportată; testarea susținută pe ambele GPU rămâne deschisă."
+      },
+      "evidence": "g2 physical window",
+      "dependencies": [
+        "GG-ISSUE-01",
+        "GG-ISSUE-14",
+        "GG-ISSUE-16"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-04",
+      "priority": "P0",
+      "title": {
+        "en": "Restored APFS container too small",
+        "ro": "Container APFS restaurat subdimensionat"
+      },
+      "first_documented": "2026-12-04",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "51.3 → 255.85 GB, fsck_apfs exit 0, UUIDs preserved; subsequent boots succeeded. Installer automation is issue 39.",
+        "ro": "51,3 → 255,85 GB, fsck_apfs exit 0, UUID-uri păstrate; pornirile ulterioare au reușit. Automatizarea installerului: 39."
+      },
+      "evidence": "GG-INSTALLER-APFS-RESIZE-R1",
+      "dependencies": []
+    },
+    {
+      "id": "GG-ISSUE-05",
+      "priority": "P0",
+      "title": {
+        "en": "Failed or redundant repair residue",
+        "ro": "Reziduuri ale reparațiilor eșuate sau redundante"
+      },
+      "first_documented": "2026-12-02",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Conservation/classification ongoing; retire only demonstrated redundant artifacts with rollback.",
+        "ro": "Conservarea/clasificarea continuă; retrage numai artefactele dovedit redundante, cu rollback."
+      },
+      "evidence": "TAKEOVER-FINAL / GG-I01",
+      "dependencies": [
+        "GG-ISSUE-06",
+        "GG-ISSUE-42"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-06",
+      "priority": "P0",
+      "title": {
+        "en": "Runtime, definitions and cache provenance",
+        "ro": "Proveniența runtime-ului, definițiilor și cache-urilor"
+      },
+      "first_documented": "2026-12-02",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Physical inventory and provider identification reported; full coherent provenance remains open.",
+        "ro": "Inventarul fizic și identificarea providerului sunt raportate; proveniența coerentă integrală rămâne deschisă."
+      },
+      "evidence": "TAKEOVER-FINAL / R7",
+      "dependencies": [
+        "GG-ISSUE-42"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-07",
+      "priority": "P1",
+      "title": {
+        "en": "Generic or missing Finder/application icons",
+        "ro": "Pictograme generice sau absente în Finder/aplicații"
+      },
+      "first_documented": "2026-11-19",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "Owner reports visible correct desktop/application icons on K1, including Finder, Dock, Applications and Settings; causal attribution to Boolean R4 alone is not proven.",
+        "ro": "Proprietarul raportează pictograme vizibile/corecte pe K1 în Finder, Dock, Aplicații și Setări; efectul individual al R4 boolean nu este demonstrat."
+      },
+      "evidence": "R3/g2 + K1; visual owner confirmation",
+      "dependencies": [
+        "GG-ISSUE-07A",
+        "GG-ISSUE-14A",
+        "GG-ISSUE-16A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-07A",
+      "priority": "P1",
+      "title": {
+        "en": "IconServices narrow Boolean return",
+        "ro": "Rezultat boolean îngust IconServices"
+      },
+      "first_documented": "2026-12-04",
+      "status": "APPLIED_UNVERIFIED",
+      "scope": {
+        "en": "__ISProcessIsRoot TYPED B applied in definitions v2; isolated validation, live causal A/B still open.",
+        "ro": "__ISProcessIsRoot TYPED B aplicat în definiții v2; validare izolată, comparația cauzală fizică rămâne deschisă."
+      },
+      "evidence": "GG-ICON-XPC-R4",
+      "dependencies": [
+        "GG-ISSUE-16A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-08",
+      "priority": "P1",
+      "title": {
+        "en": "Finder responsiveness / busy cursor",
+        "ro": "Finder lent / cursor ocupat"
+      },
+      "first_documented": "2026-11-19",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Responsive Finder reported after intervention; storage expansion and other fixes are confounders. Sustained latency not quantified.",
+        "ro": "Finder raportat responsiv după intervenție; extinderea stocării și alte corecții împiedică atribuirea exactă. Latența susținută nu este cuantificată."
+      },
+      "evidence": "g2/K1 owner report",
+      "dependencies": [
+        "GG-ISSUE-07",
+        "GG-ISSUE-21"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-09",
+      "priority": "P1",
+      "title": {
+        "en": "Dock auto-reveal failure",
+        "ro": "Dock nu reapare la margine"
+      },
+      "first_documented": "2026-11-20",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Dock is visually working on g2/K1; specific auto-hide/reveal interaction still needs a focused check.",
+        "ro": "Dock funcționează vizual pe g2/K1; interacțiunea exactă de ascundere/reapariție mai necesită o verificare punctuală."
+      },
+      "evidence": "B SkyLight / E K1",
+      "dependencies": [
+        "GG-ISSUE-07",
+        "GG-ISSUE-10",
+        "GG-ISSUE-12"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-10",
+      "priority": "P1",
+      "title": {
+        "en": "Dock labels and magnification",
+        "ro": "Etichete și mărirea Dock"
+      },
+      "first_documented": "2026-11-20",
+      "status": "HISTORICAL_PASS",
+      "scope": {
+        "en": "B proved narrow SkyLight button-return correction; E revalidation only if symptom remains.",
+        "ro": "B a demonstrat corecția rezultatului îngust SkyLight pentru mouse; reverifică pe E numai dacă simptomul persistă."
+      },
+      "evidence": "B repair ledger",
+      "dependencies": [
+        "GG-ISSUE-09"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-11",
+      "priority": "P1",
+      "title": {
+        "en": "Dock running-application indicator",
+        "ro": "Indicator aplicații active în Dock"
+      },
+      "first_documented": "2026-11-20",
+      "status": "OPEN",
+      "scope": {
+        "en": "Current-build indicator not independently verified.",
+        "ro": "Indicatorul pe buildul actual nu a fost verificat independent."
+      },
+      "evidence": "B repair ledger",
+      "dependencies": [
+        "GG-ISSUE-09",
+        "GG-ISSUE-14"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-12",
+      "priority": "P1",
+      "title": {
+        "en": "Dock and dock.extra crashes",
+        "ro": "Crash-uri Dock și dock.extra"
+      },
+      "first_documented": "2026-12-04",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Zero Dock crashes in reported g2 boot observation; long-run/rendering coverage remains open.",
+        "ro": "Zero crash-uri Dock în observația g2 raportată; acoperirea randării și stabilitatea de durată rămân deschise."
+      },
+      "evidence": "g2 physical reports",
+      "dependencies": [
+        "GG-ISSUE-14",
+        "GG-ISSUE-15",
+        "GG-ISSUE-16A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-13",
+      "priority": "P1",
+      "title": {
+        "en": "Window dragging / false Option key state",
+        "ro": "Tragerea ferestrelor / stare falsă Opțiune"
+      },
+      "first_documented": "2026-11-20",
+      "status": "HISTORICAL_PASS",
+      "scope": {
+        "en": "B SkyLight modifier-return fix was physically verified; current E behavior not isolated.",
+        "ro": "Corecția SkyLight pentru modificatori a fost validată fizic pe B; comportamentul E nu este izolat."
+      },
+      "evidence": "B repair ledger",
+      "dependencies": [
+        "GG-ISSUE-20"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-14",
+      "priority": "P2A",
+      "title": {
+        "en": "Metal/framebuffer lifecycle and DestinationRead",
+        "ro": "Inițializare Metal/framebuffer și DestinationRead"
+      },
+      "first_documented": "2026-11-30",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "K1 proves NVIDIA case; do not infer general Metal or Intel support.",
+        "ro": "K1 demonstrează cazul NVIDIA; nu extrapola suportul Metal general sau Intel."
+      },
+      "evidence": "GG-METAL-KEPLER-R1",
+      "dependencies": [
+        "GG-ISSUE-14A",
+        "GG-ISSUE-16B"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-14A",
+      "priority": "P2A",
+      "title": {
+        "en": "Kepler lowering: isolated attachment and glyph oracle",
+        "ro": "Kepler lowering: oracol atașamente și simboluri"
+      },
+      "first_documented": "2026-11-30",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "K1 physical probe on GT 650M: 4/4 attachments, Bluetooth/Wi-Fi 341/417 alpha pixels; control g2/disabled 0/4. Intel oracle 0/4 predates K1 and stays open.",
+        "ro": "Sondă fizică K1 pe GT 650M: 4/4 atașamente, Bluetooth/Wi-Fi 341/417 pixeli alfa; martor g2/dezactivat 0/4. Oracolul Intel 0/4 precede K1 și rămâne deschis."
+      },
+      "evidence": "R12 / Dec 4 A/B / Dec 5 K1",
+      "dependencies": [
+        "GG-ISSUE-16B"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-15",
+      "priority": "P2A",
+      "title": {
+        "en": "AIR and shader compilation compatibility",
+        "ro": "Compatibilitate AIR și compilare shader"
+      },
+      "first_documented": "2026-11-30",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Kepler case validated; ControlCenter pipeline/request attribution and remaining compiler failures unresolved.",
+        "ro": "Cazul Kepler validat; atribuirea cererilor ControlCenter și erorile de compilare rămase sunt nerezolvate."
+      },
+      "evidence": "R12/R13 / activity 74314",
+      "dependencies": [
+        "GG-ISSUE-14",
+        "GG-ISSUE-25"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-16",
+      "priority": "P2A",
+      "title": {
+        "en": "Metal descriptor ABI and archive compatibility",
+        "ro": "ABI descriptori Metal și compatibilitate arhive"
+      },
+      "first_documented": "2026-12-03",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Descriptor path recovered; scoped archive fix g2; preserve native semantics and coverage.",
+        "ro": "Traseul descriptorilor recuperat; corecție arhivă g2 limitată; păstrează semantica nativă și acoperirea."
+      },
+      "evidence": "R4R1 / g2",
+      "dependencies": [
+        "GG-ISSUE-16A",
+        "GG-ISSUE-16B"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-16A",
+      "priority": "P2A",
+      "title": {
+        "en": "Binary Archive sliceIDForDevice abort",
+        "ro": "Abort Binary Archive sliceIDForDevice"
+      },
+      "first_documented": "2026-12-03",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "Both legacy GPUs reproduced the nil architecture assertion; g2 84/84 isolated, then user IconServicesAgent stable, no recurrence in reported physical window. Not blanket archive support.",
+        "ro": "Ambele GPU legacy au reprodus aserțiunea arhitectură nil; g2 84/84 izolat, apoi agentul de utilizator stabil, fără recurență în fereastra fizică raportată. Nu înseamnă suport integral arhive."
+      },
+      "evidence": "GG-METAL-ARCHIVE-R1–R3/g2",
+      "dependencies": []
+    },
+    {
+      "id": "GG-ISSUE-16B",
+      "priority": "P2A",
+      "title": {
+        "en": "Shared HAO graphics provider activation",
+        "ro": "Activarea providerului grafic comun HAO"
+      },
+      "first_documented": "2026-12-03",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Demand path validated for g2 and scoped K1; no global early activation, retain native and non-graphics paths. Generalized coverage remains open.",
+        "ro": "Activarea la cerere validată pentru g2 și K1 în domeniul lor; fără activare globală prematură, păstrează traseele native și non-grafice. Acoperirea generală rămâne deschisă."
+      },
+      "evidence": "R5/R5R1 / R7R7 / g2 / K1",
+      "dependencies": [
+        "GG-ISSUE-14A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-17",
+      "priority": "P2A",
+      "title": {
+        "en": "NVIDIA transparency / visual artifacts",
+        "ro": "Transparențe și artefacte NVIDIA"
+      },
+      "first_documented": "2026-11-20",
+      "status": "OPEN",
+      "scope": {
+        "en": "Recheck remaining actual visual artifacts after K1; no blanket claim.",
+        "ro": "Reverifică artefactele vizuale efectiv rămase după K1; fără concluzie generală."
+      },
+      "evidence": "A/B engineering",
+      "dependencies": [
+        "GG-ISSUE-14",
+        "GG-ISSUE-15"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-18",
+      "priority": "P2A",
+      "title": {
+        "en": "GMUX switching and flicker",
+        "ro": "Comutare GMUX și flicker"
+      },
+      "first_documented": "2026-11-20",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Direct switching demonstrated historically; current stability and switching matrix open.",
+        "ro": "Comutarea directă demonstrată istoric; stabilitatea și matricea curentă rămân deschise."
+      },
+      "evidence": "A/B engineering",
+      "dependencies": [
+        "GG-ISSUE-03",
+        "GG-ISSUE-14"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-19",
+      "priority": "P2A",
+      "title": {
+        "en": "Thunderbolt HDMI hub hot-unplug blackout",
+        "ro": "Ecran negru la deconectarea HDMI din hub Thunderbolt"
+      },
+      "first_documented": "2026-11-20",
+      "status": "OPEN",
+      "scope": {
+        "en": "Historical failure; validate exact route separately from direct adapter.",
+        "ro": "Eșec istoric; validează traseul exact separat de adaptorul direct."
+      },
+      "evidence": "A/B engineering",
+      "dependencies": [
+        "GG-ISSUE-18"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-20",
+      "priority": "P2B",
+      "title": {
+        "en": "Swift ABI: Optional, metadata, witnesses, callbacks",
+        "ro": "Swift ABI: Optional, metadate, witness, callback-uri"
+      },
+      "first_documented": "2026-11-20",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Multiple prior corrections and upstream research; remaining exact typed boundary must be demonstrated.",
+        "ro": "Mai multe corecții anterioare și cercetare upstream; frontiera tipizată rămasă trebuie demonstrată exact."
+      },
+      "evidence": "B Foundation / E ABI",
+      "dependencies": [
+        "GG-ISSUE-25",
+        "GG-ISSUE-29",
+        "GG-ISSUE-33"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-21",
+      "priority": "P2B",
+      "title": {
+        "en": "CPU overhead / HAO latency",
+        "ro": "Consum CPU / latență HAO"
+      },
+      "first_documented": "2026-12-04",
+      "status": "OPEN",
+      "scope": {
+        "en": "Measure after stable desktop; separate service crash/retry storms, graphics and Swift hot paths.",
+        "ro": "Măsoară după desktop stabil; separă buclele crash/retry, grafica și traseele Swift costisitoare."
+      },
+      "evidence": "Dec 4 diagnostic / Swift hotpath",
+      "dependencies": [
+        "GG-ISSUE-07",
+        "GG-ISSUE-16A",
+        "GG-ISSUE-25"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-22",
+      "priority": "P2B",
+      "title": {
+        "en": "Background service failures",
+        "ro": "Căderi servicii de fundal"
+      },
+      "first_documented": "2026-12-04",
+      "status": "OPEN",
+      "scope": {
+        "en": "Separate selector, WeatherKit copy, callback and other crash families; no single-cause assumption.",
+        "ro": "Separă familiile selector, copiere WeatherKit, callback și alte crash-uri; fără ipoteză de cauză unică."
+      },
+      "evidence": "Dec 4 diagnostic",
+      "dependencies": [
+        "GG-ISSUE-20"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-23",
+      "priority": "P3",
+      "title": {
+        "en": "Wi-Fi / Bluetooth menu-bar symbols",
+        "ro": "Simboluri Wi-Fi / Bluetooth în bara de meniu"
+      },
+      "first_documented": "2026-11-20",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Visibility restored; Wi-Fi symbol/state incorrect; test identity separately from rendering.",
+        "ro": "Vizibilitate recuperată; simbolul/starea Wi-Fi incorectă; verifică identitatea separat de randare."
+      },
+      "evidence": "K1 owner report",
+      "dependencies": [
+        "GG-ISSUE-23A",
+        "GG-ISSUE-31",
+        "GG-ISSUE-32"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-23A",
+      "priority": "P3",
+      "title": {
+        "en": "Missing Wi-Fi / Bluetooth glyph visibility",
+        "ro": "Lipsa vizibilității simbolurilor Wi-Fi / Bluetooth"
+      },
+      "first_documented": "2026-11-20",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "Owner reports both visible after K1; Wi-Fi accuracy is still issue 23.",
+        "ro": "Proprietarul raportează ambele vizibile după K1; corectitudinea Wi-Fi rămâne la 23."
+      },
+      "evidence": "K1 owner confirmation",
+      "dependencies": [
+        "GG-ISSUE-14A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-24",
+      "priority": "P3",
+      "title": {
+        "en": "Battery / speaker icon orientation",
+        "ro": "Orientare pictograme baterie / sunet"
+      },
+      "first_documented": "2026-11-25",
+      "status": "HISTORICAL_PASS",
+      "scope": {
+        "en": "Confirmed on C; do not infer battery accuracy or current E orientation from general bar visibility.",
+        "ro": "Confirmată pe C; nu deduce precizia bateriei sau orientarea pe E din vizibilitatea generală a barei."
+      },
+      "evidence": "Build C Weather/menubar",
+      "dependencies": [
+        "GG-ISSUE-30"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-25",
+      "priority": "P3",
+      "title": {
+        "en": "Control Center failure",
+        "ro": "Control Center nefuncțional"
+      },
+      "first_documented": "2026-11-20",
+      "status": "IN_PROGRESS",
+      "scope": {
+        "en": "Next active task: distinguish remaining AIR/Metal failure from Swift ABI (including historical writable key-path crash).",
+        "ro": "Următoarea sarcină activă: separă erorile AIR/Metal rămase de ABI Swift (inclusiv crash-ul istoric writable key-path)."
+      },
+      "evidence": "GG-CONTROLCENTER-R1",
+      "dependencies": [
+        "GG-ISSUE-14",
+        "GG-ISSUE-15",
+        "GG-ISSUE-20"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-26",
+      "priority": "P3",
+      "title": {
+        "en": "Weather launch crash",
+        "ro": "Crash la lansarea Vremea"
+      },
+      "first_documented": "2026-11-19",
+      "status": "HISTORICAL_PASS",
+      "scope": {
+        "en": "C proved stable launch; E requires targeted recheck.",
+        "ro": "C a demonstrat lansarea stabilă; E necesită reverificare punctuală."
+      },
+      "evidence": "Build C Weather",
+      "dependencies": [
+        "GG-ISSUE-20"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-27",
+      "priority": "P3",
+      "title": {
+        "en": "Weather animation and main map",
+        "ro": "Animația și harta mare Vremea"
+      },
+      "first_documented": "2026-11-25",
+      "status": "HISTORICAL_PASS",
+      "scope": {
+        "en": "C owner-confirmed; E not yet certified.",
+        "ro": "Confirmate de proprietar pe C; E necertificat."
+      },
+      "evidence": "Build C Weather",
+      "dependencies": [
+        "GG-ISSUE-14",
+        "GG-ISSUE-20"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-28",
+      "priority": "P3",
+      "title": {
+        "en": "Weather overview mini-map",
+        "ro": "Mini-harta Vremea"
+      },
+      "first_documented": "2026-11-25",
+      "status": "OPEN",
+      "scope": {
+        "en": "Historically incomplete on both GPUs; test after common graphics fixes.",
+        "ro": "Istoric incompletă pe ambele GPU; testează după corecțiile grafice comune."
+      },
+      "evidence": "Build C Weather",
+      "dependencies": [
+        "GG-ISSUE-14",
+        "GG-ISSUE-15"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-29",
+      "priority": "P3",
+      "title": {
+        "en": "Battery preferences crash",
+        "ro": "Crash panou Baterie"
+      },
+      "first_documented": "2026-11-20",
+      "status": "HISTORICAL_PASS",
+      "scope": {
+        "en": "B Calendar/DateComponents bridge fix allowed panel opening; E recurrence must be checked.",
+        "ro": "Puntea Calendar/DateComponents pe B a permis deschiderea panoului; verifică regresia E."
+      },
+      "evidence": "B repair ledger",
+      "dependencies": [
+        "GG-ISSUE-20"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-30",
+      "priority": "P3",
+      "title": {
+        "en": "Battery history charts and indicator accuracy",
+        "ro": "Grafice istoric baterie și precizie indicatori"
+      },
+      "first_documented": "2026-11-20",
+      "status": "OPEN",
+      "scope": {
+        "en": "Panel opening does not prove correct PowerLog/Charts rendering or values.",
+        "ro": "Deschiderea panoului nu demonstrează corectitudinea valorilor sau randării PowerLog/Charts."
+      },
+      "evidence": "B/C battery evidence",
+      "dependencies": [
+        "GG-ISSUE-14",
+        "GG-ISSUE-20",
+        "GG-ISSUE-29"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-31",
+      "priority": "P3",
+      "title": {
+        "en": "Wi-Fi auto-join at login",
+        "ro": "Conectare automată Wi-Fi la login"
+      },
+      "first_documented": "2026-12-02",
+      "status": "OPEN",
+      "scope": {
+        "en": "Manual link works; automatic association not validated.",
+        "ro": "Legătura manuală funcționează; asocierea automată nevalidată."
+      },
+      "evidence": "GG-WIFI / E reports",
+      "dependencies": [
+        "GG-ISSUE-23"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-32",
+      "priority": "P3",
+      "title": {
+        "en": "Wi-Fi reconnection after wake",
+        "ro": "Reconectare Wi-Fi după wake"
+      },
+      "first_documented": "2026-12-02",
+      "status": "OPEN",
+      "scope": {
+        "en": "Test natural reconnection, without artificial reconnect service.",
+        "ro": "Testează reconectarea naturală, fără serviciu artificial de reconectare."
+      },
+      "evidence": "GG-WIFI / E reports",
+      "dependencies": [
+        "GG-ISSUE-31"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-33",
+      "priority": "P3",
+      "title": {
+        "en": "Widgets and system-extension crashes",
+        "ro": "Crash-uri widgeturi și extensii de sistem"
+      },
+      "first_documented": "2026-12-04",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Desktop widget images now reported; remaining widget callback/crash families not closed.",
+        "ro": "Imaginile widgeturilor desktop sunt acum raportate; familiile callback/crash rămase nu sunt închise."
+      },
+      "evidence": "K1 owner report / E diagnostics",
+      "dependencies": [
+        "GG-ISSUE-33A",
+        "GG-ISSUE-20",
+        "GG-ISSUE-22"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-33A",
+      "priority": "P3",
+      "title": {
+        "en": "Missing desktop widget images",
+        "ro": "Lipsa imaginilor widgeturilor desktop"
+      },
+      "first_documented": "2026-12-05",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "Owner confirms desktop widget imagery visible on K1; not a certification of all widget behavior.",
+        "ro": "Proprietarul confirmă imaginile widgeturilor vizibile pe K1; nu certifică toate comportamentele widgeturilor."
+      },
+      "evidence": "K1 owner confirmation",
+      "dependencies": [
+        "GG-ISSUE-14A",
+        "GG-ISSUE-16A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-34",
+      "priority": "P4",
+      "title": {
+        "en": "NTFS / exFAT mounting and boot interaction",
+        "ro": "Montare NTFS / exFAT și interacțiunea cu boot"
+      },
+      "first_documented": "2026-11-19",
+      "status": "OPEN",
+      "scope": {
+        "en": "Reversible automount exclusion historically enabled Setup Assistant; actual filesystem mounting still unvalidated.",
+        "ro": "Excluderea reversibilă de la automount a permis istoric Setup Assistant; montarea efectivă rămâne nevalidată."
+      },
+      "evidence": "A/B engineering",
+      "dependencies": [
+        "GG-ISSUE-02"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-35",
+      "priority": "P4",
+      "title": {
+        "en": "CLT, Clang, linker and LTO",
+        "ro": "CLT, Clang, linker și LTO"
+      },
+      "first_documented": "2026-11-21",
+      "status": "HISTORICAL_PASS",
+      "scope": {
+        "en": "C verified x86_64, ARM64/Universal 2 builds and LTO; retain source recipes, recheck E when needed.",
+        "ro": "C a verificat builduri x86_64, ARM64/Universal 2 și LTO; păstrează rețetele, reverifică E la nevoie."
+      },
+      "evidence": "C toolchain evidence",
+      "dependencies": [
+        "GG-ISSUE-06"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-36",
+      "priority": "P4",
+      "title": {
+        "en": "Xcode GUI / First Launch",
+        "ro": "Xcode GUI / First Launch"
+      },
+      "first_documented": "2026-11-22",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "CLI project builds on C verified; GUI and current E regressions open.",
+        "ro": "Buildurile CLI pe C sunt verificate; GUI și regresiile curente E rămân deschise."
+      },
+      "evidence": "C Xcode",
+      "dependencies": [
+        "GG-ISSUE-35",
+        "GG-ISSUE-20"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-37",
+      "priority": "P4",
+      "title": {
+        "en": "Xcode Simulator / CoreSimulatorService",
+        "ro": "Xcode Simulator / CoreSimulatorService"
+      },
+      "first_documented": "2026-11-23",
+      "status": "OPEN",
+      "scope": {
+        "en": "Actual native service and simulator workflow not validated.",
+        "ro": "Serviciul efectiv și fluxul simulatorului nevalidate."
+      },
+      "evidence": "C Xcode / external references",
+      "dependencies": [
+        "GG-ISSUE-36"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-38",
+      "priority": "P4",
+      "title": {
+        "en": "MacPorts compatibility",
+        "ro": "Compatibilitate MacPorts"
+      },
+      "first_documented": "2026-11-24",
+      "status": "HISTORICAL_PASS",
+      "scope": {
+        "en": "C: 15/15 selected active, 173 distinct active; no claim every port compiled/tested on E.",
+        "ro": "C: 15/15 selectate active, 173 distincte active; fără afirmație de compilare/test individual pe E."
+      },
+      "evidence": "C MacPorts evidence",
+      "dependencies": [
+        "GG-ISSUE-35"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-39",
+      "priority": "P4",
+      "title": {
+        "en": "Universal installer / post-restore APFS expansion",
+        "ro": "Installer universal / extindere APFS post-restaurare"
+      },
+      "first_documented": "2026-12-04",
+      "status": "PLANNED",
+      "scope": {
+        "en": "Physical resize proved; dynamic geometry, conditional GPT repair, backup and validation must be integrated; installer not validated.",
+        "ro": "Redimensionarea fizică demonstrată; integrare necesară a geometriei dinamice, corecției GPT condiționate, backupului și validării; installer nevalidat."
+      },
+      "evidence": "GG-INSTALLER-APFS-RESIZE-R1 / GG-I03",
+      "dependencies": [
+        "GG-ISSUE-04",
+        "GG-ISSUE-05",
+        "GG-ISSUE-06"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-40",
+      "priority": "P4",
+      "title": {
+        "en": "Independent HAO update",
+        "ro": "Actualizare independentă HAO"
+      },
+      "first_documented": "2026-12-01",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "RT2 reconcile prototype 20/20 synthetic; physical transaction/recovery not validated.",
+        "ro": "Prototip RT2 reconcile 20/20 sintetic; tranzacția/recuperarea fizică nevalidate."
+      },
+      "evidence": "GG-I07",
+      "dependencies": [
+        "GG-ISSUE-05",
+        "GG-ISSUE-06",
+        "GG-ISSUE-42"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-41",
+      "priority": "P4",
+      "title": {
+        "en": "Native macOS Software Update / OTA / upgrades",
+        "ro": "Software Update nativ / OTA / upgrade macOS"
+      },
+      "first_documented": "2026-11-30",
+      "status": "PLANNED",
+      "scope": {
+        "en": "Design objective, not delivered compatibility; preserve Data and demonstrate full update/rollback.",
+        "ro": "Obiectiv de proiectare, nu compatibilitate livrată; păstrează Data și demonstrează update/rollback integral."
+      },
+      "evidence": "GG-I08/I09/I10",
+      "dependencies": [
+        "GG-ISSUE-39",
+        "GG-ISSUE-40",
+        "GG-ISSUE-42"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-42",
+      "priority": "P4",
+      "title": {
+        "en": "Dynamic reconciliation of cache families",
+        "ro": "Reconcilierea dinamică a familiilor de cache"
+      },
+      "first_documented": "2026-12-03",
+      "status": "PLANNED",
+      "scope": {
+        "en": "Regenerate only dependencies demonstrably affected; reuse verified cache families, no stale-identity relabeling.",
+        "ro": "Regenerează numai dependențele dovedit afectate; reutilizează cache-urile verificate, fără reetichetare identități vechi."
+      },
+      "evidence": "GG-I01/I07",
+      "dependencies": [
+        "GG-ISSUE-06"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-43",
+      "priority": "P4",
+      "title": {
+        "en": "Restore highest feasible security posture",
+        "ro": "Restabilirea nivelului maxim fezabil de securitate"
+      },
+      "first_documented": "2026-11-30",
+      "status": "PLANNED",
+      "scope": {
+        "en": "Permanent goal; no weakening of authorization to obtain a pass; separately validate platform policy.",
+        "ro": "Obiectiv permanent; fără slăbirea autorizării pentru PASS; validează separat politica platformei."
+      },
+      "evidence": "GG-ARCH-2.3 / security",
+      "dependencies": [
+        "GG-ISSUE-02",
+        "GG-ISSUE-06",
+        "GG-ISSUE-40"
+      ]
+    }
+  ]
+}

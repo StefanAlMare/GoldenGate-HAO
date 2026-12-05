@@ -74,3 +74,16 @@ Before designing, changing, compiling, testing, delivering or applying **any rep
 - Complete this preflight before handing the owner any repair command or requiring physical testing. Check the subsequent foreseeable stages too (including build/link, installation, snapshot selection, boot and rollback as applicable), not merely the immediate failing line. Validate the new delta locally to the extent possible; never make the owner rediscover a known failure by trial and error.
 - Record the concrete precedent and decision in the intervention receipt/checkpoint: exact source or historical reference, what was reused, what was deliberately avoided, what changed and why any new test is necessary. A concise evidence record is enough; do not turn preflight into a report-only task or interrupt independent safe work.
 - If relevant historical evidence cannot be accessed, state the precise gap, use available verified records and recover only the missing evidence needed; do not claim a completed preflight or apply an unsafe speculative repair. Continue authorized independent work immediately. Preserve all original-file, EFI, authorization and recovery safeguards.
+
+## Mandatory problem-register and cleanup delta — 5 December 2026
+
+| Field | Required content |
+|---|---|
+| Issue IDs | Before/after status for affected GG-ISSUE IDs, scope, physical/isolated/historical distinction; reopen on regression |
+| Shared cause / dependencies | Proven boundary and separately measured dependent symptoms; unresolved attribution |
+| Residual artifacts & cleanup | Active necessary / superseded / failed / rollback / unknown, path, evidence, dependency check, withdrawal and rollback; retain useful historical sources off active paths |
+| Proportional verification | Reused receipts, actual changed dependencies, reason for any expensive rehash/rebuild or repeated test |
+| Coordination | Existing/new Claude thread, general chat model, thread model, Effort, Ultracode ON/OFF; actual incremental monitoring read checkpoints and pending gaps |
+| Publication | Bilingual chronology and register delta; no unsupported status, private raw logs or Apple payloads |
+
+Keep working toward the next executable action. Do not use documentation or a full audit to interrupt a safe, active intervention.

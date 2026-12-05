@@ -46,3 +46,16 @@ Apply [Architecture §11](ARCHITECTURE.md#11-two-compatibility-layers--preserve-
 ## Permanent owner objective — dynamic reconciliation of all cache families (2026-12-03)
 
 After Build E has reached stable physical boot and login, research and implement, wherever technically feasible, automatic dependency-aware generation, validation, reuse and invalidation for every cache or derived artifact used by Golden Gate. Extend GG-I01/GG-I07 rather than introduce another updater. Include native dyld shared-cache providers and metadata, HAO AOT and interface units, Metal/AIR pipeline caches, and other relevant derived artifacts. Prefer unchanged-cache reuse, demand-driven or incremental reconciliation and automatic preparation before the first normal boot over full regeneration. Rebuild only what the actual inputs, ABI or format require. Preserve the native route, original macOS/OCLP/PSP, upstream runtime, authorization and recovery safeguards; never relabel incompatible code, weaken verification or claim that all cache types can be regenerated live. A full rebuild remains legitimate where the format requires it. Record demonstrated feasibility and differential tests per cache family. This is a deferred research objective, not permission to delay Build E or to activate an experimental cache.
+
+## 5 December 2026 — active physical development order
+
+Build E/K1 is the current desktop reference, not a production or universal installer release. See [current checkpoint](../build-e/README.md), [chronology](../build-e/CHRONOLOGY.md) and [43-entry living issue register](ISSUES.md). Scoped successes: boot with image, expanded APFS, recovered application-icon visibility, g2 Binary Archive crash elimination and K1 NVIDIA witness; desktop widget imagery now reported. The old 30 November reference above is historical.
+
+1. Preserve the bootable g2/K1 references and source evidence; regressions in boot/authentication preempt other work.
+2. **Now — GG-CONTROLCENTER-R1 / GG-ISSUE-25:** separate remaining Metal/AIR and Swift failures using existing evidence. Reconcile R4's individual Boolean effect only through a safe, proportionate comparison.
+3. Recheck actual remaining Dock/window interactions, menu-bar indicators, Weather mini-map, battery charts and widget/service failure families after shared repairs. Close each separately.
+4. Wi-Fi correct state, auto-join and wake; independent SecurityAgent, GMUX/hot-unplug, filesystem and performance issues according to measured impact. Security invariants apply throughout.
+5. GG-I01/I07 consolidate the demonstrated HAO modules and reconcile caches; GG-I03 installer includes **GG-INSTALLER-APFS-RESIZE-R1** after restoration. Dynamic physical geometry/target checks, off-target GPT backup, conditional GPT repair only on demonstrated inconsistency, normal APFS expansion, preservation of identifiers/other partitions, integrity and boot checks. Do not shrink an expanded APFS container by blindly restoring an old GPT.
+6. GG-I08/I09/I10 independent update/upgrade tests with Data preservation, authorization and recovery. No OTA/upgrade PASS from a desktop milestone.
+
+The previously published installer/update gates remain open as listed. The current issue status is the living register rather than the historical build narrative.

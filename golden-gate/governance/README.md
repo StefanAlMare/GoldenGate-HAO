@@ -7,12 +7,17 @@ This directory is the project-wide, versioned coordination layer. The current de
 | Document | English | Română |
 |:--|:--|:--|
 | Agent entry point | [AGENTS](../../AGENTS.md) | [AGENTS RO](../../AGENTS.ro.md) |
-| Architecture contract | [GG-ARCH-2.2](ARCHITECTURE.md) | [GG-ARCH-2.2 RO](ARCHITECTURE.ro.md) |
+| Architecture contract | [GG-ARCH-2.3](ARCHITECTURE.md) | [GG-ARCH-2.3 RO](ARCHITECTURE.ro.md) |
 | Roadmap / evidence gates | [Roadmap](ROADMAP.md) | [Foaie de parcurs](ROADMAP.ro.md) |
 | Cross-session checkpoint | [Handover](HANDOVER.md) | [Handover RO](HANDOVER.ro.md) |
 | External research and credits | [Register](EXTERNAL-RESEARCH.md) | [Registru](EXTERNAL-RESEARCH.ro.md) |
+| Living issue register | [Issues](ISSUES.md) | [Probleme](ISSUES.ro.md) |
+| Build E | [Checkpoint](../build-e/README.md) | [Checkpoint RO](../build-e/README.ro.md) |
+| Build E chronology | [Chronology](../build-e/CHRONOLOGY.md) | [Cronologie](../build-e/CHRONOLOGY.ro.md) |
 
-**Current contract: GG-ARCH-2.2 (2026-12-01)** — essential condition: report plus concrete forward action, active blocker resolution and progress within authorization. Retains the dynamic security and update policy of GG-ARCH-2.1 in full.
+**Current contract: GG-ARCH-2.3 (2026-12-02), E0 and 2026-12-05 addendum** — [Build E strategy](../build-e/README.md), [living issue register](ISSUES.md) and [chronology](../build-e/CHRONOLOGY.md). All previous safeguards retained.
+
+**Previous revision: GG-ARCH-2.2 (2026-12-01)** — essential condition: report plus concrete forward action, active blocker resolution and progress within authorization. Retains the dynamic security and update policy of GG-ARCH-2.1 in full.
 
 **Previous revision: GG-ARCH-2.1 (2026-12-01)** — dynamic security and updates, real target discovery/reconciliation, risk-proportionate checks and continuous development. Preserve authorization, integrity, original OCLP/PSP and validation criteria.
 
