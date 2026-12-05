@@ -8,32 +8,32 @@ Independent development of [lythka's HAO](https://github.com/lythka/hao-patcher)
 
 **ENGLISH** &nbsp; | &nbsp; [**ROMÂNĂ**](README.ro.md)
 
-![Build E](https://img.shields.io/badge/BUILD-E%20%2F%20K1-247a5a?style=flat-square) ![macOS](https://img.shields.io/badge/macOS-27.2.1%20%2F%2026B131-315d85?style=flat-square) ![Installer](https://img.shields.io/badge/INSTALLER-NOT_VALIDATED-b77d31?style=flat-square) ![Update](https://img.shields.io/badge/OTA-NOT_VALIDATED-b77d31?style=flat-square)
+![Build E](https://img.shields.io/badge/BUILD-E%20%2F%20K1c-247a5a?style=flat-square) ![macOS](https://img.shields.io/badge/macOS-27.2.1%20%2F%2026B131-315d85?style=flat-square) ![Installer](https://img.shields.io/badge/INSTALLER-NOT_VALIDATED-b77d31?style=flat-square) ![Update](https://img.shields.io/badge/OTA-NOT_VALIDATED-b77d31?style=flat-square)
 
-**Public checkpoint: 5 December 2026 · 02:40 EET**
+**Public checkpoint: 5 December 2026 · 05:25 EET**
 
-[**Current status**](#current-status) · [**Project philosophy**](#project-philosophy) · [**Builds A–E**](#builds-ae) · [**Chronology**](#development-chronology) · [**Issue register**](#living-issue-register) · [**Gallery**](#photo-gallery) · [**Technical dossiers**](#technical-dossiers)
+[**Current status**](#current-status) · [**Project philosophy**](#project-philosophy) · [**Builds A–E**](#builds-ae) · [**Chronology**](#development-chronology) · [**Issue register**](#living-issue-register) · [**Gallery**](#photo-gallery) · [**Technical dossiers**](#technical-dossiers) · [**Credits**](#people-contributors-and-acknowledgements)
 
 </div>
 
 ## Current status
 
-**Build E / K1 is the active development reference.** On MacBookPro9,1 (15-inch, Mid 2012, Ivy Bridge, Intel HD 4000 + NVIDIA GeForce GT 650M, GMUX), the system boots with an image and reaches the desktop. The g2 and K1 repairs restored visible functionality through HAO, with no reported changes to original macOS, OCLP, PSP or EFI in these transactions.
+**Build E / K1c is the active development reference.** On MacBookPro9,1 (15-inch, Mid 2012, Ivy Bridge, Intel HD 4000 + NVIDIA GeForce GT 650M, GMUX), the system boots with an image and reaches the desktop. After the K1/K1b regression, the HAO GPU-initialization-order correction restored icons, with persistence through normal restart and cold boot. The K1c intervention changed a single HAO library, with no reported direct changes to original macOS, OCLP/PSP or EFI within that transaction.
 
 | Milestone | Reported result | Remaining limit |
 |---|---|---|
-| Boot and login | ✅ Image and desktop | SecurityAgent and extended stability |
+| Boot and login | ✅ Image and desktop; K1c restart and cold boot | SecurityAgent and extended stability |
 | SSD capacity | ✅ APFS 51.3 → 255.85 GB | Installer automation |
-| Binary Archive | ✅ g2: 84/84 isolated tests; IconServicesAgent no longer crash-loops | Not certification of all Metal archives |
-| NVIDIA graphics | ✅ K1: controlled 4/4 attachment oracle; Bluetooth/Wi-Fi glyphs 341/417 alpha pixels | Intel/general graphics coverage remains open |
-| Desktop | ✅ Finder, Dock, Applications and Settings icons; widget imagery and menu-bar glyphs restored, as reported by owner | Control Center, Wi-Fi state and long-run stability |
+| Binary Archive | ✅ g2: 84/84 isolated tests; IconServicesAgent stable within reported scope; g2 retained | Not certification of all Metal archives |
+| Intel + NVIDIA graphics | ✅ K1c: Intel 4/4 in both load orders, NVIDIA 4/4; glyphs 341/417 alpha pixels | Scoped oracle, not complete Metal coverage |
+| Desktop | ✅ Finder, Dock, Applications, Settings and wireless glyphs persist through restart and cold boot, owner confirmed | Fresh-icon/service-relaunch tests not run; Control Center, Wi-Fi accuracy and long-run stability |
 | Update and upgrade | ◇ Common HAO strategy and GG-I07 prototype | No physically validated macOS OTA or upgrade |
 
-**NOW — GG-ISSUE-25: Control Center.** Separate Metal/AIR from Swift ABI failures while preserving g2/K1 and working boot. Individual causal validation of the IconServices R4 Boolean fix remains open.
+**NOW — GG-ISSUE-25: Control Center.** Preserve K1c; investigate the reported `swift_setAtWritableKeyPath` SIGSEGV, beginning with runtime/interface/thunk/ABI/AOT coherence. Individual causal validation of the R4 Boolean fix remains open.
 
-[Build E physical dossier](golden-gate/build-e/README.md) · [Detailed register](golden-gate/governance/ISSUES.md)
+[Build E physical dossier](golden-gate/build-e/README.md) · [K1c icon-persistence technical dossier](golden-gate/build-e/ICON-PERSISTENCE-K1c.md) · [Detailed register](golden-gate/governance/ISSUES.md)
 
-> Recent E results are recorded from executor receipts and owner observations. Raw K1 logs and the new E screenshot have not yet been published; these are not an independent full-disk audit or a universal compatibility claim.
+> K1c results are based on the executor handover and the owner's 05:25 physical acceptance. Raw receipts and the new screenshot are not published. EFI changed separately outside the HAO interventions; no claim of EFI identity across the whole interval is made. This is not an independent full-disk audit or universal compatibility claim.
 
 ---
 
@@ -43,7 +43,7 @@ Independent development of [lythka's HAO](https://github.com/lythka/hao-patcher)
 
 ![Build D to E strategy](golden-gate/images/project/strategy-en.svg)
 
-Build D demonstrated useful functionality through experiments across multiple layers, including HAO, macOS and OCLP/PSP components (the documented PSP 3802 example). Build E recovers those achievements from original inputs rather than reinstating the entire D modification set. We do not assume the complete D and E feature matrices are identical.
+Build D demonstrated useful functionality through experiments across multiple layers, including HAO, macOS and OCLP/PSP components (the documented PSP 3802 example). Build E recovers those achievements from original inputs rather than reinstating the entire D modification set. The complete D and E feature matrices are not assumed identical.
 
 - **Original macOS, OCLP and PSP:** protected inputs and payloads; no direct edits of original files in the current E workstream.
 - **HAO:** the sole routinely maintained software compatibility variable. Repair common boundaries rather than patching each application. One major modular package with reconciled recipes, dependencies and rollback.
@@ -66,13 +66,13 @@ This is a system-level compatibility strategy, not a claim that the HAO disk is 
 | **[B](golden-gate/REGISTRU-TEHNIC-B.md)** | 19–20 Nov 2026 | Dual-GPU operation and direct display switching observed. Historical Finder, Dock, window-dragging and Battery fixes; 16/16 NVIDIA pixels in the simple Metal witness. |
 | **[C](golden-gate/build-c/README.md)** | 21–25 Nov 2026 | 77 hardlinks recovered; Clang, LTO, Xcode CLI and MacPorts work in tested scope. Weather animation and main map recovered; mini-map incomplete. |
 | **[D](golden-gate/build-e/CHRONOLOGY.md)** | 30 Nov–1 Dec 2026 | Kepler framebuffer, DestinationRead, AIR and Swift/Metal ABI research; important controlled rendering results, but modifications across HAO and protected-input layers made maintenance harder. |
-| **[E](golden-gate/build-e/README.md)** | 2–5 Dec 2026 | Clean-input E0, recovered login image, APFS expansion, g2 archive fix and K1 desktop recovery. Systemic HAO adaptation is the ongoing development direction. |
+| **[E](golden-gate/build-e/README.md)** | 2–5 Dec 2026 | Clean-input E0, recovered login image, APFS expansion, g2 archive fix and persistent K1c desktop recovery. Systemic HAO adaptation is the ongoing development direction. |
 
 Earlier builds remain research and regression references, not packages to copy automatically over E.
 
 ## Development chronology
 
-From hardware adaptation through the E/K1 checkpoint. Explicit times are Romanian local time; failed attempts are retained to avoid repeating them.
+From hardware adaptation through the E/K1c checkpoint. Explicit times are Romanian local time; failed attempts are retained to avoid repeating them.
 
 | Date | Milestone | Result |
 |---|---|---|
@@ -98,6 +98,9 @@ From hardware adaptation through the E/K1 checkpoint. Explicit times are Romania
 | 2026-12-05, 01:49 EET onward | GG-METAL-KEPLER-R1 / K1 | Build PASS, preflight/application PASS reported; snapshot 89B73D94-33AA-4ACE-AEEB-6F25F4ADE73A, g2 rollback preserved. Three HAO files changed, original components left untouched per receipt. |
 | 2026-12-05, 02:11 EET | K1 physical oracle | Repeatable NVIDIA 4/4, 341/417 pixels; g2/kill-switch control 0/4. Intel 0/4 pre-existing on this oracle; Binary Archive behavior unchanged. No general Intel failure/pass conclusion from this test. |
 | 2026-12-05, by 02:40 EET | Desktop milestone / next action | Owner-confirmed Finder, Dock, Applications, Settings, menu-bar and desktop widget imagery; Bluetooth/Wi-Fi visible, hot corners work. Control Center still fails, Wi-Fi icon incorrect, SecurityAgent separate. Next task GG-CONTROLCENTER-R1; public issue register and update-oriented strategy checkpoint. |
+| 2026-12-05, after K1 restart | GG-ICON-PERSISTENCE-R1 / K1, K1b | K1 arming refused with Intel class already loaded (result=6); K1b removed the refusal but restored the Intel methods changed by the D lowerer, leaving Intel oracle 0/4. Blank images entered the caches. |
+| 2026-12-05, 04:16–04:22 EET | K1c | Corrected driver initialization order and retained Intel lowering hooks; only libGGKeplerFramebuffer.dylib changed in the reported application. Intel 4/4 in both orders, NVIDIA 4/4, glyphs 341/417; g2 unchanged. Snapshot 71BD809E… |
+| 2026-12-05, 04:50–05:25 EET | Icon persistence / owner acceptance | One cleanup of prior invalid icon/Dock cache artifacts; normal restart and cold boot PASS without further resets. Owner closes GG-ICON-PERSISTENCE-R1 at 05:25. Fresh-icon and service-relaunch tests not executed. Control Center Swift key-path crash is next. |
 
 [Build E chronology dossier](golden-gate/build-e/CHRONOLOGY.md) · [Full Build C chronology](golden-gate/build-c/CHRONOLOGY.md) · [A/B history](golden-gate/ISTORIC-A-B.md)
 
@@ -118,7 +121,7 @@ Authentic dated screenshots from MacBookPro9,1 — not generated images and not 
 </tr>
 </table>
 
-**[View all 11 authentic screenshots](golden-gate/GALLERY.md)** · The new Build E/K1 screenshot will be added when supplied. The historical screenshots above are not presented as E evidence.
+**[View all 11 authentic screenshots](golden-gate/GALLERY.md)** · The new Build E/K1c screenshot will be added when supplied. The historical screenshots above are not presented as E evidence.
 
 ---
 
@@ -126,19 +129,19 @@ Authentic dated screenshots from MacBookPro9,1 — not generated images and not 
 
 ![Status of the 50 tracked entries](golden-gate/images/project/progress-en.svg)
 
-43 main entries and 7 subissues. **7 scoped closures**, 31 active or partial items, 8 historical achievements to recheck on E, and 4 planned objectives. This is not a macOS-completion percentage. The full checklist is displayed directly below with stable IDs: strike through only what is confirmed, and reopen the same ID on regression.
+43 main entries and 7 subissues. **7 scoped closures**, 31 active or partial items, 8 historical achievements to recheck on E, and 4 planned objectives. This is not a macOS-completion percentage. K1/K1b regression and K1c re-closure of 07/23A are recorded in the chronology. The full checklist is displayed directly below with stable IDs: strike through only what is confirmed, and reopen the same ID on regression.
 
 ### Resolved on the current configuration
 
 | ID | Resolved issue | Scoped evidence |
 |---|---|---|
-| GG-ISSUE-01 | ~~Black screen before login~~ | ✅ Boot with image on current E/K1. |
+| GG-ISSUE-01 | ~~Black screen before login~~ | ✅ Boot with image, normal restart and cold boot on K1c. |
 | GG-ISSUE-04 | ~~Restored APFS container too small~~ | ✅ 51.3 → 255.85 GB; integrity and subsequent boot. |
-| GG-ISSUE-07 | ~~Generic or missing Finder/application icons~~ | ✅ Owner-confirmed Finder and application-icon visibility on K1. |
-| GG-ISSUE-14A | ~~Kepler lowering: isolated attachment and glyph oracle~~ | ✅ Controlled NVIDIA witness: 4/4 attachments. |
+| GG-ISSUE-07 | ~~Generic or missing Finder/application icons~~ | ✅ Owner-confirmed restart and cold-boot persistence, no further cache resets. |
+| GG-ISSUE-14A | ~~Kepler lowering: isolated attachment and glyph oracle~~ | ✅ K1c oracle: Intel 4/4 in both orders, NVIDIA 4/4. |
 | GG-ISSUE-16A | ~~Binary Archive sliceIDForDevice abort~~ | ✅ User IconServicesAgent stabilized; no recurrence in reported boot window. |
-| GG-ISSUE-23A | ~~Missing Wi-Fi / Bluetooth glyph visibility~~ | ✅ Symbols visible; Wi-Fi accuracy still open. |
-| GG-ISSUE-33A | ~~Missing desktop widget images~~ | ✅ Desktop widget imagery visible; other widget failures remain open. |
+| GG-ISSUE-23A | ~~Missing Wi-Fi / Bluetooth glyph visibility~~ | ✅ Persistent glyph visibility on K1c; Wi-Fi accuracy remains open. |
+| GG-ISSUE-33A | ~~Missing desktop widget images~~ | ✅ Scoped widget imagery recovery on K1; Photos remains open under 33. |
 
 ### Remaining issues — development order
 
@@ -208,7 +211,7 @@ These fixes were demonstrated on earlier builds. Reuse their solutions and evide
 
 ## What comes next
 
-1. **Control Center:** the first remaining Metal/AIR/Swift boundary, without losing the working desktop.
+1. **Control Center:** the reported Swift key-path crash; first reconcile HAO interface and thunk compatibility, without losing K1c.
 2. **Complete interface:** reassess Dock, windows, widgets, Weather and Battery after shared repairs; validate each issue separately.
 3. **Hardware and services:** correct Wi-Fi state, auto-join and wake, GMUX/HDMI, storage, stability and performance.
 4. **Lifecycle:** modular HAO consolidation, blank-SSD installer (including dynamic APFS expansion), independent HAO update, then macOS updates/upgrades with Data preserved and demonstrated rollback.
@@ -225,6 +228,7 @@ The front page shows project evolution and status. ABI details, hashes, inventor
 | [A/B chronology and repair ledger](golden-gate/ISTORIC-A-B.md) | [Repair ledger](golden-gate/REGISTRU-TEHNIC-B.md) · original attempts and measurements |
 | [Build C dossier](golden-gate/build-c/README.md) | Clang, Xcode, LTO, MacPorts, Weather, APFS |
 | [Build E dossier](golden-gate/build-e/README.md) | Current milestone, active HAO lineage, evidence scope and recovery |
+| [K1c icon-persistence dossier](golden-gate/build-e/ICON-PERSISTENCE-K1c.md) | K1/K1b cause, dual-GPU initialization, HAO recipe and restart/cold-boot evidence |
 | [Detailed E chronology](golden-gate/build-e/CHRONOLOGY.md) | Dated interventions, failed attempts, tests and milestones |
 | [Detailed issue register](golden-gate/governance/ISSUES.md) | Evidence and dependencies per issue; [structured JSON](golden-gate/governance/ISSUES.json) |
 | [Architecture contract](golden-gate/governance/ARCHITECTURE.md) | GG-ARCH-2.3 / E0 / 5 Dec addendum |
@@ -236,11 +240,31 @@ The front page shows project evolution and status. ABI details, hashes, inventor
 | [Original construction archive](golden-gate/etape-a/INDEX.md) | Historical scripts and construction records |
 | [Previous detailed front page](golden-gate/HISTORICAL-OVERVIEW.md) | Archived presentation retained without data loss |
 
-## People and credits
+## People, contributors and acknowledgements
 
-[**lythka**](https://github.com/lythka/hao-patcher) — creator of HAO and the Golden Gate-on-Intel foundation. [**StefanAlMare**](https://github.com/StefanAlMare) — project direction, MacBookPro9,1 adaptation, physical tests and confirmations. Codex (OpenAI) — earlier implementation assistance; ChatGPT — current coordination; Claude — scoped implementation and research. Dortania, Acidanthera and other upstream contributors are credited in [NOTICE.md](NOTICE.md).
+**Project ownership and attribution — updated 5 December 2026.** This is an individual project by StefanAlMare, with AI-assisted engineering and independent upstream/external research. The AI roles below describe assistance, not additional human maintainers or ownership.
 
-Independent external research: [KGP / HAO-X299](https://github.com/kgp-macPro/HAO-X299), [henriquejsza / Vostro 3520](https://github.com/henriquejsza/hao-patcher/tree/vostro3520), and other authors in the [external research register](golden-gate/governance/EXTERNAL-RESEARCH.md). References are not claims of imported code or independently reproduced support.
+| Dated record | Person or tool | Role / contribution |
+|---|---|---|
+| 15 Nov 2026 onward | [lythka / HAO contributors](https://github.com/lythka/hao-patcher) | **Original upstream foundation used:** HAO patcher, [runtime](https://github.com/lythka/hao-runtime), [assets](https://github.com/lythka/hao-assets), Intel execution and compatibility infrastructure. Original attribution and licenses retained. |
+| 17 Nov 2026 onward | [**StefanAlMare**](https://github.com/StefanAlMare) | **Project creator and owner:** independent adaptation, strategy, decisions, hardware validation and acceptance; authorship of the project's original repairs. |
+| November 2026 (A–D historical work) | [Dortania / OCLP](https://github.com/dortania/OpenCore-Legacy-Patcher) and [Acidanthera / OpenCore](https://github.com/acidanthera/OpenCorePkg) | **Upstream components used:** legacy hardware support and boot infrastructure. Their own notices and terms remain applicable. |
+| November 2026 | Codex (OpenAI) | Earlier AI implementation and engineering assistance. |
+| 4 Dec 2026 onward | **ChatGPT (OpenAI) — AI project coordinator** | Architecture, technical strategy, task prioritization, external/upstream research synthesis, evidence review, acceptance guidance and project documentation. |
+| 4 Dec 2026 onward | **Claude (Anthropic) — AI implementation engineer** | Scoped technical research, source implementation, compilation, diagnostic tests and delivery receipts; physical application/acceptance stays with the owner. |
+
+### Independent research consulted or used as technical inspiration
+
+| Documented review | Author / source | Specific contribution and attribution |
+|---|---|---|
+| 24–30 Nov 2026 | [henriquejsza / Vostro 3520](https://github.com/henriquejsza/hao-patcher/tree/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c) | Iris Xe and no-root Intel assembly, mount paths and KC provenance; reference/candidate, not a local code-import claim. |
+| 29–30 Nov; 5 Dec 2026 | [KGP / HAO-X299](https://github.com/kgp-macPro/HAO-X299) | X299-specific compatibility and independent evidence; [5 Dec report](https://github.com/kgp-macPro/HAO-X299/blob/555ffe724b5c8e1fdcd9ba657d7263d6b3fafcab/docs/DECEMBER-5-BREAKTHROUGH.md) motivates Control Center interface/thunk reconciliation. KGP retains attribution to StefanAlMare for the original MBP91 desktop/APFS fixes. |
+| 1–4 Dec 2026 | [Moon Tran / macOS27-HacktinMac](https://github.com/minhnhan-tran/macOS27-HacktinMac) | Swift Optional ABI, Metal/AIR/framebuffer and Polaris findings consulted for differential diagnostics; no AMD payload transplant or new code import asserted. |
+| 2 Dec 2026 | [Trung Kiên / GoldenGateGlassBackport](https://github.com/trungkiengrxer/GoldenGateGlassBackport) | Independent Metal/QuartzCore reflection and differential ABI/rendering harness; methodological reference. |
+| 2–4 Dec 2026 | [Tarek Wasfy / Intel-Hao-Xcode27](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26) | Swift metadata packs, embedding and XPC/toolchain compatibility; examined for future HAO reconciliation, not represented as incorporated code. |
+| 3–4 Dec 2026 | [JulioNectar / XPS13Plus Iris Xe](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe) | Metal private descriptor ABI and native compiler/plugin-boundary research; reference for diagnosis, no Iris Xe patch import. |
+
+[Detailed dated research/provenance record](golden-gate/governance/EXTERNAL-RESEARCH.md) · [Third-party notices and licenses](NOTICE.md). Research acknowledgement does not imply code import, endorsement, joint ownership or reproduced hardware compatibility. Any actual future import must identify the exact source, revision, files, license and author credit. K1c is recorded as the project's own HAO repair; the X299 Control Center report is a separate later research direction, not its source.
 
 > **Independent experimental research.** Not affiliated with Apple. No Apple IPSWs, installers, macOS images or proprietary Apple components are redistributed. Success on MacBookPro9,1 is not proof of universal Intel compatibility.
 

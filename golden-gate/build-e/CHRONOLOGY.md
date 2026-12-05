@@ -2,7 +2,7 @@
 
 **English** · [Română](CHRONOLOGY.ro.md) · [Build E](README.md) · [Register](../governance/ISSUES.md)
 
-Checkpoint 5 December 2026, 02:40 EET. Times are Romanian local time when specified; approximate dates are not converted into invented timestamps. Failed attempts and historical results are retained; recent E receipts are executor/owner reports, not published raw logs.
+Checkpoint 5 December 2026, 05:25 EET. Times are Romanian local time when specified; approximate dates are not converted into invented timestamps. Failed attempts and historical results are retained; recent E receipts are executor/owner reports, not published raw logs.
 
 | Date | Stage | Result and limits |
 |---|---|---|
@@ -23,5 +23,10 @@ Checkpoint 5 December 2026, 02:40 EET. Times are Romanian local time when specif
 | 2026-12-05, 01:49 EET onward | GG-METAL-KEPLER-R1 / K1 | Build PASS, preflight/application PASS reported; snapshot 89B73D94-33AA-4ACE-AEEB-6F25F4ADE73A, g2 rollback preserved. Three HAO files changed, original components left untouched per receipt. |
 | 2026-12-05, 02:11 EET | K1 physical oracle | Repeatable NVIDIA 4/4, 341/417 pixels; g2/kill-switch control 0/4. Intel 0/4 pre-existing on this oracle; Binary Archive behavior unchanged. No general Intel failure/pass conclusion from this test. |
 | 2026-12-05, by 02:40 EET | Desktop milestone / next action | Owner-confirmed Finder, Dock, Applications, Settings, menu-bar and desktop widget imagery; Bluetooth/Wi-Fi visible, hot corners work. Control Center still fails, Wi-Fi icon incorrect, SecurityAgent separate. Next task GG-CONTROLCENTER-R1; public issue register and update-oriented strategy checkpoint. |
+| 2026-12-05, after K1 restart | GG-ICON-PERSISTENCE-R1 / K1, K1b | K1 arming refused with Intel class already loaded (result=6); K1b removed the refusal but restored the Intel methods changed by the D lowerer, leaving Intel oracle 0/4. Blank images entered the caches. |
+| 2026-12-05, 04:16–04:22 EET | K1c | Corrected driver initialization order and retained Intel lowering hooks; only libGGKeplerFramebuffer.dylib changed in the reported application. Intel 4/4 in both orders, NVIDIA 4/4, glyphs 341/417; g2 unchanged. Snapshot 71BD809E… |
+| 2026-12-05, 04:50–05:25 EET | Icon persistence / owner acceptance | One cleanup of prior invalid icon/Dock cache artifacts; normal restart and cold boot PASS without further resets. Owner closes GG-ICON-PERSISTENCE-R1 at 05:25. Fresh-icon and service-relaunch tests not executed. Control Center Swift key-path crash is next. |
+
+[K1c technical dossier](ICON-PERSISTENCE-K1c.md).
 
 **Historical public references:** [A/B](../ISTORIC-A-B.md) · [B ledger](../REGISTRU-TEHNIC-B.md) · [C chronology](../build-c/CHRONOLOGY.md) · [C Weather](../build-c/WEATHER-MENUBAR-20261125.md) · [GG-I07](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md).

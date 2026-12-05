@@ -49,10 +49,10 @@ După stabilizarea pornirii fizice și autentificării Build E, cercetează și 
 
 ## 5 decembrie 2026 — ordinea dezvoltării fizice active
 
-Build E/K1 este referința desktop actuală, nu release de producție sau installer universal. Vezi [checkpointul actual](../build-e/README.ro.md), [cronologia](../build-e/CHRONOLOGY.ro.md) și [registrul viu cu 43 puncte principale](ISSUES.ro.md). Succese delimitate: boot cu imagine, APFS extins, vizibilitate pictograme recuperată, eliminarea crash-ului Binary Archive g2 și martorul NVIDIA K1; imagini widgeturi desktop raportate. Referința de 30 noiembrie de mai sus este istorică.
+Build E/K1c este referința desktop actuală, nu release de producție sau installer universal. Vezi [checkpointul actual](../build-e/README.ro.md), [cronologia](../build-e/CHRONOLOGY.ro.md) și [registrul viu cu 43 puncte principale](ISSUES.ro.md). Succese delimitate: boot cu imagine, APFS extins, vizibilitate pictograme recuperată, eliminarea crash-ului Binary Archive g2 și oracolul Intel/NVIDIA K1c, cu persistența pictogramelor la restart/cold boot; imagini widgeturi desktop raportate. Referința de 30 noiembrie de mai sus este istorică.
 
-1. Conservă referințele bootabile g2/K1 și dovezile sursă; regresiile boot/autentificare trec înaintea celorlalte lucrări.
-2. **Acum — GG-CONTROLCENTER-R1 / GG-ISSUE-25:** separă eșecurile Metal/AIR rămase de Swift folosind dovezile existente. Reconciliază efectul individual boolean R4 numai printr-o comparație sigură și proporțională.
+1. Conservă referințele bootabile g2/K1c și dovezile sursă; regresiile boot/autentificare trec înaintea celorlalte lucrări.
+2. **Acum — GG-CONTROLCENTER-R1 / GG-ISSUE-25:** verifică întâi coerența runtime/interfețe/thunk-uri HAO, apoi separă crash-ul Swift key-path raportat de eșecurile Metal/AIR independente. Reconciliază efectul individual boolean R4 numai printr-o comparație sigură și proporțională.
 3. Reverifică interacțiunile Dock/ferestre efectiv rămase, indicatorii barei, mini-harta Vremea, graficele bateriei și familiile de crash widgeturi/servicii după reparațiile comune. Închide fiecare separat.
 4. Stare Wi-Fi corectă, auto-join și wake; probleme SecurityAgent, GMUX/hot-unplug, sisteme de fișiere și performanță independente după impactul măsurat. Invariantele securității se aplică permanent.
 5. GG-I01/I07 consolidează modulele HAO demonstrate și reconciliază cache-urile; installerul GG-I03 include **GG-INSTALLER-APFS-RESIZE-R1** după restaurare. Verificări dinamice geometrie/țintă, backup GPT în afara țintei, corecție GPT condiționată de inconsistența demonstrată, extindere APFS normală, conservare identificatori/alte partiții, verificări integritate și boot. Nu micșora un container APFS extins prin restaurarea oarbă a GPT vechi.

@@ -2,7 +2,7 @@
 
 [English](CHRONOLOGY.md) · **Română** · [Build E](README.ro.md) · [Registru](../governance/ISSUES.ro.md)
 
-Checkpoint 5 decembrie 2026, 02:40 EET. Orele sunt ora României când sunt precizate; datele aproximative nu sunt transformate în timestampuri inventate. Păstrăm încercările eșuate și rezultatele istorice; bonurile E recente sunt raportări ale executorului/proprietarului, nu jurnale brute publicate.
+Checkpoint 5 decembrie 2026, 05:25 EET. Orele sunt ora României când sunt precizate; datele aproximative nu sunt transformate în timestampuri inventate. Păstrăm încercările eșuate și rezultatele istorice; bonurile E recente sunt raportări ale executorului/proprietarului, nu jurnale brute publicate.
 
 | Data | Etapă | Rezultat și limite |
 |---|---|---|
@@ -23,5 +23,10 @@ Checkpoint 5 decembrie 2026, 02:40 EET. Orele sunt ora României când sunt prec
 | 2026-12-05, 01:49 EET onward | GG-METAL-KEPLER-R1 / K1 | Build PASS, preflight/aplicare PASS raportate; snapshot 89B73D94-33AA-4ACE-AEEB-6F25F4ADE73A, rollback g2 conservat. Trei fișiere HAO modificate, componente originale neatinse conform bonului. |
 | 2026-12-05, 02:11 EET | K1 physical oracle | NVIDIA repetabil 4/4, 341/417 pixeli; martor g2/kill-switch 0/4. Intel 0/4 preexistent în acest oracol; comportament Binary Archive neschimbat. Nu deduce verdict general Intel din acest test. |
 | 2026-12-05, by 02:40 EET | Desktop milestone / next action | Confirmare proprietar Finder, Dock, Aplicații, Setări, bara de meniu și imagini widgeturi desktop; Bluetooth/Wi-Fi vizibile, colțuri active funcționale. Control Center încă FAIL, icon Wi-Fi incorect, SecurityAgent separat. Următoarea sarcină GG-CONTROLCENTER-R1; registru public și checkpoint al strategiei de update. |
+| 2026-12-05, după restartul K1 | GG-ICON-PERSISTENCE-R1 / K1, K1b | K1 refuza armarea când clasa Intel era deja încărcată (result=6); K1b a eliminat refuzul, dar a restaurat metodele Intel schimbate de lowererul D, lăsând oracolul Intel 0/4. Imaginile goale au intrat în cache. |
+| 2026-12-05, 04:16–04:22 EET | K1c | Corecția ordinii inițializării driverelor și păstrarea hook-urilor Intel; numai libGGKeplerFramebuffer.dylib schimbată în aplicarea raportată. Intel 4/4 în ambele ordini, NVIDIA 4/4, simboluri 341/417; g2 neschimbat. Snapshot 71BD809E… |
+| 2026-12-05, 04:50–05:25 EET | Persistență pictograme / acceptare proprietar | O singură curățare a artefactelor cache invalide anterioare; restart normal și cold boot PASS fără alte resetări. Proprietarul închide GG-ICON-PERSISTENCE-R1 la 05:25. Probele icon nou și relansare servicii neexecutate. Urmează crash-ul Swift key-path Control Center. |
+
+[Dosarul K1c](ICON-PERSISTENCE-K1c.ro.md).
 
 **Referințe publice istorice:** [A/B](../ISTORIC-A-B.md) · [B ledger](../REGISTRU-TEHNIC-B.md) · [C chronology](../build-c/CHRONOLOGY.ro.md) · [C Weather](../build-c/WEATHER-MENUBAR-20261125.ro.md) · [GG-I07](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md).

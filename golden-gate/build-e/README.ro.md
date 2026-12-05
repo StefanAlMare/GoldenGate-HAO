@@ -1,6 +1,6 @@
 # Build E — referința de compatibilizare orientată către update-uri
 
-**5 decembrie 2026 · 02:40 EET · referință fizică: MacBookPro9,1 (Mid 2012, 15″), Intel HD 4000 + GeForce GT 650M, Golden 27.2.1 (26B131)**
+**5 decembrie 2026 · 05:25 EET · referință fizică: MacBookPro9,1 (Mid 2012, 15″), Intel HD 4000 + GeForce GT 650M, Golden 27.2.1 (26B131)**
 
 [English](README.md) · **Română** · [Cronologie](CHRONOLOGY.ro.md) · [Registrul problemelor](../governance/ISSUES.ro.md) · [Pagina proiectului](../../README.ro.md)
 
@@ -16,14 +16,14 @@ Un singur pachet HAO modular și versionat trebuie să susțină install, verify
 
 | Domeniu | Rezultat raportat | Limită rămasă |
 |---|---|---|
-| Boot și login | Imagine și desktop recuperate; snapshot K1 89B73D94-33AA-4ACE-AEEB-6F25F4ADE73A | Acoperirea regresiilor viitoare boot/GMUX și SecurityAgent |
+| Boot și login | Imagine și desktop recuperate; snapshot K1c 71BD809E…; restart și cold boot PASS | Acoperirea regresiilor viitoare boot/GMUX și SecurityAgent |
 | Capacitate disc | APFS 51,3 GB → 255,85 GB; 204,6 GB liberi imediat după extindere; fsck_apfs exit 0, UUID-uri păstrate; boot ulterior | Extindere automată sigură în installer |
 | ABI boolean / IconServices | Definiții v2 aplicate, zero refuzuri raportate înainte de g2, însă agentul se închidea | A/B cauzal individual R4 nedemonstrat |
 | Binary Archive | g2 activează eșecul legitim al arhivei incompatibile la frontiera grafică existentă; 84/84 probe izolate, apoi agent utilizator stabil și zero crash-uri sliceIDForDevice în fereastra raportată | Nu înseamnă suport integral arhive sau dovada randării prin el însuși |
-| Kepler | K1: oracol fizic controlat GT 650M 4/4, Bluetooth/Wi-Fi 341/417 pixeli alfa; martor g2/dezactivat 0/4 | Oracolul Intel 0/4 este preexistent; acoperirea GPU generală deschisă |
-| Desktop | Proprietarul raportează pictograme recuperate Finder, Dock, Aplicații, Setări; simboluri bara de meniu și imagini widgeturi desktop vizibile; colțuri active funcționale | Control Center FAIL; simbol/stare Wi-Fi inexactă; verificări de interacțiune și stabilitate îndelungată rămase |
+| Intel + NVIDIA framebuffer | K1c: Intel 4/4 în ambele ordini, NVIDIA 4/4, simboluri 341/417; g2 neschimbat | Oracol delimitat; acoperirea generală rămâne deschisă |
+| Desktop | Proprietarul confirmă persistența pictogramelor Finder, Dock, Aplicații, Setări și simbolurilor wireless la restart și cold boot, fără alte resetări | Control Center FAIL; icon Wi-Fi incorect; Poze absent; probe icon nou/relansare neexecutate |
 
-Observațiile recente ale proprietarului înlocuiesc descrierea anterioară g2 cu pictograme goale. Checkpointul K1 a fost construit și instalat cu rollback g2 conservat. Executorul raportează numai trei fișiere HAO modificate pentru K1. Tranzacțiile g2/K1 raportează zero modificări ale fișierelor macOS originale, OCLP, PSP sau EFI și zero reconstrucții noi shared cache/Cryptex/KC. Rezultatele pentru intrările protejate și tranzacții sunt bonuri raportate, nu un audit independent integral, octet cu octet, al discului pentru această publicare.
+K1 a regresat după restart; K1b nu a remediat randarea Intel. K1c corectează ordinea driverelor și păstrează hook-urile Intel ale lowererului D. Numai biblioteca HAO `libGGKeplerFramebuffer.dylib` a fost schimbată conform bonului de aplicare. După o singură curățare a cache-urilor invalide generate anterior, persistența a fost confirmată fizic. [Dovezi, genealogie și limite K1c](ICON-PERSISTENCE-K1c.ro.md). OCLP/PSP, Cryptex și EFI neschimbate în tranzacția K1c conform bonului; EFI s-a schimbat separat în afara comenzilor HAO. Nu este audit independent integral.
 
 ## Checkpoint delimitat al reparațiilor active (nu manifest integral de producție)
 
@@ -33,17 +33,18 @@ Observațiile recente ale proprietarului înlocuiesc descrierea anterioară g2 c
 | GG-ICON-XPC-R4 | Rezultat boolean îngust __ISProcessIsRoot; 26B131-2.haodefs | Aplicat, verificarea cauzală individuală deschisă |
 | GG-METAL-ARCHIVE-R3 / g2 | Eroare reală înainte de deserializarea arhivei Apple-GPU incompatibile; frontiera la cerere identity | PASS fizic delimitat; snapshot 8020E1F3… păstrat ca rollback K1 |
 | GG-METAL-KEPLER-R1 / K1 | Activare la cerere și lowering Kepler prin componente HAO; hook-uri specifice NVIDIA | PASS fizic delimitat pentru martorul NVIDIA și ameliorarea desktopului observată de proprietar |
+| GG-ICON-PERSISTENCE-R1 / K1c | Inițializare Intel înaintea lowererului la nevoie; păstrarea hook-urilor Intel și encoder NVIDIA neschimbat | Acceptat fizic, restart/cold boot; K1/K1b păstrate ca istoric/rollback |
 
-Instalarea g2 a ajuns inițial într-o stare intermediară, deoarece finalizarea snapshot/Preboot nu era completă, apoi a fost finalizată cu succes; scrierea intermediară nu înseamnă boot reușit. Snapshotul System singur nu recuperează Data sau modificările independente Preboot/Cryptex. Păstrează bonurile exacte și referința efectiv bootabilă, nu un snapshot vechi eșuat doar pentru că îi corespunde numele. Nu declarăm aici o probă fizică de rollback integral al configurației K1.
+Instalarea g2 a ajuns inițial într-o stare intermediară, deoarece finalizarea snapshot/Preboot nu era completă, apoi a fost finalizată cu succes; scrierea intermediară nu înseamnă boot reușit. Snapshotul System singur nu recuperează Data sau modificările independente Preboot/Cryptex. Păstrează bonurile exacte și referința efectiv bootabilă, nu un snapshot vechi eșuat doar pentru că îi corespunde numele. Nu declarăm aici o probă fizică de rollback integral al configurației K1c.
 
 ## Pasul următor
 
-**Control Center (GG-ISSUE-25 / GG-CONTROLCENTER-R1)** este noua sarcină activă. Păstrează g2/K1 constante, separă compilarea AIR/Metal de ABI Swift, reutilizează dovezile anterioare, închide lacuna cauzală R4 numai când este fezabilă o comparație punctuală sigură și validează separat simptomele rămase. [Registrul viu](../governance/ISSUES.ro.md) conține ordinea dependențelor și punctele deschise.
+**Control Center (GG-ISSUE-25 / GG-CONTROLCENTER-R1)** este noua sarcină activă. Păstrează g2/K1c constante, verifică întâi coerența interfețe/thunk-uri/runtime HAO, apoi separă compilarea AIR/Metal de ABI Swift, reutilizează dovezile anterioare, închide lacuna cauzală R4 numai când este fezabilă o comparație punctuală sigură și validează separat simptomele rămase. [Registrul viu](../governance/ISSUES.ro.md) conține ordinea dependențelor și punctele deschise.
 
 Corecția manuală APFS devine cerință nouă a installerului (GG-INSTALLER-APFS-RESIZE-R1): detectează dinamic geometria și Physical Store, salvează GPT, extinde APFS normal unde este posibil, corectează GPT doar după demonstrarea inconsistenței, păstrează identificatorii și celelalte partiții, verifică integritatea și nu micșora orbește containerul deja extins la rollback.
 
 ## Dovezi și publicare
 
-Acest checkpoint sintetizează bonurile fizice datate ale proprietarului și executorului; bonul brut K1, inventarul integral al fișierelor protejate și captura nouă nu sunt incluse aici. [Dovezile Build C](../build-c/README.ro.md), [registrul B](../REGISTRU-TEHNIC-B.md), [dosarul tehnic](../ENGINEERING.md) și [galeria](../GALLERY.md) rămân dovezi istorice. Fotografiile noi se adaugă în galerie numai după primirea imaginilor reale și verificarea identificatorilor privați. Nu publicăm binare Apple, imagini de disc, jurnale private, credențiale sau payload-uri donatoare proprietare în acest commit de documentație. Nu declarăm installer universal, OTA sau upgrade major finalizate.
+Acest checkpoint sintetizează bonurile fizice datate ale proprietarului și executorului; bonurile brute K1/K1c, inventarul integral al fișierelor protejate și captura nouă nu sunt incluse aici. [Dovezile Build C](../build-c/README.ro.md), [registrul B](../REGISTRU-TEHNIC-B.md), [dosarul tehnic](../ENGINEERING.md) și [galeria](../GALLERY.md) rămân dovezi istorice. Fotografiile noi se adaugă în galerie numai după primirea imaginilor reale și verificarea identificatorilor privați. Nu publicăm binare Apple, imagini de disc, jurnale private, credențiale sau payload-uri donatoare proprietare în acest commit de documentație. Nu declarăm installer universal, OTA sau upgrade major finalizate.
 
-HAO original: [lythka](https://github.com/lythka/hao-patcher). Direcție, teste fizice și adaptare: [StefanAlMare](https://github.com/StefanAlMare). Asistență de implementare anterioară: Codex (OpenAI); coordonare curentă: ChatGPT; implementare și cercetare punctuală curente: Claude. Păstrăm creditele și licențele upstream/terțe.
+HAO original: [lythka](https://github.com/lythka/hao-patcher). Direcție, teste fizice și adaptare: [StefanAlMare](https://github.com/StefanAlMare). Asistență de implementare anterioară: Codex (OpenAI); coordonator AI de proiect: ChatGPT (OpenAI); inginer AI de implementare: Claude (Anthropic), din 4 decembrie 2026. Păstrăm creditele și licențele upstream/terțe.

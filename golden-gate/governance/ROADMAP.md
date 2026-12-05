@@ -49,10 +49,10 @@ After Build E has reached stable physical boot and login, research and implement
 
 ## 5 December 2026 — active physical development order
 
-Build E/K1 is the current desktop reference, not a production or universal installer release. See [current checkpoint](../build-e/README.md), [chronology](../build-e/CHRONOLOGY.md) and [43-entry living issue register](ISSUES.md). Scoped successes: boot with image, expanded APFS, recovered application-icon visibility, g2 Binary Archive crash elimination and K1 NVIDIA witness; desktop widget imagery now reported. The old 30 November reference above is historical.
+Build E/K1c is the current desktop reference, not a production or universal installer release. See [current checkpoint](../build-e/README.md), [chronology](../build-e/CHRONOLOGY.md) and [43-entry living issue register](ISSUES.md). Scoped successes: boot with image, expanded APFS, recovered application-icon visibility, g2 Binary Archive crash elimination and K1c Intel/NVIDIA witness with icon persistence through restart/cold boot; desktop widget imagery now reported. The old 30 November reference above is historical.
 
-1. Preserve the bootable g2/K1 references and source evidence; regressions in boot/authentication preempt other work.
-2. **Now — GG-CONTROLCENTER-R1 / GG-ISSUE-25:** separate remaining Metal/AIR and Swift failures using existing evidence. Reconcile R4's individual Boolean effect only through a safe, proportionate comparison.
+1. Preserve the bootable g2/K1c references and source evidence; regressions in boot/authentication preempt other work.
+2. **Now — GG-CONTROLCENTER-R1 / GG-ISSUE-25:** check HAO runtime/interface/thunk coherence first, then isolate the reported Swift key-path failure from separate Metal/AIR failures. Reconcile R4's individual Boolean effect only through a safe, proportionate comparison.
 3. Recheck actual remaining Dock/window interactions, menu-bar indicators, Weather mini-map, battery charts and widget/service failure families after shared repairs. Close each separately.
 4. Wi-Fi correct state, auto-join and wake; independent SecurityAgent, GMUX/hot-unplug, filesystem and performance issues according to measured impact. Security invariants apply throughout.
 5. GG-I01/I07 consolidate the demonstrated HAO modules and reconcile caches; GG-I03 installer includes **GG-INSTALLER-APFS-RESIZE-R1** after restoration. Dynamic physical geometry/target checks, off-target GPT backup, conditional GPT repair only on demonstrated inconsistency, normal APFS expansion, preservation of identifiers/other partitions, integrity and boot checks. Do not shrink an expanded APFS container by blindly restoring an old GPT.

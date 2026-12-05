@@ -19,6 +19,23 @@
 - Priority candidates: canonical mount paths and no leaked host paths in SystemKC, volume ownership, CLT-independent validation, separation of safe/accelerated graphics profiles, and investigation of QuartzCore dirty-region flicker. Keep the hardware-specific driver solution conditional; do not import the EFI, boot arguments, third-party binaries or a broad workaround as a global fix.
 - License gate: MIT at repository root; verify notices, contributions and the separate licenses and provenance of VostroXe, NootedGreen, HookCase and other inputs before copying any file. Credit the author and applicable dependency authors for their specific contributions.
 
+## 1–5 December 2026 — dated research additions
+
+**Reviewed as technical references/inspiration, not as confirmed third-party code imports.** Preserve the November entries above and their license gates.
+
+| Documented review | Author / exact reference | Technical relevance / admission |
+|---|---|---|
+| 1 Dec | [Moon Tran — Swift Optional return ABI](https://github.com/minhnhan-tran/macOS27-HacktinMac/commit/32edcb78a0a2a1e29163a898c8909879664824ac) | ARM64/x86_64 Optional representation and View.body result boundary; informed independent Swift R10/RT4 investigations. Do not claim the same cause or copy source without rights. |
+| 4 Dec | [Moon Tran — framebuffer/widget reference](https://github.com/minhnhan-tran/macOS27-HacktinMac/commit/d1e894faccc3687804303c1cf977b72dde4f4d12), [follow-up](https://github.com/minhnhan-tran/macOS27-HacktinMac/commit/e41c92757a9a80844951ffc85515275aefc3122c) | RX580-specific activation and rendering evidence; compared with the project's own common framebuffer path, not an AMD binary import. |
+| 2 Dec | [Trung Kiên — GoldenGateGlassBackport](https://github.com/trungkiengrxer/GoldenGateGlassBackport/tree/053d6dc4d435d8bfb7608a28fc5f5bae7b6b4fb7) | glass-harness reflect.swift, abicompare.swift, compare.swift; independent Metal/QuartzCore ABI and render witnesses. Methodological reference, original MIT tools subject to exact license/provenance; Apple-derived shader material excluded. |
+| 2–4 Dec | [Tarek Wasfy — metadata packs](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26/tree/a3d19adae41d6ef061a364fc27468a8bdb6d020a), [Xcode/XPC](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26/commit/d7c382df2d315d785ffe30bbcd694eee8c4d38e5) | Swift metadata packs, hao-embed, separate XPC service identity and toolchain. Candidate/reference; exact-file MIT/upstream notice and owner approval required for any import. No broad security or ABI bypass. |
+| 3–4 Dec | [JulioNectar — XPS13Plus Iris Xe catalog](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe/blob/main/docs/CATALOG.md) | Private Metal descriptor layouts and native compiler/plugin routing consulted for diagnosis. Exact historical commit not available in the handover; reference only. Driver and security changes are not adopted. |
+| 5 Dec | [KGP — HAO-X299 555ffe7](https://github.com/kgp-macPro/HAO-X299/commit/555ffe724b5c8e1fdcd9ba657d7263d6b3fafcab), [report](https://github.com/kgp-macPro/HAO-X299/blob/555ffe724b5c8e1fdcd9ba657d7263d6b3fafcab/docs/DECEMBER-5-BREAKTHROUGH.md) | Reported same-build physical Control Center failure after runtime-only update, then success after matching interface units/thunks (1,895 files on X299). Use as a diagnostic priority for GG-CONTROLCENTER-R1/GG-I07; no copying of the X299 set. ASTC, Freeform value-borrow and AMD DestinationRead are separate research references. New X299 code requires rights clearance; report is not local reproduction. |
+
+The K1c repair was accepted separately on MacBookPro9,1; none of these references is identified by the K1c handover as imported source. Do not attribute that original repair to the external authors. The X299 report informs the subsequent Control Center investigation.
+
+**Credit update, 5 December:** project owner StefanAlMare; original HAO foundation lythka and contributors; stock OCLP/OpenCore dependencies retain [their notices](../../NOTICE.md). AI project coordination: ChatGPT (OpenAI); AI implementation engineer: Claude (Anthropic), from 4 December 2026; prior Codex (OpenAI) implementation assistance. [Public contributor record](../../README.md#people-contributors-and-acknowledgements).
+
 ## Review and admission protocol
 
 1. Record source URL, exact commit and date, author, hardware/build and evidence scope; distinguish original work from a fork and from our own work reused externally.
@@ -27,4 +44,4 @@
 4. Obtain owner approval before importing; validate on isolated targets and preserve the known-good baseline. Keep OCLP inputs original and EFI user-controlled. Record actual import commits, paths and author credits only after verified integration.
 5. Update both languages together. Never credit an unmodified mirror as an independent hardware contribution.
 
-**Status:** research references only; no external code imported by this checkpoint. The two candidates are not a complete census of external HAO projects.
+**Status (5 December):** this register documents consulted research references and attribution; no new external source import is confirmed by this checkpoint. The inventory is not exhaustive.

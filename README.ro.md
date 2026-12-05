@@ -8,32 +8,32 @@ Dezvoltare independentă a [lythka's HAO](https://github.com/lythka/hao-patcher)
 
 [**ENGLISH**](README.md) &nbsp; | &nbsp; **ROMÂNĂ**
 
-![Build E](https://img.shields.io/badge/BUILD-E%20%2F%20K1-247a5a?style=flat-square) ![macOS](https://img.shields.io/badge/macOS-27.2.1%20%2F%2026B131-315d85?style=flat-square) ![Installer](https://img.shields.io/badge/INSTALLER-NEVALIDAT-b77d31?style=flat-square) ![Update](https://img.shields.io/badge/OTA-NEVALIDAT-b77d31?style=flat-square)
+![Build E](https://img.shields.io/badge/BUILD-E%20%2F%20K1c-247a5a?style=flat-square) ![macOS](https://img.shields.io/badge/macOS-27.2.1%20%2F%2026B131-315d85?style=flat-square) ![Installer](https://img.shields.io/badge/INSTALLER-NEVALIDAT-b77d31?style=flat-square) ![Update](https://img.shields.io/badge/OTA-NEVALIDAT-b77d31?style=flat-square)
 
-**Checkpoint public: 5 decembrie 2026 · 02:40 EET**
+**Checkpoint public: 5 decembrie 2026 · 05:25 EET**
 
-[**Starea actuală**](#starea-actuală) · [**Filozofia proiectului**](#filozofia-proiectului) · [**Build-uri A–E**](#build-uri-ae) · [**Cronologie**](#cronologia-dezvoltării) · [**Registru**](#registrul-viu-al-problemelor) · [**Galerie**](#galerie-foto) · [**Dosare tehnice**](#dosare-tehnice)
+[**Starea actuală**](#starea-actuală) · [**Filozofia proiectului**](#filozofia-proiectului) · [**Build-uri A–E**](#build-uri-ae) · [**Cronologie**](#cronologia-dezvoltării) · [**Registru**](#registrul-viu-al-problemelor) · [**Galerie**](#galerie-foto) · [**Dosare tehnice**](#dosare-tehnice) · [**Credite**](#autori-contributori-și-mulțumiri)
 
 </div>
 
 ## Starea actuală
 
-**Build E / K1 este referința activă de dezvoltare.** Pe MacBookPro9,1 (15″, Mid 2012, Ivy Bridge, Intel HD 4000 + NVIDIA GeForce GT 650M, GMUX), sistemul pornește cu imagine și ajunge la desktop. Reparațiile g2 și K1 au restabilit funcții vizibile prin HAO, fără modificări raportate ale macOS original, OCLP, PSP sau EFI în aceste tranzacții.
+**Build E / K1c este referința activă de dezvoltare.** Pe MacBookPro9,1 (15″, Mid 2012, Ivy Bridge, Intel HD 4000 + NVIDIA GeForce GT 650M, GMUX), sistemul pornește cu imagine și ajunge la desktop. După regresia K1/K1b, corecția ordinii de inițializare GPU în HAO a restabilit pictogramele, cu persistență la restart normal și pornire la rece. Intervenția K1c a schimbat o singură bibliotecă HAO, fără modificări directe raportate ale macOS original, OCLP/PSP sau EFI în tranzacție.
 
 | Realizare | Rezultat raportat | Limită rămasă |
 |---|---|---|
-| Boot și autentificare | ✅ Imagine și desktop | SecurityAgent și stabilitate extinsă |
+| Boot și autentificare | ✅ Imagine și desktop; restart și cold boot K1c | SecurityAgent și stabilitate extinsă |
 | Capacitate SSD | ✅ 51,3 → 255,85 GB APFS | Automatizare în installer |
-| Binary Archive | ✅ g2: 84/84 teste izolate; agentul IconServices nu mai intră în bucla de crash | Nu certifică toate arhivele Metal |
-| Grafică NVIDIA | ✅ K1: 4/4 atașamente în oracolul controlat; simboluri Bluetooth/Wi-Fi 341/417 pixeli alfa | Acoperirea grafică Intel/generală rămâne deschisă |
-| Desktop | ✅ Pictograme Finder, Dock, Aplicații și Setări vizibile; imagini widgeturi și simboluri menubar recuperate, conform proprietarului | Control Center, starea Wi-Fi și stabilitatea de durată |
+| Binary Archive | ✅ g2: 84/84 teste izolate; agentul IconServices stabil în domeniul raportat; g2 păstrat | Nu certifică toate arhivele Metal |
+| Grafică Intel + NVIDIA | ✅ K1c: Intel 4/4 în ambele ordini de încărcare, NVIDIA 4/4; simboluri 341/417 pixeli alfa | Oracol delimitat, nu acoperire integrală Metal |
+| Desktop | ✅ Pictograme Finder, Dock, Aplicații, Setări și simboluri wireless persistente după restart și cold boot, confirmate de proprietar | Probele icon nou/relansare servicii neexecutate; Control Center, starea Wi-Fi și stabilitatea de durată |
 | Update și upgrade | ◇ Strategia HAO comună și prototipul GG-I07 | Fără OTA sau upgrade macOS validat fizic |
 
-**ACUM — GG-ISSUE-25: Control Center.** Separăm defectele Metal/AIR de Swift ABI, păstrând g2/K1 și boot-ul funcțional. Verificarea cauzală individuală a corecției booleene IconServices R4 rămâne deschisă.
+**ACUM — GG-ISSUE-25: Control Center.** K1c conservat; investigarea SIGSEGV în `swift_setAtWritableKeyPath` începe cu verificarea coerenței runtime/interfețe/thunk-uri/ABI/AOT. Cauzalitatea individuală a corecției booleene R4 rămâne deschisă.
 
-[Dosar fizic Build E](golden-gate/build-e/README.ro.md) · [Registru detaliat](golden-gate/governance/ISSUES.ro.md)
+[Dosar fizic Build E](golden-gate/build-e/README.ro.md) · [Dosar tehnic K1c — persistența pictogramelor](golden-gate/build-e/ICON-PERSISTENCE-K1c.ro.md) · [Registru detaliat](golden-gate/governance/ISSUES.ro.md)
 
-> Rezultatele E recente sunt consemnate din bonurile executorului și observațiile proprietarului. Jurnalele brute K1 și noua captură E nu sunt încă publicate; nu prezentăm rezultatele ca audit integral independent sau compatibilitate universală.
+> Rezultatele K1c se bazează pe handoverul executorului și acceptarea fizică a proprietarului din 05:25. Bonurile brute și captura nouă nu sunt publicate. EFI s-a schimbat separat, în afara intervențiilor HAO; nu se afirmă identitate EFI pentru întreg intervalul. Nu este audit integral independent sau compatibilitate universală.
 
 ---
 
@@ -43,12 +43,12 @@ Dezvoltare independentă a [lythka's HAO](https://github.com/lythka/hao-patcher)
 
 ![Strategia D către E](golden-gate/images/project/strategy-ro.svg)
 
-Build D a demonstrat funcționalități importante prin experimente în mai multe straturi, inclusiv HAO, macOS și componente OCLP/PSP (exemplul documentat PSP 3802). Build E recuperează aceste realizări din intrări originale, fără a restaura integral modificările D. Nu presupunem că matricea tuturor funcțiilor D și E este identică.
+Build D a demonstrat funcționalități importante prin experimente în mai multe straturi, inclusiv HAO, macOS și componente OCLP/PSP (exemplul documentat PSP 3802). Build E recuperează aceste realizări din intrări originale, fără a restaura integral modificările D. Matricea tuturor funcțiilor D și E nu este presupusă identică.
 
-- **macOS, OCLP și PSP originale:** intrări și payload-uri protejate; nu edităm fișierele originale în direcția E actuală.
+- **macOS, OCLP și PSP originale:** intrări și payload-uri protejate; fără editarea fișierelor originale în direcția E actuală.
 - **HAO:** singura variabilă software de compatibilizare întreținută curent. Reparații la frontiere comune, nu patch-uri individuale pentru fiecare aplicație. Un pachet major modular, cu rețete, dependențe și rollback reconciliate.
-- **OpenCore/EFI:** fundație hardware separată, sub controlul proprietarului. Păstrăm semantica nativă, verificările de securitate și posibilitatea de recuperare.
-- **Actualizări:** un singur motor GG-I01/GG-I07 pentru instalare, verificare, reparație, actualizarea HAO și, în perspectivă, update/upgrade macOS cu Data păstrată. Regenerăm numai artefactele efectiv afectate și retragem reparațiile redundante demonstrate.
+- **OpenCore/EFI:** fundație hardware separată, sub controlul proprietarului. Semantica nativă, verificările de securitate și posibilitatea de recuperare rămân protejate.
+- **Actualizări:** un singur motor GG-I01/GG-I07 pentru instalare, verificare, reparație, actualizarea HAO și, în perspectivă, update/upgrade macOS cu Data păstrată. Numai artefactele efectiv afectate sunt regenerate; reparațiile redundante demonstrate sunt retrase.
 
 Aceasta este o strategie de compatibilizare sistemică, nu o afirmație că discul HAO este identic cu o instalare Apple stock sau că OTA funcționează deja.
 
@@ -66,13 +66,13 @@ Aceasta este o strategie de compatibilizare sistemică, nu o afirmație că disc
 | **[B](golden-gate/REGISTRU-TEHNIC-B.md)** | 19–20 nov. 2026 | Funcționare dual-GPU și comutare directă observate. Corecții istorice Finder, Dock, tragerea ferestrelor și Baterie; 16/16 pixeli NVIDIA în proba Metal simplă. |
 | **[C](golden-gate/build-c/README.ro.md)** | 21–25 nov. 2026 | 77 hardlink-uri recuperate; Clang, LTO, Xcode CLI și MacPorts în domeniul testat. Animația Vremea și harta mare recuperate; mini-harta incompletă. |
 | **[D](golden-gate/build-e/CHRONOLOGY.ro.md)** | 30 nov.–1 dec. 2026 | Cercetare framebuffer Kepler, DestinationRead, AIR și ABI Swift/Metal; rezultate controlate importante, dar modificările în HAO și straturile intrărilor protejate îngreunau întreținerea. |
-| **[E](golden-gate/build-e/README.ro.md)** | 2–5 dec. 2026 | E0 cu intrări originale, imagine login recuperată, APFS extins, corecția arhivelor g2 și recuperarea desktopului K1. Compatibilizarea sistemică HAO este direcția activă. |
+| **[E](golden-gate/build-e/README.ro.md)** | 2–5 dec. 2026 | E0 cu intrări originale, imagine login recuperată, APFS extins, corecția arhivelor g2 și recuperarea persistentă a desktopului K1c. Compatibilizarea sistemică HAO este direcția activă. |
 
 Build-urile anterioare rămân referințe de cercetare și regresie, nu pachete de copiat automat peste E.
 
 ## Cronologia dezvoltării
 
-De la adaptarea hardware până la checkpointul E/K1. Orele explicite sunt ora României; păstrăm și încercările eșuate pentru a evita repetarea lor.
+De la adaptarea hardware până la checkpointul E/K1c. Orele explicite sunt ora României; păstrăm și încercările eșuate pentru a evita repetarea lor.
 
 | Data | Etapa | Rezultat |
 |---|---|---|
@@ -98,6 +98,9 @@ De la adaptarea hardware până la checkpointul E/K1. Orele explicite sunt ora R
 | 2026-12-05, 01:49 EET și ulterior | GG-METAL-KEPLER-R1 / K1 | Build PASS, preflight/aplicare PASS raportate; snapshot 89B73D94-33AA-4ACE-AEEB-6F25F4ADE73A, rollback g2 conservat. Trei fișiere HAO modificate, componente originale neatinse conform bonului. |
 | 2026-12-05, 02:11 EET | K1 — oracol fizic | NVIDIA repetabil 4/4, 341/417 pixeli; martor g2/kill-switch 0/4. Intel 0/4 preexistent în acest oracol; comportament Binary Archive neschimbat. Nu deduce verdict general Intel din acest test. |
 | 2026-12-05, până la 02:40 EET | Milestone desktop / pas următor | Confirmare proprietar Finder, Dock, Aplicații, Setări, bara de meniu și imagini widgeturi desktop; Bluetooth/Wi-Fi vizibile, colțuri active funcționale. Control Center încă FAIL, icon Wi-Fi incorect, SecurityAgent separat. Următoarea sarcină GG-CONTROLCENTER-R1; registru public și checkpoint al strategiei de update. |
+| 2026-12-05, după restartul K1 | GG-ICON-PERSISTENCE-R1 / K1, K1b | K1 refuza armarea când clasa Intel era deja încărcată (result=6); K1b a eliminat refuzul, dar a restaurat metodele Intel schimbate de lowererul D, lăsând oracolul Intel 0/4. Imaginile goale au intrat în cache. |
+| 2026-12-05, 04:16–04:22 EET | K1c | Corecția ordinii inițializării driverelor și păstrarea hook-urilor Intel; numai libGGKeplerFramebuffer.dylib schimbată în aplicarea raportată. Intel 4/4 în ambele ordini, NVIDIA 4/4, simboluri 341/417; g2 neschimbat. Snapshot 71BD809E… |
+| 2026-12-05, 04:50–05:25 EET | Persistență pictograme / acceptare proprietar | O singură curățare a artefactelor cache invalide anterioare; restart normal și cold boot PASS fără alte resetări. Proprietarul închide GG-ICON-PERSISTENCE-R1 la 05:25. Probele icon nou și relansare servicii neexecutate. Urmează crash-ul Swift key-path Control Center. |
 
 [Dosarul cronologic Build E](golden-gate/build-e/CHRONOLOGY.ro.md) · [Cronologia completă Build C](golden-gate/build-c/CHRONOLOGY.ro.md) · [Istoricul A/B](golden-gate/ISTORIC-A-B.md)
 
@@ -118,7 +121,7 @@ Capturi autentice, datate, de pe MacBookPro9,1 — nu imagini generate și nu im
 </tr>
 </table>
 
-**[Vezi toate cele 11 capturi autentice](golden-gate/GALLERY.md)** · Captura nouă Build E/K1 va fi adăugată după primirea ei. Capturile istorice de mai sus nu sunt prezentate ca dovezi E.
+**[Vezi toate cele 11 capturi autentice](golden-gate/GALLERY.md)** · Captura nouă Build E/K1c va fi adăugată după primirea ei. Capturile istorice de mai sus nu sunt prezentate ca dovezi E.
 
 ---
 
@@ -126,19 +129,19 @@ Capturi autentice, datate, de pe MacBookPro9,1 — nu imagini generate și nu im
 
 ![Starea celor 50 de intrări](golden-gate/images/project/progress-ro.svg)
 
-43 de puncte principale și 7 subprobleme. **7 închideri delimitate**, 31 puncte active sau parțiale, 8 realizări istorice de reverificat pe E și 4 obiective planificate. Nu este un procent al compatibilității macOS. Lista completă este afișată direct mai jos, cu ID-uri stabile: tăiem numai ce este confirmat și redeschidem același ID dacă apare o regresie.
+43 de puncte principale și 7 subprobleme. **7 închideri delimitate**, 31 puncte active sau parțiale, 8 realizări istorice de reverificat pe E și 4 obiective planificate. Nu este un procent al compatibilității macOS. Regresia K1/K1b și reînchiderea 07/23A pe K1c sunt consemnate în cronologie. Lista completă este afișată direct mai jos, cu ID-uri stabile: tăiem numai ce este confirmat și redeschidem același ID dacă apare o regresie.
 
 ### Rezolvate în configurația actuală
 
 | ID | Problemă rezolvată | Dovadă delimitată |
 |---|---|---|
-| GG-ISSUE-01 | ~~Ecran negru înainte de login~~ | ✅ Boot cu imagine pe E/K1. |
+| GG-ISSUE-01 | ~~Ecran negru înainte de login~~ | ✅ Boot cu imagine, restart și cold boot K1c. |
 | GG-ISSUE-04 | ~~Container APFS restaurat subdimensionat~~ | ✅ 51,3 → 255,85 GB; integritate și boot ulterior. |
-| GG-ISSUE-07 | ~~Pictograme generice sau absente în Finder/aplicații~~ | ✅ Vizibilitatea pictogramelor Finder/aplicații confirmată de proprietar pe K1. |
-| GG-ISSUE-14A | ~~Kepler lowering: oracol atașamente și simboluri~~ | ✅ Martor controlat NVIDIA: 4/4 atașamente. |
+| GG-ISSUE-07 | ~~Pictograme generice sau absente în Finder/aplicații~~ | ✅ Persistență după restart și cold boot, fără alte resetări cache; confirmată de proprietar. |
+| GG-ISSUE-14A | ~~Kepler lowering: oracol atașamente și simboluri~~ | ✅ Oracol K1c: Intel 4/4 în ambele ordini, NVIDIA 4/4. |
 | GG-ISSUE-16A | ~~Abort Binary Archive sliceIDForDevice~~ | ✅ Agent IconServices stabilizat; fără recurență în fereastra de boot raportată. |
-| GG-ISSUE-23A | ~~Lipsa vizibilității simbolurilor Wi-Fi / Bluetooth~~ | ✅ Simboluri vizibile; corectitudinea Wi-Fi rămâne deschisă. |
-| GG-ISSUE-33A | ~~Lipsa imaginilor widgeturilor desktop~~ | ✅ Imagini widgeturi desktop vizibile; alte erori widgeturi rămân deschise. |
+| GG-ISSUE-23A | ~~Lipsa vizibilității simbolurilor Wi-Fi / Bluetooth~~ | ✅ Vizibilitate persistentă pe K1c; corectitudinea Wi-Fi rămâne deschisă. |
+| GG-ISSUE-33A | ~~Lipsa imaginilor widgeturilor desktop~~ | ✅ Imagini widgeturi recuperate delimitat pe K1; widgetul Poze rămâne deschis la 33. |
 
 ### Probleme rămase — ordinea de lucru
 
@@ -208,7 +211,7 @@ Aceste reparații sunt demonstrate pe build-uri anterioare. Reutilizăm soluții
 
 ## Ce urmează
 
-1. **Control Center:** prima frontieră rămasă Metal/AIR/Swift, fără pierderea desktopului funcțional.
+1. **Control Center:** crash-ul Swift key-path raportat; întâi reconcilierea interfețelor/thunk-urilor HAO, fără pierderea K1c.
 2. **Interfață completă:** reevaluarea Dock, ferestrelor, widgeturilor, Vremea și Baterie după corecțiile comune; validarea individuală a problemelor.
 3. **Hardware și servicii:** Wi-Fi corect, auto-join și wake, GMUX/HDMI, stocare, stabilitate și performanță.
 4. **Ciclu de viață:** consolidare HAO modulară, installer pe SSD gol (inclusiv redimensionare APFS dinamică), actualizare HAO independentă, apoi update/upgrade macOS cu păstrarea Data și rollback demonstrat.
@@ -225,6 +228,7 @@ Pagina principală arată evoluția și starea proiectului. Detaliile ABI, hash-
 | [Cronologie și registru A/B](golden-gate/ISTORIC-A-B.md) | [Registru reparații](golden-gate/REGISTRU-TEHNIC-B.md) · încercări și măsurători originale |
 | [Dosar Build C](golden-gate/build-c/README.ro.md) | Clang, Xcode, LTO, MacPorts, Vremea, APFS |
 | [Dosar Build E](golden-gate/build-e/README.ro.md) | Milestone actual, genealogie HAO activă, domeniul dovezilor și recuperare |
+| [Dosar tehnic K1c — pictograme persistente](golden-gate/build-e/ICON-PERSISTENCE-K1c.ro.md) | Cauza K1/K1b, inițializarea dual-GPU, rețetă HAO și probe restart/cold boot |
 | [Cronologie detaliată E](golden-gate/build-e/CHRONOLOGY.ro.md) | Intervenții datate, încercări eșuate, teste și milestone-uri |
 | [Registru detaliat al problemelor](golden-gate/governance/ISSUES.ro.md) | Dovezi și dependențe per problemă; [JSON structurat](golden-gate/governance/ISSUES.json) |
 | [Contract arhitectural](golden-gate/governance/ARCHITECTURE.ro.md) | GG-ARCH-2.3 / E0 / addendum 5 dec. |
@@ -236,11 +240,31 @@ Pagina principală arată evoluția și starea proiectului. Detaliile ABI, hash-
 | [Arhivă construcție inițială](golden-gate/etape-a/INDEX.md) | Scripturi și înregistrări istorice |
 | [Prezentarea detaliată anterioară](golden-gate/HISTORICAL-OVERVIEW.ro.md) | Prezentare arhivată, fără pierderea informațiilor |
 
-## Autori și credite
+## Autori, contributori și mulțumiri
 
-[**lythka**](https://github.com/lythka/hao-patcher) — creatorul HAO și autorul fundației Golden Gate pe Intel. [**StefanAlMare**](https://github.com/StefanAlMare) — direcția proiectului, adaptarea MacBookPro9,1, testele fizice și confirmările. Codex (OpenAI) — asistență de implementare anterioară; ChatGPT — coordonarea actuală; Claude — implementare și cercetare punctuală. Dortania, Acidanthera și ceilalți contributori upstream sunt creditați în [NOTICE.md](NOTICE.md).
+**Proprietatea proiectului și atribuirea — actualizare 5 decembrie 2026.** Acesta este proiectul individual al lui StefanAlMare, cu asistență de inginerie AI și cercetări upstream/externe independente. Rolurile AI descriu asistența, nu alți titulari umani sau coproprietari.
 
-Cercetare externă independentă: [KGP / HAO-X299](https://github.com/kgp-macPro/HAO-X299), [henriquejsza / Vostro 3520](https://github.com/henriquejsza/hao-patcher/tree/vostro3520) și ceilalți autori din [registrul cercetării externe](golden-gate/governance/EXTERNAL-RESEARCH.ro.md). Referințele nu echivalează cu import de cod sau suport demonstrat de noi.
+| Reper datat | Autor sau instrument | Rol / contribuție |
+|---|---|---|
+| Din 15 nov. 2026 | [lythka / contributorii HAO](https://github.com/lythka/hao-patcher) | **Fundația upstream originală utilizată:** HAO patcher, [runtime](https://github.com/lythka/hao-runtime), [assets](https://github.com/lythka/hao-assets), infrastructura de execuție și compatibilitate Intel. Atribuirea și licențele originale sunt păstrate. |
+| Din 17 nov. 2026 | [**StefanAlMare**](https://github.com/StefanAlMare) | **Inițiator și proprietar al proiectului:** adaptare independentă, strategie, decizii, validare fizică și acceptare; autor al reparațiilor originale ale proiectului. |
+| Noiembrie 2026 (istoric A–D) | [Dortania / OCLP](https://github.com/dortania/OpenCore-Legacy-Patcher) și [Acidanthera / OpenCore](https://github.com/acidanthera/OpenCorePkg) | **Componente upstream utilizate:** suport hardware legacy și infrastructură boot. Se păstrează notificările și termenii lor. |
+| Noiembrie 2026 | Codex (OpenAI) | Asistență AI anterioară de implementare și inginerie. |
+| Din 4 dec. 2026 | **ChatGPT (OpenAI) — coordonator AI de proiect** | Arhitectură, strategie tehnică, prioritizarea sarcinilor, sinteza cercetării externe/upstream, evaluarea dovezilor, criterii de acceptare și documentație. |
+| Din 4 dec. 2026 | **Claude (Anthropic) — inginer AI de implementare** | Cercetare tehnică punctuală, implementare sursă, compilare, teste de diagnostic și bonuri de execuție; aplicarea/acceptarea fizică rămâne la proprietar. |
+
+### Cercetări independente consultate sau utilizate ca inspirație tehnică
+
+| Reper documentat de analiză | Autor / sursă | Contribuție specifică și atribuire |
+|---|---|---|
+| 24–30 nov. 2026 | [henriquejsza / Vostro 3520](https://github.com/henriquejsza/hao-patcher/tree/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c) | Iris Xe și asamblare Intel fără root patch, căi de montare și proveniență KC; referință/candidat, fără afirmație de import local de cod. |
+| 29–30 nov.; 5 dec. 2026 | [KGP / HAO-X299](https://github.com/kgp-macPro/HAO-X299) | Compatibilitate specifică X299 și dovezi independente; [raportul din 5 dec.](https://github.com/kgp-macPro/HAO-X299/blob/555ffe724b5c8e1fdcd9ba657d7263d6b3fafcab/docs/DECEMBER-5-BREAKTHROUGH.md) motivează reconcilierea interfețelor/thunk-urilor Control Center. KGP păstrează atribuirea către StefanAlMare pentru reparațiile originale desktop/APFS MBP91. |
+| 1–4 dec. 2026 | [Moon Tran / macOS27-HacktinMac](https://github.com/minhnhan-tran/macOS27-HacktinMac) | Constatări Swift Optional ABI, Metal/AIR/framebuffer și Polaris consultate pentru diagnostic diferențial; fără transplant de payload AMD sau afirmație de import nou de cod. |
+| 2 dec. 2026 | [Trung Kiên / GoldenGateGlassBackport](https://github.com/trungkiengrxer/GoldenGateGlassBackport) | Instrumentar independent de reflecție Metal/QuartzCore, ABI și randare diferențială; referință metodologică. |
+| 2–4 dec. 2026 | [Tarek Wasfy / Intel-Hao-Xcode27](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26) | Swift metadata packs, embedding și compatibilitate XPC/toolchain; analizate pentru reconcilierea HAO, fără afirmație de cod integrat. |
+| 3–4 dec. 2026 | [JulioNectar / XPS13Plus Iris Xe](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe) | ABI descriptori Metal privați și cercetarea frontierei native compilator/plugin; referință de diagnostic, fără importul patchului Iris Xe. |
+
+[Registru detaliat, datat, de cercetare și proveniență](golden-gate/governance/EXTERNAL-RESEARCH.ro.md) · [Notificări și licențe terțe](NOTICE.md). Creditarea cercetării nu implică import de cod, susținere, coproprietate sau compatibilitate hardware reprodusă. Orice import efectiv viitor trebuie să identifice sursa, revizia, fișierele, licența și autorul. K1c este consemnată ca reparație HAO proprie proiectului; raportul X299 despre Control Center este o direcție distinctă de cercetare, nu sursa ei.
 
 > **Cercetare independentă, experimentală.** Proiectul nu este afiliat Apple. Nu redistribuie IPSW-uri, instalatoare, imagini macOS sau componente Apple proprietare. Reușita pe MacBookPro9,1 nu demonstrează compatibilitatea universală Intel.
 

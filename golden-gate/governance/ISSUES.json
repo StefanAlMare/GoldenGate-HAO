@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checkpoint": "2026-12-05T02:40:00+02:00",
+  "checkpoint": "2026-12-05T05:25:00+02:00",
   "build": "26B131",
-  "reference": "Build E / K1",
+  "reference": "Build E / K1c",
   "hardware": "MacBookPro9,1",
-  "evidence_level": "executor_receipts_and_owner_observations; primary K1 logs and screenshot not published",
+  "evidence_level": "executor_handover_and_owner_physical_confirmation; raw K1/K1c receipts and screenshot not published",
   "next_issue": "GG-ISSUE-25",
   "status_policy": {
     "resolved": "Scope-specific current physical or owner-confirmed visual evidence only; reopen stable ID on regression.",
@@ -28,10 +28,10 @@
       "first_documented": "2026-12-03",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "E K1 boots with image; protect the working boot path.",
-        "ro": "E K1 pornește cu imagine; protejează traseul funcțional."
+        "en": "E K1c passed normal restart and cold boot; preserve the working boot path. Authentication and wider stability remain separate.",
+        "ro": "E K1c a trecut restartul normal și pornirea la rece; păstrează traseul funcțional. Autentificarea și stabilitatea extinsă rămân separate."
       },
-      "evidence": "R4R1 → g2 → K1",
+      "evidence": "R4R1 → g2 → K1 → K1c",
       "dependencies": []
     },
     {
@@ -63,10 +63,10 @@
       "first_documented": "2026-12-03",
       "status": "OPEN",
       "scope": {
-        "en": "Reproduce only the remaining authentication failure; preserve authentication semantics.",
-        "ro": "Reproduce numai eșecul de autentificare rămas; păstrează semantica autentificării."
+        "en": "K1c handover reports 16 Metal compilation errors in SecurityAgent without HAO admission. Diagnose this separately; preserve authentication semantics.",
+        "ro": "Handoverul K1c raportează 16 erori de compilare Metal în SecurityAgent, fără admitere HAO. Diagnostic separat, cu păstrarea semanticii autentificării."
       },
-      "evidence": "E diagnostic / owner report",
+      "evidence": "E diagnostic / K1c handover",
       "dependencies": [
         "GG-ISSUE-01"
       ]
@@ -154,10 +154,10 @@
       "first_documented": "2026-11-19",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Owner reports visible correct desktop/application icons on K1, including Finder, Dock, Applications and Settings; causal attribution to Boolean R4 alone is not proven.",
-        "ro": "Proprietarul raportează pictograme vizibile/corecte pe K1 în Finder, Dock, Aplicații și Setări; efectul individual al R4 boolean nu este demonstrat."
+        "en": "After K1/K1b regression, K1c restored Finder, Dock, Applications and Settings icons; owner confirms persistence through restart and cold boot without further cache resets. Fresh-icon and service-relaunch tests were not run; individual R4 causality remains open.",
+        "ro": "După regresia K1/K1b, K1c a recuperat pictogramele Finder, Dock, Aplicații și Setări; proprietarul confirmă persistența la restart și pornire la rece, fără alte resetări cache. Probele pentru icon nou și relansare servicii nu au fost executate; cauzalitatea individuală R4 rămâne deschisă."
       },
-      "evidence": "R3/g2 + K1; visual owner confirmation",
+      "evidence": "GG-ICON-PERSISTENCE-R1 / K1c; owner acceptance 05:25",
       "dependencies": [
         "GG-ISSUE-07A",
         "GG-ISSUE-14A",
@@ -306,10 +306,10 @@
       "first_documented": "2026-11-30",
       "status": "PARTIAL",
       "scope": {
-        "en": "K1 proves NVIDIA case; do not infer general Metal or Intel support.",
-        "ro": "K1 demonstrează cazul NVIDIA; nu extrapola suportul Metal general sau Intel."
+        "en": "K1c addresses Intel/NVIDIA initialization ordering in the HAO framebuffer path; Intel 4/4 in both orders and NVIDIA 4/4 in the reported oracle. General Metal coverage remains open.",
+        "ro": "K1c corectează ordinea inițializării Intel/NVIDIA în traseul framebuffer HAO; Intel 4/4 în ambele ordini și NVIDIA 4/4 în oracolul raportat. Acoperirea generală Metal rămâne deschisă."
       },
-      "evidence": "GG-METAL-KEPLER-R1",
+      "evidence": "GG-METAL-KEPLER-R1 / GG-ICON-PERSISTENCE-R1",
       "dependencies": [
         "GG-ISSUE-14A",
         "GG-ISSUE-16B"
@@ -325,10 +325,10 @@
       "first_documented": "2026-11-30",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "K1 physical probe on GT 650M: 4/4 attachments, Bluetooth/Wi-Fi 341/417 alpha pixels; control g2/disabled 0/4. Intel oracle 0/4 predates K1 and stays open.",
-        "ro": "Sondă fizică K1 pe GT 650M: 4/4 atașamente, Bluetooth/Wi-Fi 341/417 pixeli alfa; martor g2/dezactivat 0/4. Oracolul Intel 0/4 precede K1 și rămâne deschis."
+        "en": "K1 established NVIDIA 4/4 and 341/417 alpha pixels (g2/disabled 0/4); K1c reports Intel 4/4 in both load orders and NVIDIA 4/4, with g2 archive behavior unchanged. This supersedes the earlier Intel 0/4 only for this oracle.",
+        "ro": "K1 a demonstrat NVIDIA 4/4 și 341/417 pixeli alfa (g2/dezactivat 0/4); K1c raportează Intel 4/4 în ambele ordini de încărcare și NVIDIA 4/4, cu comportamentul arhivelor g2 neschimbat. Înlocuiește rezultatul Intel 0/4 anterior doar pentru acest oracol."
       },
-      "evidence": "R12 / Dec 4 A/B / Dec 5 K1",
+      "evidence": "R12 / Dec 4 A/B / Proba-K1c-041640",
       "dependencies": [
         "GG-ISSUE-16B"
       ]
@@ -381,10 +381,10 @@
       "first_documented": "2026-12-03",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Both legacy GPUs reproduced the nil architecture assertion; g2 84/84 isolated, then user IconServicesAgent stable, no recurrence in reported physical window. Not blanket archive support.",
-        "ro": "Ambele GPU legacy au reprodus aserțiunea arhitectură nil; g2 84/84 izolat, apoi agentul de utilizator stabil, fără recurență în fereastra fizică raportată. Nu înseamnă suport integral arhive."
+        "en": "Both legacy GPUs reproduced the nil architecture assertion; g2 84/84 isolated, then stable user agent in the observed boot. K1c leaves g2 unchanged; the reported UNSUPPORTED_LEGACY / RenderBox precondition pair also occurs when icons work. Not full archive support.",
+        "ro": "Ambele GPU legacy au reprodus aserțiunea arhitectură nil; g2 84/84 izolat, apoi agent stabil în bootul observat. K1c păstrează g2 neschimbat; perechea raportată UNSUPPORTED_LEGACY / precondiție RenderBox apare și când pictogramele funcționează. Nu este suport integral arhive."
       },
-      "evidence": "GG-METAL-ARCHIVE-R1–R3/g2",
+      "evidence": "GG-METAL-ARCHIVE-R1–R3/g2 / K1c",
       "dependencies": []
     },
     {
@@ -397,10 +397,10 @@
       "first_documented": "2026-12-03",
       "status": "PARTIAL",
       "scope": {
-        "en": "Demand path validated for g2 and scoped K1; no global early activation, retain native and non-graphics paths. Generalized coverage remains open.",
-        "ro": "Activarea la cerere validată pentru g2 și K1 în domeniul lor; fără activare globală prematură, păstrează traseele native și non-grafice. Acoperirea generală rămâne deschisă."
+        "en": "K1c preserves the Intel lowering hooks and ensures the Intel driver image is present at Metal demand arming, avoiding the K1 order-dependent refusal. Restart/cold boot passed; broader provider admission including SecurityAgent remains open.",
+        "ro": "K1c păstrează hook-urile lowererului Intel și asigură prezența imaginii driverului Intel la armarea Metal la cerere, evitând refuzul K1 dependent de ordine. Restart și cold boot PASS; admiterea generală a providerului, inclusiv SecurityAgent, rămâne deschisă."
       },
-      "evidence": "R5/R5R1 / R7R7 / g2 / K1",
+      "evidence": "R5/R5R1 / R7R7 / g2 / K1c",
       "dependencies": [
         "GG-ISSUE-14A"
       ]
@@ -434,10 +434,10 @@
       "first_documented": "2026-11-20",
       "status": "PARTIAL",
       "scope": {
-        "en": "Direct switching demonstrated historically; current stability and switching matrix open.",
-        "ro": "Comutarea directă demonstrată istoric; stabilitatea și matricea curentă rămân deschise."
+        "en": "Direct switching demonstrated historically; K1c returns gpuswitch to automatic (2). Sustained switching, flicker and hot-unplug matrix remain open.",
+        "ro": "Comutarea directă a fost demonstrată istoric; K1c readuce gpuswitch la automat (2). Stabilitatea comutării, flickerul și matricea hot-unplug rămân deschise."
       },
-      "evidence": "A/B engineering",
+      "evidence": "A/B engineering / K1c handover",
       "dependencies": [
         "GG-ISSUE-03",
         "GG-ISSUE-14"
@@ -511,10 +511,10 @@
       "first_documented": "2026-12-04",
       "status": "OPEN",
       "scope": {
-        "en": "Separate selector, WeatherKit copy, callback and other crash families; no single-cause assumption.",
-        "ro": "Separă familiile selector, copiere WeatherKit, callback și alte crash-uri; fără ipoteză de cauză unică."
+        "en": "Separate selector, WeatherKit copy, callback and other crash families. K1c handover reports WeatherMenu relaunching 10 times in 7 minutes; no single-cause assumption.",
+        "ro": "Separă familiile selector, copiere WeatherKit, callback și alte crash-uri. Handoverul K1c raportează 10 relansări WeatherMenu în 7 minute; fără ipoteză de cauză unică."
       },
-      "evidence": "Dec 4 diagnostic",
+      "evidence": "Dec 4 diagnostic / K1c handover",
       "dependencies": [
         "GG-ISSUE-20"
       ]
@@ -529,10 +529,10 @@
       "first_documented": "2026-11-20",
       "status": "PARTIAL",
       "scope": {
-        "en": "Visibility restored; Wi-Fi symbol/state incorrect; test identity separately from rendering.",
-        "ro": "Vizibilitate recuperată; simbolul/starea Wi-Fi incorectă; verifică identitatea separat de randare."
+        "en": "Glyph visibility persists in the accepted K1c scope; Wi-Fi symbol remains incorrect. Test identity/state separately from rendering and reconnection.",
+        "ro": "Vizibilitatea simbolurilor persistă în domeniul K1c acceptat; pictograma Wi-Fi rămâne incorectă. Verifică identitatea/starea separat de randare și reconectare."
       },
-      "evidence": "K1 owner report",
+      "evidence": "GG-ICON-PERSISTENCE-R1 / K1c",
       "dependencies": [
         "GG-ISSUE-23A",
         "GG-ISSUE-31",
@@ -549,10 +549,10 @@
       "first_documented": "2026-11-20",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Owner reports both visible after K1; Wi-Fi accuracy is still issue 23.",
-        "ro": "Proprietarul raportează ambele vizibile după K1; corectitudinea Wi-Fi rămâne la 23."
+        "en": "Owner confirms recovered Bluetooth/Wi-Fi glyph visibility after restart and cold boot on K1c; Wi-Fi accuracy is still issue 23.",
+        "ro": "Proprietarul confirmă vizibilitatea recuperată Bluetooth/Wi-Fi după restart și pornire la rece pe K1c; corectitudinea Wi-Fi rămâne la 23."
       },
-      "evidence": "K1 owner confirmation",
+      "evidence": "GG-ICON-PERSISTENCE-R1 / K1c owner acceptance",
       "dependencies": [
         "GG-ISSUE-14A"
       ]
@@ -585,10 +585,10 @@
       "first_documented": "2026-11-20",
       "status": "IN_PROGRESS",
       "scope": {
-        "en": "Next active task: distinguish remaining AIR/Metal failure from Swift ABI (including historical writable key-path crash).",
-        "ro": "Următoarea sarcină activă: separă erorile AIR/Metal rămase de ABI Swift (inclusiv crash-ul istoric writable key-path)."
+        "en": "Active task after K1c: reported SIGSEGV at swift_setAtWritableKeyPath. Check actual HAO runtime/interface/thunk/ABI/AOT coherence, then the demonstrated Swift boundary; distinguish separate Metal failures.",
+        "ro": "Sarcina activă după K1c: SIGSEGV raportat în swift_setAtWritableKeyPath. Verifică întâi coerența runtime/interfețe/thunk-uri/ABI/AOT HAO, apoi frontiera Swift demonstrată; separă erorile Metal independente."
       },
-      "evidence": "GG-CONTROLCENTER-R1",
+      "evidence": "GG-CONTROLCENTER-R1 / K1c handover; X299 Dec 5 reference",
       "dependencies": [
         "GG-ISSUE-14",
         "GG-ISSUE-15",
@@ -735,10 +735,10 @@
       "first_documented": "2026-12-04",
       "status": "PARTIAL",
       "scope": {
-        "en": "Desktop widget images now reported; remaining widget callback/crash families not closed.",
-        "ro": "Imaginile widgeturilor desktop sunt acum raportate; familiile callback/crash rămase nu sunt închise."
+        "en": "Some desktop widget imagery restored historically on K1, but Photos widget is reported missing on K1c; remaining widget callback/crash families are open.",
+        "ro": "Unele imagini widgeturi desktop au fost recuperate pe K1, dar widgetul Poze este raportat absent pe K1c; familiile callback/crash rămân deschise."
       },
-      "evidence": "K1 owner report / E diagnostics",
+      "evidence": "K1 owner report / K1c handover",
       "dependencies": [
         "GG-ISSUE-33A",
         "GG-ISSUE-20",
@@ -755,10 +755,10 @@
       "first_documented": "2026-12-05",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Owner confirms desktop widget imagery visible on K1; not a certification of all widget behavior.",
-        "ro": "Proprietarul confirmă imaginile widgeturilor vizibile pe K1; nu certifică toate comportamentele widgeturilor."
+        "en": "Scoped owner-confirmed recovery of desktop widget imagery on K1, not every widget; Photos is explicitly outside this closure (issue 33). No new general widget certification from K1c.",
+        "ro": "Recuperare delimitată a imaginilor widgeturilor desktop pe K1, confirmată de proprietar, nu a tuturor widgeturilor; Poze este explicit în afara închiderii (problema 33). K1c nu certifică integral widgeturile."
       },
-      "evidence": "K1 owner confirmation",
+      "evidence": "K1 owner confirmation / K1c limits",
       "dependencies": [
         "GG-ISSUE-14A",
         "GG-ISSUE-16A"
@@ -925,10 +925,10 @@
       "first_documented": "2026-12-03",
       "status": "PLANNED",
       "scope": {
-        "en": "Regenerate only dependencies demonstrably affected; reuse verified cache families, no stale-identity relabeling.",
-        "ro": "Regenerează numai dependențele dovedit afectate; reutilizează cache-urile verificate, fără reetichetare identități vechi."
+        "en": "K1c required one removal of prior invalid icon/Dock cache artifacts; no repeated reset after boot. General dependency-aware cache reconciliation remains planned; regenerate only affected artifacts.",
+        "ro": "K1c a necesitat o singură eliminare a artefactelor cache de pictograme/Dock invalidate anterior; fără resetare repetată la boot. Reconcilierea generală după dependențe rămâne planificată; regenerează numai artefactele afectate."
       },
-      "evidence": "GG-I01/I07",
+      "evidence": "GG-I01/I07 / GG-ICON-PERSISTENCE-R1",
       "dependencies": [
         "GG-ISSUE-06"
       ]
