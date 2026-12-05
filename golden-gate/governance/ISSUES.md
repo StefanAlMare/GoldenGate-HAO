@@ -4,6 +4,8 @@
 
 **Checkpoint: 5 December 2026, 05:25 EET (UTC+02:00).** Physical reference: MacBookPro9,1, Golden 27.2.1 / 26B131, Build E/K1c. The register contains the 43 owner-defined main entries and 7 traceable subissues, not 43 independent defects. 3 main entries and 4 subissues are closed within their explicit evidence scope. Do not compute a percentage of “complete macOS” from these counts.
 
+![Technical issue register status](../images/project/progress-en.svg)
+
 Check and strike through **only** a problem confirmed on the current configuration within the measured scope. A historical PASS remains evidence, not an automatic PASS on E. Reopen the same stable ID on regression; never erase history. The tables share the bilingual data in ISSUES.json. First-documented dates are documentary checkpoints, not necessarily the first occurrence. The g2/K1/K1c physical receipts are reported by executor and owner; primary raw logs and the K1/K1c screenshot are not published in this commit.
 
 **Order:** P0 boot/recovery → P1 desktop → P2A Metal/GPU and P2B Swift/ABI → P3 visible functions → P4 compatibility, installer and updates. A boot regression takes immediate precedence. Dependencies are investigative leads, not guaranteed causes. Now: GG-ISSUE-25, Control Center; individual R4 Boolean attribution remains GG-ISSUE-07A without unnecessarily blocking progress.

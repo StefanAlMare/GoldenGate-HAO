@@ -4,6 +4,8 @@
 
 **Checkpoint: 5 decembrie 2026, 05:25 EET (UTC+02:00).** Referință fizică: MacBookPro9,1, Golden 27.2.1 / 26B131, Build E/K1c. Registrul cuprinde cele 43 de puncte principale stabilite de proprietar și 7 subprobleme trasabile, nu 43 de defecte independente. 3 puncte principale și 4 subprobleme sunt închise în domeniul explicit al dovezii. Nu calcula un procent de „macOS complet” din aceste numere.
 
+![Starea registrului tehnic](../images/project/progress-ro.svg)
+
 Bifează și taie **numai** problema confirmată pe configurația actuală, în domeniul măsurat. Un PASS anterior rămâne în istoric, dar nu este PASS automat pe E. Păstrează ID-ul la regresie și redeschide punctul; nu șterge istoricul. Tabelele de mai jos provin din aceleași date bilingve ca ISSUES.json. Datele de început sunt repere documentare, nu neapărat prima apariție a erorii. Bonurile fizice g2/K1/K1c sunt raportate de executor și proprietar; logurile primare și captura K1/K1c nu sunt publicate în acest commit.
 
 **Ordine:** P0 boot și recuperare → P1 desktop → P2A Metal/GPU și P2B Swift/ABI → P3 funcții vizibile → P4 compatibilitate, installer și update. O regresie la boot primește prioritate imediată. Dependențele sunt piste de verificat, nu cauze garantate. Acum: GG-ISSUE-25, Control Center; atribuirea booleanului R4 rămâne GG-ISSUE-07A, fără a bloca inutil progresul.

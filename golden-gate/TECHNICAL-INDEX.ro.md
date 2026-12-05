@@ -1,0 +1,47 @@
+# Golden Gate — documentație tehnică
+
+[Pagina proiectului](../README.ro.md) · [English](TECHNICAL-INDEX.md)
+
+Acest index separă dosarele detaliate de inginerie de prezentarea publică. Experimentele istorice rămân distincte de dovezile fizice actuale. Registrul viu este sursa canonică pentru problemele tehnice deschise și închise; numărătoarea lor nu reprezintă un procent general al compatibilității macOS.
+
+## Dezvoltare și dovezi
+
+| Dosar | Conținut |
+|---|---|
+| [Inginerie A/B](ENGINEERING.md) | Hardware, primul boot și frontierele serviciilor native |
+| [Cronologie A/B](ISTORIC-A-B.md) · [Registrul reparațiilor](REGISTRU-TEHNIC-B.md) | Încercări, măsurători și reparații originale |
+| [Build C](build-c/README.ro.md) · [Cronologie](build-c/CHRONOLOGY.ro.md) | Clang, Xcode, LTO, MacPorts, Vremea, APFS |
+| [Cronologia Build D și E](build-e/CHRONOLOGY.ro.md) | Cercetările D, E0, intervenții și realizări datate |
+| [Build E](build-e/README.ro.md) | Checkpoint fizic actual, genealogie HAO activă, domeniul dovezilor și recuperare |
+| [Persistența pictogramelor — K1c](build-e/ICON-PERSISTENCE-K1c.ro.md) | Inițializare dual-GPU, eșecurile K1/K1b, corecția K1c și probele restart/cold boot |
+| [Reconciliere runtime RT2](milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md) | Prototip GG-I07 testat la nivel sursă; update fizic deschis |
+| [Arhiva construcției inițiale](etape-a/INDEX.md) | Scripturi istorice și înregistrări ale construcției |
+| [Galerie foto](GALLERY.md) | Capturi autentice și descrierile lor originale |
+
+## Progresul tehnic actual
+
+![Registrul viu al problemelor](images/project/progress-ro.svg)
+
+[Registrul tehnic complet](governance/ISSUES.ro.md) · [Registru structurat](governance/ISSUES.json)
+
+Registrul păstrează ID-urile stabile, dependențele, prioritățile, dovezile și domeniul validării. La regresie, se redeschide același ID.
+
+## Strategie, guvernanță și atribuire
+
+| Document | Conținut |
+|---|---|
+| [Contract arhitectural](governance/ARCHITECTURE.ro.md) | GG-ARCH-2.3 / E0 / addendumuri actuale |
+| [Foaie de parcurs](governance/ROADMAP.ro.md) | Installer, update, upgrade și criterii de acceptare |
+| [Instrucțiuni agenți](../AGENTS.ro.md) | Coordonare, istoric surse, validare, rollback și publicare incrementală |
+| [Șablon handover](governance/HANDOVER.ro.md) | Bonuri, delta problemelor și curățare |
+| [Cercetare externă](governance/EXTERNAL-RESEARCH.ro.md) | Referințe sursă datate, proveniență și criterii de licențiere |
+| [Notificări terțe](../NOTICE.md) | Atribuire și licențe |
+
+## Prezentări conservate
+
+Pagina principală detaliată anterioară, inclusiv lista completă a problemelor, cronologia exactă și creditele datate, rămâne disponibilă la revizia Git imuabilă dinaintea refacerii prezentării publice:
+
+- [Tabloul detaliat în română — 5 decembrie 2026](https://github.com/StefanAlMare/GoldenGate-HAO/blob/8a4433f4fb22a9545aaa252838c645a1eb340eab/README.ro.md)
+- [Prezentarea istorică anterioară](HISTORICAL-OVERVIEW.ro.md)
+
+Refacerea paginii nu elimină istoricul intervențiilor, testele, dovezile brute, ID-urile problemelor sau dosarele de inginerie anterioare.

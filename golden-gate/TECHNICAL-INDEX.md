@@ -1,0 +1,47 @@
+# Golden Gate — technical documentation
+
+[Project homepage](../README.md) · [Română](TECHNICAL-INDEX.ro.md)
+
+This index separates detailed engineering records from the public introduction. Historical experiments and current physical evidence remain distinct. The live issue register is the canonical source for open and closed technical issues; no count is a general macOS compatibility percentage.
+
+## Development and evidence
+
+| Dossier | Contents |
+|---|---|
+| [A/B engineering](ENGINEERING.md) | Hardware, first boot and native service boundaries |
+| [A/B chronology](ISTORIC-A-B.md) · [Repair ledger](REGISTRU-TEHNIC-B.md) | Original attempts, measurements and repairs |
+| [Build C](build-c/README.md) · [Chronology](build-c/CHRONOLOGY.md) | Clang, Xcode, LTO, MacPorts, Weather, APFS |
+| [Build D and E chronology](build-e/CHRONOLOGY.md) | D-era investigations, E0, dated interventions and milestones |
+| [Build E](build-e/README.md) | Current physical checkpoint, active HAO lineage, evidence scope and recovery |
+| [Icon persistence — K1c](build-e/ICON-PERSISTENCE-K1c.md) | Dual-GPU initialization, K1/K1b failures, K1c repair and restart/cold-boot evidence |
+| [RT2 runtime reconciliation](milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md) | GG-I07 source-tested prototype; physical update still open |
+| [Original construction archive](etape-a/INDEX.md) | Historical scripts and construction records |
+| [Photo gallery](GALLERY.md) | Authentic screenshots and their original captions |
+
+## Current technical progress
+
+![Living issue register](images/project/progress-en.svg)
+
+[Full technical register](governance/ISSUES.md) · [Structured register](governance/ISSUES.json)
+
+The register retains stable issue IDs, dependencies, priority, evidence and validation scope. Reopen the same issue on regression.
+
+## Strategy, governance and attribution
+
+| Document | Contents |
+|---|---|
+| [Architecture contract](governance/ARCHITECTURE.md) | GG-ARCH-2.3 / E0 / current addenda |
+| [Roadmap](governance/ROADMAP.md) | Installer, update, upgrade and acceptance gates |
+| [Agent instructions](../AGENTS.md) | Coordination, source history, validation, rollback and incremental publication |
+| [Handover template](governance/HANDOVER.md) | Receipts, issue deltas and cleanup |
+| [External research](governance/EXTERNAL-RESEARCH.md) | Dated source references, provenance and license gates |
+| [Third-party notices](../NOTICE.md) | Attribution and licenses |
+
+## Preserved presentations
+
+The previous detailed homepage, including its complete issue checklist, exact chronology and dated credits, is retained at the immutable Git revision preceding the public redesign:
+
+- [Detailed English dashboard — 5 December 2026](https://github.com/StefanAlMare/GoldenGate-HAO/blob/8a4433f4fb22a9545aaa252838c645a1eb340eab/README.md)
+- [Earlier historical overview](HISTORICAL-OVERVIEW.md)
+
+No intervention history, tests, raw evidence, issue IDs or prior engineering records are removed by the redesign.
