@@ -1,0 +1,41 @@
+{
+  "id": "GG-PC-B460M-RX580",
+  "kind": "hackintosh",
+  "file": "hackintosh/MSI-B460M-RX580.json",
+  "name": "MSI B460M PRO / RX580",
+  "author": "Moon Tran / moony-agent",
+  "hardware": {
+    "cpu": "Intel Core i5-10400 / Comet Lake",
+    "graphics": [
+      "AMD Radeon RX 580 / Polaris",
+      "Intel UHD 630 (listed)"
+    ],
+    "wifi": "Intel AX210 / AirportItlwm",
+    "bluetooth": "Intel AX210 / IntelBluetoothFirmware, IntelBTPatcher, BlueToolFixup",
+    "audio": "Realtek ALC892",
+    "ethernet": "Realtek 8168"
+  },
+  "evidence_status": "EXTERNAL_REPORTED_PHYSICAL",
+  "admission": "REFERENCE_ONLY_PENDING_RECIPE_REVIEW",
+  "source": "https://github.com/minhnhan-tran/macOS27-HacktinMac/blob/d120d2f616de3ca1b69821f82cb3184e6e36fcf6/README.md",
+  "license_source": "https://github.com/minhnhan-tran/macOS27-HacktinMac/blob/d120d2f616de3ca1b69821f82cb3184e6e36fcf6/LICENSE",
+  "build": "26B131 / macOS 27.2.1",
+  "tested": "2026-12-02/03 tests; 2026-12-06 reviewed revision",
+  "evidence_en": "CPU 19/19 instruction tests, RX580 native and translated Metal/OpenGL/OpenCL, H.264/HEVC media and analog audio reported; network components documented.",
+  "evidence_ro": "19/19 probe instrucțiuni CPU, Metal/OpenGL/OpenCL RX580 nativ și tradus, H.264/HEVC și audio analogic raportate; componente de rețea documentate.",
+  "limits_en": "Fresh-install peripheral and full desktop validation remains open in the cited README. Do not equate reported MacPro7,1 SMBIOS with a genuine MacPro7,1. No wholesale runtime or EFI import.",
+  "limits_ro": "Validarea completă la instalare curată a perifericelor și desktopului rămâne deschisă în README. SMBIOS MacPro7,1 nu este un MacPro7,1 autentic. Fără import integral runtime/EFI.",
+  "rights_en": "MIT root notice from lythka; exact Moon Tran changes and separate kext/donor licenses must be checked.",
+  "rights_ro": "Notificare MIT la rădăcină de la lythka; se verifică exact modificările Moon Tran și licențele kext/donator.",
+  "deployable": false,
+  "automatic_activation": false,
+  "selection": "Inventory and evidence only. Resolve actual hardware, ABI, provider and provenance before selection.",
+  "validation": [
+    "Exact target hardware and OS build",
+    "License and dependency closure",
+    "Isolated tests and negative controls",
+    "Physical cold boot, restart and feature-specific acceptance",
+    "Recovery and no unnecessary residuals"
+  ],
+  "engine": "GG-I01/GG-I07"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "GG-APPLE-MP61",
+  "kind": "apple",
+  "file": "apple/MacPro6,1.json",
+  "name": "MacPro6,1",
+  "author": "cook0001 / OpenCore-Patcher-GoldenGate",
+  "hardware": {
+    "cpu": "Xeon E5-1680 v2",
+    "graphics": [
+      "2 × AMD FirePro D500 / GCN (1002:679e)"
+    ]
+  },
+  "evidence_status": "EXTERNAL_REPORTED_PHYSICAL",
+  "admission": "REFERENCE_ONLY_ARCHITECTURE_CONFLICT",
+  "source": "https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/docs/GOLDENGATE-RD.md",
+  "license_source": "https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/LICENSE.txt",
+  "build": "26B131 / macOS 27.2.1",
+  "tested": "2026-11-27",
+  "evidence_en": "Author reports physical USB boot, live desktop at 2560×1440, and 9/9 discrete-GCN bridge pixel tests.",
+  "evidence_ro": "Autorul raportează boot fizic USB, desktop la 2560×1440 și 9/9 probe pixel pentru puntea GCN discretă.",
+  "limits_en": "Different native x86_64 research path, modified system and OCLP fork; not evidence of HAO compatibility. Preserve only observations and test methodology. No security bypass, Apple patch or fork admission.",
+  "limits_ro": "Traseu de cercetare x86_64 nativ diferit, modificări de sistem și fork OCLP; nu dovedește compatibilitate HAO. Doar observații și metodologie; fără bypass, patch Apple sau import fork.",
+  "rights_en": "Repository LICENSE.txt contains Dortania four-clause BSD terms. Separate rights on new work and proprietary dependencies require review.",
+  "rights_ro": "LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii noi și ale dependențelor proprietare necesită audit.",
+  "deployable": false,
+  "automatic_activation": false,
+  "selection": "Inventory and evidence only. Resolve actual hardware, ABI, provider and provenance before selection.",
+  "validation": [
+    "Exact target hardware and OS build",
+    "License and dependency closure",
+    "Isolated tests and negative controls",
+    "Physical cold boot, restart and feature-specific acceptance",
+    "Recovery and no unnecessary residuals"
+  ],
+  "engine": "GG-I01/GG-I07"
+}

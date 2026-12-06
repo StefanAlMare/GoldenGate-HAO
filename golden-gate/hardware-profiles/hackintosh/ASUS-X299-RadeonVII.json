@@ -1,0 +1,43 @@
+{
+  "id": "GG-PC-X299-VEGA20",
+  "kind": "hackintosh",
+  "file": "hackintosh/ASUS-X299-RadeonVII.json",
+  "name": "ASUS WS X299 Sage/10G / Radeon VII",
+  "author": "KGP / kgp-macPro / Codex",
+  "hardware": {
+    "cpu": "Intel Core i9-7980XE",
+    "graphics": [
+      "AMD Radeon VII / Vega 20"
+    ],
+    "wifi": "BCM943602CDP / SimpleBCM",
+    "bluetooth": "BCM_20703A1 (native reported)",
+    "audio": "Realtek ALC S1220A / SimpleHDA 1.0.2 (optical audio test)",
+    "ethernet": "Intel X550-AT2 / IntelLucy"
+  },
+  "evidence_status": "EXTERNAL_REPORTED_PHYSICAL",
+  "admission": "REFERENCE_ONLY_PERMISSION_AND_ARCHITECTURE",
+  "source": "https://github.com/kgp-macPro/HAO-X299/blob/6201de8664a70b6173fef0a8ebb56af12b9c3376/README.md",
+  "sources": [
+    "https://github.com/kgp-macPro/HAO-X299/blob/6201de8664a70b6173fef0a8ebb56af12b9c3376/docs/DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md",
+    "https://github.com/kgp-macPro/HAO-X299/blob/6201de8664a70b6173fef0a8ebb56af12b9c3376/docs/PROVENANCE.md"
+  ],
+  "build": "26B131 / macOS 27.2.1",
+  "tested": "2026-12-05/06",
+  "evidence_en": "Physical desktop, Control Center, Weather, dynamic icons/widgets and Radeon VII media/graphics milestones; Wi-Fi and optical audio already reported by experimental.3.",
+  "evidence_ro": "Desktop fizic, Control Center, Vremea, icoane dinamice/widgeturi și realizări media/grafice Radeon VII; Wi-Fi și audio optic raportate din experimental.3.",
+  "limits_en": "Experimental.4 not released in cited revision; flicker remains. Separate shader A/B was negative. RenderBox framework modifications are outside our permitted E0 route. No external binaries or copied EFI.",
+  "limits_ro": "Experimental.4 nelansat la revizia citată; flicker persistă. A/B separat al shaderelor negativ. Modificările RenderBox.framework nu sunt permise în ruta E0. Fără binare externe sau EFI copiat.",
+  "rights_en": "No general project-wide license verified; upstream HAO MIT applies to its original source. Permission required for ambiguous new material. Proprietary payloads excluded.",
+  "rights_ro": "Nu este verificată o licență generală a proiectului; MIT upstream privește sursa HAO originală. Permisiune pentru materialul nou ambiguu; payloadurile proprietare excluse.",
+  "deployable": false,
+  "automatic_activation": false,
+  "selection": "Inventory and evidence only. Resolve actual hardware, ABI, provider and provenance before selection.",
+  "validation": [
+    "Exact target hardware and OS build",
+    "License and dependency closure",
+    "Isolated tests and negative controls",
+    "Physical cold boot, restart and feature-specific acceptance",
+    "Recovery and no unnecessary residuals"
+  ],
+  "engine": "GG-I01/GG-I07"
+}

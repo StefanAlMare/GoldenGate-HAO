@@ -1,0 +1,113 @@
+# Catalogul hardware Golden Gate
+
+**2026-12-06 — inventar de dovezi, NU pachete instalabile.**
+
+[English](README.md) · [Date structurate](CATALOG.json) · [Registrul patch-urilor](../patch-registry/PATCHES.ro.md) · [Arhitectură](../governance/ARCHITECTURE.ro.md)
+
+Catalogul colectează configurații fizice cu dovezi documentate, inclusiv rezultate externe și limitări. Existența unei intrări nu înseamnă că HAO-ul nostru o suportă. Pachetele Apple sunt selectate după modelul fizic și componente; Hackintosh după componentele reale, nu după SMBIOS. Rețetele comune se reutilizează, nu se multiplică per model.
+
+## Mac-uri originale
+
+### [MacBookPro9,1](apple/MacBookPro9,1.json)
+
+**StefanAlMare / Golden Gate** · `OWN_PROFILE_DRAFT` · 26B131 / macOS 27.2.1
+
+Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
+
+Persistența icoanelor K1c la restart și cold boot; traseu dual-GPU testat. BE08ECE5 și runtime reconciliat raportate în handover. Matrice Toolchain raportată. Inventarul curent integral și bonul fizic A+B+C lipsesc din această publicare. OTA nativ, installer universal și toate funcțiile hardware nu sunt certificate. Simbolul Wi-Fi/Ethernet este comportament nativ, nu patch.
+
+[Sursa testelor](https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/README.md).
+Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.
+
+### [MacBookPro9,2](apple/MacBookPro9,2.json)
+
+**lythka / HAO** · `UPSTREAM_REFERENCE` · 26B131 / macOS 27.2.1
+
+Ivy Bridge; Intel HD 4000.
+
+Upstream raportează boot fizic, HD4000 accelerat inclusiv cercetare argument buffers/ASTC, Wi-Fi reconectat, Bluetooth împerecheat, audio și sleep/wake. Monitoarele externe, căștile, Thunderbolt și actualizările nu erau testate în raportul citat. Nu este test propriu.
+
+[Sursa testelor](https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/docs/progress.md) · [Licență](https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE).
+MIT pentru sursa HAO originală, nu pentru fișierele donatoare Apple. Reutilizare upstream prioritară; fără import suplimentar acum.
+
+### [MacPro6,1](apple/MacPro6,1.json)
+
+**cook0001 / OpenCore-Patcher-GoldenGate** · `REFERENCE_ONLY_ARCHITECTURE_CONFLICT` · 26B131 / macOS 27.2.1
+
+Xeon E5-1680 v2; 2 × AMD FirePro D500 / GCN (1002:679e).
+
+Autorul raportează boot fizic USB, desktop la 2560×1440 și 9/9 probe pixel pentru puntea GCN discretă. Traseu de cercetare x86_64 nativ diferit, modificări de sistem și fork OCLP; nu dovedește compatibilitate HAO. Doar observații și metodologie; fără bypass, patch Apple sau import fork.
+
+[Sursa testelor](https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/docs/GOLDENGATE-RD.md) · [Licență](https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/LICENSE.txt).
+LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii noi și ale dependențelor proprietare necesită audit.
+
+## Hackintosh
+
+### [Dell Vostro 3520](hackintosh/Dell-Vostro-3520.json)
+
+**Henrique / henriquejsza** · `REFERENCE_ONLY_PENDING_RECIPE_REVIEW` · 26B131 / macOS 27.2.1
+
+Intel Core i5-1235U / Alder Lake; Intel Iris Xe 8086:46a8 (80 EU). 
+
+Desktop fizic în configurație safe și Iris Xe Metal 2 raportate, filiație NootedGreen/VostroXe. Rețeta este experimental/validated=false; workaround-ul grafic și driverele Apple TGL modificate contravin E0. Fără import automat EFI/driver.
+
+[Sursa testelor](https://github.com/henriquejsza/hao-patcher/blob/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c/docs/vostro3520.md) · [Licență](https://github.com/henriquejsza/hao-patcher/blob/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c/LICENSE).
+Notificare MIT la rădăcină moștenită din HAO. Adaosurile independente și dependențele se verifică separat; fișierele Apple excluse.
+
+### [MSI B460M PRO / RX580](hackintosh/MSI-B460M-RX580.json)
+
+**Moon Tran / moony-agent** · `REFERENCE_ONLY_PENDING_RECIPE_REVIEW` · 26B131 / macOS 27.2.1
+
+Intel Core i5-10400 / Comet Lake; AMD Radeon RX 580 / Polaris + Intel UHD 630 (listed). Intel AX210 / AirportItlwm; Intel AX210 / IntelBluetoothFirmware, IntelBTPatcher, BlueToolFixup; Realtek ALC892; Realtek 8168
+
+19/19 probe instrucțiuni CPU, Metal/OpenGL/OpenCL RX580 nativ și tradus, H.264/HEVC și audio analogic raportate; componente de rețea documentate. Validarea completă la instalare curată a perifericelor și desktopului rămâne deschisă în README. SMBIOS MacPro7,1 nu este un MacPro7,1 autentic. Fără import integral runtime/EFI.
+
+[Sursa testelor](https://github.com/minhnhan-tran/macOS27-HacktinMac/blob/d120d2f616de3ca1b69821f82cb3184e6e36fcf6/README.md) · [Licență](https://github.com/minhnhan-tran/macOS27-HacktinMac/blob/d120d2f616de3ca1b69821f82cb3184e6e36fcf6/LICENSE).
+Notificare MIT la rădăcină de la lythka; se verifică exact modificările Moon Tran și licențele kext/donator.
+
+### [ASUS WS X299 Sage/10G / Radeon VII](hackintosh/ASUS-X299-RadeonVII.json)
+
+**KGP / kgp-macPro / Codex** · `REFERENCE_ONLY_PERMISSION_AND_ARCHITECTURE` · 26B131 / macOS 27.2.1
+
+Intel Core i9-7980XE; AMD Radeon VII / Vega 20. BCM943602CDP / SimpleBCM; BCM_20703A1 (native reported); Realtek ALC S1220A / SimpleHDA 1.0.2 (optical audio test); Intel X550-AT2 / IntelLucy
+
+Desktop fizic, Control Center, Vremea, icoane dinamice/widgeturi și realizări media/grafice Radeon VII; Wi-Fi și audio optic raportate din experimental.3. Experimental.4 nelansat la revizia citată; flicker persistă. A/B separat al shaderelor negativ. Modificările RenderBox.framework nu sunt permise în ruta E0. Fără binare externe sau EFI copiat.
+
+[Sursa testelor](https://github.com/kgp-macPro/HAO-X299/blob/6201de8664a70b6173fef0a8ebb56af12b9c3376/README.md).
+Nu este verificată o licență generală a proiectului; MIT upstream privește sursa HAO originală. Permisiune pentru materialul nou ambiguu; payloadurile proprietare excluse.
+
+## Catalog pe componente
+
+| Familie / componentă | Dovezi și limite | Stare |
+|---|---|---|
+| graphics: Intel HD 4000 / Ivy Bridge | Capabilitate Metal legacy comună; inițializarea dual-GPU rămâne specifică profilului. | `OWN_AND_UPSTREAM_SCOPED` |
+| graphics: NVIDIA GT 650M / Kepler + GMUX | Persistență fizică delimitată K1c; contracte GPU/topologie distincte. | `OWN_SCOPED` |
+| graphics: AMD FirePro D500 / GCN | Probe pixel externe pe altă arhitectură; fără driver Apple modificat. | `REFERENCE_ONLY` |
+| graphics: Intel Iris Xe 8086:46a8 | Desktop experimental raportat; fără import driver. | `REFERENCE_ONLY` |
+| graphics: AMD RX580 / Polaris | Probe documentate render/compute/media; izolare provider și test hardware exact. | `REFERENCE_ONLY` |
+| graphics: AMD Radeon VII / Vega 20 | Grafică/media documentate, flicker deschis; dovezi diferențiale, nu framework modificat. | `REFERENCE_ONLY` |
+| wifi: Broadcom / SimpleBCM | ID PCI, firmware, build și release driver exact obligatorii. KGP raportează Broadcom conectat; fără dovadă nouă locală auto-join. | `DEPENDENCY_REFERENCE` |
+| wifi: Intel AX210 / AirportItlwm | Componentă documentată; fork exact și validare asociere/wake restante. | `REFERENCE_ONLY` |
+| bluetooth: Broadcom BCM_20703A1 | Controler nativ raportat; verificare transport, firmware, pairing și wake separat. | `REFERENCE_ONLY` |
+| bluetooth: Intel AX210 Bluetooth | Separă firmware, rutare USB și compatibilitatea Bluetooth de Wi-Fi. | `REFERENCE_ONLY` |
+| audio: SimpleHDA / Realtek ALC S1220A | Ieșire optică fizică raportată cu 1.0.2; doar versiunea exactă, fără acceptare automată a celor noi. | `DEPENDENCY_REFERENCE` |
+| audio: Realtek ALC892 / AppleALC | Audio analogic raportat; AppleHDA donator proprietar separat; validare codec/layout. | `REFERENCE_ONLY` |
+| ethernet: Intel X550-AT2 / IntelLucy | Controler documentat; verificare sursă, revizie, trafic/sleep. | `REFERENCE_ONLY` |
+| ethernet: Realtek 8168 | Hardware enumerat; dovadă funcțională necesară înainte de admitere. | `REFERENCE_ONLY` |
+
+[Manifest componente și dependențe](components/COMPONENTS.json)
+
+## Licențe și dependențe
+
+| Sursă | Decizie |
+|---|---|
+| [HAO](https://github.com/lythka/hao-patcher) | Fundație upstream; sursa MIT, intrările Apple separate. |
+| [OCLP — matrice modele](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/b36abba19ce8494ae0e3e036df23b960ed61e56c/docs/MODELS.md) | Inventar util pentru detectare hardware, nu dovadă HAO/macOS 27. Intrări oficiale originale. |
+| [SimpleBCM — NOTICE](https://github.com/laobamac/SimpleBCM/blob/fcec84c2afb00d28ff85d33e241afd826dfb5ae0/NOTICE.md) | Referință externă; drepturi rezervate, componente Apple proprietare; fără redistribuire neautorizată. |
+| [SimpleHDA — NOTICE](https://github.com/laobamac/SimpleHDA/blob/0748ca787d049bc75ef1e4ea46701ddc92f552b4/NOTICE.md) | Referință externă; 1.0.2 raportat pe X299, versiunile noi necesită test separat; fără redistribuire neautorizată. |
+
+## Regulă de admitere
+
+O sursă este evaluată după autor, revizie, licență exactă, hardware real, build, probe pozitive și negative, dependențe și rollback. Se preferă soluția upstream dacă există. Se integrează numai codul permis, adaptat, testat și aprobat; referințele externe nu devin automat rețete. Nu se distribuie fișiere Apple proprietare sau EFI personal. OCLP/PSP originale și EFI sub controlul proprietarului. Reconcilierea se face prin GG-I01/GG-I07. Un rezultat eșuat rămâne în registru, fără promovare.
+
+Prima ediție nu este exhaustivă. Nicio contribuție executabilă externă nouă nu a fost admisă.

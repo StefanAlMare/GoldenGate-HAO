@@ -45,3 +45,10 @@ Pagina principală detaliată anterioară, inclusiv lista completă a problemelo
 - [Prezentarea istorică anterioară](HISTORICAL-OVERVIEW.ro.md)
 
 Refacerea paginii nu elimină istoricul intervențiilor, testele, dovezile brute, ID-urile problemelor sau dosarele de inginerie anterioare.
+
+
+## Catalog hardware și registrul patch-urilor (2026-12-06)
+
+[Profiluri și dovezi](hardware-profiles/README.ro.md) · [Rețete R0](patch-registry/PATCHES.ro.md) · [Cronologie și galerie](PROJECT-JOURNEY.ro.md)
+
+Separă catalogul de pachetele acceptate. Nu declara suport sau import executabil pe baza unei surse externe.

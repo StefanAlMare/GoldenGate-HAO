@@ -1,0 +1,210 @@
+{
+  "schema_version": "0.1",
+  "status": "INVENTORY_ONLY",
+  "components": [
+    {
+      "id": "GFX-IVY-HD4000",
+      "family": "graphics",
+      "name": "Intel HD 4000 / Ivy Bridge",
+      "profile_ids": [
+        "GG-APPLE-MBP91",
+        "GG-APPLE-MBP92"
+      ],
+      "evidence_en": "Shared legacy Metal capability; dual-GPU initialization remains profile-specific.",
+      "evidence_ro": "Capabilitate Metal legacy comună; inițializarea dual-GPU rămâne specifică profilului.",
+      "state": "OWN_AND_UPSTREAM_SCOPED",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-KEPLER-GMUX",
+      "family": "graphics",
+      "name": "NVIDIA GT 650M / Kepler + GMUX",
+      "profile_ids": [
+        "GG-APPLE-MBP91"
+      ],
+      "evidence_en": "K1c reported scoped physical persistence; retain separate GPU/topology contracts.",
+      "evidence_ro": "Persistență fizică delimitată K1c; contracte GPU/topologie distincte.",
+      "state": "OWN_SCOPED",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-GCN-D500",
+      "family": "graphics",
+      "name": "AMD FirePro D500 / GCN",
+      "profile_ids": [
+        "GG-APPLE-MP61"
+      ],
+      "evidence_en": "External pixel tests on a different architecture; do not adopt modified Apple driver.",
+      "evidence_ro": "Probe pixel externe pe altă arhitectură; fără driver Apple modificat.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-IRIS-XE",
+      "family": "graphics",
+      "name": "Intel Iris Xe 8086:46a8",
+      "profile_ids": [
+        "GG-PC-VOSTRO3520"
+      ],
+      "evidence_en": "Experimental desktop report; no driver import.",
+      "evidence_ro": "Desktop experimental raportat; fără import driver.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-POLARIS",
+      "family": "graphics",
+      "name": "AMD RX580 / Polaris",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Documented render/compute/media tests; isolate actual provider and test on exact hardware.",
+      "evidence_ro": "Probe documentate render/compute/media; izolare provider și test hardware exact.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-VEGA20",
+      "family": "graphics",
+      "name": "AMD Radeon VII / Vega 20",
+      "profile_ids": [
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Documented graphics/media and remaining flicker; use differential evidence, not modified framework.",
+      "evidence_ro": "Grafică/media documentate, flicker deschis; dovezi diferențiale, nu framework modificat.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "WIFI-BRCM",
+      "family": "wifi",
+      "name": "Broadcom / SimpleBCM",
+      "profile_ids": [
+        "GG-APPLE-MBP91",
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Exact PCI ID, firmware, OS/build and actual driver release required. KGP reports connected Broadcom; no new local auto-join proof.",
+      "evidence_ro": "ID PCI, firmware, build și release driver exact obligatorii. KGP raportează Broadcom conectat; fără dovadă nouă locală auto-join.",
+      "state": "DEPENDENCY_REFERENCE",
+      "automatic_activation": false
+    },
+    {
+      "id": "WIFI-AX210",
+      "family": "wifi",
+      "name": "Intel AX210 / AirportItlwm",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Documented component; exact modified fork and real association/wake validation pending.",
+      "evidence_ro": "Componentă documentată; fork exact și validare asociere/wake restante.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "BT-BRCM",
+      "family": "bluetooth",
+      "name": "Broadcom BCM_20703A1",
+      "profile_ids": [
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Native controller reported; verify transport, firmware, pairing and wake independently.",
+      "evidence_ro": "Controler nativ raportat; verificare transport, firmware, pairing și wake separat.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "BT-AX210",
+      "family": "bluetooth",
+      "name": "Intel AX210 Bluetooth",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Separate firmware, USB routing and Bluetooth compatibility from Wi-Fi.",
+      "evidence_ro": "Separă firmware, rutare USB și compatibilitatea Bluetooth de Wi-Fi.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "AUDIO-SIMPLEHDA",
+      "family": "audio",
+      "name": "SimpleHDA / Realtek ALC S1220A",
+      "profile_ids": [
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Physical optical output reported using 1.0.2; exact version only, newer releases are not accepted by association.",
+      "evidence_ro": "Ieșire optică fizică raportată cu 1.0.2; doar versiunea exactă, fără acceptare automată a celor noi.",
+      "state": "DEPENDENCY_REFERENCE",
+      "automatic_activation": false
+    },
+    {
+      "id": "AUDIO-ALC892",
+      "family": "audio",
+      "name": "Realtek ALC892 / AppleALC",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Analog audio reported; donor AppleHDA proprietary and separate; validate codec/layout.",
+      "evidence_ro": "Audio analogic raportat; AppleHDA donator proprietar separat; validare codec/layout.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "ETH-X550",
+      "family": "ethernet",
+      "name": "Intel X550-AT2 / IntelLucy",
+      "profile_ids": [
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Documented network controller; verify exact source, revision and traffic/sleep tests.",
+      "evidence_ro": "Controler documentat; verificare sursă, revizie, trafic/sleep.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "ETH-RTL8168",
+      "family": "ethernet",
+      "name": "Realtek 8168",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Listed hardware; independent function evidence required before admission.",
+      "evidence_ro": "Hardware enumerat; dovadă funcțională necesară înainte de admitere.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-HAO",
+      "name": "HAO Patcher / Runtime",
+      "source": "https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE",
+      "rights": "MIT for upstream original source",
+      "status": "EXISTING_UPSTREAM_FOUNDATION"
+    },
+    {
+      "id": "DEP-OCLP",
+      "name": "Official OpenCore Legacy Patcher",
+      "source": "https://github.com/dortania/OpenCore-Legacy-Patcher/blob/b36abba19ce8494ae0e3e036df23b960ed61e56c/LICENSE.txt",
+      "model_inventory": "https://github.com/dortania/OpenCore-Legacy-Patcher/blob/b36abba19ce8494ae0e3e036df23b960ed61e56c/docs/MODELS.md",
+      "rights": "Dortania BSD four-clause terms; separate third-party payload rights",
+      "status": "ORIGINAL_DEPENDENCY_REFERENCE_NOT_GOLDEN_GATE_TEST_LIST"
+    },
+    {
+      "id": "DEP-SIMPLEBCM",
+      "name": "SimpleBCM / laobamac",
+      "source": "https://github.com/laobamac/SimpleBCM/blob/fcec84c2afb00d28ff85d33e241afd826dfb5ae0/NOTICE.md",
+      "readme": "https://github.com/laobamac/SimpleBCM/blob/fcec84c2afb00d28ff85d33e241afd826dfb5ae0/README.en.md",
+      "rights": "All rights reserved for author code; upstream third-party licenses separate; bundled Apple components proprietary",
+      "status": "LINK_ONLY_NO_REDISTRIBUTION_PERMISSION_ESTABLISHED"
+    },
+    {
+      "id": "DEP-SIMPLEHDA",
+      "name": "SimpleHDA / laobamac",
+      "source": "https://github.com/laobamac/SimpleHDA/blob/0748ca787d049bc75ef1e4ea46701ddc92f552b4/NOTICE.md",
+      "readme": "https://github.com/laobamac/SimpleHDA/blob/0748ca787d049bc75ef1e4ea46701ddc92f552b4/README.en.md",
+      "tested_release_reference": "https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.2",
+      "rights": "All rights reserved for author code; third-party licenses separate; bundled Apple components proprietary",
+      "status": "LINK_ONLY_NO_REDISTRIBUTION_PERMISSION_ESTABLISHED"
+    }
+  ]
+}

@@ -45,3 +45,10 @@ The previous detailed homepage, including its complete issue checklist, exact ch
 - [Earlier historical overview](HISTORICAL-OVERVIEW.md)
 
 No intervention history, tests, raw evidence, issue IDs or prior engineering records are removed by the redesign.
+
+
+## Hardware catalog and patch registry (2026-12-06)
+
+[Profiles and evidence](hardware-profiles/README.md) · [R0 recipes](patch-registry/PATCHES.md) · [Journey and gallery](PROJECT-JOURNEY.md)
+
+Keep catalog entries separate from accepted packages. Do not declare support or executable import from external reports alone.

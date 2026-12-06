@@ -1,0 +1,37 @@
+{
+  "id": "GG-PC-VOSTRO3520",
+  "kind": "hackintosh",
+  "file": "hackintosh/Dell-Vostro-3520.json",
+  "name": "Dell Vostro 3520",
+  "author": "Henrique / henriquejsza",
+  "hardware": {
+    "cpu": "Intel Core i5-1235U / Alder Lake",
+    "graphics": [
+      "Intel Iris Xe 8086:46a8 (80 EU)"
+    ],
+    "reported_graphics_identity": "0x9a49 under experimental compatibility configuration"
+  },
+  "evidence_status": "EXTERNAL_REPORTED_PHYSICAL",
+  "admission": "REFERENCE_ONLY_PENDING_RECIPE_REVIEW",
+  "source": "https://github.com/henriquejsza/hao-patcher/blob/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c/docs/vostro3520.md",
+  "license_source": "https://github.com/henriquejsza/hao-patcher/blob/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c/LICENSE",
+  "build": "26B131 / macOS 27.2.1",
+  "tested": "2026-11-24 reviewed revision",
+  "evidence_en": "Bare-metal safe-mode desktop and Iris Xe Metal 2 reported with NootedGreen/VostroXe lineage.",
+  "evidence_ro": "Desktop fizic în configurație safe și Iris Xe Metal 2 raportate, filiație NootedGreen/VostroXe.",
+  "limits_en": "Recipe marked experimental/validated=false; graphics workaround and modified Apple TGL drivers conflict with E0. No automatic EFI/driver import.",
+  "limits_ro": "Rețeta este experimental/validated=false; workaround-ul grafic și driverele Apple TGL modificate contravin E0. Fără import automat EFI/driver.",
+  "rights_en": "MIT root notice inherited from HAO. Exact independent additions and all dependencies need licensing review; Apple files excluded.",
+  "rights_ro": "Notificare MIT la rădăcină moștenită din HAO. Adaosurile independente și dependențele se verifică separat; fișierele Apple excluse.",
+  "deployable": false,
+  "automatic_activation": false,
+  "selection": "Inventory and evidence only. Resolve actual hardware, ABI, provider and provenance before selection.",
+  "validation": [
+    "Exact target hardware and OS build",
+    "License and dependency closure",
+    "Isolated tests and negative controls",
+    "Physical cold boot, restart and feature-specific acceptance",
+    "Recovery and no unnecessary residuals"
+  ],
+  "engine": "GG-I01/GG-I07"
+}

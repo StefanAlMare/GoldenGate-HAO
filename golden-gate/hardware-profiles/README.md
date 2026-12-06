@@ -1,0 +1,113 @@
+# Golden Gate hardware catalog
+
+**2026-12-06 — evidence inventory, NOT installable packages.**
+
+[Română](README.ro.md) · [Structured data](CATALOG.json) · [Patch registry](../patch-registry/PATCHES.md) · [Architecture](../governance/ARCHITECTURE.md)
+
+This catalog collects physical configurations with documented evidence, including external results and limitations. A catalog entry is not a Golden Gate support claim. Select genuine Apple profiles by physical model and components; select Hackintosh profiles by real hardware, not SMBIOS. Reuse common recipes across models.
+
+## Genuine Apple Macs
+
+### [MacBookPro9,1](apple/MacBookPro9,1.json)
+
+**StefanAlMare / Golden Gate** · `OWN_PROFILE_DRAFT` · 26B131 / macOS 27.2.1
+
+Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
+
+K1c icon persistence after restart and cold boot; dual-GPU path exercised. BE08ECE5 / reconciled upstream reported in local handover. Toolchain scoped matrix reported. No complete current inventory or A+B+C physical acceptance receipt in this publication. Native OTA, universal installer and all hardware functions not certified. Wi-Fi symbol change is native macOS behavior, not a patch.
+
+[Test evidence](https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/README.md).
+Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.
+
+### [MacBookPro9,2](apple/MacBookPro9,2.json)
+
+**lythka / HAO** · `UPSTREAM_REFERENCE` · 26B131 / macOS 27.2.1
+
+Ivy Bridge; Intel HD 4000.
+
+Upstream reports laptop boot, accelerated HD4000 including argument-buffer/ASTC work, Wi-Fi remembered joins, Bluetooth pairing, audio and sleep/wake. External displays, headphone jack, Thunderbolt and updates were not tested in the cited progress report. Upstream result is not our own test.
+
+[Test evidence](https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/docs/progress.md) · [License](https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE).
+MIT for original HAO source, not a grant for Apple donor files. Reuse upstream first; no additional import in this commit.
+
+### [MacPro6,1](apple/MacPro6,1.json)
+
+**cook0001 / OpenCore-Patcher-GoldenGate** · `REFERENCE_ONLY_ARCHITECTURE_CONFLICT` · 26B131 / macOS 27.2.1
+
+Xeon E5-1680 v2; 2 × AMD FirePro D500 / GCN (1002:679e).
+
+Author reports physical USB boot, live desktop at 2560×1440, and 9/9 discrete-GCN bridge pixel tests. Different native x86_64 research path, modified system and OCLP fork; not evidence of HAO compatibility. Preserve only observations and test methodology. No security bypass, Apple patch or fork admission.
+
+[Test evidence](https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/docs/GOLDENGATE-RD.md) · [License](https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/LICENSE.txt).
+Repository LICENSE.txt contains Dortania four-clause BSD terms. Separate rights on new work and proprietary dependencies require review.
+
+## Hackintosh
+
+### [Dell Vostro 3520](hackintosh/Dell-Vostro-3520.json)
+
+**Henrique / henriquejsza** · `REFERENCE_ONLY_PENDING_RECIPE_REVIEW` · 26B131 / macOS 27.2.1
+
+Intel Core i5-1235U / Alder Lake; Intel Iris Xe 8086:46a8 (80 EU). 
+
+Bare-metal safe-mode desktop and Iris Xe Metal 2 reported with NootedGreen/VostroXe lineage. Recipe marked experimental/validated=false; graphics workaround and modified Apple TGL drivers conflict with E0. No automatic EFI/driver import.
+
+[Test evidence](https://github.com/henriquejsza/hao-patcher/blob/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c/docs/vostro3520.md) · [License](https://github.com/henriquejsza/hao-patcher/blob/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c/LICENSE).
+MIT root notice inherited from HAO. Exact independent additions and all dependencies need licensing review; Apple files excluded.
+
+### [MSI B460M PRO / RX580](hackintosh/MSI-B460M-RX580.json)
+
+**Moon Tran / moony-agent** · `REFERENCE_ONLY_PENDING_RECIPE_REVIEW` · 26B131 / macOS 27.2.1
+
+Intel Core i5-10400 / Comet Lake; AMD Radeon RX 580 / Polaris + Intel UHD 630 (listed). Intel AX210 / AirportItlwm; Intel AX210 / IntelBluetoothFirmware, IntelBTPatcher, BlueToolFixup; Realtek ALC892; Realtek 8168
+
+CPU 19/19 instruction tests, RX580 native and translated Metal/OpenGL/OpenCL, H.264/HEVC media and analog audio reported; network components documented. Fresh-install peripheral and full desktop validation remains open in the cited README. Do not equate reported MacPro7,1 SMBIOS with a genuine MacPro7,1. No wholesale runtime or EFI import.
+
+[Test evidence](https://github.com/minhnhan-tran/macOS27-HacktinMac/blob/d120d2f616de3ca1b69821f82cb3184e6e36fcf6/README.md) · [License](https://github.com/minhnhan-tran/macOS27-HacktinMac/blob/d120d2f616de3ca1b69821f82cb3184e6e36fcf6/LICENSE).
+MIT root notice from lythka; exact Moon Tran changes and separate kext/donor licenses must be checked.
+
+### [ASUS WS X299 Sage/10G / Radeon VII](hackintosh/ASUS-X299-RadeonVII.json)
+
+**KGP / kgp-macPro / Codex** · `REFERENCE_ONLY_PERMISSION_AND_ARCHITECTURE` · 26B131 / macOS 27.2.1
+
+Intel Core i9-7980XE; AMD Radeon VII / Vega 20. BCM943602CDP / SimpleBCM; BCM_20703A1 (native reported); Realtek ALC S1220A / SimpleHDA 1.0.2 (optical audio test); Intel X550-AT2 / IntelLucy
+
+Physical desktop, Control Center, Weather, dynamic icons/widgets and Radeon VII media/graphics milestones; Wi-Fi and optical audio already reported by experimental.3. Experimental.4 not released in cited revision; flicker remains. Separate shader A/B was negative. RenderBox framework modifications are outside our permitted E0 route. No external binaries or copied EFI.
+
+[Test evidence](https://github.com/kgp-macPro/HAO-X299/blob/6201de8664a70b6173fef0a8ebb56af12b9c3376/README.md).
+No general project-wide license verified; upstream HAO MIT applies to its original source. Permission required for ambiguous new material. Proprietary payloads excluded.
+
+## Component catalog
+
+| Family / component | Evidence and limits | State |
+|---|---|---|
+| graphics: Intel HD 4000 / Ivy Bridge | Shared legacy Metal capability; dual-GPU initialization remains profile-specific. | `OWN_AND_UPSTREAM_SCOPED` |
+| graphics: NVIDIA GT 650M / Kepler + GMUX | K1c reported scoped physical persistence; retain separate GPU/topology contracts. | `OWN_SCOPED` |
+| graphics: AMD FirePro D500 / GCN | External pixel tests on a different architecture; do not adopt modified Apple driver. | `REFERENCE_ONLY` |
+| graphics: Intel Iris Xe 8086:46a8 | Experimental desktop report; no driver import. | `REFERENCE_ONLY` |
+| graphics: AMD RX580 / Polaris | Documented render/compute/media tests; isolate actual provider and test on exact hardware. | `REFERENCE_ONLY` |
+| graphics: AMD Radeon VII / Vega 20 | Documented graphics/media and remaining flicker; use differential evidence, not modified framework. | `REFERENCE_ONLY` |
+| wifi: Broadcom / SimpleBCM | Exact PCI ID, firmware, OS/build and actual driver release required. KGP reports connected Broadcom; no new local auto-join proof. | `DEPENDENCY_REFERENCE` |
+| wifi: Intel AX210 / AirportItlwm | Documented component; exact modified fork and real association/wake validation pending. | `REFERENCE_ONLY` |
+| bluetooth: Broadcom BCM_20703A1 | Native controller reported; verify transport, firmware, pairing and wake independently. | `REFERENCE_ONLY` |
+| bluetooth: Intel AX210 Bluetooth | Separate firmware, USB routing and Bluetooth compatibility from Wi-Fi. | `REFERENCE_ONLY` |
+| audio: SimpleHDA / Realtek ALC S1220A | Physical optical output reported using 1.0.2; exact version only, newer releases are not accepted by association. | `DEPENDENCY_REFERENCE` |
+| audio: Realtek ALC892 / AppleALC | Analog audio reported; donor AppleHDA proprietary and separate; validate codec/layout. | `REFERENCE_ONLY` |
+| ethernet: Intel X550-AT2 / IntelLucy | Documented network controller; verify exact source, revision and traffic/sleep tests. | `REFERENCE_ONLY` |
+| ethernet: Realtek 8168 | Listed hardware; independent function evidence required before admission. | `REFERENCE_ONLY` |
+
+[Components and dependency manifest](components/COMPONENTS.json)
+
+## Licenses and dependencies
+
+| Source | Decision |
+|---|---|
+| [HAO](https://github.com/lythka/hao-patcher) | Upstream foundation; MIT source, Apple inputs separate. |
+| [OCLP — matrice modele](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/b36abba19ce8494ae0e3e036df23b960ed61e56c/docs/MODELS.md) | Hardware discovery inventory, not HAO/macOS 27 evidence. Keep official original inputs. |
+| [SimpleBCM — NOTICE](https://github.com/laobamac/SimpleBCM/blob/fcec84c2afb00d28ff85d33e241afd826dfb5ae0/NOTICE.md) | External dependency reference; reserved rights and proprietary Apple components; no unauthorized redistribution. |
+| [SimpleHDA — NOTICE](https://github.com/laobamac/SimpleHDA/blob/0748ca787d049bc75ef1e4ea46701ddc92f552b4/NOTICE.md) | External reference; 1.0.2 reported on X299, newer releases need separate tests; no unauthorized redistribution. |
+
+## Admission policy
+
+Evaluate author, revision, exact license, physical hardware, build, positive and negative tests, dependencies and rollback. Prefer upstream solutions where available. Integrate only permitted, adapted, tested and approved code; external references do not automatically become recipes. Do not distribute proprietary Apple files or personal EFI. Keep original OCLP/PSP and owner-controlled EFI. Reconcile through GG-I01/GG-I07. Preserve negative results without promotion.
+
+This first edition is not exhaustive. No new external executable contribution has been admitted.

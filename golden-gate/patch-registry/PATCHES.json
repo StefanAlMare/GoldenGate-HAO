@@ -1,0 +1,257 @@
+{
+  "schema_version": "0.1-public-index",
+  "derived_from": "GG-PATCH-REGISTRY-R0 (2026-12-06); public summary, not complete source/artifact manifest",
+  "baseline": {
+    "model": "MacBookPro9,1",
+    "os_build": "26B131",
+    "reported_snapshot_prefix": "BE08ECE5",
+    "reported_runtime": "680bbd02",
+    "upstream_runtime": "f3abab48c2a6022c2bd1a24aede6ba42fdb7076e",
+    "physical_acceptance_of_abc": "UNCONFIRMED"
+  },
+  "status": "INVENTORY_ONLY_NOT_DEPLOYABLE",
+  "package_ready": false,
+  "automatic_activation": false,
+  "counts": {
+    "recipe_families": 16,
+    "by_status": {
+      "REPORTED_ACTIVE": 7,
+      "CANDIDATE_UNVALIDATED_COMBINED": 3,
+      "RECONCILE_REQUIRED": 4,
+      "HISTORICAL_REFERENCE": 2
+    },
+    "related_issue_ids": 31
+  },
+  "issue_register": "../governance/ISSUES.json",
+  "historical_reference": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
+  "patches": [
+    {
+      "id": "GG-PATCH-CORE-XCRUN-001",
+      "family": "core.toolchain",
+      "title_en": "Typed xcrun entry",
+      "title_ro": "Intrare tipizată xcrun",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-35",
+        "GG-ISSUE-36"
+      ],
+      "evidence_note": "2026-12-06 handover: R30/R31; reconciled f3abab48.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-CORE-DYLD-001",
+      "family": "core.runtime",
+      "title_en": "Typed dyld version provider",
+      "title_ro": "Provider tipizat versiuni dyld",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-35",
+        "GG-ISSUE-20"
+      ],
+      "evidence_note": "2026-12-06 handover: trap v2 retained.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-GFX-ABI-001",
+      "family": "graphics.common",
+      "title_en": "Metal descriptor ABI and demand activation",
+      "title_ro": "ABI descriptori Metal și activare la cerere",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-01",
+        "GG-ISSUE-14",
+        "GG-ISSUE-16",
+        "GG-ISSUE-16B"
+      ],
+      "evidence_note": "Build E reported active lineage; exact source inventory pending.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-UI-BOOL-001",
+      "family": "core.services",
+      "title_en": "Narrow IconServices Boolean ABI",
+      "title_ro": "ABI Boolean îngust IconServices",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-07A"
+      ],
+      "evidence_note": "Definitions v2 applied, individual cause unverified.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-GFX-ARCHIVE-001",
+      "family": "graphics.common",
+      "title_en": "Legacy Binary Archive guard g2",
+      "title_ro": "Protecție Binary Archive legacy g2",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-16A",
+        "GG-ISSUE-16",
+        "GG-ISSUE-12"
+      ],
+      "evidence_note": "84/84 isolated tests reported.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-GPU-IVY-FB-001",
+      "family": "graphics.intel.ivy_bridge",
+      "title_en": "Ivy Bridge framebuffer lowering",
+      "title_ro": "Lowering framebuffer Intel Ivy Bridge",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-14",
+        "GG-ISSUE-16B",
+        "GG-ISSUE-07"
+      ],
+      "evidence_note": "K1c preserves Intel lowerer; source reconciliation pending.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-GPU-KEPLER-FB-001",
+      "family": "graphics.nvidia.kepler",
+      "title_en": "Kepler framebuffer and Intel/Kepler initialization order",
+      "title_ro": "Framebuffer Kepler și ordinea Intel/Kepler",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-14A",
+        "GG-ISSUE-07",
+        "GG-ISSUE-23A",
+        "GG-ISSUE-33A",
+        "GG-ISSUE-16B",
+        "GG-ISSUE-17",
+        "GG-ISSUE-18"
+      ],
+      "evidence_note": "K1c physical restart/cold boot scoped acceptance.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-CORE-REEXEC-001",
+      "family": "core.toolchain",
+      "title_en": "Linker self-exec compatibility",
+      "title_ro": "Compatibilitate self-exec a linkerului",
+      "status": "CANDIDATE_UNVALIDATED_COMBINED",
+      "related_issue_ids": [
+        "GG-ISSUE-35",
+        "GG-ISSUE-36",
+        "GG-ISSUE-43"
+      ],
+      "evidence_note": "Module A 5/5 private; security gate mandatory.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-SWIFT-INTERFACE-001",
+      "family": "core.swift_abi",
+      "title_en": "SwiftUI interface/thunk coherence",
+      "title_ro": "Coerența interfețelor și thunk-urilor SwiftUI",
+      "status": "CANDIDATE_UNVALIDATED_COMBINED",
+      "related_issue_ids": [
+        "GG-ISSUE-20",
+        "GG-ISSUE-25",
+        "GG-ISSUE-24"
+      ],
+      "evidence_note": "Module B 37/37 private; boot unconfirmed.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-SWIFT-STACKPACK-001",
+      "family": "core.swift_abi",
+      "title_en": "WeatherKit stackpack contract",
+      "title_ro": "Contract stackpack WeatherKit",
+      "status": "CANDIDATE_UNVALIDATED_COMBINED",
+      "related_issue_ids": [
+        "GG-ISSUE-20",
+        "GG-ISSUE-22",
+        "GG-ISSUE-26",
+        "GG-ISSUE-27",
+        "GG-ISSUE-28"
+      ],
+      "evidence_note": "Module C 4 ABI records admitted privately; real Weather acceptance pending.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-SWIFT-CALENDAR-001",
+      "family": "core.swift_abi",
+      "title_en": "Foundation Calendar/DateComponents ABI",
+      "title_ro": "ABI Foundation Calendar/DateComponents",
+      "status": "RECONCILE_REQUIRED",
+      "related_issue_ids": [
+        "GG-ISSUE-29",
+        "GG-ISSUE-30"
+      ],
+      "evidence_note": "Prior scoped correction; current installed provenance must be recovered.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-UI-INPUT-001",
+      "family": "core.services",
+      "title_en": "SkyLight button ABI",
+      "title_ro": "ABI SkyLight butoane",
+      "status": "RECONCILE_REQUIRED",
+      "related_issue_ids": [
+        "GG-ISSUE-09",
+        "GG-ISSUE-10"
+      ],
+      "evidence_note": "Historical and cumulative correction lineage.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-UI-INPUT-002",
+      "family": "core.services",
+      "title_en": "SkyLight modifier ABI",
+      "title_ro": "ABI SkyLight modificatori",
+      "status": "RECONCILE_REQUIRED",
+      "related_issue_ids": [
+        "GG-ISSUE-13"
+      ],
+      "evidence_note": "Historical and cumulative correction lineage.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-NET-COREWIFI-001",
+      "family": "wifi.broadcom",
+      "title_en": "CoreWiFi compatibility candidate",
+      "title_ro": "Candidat compatibilitate CoreWiFi",
+      "status": "RECONCILE_REQUIRED",
+      "related_issue_ids": [
+        "GG-ISSUE-31",
+        "GG-ISSUE-32"
+      ],
+      "evidence_note": "Actual provider and auto-join/wake validation required.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-GFX-COLORRAMPS-001",
+      "family": "graphics.common",
+      "title_en": "Legacy ColorRamps texture adaptation",
+      "title_ro": "Adaptare textură ColorRamps legacy",
+      "status": "HISTORICAL_REFERENCE",
+      "related_issue_ids": [
+        "GG-ISSUE-27"
+      ],
+      "evidence_note": "Build C; do not copy old binaries to E.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-GFX-AIR-MINIMAP-001",
+      "family": "graphics.common",
+      "title_en": "AIR / mini-map shader experiment",
+      "title_ro": "Experiment shadere AIR / mini-hartă",
+      "status": "HISTORICAL_REFERENCE",
+      "related_issue_ids": [
+        "GG-ISSUE-15",
+        "GG-ISSUE-28"
+      ],
+      "evidence_note": "Isolated historical probes; real mini-map unresolved.",
+      "automatic_activation": false
+    }
+  ],
+  "excluded": [
+    "Native Wi-Fi/Ethernet symbol behavior: no patch",
+    "Retired R26/R27/R28 memoization experiments",
+    "Superseded K1/K1b",
+    "Failed R14/R16 interface installation",
+    "Unqualified async provider",
+    "Diagnostics, generated caches, migration artifacts and original Apple/OCLP/PSP components are not counted as logical repairs"
+  ],
+  "gate": "Recover exact source, hash, ownership, license, preconditions, dependencies, conflict, acceptance and rollback for every executable recipe. No direct installation from this index."
+}

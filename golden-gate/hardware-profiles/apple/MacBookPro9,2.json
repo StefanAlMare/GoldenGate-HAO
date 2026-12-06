@@ -1,0 +1,36 @@
+{
+  "id": "GG-APPLE-MBP92",
+  "kind": "apple",
+  "file": "apple/MacBookPro9,2.json",
+  "name": "MacBookPro9,2",
+  "author": "lythka / HAO",
+  "hardware": {
+    "cpu": "Ivy Bridge",
+    "graphics": [
+      "Intel HD 4000"
+    ]
+  },
+  "evidence_status": "UPSTREAM_REPORTED_PHYSICAL",
+  "admission": "UPSTREAM_REFERENCE",
+  "source": "https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/docs/progress.md",
+  "license_source": "https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE",
+  "build": "26B131 / macOS 27.2.1",
+  "tested": "2026-11-14/15",
+  "evidence_en": "Upstream reports laptop boot, accelerated HD4000 including argument-buffer/ASTC work, Wi-Fi remembered joins, Bluetooth pairing, audio and sleep/wake.",
+  "evidence_ro": "Upstream raportează boot fizic, HD4000 accelerat inclusiv cercetare argument buffers/ASTC, Wi-Fi reconectat, Bluetooth împerecheat, audio și sleep/wake.",
+  "limits_en": "External displays, headphone jack, Thunderbolt and updates were not tested in the cited progress report. Upstream result is not our own test.",
+  "limits_ro": "Monitoarele externe, căștile, Thunderbolt și actualizările nu erau testate în raportul citat. Nu este test propriu.",
+  "rights_en": "MIT for original HAO source, not a grant for Apple donor files. Reuse upstream first; no additional import in this commit.",
+  "rights_ro": "MIT pentru sursa HAO originală, nu pentru fișierele donatoare Apple. Reutilizare upstream prioritară; fără import suplimentar acum.",
+  "deployable": false,
+  "automatic_activation": false,
+  "selection": "Inventory and evidence only. Resolve actual hardware, ABI, provider and provenance before selection.",
+  "validation": [
+    "Exact target hardware and OS build",
+    "License and dependency closure",
+    "Isolated tests and negative controls",
+    "Physical cold boot, restart and feature-specific acceptance",
+    "Recovery and no unnecessary residuals"
+  ],
+  "engine": "GG-I01/GG-I07"
+}

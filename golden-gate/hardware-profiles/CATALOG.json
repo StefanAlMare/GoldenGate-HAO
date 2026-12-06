@@ -1,0 +1,413 @@
+{
+  "schema_version": "0.1-public-evidence-index",
+  "as_of": "2026-12-06",
+  "status": "RESEARCH_CATALOG_NOT_INSTALLER",
+  "policy": "GG-ARCH-2.3/E0/§12",
+  "models": [
+    {
+      "id": "GG-APPLE-MBP91",
+      "kind": "apple",
+      "file": "apple/MacBookPro9,1.json",
+      "name": "MacBookPro9,1",
+      "author": "StefanAlMare / Golden Gate",
+      "hardware": {
+        "cpu": "Ivy Bridge i7-3615QM",
+        "graphics": [
+          "Intel HD 4000",
+          "NVIDIA GeForce GT 650M (Kepler)"
+        ],
+        "display_topology": "GMUX",
+        "wifi": "Broadcom family; exact PCI/firmware identity requires current inventory",
+        "bluetooth": "Exact controller and USB topology require current inventory",
+        "audio": "Codec and active provider require current inventory"
+      },
+      "evidence_status": "OWN_REPORTED_PHYSICAL_SCOPED",
+      "admission": "OWN_PROFILE_DRAFT",
+      "source": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/README.md",
+      "sources": [
+        "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
+        "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/governance/ISSUES.json"
+      ],
+      "build": "26B131 / macOS 27.2.1",
+      "tested": "2026-12-05 K1c; 2026-12-06 reconciled runtime reported",
+      "evidence_en": "K1c icon persistence after restart and cold boot; dual-GPU path exercised. BE08ECE5 / reconciled upstream reported in local handover. Toolchain scoped matrix reported.",
+      "evidence_ro": "Persistența icoanelor K1c la restart și cold boot; traseu dual-GPU testat. BE08ECE5 și runtime reconciliat raportate în handover. Matrice Toolchain raportată.",
+      "limits_en": "No complete current inventory or A+B+C physical acceptance receipt in this publication. Native OTA, universal installer and all hardware functions not certified. Wi-Fi symbol change is native macOS behavior, not a patch.",
+      "limits_ro": "Inventarul curent integral și bonul fizic A+B+C lipsesc din această publicare. OTA nativ, installer universal și toate funcțiile hardware nu sunt certificate. Simbolul Wi-Fi/Ethernet este comportament nativ, nu patch.",
+      "rights_en": "Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.",
+      "rights_ro": "Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.",
+      "recipe_registry": "../../patch-registry/PATCHES.json",
+      "deployable": false,
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-APPLE-MBP92",
+      "kind": "apple",
+      "file": "apple/MacBookPro9,2.json",
+      "name": "MacBookPro9,2",
+      "author": "lythka / HAO",
+      "hardware": {
+        "cpu": "Ivy Bridge",
+        "graphics": [
+          "Intel HD 4000"
+        ]
+      },
+      "evidence_status": "UPSTREAM_REPORTED_PHYSICAL",
+      "admission": "UPSTREAM_REFERENCE",
+      "source": "https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/docs/progress.md",
+      "license_source": "https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE",
+      "build": "26B131 / macOS 27.2.1",
+      "tested": "2026-11-14/15",
+      "evidence_en": "Upstream reports laptop boot, accelerated HD4000 including argument-buffer/ASTC work, Wi-Fi remembered joins, Bluetooth pairing, audio and sleep/wake.",
+      "evidence_ro": "Upstream raportează boot fizic, HD4000 accelerat inclusiv cercetare argument buffers/ASTC, Wi-Fi reconectat, Bluetooth împerecheat, audio și sleep/wake.",
+      "limits_en": "External displays, headphone jack, Thunderbolt and updates were not tested in the cited progress report. Upstream result is not our own test.",
+      "limits_ro": "Monitoarele externe, căștile, Thunderbolt și actualizările nu erau testate în raportul citat. Nu este test propriu.",
+      "rights_en": "MIT for original HAO source, not a grant for Apple donor files. Reuse upstream first; no additional import in this commit.",
+      "rights_ro": "MIT pentru sursa HAO originală, nu pentru fișierele donatoare Apple. Reutilizare upstream prioritară; fără import suplimentar acum.",
+      "deployable": false,
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-APPLE-MP61",
+      "kind": "apple",
+      "file": "apple/MacPro6,1.json",
+      "name": "MacPro6,1",
+      "author": "cook0001 / OpenCore-Patcher-GoldenGate",
+      "hardware": {
+        "cpu": "Xeon E5-1680 v2",
+        "graphics": [
+          "2 × AMD FirePro D500 / GCN (1002:679e)"
+        ]
+      },
+      "evidence_status": "EXTERNAL_REPORTED_PHYSICAL",
+      "admission": "REFERENCE_ONLY_ARCHITECTURE_CONFLICT",
+      "source": "https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/docs/GOLDENGATE-RD.md",
+      "license_source": "https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/LICENSE.txt",
+      "build": "26B131 / macOS 27.2.1",
+      "tested": "2026-11-27",
+      "evidence_en": "Author reports physical USB boot, live desktop at 2560×1440, and 9/9 discrete-GCN bridge pixel tests.",
+      "evidence_ro": "Autorul raportează boot fizic USB, desktop la 2560×1440 și 9/9 probe pixel pentru puntea GCN discretă.",
+      "limits_en": "Different native x86_64 research path, modified system and OCLP fork; not evidence of HAO compatibility. Preserve only observations and test methodology. No security bypass, Apple patch or fork admission.",
+      "limits_ro": "Traseu de cercetare x86_64 nativ diferit, modificări de sistem și fork OCLP; nu dovedește compatibilitate HAO. Doar observații și metodologie; fără bypass, patch Apple sau import fork.",
+      "rights_en": "Repository LICENSE.txt contains Dortania four-clause BSD terms. Separate rights on new work and proprietary dependencies require review.",
+      "rights_ro": "LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii noi și ale dependențelor proprietare necesită audit.",
+      "deployable": false,
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PC-VOSTRO3520",
+      "kind": "hackintosh",
+      "file": "hackintosh/Dell-Vostro-3520.json",
+      "name": "Dell Vostro 3520",
+      "author": "Henrique / henriquejsza",
+      "hardware": {
+        "cpu": "Intel Core i5-1235U / Alder Lake",
+        "graphics": [
+          "Intel Iris Xe 8086:46a8 (80 EU)"
+        ],
+        "reported_graphics_identity": "0x9a49 under experimental compatibility configuration"
+      },
+      "evidence_status": "EXTERNAL_REPORTED_PHYSICAL",
+      "admission": "REFERENCE_ONLY_PENDING_RECIPE_REVIEW",
+      "source": "https://github.com/henriquejsza/hao-patcher/blob/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c/docs/vostro3520.md",
+      "license_source": "https://github.com/henriquejsza/hao-patcher/blob/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c/LICENSE",
+      "build": "26B131 / macOS 27.2.1",
+      "tested": "2026-11-24 reviewed revision",
+      "evidence_en": "Bare-metal safe-mode desktop and Iris Xe Metal 2 reported with NootedGreen/VostroXe lineage.",
+      "evidence_ro": "Desktop fizic în configurație safe și Iris Xe Metal 2 raportate, filiație NootedGreen/VostroXe.",
+      "limits_en": "Recipe marked experimental/validated=false; graphics workaround and modified Apple TGL drivers conflict with E0. No automatic EFI/driver import.",
+      "limits_ro": "Rețeta este experimental/validated=false; workaround-ul grafic și driverele Apple TGL modificate contravin E0. Fără import automat EFI/driver.",
+      "rights_en": "MIT root notice inherited from HAO. Exact independent additions and all dependencies need licensing review; Apple files excluded.",
+      "rights_ro": "Notificare MIT la rădăcină moștenită din HAO. Adaosurile independente și dependențele se verifică separat; fișierele Apple excluse.",
+      "deployable": false,
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PC-B460M-RX580",
+      "kind": "hackintosh",
+      "file": "hackintosh/MSI-B460M-RX580.json",
+      "name": "MSI B460M PRO / RX580",
+      "author": "Moon Tran / moony-agent",
+      "hardware": {
+        "cpu": "Intel Core i5-10400 / Comet Lake",
+        "graphics": [
+          "AMD Radeon RX 580 / Polaris",
+          "Intel UHD 630 (listed)"
+        ],
+        "wifi": "Intel AX210 / AirportItlwm",
+        "bluetooth": "Intel AX210 / IntelBluetoothFirmware, IntelBTPatcher, BlueToolFixup",
+        "audio": "Realtek ALC892",
+        "ethernet": "Realtek 8168"
+      },
+      "evidence_status": "EXTERNAL_REPORTED_PHYSICAL",
+      "admission": "REFERENCE_ONLY_PENDING_RECIPE_REVIEW",
+      "source": "https://github.com/minhnhan-tran/macOS27-HacktinMac/blob/d120d2f616de3ca1b69821f82cb3184e6e36fcf6/README.md",
+      "license_source": "https://github.com/minhnhan-tran/macOS27-HacktinMac/blob/d120d2f616de3ca1b69821f82cb3184e6e36fcf6/LICENSE",
+      "build": "26B131 / macOS 27.2.1",
+      "tested": "2026-12-02/03 tests; 2026-12-06 reviewed revision",
+      "evidence_en": "CPU 19/19 instruction tests, RX580 native and translated Metal/OpenGL/OpenCL, H.264/HEVC media and analog audio reported; network components documented.",
+      "evidence_ro": "19/19 probe instrucțiuni CPU, Metal/OpenGL/OpenCL RX580 nativ și tradus, H.264/HEVC și audio analogic raportate; componente de rețea documentate.",
+      "limits_en": "Fresh-install peripheral and full desktop validation remains open in the cited README. Do not equate reported MacPro7,1 SMBIOS with a genuine MacPro7,1. No wholesale runtime or EFI import.",
+      "limits_ro": "Validarea completă la instalare curată a perifericelor și desktopului rămâne deschisă în README. SMBIOS MacPro7,1 nu este un MacPro7,1 autentic. Fără import integral runtime/EFI.",
+      "rights_en": "MIT root notice from lythka; exact Moon Tran changes and separate kext/donor licenses must be checked.",
+      "rights_ro": "Notificare MIT la rădăcină de la lythka; se verifică exact modificările Moon Tran și licențele kext/donator.",
+      "deployable": false,
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PC-X299-VEGA20",
+      "kind": "hackintosh",
+      "file": "hackintosh/ASUS-X299-RadeonVII.json",
+      "name": "ASUS WS X299 Sage/10G / Radeon VII",
+      "author": "KGP / kgp-macPro / Codex",
+      "hardware": {
+        "cpu": "Intel Core i9-7980XE",
+        "graphics": [
+          "AMD Radeon VII / Vega 20"
+        ],
+        "wifi": "BCM943602CDP / SimpleBCM",
+        "bluetooth": "BCM_20703A1 (native reported)",
+        "audio": "Realtek ALC S1220A / SimpleHDA 1.0.2 (optical audio test)",
+        "ethernet": "Intel X550-AT2 / IntelLucy"
+      },
+      "evidence_status": "EXTERNAL_REPORTED_PHYSICAL",
+      "admission": "REFERENCE_ONLY_PERMISSION_AND_ARCHITECTURE",
+      "source": "https://github.com/kgp-macPro/HAO-X299/blob/6201de8664a70b6173fef0a8ebb56af12b9c3376/README.md",
+      "sources": [
+        "https://github.com/kgp-macPro/HAO-X299/blob/6201de8664a70b6173fef0a8ebb56af12b9c3376/docs/DECEMBER-6-WIDGET-CALENDAR-BREAKTHROUGH.md",
+        "https://github.com/kgp-macPro/HAO-X299/blob/6201de8664a70b6173fef0a8ebb56af12b9c3376/docs/PROVENANCE.md"
+      ],
+      "build": "26B131 / macOS 27.2.1",
+      "tested": "2026-12-05/06",
+      "evidence_en": "Physical desktop, Control Center, Weather, dynamic icons/widgets and Radeon VII media/graphics milestones; Wi-Fi and optical audio already reported by experimental.3.",
+      "evidence_ro": "Desktop fizic, Control Center, Vremea, icoane dinamice/widgeturi și realizări media/grafice Radeon VII; Wi-Fi și audio optic raportate din experimental.3.",
+      "limits_en": "Experimental.4 not released in cited revision; flicker remains. Separate shader A/B was negative. RenderBox framework modifications are outside our permitted E0 route. No external binaries or copied EFI.",
+      "limits_ro": "Experimental.4 nelansat la revizia citată; flicker persistă. A/B separat al shaderelor negativ. Modificările RenderBox.framework nu sunt permise în ruta E0. Fără binare externe sau EFI copiat.",
+      "rights_en": "No general project-wide license verified; upstream HAO MIT applies to its original source. Permission required for ambiguous new material. Proprietary payloads excluded.",
+      "rights_ro": "Nu este verificată o licență generală a proiectului; MIT upstream privește sursa HAO originală. Permisiune pentru materialul nou ambiguu; payloadurile proprietare excluse.",
+      "deployable": false,
+      "automatic_activation": false
+    }
+  ],
+  "components": [
+    {
+      "id": "GFX-IVY-HD4000",
+      "family": "graphics",
+      "name": "Intel HD 4000 / Ivy Bridge",
+      "profile_ids": [
+        "GG-APPLE-MBP91",
+        "GG-APPLE-MBP92"
+      ],
+      "evidence_en": "Shared legacy Metal capability; dual-GPU initialization remains profile-specific.",
+      "evidence_ro": "Capabilitate Metal legacy comună; inițializarea dual-GPU rămâne specifică profilului.",
+      "state": "OWN_AND_UPSTREAM_SCOPED",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-KEPLER-GMUX",
+      "family": "graphics",
+      "name": "NVIDIA GT 650M / Kepler + GMUX",
+      "profile_ids": [
+        "GG-APPLE-MBP91"
+      ],
+      "evidence_en": "K1c reported scoped physical persistence; retain separate GPU/topology contracts.",
+      "evidence_ro": "Persistență fizică delimitată K1c; contracte GPU/topologie distincte.",
+      "state": "OWN_SCOPED",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-GCN-D500",
+      "family": "graphics",
+      "name": "AMD FirePro D500 / GCN",
+      "profile_ids": [
+        "GG-APPLE-MP61"
+      ],
+      "evidence_en": "External pixel tests on a different architecture; do not adopt modified Apple driver.",
+      "evidence_ro": "Probe pixel externe pe altă arhitectură; fără driver Apple modificat.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-IRIS-XE",
+      "family": "graphics",
+      "name": "Intel Iris Xe 8086:46a8",
+      "profile_ids": [
+        "GG-PC-VOSTRO3520"
+      ],
+      "evidence_en": "Experimental desktop report; no driver import.",
+      "evidence_ro": "Desktop experimental raportat; fără import driver.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-POLARIS",
+      "family": "graphics",
+      "name": "AMD RX580 / Polaris",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Documented render/compute/media tests; isolate actual provider and test on exact hardware.",
+      "evidence_ro": "Probe documentate render/compute/media; izolare provider și test hardware exact.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-VEGA20",
+      "family": "graphics",
+      "name": "AMD Radeon VII / Vega 20",
+      "profile_ids": [
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Documented graphics/media and remaining flicker; use differential evidence, not modified framework.",
+      "evidence_ro": "Grafică/media documentate, flicker deschis; dovezi diferențiale, nu framework modificat.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "WIFI-BRCM",
+      "family": "wifi",
+      "name": "Broadcom / SimpleBCM",
+      "profile_ids": [
+        "GG-APPLE-MBP91",
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Exact PCI ID, firmware, OS/build and actual driver release required. KGP reports connected Broadcom; no new local auto-join proof.",
+      "evidence_ro": "ID PCI, firmware, build și release driver exact obligatorii. KGP raportează Broadcom conectat; fără dovadă nouă locală auto-join.",
+      "state": "DEPENDENCY_REFERENCE",
+      "automatic_activation": false
+    },
+    {
+      "id": "WIFI-AX210",
+      "family": "wifi",
+      "name": "Intel AX210 / AirportItlwm",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Documented component; exact modified fork and real association/wake validation pending.",
+      "evidence_ro": "Componentă documentată; fork exact și validare asociere/wake restante.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "BT-BRCM",
+      "family": "bluetooth",
+      "name": "Broadcom BCM_20703A1",
+      "profile_ids": [
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Native controller reported; verify transport, firmware, pairing and wake independently.",
+      "evidence_ro": "Controler nativ raportat; verificare transport, firmware, pairing și wake separat.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "BT-AX210",
+      "family": "bluetooth",
+      "name": "Intel AX210 Bluetooth",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Separate firmware, USB routing and Bluetooth compatibility from Wi-Fi.",
+      "evidence_ro": "Separă firmware, rutare USB și compatibilitatea Bluetooth de Wi-Fi.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "AUDIO-SIMPLEHDA",
+      "family": "audio",
+      "name": "SimpleHDA / Realtek ALC S1220A",
+      "profile_ids": [
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Physical optical output reported using 1.0.2; exact version only, newer releases are not accepted by association.",
+      "evidence_ro": "Ieșire optică fizică raportată cu 1.0.2; doar versiunea exactă, fără acceptare automată a celor noi.",
+      "state": "DEPENDENCY_REFERENCE",
+      "automatic_activation": false
+    },
+    {
+      "id": "AUDIO-ALC892",
+      "family": "audio",
+      "name": "Realtek ALC892 / AppleALC",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Analog audio reported; donor AppleHDA proprietary and separate; validate codec/layout.",
+      "evidence_ro": "Audio analogic raportat; AppleHDA donator proprietar separat; validare codec/layout.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "ETH-X550",
+      "family": "ethernet",
+      "name": "Intel X550-AT2 / IntelLucy",
+      "profile_ids": [
+        "GG-PC-X299-VEGA20"
+      ],
+      "evidence_en": "Documented network controller; verify exact source, revision and traffic/sleep tests.",
+      "evidence_ro": "Controler documentat; verificare sursă, revizie, trafic/sleep.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    },
+    {
+      "id": "ETH-RTL8168",
+      "family": "ethernet",
+      "name": "Realtek 8168",
+      "profile_ids": [
+        "GG-PC-B460M-RX580"
+      ],
+      "evidence_en": "Listed hardware; independent function evidence required before admission.",
+      "evidence_ro": "Hardware enumerat; dovadă funcțională necesară înainte de admitere.",
+      "state": "REFERENCE_ONLY",
+      "automatic_activation": false
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-HAO",
+      "name": "HAO Patcher / Runtime",
+      "source": "https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE",
+      "rights": "MIT for upstream original source",
+      "status": "EXISTING_UPSTREAM_FOUNDATION"
+    },
+    {
+      "id": "DEP-OCLP",
+      "name": "Official OpenCore Legacy Patcher",
+      "source": "https://github.com/dortania/OpenCore-Legacy-Patcher/blob/b36abba19ce8494ae0e3e036df23b960ed61e56c/LICENSE.txt",
+      "model_inventory": "https://github.com/dortania/OpenCore-Legacy-Patcher/blob/b36abba19ce8494ae0e3e036df23b960ed61e56c/docs/MODELS.md",
+      "rights": "Dortania BSD four-clause terms; separate third-party payload rights",
+      "status": "ORIGINAL_DEPENDENCY_REFERENCE_NOT_GOLDEN_GATE_TEST_LIST"
+    },
+    {
+      "id": "DEP-SIMPLEBCM",
+      "name": "SimpleBCM / laobamac",
+      "source": "https://github.com/laobamac/SimpleBCM/blob/fcec84c2afb00d28ff85d33e241afd826dfb5ae0/NOTICE.md",
+      "readme": "https://github.com/laobamac/SimpleBCM/blob/fcec84c2afb00d28ff85d33e241afd826dfb5ae0/README.en.md",
+      "rights": "All rights reserved for author code; upstream third-party licenses separate; bundled Apple components proprietary",
+      "status": "LINK_ONLY_NO_REDISTRIBUTION_PERMISSION_ESTABLISHED"
+    },
+    {
+      "id": "DEP-SIMPLEHDA",
+      "name": "SimpleHDA / laobamac",
+      "source": "https://github.com/laobamac/SimpleHDA/blob/0748ca787d049bc75ef1e4ea46701ddc92f552b4/NOTICE.md",
+      "readme": "https://github.com/laobamac/SimpleHDA/blob/0748ca787d049bc75ef1e4ea46701ddc92f552b4/README.en.md",
+      "tested_release_reference": "https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.2",
+      "rights": "All rights reserved for author code; third-party licenses separate; bundled Apple components proprietary",
+      "status": "LINK_ONLY_NO_REDISTRIBUTION_PERMISSION_ESTABLISHED"
+    }
+  ],
+  "admission_stages": [
+    "DISCOVERED",
+    "DOCUMENTED_TEST_AND_RIGHTS_REVIEWED",
+    "ADAPTED_ISOLATED",
+    "PHYSICALLY_VALIDATED",
+    "OWNER_APPROVED_ACTIVE"
+  ],
+  "constraints": [
+    "No bulk import of Apple binaries, caches, personal EFI or proprietary overlays.",
+    "Separate reported tests from reproduced tests and release acceptance.",
+    "Original OCLP/PSP preserved; EFI owner-controlled; no security policy weakening.",
+    "Genuine Mac physical identity plus actual hardware; Hackintosh actual CPU/PCI/USB/topology, not SMBIOS alone.",
+    "Use one GG-I01/GG-I07 lifecycle. Unknown results are not success.",
+    "No new external executable contribution admitted by this documentation commit."
+  ]
+}
