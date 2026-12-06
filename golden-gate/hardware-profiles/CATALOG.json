@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1-public-evidence-index",
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "status": "RESEARCH_CATALOG_NOT_INSTALLER",
   "policy": "GG-ARCH-2.3/E0/§12",
   "models": [
@@ -29,16 +29,43 @@
         "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/governance/ISSUES.json"
       ],
       "build": "26B131 / macOS 27.2.1",
-      "tested": "2026-12-05 K1c; 2026-12-06 reconciled runtime reported",
-      "evidence_en": "K1c icon persistence after restart and cold boot; dual-GPU path exercised. BE08ECE5 / reconciled upstream reported in local handover. Toolchain scoped matrix reported.",
-      "evidence_ro": "Persistența icoanelor K1c la restart și cold boot; traseu dual-GPU testat. BE08ECE5 și runtime reconciliat raportate în handover. Matrice Toolchain raportată.",
-      "limits_en": "No complete current inventory or A+B+C physical acceptance receipt in this publication. Native OTA, universal installer and all hardware functions not certified. Wi-Fi symbol change is native macOS behavior, not a patch.",
-      "limits_ro": "Inventarul curent integral și bonul fizic A+B+C lipsesc din această publicare. OTA nativ, installer universal și toate funcțiile hardware nu sunt certificate. Simbolul Wi-Fi/Ethernet este comportament nativ, nu patch.",
+      "tested": "2026-12-05 K1c; 2026-12-06 18:08 R1 physical boot reported; handover 2026-12-07 00:14",
+      "evidence_en": "K1c icon persistence; dual-GPU path exercised. A+B+C snapshot 90FEAB55 boot reported; Control Center prior control crash and WeatherMenu scoped physical recovery. Toolchain prior matrix retained.",
+      "evidence_ro": "Persistență icoane K1c; traseu dual-GPU testat. Boot snapshot A+B+C 90FEAB55 raportat; recuperare fizică delimitată crash Control Center și WeatherMenu. Matricea Toolchain anterioară păstrată.",
+      "limits_en": "Private R1 inventory incomplete in this public index; A genuine LTO acceptance and security-policy qualification pending. R3 candidates not deployed. Native OTA, universal installer and all hardware functions not certified. Wi-Fi primary indicator accepted as native behavior.",
+      "limits_ro": "Inventarul privat R1 este incomplet în indexul public; acceptanța LTO autentic A și calificarea politicii de securitate restante. Candidații R3 neinstalați. OTA nativ, installer universal și toate funcțiile hardware necertificate. Indicatorul conexiunii primare Wi-Fi acceptat ca nativ.",
       "rights_en": "Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.",
       "rights_ro": "Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.",
       "recipe_registry": "../../patch-registry/PATCHES.json",
       "deployable": false,
-      "automatic_activation": false
+      "automatic_activation": false,
+      "selection": "Inventory and evidence only. Resolve actual hardware, ABI, provider and provenance before selection.",
+      "validation": [
+        "Exact target hardware and OS build",
+        "License and dependency closure",
+        "Isolated tests and negative controls",
+        "Physical cold boot, restart and feature-specific acceptance",
+        "Recovery and no unnecessary residuals"
+      ],
+      "engine": "GG-I01/GG-I07",
+      "reported_state": {
+        "model": "MacBookPro9,1",
+        "os_build": "26B131",
+        "reported_snapshot_prefix": "90FEAB55",
+        "rollback_reference": "BE08ECE5",
+        "reported_runtime": "dc4bd934",
+        "reported_identity": "0c8c395f",
+        "upstream_runtime": "f3abab48c2a6022c2bd1a24aede6ba42fdb7076e",
+        "physical_acceptance_of_abc": "BOOT_AND_SCOPED_B_C_REPORTED_A_ACCEPTANCE_PENDING",
+        "reported_if_files": 9
+      },
+      "reported_active_interventions": {
+        "total": 12,
+        "system_hao": 10,
+        "data_definition_unverified": 1,
+        "data_toolchain_adaptation": 1
+      },
+      "latest_checkpoint": "../../build-e/CHECKPOINT-20261207.md"
     },
     {
       "id": "GG-APPLE-MBP92",

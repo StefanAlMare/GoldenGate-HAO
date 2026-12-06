@@ -45,3 +45,8 @@ The K1c repair was accepted separately on MacBookPro9,1; none of these reference
 5. Update both languages together. Never credit an unmodified mirror as an independent hardware contribution.
 
 **Status (5 December):** this register documents consulted research references and attribution; no new external source import is confirmed by this checkpoint. The inventory is not exhaustive.
+
+
+## Research addition — 6 December 2026
+
+[KGP — Maps/RenderBox](https://github.com/kgp-macPro/HAO-X299/blob/3064cdb5db4db3638802d447a990e2459c81da04/docs/DECEMBER-6-MAPS-RENDERBOX.md): physical Radeon VII differential; broad activation associated with Maps regression, narrowing restored Maps while retaining widgets. Reference for common-adapter coverage and scope, no import or HD4000/Kepler applicability claim. [Intel Recovery/HVF](https://github.com/kgp-macPro/HAO-X299/blob/3064cdb5db4db3638802d447a990e2459c81da04/docs/INTEL-RECOVERY-VM.md): later GG-I03/I07 test research; verify licensing/dependencies. Do not interrupt R3.

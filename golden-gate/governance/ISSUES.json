@@ -1,21 +1,34 @@
 {
   "schema": 1,
-  "checkpoint": "2026-12-05T05:25:00+02:00",
+  "checkpoint": "2026-12-07T00:14:00+02:00",
   "build": "26B131",
-  "reference": "Build E / K1c",
+  "reference": "Build E / GG-SNAPSHOT-R1 / 90FEAB55",
   "hardware": "MacBookPro9,1",
-  "evidence_level": "executor_handover_and_owner_physical_confirmation; raw K1/K1c receipts and screenshot not published",
-  "next_issue": "GG-ISSUE-25",
+  "evidence_level": "executor and owner reported physical results; private R1 registry and raw reports not independently available",
+  "next_issue": "GG-ISSUE-43A",
   "status_policy": {
     "resolved": "Scope-specific current physical or owner-confirmed visual evidence only; reopen stable ID on regression.",
     "historical": "Prior build result; targeted current-build recheck.",
-    "dependencies": "Investigative associations, not automatically proven causal links."
+    "dependencies": "Investigative associations, not automatically proven causal links.",
+    "closed_without_patch": "Owner-accepted native behavior or non-defect; not a repaired issue."
   },
   "counts": {
-    "main": 43,
-    "sub": 7,
-    "closed": 3,
-    "closedSub": 4
+    "main": 46,
+    "sub": 13,
+    "closed": 4,
+    "closedSub": 5,
+    "total": 59,
+    "closed_without_patch": 1,
+    "by_status": {
+      "RESOLVED_SCOPED": 9,
+      "PARTIAL": 21,
+      "OPEN": 9,
+      "APPLIED_UNVERIFIED": 2,
+      "HISTORICAL_PASS": 4,
+      "IN_PROGRESS": 10,
+      "CLOSED_NO_PATCH": 1,
+      "PLANNED": 3
+    }
   },
   "issues": [
     {
@@ -28,10 +41,10 @@
       "first_documented": "2026-12-03",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "E K1c passed normal restart and cold boot; preserve the working boot path. Authentication and wider stability remain separate.",
-        "ro": "E K1c a trecut restartul normal și pornirea la rece; păstrează traseul funcțional. Autentificarea și stabilitatea extinsă rămân separate."
+        "en": "K1c normal restart/cold boot passed historically on E. A+B+C snapshot 90FEAB55 boot and desktop reported on 6 Dec; no complete restart/cold-boot matrix for this new snapshot is claimed.",
+        "ro": "Restart/cold boot K1c au trecut anterior pe E. Boot și desktop raportate pe snapshotul A+B+C 90FEAB55 la 6 dec.; fără afirmație de matrice restart/cold boot completă pentru snapshotul nou."
       },
-      "evidence": "R4R1 → g2 → K1 → K1c",
+      "evidence": "K1c; GG-SNAPSHOT-R1 boot",
       "dependencies": []
     },
     {
@@ -81,14 +94,15 @@
       "first_documented": "2026-12-03",
       "status": "PARTIAL",
       "scope": {
-        "en": "No crash in the reported g2 observation window; sustained dual-GPU regression testing still open.",
-        "ro": "Zero crash-uri în fereastra g2 raportată; testarea susținută pe ambele GPU rămâne deschisă."
+        "en": "Prior g2 stability window retained. FaceTime camera activation now reports a WindowServer reset; separate GG-ISSUE-45. Prior postboot crash totals were invalid due to boot-time parsing.",
+        "ro": "Fereastra de stabilitate g2 rămâne dovadă. Activarea camerei FaceTime provoacă reset WindowServer, raportat separat la GG-ISSUE-45. Totalurile de crash după boot din vechiul script sunt invalide din cauza parsării orei de boot."
       },
-      "evidence": "g2 physical window",
+      "evidence": "K1c; FACETIME R1–R8",
       "dependencies": [
         "GG-ISSUE-01",
         "GG-ISSUE-14",
-        "GG-ISSUE-16"
+        "GG-ISSUE-16",
+        "GG-ISSUE-45"
       ]
     },
     {
@@ -136,10 +150,10 @@
       "first_documented": "2026-12-02",
       "status": "PARTIAL",
       "scope": {
-        "en": "Physical inventory and provider identification reported; full coherent provenance remains open.",
-        "ro": "Inventarul fizic și identificarea providerului sunt raportate; proveniența coerentă integrală rămâne deschisă."
+        "en": "90FEAB55 runtime, identity and nine interface/thunk files are reported. Full hashes and lineage of several graphics providers, identity/trust inputs and Data definitions still require reconciliation; no complete package manifest claimed.",
+        "ro": "Runtime, identitate și nouă fișiere interfață/thunk raportate pe 90FEAB55. Hash-urile complete și proveniența unor provideri grafici, intrări identitate/trust și definiții Data necesită reconciliere; fără manifest complet certificat."
       },
-      "evidence": "TAKEOVER-FINAL / R7",
+      "evidence": "R1 handover §C, D.10",
       "dependencies": [
         "GG-ISSUE-42"
       ]
@@ -174,10 +188,10 @@
       "first_documented": "2026-12-04",
       "status": "APPLIED_UNVERIFIED",
       "scope": {
-        "en": "__ISProcessIsRoot TYPED B applied in definitions v2; isolated validation, live causal A/B still open.",
-        "ro": "__ISProcessIsRoot TYPED B aplicat în definiții v2; validare izolată, comparația cauzală fizică rămâne deschisă."
+        "en": "Previous narrow Boolean repair remains recorded. The current Data definition's admission and individual causal proof still need checking; do not assume the previous active recipe is unchanged.",
+        "ro": "Corecția Boolean îngustă anterioară rămâne consemnată. Admiterea definiției Data curente și dovada cauzală individuală trebuie verificate; nu presupune că rețeta activă a rămas identică."
       },
-      "evidence": "GG-ICON-XPC-R4",
+      "evidence": "GG-ICON-XPC-R4; R1 inventory",
       "dependencies": [
         "GG-ISSUE-16A"
       ]
@@ -243,19 +257,22 @@
       "id": "GG-ISSUE-11",
       "priority": "P1",
       "title": {
-        "en": "Dock running-application indicator",
-        "ro": "Indicator aplicații active în Dock"
+        "en": "Dock running indicators and Cmd+Tab",
+        "ro": "Indicator aplicații active în Dock și Cmd+Tab"
       },
       "first_documented": "2026-11-20",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "scope": {
-        "en": "Current-build indicator not independently verified.",
-        "ro": "Indicatorul pe buildul actual nu a fost verificat independent."
+        "en": "Dock running indicators and Cmd+Tab omit or misassociate apps despite correct LaunchServices list. Static analysis identifies a candidate narrow Boolean ABI boundary; private runtime reproduction and repair pending. Restart is only a temporary workaround.",
+        "ro": "Biluțele Dock și Cmd+Tab omit/asociază greșit aplicații deși lista LaunchServices este corectă. Analiza statică identifică o frontieră ABI Boolean candidat; reproducerea dinamică și remedierea rămân de făcut. Restartul este doar ocolire temporară."
       },
-      "evidence": "B repair ledger",
+      "evidence": "Dock R1–R3 / static analysis",
       "dependencies": [
         "GG-ISSUE-09",
         "GG-ISSUE-14"
+      ],
+      "local_work_ids": [
+        "GG-ISS-013"
       ]
     },
     {
@@ -268,10 +285,10 @@
       "first_documented": "2026-12-04",
       "status": "PARTIAL",
       "scope": {
-        "en": "Zero Dock crashes in reported g2 boot observation; long-run/rendering coverage remains open.",
-        "ro": "Zero crash-uri Dock în observația g2 raportată; acoperirea randării și stabilitatea de durată rămân deschise."
+        "en": "g2 scoped recovery retained. Dock reported functional without a new crash in the observed R1 session; old crash counts were incorrectly included and cannot establish current crash rate. Running-app model defect is GG-ISSUE-11.",
+        "ro": "Recuperarea g2 delimitată se păstrează. Dock raportat funcțional fără crash nou în sesiunea R1 observată; numărătoarea veche includea eronat crash-uri istorice și nu stabilește rata curentă. Modelul aplicațiilor active: GG-ISSUE-11."
       },
-      "evidence": "g2 physical reports",
+      "evidence": "g2; Dupa / Dupa-Reluare correction",
       "dependencies": [
         "GG-ISSUE-14",
         "GG-ISSUE-15",
@@ -381,11 +398,14 @@
       "first_documented": "2026-12-03",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Both legacy GPUs reproduced the nil architecture assertion; g2 84/84 isolated, then stable user agent in the observed boot. K1c leaves g2 unchanged; the reported UNSUPPORTED_LEGACY / RenderBox precondition pair also occurs when icons work. Not full archive support.",
-        "ro": "Ambele GPU legacy au reprodus aserțiunea arhitectură nil; g2 84/84 izolat, apoi agent stabil în bootul observat. K1c păstrează g2 neschimbat; perechea raportată UNSUPPORTED_LEGACY / precondiție RenderBox apare și când pictogramele funcționează. Nu este suport integral arhive."
+        "en": "Existing archive guard prevents the observed g2/Dock-agent failure in its admitted scope. This is not a universal archive repair: native Safari remains uncovered, tracked separately in GG-ISSUE-44.",
+        "ro": "Garda existentă elimină defectul g2/Dock-agent în domeniul admis. Nu reprezintă remediere universală a arhivelor: Safari nativ rămâne neacoperit, separat la GG-ISSUE-44."
       },
-      "evidence": "GG-METAL-ARCHIVE-R1–R3/g2 / K1c",
-      "dependencies": []
+      "evidence": "g2 84/84; R1 report",
+      "dependencies": [],
+      "local_work_ids": [
+        "GG-ISS-017"
+      ]
     },
     {
       "id": "GG-ISSUE-16B",
@@ -395,12 +415,12 @@
         "ro": "Activarea providerului grafic comun HAO"
       },
       "first_documented": "2026-12-03",
-      "status": "PARTIAL",
+      "status": "IN_PROGRESS",
       "scope": {
-        "en": "K1c preserves the Intel lowering hooks and ensures the Intel driver image is present at Metal demand arming, avoiding the K1 order-dependent refusal. Restart/cold boot passed; broader provider admission including SecurityAgent remains open.",
-        "ro": "K1c păstrează hook-urile lowererului Intel și asigură prezența imaginii driverului Intel la armarea Metal la cerere, evitând refuzul K1 dependent de ordine. Restart și cold boot PASS; admiterea generală a providerului, inclusiv SecurityAgent, rămâne deschisă."
+        "en": "Preserve K1c. New Metal guard candidate r4 passes private coverage tests for HAO processes; candidate common adapter covers the intended native route only after separate cache admission and physical validation. No broad activation or Apple framework modification is approved.",
+        "ro": "Păstrează K1c. Candidatul gardă Metal r4 trece probe private pentru procese HAO; adaptorul comun candidat necesită admitere separată în cache și validare fizică pentru ruta nativă. Fără activare generală sau modificări framework Apple aprobate."
       },
-      "evidence": "R5/R5R1 / R7R7 / g2 / K1c",
+      "evidence": "Proba-R4 11/0; Martor2",
       "dependencies": [
         "GG-ISSUE-14A"
       ]
@@ -471,10 +491,10 @@
       "first_documented": "2026-11-20",
       "status": "PARTIAL",
       "scope": {
-        "en": "Multiple prior corrections and upstream research; remaining exact typed boundary must be demonstrated.",
-        "ro": "Mai multe corecții anterioare și cercetare upstream; frontiera tipizată rămasă trebuie demonstrată exact."
+        "en": "SwiftUI interface/thunk coherence recovered Control Center crash path; WeatherKit stackpack recovered the observed weather-service path. Other signature, ownership and representation cases remain separate; no blanket ABI completion.",
+        "ro": "Coerența interfețelor/thunk-urilor SwiftUI a recuperat traseul de crash Control Center; WeatherKit stackpack a recuperat traseul meteo observat. Alte cazuri de semnături, ownership și reprezentare rămân separate; fără închidere globală ABI."
       },
-      "evidence": "B Foundation / E ABI",
+      "evidence": "GG-SNAPSHOT-R1; module B/C",
       "dependencies": [
         "GG-ISSUE-25",
         "GG-ISSUE-29",
@@ -489,12 +509,12 @@
         "ro": "Consum CPU / latență HAO"
       },
       "first_documented": "2026-12-04",
-      "status": "OPEN",
+      "status": "PARTIAL",
       "scope": {
-        "en": "Measure after stable desktop; separate service crash/retry storms, graphics and Swift hot paths.",
-        "ro": "Măsoară după desktop stabil; separă buclele crash/retry, grafica și traseele Swift costisitoare."
+        "en": "Owner reports a substantially faster menu bar after upstream runtime reconciliation; ten menu-bar relaunch rounds returned promptly without a reported crash. Full comparable CPU/AOT-warm performance and remaining orientations are not measured.",
+        "ro": "Proprietarul raportează bara sensibil mai rapidă după reconcilierea upstream; zece relansări ale barei au revenit rapid, fără crash raportat. Performanța comparabilă CPU/AOT și orientările rămase nu sunt măsurate integral."
       },
-      "evidence": "Dec 4 diagnostic / Swift hotpath",
+      "evidence": "R31 owner; MBAR-R1",
       "dependencies": [
         "GG-ISSUE-07",
         "GG-ISSUE-16A",
@@ -509,34 +529,51 @@
         "ro": "Căderi servicii de fundal"
       },
       "first_documented": "2026-12-04",
-      "status": "OPEN",
+      "status": "PARTIAL",
       "scope": {
-        "en": "Separate selector, WeatherKit copy, callback and other crash families. K1c handover reports WeatherMenu relaunching 10 times in 7 minutes; no single-cause assumption.",
-        "ro": "Separă familiile selector, copiere WeatherKit, callback și alte crash-uri. Handoverul K1c raportează 10 relansări WeatherMenu în 7 minute; fără ipoteză de cauză unică."
+        "en": "WeatherMenu functional in observed R1 session (GG-ISSUE-22A). Other services remain under investigation. Historical crash census including nsurlsessiond is a lead, not proof of a new current defect.",
+        "ro": "WeatherMenu funcțional în sesiunea R1 observată (GG-ISSUE-22A). Alte servicii rămân în studiu. Recensământul istoric, inclusiv nsurlsessiond, este pistă, nu dovadă de defect nou curent."
       },
-      "evidence": "Dec 4 diagnostic / K1c handover",
+      "evidence": "R1 handover; background-service census",
       "dependencies": [
         "GG-ISSUE-20"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-22A",
+      "priority": "P3",
+      "title": {
+        "en": "WeatherMenu and menu-bar weather indicator",
+        "ro": "WeatherMenu și indicatorul meteo"
+      },
+      "first_documented": "2026-12-07",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "Owner confirms weather indicator and opened menu on 90FEAB55. Earlier script's absent-process result was invalid. Scope is observed function; longer-duration stability and app graphics remain separate.",
+        "ro": "Proprietarul confirmă indicatorul și meniul meteo pe 90FEAB55. Rezultatul vechi al scriptului privind procesul absent era invalid. Domeniul este funcția observată; stabilitatea de durată și grafica aplicației rămân distincte."
+      },
+      "evidence": "GG-SNAPSHOT-R1 module C; owner confirmation",
+      "dependencies": [
+        "GG-ISSUE-20",
+        "GG-ISSUE-26"
       ]
     },
     {
       "id": "GG-ISSUE-23",
       "priority": "P3",
       "title": {
-        "en": "Wi-Fi / Bluetooth menu-bar symbols",
-        "ro": "Simboluri Wi-Fi / Bluetooth în bara de meniu"
+        "en": "Wi-Fi/Ethernet indicator behavior",
+        "ro": "Comportament indicator Wi-Fi/Ethernet"
       },
       "first_documented": "2026-11-20",
-      "status": "PARTIAL",
+      "status": "CLOSED_NO_PATCH",
       "scope": {
-        "en": "Glyph visibility persists in the accepted K1c scope; Wi-Fi symbol remains incorrect. Test identity/state separately from rendering and reconnection.",
-        "ro": "Vizibilitatea simbolurilor persistă în domeniul K1c acceptat; pictograma Wi-Fi rămâne incorectă. Verifică identitatea/starea separat de randare și reconectare."
+        "en": "Owner accepted the native macOS 27 primary-network indicator behavior and cancelled the icon personalization. Preserve the visibility result in 23A. Auto-join and wake remain independent functional issues.",
+        "ro": "Proprietarul a acceptat comportamentul nativ macOS 27 al indicatorului conexiunii primare și a anulat personalizarea pictogramei. Rezultatul vizibilității rămâne în 23A. Auto-join și wake rămân probleme funcționale independente."
       },
-      "evidence": "GG-ICON-PERSISTENCE-R1 / K1c",
+      "evidence": "Owner decision 2026-12-06 17:25 / R38",
       "dependencies": [
-        "GG-ISSUE-23A",
-        "GG-ISSUE-31",
-        "GG-ISSUE-32"
+        "GG-ISSUE-23A"
       ]
     },
     {
@@ -549,10 +586,10 @@
       "first_documented": "2026-11-20",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Owner confirms recovered Bluetooth/Wi-Fi glyph visibility after restart and cold boot on K1c; Wi-Fi accuracy is still issue 23.",
-        "ro": "Proprietarul confirmă vizibilitatea recuperată Bluetooth/Wi-Fi după restart și pornire la rece pe K1c; corectitudinea Wi-Fi rămâne la 23."
+        "en": "K1c recovered visibility through restart/cold boot. Display of Ethernet as the primary route is not a HAO defect; do not alter native presentation.",
+        "ro": "K1c a recuperat vizibilitatea la restart/cold boot. Afișarea Ethernet ca rută primară nu este defect HAO; nu modifica prezentarea nativă."
       },
-      "evidence": "GG-ICON-PERSISTENCE-R1 / K1c owner acceptance",
+      "evidence": "K1c; owner decision",
       "dependencies": [
         "GG-ISSUE-14A"
       ]
@@ -565,34 +602,59 @@
         "ro": "Orientare pictograme baterie / sunet"
       },
       "first_documented": "2026-11-25",
-      "status": "HISTORICAL_PASS",
+      "status": "IN_PROGRESS",
       "scope": {
-        "en": "Confirmed on C; do not infer battery accuracy or current E orientation from general bar visibility.",
-        "ro": "Confirmată pe C; nu deduce precizia bateriei sau orientarea pe E din vizibilitatea generală a barei."
+        "en": "Battery orientation varies across menu-bar relaunches; sound orientation was wrong after initial boot and normalized after relaunch. Generic LTR tests passed; the actual cause remains unknown. Preserve historical C evidence.",
+        "ro": "Orientarea bateriei variază la relansarea barei; sunetul a fost inversat la pornire și s-a normalizat după relansare. Testele generale LTR au trecut; cauza reală rămâne necunoscută. Păstrează dovada istorică C."
       },
-      "evidence": "Build C Weather/menubar",
+      "evidence": "R38; MBAR-R1; VOL-R1",
       "dependencies": [
         "GG-ISSUE-30"
+      ],
+      "local_work_ids": [
+        "GG-ISS-004"
       ]
     },
     {
       "id": "GG-ISSUE-25",
       "priority": "P3",
       "title": {
-        "en": "Control Center failure",
-        "ro": "Control Center nefuncțional"
+        "en": "Control Center crash on controls",
+        "ro": "Crash Control Center la comenzi"
       },
       "first_documented": "2026-11-20",
-      "status": "IN_PROGRESS",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Active task after K1c: reported SIGSEGV at swift_setAtWritableKeyPath. Check actual HAO runtime/interface/thunk/ABI/AOT coherence, then the demonstrated Swift boundary; distinguish separate Metal failures.",
-        "ro": "Sarcina activă după K1c: SIGSEGV raportat în swift_setAtWritableKeyPath. Verifică întâi coerența runtime/interfețe/thunk-uri/ABI/AOT HAO, apoi frontiera Swift demonstrată; separă erorile Metal independente."
+        "en": "On 90FEAB55, slider/FN interactions no longer reproduce the reported Control Center crash in Dupa-Reluare (same PID). Scope is the previous crash; orientation and FN overlay behavior are separate open issues, not whole Control Center certification.",
+        "ro": "Pe 90FEAB55, interacțiunile cu slidere/FN nu mai reproduc crash-ul Control Center în Dupa-Reluare (același PID). Închiderea privește crash-ul anterior; orientarea și overlay-ul FN sunt distincte, deschise, nu certificarea integrală Control Center."
       },
-      "evidence": "GG-CONTROLCENTER-R1 / K1c handover; X299 Dec 5 reference",
+      "evidence": "GG-SNAPSHOT-R1 module B; Dupa-Reluare 21:41",
       "dependencies": [
         "GG-ISSUE-14",
         "GG-ISSUE-15",
         "GG-ISSUE-20"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-25A",
+      "priority": "P3",
+      "title": {
+        "en": "FN on-screen control overlay",
+        "ro": "Overlay comenzi FN"
+      },
+      "first_documented": "2026-12-07",
+      "status": "IN_PROGRESS",
+      "scope": {
+        "en": "Six-interface MenuBarAgent candidate prepared, not installed. Separate from resolved Control Center crash and unresolved orientation; validate actual FN overlay.",
+        "ro": "Candidat cu șase interfețe MenuBarAgent pregătit, neinstalat. Separat de crash-ul Control Center rezolvat și orientarea deschisă; validează overlay-ul FN real."
+      },
+      "evidence": "OSD-R1–R3; module U",
+      "dependencies": [
+        "GG-ISSUE-20",
+        "GG-ISSUE-25"
+      ],
+      "local_work_ids": [
+        "GG-ISS-012"
       ]
     },
     {
@@ -603,12 +665,12 @@
         "ro": "Crash la lansarea Vremea"
       },
       "first_documented": "2026-11-19",
-      "status": "HISTORICAL_PASS",
+      "status": "PARTIAL",
       "scope": {
-        "en": "C proved stable launch; E requires targeted recheck.",
-        "ro": "C a demonstrat lansarea stabilă; E necesită reverificare punctuală."
+        "en": "On 90FEAB55, the earlier WeatherKit stackpack failure was absent in the reported launch path; Weather starts but subsequently fails at graphics boundaries. No full Weather recovery is claimed.",
+        "ro": "Pe 90FEAB55, defectul WeatherKit stackpack anterior nu a reapărut în traseul de lansare raportat; Vremea pornește dar cade ulterior la frontiere grafice. Nu declarăm recuperarea integrală a aplicației."
       },
-      "evidence": "Build C Weather",
+      "evidence": "Module C; Weather VFX crash 18:17",
       "dependencies": [
         "GG-ISSUE-20"
       ]
@@ -621,12 +683,12 @@
         "ro": "Animația și harta mare Vremea"
       },
       "first_documented": "2026-11-25",
-      "status": "HISTORICAL_PASS",
+      "status": "PARTIAL",
       "scope": {
-        "en": "C owner-confirmed; E not yet certified.",
-        "ro": "Confirmate de proprietar pe C; E necertificat."
+        "en": "C animation and large map are historical PASS. K1e contains a scoped ColorRamps candidate with private dual-GPU tests; neither animation nor map navigation has current physical acceptance.",
+        "ro": "Animația și harta mare pe C sunt PASS istoric. K1e include candidat ColorRamps delimitat cu probe private pe ambele GPU; animația și navigarea hărții nu au acceptare fizică actuală."
       },
-      "evidence": "Build C Weather",
+      "evidence": "P5–P8, P11; K1e candidate",
       "dependencies": [
         "GG-ISSUE-14",
         "GG-ISSUE-20"
@@ -640,12 +702,12 @@
         "ro": "Mini-harta Vremea"
       },
       "first_documented": "2026-11-25",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "scope": {
-        "en": "Historically incomplete on both GPUs; test after common graphics fixes.",
-        "ro": "Istoric incompletă pe ambele GPU; testează după corecțiile grafice comune."
+        "en": "The mini-map path reports unsupported ASTC format; K1e candidate passes isolated decoding/readback on both legacy GPUs. Actual Weather map, heaps and end-to-end rendering remain unvalidated; old AIR shader experiment is historical, not the current repair.",
+        "ro": "Traseul mini-hărții raportează format ASTC nesuportat; K1e trece decodarea/readback izolat pe ambele GPU legacy. Harta reală, heap-urile și randarea integrală rămân nevalidate; experimentul AIR vechi nu este reparația curentă."
       },
-      "evidence": "Build C Weather",
+      "evidence": "P9–P11; K1e candidate",
       "dependencies": [
         "GG-ISSUE-14",
         "GG-ISSUE-15"
@@ -699,13 +761,11 @@
       "first_documented": "2026-12-02",
       "status": "OPEN",
       "scope": {
-        "en": "Manual link works; automatic association not validated.",
-        "ro": "Legătura manuală funcționează; asocierea automată nevalidată."
+        "en": "Manual Wi-Fi connection is reported; auto-join at login is still open, independently of native menu-bar icon behavior.",
+        "ro": "Conectarea Wi-Fi manuală este raportată; auto-join la login rămâne deschis, independent de simbolul nativ al barei."
       },
-      "evidence": "GG-WIFI / E reports",
-      "dependencies": [
-        "GG-ISSUE-23"
-      ]
+      "evidence": "R38; owner decision",
+      "dependencies": []
     },
     {
       "id": "GG-ISSUE-32",
@@ -790,14 +850,36 @@
         "ro": "CLT, Clang, linker și LTO"
       },
       "first_documented": "2026-11-21",
-      "status": "HISTORICAL_PASS",
+      "status": "PARTIAL",
       "scope": {
-        "en": "C verified x86_64, ARM64/Universal 2 builds and LTO; retain source recipes, recheck E when needed.",
-        "ro": "C a verificat builduri x86_64, ARM64/Universal 2 și LTO; păstrează rețetele, reverifică E la nevoie."
+        "en": "Previous E matrix 15/15, release 3/3 and CLT-assisted SwiftPM retained as scoped evidence. On 90FEAB55 self-exec repair installed, genuine LTO acceptance not yet rerun; policy follow-up in 43A. Do not equate workaround with full native-toolchain closure.",
+        "ro": "Matricea E anterioară 15/15, release 3/3 și SwiftPM asistat CLT rămân dovezi delimitate. Pe 90FEAB55 reparația self-exec este instalată, acceptanța LTO autentic încă nu a fost reluată; politica se urmărește la 43A. Ocolirea nu închide toolchain integral."
       },
-      "evidence": "C toolchain evidence",
+      "evidence": "Build matrix / R1; MODA-R2",
       "dependencies": [
-        "GG-ISSUE-06"
+        "GG-ISSUE-06",
+        "GG-ISSUE-35A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-35A",
+      "priority": "P4",
+      "title": {
+        "en": "Translated linker self-exec and genuine LTO acceptance",
+        "ro": "Self-exec linker tradus și acceptanță LTO autentic"
+      },
+      "first_documented": "2026-12-07",
+      "status": "APPLIED_UNVERIFIED",
+      "scope": {
+        "en": "Module A deployed on R1; genuine translated LTO acceptance on installed system pending. Revised policy candidate passes isolated tests. Preserve compiler semantics and qualification gate.",
+        "ro": "Modul A aplicat pe R1; acceptanța LTO autentic tradus pe sistemul instalat este restantă. Candidatul de politică revizuit trece probe izolate. Păstrează semantica de compilare și poarta de calificare."
+      },
+      "evidence": "MODA-R1/R2; postboot acceptance pending",
+      "dependencies": [
+        "GG-ISSUE-43A"
+      ],
+      "local_work_ids": [
+        "GG-ISS-001"
       ]
     },
     {
@@ -810,13 +892,58 @@
       "first_documented": "2026-11-22",
       "status": "PARTIAL",
       "scope": {
-        "en": "CLI project builds on C verified; GUI and current E regressions open.",
-        "ro": "Buildurile CLI pe C sunt verificate; GUI și regresiile curente E rămân deschise."
+        "en": "Xcode project builds and Command-B with adapted service/linker environment reported PASS before R1. Normal launcher consolidation and package resolution remain separate; do not close Xcode as a whole.",
+        "ro": "Compilări proiecte Xcode și Command-B cu mediul adaptat serviciu/linker raportate PASS înainte de R1. Consolidarea lansatorului normal și rezolvarea pachetelor rămân distincte; nu închide Xcode integral."
       },
-      "evidence": "C Xcode",
+      "evidence": "Build-ProbaC-E-R1, GUI and release receipts",
       "dependencies": [
         "GG-ISSUE-35",
-        "GG-ISSUE-20"
+        "GG-ISSUE-20",
+        "GG-ISSUE-36A",
+        "GG-ISSUE-36B"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-36A",
+      "priority": "P4",
+      "title": {
+        "en": "Xcode SwiftPM package resolution",
+        "ro": "Rezolvarea pachetelor SwiftPM în Xcode"
+      },
+      "first_documented": "2026-12-07",
+      "status": "IN_PROGRESS",
+      "scope": {
+        "en": "Package-resolution error persists; 88 additional interface units are candidate, private suite passes but actual package resolution and boot not demonstrated. Foundational-library dependency risk requires integrated qualification.",
+        "ro": "Eroarea de rezolvare pachete persistă; 88 unități de interfață suplimentare sunt candidate, suita privată trece dar rezolvarea reală și bootul nu sunt demonstrate. Riscul bibliotecilor de fundație cere calificare integrată."
+      },
+      "evidence": "R39–R46 / X97 candidate",
+      "dependencies": [
+        "GG-ISSUE-20",
+        "GG-ISSUE-36B"
+      ],
+      "local_work_ids": [
+        "GG-ISS-009"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-36B",
+      "priority": "P4",
+      "title": {
+        "en": "Routed executable identity limitation",
+        "ro": "Limitare identitate executabil rutat"
+      },
+      "first_documented": "2026-12-07",
+      "status": "OPEN",
+      "scope": {
+        "en": "Mixed executable identity is reported in routed programs; its causal role in package lookup is unproven. Keep code identity, trust and authorization intact; no workaround that falsifies identity.",
+        "ro": "Identitate mixtă a executabilului raportată în programe rutate; rolul cauzal în căutarea pachetelor nu este demonstrat. Păstrează identitatea codului, trust și autorizarea; fără falsificare identitate."
+      },
+      "evidence": "R39b–R43",
+      "dependencies": [
+        "GG-ISSUE-06"
+      ],
+      "local_work_ids": [
+        "GG-ISS-010"
       ]
     },
     {
@@ -847,10 +974,10 @@
       "first_documented": "2026-11-24",
       "status": "HISTORICAL_PASS",
       "scope": {
-        "en": "C: 15/15 selected active, 173 distinct active; no claim every port compiled/tested on E.",
-        "ro": "C: 15/15 selectate active, 173 distincte active; fără afirmație de compilare/test individual pe E."
+        "en": "C: 15/15 selected active, 173 distinct active. E migration and port availability reported, but every port's current compilation and behavior are not individually demonstrated.",
+        "ro": "C: 15/15 selectate active, 173 distincte active. Migrarea și disponibilitatea port pe E raportate; compilarea și comportamentul fiecărui port actual nu sunt demonstrate individual."
       },
-      "evidence": "C MacPorts evidence",
+      "evidence": "C MacPorts; E Toolchain",
       "dependencies": [
         "GG-ISSUE-35"
       ]
@@ -885,10 +1012,10 @@
       "first_documented": "2026-12-01",
       "status": "PARTIAL",
       "scope": {
-        "en": "RT2 reconcile prototype 20/20 synthetic; physical transaction/recovery not validated.",
-        "ro": "Prototip RT2 reconcile 20/20 sintetic; tranzacția/recuperarea fizică nevalidate."
+        "en": "Synthetic GG-I07 evidence retained; independent upstream runtime reconciliation and R1 deployment/boot are reported physically. Complete recovery trial and install/update/repair lifecycle remain unvalidated.",
+        "ro": "Dovada sintetică GG-I07 păstrată; reconcilierea independentă upstream și aplicarea/boot R1 sunt raportate fizic. Proba completă de recuperare și ciclul install/update/repair rămân nevalidate."
       },
-      "evidence": "GG-I07",
+      "evidence": "GG-I07; R30/R31; GG-SNAPSHOT-R1",
       "dependencies": [
         "GG-ISSUE-05",
         "GG-ISSUE-06",
@@ -941,17 +1068,122 @@
         "ro": "Restabilirea nivelului maxim fezabil de securitate"
       },
       "first_documented": "2026-11-30",
-      "status": "PLANNED",
+      "status": "PARTIAL",
       "scope": {
-        "en": "Permanent goal; no weakening of authorization to obtain a pass; separately validate platform policy.",
-        "ro": "Obiectiv permanent; fără slăbirea autorizării pentru PASS; validează separat politica platformei."
+        "en": "Permanent security objective. R1 execution-policy differential has a known qualification gap; R2 private follow-up passed, not deployed. Maintain separate active security gate GG-ISSUE-43A; no release or promotion of unqualified policy.",
+        "ro": "Obiectiv permanent de securitate. Diferențialul politicii de execuție R1 are o neconformitate cunoscută; continuarea R2 a trecut privat, dar nu este instalată. Păstrează poarta de securitate 43A; fără release/promovare a politicii necalificate."
       },
-      "evidence": "GG-ARCH-2.3 / security",
+      "evidence": "A-SEC / MODA-R2",
       "dependencies": [
         "GG-ISSUE-02",
         "GG-ISSUE-06",
-        "GG-ISSUE-40"
+        "GG-ISSUE-40",
+        "GG-ISSUE-43A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-43A",
+      "priority": "P0",
+      "title": {
+        "en": "Execution-policy equivalence regression",
+        "ro": "Regresie echivalență politică de execuție"
+      },
+      "first_documented": "2026-12-07",
+      "status": "IN_PROGRESS",
+      "scope": {
+        "en": "R1 policy-equivalence differential failed in reported private tests. A revised candidate passed the reported 14/14 private suite; not deployed or accepted in a combined configuration. Security qualification is mandatory before release; no exploitation claim.",
+        "ro": "Diferențialul echivalenței politicii R1 a eșuat în probele private raportate. Candidatul revizuit a trecut suita privată raportată 14/14; neinstalat și neacceptat în combinație. Calificarea de securitate este obligatorie înainte de release; fără afirmație de exploatare."
+      },
+      "evidence": "A-SEC; MODA-R2",
+      "dependencies": [
+        "GG-ISSUE-06"
+      ],
+      "local_work_ids": [
+        "GG-ISS-002"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-44",
+      "priority": "P2A",
+      "title": {
+        "en": "Safari Settings crash",
+        "ro": "Crash Safari la Configurări"
+      },
+      "first_documented": "2026-12-07",
+      "status": "IN_PROGRESS",
+      "scope": {
+        "en": "Browsing works; Settings reproduces native Metal Binary Archive abort outside the existing HAO guard coverage. Private r4 and common-adapter candidates are not a physical Safari fix. Validate native/HAO routes independently and retain correct archive behavior.",
+        "ro": "Navigarea funcționează; Configurări reproduce abort Metal Binary Archive nativ în afara acoperirii gărzii HAO existente. Candidații privați r4 și adaptor comun nu sunt reparație Safari fizică. Validează separat rutele native/HAO și păstrează semantica arhivelor."
+      },
+      "evidence": "Owner report; Safari crash; Proba-R4; Martor2",
+      "dependencies": [
+        "GG-ISSUE-16A",
+        "GG-ISSUE-16B"
+      ],
+      "local_work_ids": [
+        "GG-ISS-024"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-45",
+      "priority": "P0",
+      "title": {
+        "en": "FaceTime camera triggers WindowServer reset",
+        "ro": "Camera FaceTime declanșează reset WindowServer"
+      },
+      "first_documented": "2026-12-07",
+      "status": "IN_PROGRESS",
+      "scope": {
+        "en": "Owner reports repeatable display reset when camera starts. QuartzCore/SkyLight contract mismatch identified by reported crash analysis and disassembly; proposed guard is not tested yet. Preserve compositor semantics; no unsupported critical-process injection.",
+        "ro": "Proprietarul raportează reset repetabil al ecranului la pornirea camerei. Analiza crash/disassembly raportată indică incompatibilitate contract QuartzCore/SkyLight; garda propusă nu a fost încă testată. Păstrează semantica compositorului; fără injectare necalificată în proces critic."
+      },
+      "evidence": "FACETIME R1–R8; WSG fixture pending",
+      "dependencies": [
+        "GG-ISSUE-14",
+        "GG-ISSUE-16B"
+      ],
+      "local_work_ids": [
+        "GG-ISS-025"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-46",
+      "priority": "P2B",
+      "title": {
+        "en": "Share menu empty / sharingd crash",
+        "ro": "Meniu Partajează gol / crash sharingd"
+      },
+      "first_documented": "2026-12-07",
+      "status": "IN_PROGRESS",
+      "scope": {
+        "en": "Repeated crash at a typed HAO/native Sharing boundary reported. A generated argument-order contract is under review. Audit only evidence-backed signatures and preserve all authorization semantics; no implementation or physical PASS yet.",
+        "ro": "Crash repetat raportat la frontiera tipizată HAO/nativ Sharing. Contractul generat al ordinii argumentelor este în studiu. Auditează numai semnături demonstrate și păstrează toate semanticile de autorizare; fără implementare sau PASS fizic încă."
+      },
+      "evidence": "Share-R1/R2; ABI table review",
+      "dependencies": [
+        "GG-ISSUE-20"
+      ],
+      "local_work_ids": [
+        "GG-ISS-026"
       ]
     }
-  ]
+  ],
+  "local_checkpoint": {
+    "source": "GG-E-Handover-ChatGPT-20261207-noapte.md, checkpoint 2026-12-07 00:14 EET (executor report; raw receipts not published)",
+    "reported_issues": {
+      "total": 26,
+      "repaired": 10,
+      "candidate_or_standby": 5,
+      "open_or_study": 7,
+      "limitation_or_workaround": 3,
+      "closed_without_patch": 1
+    },
+    "reported_active_interventions": {
+      "total": 12,
+      "system_hao": 10,
+      "data_definition_unverified": 1,
+      "data_toolchain_adaptation": 1
+    },
+    "scope_note": "Local executor tally, not equivalent to canonical issue counts or public logical recipe-family count. Full private R1 registry not available for item-by-item verification."
+  }
 }

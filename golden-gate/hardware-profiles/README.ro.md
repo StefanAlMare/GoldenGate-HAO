@@ -1,6 +1,6 @@
 # Catalogul hardware Golden Gate
 
-**2026-12-06 — inventar de dovezi, NU pachete instalabile.**
+**2026-12-07 — inventar de dovezi, NU pachete instalabile.**
 
 [English](README.md) · [Date structurate](CATALOG.json) · [Registrul patch-urilor](../patch-registry/PATCHES.ro.md) · [Arhitectură](../governance/ARCHITECTURE.ro.md)
 
@@ -14,9 +14,9 @@ Catalogul colectează configurații fizice cu dovezi documentate, inclusiv rezul
 
 Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
 
-Persistența icoanelor K1c la restart și cold boot; traseu dual-GPU testat. BE08ECE5 și runtime reconciliat raportate în handover. Matrice Toolchain raportată. Inventarul curent integral și bonul fizic A+B+C lipsesc din această publicare. OTA nativ, installer universal și toate funcțiile hardware nu sunt certificate. Simbolul Wi-Fi/Ethernet este comportament nativ, nu patch.
+Persistență icoane K1c; traseu dual-GPU testat. Boot snapshot A+B+C 90FEAB55 raportat; recuperare fizică delimitată crash Control Center și WeatherMenu. Matricea Toolchain anterioară păstrată. Inventarul privat R1 este incomplet în indexul public; acceptanța LTO autentic A și calificarea politicii de securitate restante. Candidații R3 neinstalați. OTA nativ, installer universal și toate funcțiile hardware necertificate. Indicatorul conexiunii primare Wi-Fi acceptat ca nativ.
 
-[Sursa testelor](https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/README.md).
+[Checkpoint actual](../build-e/CHECKPOINT-20261207.ro.md) · [Registrul patch-urilor](../patch-registry/PATCHES.ro.md).
 Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)

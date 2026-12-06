@@ -35,15 +35,13 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 <!-- GG:LATEST:START -->
 ## Latest achievement
 
-### Desktop icons now survive a restart
+### Control Center and the weather indicator recovered
 
-**5 December 2026 · Build E**
+**6 December 2026 · Build E**
 
-On the 15-inch MacBook Pro from 2012, application icons in Finder, the Dock, the Applications folder and System Settings are visible again. Wi-Fi and Bluetooth symbols also remain visible after a normal restart and a fresh power-on, without repeatedly clearing icon caches.
+The physical MacBook Pro booted with a new common HAO package. The owner confirms the weather indicator and menu work; the previous Control Center crash on controls is absent in the reported test. Weather graphics and other functions remain under development. This is an experimental checkpoint, not a release.
 
-This improvement was achieved through HAO alone, without changing the original macOS or OCLP files in the repair.
-
-[Technical explanation and test results](build-e/ICON-PERSISTENCE-K1c.md)
+[Results and limitations](build-e/CHECKPOINT-20261207.md)
 <!-- GG:LATEST:END -->
 
 <p align="center">
@@ -106,6 +104,8 @@ Development was restarted from original inputs, retaining the knowledge and prov
 - **A fresh foundation.** Reassembled the system from original inputs and preserved an independent reference for future testing.
 - **A working desktop.** Recovered the login screen and desktop, and expanded the available storage on the test drive.
 - **Improved graphics and persistent icons.** Restored application icons and menu-bar symbols, with the result confirmed after both a normal restart and a cold boot.
+
+- **Control Center and weather indicator recovered.** The new HAO package boots on the MacBook; results are scoped, not full Weather app recovery.
 
 <!-- GG:MILESTONES:APPEND -->
 

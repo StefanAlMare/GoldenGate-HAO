@@ -26,6 +26,9 @@ Checkpoint 5 December 2026, 05:25 EET. Times are Romanian local time when specif
 | 2026-12-05, after K1 restart | GG-ICON-PERSISTENCE-R1 / K1, K1b | K1 arming refused with Intel class already loaded (result=6); K1b removed the refusal but restored the Intel methods changed by the D lowerer, leaving Intel oracle 0/4. Blank images entered the caches. |
 | 2026-12-05, 04:16–04:22 EET | K1c | Corrected driver initialization order and retained Intel lowering hooks; only libGGKeplerFramebuffer.dylib changed in the reported application. Intel 4/4 in both orders, NVIDIA 4/4, glyphs 341/417; g2 unchanged. Snapshot 71BD809E… |
 | 2026-12-05, 04:50–05:25 EET | Icon persistence / owner acceptance | One cleanup of prior invalid icon/Dock cache artifacts; normal restart and cold boot PASS without further resets. Owner closes GG-ICON-PERSISTENCE-R1 at 05:25. Fresh-icon and service-relaunch tests not executed. Control Center Swift key-path crash is next. |
+| 2026-12-05–06 | Toolchain and upstream | Matrix 15/15, release 3/3 and adapted GUI environment reported; 173 ports migrated. f3abab48 reconciled, BE08ECE5 boot; menu bar substantially faster. |
+| 2026-12-06, 18:08–21:44 | GG-SNAPSHOT-R1 | 90FEAB55 boot; prior Control Center control crash absent in observed test; WeatherMenu functional by owner confirmation. Weather partial. Old crash count invalidated. |
+| 2026-12-06 evening–2026-12-07 00:14 | R3 qualification | MODA-R2, K1e, X97, G4/G5 reported at private stages; Safari, FaceTime, Share and Dock separately tracked. R3 not built; mandatory security qualification. [Checkpoint](CHECKPOINT-20261207.md) |
 
 [K1c technical dossier](ICON-PERSISTENCE-K1c.md).
 

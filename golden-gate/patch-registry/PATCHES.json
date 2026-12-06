@@ -1,26 +1,31 @@
 {
-  "schema_version": "0.1-public-index",
-  "derived_from": "GG-PATCH-REGISTRY-R0 (2026-12-06); public summary, not complete source/artifact manifest",
+  "schema_version": "0.2-public-index",
+  "derived_from": "R0 + 2026-12-07 00:14 EET handover; public logical families, not a byte-level R1 inventory",
   "baseline": {
     "model": "MacBookPro9,1",
     "os_build": "26B131",
-    "reported_snapshot_prefix": "BE08ECE5",
-    "reported_runtime": "680bbd02",
+    "reported_snapshot_prefix": "90FEAB55",
+    "rollback_reference": "BE08ECE5",
+    "reported_runtime": "dc4bd934",
+    "reported_identity": "0c8c395f",
     "upstream_runtime": "f3abab48c2a6022c2bd1a24aede6ba42fdb7076e",
-    "physical_acceptance_of_abc": "UNCONFIRMED"
+    "physical_acceptance_of_abc": "BOOT_AND_SCOPED_B_C_REPORTED_A_ACCEPTANCE_PENDING",
+    "reported_if_files": 9
   },
   "status": "INVENTORY_ONLY_NOT_DEPLOYABLE",
   "package_ready": false,
   "automatic_activation": false,
   "counts": {
-    "recipe_families": 16,
+    "recipe_families": 23,
     "by_status": {
-      "REPORTED_ACTIVE": 7,
-      "CANDIDATE_UNVALIDATED_COMBINED": 3,
-      "RECONCILE_REQUIRED": 4,
-      "HISTORICAL_REFERENCE": 2
+      "REPORTED_ACTIVE": 8,
+      "RECONCILE_REQUIRED": 5,
+      "REPORTED_ACTIVE_SECURITY_HOLD": 1,
+      "PRIVATE_PASS_CANDIDATE": 4,
+      "HISTORICAL_REFERENCE": 1,
+      "STUDY": 4
     },
-    "related_issue_ids": 31
+    "related_issue_ids": 42
   },
   "issue_register": "../governance/ISSUES.json",
   "historical_reference": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
@@ -71,11 +76,11 @@
       "family": "core.services",
       "title_en": "Narrow IconServices Boolean ABI",
       "title_ro": "ABI Boolean îngust IconServices",
-      "status": "REPORTED_ACTIVE",
+      "status": "RECONCILE_REQUIRED",
       "related_issue_ids": [
         "GG-ISSUE-07A"
       ],
-      "evidence_note": "Definitions v2 applied, individual cause unverified.",
+      "evidence_note": "Historical applied definition; current Data admission and individual physical causality unverified.",
       "automatic_activation": false
     },
     {
@@ -87,10 +92,17 @@
       "related_issue_ids": [
         "GG-ISSUE-16A",
         "GG-ISSUE-16",
-        "GG-ISSUE-12"
+        "GG-ISSUE-12",
+        "GG-ISSUE-16B",
+        "GG-ISSUE-44"
       ],
-      "evidence_note": "84/84 isolated tests reported.",
-      "automatic_activation": false
+      "evidence_note": "g2/r3 active scoped guard; r4 11/0 private and G5 common adapter candidate not installed. Native Safari remains open.",
+      "automatic_activation": false,
+      "active_revision_reported": "g2/r3",
+      "candidate_revisions": [
+        "r4",
+        "G5 (separate cache transaction)"
+      ]
     },
     {
       "id": "GG-PATCH-GPU-IVY-FB-001",
@@ -129,44 +141,49 @@
       "family": "core.toolchain",
       "title_en": "Linker self-exec compatibility",
       "title_ro": "Compatibilitate self-exec a linkerului",
-      "status": "CANDIDATE_UNVALIDATED_COMBINED",
+      "status": "REPORTED_ACTIVE_SECURITY_HOLD",
       "related_issue_ids": [
         "GG-ISSUE-35",
+        "GG-ISSUE-35A",
         "GG-ISSUE-36",
-        "GG-ISSUE-43"
+        "GG-ISSUE-43",
+        "GG-ISSUE-43A"
       ],
-      "evidence_note": "Module A 5/5 private; security gate mandatory.",
-      "automatic_activation": false
+      "evidence_note": "R1 installed; full genuine LTO acceptance pending; policy differential failed. R2 14/14 private, not deployed.",
+      "automatic_activation": false,
+      "active_revision_reported": "MODA-R1",
+      "candidate_revision": "MODA-R2"
     },
     {
       "id": "GG-PATCH-SWIFT-INTERFACE-001",
       "family": "core.swift_abi",
       "title_en": "SwiftUI interface/thunk coherence",
       "title_ro": "Coerența interfețelor și thunk-urilor SwiftUI",
-      "status": "CANDIDATE_UNVALIDATED_COMBINED",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-20",
         "GG-ISSUE-25",
         "GG-ISSUE-24"
       ],
-      "evidence_note": "Module B 37/37 private; boot unconfirmed.",
-      "automatic_activation": false
+      "evidence_note": "Module B: seven units and swift.thunks; 37/37 private, 90FEAB55 boot and observed CC crash recovery.",
+      "automatic_activation": false,
+      "active_revision_reported": "GG-SNAPSHOT-R1-B"
     },
     {
       "id": "GG-PATCH-SWIFT-STACKPACK-001",
       "family": "core.swift_abi",
       "title_en": "WeatherKit stackpack contract",
       "title_ro": "Contract stackpack WeatherKit",
-      "status": "CANDIDATE_UNVALIDATED_COMBINED",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-20",
         "GG-ISSUE-22",
-        "GG-ISSUE-26",
-        "GG-ISSUE-27",
-        "GG-ISSUE-28"
+        "GG-ISSUE-22A",
+        "GG-ISSUE-26"
       ],
-      "evidence_note": "Module C 4 ABI records admitted privately; real Weather acceptance pending.",
-      "automatic_activation": false
+      "evidence_note": "Module C: one WeatherKit unit; owner-confirmed WeatherMenu and prior ABI crash absent in observed launch. Weather graphics remain separate.",
+      "automatic_activation": false,
+      "active_revision_reported": "GG-SNAPSHOT-R1-C"
     },
     {
       "id": "GG-PATCH-SWIFT-CALENDAR-001",
@@ -224,12 +241,13 @@
       "family": "graphics.common",
       "title_en": "Legacy ColorRamps texture adaptation",
       "title_ro": "Adaptare textură ColorRamps legacy",
-      "status": "HISTORICAL_REFERENCE",
+      "status": "PRIVATE_PASS_CANDIDATE",
       "related_issue_ids": [
         "GG-ISSUE-27"
       ],
-      "evidence_note": "Build C; do not copy old binaries to E.",
-      "automatic_activation": false
+      "evidence_note": "K1d superseded before installation; K1e private dual-GPU pass; no actual Weather PASS yet.",
+      "automatic_activation": false,
+      "candidate_revision": "K1e"
     },
     {
       "id": "GG-PATCH-GFX-AIR-MINIMAP-001",
@@ -241,7 +259,102 @@
         "GG-ISSUE-15",
         "GG-ISSUE-28"
       ],
-      "evidence_note": "Isolated historical probes; real mini-map unresolved.",
+      "evidence_note": "Historical isolated AIR experiments retired for mini-map diagnosis; current ASTC path tracked separately.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-GFX-ASTC-001",
+      "family": "graphics.common",
+      "title_en": "Legacy ASTC texture adaptation",
+      "title_ro": "Adaptare texturi ASTC legacy",
+      "status": "PRIVATE_PASS_CANDIDATE",
+      "related_issue_ids": [
+        "GG-ISSUE-28",
+        "GG-ISSUE-27"
+      ],
+      "evidence_note": "P9–P11: isolated K1e decoder/readback pass on HD4000 and Kepler; actual maps/heap route unvalidated.",
+      "automatic_activation": false,
+      "candidate_revision": "K1e"
+    },
+    {
+      "id": "GG-PATCH-SWIFT-OSD-001",
+      "family": "core.swift_abi",
+      "title_en": "MenuBarAgent FN overlay interface contracts",
+      "title_ro": "Contracte interfață overlay FN MenuBarAgent",
+      "status": "PRIVATE_PASS_CANDIDATE",
+      "related_issue_ids": [
+        "GG-ISSUE-25A"
+      ],
+      "evidence_note": "Module U: six units, prepared, uninstalled; do not conflate with orientation.",
+      "automatic_activation": false,
+      "candidate_revision": "U"
+    },
+    {
+      "id": "GG-PATCH-SWIFT-XCODE-001",
+      "family": "core.swift_abi",
+      "title_en": "Xcode interface coverage candidate",
+      "title_ro": "Candidat acoperire interfețe Xcode",
+      "status": "PRIVATE_PASS_CANDIDATE",
+      "related_issue_ids": [
+        "GG-ISSUE-36A",
+        "GG-ISSUE-20"
+      ],
+      "evidence_note": "X97/R46 private suite PASS; 88 additional units. Boot and actual package resolution not proven.",
+      "automatic_activation": false,
+      "candidate_revision": "X97"
+    },
+    {
+      "id": "GG-PATCH-CORE-EXECIDENT-001",
+      "family": "core.runtime",
+      "title_en": "Routed executable identity research",
+      "title_ro": "Cercetare identitate executabil rutat",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-36B",
+        "GG-ISSUE-36A"
+      ],
+      "evidence_note": "Documented limitation, no validated implementation.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-UI-CPS-001",
+      "family": "core.services",
+      "title_en": "Dock process-equality ABI research",
+      "title_ro": "Cercetare ABI egalitate procese Dock",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-11",
+        "GG-ISSUE-20"
+      ],
+      "evidence_note": "Static hypothesis strongly supported; dynamic narrow-return proof and candidate pending.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-CORE-AGGSPI-001",
+      "family": "core.swift_abi",
+      "title_en": "Generated native signature ordering research",
+      "title_ro": "Cercetare ordine semnături native generate",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-46",
+        "GG-ISSUE-20",
+        "GG-ISSUE-43"
+      ],
+      "evidence_note": "Reported sharingd ABI mismatch. Evidence-backed signature audit and policy-preserving tests pending.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-GFX-WSG-001",
+      "family": "graphics.common",
+      "title_en": "Compositor display-contract research",
+      "title_ro": "Cercetare contract display compositor",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-45",
+        "GG-ISSUE-03",
+        "GG-ISSUE-16B"
+      ],
+      "evidence_note": "Proposed guard, no executed private fixture or qualified loading route.",
       "automatic_activation": false
     }
   ],
@@ -251,7 +364,34 @@
     "Superseded K1/K1b",
     "Failed R14/R16 interface installation",
     "Unqualified async provider",
-    "Diagnostics, generated caches, migration artifacts and original Apple/OCLP/PSP components are not counted as logical repairs"
+    "Diagnostics, generated caches, migration artifacts and original Apple/OCLP/PSP components are not counted as logical repairs",
+    "K1d superseded by K1e before installation",
+    "SNAPSHOT-R2 is uninstalled staging, not another active repair",
+    "Failed native injection experiment withdrawn; no new native-framework patch admitted"
   ],
-  "gate": "Recover exact source, hash, ownership, license, preconditions, dependencies, conflict, acceptance and rollback for every executable recipe. No direct installation from this index."
+  "gate": "Recover exact source, integrity, ownership, license, preconditions, dependencies and rollback. R1 security-policy qualification gap blocks release. This is not a deployment manifest.",
+  "local_checkpoint": {
+    "source": "GG-E-Handover-ChatGPT-20261207-noapte.md, checkpoint 2026-12-07 00:14 EET (executor report; raw receipts not published)",
+    "reported_issues": {
+      "total": 26,
+      "repaired": 10,
+      "candidate_or_standby": 5,
+      "open_or_study": 7,
+      "limitation_or_workaround": 3,
+      "closed_without_patch": 1
+    },
+    "reported_active_interventions": {
+      "total": 12,
+      "system_hao": 10,
+      "data_definition_unverified": 1,
+      "data_toolchain_adaptation": 1
+    },
+    "scope_note": "Local executor tally, not equivalent to canonical issue counts or public logical recipe-family count. Full private R1 registry not available for item-by-item verification."
+  },
+  "auxiliary_adaptation": {
+    "name": "Xcode launcher and toolchain projection on Data",
+    "status": "REPORTED_PRESENT_NOT_HAO_ROOT_RECIPE",
+    "limits": "Managed interpreter, normal GUI environment and provenance consolidation pending"
+  },
+  "next_candidate": "R3 not built; owner requires private qualification before next snapshot; G5 requires separate authorization"
 }

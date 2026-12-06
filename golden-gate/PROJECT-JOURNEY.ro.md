@@ -35,15 +35,13 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 <!-- GG:LATEST:START -->
 ## Ultima realizare
 
-### Pictogramele rămân funcționale după repornire
+### Centrul de control și indicatorul Vremea recâștigate
 
-**5 decembrie 2026 · Build E**
+**6 decembrie 2026 · Build E**
 
-Pe MacBook Pro de 15 inci din 2012, pictogramele din Finder, Dock, folderul Aplicații și Configurări sistem sunt din nou vizibile. Simbolurile Wi-Fi și Bluetooth rămân vizibile după un restart normal și după o pornire la rece, fără curățarea repetată a cache-urilor de pictograme.
+MacBook Pro-ul fizic a pornit cu un nou pachet comun HAO. Proprietarul confirmă funcționarea indicatorului și meniului Vremea; crash-ul anterior Control Center la comenzi nu mai apare în proba raportată. Aplicația Vremea și celelalte funcții necesită în continuare dezvoltare. Este un checkpoint experimental, nu un release.
 
-Această îmbunătățire a fost obținută exclusiv prin HAO, fără modificarea fișierelor originale macOS sau OCLP în cadrul reparației.
-
-[Explicația tehnică și rezultatele testelor](build-e/ICON-PERSISTENCE-K1c.ro.md)
+[Rezultate și limite](build-e/CHECKPOINT-20261207.ro.md)
 <!-- GG:LATEST:END -->
 
 <p align="center">
@@ -106,6 +104,8 @@ Dezvoltarea a fost reluată din componente originale, păstrând experiența și
 - **O fundație nouă.** Sistemul a fost reconstruit din componente originale și a fost păstrată o referință independentă pentru testele viitoare.
 - **Un desktop funcțional.** Au fost recuperate ecranul de autentificare și desktopul, iar spațiul disponibil pe discul de test a fost extins.
 - **Grafică îmbunătățită și pictograme persistente.** Au fost recuperate pictogramele aplicațiilor și simbolurile barei de meniu, cu rezultat confirmat după restart normal și pornire la rece.
+
+- **Control Center și indicator meteo recuperate.** Noul pachet HAO pornește pe MacBook; rezultatele sunt delimitate, fără declararea aplicației Vremea complet reparate.
 
 <!-- GG:MILESTONES:APPEND -->
 

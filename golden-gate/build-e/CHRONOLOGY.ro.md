@@ -26,6 +26,9 @@ Checkpoint 5 decembrie 2026, 05:25 EET. Orele sunt ora României când sunt prec
 | 2026-12-05, după restartul K1 | GG-ICON-PERSISTENCE-R1 / K1, K1b | K1 refuza armarea când clasa Intel era deja încărcată (result=6); K1b a eliminat refuzul, dar a restaurat metodele Intel schimbate de lowererul D, lăsând oracolul Intel 0/4. Imaginile goale au intrat în cache. |
 | 2026-12-05, 04:16–04:22 EET | K1c | Corecția ordinii inițializării driverelor și păstrarea hook-urilor Intel; numai libGGKeplerFramebuffer.dylib schimbată în aplicarea raportată. Intel 4/4 în ambele ordini, NVIDIA 4/4, simboluri 341/417; g2 neschimbat. Snapshot 71BD809E… |
 | 2026-12-05, 04:50–05:25 EET | Persistență pictograme / acceptare proprietar | O singură curățare a artefactelor cache invalide anterioare; restart normal și cold boot PASS fără alte resetări. Proprietarul închide GG-ICON-PERSISTENCE-R1 la 05:25. Probele icon nou și relansare servicii neexecutate. Urmează crash-ul Swift key-path Control Center. |
+| 2026-12-05–06 | Toolchain și upstream | Matrice 15/15, Release 3/3 și GUI cu mediu adaptat raportate; 173 porturi migrate. Runtime f3abab48 reconciliat, BE08ECE5 boot; bara sensibil mai rapidă. |
+| 2026-12-06, 18:08–21:44 | GG-SNAPSHOT-R1 | 90FEAB55 boot; Control Center fără crash la comenzi în proba observată, WeatherMenu funcțional confirmat. Vremea parțială. Numărătoarea veche a crash-urilor invalidată. |
+| 2026-12-06, seara–2026-12-07 00:14 | Calificare R3 | MODA-R2, K1e, X97, G4/G5 raportate la stadii private; Safari, FaceTime, Partajează și Dock urmărite separat. R3 neconstruit, calificare securitate obligatorie. [Checkpoint](CHECKPOINT-20261207.ro.md) |
 
 [Dosarul K1c](ICON-PERSISTENCE-K1c.ro.md).
 

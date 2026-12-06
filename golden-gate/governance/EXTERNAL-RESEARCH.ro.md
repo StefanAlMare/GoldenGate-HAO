@@ -45,3 +45,8 @@ K1c a fost acceptată separat pe MacBookPro9,1; handoverul K1c nu identifică ac
 5. Actualizează ambele limbi împreună. Nu credita o oglindă nemodificată drept contribuție hardware independentă.
 
 **Stadiu (5 decembrie):** registrul documentează referințe consultate și atribuirea lor, fără import nou de cod extern confirmat prin acest checkpoint. Inventarul nu este exhaustiv.
+
+
+## Completare de cercetare — 6 decembrie 2026
+
+[KGP — Maps/RenderBox](https://github.com/kgp-macPro/HAO-X299/blob/3064cdb5db4db3638802d447a990e2459c81da04/docs/DECEMBER-6-MAPS-RENDERBOX.md): test diferențial fizic Radeon VII; activarea largă asociată regresiei Maps, restrângerea a recuperat Maps și a păstrat widgeturile. Referință pentru acoperirea și limitarea adaptorului comun, fără import sau afirmație de aplicabilitate HD4000/Kepler. [Intel Recovery/HVF](https://github.com/kgp-macPro/HAO-X299/blob/3064cdb5db4db3638802d447a990e2459c81da04/docs/INTEL-RECOVERY-VM.md): cercetare pentru testarea ulterioară GG-I03/I07; licențe și dependențe de verificat. Nu întrerupe R3.

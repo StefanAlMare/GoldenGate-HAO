@@ -4,6 +4,12 @@
 
 **English** · [Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Project homepage](../../README.md)
 
+## Current checkpoint — 7 December 2026
+
+90FEAB55 booted after R1 deployment. Control-triggered Control Center crash and WeatherMenu have reported scoped physical acceptance. Weather remains partial; R3 candidates are not installed; security-policy and genuine LTO qualification remain open. [Full 00:14 checkpoint](CHECKPOINT-20261207.md) · [Current register](../governance/ISSUES.md).
+
+**The following sections preserve the historical K1c checkpoint of 5 December.**
+
 ## Why E replaces D as the development direction
 
 Builds A/B/C established the first desktop, dual-GPU observations, ABI fixes, toolchain and application milestones. D extended graphics and ABI research toward a comparable usable desktop. The owner explicitly chose not to preserve the earlier cross-layer modification strategy: D-era experiments included HAO and changes to original macOS/OCLP-related inputs; the historical 3802 PSP library modification is a documented example. The exact feature matrix of D and E is not asserted identical.
@@ -12,7 +18,7 @@ E was assembled from verified original inputs, retaining E0 as an immutable expe
 
 A single versioned, modular HAO compatibility package should support install, verify, repair, independent HAO update and ultimately macOS update/upgrade. Recover proven earlier fixes, retire unsuccessful/redundant variants without residues, and reconcile dependencies dynamically. Do not import an experimental D snapshot wholesale. Preserve genuine native semantics, security and rollback. See [GG-ARCH-2.3 and the 5 December addendum](../governance/ARCHITECTURE.md).
 
-## Current physical milestone
+## Historical K1c physical milestone
 
 | Scope | Reported result | Remaining limit |
 |---|---|---|
@@ -37,7 +43,7 @@ K1 regressed after restart; K1b did not repair Intel rendering. K1c corrects dri
 
 The g2 installation initially reached an intermediate state because snapshot/Preboot finalization was incomplete, then was finalized successfully; do not treat intermediate write success as boot success. A System snapshot alone does not roll back Data or independent Preboot/Cryptex changes. Preserve exact receipts and the currently bootable reference, not an older failed snapshot merely because its name matches. No physical rollback trial of the whole K1c configuration is claimed here.
 
-## Next step
+## Next step at K1c checkpoint (historical)
 
 **Control Center (GG-ISSUE-25 / GG-CONTROLCENTER-R1)** is now the next development task. Keep g2/K1c constant, first check HAO interface/thunk/runtime coherence, then distinguish AIR/Metal compilation from Swift ABI, reuse earlier evidence, close the R4 causal gap only where a safe targeted comparison is feasible, and validate remaining symptoms separately. The [living register](../governance/ISSUES.md) gives the ordered dependencies and explicit open items.
 

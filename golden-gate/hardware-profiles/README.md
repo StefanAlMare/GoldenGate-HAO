@@ -1,6 +1,6 @@
 # Golden Gate hardware catalog
 
-**2026-12-06 — evidence inventory, NOT installable packages.**
+**2026-12-07 — evidence inventory, NOT installable packages.**
 
 [Română](README.ro.md) · [Structured data](CATALOG.json) · [Patch registry](../patch-registry/PATCHES.md) · [Architecture](../governance/ARCHITECTURE.md)
 
@@ -14,9 +14,9 @@ This catalog collects physical configurations with documented evidence, includin
 
 Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
 
-K1c icon persistence after restart and cold boot; dual-GPU path exercised. BE08ECE5 / reconciled upstream reported in local handover. Toolchain scoped matrix reported. No complete current inventory or A+B+C physical acceptance receipt in this publication. Native OTA, universal installer and all hardware functions not certified. Wi-Fi symbol change is native macOS behavior, not a patch.
+K1c icon persistence; dual-GPU path exercised. A+B+C snapshot 90FEAB55 boot reported; Control Center prior control crash and WeatherMenu scoped physical recovery. Toolchain prior matrix retained. Private R1 inventory incomplete in this public index; A genuine LTO acceptance and security-policy qualification pending. R3 candidates not deployed. Native OTA, universal installer and all hardware functions not certified. Wi-Fi primary indicator accepted as native behavior.
 
-[Test evidence](https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/README.md).
+[Current checkpoint](../build-e/CHECKPOINT-20261207.md) · [Patch registry](../patch-registry/PATCHES.md).
 Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)

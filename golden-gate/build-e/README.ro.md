@@ -4,6 +4,12 @@
 
 [English](README.md) · **Română** · [Cronologie](CHRONOLOGY.ro.md) · [Registrul problemelor](../governance/ISSUES.ro.md) · [Pagina proiectului](../../README.ro.md)
 
+## Checkpoint curent — 7 decembrie 2026
+
+90FEAB55 a pornit după aplicarea R1. Crash-ul Control Center la comenzi și funcția WeatherMenu au acceptare fizică delimitată, raportată. Vremea rămâne parțială; candidații R3 nu sunt instalați; calificarea politicii de securitate și LTO rămân deschise. [Checkpoint complet 00:14](CHECKPOINT-20261207.ro.md) · [Registru curent](../governance/ISSUES.ro.md).
+
+**Secțiunile următoare păstrează checkpointul istoric K1c de la 5 decembrie.**
+
 ## De ce E înlocuiește D ca direcție de dezvoltare
 
 Build-urile A/B/C au stabilit primul desktop, observațiile dual-GPU, corecțiile ABI și realizările toolchain/aplicații. D a extins cercetarea grafică și ABI către un desktop utilizabil comparabil. Proprietarul a decis explicit să nu perpetueze strategia modificărilor în mai multe straturi: experimentele D au inclus HAO și modificări ale componentelor macOS și intrărilor asociate OCLP; modificarea istorică a bibliotecii PSP 3802 este un exemplu documentat. Nu afirmăm că matricele funcționale D și E sunt identice.
@@ -12,7 +18,7 @@ E a fost asamblat din intrări originale verificate, păstrând E0 drept punct z
 
 Un singur pachet HAO modular și versionat trebuie să susțină install, verify, repair, actualizarea HAO independentă și, în final, update/upgrade macOS. Recuperează reparațiile anterioare demonstrate, retrage variantele eșuate/redundante fără reziduuri și reconciliază dinamic dependențele. Nu importa integral un snapshot experimental D. Păstrează semantica nativă, securitatea și rollback-ul. Vezi [GG-ARCH-2.3 și addendumul din 5 decembrie](../governance/ARCHITECTURE.ro.md).
 
-## Milestone fizic actual
+## Milestone fizic istoric K1c
 
 | Domeniu | Rezultat raportat | Limită rămasă |
 |---|---|---|
@@ -37,7 +43,7 @@ K1 a regresat după restart; K1b nu a remediat randarea Intel. K1c corectează o
 
 Instalarea g2 a ajuns inițial într-o stare intermediară, deoarece finalizarea snapshot/Preboot nu era completă, apoi a fost finalizată cu succes; scrierea intermediară nu înseamnă boot reușit. Snapshotul System singur nu recuperează Data sau modificările independente Preboot/Cryptex. Păstrează bonurile exacte și referința efectiv bootabilă, nu un snapshot vechi eșuat doar pentru că îi corespunde numele. Nu declarăm aici o probă fizică de rollback integral al configurației K1c.
 
-## Pasul următor
+## Pasul următor la checkpointul K1c (istoric)
 
 **Control Center (GG-ISSUE-25 / GG-CONTROLCENTER-R1)** este noua sarcină activă. Păstrează g2/K1c constante, verifică întâi coerența interfețe/thunk-uri/runtime HAO, apoi separă compilarea AIR/Metal de ABI Swift, reutilizează dovezile anterioare, închide lacuna cauzală R4 numai când este fezabilă o comparație punctuală sigură și validează separat simptomele rămase. [Registrul viu](../governance/ISSUES.ro.md) conține ordinea dependențelor și punctele deschise.
 
