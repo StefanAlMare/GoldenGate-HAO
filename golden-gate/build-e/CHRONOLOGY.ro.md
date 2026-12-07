@@ -29,6 +29,8 @@ Checkpoint 5 decembrie 2026, 05:25 EET. Orele sunt ora României când sunt prec
 | 2026-12-05–06 | Toolchain și upstream | Matrice 15/15, Release 3/3 și GUI cu mediu adaptat raportate; 173 porturi migrate. Runtime f3abab48 reconciliat, BE08ECE5 boot; bara sensibil mai rapidă. |
 | 2026-12-06, 18:08–21:44 | GG-SNAPSHOT-R1 | 90FEAB55 boot; Control Center fără crash la comenzi în proba observată, WeatherMenu funcțional confirmat. Vremea parțială. Numărătoarea veche a crash-urilor invalidată. |
 | 2026-12-06, seara–2026-12-07 00:14 | Calificare R3 | MODA-R2, K1e, X97, G4/G5 raportate la stadii private; Safari, FaceTime, Partajează și Dock urmărite separat. R3 neconstruit, calificare securitate obligatorie. [Checkpoint](CHECKPOINT-20261207.ro.md) |
+| 2026-12-07 11:38–15:25 EET | Calificare R3 | Proprietarul aprobă noul upstream cu reparațiile demonstrate; build privat 25/0, MODA 20/0, AGGSPI 12/0, NSURL 14/0, Python 15/0, Dock 14/0; preflight PASS. |
+| 2026-12-07 15:40–16:35 EET | R3 fizic | 3E52E2F0 boot/login, 51 PASS / 2 FAIL script / 4 INFO; 958 AOT v10; 16 intervenții locale active, 3 candidați. [Checkpoint R3](CHECKPOINT-20261207-R3.ro.md). |
 
 [Dosarul K1c](ICON-PERSISTENCE-K1c.ro.md).
 

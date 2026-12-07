@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "checkpoint": "2026-12-07T16:35:00+02:00",
+  "baseline": {
+    "model": "MacBookPro9,1",
+    "os_build": "26B131",
+    "reported_snapshot_prefix": "3E52E2F0",
+    "rollback_reference": "90FEAB55",
+    "reported_runtime": "d8a7b8c54ca0d356",
+    "reported_identity": "0c8c395f",
+    "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
+    "reported_if_files": 9,
+    "secondary_rollback_reference": "BE08ECE5",
+    "reported_runtime_uuid_prefix": "62007fa8",
+    "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+    "reported_definitions": "26B131-3.haodefs / 9560842e",
+    "reported_kepler_framebuffer": "c3d4a1cd",
+    "reported_ingress": "97dc51c765677741",
+    "reported_aot": {
+      "format": 10,
+      "count": 958
+    },
+    "reported_cache_family": "262FA161",
+    "physical_acceptance": "FIRST_BOOT_AND_SCOPED_FUNCTIONS_REPORTED; second boot and rollback pending"
+  },
+  "source_status": "PARTIAL_REFERENCE_ONLY",
+  "deployable": false,
+  "automatic_activation": false,
+  "reported_active_interventions": [
+    {
+      "recipe": "GG-CORE-XCRUN-MAIN",
+      "revision": "r1",
+      "artifact": "libhao.dylib",
+      "reported_digest_prefix": "d8a7b8c5",
+      "series_or_lineage": "01 (with DYLD-IMAGE-VERSIONS)",
+      "source_status": "source export pending"
+    },
+    {
+      "recipe": "GG-CORE-DYLD-IMAGE-VERSIONS",
+      "revision": "r2",
+      "artifact": "libhao.dylib",
+      "reported_digest_prefix": "d8a7b8c5",
+      "series_or_lineage": "01 (with XCRUN-MAIN)",
+      "source_status": "source export pending"
+    },
+    {
+      "recipe": "GG-CORE-ROUTED-DYLD",
+      "revision": "r2",
+      "artifact": "libhao.dylib + retained identity",
+      "reported_digest_prefix": "d8a7b8c5 / 0c8c395f",
+      "series_or_lineage": "02 MODA R1+R2",
+      "source_status": "source and policy review pending"
+    },
+    {
+      "recipe": "GG-CORE-AGGSPI-ORDER",
+      "revision": "r1",
+      "artifact": "libhao.dylib",
+      "reported_digest_prefix": "d8a7b8c5",
+      "series_or_lineage": "03",
+      "source_status": "reference delta available; original export pending"
+    },
+    {
+      "recipe": "GG-CORE-UNRESOLVED-DATA",
+      "revision": "r1",
+      "artifact": "libhao.dylib",
+      "reported_digest_prefix": "d8a7b8c5",
+      "series_or_lineage": "04",
+      "source_status": "source export pending"
+    },
+    {
+      "recipe": "GG-CORE-SPAWN-ARMPREF",
+      "revision": "r1",
+      "artifact": "libhao.dylib",
+      "reported_digest_prefix": "d8a7b8c5",
+      "series_or_lineage": "05",
+      "source_status": "source and policy review pending"
+    },
+    {
+      "recipe": "GG-CORE-IF-SWIFTUI-CC",
+      "revision": "r1",
+      "artifact": "7 interface units + swift.thunks",
+      "reported_digest_prefix": "9 total if files including WeatherKit",
+      "series_or_lineage": "B retained",
+      "source_status": "generator and artifact export pending"
+    },
+    {
+      "recipe": "GG-CORE-IF-WEATHERKIT-STACKPACK",
+      "revision": "r1",
+      "artifact": "WeatherKit interface unit",
+      "reported_digest_prefix": "c1d7ccf9",
+      "series_or_lineage": "C retained",
+      "source_status": "generator and artifact export pending"
+    },
+    {
+      "recipe": "GG-I01-HAO-DEFINITIONS",
+      "revision": "r3",
+      "artifact": "26B131-3.haodefs (Data)",
+      "reported_digest_prefix": "9560842e",
+      "series_or_lineage": "includes merged CPS",
+      "source_status": "generator and artifact export pending"
+    },
+    {
+      "recipe": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "revision": "r3",
+      "artifact": "libhao_identity.dylib",
+      "reported_digest_prefix": "0c8c395f",
+      "series_or_lineage": "retained",
+      "source_status": "source export pending"
+    },
+    {
+      "recipe": "GG-METAL-ABI-INGRESS",
+      "revision": "scheduler/ingress",
+      "artifact": "libGGMetalABIIngress.dylib",
+      "reported_digest_prefix": "97dc51c765677741",
+      "series_or_lineage": "with WSG",
+      "source_status": "source export pending"
+    },
+    {
+      "recipe": "GG-WS-CA-DISPLAY-GUARD",
+      "revision": "r2",
+      "artifact": "libGGMetalABIIngress.dylib",
+      "reported_digest_prefix": "97dc51c765677741",
+      "series_or_lineage": "WSG r2",
+      "source_status": "source export pending"
+    },
+    {
+      "recipe": "GG-KEPLER-ACTIVATION",
+      "revision": "r1",
+      "artifact": "libhao_identity.dylib",
+      "reported_digest_prefix": "0c8c395f",
+      "series_or_lineage": "retained",
+      "source_status": "source export pending"
+    },
+    {
+      "recipe": "GG-GFX-FB-LOWERER",
+      "revision": "r1",
+      "artifact": "libmetal-framebuffer.dylib",
+      "reported_digest_prefix": "50d01dad",
+      "series_or_lineage": "retained",
+      "source_status": "exact source provenance pending"
+    },
+    {
+      "recipe": "GG-LEGACY-METAL-WEATHER",
+      "revision": "r2",
+      "artifact": "libGGKeplerFramebuffer.dylib",
+      "reported_digest_prefix": "c3d4a1cd",
+      "series_or_lineage": "K1e, includes framebuffer K1c lineage",
+      "source_status": "source export pending"
+    },
+    {
+      "recipe": "GG-TOOLCHAIN-DATA",
+      "revision": "r1",
+      "artifact": "Xcode launcher/managed toolchain (Data)",
+      "reported_digest_prefix": "not independently verified",
+      "series_or_lineage": "auxiliary adaptation",
+      "source_status": "source and redistribution review pending"
+    }
+  ],
+  "uninstalled_candidates": [
+    "U",
+    "X97",
+    "G5"
+  ],
+  "reference_deltas": [
+    {
+      "file": "03-AGGSPI-ORDER-r1.reference.patch",
+      "base": "e0422273b6c78d35b065c903c2342cb3205b5286",
+      "status": "source-level reconstruction of documented exact row; not original SERIES patch or independently compiled",
+      "scope": "signature argument order; authorization semantics unchanged in intended repair; requalification required"
+    }
+  ],
+  "required_export": [
+    "original R3-sursa/SERIES and five exact source patches",
+    "source of K1e, WSG r2, ingress, identity and lowerer",
+    "interface/definition generators, actual definitions and applicable metadata with redistribution review",
+    "source-only fixtures, build instructions, licenses, sanitized acceptance receipts, dependency and rollback contracts"
+  ],
+  "excluded": [
+    "Apple binaries, proprietary donor/cache/OS images",
+    "private logs, personal EFI, credentials, signing keys",
+    "unverified or policy-weakening changes"
+  ],
+  "note": "Hash prefixes identify reported artifacts only, never permanent eligibility."
+}

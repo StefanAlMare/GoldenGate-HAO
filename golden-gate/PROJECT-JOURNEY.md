@@ -8,7 +8,7 @@
 
 Bringing newer macOS software to Intel computers, with a clear goal: a system that can continue to evolve.
 
-**Current stage: Build E · macOS 27.2.1 · Experimental development**
+**Current stage: Build E / R3 · macOS 27.2.1 · Experimental development**
 
 **ENGLISH** &nbsp; | &nbsp; [**ROMÂNĂ**](PROJECT-JOURNEY.ro.md)
 
@@ -35,13 +35,23 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 <!-- GG:LATEST:START -->
 ## Latest achievement
 
-### Control Center and the weather indicator recovered
+**Physical first boot and scoped acceptance on MacBookPro9,1 (2012).** macOS 27.2.1 / 26B131, Intel HD 4000 + NVIDIA GT 650M, HAO e0422273 with reconciled Golden Gate repairs.
 
-**6 December 2026 · Build E**
+| Working in the reported R3 tests | Still to qualify |
+|---|---|
+| Menu bar icons, Control Center controls | Slider/icon orientation, NVIDIA transparency/flicker |
+| Dock indicators and Cmd+Tab (16/16) | Weather large-map layer changes, Safari Settings |
+| Weather animated background and mini-map | EFI/FAT/exFAT/NTFS, Wi-Fi auto-join/wake |
+| Share menu, camera preview without display reset | CMIO service, FaceTime calls, distinct sharingd crash |
+| xcrun, genuine ARM64 LTO, CLT Python | Xcode Cmd+B / SwiftPM, second boot and recovery |
+| Independent HAO update, 958 AOT v10 caches regenerated | USB installer / APFS coexistence and native OTA |
 
-The physical MacBook Pro booted with a new common HAO package. The owner confirms the weather indicator and menu work; the previous Control Center crash on controls is absent in the reported test. Weather graphics and other functions remain under development. This is an experimental checkpoint, not a release.
+**51 PASS / 2 FAIL / 4 INFO** (both failures attributed to test-script errors; corrected rerun pending). **16 local active interventions**, 3 uninstalled candidates; 69 canonical tracked entries, 17 scoped physical closures, not a compatibility percentage. OCLP, PSP, EFI and Cryptex unchanged in the reported R3 transaction.
 
-[Results and limitations](build-e/CHECKPOINT-20261207.md)
+[Full R3 checkpoint](build-e/CHECKPOINT-20261207-R3.md) · [Source availability — partial](build-e/r3-source/README.md) · [What is still open](governance/ISSUES.md)
+
+![R3 register](images/project/progress-en.svg)
+
 <!-- GG:LATEST:END -->
 
 <p align="center">
@@ -112,6 +122,10 @@ Development was restarted from original inputs, retaining the knowledge and prov
 [Current Build E development dossier](build-e/README.md) · [Full development history](TECHNICAL-INDEX.md)
 
 ---
+
+### 7 December — R3
+
+HAO e0422273 updated with reconciled local repairs; 3E52E2F0 boot and scoped physical acceptance. [R3 evidence](build-e/CHECKPOINT-20261207-R3.md).
 
 ## Photo gallery
 

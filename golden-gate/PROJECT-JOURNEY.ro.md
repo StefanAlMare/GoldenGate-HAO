@@ -35,13 +35,23 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 <!-- GG:LATEST:START -->
 ## Ultima realizare
 
-### Centrul de control și indicatorul Vremea recâștigate
+**Primul boot fizic și acceptanță delimitată pe MacBookPro9,1 (2012).** macOS 27.2.1 / 26B131, Intel HD 4000 + NVIDIA GT 650M, HAO e0422273 cu reparațiile Golden Gate reconciliate.
 
-**6 decembrie 2026 · Build E**
+| Funcționează în probele R3 raportate | Rămâne de calificat |
+|---|---|
+| Pictograme bară, comenzi Control Center | Orientare slidere/icoane, transparențe/flicker NVIDIA |
+| Biluțe Dock și Cmd+Tab (16/16) | Straturi hartă mare Vremea, Safari Configurări |
+| Fundal animat și mini-hartă Vremea | EFI/FAT/exFAT/NTFS, Wi-Fi auto-join/wake |
+| Partajează, previzualizare cameră fără reset | CMIO, apeluri FaceTime, crash sharingd distinct |
+| xcrun, LTO ARM64 autentic, Python CLT | Xcode Cmd+B / SwiftPM, al doilea boot și recuperare |
+| Actualizare HAO independentă, 958 AOT v10 regenerate | Installer USB / coexistență APFS și OTA nativ |
 
-MacBook Pro-ul fizic a pornit cu un nou pachet comun HAO. Proprietarul confirmă funcționarea indicatorului și meniului Vremea; crash-ul anterior Control Center la comenzi nu mai apare în proba raportată. Aplicația Vremea și celelalte funcții necesită în continuare dezvoltare. Este un checkpoint experimental, nu un release.
+**51 PASS / 2 FAIL / 4 INFO** (ambele eșecuri atribuite scriptului; rerularea corectată restantă). **16 intervenții locale active**, 3 candidați neinstalați; 69 intrări canonice, 17 închideri fizice delimitate, nu procent de compatibilitate. OCLP, PSP, EFI și Cryptex neschimbate în tranzacția R3 raportată.
 
-[Rezultate și limite](build-e/CHECKPOINT-20261207.ro.md)
+[Checkpoint R3 complet](build-e/CHECKPOINT-20261207-R3.ro.md) · [Surse disponibile — parțial](build-e/r3-source/README.ro.md) · [Ce rămâne deschis](governance/ISSUES.ro.md)
+
+![Registrul R3](images/project/progress-ro.svg)
+
 <!-- GG:LATEST:END -->
 
 <p align="center">
@@ -112,6 +122,10 @@ Dezvoltarea a fost reluată din componente originale, păstrând experiența și
 [Dosarul de dezvoltare Build E](build-e/README.ro.md) · [Istoricul complet al dezvoltării](TECHNICAL-INDEX.ro.md)
 
 ---
+
+### 7 decembrie — R3
+
+Actualizare HAO e0422273 cu reparațiile proprii reconciliate; 3E52E2F0 boot și acceptanță fizică delimitată. [Dovezi R3](build-e/CHECKPOINT-20261207-R3.ro.md).
 
 ## Galerie foto
 

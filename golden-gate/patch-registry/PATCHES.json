@@ -1,31 +1,41 @@
 {
   "schema_version": "0.2-public-index",
-  "derived_from": "R0 + 2026-12-07 00:14 EET handover; public logical families, not a byte-level R1 inventory",
+  "derived_from": "R1 index + 2026-12-07 16:35 EET R3 handover; logical families, not a byte-level install manifest",
   "baseline": {
     "model": "MacBookPro9,1",
     "os_build": "26B131",
-    "reported_snapshot_prefix": "90FEAB55",
-    "rollback_reference": "BE08ECE5",
-    "reported_runtime": "dc4bd934",
+    "reported_snapshot_prefix": "3E52E2F0",
+    "rollback_reference": "90FEAB55",
+    "reported_runtime": "d8a7b8c54ca0d356",
     "reported_identity": "0c8c395f",
-    "upstream_runtime": "f3abab48c2a6022c2bd1a24aede6ba42fdb7076e",
-    "physical_acceptance_of_abc": "BOOT_AND_SCOPED_B_C_REPORTED_A_ACCEPTANCE_PENDING",
-    "reported_if_files": 9
+    "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
+    "reported_if_files": 9,
+    "secondary_rollback_reference": "BE08ECE5",
+    "reported_runtime_uuid_prefix": "62007fa8",
+    "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+    "reported_definitions": "26B131-3.haodefs / 9560842e",
+    "reported_kepler_framebuffer": "c3d4a1cd",
+    "reported_ingress": "97dc51c765677741",
+    "reported_aot": {
+      "format": 10,
+      "count": 958
+    },
+    "reported_cache_family": "262FA161",
+    "physical_acceptance": "FIRST_BOOT_AND_SCOPED_FUNCTIONS_REPORTED; second boot and rollback pending"
   },
   "status": "INVENTORY_ONLY_NOT_DEPLOYABLE",
   "package_ready": false,
   "automatic_activation": false,
   "counts": {
-    "recipe_families": 23,
+    "recipe_families": 27,
     "by_status": {
-      "REPORTED_ACTIVE": 8,
+      "REPORTED_ACTIVE": 16,
       "RECONCILE_REQUIRED": 5,
-      "REPORTED_ACTIVE_SECURITY_HOLD": 1,
-      "PRIVATE_PASS_CANDIDATE": 4,
       "HISTORICAL_REFERENCE": 1,
-      "STUDY": 4
+      "PRIVATE_PASS_CANDIDATE": 2,
+      "STUDY": 3
     },
-    "related_issue_ids": 42
+    "related_issue_ids": 53
   },
   "issue_register": "../governance/ISSUES.json",
   "historical_reference": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
@@ -38,10 +48,12 @@
       "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-35",
-        "GG-ISSUE-36"
+        "GG-ISSUE-36",
+        "GG-ISSUE-35A"
       ],
-      "evidence_note": "2026-12-06 handover: R30/R31; reconciled f3abab48.",
-      "automatic_activation": false
+      "evidence_note": "R3 carries r1 on e0422273; xcrun accepted in tested scope.",
+      "automatic_activation": false,
+      "active_revision_reported": "r1"
     },
     {
       "id": "GG-PATCH-CORE-DYLD-001",
@@ -53,8 +65,9 @@
         "GG-ISSUE-35",
         "GG-ISSUE-20"
       ],
-      "evidence_note": "2026-12-06 handover: trap v2 retained.",
-      "automatic_activation": false
+      "evidence_note": "R3 carries r2 on e0422273; xcrun accepted in tested scope.",
+      "automatic_activation": false,
+      "active_revision_reported": "r2"
     },
     {
       "id": "GG-PATCH-GFX-ABI-001",
@@ -68,8 +81,9 @@
         "GG-ISSUE-16",
         "GG-ISSUE-16B"
       ],
-      "evidence_note": "Build E reported active lineage; exact source inventory pending.",
-      "automatic_activation": false
+      "evidence_note": "R3 ingress WSG r2 97dc51c7; prior scheduler and ABI ingress retained; provider lineage qualification continues.",
+      "automatic_activation": false,
+      "active_revision_reported": "Ingress + WSG r2"
     },
     {
       "id": "GG-PATCH-UI-BOOL-001",
@@ -96,11 +110,10 @@
         "GG-ISSUE-16B",
         "GG-ISSUE-44"
       ],
-      "evidence_note": "g2/r3 active scoped guard; r4 11/0 private and G5 common adapter candidate not installed. Native Safari remains open.",
+      "evidence_note": "Existing g2/r3 scope retained; G4 withdrawn; G5 separate Cryptex candidate, not installed. Native Safari Settings open.",
       "automatic_activation": false,
       "active_revision_reported": "g2/r3",
       "candidate_revisions": [
-        "r4",
         "G5 (separate cache transaction)"
       ]
     },
@@ -131,17 +144,19 @@
         "GG-ISSUE-33A",
         "GG-ISSUE-16B",
         "GG-ISSUE-17",
-        "GG-ISSUE-18"
+        "GG-ISSUE-18",
+        "GG-ISSUE-27A"
       ],
-      "evidence_note": "K1c physical restart/cold boot scoped acceptance.",
-      "automatic_activation": false
+      "evidence_note": "K1e replaces K1c; owner confirms icons in R3. Historical dual-GPU private probes retained; NVIDIA flicker and GMUX coverage open.",
+      "automatic_activation": false,
+      "active_revision_reported": "K1e"
     },
     {
       "id": "GG-PATCH-CORE-REEXEC-001",
       "family": "core.toolchain",
       "title_en": "Linker self-exec compatibility",
       "title_ro": "Compatibilitate self-exec a linkerului",
-      "status": "REPORTED_ACTIVE_SECURITY_HOLD",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-35",
         "GG-ISSUE-35A",
@@ -149,10 +164,9 @@
         "GG-ISSUE-43",
         "GG-ISSUE-43A"
       ],
-      "evidence_note": "R1 installed; full genuine LTO acceptance pending; policy differential failed. R2 14/14 private, not deployed.",
+      "evidence_note": "MODA-R2 R3 private 20/0 and scoped native-equivalence physical acceptance; genuine LTO 42. V3 stricter refusal remains documented; not full platform security certification.",
       "automatic_activation": false,
-      "active_revision_reported": "MODA-R1",
-      "candidate_revision": "MODA-R2"
+      "active_revision_reported": "MODA-R2"
     },
     {
       "id": "GG-PATCH-SWIFT-INTERFACE-001",
@@ -165,9 +179,9 @@
         "GG-ISSUE-25",
         "GG-ISSUE-24"
       ],
-      "evidence_note": "Module B: seven units and swift.thunks; 37/37 private, 90FEAB55 boot and observed CC crash recovery.",
+      "evidence_note": "Seven units plus swift.thunks retained; R3 Control Center slider no crash, same PID.",
       "automatic_activation": false,
-      "active_revision_reported": "GG-SNAPSHOT-R1-B"
+      "active_revision_reported": "R1-B retained"
     },
     {
       "id": "GG-PATCH-SWIFT-STACKPACK-001",
@@ -181,9 +195,9 @@
         "GG-ISSUE-22A",
         "GG-ISSUE-26"
       ],
-      "evidence_note": "Module C: one WeatherKit unit; owner-confirmed WeatherMenu and prior ABI crash absent in observed launch. Weather graphics remain separate.",
+      "evidence_note": "WeatherKit unit retained; R3 Weather launches; WeatherMenu R1 accepted, R3 on-demand retest pending.",
       "automatic_activation": false,
-      "active_revision_reported": "GG-SNAPSHOT-R1-C"
+      "active_revision_reported": "R1-C retained"
     },
     {
       "id": "GG-PATCH-SWIFT-CALENDAR-001",
@@ -195,7 +209,7 @@
         "GG-ISSUE-29",
         "GG-ISSUE-30"
       ],
-      "evidence_note": "Prior scoped correction; current installed provenance must be recovered.",
+      "evidence_note": "Merged Data definitions v3 admitted in R3; individual historical functional effect not independently reconfirmed. Do not count as separate accepted local repairs.",
       "automatic_activation": false
     },
     {
@@ -208,7 +222,7 @@
         "GG-ISSUE-09",
         "GG-ISSUE-10"
       ],
-      "evidence_note": "Historical and cumulative correction lineage.",
+      "evidence_note": "Merged Data definitions v3 admitted in R3; individual historical functional effect not independently reconfirmed. Do not count as separate accepted local repairs.",
       "automatic_activation": false
     },
     {
@@ -220,7 +234,7 @@
       "related_issue_ids": [
         "GG-ISSUE-13"
       ],
-      "evidence_note": "Historical and cumulative correction lineage.",
+      "evidence_note": "Merged Data definitions v3 admitted in R3; individual historical functional effect not independently reconfirmed. Do not count as separate accepted local repairs.",
       "automatic_activation": false
     },
     {
@@ -241,13 +255,14 @@
       "family": "graphics.common",
       "title_en": "Legacy ColorRamps texture adaptation",
       "title_ro": "Adaptare textură ColorRamps legacy",
-      "status": "PRIVATE_PASS_CANDIDATE",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
-        "GG-ISSUE-27"
+        "GG-ISSUE-27",
+        "GG-ISSUE-27A"
       ],
-      "evidence_note": "K1d superseded before installation; K1e private dual-GPU pass; no actual Weather PASS yet.",
+      "evidence_note": "K1e physically restores animated Weather background; other layer-change path remains open.",
       "automatic_activation": false,
-      "candidate_revision": "K1e"
+      "active_revision_reported": "K1e"
     },
     {
       "id": "GG-PATCH-GFX-AIR-MINIMAP-001",
@@ -267,14 +282,15 @@
       "family": "graphics.common",
       "title_en": "Legacy ASTC texture adaptation",
       "title_ro": "Adaptare texturi ASTC legacy",
-      "status": "PRIVATE_PASS_CANDIDATE",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-28",
-        "GG-ISSUE-27"
+        "GG-ISSUE-27",
+        "GG-ISSUE-27A"
       ],
-      "evidence_note": "P9–P11: isolated K1e decoder/readback pass on HD4000 and Kepler; actual maps/heap route unvalidated.",
+      "evidence_note": "K1e actual mini-map visible and ordinary large-map return works; no blanket texture capability claim.",
       "automatic_activation": false,
-      "candidate_revision": "K1e"
+      "active_revision_reported": "K1e"
     },
     {
       "id": "GG-PATCH-SWIFT-OSD-001",
@@ -285,7 +301,7 @@
       "related_issue_ids": [
         "GG-ISSUE-25A"
       ],
-      "evidence_note": "Module U: six units, prepared, uninstalled; do not conflate with orientation.",
+      "evidence_note": "Module U remains uninstalled; overlay already appears, orientation wrong; reassess necessity. No promotion.",
       "automatic_activation": false,
       "candidate_revision": "U"
     },
@@ -299,7 +315,7 @@
         "GG-ISSUE-36A",
         "GG-ISSUE-20"
       ],
-      "evidence_note": "X97/R46 private suite PASS; 88 additional units. Boot and actual package resolution not proven.",
+      "evidence_note": "X97 remains uninstalled; retest actual SwiftPM after R3 Python/LTO recovery; boot risk.",
       "automatic_activation": false,
       "candidate_revision": "X97"
     },
@@ -319,42 +335,104 @@
     {
       "id": "GG-PATCH-UI-CPS-001",
       "family": "core.services",
-      "title_en": "Dock process-equality ABI research",
-      "title_ro": "Cercetare ABI egalitate procese Dock",
-      "status": "STUDY",
+      "title_en": "Dock process-equality Boolean ABI",
+      "title_ro": "ABI Boolean egalitate procese Dock",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-11",
         "GG-ISSUE-20"
       ],
-      "evidence_note": "Static hypothesis strongly supported; dynamic narrow-return proof and candidate pending.",
-      "automatic_activation": false
+      "evidence_note": "Merged SkyLight interface in 26B131-3 admitted; 16/16 installed process-pair checks, owner confirms dots and Cmd+Tab. Independent Moon Tran 7f04ad49 confirms ABI family.",
+      "automatic_activation": false,
+      "active_revision_reported": "definitions r3"
     },
     {
       "id": "GG-PATCH-CORE-AGGSPI-001",
       "family": "core.swift_abi",
-      "title_en": "Generated native signature ordering research",
-      "title_ro": "Cercetare ordine semnături native generate",
-      "status": "STUDY",
+      "title_en": "Generated native signature ordering",
+      "title_ro": "Ordinea semnăturilor native generate",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-46",
         "GG-ISSUE-20",
-        "GG-ISSUE-43"
+        "GG-ISSUE-43",
+        "GG-ISSUE-46A"
       ],
-      "evidence_note": "Reported sharingd ABI mismatch. Evidence-backed signature audit and policy-preserving tests pending.",
-      "automatic_activation": false
+      "evidence_note": "R3 Share menu restored; private 12/0 includes native-equivalent denial. One source-level equivalent delta reconstructed from the documented row and public upstream; original series export pending.",
+      "automatic_activation": false,
+      "active_revision_reported": "r1",
+      "source_reference": "../build-e/r3-source/03-AGGSPI-ORDER-r1.reference.patch"
     },
     {
       "id": "GG-PATCH-GFX-WSG-001",
       "family": "graphics.common",
       "title_en": "Compositor display-contract research",
       "title_ro": "Cercetare contract display compositor",
-      "status": "STUDY",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-45",
         "GG-ISSUE-03",
-        "GG-ISSUE-16B"
+        "GG-ISSUE-16B",
+        "GG-ISSUE-45A",
+        "GG-ISSUE-45B"
       ],
-      "evidence_note": "Proposed guard, no executed private fixture or qualified loading route.",
+      "evidence_note": "WSG r2 private 5/5; installed camera preview without WindowServer reset; independent CMIO crash remains. Compare lythka display-filter contract without weakening policy.",
+      "automatic_activation": false,
+      "active_revision_reported": "r2"
+    },
+    {
+      "id": "GG-PATCH-CORE-UNRESOLVED-DATA-001",
+      "family": "core.runtime",
+      "title_en": "Consistent optional data-import resolution",
+      "title_ro": "Rezolvare coerentă importuri opționale de date",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-22B",
+        "GG-ISSUE-47"
+      ],
+      "evidence_note": "Private 14/0; R3 43 minutes without nsurlsessiond crash; provisional physical scope, Preview observation separate.",
+      "automatic_activation": false,
+      "active_revision_reported": "r1"
+    },
+    {
+      "id": "GG-PATCH-CORE-SPAWN-ARMPREF-001",
+      "family": "core.runtime",
+      "title_en": "CLT Python architecture preference compatibility",
+      "title_ro": "Compatibilitate preferință arhitectură Python CLT",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-35B",
+        "GG-ISSUE-35C",
+        "GG-ISSUE-43A"
+      ],
+      "evidence_note": "Private 15/0 including negative control; installed Python PY-OK. Preserve authorization and identity; no general bypass claim.",
+      "automatic_activation": false,
+      "active_revision_reported": "r1"
+    },
+    {
+      "id": "GG-PATCH-FS-FAT-001",
+      "family": "storage.filesystem",
+      "title_en": "FAT/exFAT kernel-driver route candidate",
+      "title_ro": "Candidat rută drivere kernel FAT/exFAT",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-34",
+        "GG-ISSUE-34A"
+      ],
+      "evidence_note": "Upstream lythka beda9a71, reported EFI/FAT16/FAT32/exFAT QEMU tests; local Data preference reconciliation and physical tests pending. No new import.",
+      "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-FS-NTFS-001",
+      "family": "storage.filesystem",
+      "title_en": "NTFS / FSKit compatibility research",
+      "title_ro": "Cercetare compatibilitate NTFS / FSKit",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-34",
+        "GG-ISSUE-39A"
+      ],
+      "evidence_note": "Moon Tran isolated NTFS setup stall; external Apple Info.plist edit not adopted. Reversible mitigation distinct from actual repair.",
       "automatic_activation": false
     }
   ],
@@ -367,31 +445,35 @@
     "Diagnostics, generated caches, migration artifacts and original Apple/OCLP/PSP components are not counted as logical repairs",
     "K1d superseded by K1e before installation",
     "SNAPSHOT-R2 is uninstalled staging, not another active repair",
-    "Failed native injection experiment withdrawn; no new native-framework patch admitted"
+    "Failed native injection experiment withdrawn; no new native-framework patch admitted",
+    "Superseded MODA-R1, K1c as current binary (historical), G4 withdrawn; AOT v8/v10 generated artifacts not logical repairs."
   ],
-  "gate": "Recover exact source, integrity, ownership, license, preconditions, dependencies and rollback. R1 security-policy qualification gap blocks release. This is not a deployment manifest.",
+  "gate": "Exact source export, integrity, ownership, license, preconditions, dependencies and recovery. R3 scoped policy acceptance reported; broader security and recovery gates remain. Not a deployment manifest.",
   "local_checkpoint": {
-    "source": "GG-E-Handover-ChatGPT-20261207-noapte.md, checkpoint 2026-12-07 00:14 EET (executor report; raw receipts not published)",
+    "source": "GG-E-Handover-ChatGPT-20261207-R3-acceptanta.md, 2026-12-07 16:35 EET (reported; raw receipts not published)",
     "reported_issues": {
-      "total": 26,
-      "repaired": 10,
-      "candidate_or_standby": 5,
-      "open_or_study": 7,
-      "limitation_or_workaround": 3,
-      "closed_without_patch": 1
+      "total": 36,
+      "candidate_or_standby": 3
     },
     "reported_active_interventions": {
-      "total": 12,
-      "system_hao": 10,
-      "data_definition_unverified": 1,
+      "total": 16,
+      "system_hao": 14,
+      "data_definition": 1,
       "data_toolchain_adaptation": 1
     },
-    "scope_note": "Local executor tally, not equivalent to canonical issue counts or public logical recipe-family count. Full private R1 registry not available for item-by-item verification."
+    "acceptance": {
+      "pass": 51,
+      "fail": 2,
+      "info": 4,
+      "fail_note": "Two script errors explained by executor; corrected run pending",
+      "aot_v10_regenerated": 958
+    },
+    "scope_note": "Local executor tally, not equivalent to canonical entries or public recipe families. Local register contains stale historical fields; current state derived from checkpoint and acceptance sections, not a deployable manifest."
   },
   "auxiliary_adaptation": {
     "name": "Xcode launcher and toolchain projection on Data",
     "status": "REPORTED_PRESENT_NOT_HAO_ROOT_RECIPE",
     "limits": "Managed interpreter, normal GUI environment and provenance consolidation pending"
   },
-  "next_candidate": "R3 not built; owner requires private qualification before next snapshot; G5 requires separate authorization"
+  "next_candidate": "R4: prioritize NVIDIA, measured Weather texture contract and G5 (separate Cryptex approval); requalify U/X97; FSKit and EFI; other open issues. No R4 built."
 }

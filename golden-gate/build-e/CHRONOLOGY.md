@@ -29,6 +29,8 @@ Checkpoint 5 December 2026, 05:25 EET. Times are Romanian local time when specif
 | 2026-12-05–06 | Toolchain and upstream | Matrix 15/15, release 3/3 and adapted GUI environment reported; 173 ports migrated. f3abab48 reconciled, BE08ECE5 boot; menu bar substantially faster. |
 | 2026-12-06, 18:08–21:44 | GG-SNAPSHOT-R1 | 90FEAB55 boot; prior Control Center control crash absent in observed test; WeatherMenu functional by owner confirmation. Weather partial. Old crash count invalidated. |
 | 2026-12-06 evening–2026-12-07 00:14 | R3 qualification | MODA-R2, K1e, X97, G4/G5 reported at private stages; Safari, FaceTime, Share and Dock separately tracked. R3 not built; mandatory security qualification. [Checkpoint](CHECKPOINT-20261207.md) |
+| 2026-12-07 11:38–15:25 EET | R3 qualification | Owner approves upstream with proven repairs; private build 25/0, MODA 20/0, AGGSPI 12/0, NSURL 14/0, Python 15/0, Dock 14/0; preflight PASS. |
+| 2026-12-07 15:40–16:35 EET | R3 physical | 3E52E2F0 boot/login, 51 PASS / 2 script FAIL / 4 INFO; 958 AOT v10; 16 local active interventions, 3 candidates. [R3 checkpoint](CHECKPOINT-20261207-R3.md). |
 
 [K1c technical dossier](ICON-PERSISTENCE-K1c.md).
 

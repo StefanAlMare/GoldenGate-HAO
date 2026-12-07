@@ -23,11 +23,11 @@
     "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/governance/ISSUES.json"
   ],
   "build": "26B131 / macOS 27.2.1",
-  "tested": "2026-12-05 K1c; 2026-12-06 18:08 R1 physical boot reported; handover 2026-12-07 00:14",
-  "evidence_en": "K1c icon persistence; dual-GPU path exercised. A+B+C snapshot 90FEAB55 boot reported; Control Center prior control crash and WeatherMenu scoped physical recovery. Toolchain prior matrix retained.",
-  "evidence_ro": "Persistență icoane K1c; traseu dual-GPU testat. Boot snapshot A+B+C 90FEAB55 raportat; recuperare fizică delimitată crash Control Center și WeatherMenu. Matricea Toolchain anterioară păstrată.",
-  "limits_en": "Private R1 inventory incomplete in this public index; A genuine LTO acceptance and security-policy qualification pending. R3 candidates not deployed. Native OTA, universal installer and all hardware functions not certified. Wi-Fi primary indicator accepted as native behavior.",
-  "limits_ro": "Inventarul privat R1 este incomplet în indexul public; acceptanța LTO autentic A și calificarea politicii de securitate restante. Candidații R3 neinstalați. OTA nativ, installer universal și toate funcțiile hardware necertificate. Indicatorul conexiunii primare Wi-Fi acceptat ca nativ.",
+  "tested": "2026-12-07 15:40 R3 first boot, 16:09–16:24 acceptance, owner visual checks",
+  "evidence_en": "R3 boot/login, icons, Control Center controls, Dock/Cmd+Tab 16/16, Weather animation/mini-map, Share menu, camera preview without WindowServer reset, xcrun/LTO and CLT Python reported accepted. AOT v10 958/958 regenerated.",
+  "evidence_ro": "R3 boot/login, pictograme, comenzi Control Center, Dock/Cmd+Tab 16/16, animație/mini-hartă Vremea, Partajează, previzualizare cameră fără reset WindowServer, xcrun/LTO și Python CLT acceptate raportat. AOT v10 958/958 regenerate.",
+  "limits_en": "Raw test 51 PASS / 2 script FAIL / 4 INFO; corrected rerun, second boot, full rollback, exact source export and live PCI inventory pending. NVIDIA flicker, Weather layer change, Safari Settings, orientation, storage/EFI, SwiftPM, CMIO, sharingd and calls open; native OTA/universal installer not validated.",
+  "limits_ro": "Raport brut 51 PASS / 2 FAIL script / 4 INFO; rerulare corectată, al doilea boot, rollback integral, export surse exacte și inventar PCI live restante. Flicker NVIDIA, strat Vremea, Safari Configurări, orientare, stocare/EFI, SwiftPM, CMIO, sharingd și apeluri deschise; OTA/installer universal nevalidate.",
   "rights_en": "Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.",
   "rights_ro": "Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.",
   "recipe_registry": "../../patch-registry/PATCHES.json",
@@ -45,19 +45,30 @@
   "reported_state": {
     "model": "MacBookPro9,1",
     "os_build": "26B131",
-    "reported_snapshot_prefix": "90FEAB55",
-    "rollback_reference": "BE08ECE5",
-    "reported_runtime": "dc4bd934",
+    "reported_snapshot_prefix": "3E52E2F0",
+    "rollback_reference": "90FEAB55",
+    "reported_runtime": "d8a7b8c54ca0d356",
     "reported_identity": "0c8c395f",
-    "upstream_runtime": "f3abab48c2a6022c2bd1a24aede6ba42fdb7076e",
-    "physical_acceptance_of_abc": "BOOT_AND_SCOPED_B_C_REPORTED_A_ACCEPTANCE_PENDING",
-    "reported_if_files": 9
+    "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
+    "reported_if_files": 9,
+    "secondary_rollback_reference": "BE08ECE5",
+    "reported_runtime_uuid_prefix": "62007fa8",
+    "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+    "reported_definitions": "26B131-3.haodefs / 9560842e",
+    "reported_kepler_framebuffer": "c3d4a1cd",
+    "reported_ingress": "97dc51c765677741",
+    "reported_aot": {
+      "format": 10,
+      "count": 958
+    },
+    "reported_cache_family": "262FA161",
+    "physical_acceptance": "FIRST_BOOT_AND_SCOPED_FUNCTIONS_REPORTED; second boot and rollback pending"
   },
   "reported_active_interventions": {
-    "total": 12,
-    "system_hao": 10,
-    "data_definition_unverified": 1,
+    "total": 16,
+    "system_hao": 14,
+    "data_definition": 1,
     "data_toolchain_adaptation": 1
   },
-  "latest_checkpoint": "../../build-e/CHECKPOINT-20261207.md"
+  "latest_checkpoint": "../../build-e/CHECKPOINT-20261207-R3.md"
 }

@@ -6,6 +6,23 @@
 
 My goal is a modular, maintainable and reversible HAO distribution: systemic repairs, preservation of original components and hardware-based selection. MacBookPro9,1 is the first reference profile. I will extend the catalog to other genuine Macs and Hackintosh configurations only on the basis of evidence.
 
+## Latest milestone — Build E / R3 · 7 December 2026
+
+**Physical first boot and scoped acceptance on MacBookPro9,1 (2012).** macOS 27.2.1 / 26B131, Intel HD 4000 + NVIDIA GT 650M, HAO e0422273 with reconciled Golden Gate repairs.
+
+| Working in the reported R3 tests | Still to qualify |
+|---|---|
+| Menu bar icons, Control Center controls | Slider/icon orientation, NVIDIA transparency/flicker |
+| Dock indicators and Cmd+Tab (16/16) | Weather large-map layer changes, Safari Settings |
+| Weather animated background and mini-map | EFI/FAT/exFAT/NTFS, Wi-Fi auto-join/wake |
+| Share menu, camera preview without display reset | CMIO service, FaceTime calls, distinct sharingd crash |
+| xcrun, genuine ARM64 LTO, CLT Python | Xcode Cmd+B / SwiftPM, second boot and recovery |
+| Independent HAO update, 958 AOT v10 caches regenerated | USB installer / APFS coexistence and native OTA |
+
+**51 PASS / 2 FAIL / 4 INFO** (both failures attributed to test-script errors; corrected rerun pending). **16 local active interventions**, 3 uninstalled candidates; 69 canonical tracked entries, 17 scoped physical closures, not a compatibility percentage. OCLP, PSP, EFI and Cryptex unchanged in the reported R3 transaction.
+
+[Full R3 checkpoint](golden-gate/build-e/CHECKPOINT-20261207-R3.md) · [Source availability — partial](golden-gate/build-e/r3-source/README.md) · [What is still open](golden-gate/governance/ISSUES.md)
+
 ## Architecture and method
 
 ```mermaid

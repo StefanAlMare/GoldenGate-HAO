@@ -4,9 +4,9 @@
 
 **English** · [Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Project homepage](../../README.md)
 
-## Current checkpoint — 7 December 2026
+## Current checkpoint — Build E / R3 · 7 December 2026
 
-90FEAB55 booted after R1 deployment. Control-triggered Control Center crash and WeatherMenu have reported scoped physical acceptance. Weather remains partial; R3 candidates are not installed; security-policy and genuine LTO qualification remain open. [Full 00:14 checkpoint](CHECKPOINT-20261207.md) · [Current register](../governance/ISSUES.md).
+R3 3E52E2F0 booted at 15:40; 51 PASS / 2 script FAIL / 4 INFO, 16 local active interventions, 958 AOT v10 caches regenerated. Dock/Cmd+Tab, Weather animation/mini-map, Share, camera without WindowServer reset, LTO and Python recovered in tested scopes. [Full R3 checkpoint](CHECKPOINT-20261207-R3.md) · [Source availability](r3-source/README.md) · [Current register](../governance/ISSUES.md).
 
 **The following sections preserve the historical K1c checkpoint of 5 December.**
 

@@ -13,7 +13,7 @@
 | GG-I04 | No-root Intel physical validation | Clean install, new user, restart and regression suite without OCLP root patches | Open |
 | GG-I05 | MacBookPro9,1 legacy validation | Same flow with original OCLP, HD 4000/GT650M/GMUX and preserved baseline | Open |
 | GG-I06 | Hackintosh validation | Physical targets with and without OCLP roots, hardware and security gates | Open |
-| GG-I07 | Independent HAO update | Dynamic HAO version discovery, verified provenance, ABI compatibility, versioned replacement without historical hard-coded identities, repeatability, health check, recovery | **Source-tested prototype** — [RT2 Reconcile v1](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md); gate open |
+| GG-I07 | Independent HAO update | Dynamic HAO version discovery, verified provenance, ABI compatibility, versioned replacement without historical hard-coded identities, repeatability, health check, recovery | **R3 scoped physical update reported; recovery gate open** — [RT2 Reconcile v1](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md); gate open |
 | GG-I08 | macOS update preserving Data | Two named builds, preflight, Intel/HAO prior to first normal boot, preserved accounts/data and tested rollback | Research |
 | GG-I09 | Native Software Update | Prove catalog/OTA staging and complete update via macOS Software Update on Intel, with first boot and recovery | Research |
 | GG-I10 | Major upgrade and support expansion | Compatible major upgrade demonstrated; additional CPU/GPU, T2 and non-AVX gates independently validated | Research |
@@ -59,3 +59,9 @@ Build E/K1c is the current desktop reference, not a production or universal inst
 6. GG-I08/I09/I10 independent update/upgrade tests with Data preservation, authorization and recovery. No OTA/upgrade PASS from a desktop milestone.
 
 The previously published installer/update gates remain open as listed. The current issue status is the living register rather than the historical build narrative.
+
+## 7 December 2026 — R3 and R4 priorities
+
+[R3 checkpoint](../build-e/CHECKPOINT-20261207-R3.md). R3 second boot and coherent recovery first; NVIDIA/Kepler transparency is the immediate graphics priority. Measure Weather layer-change descriptor, reconcile G5 and preserve original Metal semantics. Then orientation, EFI/FAT/exFAT/NTFS, Xcode/SwiftPM, independent CMIO and sharingd, calls; parallel safe research allowed. USB/APFSVolumeTarget strategy proceeds without touching internal Tahoe.
+
+GG-I03: APFSVolumeTarget in the existing assembler, separate Golden Gate group beside Tahoe, no container erase; virtual qualification before physical test. Runtime, recipe and USB payload closure; scoped Preboot/Recovery and rollback. Native OTA remains unvalidated.

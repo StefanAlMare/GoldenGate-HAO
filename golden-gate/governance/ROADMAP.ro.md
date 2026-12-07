@@ -13,7 +13,7 @@
 | GG-I04 | Validare Intel fizică fără root patch | Instalare curată, utilizator nou, restart și teste de regresie fără root patch OCLP | Deschis |
 | GG-I05 | Validare legacy MacBookPro9,1 | Același flux cu OCLP original, HD 4000/GT650M/GMUX și păstrarea referinței | Deschis |
 | GG-I06 | Validare Hackintosh | Ținte fizice cu și fără root patch OCLP, criterii hardware și securitate | Deschis |
-| GG-I07 | Actualizare HAO independentă | Detectare dinamică a versiunii HAO, proveniență verificată, compatibilitate ABI, înlocuire versionată fără valori istorice fixe, repetabilitate, verificarea funcționării, recuperare | **Prototip testat la nivel de sursă** — [RT2 Reconcile v1](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md); prag deschis |
+| GG-I07 | Actualizare HAO independentă | Detectare dinamică a versiunii HAO, proveniență verificată, compatibilitate ABI, înlocuire versionată fără valori istorice fixe, repetabilitate, verificarea funcționării, recuperare | **R3 actualizare fizică delimitată raportată; recuperare deschisă** — [RT2 Reconcile v1](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md); prag deschis |
 | GG-I08 | Update macOS cu păstrarea Data | Două build-uri identificate, preflight, Intel/HAO înaintea primului boot normal, păstrarea conturilor/datelor și rollback testat | Cercetare |
 | GG-I09 | Software Update nativ | Demonstrarea catalogului/staging OTA și update-ului complet din Software Update macOS pe Intel, cu primul boot și recuperare | Cercetare |
 | GG-I10 | Upgrade major și extindere suport | Upgrade major compatibil demonstrat; familii CPU/GPU suplimentare, T2 și non-AVX validate separat | Cercetare |
@@ -59,3 +59,9 @@ Build E/K1c este referința desktop actuală, nu release de producție sau insta
 6. GG-I08/I09/I10 probe independente update/upgrade cu Data păstrată, autorizare și recuperare. Fără PASS OTA/upgrade dedus din milestone desktop.
 
 Pragurile installer/update publicate anterior rămân deschise conform tabelului. Starea actuală a problemelor se află în registrul viu, nu în descrierea buildurilor istorice.
+
+## 7 decembrie 2026 — R3 și strategia R4
+
+[Checkpoint R3](../build-e/CHECKPOINT-20261207-R3.ro.md). Al doilea boot R3 și recuperarea coerentă mai întâi; transparențele NVIDIA/Kepler sunt prioritatea grafică imediată. Măsoară descriptorul Vremea la schimbarea stratului, reconciliază G5 și păstrează semantica Metal originală. Apoi orientare, EFI/FAT/exFAT/NTFS, Xcode/SwiftPM, CMIO și sharingd independente, apeluri; cercetarea sigură poate continua în paralel. Strategia USB/APFSVolumeTarget continuă fără atingerea Tahoe intern.
+
+GG-I03: destinație APFSVolumeTarget în constructorul existent, grup Golden Gate separat lângă Tahoe, fără ștergere container; calificare virtuală înaintea testului fizic. Closure al runtime-ului, rețetelor și pachetului USB; protecție Preboot/Recovery și rollback. OTA nativ nevalidat.

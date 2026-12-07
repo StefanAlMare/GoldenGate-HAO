@@ -6,6 +6,23 @@
 
 Scopul meu este construirea unei distribuții HAO modulare, actualizabile și reversibile: reparații sistemice, păstrarea componentelor originale și selecție bazată pe hardware. Primul profil de referință este MacBookPro9,1. Voi extinde catalogul către alte Mac-uri originale și configurații Hackintosh numai pe baza dovezilor.
 
+## Ultimul milestone — Build E / R3 · 7 decembrie 2026
+
+**Primul boot fizic și acceptanță delimitată pe MacBookPro9,1 (2012).** macOS 27.2.1 / 26B131, Intel HD 4000 + NVIDIA GT 650M, HAO e0422273 cu reparațiile Golden Gate reconciliate.
+
+| Funcționează în probele R3 raportate | Rămâne de calificat |
+|---|---|
+| Pictograme bară, comenzi Control Center | Orientare slidere/icoane, transparențe/flicker NVIDIA |
+| Biluțe Dock și Cmd+Tab (16/16) | Straturi hartă mare Vremea, Safari Configurări |
+| Fundal animat și mini-hartă Vremea | EFI/FAT/exFAT/NTFS, Wi-Fi auto-join/wake |
+| Partajează, previzualizare cameră fără reset | CMIO, apeluri FaceTime, crash sharingd distinct |
+| xcrun, LTO ARM64 autentic, Python CLT | Xcode Cmd+B / SwiftPM, al doilea boot și recuperare |
+| Actualizare HAO independentă, 958 AOT v10 regenerate | Installer USB / coexistență APFS și OTA nativ |
+
+**51 PASS / 2 FAIL / 4 INFO** (ambele eșecuri atribuite scriptului; rerularea corectată restantă). **16 intervenții locale active**, 3 candidați neinstalați; 69 intrări canonice, 17 închideri fizice delimitate, nu procent de compatibilitate. OCLP, PSP, EFI și Cryptex neschimbate în tranzacția R3 raportată.
+
+[Checkpoint R3 complet](golden-gate/build-e/CHECKPOINT-20261207-R3.ro.md) · [Surse disponibile — parțial](golden-gate/build-e/r3-source/README.ro.md) · [Ce rămâne deschis](golden-gate/governance/ISSUES.ro.md)
+
 ## Structură și metodă
 
 ```mermaid

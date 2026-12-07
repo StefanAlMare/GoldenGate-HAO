@@ -4,9 +4,9 @@
 
 [English](README.md) · **Română** · [Cronologie](CHRONOLOGY.ro.md) · [Registrul problemelor](../governance/ISSUES.ro.md) · [Pagina proiectului](../../README.ro.md)
 
-## Checkpoint curent — 7 decembrie 2026
+## Checkpoint curent — Build E / R3 · 7 decembrie 2026
 
-90FEAB55 a pornit după aplicarea R1. Crash-ul Control Center la comenzi și funcția WeatherMenu au acceptare fizică delimitată, raportată. Vremea rămâne parțială; candidații R3 nu sunt instalați; calificarea politicii de securitate și LTO rămân deschise. [Checkpoint complet 00:14](CHECKPOINT-20261207.ro.md) · [Registru curent](../governance/ISSUES.ro.md).
+R3 3E52E2F0 a pornit la 15:40; 51 PASS / 2 FAIL script / 4 INFO, 16 intervenții locale active, 958 AOT v10 regenerate. Dock/Cmd+Tab, Vremea (animație și mini-hartă), Partajează, camera fără reset WindowServer, LTO și Python recuperate în domeniul testat. [Checkpoint complet R3](CHECKPOINT-20261207-R3.ro.md) · [Surse disponibile](r3-source/README.ro.md) · [Registru curent](../governance/ISSUES.ro.md).
 
 **Secțiunile următoare păstrează checkpointul istoric K1c de la 5 decembrie.**
 
