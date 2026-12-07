@@ -23,7 +23,7 @@
     "reported_cache_family": "262FA161",
     "physical_acceptance": "FIRST_BOOT_AND_SCOPED_FUNCTIONS_REPORTED; second boot and rollback pending"
   },
-  "source_status": "PARTIAL_REFERENCE_ONLY",
+  "source_status": "PUBLISHED_REVIEWED_SOURCE_EXPORT_WITH_EXPLICIT_GAPS",
   "deployable": false,
   "automatic_activation": false,
   "reported_active_interventions": [
@@ -33,7 +33,17 @@
       "artifact": "libhao.dylib",
       "reported_digest_prefix": "d8a7b8c5",
       "series_or_lineage": "01 (with DYLD-IMAGE-VERSIONS)",
-      "source_status": "source export pending"
+      "source_status": "ORIGINAL_SERIES_VERIFIED_OFFLINE",
+      "sources": [
+        "export/R3-active/00-hao-core/series/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+        "export/R3-active/00-hao-core/original-patches/gg-local-on-f3abab48.diff",
+        "export/R3-active/00-hao-core/original-patches/xcrun_main-typed-entry-R1.diff"
+      ],
+      "evidence": [
+        "export/R3-active/00-hao-core/build/R3-Build-20261207-130414.txt",
+        "export/R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-CORE-DYLD-IMAGE-VERSIONS",
@@ -41,7 +51,15 @@
       "artifact": "libhao.dylib",
       "reported_digest_prefix": "d8a7b8c5",
       "series_or_lineage": "01 (with XCRUN-MAIN)",
-      "source_status": "source export pending"
+      "source_status": "ORIGINAL_SERIES_VERIFIED_OFFLINE",
+      "sources": [
+        "export/R3-active/00-hao-core/series/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+        "export/R3-active/00-hao-core/original-patches/GG-XCRUN-apply-versions-patch-R2.py"
+      ],
+      "evidence": [
+        "export/R3-active/00-hao-core/build/R3-Build-20261207-130414.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-CORE-ROUTED-DYLD",
@@ -49,7 +67,19 @@
       "artifact": "libhao.dylib + retained identity",
       "reported_digest_prefix": "d8a7b8c5 / 0c8c395f",
       "series_or_lineage": "02 MODA R1+R2",
-      "source_status": "source and policy review pending"
+      "source_status": "ORIGINAL_CORE_SERIES_VERIFIED: retained identity source exported; exact identity binary rebuild not demonstrated",
+      "sources": [
+        "export/R3-active/00-hao-core/series/02-MODA-R1R2-ROUTED-DYLD.patch",
+        "export/R3-active/00-hao-core/original-patches/GG-MODA-R1.patch",
+        "export/R3-active/00-hao-core/original-patches/GG-MODA-R2.patch",
+        "export/R3-active/00-hao-core/original-patches/GG-MODA-R1R2-complet.patch"
+      ],
+      "evidence": [
+        "export/R3-active/00-hao-core/probes/MODA/MODA-R2-20261206-220319.txt",
+        "export/R3-active/00-hao-core/probes/MODA/MODA-R3T-20261207-143424.txt",
+        "export/R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-CORE-AGGSPI-ORDER",
@@ -57,7 +87,18 @@
       "artifact": "libhao.dylib",
       "reported_digest_prefix": "d8a7b8c5",
       "series_or_lineage": "03",
-      "source_status": "reference delta available; original export pending"
+      "source_status": "ORIGINAL_SERIES_VERIFIED_OFFLINE",
+      "sources": [
+        "export/R3-active/00-hao-core/series/03-AGGSPI-ORDER-r1.patch",
+        "export/R3-active/00-hao-core/original-patches/GG-AGGSPI-R1.patch",
+        "export/R3-active/00-hao-core/original-patches/R1b-GG-AGGSPI-R1.patch"
+      ],
+      "evidence": [
+        "export/R3-active/00-hao-core/probes/AGGSPI/AGGSPI-R1c-20261207-093723.txt",
+        "export/R3-active/00-hao-core/probes/AGGSPI/AGGSPI-R3-Calificare-20261207-143721.txt",
+        "export/R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-CORE-UNRESOLVED-DATA",
@@ -65,7 +106,16 @@
       "artifact": "libhao.dylib",
       "reported_digest_prefix": "d8a7b8c5",
       "series_or_lineage": "04",
-      "source_status": "source export pending"
+      "source_status": "ORIGINAL_SERIES_VERIFIED_OFFLINE",
+      "sources": [
+        "export/R3-active/00-hao-core/series/04-UNRESOLVED-DATA-r1.patch",
+        "export/R3-active/00-hao-core/series/04-UNRESOLVED-DATA-r1.generator.pl",
+        "export/R3-active/00-hao-core/original-patches/GG-UNRESOLVED-DATA-R1.patch"
+      ],
+      "evidence": [
+        "export/R3-active/00-hao-core/probes/UNRESOLVED-DATA/NSURL-R2e-20261207-144001.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-CORE-SPAWN-ARMPREF",
@@ -73,7 +123,16 @@
       "artifact": "libhao.dylib",
       "reported_digest_prefix": "d8a7b8c5",
       "series_or_lineage": "05",
-      "source_status": "source and policy review pending"
+      "source_status": "ORIGINAL_SERIES_VERIFIED_OFFLINE",
+      "sources": [
+        "export/R3-active/00-hao-core/series/05-SPAWN-ARMPREF-r1.patch",
+        "export/R3-active/00-hao-core/original-patches/GG-SPAWN-ARMPREF-R1.patch"
+      ],
+      "evidence": [
+        "export/R3-active/00-hao-core/probes/SPAWN-ARMPREF/PYSPAWN-R2t-20261207-151323.txt",
+        "export/R3-active/00-hao-core/probes/SPAWN-ARMPREF/PYSPAWN-R1-20261207-094942.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-CORE-IF-SWIFTUI-CC",
@@ -81,7 +140,15 @@
       "artifact": "7 interface units + swift.thunks",
       "reported_digest_prefix": "9 total if files including WeatherKit",
       "series_or_lineage": "B retained",
-      "source_status": "generator and artifact export pending"
+      "source_status": "EXPORTED_INSTALLED_UNITS_AND_SELECTION_SCRIPTS: complete upstream 1,902-unit set and generator not bundled",
+      "sources": [
+        "export/R3-active/02-swift-if/units/",
+        "export/R3-active/02-swift-if/selection-scripts/"
+      ],
+      "evidence": [
+        "export/R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-CORE-IF-WEATHERKIT-STACKPACK",
@@ -89,7 +156,14 @@
       "artifact": "WeatherKit interface unit",
       "reported_digest_prefix": "c1d7ccf9",
       "series_or_lineage": "C retained",
-      "source_status": "generator and artifact export pending"
+      "source_status": "EXPORTED_GENERATOR: installed WeatherKit unit is reproduced via the recorded generator; verify before deployment",
+      "sources": [
+        "export/R3-active/02-swift-if/weatherkit/GoldenGate-D-WeatherKit.py"
+      ],
+      "evidence": [
+        "export/R3-active/04-gfx-kepler-weather/probes/GG-E-Bon-VREME-R1-20261206.md"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-I01-HAO-DEFINITIONS",
@@ -97,7 +171,17 @@
       "artifact": "26B131-3.haodefs (Data)",
       "reported_digest_prefix": "9560842e",
       "series_or_lineage": "includes merged CPS",
-      "source_status": "generator and artifact export pending"
+      "source_status": "EXPORTED_SOURCE_AND_REPORTED_EVIDENCE",
+      "sources": [
+        "export/R3-active/03-definitions-dock/defs/",
+        "export/R3-active/03-definitions-dock/unit-21acabfa/",
+        "export/R3-active/03-definitions-dock/generator/"
+      ],
+      "evidence": [
+        "export/R3-active/03-definitions-dock/probes/R3-Dock-20261207-151520.txt",
+        "export/R3-active/03-definitions-dock/probes/Dock-R7-20261207-024314.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-LEGACY-METAL-ARCHIVE-GUARD",
@@ -105,7 +189,15 @@
       "artifact": "libhao_identity.dylib",
       "reported_digest_prefix": "0c8c395f",
       "series_or_lineage": "retained",
-      "source_status": "source export pending"
+      "source_status": "EXPORTED_SOURCE: retained identity rebuild not demonstrated",
+      "sources": [
+        "export/R3-active/01-libhao_identity/archive-guard-r3/",
+        "export/R3-active/01-libhao_identity/base/"
+      ],
+      "evidence": [
+        "export/R3-active/01-libhao_identity/archive-guard-r3/doc/GG-E-Bon-General-METAL-ARCHIVE-R3-20261204.md"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-METAL-ABI-INGRESS",
@@ -113,7 +205,16 @@
       "artifact": "libGGMetalABIIngress.dylib",
       "reported_digest_prefix": "97dc51c765677741",
       "series_or_lineage": "with WSG",
-      "source_status": "source export pending"
+      "source_status": "EXPORTED_SOURCE_AND_REPORTED_EVIDENCE",
+      "sources": [
+        "export/R3-active/06-gfx-metal-abi-ingress/Scheduler-HAO-src/",
+        "export/R3-active/06-gfx-metal-abi-ingress/Cache-GPU-src/",
+        "export/R3-active/06-gfx-metal-abi-ingress/scripts/"
+      ],
+      "evidence": [
+        "export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/Proba-WSG-R2-20261207-031621.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-WS-CA-DISPLAY-GUARD",
@@ -121,7 +222,17 @@
       "artifact": "libGGMetalABIIngress.dylib",
       "reported_digest_prefix": "97dc51c765677741",
       "series_or_lineage": "WSG r2",
-      "source_status": "source export pending"
+      "source_status": "EXPORTED_SOURCE_AND_REPORTED_EVIDENCE",
+      "sources": [
+        "export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/source/ws_display_guard.c",
+        "export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/build-r2-exact-tree/",
+        "export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/tests/gg_wsg2_probe.c"
+      ],
+      "evidence": [
+        "export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/Proba-WSG-R2-20261207-031621.txt",
+        "export/R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-KEPLER-ACTIVATION",
@@ -129,7 +240,16 @@
       "artifact": "libhao_identity.dylib",
       "reported_digest_prefix": "0c8c395f",
       "series_or_lineage": "retained",
-      "source_status": "source export pending"
+      "source_status": "EXPORTED_SOURCE: retained identity rebuild not demonstrated",
+      "sources": [
+        "export/R3-active/01-libhao_identity/kepler-activation-K1/",
+        "export/R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c"
+      ],
+      "evidence": [
+        "export/R3-active/04-gfx-kepler-weather/probes/Proba-K1-20261205-021103.txt",
+        "export/R3-active/04-gfx-kepler-weather/probes/Aplicare--apply-20261205-015306.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-GFX-FB-LOWERER",
@@ -137,7 +257,14 @@
       "artifact": "libmetal-framebuffer.dylib",
       "reported_digest_prefix": "50d01dad",
       "series_or_lineage": "retained",
-      "source_status": "exact source provenance pending"
+      "source_status": "CANDIDATE_SOURCE_ONLY: installed 50d01dad byte-for-byte reconstruction not demonstrated",
+      "sources": [
+        "export/R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer/"
+      ],
+      "evidence": [
+        "export/R3-active/04-gfx-kepler-weather/probes/Aplicare--apply-20261205-015306.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-LEGACY-METAL-WEATHER",
@@ -145,7 +272,18 @@
       "artifact": "libGGKeplerFramebuffer.dylib",
       "reported_digest_prefix": "c3d4a1cd",
       "series_or_lineage": "K1e, includes framebuffer K1c lineage",
-      "source_status": "source export pending"
+      "source_status": "EXPORTED_SOURCE_AND_REPORTED_EVIDENCE",
+      "sources": [
+        "export/R3-active/04-gfx-kepler-weather/K1e-active-src/",
+        "export/R3-active/04-gfx-kepler-weather/K1c-kepler-src/",
+        "export/R3-active/04-gfx-kepler-weather/genealogy-scripts/GG-VREME-K1e.command"
+      ],
+      "evidence": [
+        "export/R3-active/04-gfx-kepler-weather/probes/Raport-VREME-K1e-20261206-221639.txt",
+        "export/R3-active/04-gfx-kepler-weather/probes/Raport-VREME-P10-20261206-220243.txt",
+        "export/R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+      ],
+      "missing_references": []
     },
     {
       "recipe": "GG-TOOLCHAIN-DATA",
@@ -153,32 +291,66 @@
       "artifact": "Xcode launcher/managed toolchain (Data)",
       "reported_digest_prefix": "not independently verified",
       "series_or_lineage": "auxiliary adaptation",
-      "source_status": "source and redistribution review pending"
+      "source_status": "EXPORTED_ADAPTATION_SOURCES: complete local Swift Build tree and Apple Xcode binaries excluded",
+      "sources": [
+        "export/R3-active/07-toolchain-data/"
+      ],
+      "evidence": [
+        "export/R3-active/07-toolchain-data/GG-TOOLCHAIN-E-Validare-R3.sh"
+      ],
+      "missing_references": []
     }
   ],
   "uninstalled_candidates": [
     "U",
     "X97",
-    "G5"
+    "G5",
+    "RTL",
+    "K1f-tg"
   ],
   "reference_deltas": [
     {
-      "file": "03-AGGSPI-ORDER-r1.reference.patch",
+      "file": "export/R3-active/00-hao-core/series/03-AGGSPI-ORDER-r1.patch",
+      "sha256": "64ec82fb093fca1ed47130d040b7b5e31f75b22f4d70d002ee52718e7d544376",
       "base": "e0422273b6c78d35b065c903c2342cb3205b5286",
-      "status": "source-level reconstruction of documented exact row; not original SERIES patch or independently compiled",
-      "scope": "signature argument order; authorization semantics unchanged in intended repair; requalification required"
+      "status": "ORIGINAL_RECOVERED_BYTE_IDENTICAL; previous reconstructed reference removed from current tree",
+      "scope": "signature argument order; physical acceptance scoped"
     }
   ],
   "required_export": [
-    "original R3-sursa/SERIES and five exact source patches",
-    "source of K1e, WSG r2, ingress, identity and lowerer",
-    "interface/definition generators, actual definitions and applicable metadata with redistribution review",
-    "source-only fixtures, build instructions, licenses, sanitized acceptance receipts, dependency and rollback contracts"
+    "Exact lowerer source for installed 50d01dad; current candidate pipeline is published.",
+    "Reproduce retained identity 0c8c395f from exported sources; exact binary rebuild not independently demonstrated.",
+    "Collect complete managed Swift Build source tree and needed upstream interface generator if required for a clean rebuild.",
+    "Qualify sanitized scripts and complete clean Install/Update/Repair and recovery on the target."
   ],
   "excluded": [
     "Apple binaries, proprietary donor/cache/OS images",
     "private logs, personal EFI, credentials, signing keys",
     "unverified or policy-weakening changes"
   ],
-  "note": "Hash prefixes identify reported artifacts only, never permanent eligibility."
+  "note": "Hash prefixes and tree digests are evidence, not permanent eligibility gates. Historical redacted wrappers are for review, not direct execution. R4 work is not installed.",
+  "publication": {
+    "original_archive_sha256": "2671a66f2a25b687fba0f0a3e816c6dde442228c83e4678a3d25ef08f3106c87",
+    "original_manifest_verified": 300,
+    "public_manifest_entries": 313,
+    "logical_public_files": 314,
+    "individual_files": 312,
+    "archive_segments": 20,
+    "export_git_blobs": 332,
+    "executor_inventory_timestamp": "2026-12-07T18:45+02:00",
+    "source_tree_digests": {
+      "base": "4cf65e7619c891dfa7e546cfe5e6b8dc9b36401c0f4c2b9b2c415223d7750b53",
+      "core": "d8036ee6be3dd5a95d0cbd8b7ef322ae32fdd46de780cb68a6da9b95dd5c6e70",
+      "full": "c8fca352a21aae9354fcf1e467a64e8424784d891e626fc353e5ce88752c4a6f",
+      "original_aggsPI_sha256": "64ec82fb093fca1ed47130d040b7b5e31f75b22f4d70d002ee52718e7d544376",
+      "offline_patch_application": "PASS, zero fuzz, exact tree digests, no macOS build"
+    },
+    "source_manifest": "export/SOURCE-MANIFEST.json",
+    "integrity_manifest": "PUBLICATION-INTEGRITY.json",
+    "publication_notes": "export/PUBLICATION.md",
+    "privacy_changes": "export/REDACTIONS.json",
+    "missing": "export/MISSING.md",
+    "local_issue_count": 39,
+    "physical_checkpoint_unchanged": true
+  }
 }

@@ -1,0 +1,46 @@
+GG_DOCK7 start 2026-12-07 02:43:14
+[02:43:14] verific MacBook-ul prin SSH
+[02:43:20] pornit pe MacBook (pid 522); aștept prima linie (maximum 30 s)
+[02:43:25] test de viață trecut
+VIATA_DOCK7 2026-12-07 02:43:20 pid 522
+[02:43:20] === pas 0: context (≤30 s)
+[02:43:21] uptime: up  8:33, 1 user, load averages: 3.71 4.04 5.28; snapshot: 90FEAB55-0000-0000-0000-000000000000
+[02:43:21] libhao dc4bd934, identitate 0c8c395f, if/: 9 fișiere
+[02:43:21] 
+[02:43:21] === pas 1: compilez proba (≤2 min)
+[02:43:53] PASS  compilat x86_64 (Mach-O 64-bit executable x86_64)
+[02:43:53] PASS  compilat arm64 (Mach-O 64-bit executable arm64)
+[02:43:53] PASS  unitatea candidat scrisă în director privat (sha 29112cb6, FUZIONAT: 4 vechi + 4 noi)
+[02:43:53] 
+[02:43:53] === pas 2: referința nativă x86_64 (≤1 min)
+[02:43:53] procese folosite (ASN): 0x8008 0x2f02f 0x3a03a 0x2f12f1  = "AppSSODaemon" "CampoRemoteService" "Scurtături" "ViewBridgeAuxiliary" 
+[02:43:53] rc=0
+[02:43:53] ARH x86_64 dlsym=da
+[02:43:53] IMAGINE /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight UUID 21acabfab6cc3ec9a3cf6d4d6b637f5a simbol=_SLPSEqualProcess
+[02:43:53] OCTETI 31c04885ff74264885f67421554889e58b078b57048b0e448b4604bffeffffff89c6e89e0f3f0085c00f94c05dc35548
+[02:43:53] x86_64: 16 perechi, octetul de jos corect la 16, registru cu biți în plus (murdar) la 12
+[02:43:53] 
+[02:43:53] === pas 3: încorporare privată (≤2 min) și două rulări (≤1 min fiecare)
+[02:44:03] PASS  încorporat privat: prog/cps
+[02:44:03] rularea „fara”: rc=0; 16 perechi; linii despre unitate: 1
+[02:44:03]     hao[cps:1079]: interface unit 21acabfab6cc3ec9a3cf6d4d6b637f5a from the definitions file (/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight): 4 records, 2 at their addresses
+[02:44:03]     FALS EGALE: 0x8008 vs 0x2f02f w0=0xfffd8f00
+[02:44:03]     FALS EGALE: 0x8008 vs 0x3a03a w0=0xfffcdf00
+[02:44:03]     FALS EGALE: 0x8008 vs 0x2f12f1 w0=0xffd16d00
+[02:44:04]   16 perechi; DIFERITE „egale” (import): 12; EGALE greșit: 0; DIFERITE „egale” (dlsym): 12
+[02:44:04] rularea „U”: rc=0; 16 perechi; linii despre unitate: 1
+[02:44:04]     hao[cps:1103]: interface unit /Users/gg-user/Developer/GG-DOCK-R7/d-U/21acabfab6cc3ec9a3cf6d4d6b637f5a (/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight): 8 records, 4 at their addresses
+[02:44:04]   16 perechi; DIFERITE „egale” (import): 0; EGALE greșit: 0; DIFERITE „egale” (dlsym): 0
+[02:44:04] 
+[02:44:04] fără unitate: 12 greșeli; cu unitate: 0 greșeli
+[02:44:04] unitatea privată: 8 records, 4 at their addresses (aștept 8 records)
+[02:44:04] VERDICT: REPARAT PRIVAT — unitatea candidat curăță rezultatul (12 → 0).
+[02:44:04] 
+[02:44:04] REZULTAT: PASS=4 FAIL=0 INFO=0
+[02:44:04] pas 4: arhivez dovezile
+[02:44:04] dovezi: 4 KB
+[02:44:04] GG_DOCK7_REMOTE_END
+[02:44:08] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-DOCK-R7/rapoarte/Dovezi-Dock-R7-20261207-024314.tgz
+zsh:1: no matches found: /tmp/gg-dock7*
+curățare MacBook: ZERO LEFTOVERS
+GG_DOCK7_END 2026-12-07 02:44:08

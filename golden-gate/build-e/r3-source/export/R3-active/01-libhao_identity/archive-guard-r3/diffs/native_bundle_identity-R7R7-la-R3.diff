@@ -1,0 +1,30 @@
+--- ../id/src/native_bundle_identity.gg.c	2026-12-04 21:28:27.172759686 +0000
++++ GG-METAL-ARCHIVE-R3-Candidat/source/native_bundle_identity.gg.c	2026-12-04 21:38:06.427525319 +0000
+@@ -19,6 +19,7 @@
+ #include <unistd.h>
+ #include <stdint.h>
+ #include "gg_cache_provider.h"
++#include "gg_archive_activation.h"
+ /* No LC_LOAD_WEAK_DYLIB of Metal adapter: only the legitimate, successful
+  * graphics demand reaches the cached provider. Never use a disk fallback. */
+ static _Atomic(void *) gg_cache_handle;
+@@ -49,7 +50,8 @@
+  * hooks, including native WS admission. No second converter or swizzle here. */
+ static void gg_graphics_admit(void)
+ {
+-    if (atomic_load_explicit(&gg_graphics_ready,memory_order_acquire)) return;
++    if (atomic_load_explicit(&gg_graphics_ready,memory_order_acquire) &&
++        atomic_load_explicit(&gg_archive_ready,memory_order_acquire)) return;
+     int saved_errno=errno;
+     pid_t pid=getpid(), owner=0;
+     (void)atomic_compare_exchange_strong_explicit(&gg_graphics_pid,&owner,pid,memory_order_acq_rel,memory_order_acquire);
+@@ -71,6 +73,9 @@
+     }
+     if (h && gg_cache_admit(h))
+         atomic_store_explicit(&gg_graphics_ready,true,memory_order_release);
++    /* R3: the R2.1 Binary Archive guard, installed at this same boundary: after the provider opened and
++     * the converter is admitted, under the same reentrancy key, once per process. */
++    if (atomic_load_explicit(&gg_graphics_ready,memory_order_acquire)) gg_archive_admit();
+     (void)pthread_setspecific(gg_graphics_key,NULL);
+     errno=saved_errno;
+ }

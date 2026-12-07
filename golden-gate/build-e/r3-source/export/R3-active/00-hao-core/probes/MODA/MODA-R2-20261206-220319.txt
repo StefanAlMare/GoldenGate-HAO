@@ -1,0 +1,77 @@
+GG_MODA_R2 start 2026-12-06 22:03:19
+patch R1 cbd6270897004794 · patch R2 e749488a9eaab9f2
+[22:03:23] pornit pe MacBook (pid 18975); aștept prima linie (maximum 30 s)
+[22:03:28] test de viață trecut
+VIATA_MODA2 2026-12-06 22:03:23 pid 18975
+[22:03:23] === pas 0: stare și compatibilitate (≤30 s)
+[22:03:24] libhao instalat dc4bd9346b939bfd; identitate 0c8c395f7f5b69c2; sursa R30 680bbd02185e9d1b
+[22:03:24] snapshot: 90FEAB55-0000-0000-0000-000000000000; load: 1,67 2,08 2,31
+[22:03:24] PASS  identitatea instalată = 0c8c395f (R1; R2 n-o schimbă)
+[22:03:24] 
+[22:03:24] === pas 1: copia sursei și patch-urile (≤2 min)
+[22:03:27] copiat ( 27M)
+[22:03:27] PASS  R1 + R2 aplicate
+[22:03:27] 
+[22:03:27] === pas 2: libhao R2 privat (≤45 min)
+[22:04:04] (puls) 0m30s fără linii noi, total 0 min | pas: === pas 2: libhao R2 privat (≤45 min) | activ: hao 00:37 0,0%; clang 00:30 0,0%; hao 00:28 100,0%;  | load: 2,39 2,22 2,35
+[22:04:36] (puls) 1m1s fără linii noi, total 1 min | pas: === pas 2: libhao R2 privat (≤45 min) | activ: hao 01:09 0,0%; clang 00:26 0,0%; hao 00:25 96,9%;  | load: 3,88 2,57 2,47
+[22:05:07] (puls) 1m32s fără linii noi, total 1 min | pas: === pas 2: libhao R2 privat (≤45 min) | activ: hao 01:40 0,0%; clang 00:57 0,0%; hao 00:56 99,1%;  | load: 3,65 2,66 2,51
+[22:05:19]   fișiere compilate: 2 (src/libval.c src/main.c )
+[22:05:19]   avertisment: src/main.c:1303:52: warning: 'getsegbyname' is deprecated: first deprecated in macOS 13.0 - No longer supported [-Wdeprecated-declarations]
+[22:05:22] PASS  libhao R2 exportă hao_codesig_entitled
+[22:05:22]   semnătură libhao R2: flags=0x2(adhoc)
+[22:05:22] 
+[22:05:22] === pas 3: hao privat cu __RESTRICT (≤15 min)
+[22:05:53] (puls) 0m31s fără linii noi, total 2 min | pas: === pas 3: hao privat cu __RESTRICT (≤15 min) | activ: clang 00:21 0,0%; hao 00:19 99,5%; hao 00:31 0,0%;  | load: 3,27 2,73 2,54
+[22:06:24] (puls) 1m2s fără linii noi, total 2 min | pas: === pas 3: hao privat cu __RESTRICT (≤15 min) | activ: hao 00:07 97,4%; clang 00:52 0,0%; hao 01:02 0,0%;  | load: 2,80 2,67 2,53
+[22:06:55] (puls) 1m33s fără linii noi, total 3 min | pas: === pas 3: hao privat cu __RESTRICT (≤15 min) | activ: clang 00:02 94,9%; hao 00:00 4,8%; hao 01:33 0,0%;  | load: 2,68 2,66 2,53
+[22:07:04] PASS  hao-r restricționat (__RESTRICT), rpath /Users/gg-user/Developer/GG-MODA-R2/priv 
+[22:07:04] 
+[22:07:04] === pas 4: probe (≤6 min; fiecare rulare ≤15 s)
+[22:07:36] (puls) 0m31s fără linii noi, total 4 min | pas: === pas 4: probe (≤6 min; fiecare rulare ≤15 s) | activ: hao 00:00 12,0%;  | load: 2,18 2,54 2,49
+[22:07:56] compilat și semnat: 6 variante × 2 arhitecturi
+[22:07:56] --- oracol nativ x86_64 vs ARM prin hao R2 (așteptat: V1 DA, V2 NU, V3 DA, V3b DA, V4 NU, V5 DA)
+[22:07:56] V1 nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: env=DA dlopen=NEGASIT purtator=ascuns
+[22:07:56] PASS  V1: ca nativ (env=DA; dlopen nu e mai permisiv)
+[22:07:57] V2 nativ: env=NU dlopen=NEGASIT purtator=ascuns | ARM/R2: env=NU dlopen=NEGASIT purtator=ascuns
+[22:07:57] PASS  V2: ca nativ (env=NU; dlopen nu e mai permisiv)
+[22:07:57] V3 nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: fără rezultat
+[22:07:57] INFO  V3: ARM nu rulează prin HAO (mai strict decât nativ, nu mai permisiv): hao[hao-r:19831]: /Users/gg-user/Developer/GG-MODA-R2/t/rx-arm64-V3: ad hoc signature (rx-arm64-V3-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to r
+[22:07:57] V3b nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: fără rezultat
+[22:07:57] INFO  V3b: ARM nu rulează prin HAO (mai strict decât nativ, nu mai permisiv): hao[hao-r:19871]: /Users/gg-user/Developer/GG-MODA-R2/t/rx-arm64-V3b: ad hoc signature (rx-arm64-V3b-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to
+[22:07:57] V4 nativ: env=NU dlopen=NEGASIT purtator=ascuns | ARM/R2: env=NU dlopen=NEGASIT purtator=ascuns
+[22:07:57] PASS  V4: ca nativ (env=NU; dlopen nu e mai permisiv)
+[22:07:58] V5 nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: env=DA dlopen=NEGASIT purtator=ascuns
+[22:07:58] PASS  V5: ca nativ (env=DA; dlopen nu e mai permisiv)
+[22:07:58] --- regresia R1
+[22:07:58] PASS  control: hao-r restricționat golește DYLD_* fără purtător
+[22:07:58] PASS  purtător pentru alt fișier: ignorat și ascuns
+[22:08:07] PASS  C arm64 prin hao R2
+[22:08:43] (puls) 0m31s fără linii noi, total 5 min | pas: PASS  C arm64 prin hao R2 | activ: hao 00:36 0,0%; hao 00:34 98,7%;  | load: 2,13 2,43 2,45
+[22:08:58] PASS  ObjC/Foundation arm64 prin hao R2
+[22:08:58] --- ld din CLT sub R2 (regula aplicată slice-ului arm64)
+[22:08:58]   ld: /Library/Developer/CommandLineTools/usr/bin/ld
+[22:08:59]   arm64: __RESTRICT=0; flags=0x0(none); allow-dyld-env=0
+[22:08:59] PASS  ld: R2 păstrează DYLD (ad hoc, fără runtime, fără __RESTRICT) — LTO rămâne acoperit
+[22:08:59] PASS  program semnat ca ld (V5) primește DYLD prin hao R2
+[22:08:59] --- diagnostic V3 (în A-SEC, ARM V3 n-a dat rezultat)
+[22:08:59]   CodeDirectory v=20500 size=469 flags=0x10002(adhoc,runtime) hashes=3+7 location=embedded
+[22:08:59]   Signature=adhoc
+[22:08:59]   V3 direct (HAO instalat): rc=126; ieșire: hao[hao:20143]: /Users/gg-user/Developer/GG-MODA-R2/t/rx-arm64-V3: ad hoc signature (rx-arm64-V3-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to run hao[hao:20143]: hao-refusal v1 kind=sta
+[22:08:59]   V3 prin hao R2: rc=126; ieșire: hao[hao-r:20156]: /Users/gg-user/Developer/GG-MODA-R2/t/rx-arm64-V3: ad hoc signature (rx-arm64-V3-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to run hao[hao-r:20156]: hao-refusal v1 kind
+[22:08:59]   V3b direct (fără DLV): rc=126; ieșire: hao[hao:20166]: /Users/gg-user/Developer/GG-MODA-R2/t/rx-arm64-V3b: ad hoc signature (rx-arm64-V3b-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-
+[22:09:01]   jurnal: Timestamp               Ty Process[PID:TID]
+[22:09:01] 
+[22:09:01] === pas 5: livrabile
+[22:09:02] patch complet R1+R2 față de 680bbd02: 5 hunk-uri în: src/libval.c src/main.c src/process_identity.c 
+[22:09:02]   GG_MODA_R2_LIBHAO_SHA256=08026b68f401a7ae3ed92ddb32766f5ee663e5986ddead15d1a7ea1a82484293
+[22:09:02]   GG_MODA_R2_IDENTITY_SHA256=0c8c395f7f5b69c27c98b67d60a9a81d9177ef90232ac7ac738a666b9e10ea85
+[22:09:02]   GG_MODA_R2_SRC=Users/gg-user/Developer/GG-MODA-R2/priv
+[22:09:03] 
+[22:09:03] REZULTAT MODA-R2: PASS=14 FAIL=0 INFO=2
+[22:09:03] rămâne pe MacBook: GG-MODA-R1R2-complet.patch priv sha.txt 
+[22:09:03] GG_MODA2_REMOTE_END
+[22:09:04] patch complet copiat: /Users/gg-user/Desktop/Golden/GG-MODA-R2/GG-MODA-R1R2-complet.patch
+[22:09:04] hash-uri: /Users/gg-user/Desktop/Golden/GG-MODA-R2/sha-R2.txt
+pe MacBook rămâne doar: GG-MODA-R1R2-complet.patch priv sha.txt  (livrabil pentru candidat)
+GG_MODA_R2_END 2026-12-06 22:09:05

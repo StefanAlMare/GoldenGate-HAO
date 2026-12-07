@@ -1,0 +1,35 @@
+GG_VREME_P3 start 2026-12-06 17:44:55
+[17:44:55] verific MacBook-ul prin SSH
+[17:45:03] copiez pe MacBook: wk-arm, unitatea D, unitatea publică
+[17:45:04] pornit pe MacBook (pid 52884); aștept prima linie (maximum 30 s)
+[17:45:10] test de viață trecut
+VIATA_VP3 2026-12-06 17:45:05 pid 52884
+[17:45:05] === pas 0: verificări (≤30 s)
+[17:45:05] libhao instalat 680bbd02, privat 680bbd02
+[17:45:05] unitatea D: 2800 B c1d7ccf9; publică: 25026 B fb1b37b5
+[17:45:05] 
+[17:45:05] === pas 1: încorporare privată a programului WeatherKit (≤120 s)
+[17:45:11] încorporat: prog/wk
+[17:45:11] 
+[17:45:11] === pas 2: trei rulări (≤90 s fiecare)
+[17:45:11] --- rulez: fara
+[17:45:12]     rc=0 în 1 s; ultimul: WK_END
+[17:45:12]     linii stackpack/packed: 0
+[17:45:12] --- rulez: D
+[17:45:13]     rc=0 în 1 s; ultimul: WK_END
+[17:45:13]     unitate: (/System/Library/Frameworks/WeatherKit.framework/Versions/A/WeatherKit): 4 records, 4 at their addresses
+[17:45:13]     RESPINS: hao[wk:52974]: interface unit /Users/gg-user/Developer/GG-VREME-P3/d-D/e87ba82e89d6375fa93b64bde904a68d (/System/Library/Frameworks/WeatherKit.framework/Versions/A/WeatherKit): 4 records, 4 at their addr
+[17:45:13]     linii stackpack/packed: 0
+[17:45:13] --- rulez: pub
+[17:45:14]     rc=0 în 1 s; ultimul: WK_END
+[17:45:14]     unitate: (/System/Library/Frameworks/WeatherKit.framework/Versions/A/WeatherKit): 263 records, 231 at their addresses
+[17:45:14]     RESPINS: hao[wk:53004]: interface unit /Users/gg-user/Developer/GG-VREME-P3/d-pub/e87ba82e89d6375fa93b64bde904a68d (/System/Library/Frameworks/WeatherKit.framework/Versions/A/WeatherKit): 263 records, 231 at thei
+[17:45:14]     linii stackpack/packed: 0
+[17:45:14] 
+[17:45:14] REZULTAT P3: compară liniile „unitate:” (înregistrări / la adresele lor) pentru D și publică
+[17:45:14] dovezi: 4 KB
+[17:45:14] GG_VP3_REMOTE_END
+[17:45:20] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-P3-20261206-174455.tgz
+zsh:1: no matches found: /tmp/gg-vreme-p3*
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_P3_END 2026-12-06 17:45:20

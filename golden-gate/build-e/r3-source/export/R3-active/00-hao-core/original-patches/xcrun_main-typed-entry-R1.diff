@@ -1,0 +1,31 @@
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -5496,6 +5496,9 @@
+     }
+     return local;
+ }
++#define GG_XCRUN_PROVIDER "/Library/Developer/CommandLineTools/usr/lib/libxcrun.dylib"
++#define GG_XCRUN_SYMBOL "xcrun_main"
++#define GG_XCRUN_ENCODING "v^ci^^c^c" /* void(const char *, int, char **, const char *) */
+ static int bundle_sym(void *handle, const char *name, bool guest_caller, void **result)
+ {
+     lock_loads();
+@@ -5530,7 +5533,17 @@
+      * (trap_cfbundle_fn) return to it: a guest caller too. */
+     hao_thread *self = hao_current_peek();
+     if (self && self->guest_bundle_lookup) guest_caller = true;
+-    if (found && !guest_caller && hao_image_for_code(address)) found = false;
++    /* GG-XCRUN-R1: one exact typed native entry for the Apple CLT's xcrun_main, the only untyped C export a
++     * native caller (the Intel xcrun shim) is given. Provider path, symbol and verified image are pinned and the
++     * signature is the demonstrated ABI void(const char *, int, char **, const char *). Every other untyped
++     * guest export stays refused below; an entry that cannot be made exactly leaves the refusal in place. */
++    bool gg_typed = false;
++    if (found && !guest_caller && h && name && !strcmp(name, GG_XCRUN_SYMBOL) && !strcmp(h->image->path, GG_XCRUN_PROVIDER) &&
++        h->image->cdhash_type && hao_is_guest_function(address)) {
++        uint64_t entry = hao_guest_entry_for_exact_sig(address, GG_XCRUN_ENCODING);
++        if (entry) { address = entry; gg_typed = true; }
++    }
++    if (found && !guest_caller && !gg_typed && hao_image_for_code(address)) found = false;
+     *result = found ? (void *)(uintptr_t)address : NULL;
+     unlock_loads();
+     return found;

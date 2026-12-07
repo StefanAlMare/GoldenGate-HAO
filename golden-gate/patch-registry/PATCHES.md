@@ -36,4 +36,8 @@
 | `GG-PATCH-FS-FAT-001` | storage.filesystem — FAT/exFAT kernel-driver route candidate | `STUDY` | 34, 34A |
 | `GG-PATCH-FS-NTFS-001` | storage.filesystem — NTFS / FSKit compatibility research | `STUDY` | 34, 39A |
 
-[R3 checkpoint](../build-e/CHECKPOINT-20261207-R3.md) · [Source availability and publication](../build-e/r3-source/README.md). No automatic activation. No redistribution of Apple binaries or private payloads. G5 requires separate Cryptex approval. Historical R1: [previous index](https://github.com/StefanAlMare/GoldenGate-HAO/blob/f8f10ab640b20120825ba9dcad5addd2b947cc1f/golden-gate/patch-registry/PATCHES.md).
+[R3 checkpoint](../build-e/CHECKPOINT-20261207-R3.md) · [Published R3 sources and evidence](../build-e/r3-source/README.md). No automatic activation. No redistribution of Apple binaries or private payloads. G5 requires separate Cryptex approval. Historical R1: [previous index](https://github.com/StefanAlMare/GoldenGate-HAO/blob/f8f10ab640b20120825ba9dcad5addd2b947cc1f/golden-gate/patch-registry/PATCHES.md).
+
+## Source publication — 7 December 2026
+
+The [reviewed R3 source export](../build-e/r3-source/README.md) is linked to all 16 reported active interventions. Original five-patch series, AGGSPI, modules, build records and sanitized test receipts are published. See [source manifest](../build-e/r3-source/export/SOURCE-MANIFEST.json) and [limitations](../build-e/r3-source/export/MISSING.md). The 18:45 executor registry includes two additional uninstalled R4 candidates (RTL and K1f-tg); physical R3 counts and statuses are unchanged. No automatic activation.

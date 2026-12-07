@@ -1,0 +1,30 @@
+GG_VREME_P7 start 2026-12-06 21:35:17
+=== pas 0: verificări (≤30 s)
+[21:35:17] verific MacBook-ul prin SSH
+[21:35:21] iMac: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+=== pas 1: construire pe iMac (≤90 s)
+[compilare] avertismente: 0
+[21:35:22] construit: ramp x86_64 3ef79c4e
+[21:35:22] pornit pe MacBook (pid 13027); aștept prima linie (maximum 30 s)
+[21:35:27] test de viață trecut
+VIATA_VP7 2026-12-06 21:35:22 pid 13027
+[21:35:22] === pas 2: rulare pe MacBook (≤60 s)
+[21:35:23] sistem: 27.2.1 (26B131); libhao dc4bd934
+[21:35:24] programul: rc=0 în 1 s
+[21:35:24]   NVIDIA GeForce GT 650M (GeForce):
+[21:35:24]     vedere felia 0 (reper), read: PASS (1024, primul 3c00)
+[21:35:24]     vedere felia 1, read: PASS (1024, primul 4000) | sample: PASS (1024, primul 4000)
+[21:35:24]     copie 1D a feliei 1, read: PASS (1024, primul 4000) | sample: PASS (1024, primul 4000)
+[21:35:24]     metoda cu 5 argumente în driver: NU
+[21:35:24]   Intel HD Graphics 4000 (Intel):
+[21:35:24]     vedere felia 0 (reper), read: PASS (1024, primul 3c00)
+[21:35:24]     vedere felia 1, read: PASS (1024, primul 4000) | sample: PASS (1024, primul 4000)
+[21:35:24]     copie 1D a feliei 1, read: PASS (1024, primul 4000) | sample: PASS (1024, primul 4000)
+[21:35:24]     metoda cu 5 argumente în driver: da
+[21:35:24]   REZULTAT GeForce vedere PASS | Intel vedere PASS | Intel copie PASS
+[21:35:24] REZULTAT P7: GeForce vedere PASS | Intel vedere PASS | Intel copie PASS
+[21:35:24] dovezi: 4 KB
+[21:35:24] GG_VP7_REMOTE_END
+[21:35:33] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-P7-20261206-213517.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_P7_END 2026-12-06 21:35:33

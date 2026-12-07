@@ -19,9 +19,11 @@ Scopul meu este construirea unei distribuții HAO modulare, actualizabile și re
 | xcrun, LTO ARM64 autentic, Python CLT | Xcode Cmd+B / SwiftPM, al doilea boot și recuperare |
 | Actualizare HAO independentă, 958 AOT v10 regenerate | Installer USB / coexistență APFS și OTA nativ |
 
-**51 PASS / 2 FAIL / 4 INFO** (ambele eșecuri atribuite scriptului; rerularea corectată restantă). **16 intervenții locale active**, 3 candidați neinstalați; 69 intrări canonice, 17 închideri fizice delimitate, nu procent de compatibilitate. OCLP, PSP, EFI și Cryptex neschimbate în tranzacția R3 raportată.
+**51 PASS / 2 FAIL / 4 INFO** (ambele eșecuri atribuite scriptului; rerularea corectată restantă). **16 intervenții locale active**, 3 candidați neinstalați la 16:35; 69 intrări canonice, 17 închideri fizice delimitate, nu procent de compatibilitate. OCLP, PSP, EFI și Cryptex neschimbate în tranzacția R3 raportată.
 
-[Checkpoint R3 complet](golden-gate/build-e/CHECKPOINT-20261207-R3.ro.md) · [Surse disponibile — parțial](golden-gate/build-e/r3-source/README.ro.md) · [Ce rămâne deschis](golden-gate/governance/ISSUES.ro.md)
+**Publicarea surselor R3:** exportul verificat este acum în repository: seria HAO originală de cinci patch-uri, modulele, datele de interfață, definițiile, scripturile build/integrare și bonurile anonimizate, corelate cu cele 16 intervenții active. 300/300 hash-uri originale verificate; digest-urile base/core/full coincid offline. Sursa exactă a lowerer-ului și unele dovezi de rebuild/dependențe rămân restante. Nu declarăm installer sau acceptanță fizică nouă.
+
+[Checkpoint R3 complet](golden-gate/build-e/CHECKPOINT-20261207-R3.ro.md) · [Surse originale R3 și dovezi](golden-gate/build-e/r3-source/README.ro.md) · [Ce rămâne deschis](golden-gate/governance/ISSUES.ro.md)
 
 ## Structură și metodă
 

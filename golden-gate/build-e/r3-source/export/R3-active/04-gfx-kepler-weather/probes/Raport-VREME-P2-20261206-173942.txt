@@ -1,0 +1,73 @@
+GG_VREME_P2 start 2026-12-06 17:39:42
+[17:39:42] verific MacBook-ul prin SSH
+[17:39:50] pornit pe MacBook (pid 51621); aștept prima linie (maximum 30 s)
+[17:39:55] test de viață trecut
+VIATA_VP2 2026-12-06 17:39:50 pid 51621
+[17:39:50] === pas 0: stare (≤30 s)
+[17:39:50] libhao 680bbd02; unități /usr/lib/hao/if: 0; load: 1,96 2,05 2,19
+[17:39:50] WeatherMenu active acum: | Weather active: 
+[17:39:50] ultimele crash-uri Vremea: Weather-2026-12-06-173555.ips WeatherMenu-2026-12-06-031133.ips WeatherMenu-2026-12-06-031403.ips Weather-2026-12-06-031611.ips WeatherMenu-2026-12-04-153258.ips 
+[17:39:50] 
+[17:39:50] === pas 1: octeții WeatherKit (≤60 s)
+[17:39:57] octeți salvați: 2/2 zone; DESC d:175c2c flags=0x80 parinte@0x285c82 nume@0x174744= 
+[17:39:57] 
+[17:39:57] === pas 2: WeatherMenu separat, cu diagnoză HAO (≤200 s)
+[17:39:58] WeatherMenu al probei: pid 51696; aștept crash-ul (maximum 180 s; puls în iMac)
+[17:40:02] REZULTAT pas 2: pid 51696 s-a oprit după 4 s
+[17:40:12] raport crash: niciunul pentru pid 51696
+[17:40:12] stderr HAO WeatherMenu: 139 linii; linii cheie:
+[17:40:12]   hao: call-site layout at 0x1034e4124 for 0x7ffa1816c09c: the site does not call it: word copy; callee read, 0 slots []
+[17:40:12]   hao: call-site layout at 0x1034e4124 for 0x7ffa1816c09c: the site does not call it: word copy; callee read, 0 slots []
+[17:40:12]   hao: call-site layout at 0x1034e4124 for 0x7ffa1816c09c: the site does not call it: word copy; callee read, 0 slots []
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:40:12]   hao: call-site layout at 0x1034e7b94 for 0x7ffa182fa314: not packed: word copy; callee read, 8 slots [8,8,8,8,8,8,8,8]
+[17:40:12]   hao: call-site layout at 0x1034eae60 for 0x7ffa182e3bc2: not packed: word copy; callee read, 10 slots [8,8,8,8,8,8,8,8,8,8]
+[17:40:12]   hao: call-site layout at 0x1034eb960 for 0x7ffa18381140: not packed: word copy; callee read, 21 slots [8,8,8,8,8,8,8,8,8,8,8,8,1,8,8,8,8,8,8,8,8]
+[17:40:12]   hao: fault sig=11 addr=0 rip=0x7ff808e24ef7 rsp=0x700001a42260 rbp=0x700001a42260 (guest stack 0x1ef88a000+0x800000)
+[17:40:12]   hao[WeatherMenu:51696]: host fault sig=11 addr=0 rip=0x7ff808e24ef7 [__swift_memcpy16_8+0x7] guest pc=0x7ffa18381140 lr=0x1034eb964 (WeatherMenu+0x43964, file vmaddr 0x100043964)
+[17:40:12]     #0 0x7ffa1838149b WeatherKit`block_destroy_helper.3+0x2e1b
+[17:40:12] 
+[17:40:13] === pas 3: Weather separat + miniatura hărții (≤150 s)
+[17:40:13] Weather al probei: pid 51810
+[17:40:33] Weather (pid 51810) s-a oprit în primele 20 s
+[17:40:33] REZULTAT pas 3: Weather (pid 51810) s-a oprit singur
+[17:40:33] citesc jurnalul procesului (maximum 60 s)
+[17:40:35] jurnal Weather: 654 linii
+[17:40:35]   potriviri pe cuvinte-cheie: 9
+[17:40:43] raport crash Weather: Weather-2026-12-06-174023.ips
+[17:40:43] stderr HAO Weather: 216 linii; linii cheie:
+[17:40:43]   hao-swift-audit {"v":1,"process":"Weather","reason":"array element has unresolved active representation","class":"representation","type":"7Weather10MainActionO","kind":513,"size":3035,"stride":3040,"flags":35848199,"xi":236,"offset":0,"dept
+[17:40:43]   hao[Weather:51810]: Swift value survey: not certified, passed as found (report-only, not listed): array element has unresolved active representation (metadata=0x108df4778 size=3035 flags=0x2230007 xi=0xec type=Weather.MainAction) root=Weath
+[17:40:43]   hao: Swift value report-only: skipped_patches=0 reason=stored value has unresolved active representation at its final destruction type=Weather.MainAction
+[17:40:43]   hao: call-site layout at 0x1080f0f6c for 0x7ff92b4abe0b: the site does not call it: word copy; callee read, 0 slots []
+[17:40:43]   hao: call-site layout at 0x108892c38 for 0x7ff81322d190: not packed: word copy; callee read, 5 slots [8,8,8,1,8]
+[17:40:43]   hao: call-site layout at 0x108893720 for 0x7ffa18380882: not packed: word copy; callee read, 6 slots [8,1,0,8,1,8]
+[17:40:43]   hao: call-site layout at 0x1089acd94 for 0x7ffa182e5552: not packed: word copy; callee read, 22 slots [8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]
+[17:40:43]   hao: fault sig=11 addr=0x6b rip=0x7ff808666ff4 rsp=0x700003183b10 rbp=0x700003183b10 (guest stack 0x1f79e3000+0x800000)
+[17:40:43]   hao: call-site layout at 0x1088959e0 for 0x7ff81322d190: not packed: word copy; callee read, 5 slots [8,8,8,1,8]
+[17:40:43]   hao: fault sig=11 addr=0x6b rip=0x7ff808666ff4 rsp=0x700003183b10 rbp=0x700003183b10 (guest stack 0x1f79e3000+0x800000)
+[17:40:43]     #7 0x7ffa182948a2 WeatherKit`__swift_instantiateGenericMetadata+0x22
+[17:40:43]     #8 0x7ffa182e55c8 WeatherKit`__swift_closure_destructor+0x21ab
+[17:40:43] pas 4: arhivez dovezile
+[17:40:43] dovezi: 40 KB
+[17:40:43] instanțe ale probei rămase: (gol = niciuna)
+[17:40:43] GG_VP2_REMOTE_END
+[17:40:47] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-P2-20261206-173942.tgz
+zsh:1: no matches found: /tmp/gg-vreme-p2*
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_P2_END 2026-12-06 17:40:48

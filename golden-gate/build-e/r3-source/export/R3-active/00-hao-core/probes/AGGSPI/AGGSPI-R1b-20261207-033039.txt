@@ -1,0 +1,55 @@
+GG_AGGSPI_R1 start 2026-12-07 03:30:39
+[03:30:49] pornit pe MacBook (pid 27665), cu nohup
+VIATA_AGGSPI 2026-12-07 03:30:49 pid 27665
+[03:30:49] === pas 0: stare și sursă (≤30 s)
+[03:30:50] libhao instalat dc4bd9346b939bfd; identitate 0c8c395f7f5b69c2; snapshot 90FEAB55-0000-0000-0000-000000000000
+[03:30:50] rând în sursă: 363: {"_SFProcessCanShareURL", "B" AUDIT_TOKEN "^v"},
+[03:30:50] PASS  sursa are exact rândul greșit, o singură dată
+[03:30:50] PASS  nicio altă intrare pentru _SFProcessCanShareURL (sigdb, intrările manuale)
+[03:30:50] 
+[03:30:50] === pas 1: copia sursei, MODA R1R2, rândul (≤2 min)
+[03:30:53] copiat ( 27M)
+[03:30:53] PASS  MODA R1R2 aplicat (baza candidatului A2)
+[03:30:54] --- libhao R2 de control (aceeași copie, fără rândul nou)
+[03:33:04]   R2 control: 08026b68f401a7ae (R2 probat: 08026b68f401a7ae)
+[03:33:04]   - {"_SFProcessCanShareURL", "B" AUDIT_TOKEN "^v"},
+[03:33:04]   + {"_SFProcessCanShareURL", "B^v" AUDIT_TOKEN},
+[03:33:04] PASS  rândul corectat: exact 1 linie scoasă, 1 adăugată
+[03:33:04] 
+[03:33:04] === pas 2: libhao candidat (≤100 min)
+[03:33:19]   de recompilat: src/a64_cond.c src/a64_fp.c src/a64_imm.c src/a64_interp.c src/a64_regs.c src/a64_simd.c src/abi.c src/aot_mapped_vm.c src/aot_mapped.c src/aot_policy.c src/aot_use.c src/apilayout.c src/async_contract.c src/blocks.c src/bridge.c src/callbacks.c src/code.c src/commpage.c src/companions.c src/cpufeat.c src/cxxstr.c src/defs.c src/dsc.c src/ffi_bridge.c src/fnslots.c src/gmap.c src/gss.c src/guest_sig.c src/hostcpu.c src/idlist.c src/ids.c src/ifunit.c src/interpose.c src/ioreg.c src/jit.c src/libm.c src/libval.c src/macho.c src/machthread.c src/main.c src/native_callback.c src/objc.c src/opts.c src/regvar.c src/runtime.c src/signals.c src/spawn_pref.c src/swift.c src/swiftcall.c src/swiftcc.c src/swiftmeta.c src/swiftobjects.c src/swiftresult.c src/swiftschema.c src/swiftvalue.c src/swiftvalue/Aggregate.c src/swiftvalue/Common.c src/swiftvalue/Enum.c src/swiftvalue/Facts.c src/swiftvalue/NativeLeaf.c src/swiftvalue/Recipe.c src/swiftvalue/Tables.c src/syscall.c src/sysreg.c src/thunks.c src/trust.c src/unwind.c src/vafmt.c src/valist_builder.c src/varsniff.c src/vecsig.c src/x86_emit.c src/x86args.c 
+[03:34:20]   [monitor] pid 29905 cpu-total 0:04.89 cpu% 98,6 src/companions.c
+[03:35:20]   [monitor] pid 30193 cpu-total 0:38.19 cpu% 98,1 src/bridge.c
+[03:36:20]   [monitor] pid 31161 cpu-total 0:03.47 cpu% 99,1 src/macho.c
+[03:37:20]   [monitor] pid 31161 cpu-total 1:02.47 cpu% 99,3 src/macho.c
+[03:38:21]   [monitor] pid 32541 cpu-total 0:08.92 cpu% 99,3 src/code.c
+[03:39:21]   [monitor] pid 33399 cpu-total 0:07.46 cpu% 99,2 src/dsc.c
+[03:40:21]   [monitor] pid 33399 cpu-total 1:06.45 cpu% 99,2 src/dsc.c
+[03:41:22]   [monitor] pid 33399 cpu-total 2:05.82 cpu% 100,0 src/dsc.c
+[03:42:22]   [monitor] pid 36016 cpu-total 0:08.74 cpu% 73,9 src/commpage.c
+[03:43:22]   [monitor] pid 36275 cpu-total 0:50.94 cpu% 97,4 src/runtime.c
+[03:44:22]   [monitor] pid 36275 cpu-total 1:50.31 cpu% 99,8 src/runtime.c
+[03:45:22]   [monitor] pid 36275 cpu-total 2:45.56 cpu% 86,2 src/runtime.c
+[03:46:23]   [monitor] pid 36275 cpu-total 3:33.34 cpu% 66,7 src/runtime.c
+[03:47:23]   [monitor] pid 40024 cpu-total 0:18.61 cpu% 95,7 src/interpose.c
+[03:48:24]   [monitor] pid 40024 cpu-total 1:07.00 cpu% 83,5 src/interpose.c
+[03:50:24]   [monitor] pid 41989 cpu-total 0:42.00 cpu% 99,9 src/varsniff.c
+[03:51:24]   [monitor] pid 43395 cpu-total 0:15.31 cpu% 99,0 src/syscall.c
+[03:52:24]   [monitor] pid 44277 cpu-total 0:13.43 cpu% 99,9 src/objc.c
+[03:53:25]   [monitor] pid 44277 cpu-total 1:12.84 cpu% 100,0 src/objc.c
+[03:54:25]   [monitor] pid 45984 cpu-total 0:15.47 cpu% 98,4 src/abi.c
+[03:55:25]   [monitor] pid 45984 cpu-total 1:14.72 cpu% 98,7 src/abi.c
+[03:56:25]   [monitor] pid 47829 cpu-total 0:07.62 cpu% 100,0 src/fnslots.c
+[03:57:26]   [monitor] pid 48120 cpu-total 0:48.89 cpu% 98,1 src/swiftmeta.c
+[03:58:33]   [monitor] sample la 25 min: sample-49428.txt
+[03:58:33]   [monitor] pid 49428 cpu-total 0:19.01 cpu% 28,0 src/swiftobjects.c
+[03:59:33]   [monitor] pid 50468 cpu-total 0:06.05 cpu% 99,4 src/cxxstr.c
+[04:00:34]   [monitor] pid 51405 cpu-total 0:00.04 cpu% 5,4 src/swift.c
+[04:01:34]   [monitor] pid 51694 cpu-total 0:40.03 cpu% 98,4 src/swiftcc.c
+[04:02:34]   [monitor] pid 51694 cpu-total 1:39.52 cpu% 99,1 src/swiftcc.c
+[04:03:34]   [monitor] pid 53809 cpu-total 0:18.35 cpu% 100,0 src/jit.c
+[04:04:35]   [monitor] pid 53809 cpu-total 1:17.98 cpu% 98,9 src/jit.c
+[04:05:35]   [monitor] pid 53809 cpu-total 2:17.54 cpu% 100,0 src/jit.c
+[04:06:35]   [monitor] pid 53809 cpu-total 3:17.29 cpu% 100,0 src/jit.c
+[04:07:36]   [monitor] pid 57541 cpu-total 0:04.68 cpu% 99,7 src/idlist.c
+[04:08:36]   [monitor] pid 58327 cpu-total 0:13.01 cpu% 99,6 src/main.c

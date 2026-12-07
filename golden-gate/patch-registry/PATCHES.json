@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2-public-index",
-  "derived_from": "R1 index + 2026-12-07 16:35 EET R3 handover; logical families, not a byte-level install manifest",
+  "derived_from": "R1 index + 2026-12-07 16:35 EET R3 handover; logical families, not a byte-level install manifest; reviewed original R3 source export 2026-12-07 18:45",
   "baseline": {
     "model": "MacBookPro9,1",
     "os_build": "26B131",
@@ -53,7 +53,9 @@
       ],
       "evidence_note": "R3 carries r1 on e0422273; xcrun accepted in tested scope.",
       "automatic_activation": false,
-      "active_revision_reported": "r1"
+      "active_revision_reported": "r1",
+      "source_reference": "../build-e/r3-source/export/R3-active/00-hao-core/series/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-CORE-DYLD-001",
@@ -67,7 +69,9 @@
       ],
       "evidence_note": "R3 carries r2 on e0422273; xcrun accepted in tested scope.",
       "automatic_activation": false,
-      "active_revision_reported": "r2"
+      "active_revision_reported": "r2",
+      "source_reference": "../build-e/r3-source/export/R3-active/00-hao-core/series/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-GFX-ABI-001",
@@ -83,7 +87,9 @@
       ],
       "evidence_note": "R3 ingress WSG r2 97dc51c7; prior scheduler and ABI ingress retained; provider lineage qualification continues.",
       "automatic_activation": false,
-      "active_revision_reported": "Ingress + WSG r2"
+      "active_revision_reported": "Ingress + WSG r2",
+      "source_reference": "../build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/Scheduler-HAO-src/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-UI-BOOL-001",
@@ -115,7 +121,9 @@
       "active_revision_reported": "g2/r3",
       "candidate_revisions": [
         "G5 (separate cache transaction)"
-      ]
+      ],
+      "source_reference": "../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-GPU-IVY-FB-001",
@@ -129,7 +137,9 @@
         "GG-ISSUE-07"
       ],
       "evidence_note": "K1c preserves Intel lowerer; source reconciliation pending.",
-      "automatic_activation": false
+      "automatic_activation": false,
+      "source_reference": "../build-e/r3-source/export/R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer/",
+      "source_status": "CANDIDATE_SOURCE_ONLY_NOT_EXACT_INSTALLED_REBUILD"
     },
     {
       "id": "GG-PATCH-GPU-KEPLER-FB-001",
@@ -149,7 +159,9 @@
       ],
       "evidence_note": "K1e replaces K1c; owner confirms icons in R3. Historical dual-GPU private probes retained; NVIDIA flicker and GMUX coverage open.",
       "automatic_activation": false,
-      "active_revision_reported": "K1e"
+      "active_revision_reported": "K1e",
+      "source_reference": "../build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1c-kepler-src/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-CORE-REEXEC-001",
@@ -166,7 +178,9 @@
       ],
       "evidence_note": "MODA-R2 R3 private 20/0 and scoped native-equivalence physical acceptance; genuine LTO 42. V3 stricter refusal remains documented; not full platform security certification.",
       "automatic_activation": false,
-      "active_revision_reported": "MODA-R2"
+      "active_revision_reported": "MODA-R2",
+      "source_reference": "../build-e/r3-source/export/R3-active/00-hao-core/series/02-MODA-R1R2-ROUTED-DYLD.patch",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-SWIFT-INTERFACE-001",
@@ -181,7 +195,9 @@
       ],
       "evidence_note": "Seven units plus swift.thunks retained; R3 Control Center slider no crash, same PID.",
       "automatic_activation": false,
-      "active_revision_reported": "R1-B retained"
+      "active_revision_reported": "R1-B retained",
+      "source_reference": "../build-e/r3-source/export/R3-active/02-swift-if/units/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-SWIFT-STACKPACK-001",
@@ -197,7 +213,9 @@
       ],
       "evidence_note": "WeatherKit unit retained; R3 Weather launches; WeatherMenu R1 accepted, R3 on-demand retest pending.",
       "automatic_activation": false,
-      "active_revision_reported": "R1-C retained"
+      "active_revision_reported": "R1-C retained",
+      "source_reference": "../build-e/r3-source/export/R3-active/02-swift-if/weatherkit/GoldenGate-D-WeatherKit.py",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-SWIFT-CALENDAR-001",
@@ -210,7 +228,9 @@
         "GG-ISSUE-30"
       ],
       "evidence_note": "Merged Data definitions v3 admitted in R3; individual historical functional effect not independently reconfirmed. Do not count as separate accepted local repairs.",
-      "automatic_activation": false
+      "automatic_activation": false,
+      "source_reference": "../build-e/r3-source/export/R3-active/03-definitions-dock/generator/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-UI-INPUT-001",
@@ -223,7 +243,9 @@
         "GG-ISSUE-10"
       ],
       "evidence_note": "Merged Data definitions v3 admitted in R3; individual historical functional effect not independently reconfirmed. Do not count as separate accepted local repairs.",
-      "automatic_activation": false
+      "automatic_activation": false,
+      "source_reference": "../build-e/r3-source/export/R3-active/03-definitions-dock/generator/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-UI-INPUT-002",
@@ -235,7 +257,9 @@
         "GG-ISSUE-13"
       ],
       "evidence_note": "Merged Data definitions v3 admitted in R3; individual historical functional effect not independently reconfirmed. Do not count as separate accepted local repairs.",
-      "automatic_activation": false
+      "automatic_activation": false,
+      "source_reference": "../build-e/r3-source/export/R3-active/03-definitions-dock/generator/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-NET-COREWIFI-001",
@@ -262,7 +286,9 @@
       ],
       "evidence_note": "K1e physically restores animated Weather background; other layer-change path remains open.",
       "automatic_activation": false,
-      "active_revision_reported": "K1e"
+      "active_revision_reported": "K1e",
+      "source_reference": "../build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1e-active-src/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-GFX-AIR-MINIMAP-001",
@@ -290,7 +316,9 @@
       ],
       "evidence_note": "K1e actual mini-map visible and ordinary large-map return works; no blanket texture capability claim.",
       "automatic_activation": false,
-      "active_revision_reported": "K1e"
+      "active_revision_reported": "K1e",
+      "source_reference": "../build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1e-active-src/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-SWIFT-OSD-001",
@@ -344,7 +372,9 @@
       ],
       "evidence_note": "Merged SkyLight interface in 26B131-3 admitted; 16/16 installed process-pair checks, owner confirms dots and Cmd+Tab. Independent Moon Tran 7f04ad49 confirms ABI family.",
       "automatic_activation": false,
-      "active_revision_reported": "definitions r3"
+      "active_revision_reported": "definitions r3",
+      "source_reference": "../build-e/r3-source/export/R3-active/03-definitions-dock/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-CORE-AGGSPI-001",
@@ -358,10 +388,12 @@
         "GG-ISSUE-43",
         "GG-ISSUE-46A"
       ],
-      "evidence_note": "R3 Share menu restored; private 12/0 includes native-equivalent denial. One source-level equivalent delta reconstructed from the documented row and public upstream; original series export pending.",
+      "evidence_note": "R3 Share menu restored; private 12/0 includes native-equivalent denial. Original AGGSPI patch recovered byte-identical to executor source; full five-patch series verified offline with exact base/core/full source-tree digests. Source publication does not independently compile or retest macOS.",
       "automatic_activation": false,
       "active_revision_reported": "r1",
-      "source_reference": "../build-e/r3-source/03-AGGSPI-ORDER-r1.reference.patch"
+      "source_reference": "../build-e/r3-source/export/R3-active/00-hao-core/series/03-AGGSPI-ORDER-r1.patch",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS",
+      "source_sha256": "64ec82fb093fca1ed47130d040b7b5e31f75b22f4d70d002ee52718e7d544376"
     },
     {
       "id": "GG-PATCH-GFX-WSG-001",
@@ -378,7 +410,9 @@
       ],
       "evidence_note": "WSG r2 private 5/5; installed camera preview without WindowServer reset; independent CMIO crash remains. Compare lythka display-filter contract without weakening policy.",
       "automatic_activation": false,
-      "active_revision_reported": "r2"
+      "active_revision_reported": "r2",
+      "source_reference": "../build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-CORE-UNRESOLVED-DATA-001",
@@ -392,7 +426,9 @@
       ],
       "evidence_note": "Private 14/0; R3 43 minutes without nsurlsessiond crash; provisional physical scope, Preview observation separate.",
       "automatic_activation": false,
-      "active_revision_reported": "r1"
+      "active_revision_reported": "r1",
+      "source_reference": "../build-e/r3-source/export/R3-active/00-hao-core/series/04-UNRESOLVED-DATA-r1.patch",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-CORE-SPAWN-ARMPREF-001",
@@ -407,7 +443,9 @@
       ],
       "evidence_note": "Private 15/0 including negative control; installed Python PY-OK. Preserve authorization and identity; no general bypass claim.",
       "automatic_activation": false,
-      "active_revision_reported": "r1"
+      "active_revision_reported": "r1",
+      "source_reference": "../build-e/r3-source/export/R3-active/00-hao-core/series/05-SPAWN-ARMPREF-r1.patch",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
       "id": "GG-PATCH-FS-FAT-001",
@@ -448,7 +486,7 @@
     "Failed native injection experiment withdrawn; no new native-framework patch admitted",
     "Superseded MODA-R1, K1c as current binary (historical), G4 withdrawn; AOT v8/v10 generated artifacts not logical repairs."
   ],
-  "gate": "Exact source export, integrity, ownership, license, preconditions, dependencies and recovery. R3 scoped policy acceptance reported; broader security and recovery gates remain. Not a deployment manifest.",
+  "gate": "Original R3 patch series and reviewed export published; source digests base/core/full verified offline. Exact lowerer, retained identity rebuild, complete dependency closure, sanitized-script qualification, security and full recovery gates remain. Not a deployment manifest.",
   "local_checkpoint": {
     "source": "GG-E-Handover-ChatGPT-20261207-R3-acceptanta.md, 2026-12-07 16:35 EET (reported; raw receipts not published)",
     "reported_issues": {
@@ -475,5 +513,22 @@
     "status": "REPORTED_PRESENT_NOT_HAO_ROOT_RECIPE",
     "limits": "Managed interpreter, normal GUI environment and provenance consolidation pending"
   },
-  "next_candidate": "R4: prioritize NVIDIA, measured Weather texture contract and G5 (separate Cryptex approval); requalify U/X97; FSKit and EFI; other open issues. No R4 built."
+  "next_candidate": "R4 research only: prioritize NVIDIA, measured Weather texture contract and G5 (separate Cryptex approval); requalify U/X97; FSKit and EFI. 18:45 executor export records RTL private PASS and K1f-tg partial private candidate; no physical R4 admission.",
+  "source_publication": {
+    "status": "PUBLISHED_REVIEWED_SOURCE_EXPORT_WITH_EXPLICIT_GAPS",
+    "inventory": "../build-e/r3-source/SOURCE-INVENTORY.json",
+    "manifest": "../build-e/r3-source/export/SOURCE-MANIFEST.json",
+    "proof": "../build-e/r3-source/export/R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt",
+    "limitations": "../build-e/r3-source/export/MISSING.md",
+    "local_export": "2026-12-07T18:45+02:00",
+    "local_issue_count": 39,
+    "active_interventions": 16,
+    "uninstalled_candidates": [
+      "U",
+      "X97",
+      "G5",
+      "RTL",
+      "K1f-tg"
+    ]
+  }
 }

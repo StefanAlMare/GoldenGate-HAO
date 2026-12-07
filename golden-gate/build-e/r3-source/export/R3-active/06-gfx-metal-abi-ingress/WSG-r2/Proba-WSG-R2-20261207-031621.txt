@@ -1,0 +1,43 @@
+[03:16:21] GG_WSG_R2 start 2026-12-07 03:16:21
+[03:16:21]   clang: Apple clang version 21.0.0 (clang-2100.1.1.101)
+[03:16:21] === pas 1: reconstrucție ingress instalat (așteptat 85bc6972)
+[03:16:21]   reconstruit 41952 B sha256 85bc6972b95d08e7 (pachet: 85bc6972b95d08e7)
+[03:16:21]   PROVENIENȚĂ: IDENTIC bit cu bit cu ingress-ul instalat
+[03:16:21] === pas 2: ingress r2 (sursa recuperată + ws_display_guard.c)
+[03:16:21]   ws_display_guard.c sha256 ee7715ee346936af
+[03:16:22]   COMPIL r2 OK 42896 B sha256 97dc51c765677741, semnătură OK
+[03:16:22]   dependențe: identice cu instalatul (nicio bibliotecă nouă)
+[03:16:22]   importuri noi față de instalat: __dyld_register_func_for_add_image _mach_task_self_ _vm_page_size _vm_protect 
+[03:16:22]   fără dispatch/pthread_create (selecția planificatorului rămâne pe firul principal)
+[03:16:22] === pas 3: proba privată
+[03:16:22]   COMPIL proba OK
+[03:16:22] === pas 4: MacBook (o singură parolă)
+[03:16:37]   GGWSG2 D activare: inainte=0 dupa-incarcare=1 multithread 0->0 offset =dlsym  => OK
+[03:16:37]   GGWSG2 A(loc verificat, struct C)->0x0 OK
+[03:16:37]   GGWSG2 B(loc verificat, C++ MetalContext)->PASTRAT OK
+[03:16:37]   GGWSG2 C(NULL)->0x0 OK
+[03:16:37]   GGWSG2 E(apelant neverificat, struct C)->PASTRAT (nativ) OK
+[03:16:37]   GGWSG2 contoare nulled=1 passed=2 raw_other=2 multithread=0
+[03:16:37]   GGWSG2 PASS
+[03:16:37]   COD_IESIRE 0
+[03:16:37]   jurnal: Timestamp               Ty Process[PID:TID]
+[03:16:37]   jurnal: 2026-12-07 03:16:30.111 Df gg_wsg2_probe[19634:cc9a8] GG_WS_CA_DISPLAY_GUARD INSTALLED r2 (QuartzCore 185CE95A, 1 verified site(s))
+[03:16:37]   jurnal: 2026-12-07 03:16:30.111 Df gg_wsg2_probe[19634:cc9a8] GG_WS_CA_DISPLAY_GUARD raw struct kept for caller QuartzCore+0xffff8008eea191ac (not a verified site)
+[03:16:37]   jurnal: 2026-12-07 03:16:30.111 Df gg_wsg2_probe[19634:cc9a8] GG_WS_CA_DISPLAY_GUARD NULLED native_display at prepare_one_filter (C callback struct, GG-ISS-025)
+[03:16:37]   jurnal: 2026-12-07 03:16:32.098 Df log[19646:cca10] [com.apple.log:] log run noninteractively, parent: 19628 (bash), args: '/usr/bin/log' 'show' '--start' '2026-12-07 03:16:29' '--style' 'compact' '--predicate' 'eventMessage CON
+[03:16:37]   rapoarte copiate în /Users/gg-user/Desktop/Golden/GG-FACETIME-R1/rapoarte/PB-20261207-031621: 14
+[03:16:37]     ExcUserFault_ReportCrashService-2026-12-06-232525.ips
+[03:16:37]     com.apple.cmio.registerassistantservice-2026-12-06-232454.ips
+[03:16:37]     WindowServer-2026-12-06-232343.ips
+[03:16:37]     com.apple.cmio.registerassistantservice-2026-12-07-010431.ips
+[03:16:37]     com.apple.cmio.registerassistantservice-2026-12-07-010520.ips
+[03:16:37]     ExcUserFault_ReportCrashService-2026-12-07-011236.ips
+[03:16:37]     ExcUserFault_ReportCrashService-2026-12-07-010316.ips
+[03:16:37]     com.apple.cmio.registerassistantservice-2026-12-07-010338.ips
+[03:16:37]     WindowServer-2026-12-07-010206.ips
+[03:16:37]     ExcUserFault_ReportCrashService-2026-12-07-010843.ips
+[03:16:37]     com.apple.cmio.registerassistantservice-2026-12-07-011434.ips
+[03:16:37]     com.apple.cmio.registerassistantservice-2026-12-07-011222.ips
+[03:16:37]     ExcUserFault_ReportCrashService-2026-12-07-011453.ips
+[03:16:37]     com.apple.cmio.registerassistantservice-2026-12-07-010204.ips
+[03:16:37] GG_WSG_R2 gata 2026-12-07 03:16:37

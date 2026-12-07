@@ -1,0 +1,40 @@
+[15:13:23] GG_PYSPAWN_R2t start 2026-12-07 15:13:23 țintă gg-user@192.0.2.10
+[15:13:28] === pas 0: stare
+[15:13:28]   core: libhao f0b0fdbf578e1746  identitate 0c8c395f7f5b69c2  hao-r 6a991597c2bdf20c
+[15:13:28]   full: libhao d8a7b8c54ca0d356  identitate 0c8c395f7f5b69c2  hao-r b41606dca50ccedb
+[15:13:29] PASS  core ≠ full (ARMPREF e în full)
+[15:13:29] PASS  ARMPREF doar în full
+[15:13:29] === pas 1: programele de probă (≤5 min)
+[15:14:19]   child-arm: semnătură validă
+[15:14:20]   child-bad: semnătură INVALIDĂ (In architecture: arm64)
+[15:14:23]   ținte: child-arm [arm64] child-x86 [x86_64] child-uni [x86_64 arm64]
+[15:14:23] === pas 2: pozitive (control = core, candidat = full)
+[15:14:24]   P1 python3.9: control [python3.9: posix_spawn: /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python: Undefi] candidat [PY-OK x86_64]
+[15:14:24] PASS  P1 python3 pornește prin candidat
+[15:14:24] INFO  P1 control reproduce defectul
+[15:14:25]   spawn → doar-ARM: control [rc=86 (Bad CPU type in executable)] candidat [rc=0 exit=7]
+[15:14:25] PASS  P spawn: candidatul lansează ținta ARM
+[15:14:25]   spawnp → doar-ARM: control [rc=86 (Bad CPU type in executable)] candidat [rc=0 exit=7]
+[15:14:25] PASS  P spawnp: candidatul lansează ținta ARM
+[15:14:25]   archpref → doar-ARM: control [rc=86 (Bad CPU type in executable)] candidat [rc=0 exit=7]
+[15:14:25] PASS  P archpref: candidatul lansează ținta ARM
+[15:14:25]   actions → doar-ARM: control [rc=86 (Bad CPU type in executable)] candidat [rc=0 exit=7]
+[15:14:25] PASS  P actions: candidatul lansează ținta ARM
+[15:14:25] === pas 3: negative de autorizare (trebuie neschimbate)
+[15:14:25]   N1 spawn → child-x86: control [rc=86 (Bad CPU type in executable)] candidat [rc=86 (Bad CPU type in executable)]
+[15:14:25] PASS  N1 neschimbat
+[15:14:26]   N2 spawn → child-uni: control [rc=86 (Bad CPU type in executable)] candidat [rc=86 (Bad CPU type in executable)]
+[15:14:26] PASS  N2 neschimbat
+[15:14:26]   N3 mixed → child-arm: control [rc=0 exit=7] candidat [rc=0 exit=7]
+[15:14:26] PASS  N3 neschimbat
+[15:14:26]   N4 none → child-arm: control [rc=0 exit=7] candidat [rc=0 exit=7]
+[15:14:26] PASS  N4 neschimbat
+[15:14:26]   N3b mixed → child-x86: control [rc=0 exit=7] candidat [rc=0 exit=7]
+[15:14:26] PASS  N3b neschimbat
+[15:14:27]   N5 semnătură invalidă: control fără preferință [rc=0 exit=126]  candidat cu arm64 [rc=0 exit=126]  control cu arm64 [rc=86 (Bad CPU type in executable)]
+[15:14:27] PASS  N5 candidatul cu preferința arm64 = ruta normală (aceeași verificare de identitate)
+[15:14:27] PASS  N5 ținta cu semnătură invalidă rămâne refuzată [rc=0 exit=126]
+[15:14:27] PASS  R1 regresie C arm64
+[15:14:27] 
+[15:14:27] REZULTAT PYSPAWN-R2t: PASS=15 FAIL=0 INFO=1
+[15:14:27] GG_PYSPAWN_R2t gata 2026-12-07 15:14:27

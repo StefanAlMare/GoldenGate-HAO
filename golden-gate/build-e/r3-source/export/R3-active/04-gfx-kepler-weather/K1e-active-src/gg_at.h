@@ -1,0 +1,3 @@
+#define GG_AT_TEXEL at_texel_format_rgba8_unorm
+#define GG_AT_BLOCK at_block_format_astc_8x8_ldr
+#define GG_AT_ALPHA at_alpha_not_premultiplied

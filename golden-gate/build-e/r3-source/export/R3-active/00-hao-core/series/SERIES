@@ -1,0 +1,11 @@
+# GG-R3 libhao: hao-runtime e0422273 (git archive, tar.gz sha256 be131f4c53cc6230a53c22d1419fceae5d9004ed7e1096524b2c3c610a3c3683)
+# patch -p1, în ordine. Digest arbore = sha256 al listei „sha256sum” a fișierelor sortate (find . -type f | sort).
+# base 4cf65e7619c891dfa7e546cfe5e6b8dc9b36401c0f4c2b9b2c415223d7750b53
+01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff   22212cb29089b197df299d2a5d0bf7707e2ac191bde3a20da2411b733903c446  GG-CORE-XCRUN-MAIN r1 + GG-CORE-DYLD-IMAGE-VERSIONS r2 (identic cu dc4bd934)
+02-MODA-R1R2-ROUTED-DYLD.patch           64bd83ffc58ba75043036d8bc31bf95f0c0837911bca52178fb05a761c03cf3d  GG-CORE-ROUTED-DYLD r1+r2 (contract complet; jumătatea process_identity.c = cea din identitatea 0c8c395f)
+03-AGGSPI-ORDER-r1.patch                 64ec82fb093fca1ed47130d040b7b5e31f75b22f4d70d002ee52718e7d544376  GG-CORE-AGGSPI-ORDER r1 (doar rândul _SFProcessCanShareURL)  [= R1b-GG-AGGSPI-R1.patch 551e35d5, diferă doar data din antet; conținut identic]
+# core d8036ee6be3dd5a95d0cbd8b7ef322ae32fdd46de780cb68a6da9b95dd5c6e70
+04-UNRESOLVED-DATA-r1.patch              60bfdd2301fbf0556754911f96ec174188ecc1c76de4214b0b77258d96f0c00a  GG-CORE-UNRESOLVED-DATA r1 (= gg.pl din NSURL-R2d aplicat pe core; doar runtime.c)
+05-SPAWN-ARMPREF-r1.patch                4d7b10f836aa1e2e8a2fff72fc4a83927c706b2a81b06f2e6f1ae7eb6ab6633e  GG-CORE-SPAWN-ARMPREF r1 (spawn_pref.c/.h + runtime.c)
+# full c8fca352a21aae9354fcf1e467a64e8424784d891e626fc353e5ce88752c4a6f
+# 04 și 05 intră în imaginea finală DOAR dacă NSURL-R2d, respectiv PYSPAWN-R2, trec pe candidatul full.

@@ -1,0 +1,60 @@
+=== GG-METAL-KEPLER-R1 — construire și verificare offline 2026-12-05 03:25:25 +0200 ===
+
+=== 1. INTEGRITATEA SURSELOR (MANIFEST.sha256) ===
+toate fișierele corespund (34)
+OK  kepler/Encoder.m = b28f1da09b911dcd… (encoderul validat pe E la 04.12, byte cu byte)
+OK  payload/libmetal-framebuffer.dylib = 50d01dadc4be156f… (lowererul D folosit în A/B de pe E)
+OK  payload/Probe.metallib = f707fade288f198b… (biblioteca oracolului numeric R12)
+OK  baseline/src/native_bundle_identity.gg.c = ebefc1c82fa27202… (sursa g2 instalată)
+Diferența identității față de g2 (3 locuri: include, condiția de ieșire, apelul gg_kepler_admit):
++#include "gg_kepler_activation.h"
+-        atomic_load_explicit(&gg_archive_ready,memory_order_acquire)) return;
++        atomic_load_explicit(&gg_archive_ready,memory_order_acquire) &&
++        atomic_load_explicit(&gg_kepler_state,memory_order_acquire)!=0) return;
++    /* KEPLER-R1: the validated framebuffer encoder, at this same boundary, after the converter and the
++     * guard, under the same reentrancy key, once per process, before any device exists here. */
++    if (atomic_load_explicit(&gg_graphics_ready,memory_order_acquire)) gg_kepler_admit();
+identic cu g2: archive_guard.h
+identic cu g2: archive_policy.h
+identic cu g2: signature.h
+identic cu g2: gg_archive_activation.h
+identic cu g2: gg_cache_provider.h
+identic cu g2: oslog.c
+identic cu g2: process_identity.c
+
+=== 2. TOOLCHAIN ===
+clang: Apple clang version 21.0.0 (clang-2100.1.1.101); swiftc: swift-driver version: 1.148.6 Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101); sdk=MacOSX26.5.sdk
+
+=== 3. IDENTITATE: g2 (reproducere) și K1 (aceleași flaguri ca R3) ===
+base: libhao_identity sha256=b406e298469acc0801dcf04799bd16331cdd2ae94c0f20467710a280f13eb1c6 octeți=106544 avertismente=0
+k1: libhao_identity sha256=2de9bb6b6c8c3126c1d18fae4a635d61973755416f70b1933165839ec2c83b5a octeți=106752 avertismente=0
+REPRODUCERE g2 (b406e298…): DA
+K1: exporturi IDENTICE cu g2 (17)
+K1: dependențe IDENTICE cu g2: @rpath/libhao_identity.dylib /usr/lib/libobjc.A.dylib /usr/lib/libSystem.B.dylib 
+K1: simboluri externe NOI: _geteuid _lstat$INODE64 
+K1: simboluri externe DISPĂRUTE: 
+K1: marcaje: GG_E_KEPLER ADMISSION armed=%d result=%d|GG_E_KEPLER DISABLED env=GG_KEPLER_DISABLE|GG_E_KEPLER REFUSED reason=identity_path|GG_E_KEPLER REFUSED reason=library_missing_or_unsafe dir=%s|GG_E_KEPLER REFUSED reason=open %s|GG_E_R2_ARCHIVE ADMISSION factory=%u %s=%u release=%d|libGGKeplerFramebuffer.dylib|
+
+=== 4. BIBLIOTECA HAO libGGKeplerFramebuffer.dylib (Encoder.m verbatim + KeplerHAO.m) ===
+libGGKeplerFramebuffer sha256=76a9341a459d1b93a256ab41000ca81b63b5372e047c49ec5bef4285c3d38f30 octeți=92432 avertismente=0
+exporturi: _GGFramebufferFunction _GGFramebufferVertexFunction _gg_hao_kepler_arm _gg_hao_kepler_bindings _gg_hao_kepler_pipelines _gg_hao_kepler_ready _gg_hao_kepler_state _gg_kepler_fprintf 
+dependențe: /usr/lib/hao/libGGKeplerFramebuffer.dylib /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation /System/Library/Frameworks/Metal.framework/Versions/A/Metal /usr/lib/libobjc.A.dylib /usr/lib/libSystem.B.dylib /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation 
+Encoderul apelează doar GGFramebuffer* (rezolvat din lowererul verificat): DA
+constructori statici în Kepler: 0 (așteptat 0)
+lowerer copiat: sha256=50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b
+--- coliziunea FBState și Intel (verificare punctuală cerută) ---
+clase ObjC în Kepler: _OBJC_CLASS_$_GGK1FBState ; în lowerer: _OBJC_CLASS_$_FBState 
+coliziune de nume de clasă între Kepler și lowerer: NU (FBState din Encoder.m redenumit la compilare GGK1FBState; sursa rămâne byte cu byte)
+lowererul D numește clasa Intel MTLIGAccelDevice de 1 ori (inițializatorul lui o agață la încărcare doar dacă există deja; dacă NSClassFromString dă nil, sare — verificat în dezasamblare)
+K1b: Kepler salvează metodele MTLIGAccelDevice înainte de lowerer și le pune înapoi după (fără refuzul result=6 din K1): DA
+
+=== 5. SONDE PENTRU MACBOOK (nu se instalează) ===
+sonda: dependențe la pornire: /usr/lib/libSystem.B.dylib (fără Metal/Foundation/AppKit: DA)
+gg_k1_probe sha256=ba3e86129d516660… ; libGGK1Catalog sha256=cb68fcf819b4f1c5…
+
+=== 6. DISCUL GOLDEN (doar citire, dacă e montat) ===
+volumul /Volumes/GoldenGate-E-R6 nu este montat; partea 6 sărită (nu se montează nimic).
+
+GG_K1_BUILD_PASS — candidat construit în /Users/gg-user/Desktop/Golden/GG-METAL-KEPLER-R1-Candidat/build (NEINSTALAT).
+Validarea pe GPU (GT 650M + HD 4000) cere MacBook-ul: comanda de probă izolată urmează; nu s-a scris nimic pe discul Golden.
+Raport: /Users/gg-user/Desktop/Golden/GG-METAL-KEPLER-R1-Rapoarte/Construire-20261205-032525.txt

@@ -36,4 +36,8 @@
 | `GG-PATCH-FS-FAT-001` | storage.filesystem — Candidat rută drivere kernel FAT/exFAT | `STUDY` | 34, 34A |
 | `GG-PATCH-FS-NTFS-001` | storage.filesystem — Cercetare compatibilitate NTFS / FSKit | `STUDY` | 34, 39A |
 
-[Checkpoint R3](../build-e/CHECKPOINT-20261207-R3.ro.md) · [Inventar de surse și publicare](../build-e/r3-source/README.ro.md). Nu activa automat. Fără distribuție binare Apple sau payload-uri private. G5 necesită aprobare Cryptex distinctă. Istoric R1: [index anterior](https://github.com/StefanAlMare/GoldenGate-HAO/blob/f8f10ab640b20120825ba9dcad5addd2b947cc1f/golden-gate/patch-registry/PATCHES.ro.md).
+[Checkpoint R3](../build-e/CHECKPOINT-20261207-R3.ro.md) · [Surse R3 și dovezi publicate](../build-e/r3-source/README.ro.md). Nu activa automat. Fără distribuție binare Apple sau payload-uri private. G5 necesită aprobare Cryptex distinctă. Istoric R1: [index anterior](https://github.com/StefanAlMare/GoldenGate-HAO/blob/f8f10ab640b20120825ba9dcad5addd2b947cc1f/golden-gate/patch-registry/PATCHES.ro.md).
+
+## Publicarea surselor — 7 decembrie 2026
+
+[Exportul verificat R3](../build-e/r3-source/README.ro.md) este legat de toate cele 16 intervenții active raportate. Seria originală de cinci patch-uri, AGGSPI, modulele, bonurile build și testele anonimizate sunt publicate. Vezi [manifestul surselor](../build-e/r3-source/export/SOURCE-MANIFEST.json) și [limitele](../build-e/r3-source/export/MISSING.md). Registrul executorului de la 18:45 include doi candidați R4 neinstalați suplimentari (RTL și K1f-tg); numărătorile și stările fizice R3 rămân neschimbate. Fără activare automată.

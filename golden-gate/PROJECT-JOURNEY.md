@@ -46,9 +46,11 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 | xcrun, genuine ARM64 LTO, CLT Python | Xcode Cmd+B / SwiftPM, second boot and recovery |
 | Independent HAO update, 958 AOT v10 caches regenerated | USB installer / APFS coexistence and native OTA |
 
-**51 PASS / 2 FAIL / 4 INFO** (both failures attributed to test-script errors; corrected rerun pending). **16 local active interventions**, 3 uninstalled candidates; 69 canonical tracked entries, 17 scoped physical closures, not a compatibility percentage. OCLP, PSP, EFI and Cryptex unchanged in the reported R3 transaction.
+**51 PASS / 2 FAIL / 4 INFO** (both failures attributed to test-script errors; corrected rerun pending). **16 local active interventions**, 3 uninstalled candidates at 16:35; 69 canonical tracked entries, 17 scoped physical closures, not a compatibility percentage. OCLP, PSP, EFI and Cryptex unchanged in the reported R3 transaction.
 
-[Full R3 checkpoint](build-e/CHECKPOINT-20261207-R3.md) · [Source availability — partial](build-e/r3-source/README.md) · [What is still open](governance/ISSUES.md)
+**R3 source publication:** the reviewed export is now available in the repository: original five-patch HAO series, modules, interface data, definitions, build/integration scripts, and sanitized acceptance receipts, mapped to all 16 active interventions. 300/300 original file hashes passed; offline base/core/full tree digests match. The exact lowerer source and some rebuild/dependency evidence remain open. No installer or new physical acceptance is claimed.
+
+[Full R3 checkpoint](build-e/CHECKPOINT-20261207-R3.md) · [R3 original sources and evidence](build-e/r3-source/README.md) · [What is still open](governance/ISSUES.md)
 
 ![R3 register](images/project/progress-en.svg)
 

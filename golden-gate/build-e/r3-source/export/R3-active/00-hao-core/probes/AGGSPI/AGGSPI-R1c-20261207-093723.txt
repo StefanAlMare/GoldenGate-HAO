@@ -1,0 +1,72 @@
+GG_AGGSPI_R1c start 2026-12-07 09:37:23
+[09:37:29] === pas 1: candidatul rămas din R1b
+[09:37:30] libhao instalat dc4bd9346b939bfd | candidat dcae74eea29fc2b4 (4719504 B) | R2 probat 08026b68f401a7ae
+[09:37:31] PASS  hao-r se leagă de libhao-ul privat (rpath /Users/gg-user/Developer/GG-AGGSPI-R1/priv)
+[09:37:31] PASS  candidatul conține semnătura corectată
+[09:37:31] 
+[09:37:31] === pas 2: probe (fiecare rulare ≤20 s)
+[09:37:31] compilez programul de probă (x86_64)
+[09:38:29] compilez programul de probă (arm64)
+[09:39:30] compilat: oracol x86_64 + arm64
+[09:39:30] rulez ORACOLUL (x86_64 nativ)
+[09:39:30] --- ORACOL (rc=0)
+[09:39:30]   REZ pid EGAL
+[09:39:30]   REZ euid EGAL
+[09:39:30]   REZ share cale0 token-propriu=1
+[09:39:30]   REZ share cale0 token-zero=1
+[09:39:30]   REZ share cale1 token-propriu=1
+[09:39:30]   REZ share cale1 token-zero=1
+[09:39:30]   REZ share cale2 token-propriu=1
+[09:39:30]   REZ share cale2 token-zero=1
+[09:39:30]   REZ share cale3 token-propriu=1
+[09:39:30]   REZ share cale3 token-zero=1
+[09:39:31]   REZ share cale4 token-propriu=1
+[09:39:31]   REZ share cale4 token-zero=1
+[09:39:31]   REZ tcc camera token-propriu=1
+[09:39:31]   REZ tcc camera token-zero=1
+[09:39:31]   REZ SFARSIT
+[09:39:31] rulez CONTROLUL (arm64 prin HAO instalat)
+[09:39:31] --- CONTROL (semnal 11): 0 linii
+[09:39:31] INFO  control ≠ oracol: defectul reprodus cu HAO instalat
+[09:39:31]     1,15d0
+[09:39:31]     < REZ pid EGAL
+[09:39:31]     < REZ euid EGAL
+[09:39:31]     < REZ share cale0 token-propriu=1
+[09:39:31]     < REZ share cale0 token-zero=1
+[09:39:31]     < REZ share cale1 token-propriu=1
+[09:39:31]       #13 0 ?
+[09:39:31]     hao[p-arm64:19208]: signal 11 (code 1, addr 0x1f500000210) given up: SIG_DFL, the faulting instruction resumed in user space to fault again (no __sigreturn)
+[09:39:31] rulez CANDIDATUL (arm64 prin hao privat)
+[09:39:31] --- CANDIDAT (rc=0)
+[09:39:31]   REZ pid EGAL
+[09:39:31]   REZ euid EGAL
+[09:39:31]   REZ share cale0 token-propriu=1
+[09:39:31]   REZ share cale0 token-zero=1
+[09:39:31]   REZ share cale1 token-propriu=1
+[09:39:31]   REZ share cale1 token-zero=1
+[09:39:31]   REZ share cale2 token-propriu=1
+[09:39:31]   REZ share cale2 token-zero=1
+[09:39:31]   REZ share cale3 token-propriu=1
+[09:39:31]   REZ share cale3 token-zero=1
+[09:39:31]   REZ share cale4 token-propriu=1
+[09:39:31]   REZ share cale4 token-zero=1
+[09:39:31]   REZ tcc camera token-propriu=1
+[09:39:31]   REZ tcc camera token-zero=1
+[09:39:32]   REZ SFARSIT
+[09:39:32] PASS  candidat IDENTIC cu oracolul nativ: 15 linii (share pozitiv/negativ, token zero, pid/euid, TCC)
+[09:39:32] INFO  la share oracolul dă doar: 1 
+[09:39:32] PASS  a doua rulare a candidatului: identică
+[09:39:45] PASS  C arm64 prin hao privat
+[09:39:45] 
+[09:39:45] === pas 3: livrabile
+[09:39:46]   GG_AGGSPI_R1_LIBHAO_SHA256=dcae74eea29fc2b4458d24e8f6873aa0cfdd3f88132405257d45ae1e885c4a14
+[09:39:46]   GG_AGGSPI_R1_BASE=MODA-R2 (680bbd02 + GG-MODA-R1R2-complet.patch 64bd83ff; R2 control 08026b68 reprodus)
+[09:39:46]   GG_AGGSPI_R1_IDENTITY_SHA256=0c8c395f7f5b69c27c98b67d60a9a81d9177ef90232ac7ac738a666b9e10ea85
+[09:39:46]   GG_AGGSPI_R1_PATCH_SHA256=551e35d5c2797bccae306119c2f49e964d68ed31b134c104989fec1cbd4a398d
+[09:39:46]   GG_AGGSPI_R1_SRC=Users/gg-user/Developer/GG-AGGSPI-R1/priv
+[09:39:46] 
+[09:39:46] REZULTAT AGGSPI-R1c: PASS=5 FAIL=0 INFO=2
+[09:39:46] rămâne pe MacBook: priv/libhao.dylib priv/libhao_identity.dylib GG-AGGSPI-R1.patch sha.txt 
+[09:39:46] GG_AGGSPI_R1c_END
+hash-uri: /Users/gg-user/Desktop/Golden/GG-AGGSPI-R1/sha-AGGSPI-R1.txt
+GG_AGGSPI_R1c gata 2026-12-07 09:39:46

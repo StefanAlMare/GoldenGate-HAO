@@ -1,0 +1,89 @@
+[14:44:07] GG_PYSPAWN_R2t start 2026-12-07 14:44:07 țintă gg-user@192.0.2.10
+[14:59:07] /Users/gg-user/Desktop/Golden/GG-PYSPAWN-R1/GG-PYSPAWN-R2t-Teste.command: linie 109: 98034 Alarm clock: 14            perl -e 'alarm shift; exec @ARGV' 900 ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=20 "$TARGET" '/bin/bash -s' <<'REMOTE'
+[14:59:07] export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+[14:59:07] t(){ perl -e 'my $s=shift; my $p=fork; if(!$p){setpgrp(0,0); exec @ARGV or exit 127} $SIG{ALRM}=sub{kill "KILL",-$p; exit 124}; alarm $s; waitpid $p,0; my $r=$?; exit(($r & 127) ? 128+($r & 127) : $r>>8)' "$@"; }
+[14:59:07] PASS=0; FAIL=0; INFO=0
+[14:59:07] ok(){ PASS=$((PASS+1)); echo "PASS  $*"; }; ko(){ FAIL=$((FAIL+1)); echo "FAIL  $*"; }; inf(){ INFO=$((INFO+1)); echo "INFO  $*"; }
+[14:59:07] M="$HOME/Developer/GG-PYSPAWN-R2t"; G="$HOME/Developer/GG-R3/priv"; H0="$G/core/hao-r"; H1="$G/full/hao-r"
+[14:59:07] fin(){ cd "$HOME" && rm -rf "${M:?}"; echo; echo "REZULTAT PYSPAWN-R2t: PASS=$PASS FAIL=$FAIL INFO=$INFO"; exit 0; }
+[14:59:07] stop(){ ko "STOP: $1"; fin; }
+[14:59:07] SDK=$(ls -d /Library/Developer/CommandLineTools/SDKs/MacOSX27*.sdk 2>/dev/null | tail -1); [ -n "$SDK" ] || SDK=$(xcrun --sdk macosx --show-sdk-path 2>/dev/null)
+[14:59:07] PYF=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9
+[14:59:07] echo "=== pas 0: stare"
+[14:59:07] b=$(pgrep -f 'Developer/GG-(NSURL|AGGSPI|MODA|A-SEC|R3)/|cc1.*GG-' | tr '\n' ' '); [ -z "${b// /}" ] || stop "o compilare GG rulează încă (pid $b): rulează testele după ea"
+[14:59:07] for f in "$H0" "$H1" "$G/core/libhao.dylib" "$G/full/libhao.dylib" "$PYF/bin/python3.9"; do [ -e "$f" ] || stop "lipsește $f (GG-R3-Build a terminat?)"; done
+[14:59:07] for v in core full; do echo "  $v: libhao $(shasum -a 256 "$G/$v/libhao.dylib" | cut -c1-16)  identitate $(shasum -a 256 "$G/$v/libhao_identity.dylib" | cut -c1-16)  hao-r $(shasum -a 256 "$G/$v/hao-r" | cut -c1-16)"; done
+[14:59:07] [ "$(shasum -a 256 "$G/core/libhao.dylib" | cut -c1-16)" != "$(shasum -a 256 "$G/full/libhao.dylib" | cut -c1-16)" ] && ok "core ≠ full (ARMPREF e în full)" || stop "core și full sunt identice"
+[14:59:07] LC_ALL=C grep -q -a 'arm64 preference passed as x86_64' "$G/full/libhao.dylib" && ! LC_ALL=C grep -q -a 'arm64 preference passed as x86_64' "$G/core/libhao.dylib" && ok "ARMPREF doar în full" || ko "marcajul ARMPREF nu e unde trebuie"
+[14:59:07] rm -rf "$M"; mkdir -p "$M/pb" && cd "$M" || stop "nu pot crea $M"
+[14:59:07] echo "=== pas 1: programele de probă (≤5 min)"
+[14:59:07] cat > sp.c <<'C'
+[14:59:07] #include <spawn.h>
+[14:59:07] #include <stdio.h>
+[14:59:07] #include <string.h>
+[14:59:07] #include <fcntl.h>
+[14:59:07] #include <sys/wait.h>
+[14:59:07] #include <mach/machine.h>
+[14:59:07] extern char **environ;
+[14:59:07] int main(int argc, char **argv)
+[14:59:07] {
+[14:59:07]     if (argc < 3) return 2;
+[14:59:07]     const char *m = argv[1];
+[14:59:07]     posix_spawnattr_t a; posix_spawnattr_init(&a);
+[14:59:07]     posix_spawn_file_actions_t fa, *pfa = NULL;
+[14:59:07]     size_t oc = 0;
+[14:59:07]     cpu_type_t arm = CPU_TYPE_ARM64, two[2] = {CPU_TYPE_ARM64, CPU_TYPE_X86_64};
+[14:59:07]     cpu_subtype_t e = CPU_SUBTYPE_ARM64E;
+[14:59:07]     if (!strcmp(m, "spawn") || !strcmp(m, "spawnp") || !strcmp(m, "actions")) posix_spawnattr_setbinpref_np(&a, 1, &arm, &oc);
+[14:59:07]     else if (!strcmp(m, "archpref")) posix_spawnattr_setarchpref_np(&a, 1, &arm, &e, &oc);
+[14:59:07]     else if (!strcmp(m, "mixed")) posix_spawnattr_setbinpref_np(&a, 2, two, &oc);
+[14:59:07]     if (!strcmp(m, "actions")) { posix_spawn_file_actions_init(&fa); posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0); pfa = &fa; }
+[14:59:07]     pid_t pid;
+[14:59:07]     int r = !strcmp(m, "spawnp") ? posix_spawnp(&pid, argv[2], pfa, &a, argv + 2, environ)
+[14:59:07]                                  : posix_spawn(&pid, argv[2], pfa, &a, argv + 2, environ);
+[14:59:07]     if (r) { printf("REZ rc=%d (%s)\n", r, strerror(r)); return 0; }
+[14:59:07]     int st; waitpid(pid, &st, 0);
+[14:59:07]     printf("REZ rc=0 %s=%d\n", WIFEXITED(st) ? "exit" : "semnal", WIFEXITED(st) ? WEXITSTATUS(st) : WTERMSIG(st));
+[14:59:07]     return 0;
+[14:59:07] }
+[14:59:07] C
+[14:59:07] printf '#include <stdio.h>\nint main(void){puts("GG-CHILD-OK");return 7;}\n' > ch.c
+[14:59:07] printf '#include <stdio.h>\nint main(void){puts("GG-C-OK");return 0;}\n' > c.c
+[14:59:07] t 180 clang -arch arm64 -isysroot "$SDK" sp.c -o sp || stop "sp"
+[14:59:07] t 120 clang -arch arm64 -isysroot "$SDK" ch.c -o child-arm || stop "child-arm"
+[14:59:07] t 120 clang -arch x86_64 -isysroot "$SDK" ch.c -o child-x86 || stop "child-x86"
+[14:59:07] t 120 clang -arch arm64 -arch x86_64 -isysroot "$SDK" ch.c -o child-uni || stop "child-uni"
+[14:59:07] t 120 clang -arch arm64 -isysroot "$SDK" c.c -o c-arm || stop "c-arm"
+[14:59:07] cp child-arm pb/gg-child-arm; cp child-arm child-bad
+[14:59:07] # semnătură invalidă: un octet din __TEXT,__cstring („GG-CHILD-OK” → „GG-CHILD-OX”) schimbat DUPĂ semnare
+[14:59:07] perl -pi -e 's/GG-CHILD-OK/GG-CHILD-OX/' child-bad
+[14:59:07] codesign -v child-arm >/dev/null 2>&1 && echo "  child-arm: semnătură validă"; codesign -v child-bad >/dev/null 2>&1 && stop "child-bad are încă semnătură validă" || echo "  child-bad: semnătură INVALIDĂ ($(codesign -v child-bad 2>&1 | tail -1 | cut -c1-120))"
+[14:59:07] echo "  ținte: child-arm [$(lipo -archs child-arm)] child-x86 [$(lipo -archs child-x86)] child-uni [$(lipo -archs child-uni)]"
+[14:59:07] F="$(pwd -P)"
+[14:59:07] r(){ local h=$1; shift; t 20 "$h" -- "$@" 2>&1 | grep '^REZ' | tail -1 | cut -c5-; }
+[14:59:07] echo "=== pas 2: pozitive (control = core, candidat = full)"
+[14:59:07] oc=$(t 20 "$H0" -- "$PYF/bin/python3.9" -c 'print("PY-OK")' 2>&1 | grep -v 'unresolved import' | tail -1); on=$(t 20 "$H1" -- "$PYF/bin/python3.9" -c 'import platform;print("PY-OK",platform.machine())' 2>&1 | grep -v 'unresolved import' | tail -1)
+[14:59:07] echo "  P1 python3.9: control [$(printf '%s' "$oc" | cut -c1-160)] candidat [$on]"
+[14:59:07] case "$on" in PY-OK*) ok "P1 python3 pornește prin candidat";; *) ko "P1 python3 prin candidat: $on";; esac
+[14:59:07] printf '%s' "$oc" | grep -q 'Undefined error: 0' && inf "P1 control reproduce defectul" || inf "P1 control: $oc"
+[14:59:07] for m in spawn spawnp archpref actions; do
+[14:59:07]   tg="$F/child-arm"; [ $m = spawnp ] && tg=gg-child-arm
+[14:59:07]   c=$(PATH="$F/pb:$PATH" r "$H0" ./sp $m "$tg"); n=$(PATH="$F/pb:$PATH" r "$H1" ./sp $m "$tg")
+[14:59:07]   echo "  $m → doar-ARM: control [$c] candidat [$n]"
+[14:59:07]   [ "$n" = "rc=0 exit=7" ] && ok "P $m: candidatul lansează ținta ARM" || ko "P $m: candidat [$n]"
+[14:59:07] done
+[14:59:07] echo "=== pas 3: negative de autorizare (trebuie neschimbate)"
+[14:59:07] for cs in "N1 spawn child-x86" "N2 spawn child-uni" "N3 mixed child-arm" "N4 none child-arm" "N3b mixed child-x86"; do
+[14:59:07]   set -- $cs; c=$(r "$H0" ./sp $2 "$F/$3"); n=$(r "$H1" ./sp $2 "$F/$3")
+[14:59:07]   echo "  $1 $2 → $3: control [$c] candidat [$n]"
+[14:59:07]   [ -n "$c" ] && [ "$c" = "$n" ] && ok "$1 neschimbat" || ko "$1 diferă"
+[14:59:07] done
+[14:59:07] b0=$(r "$H0" ./sp none "$F/child-bad"); b1=$(r "$H1" ./sp spawn "$F/child-bad"); b2=$(r "$H0" ./sp spawn "$F/child-bad")
+[14:59:07] echo "  N5 semnătură invalidă: control fără preferință [$b0]  candidat cu arm64 [$b1]  control cu arm64 [$b2]"
+[14:59:07] [ -n "$b0" ] && [ "$b0" = "$b1" ] && ok "N5 candidatul cu preferința arm64 = ruta normală (aceeași verificare de identitate)" || ko "N5 candidatul diferă de ruta normală"
+[14:59:07] case "$b1" in "rc=0 exit=7") inf "N5 ruta normală (HaoExec + HAO instalat) rulează ținta cu semnătură invalidă și fără preferință: verificarea nu e a acestei rețete; preferința nu adaugă acces";; *) ok "N5 ținta cu semnătură invalidă rămâne refuzată [$b1]";; esac
+[14:59:07] o=$(t 20 "$H1" -- "$F/c-arm" 2>&1 | tail -1); [ "$o" = GG-C-OK ] && ok "R1 regresie C arm64" || ko "R1 C arm64: $o"
+[14:59:07] fin
+[14:59:07] REMOTE
+[14:59:07] 
+[14:59:07] GG_PYSPAWN_R2t gata 2026-12-07 14:59:07

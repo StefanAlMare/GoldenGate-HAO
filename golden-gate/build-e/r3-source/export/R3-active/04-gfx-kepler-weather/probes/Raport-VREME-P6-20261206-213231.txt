@@ -1,0 +1,41 @@
+GG_VREME_P6 start 2026-12-06 21:32:31
+=== pas 0: verificări (≤30 s)
+[21:32:31] verific MacBook-ul prin SSH
+[21:32:35] iMac: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+=== pas 1: construire pe iMac (≤90 s)
+[compilare] avertismente: 0
+[21:32:35] construit: ramp x86_64 4b042d5f
+[21:32:36] pornit pe MacBook (pid 12802); aștept prima linie (maximum 30 s)
+[21:32:41] test de viață trecut
+VIATA_VP6 2026-12-06 21:32:36 pid 12802
+[21:32:36] === pas 2: rulare pe MacBook (≤60 s)
+[21:32:36] sistem: 27.2.1 (26B131); libhao dc4bd934
+[21:32:36] instalat /usr/lib/hao/libhao.dylib: dc4bd9346b93
+[21:32:36] instalat /usr/lib/hao/libhao_identity.dylib: 0c8c395f7f5b
+[21:32:36] instalat /usr/lib/hao/libGGKeplerFramebuffer.dylib: 5010f7426be5
+[21:32:37] instalat /usr/lib/hao/libmetal-framebuffer.dylib: 50d01dadc4be
+[21:32:37] programul: rc=1 în 0 s
+[21:32:37]   NVIDIA GeForce GT 650M (GeForce):
+[21:32:37]     [Managed, bytesPerImage 0] sursa felia 1: PASS (1024, primul 4000) | vedere 1D: PASS (1024, primul 4000, clasa NVMTLTexture) | vedere 1DArray: PASS (1024)
+[21:32:37]       metoda lipsește; adaptor adăugat: PASS (1024)
+[21:32:37]     [Managed, bytesPerImage 2048] sursa felia 1: PASS (1024, primul 4000) | vedere 1D: PASS (1024, primul 4000, clasa NVMTLTexture) | vedere 1DArray: PASS (1024)
+[21:32:37]       native5: PASS (1024) | adaptor ca rezervă: PASS (1024)
+[21:32:37]     [Shared, bytesPerImage 2048] sursa felia 1: PASS (1024, primul 4000) | vedere 1D: PASS (1024, primul 4000, clasa NVMTLTexture) | vedere 1DArray: PASS (1024)
+[21:32:37]       native5: PASS (1024) | adaptor ca rezervă: PASS (1024)
+[21:32:37]   Intel HD Graphics 4000 (Intel):
+[21:32:37]     [Managed, bytesPerImage 0] sursa felia 1: PASS (1024, primul 4000) | vedere 1D: FAIL (0, primul 3c00, clasa MTLIGAccelTexture) | vedere 1DArray: FAIL (0)
+[21:32:37]       native5: FAIL (-1) | adaptor ca rezervă: FAIL (0)
+[21:32:37]     [Managed, bytesPerImage 2048] sursa felia 1: PASS (1024, primul 4000) | vedere 1D: FAIL (0, primul 3c00, clasa MTLIGAccelTexture) | vedere 1DArray: FAIL (0)
+[21:32:37]       native5: FAIL (-1) | adaptor ca rezervă: FAIL (0)
+[21:32:37]     [Shared, bytesPerImage 2048] sursa felia 1: PASS (1024, primul 4000) | vedere 1D: FAIL (0, primul 3c00, clasa MTLIGAccelTexture) | vedere 1DArray: FAIL (0)
+[21:32:37]       native5: FAIL (-1) | adaptor ca rezervă: FAIL (0)
+[21:32:37]   UUID Weather arm64 e4c0f7d8
+[21:32:37]   UUID Weather arm64 e68a2c31
+[21:32:37]   UUID Weather x86_64 7144ebae
+[21:32:37]   REZULTAT GeForce PASS, Intel FAIL
+[21:32:37] REZULTAT P6: GeForce PASS, Intel FAIL
+[21:32:37] dovezi: 4 KB
+[21:32:37] GG_VP6_REMOTE_END
+[21:32:46] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-P6-20261206-213231.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_P6_END 2026-12-06 21:32:47

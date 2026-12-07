@@ -31,6 +31,7 @@ Checkpoint 7 decembrie 2026, 16:35 EET (R3). Orele sunt ora României când sunt
 | 2026-12-06, seara–2026-12-07 00:14 | Calificare R3 | MODA-R2, K1e, X97, G4/G5 raportate la stadii private; Safari, FaceTime, Partajează și Dock urmărite separat. R3 neconstruit, calificare securitate obligatorie. [Checkpoint](CHECKPOINT-20261207.ro.md) |
 | 2026-12-07 11:38–15:25 EET | Calificare R3 | Proprietarul aprobă noul upstream cu reparațiile demonstrate; build privat 25/0, MODA 20/0, AGGSPI 12/0, NSURL 14/0, Python 15/0, Dock 14/0; preflight PASS. |
 | 2026-12-07 15:40–16:35 EET | R3 fizic | 3E52E2F0 boot/login, 51 PASS / 2 FAIL script / 4 INFO; 958 AOT v10; 16 intervenții locale active, 3 candidați. [Checkpoint R3](CHECKPOINT-20261207-R3.ro.md). |
+| 2026-12-07, export 18:45 EET | Publicare surse R3 | Arhivă originală 300/300 verificări; seria exactă de cinci patch-uri reproduce arborii base/core/full offline. Module, definiții, teste și bonuri anonimizate publicate cu limite lowerer/rebuild explicite; candidații R4 separați. [Surse](r3-source/README.ro.md). |
 
 [Dosarul K1c](ICON-PERSISTENCE-K1c.ro.md).
 

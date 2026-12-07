@@ -1,0 +1,91 @@
+GG_R3DOCK start 2026-12-07 15:15:20
+[15:15:20] verific MacBook-ul prin SSH
+[15:16:03] pornit pe MacBook (pid 73357); aștept prima linie (maximum 30 s)
+[15:16:09] test de viață trecut
+VIATA_R3DOCK 2026-12-07 15:16:04 pid 73357
+[15:16:04] === pas 0: stare (≤30 s)
+[15:16:09] snapshot: 90FEAB55-0000-0000-0000-000000000000; libhao instalat dc4bd9346b939bfd; identitate 0c8c395f7f5b69c2; if/: 9 fișiere
+[15:16:10] PASS  priv/full/libhao.dylib = R3 full d8a7b8c5
+[15:16:11] PASS  arbore/build/libhao.dylib = R3 full (stub-ul se leagă de el)
+[15:16:11] python pentru hao-embed: /opt/local/bin/python3.14
+[15:16:11] compilator: /Users/gg-user/Developer/GoldenGate-XCRUN-R1/toolchain/clang
+[15:16:11] 
+[15:16:11] === pas 1: stub-ul R3 (≤10 min; doar src/front/stub.c)
+[15:16:47] (puls) 0m30s fără linii noi, total 0 min | pas: === pas 1: stub-ul R3 (≤10 min; doar src/front/stub.c) | activ: caffeinate 00:43 0.0%; (grep) 00:00 0.0%;  | load: 145.20 51.08 20.57
+[15:16:47] PASS  planul make: doar stub.c (2 comenzi)
+[15:17:27] (puls) 0m33s fără linii noi, total 1 min | pas: PASS  planul make: doar stub.c (2 comenzi) | activ: clang 00:01 16.0%; caffeinate 01:23 0.0%; hao 00:40 21.9%;  | load: 129.14 58.83 24.82
+[15:17:55]   make stub: rc=0 în 68 s
+[15:17:55] PASS  stub R3 construit (hao-stub 8d0779c3cb81)
+[15:17:55] PASS  libhao din build neschimbat după make
+[15:17:57]     	@rpath/libhao.dylib (compatibility version 0.0.0, current version 0.0.0)
+[15:17:57]     	@rpath/libhao_identity.dylib (compatibility version 0.0.0, current version 0.0.0)
+[15:17:57] 
+[15:17:57] === pas 2: programul de probă (≤2 min)
+[15:18:33] (puls) 0m32s fără linii noi, total 2 min | pas: === pas 2: programul de probă (≤2 min) | activ: tail 00:16 0.0%; hao 00:16 0.0%; hao 00:12 95.1%; caffeinate 02:29 0.0%;  | load: 49.77 48.93 23.58
+[15:18:40] PASS  compilat x86_64 + arm64
+[15:18:40] PASS  unitatea fuzionată (4 vechi + 4 noi) scrisă în director privat, sha 29112cb6
+[15:18:41] procese folosite (ASN): 0x8008 0x2f02f 0x3a03a 0x311311 
+[15:18:43] nativ x86_64: 16 perechi, octetul de jos corect la 16, registru murdar (biți în plus) la 12
+[15:18:43] 
+[15:18:43] === pas 3: încorporare privată cu stub-ul R3 (≤3 min) și două rulări
+[15:18:57] PASS  încorporat privat cu stub-ul R3: prog/cps
+[15:18:58]     rpath: /Users/gg-user/Developer/GG-R3/priv/full
+[15:18:58]     rpath: /Users/gg-user/Developer/GG-R3/arbore/hao-runtime-e0422273/build
+[15:18:58]     libhao încărcat: /Users/gg-user/Developer/GG-R3/priv/full/libhao.dylib
+[15:18:58] PASS  programul încorporat rulează pe libhao R3 full
+[15:18:59] rularea „fara”: rc=0; 16 perechi
+[15:18:59]     hao[cps:73993]: definitions file /Library/Application Support/hao/definitions/26B131-2.haodefs: 3 ifunit rows
+[15:18:59]     hao[cps:73993]: interface unit 21acabfab6cc3ec9a3cf6d4d6b637f5a from the definitions file (/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight): 4 records, 2 at their addresses
+[15:18:59]     FALS EGALE: 0x8008 vs 0x2f02f w0=0xfffd8f00
+[15:18:59]     FALS EGALE: 0x8008 vs 0x3a03a w0=0xfffcdf00
+[15:18:59]   16 perechi; DIFERITE „egale” (import): 12; EGALE greșit: 0; DIFERITE „egale” (dlsym): 12
+[15:18:59] rularea „U”: rc=0; 16 perechi
+[15:18:59]     hao[cps:74008]: definitions file /Library/Application Support/hao/definitions/26B131-2.haodefs: 3 ifunit rows
+[15:18:59]     hao[cps:74008]: interface unit /Users/gg-user/Developer/GG-R3-DOCK/d-U/21acabfab6cc3ec9a3cf6d4d6b637f5a (/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight): 8 records, 4 at their addresses
+[15:18:59]   16 perechi; DIFERITE „egale” (import): 0; EGALE greșit: 0; DIFERITE „egale” (dlsym): 0
+[15:18:59] fără unitate: 12 greșeli; cu unitate: 0 greșeli (din 16 perechi)
+[15:18:59] PASS  pe R3 defectul apare fără unitate (12 greșeli): reparația e încă necesară (nu e rezolvată upstream)
+[15:18:59] PASS  cu unitatea fuzionată: 0 greșeli, „8 records, 4 at their addresses”
+[15:18:59] 
+[15:18:59] === pas 4: definițiile (≤2 min)
+[15:18:59] Data: 26B131-1.haodefs 26B131-2.haodefs ; cea mai mare versiune: 2
+[15:18:59] sistem (/usr/lib/hao/definitions): ; cea mai mare versiune: niciuna
+[15:18:59] predecesor: /Library/Application Support/hao/definitions/26B131-2.haodefs (1257 B root:wheel -rw-r--r--, sha 5254c695585fdfd3)
+[15:18:59] PASS  versiunea nouă 3 e peste definițiile de bază din sistem (niciuna)
+[15:18:59]     instalat: /Library/Application Support/hao/definitions/26B131-2.haodefs: accepted: format 1, build 26B131, version 2
+[15:18:59]     instalat:   walk      0 (0 where a generated row is found first)
+[15:19:00]     instalat:   call      0
+[15:19:00]     instalat:   objc-enum 0
+[15:19:00]     instalat:   ifunit    3
+[15:19:00]     R3:       /Library/Application Support/hao/definitions/26B131-2.haodefs: accepted: format 1, build 26B131, version 2
+[15:19:00]     R3:         walk      0 (0 where a generated row is found first)
+[15:19:00]     R3:         call      0
+[15:19:00]     R3:         objc-enum 0
+[15:19:00]     R3:         ifunit    3
+[15:19:00] PASS  definițiile active (versiunea 2) sunt acceptate identic de HAO instalat și de R3
+[15:19:00]     candidat scris: versiunea 3
+[15:19:00]     diferențe față de predecesor: 6 linii (aștept 6 = antet, sha256, rândul ifunit 21acabfab6cc3ec9a3cf6d4d6b637f5a)
+[15:19:00]     R3:       /Users/gg-user/Developer/GG-R3-DOCK/cand/26B131-3.haodefs: accepted: format 1, build 26B131, version 3
+[15:19:00]     R3:         walk      0 (0 where a generated row is found first)
+[15:19:00]     R3:         call      0
+[15:19:00]     R3:         objc-enum 0
+[15:19:00]     R3:         ifunit    3
+[15:19:00] PASS  revizia 26B131-3: acceptată de R3, aceleași rânduri ca predecesorul, unitatea decodată = 29112cb6, doar rândul 21acabfab6cc3ec9a3cf6d4d6b637f5a schimbat
+[15:19:00] INFO  și HAO instalat acceptă revizia 3 (formatul nu s-a schimbat)
+[15:19:00]     5254c695585fdfd3f78adcc9ba90e94f48e2e50e4cb64e768ac4a97808110ddc  26B131-2.haodefs.predecesor
+[15:19:00]     9560842e132c516cab270c17540f289b64e0e36984241c1db9dda0942468b9a7  26B131-3.haodefs
+[15:19:00]     696eed5587cfe6ab85c4bea6fc9e1c83b23e641678c86f7f2a65ed433d0a136b  SHA256SUMS.txt
+[15:19:01] PAYLOAD_DEFS_PRED=26B131-2 5254c695585fdfd3f78adcc9ba90e94f48e2e50e4cb64e768ac4a97808110ddc
+[15:19:01] PAYLOAD_DEFS_NEW=26B131-3 9560842e132c516cab270c17540f289b64e0e36984241c1db9dda0942468b9a7
+[15:19:01] /Users/gg-user/Developer/GG-R3-DOCK/d.sh: line 17: 73359 Terminated: 15          caffeinate -dimsu -w $$
+[15:19:01] arbore/build: libhao full neatins; artefactele stub-ului scoase (arborele e ca după GG-R3-Build)
+[15:19:01] 
+[15:19:01] REZULTAT R3-DOCK: PASS=14 FAIL=0 INFO=1
+[15:19:01] VERDICT R3-DOCK: necesară=DA reparată=DA definiții=OK
+[15:19:01] dovezi: 8 KB
+[15:19:02] GG_R3DOCK_REMOTE_END
+[15:19:05] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-R3-UPSTREAM/rapoarte/Dovezi-R3-Dock-20261207-151520.tgz
+[15:19:05] payload definiții pentru tranzacție: /Users/gg-user/Desktop/Golden/GG-R3-UPSTREAM/payload-r3/defs (26B131-2.haodefs.predecesor 26B131-3.haodefs SHA256SUMS.txt )
+zsh:1: no matches found: /tmp/gg-r3dock*
+curățare MacBook: ZERO LEFTOVERS (în afară de ~/Developer/GG-R3, păstrat pentru R3)
+GG_R3DOCK_END 2026-12-07 15:19:05

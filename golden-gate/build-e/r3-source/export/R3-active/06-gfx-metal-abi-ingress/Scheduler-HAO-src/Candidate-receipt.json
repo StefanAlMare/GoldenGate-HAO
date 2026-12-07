@@ -1,0 +1,31 @@
+{
+  "parent_sha256": "0162cba7f5e024bfba5c72bcf24d4580cc6518bcca512d7cd58449408bc58a31",
+  "candidate_sha256": "85bc6972b95d08e7ec707ccb8a44fbde4080e3a4fe5622855c97a7e4856489ec",
+  "candidate_size": 41952,
+  "candidate_uuid": "C3B6D5D5-713D-3616-AC53-C5499914C72B",
+  "native_E": {
+    "metal_uuid": "48F171CD-FACE-36BC-B493-35D09729952E",
+    "probe_offset": "0xcdc52",
+    "manager_factory_offset": "0x1d09e",
+    "same_shared_environment_accessor_offset": "0xcdc96",
+    "one_cached_pointer_offset": "0x2bf5d998",
+    "modern_ctor_offset": "0x1b96b4",
+    "legacy_ctor_offset": "0x13caf0"
+  },
+  "physical_evidence": {
+    "current_E": "01:37 and 01:38 hang on MTLCompilerScheduler::buildRequest (modern), genuine GeForce backend",
+    "successful_D": "Exact Metal activity \"compiling shader\" is unique to MTLLegacyXPCCompilerConnection::BuildRequestInternal. Successful WS PIDs 168 and 170 recorded it 169 and 5 times. Its non-member-class caller is exclusively MTLLegacyCompilerScheduler::buildRequest."
+  },
+  "tests": {
+    "native_host_Metal_cold": "classic selected after environment removed",
+    "native_host_Metal_too_late": "retains previously selected modern version",
+    "native_host_preset": "0, 1, empty, custom untouched",
+    "pthread_ever_multithreaded": "no environment mutation",
+    "missing_export": "no environment mutation",
+    "spawn_after_restore": "native selection 1 in separate child",
+    "real_gate_host_fixture": "real Foundation, Metal and SkyLight + PCI enumeration: main thread, never multithreaded at simulated constructor and at SLX; original sentinel 1122334455667788",
+    "same_dylib_exports_and_loads": true,
+    "target_scheduler_policy_and_GUI": "untested on MBP"
+  },
+  "comparison": "In successful Build D, the two WindowServer lifetimes emitted the compiling shader activity from the legacy scheduler path. The sampled Build E call chain was in MTLCompilerScheduler. D and E use Metal UUID 48F171CD-FACE-36BC-B493-35D09729952E. In D another compiler process completed the main-thread request during the display switch while the background request remained outstanding in the trace."
+}

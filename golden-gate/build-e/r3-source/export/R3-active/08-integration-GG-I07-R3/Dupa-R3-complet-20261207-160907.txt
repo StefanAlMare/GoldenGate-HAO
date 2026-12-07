@@ -1,0 +1,183 @@
+GG_SNAPD3 start 2026-12-07 16:09:07 mod complet
+[16:09:07] verific MacBook-ul prin SSH
+[16:09:15] pornit pe MacBook (pid 3161); aștept prima linie (maximum 30 s)
+[16:09:20] test de viață trecut
+VIATA_SNAPD3 2026-12-07 16:09:15 pid 3161
+[16:09:15] === pas 0: snapshot, fișiere instalate, definiții, autentificare (≤60 s)
+[16:09:15] pornit la: 2026-12-07 15:41:27; uptime: up 28 mins, 2 users, load averages: 3,61 5,13 7,20; mod: complet
+[16:09:15] snapshot de pornire: 3E52E2F0-0000-0000-0000-000000000000 (așteptat: 3E52E2F0-0000-0000-0000-000000000000)
+[16:09:15] PASS  pornit pe snapshotul R3 3E52E2F0-0000-0000-0000-000000000000
+[16:09:16] PASS  libhao-R3-full instalat (libhao.dylib = d8a7b8c54ca0d356)
+[16:09:16] PASS  identitate instalat (libhao_identity.dylib = 0c8c395f7f5b69c2)
+[16:09:16] PASS  K1e instalat (libGGKeplerFramebuffer.dylib = c3d4a1cdadd842d3)
+[16:09:16] FAIL  libGGMetalABIIngress.dylib = 97dc51c765677741, aștept 97dc51c765677104 (WSG-r2)
+[16:09:16] PASS  lansatorul hao neschimbat (d838eee0)
+[16:09:16] PASS  if/: cele 9 unități neschimbate
+[16:09:16] definiții pe Data: 26B131-1.haodefs 26B131-2.haodefs 26B131-3.haodefs (cea mai mare: 3)
+[16:09:16] PASS  definiții: 26B131-3 (9560842e) e revizia activă
+[16:09:16]     /Library/Application Support/hao/definitions/26B131-3.haodefs: accepted: format 1, build 26B131, version 3
+[16:09:16] PASS  libhao R3 acceptă 26B131-3 (hao --defs-check)
+[16:09:16] utilizator la consolă: gg-user
+[16:09:16] PASS  autentificare: sesiune deschisă (gg-user la consolă)
+[16:09:16] PASS  proces viu: WindowServer
+[16:09:16] PASS  proces viu: loginwindow
+[16:09:16] PASS  proces viu: Dock
+[16:09:16] PASS  proces viu: Finder
+[16:09:17] PASS  proces viu: SystemUIServer
+[16:09:17] PASS  proces viu: ControlCenter
+[16:09:17] WindowServer pid 176
+
+>>> Autentificare: parola a fost acceptată la login din prima și ecranul a ajuns normal la desktop? (o = da, l = a durat foarte mult, n = probleme) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:10:31] răspuns owner (AUTH): o
+[16:10:32] (puls) 1m6s fără linii noi, total 1 min | pas: @@ASK AUTH Autentificare: parola a fost acceptată la login din prima și ecranul a ajuns no | activ: nimic în afară de script | load: 4,31 4,97 6,96
+[16:10:32] răspuns owner (AUTH): o
+[16:10:32] PASS  autentificare confirmată de owner (o)
+[16:10:32] 
+[16:10:32] === pas 1: crash-uri de la pornire și refuzuri HAO (≤90 s)
+[16:10:32]   crash-uri de la pornire: Weather = 1
+[16:10:32]     Weather-2026-12-07-155623.ips: "OBJC_CLASS_$_UIImageSymbolConfiguration" "-[UIImageConfiguration traitCollection]" "objc_retain" "-[UIImageConfiguration traitCollection]" "-[UIImageConfiguration _applyConfigurationValuesTo:]" "-[UIImageConfiguration configurationByApplyingConfiguration:]" "-[UIImageView _symbolConfigurationForImage:]" "-[UIImageView _effectiveConfigurationForResolvingImage:withImageViewTrait:]" "-[UIImageView _resolvedImageFromImage:withImageViewTrait:]" "-[UIImageView _resolvedImageFromImage:]" "-[UIButtonLegacyVisualProvider intrinsicSizeWithinSize:]" "-[UIButton _intrinsicSizeWithinSize:]" "-[UIView(CALayerDelegate) layoutSublayersOfLayer:]" "-[CALayer layoutSublayers]" "CA::Layer::perform_update_(CA::Layer*, CALayer*, unsigned int, CA::LayerUpdateReason, CA::Transaction*)" "CA::Layer::update_if_needed_(CA::Transaction*, CA::LayerUpdateReason)" "CA::Context::commit_transaction(CA::Transaction*, double, double*)" "CA::Transaction::commit()" "CA::Transaction::flush()" "CA::Transaction::flush_as_runloop_observer(bool)" "_UIApplicationFlushCATransaction" "__setupUpdateSequence_block_invoke_2" "_UIUpdateSequenceRunNext" "schedulerStepScheduledMainSectionContinue" "UC::DriverCore::continueProcessing()" "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__" "__CFRunLoopDoSource0" "__CFRunLoopDoSources0" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "RunCurrentEventLoopInMode" "ReceiveNextEventCommon" "_BlockUntilNextEventMatchingListInMode" "_DPSBlockUntilNextEventMatchingListInMode" "_DPSNextEvent" "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]" "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]" "-[NSApplication run]" "NSApplicationMain" "_NSApplicationMainWithInfoDictionary" "UINSApplicationMain" "UIApplicationMain" "hao_native_call" "native_call" "native_step" "hao_eh_guard" "run_loop" "hao_eh_guard" "hao_run" "hao_call_guest" "run_guest" "hao_self_main" "start" "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "_NSEventThread" "_pthread_start" "thread_start" "__psynch_cvwait" "_pthread_cond_wait" "_pthread_start" "thread_start" "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "+[__CFN_CoreSchedulingSetRunnable _run:]" "__NSThread__start__" "_pthread_start" "thread_start" "_objc_msgForward_impcache" "OBJC_CLASS_$_MTLFunctionConstantValuesInternal" "objc_msgSendSuper2" "-[MTLFunctionConstantValuesInternal dealloc]" "object_cxxDestructFromClass(objc_object*, objc_class*)" "objc_destructInstance_nonnull_realized(objc_object*)" "_objc_rootDealloc" "_pthread_start" "thread_start" "VFXErrorDomain" "_pthread_start" "thread_start" "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "CFRunLoopRun" "__NSThread__start__" "_pthread_start" "thread_start" "__psynch_cvwait" "_pthread_cond_wait" "CVDisplayLink::runIOThread()" "_pthread_start" "thread_start" "usual_extra" "_os_xbs_chrooted" "__pthread_kill" "pthread_kill" "abort" "__assert_rtn" "MTLReportFailure.cold.1" "MTLReportFailure" "_MTLMessageContextEndNewNSErrorOrAbort(_MTLMessageContext*, bool, NSString*, unsigned long)" "-[MTLTextureDescriptorInternal validateWithDevice:]" "validateTextureDescriptor(MTLTextureDescriptor*, id<MTLBuffer>, MTLIGAccelDevice*)" "-[MTLIGAccelDevice newTextureWithDescriptor:]" "_dispatch_call_block_and_release" "_dispatch_client_callout" "_dispatch_lane_serial_drain" "_dispatch_lane_invoke" "_dispatch_root_queue_drain_deferred_wlh" "_dispatch_workloop_worker_thread" "_pthread_wqthread" "start_wqthread" "OBJC_METACLASS_$_NSNumber" "OBJC_CLASS_$_NSNumber" "objc_allocWithZone" "CA::Display::DisplayLinkItem::dispatch_(CA::SignPost::Interval<(CA::SignPost::CAEventCode)835322056>&)" "CA::Display::DisplayLink::dispatch_items(unsigned long long, unsigned long long, unsigned long long)" "display_timer_callback(__CFMachPort*, void*, long, void*)" "__CFMachPortPerform" "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__" "__CFRunLoopDoSource1" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "-[NSRunLoop(NSRunLoop) runMode:beforeDate:]" "-[NSRunLoop(NSRunLoop) run]" "__NSThread__start__" "_pthread_start" "thread_start" 
+[16:10:32]   crash-uri de la pornire: sharingd = 1
+[16:10:32]     sharingd-2026-12-07-160657.ips: "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "-[NSRunLoop(NSRunLoop) runMode:beforeDate:]" "-[NSRunLoop(NSRunLoop) run]" "hao_native_call" "msgsend" "hao_eh_guard" "run_loop" "hao_eh_guard" "hao_run" "hao_call_guest" "run_guest" "hao_self_main" "start" "__kCFNull" "__CFActiveSocketsLock" "__select" "__CFSocketManager" "_pthread_start" "thread_start" "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "+[__CFN_CoreSchedulingSetRunnable _run:]" "__NSThread__start__" "_pthread_start" "thread_start" "swift_getMultiPayloadEnumTagSinglePayload" "swift_storeMultiPayloadEnumTagSinglePayload" "swift_errorRetain" "objc_retain" "hao_native_call" "native_call" "native_step" "hao_eh_guard" "run_loop" "hao_eh_guard" "hao_run" "callback_plain" "callback_plain_local" "hao_callback" "hao_callback_entry" "swift::runJobInEstablishedExecutorContext(swift::Job*, swift::SerialExecutorRef, swift::TaskExecutorRef)" "(anonymous namespace)::ProcessOutOfLineJob::process(swift::Job*)" "swift::runJobInEstablishedExecutorContext(swift::Job*, swift::SerialExecutorRef, swift::TaskExecutorRef)" "swift_job_runImpl(swift::Job*, swift::SerialExecutorRef)" "_dispatch_root_queue_drain.cold.4" "_dispatch_root_queue_drain" "_dispatch_worker_thread2" "_pthread_wqthread" "start_wqthread" 
+[16:10:32]   crash-uri de la pornire: com.apple.cmio.registerassistantservice = 2
+[16:10:32]     com.apple.cmio.registerassistantservice-2026-12-07-154908.ips: "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "CFRunLoopRun" "start" "_pthread_keys" "_pthread_tsd_cleanup" "_pthread_exit" "_pthread_wqthread_exit" "_pthread_wqthread" "start_wqthread" 
+[16:10:33]     com.apple.cmio.registerassistantservice-2026-12-07-160830.ips: "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "CFRunLoopRun" "start" "_pthread_keys" "_pthread_tsd_cleanup" "_pthread_exit" "_pthread_wqthread_exit" "_pthread_wqthread" "start_wqthread" "kevent_id" "_dispatch_kq_poll" "_dispatch_event_loop_poke" "invocation function for block in (anonymous namespace)::RunElsewhere::create_source()" "_dispatch_client_callout" "_dispatch_continuation_pop" "_dispatch_source_invoke" "_dispatch_lane_serial_drain" "_dispatch_lane_invoke" "_dispatch_root_queue_drain_deferred_wlh" "_dispatch_workloop_worker_thread" "_pthread_wqthread" "start_wqthread" 
+[16:10:33] PASS  WindowServer: 0 crash-uri de la pornire
+[16:10:33] PASS  loginwindow: 0 crash-uri de la pornire
+[16:10:33] PASS  ControlCenter: 0 crash-uri de la pornire
+[16:10:33] PASS  Dock: 0 crash-uri de la pornire
+[16:10:33] PASS  nsurlsessiond: 0 crash-uri de la pornire (GG-ISS-027)
+[16:11:08] (puls) 0m31s fără linii noi, total 1 min | pas: PASS  nsurlsessiond: 0 crash-uri de la pornire (GG-ISS-027) | activ: log 00:35 95,8%;  | load: 3,26 4,64 6,76
+[16:11:39] (puls) 1m2s fără linii noi, total 2 min | pas: PASS  nsurlsessiond: 0 crash-uri de la pornire (GG-ISS-027) | activ: log 01:06 92,9%;  | load: 3,84 4,65 6,69
+[16:11:46]   linii HAO refuz/thunk/ifunit în jurnal: 2
+[16:11:46] PASS  niciun refuz „thunk pair not loaded”
+[16:11:46] 
+[16:11:46] === pas 2: Control Center (≤4 min)
+
+>>> Deschide Control Center și TRAGE sliderul de luminozitate, apoi pe cel de sunet (de 2-3 ori). Apoi Enter. (o = ok, c = crash/s-a închis, i = sliderele încă inversate) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:12:41] răspuns owner (CC): o
+[16:12:42] (puls) 0m53s fără linii noi, total 3 min | pas: @@ASK CC Deschide Control Center și TRAGE sliderul de luminozitate, apoi pe cel de sunet ( | activ: nimic în afară de script | load: 3,61 4,39 6,44
+[16:12:42] răspuns owner (CC): o
+[16:12:48] PASS  Control Center: niciun crash la slidere
+[16:12:48] PASS  ControlCenter același proces (pid 492)
+[16:12:48] 
+[16:12:48] === pas 3: WeatherMenu (1 min)
+[16:12:48] WeatherMenu: 
+[16:13:24] (puls) 0m31s fără linii noi, total 4 min | pas: WeatherMenu:  | activ: nimic în afară de script | load: 9,44 5,78 6,85
+[16:13:48] FAIL  WeatherMenu: 0 crash-uri, viu: nu
+[16:13:48] 
+[16:13:48] === pas 4: icoanele
+
+>>> Icoanele din Dock, Finder și bara de meniu apar toate (nu goale, nu pătrate gri)? (o = toate, g = unele goale) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:14:04] răspuns owner (ICOANE): o
+[16:14:04] răspuns owner (ICOANE): o
+[16:14:04] PASS  icoane: toate vizibile (owner)
+[16:14:04] 
+[16:14:05] === pas 5: toolchain (≤12 min)
+[16:14:05] PASS  xcrun --show-sdk-path: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
+[16:14:05] PASS  xcrun --find ld: /Library/Developer/CommandLineTools/usr/bin/ld
+[16:14:40] (puls) 0m31s fără linii noi, total 5 min | pas: PASS  xcrun --find ld: /Library/Developer/CommandLineTools/usr/bin/ld | activ: hao 00:01 86,9%;  | load: 5,18 5,25 6,56
+[16:14:46]   A-SEC V1 nativ x86_64: env=DA dlopen=GASIT | ARM prin HAO: env=DA dlopen=NEGASIT
+[16:14:46] PASS  A-SEC V1: ca nativ (env=DA; încărcarea nu e mai permisivă)
+[16:14:46]   A-SEC V2 nativ x86_64: env=NU dlopen=NEGASIT | ARM prin HAO: env=NU dlopen=NEGASIT
+[16:14:46] PASS  A-SEC V2: ca nativ (env=NU; încărcarea nu e mai permisivă)
+[16:14:46]   A-SEC V3 nativ x86_64: env=DA dlopen=GASIT | ARM prin HAO: fără rezultat
+[16:14:46] INFO  A-SEC V3: ARM nu rulează prin HAO (ad hoc cu entitlements: mai strict decât nativ, ca înainte)
+[16:14:46]   A-SEC V4 nativ x86_64: env=NU dlopen=NEGASIT | ARM prin HAO: env=NU dlopen=NEGASIT
+[16:14:46] PASS  A-SEC V4: ca nativ (env=NU; încărcarea nu e mai permisivă)
+[16:14:55] PASS  clang -flto arm64 (ld + libLTO prin HAO)
+[16:14:55] PASS  LTO autentic: GG_LTO 42
+[16:15:01] PASS  C arm64 rulează
+[16:15:13] PASS  ObjC/Foundation arm64 rulează
+[16:15:14] PASS  python3 din CLT pornește (PY-OK x86_64; GG-ISS-029)
+[16:15:14] INFO  python3: 5 linii „unresolved import dyld_stub_binder” (GG-ISS-030, în afara R3)
+
+>>> Opțional: în Xcode, proiectul tău de test → ⌘B. Merge? (o = da, x = eroare, s = sar peste) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:18:52] răspuns owner (XCODE): s-a deschis dar nu mai are proiectul in memorie
+[16:18:53] (puls) 3m37s fără linii noi, total 9 min | pas: @@ASK XCODE Opțional: în Xcode, proiectul tău de test → ⌘B. Merge? (o = da, x = eroare, s  | activ: nimic în afară de script | load: 4,77 4,80 6,01
+[16:18:54] răspuns owner (XCODE): sa deschis dar nu mai are proiectul in m
+[16:18:54] INFO  Xcode ⌘B: nefăcut
+[16:18:54] 
+[16:18:54] === pas 6: Partajează (sharingd)
+
+>>> În Finder: clic dreapta pe un fișier → Partajează. Ce vezi? (t = ținte AirDrop/Mail/Mesaje/Notițe, m = doar foaia mică cu Copiați, x = nimic) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:19:25] răspuns owner (SHARE): t
+[16:19:26] răspuns owner (SHARE): t
+[16:19:29] PASS  sharingd: 0 crash-uri la Partajează (GG-ISS-026)
+[16:19:29] PASS  Partajează: ținte vizibile (owner)
+[16:19:29] 
+[16:19:29] === pas 7: Vremea (≤8 min)
+[16:19:59]   după „pornire (20 s)”: Weather viu=da, crash-uri=0
+[16:19:59] PASS  Vremea pornește și rămâne deschisă
+
+>>> Vremea: fundalul prognozei? (a = animat, s = static, n = negru/lipsă, x = s-a închis) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:21:13] răspuns owner (FUNDAL): a
+[16:21:14] (puls) 1m11s fără linii noi, total 11 min | pas: @@ASK FUNDAL Vremea: fundalul prognozei? (a = animat, s = static, n = negru/lipsă, x = s-a | activ: nimic în afară de script | load: 7,06 5,53 6,10
+[16:21:14] răspuns owner (FUNDAL): a
+[16:21:14] PASS  Vremea: fundal animat (K1e, GG-ISS-007)
+
+>>> Derulează la miniatura hărții. (h = hartă, c = cerc care se învârte, e = eroare, x = s-a închis) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:21:36] răspuns owner (MINI): h
+[16:21:36] răspuns owner (MINI): h
+[16:21:40]   după „miniatură”: Weather viu=da, crash-uri=0
+[16:21:40] PASS  Vremea: fără crash la miniatură
+[16:21:40] PASS  Vremea: miniatura hărții se vede (GG-ISS-008)
+
+>>> Click pe miniatură → harta mare; așteaptă, apoi revino la prognoză și Enter. (o = ok, g = hartă goală, x = s-a închis) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:22:11] răspuns owner (HARTA): o
+[16:22:11] (puls) 0m30s fără linii noi, total 12 min | pas: @@ASK HARTA Click pe miniatură → harta mare; așteaptă, apoi revino la prognoză și Enter. ( | activ: (bash) 00:00 0,0%;  | load: 10,33 6,67 6,48
+[16:22:11] răspuns owner (HARTA): o
+[16:22:14]   după „hartă mare și înapoi”: Weather viu=da, crash-uri=0
+[16:22:14] PASS  Vremea: fără crash la harta mare
+[16:22:14] 
+[16:22:14] === pas 8: Photo Booth și FaceTime (camera)
+
+>>> Deschide Photo Booth, lasă camera pornită ~20 s, apoi închide-l. (o = imagine ok, r = ecranul s-a resetat, x = aplicația a căzut, n = fără imagine) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:22:53] răspuns owner (PB): o
+[16:22:53] (puls) 0m37s fără linii noi, total 13 min | pas: @@ASK PB Deschide Photo Booth, lasă camera pornită ~20 s, apoi închide-l. (o = imagine ok, | activ: (bash) 00:00 0,0%;  | load: 9,94 7,06 6,63
+[16:22:53] răspuns owner (PB): o
+[16:22:56] PASS  Photo Booth: WindowServer neresetat (pid 176; GG-ISS-025)
+[16:22:56] PASS  Photo Booth: imagine ok (owner)
+
+>>> Deschide FaceTime (camera pornește singură), ~20 s, apoi închide-l. (o = imagine ok, r = ecranul s-a resetat, x = aplicația a căzut, n = fără imagine) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:23:32] răspuns owner (FT): o
+[16:23:32] (puls) 0m34s fără linii noi, total 14 min | pas: @@ASK FT Deschide FaceTime (camera pornește singură), ~20 s, apoi închide-l. (o = imagine  | activ: nimic în afară de script | load: 6,72 6,59 6,48
+[16:23:33] răspuns owner (FT): o
+[16:23:36] PASS  FaceTime: WindowServer neresetat (pid 176)
+[16:23:36] PASS  FaceTime: imagine ok (owner)
+[16:23:36] PASS  serviciul camerei: 0 crash-uri (GG-ISS-028)
+[16:23:36] 
+[16:23:37] === pas 9: Dock (_CPSEqualProcess prin HAO instalat)
+[16:23:46]     hao[hao:7588]: definitions file /Library/Application Support/hao/definitions/26B131-3.haodefs: 3 ifunit rows
+[16:23:46]     hao[hao:7588]: interface unit 21acabfab6cc3ec9a3cf6d4d6b637f5a from the definitions file (/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight): 8 records, 4 at their addresses
+[16:23:46]   16 perechi (procese: 0x2002 0x25025 0x8008 0xa00a ); greșeli: 0; unitate: 351 records, 351 at their addresses
+[16:23:46] PASS  Dock: _CPSEqualProcess corect prin HAO instalat (16 perechi, 0 greșeli; GG-ISS-013)
+[16:23:46] INFO  Dock: linia unității: 351 records, 351 at their addresses
+
+>>> Deschide pe rând 5 aplicații din Dock (ex.: Calendar, Notițe, Calculator, Previzualizare, Găsire), apoi Enter. Biluța rămâne sub fiecare și iconița nu mai sare? (o = da, b = biluțe dispar, s = iconița sare) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:23:58] răspuns owner (DOCK): o
+[16:23:58] răspuns owner (DOCK): o
+[16:23:58] PASS  Dock: biluțele rămân (owner)
+
+>>> Ține Cmd+Tab: apar toate aplicațiile deschise? (o = da, l = lipsesc unele) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [16:24:08] răspuns owner (CMDTAB): o
+[16:24:09] răspuns owner (CMDTAB): o
+[16:24:09] PASS  Cmd+Tab complet (owner)
+[16:24:09] 
+[16:24:09] === pas 10: AOT și performanța
+[16:24:09] marker auto-aot.done: libhao 62007fa88a313058a8a65fa821fb57b4
+[16:24:10]   cache-uri .aot: 958; v10 libhao 62007FA8: 958
+[16:24:10] PASS  AOT v10: regenerarea automată s-a încheiat pentru libhao R3 (62007FA8) ⇒ stare STABILIZATĂ
+[16:24:10]   load:  5,52 6,29 6,37 ; uptime: up 43 mins, 3 users, load averages: 5,52 6,29 6,37
+[16:24:10]     top:  89,0 /usr/libexec/hao
+[16:24:10]     top:  27,2 /usr/bin/powermetrics
+[16:24:10]     top:  11,6 /Applications/AppleMonitorCenter.app/Contents/MacOS/AppleMonitorCenter
+[16:24:10]     top:  10,4 /usr/libexec/sysmond
+[16:24:10]     top:   9,6 /usr/libexec/hao
+[16:24:10] 
+[16:24:10] REZULTAT R3-DUPA (complet): PASS=51 FAIL=2 INFO=4
+[16:24:10] arhivez dovezile
+[16:24:10] dovezi: 32 KB
+[16:24:11] GG_SNAPD3_REMOTE_END
+[16:24:14] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-SNAPSHOT-R3/rapoarte/Dovezi-Dupa-R3-complet-20261207-160907.tgz
+curățare MacBook: ZERO LEFTOVERS (în afară de ~/Developer/GG-R3, păstrat până la acceptanță)
+GG_SNAPD3_END 2026-12-07 16:24:14

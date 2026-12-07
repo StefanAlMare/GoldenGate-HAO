@@ -1,0 +1,105 @@
+GG_NSURL_R2e start 2026-12-07 14:40:01 țintă gg-user@192.0.2.10 (doar proba funcțională pe compilarea R3; nu compilează libhao)
+compilarea R3 e gata: proba pornește imediat
+[14:40:22] pornit pe MacBook (pid 67725), cu nohup. De aici nu mai e nevoie de nimic: poți lăsa fereastra deschisă și pleca.
+VIATA_NSURL2 2026-12-07 14:40:22 pid 67725
+[14:40:22] === pas A: aștept să se termine compilarea R3 / orice probă GG de compilare (≤5 h; verific la 20 s)
+[14:40:22]   nimic nu mai compilează (așteptat 0 min)
+[14:40:22] === pas 0: stare R3 + nsurlsessiond (≤1 min)
+[14:40:22] libhao instalat dc4bd9346b939bfd; identitate 0c8c395f7f5b69c2; nsurlsessiond 6419d0b153a5cf6b
+[14:40:23]   R3 core: libhao f0b0fdbf578e1746, identitate 0c8c395f7f5b69c2, hao-r 6a991597c2bdf20c; rpath: /Users/gg-user/Developer/GG-R3/priv/core 
+[14:40:24]   R3 full: libhao d8a7b8c54ca0d356, identitate 0c8c395f7f5b69c2, hao-r b41606dca50ccedb; rpath: /Users/gg-user/Developer/GG-R3/priv/full 
+[14:40:25]   sha.txt R3: GG_R3_CORE_LIBHAO_SHA256=f0b0fdbf578e1746995e1bc265b2b7ed31db779b0c3de7af62c9bd39729d04ca
+[14:40:25]   sha.txt R3: GG_R3_CORE_LIBHAO_SIZE=4827232
+[14:40:25]   sha.txt R3: GG_R3_CORE_LIBHAO_UUID=7441F128-05F1-3C72-99A4-5F6DFD8D124F
+[14:40:25]   sha.txt R3: GG_R3_CORE_HAO_R=Users/gg-user/Developer/GG-R3/priv/core/hao-r
+[14:40:25]   sha.txt R3: GG_R3_FULL_LIBHAO_SHA256=d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09
+[14:40:25]   sha.txt R3: GG_R3_FULL_LIBHAO_SIZE=4827840
+[14:40:25]   sha.txt R3: GG_R3_FULL_LIBHAO_UUID=62007FA8-8A31-3058-A8A6-5FA821FB57B4
+[14:40:25]   sha.txt R3: GG_R3_FULL_HAO_R=Users/gg-user/Developer/GG-R3/priv/full/hao-r
+[14:40:25]   sha.txt R3: GG_R3_IDENTITY_SHA256=0c8c395f7f5b69c27c98b67d60a9a81d9177ef90232ac7ac738a666b9e10ea85
+[14:40:25]   sha.txt R3: GG_R3_TREE=Users/gg-user/Developer/GG-R3/arbore/hao-runtime-e0422273 (full; core = full fără 04+05)
+[14:40:25] PASS  libhao full diferă de core (04 + 05 compilate)
+[14:40:25] PASS  arborele full conține rețeta 04 (hao_resolve_import + lazy_bind folosesc gg_unresolved_value)
+[14:40:25] PASS  TapToRadarKit lipsește pe MacBook (ca pe orice Mac de serie)
+[14:40:25]   nsurlsessiond: /usr/libexec/nsurlsessiond	arm64e	/AppleInternal/Library/Frameworks/TapToRadarKit.framework/Versions/A/TapToRadarKit	_OBJC_CLASS_$_RadarComponent,_OBJC_CLASS_$_RadarDraft,_OBJC_CLASS_$_TapToRadarService
+[14:40:25]   nsurlsessiond: /usr/libexec/nsurlsessiond	arm64	/AppleInternal/Library/Frameworks/TapToRadarKit.framework/Versions/A/TapToRadarKit	_OBJC_CLASS_$_RadarComponent,_OBJC_CLASS_$_RadarDraft,_OBJC_CLASS_$_TapToRadarService
+[14:40:25] PASS  nsurlsessiond leagă leneș TapToRadarService din TapToRadarKit
+[14:40:25] 
+[14:40:25] === pas 1: fixture TapToRadarKit leneș + control/candidat (≤25 min: compilările sub HAO durează 1–2 min fiecare; fiecare rulare ≤20 s)
+[14:41:25]   p-arm64: TapToRadarKit în 11 s, p în 48 s; minos 27.2
+[14:42:24]   p-arm64e: TapToRadarKit în 10 s, p în 48 s; minos 27.2
+[14:42:24]   fixture: p-arm64	arm64	/AppleInternal/Library/Frameworks/TapToRadarKit.framework/Versions/A/TapToRadarKit	_GGTapToRadarFunction,_OBJC_CLASS_$_RadarComponent,_OBJC_CLASS_$_RadarDraft,_OBJC_CLASS_$_TapToRadarService
+[14:42:24]   fixture: p-arm64e	arm64	/AppleInternal/Library/Frameworks/TapToRadarKit.framework/Versions/A/TapToRadarKit	_GGTapToRadarFunction,_OBJC_CLASS_$_RadarComponent,_OBJC_CLASS_$_RadarDraft,_OBJC_CLASS_$_TapToRadarService
+[14:42:24] PASS  fixture-ul (arm64 + arm64e) are TapToRadarService în LC_LAZY_LOAD_DYLIB_INFO, ca nsurlsessiond
+[14:42:24] --- CONTROL arm64 prin R3 core (fără 04) (semnal 10): 0 linii REZ
+[14:42:24] PASS  defectul REPRODUS pe R3 core (arm64: semnal 10 înainte de primul rezultat, ca nsurlsessiond)
+[14:42:24]       #8 0x105b6ff8b libhao.dylib`hao_cli_main+0x1d2b
+[14:42:24]     hao[p-arm64:69045]: signal 10 (code 2, addr 0x1058cf060) given up: SIG_DFL, the faulting instruction resumed in user space to fault again (no __sigreturn)
+[14:42:25] --- INFO arm64 prin HAO INSTALAT dc4bd934: semnal 10, 0 linii REZ
+[14:42:25] --- CANDIDAT arm64 rularea 1 prin R3 full (cu 04) (rc=0)
+[14:42:25]   REZ poate-ttr NU
+[14:42:25]   REZ component NIL
+[14:42:25]   REZ draft NIL
+[14:42:25]   REZ shared NIL
+[14:42:25]   REZ nsobject PREZENTA
+[14:42:25]   REZ nsnull DA
+[14:42:25]   REZ dictionar 1
+[14:42:25]   REZ SFARSIT
+[14:42:25] PASS  candidat arm64 (1): clasele bibliotecii lipsă sunt nil, fără crash; clasele reale neschimbate
+[14:42:26] --- CANDIDAT arm64 rularea 2 prin R3 full (cu 04) (rc=0)
+[14:42:26] PASS  candidat arm64 (2): clasele bibliotecii lipsă sunt nil, fără crash; clasele reale neschimbate
+[14:42:27] --- CONTROL arm64e prin R3 core (fără 04) (semnal 10): 0 linii REZ
+[14:42:27] PASS  defectul REPRODUS pe R3 core (arm64e: semnal 10 înainte de primul rezultat, ca nsurlsessiond)
+[14:42:27]       #8 0x10a937f8b libhao.dylib`hao_cli_main+0x1d2b
+[14:42:27]     hao[p-arm64e:69143]: signal 10 (code 2, addr 0x10a697060) given up: SIG_DFL, the faulting instruction resumed in user space to fault again (no __sigreturn)
+[14:42:28] --- INFO arm64e prin HAO INSTALAT dc4bd934: semnal 10, 0 linii REZ
+[14:42:28] --- CANDIDAT arm64e rularea 1 prin R3 full (cu 04) (rc=0)
+[14:42:28]   REZ poate-ttr NU
+[14:42:29]   REZ component NIL
+[14:42:29]   REZ draft NIL
+[14:42:29]   REZ shared NIL
+[14:42:29]   REZ nsobject PREZENTA
+[14:42:29]   REZ nsnull DA
+[14:42:29]   REZ dictionar 1
+[14:42:29]   REZ SFARSIT
+[14:42:29] PASS  candidat arm64e (1): clasele bibliotecii lipsă sunt nil, fără crash; clasele reale neschimbate
+[14:42:29] --- CANDIDAT arm64e rularea 2 prin R3 full (cu 04) (rc=0)
+[14:42:29] PASS  candidat arm64e (2): clasele bibliotecii lipsă sunt nil, fără crash; clasele reale neschimbate
+[14:42:34] INFO  nu găsesc .ips pentru controlul p-arm64 (ReportCrash poate întârzia)
+[14:42:34] PASS  funcția din biblioteca lipsă rămâne pe capcana cu nume (semnal 6): call to unresolved import _GGTapToRadarFunction
+[14:42:43] PASS  C arm64 prin hao privat
+[14:42:43] 
+[14:42:43] === pas 2: recensământ sistemic LC_LAZY_LOAD_DYLIB_INFO (doar citire, ≤10 min)
+[14:43:54]   imagini ARM cu bibliotecă leneșă: 10; biblioteci leneșe distincte: 20
+[14:44:02]   biblioteci leneșe LIPSĂ nativ: 4 din 20
+[14:44:02]   programe afectate (rețeta schimbă comportamentul lor doar dacă au clase): 3
+[14:44:02]     /usr/libexec/nsurlsessiond ← /AppleInternal/Library/Frameworks/TapToRadarKit.framework/Versions/A/TapToRadarKit [ABSENTĂ (nici nativ, nici pe disc)] 3 clase→nil, 0 alte→capcană : _OBJC_CLASS_$_RadarComponent,_OBJC_CLASS_$_RadarDraft,_OBJC_CLASS_$_TapToRadarService
+[14:44:02]     /usr/libexec/nsurlsessiond ← /AppleInternal/Library/Frameworks/TapToRadarKit.framework/Versions/A/TapToRadarKit [ABSENTĂ (nici nativ, nici pe disc)] 3 clase→nil, 0 alte→capcană : _OBJC_CLASS_$_RadarComponent,_OBJC_CLASS_$_RadarDraft,_OBJC_CLASS_$_TapToRadarService
+[14:44:02]     /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd ← /System/Library/Frameworks/LocalAuthentication.f  scanare: 1 min (limită 10 min) [ABSENTĂ (nici nativ, nici pe disc)] 0 clase→nil, 0 alte→capcană
+[14:44:02]     /System/Applications/Preview.app/Contents/MacOS/Preview ← /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/CoreUSDEdit [ABSENTĂ (nici nativ, nici pe disc)] 6 clase→nil, 19 alte→capcană : _OBJC_CLASS_$_CUSDPrimUISpec,_OBJC_CLASS_$_CoreUSDEditStageTransformParams,_OBJC_CLASS_$_GuiWidgetFactory,_OBJC_CLASS_$_HdViewRenderer,_OBJC
+[14:44:02]     /System/Applications/Preview.app/Contents/MacOS/Preview ← /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/CoreUSDEdit [ABSENTĂ (nici nativ, nici pe disc)] 6 clase→nil, 19 alte→capcană : _OBJC_CLASS_$_CUSDPrimUISpec,_OBJC_CLASS_$_CoreUSDEditStageTransformParams,_OBJC_CLASS_$_GuiWidgetFactory,_OBJC_CLASS_$_HdViewRenderer,_OBJC
+[14:44:02] PASS  recensământul îl regăsește pe nsurlsessiond (control al metodei)
+[14:44:02] 
+[14:44:02] === pas 3: livrabile
+[14:44:03]   GG_NSURL_R2E_CORE_LIBHAO_SHA256=f0b0fdbf578e1746995e1bc265b2b7ed31db779b0c3de7af62c9bd39729d04ca
+[14:44:03]   GG_NSURL_R2E_CORE_HAO_R_SHA256=6a991597c2bdf20ca704cea22079946b8ba98b22cf9e3d74b26033d02be788a3
+[14:44:03]   GG_NSURL_R2E_FULL_LIBHAO_SHA256=d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09
+[14:44:03]   GG_NSURL_R2E_FULL_HAO_R_SHA256=b41606dca50ccedb44e9bf5b58248d45eb5cf193ed24c817568fdc237e5bfe19
+[14:44:03]   GG_NSURL_R2E_IDENTITY_SHA256=0c8c395f7f5b69c27c98b67d60a9a81d9177ef90232ac7ac738a666b9e10ea85
+[14:44:03]   GG_NSURL_R2E_NSURLSESSIOND_SHA256=6419d0b153a5cf6b5251a7e0f6a3420bc06dece592e4f7461702d0771be23b3b
+[14:44:03]   GG_NSURL_R2E_REZULTAT=PASS=14 FAIL=0 INFO=1
+[14:44:03] 
+[14:44:03] REZULTAT NSURL-R2e: PASS=14 FAIL=0 INFO=1
+[14:44:03] rămâne pe MacBook: fix lazy-census.tsv sha.txt  raport.txt (fix/ îl ia și îl șterge iMac-ul); ~/Developer/GG-R3 neatins
+[14:44:03] GG_NSURL2_REMOTE_END
+[14:44:04] copiat: /Users/gg-user/Desktop/Golden/GG-NSURL-R1/rapoarte/R2e-20261207-144001/sha.txt
+[14:44:04] copiat: /Users/gg-user/Desktop/Golden/GG-NSURL-R1/rapoarte/R2e-20261207-144001/lazy-census.tsv
+[14:44:04] copiat: /Users/gg-user/Desktop/Golden/GG-NSURL-R1/rapoarte/R2e-20261207-144001/p-arm64
+[14:44:05] copiat: /Users/gg-user/Desktop/Golden/GG-NSURL-R1/rapoarte/R2e-20261207-144001/p-arm64e
+[14:44:05] copiat: /Users/gg-user/Desktop/Golden/GG-NSURL-R1/rapoarte/R2e-20261207-144001/asteptat.txt
+[14:44:05] copiat: /Users/gg-user/Desktop/Golden/GG-NSURL-R1/rapoarte/R2e-20261207-144001/candidat-arm64.txt
+[14:44:06] copiat: /Users/gg-user/Desktop/Golden/GG-NSURL-R1/rapoarte/R2e-20261207-144001/candidat-arm64e.txt
+[14:44:06] copiat: /Users/gg-user/Desktop/Golden/GG-NSURL-R1/rapoarte/R2e-20261207-144001/control-arm64.txt
+[14:44:06] copiat: /Users/gg-user/Desktop/Golden/GG-NSURL-R1/rapoarte/R2e-20261207-144001/control-arm64e.txt
+rămâne pe MacBook: lazy-census.tsv raport.txt sha.txt 
+GG_NSURL_R2e_END 2026-12-07 14:44:07

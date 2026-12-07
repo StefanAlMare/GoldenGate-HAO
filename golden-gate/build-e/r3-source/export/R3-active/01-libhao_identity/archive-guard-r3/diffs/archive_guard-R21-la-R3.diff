@@ -1,0 +1,30 @@
+--- ../refs/archive_guard.h	2026-12-04 21:28:27.191778776 +0000
++++ GG-METAL-ARCHIVE-R3-Candidat/source/archive_guard.h	2026-12-04 21:45:07.305765066 +0000
+@@ -15,6 +15,14 @@
+ #ifndef GG_ARCHIVE_INIT_RELEASE
+ #define GG_ARCHIVE_INIT_RELEASE 1
+ #endif
++/* R3: GG_ARCHIVE_GATE_NONEMPTY=0 is the R2.1 gate: any readable regular file at a file URL.
++ * GG_ARCHIVE_GATE_NONEMPTY=1 (set by gg_archive_activation.h) additionally requires st_size>0. Measured on both
++ * GPUs (R3 boundary matrix): +[MTLLoader sliceIDForDevice:...] aborts for every non-empty regular file
++ * (text, zeros, random bytes, truncated or corrupt containers, symlinks to them, the real archives), while an
++ * empty file already gets Metal's own "invalid format" error: that case keeps Metal's result. */
++#ifndef GG_ARCHIVE_GATE_NONEMPTY
++#define GG_ARCHIVE_GATE_NONEMPTY 0
++#endif
+ /* Included in the existing R4R1 adapter: no constructor or eager dependencies.
+  * Restore the original PSP's unsupported-archive contract for admitted devices.
+  * The private loader guard is needed because RenderBox calls the archive
+@@ -113,7 +121,11 @@
+     if(!path)return false;
+     int fd=open(path,O_RDONLY|O_CLOEXEC);
+     if(fd<0)return false;
+-    struct stat st;bool ok=fstat(fd,&st)==0&&S_ISREG(st.st_mode);close(fd);
++    struct stat st;bool ok=fstat(fd,&st)==0&&S_ISREG(st.st_mode);
++#if GG_ARCHIVE_GATE_NONEMPTY
++    if(ok)ok=st.st_size>0;
++#endif
++    close(fd);
+     return ok;
+ }
+ static id gg_archive_descriptor_url(id descriptor){

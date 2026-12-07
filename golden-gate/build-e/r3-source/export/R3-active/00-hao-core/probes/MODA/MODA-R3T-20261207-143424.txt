@@ -1,0 +1,83 @@
+GG_MODA_R3T start 2026-12-07 14:34:24
+[14:34:28] pornit pe MacBook (pid 65904); aștept prima linie (maximum 30 s)
+[14:34:33] test de viață trecut
+VIATA_MODA3T 2026-12-07 14:34:28 pid 65904
+[14:34:28] === pas 0: stare (≤30 s)
+[14:34:29] libhao instalat dc4bd9346b939bfd; identitate 0c8c395f7f5b69c2; snapshot 90FEAB55-0000-0000-0000-000000000000
+[14:34:30] core: hao-r 6a991597c2bdf20c, __RESTRICT=2, libhao f0b0fdbf578e1746, identitate 0c8c395f7f5b69c2
+[14:34:31] full: hao-r b41606dca50ccedb, __RESTRICT=2, libhao d8a7b8c54ca0d356, identitate 0c8c395f7f5b69c2
+[14:34:31] 
+[14:34:31] === pas 1: compilare programe de probă (≤6 min)
+[14:35:09] (puls) 0m30s fără linii noi, total 0 min | pas: === pas 1: compilare programe de probă (≤6 min) | activ: hao 00:06 0,0%; hao 00:05 99,3%;  | load: 1,65 1,34 1,40
+[14:35:22] compilat și semnat: 6 variante × 2 arhitecturi
+[14:35:22] 
+[14:35:22] === pas 2: probe cu hao-r core (≤4 min; fiecare rulare ≤15 s)
+[14:35:23] --- oracol nativ x86_64 vs ARM prin hao R2 (așteptat: V1 DA, V2 NU, V3 DA, V3b DA, V4 NU, V5 DA)
+[14:35:23] V1 nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: env=DA dlopen=NEGASIT purtator=ascuns
+[14:35:23] PASS  [V1] V1: ca nativ (env=DA; dlopen nu e mai permisiv)
+[14:35:23] V2 nativ: env=NU dlopen=NEGASIT purtator=ascuns | ARM/R2: env=NU dlopen=NEGASIT purtator=ascuns
+[14:35:23] PASS  [V2] V2: ca nativ (env=NU; dlopen nu e mai permisiv)
+[14:35:23] V3 nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: fără rezultat
+[14:35:23] INFO  [V3] V3: ARM nu rulează prin HAO (mai strict decât nativ, nu mai permisiv): hao[hao-r:66237]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3: ad hoc signature (rx-arm64-V3-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to 
+[14:35:23] V3b nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: fără rezultat
+[14:35:23] INFO  [V3b] V3b: ARM nu rulează prin HAO (mai strict decât nativ, nu mai permisiv): hao[hao-r:66276]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3b: ad hoc signature (rx-arm64-V3b-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing t
+[14:35:24] V4 nativ: env=NU dlopen=NEGASIT purtator=ascuns | ARM/R2: env=NU dlopen=NEGASIT purtator=ascuns
+[14:35:24] PASS  [V4] V4: ca nativ (env=NU; dlopen nu e mai permisiv)
+[14:35:24] V5 nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: env=DA dlopen=NEGASIT purtator=ascuns
+[14:35:24] PASS  [V5] V5: ca nativ (env=DA; dlopen nu e mai permisiv)
+[14:35:24] --- regresia R1
+[14:35:24] PASS  [V5] control: hao-r restricționat golește DYLD_* fără purtător
+[14:35:24] PASS  [V5] purtător pentru alt fișier: ignorat și ascuns
+[14:35:33] PASS  [V5] C arm64 prin hao R2
+[14:36:06] (puls) 0m31s fără linii noi, total 1 min | pas: PASS  [V5] C arm64 prin hao R2 | activ: hao 00:33 0,0%; hao 00:31 100,0%;  | load: 1,78 1,42 1,42
+[14:36:21] PASS  [V5] ObjC/Foundation arm64 prin hao R2
+[14:36:21] --- ld din CLT sub R2 (regula aplicată slice-ului arm64)
+[14:36:21]   ld: /Library/Developer/CommandLineTools/usr/bin/ld
+[14:36:22]   arm64: __RESTRICT=0; flags=0x0(none); allow-dyld-env=0
+[14:36:22] PASS  [V5] ld: R2 păstrează DYLD (ad hoc, fără runtime, fără __RESTRICT) — LTO rămâne acoperit
+[14:36:22] PASS  [V5] program semnat ca ld (V5) primește DYLD prin hao R2
+[14:36:22] --- diagnostic V3 (în A-SEC, ARM V3 n-a dat rezultat)
+[14:36:22]   CodeDirectory v=20500 size=469 flags=0x10002(adhoc,runtime) hashes=3+7 location=embedded
+[14:36:22]   Signature=adhoc
+[14:36:22]   V3 direct (HAO instalat): rc=126; ieșire: hao[hao:66595]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3: ad hoc signature (rx-arm64-V3-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to run hao[hao:66595]: hao-refusal v1 kind=st
+[14:36:23]   V3 prin hao R2: rc=126; ieșire: hao[hao-r:66607]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3: ad hoc signature (rx-arm64-V3-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to run hao[hao-r:66607]: hao-refusal v1 kin
+[14:36:23]   V3b direct (fără DLV): rc=126; ieșire: hao[hao:66617]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3b: ad hoc signature (rx-arm64-V3b-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao
+[14:36:29]   jurnal: Timestamp               Ty Process[PID:TID]
+[14:36:29] 
+[14:36:29] === pas 2: probe cu hao-r full (≤4 min; fiecare rulare ≤15 s)
+[14:36:29] --- oracol nativ x86_64 vs ARM prin hao R2 (așteptat: V1 DA, V2 NU, V3 DA, V3b DA, V4 NU, V5 DA)
+[14:36:30] V1 nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: env=DA dlopen=NEGASIT purtator=ascuns
+[14:36:30] PASS  [V1] V1: ca nativ (env=DA; dlopen nu e mai permisiv)
+[14:36:30] V2 nativ: env=NU dlopen=NEGASIT purtator=ascuns | ARM/R2: env=NU dlopen=NEGASIT purtator=ascuns
+[14:36:30] PASS  [V2] V2: ca nativ (env=NU; dlopen nu e mai permisiv)
+[14:36:30] V3 nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: fără rezultat
+[14:36:30] INFO  [V3] V3: ARM nu rulează prin HAO (mai strict decât nativ, nu mai permisiv): hao[hao-r:66735]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3: ad hoc signature (rx-arm64-V3-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to 
+[14:36:30] V3b nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: fără rezultat
+[14:36:30] INFO  [V3b] V3b: ARM nu rulează prin HAO (mai strict decât nativ, nu mai permisiv): hao[hao-r:66774]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3b: ad hoc signature (rx-arm64-V3b-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing t
+[14:36:31] V4 nativ: env=NU dlopen=NEGASIT purtator=ascuns | ARM/R2: env=NU dlopen=NEGASIT purtator=ascuns
+[14:36:31] PASS  [V4] V4: ca nativ (env=NU; dlopen nu e mai permisiv)
+[14:36:31] V5 nativ: env=DA dlopen=GASIT purtator=ascuns | ARM/R2: env=DA dlopen=NEGASIT purtator=ascuns
+[14:36:31] PASS  [V5] V5: ca nativ (env=DA; dlopen nu e mai permisiv)
+[14:36:31] --- regresia R1
+[14:36:31] PASS  [V5] control: hao-r restricționat golește DYLD_* fără purtător
+[14:36:31] PASS  [V5] purtător pentru alt fișier: ignorat și ascuns
+[14:36:31] PASS  [V5] C arm64 prin hao R2
+[14:36:31] PASS  [V5] ObjC/Foundation arm64 prin hao R2
+[14:36:31] --- ld din CLT sub R2 (regula aplicată slice-ului arm64)
+[14:36:32]   ld: /Library/Developer/CommandLineTools/usr/bin/ld
+[14:36:32]   arm64: __RESTRICT=0; flags=0x0(none); allow-dyld-env=0
+[14:36:32] PASS  [V5] ld: R2 păstrează DYLD (ad hoc, fără runtime, fără __RESTRICT) — LTO rămâne acoperit
+[14:36:32] PASS  [V5] program semnat ca ld (V5) primește DYLD prin hao R2
+[14:36:32] --- diagnostic V3 (în A-SEC, ARM V3 n-a dat rezultat)
+[14:36:32]   CodeDirectory v=20500 size=469 flags=0x10002(adhoc,runtime) hashes=3+7 location=embedded
+[14:36:33]   Signature=adhoc
+[14:36:33]   V3 direct (HAO instalat): rc=126; ieșire: hao[hao:66954]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3: ad hoc signature (rx-arm64-V3-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to run hao[hao:66954]: hao-refusal v1 kind=st
+[14:36:33]   V3 prin hao R2: rc=126; ieșire: hao[hao-r:66968]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3: ad hoc signature (rx-arm64-V3-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao-embed; refusing to run hao[hao-r:66968]: hao-refusal v1 kin
+[14:36:33]   V3b direct (fără DLV): rc=126; ieșire: hao[hao:66978]: /Users/gg-user/Developer/GG-MODA-R3T/t/rx-arm64-V3b: ad hoc signature (rx-arm64-V3b-55554944519773ed44533cb684f538c05f89001f) claims entitlements hao cannot grant; embed it with tools/hao
+[14:36:35]   jurnal: Timestamp               Ty Process[PID:TID]
+[14:36:35] curățare MacBook: ZERO LEFTOVERS
+[14:36:35] 
+[14:36:35] REZULTAT MODA-R3T: PASS=20 FAIL=0 INFO=4
+[14:36:35] GG_MODA3T_REMOTE_END
+MacBook: ZERO LEFTOVERS
+GG_MODA_R3T_END 2026-12-07 14:36:37

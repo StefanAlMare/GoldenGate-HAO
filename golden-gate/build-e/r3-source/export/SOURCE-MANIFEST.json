@@ -1,0 +1,692 @@
+{
+ "id": "GG-R3-SOURCE-EXPORT-R1",
+ "data": "2026-12-07T18:45+02:00",
+ "snapshot": "3E52E2F0-0000-0000-0000-000000000000",
+ "rollback_snapshot": "90FEAB55 (apoi BE08ECE5)",
+ "checkpoint_public": "github.com/StefanAlMare/GoldenGate-HAO@b5a499dcce9443ca0499e95b3c3e659f407db201 (ramura golden-gate/mbp91-stage-1)",
+ "operatiune": "recuperare, inventariere și predare; nimic recompilat, nimic recreat, nimic schimbat pe MacBook; niciun snapshot",
+ "imagine_libhao_R3": {
+  "sha256": "d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09",
+  "uuid": "62007FA8",
+  "reteta": "hao-runtime e0422273 + SERIES 01–05 (patch -p1, în ordine)",
+  "digest_arbore": "vezi R3-active/00-hao-core/series/SERIES (base/core/full)"
+ },
+ "interventii_active": [
+  {
+   "id": "GG-CORE-XCRUN-MAIN",
+   "revizie": "r1",
+   "canonic": "GG-PATCH-CORE-XCRUN-001",
+   "strat": "NUCLEU HAO",
+   "modul": "core",
+   "stare_3E52E2F0": "ACTIV (purtat în 3E52E2F0 în libhao R3 d8a7b8c5, seria 01; în 90FEAB55 în dc4bd934; ACCEPTAT FIZIC Dupa-R3 16:14: xcrun --show-sdk-path și --find ld)",
+   "titlu": "Intrare tipizată xcrun_main în runtime.c",
+   "surse_in_arhiva": [
+    "R3-active/00-hao-core/series/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+    "R3-active/00-hao-core/original-patches/gg-local-on-f3abab48.diff",
+    "R3-active/00-hao-core/original-patches/xcrun_main-typed-entry-R1.diff"
+   ],
+   "originalitate": "ORIGINAL: 01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff (22212cb2) = gg-local-on-f3abab48.diff din GG-RECON-R1, byte-identic",
+   "provenienta_registru": "GG-SWIFT-CC-R5/GG-RECON-R1 gg-local-on-f3abab48.diff (hunk runtime.c)",
+   "dependente": [
+    "GG-CORE-HAO-RUNTIME-BASE f3abab48"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09 (R3 full, 4.827.840 B, UUID 62007FA8 = e0422273 + SERIES 01–05)",
+     "inainte": "dc4bd934… (90FEAB55)"
+    }
+   ],
+   "dovada_functionala": "XCRUN-HAO R5, Validare-E-R3, matricea 15/15, R29 marcaj xcrun_main=1",
+   "dovezi_in_arhiva": [
+    "R3-active/00-hao-core/build/R3-Build-20261207-130414.txt",
+    "R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+   ],
+   "rollback": "libhao anterior din snapshotul de referință (tranzacție GG-I07)",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   },
+   "artefact_istoric_registru": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "dc4bd9346b939bfd… (conține rețeta)",
+     "inainte": "680bbd02185e…"
+    }
+   ]
+  },
+  {
+   "id": "GG-CORE-DYLD-IMAGE-VERSIONS",
+   "revizie": "r2",
+   "canonic": "GG-PATCH-CORE-DYLD-001",
+   "strat": "NUCLEU HAO",
+   "modul": "core",
+   "stare_3E52E2F0": "ACTIV (purtat în 3E52E2F0 în libhao R3 d8a7b8c5, seria 01; în 90FEAB55 în dc4bd934; ACCEPTAT FIZIC Dupa-R3 16:14: xcrun --show-sdk-path și --find ld)",
+   "titlu": "Trap dyld_get_image_versions v2 în interpose.c",
+   "surse_in_arhiva": [
+    "R3-active/00-hao-core/series/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+    "R3-active/00-hao-core/original-patches/GG-XCRUN-apply-versions-patch-R2.py"
+   ],
+   "originalitate": "ORIGINAL: același fișier ca XCRUN-MAIN (hunk interpose.c); generatorul istoric GG-XCRUN-apply-versions-patch-R2.py inclus",
+   "provenienta_registru": "gg-local-on-f3abab48.diff (hunk interpose.c); istoric GG-XCRUN-apply-versions-patch-R2.py",
+   "dependente": [
+    "GG-CORE-HAO-RUNTIME-BASE f3abab48"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09 (R3 full, 4.827.840 B, UUID 62007FA8 = e0422273 + SERIES 01–05)",
+     "inainte": "dc4bd934… (90FEAB55)"
+    }
+   ],
+   "dovada_functionala": "XCRUN R5, R29 marcaj versions-v2=1",
+   "dovezi_in_arhiva": [
+    "R3-active/00-hao-core/build/R3-Build-20261207-130414.txt"
+   ],
+   "rollback": "libhao anterior (GG-I07)",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   },
+   "artefact_istoric_registru": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "dc4bd9346b939bfd… (conține rețeta)",
+     "inainte": "680bbd02185e…"
+    }
+   ]
+  },
+  {
+   "id": "GG-CORE-ROUTED-DYLD",
+   "revizie": "r2",
+   "canonic": "GG-PATCH-CORE-REEXEC-001",
+   "strat": "NUCLEU HAO",
+   "modul": "core",
+   "stare_3E52E2F0": "ACTIV în 3E52E2F0 (libhao R3 d8a7b8c5, seria 02 MODA R1+R2; MODA-R3T 20/0 privat; ACCEPTAT FIZIC Dupa-R3 16:14: A-SEC V1/V2/V4 ca nativ, LTO GG_LTO 42)",
+   "titlu": "MODA-R2: DYLD_* redate doar când dyld nativ le-ar păstra (__RESTRICT, CS_RESTRICT, CS_RUNTIME fără allow-dyld-env)",
+   "surse_in_arhiva": [
+    "R3-active/00-hao-core/series/02-MODA-R1R2-ROUTED-DYLD.patch",
+    "R3-active/00-hao-core/original-patches/GG-MODA-R1.patch",
+    "R3-active/00-hao-core/original-patches/GG-MODA-R2.patch",
+    "R3-active/00-hao-core/original-patches/GG-MODA-R1R2-complet.patch"
+   ],
+   "originalitate": "ORIGINAL: 02-MODA-R1R2-ROUTED-DYLD.patch (64bd83ff) = GG-MODA-R2/GG-MODA-R1R2-complet.patch, byte-identic. Jumătatea din libhao_identity = GG-MODA-R1.patch (process_identity.c), vezi 01-libhao_identity",
+   "provenienta_registru": "GG-MODA-R2/GG-MODA-R2.patch; complet R1+R2 față de 680bbd02: GG-MODA-R1R2-complet.patch (MacBook ~/Developer/GG-MODA-R2)",
+   "dependente": [
+    "GG-CORE-ROUTED-DYLD r1",
+    "libval.c hao_codesig_parse (adaugă hao_codesig_entitled)"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09 (R3 full, 4.827.840 B, UUID 62007FA8 = e0422273 + SERIES 01–05)",
+     "inainte": "dc4bd934… (90FEAB55)"
+    },
+    {
+     "cale": "/usr/lib/hao/libhao_identity.dylib",
+     "sha256_dupa": "0c8c395f7f5b69c2… (neschimbat din 90FEAB55; jumătatea identității, GG-MODA-R1.patch)",
+     "inainte": "0c8c395f…"
+    }
+   ],
+   "dovada_functionala": "MODA-R2-20261206-220319: PASS=14 FAIL=0 (V1,V2,V4,V5 ca nativ; C/ObjC; ld păstrează DYLD)",
+   "dovezi_in_arhiva": [
+    "R3-active/00-hao-core/probes/MODA/MODA-R2-20261206-220319.txt",
+    "R3-active/00-hao-core/probes/MODA/MODA-R3T-20261207-143424.txt",
+    "R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+   ],
+   "rollback": "tranzacție GG-SNAPSHOT-R3, rollback selectiv --module A2 sau complet la 90FEAB55",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   },
+   "artefact_istoric_registru": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09 (R3 full; construcția MODA-R2 pe f3abab48 era 08026b68)",
+     "inainte": "dc4bd934…"
+    },
+    {
+     "cale": "/usr/lib/hao/libhao_identity.dylib",
+     "sha256_dupa": "0c8c395f… (neschimbat)",
+     "inainte": "0c8c395f…"
+    }
+   ]
+  },
+  {
+   "id": "GG-CORE-AGGSPI-ORDER",
+   "revizie": "r1",
+   "canonic": "GG-PATCH-CORE-AGGSPI-001",
+   "strat": "NUCLEU HAO",
+   "modul": "core (tabela ABI aggspi_gen.inc)",
+   "stare_3E52E2F0": "ACTIV în 3E52E2F0 (libhao R3 d8a7b8c5, seria 03; AGGSPI-R3 12/0 privat; ACCEPTAT FIZIC Dupa-R3 16:19: ținte vizibile, 0 crash-uri sharingd la Partajează)",
+   "titlu": "Ordinea argumentelor pentru SFProcessCanShareURL în tabela aggspi: \"B\" AUDIT_TOKEN \"^v\" → \"B^v\" AUDIT_TOKEN (GG-ISS-026 / GG-ISSUE-46, meniul Partajează)",
+   "surse_in_arhiva": [
+    "R3-active/00-hao-core/series/03-AGGSPI-ORDER-r1.patch",
+    "R3-active/00-hao-core/original-patches/GG-AGGSPI-R1.patch",
+    "R3-active/00-hao-core/original-patches/R1b-GG-AGGSPI-R1.patch"
+   ],
+   "originalitate": "ORIGINAL VERIFICAT: ~/Desktop/Golden/GG-AGGSPI-R1/GG-AGGSPI-R1.patch (07.12 01:25, 868 B, sha256 64ec82fb093fca1ed47130d040b7b5e31f75b22f4d70d002ee52718e7d544376) = 03-AGGSPI-ORDER-r1.patch din seria R3, byte-identic. R1b (551e35d5) diferă doar prin data din antet. ÎNLOCUIEȘTE delta „reconstituită” publicată anterior.",
+   "provenienta_registru": "GG-AGGSPI-R1/GG-AGGSPI-R1.patch (551e35d5…, 1 linie în src/aggspi_gen.inc:363) peste 680bbd02 + GG-MODA-R1R2-complet.patch (64bd83ff); construit pe MacBook ~/Developer/GG-AGGSPI-R1/priv (R1b, 07.12 04:34). R3: același rând, poziția 03 în seria GG-R3 peste HAO e0422273, construit de GG-R3-Build în ~/Developer/GG-R3/priv/full (fără build separat AGGSPI)",
+   "dependente": [
+    "GG-CORE-ROUTED-DYLD r2 (aceeași imagine libhao)",
+    "Sharing.framework 26B131 (sharingd arm64e apelează SFProcessCanShareURL(NSURL*, audit_token_t))"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09 (R3 full, 4.827.840 B, UUID 62007FA8 = e0422273 + SERIES 01–05)",
+     "inainte": "dc4bd934… (90FEAB55)"
+    }
+   ],
+   "dovada_functionala": "Share-R2 (5 .ips sharingd, rdi = &token 501/501); Share-R3c–R3e (audit 84 rânduri token: 63 cu apelanți, 62 corecte, 1 inversat; apelul ARM din sharingd x0 = NSURL, x1 = token); AGGSPI-R1c-20261207-093723: PASS=5 FAIL=0 — oracol x86_64 nativ 15 linii, CONTROL prin HAO instalat = SIGSEGV la 0x1f500000210 (crash-ul sharingd reprodus), CANDIDAT identic cu oracolul (share × 5 căi × token propriu/zero, pid/euid, TCC), stabil la a doua rulare, C arm64 OK. LIMITĂ: SFProcessCanShareURL dă 1 pentru toate intrările probate (și token zero), deci un rezultat negativ al acestei funcții nu a putut fi provocat; semantica e comparată cu nativul, nu demonstrată pe ramura negativă",
+   "dovezi_in_arhiva": [
+    "R3-active/00-hao-core/probes/AGGSPI/AGGSPI-R1c-20261207-093723.txt",
+    "R3-active/00-hao-core/probes/AGGSPI/AGGSPI-R3-Calificare-20261207-143721.txt",
+    "R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+   ],
+   "rollback": "tranzacție GG-SNAPSHOT-R3, rollback selectiv --module A2 (aceeași imagine libhao) sau complet la 90FEAB55",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   },
+   "artefact_istoric_registru": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "dcae74eea29fc2b4458d24e8f6873aa0cfdd3f88132405257d45ae1e885c4a14 (4.719.504 B) = MODA-R2 + rândul",
+     "inainte": "dc4bd934… (instalat); baza R2 08026b68…"
+    },
+    {
+     "cale": "/usr/lib/hao/libhao_identity.dylib",
+     "sha256_dupa": "0c8c395f… (neschimbat)",
+     "inainte": "0c8c395f…"
+    }
+   ]
+  },
+  {
+   "id": "GG-CORE-UNRESOLVED-DATA",
+   "revizie": "r1",
+   "canonic": "— (fără corespondent)",
+   "strat": "NUCLEU HAO",
+   "modul": "core (src/runtime.c: legarea importurilor nerezolvate)",
+   "stare_3E52E2F0": "ACTIV în 3E52E2F0 (libhao R3 d8a7b8c5, seria 04; NSURL-R2e 14/0 privat; ACCEPTAT FIZIC PROVIZORIU Dupa-R3: nsurlsessiond 0 crash-uri în 43 min; reconfirmare la a doua pornire)",
+   "titlu": "O singură regulă pentru toate căile de legare: clasă ObjC / metaclasă / metadate de clasă Swift nerezolvate = nil; restul = capcana cu nume (GG-ISS-027, nsurlsessiond)",
+   "surse_in_arhiva": [
+    "R3-active/00-hao-core/series/04-UNRESOLVED-DATA-r1.patch",
+    "R3-active/00-hao-core/series/04-UNRESOLVED-DATA-r1.generator.pl",
+    "R3-active/00-hao-core/original-patches/GG-UNRESOLVED-DATA-R1.patch"
+   ],
+   "originalitate": "ORIGINAL: 04-UNRESOLVED-DATA-r1.patch (60bfdd23) produs de 04-UNRESOLVED-DATA-r1.generator.pl pe baza e0422273+01–03; GG-UNRESOLVED-DATA-R1.patch (da331c6b) = aceeași rețetă produsă în R2c pe baza veche 680bbd02 (istoric, nu se aplică pe R3)",
+   "provenienta_registru": "GG-NSURL-R1/GG-NSURL-R2c-Proba.command (gg.pl, aplicat peste 680bbd02 + GG-MODA-R1R2-complet.patch 64bd83ff; produce GG-UNRESOLVED-DATA-R1.patch, doar src/runtime.c, ≈+21/−7)",
+   "dependente": [
+    "GG-CORE-ROUTED-DYLD r2 (aceeași imagine libhao)",
+    "GG-CORE-AGGSPI-ORDER r1 (aceeași imagine libhao)"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09 (R3 full, 4.827.840 B, UUID 62007FA8 = e0422273 + SERIES 01–05)",
+     "inainte": "dc4bd934… (90FEAB55)"
+    }
+   ],
+   "dovada_functionala": "Cauza: Colectare-20261207-031900 (TapToRadarKit leneș, slotul 22 = TapToRadarService, 23 crash-uri/7 zile). Rețeta aplicată de probă pe sursele BuildE-R0 și 33a0a040 (ancore 1×). Proba funcțională: R2b oprită la pasul 0 de GG-ISS-029; R2c: patch +20/−7 aplicat și libhao construit, oprită la pasul 3 (limita de compilare a fixture-ului arm64e); R2d nerulat (înlocuit de R2e pe compilarea unică R3: control priv/core, candidat priv/full). NSURL-R2e-20261207-144001: PASS=14 FAIL=0 INFO=1 (defect reprodus pe core arm64/arm64e; candidat nil fără crash, clase reale neschimbate, funcția lipsă pe capcana cu nume; recensământ: 3 programe afectate).",
+   "dovezi_in_arhiva": [
+    "R3-active/00-hao-core/probes/UNRESOLVED-DATA/NSURL-R2e-20261207-144001.txt"
+   ],
+   "rollback": "tranzacție GG-SNAPSHOT-R3, rollback selectiv --module A2 (aceeași imagine libhao) sau complet la 90FEAB55",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   },
+   "artefact_istoric_registru": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "construit privat în R2c (MacBook ~/Developer/GG-NSURL-R2/priv), refăcut în R2d; neinstalat",
+     "inainte": "dc4bd934… (instalat); baza R2 08026b68…"
+    }
+   ]
+  },
+  {
+   "id": "GG-CORE-SPAWN-ARMPREF",
+   "revizie": "r1",
+   "canonic": "— (fără corespondent)",
+   "strat": "NUCLEU HAO",
+   "modul": "core (src/spawn_pref.c + src/runtime.c: intrările de spawn ale oaspetelui)",
+   "stare_3E52E2F0": "ACTIV în 3E52E2F0 (libhao R3 d8a7b8c5, seria 05; PYSPAWN-R2t 15/0 privat; ACCEPTAT FIZIC Dupa-R3 16:15: python3 din CLT PY-OK)",
+   "titlu": "Preferința arm64 la posix_spawn/posix_spawnp, pe care nucleul Intel nu o poate onora, trece ca x86_64 când ținta rulează cod ARM prin HAO (GG-ISS-029: python3 din CLT; aceeași familie: xpcproxy, atos, vmmap, leaks, heap, symbols…)",
+   "surse_in_arhiva": [
+    "R3-active/00-hao-core/series/05-SPAWN-ARMPREF-r1.patch",
+    "R3-active/00-hao-core/original-patches/GG-SPAWN-ARMPREF-R1.patch"
+   ],
+   "originalitate": "ORIGINAL: 05-SPAWN-ARMPREF-r1.patch (4d7b10f8) = GG-PYSPAWN-R1/GG-SPAWN-ARMPREF-R1.patch, byte-identic",
+   "provenienta_registru": "GG-PYSPAWN-R1/GG-SPAWN-ARMPREF-R1.patch (4d7b10f8…, +163/−1, scris peste upstream f3abab48; se aplică peste 680bbd02 + GG-MODA-R1R2-complet.patch 64bd83ff): funcția comună gg_spawn_arm_pref_host() în spawn_pref.c (fără alocare; copie a atributului cu ARM64→x86_64, doar dacă lista nu are nicio intrare onorabilă aici și ținta sau interpretorul ei „#!” e Mach-O doar-ARM sau fat cu felie x86_64 front-end hao), folosită de capcana existentă posix_spawn (extinsă dincolo de hao-spawn-generations) și de o capcană nouă posix_spawnp (rezolvă PATH ca libsystem_c). Neschimbate: ținte cu felie x86_64 nativă, ținte doar-x86, liste onorabile, calea generations.",
+   "dependente": [
+    "GG-CORE-ROUTED-DYLD r2 (aceeași imagine libhao)",
+    "GG-CORE-AGGSPI-ORDER r1 (aceeași imagine libhao)",
+    "GG-CORE-UNRESOLVED-DATA r1 (aceeași imagine libhao)",
+    "martorul ABI libsystem_kernel 7C05B244… (upstream; altfel capcana nu se instalează)"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "d8a7b8c54ca0d35627e6990a6deba06284038cedf99ca8743081754fdfbf2a09 (R3 full, 4.827.840 B, UUID 62007FA8 = e0422273 + SERIES 01–05)",
+     "inainte": "dc4bd934… (90FEAB55)"
+    }
+   ],
+   "dovada_functionala": "Cauza: GG-PYSPAWN-R1-20261207-094942 (python3.9 și Python.app doar arm64; direct rc=0, arch -x86_64 PY-OK, cu preferința arm64 Undefined error: 0; 14 executabile cu setbinpref/setarchpref). Proba funcțională: GG-PYSPAWN-R2 (control = HAO instalat, candidat = hao privat; python3 real, posix_spawn/posix_spawnp/archpref arm64e/file actions spre țintă doar-ARM, negative neschimbate, regresie C arm64).",
+   "dovezi_in_arhiva": [
+    "R3-active/00-hao-core/probes/SPAWN-ARMPREF/PYSPAWN-R2t-20261207-151323.txt",
+    "R3-active/00-hao-core/probes/SPAWN-ARMPREF/PYSPAWN-R1-20261207-094942.txt"
+   ],
+   "rollback": "tranzacție GG-SNAPSHOT-R3, rollback selectiv --module A2 (aceeași imagine libhao) sau complet la 90FEAB55",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   },
+   "artefact_istoric_registru": [
+    {
+     "cale": "/usr/lib/hao/libhao.dylib",
+     "sha256_dupa": "neconstruit încă (PYSPAWN-R2 în așteptare)",
+     "inainte": "dc4bd934… (instalat); baza R2 08026b68…"
+    }
+   ]
+  },
+  {
+   "id": "GG-WS-CA-DISPLAY-GUARD",
+   "revizie": "r2",
+   "canonic": "GG-PATCH-GFX-WSG-001",
+   "strat": "MODUL HARDWARE",
+   "modul": "gfx-legacy WindowServer (compozitor SkyLight pe calea VTableDisplay)",
+   "stare_3E52E2F0": "ACTIV în 3E52E2F0 (libGGMetalABIIngress 97dc51c7; GG-WSG-R2-Proba 5/5 privat; ACCEPTAT FIZIC Dupa-R3 16:22–16:23: Photo Booth și FaceTime fără resetarea WindowServer, pid 176 neschimbat; sha instalat 97dc51c7656777410677… = candidatul)",
+   "titlu": "Garda contractului VTableDisplay::native_display, compilată în libGGMetalABIIngress din sursa recuperată (GG-ISS-025 / GG-ISSUE-45: camera în FaceTime, Photo Booth sau orice client CMIO → WindowServer 0x100)",
+   "surse_in_arhiva": [
+    "R3-active/06-gfx-metal-abi-ingress/WSG-r2/source/ws_display_guard.c",
+    "R3-active/06-gfx-metal-abi-ingress/WSG-r2/build-r2-exact-tree/",
+    "R3-active/06-gfx-metal-abi-ingress/WSG-r2/tests/gg_wsg2_probe.c"
+   ],
+   "originalitate": "ORIGINAL: ws_display_guard.c ee7715ee; arborele exact din care s-a construit 97dc51c7 (work-20261207-031621/r2/source + build.log)",
+   "provenienta_registru": "GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/source/ws_display_guard.c (ee7715ee…); proba tests/gg_wsg2_probe.c (00f45b09…); script GG-WSG-R2-Proba.command (c5498339…); baza: provenienta-ingress/Scheduler-HAO-src (gate4.c a4ab19ee, cache_namespace.c d371f8a7, scheduler.h 7b3be147, build.sh 044e6137)",
+   "dependente": [
+    "GG-METAL-ABI-INGRESS (aceeași imagine, aceeași sursă)",
+    "QuartzCore 185CE95A, WindowServer 53B401F5 (build 26B131)"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libGGMetalABIIngress.dylib",
+     "sha256_dupa": "r2 97dc51c765677741… (42.896 B) = sursa Scheduler-HAO recuperată + source/ws_display_guard.c (ee7715ee…), semnat ad hoc; construit pe iMac în GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2",
+     "inainte": "85bc6972b95d08e7ec707ccb8a44fbde4080e3a4fe5622855c97a7e4856489ec (41.952 B)"
+    }
+   ],
+   "dovada_functionala": "R4–R9 (dezasamblare); r1 GG-WSG-R1-Proba PASS 3/3 (logica gărzii); GG-WSG-R2-Proba 07.12 03:16: (1) sursa recuperată reconstruiește ingress-ul instalat IDENTIC bit cu bit (85bc6972, Apple clang 2100.1.1.101); (2) r2 compilează cu -Wall -Wextra -Werror, semnătură OK, dependențe identice cu instalatul, importuri noi doar _dyld_register_func_for_add_image/_mach_task_self_/_vm_page_size/_vm_protect, fără dispatch/pthread_create; (3) MacBook, proces propriu: D activare sincronă la încărcarea QuartzCore (0→1, single-thread păstrat, offset 0x21f1ff = dlsym), A loc verificat + structură C → NULL, B obiect C++ MetalContext → păstrat, C NULL → NULL, E apelant neverificat → structura păstrată (nativ); PASS 5/5, jurnal INSTALLED r2 / NULLED / raw kept",
+   "dovezi_in_arhiva": [
+    "R3-active/06-gfx-metal-abi-ingress/WSG-r2/Proba-WSG-R2-20261207-031621.txt",
+    "R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+   ],
+   "rollback": "GG-I07: preimaginea ingress 85bc6972 (sursa ei reproductibilă) sau snapshotul anterior",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  },
+  {
+   "id": "GG-CORE-IF-SWIFTUI-CC",
+   "revizie": "r1",
+   "canonic": "GG-PATCH-SWIFT-INTERFACE-001",
+   "strat": "NUCLEU HAO (date ABI)",
+   "modul": "core",
+   "stare_3E52E2F0": "ACTIV",
+   "titlu": "Unități de interfață pentru Control Center: 7 unități + swift.thunks (modulul B)",
+   "surse_in_arhiva": [
+    "R3-active/02-swift-if/units/",
+    "R3-active/02-swift-if/selection-scripts/"
+   ],
+   "originalitate": "DATE ORIGINALE: cele 8 fișiere instalate, extrase din hao-if-497f126.tar.gz (setul public, 756160d6…); sha verificat identic cu cel instalat pe toate 8. Generatorul public al setului nu e local; selecția GG = scripturile R32–R37b",
+   "provenienta_registru": "set public hao-if-497f126 (GG-R32/hao-if-497f126.tar.gz, 756160d6…); selecția GG = R34–R36",
+   "dependente": [
+    "GG-CORE-HAO-RUNTIME-BASE (ifunit.c, thunks.c)",
+    "UUID-urile imaginilor 26B131 (AppKit, SwiftUICore, SwiftUI, libswiftCore, libsystem_c, libsystem_platform, libobjc)"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/if/0ce597f8a4db3f90a7248147a168bd48 (AppKit)",
+     "sha256_dupa": "62820710be17de9720ac14ae123edd7f6ea1bdc58e1162f62b57e0e2a815819a",
+     "inainte": "absent"
+    },
+    {
+     "cale": "/usr/lib/hao/if/3825ddec72013b968fe9ab77c58742cf",
+     "sha256_dupa": "6b44bd768c101bd05d669c2642e434cf8cba620d0bdb4afef36522a07eab63b2",
+     "inainte": "absent"
+    },
+    {
+     "cale": "/usr/lib/hao/if/49108603ba403392aba48e7815296603",
+     "sha256_dupa": "5b92e3a3373a3fede98b171e01a7c0a6569bb4a0fb6f0734b43ffe705f0a1875",
+     "inainte": "absent"
+    },
+    {
+     "cale": "/usr/lib/hao/if/54f671eeb22d3f02930c2cc027116e14 (libswiftCore)",
+     "sha256_dupa": "c0b2cc8db6845973d4807a830493a96cb7ef3dfde8ce310550ee5bdbe9828e81",
+     "inainte": "absent"
+    },
+    {
+     "cale": "/usr/lib/hao/if/710e7a8a45ae3a1ead5fbaac223c3dee",
+     "sha256_dupa": "1761838cc0b3ddf1884f21d4716510fd09902cfd749dc35fee203c5159720b1a",
+     "inainte": "absent"
+    },
+    {
+     "cale": "/usr/lib/hao/if/a56d71461c963bb99fe47fa8b6a66c69",
+     "sha256_dupa": "50bad45f0647f19e77ea3d5c95592acc656c3f9a3c98900f1e0ffd4a8df5851d",
+     "inainte": "absent"
+    },
+    {
+     "cale": "/usr/lib/hao/if/e6ffda98360b399e801cfb42cba208d6",
+     "sha256_dupa": "1848ef4ed10a402e3328d9d3407d9f3094951f8a35eb84bb1731ff3f4d34d1be",
+     "inainte": "absent"
+    },
+    {
+     "cale": "/usr/lib/hao/if/swift.thunks",
+     "sha256_dupa": "de64ffaaa10d1de075bcd8960f3b61c98e0caa7ab4119eb8cabde84d8ae58e76",
+     "inainte": "absent"
+    }
+   ],
+   "dovada_functionala": "R34–R36 37/37; R37b C/ObjC/Swift neafectate; Dupa-Reluare 21:41 PASS (fără crash CC la slidere și FN)",
+   "dovezi_in_arhiva": [
+    "R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+   ],
+   "rollback": "GG-SNAPSHOT-R1 --rollback (scoate if/) sau rollback selectiv; referință BE08ECE5",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  },
+  {
+   "id": "GG-CORE-IF-WEATHERKIT-STACKPACK",
+   "revizie": "r1",
+   "canonic": "GG-PATCH-SWIFT-STACKPACK-001",
+   "strat": "NUCLEU HAO (date ABI)",
+   "modul": "core",
+   "stare_3E52E2F0": "ACTIV",
+   "titlu": "Unitatea WeatherKit istorică D (stackpack: CurrentWeather.init, fetchWeather 11/12/13) — modulul C",
+   "surse_in_arhiva": [
+    "R3-active/02-swift-if/weatherkit/GoldenGate-D-WeatherKit.py"
+   ],
+   "originalitate": "ORIGINAL: ~/Downloads/GoldenGate-D-WeatherKit.py (29.11, 12.113 B, sha256 02d95ffe…), conține unitatea de 2.800 B c1d7ccf9 încorporată",
+   "provenienta_registru": "GoldenGate-D-WeatherKit.py (Build D); 2.800 B",
+   "dependente": [
+    "GG-CORE-HAO-RUNTIME-BASE",
+    "WeatherKit UUID e87ba82e (26B131)"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/if/e87ba82e89d6375fa93b64bde904a68d",
+     "sha256_dupa": "c1d7ccf983d239d054af26138a8052ea27670717a16af0755b023b5ff0ec9572",
+     "inainte": "absent"
+    }
+   ],
+   "dovada_functionala": "P2 (cauză), P3 (4/4 legate), confirmarea lui owner (iconița și meniul), Dupa-Reluare: Vremea pornește",
+   "dovezi_in_arhiva": [
+    "R3-active/04-gfx-kepler-weather/probes/GG-E-Bon-VREME-R1-20261206.md"
+   ],
+   "rollback": "GG-SNAPSHOT-R1 --rollback sau --module A,B (fără C) pe referința BE08ECE5",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  },
+  {
+   "id": "GG-I01-HAO-DEFINITIONS",
+   "revizie": "r3 (R3)",
+   "canonic": "GG-PATCH-SWIFT-CALENDAR-001 + GG-PATCH-UI-INPUT-001 + GG-PATCH-UI-INPUT-002 (toate RECONCILE_REQUIRED)",
+   "strat": "NUCLEU HAO (date, Data)",
+   "modul": "core",
+   "stare_3E52E2F0": "ACTIV în 3E52E2F0 (Data: 26B131-3 9560842e scris de GG-SNAPSHOT-R3 07.12 15:38; Dock-R7 4/0 și R3-Dock 14/0 privat; ACCEPTAT FIZIC Dupa-R3 16:23: hao --defs-check acceptă v3; Dock 16 perechi 0 greșeli; biluțe și Cmd+Tab confirmate de owner)",
+   "titlu": "26B131-3.haodefs = revizia activă cu rândul ifunit SkyLight 21acabfa înlocuit de unitatea fuzionată (4 TYPED C vechi + 4 TYPED B pentru _SLPSEqualProcess, __SLPSEqualProcess, _CPSEqualProcess, __CPSEqualProcess)",
+   "surse_in_arhiva": [
+    "R3-active/03-definitions-dock/defs/",
+    "R3-active/03-definitions-dock/unit-21acabfa/",
+    "R3-active/03-definitions-dock/generator/"
+   ],
+   "originalitate": "ORIGINAL: 26B131-3.haodefs 9560842e + predecesorul 26B131-2 5254c695 + unitatea 21acabfa (unit.base64/records.tsv); generator GG-R3-Dock.command; generatorul definițiilor de bază GG-E-HAO-Reparatie-Cumulativa-R2.command (ae1d648b)",
+   "provenienta_registru": "GG-DOCK-R7/pachet-R3 (unitatea 21acabfab6cc3ec9a3cf6d4d6b637f5a, 423 B, sha 29112cb6…, unit.base64); generator în GG-R3-UPSTREAM/GG-R3-Dock.command",
+   "dependente": [
+    "GG-I01-HAO-DEFINITIONS r2 (celelalte rânduri rămân)",
+    "SkyLight x86_64 UUID 21acabfa (26B131)",
+    "defs.c / ifunit.c (neschimbate în e0422273)"
+   ],
+   "artefact": [
+    {
+     "cale": "/Library/Application Support/hao/definitions/26B131-3.haodefs",
+     "sha256_dupa": "9560842e132c516cab270c17540f289b64e0e36984241c1db9dda0942468b9a7 (1481 B, root:wheel 0644 ca predecesorul)",
+     "inainte": "absent (activ: 26B131-2 = 5254c695585fdfd3…, 1257 B)"
+    }
+   ],
+   "dovada_functionala": "Dock-R6, Dock-R7 07.12 02:44 (PASS 4/0); calificarea R3: R3-Dock-20261207-151520 (PASS 14/0: necesară=DA, reparată=DA, definiții=OK)",
+   "dovezi_in_arhiva": [
+    "R3-active/03-definitions-dock/probes/R3-Dock-20261207-151520.txt",
+    "R3-active/03-definitions-dock/probes/Dock-R7-20261207-024314.txt"
+   ],
+   "rollback": "tranzacția R3 --rollback (26B131-3 retras în chitanță; 26B131-2 redevine activ)",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  },
+  {
+   "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+   "revizie": "r3",
+   "canonic": "GG-PATCH-GFX-ARCHIVE-001",
+   "strat": "MODUL HARDWARE",
+   "modul": "gfx-legacy-metal (HD4000 + GT650M)",
+   "stare_3E52E2F0": "ACTIV",
+   "titlu": "Garda Metal binary archive + activare (archive_guard.h, gg_archive_activation.h în native_bundle_identity.gg.c)",
+   "surse_in_arhiva": [
+    "R3-active/01-libhao_identity/archive-guard-r3/",
+    "R3-active/01-libhao_identity/base/"
+   ],
+   "originalitate": "ORIGINAL: GG-METAL-ARCHIVE-R3-Candidat (archive_guard.h, gg_archive_activation.h, diffs R21→R3); purtat în identitatea 0c8c395f prin native_bundle_identity.gg.c b71492d7",
+   "provenienta_registru": "GG-METAL-ARCHIVE-R3-Candidat/source (archive_guard.h 11,3 KB, gg_archive_activation.h); preluat în K1 și în identitatea reconciliată",
+   "dependente": [
+    "GG-CORE-HAO-RUNTIME-BASE (libhao_identity)",
+    "drivere Metal legacy fără suport binary archive"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libhao_identity.dylib",
+     "sha256_dupa": "0c8c395f… (conține rețeta)",
+     "inainte": "—"
+    }
+   ],
+   "dovada_functionala": "METAL-ARCHIVE-R3 apply/finalize 05.12, Proba-fizica 1–3",
+   "dovezi_in_arhiva": [
+    "R3-active/01-libhao_identity/archive-guard-r3/doc/GG-E-Bon-General-METAL-ARCHIVE-R3-20261204.md"
+   ],
+   "rollback": "identitatea anterioară din snapshot (GG-I07)",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  },
+  {
+   "id": "GG-METAL-ABI-INGRESS",
+   "revizie": "Scheduler-HAO (R4 + Cache-GPU + planificator clasic)",
+   "canonic": "GG-PATCH-GFX-ABI-001",
+   "strat": "MODUL HARDWARE",
+   "modul": "gfx-legacy-metal (HD4000 + GT650M)",
+   "stare_3E52E2F0": "ACTIV",
+   "titlu": "libGGMetalABIIngress (adaptor ABI Metal la intrare)",
+   "surse_in_arhiva": [
+    "R3-active/06-gfx-metal-abi-ingress/Scheduler-HAO-src/",
+    "R3-active/06-gfx-metal-abi-ingress/Cache-GPU-src/",
+    "R3-active/06-gfx-metal-abi-ingress/scripts/"
+   ],
+   "originalitate": "ORIGINAL: Scheduler-HAO-src extras din GoldenGate-E-Scheduler-HAO.command; reproduce 85bc6972 bit cu bit (build-orig-85bc6972.log); în 3E52E2F0 artefactul e 97dc51c7 = aceeași sursă + WSG r2",
+   "provenienta_registru": "Lanț recuperat 07.12: Login-ABI-R3R2 0530f56b (31.968 B) → R4 97fe0a54 (32.336 B, sursă în GoldenGate-E-Login-ABI-R4…/source; instalat până la R7R5R1 03.12) → GoldenGate-E-CacheGPU.command --apply (03.12 23:30Z, cache Metal separat per GPU în WindowServer) → GoldenGate-E-SchedulerHAO.command --apply (04.12 00:25Z, planificatorul Metal clasic în WindowServer) = 85bc6972. Sursa completă recuperată 07.12 din pachetul încorporat în GoldenGate-E-Scheduler-HAO.command (e61ec162…, pachet 81ddfee1…): dylib-ul din pachet = 85bc6972 exact; copie în Golden/GG-FACETIME-R1/provenienta-ingress/Scheduler-HAO-src (gate4.c a4ab19ee, cache_namespace.c d371f8a7, scheduler.h 7b3be147, trampoline.s 72b3cc86, build.sh 044e6137; baza de legare R4 private-candidate). Conținut: interpunere SLXServer + pregătirea libGGMetalABI (R4), cache Metal de funcții per GPU (targetDeviceArchitecture pe MTLIOAccelDevice), planificator compilator clasic (MTL_COMPILER_SCHEDULER_VERSION=0, doar pe firul principal, process încă single-thread)",
+   "dependente": [
+    "libhao (nu cere simboluri _hao* absente, R29)"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libGGMetalABIIngress.dylib",
+     "sha256_dupa": "97dc51c7656777410677623df5f522b9ffed086b2a8f4abe043751b12e5c4ebe în 3E52E2F0 (aceeași sursă Scheduler-HAO + garda WSG r2); în 90FEAB55 85bc6972b95d08e7ec707ccb8a44fbde4080e3a4fe5622855c97a7e4856489ec (41.952 B, mtime 04.12 00:25:38Z)",
+     "inainte": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7 (R4, 32.336 B)"
+    }
+   ],
+   "dovada_functionala": "prezent în /usr/lib/hao (meta-ref tranzacția 18:06); R29 compatibilitate simboluri",
+   "dovezi_in_arhiva": [
+    "R3-active/06-gfx-metal-abi-ingress/WSG-r2/Proba-WSG-R2-20261207-031621.txt"
+   ],
+   "rollback": "snapshot anterior",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  },
+  {
+   "id": "GG-LEGACY-METAL-WEATHER",
+   "revizie": "r2 (K1e)",
+   "canonic": "GG-PATCH-GFX-COLORRAMPS-001 + GG-PATCH-GFX-ASTC-001",
+   "strat": "MODUL HARDWARE",
+   "modul": "gfx-legacy-metal (HD4000 + GT650M)",
+   "stare_3E52E2F0": "ACTIV în 3E52E2F0 (K1e c3d4a1cd; P8/P10/P11 privat; ACCEPTAT FIZIC Dupa-R3 16:19–16:22: fundal animat, miniatura, harta mare fără crash; limită: GG-ISS-033, alt format, neacoperit)",
+   "titlu": "Vremea: rampa ColorRamps (metoda Metal cu 5 argumente) + emulare ASTC 8×8 → RGBA8 (libate)",
+   "surse_in_arhiva": [
+    "R3-active/04-gfx-kepler-weather/K1e-active-src/",
+    "R3-active/04-gfx-kepler-weather/K1c-kepler-src/",
+    "R3-active/04-gfx-kepler-weather/genealogy-scripts/GG-VREME-K1e.command"
+   ],
+   "originalitate": "ORIGINAL: K1e = K1c (kepler/Encoder.m b28f1da0, KeplerHAO.m e2eb3a13, frontend.h, kepler_log.h) + WeatherRamp.m a5104000 + WeatherASTC.m d9f2ae0f + KeplerHAO.m 3fa000cf + gg_at.h 05e9af79 (SHA256SUMS.txt al K1e); K1d intermediar inclus",
+   "provenienta_registru": "GG-VREME-R1/K1e (WeatherRamp.m a5104000…, WeatherASTC.m d9f2ae0f…, KeplerHAO.m 3fa000cf…, gg_at.h 05e9af79…)",
+   "dependente": [
+    "GG-KEPLER-FRAMEBUFFER r3 (K1c)",
+    "/usr/lib/libate.dylib (sistem)",
+    "Weather x86_64 7144ebae, GeForce 8eca20a6, Intel d5ce0008"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libGGKeplerFramebuffer.dylib",
+     "sha256_dupa": "c3d4a1cdadd842d33ad6c0921f9067e03b3b27f6e91b856da87beb320496a643",
+     "inainte": "5010f7426be5…(K1c)"
+    }
+   ],
+   "dovada_functionala": "P5–P8 (K1d PASS), P10, K1e/P11 PASS pe ambele GPU (22:16)",
+   "dovezi_in_arhiva": [
+    "R3-active/04-gfx-kepler-weather/probes/Raport-VREME-K1e-20261206-221639.txt",
+    "R3-active/04-gfx-kepler-weather/probes/Raport-VREME-P10-20261206-220243.txt",
+    "R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt"
+   ],
+   "rollback": "K1c 5010f742 din snapshotul de referință (--module K)",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  },
+  {
+   "id": "GG-KEPLER-ACTIVATION",
+   "revizie": "r1 (K1)",
+   "canonic": "GG-PATCH-GPU-KEPLER-FB-001",
+   "strat": "MODUL HARDWARE",
+   "modul": "gpu-nvidia-kepler (GK107)",
+   "stare_3E52E2F0": "ACTIV",
+   "titlu": "Activarea Kepler din identitate (gg_kepler_activation.h, furnizorul grafic în native_bundle_identity.gg.c)",
+   "surse_in_arhiva": [
+    "R3-active/01-libhao_identity/kepler-activation-K1/",
+    "R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c"
+   ],
+   "originalitate": "ORIGINAL: GG-METAL-KEPLER-R1-Candidat/source (gg_kepler_activation.h 7ec79bc9, native_bundle_identity.gg.c 404267c4) + îmbinarea în 3 căi GG-RECON-R1/identity (b71492d7)",
+   "provenienta_registru": "GG-METAL-KEPLER-R1-Candidat/source/gg_kepler_activation.h, native_bundle_identity.gg.c; îmbinare 3 căi → GG-RECON-R1/identity (b71492d7…)",
+   "dependente": [
+    "GG-KEPLER-FRAMEBUFFER",
+    "GG-GFX-FB-LOWERER"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libhao_identity.dylib",
+     "sha256_dupa": "0c8c395f… (conține rețeta)",
+     "inainte": "—"
+    }
+   ],
+   "dovada_functionala": "K1 PASS 01:53 (89B73D94), GG_KEPLER_ARM result=0",
+   "dovezi_in_arhiva": [
+    "R3-active/04-gfx-kepler-weather/probes/Proba-K1-20261205-021103.txt",
+    "R3-active/04-gfx-kepler-weather/probes/Aplicare--apply-20261205-015306.txt"
+   ],
+   "rollback": "identitatea anterioară (GG-I07)",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  },
+  {
+   "id": "GG-GFX-FB-LOWERER",
+   "revizie": "r1 (lowerer D)",
+   "canonic": "GG-PATCH-GPU-IVY-FB-001 (canonic: Intel; local: încărcat de K1 — de reconciliat)",
+   "strat": "MODUL HARDWARE",
+   "modul": "gpu-intel-hd4000 (canonic) — DE RECONCILIAT cu Kepler",
+   "stare_3E52E2F0": "ACTIV",
+   "titlu": "libmetal-framebuffer (lowerer Metal pentru Kepler)",
+   "surse_in_arhiva": [
+    "R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer/"
+   ],
+   "originalitate": "SURSĂ CANDIDATĂ, NEVERIFICATĂ BIT CU BIT: binarul instalat 50d01dad (326.752 B = 319,1 KiB) e identic cu GG-METAL-KEPLER-R1-Candidat/payload și cu artefactul OCLP-Reference 29.11; sursa exportată e patch-ul hao-patcher golden-gate-metal-framebuffer (pipeline-ul care l-a produs). Vezi MISSING.md",
+   "provenienta_registru": "GG-METAL-KEPLER-R1-Candidat/payload/libmetal-framebuffer.dylib (319,1 KB — dimensiune diferită de cea instalată: DE RECONCILIAT)",
+   "dependente": [
+    "GG-KEPLER-ACTIVATION"
+   ],
+   "artefact": [
+    {
+     "cale": "/usr/lib/hao/libmetal-framebuffer.dylib",
+     "sha256_dupa": "50d01dadc4be… (326.752 B; sha complet de colectat)",
+     "inainte": "—"
+    }
+   ],
+   "dovada_functionala": "K1 apply (3 fișiere în /usr/lib/hao), lsof lowerer=1",
+   "dovezi_in_arhiva": [
+    "R3-active/04-gfx-kepler-weather/probes/Aplicare--apply-20261205-015306.txt"
+   ],
+   "rollback": "snapshot 8020E1F3 (g2)",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  },
+  {
+   "id": "GG-TOOLCHAIN-DATA",
+   "revizie": "r1",
+   "canonic": "— (auxiliary_adaptation: Xcode launcher and toolchain projection on Data)",
+   "strat": "DATA (în afara HAO)",
+   "modul": "toolchain",
+   "stare_3E52E2F0": "ACTIV (Data)",
+   "titlu": "Lansator Xcode (Xcode-Unic-v2 + R7), serviciu Swift Build nativ Intel 6.4.2, proiecția Locations",
+   "surse_in_arhiva": [
+    "R3-active/07-toolchain-data/"
+   ],
+   "originalitate": "ORIGINAL: scripturile lansatorului și ale publicării toolchain-ului; arborele GoldenGateToolchain (Swift Build 78bee270) rămâne pe MacBook (vezi MISSING.md)",
+   "provenienta_registru": "toolchain-de/GG-XCODE-LANSATOR-Reparatie-R1.sh, -Interpretor-R1.sh, GG-BUILD-GUI-CmdB-E-R1.sh",
+   "dependente": [
+    "MacPorts python3.14",
+    "GG-CORE-XCRUN-MAIN"
+   ],
+   "artefact": [
+    {
+     "cale": "/Applications/Xcode.app (lansator)",
+     "sha256_dupa": "vezi GG-XCODE-LANSATOR-*",
+     "inainte": "original Xcode 27.2"
+    },
+    {
+     "cale": "~/Developer/GoldenGateToolchain (Swift Build 78bee270)",
+     "sha256_dupa": "—",
+     "inainte": "—"
+    }
+   ],
+   "dovada_functionala": "Build-GUI-CmdB-E-R1 PASS, matrice 15/15, Release 3/3",
+   "dovezi_in_arhiva": [
+    "R3-active/07-toolchain-data/GG-TOOLCHAIN-E-Validare-R3.sh"
+   ],
+   "rollback": "copiile originale păstrate de scripturile lansatorului",
+   "integrare": {
+    "motor": "GG-I01 (rețetă Installer/Update/Repair)",
+    "tranzactie": "GG-I07 (preflight unic → apply scurt → updatePreboot + bless --create-snapshot → verificare → rollback la snapshotul de referință)"
+   }
+  }
+ ],
+ "candidati_R4_neinstalati": "vezi R4-CANDIDATES-NOT-INSTALLED.md (nicio sursă de candidat în R3-active/)",
+ "lipsuri": "vezi MISSING.md"
+}

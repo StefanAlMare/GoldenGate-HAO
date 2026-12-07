@@ -34,10 +34,10 @@ Claude handover 16:35, test 16:09–16:24: **51 PASS / 2 FAIL / 4 INFO**. FAIL 1
 
 ## Inventory and reproducibility
 
-16 local active interventions: 14 System HAO, 1 Data definition, 1 Data toolchain adaptation. Three uninstalled candidates: U, X97 and G5. Upstream base and generated caches are not counted as own patches. Canonical register: 69 entries, 17 scoped physical closures; these counts are not a macOS-completion percentage.
+16 local active interventions: 14 System HAO, 1 Data definition, 1 Data toolchain adaptation. Three uninstalled candidates at 16:35: U, X97 and G5. The 18:45 executor export documents two additional uninstalled candidates (RTL and K1f-tg); this does not change the R3 physical result. Upstream base and generated caches are not counted as own patches. Canonical register: 69 entries, 17 scoped physical closures; these counts are not a macOS-completion percentage.
 
 [Patch registry](../patch-registry/PATCHES.md) · [Hardware profile](../hardware-profiles/apple/MacBookPro9,1.json) · [Source availability](r3-source/README.md).
 
-This public record summarizes the executor handover and owner confirmations. Raw logs, the complete original patch series and local artifacts are not available for verified publication here. This is not a ready-to-install R3 release. No macOS image, Apple binaries, personal EFI or credentials are published. Retain the AOT receipt until coherent recovery is demonstrated and cleanup is authorized. GG-ARCH-2.3/E0/§12.
+This public record summarizes the executor handover and owner confirmations. The later [reviewed source export](r3-source/README.md) contains the original five-patch series, active module source material, and [sanitized physical acceptance receipt](r3-source/export/R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt), build reports and [source-to-evidence manifest](r3-source/export/SOURCE-MANIFEST.json). Full raw private logs remain excluded; [exact source and rebuild limitations](r3-source/export/MISSING.md) remain explicit. This is not a ready-to-install R3 release. No macOS image, Apple binaries, personal EFI or credentials are published. Retain the AOT receipt until coherent recovery is demonstrated and cleanup is authorized. GG-ARCH-2.3/E0/§12.
 
 Credit: lythka and HAO; StefanAlMare — adaptation and physical testing; ChatGPT (OpenAI) — coordination; Claude (Anthropic) — implementation. External work is credited in the [research register](../governance/EXTERNAL-RESEARCH.md). [Historical R1 checkpoint](CHECKPOINT-20261207.md).

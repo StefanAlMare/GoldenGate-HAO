@@ -31,6 +31,7 @@ Checkpoint 7 December 2026, 16:35 EET (R3). Times are Romanian local time when s
 | 2026-12-06 evening–2026-12-07 00:14 | R3 qualification | MODA-R2, K1e, X97, G4/G5 reported at private stages; Safari, FaceTime, Share and Dock separately tracked. R3 not built; mandatory security qualification. [Checkpoint](CHECKPOINT-20261207.md) |
 | 2026-12-07 11:38–15:25 EET | R3 qualification | Owner approves upstream with proven repairs; private build 25/0, MODA 20/0, AGGSPI 12/0, NSURL 14/0, Python 15/0, Dock 14/0; preflight PASS. |
 | 2026-12-07 15:40–16:35 EET | R3 physical | 3E52E2F0 boot/login, 51 PASS / 2 script FAIL / 4 INFO; 958 AOT v10; 16 local active interventions, 3 candidates. [R3 checkpoint](CHECKPOINT-20261207-R3.md). |
+| 2026-12-07, export 18:45 EET | R3 source publication | Original archive 300/300 checks; exact five-patch series reproduces base/core/full source trees offline. Reviewed modules, definitions, tests and sanitized receipts published with explicit lowerer/rebuild gaps; R4 candidates remain separate. [Sources](r3-source/README.md). |
 
 [K1c technical dossier](ICON-PERSISTENCE-K1c.md).
 

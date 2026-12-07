@@ -1,0 +1,115 @@
+VIATA_SNAP_R3 2026-12-07 15:37:03 pid 2828
+[15:37:03] === GG-SNAPSHOT-R3 --apply  module: L K W D E2  libhao: full  2026-12-07 15:37:03 +0200 ===
+[15:37:03] 
+[15:37:03] --- [0] payload-ul candidatului ---
+[15:37:03] K1e c3d4a1cdadd8 ✓, WSG r2 97dc51c76567 ✓
+[15:37:03] D: 26B131-3 = 26B131-2 cu un singur rând schimbat (ifunit 21acabfab6cc3ec9a3cf6d4d6b637f5a = unitatea Dock 29112cb6), antet și sha256 corecte ✓
+[15:37:03]   libGGKeplerFramebuffer.dylib: dylib x86_64, codesign --verify --strict ✓
+[15:37:03]   libGGMetalABIIngress.dylib: dylib x86_64, codesign --verify --strict ✓
+[15:37:03] autotest mecanisme (atribute pe fișiere sintetice)...
+[15:37:03] autotest: ✓
+[15:37:03] iMac SIP: System Integrity Protection status: enabled.
+[15:37:03] 
+[15:37:03] --- [A] discul E: volumul cu snapshotul 90FEAB55 ---
+[15:37:10] țintă: /dev/disk10s2 'GoldenGate-E-R6' UUID=588E99C8-0000-0000-0000-000000000000 container=disk10
+[15:37:10] snapshoturi: 20; RootTo=true: 90FEAB55-0000-0000-0000-000000000000 
+[15:37:10] volum viu: /Volumes/GoldenGate-E-R6
+[15:37:21] EFI /dev/disk9s1 sha256 = 465d57f3831a20053b0beec13d84fd68c0f19049142b3c81beebc3aff366b98b (ultima cunoscută: 465d57f3…)
+[15:37:22] Preboot: /dev/disk10s3 grup 6EE3990C-0000-0000-0000-000000000000
+[15:37:22] 
+[15:37:22] --- [B] referința (snapshotul de pornire), volumul viu și Data ---
+[15:37:22] referința de rollback: 90FEAB55-0000-0000-0000-000000000000 (com.apple.bless.C20939E7-0000-0000-0000-000000000000)
+[15:37:22] referință: libhao dc4bd9346b93, identitate 0c8c395f7f5b, K 5010f742?5010f742, W 85bc6972?85bc6972, if/ 9 fișiere
+[15:37:22] absențe: hao-cache-provider, *.region, *.swmd, *.aot9 și cache-uri în usr/lib/hao/aot — niciunul ✓ (metadatele precompilate rămân inactive)
+[15:37:22] daemonul hao.aot: PREZENT (regenerează lista implicită după primul login); aot-list: absent
+[15:37:22] volum viu: libhao dc4bd9346b93, identitate 0c8c395f7f5b, if/ 9 fișiere
+[15:37:22]   lansator usr/libexec/hao (neatins): d838eee06c92
+[15:37:22] Data: /dev/disk10s1 în /Volumes/GoldenGate-E-R6 - Data (montat de sistem, proprietari respectați ✓)
+[15:37:22] definiții pe Data: 26B131-1.haodefs 26B131-2.haodefs (activă: 26B131-2)
+[15:37:23]   (pe volumul de sistem Library/Application Support/hao/definitions nu e folosit)
+[15:37:23]   26B131-2 = 5254c695585f (root:wheel) ✓; 26B131-3 absent ✓
+[15:37:23] L: libhao d8a7b8c54ca0 UUID 62007FA8-8A31-3058-A8A6-5FA821FB57B4; L, K, W încarcă doar biblioteci din /usr/lib și /System/Library ✓; libhao față de dc4bd934: identice
+[15:37:23]   libhao R3: codesign --verify --strict ✓
+[15:37:23] W: bibliotecile încărcate = ingress-ul instalat 85bc6972 ✓
+[15:37:23] K: bibliotecile încărcate față de K1c: identice
+[15:37:23]   ▸ inventar AOT pe Data (limită 10 min 0 s)
+[15:37:24]   ◂ inventar AOT pe Data: gata în 1 s
+[15:37:24]   AOT: 958 fișiere cache, 3571.9 MB
+[15:37:24]     private/var/db/hao .aot: 958
+[15:37:24]     v8 libhao F3960130: 958
+[15:37:24]   alte intrări (rămân neatinse):
+[15:37:24]     private/var/db/hao/auto-aot.done|file|40|0:0
+[15:37:24]     Users/gg-user/Library/Caches/hao/Cache.db|file|49152|501:20
+[15:37:24]     Users/gg-user/Library/Caches/hao/Cache.db-shm|file|32768|501:20
+[15:37:24]     Users/gg-user/Library/Caches/hao/Cache.db-wal|file|49472|501:20
+[15:37:24]     Users/gg-user/Library/Caches/hao/fsCachedData|dir|64|501:20
+[15:37:24]   digest inventar AOT: fca5fc77c7fde319 (958 fișiere; după aplicare se mută toate: sunt legate de libhao-ul vechi)
+[15:37:24]   marker auto-aot.done: libhao f396013021d1307896c0447cfdcd7c8b
+[15:37:24]   ▸ inventar de metadate al referinței (limită 20 min 0 s)
+[15:38:01]   ◂ inventar de metadate al referinței: gata în 37 s
+[15:38:01]   520942 intrări
+[15:38:01]   ▸ inventar Preboot (limită 10 min 0 s)
+[15:38:16]   ◂ inventar Preboot: gata în 15 s
+[15:38:16]   Preboot: 222 intrări; Cryptex: 18 fișiere
+[15:38:25]   ▸ hash OCLP/PSP/patcher (limită 10 min 0 s)
+[15:38:26]   ◂ hash OCLP/PSP/patcher: gata în 1 s
+[15:38:26]   OCLP/PSP/patcher: 157 fișiere cu hash salvat
+[15:38:26] 
+[15:38:26] --- [C1] APLICARE pe Data (eșec înainte de bless → compensare automată) ---
+[15:38:42]   AOT: 958 fișiere mutate în chitanța private/var/db/gg-r3-aot-20261207-153703 (rename pe același volum; mărime, mtime, inode verificate)
+[15:38:42]   AOT: niciun cache legat de libhao-ul vechi nu mai e la locul lui ✓
+[15:38:42]   scris: Library/Application Support/hao/definitions/26B131-3.haodefs = 9560842e132c (root:wheel ca predecesorul; 26B131-2 rămâne)
+[15:38:42] --- [C2] APLICARE pe volumul de sistem ---
+[15:38:42] izolez volumul de sistem de Data...
+[15:38:52]   Data /dev/disk10s1 demontat cât timp se lucrează pe volumul de sistem ✓
+[15:38:52]   firmlink-uri: toate rămân în volumul de sistem ✓
+[15:38:53]   scris: usr/lib/hao/libhao.dylib = d8a7b8c54ca0
+[15:38:53]   scris: usr/lib/hao/libGGKeplerFramebuffer.dylib = c3d4a1cdadd8
+[15:38:53]   scris: usr/lib/hao/libGGMetalABIIngress.dylib = 97dc51c76567
+[15:38:53]   verificări înainte de bless:
+[15:38:53]     usr/libexec/hao neatins ✓
+[15:38:53]     identitate 0c8c395f neatinsă ✓
+[15:38:53]     trusted-cdhashes, stub-identities, install.json neatinse ✓
+[15:38:53]     if/: cele 9 unități neatinse ✓
+[15:38:53]   ▸ diferența completă față de referință (limită 20 min 0 s)
+[15:39:32]   ◂ diferența completă față de referință: gata în 39 s
+[15:39:32]     în setul așteptat: 6; ALTELE: 0 (așteptat 0)
+[15:39:32] --- [D] updatePreboot + bless --create-snapshot ---
+[15:39:32]   Data /dev/disk10s1 remontat (cum era) ✓
+[15:39:32]   ▸ updatePreboot (limită 20 min 0 s)
+[15:39:39]   ◂ updatePreboot: gata în 7 s
+[15:39:39] UpdatePreboot: Exiting Update Preboot operation with overall error=(ZeroMeansSuccess)=0
+[15:39:39] Finished APFS operation
+[15:39:39]   ▸ bless --create-snapshot (limită 10 min 0 s)
+[15:39:47]   ◂ bless --create-snapshot: gata în 8 s
+[15:39:47]   snapshot nou: 3E52E2F0-0000-0000-0000-000000000000
+[15:39:47] 
+[15:39:47] --- [E] VERIFICARE ---
+[15:39:47] RootTo=true: 3E52E2F0-0000-0000-0000-000000000000; snapshoturi: 21
+[15:39:47]   RootTo = snapshot nou ✓
+[15:39:47]   referința 90FEAB55-0000-0000-0000-000000000000 păstrată ✓
+[15:39:47]   niciun snapshot de dinainte șters (inclusiv 90FEAB55, BE08ECE5) ✓
+[15:39:47]   usr/lib/hao/libhao.dylib = d8a7b8c54ca0, atribute ca în referință ✓
+[15:39:47]   usr/lib/hao/libGGKeplerFramebuffer.dylib = c3d4a1cdadd8, atribute ca în referință ✓
+[15:39:47]   usr/lib/hao/libGGMetalABIIngress.dylib = 97dc51c76567, atribute ca în referință ✓
+[15:39:47]   identitate = 0c8c395f (neschimbată) ✓
+[15:39:47]   usr/libexec/hao = referință ✓
+[15:39:47]   if/: cele 9 unități ca în 90FEAB55 ✓
+[15:39:47]   ▸ hash OCLP/PSP/patcher (limită 10 min 0 s)
+[15:39:48]   ◂ hash OCLP/PSP/patcher: gata în 1 s
+[15:39:48]   OCLP/PSP/patcher: 157 fișiere identice ✓
+[15:39:49]   ▸ inventar Preboot după (limită 10 min 0 s)
+[15:40:03]   ◂ inventar Preboot după: gata în 14 s
+[15:40:03]   Cryptex: identic ✓
+[15:40:03]   restul Preboot: regenerat de updatePreboot (informativ, ca la RECON-R1)
+[15:40:03]   referința 90FEAB55-0000-0000-0000-000000000000 intactă ✓
+[15:40:14]   EFI: identic ✓
+[15:40:14]   definiții: activ 26B131-3 (9560842e132c), 26B131-2 neschimbat ✓
+[15:40:15]   AOT: 958 fișiere în chitanța private/var/db/gg-r3-aot-20261207-153703 ✓
+[15:40:15]   AOT: niciun cache vechi la loc (se regenerează v10 după boot) ✓
+[15:40:15] 
+[15:40:15] E3: dovada de reconciliere: /Users/gg-user/Desktop/Golden/GG-SNAPSHOT-R3/GG-R3-reconciliere.json (install.json rămâne bonul original)
+[15:40:15] GG_SNAP_R3_APLICARE=PASS (snapshot nou 3E52E2F0-0000-0000-0000-000000000000 selectat pentru pornire; libhao d8a7b8c5, K1e, WSG r2, definiții 26B131-3, 958 cache-uri AOT în chitanță; 90FEAB55 și BE08ECE5 păstrate; OCLP/PSP/EFI/Cryptex neschimbate).
+[15:40:15] Pasul următor: ejectează discul, pune-l în MacBook, pornește; apoi scriptul de verificare de după (îl primești separat).
+[15:40:15] Rollback (disc la iMac): bash ~/Desktop/Golden/GG-SNAPSHOT-R3/GG-SNAPSHOT-R3.command --rollback --approve REDACTED_APPROVAL
+[15:40:15] GG_SNAP_R3_SFARSIT rc=0

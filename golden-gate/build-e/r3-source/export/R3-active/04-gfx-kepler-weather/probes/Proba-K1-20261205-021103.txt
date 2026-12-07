@@ -1,0 +1,367 @@
+=== GG-METAL-KEPLER-R1 PROBA K1 pe MacBook (doar citire, fără sudo) 2026-12-05 02:11:15 +0200 ===
+model: MacBookPro9,1; build: 26B131; uptime: 2:11  up 14 mins, 1 user, load averages: 9.24 62.06 55.27
+snapshot pornit: 89B73D94-0000-0000-0000-000000000000 (așteptat 89B73D94-0000-0000-0000-000000000000)
+instalat: identitate=2de9bb6b6c8c (K1=2de9bb6b6c8c) kepler=263f4af842fd (263f4af842fd) lowerer=50d01dadc4be (50d01dadc4be); /usr/lib/libmetal-framebuffer.dylib: absent
+GPU: gpuswitch=2 Intel HD Graphics 4000; NVIDIA GeForce GT 650M; 
+
+--- [1] BRAȚE IZOLATE (un proces per braț; aceeași sondă, același catalog, același oracol) ---
+
+>>> braț g2: identitate /private/tmp/gg-k1pr.ooiEpV/g2/libhao_identity.dylib (b406e298469a) 
+GG_K1_ARM start=g2 pid=1529 disable_env=0
+GG_K1_IMAGES when=before_identity metal=0 kepler=0 lowerer=0 foundation=0 nvdriver=0
+GG_K1_IDENTITY path=/private/tmp/gg-k1pr.ooiEpV/g2/libhao_identity.dylib
+GG_K1_BOUNDARY metal_open=1
+GG_K1_IMAGES when=after_boundary metal=1 kepler=0 lowerer=0 foundation=1 nvdriver=0
+GG_K1_KEPLER_AFTER_BOUNDARY loaded=0 state=0 ready=0
+GG_K1_GPU id=4294968592 name=NVIDIA GeForce GT 650M class=NVMTLDevice
+GG_K1_GPU id=4294968496 name=Intel HD Graphics 4000 class=MTLIGAccelDevice
+GG_K1_DEFAULT id=4294968592 name=NVIDIA GeForce GT 650M
+GG_IMAGE first-swiftui-bluetooth 64x64 alpha=0
+GG_IMAGE first-appkit-bluetooth 64x64 alpha=467
+GG_IMAGE first-swiftui-wifi.rounded 64x64 alpha=0
+GG_IMAGE first-appkit-wifi.rounded 64x64 alpha=502
+GG_IMAGE second-swiftui-bluetooth 64x64 alpha=0
+GG_IMAGE second-appkit-bluetooth 64x64 alpha=467
+GG_IMAGE second-swiftui-wifi.rounded 64x64 alpha=0
+GG_IMAGE second-appkit-wifi.rounded 64x64 alpha=502
+GG_IMAGE solid 64x64 alpha=4096
+GG_IMAGE Finder-AppKit 64x64 alpha=3516
+GG_K1_SYMBOLS bluetooth=0,0 wifi=0,0 solid=4096 finder=3516
+GG_K1_ORACLE_PIPELINE_FAIL attachment=0 stage=1 Error Domain=CompilerError Code=2 "Unhandled metadata type: air.render_target" UserInfo={NSLocalizedDescription=Unhandled metadata type: air.render_target}
+GG_K1_ORACLE_PIPELINE_FAIL attachment=0 stage=1 Error Domain=CompilerError Code=2 "Unhandled metadata type: air.render_target" UserInfo={NSLocalizedDescription=Unhandled metadata type: air.render_target}
+GG_K1_ORACLE_PIPELINE_FAIL attachment=1 stage=1 Error Domain=CompilerError Code=2 "Unhandled metadata type: air.render_target" UserInfo={NSLocalizedDescription=Unhandled metadata type: air.render_target}
+GG_K1_ORACLE_PIPELINE_FAIL attachment=1 stage=1 Error Domain=CompilerError Code=2 "Unhandled metadata type: air.render_target" UserInfo={NSLocalizedDescription=Unhandled metadata type: air.render_target}
+GG_K1_ORACLE gpu=nvidia correct_runs=0/4
+GG_K1_ARCHIVE_NIL device=NVIDIA GeForce GT 650M object=1
+GG_K1_ARCHIVE_RENDERBOX device=NVIDIA GeForce GT 650M object=0 error=1
+GG_K1_ARCHIVE gpu=nvidia result=0
+GG_K1_ORACLE gpu=intel correct_runs=0/4
+GG_K1_ARCHIVE_NIL device=Intel HD Graphics 4000 object=1
+GG_K1_ARCHIVE_RENDERBOX device=Intel HD Graphics 4000 object=0 error=1
+GG_K1_ARCHIVE gpu=intel result=0
+GG_K1_OWNER class=MTLIGAccelDevice pipeline=Metal pipeline_options=Metal queue=AppleIntelHD4000GraphicsMTLDriver
+GG_K1_OWNER class=NVMTLDevice pipeline=Metal pipeline_options=Metal queue=GeForceMTLDriver
+GG_K1_CLASS name=FBState image=absent
+GG_K1_CLASS name=GGK1FBState image=absent
+GG_K1_IMAGES when=end metal=1 kepler=0 lowerer=0 foundation=1 nvdriver=1
+GG_K1_KEPLER_END loaded=0 state=0 ready=0 pipelines=0 bindings=0
+GG_K1_ARM end=g2 catalog_rc=0
+  GG_K1_PIXEL (rezumat):  4 Intel HD Graphics 4000 0/256;
+  cod ieșire=0 (0 = catalog complet; 142 = limită de timp; >128 = semnal/crash)
+  stderr: implemented-in-both=0 linii Kepler/HAO:
+   8 GG_E_R4_ABI RENDER_LEGACY_ENTER caller=GeForceMTLDriver offset=0x…
+   8 GG_E_R4_ABI RENDER_CONVERTED receiver=MTLVertexDescriptorInternal native=0x… legacy=0x…
+   4 GG_E_R4_ABI COLOR_LEGACY_ENTER caller=GeForceMTLDriver offset=0x…
+   4 GG_E_R4_ABI COLOR_CONVERTED
+   3 GG_E_R4_ABI RENDER_NATIVE_UNCHANGED caller=Metal offset=0x…
+   1 GG_E_R4_ABI R4R1 METHOD_ABI_OK tag=MTLRenderPipelineDescriptorPrivate argc=2 return=r^{MTLRenderPipelineDescriptorPrivate=@[8Q]QQQQcQQQQQcqqq(?=QQ)Q(?=If)QQ(?=[2I]{?=b2b2b1b2b1b1b1b1b1b1b1b1b1b1b8b3b1b4b1 self=@ cmd=:
+   1 GG_E_R4_ABI R4R1 METHOD_ABI_OK tag=MTLRenderPipelineAttachmentDescriptorPrivate argc=2 return=r^{MTLRenderPipelineAttachmentDescriptorPrivate=(?={?=b2b3b3b5b5b5b5b5b1b4b22}{?=Q})} self=@ cmd=:
+   1 GG_E_R4_ABI PROFILE_OK class=MTLRenderPipelineDescriptorInternal offset=48 size=736
+   1 GG_E_R4_ABI PROFILE_OK class=MTLRenderPipelineColorAttachmentDescriptorInternal offset=8 size=8
+   1 GG_E_R4_ABI PREPARED exact descriptor ABI; legacy callers only
+
+>>> braț K1: identitate /usr/lib/hao/libhao_identity.dylib (2de9bb6b6c8c) 
+GG_K1_ARM start=K1 pid=1560 disable_env=0
+GG_K1_IMAGES when=before_identity metal=0 kepler=0 lowerer=0 foundation=0 nvdriver=0
+GG_K1_IDENTITY path=/usr/lib/hao/libhao_identity.dylib
+GG_K1_BOUNDARY metal_open=1
+GG_K1_IMAGES when=after_boundary metal=1 kepler=1 lowerer=1 foundation=1 nvdriver=0
+GG_K1_KEPLER_AFTER_BOUNDARY loaded=1 state=2 ready=0
+GG_K1_GPU id=4294968592 name=NVIDIA GeForce GT 650M class=NVMTLDevice
+GG_K1_GPU id=4294968496 name=Intel HD Graphics 4000 class=MTLIGAccelDevice
+GG_K1_DEFAULT id=4294968592 name=NVIDIA GeForce GT 650M
+GG_IMAGE first-swiftui-bluetooth 64x64 alpha=341
+GG_IMAGE first-appkit-bluetooth 64x64 alpha=467
+GG_IMAGE first-swiftui-wifi.rounded 64x64 alpha=417
+GG_IMAGE first-appkit-wifi.rounded 64x64 alpha=502
+GG_IMAGE second-swiftui-bluetooth 64x64 alpha=341
+GG_IMAGE second-appkit-bluetooth 64x64 alpha=467
+GG_IMAGE second-swiftui-wifi.rounded 64x64 alpha=417
+GG_IMAGE second-appkit-wifi.rounded 64x64 alpha=502
+GG_IMAGE solid 64x64 alpha=4096
+GG_IMAGE Finder-AppKit 64x64 alpha=3516
+GG_K1_SYMBOLS bluetooth=341,341 wifi=417,417 solid=4096 finder=3516
+GG_K1_ORACLE gpu=nvidia correct_runs=4/4
+GG_K1_ARCHIVE_NIL device=NVIDIA GeForce GT 650M object=1
+GG_K1_ARCHIVE_RENDERBOX device=NVIDIA GeForce GT 650M object=0 error=1
+GG_K1_ARCHIVE gpu=nvidia result=0
+GG_K1_ORACLE gpu=intel correct_runs=0/4
+GG_K1_ARCHIVE_NIL device=Intel HD Graphics 4000 object=1
+GG_K1_ARCHIVE_RENDERBOX device=Intel HD Graphics 4000 object=0 error=1
+GG_K1_ARCHIVE gpu=intel result=0
+GG_K1_OWNER class=MTLIGAccelDevice pipeline=Metal pipeline_options=Metal queue=AppleIntelHD4000GraphicsMTLDriver
+GG_K1_OWNER class=NVMTLDevice pipeline=? pipeline_options=? queue=?
+GG_K1_CLASS name=FBState image=libmetal-framebuffer.dylib
+GG_K1_CLASS name=GGK1FBState image=libGGKeplerFramebuffer.dylib
+GG_K1_IMAGES when=end metal=1 kepler=1 lowerer=1 foundation=1 nvdriver=1
+GG_K1_KEPLER_END loaded=1 state=2 ready=1 pipelines=5 bindings=26
+GG_K1_ARM end=K1 catalog_rc=0
+  GG_K1_PIXEL (rezumat):  4 Intel HD Graphics 4000 0/256; 4 NVIDIA GeForce GT 650M 256/256;
+  cod ieșire=0 (0 = catalog complet; 142 = limită de timp; >128 = semnal/crash)
+  stderr: implemented-in-both=0 linii Kepler/HAO:
+  16 GG_KEPLER_BIND attachment=1 slot=127 texture=NVMTLTexture
+   8 GG_E_R4_ABI RENDER_LEGACY_ENTER caller=GeForceMTLDriver offset=0x…
+   8 GG_E_R4_ABI RENDER_CONVERTED receiver=MTLVertexDescriptorInternal native=0x… legacy=0x…
+   4 GG_KEPLER_BIND attachment=0 slot=127 texture=NVMTLTexture
+   4 GG_E_R4_ABI COLOR_LEGACY_ENTER caller=GeForceMTLDriver offset=0x…
+   4 GG_E_R4_ABI COLOR_CONVERTED
+   3 GG_E_R4_ABI RENDER_NATIVE_UNCHANGED caller=Metal offset=0x…
+   2 GG_KEPLER_LOWERED name=gg_fetch1 bindings=1
+   2 GG_KEPLER_LOWERED name=gg_fetch0 bindings=1
+   1 GG_KEPLER_LOWERED name=fcfa10ca3ge2ja4 bindings=1
+   1 GG_KEPLER_LIFECYCLE_REGISTERED
+   1 GG_KEPLER_ENCODER_HOOKS NVMTLDevice
+   1 GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0
+   1 GG_E_R4_ABI R4R1 METHOD_ABI_OK tag=MTLRenderPipelineDescriptorPrivate argc=2 return=r^{MTLRenderPipelineDescriptorPrivate=@[8Q]QQQQcQQQQQcqqq(?=QQ)Q(?=If)QQ(?=[2I]{?=b2b2b1b2b1b1b1b1b1b1b1b1b1b1b8b3b1b4b1 self=@ cmd=:
+
+>>> braț K1_KILL: identitate /usr/lib/hao/libhao_identity.dylib (2de9bb6b6c8c) GG_KEPLER_DISABLE=1
+GG_K1_ARM start=K1_KILL pid=1585 disable_env=1
+GG_K1_IMAGES when=before_identity metal=0 kepler=0 lowerer=0 foundation=0 nvdriver=0
+GG_K1_IDENTITY path=/usr/lib/hao/libhao_identity.dylib
+GG_K1_BOUNDARY metal_open=1
+GG_K1_IMAGES when=after_boundary metal=1 kepler=0 lowerer=0 foundation=1 nvdriver=0
+GG_K1_KEPLER_AFTER_BOUNDARY loaded=0 state=0 ready=0
+GG_K1_GPU id=4294968592 name=NVIDIA GeForce GT 650M class=NVMTLDevice
+GG_K1_GPU id=4294968496 name=Intel HD Graphics 4000 class=MTLIGAccelDevice
+GG_K1_DEFAULT id=4294968592 name=NVIDIA GeForce GT 650M
+GG_IMAGE first-swiftui-bluetooth 64x64 alpha=0
+GG_IMAGE first-appkit-bluetooth 64x64 alpha=467
+GG_IMAGE first-swiftui-wifi.rounded 64x64 alpha=0
+GG_IMAGE first-appkit-wifi.rounded 64x64 alpha=502
+GG_IMAGE second-swiftui-bluetooth 64x64 alpha=0
+GG_IMAGE second-appkit-bluetooth 64x64 alpha=467
+GG_IMAGE second-swiftui-wifi.rounded 64x64 alpha=0
+GG_IMAGE second-appkit-wifi.rounded 64x64 alpha=502
+GG_IMAGE solid 64x64 alpha=4096
+GG_IMAGE Finder-AppKit 64x64 alpha=3516
+GG_K1_SYMBOLS bluetooth=0,0 wifi=0,0 solid=4096 finder=3516
+GG_K1_ORACLE_PIPELINE_FAIL attachment=0 stage=1 Error Domain=CompilerError Code=2 "Unhandled metadata type: air.render_target" UserInfo={NSLocalizedDescription=Unhandled metadata type: air.render_target}
+GG_K1_ORACLE_PIPELINE_FAIL attachment=0 stage=1 Error Domain=CompilerError Code=2 "Unhandled metadata type: air.render_target" UserInfo={NSLocalizedDescription=Unhandled metadata type: air.render_target}
+GG_K1_ORACLE_PIPELINE_FAIL attachment=1 stage=1 Error Domain=CompilerError Code=2 "Unhandled metadata type: air.render_target" UserInfo={NSLocalizedDescription=Unhandled metadata type: air.render_target}
+GG_K1_ORACLE_PIPELINE_FAIL attachment=1 stage=1 Error Domain=CompilerError Code=2 "Unhandled metadata type: air.render_target" UserInfo={NSLocalizedDescription=Unhandled metadata type: air.render_target}
+GG_K1_ORACLE gpu=nvidia correct_runs=0/4
+GG_K1_ARCHIVE_NIL device=NVIDIA GeForce GT 650M object=1
+GG_K1_ARCHIVE_RENDERBOX device=NVIDIA GeForce GT 650M object=0 error=1
+GG_K1_ARCHIVE gpu=nvidia result=0
+GG_K1_ORACLE gpu=intel correct_runs=0/4
+GG_K1_ARCHIVE_NIL device=Intel HD Graphics 4000 object=1
+GG_K1_ARCHIVE_RENDERBOX device=Intel HD Graphics 4000 object=0 error=1
+GG_K1_ARCHIVE gpu=intel result=0
+GG_K1_OWNER class=MTLIGAccelDevice pipeline=Metal pipeline_options=Metal queue=AppleIntelHD4000GraphicsMTLDriver
+GG_K1_OWNER class=NVMTLDevice pipeline=Metal pipeline_options=Metal queue=GeForceMTLDriver
+GG_K1_CLASS name=FBState image=absent
+GG_K1_CLASS name=GGK1FBState image=absent
+GG_K1_IMAGES when=end metal=1 kepler=0 lowerer=0 foundation=1 nvdriver=1
+GG_K1_KEPLER_END loaded=0 state=0 ready=0 pipelines=0 bindings=0
+GG_K1_ARM end=K1_KILL catalog_rc=0
+  GG_K1_PIXEL (rezumat):  4 Intel HD Graphics 4000 0/256;
+  cod ieșire=0 (0 = catalog complet; 142 = limită de timp; >128 = semnal/crash)
+  stderr: implemented-in-both=0 linii Kepler/HAO:
+   8 GG_E_R4_ABI RENDER_LEGACY_ENTER caller=GeForceMTLDriver offset=0x…
+   8 GG_E_R4_ABI RENDER_CONVERTED receiver=MTLVertexDescriptorInternal native=0x… legacy=0x…
+   4 GG_E_R4_ABI COLOR_LEGACY_ENTER caller=GeForceMTLDriver offset=0x…
+   4 GG_E_R4_ABI COLOR_CONVERTED
+   3 GG_E_R4_ABI RENDER_NATIVE_UNCHANGED caller=Metal offset=0x…
+   1 GG_E_R4_ABI R4R1 METHOD_ABI_OK tag=MTLRenderPipelineDescriptorPrivate argc=2 return=r^{MTLRenderPipelineDescriptorPrivate=@[8Q]QQQQcQQQQQcqqq(?=QQ)Q(?=If)QQ(?=[2I]{?=b2b2b1b2b1b1b1b1b1b1b1b1b1b1b8b3b1b4b1 self=@ cmd=:
+   1 GG_E_R4_ABI R4R1 METHOD_ABI_OK tag=MTLRenderPipelineAttachmentDescriptorPrivate argc=2 return=r^{MTLRenderPipelineAttachmentDescriptorPrivate=(?={?=b2b3b3b5b5b5b5b5b1b4b22}{?=Q})} self=@ cmd=:
+   1 GG_E_R4_ABI PROFILE_OK class=MTLRenderPipelineDescriptorInternal offset=48 size=736
+   1 GG_E_R4_ABI PROFILE_OK class=MTLRenderPipelineColorAttachmentDescriptorInternal offset=8 size=8
+   1 GG_E_R4_ABI PREPARED exact descriptor ABI; legacy callers only
+
+>>> braț K1_REPETAT: identitate /usr/lib/hao/libhao_identity.dylib (2de9bb6b6c8c) 
+GG_K1_ARM start=K1_REPETAT pid=1608 disable_env=0
+GG_K1_IMAGES when=before_identity metal=0 kepler=0 lowerer=0 foundation=0 nvdriver=0
+GG_K1_IDENTITY path=/usr/lib/hao/libhao_identity.dylib
+GG_K1_BOUNDARY metal_open=1
+GG_K1_IMAGES when=after_boundary metal=1 kepler=1 lowerer=1 foundation=1 nvdriver=0
+GG_K1_KEPLER_AFTER_BOUNDARY loaded=1 state=2 ready=0
+GG_K1_GPU id=4294968592 name=NVIDIA GeForce GT 650M class=NVMTLDevice
+GG_K1_GPU id=4294968496 name=Intel HD Graphics 4000 class=MTLIGAccelDevice
+GG_K1_DEFAULT id=4294968592 name=NVIDIA GeForce GT 650M
+GG_IMAGE first-swiftui-bluetooth 64x64 alpha=341
+GG_IMAGE first-appkit-bluetooth 64x64 alpha=467
+GG_IMAGE first-swiftui-wifi.rounded 64x64 alpha=417
+GG_IMAGE first-appkit-wifi.rounded 64x64 alpha=502
+GG_IMAGE second-swiftui-bluetooth 64x64 alpha=341
+GG_IMAGE second-appkit-bluetooth 64x64 alpha=467
+GG_IMAGE second-swiftui-wifi.rounded 64x64 alpha=417
+GG_IMAGE second-appkit-wifi.rounded 64x64 alpha=502
+GG_IMAGE solid 64x64 alpha=4096
+GG_IMAGE Finder-AppKit 64x64 alpha=3516
+GG_K1_SYMBOLS bluetooth=341,341 wifi=417,417 solid=4096 finder=3516
+GG_K1_ORACLE gpu=nvidia correct_runs=4/4
+GG_K1_ARCHIVE_NIL device=NVIDIA GeForce GT 650M object=1
+GG_K1_ARCHIVE_RENDERBOX device=NVIDIA GeForce GT 650M object=0 error=1
+GG_K1_ARCHIVE gpu=nvidia result=0
+GG_K1_ORACLE gpu=intel correct_runs=0/4
+GG_K1_ARCHIVE_NIL device=Intel HD Graphics 4000 object=1
+GG_K1_ARCHIVE_RENDERBOX device=Intel HD Graphics 4000 object=0 error=1
+GG_K1_ARCHIVE gpu=intel result=0
+GG_K1_OWNER class=MTLIGAccelDevice pipeline=Metal pipeline_options=Metal queue=AppleIntelHD4000GraphicsMTLDriver
+GG_K1_OWNER class=NVMTLDevice pipeline=? pipeline_options=? queue=?
+GG_K1_CLASS name=FBState image=libmetal-framebuffer.dylib
+GG_K1_CLASS name=GGK1FBState image=libGGKeplerFramebuffer.dylib
+GG_K1_IMAGES when=end metal=1 kepler=1 lowerer=1 foundation=1 nvdriver=1
+GG_K1_KEPLER_END loaded=1 state=2 ready=1 pipelines=5 bindings=26
+GG_K1_ARM end=K1_REPETAT catalog_rc=0
+  GG_K1_PIXEL (rezumat):  4 Intel HD Graphics 4000 0/256; 4 NVIDIA GeForce GT 650M 256/256;
+  cod ieșire=0 (0 = catalog complet; 142 = limită de timp; >128 = semnal/crash)
+  stderr: implemented-in-both=0 linii Kepler/HAO:
+  16 GG_KEPLER_BIND attachment=1 slot=127 texture=NVMTLTexture
+   8 GG_E_R4_ABI RENDER_LEGACY_ENTER caller=GeForceMTLDriver offset=0x…
+   8 GG_E_R4_ABI RENDER_CONVERTED receiver=MTLVertexDescriptorInternal native=0x… legacy=0x…
+   4 GG_KEPLER_BIND attachment=0 slot=127 texture=NVMTLTexture
+   4 GG_E_R4_ABI COLOR_LEGACY_ENTER caller=GeForceMTLDriver offset=0x…
+   4 GG_E_R4_ABI COLOR_CONVERTED
+   3 GG_E_R4_ABI RENDER_NATIVE_UNCHANGED caller=Metal offset=0x…
+   2 GG_KEPLER_LOWERED name=gg_fetch1 bindings=1
+   2 GG_KEPLER_LOWERED name=gg_fetch0 bindings=1
+   1 GG_KEPLER_LOWERED name=fcfa10ca3ge2ja4 bindings=1
+   1 GG_KEPLER_LIFECYCLE_REGISTERED
+   1 GG_KEPLER_ENCODER_HOOKS NVMTLDevice
+   1 GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0
+   1 GG_E_R4_ABI R4R1 METHOD_ABI_OK tag=MTLRenderPipelineDescriptorPrivate argc=2 return=r^{MTLRenderPipelineDescriptorPrivate=@[8Q]QQQQcQQQQQcqqq(?=QQ)Q(?=If)QQ(?=[2I]{?=b2b2b1b2b1b1b1b1b1b1b1b1b1b1b8b3b1b4b1 self=@ cmd=:
+
+--- [2] SISTEMUL REAL de la pornire ---
+pornit la: 1970-01-06 18:58:39
+procese (pid, timp de rulare): 
+    171 10:55 WindowServer
+    183 10:52 loginwindow
+    416 09:45 iconservicesagent
+    484 09:33 Dock
+    485 09:33 ControlCenter
+    486 09:33 SystemUIServer
+    488 09:33 Finder
+    560 09:20 NotificationCenter
+    568 09:17 iconservicesagent
+biblioteci Kepler mapate în procesele utilizatorului (lsof):
+  Dock (484): libhao_identity.dylib 
+  Finder (488): libGGKeplerFramebuffer.dylib libhao_identity.dylib libmetal-framebuffer.dylib 
+  ControlCenter (485): libGGKeplerFramebuffer.dylib libhao_identity.dylib libmetal-framebuffer.dylib 
+  SystemUIServer (486): libGGKeplerFramebuffer.dylib libhao_identity.dylib libmetal-framebuffer.dylib 
+  iconservicesagent (416): niciuna
+  NotificationCenter (560): libGGKeplerFramebuffer.dylib libhao_identity.dylib libmetal-framebuffer.dylib 
+(log show de la pornire: cod 0; 142 = limită; linii      400)
+* GG_E_KEPLER ADMISSION: total 35
+       16 WeatherMenu
+        2 iconservicesagent
+        2 gg_k1_probe
+        2 System
+        2 MenuBarAgent
+        1 talagentd
+        1 loginwindow
+        1 com.apple.dock.extra
+* GG_E_KEPLER REFUSED: total 0
+* GG_E_KEPLER DISABLED: total 1
+        1 gg_k1_probe
+* GG_KEPLER_ARM: total 35
+       16 WeatherMenu
+        2 iconservicesagent
+        2 gg_k1_probe
+        2 System
+        2 MenuBarAgent
+        1 talagentd
+        1 loginwindow
+        1 com.apple.dock.extra
+* GG_KEPLER_LIFECYCLE: total 35
+       16 WeatherMenu
+        2 iconservicesagent
+        2 gg_k1_probe
+        2 System
+        2 MenuBarAgent
+        1 talagentd
+        1 loginwindow
+        1 com.apple.dock.extra
+* GG_KEPLER_LOWERED: total 26
+        7 com.apple.dock.extra
+        6 gg_k1_probe
+        5 ControlCenter
+        4 iconservicesagent
+        3 Siri
+        1 NotificationCenter
+* GG_KEPLER_BIND: total 121
+       36 gg_k1_probe
+       20 NotificationCenter
+       18 Siri
+       17 iconservicesagent
+       16 ControlCenter
+       14 com.apple.dock.extra
+* GG_E_R2_ARCHIVE ADMISSION: total 37
+       16 WeatherMenu
+        4 gg_k1_probe
+        2 iconservicesagent
+        2 System
+        2 MenuBarAgent
+        1 talagentd
+        1 loginwindow
+        1 com.apple.dock.extra
+* Compiler failed to build request: total 28
+       16 SecurityAgent
+       12 gg_k1_probe
+* precondition failure: total 31
+       16 SecurityAgent
+        8 gg_k1_probe
+        4 iconservicesagent
+        2 Siri
+        1 com.apple.dock.extra
+* fully transparent image: total 0
+* implemented in both: total 0
+mesaje Kepler distincte (normalizate):
+  85 (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=1 slot=127 texture=NVMTLTexture
+  31 (libhao_identity.dylib) GG_E_KEPLER ADMISSION armed=1 result=0
+  31 (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_LIFECYCLE_REGISTERED
+  30 (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_ENCODER_HOOKS NVMTLDevice
+  27 (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=1
+  12 (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=0 slot=127 texture=NVMTLTexture
+   6 (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=0 slot=126 texture=NVMTLTexture
+   4 (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_LOWERED name=gg_fetch0 bindings=1
+   4 (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0
+   3 AI[594:5060] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=0 slot=127 texture=NVMTLTexture
+   3 AI[594:5048] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=0 slot=127 texture=NVMTLTexture
+   2 AI[594:5060] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=1 slot=127 texture=NVMTLTexture
+   2 AI[594:5060] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=0 slot=126 texture=NVMTLTexture
+   2 AI[594:5048] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=1 slot=127 texture=NVMTLTexture
+   2 AI[594:5048] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=0 slot=126 texture=NVMTLTexture
+   2 AI[594:4fe3] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=1 slot=127 texture=NVMTLTexture
+   2 AI[594:4fe3] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_BIND attachment=0 slot=126 texture=NVMTLTexture
+   2 (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_LOWERED name=fcfa10ca3ge2ja4 bindings=1
+   1 [com.apple.log:] log run noninteractively, parent: 1493 (bash), args: '/usr/bin/log' 'show' '--last' 'boot' '--info' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "GG_E_KEPLER" OR eventMess
+   1 Settings[477:f57] (libhao_identity.dylib) GG_E_KEPLER ADMISSION armed=1 result=0
+   1 Settings[477:f57] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_LIFECYCLE_REGISTERED
+   1 Settings[477:f57] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_ENCODER_HOOKS NVMTLDevice
+   1 Settings[477:f57] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=1
+   1 Settings[1197:5576] (libhao_identity.dylib) GG_E_KEPLER ADMISSION armed=1 result=0
+   1 Settings[1197:5576] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_LIFECYCLE_REGISTERED
+crash-uri de la pornire (.ips):
+  AvatarPickerMemojiPicker-2026-12-03-052123.ips
+  CoreDisplayXPCService-2026-12-03-143803.ips
+  CoreDisplayXPCService-2026-12-03-153836.ips
+  CoreDisplayXPCService-2026-12-03-160430.ips
+  Dock-2026-12-04-032253.ips
+  Dock-2026-12-04-032304.ips
+  Dock-2026-12-04-032326.ips
+  Dock-2026-12-04-032335.ips
+  Dock-2026-12-04-032351.ips
+  Dock-2026-12-04-032404.ips
+  Dock-2026-12-04-032418.ips
+  Dock-2026-12-04-032429.ips
+  Dock-2026-12-04-032442.ips
+  Dock-2026-12-04-032458.ips
+  Dock-2026-12-04-032512.ips
+  Dock-2026-12-04-032523.ips
+  Dock-2026-12-04-141334.ips
+  Dock-2026-12-04-141341.ips
+  Dock-2026-12-04-141349.ips
+  Dock-2026-12-04-141401.ips
+  Dock-2026-12-04-141410.ips
+  Dock-2026-12-04-141418.ips
+  Dock-2026-12-04-141424.ips
+  Dock-2026-12-04-141432.ips
+  Dock-2026-12-04-141444.ips
+  Dock-2026-12-04-141456.ips
+  Dock-2026-12-04-141612.ips
+  Dock-2026-12-04-141618.ips
+  Dock-2026-12-04-141626.ips
+  Dock-2026-12-04-141635.000.ips
+
+=== SFÂRȘIT ===

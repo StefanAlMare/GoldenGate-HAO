@@ -1,0 +1,28 @@
+{
+  "intervention": "Build E WindowServer per-GPU function cache",
+  "os": "26B131",
+  "machine_examined": "MacBookPro9,1",
+  "historical_control": "Build D builds observed to unlock in boot sessions 7C0AFBAB and C45EF157 after cache separation.",
+  "current_physical_evidence": {
+    "boot_session": "E7A379D9-0000-0000-0000-000000000000",
+    "client": "WindowServer",
+    "requests_started": 3,
+    "requests_completed_in_log": 2,
+    "last_begin_local": "2026-12-04 00:36:42.889 Europe/Bucharest",
+    "gpu_at_watchdog": "NVIDIA GT 650M",
+    "cache_names_seen": [
+      "0_0",
+      "32023"
+    ],
+    "valid_functions": 133,
+    "valid_libraries": 19,
+    "causation_proved": false
+  },
+  "originals": "Original PSP driver matched between E0 inventory and selected R7R8. Later AIR attempts documented zero target installations. Installer checks target preconditions before changing a file.",
+  "mutable_file": "/usr/lib/hao/libGGMetalABIIngress.dylib",
+  "sha256_before": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7",
+  "sha256_candidate": "0162cba7f5e024bfba5c72bcf24d4580cc6518bcca512d7cd58449408bc58a31",
+  "activation": "Existing HAO WindowServer SLXServer ingress. Require qualified native Metal cache getter, two unambiguous PCI display vendor/device identities and nil native architecture at the naming call.",
+  "recovery": "--restore uses saved original HAO bytes and reselects original System snapshot. Runtime caches are retained.",
+  "physical_result": "pending"
+}

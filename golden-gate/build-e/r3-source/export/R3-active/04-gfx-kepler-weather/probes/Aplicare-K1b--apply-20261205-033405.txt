@@ -1,0 +1,555 @@
+=== GG-ICON-PERSISTENCE-R1 K1b --apply 2026-12-05 03:34:05 +0200 ===
+
+--- [0] candidatul K1b construit (GG-METAL-KEPLER-R1-Construire.command) ---
+K1b 76a9341a459d (restaurare Intel, GGK1FBState, codesign) ✓; identitate K1 2de9bb6b6c8c și lowerer 50d01dadc4be rămân neschimbate
+proba K1b pe MacBook: PASS pentru exact acest fișier ✓
+autotest mecanisme: ✓
+
+--- [A] discul: volumul care conține 89B73D94 ---
+țintă: /dev/disk9s2 'GoldenGate-E-R6' UUID=588E99C8-0000-0000-0000-000000000000 container=disk9
+snapshot K1: 89B73D94-0000-0000-0000-000000000000 nume=com.apple.bless.AD4339F8-0000-0000-0000-000000000000
+snapshoturi: 14; RootTo=true: 89B73D94-0000-0000-0000-000000000000 
+bless --info: 
+volum viu: /Volumes/GoldenGate-E-R6 (apfs, local, nodev, nosuid, read-only, journaled)
+EFI /dev/disk8s1 sha256 = 76a537c0cf0316cf6260fc14af67490456ac9d2622d3e213ba47487fc75addad
+  directoare UUID în Preboot: 6EE3990C-0000-0000-0000-000000000000
+Preboot: /dev/disk9s3 grup /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000
+
+--- [B] starea: 89B73D94 și volumul viu ---
+  usr/lib/hao/libhao_identity.dylib: 89B73D94=2de9bb6b6c8c viu=2de9bb6b6c8c (așteptat 2de9bb6b6c8c)
+  usr/lib/hao/libGGKeplerFramebuffer.dylib: 89B73D94=263f4af842fd viu=263f4af842fd (așteptat 263f4af842fd)
+  usr/lib/hao/libmetal-framebuffer.dylib: 89B73D94=50d01dadc4be viu=50d01dadc4be (așteptat 50d01dadc4be)
+componente protejate în 89B73D94:
+  OK 4a05c081f726 usr/lib/hao/libhao.dylib
+  OK 85bc6972b95d usr/lib/hao/libGGMetalABIIngress.dylib
+  OK 0d40a6c4ad52 usr/lib/hao/libhao_swift_compat.dylib
+  OK dc4cb84bb59f usr/lib/hao/stub-identities
+  OK 4bbc35776e3b usr/lib/hao/trusted-cdhashes
+  OK 664c0093ce82 usr/lib/hao/install.json
+  OK 95be6e60f428 usr/lib/dss_shim.dylib
+  OK 2fc4e0d5fe06 usr/lib/dyld
+  OK 2914fa4b03a5 System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer
+  OK 7414df0982cc System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib
+  OK da6b05f5ae97 System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver
+  OK ef7b365bd3e6 System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver
+  OK bcb45dc429a7 System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin
+  OK 062ce12e7f29 System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib
+componente protejate în volumul viu:
+  OK 4a05c081f726 usr/lib/hao/libhao.dylib
+  OK 85bc6972b95d usr/lib/hao/libGGMetalABIIngress.dylib
+  OK 0d40a6c4ad52 usr/lib/hao/libhao_swift_compat.dylib
+  OK dc4cb84bb59f usr/lib/hao/stub-identities
+  OK 4bbc35776e3b usr/lib/hao/trusted-cdhashes
+  OK 664c0093ce82 usr/lib/hao/install.json
+  OK 95be6e60f428 usr/lib/dss_shim.dylib
+  OK 2fc4e0d5fe06 usr/lib/dyld
+  OK 2914fa4b03a5 System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer
+  OK 7414df0982cc System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib
+  OK da6b05f5ae97 System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver
+  OK ef7b365bd3e6 System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver
+  OK bcb45dc429a7 System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin
+  OK 062ce12e7f29 System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib
+inventar de metadate 89B73D94 (1–3 min)...
+  520932 intrări
+volum viu față de 89B73D94: 0 diferențe (așteptat 0)
+atribute /usr/lib/hao: identice 89B73D94/viu ✓
+atributele fișierului Kepler (păstrate la înlocuire): mod=-rwxr-xr-x uid:gid=0:0 flags=-;
+  cdhash K1b: ed6cb2dfff253a0a704614eb295079174b2ef2a0 ; K1 în 89B73D94: bd3f5d8c3ba80737775bb1fecac3a016649403c8 (K1 nu figura în trusted-cdhashes și se încarcă; la fel K1b)
+Preboot: inventar (fișierele <512 MB cu hash; imaginile Cryptex mari doar nume+mărime+mtime, FĂRĂ hash complet, la ordinul proprietarului) + copie...
+  Preboot: 218 intrări; Cryptex: 18 fișiere
+OCLP/PSP/patcher (după nume): 157 fișiere cu hash salvat
+
+--- [C] APLICARE K1b (eșec înainte de bless → compensare automată la K1) ---
+  atribute fișier înainte: -rwxr-xr-x root wheel -
+  înlocuit atomic: usr/lib/hao/libGGKeplerFramebuffer.dylib = 76a9341a459d (înainte 263f4af842fd); atribute după: -rwxr-xr-x root wheel - (semnătura mod/proprietar/grup/flags/ACL/xattr identică cu cea de dinainte)
+--- [D] updatePreboot + bless --create-snapshot (procedura R3/K1) ---
+Started APFS operation
+UpdatePreboot: Commencing operation to update the Preboot Volume for Target Volume disk9s2 (GoldenGate-E-R6)
+UpdatePreboot: Commanded forwarding to System-role regardless of target input = InhibitAutoGroupTarget = 0; ForwardingEnabled
+UpdatePreboot: Commanded moving Preboot/etc UUID dirs from old to modern = MigrateSubjectDir = 1; MigrationEnabled
+UpdatePreboot: The Target Volume is part of APFS Container disk9
+UpdatePreboot: The Data-sibling or self of the target is disk9s1 err=0
+UpdatePreboot: The Target (normalized to Data-role) Volume's non-special-kind-probably-OD user count is 1 and the Recovery (any of 4 kinds) user count is 0
+UpdatePreboot: There are OpenDirectory user(s) but no Recovery user(s)
+UpdatePreboot: The above is an abort condition for some purposes but not UpdatePreboot; continuing
+UpdatePreboot: The Target Volume is part of APFS Volume Group 6EE3990C-0000-0000-0000-000000000000
+UpdatePreboot: Explicit macOS and OD source paths given to the UP core
+UpdatePreboot: Sourcing VAR directory relative to source macOS
+UpdatePreboot: Sourcing USR directory relative to source macOS
+UpdatePreboot: Search Path For macOS Source Files = (nil=NotMounted) = /Volumes/GoldenGate-E-R6
+UpdatePreboot: Directory That macOS "var" Is Searched To Be In = (nil=NoMacOS) = /Volumes/GoldenGate-E-R6
+UpdatePreboot: Directory That macOS "usr" Is Searched To Be In = (nil=NoMacOS) = /Volumes/GoldenGate-E-R6
+UpdatePreboot: Open Directory Database Search Path = (nil=MacOSSearchPathNotMounted) = /Volumes/GoldenGate-E-R6/private/var/db/dslocal/nodes/Default
+UpdatePreboot: Preserve EncryptedRootPList When No-OD = 0
+UpdatePreboot: Successfully opened Open Directory database; setting AuthODNodeOrNil accordingly
+UpdatePreboot: Mounting and ensuring as mounted the related Preboot Volume
+UpdatePreboot: Preboot Volume = disk9s3 (Preboot)
+UpdatePreboot: Preboot Volume Target Directory (currently in use; no migration, if any, yet) = /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000
+UpdatePreboot: Taking mount hold on Preboot Volume
+UpdatePreboot: Taking flock hold on Preboot Volume Subject (Group UUID) Directory
+UpdatePreboot: Migrating UUID Folder name as necessary
+UpdatePreboot: Checking for Preboot Subject UUID Folder naming policy
+UpdatePreboot: If Current != Modern, and target >= 10.16.0, then will additively migrate and refresh Subject UUID Folder path
+UpdatePreboot: After possible migration and obtaining refreshed Subject UUID and paths; err=0
+UpdatePreboot: Did migrate Subject UUID Dirs = 0
+UpdatePreboot: New-use Subject UUID Dir Naming = 6EE3990C-0000-0000-0000-000000000000
+UpdatePreboot: Possibly-new Preboot Subject UUID Dir Path = /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000
+UpdatePreboot: Obtained list of 1 APFS Crypto User(s) on Target Volume
+UpdatePreboot: If a "DISK" APFS Crypto User exists, it is expected to be 6EE3990C-0000-0000-0000-000000000000
+UpdatePreboot: Considering APFS Crypto User D15CCF53-0000-0000-0000-000000000000
+UpdatePreboot: Defaulting and requiring that this be an Open Directory User
+UpdatePreboot: Treating this APFS Crypto User to be, and requiring to match, an Open Directory User
+UpdatePreboot: If no OD database match below, that will result in no ERPL user record for this user
+UpdatePreboot: Correlated APFS Volume Crypto User with Open Directory User D15CCF53-0000-0000-0000-000000000000 aka "gg-user"
+UpdatePreboot: Reading JPEG user picture of length 101638 from Open Directory database
+UpdatePreboot: All required data for this Open Directory user has been obtained
+UpdatePreboot: Parameters for EFILoginUserGraphics count=1 "unlockOptions"="1"
+UpdatePreboot: Before rendering EFILoginUserGraphics user (graphics/audio) resources Name=Alexandru Dedu PictureSize=(NoneIsOK)=101638 HintOptional=(null)
+UpdatePreboot: After rendering EFILoginUserGraphics DataObj=(NullIsError)=0x7fdafe0293e0 DataLen=1462606
+UpdatePreboot: Before rendering EFILoginUserNamesData resources UserArrayCount=3
+UpdatePreboot: After rendering EFILoginUserNamesData DataObj=(NullMeansWeWillSkip)=0x7fdafe0234c0 ItemCount=3
+UpdatePreboot: Successfully added a macOS OD User to the building dictionary
+UpdatePreboot: Processed APFS Volume Crypto User D15CCF53-0000-0000-0000-000000000000
+UpdatePreboot: Error for this processed user was 0
+UpdatePreboot: Error among all processed users was 0
+UpdatePreboot: Successfully processed these user styles: TheDISK=0 AtLeastOneOD=1 AtLeastOneRecoveryKind=0
+UpdatePreboot: At least one OD user was processed successfully, so clearing among-all-users error if any
+UpdatePreboot: The Encrypted Root PList File content is ready
+UpdatePreboot: Not encrypting the Encrypted Root PList File content
+UpdatePreboot: Encrypted Root PList File to be created path will or would be /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EncryptedRoot.plist.wipekey
+UpdatePreboot: Proceeding to write Encrypted Root PList, creating a path as necessary
+UpdatePreboot: Successfully wrote Encrypted Root PList File
+UpdatePreboot: DiskManagement Info PList File path will be /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/var/db/CryptoUserInfo.plist
+UpdatePreboot: Successfully wrote DiskManagement Info PList File
+UpdatePreboot: Checking for existence of Static EFI Resources directory /Volumes/GoldenGate-E-R6/usr/standalone/i386/EfiLoginUI
+UpdatePreboot: Before copying contents of directory of Static EFI Resources at /Volumes/GoldenGate-E-R6/usr/standalone/i386/EfiLoginUI into directory /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/usr/standalone/i386
+UpdatePreboot: After copying error=(ZeroMeansSuccess)=0 CFStage/What/Err=2/3/0
+UpdatePreboot: Looking for locale list on macOS on Target Volume
+UpdatePreboot: Locale list item count is 35
+UpdatePreboot: Before rendering EFILoginInterfaceGraphics global localized resources
+UpdatePreboot: After rendering EFILoginInterfaceGraphics FileNamesAndDataObj=(NullIsError)=0x7fdafe02d2b0 ItemCount=10
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/loginui.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/flag_picker.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/preferences.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/battery.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/appleLogo.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/unknown_userUI.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/disk_passwordUI.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/guest_userUI.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/Lucida13.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Writing localized EFI graphics resource file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/Lucida13White.efires
+UpdatePreboot: Successfully wrote EFI resource file
+UpdatePreboot: Generating AdminUserList for Recovery purposes
+UpdatePreboot: Creation of OD query for "admin" group members gave no error and returned results
+UpdatePreboot: OD query action for "admin" group members gave no error and returned results
+UpdatePreboot: Admin user list(s) (count=1 (expect 1)) found; using index=0 item
+UpdatePreboot: Got 0th admin record's fields
+UpdatePreboot: Got group member UUID list field from 0th admin record's fields
+UpdatePreboot: Generating UserList for Recovery purposes
+UpdatePreboot: In preparation for loop, creation of OD query for total user list gave no error and returned results
+UpdatePreboot: OD query action for total user list gave no error and returned results
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000057
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000117
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000E3
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000E4
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000C8
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000043
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000102
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000110
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000EF
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000FB
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000011D
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000F6
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000F5
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000111
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000005B
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000005C
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000E0
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000CA
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000104
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000E6
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000133
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000120
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000107
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000EB
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000D0
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000F9
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000119
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000126
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000041
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000049
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000058
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000D8
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000036
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000012E
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000004
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000038
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000EC
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000106
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000020
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000012A
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000047
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAAFFFFFFFE
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000005D
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000060
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000116
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000103
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000061
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000101
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000112
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000004A
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000D6
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000D9
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000053
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000109
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000010A
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000127
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000019
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000052
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000D7
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000063
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000115
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000021
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000046
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000F8
+UpdatePreboot: Got authentication auths strings for this user; strings=(
+    ";ShadowHash;HASHLIST:<SALTED-SHA512-PBKDF2,SRP-RFC5054-4096-SHA512-PBKDF2>",
+    ";Kerberosv5;;_mbsetupuser@LKDC:SHA1.688EB4489F830A0BDB5D95396231E75DA3506051;LKDC:SHA1.688EB4489F830A0BDB5D95396231E75DA3506051;"
+)
+UpdatePreboot: Got username (Setup User) for this user
+UpdatePreboot: This is not an admin user (in set of admin users from query above)
+UpdatePreboot: Did not get FVTokenSecret
+UpdatePreboot: Did not get SmartCardEnforcement
+UpdatePreboot: Did not get SmartCardSecureTokenUUID
+UpdatePreboot: Did not get SmartCardSecureTokenData
+UpdatePreboot: Did not get UserAccountControl data
+UpdatePreboot: Got UserHomeDir
+UpdatePreboot: Got UID
+UpdatePreboot: Did not get InputSources (string of plist of array of dict of keyboard infos) for this user
+UpdatePreboot: Got identity
+UpdatePreboot: Added item to all-user list (AACount=2)
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000132
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000011B
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000D4
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000D5
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000062
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000129
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000125
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user D15CCF53-0000-0000-0000-000000000000
+UpdatePreboot: Got authentication auths strings for this user; strings=(
+    ";ShadowHash;HASHLIST:<SALTED-SHA512-PBKDF2,SRP-RFC5054-4096-SHA512-PBKDF2>",
+    ";SecureToken;",
+    ";Kerberosv5;;gg-user@LKDC:SHA1.688EB4489F830A0BDB5D95396231E75DA3506051;LKDC:SHA1.688EB4489F830A0BDB5D95396231E75DA3506051;"
+)
+UpdatePreboot: Got username (Alexandru Dedu) for this user
+UpdatePreboot: This is an admin user (in set of admin users from query above)
+UpdatePreboot: Did not get FVTokenSecret
+UpdatePreboot: Did not get SmartCardEnforcement
+UpdatePreboot: Did not get SmartCardSecureTokenUUID
+UpdatePreboot: Did not get SmartCardSecureTokenData
+UpdatePreboot: Did not get UserAccountControl data
+UpdatePreboot: Got UserHomeDir
+UpdatePreboot: Got UID
+UpdatePreboot: Reading JPEG user picture of length 101638 from Open Directory database
+UpdatePreboot: Got InputSources (string of plist of array of dict of keyboard infos) for this user
+UpdatePreboot: Added item to rec-user list
+UpdatePreboot: Got identity
+UpdatePreboot: Added item to all-user list (AACount=3)
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000059
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000012C
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000D3
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000012F
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000004B
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000F4
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000010E
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000001A
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000113
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000DE
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000012D
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000E9
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000054
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000004E
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000128
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000001B9
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000005F
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000018
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000FD
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000DD
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000EA
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000118
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000DC
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000F0
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000011C
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000DB
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000011A
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000DA
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000003B
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000003C
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000037
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000000
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000F2
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000005E
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000001
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000121
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000123
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000FC
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000D2
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000E5
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000001F
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000010C
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000134
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000001B
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000105
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000E7
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000010F
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000000D
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000F7
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000010D
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000FE
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000130
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000CB
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000048
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000004D
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000F1
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000131
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000004C
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000CD
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA0000004F
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Considering user FFFFEEEE-DDDD-CCCC-BBBB-AAAA000000E8
+UpdatePreboot: Error for this user was 0
+UpdatePreboot: Error among all users was 0
+UpdatePreboot: Item (user) counts: ForRecoveryPListItems=1 and ForAllUserPListItems=2
+UpdatePreboot: Writing Admin User Info File to path /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/var/db/AdminUserRecoveryInfo.plist
+UpdatePreboot: Successfully wrote Admin User Info File
+UpdatePreboot: Writing User Info File to path /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/var/db/AllUsersInfo.plist
+UpdatePreboot: Successfully wrote User Info File
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/private/var/db/dslocal/nodes/Default/secureaccesstoken.plist
+UpdatePreboot: Before copying /Volumes/GoldenGate-E-R6/private/var/db/dslocal/nodes/Default/secureaccesstoken.plist into directory /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/var/db
+UpdatePreboot: After copying error=(ZeroMeansSuccess)=0 CFStage/What/Err=4/4/0
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/Library/Preferences/SystemConfiguration/NetworkInterfaces.plist
+UpdatePreboot: Before copying /Volumes/GoldenGate-E-R6/Library/Preferences/SystemConfiguration/NetworkInterfaces.plist into directory /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/Library/Preferences/SystemConfiguration
+UpdatePreboot: After copying error=(ZeroMeansSuccess)=0 CFStage/What/Err=4/4/0
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/private/etc/SmartcardLogin.plist
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/Library/Preferences/com.apple.security.smartcard.plist
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/Library/Preferences/com.apple.windowserver.displays.plist
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/Library/Preferences/com.apple.prodisplaylibrary.plist
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/Library/Managed Preferences/com.apple.security.smartcard.plist
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/Library/Managed Preferences/com.apple.loginwindow.plist
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/Library/Managed Preferences/com.apple.MCX.plist
+UpdatePreboot: Checking for existence of /Volumes/GoldenGate-E-R6/Library/Preferences/com.apple.loginwindow.plist
+UpdatePreboot: Before copying /Volumes/GoldenGate-E-R6/Library/Preferences/com.apple.loginwindow.plist into directory /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/Library/Preferences
+UpdatePreboot: After copying error=(ZeroMeansSuccess)=0 CFStage/What/Err=4/4/0
+UpdatePreboot: Checking for existence of Policy Banner /Volumes/GoldenGate-E-R6/Library/Security/PolicyBanner.txt
+UpdatePreboot: Before deleting old Policy Banner file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/Library/Security/PolicyBanner.txt from directory /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/Library/Security. willDelete=0, isDirectory=0
+UpdatePreboot: Checking for existence of Policy Banner /Volumes/GoldenGate-E-R6/Library/Security/PolicyBanner.rtf
+UpdatePreboot: Before deleting old Policy Banner file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/Library/Security/PolicyBanner.rtf from directory /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/Library/Security. willDelete=0, isDirectory=0
+UpdatePreboot: Checking for existence of Policy Banner /Volumes/GoldenGate-E-R6/Library/Security/PolicyBanner.rtfd
+UpdatePreboot: Before deleting old Policy Banner file /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/Library/Security/PolicyBanner.rtfd from directory /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/Library/Security. willDelete=0, isDirectory=0
+UpdatePreboot: Checking for existence of token login file /Volumes/GoldenGate-E-R6/Users/gg-user/Library/Preferences/com.apple.security.tokenlogin.plist
+UpdatePreboot: Checking for existence of token login file /Volumes/GoldenGate-E-R6/Users/.localized/Library/Preferences/com.apple.security.tokenlogin.plist
+UpdatePreboot: Checking for existence of token login file /Volumes/GoldenGate-E-R6/Users/Shared/Library/Preferences/com.apple.security.tokenlogin.plist
+UpdatePreboot: Checking for existence of preferences file /Volumes/GoldenGate-E-R6/Library/Preferences/SystemConfiguration/preferences.plist
+UpdatePreboot: Before copying preferences file /Volumes/GoldenGate-E-R6/Library/Preferences/SystemConfiguration/preferences.plist into directory /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/Library/Preferences/SystemConfiguration
+UpdatePreboot: After copying error=(ZeroMeansSuccess)=0 CFStage/What/Err=4/4/0
+UpdatePreboot: Checking for existence of secure smartcard file file /Volumes/GoldenGate-E-R6/Users/gg-user/Library/Preferences/com.apple.security.smartcard.plist
+UpdatePreboot: Checking for existence of secure smartcard file file /Volumes/GoldenGate-E-R6/Users/.localized/Library/Preferences/com.apple.security.smartcard.plist
+UpdatePreboot: Checking for existence of secure smartcard file file /Volumes/GoldenGate-E-R6/Users/Shared/Library/Preferences/com.apple.security.smartcard.plist
+UpdatePreboot: Checking for existence of Wallpapers folder /Volumes/GoldenGate-E-R6/private/var/db/Wallpapers
+UpdatePreboot: Before copying Wallpapers folder /Volumes/GoldenGate-E-R6/private/var/db/Wallpapers into directory /Volumes/Preboot/6EE3990C-0000-0000-0000-000000000000/var/db
+UpdatePreboot: After copying error=(ZeroMeansSuccess)=0 CFStage/What/Err=2/3/0
+UpdatePreboot: Checking for existence of PlatformSSO/preboot folder /Volumes/GoldenGate-E-R6/private/var/db/ExtensibleSSO/Configuration/PlatformSSO/preboot
+UpdatePreboot: Releasing flock hold on Preboot Volume Subject Dir
+UpdatePreboot: Releasing mount hold on Preboot Volume
+UpdatePreboot: Restoring mount state of Preboot Volume
+UpdatePreboot: Did restore mount state of Preboot Volume err=(ignored)=0
+UpdatePreboot: Doing memory releases
+UpdatePreboot: Exiting Update Preboot operation with overall error=(ZeroMeansSuccess)=0
+Finished APFS operation
+  updatePreboot rc=0
+  bless rc=0
+  snapshot nou: C3DFCA4C-0000-0000-0000-000000000000
+
+--- [E] VERIFICARE ---
+RootTo=true: C3DFCA4C-0000-0000-0000-000000000000; snapshoturi: 15
+  RootTo = snapshot nou (nu 89B73D94) ✓
+  păstrat: 89B73D94-0000-0000-0000-000000000000 ✓
+  păstrat: 8020E1F3-0000-0000-0000-000000000000 ✓
+  păstrat: B3A1398D-0000-0000-0000-000000000000 ✓
+  niciun snapshot de dinainte șters ✓
+  libGGKeplerFramebuffer în C3DFCA4C-0000-0000-0000-000000000000 = 76a9341a459d ✓
+  identitate = K1 2de9bb6b6c8c ✓
+  lowerer = 50d01dadc4be ✓
+  atribute Kepler = ale identității ✓
+  componente protejate:
+  OK 4a05c081f726 usr/lib/hao/libhao.dylib
+  OK 85bc6972b95d usr/lib/hao/libGGMetalABIIngress.dylib
+  OK 0d40a6c4ad52 usr/lib/hao/libhao_swift_compat.dylib
+  OK dc4cb84bb59f usr/lib/hao/stub-identities
+  OK 4bbc35776e3b usr/lib/hao/trusted-cdhashes
+  OK 664c0093ce82 usr/lib/hao/install.json
+  OK 95be6e60f428 usr/lib/dss_shim.dylib
+  OK 2fc4e0d5fe06 usr/lib/dyld
+  OK 2914fa4b03a5 System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer
+  OK 7414df0982cc System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib
+  OK da6b05f5ae97 System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver
+  OK ef7b365bd3e6 System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver
+  OK bcb45dc429a7 System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin
+  OK 062ce12e7f29 System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib
+  diferențe față de 89B73D94: libGGKeplerFramebuffer 2; artefacte bless (informativ) 0; ALTELE 0 (așteptat 0)
+< ./usr/lib/hao/libGGKeplerFramebuffer.dylib|Regular File|91728|1796428500|0755|0:0
+> ./usr/lib/hao/libGGKeplerFramebuffer.dylib|Regular File|92432|1796434562|0755|0:0
+  OCLP/PSP/patcher: 157 fișiere identice ✓
+  Cryptex: identic (fără rehash complet) ✓
+  restul Preboot: regenerat de updatePreboot (informativ, ca la R3/K1):
+52c52
+< f29f5892f36ff0296f7944eb544f0bb6ede63aba11afe4db58b0972bb2f8f85c  ./Library/Preferences/com.apple.loginwindow.plist
+---
+> 5370af1c4273d52fa929acda502a893de7586c6f65446b756c1cb7a52bf15cfd  ./Library/Preferences/com.apple.loginwindow.plist
+60c60
+< 40bfbac3af0fe70c651b324a3bf4b55de53bb85fc6ceaee0021432ac7647ea0f  ./System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/flag_picker.efires
+---
+> 9ed34fbb3572765454b3401a336ddf483ba976cba1ca46b6533aec7beb0d65b1  ./System/Library/Caches/com.apple.corestorage/EFILoginLocalizations/flag_picker.efires
+  89B73D94 intact (K1) = rollback imediat ✓
+  EFI: identic ✓
+GG_K1B_APLICARE=PASS (K1b în snapshotul nou C3DFCA4C-0000-0000-0000-000000000000, selectat pentru pornire; 89B73D94, 8020E1F3, B3A1398D păstrate; OCLP/PSP/EFI/Cryptex neschimbate). Rollback: --rollback --approve REDACTED_APPROVAL

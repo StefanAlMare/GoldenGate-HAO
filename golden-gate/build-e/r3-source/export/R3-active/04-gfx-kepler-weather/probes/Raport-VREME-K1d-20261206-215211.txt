@@ -1,0 +1,49 @@
+GG_VREME_K1D start 2026-12-06 21:52:11
+=== pas 0: verificări (≤30 s)
+[21:52:11] verific MacBook-ul prin SSH
+[21:52:17] iMac: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+sursa K1c neschimbată: kepler/Encoder.m
+sursa K1c neschimbată: kepler/KeplerHAO.m
+sursa K1c neschimbată: kepler/kepler_log.h
+sursa K1c neschimbată: kepler/frontend.h
+KeplerHAO.m K1d = K1c + 2 rânduri (apelul adaptorului), nimic șters
+=== pas 1: construire pe iMac (≤120 s)
+[21:52:18] K1c refăcut = 5010f7426be5 (identic cu cel instalat): construirea e reproductibilă
+[21:52:19] K1d construit: f503128cca12 (98064 octeți); avertismente: 2
+exporturi K1d: _gg_hao_kepler_arm _gg_hao_kepler_bindings _gg_hao_kepler_pipelines _gg_hao_kepler_ready _gg_hao_kepler_state _gg_hao_weather_ramp_install _gg_hao_weather_ramp_stats 
+constructori statici în K1d: 0 (așteptat 0)
+dependențe K1d = K1c (aceleași 6 biblioteci)
+[21:52:20] păstrat pentru snapshot: /Users/gg-user/Desktop/Golden/GG-VREME-R1/K1d (bibliotecă, surse, SHA256SUMS.txt)
+[21:52:21] pornit pe MacBook (pid 15772); aștept prima linie (maximum 30 s)
+[21:52:26] test de viață trecut
+VIATA_VP8 2026-12-06 21:52:21 pid 15772
+[21:52:21] === pas 2: pe MacBook (≤60 s)
+[21:52:21] sistem: 27.2.1 (26B131); instalat acum: libGGKeplerFramebuffer 5010f7426be5
+[21:52:21] --- inventar: rapoarte de crash cu același selector (orice aplicație)
+[21:52:26]      3 Weather
+[21:52:26]   (total 3 rapoarte)
+[21:52:26] --- P8: K1d într-un program de test (≤60 s)
+[21:52:27] programul: rc=0 în 1 s
+[21:52:27]   poarta în alt proces decât Vremea: 3 (așteptat 3 = neînarmat) PASS
+[21:52:27]   armare forțată (doar proba): 2 (așteptat 2) PASS
+[21:52:27]   NVIDIA GeForce GT 650M: clasa NVMTLTexture; metoda cu 5 argumente: da
+[21:52:27]     ColorRamps felia 1: read PASS (1024), sample PASS (1024) | felia 0: read PASS (1024)
+[21:52:27]     cerere cu swizzle real (în afara ColorRamps): nil, fără excepție
+[21:52:27]   Intel HD Graphics 4000: clasa MTLIGAccelTexture; metoda cu 5 argumente: da
+[21:52:27]     ColorRamps felia 1: read PASS (1024), sample PASS (1024) | felia 0: read PASS (1024)
+[21:52:27]     cerere cu swizzle real (în afara ColorRamps): nil, fără excepție
+[21:52:27]   statistici: adăugate 1 (GeForce), învelite 1 (Intel), vederi ColorRamps 4, refuzate 1
+[21:52:27]   REZULTAT PASS
+[21:52:27]   jurnal: GG_WEATHER_RAMP added class=NVMTLTexture driver=GeForce
+[21:52:27]   jurnal: GG_WEATHER_RAMP wrapped class=MTLIGAccelTexture driver=Intel
+[21:52:27]   jurnal: GG_WEATHER_RAMP armed force=1 geforce=1 intel=1
+[21:52:27]   jurnal: GG_WEATHER_RAMP view class=NVMTLTexture slice=1 ok=1
+[21:52:27]   jurnal: GG_WEATHER_RAMP view class=NVMTLTexture slice=0 ok=1
+[21:52:27]   jurnal: GG_WEATHER_RAMP refused class=NVMTLTexture format=115 type=0
+[21:52:27]   jurnal: GG_WEATHER_RAMP view class=MTLIGAccelTexture slice=1 ok=1
+[21:52:27] REZULTAT P8: PASS
+[21:52:27] dovezi: 4 KB
+[21:52:27] GG_VP8_REMOTE_END
+[21:52:31] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-K1d-20261206-215211.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_K1D_END 2026-12-06 21:52:31

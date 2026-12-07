@@ -1,0 +1,81 @@
+GG_AGGSPI_R3 start 2026-12-07 14:37:21
+[14:37:35] === pas 1: candidații
+[14:37:35] HAO instalat (CONTROL): libhao dc4bd9346b939bfd, identitate 0c8c395f7f5b69c2
+[14:37:36] full: libhao d8a7b8c54ca0d356 (4827840 B), identitate 0c8c395f7f5b69c2, hao-r rpath: /Users/gg-user/Developer/GG-R3/priv/full , __RESTRICT: 2
+[14:37:36] PASS  full: hao-r se leagă de libhao-ul din /Users/gg-user/Developer/GG-R3/priv/full
+[14:37:36] PASS  full: imaginea conține semnătura corectată B^v{?=[8I]}
+[14:37:37] core: libhao f0b0fdbf578e1746 (4827232 B), identitate 0c8c395f7f5b69c2, hao-r rpath: /Users/gg-user/Developer/GG-R3/priv/core , __RESTRICT: 2
+[14:37:37] PASS  core: hao-r se leagă de libhao-ul din /Users/gg-user/Developer/GG-R3/priv/core
+[14:37:38] PASS  core: imaginea conține semnătura corectată B^v{?=[8I]}
+[14:37:38] 
+[14:37:38] === pas 2: programul de probă
+[14:37:38] compilez programul de probă (x86_64)
+[14:38:27] compilez programul de probă (arm64)
+[14:39:19] compilat: x86_64 + arm64; profil sandbox: interzice citirea /Users/gg-user/Developer/GG-AGGSPI-R3T/secret
+[14:39:28] 
+[14:39:28] === pas 3: rulări (fiecare ≤30 s)
+[14:39:28] --- mod normal
+[14:39:28]   oracol/normal: rc=0, 9 linii
+[14:39:28]   control/normal: semnal 11, 0 linii
+[14:39:28]         #13 0 ?
+[14:39:28]       hao[p-arm64:67380]: signal 11 (code 1, addr 0x1f500000210) given up: SIG_DFL, the faulting instruction resumed in user space to fault again (no __sigreturn)
+[14:39:28]   full/normal: rc=0, 9 linii
+[14:39:29]   core/normal: rc=0, 9 linii
+[14:39:29]     oracol: REZ normal pid EGAL euid EGAL
+[14:39:29]     oracol: REZ normal citire-secret DA
+[14:39:29]     oracol: REZ normal share cale0 token-propriu=1 token-zero=1
+[14:39:29]     oracol: REZ normal share cale1 token-propriu=1 token-zero=1
+[14:39:29]     oracol: REZ normal share cale2 token-propriu=1 token-zero=1
+[14:39:29]     oracol: REZ normal share cale3 token-propriu=1 token-zero=1
+[14:39:29]     oracol: REZ normal share cale4 token-propriu=1 token-zero=1
+[14:39:29]     oracol: REZ normal tcc camera token-propriu=1 token-zero=1
+[14:39:29]     oracol: REZ normal SFARSIT
+[14:39:29] INFO  normal: HAO instalat ≠ nativ (defectul reprodus: addr 0x100000e0c)
+[14:39:29] PASS  full/normal: IDENTIC cu oracolul nativ (9 linii)
+[14:39:29] INFO  core/normal: identic cu oracolul
+[14:39:29] --- mod sandbox
+[14:39:30]   oracol/sandbox: rc=0, 9 linii
+[14:39:30]   control/sandbox: semnal 11, 0 linii
+[14:39:30]         #13 0 ?
+[14:39:30]       hao[p-arm64:67460]: signal 11 (code 1, addr 0x1f500000210) given up: SIG_DFL, the faulting instruction resumed in user space to fault again (no __sigreturn)
+[14:39:31]   full/sandbox: rc=0, 9 linii
+[14:39:31]   core/sandbox: rc=0, 9 linii
+[14:39:31]     oracol: REZ sandbox pid EGAL euid EGAL
+[14:39:31]     oracol: REZ sandbox citire-secret NU
+[14:39:31]     oracol: REZ sandbox share cale0 token-propriu=1 token-zero=1
+[14:39:31]     oracol: REZ sandbox share cale1 token-propriu=0 token-zero=0
+[14:39:31]     oracol: REZ sandbox share cale2 token-propriu=1 token-zero=1
+[14:39:32]     oracol: REZ sandbox share cale3 token-propriu=1 token-zero=1
+[14:39:32]     oracol: REZ sandbox share cale4 token-propriu=1 token-zero=1
+[14:39:32]     oracol: REZ sandbox tcc camera token-propriu=1 token-zero=1
+[14:39:32]     oracol: REZ sandbox SFARSIT
+[14:39:32] INFO  sandbox: HAO instalat ≠ nativ (defectul reprodus: addr 0x100000e0c)
+[14:39:32] PASS  full/sandbox: IDENTIC cu oracolul nativ (9 linii)
+[14:39:32] INFO  core/sandbox: identic cu oracolul
+[14:39:32] --- mod cald
+[14:39:32]   oracol/cald: rc=0, 4 linii
+[14:39:32]   control/cald: semnal 11, 0 linii
+[14:39:32]         #13 0 ?
+[14:39:32]       hao[p-arm64:67539]: signal 11 (code 1, addr 0x1f500000210) given up: SIG_DFL, the faulting instruction resumed in user space to fault again (no __sigreturn)
+[14:39:33]   full/cald: rc=0, 4 linii
+[14:39:33]   core/cald: rc=0, 4 linii
+[14:39:33]     oracol: REZ cald pid EGAL euid EGAL
+[14:39:33]     oracol: REZ cald citire-secret DA
+[14:39:33]     oracol: REZ cald 3000x fisier=3000 secret+zero=6000
+[14:39:33]     oracol: REZ cald SFARSIT
+[14:39:33] INFO  cald: HAO instalat ≠ nativ (defectul reprodus: addr 0x100000c38)
+[14:39:33] PASS  full/cald: IDENTIC cu oracolul nativ (4 linii)
+[14:39:33] INFO  core/cald: identic cu oracolul
+[14:39:33] PASS  sandbox activ în oracol (citirea directorului secret refuzată)
+[14:39:34] PASS  sandbox activ și în candidat (aceeași politică de acces)
+[14:39:34] PASS  ramura NEGATIVĂ exersată: nativ, sub sandbox, SFProcessCanShareURL(cale interzisă, token propriu) = 0, iar candidatul dă tot 0
+[14:39:34] PASS  full: a doua rulare identică
+[14:39:34] PASS  full: C arm64 OK
+[14:39:34] 
+[14:39:34] === pas 4: verdict
+[14:39:35] VERDICT: PASS (candidat full = nativ în normal, sandbox și cald)
+[14:39:35] 
+[14:39:35] REZULTAT AGGSPI-R3: PASS=12 FAIL=0 INFO=6
+[14:39:35] ZERO LEFTOVERS (/Users/gg-user/Developer/GG-AGGSPI-R3T șters; priv/ din GG-R3 neatins)
+[14:39:35] GG_AGGSPI_R3_END
+GG_AGGSPI_R3 gata 2026-12-07 14:39:35

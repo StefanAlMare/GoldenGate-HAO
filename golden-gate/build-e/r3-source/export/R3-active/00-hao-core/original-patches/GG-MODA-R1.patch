@@ -1,0 +1,117 @@
+diff --git a/src/main.c b/src/main.c
+index 5aa4517..047d408 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -883,6 +883,43 @@ static bool cli_app_injected(char **envp)
+  * guest's signature on that descriptor (guest_sig.c) and loads the image
+  * from it. Stage 1 checks nothing.
+  */
++/* GG module A. /usr/libexec/hao is SIP-restricted, so dyld removed every
++ * DYLD_* variable from this process's environment before main. A translated
++ * parent carries the DYLD_* entries of a routed exec as
++ * HAO_ROUTED_DYLD_<n>=<entry> (process_identity.c). They are always taken out
++ * of the environment here; when BIND holds (the carriers came with the
++ * HAO_ROUTED_PATH of the file this stage opened) and the guest itself would
++ * not be restricted natively (not set-ID, no SF_RESTRICTED flag, not a
++ * set-ID tier), each entry whose name the environment does not already hold
++ * is handed back as text for the guest's own getenv: a program that set
++ * DYLD_LIBRARY_PATH and re-executed itself (ld's libLTO relaunch) finds it,
++ * as it would natively. Nothing in hao loads from these variables, and
++ * native dyld read its configuration at launch. Returns how many it set. */
++static size_t routed_dyld_restore(bool bind, int fd)
++{
++    char **ev = *_NSGetEnviron();
++    const char *keep[64];
++    size_t nk = 0, w = 0;
++    for (size_t r = 0; ev && ev[r]; r++) {
++        if (strncmp(ev[r], "HAO_ROUTED_DYLD_", 16)) { ev[w++] = ev[r]; continue; }
++        const char *eq = strchr(ev[r], '=');
++        if (eq && nk < sizeof keep / sizeof *keep && !strncmp(eq + 1, "DYLD_", 5) && strchr(eq + 6, '=')) keep[nk++] = eq + 1;
++    }
++    if (ev) ev[w] = NULL;
++    if (!bind || !nk || hao_env_tier() == HAO_ENV_SETUGID) return 0;
++    struct stat st;
++    if (fstat(fd, &st) != 0 || (st.st_mode & (S_ISUID | S_ISGID)) || (st.st_flags & SF_RESTRICTED)) return 0;
++    size_t set = 0;
++    for (size_t k = 0; k < nk; k++) {
++        const char *eq = strchr(keep[k], '=');
++        char *name = strndup(keep[k], (size_t)(eq - keep[k]));
++        if (!name) continue;
++        if (!getenv(name) && setenv(name, eq + 1, 0) == 0) set++;
++        free(name);
++    }
++    return set;
++}
++
+ /* Capability, not authority: an older runtime's argument parser cannot
+  * consume the identity library's early routed-argument snapshot. */
+ const int hao_cli_routed_start_version = 1;
+@@ -1011,6 +1048,7 @@ int hao_cli_main(int argc, char **argv, char **envp)
+     unsetenv("HAO_ROUTED_PATH");
+     unsetenv("HAO_ROUTED_ARGV0");
+     if (original_arg) argv[0] = original_arg; /* process-lifetime argv storage */
++    if (routed_dyld_restore(original_arg != NULL && !arm_app, fd)) envp = *_NSGetEnviron();
+     if (arm_app) memcpy(hao_app_domain_root, app_root, strlen(app_root) + 1);
+     /* The kernel named this process after hao's file. Its long name (p_name:
+      * proc_name, proc_pidinfo's pbi_name) is settable, as setprogname does:
+diff --git a/src/process_identity.c b/src/process_identity.c
+index b1bb94e..2650022 100644
+--- a/src/process_identity.c
++++ b/src/process_identity.c
+@@ -836,6 +836,12 @@ char **hao_identity_exec_env(const char *path, char *const *envp, size_t *len)
+  * MAP_FAILED means the required handoff failed, with errno set. */
+ #define ROUTED_PATH "HAO_ROUTED_PATH="
+ #define ROUTED_ARGV0 "HAO_ROUTED_ARGV0="
++/* GG module A: DYLD_* entries of a routed exec's environment, carried as
++ * HAO_ROUTED_DYLD_<n>=<entry>. /usr/libexec/hao is SIP-restricted, so dyld
++ * removes DYLD_* from its environment before hao runs; stage 2 (main.c)
++ * hands the carried entries back to the guest's environment as text, bound
++ * to the same routed file as HAO_ROUTED_ARGV0. Nothing loads from them. */
++#define ROUTED_DYLD "HAO_ROUTED_DYLD_"
+ char **hao_identity_exec_env2(const char *path, char *const *argv, char *const *envp, size_t *len)
+ {
+     int saved = errno;
+@@ -844,19 +850,39 @@ char **hao_identity_exec_env2(const char *path, char *const *argv, char *const *
+         errno = saved;
+         return hao_identity_exec_env(path, envp, len);
+     }
+-    size_t n = 0;
+-    while (envp && envp[n]) n++;
++    size_t n = 0, nd = 0, dbytes = 0;
++    for (; envp && envp[n]; n++)
++        if (!strncmp(envp[n], "DYLD_", 5) && strchr(envp[n], '=')) {
++            size_t el = strnlen(envp[n], ARG_MAX);
++            if (el == ARG_MAX) { errno = E2BIG; return MAP_FAILED; }
++            nd++;
++            dbytes += sizeof ROUTED_DYLD + 20 + 1 + el + 1;   /* key, index digits, '=', entry, NUL */
++        }
+     size_t plen = strlen(canonical), alen = strnlen(argv[0], ARG_MAX);
+     if (alen == ARG_MAX || n > ARG_MAX / sizeof(char *)) { errno = E2BIG; return MAP_FAILED; }
+-    size_t bytes = (n + 4) * sizeof(char *) + sizeof ROUTED_PATH + plen + sizeof ROUTED_ARGV0 + alen;
++    size_t bytes = (n + nd + 4) * sizeof(char *) + sizeof ROUTED_PATH + plen + sizeof ROUTED_ARGV0 + alen + dbytes;
+     char **v = mmap(NULL, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+     if (v == MAP_FAILED) return MAP_FAILED;
+-    char *p = (char *)(v + n + 4);
++    char *p = (char *)(v + n + nd + 4);
+     size_t used = 0;
+     for (size_t k = 0; k < n; k++)
+         if (strncmp(envp[k], ROUTED_PATH, sizeof ROUTED_PATH - 1) &&
+             strncmp(envp[k], ROUTED_ARGV0, sizeof ROUTED_ARGV0 - 1) &&
++            strncmp(envp[k], ROUTED_DYLD, sizeof ROUTED_DYLD - 1) &&
+             strncmp(envp[k], TAG_KEY, sizeof TAG_KEY - 1)) v[used++] = envp[k];
++    for (size_t k = 0, i = 0; k < n; k++) {
++        if (strncmp(envp[k], "DYLD_", 5) || !strchr(envp[k], '=')) continue;
++        char digits[24];
++        size_t dn = 0;
++        size_t x = i++;
++        do { digits[dn++] = (char)('0' + x % 10); x /= 10; } while (x);
++        v[used++] = p;
++        memcpy(p, ROUTED_DYLD, sizeof ROUTED_DYLD - 1); p += sizeof ROUTED_DYLD - 1;
++        while (dn) *p++ = digits[--dn];
++        *p++ = '=';
++        size_t el = strlen(envp[k]);
++        memcpy(p, envp[k], el + 1); p += el + 1;
++    }
+     v[used++] = tag_on;
+     v[used++] = p;
+     memcpy(p, ROUTED_PATH, sizeof ROUTED_PATH - 1); p += sizeof ROUTED_PATH - 1;

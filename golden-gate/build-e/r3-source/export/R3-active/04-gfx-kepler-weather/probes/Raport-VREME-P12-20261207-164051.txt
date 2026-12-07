@@ -1,0 +1,53 @@
+GG_VREME_P12 start 2026-12-07 16:40:51
+=== pas 0: verificări (≤30 s)
+[16:40:51] verific MacBook-ul prin SSH
+
+>>> CE VEI FACE: când apare aici „ACUM”, pe MacBook, în fereastra Vremii (ai 4 minute):
+>>>   1. click pe miniatura hărții → harta mare
+>>>   2. schimbă stratul: Precipitații, apoi Vânt, apoi Temperatură
+>>>   3. revino la prognoză; dacă nu cade, repetă 1–3 o dată
+>>> Stai la MacBook și apasă Enter aici ca să pornesc Vremea (Ctrl+C = renunț; proba se oprește și pe MacBook).
+[16:40:55] pornit pe MacBook (pid 18347); aștept prima linie (maximum 30 s)
+[16:41:00] test de viață trecut
+VIATA_VP12 2026-12-07 16:40:55 pid 18347
+[16:40:55] === pas 1: Vremea cu stderr salvat (≤4 min)
+[16:41:04]   Vremea de probă: pid 18355
+[16:41:04] >>> ACUM, pe MacBook, în fereastra Vremii (ai 4 minute; nu scrii nimic aici):
+[16:41:04] >>>   1. click pe miniatura hărții → harta mare
+[16:41:04] >>>   2. schimbă stratul: Precipitații, apoi Vânt, apoi Temperatură
+[16:41:04] >>>   3. revino la prognoză; dacă nu cade, repetă 1–3 o dată
+[16:41:39] (puls) 0m33s fără linii noi, total 0 min | pas: >>>   3. revino la prognoză; dacă nu cade, repetă 1–3 o dată | activ: nimic în afară de script | load: 10,12 5,93 5,33
+[16:42:10] (puls) 1m5s fără linii noi, total 1 min | pas: >>>   3. revino la prognoză; dacă nu cade, repetă 1–3 o dată | activ: nimic în afară de script | load: 11,83 6,63 5,60
+[16:42:26]   Vremea de probă s-a închis după ~78 s
+[16:42:31] === pas 2: dovezi (≤30 s)
+[16:42:31] --- stderr al Vremii: aserția Metal
+[16:42:31]   -[MTLTextureDescriptorInternal validateWithDevice:]:1421: failed assertion `Texture Descriptor Validation
+[16:42:31]   MTLTextureDescriptor: Depth, Stencil, DepthStencil textures cannot be allocated with MTLStorageModeShared or MTLStorageModeManaged on this device.
+[16:42:31]   MTLTextureDescriptor: Multisample textures cannot be allocated with MTLStorageModeShared or MTLStorageModeManaged on this device.
+[16:42:32]   '
+[16:42:32]   @@ASERTIE GĂSITĂ
+[16:42:32] --- stderr al Vremii: liniile K1e
+[16:42:32]   GG_WEATHER_ASTC armed device=NVMTLDevice texture=NVMTLTexture hooks=5/5
+[16:42:32]   GG_WEATHER_RAMP added class=NVMTLTexture driver=GeForce
+[16:42:32]   GG_WEATHER_ASTC armed device=MTLIGAccelDevice texture=MTLIGAccelTexture hooks=5/5
+[16:42:32]   GG_WEATHER_RAMP wrapped class=MTLIGAccelTexture driver=Intel
+[16:42:32]   GG_WEATHER_RAMP armed force=0 geforce=1 intel=1
+[16:42:32]   GG_WEATHER_RAMP view class=NVMTLTexture slice=0 ok=1
+[16:42:32]   GG_WEATHER_RAMP refused class=NVMTLTexture format=55 type=0
+[16:42:32]   GG_WEATHER_RAMP refused class=NVMTLTexture format=55 type=0
+[16:42:32]   GG_WEATHER_RAMP view class=NVMTLTexture slice=0 ok=1
+[16:42:32]   GG_WEATHER_RAMP refused class=NVMTLTexture format=55 type=0
+[16:42:32]   GG_WEATHER_RAMP view class=NVMTLTexture slice=1 ok=1
+[16:42:32]   GG_WEATHER_ASTC decoder=libate
+[16:42:32]   GG_WEATHER_ASTC blit_hooks class=MTLIGAccelBlitCommandEncoder plain=1 options=1
+[16:42:32]   GG_WEATHER_ASTC texture fmt=212 → 70 512x512 type=2 storage=1 usage=0x1 mips=1
+[16:42:32]   GG_WEATHER_ASTC texture fmt=212 → 70 512x512 type=2 storage=1 usage=0x1 mips=1
+[16:42:32]   GG_WEATHER_ASTC texture fmt=212 → 70 512x512 type=2 storage=1 usage=0x1 mips=1
+[16:42:32]   GG_WEATHER_ASTC texture fmt=212 → 70 512x512 type=2 storage=1 usage=0x1 mips=1
+[16:42:32]   linii K1e: 17
+[16:42:32] --- .ips noi ale Vremii
+[16:42:32] dovezi: 16 KB
+[16:42:32] GG_VP12_REMOTE_END
+[16:42:36] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-P12-20261207-164051.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_P12_END 2026-12-07 16:42:36

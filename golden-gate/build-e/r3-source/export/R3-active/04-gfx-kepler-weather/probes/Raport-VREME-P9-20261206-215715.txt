@@ -1,0 +1,42 @@
+GG_VREME_P9 start 2026-12-06 21:57:15
+=== pas 0: verificări (≤30 s)
+[21:57:15] verific MacBook-ul prin SSH
+[21:57:19] pornit pe MacBook (pid 16600); aștept prima linie (maximum 30 s)
+[21:57:24] test de viață trecut
+VIATA_VP9 2026-12-06 21:57:19 pid 16600
+[21:57:19] === pas 1: jurnalul unificat în jurul crash-urilor (≤120 s)
+[21:57:21] log show: rc=0, 145 linii
+[21:57:21]   2026-12-06 21:42:49.326 Df Weather[14026:19b58] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+[21:57:21]   2026-12-06 21:42:49.326 Df Weather[14026:19b58] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+[21:57:22]   2026-12-06 21:42:49.326 Df Weather[14026:19b58] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600001403bb0>
+[21:57:22]   2026-12-06 21:42:49.327 Df Weather[14026:19b58] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <private>
+[21:57:22]   2026-12-06 21:42:49.424 Df Weather[14026:19af9] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x6000037204c0>
+[21:57:22]   2026-12-06 21:42:50.342 Df Weather[14026:19b67] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <private> (used by background task with identifier 1: <private>)
+[21:57:22]   2026-12-06 21:42:50.342 Df Weather[14026:19b67] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600001403bb0> for task identifier: 1
+[21:57:22]   2026-12-06 21:42:51.748 Df Weather[14026:19b67] [com.apple.network:] user_tcp_init_all_block_invoke g_tcp_nw_assert_context is false value -1
+[21:57:22]   	Early data: no, Migration supported: no, Keep-alives sent/acknowledged: 0/0, ECN state: handshake validation succeeded, L4S: disabled
+[21:57:22]   2026-12-06 21:43:03.392 Df Weather[14026:19af9] [com.apple.weather:LocationView] About to check if a large text layout might be required for the daily forecast component. dailyForecastCount=10
+[21:57:22]   2026-12-06 21:43:05.246 Df Weather[14026:19af9] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+[21:57:22]   2026-12-06 21:43:05.246 Df Weather[14026:19af9] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+[21:57:22]   2026-12-06 21:43:05.246 Df Weather[14026:19af9] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600001674d20>
+[21:57:22]   2026-12-06 21:43:05.247 Df Weather[14026:19af9] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <private>
+[21:57:22]   2026-12-06 21:43:05.259 Df Weather[14026:19be0] (CoreFoundation) *** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[NVMTLTexture newTextureViewWithPixelFormat:textureType:levels:slices:swizzle:]: unrecognized selector sent to instance 0x7f874f8f1de0'
+[21:57:22]   2026-12-06 21:43:05.259 Df Weather[14026:19be2] (CoreFoundation) *** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[NVMTLTexture newTextureViewWithPixelFormat:textureType:levels:slices:swizzle:]: unrecognized selector sent to instance 0x7f874f6e97e0'
+[21:57:22]   2026-12-06 21:43:42.602 Df Weather[14208:1a1ba] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+[21:57:22]   2026-12-06 21:43:42.602 Df Weather[14208:1a1ba] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+[21:57:22]   2026-12-06 21:43:42.602 Df Weather[14208:1a1ba] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600003f08f00>
+[21:57:22]   2026-12-06 21:43:42.602 Df Weather[14208:1a1ba] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <private>
+[21:57:22] === pas 2: Vremea fără fundal animat, cu stderr salvat (≤2 min)
+[21:57:28]   Vremea de probă: pid 16667
+[21:57:28] >>> ACUM, pe MacBook: în fereastra Vremii derulează până la miniatura hărții (ai 90 s). Nu e nevoie să scrii nimic aici.
+[21:58:01] (puls) 0m31s fără linii noi, total 0 min | pas: >>> ACUM, pe MacBook: în fereastra Vremii derulează până la miniatura hărții (ai 90 s). Nu | activ: nimic în afară de script | load: 2,69 2,06 2,38
+[21:58:08]   Vremea de probă s-a închis după ~39 s
+[21:58:08] --- stderr al Vremii (aserția Metal):
+[21:58:08]   -[MTLTextureDescriptorInternal validateWithDevice:]:1421: failed assertion `Texture Descriptor Validation
+[21:58:08]   MTLTextureDescriptor has invalid pixelFormat (212).
+[21:58:08]   '
+[21:58:08] dovezi: 8 KB
+[21:58:08] GG_VP9_REMOTE_END
+[21:58:11] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-P9-20261206-215715.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_P9_END 2026-12-06 21:58:11

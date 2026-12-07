@@ -1,0 +1,13 @@
+/Users/gg-user/Developer/GoldenGate-XCRUN-R1/toolchain/clang -arch x86_64 -mmacosx-version-min=27.0 -march=x86-64-v2 -O2 -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Iinclude -dynamiclib -install_name @rpath/libhao_identity.dylib -o build/libhao_identity.dylib src/process_identity.c src/oslog.c src/native_bundle_identity.c -lobjc -Wl,-U,_hao_cli_routed_start_version
+src/process_identity.c:772:15: warning: comparison of integers of different signs: 'ssize_t' (aka 'long') and 'unsigned long' [-Wsign-compare]
+  772 |         if (n >= sizeof *mh && mh->cputype == CPU_TYPE_ARM64 && mh->filetype == MH_EXECUTE)
+      |             ~ ^  ~~~~~~~~~~
+src/process_identity.c:775:18: warning: comparison of integers of different signs: 'ssize_t' (aka 'long') and 'unsigned long' [-Wsign-compare]
+  775 |     } else if (n >= sizeof(struct fat_header) && (magic == FAT_CIGAM || magic == FAT_CIGAM_64)) {
+      |                ~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+  compilare hao-r core: 1 min (limită 20 min)
+codesign -s - -f build/libhao_identity.dylib
+/Users/gg-user/Developer/GoldenGate-XCRUN-R1/toolchain/clang -arch x86_64 -mmacosx-version-min=27.0 -march=x86-64-v2 -O2 -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -o build/hao src/front/cli.c -Lbuild -lhao -lhao_identity -Wl,-rpath,/Users/gg-user/Developer/GG-R3/priv/core -Wl,-sectcreate,__RESTRICT,__restrict,/dev/null
+codesign -s - -f --entitlements tools/hao.entitlements build/hao
+  compilare hao-r core: rc=0 în 96 s

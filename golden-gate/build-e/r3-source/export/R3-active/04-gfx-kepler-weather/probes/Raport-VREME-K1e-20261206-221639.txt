@@ -1,0 +1,59 @@
+GG_VREME_K1E start 2026-12-06 22:16:39
+=== pas 0: verificări (≤30 s)
+[22:16:39] verific MacBook-ul prin SSH
+[22:16:43] iMac: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+sursa K1c neschimbată: kepler/Encoder.m
+sursa K1c neschimbată: kepler/KeplerHAO.m
+sursa K1c neschimbată: kepler/kepler_log.h
+sursa K1c neschimbată: kepler/frontend.h
+KeplerHAO.m K1d = K1c + 2 rânduri (apelul adaptorului), nimic șters
+antet AppleTextureEncoder: at_texel_format_rgba8_unorm, at_block_format_astc_8x8_ldr, at_alpha_not_premultiplied
+=== pas 1: construire pe iMac (≤120 s)
+[22:16:45] K1c refăcut = 5010f7426be5 (identic cu cel instalat): construirea e reproductibilă
+[22:16:47] K1e construit: c3d4a1cdadd8 (108592 octeți); avertismente: 2
+exporturi K1e: _gg_hao_kepler_arm _gg_hao_kepler_bindings _gg_hao_kepler_pipelines _gg_hao_kepler_ready _gg_hao_kepler_state _gg_hao_weather_astc_stats _gg_hao_weather_ramp_install _gg_hao_weather_ramp_stats 
+constructori statici în K1e: 0 (așteptat 0)
+dependențe K1e = K1c (libate nu e legat, se deschide la nevoie) (aceleași 6 biblioteci)
+[22:16:47] păstrat pentru snapshot: /Users/gg-user/Desktop/Golden/GG-VREME-R1/K1e (bibliotecă, surse, SHA256SUMS.txt)
+[22:16:48] pornit pe MacBook (pid 21695); aștept prima linie (maximum 30 s)
+[22:16:53] test de viață trecut
+VIATA_VP11 2026-12-06 22:16:48 pid 21695
+[22:16:48] === pas 2: pe MacBook (≤60 s)
+[22:16:48] sistem: 27.2.1 (26B131); instalat acum: libGGKeplerFramebuffer 5010f7426be5
+[22:16:48] --- P11: K1e într-un program de test (≤60 s)
+[22:16:49] programul: rc=0 în 1 s
+[22:16:49]   poarta în alt proces decât Vremea: 3 (așteptat 3) PASS
+[22:16:49]   armare forțată (doar proba): 2 (așteptat 2) PASS
+[22:16:49]   dala de referință ASTC 8×8 512×512 cu transparență: eroare medie 0.72
+[22:16:49]   NVIDIA GeForce GT 650M: clasa NVMTLDevice; newTextureWithDescriptor: emulat de K1e
+[22:16:49]     textura 212: creată, fără aserție (format real 70, clasa NVMTLTexture)
+[22:16:49]     ASTC prin replaceRegion (Managed): PASS | prin blit din buffer (Private): PASS | vedere 212: PASS
+[22:16:49]     textură RGBA8 obișnuită (trebuie neatinsă): PASS
+[22:16:49]     rampa VFX (K1d) încă merge: PASS
+[22:16:49]   Intel HD Graphics 4000: clasa MTLIGAccelDevice; newTextureWithDescriptor: emulat de K1e
+[22:16:49]     textura 212: creată, fără aserție (format real 70, clasa MTLIGAccelTexture)
+[22:16:49]     ASTC prin replaceRegion (Managed): PASS | prin blit din buffer (Private): PASS | vedere 212: PASS
+[22:16:49]     textură RGBA8 obișnuită (trebuie neatinsă): PASS
+[22:16:49]     rampa VFX (K1d) încă merge: PASS
+[22:16:49]   statistici ASTC: texturi 4, încărcări 2, blituri 2, vederi 2, eșecuri 0
+[22:16:49]   REZULTAT PASS
+[22:16:49]   jurnal: GG_WEATHER_ASTC armed device=NVMTLDevice texture=NVMTLTexture hooks=5/5
+[22:16:49]   jurnal: GG_WEATHER_RAMP added class=NVMTLTexture driver=GeForce
+[22:16:49]   jurnal: GG_WEATHER_ASTC armed device=MTLIGAccelDevice texture=MTLIGAccelTexture hooks=5/5
+[22:16:49]   jurnal: GG_WEATHER_RAMP wrapped class=MTLIGAccelTexture driver=Intel
+[22:16:49]   jurnal: GG_WEATHER_RAMP armed force=1 geforce=1 intel=1
+[22:16:49]   jurnal: GG_WEATHER_ASTC decoder=libate
+[22:16:49]   jurnal: GG_WEATHER_ASTC blit_hooks class=NVMTLBlitCommandEncoder_KEPLER_A plain=1 options=1
+[22:16:49]   jurnal: GG_WEATHER_ASTC texture fmt=212 → 70 512x512 type=2 storage=1 usage=0x11 mips=1
+[22:16:49]   jurnal: GG_WEATHER_ASTC upload class=NVMTLTexture 512x512
+[22:16:49]   jurnal: GG_WEATHER_ASTC texture fmt=212 → 70 512x512 type=2 storage=2 usage=0x11 mips=1
+[22:16:49]   jurnal: GG_WEATHER_ASTC blit class=NVMTLTexture 512x512
+[22:16:49]   jurnal: GG_WEATHER_RAMP view class=NVMTLTexture slice=1 ok=1
+[22:16:49]   jurnal: GG_WEATHER_ASTC blit_hooks class=MTLIGAccelBlitCommandEncoder plain=1 options=1
+[22:16:49]   jurnal: GG_WEATHER_ASTC texture fmt=212 → 70 512x512 type=2 storage=1 usage=0x11 mips=1
+[22:16:49] REZULTAT P11: PASS
+[22:16:49] dovezi: 4 KB
+[22:16:49] GG_VP11_REMOTE_END
+[22:16:58] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-K1e-20261206-221639.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_K1E_END 2026-12-06 22:16:58

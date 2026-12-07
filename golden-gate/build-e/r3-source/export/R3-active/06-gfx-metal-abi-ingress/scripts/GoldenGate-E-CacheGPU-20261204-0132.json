@@ -1,0 +1,88 @@
+{
+  "intervention": "Build E · HAO WindowServer per-GPU function cache",
+  "tested_on": "MacBookPro9,1",
+  "os_build": "26B131",
+  "timezone": "Europe/Bucharest",
+  "target_snapshot": "91F63CC8-0000-0000-0000-000000000000",
+  "boot_session": "E6DA931C-0000-0000-0000-000000000000",
+  "date": "2026-12-04",
+  "boot_epoch_local": "01:32:03.744486",
+  "user_observation": "Black screen",
+  "physical_login": "unconfirmed",
+  "previous_intervention": {
+    "installed_hao_file": "/usr/lib/hao/libGGMetalABIIngress.dylib",
+    "before_sha256": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7",
+    "trial_sha256": "0162cba7f5e024bfba5c72bcf24d4580cc6518bcca512d7cd58449408bc58a31",
+    "previous_selected_snapshot": "FD8B7A66-0000-0000-0000-000000000000",
+    "installer": "GoldenGate-E-Cache-GPU.command",
+    "rollback_option": "--restore",
+    "rollback_exercised_on_this_boot": false
+  },
+  "boot_evidence": {
+    "prior_archive": {
+      "file": "GG-E-CacheWindowServer.sAIdvb",
+      "sha256": "1c749b3c5c55c4c019f14fb750a2f4ebe95d9cebb00093eafe8aaa8cc270626b"
+    },
+    "current_archive": {
+      "file": "GG-E-CacheDupaBoot.YU31FL",
+      "sha256": "28007448480ace2c8c2d5d050f70d143991f5c917ce43fdef9e009b83b03ce0f"
+    },
+    "valid_functions": {
+      "Intel 32902_358": 65,
+      "NVIDIA 4318_4053": 70,
+      "shared 0_0": 133
+    },
+    "shared_cache_unchanged": true,
+    "valid_libraries_32023": 20,
+    "per_device_names_observed_in_windowserver_pids": [
+      170,
+      441,
+      482
+    ],
+    "first_windowserver_compiler_requests": {
+      "began": 31,
+      "logged_success": 30
+    },
+    "watchdogs_local": [
+      "01:38:26",
+      "01:39:26"
+    ],
+    "sampled_backend": "GeForceAIRPlugin_real.dylib",
+    "overlapping_quartzcore_pipelines": [
+      "PBGRAXb_Xgc",
+      "PBGRAXb_TimgXc_Isrc"
+    ],
+    "exact_backend_job_bound_to_pipeline": false
+  },
+  "display": {
+    "second_windowserver_physical_state": "CoreDisplay reported a virtual main screen and a hardware-online Intel framebuffer not logically online at that instant.",
+    "third_windowserver": "482",
+    "third_securityagent": "520",
+    "third_loginwindow": "488",
+    "display_alias": "0x7bd7feb9",
+    "alias_comparison": "Same-machine reference maps 2077753017 to the built-in panel, vendor 1552 product 40965.",
+    "third_login_ui_shown_local": "01:40:18.684",
+    "login_window_id": "0x7",
+    "physical_pixels_confirmed": false,
+    "last_persisted_event_local": "01:40:39.821",
+    "also_observed_on_prior_build_e_boots": true
+  },
+  "offline_vendor_replay": {
+    "input_origin": "Historical specialized WindowServer fragments from Build D on the same MacBook, compared to library material from E. Missing exact E compiler request.",
+    "Xgc": {
+      "seconds": 46.881,
+      "input_bytes": 83348,
+      "output_bytes": 2319336,
+      "output_sha256": "b2488a68f876918bcca9a8bf6aec13d56698b6b91689ac9672096f782bbb0394",
+      "different_bytes_vs_D7": 17
+    },
+    "TimgXc_Isrc": {
+      "seconds": 0.037,
+      "output_bytes": 10840,
+      "output_sha256": "5c475444117d70ae803971d4850c586ea01ecf3b39f47df8d8b0b5c2f261607c"
+    },
+    "new_E_cache_seeded": false
+  },
+  "current_action": "Controlled normal boot of the same snapshot with caches written by the physical MacBook. Record visual result separately on internal and external screens.",
+  "repairs_applied_in_this_investigation": []
+}

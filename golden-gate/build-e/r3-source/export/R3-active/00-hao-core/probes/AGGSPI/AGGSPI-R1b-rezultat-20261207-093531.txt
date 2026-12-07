@@ -1,0 +1,66 @@
+GG_AGGSPI_R1b_REZULTAT 2026-12-07 09:35:31
+proba încă rulează: 
+linii în jurnal: 118
+-----
+[03:33:04] === pas 2: libhao candidat (≤100 min)
+[03:33:19]   de recompilat: src/a64_cond.c src/a64_fp.c src/a64_imm.c src/a64_interp.c src/a64_regs.c src/a64_simd.c src/abi.c src/aot_mapped_vm.c src/aot_mapped.c src/aot_policy.c src/aot_use.c src/apilayout.c src/async_contract.c src/blocks.c src/bridge.c src/callbacks.c src/code.c src/commpage.c 
+[04:34:11]   fișiere recompilate: 73 (src/ffi_bridge.c src/spawn_pref.c src/companions.c src/bridge.c src/macho.c src/code.c src/libval.c src/dsc.c src/commpage.c src/runtime.c src/interpose.c src/varsniff.c src/vafmt.c src/syscall.c src/signals.c src/objc.c src/regvar.c src/abi.c src/blocks.c src/f
+[04:34:11] /Users/gg-user/Developer/GG-AGGSPI-R1/m.sh: line 72: 29310 Terminated: 15          ( mm=0; while sleep 60; do
+[04:34:11]     mm=$((mm+1)); [ $mm = 25 ] && for p in $(ps -axo pid=,command= | grep -E '[c]lang.*-cc1' | awk '{print $1}');
+[04:34:11]     do
+[04:34:11] done )
+[04:34:12] PASS  candidatul diferă de R2 de control (interpose.c recompilat)
+[04:34:12]   control: semnătura veche „B{?=[8I]}^v” prezentă în R2
+[04:34:13] PASS  candidatul conține semnătura nouă B^v{?=[8I]}
+[04:34:13] 
+[04:34:13] === pas 3: hao privat (≤15 min)
+[04:36:01] 
+[04:36:01] === pas 4: probe (≤5 min; fiecare rulare ≤20 s)
+[04:36:57] Undefined symbols for architecture x86_64:
+[04:36:57]   "_audit_token_to_euid", referenced from:
+[04:36:57]       _main in p-0f58a8.o
+[04:36:57]   "_audit_token_to_pid", referenced from:
+[04:36:57]       _main in p-0f58a8.o
+[04:36:57] FAIL  STOP: compilarea p x86_64
+[04:36:57] /Users/gg-user/Developer/GG-AGGSPI-R1/m.sh: line 12: 27672 Terminated: 15          ( while kill -0 $$ 2> /dev/null; do
+[04:36:57]     read -r p0 ptxt < $PF 2> /dev/null; now=$(date +%s); el=$(( now-${p0:-$now} )); job=$(ps -axo pid=,etime=,time=,pcpu=,command= | grep -E '[c]lang.*-cc1 |[ /]ld64|/ld -|[l]d -arch|[c]odesign ' | grep -v -e 'grep -E' -e 'ps -axo' | tail -1); if [ -n "$job" ]; then
+[04:36:57]         set -- $job; jp=$1; je=$2; jt=$3; jc=$4; src=$(printf '%s' "$job" | grep -oE '(src|tests|front)/[A-Za-z0-9_/.-]+\.(c|m|S)' | tail -1); o=$(printf '%s' "$job" | grep -oE ' -o [^ ]+' | tail -1 | cut -c5-); sz=""; [ -n "$o" ] && [ -f "$o" ] && sz=" ieșire $(( $(stat -f %z "$o") / 102
+[04:36:57]             *-cc1*)
+[04:36:57]                 what="compilez ${src:-?}"
+[04:36:57]             ;;
+[04:36:57]             *codesign*)
+[04:36:57]                 what="semnez"
+[04:36:57]             ;;
+[04:36:57]             *)
+[04:36:57]                 what="leg (ld) ${o##*/}"
+[04:36:57]             ;;
+[04:36:57]         esac; line="$what | de $je | CPU $jt ($jc%)$sz";
+[04:36:57]     else
+[04:36:57]         line="(niciun compilator activ)";
+[04:36:57]     fi; printf '%s | %s | %dm%02ds | load %s\n' "$(date +%T)" "${ptxt:-?}" $((el/60)) $((el%60)) "$(sysctl -n vm.loadavg | awk '{print $2}')" > $SF.tmp; printf '%s\n' "$line" >> $SF.tmp; mv -f $SF.tmp $SF; sleep 3;
+[04:36:57] done ) > /dev/null 2>&1
+[04:36:57] 
+[04:36:57] REZULTAT AGGSPI-R1: PASS=6 FAIL=1 INFO=0
+[04:36:57] rămâne pe MacBook: GG-AGGSPI-R1.patch priv 
+[04:36:57] GG_AGGSPI_REMOTE_END
+-----
+/Users/gg-user/Developer/GG-AGGSPI-R1:
+total 8
+drwxr-xr-x   4 gg-user  staff  128  7 dec.  04:36 .
+drwxr-xr-x  17 gg-user  staff  544  7 dec.  03:37 ..
+-rw-r--r--   1 gg-user  staff  868  7 dec.  03:33 GG-AGGSPI-R1.patch
+drwxr-xr-x   6 gg-user  staff  192  7 dec.  04:36 priv
+
+/Users/gg-user/Developer/GG-AGGSPI-R1/priv:
+total 9472
+drwxr-xr-x  6 gg-user  staff      192  7 dec.  04:36 .
+drwxr-xr-x  4 gg-user  staff      128  7 dec.  04:36 ..
+-rwxr-xr-x  1 gg-user  staff     9504  7 dec.  04:36 hao-r
+-rwxr-xr-x  1 gg-user  staff    95040  7 dec.  04:34 libhao_identity.dylib
+-rwxr-xr-x  1 gg-user  staff  4719504  7 dec.  04:34 libhao.dylib
+-rw-r--r--  1 gg-user  staff    12766  7 dec.  03:58 sample-49428.txt
+copiat: /Users/gg-user/Desktop/Golden/GG-AGGSPI-R1/R1b-GG-AGGSPI-R1.patch
+diagnostic: /Users/gg-user/Desktop/Golden/GG-AGGSPI-R1/rapoarte/R1b-sample-49428.txt
+rămâne pe MacBook: GG-AGGSPI-R1.patch priv 
+jurnal complet: /Users/gg-user/Desktop/Golden/GG-AGGSPI-R1/rapoarte/R1b-jurnal-complet-20261207-093531.txt
+GG_AGGSPI_R1b_REZULTAT_END 2026-12-07 09:35:42

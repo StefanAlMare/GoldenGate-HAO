@@ -1,0 +1,61 @@
+GG_VREME_P2 start 2026-12-06 17:35:14
+[17:35:14] verific MacBook-ul prin SSH
+[17:35:19] pornit pe MacBook (pid 50614); aștept prima linie (maximum 30 s)
+[17:35:24] test de viață trecut
+VIATA_VP2 2026-12-06 17:35:19 pid 50614
+[17:35:19] === pas 0: stare (≤30 s)
+[17:35:19] libhao 680bbd02; unități /usr/lib/hao/if: 0; load: 2,07 2,42 2,35
+[17:35:19] WeatherMenu active acum: | Weather active: 
+[17:35:19] ultimele crash-uri Vremea: WeatherMenu-2026-12-06-031133.ips WeatherMenu-2026-12-06-031403.ips Weather-2026-12-06-031611.ips WeatherMenu-2026-12-04-153258.ips WeatherMenu-2026-12-05-214159.ips 
+[17:35:19] 
+[17:35:19] === pas 1: octeții WeatherKit (≤60 s)
+[17:35:26] octeți salvați: 2/2 zone; 
+[17:35:26] 
+[17:35:26] === pas 2: WeatherMenu separat, cu diagnoză HAO (≤200 s)
+[17:35:27] WeatherMenu al probei: pid 50687; aștept crash-ul (maximum 180 s; puls în iMac)
+[17:35:31] REZULTAT pas 2: pid 50687 s-a oprit după 4 s
+[17:35:41] raport crash: niciunul pentru pid 50687
+[17:35:41] stderr HAO WeatherMenu: 199 linii; linii cheie:
+[17:35:41]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:35:41]   hao: Swift value report-only: skipped_patches=0 reason=made nil has unresolved active representation type=Swift.Optional<Swift.Optional<WeatherKit.WeatherDataModel>>
+[17:35:41]   hao: call-site layout at 0x10e3c5e30 for 0x7ffa182cec2f: not packed: word copy; callee read, 4 slots [8,8,8,8]
+[17:35:41]   hao: call-site layout at 0x10e3cd150 for 0x7ff80c97a280: the site does not call it: word copy; callee read, 0 slots []
+[17:35:41]   hao: call-site layout at 0x10e3d76f4 for 0x7ffe1ea473e0: the site does not call it: word copy; callee read, 0 slots []
+[17:35:41]   hao: call-site layout at 0x10e3eb64c for 0x7ffa2c32da3b: not packed: word copy; callee read, 10 slots [8,8,8,8,8,8,8,8,8,8]
+[17:35:41]   hao: call-site layout at 0x10e3e92d4 for 0x7ffa2c2817b8: taken 0.8,8.8,16.8,24.8,32.8,40.8,48.8,56.8,64.8,72.8,80.1,81.1,88.8,96.8,104.8,112.8,120.1,121.1,122.1,123.1,128.8,136.8,144.1,145.1; callee read, 26 slots [8,1,8,8,8,8,8,8,8,8,8,8,1,1,8,8,8,8,1,1,1,1,8
+[17:35:41]   hao: call-site layout at 0x10e3d792c for 0x7ffe1ea473e0: the site does not call it: word copy; callee read, 0 slots []
+[17:35:41]   hao: call-site layout at 0x10e3d7a40 for 0x7ffe1ea473e0: the site does not call it: word copy; callee read, 0 slots []
+[17:35:41]   hao: call-site layout at 0x10e3d7ad8 for 0x7ffe1ea473e0: the site does not call it: word copy; callee read, 0 slots []
+[17:35:41]   hao: call-site layout at 0x10e3d82e8 for 0x7ffe1ea473e0: the site does not call it: word copy; callee read, 0 slots []
+[17:35:41]   hao: call-site layout at 0x10e3d7c50 for 0x7ffe1ea473e0: the site does not call it: word copy; callee read, 0 slots []
+[17:35:41]   hao: call-site layout at 0x10e390640 for 0x7ffa2c701bbc: taken 0.8,8.1,9.1,10.1,16.8,24.1; callee read, 8 slots [8,8,8,1,1,1,8,1]
+[17:35:41]   hao: call-site layout at 0x10e3cc960 for 0x7ffa18381140: not packed: word copy; callee read, 21 slots [8,8,8,8,8,8,8,8,8,8,8,8,1,8,8,8,8,8,8,8,8]
+[17:35:41]   hao: call-site layout at 0x10e3cc960 for 0x7ffa18381140: not packed: word copy; callee read, 21 slots [8,8,8,8,8,8,8,8,8,8,8,8,1,8,8,8,8,8,8,8,8]
+[17:35:41]   hao: fault sig=11 addr=0 rip=0x7ff808e24ef7 rsp=0x70000695a260 rbp=0x70000695a260 (guest stack 0x1fc40a000+0x800000)
+[17:35:41]   hao: fault sig=11 addr=0 rip=0x7ff808e24ef7 rsp=0x700006542260 rbp=0x700006542260 (guest stack 0x200220000+0x800000)
+[17:35:41]   hao: call-site layout at 0x10e3cc960 for 0x7ffa18381140: not packed: word copy; callee read, 21 slots [8,8,8,8,8,8,8,8,8,8,8,8,1,8,8,8,8,8,8,8,8]
+[17:35:41]   hao: fault sig=11 addr=0 rip=0x7ff808e24ef7 rsp=0x7000067d1260 rbp=0x7000067d1260 (guest stack 0x1ff5ff000+0x800000)
+[17:35:41]   hao[WeatherMenu:50687]: host fault sig=11 addr=0 rip=0x7ff808e24ef7 [__swift_memcpy16_8+0x7] guest pc=0x7ffa18381140 lr=0x10e3cc964 (WeatherMenu+0x43964, file vmaddr 0x100043964)
+[17:35:41]   hao[WeatherMenu:50687]: host fault sig=11 addr=0 rip=0x7ff808e24ef7 [__swift_memcpy16_8+0x7] guest pc=0x7ffa18381140 lr=0x10e3cc964 (WeatherMenu+0x43964, file vmaddr 0x100043964)
+[17:35:41]   hao[WeatherMenu:50687]: host fault sig=11 addr=0 rip=0x7ff808e24ef7 [__swift_memcpy16_8+0x7] guest pc=0x7ffa18381140 lr=0x10e3cc964 (WeatherMenu+0x43964, file vmaddr 0x100043964)
+[17:35:41]     #0 0x7ffa1838149b WeatherKit`block_destroy_helper.3+0x2e1b
+[17:35:41]     #0 0x7ffa1838149b WeatherKit`block_destroy_helper.3+0x2e1b
+[17:35:41]     #0 0x7ffa1838149b WeatherKit`block_destroy_helper.3+0x2e1b
+[17:35:41] 
+[17:35:42] === pas 3: Weather separat + miniatura hărții (≤150 s)
+[17:35:42] Weather al probei: pid 50800
+[17:36:02] Weather (pid 50800) s-a oprit în primele 20 s
+[17:36:02] REZULTAT pas 3: Weather (pid 50800) s-a oprit singur
+[17:36:02] citesc jurnalul procesului (maximum 60 s)
+[17:36:11] jurnal Weather: 591 linii
+[17:36:11]   potriviri pe cuvinte-cheie: 9
+[17:36:19] raport crash Weather: Weather-2026-12-06-173555.ips
+[17:36:19]   hao: fault sig=11 addr=0x6b rip=0x7ff808666ff4 rsp=0x700002673b10 rbp=0x700002673b10 (guest stack 0x117d0c000+0x800000)
+[17:36:19] pas 4: arhivez dovezile
+[17:36:20] dovezi: 32 KB
+[17:36:20] instanțe ale probei rămase: (gol = niciuna)
+[17:36:20] GG_VP2_REMOTE_END
+[17:36:26] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-P2-20261206-173514.tgz
+zsh:1: no matches found: /tmp/gg-vreme-p2*
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_P2_END 2026-12-06 17:36:26

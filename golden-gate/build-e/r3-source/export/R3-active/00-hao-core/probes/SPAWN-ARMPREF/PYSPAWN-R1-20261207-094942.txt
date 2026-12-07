@@ -1,0 +1,52 @@
+[09:49:42] GG_PYSPAWN_R1 start 2026-12-07 09:49:42 țintă gg-user@192.0.2.10
+[09:49:50] === pas 1: sistem și HAO
+[09:49:50] ProductName:		macOS ProductVersion:		27.2.1 BuildVersion:		26B131 
+[09:49:50] x86_64
+[09:49:50] Intel(R) Core(TM) i7-3615QM CPU @ 2.30GHz
+[09:49:50] libhao: dc4bd9346b939bfd  identitate: 0c8c395f7f5b69c2
+[09:49:50]   libhao conține hao-spawn-generations    2
+[09:49:50]   libhao conține haospwn1                 2
+[09:49:51]   libhao conține _hao_spawn_host_attr     1
+[09:49:51]   libhao conține _hao_spawn_attr_abi      1
+[09:49:51]   /private/var/db/hao-spawn-generations: ls: /private/var/db/hao-spawn-generations: No such file or directory|
+[09:49:52]   libsystem_kernel UUID (HAO așteaptă 7C05B244-CDE5-3C39-83AB-59559F7940AE): 7C05B244-CDE5-3C39-83AB-59559F7940AE EE6C35A4-06C3-3BB2-B1D6-00F39B96AB4D F2BCEB9A-0FEC-3C92-B6EA-8E37157050A8 5AD2F1AF-1D87-3E25-AD3F-54D4BBAEA06C 
+[09:49:52] === pas 2: arhitecturile executabilelor implicate
+[09:49:54]   /usr/bin/python3                                                                                               archs=[arm64e arm64e.x1 x86_64 ] 189696 B
+[09:49:56]   /Library/Developer/CommandLineTools/usr/bin/python3                                                            archs=[arm64 ] 67 B -> ../../Library/Frameworks/Python3.framework/Versions/3.9/bin/python3
+[09:49:58]   /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9            archs=[arm64 ] 53200 B
+[09:49:59]   /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python archs=[arm64 ] 52128 B
+[09:50:00]   /usr/bin/arch                                                                                                  archs=[x86_64 arm64e arm64e.x1 ] 186528 B
+[09:50:02]   /usr/bin/true                                                                                                  archs=[x86_64 arm64e arm64e.x1 ] 133184 B
+[09:50:03]   /usr/bin/make                                                                                                  archs=[arm64e arm64e.x1 x86_64 ] 189696 B
+[09:50:05]   /usr/bin/perl                                                                                                  archs=[x86_64 arm64e arm64e.x1 ] 167184 B
+[09:50:06]   /Library/Developer/CommandLineTools/usr/bin/clang                                                              archs=[arm64 ] 124520368 B
+[09:50:08]   /usr/libexec/hao                                                                                               archs=[x86_64 ] 9504 B
+[09:50:08] === pas 3: reproducere (fiecare cu limită 20 s)
+[09:50:08]   a) /usr/bin/python3 -c print                   rc=1   python3: posix_spawn: /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python: Undefined error: 0
+[09:50:08]   b) CLT usr/bin/python3                         rc=1   python3: posix_spawn: /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python: Undefined error: 0
+[09:50:09]   c) bin/python3.9 (lansatorul pythonw)          rc=1   python3.9: posix_spawn: /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python: Undefined error: 0
+[09:50:12]   d) Python.app direct (fără binpref)          rc=0   hao: unresolved import dyld_stub_binder (ordinal 1) in /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_heapq.cpython-39-darwin.so|hao: unresolved import dyld_stub_binder (ordinal 1) in /Library/Developer/CommandLineTools/Library/Framew
+[09:50:12]   e) arch -arm64 /usr/bin/true                   rc=1   arch: Unknown architecture: arm64
+[09:50:12]   f) arch -arm64e /usr/bin/true                  rc=1   arch: Unknown architecture: arm64e
+[09:50:12]   g) arch -x86_64 /usr/bin/true                  rc=0   
+[09:50:13]   h) arch -arm64 Python.app -c print             rc=1   arch: Unknown architecture: arm64
+[09:50:14]   i) arch -x86_64 Python.app -c print            rc=0   PY-OK
+[09:50:14]   j) /usr/bin/true simplu (martor)               rc=0   
+[09:50:14] === pas 4: recensământ — cine mai cere binpref/archpref (aceeași familie), max 150 s
+[09:50:58]   executabile care importă setbinpref/setarchpref:       14
+[09:50:58]     /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9
+[09:50:58]     /usr/bin/arch
+[09:50:58]     /usr/bin/atos
+[09:50:58]     /usr/bin/filtercalltree
+[09:50:58]     /usr/bin/heap
+[09:50:58]     /usr/bin/leaks
+[09:50:58]     /usr/bin/machine
+[09:50:58]     /usr/bin/malloc_history
+[09:50:58]     /usr/bin/powermetrics
+[09:50:58]     /usr/bin/stringdups
+[09:50:58]     /usr/bin/symbols
+[09:50:58]     /usr/bin/vmmap
+[09:50:58]     /usr/libexec/rosetta/debugserver
+[09:50:58]     /usr/libexec/xpcproxy
+[09:50:58] === pas 5: rapoarte .ips/.crash ale python în 7 zile
+[09:50:58] GG_PYSPAWN_R1 gata 2026-12-07 09:50:58

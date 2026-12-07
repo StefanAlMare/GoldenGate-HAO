@@ -1,0 +1,26 @@
+GG_VREME_P10 start 2026-12-06 22:02:43
+=== pas 0: verificări (≤30 s)
+[22:02:43] verific MacBook-ul prin SSH
+[22:02:47] iMac: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+=== pas 1: antetul AppleTextureEncoder și construire pe iMac (≤90 s)
+antet: texel=at_texel_format_rgba8_unorm bloc=at_block_format_astc_8x8_ldr; lipsesc: nimic
+[compilare] avertismente: 0
+[22:02:47] construit: astc x86_64 c717621e
+[22:02:48] pornit pe MacBook (pid 18872); aștept prima linie (maximum 30 s)
+[22:02:53] test de viață trecut
+VIATA_VP10 2026-12-06 22:02:48 pid 18872
+[22:02:48] === pas 2: rulare pe MacBook (≤60 s)
+[22:02:48] sistem: 27.2.1 (26B131); libhao dc4bd934
+[22:02:50] programul: rc=0 în 1 s
+[22:02:50]   decodor: at_encoder_decompress_texels din /usr/lib/libate.dylib
+[22:02:50]   codare de probă (doar pentru date ASTC reale): ok, 18 ms
+[22:02:50]   decodare dală 512×512: PASS (rc 0/0, 13.2 ms și 0.9 ms; eroare medie 0.51, max 191; repetabilă: da)
+[22:02:50]   NVIDIA GeForce GT 650M: RGBA8 înlocuitor, blit din buffer (Private): PASS | replaceRegion (Managed): PASS
+[22:02:50]   Intel HD Graphics 4000: RGBA8 înlocuitor, blit din buffer (Private): PASS | replaceRegion (Managed): PASS
+[22:02:50]   REZULTAT PASS
+[22:02:50] REZULTAT P10: PASS
+[22:02:50] dovezi: 4 KB
+[22:02:50] GG_VP10_REMOTE_END
+[22:02:58] dovezi copiate: /Users/gg-user/Desktop/Golden/GG-VREME-R1/Dovezi-VREME-P10-20261206-220243.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_P10_END 2026-12-06 22:02:58
