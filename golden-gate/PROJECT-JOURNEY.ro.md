@@ -8,7 +8,7 @@
 
 Versiuni mai noi de macOS pe calculatoare Intel, cu un obiectiv clar: un sistem care să poată evolua în continuare.
 
-**Etapa actuală: Build E · macOS 27.2.1 · Dezvoltare experimentală**
+**Etapa actuală: Build E / R3 · macOS 27.2.1 · Dezvoltare experimentală**
 
 [**ENGLISH**](PROJECT-JOURNEY.md) &nbsp; | &nbsp; **ROMÂNĂ**
 

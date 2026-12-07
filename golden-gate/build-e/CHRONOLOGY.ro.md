@@ -2,7 +2,7 @@
 
 [English](CHRONOLOGY.md) · **Română** · [Build E](README.ro.md) · [Registru](../governance/ISSUES.ro.md)
 
-Checkpoint 5 decembrie 2026, 05:25 EET. Orele sunt ora României când sunt precizate; datele aproximative nu sunt transformate în timestampuri inventate. Păstrăm încercările eșuate și rezultatele istorice; bonurile E recente sunt raportări ale executorului/proprietarului, nu jurnale brute publicate.
+Checkpoint 7 decembrie 2026, 16:35 EET (R3). Orele sunt ora României când sunt precizate; datele aproximative nu sunt transformate în timestampuri inventate. Păstrăm încercările eșuate și rezultatele istorice; bonurile E recente sunt raportări ale executorului/proprietarului, nu jurnale brute publicate.
 
 | Data | Etapă | Rezultat și limite |
 |---|---|---|

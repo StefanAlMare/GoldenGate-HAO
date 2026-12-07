@@ -14,7 +14,7 @@ This catalog collects physical configurations with documented evidence, includin
 
 Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
 
-K1c icon persistence; dual-GPU path exercised. A+B+C snapshot 90FEAB55 boot reported; Control Center prior control crash and WeatherMenu scoped physical recovery. Toolchain prior matrix retained. Private R1 inventory incomplete in this public index; A genuine LTO acceptance and security-policy qualification pending. R3 candidates not deployed. Native OTA, universal installer and all hardware functions not certified. Wi-Fi primary indicator accepted as native behavior.
+**R3, 7 December 2026 — reported physical acceptance.** K1c historical icon persistence retained. R3 boot/login, menu bar icons, Control Center controls, Dock/Cmd+Tab, Weather animation/mini-map, Share menu, camera preview without display reset, xcrun/LTO and CLT Python accepted in observed scopes. 958 AOT v10 regenerated. Corrected acceptance rerun, second boot, exact source export, complete recovery and live hardware inventory remain pending. [R3 checkpoint](../build-e/CHECKPOINT-20261207-R3.md) · [Source availability](../build-e/r3-source/README.md). Native OTA and universal installation not certified.
 
 [Current checkpoint](../build-e/CHECKPOINT-20261207.md) · [Patch registry](../patch-registry/PATCHES.md).
 Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.

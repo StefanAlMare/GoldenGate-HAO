@@ -13,8 +13,10 @@ Acest index separă dosarele detaliate de inginerie de prezentarea publică. Exp
 | [Build C](build-c/README.ro.md) · [Cronologie](build-c/CHRONOLOGY.ro.md) | Clang, Xcode, LTO, MacPorts, Vremea, APFS |
 | [Cronologia Build D și E](build-e/CHRONOLOGY.ro.md) | Cercetările D, E0, intervenții și realizări datate |
 | [Build E](build-e/README.ro.md) | Checkpoint fizic actual, genealogie HAO activă, domeniul dovezilor și recuperare |
+| [Acceptanța fizică R3](build-e/CHECKPOINT-20261207-R3.ro.md) | Domeniu raportat, rezultate și lucrări restante |
+| [Disponibilitatea surselor R3](build-e/r3-source/README.ro.md) | 16 intervenții active raportate; surse parțiale și export restant |
 | [Persistența pictogramelor — K1c](build-e/ICON-PERSISTENCE-K1c.ro.md) | Inițializare dual-GPU, eșecurile K1/K1b, corecția K1c și probele restart/cold boot |
-| [Reconciliere runtime RT2](milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md) | Prototip GG-I07 testat la nivel sursă; update fizic deschis |
+| [Reconciliere runtime RT2](milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md) | Prototip istoric GG-I07 testat la nivel sursă; actualizare fizică delimitată R3 raportată, recuperare deschisă |
 | [Arhiva construcției inițiale](etape-a/INDEX.md) | Scripturi istorice și înregistrări ale construcției |
 | [Galerie foto](GALLERY.md) | Capturi autentice și descrierile lor originale |
 

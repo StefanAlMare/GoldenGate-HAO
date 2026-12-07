@@ -2,7 +2,7 @@
 
 **English** · [Română](CHRONOLOGY.ro.md) · [Build E](README.md) · [Register](../governance/ISSUES.md)
 
-Checkpoint 5 December 2026, 05:25 EET. Times are Romanian local time when specified; approximate dates are not converted into invented timestamps. Failed attempts and historical results are retained; recent E receipts are executor/owner reports, not published raw logs.
+Checkpoint 7 December 2026, 16:35 EET (R3). Times are Romanian local time when specified; approximate dates are not converted into invented timestamps. Failed attempts and historical results are retained; recent E receipts are executor/owner reports, not published raw logs.
 
 | Date | Stage | Result and limits |
 |---|---|---|

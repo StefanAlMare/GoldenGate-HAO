@@ -1,6 +1,6 @@
 # Build E — referința de compatibilizare orientată către update-uri
 
-**5 decembrie 2026 · 05:25 EET · referință fizică: MacBookPro9,1 (Mid 2012, 15″), Intel HD 4000 + GeForce GT 650M, Golden 27.2.1 (26B131)**
+**7 decembrie 2026 · 16:35 EET · referință fizică R3: MacBookPro9,1 (Mid 2012, 15″), Intel HD 4000 + GeForce GT 650M, Golden 27.2.1 (26B131)**
 
 [English](README.md) · **Română** · [Cronologie](CHRONOLOGY.ro.md) · [Registrul problemelor](../governance/ISSUES.ro.md) · [Pagina proiectului](../../README.ro.md)
 

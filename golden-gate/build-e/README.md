@@ -1,6 +1,6 @@
 # Build E — the update-oriented compatibility baseline
 
-**5 December 2026 · 05:25 EET · physical reference: MacBookPro9,1 (Mid 2012, 15-inch), Intel HD 4000 + GeForce GT 650M, Golden 27.2.1 (26B131)**
+**7 December 2026 · 16:35 EET · R3 physical reference: MacBookPro9,1 (Mid 2012, 15-inch), Intel HD 4000 + GeForce GT 650M, Golden 27.2.1 (26B131)**
 
 **English** · [Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Project homepage](../../README.md)
 

@@ -13,6 +13,8 @@ Acest director este stratul versionat de coordonare a întregului proiect. Ramur
 | Cercetare externă și credite | [Register](EXTERNAL-RESEARCH.md) | [Registru](EXTERNAL-RESEARCH.ro.md) |
 | Registrul viu al problemelor | [Issues](ISSUES.md) | [Probleme](ISSUES.ro.md) |
 | Build E | [Checkpoint](../build-e/README.md) | [Checkpoint RO](../build-e/README.ro.md) |
+| Acceptanță fizică R3 | [R3](../build-e/CHECKPOINT-20261207-R3.md) | [R3 RO](../build-e/CHECKPOINT-20261207-R3.ro.md) |
+| Disponibilitatea surselor R3 | [Sources](../build-e/r3-source/README.md) | [Surse](../build-e/r3-source/README.ro.md) |
 | Cronologie Build E | [Chronology](../build-e/CHRONOLOGY.md) | [Cronologie](../build-e/CHRONOLOGY.ro.md) |
 
 **Contract curent: GG-ARCH-2.3 (2026-12-02), E0 și addendum 2026-12-05** — [strategia Build E](../build-e/README.ro.md), [registrul viu al problemelor](ISSUES.ro.md) și [cronologia](../build-e/CHRONOLOGY.ro.md). Păstrează toate garanțiile anterioare.

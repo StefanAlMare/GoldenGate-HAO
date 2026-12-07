@@ -14,7 +14,7 @@ Catalogul colectează configurații fizice cu dovezi documentate, inclusiv rezul
 
 Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
 
-Persistență icoane K1c; traseu dual-GPU testat. Boot snapshot A+B+C 90FEAB55 raportat; recuperare fizică delimitată crash Control Center și WeatherMenu. Matricea Toolchain anterioară păstrată. Inventarul privat R1 este incomplet în indexul public; acceptanța LTO autentic A și calificarea politicii de securitate restante. Candidații R3 neinstalați. OTA nativ, installer universal și toate funcțiile hardware necertificate. Indicatorul conexiunii primare Wi-Fi acceptat ca nativ.
+**R3, 7 decembrie 2026 — acceptanță fizică raportată.** Persistența istorică K1c păstrată. Boot/login, icoane bară, comenzi Control Center, Dock/Cmd+Tab, animație/mini-hartă Vremea, Partajează, previzualizare cameră fără reset, xcrun/LTO și Python CLT acceptate în domeniile observate. 958 AOT v10 regenerate. Rerulare corectată, al doilea boot, exportul exact de surse, recuperarea completă și inventarul hardware live restante. [Checkpoint R3](../build-e/CHECKPOINT-20261207-R3.ro.md) · [Disponibilitatea surselor](../build-e/r3-source/README.ro.md). OTA nativ și instalarea universală necertificate.
 
 [Checkpoint actual](../build-e/CHECKPOINT-20261207.ro.md) · [Registrul patch-urilor](../patch-registry/PATCHES.ro.md).
 Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.

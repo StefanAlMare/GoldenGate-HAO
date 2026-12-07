@@ -13,8 +13,10 @@ This index separates detailed engineering records from the public introduction. 
 | [Build C](build-c/README.md) · [Chronology](build-c/CHRONOLOGY.md) | Clang, Xcode, LTO, MacPorts, Weather, APFS |
 | [Build D and E chronology](build-e/CHRONOLOGY.md) | D-era investigations, E0, dated interventions and milestones |
 | [Build E](build-e/README.md) | Current physical checkpoint, active HAO lineage, evidence scope and recovery |
+| [R3 physical acceptance](build-e/CHECKPOINT-20261207-R3.md) | Reported scope, test results and remaining work |
+| [R3 source availability](build-e/r3-source/README.md) | Sixteen reported active interventions; partial source reference and pending export |
 | [Icon persistence — K1c](build-e/ICON-PERSISTENCE-K1c.md) | Dual-GPU initialization, K1/K1b failures, K1c repair and restart/cold-boot evidence |
-| [RT2 runtime reconciliation](milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md) | GG-I07 source-tested prototype; physical update still open |
+| [RT2 runtime reconciliation](milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md) | Historical GG-I07 source-tested prototype; R3 scoped physical update now reported, recovery open |
 | [Original construction archive](etape-a/INDEX.md) | Historical scripts and construction records |
 | [Photo gallery](GALLERY.md) | Authentic screenshots and their original captions |
 
