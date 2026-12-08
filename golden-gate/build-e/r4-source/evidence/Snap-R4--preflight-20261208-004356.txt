@@ -1,0 +1,85 @@
+VIATA_SNAP_R4 2026-12-08 00:43:59 pid 87955
+[00:43:59] === GG-SNAPSHOT-R4 --preflight  module: K W D  libhao: neschimbat d8a7b8c5  2026-12-08 00:43:59 +0200 ===
+[00:43:59] 
+[00:43:59] --- [0] payload-ul candidatului ---
+[00:43:59] K1f-bc 57b07924b369 ✓, ingress R4 c79544cf0907 ✓
+[00:43:59] D: 26B131-4 = 26B131-3 cu un singur rând schimbat (ifunit 21acabfab6cc3ec9a3cf6d4d6b637f5a = unitatea fam d6a9d814: Dock + rezultat îngust/RTL SkyLight), antet și sha256 corecte ✓
+[00:43:59]   libGGKeplerFramebuffer.dylib: dylib x86_64, codesign --verify --strict ✓
+[00:43:59]   libGGMetalABIIngress.dylib: dylib x86_64, codesign --verify --strict ✓
+[00:43:59] autotest mecanisme (atribute pe fișiere sintetice)...
+[00:43:59] autotest: ✓
+[00:43:59] iMac SIP: System Integrity Protection status: enabled.
+[00:43:59] 
+[00:43:59] --- [A] discul E: volumul cu snapshotul 3E52E2F0 ---
+[00:44:00] țintă: /dev/disk10s2 'GoldenGate-E-R6' UUID=588E99C8-REDACTED container=disk10
+[00:44:00] snapshoturi: 21; RootTo=true: 3E52E2F0-REDACTED 
+[00:44:00] volum viu: /Volumes/GoldenGate-E-R6
+[00:44:11] EFI /dev/disk9s1 sha256 = 9db61d2488fe59b67ddcd64ef73f1592f3b690ff2f2b61e2884546a0db347f32 (ultima cunoscută: 465d57f3…)
+[00:44:12] Preboot: /dev/disk10s3 grup 6EE3990C-REDACTED
+[00:44:12] Data: /dev/disk10s1 'GoldenGate-E-R6 - Data'; volume cu rolul Data în container: 1; Volume Group: sistem 6EE3990C-REDACTED, Data 6EE3990C-REDACTED (citit din listVolumeGroups, plist)
+[00:44:12]   System și Data în același APFS Volume Group (6EE3990C-REDACTED) ✓
+[00:44:12] 
+[00:44:12] --- [B] referința (snapshotul de pornire), volumul viu și Data ---
+[00:44:12] referința de rollback: 3E52E2F0-REDACTED (com.apple.bless.48E5CD13-REDACTED)
+[00:44:12] referință: libhao d8a7b8c54ca0, identitate 0c8c395f7f5b, K c3d4a1cd?c3d4a1cd, W 97dc51c7?97dc51c7, if/ 9 fișiere
+[00:44:13] absențe: hao-cache-provider, *.region, *.swmd, *.aot9 și cache-uri în usr/lib/hao/aot — niciunul ✓ (metadatele precompilate rămân inactive)
+[00:44:13] daemonul hao.aot: PREZENT (regenerează lista implicită după primul login); aot-list: absent
+[00:44:13] volum viu: libhao d8a7b8c54ca0, identitate 0c8c395f7f5b, if/ 9 fișiere
+[00:44:13]   lansator usr/libexec/hao (neatins): d838eee06c92
+[00:44:13] Data: /dev/disk10s1 în /Volumes/GoldenGate-E-R6 - Data (montat de sistem, proprietari respectați ✓)
+[00:44:13] definiții pe Data: 26B131-1.haodefs 26B131-2.haodefs 26B131-3.haodefs (activă: 26B131-3)
+[00:44:13]   (pe volumul de sistem Library/Application Support/hao/definitions nu e folosit)
+[00:44:13]   26B131-3 = 9560842e132c (root:wheel) ✓; 26B131-4 absent ✓
+[00:44:13] copii R3 pe iMac (/Users/OWNER/Desktop/Golden/GG-SNAPSHOT-R4/rapoarte/copii-R3): K1e c3d4a1cd, WSG r2 97dc51c7, 26B131-3 9560842e ✓
+[00:44:13] K: bibliotecile încărcate = K1e instalat ✓
+[00:44:13] W: bibliotecile încărcate față de WSG r2: > lib /usr/lib/libobjc.A.dylib  (libobjc e deja încărcată în WindowServer) ✓
+[00:44:13] L: libhao neschimbat d8a7b8c54ca0 (UUID 62007FA8-REDACTED); AOT neatins (cache-urile rămân valabile)
+[00:44:13] izolez volumul de sistem de Data...
+[00:44:24]   Data /dev/disk10s1 demontat cât timp se lucrează pe volumul de sistem ✓
+[00:44:24]   firmlink-uri: toate rămân în volumul de sistem ✓
+[00:44:24]   ▸ inventar de metadate al referinței (limită 20 min 0 s)
+[00:45:02]   ◂ inventar de metadate al referinței: gata în 38 s
+[00:45:02]   520942 intrări
+[00:45:02]   ▸ volumul viu față de referință (limită 20 min 0 s)
+[00:45:44]   ◂ volumul viu față de referință: gata în 42 s
+[00:45:44]   volum viu = referință ✓ (mtime diferit la 0 nume)
+[00:45:44] atribute /usr/lib/hao: identice referință/viu ✓
+[00:45:44] snapshoturi (toate rămân; nu se șterge nimic):
+[00:45:45]   CA42DFF8 XID=384 RootTo=false com.apple.bless.EE8A27EB-REDACTED
+[00:45:45]   453BD976 XID=863 RootTo=false com.apple.bless.1CC16313-REDACTED
+[00:45:45]   99646782 XID=1074 RootTo=false com.apple.bless.AA43081D-REDACTED
+[00:45:45]   D3596984 XID=1233 RootTo=false com.apple.bless.4C48D55D-REDACTED
+[00:45:45]   E6E41496 XID=1401 RootTo=false com.apple.bless.CC2C0C3B-REDACTED
+[00:45:45]   25342FC4 XID=1767 RootTo=false com.apple.bless.9DF04E5B-REDACTED
+[00:45:45]   625F5383 XID=1801 RootTo=false com.apple.bless.CC181390-REDACTED
+[00:45:45]   61BD548C XID=2865 RootTo=false com.apple.bless.1D503997-REDACTED
+[00:45:45]   4FFA8E76 XID=3081 RootTo=false com.apple.bless.84637717-REDACTED
+[00:45:45]   FD8B7A66 XID=3274 RootTo=false com.apple.bless.BC9BB23B-REDACTED
+[00:45:45]   91F63CC8 XID=3912 RootTo=false com.apple.bless.3D38FEFE-REDACTED
+[00:45:45]   B3A1398D XID=4667 RootTo=false com.apple.bless.52527CCB-REDACTED
+[00:45:45]   8020E1F3 XID=44646 RootTo=false com.apple.bless.47B5AA41-REDACTED
+[00:45:45]   89B73D94 XID=46301 RootTo=false com.apple.bless.AD4339F8-REDACTED
+[00:45:45]   C3DFCA4C XID=52309 RootTo=false com.apple.bless.B2BA4B48-REDACTED
+[00:45:45]   71BD809E XID=54922 RootTo=false com.apple.bless.82F0136E-REDACTED
+[00:45:45]   7DAB76B9 XID=69309 RootTo=false com.apple.bless.B3893BA4-REDACTED
+[00:45:45]   5B8CB9B7 XID=74363 RootTo=false com.apple.bless.4AA2FF99-REDACTED
+[00:45:45]   BE08ECE5 XID=80033 RootTo=false com.apple.bless.BB1DCB29-REDACTED
+[00:45:45]   90FEAB55 XID=92658 RootTo=false com.apple.bless.C20939E7-REDACTED
+[00:45:45]   3E52E2F0 XID=114713 RootTo=true com.apple.bless.48E5CD13-REDACTED  [REFERINȚĂ ROLLBACK]
+[00:45:45]   snapshot 3E52E2F0 (R3) prezent ✓ (recuperabil)
+[00:45:45]   snapshot 90FEAB55 (R1) prezent ✓ (recuperabil)
+[00:45:45]   snapshot BE08ECE5 (inainte-de-R1) prezent ✓ (recuperabil)
+[00:45:45]   ▸ inventar Preboot (limită 10 min 0 s)
+[00:45:59]   ◂ inventar Preboot: gata în 14 s
+[00:45:59]   Preboot: 222 intrări; Cryptex: 18 fișiere
+[00:46:08]   ▸ hash OCLP/PSP/patcher (limită 10 min 0 s)
+[00:46:09]   ◂ hash OCLP/PSP/patcher: gata în 1 s
+[00:46:09]   OCLP/PSP/patcher: 157 fișiere cu hash salvat
+[00:46:10]   Data /dev/disk10s1 remontat (cum era) ✓
+[00:46:10] 
+[00:46:10] GG_SNAP_R4_PREFLIGHT=PASS (K K1f-bc 57b07924, W ingress R4 c79544cf, D definiții 26B131-4 fam; libhao d8a7b8c5 și AOT neatinse; nimic scris pe discul E; referințe în /Users/OWNER/Desktop/Golden/GG-SNAPSHOT-R4/rapoarte/checkpoint)
+[00:46:10] TOKEN aplicare : REDACTED_APPROVAL
+[00:46:10] TOKEN rollback : REDACTED_APPROVAL
+[00:46:10] Aplicare : bash ~/Desktop/Golden/GG-SNAPSHOT-R4/GG-SNAPSHOT-R4.command --apply --approve REDACTED_APPROVAL
+[00:46:10] Rollback : bash ~/Desktop/Golden/GG-SNAPSHOT-R4/GG-SNAPSHOT-R4.command --rollback --approve REDACTED_APPROVAL
+[00:46:10] GG_SNAP_R4_SFARSIT rc=0

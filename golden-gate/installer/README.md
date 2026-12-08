@@ -1,0 +1,21 @@
+# Universal Intel installer — project direction
+
+[Română](README.ro.md) · [Home](../../README.md) · [Architecture](../governance/ARCHITECTURE.md) · [Roadmap](../governance/ROADMAP.md)
+
+The objective is a **single hardware-driven installer, update and repair lifecycle** for genuine Intel Macs and Intel Hackintosh systems, using HAO for software compatibility and original OpenCore/OCLP components where appropriate. This is a research and development project, not a released installer. The first physical reference is [MacBookPro9,1](../hardware-profiles/apple/MacBookPro9,1.md).
+
+| Stage | Objective | Current state |
+|---|---|---|
+| Hardware discovery | Detect actual CPU instructions, GPU topology, storage, network and driver requirements; choose compatible authorized inputs | Profile catalog and evidence; general qualification open |
+| Shared recipes | Deterministic dependency order and one reusable HAO engine, with separate owner-approved EFI profiles | R4 repairs physically scoped; integration inventory not deployable |
+| Bootable USB | Independent Intel recovery, offline direct assembly to disk or APFS volume group | Existing assembler strategy; shared-container target under design |
+| Coexist with Tahoe | Create separate Golden Gate System/Data group inside an authorized existing container; preserve the Tahoe group and shared auxiliaries | Not physically qualified |
+| Verify and recover | Validate before first normal boot; retain recoverable System/Data/Preboot and independently usable recovery | Scoped R4 recovery references, full recovery gate open |
+| Update HAO | Discover actual versions, reconcile recipes and derived dependencies; regenerate only affected artifacts | Scoped R3 runtime update; complete recovery still open |
+| Update macOS | Preserve data, apply HAO before first normal boot of the candidate system; validate two actual builds and rollback | Research; native Software Update/OTA unvalidated |
+
+The existing assembler is the starting point. Add an APFS-volume-group destination alongside image and whole-disk targets; do not erase or repartition a shared container. Resolve System/Data by APFS group identity, scope Preboot changes to the target, preserve genuine Apple/OCLP/PSP payloads and never deploy EFI automatically. Validate plan ordering for each supported hardware/build combination, including a negative test before any write.
+
+FAT/exFAT and macFUSE/NTFS integrations must be expressed as versioned recipes with provenance, dependency and safety checks, not hardcoded machine state. NTFS write access must respect hibernation and filesystem consistency. See [R4 source and evidence](../build-e/r4-source/README.md), [hardware catalog](../hardware-profiles/README.md), [recipe registry](../patch-registry/PATCHES.md).
+
+The acceptance gates are the [canonical roadmap](../governance/ROADMAP.md). No desktop milestone substitutes for a clean install, independent recovery or actual native macOS update.

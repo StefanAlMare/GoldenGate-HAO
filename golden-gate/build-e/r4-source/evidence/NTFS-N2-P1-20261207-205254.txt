@@ -1,0 +1,32 @@
+[20:53:03] R3: 27.2.1 26B131 · Tahoe: /Volumes/2012 25G422
+[20:53:03] == R3
+[20:53:03]    ntfs.fs sha=3abb8a56538c6058 FSImplementation:  "FSImplementation" => [ 0 => "UserFS" ] "FSMediaTypes" => { 
+[20:53:03]    ntfs.fs res: BootCampFormatter InfoPlist.loctable ntfs.util 
+[20:53:05]    lifs.kext v1 1.0 archs=x86_64 arm64e uuid=F29DCB9C-REDACTED((x86_64)) 2E017220-REDACTED((arm64e)) 
+[20:53:05]    ntfs.kext absent
+[20:53:05]    UVFSService.xpc v1
+[20:53:05]    LiveFS.framework v1
+[20:53:05]    UserFS.framework v1
+[20:53:07]    UVFSService archs=x86_64 arm64e arm64e.x1 sha=52a30f39d9971093 uuid=BEA5E139-REDACTED((x86_64)) 76FE88AD-REDACTED((arm64e)) 46E6F318-REDACTED((arm64e.x1)) 
+[20:53:08]    fskitd archs=x86_64 arm64e arm64e.x1 sha=e303573c116dc230 uuid=CA37C1D6-REDACTED((x86_64)) BAFD2E67-REDACTED((arm64e)) D9F69F37-REDACTED((arm64e.x1)) 
+[20:53:10]    ext: lifs.kext
+[20:53:10] == Tahoe
+[20:53:10]    ntfs.fs sha=c41b257b4f643bd8 FSImplementation:  "FSImplementation" => [ 0 => "UserFS" ] "FSMediaTypes" => { 
+[20:53:10]    ntfs.fs res: BootCampFormatter InfoPlist.loctable ntfs.util 
+[20:53:12]    lifs.kext v1 1.0 archs=x86_64 arm64e uuid=F29DCB9C-REDACTED((x86_64)) 2E017220-REDACTED((arm64e)) 
+[20:53:12]    ntfs.kext absent
+[20:53:12]    UVFSService.xpc v1
+[20:53:12]    LiveFS.framework v1
+[20:53:12]    UserFS.framework v1
+[20:53:14]    UVFSService archs=x86_64 arm64e sha=348510e3b142bc1d uuid=94D7B6CA-REDACTED((x86_64)) E73AE0D4-REDACTED((arm64e)) 
+[20:53:16]    fskitd archs=x86_64 arm64e sha=f0536dac5e1d5d5f uuid=E84D1834-REDACTED((x86_64)) 2321E7F0-REDACTED((arm64e)) 
+[20:53:18]    ext: lifs.kext
+[20:53:18] == lifs în colecția de boot R3 (încărcat) vs fișierele
+[20:53:20]    loaded:   122    0 0xffffff800342f000 0x1f19c    0x1f19c    com.apple.filesystems.lifs (1) F29DCB9C-REDACTED <9 8 7 6 3 1>
+[20:53:22]    bootKC: com.apple.filesystems.lifs	1	/System/Library/Extensions/lifs.kext	
+[20:53:23]    bootKC: com.apple.driver.usb.networking	5.0.0	/System/Library/Extensions/AppleUSBNetworking.kext	
+[20:53:23]    Tahoe BootKC: 66732032 B
+[20:53:23] == ce rulează pentru LiveFS acum
+[20:53:23]    ps:   205 Ss     15:20 /usr/libexec/fskitd
+[20:53:23] == istoric NTFS pe Tahoe (Alex îl montează acolo): jurnalul ultimei sesiuni Tahoe nu e accesibil de aici; se verifică separat
+[20:53:23] GG_N2P1_END

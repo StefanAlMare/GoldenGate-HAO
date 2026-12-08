@@ -1,43 +1,49 @@
-# Registrul patch-urilor HAO — index public R3
+# Registrul patch-urilor Golden Gate
 
-[English](PATCHES.md) · [JSON](PATCHES.json) · [Catalog hardware](../hardware-profiles/README.ro.md) · [Probleme](../governance/ISSUES.ro.md)
+[English](PATCHES.md) · [Inventar JSON](PATCHES.json) · [Probleme](../governance/ISSUES.ro.md)
 
-**07.12.2026 · 16:35 EET · 3E52E2F0 — inventar, NU manifest instalabil.**
+**8 decembrie 2026 — R4.** 33 familii logice; inventarul local raportează 19 intervenții active. Nu reprezintă un manifest instalabil sau un număr de patch-uri proprii.
 
-27 familii logice (inclusiv cercetări și istoric), 53 ID-uri canonice asociate. Nu sunt 27 patch-uri active: inventarul local raportează 16 intervenții active și 3 candidați. Familiile publice pot grupa sau despărți rețete locale. 
+Sursele R3 sunt păstrate, iar diferența R4 este publicată separat. Dependențele terțe rămân distincte de codul nostru. Candidații privați nu sunt instalați.
 
-| ID | Familie și scop | Stare | Probleme |
+[Checkpoint fizic](../build-e/CHECKPOINT-20261208-R4.ro.md) · [Surse R4](../build-e/r4-source/README.ro.md) · [Surse R3](../build-e/r3-source/README.ro.md)
+
+| Familie | Stare | Probleme asociate | Sursă / dovadă |
 |---|---|---|---|
-| `GG-PATCH-CORE-XCRUN-001` | core.toolchain — Intrare tipizată xcrun | `REPORTED_ACTIVE` | 35, 36, 35A |
-| `GG-PATCH-CORE-DYLD-001` | core.runtime — Provider tipizat versiuni dyld | `REPORTED_ACTIVE` | 35, 20 |
-| `GG-PATCH-GFX-ABI-001` | graphics.common — ABI descriptori Metal și activare la cerere | `REPORTED_ACTIVE` | 01, 14, 16, 16B |
-| `GG-PATCH-UI-BOOL-001` | core.services — ABI Boolean îngust IconServices | `RECONCILE_REQUIRED` | 07A |
-| `GG-PATCH-GFX-ARCHIVE-001` | graphics.common — Protecție Binary Archive legacy g2 | `REPORTED_ACTIVE` | 16A, 16, 12, 16B, 44 |
-| `GG-PATCH-GPU-IVY-FB-001` | graphics.intel.ivy_bridge — Lowering framebuffer Intel Ivy Bridge | `REPORTED_ACTIVE` | 14, 16B, 07 |
-| `GG-PATCH-GPU-KEPLER-FB-001` | graphics.nvidia.kepler — Framebuffer Kepler și ordinea Intel/Kepler | `REPORTED_ACTIVE` | 14A, 07, 23A, 33A, 16B, 17, 18, 27A |
-| `GG-PATCH-CORE-REEXEC-001` | core.toolchain — Compatibilitate self-exec a linkerului | `REPORTED_ACTIVE` | 35, 35A, 36, 43, 43A |
-| `GG-PATCH-SWIFT-INTERFACE-001` | core.swift_abi — Coerența interfețelor și thunk-urilor SwiftUI | `REPORTED_ACTIVE` | 20, 25, 24 |
-| `GG-PATCH-SWIFT-STACKPACK-001` | core.swift_abi — Contract stackpack WeatherKit | `REPORTED_ACTIVE` | 20, 22, 22A, 26 |
-| `GG-PATCH-SWIFT-CALENDAR-001` | core.swift_abi — ABI Foundation Calendar/DateComponents | `RECONCILE_REQUIRED` | 29, 30 |
-| `GG-PATCH-UI-INPUT-001` | core.services — ABI SkyLight butoane | `RECONCILE_REQUIRED` | 09, 10 |
-| `GG-PATCH-UI-INPUT-002` | core.services — ABI SkyLight modificatori | `RECONCILE_REQUIRED` | 13 |
-| `GG-PATCH-NET-COREWIFI-001` | wifi.broadcom — Candidat compatibilitate CoreWiFi | `RECONCILE_REQUIRED` | 31, 32 |
-| `GG-PATCH-GFX-COLORRAMPS-001` | graphics.common — Adaptare textură ColorRamps legacy | `REPORTED_ACTIVE` | 27, 27A |
-| `GG-PATCH-GFX-AIR-MINIMAP-001` | graphics.common — Experiment shadere AIR / mini-hartă | `HISTORICAL_REFERENCE` | 15, 28 |
-| `GG-PATCH-GFX-ASTC-001` | graphics.common — Adaptare texturi ASTC legacy | `REPORTED_ACTIVE` | 28, 27, 27A |
-| `GG-PATCH-SWIFT-OSD-001` | core.swift_abi — Contracte interfață overlay FN MenuBarAgent | `PRIVATE_PASS_CANDIDATE` | 25A |
-| `GG-PATCH-SWIFT-XCODE-001` | core.swift_abi — Candidat acoperire interfețe Xcode | `PRIVATE_PASS_CANDIDATE` | 36A, 20 |
-| `GG-PATCH-CORE-EXECIDENT-001` | core.runtime — Cercetare identitate executabil rutat | `STUDY` | 36B, 36A |
-| `GG-PATCH-UI-CPS-001` | core.services — ABI Boolean egalitate procese Dock | `REPORTED_ACTIVE` | 11, 20 |
-| `GG-PATCH-CORE-AGGSPI-001` | core.swift_abi — Ordinea semnăturilor native generate | `REPORTED_ACTIVE` | 46, 20, 43, 46A |
-| `GG-PATCH-GFX-WSG-001` | graphics.common — Cercetare contract display compositor | `REPORTED_ACTIVE` | 45, 03, 16B, 45A, 45B |
-| `GG-PATCH-CORE-UNRESOLVED-DATA-001` | core.runtime — Rezolvare coerentă importuri opționale de date | `REPORTED_ACTIVE` | 22B, 47 |
-| `GG-PATCH-CORE-SPAWN-ARMPREF-001` | core.runtime — Compatibilitate preferință arhitectură Python CLT | `REPORTED_ACTIVE` | 35B, 35C, 43A |
-| `GG-PATCH-FS-FAT-001` | storage.filesystem — Candidat rută drivere kernel FAT/exFAT | `STUDY` | 34, 34A |
-| `GG-PATCH-FS-NTFS-001` | storage.filesystem — Cercetare compatibilitate NTFS / FSKit | `STUDY` | 34, 39A |
+| Intrare tipizată xcrun (`GG-PATCH-CORE-XCRUN-001`) | Activ raportat | GG-ISSUE-35, GG-ISSUE-36, GG-ISSUE-35A | [Material](../build-e/r3-source/export/R3-active/00-hao-core/series/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff) |
+| Provider tipizat versiuni dyld (`GG-PATCH-CORE-DYLD-001`) | Activ raportat | GG-ISSUE-35, GG-ISSUE-20 | [Material](../build-e/r3-source/export/R3-active/00-hao-core/series/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff) |
+| ABI descriptori Metal și activare la cerere (`GG-PATCH-GFX-ABI-001`) | Activ raportat | GG-ISSUE-01, GG-ISSUE-14, GG-ISSUE-16, GG-ISSUE-16B | [Material](../build-e/r4-source/README.ro.md) |
+| ABI Boolean îngust IconServices (`GG-PATCH-UI-BOOL-001`) | Reconciliere necesară | GG-ISSUE-07A | [Registru](../governance/ISSUES.ro.md) |
+| Protecție Binary Archive legacy g2 (`GG-PATCH-GFX-ARCHIVE-001`) | Activ raportat | GG-ISSUE-16A, GG-ISSUE-16, GG-ISSUE-12, GG-ISSUE-16B, GG-ISSUE-44 | [Material](../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/) |
+| Lowering framebuffer Intel Ivy Bridge (`GG-PATCH-GPU-IVY-FB-001`) | Activ raportat | GG-ISSUE-14, GG-ISSUE-16B, GG-ISSUE-07 | [Material](../build-e/r3-source/export/R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer/) |
+| Framebuffer Kepler și ordinea Intel/Kepler (`GG-PATCH-GPU-KEPLER-FB-001`) | Activ raportat | GG-ISSUE-14A, GG-ISSUE-07, GG-ISSUE-23A, GG-ISSUE-33A, GG-ISSUE-16B, GG-ISSUE-17, GG-ISSUE-18, GG-ISSUE-27A | [Material](../build-e/r4-source/README.ro.md) |
+| Compatibilitate self-exec a linkerului (`GG-PATCH-CORE-REEXEC-001`) | Activ raportat | GG-ISSUE-35, GG-ISSUE-35A, GG-ISSUE-36, GG-ISSUE-43, GG-ISSUE-43A | [Material](../build-e/r3-source/export/R3-active/00-hao-core/series/02-MODA-R1R2-ROUTED-DYLD.patch) |
+| Coerența interfețelor și thunk-urilor SwiftUI (`GG-PATCH-SWIFT-INTERFACE-001`) | Activ raportat | GG-ISSUE-20, GG-ISSUE-25, GG-ISSUE-24 | [Material](../build-e/r3-source/export/R3-active/02-swift-if/units/) |
+| Contract stackpack WeatherKit (`GG-PATCH-SWIFT-STACKPACK-001`) | Activ raportat | GG-ISSUE-20, GG-ISSUE-22, GG-ISSUE-22A, GG-ISSUE-26 | [Material](../build-e/r3-source/export/R3-active/02-swift-if/weatherkit/GoldenGate-D-WeatherKit.py) |
+| ABI Foundation Calendar/DateComponents (`GG-PATCH-SWIFT-CALENDAR-001`) | Reconciliere necesară | GG-ISSUE-29, GG-ISSUE-30 | [Material](../build-e/r3-source/export/R3-active/03-definitions-dock/generator/) |
+| ABI SkyLight butoane (`GG-PATCH-UI-INPUT-001`) | Reconciliere necesară | GG-ISSUE-09, GG-ISSUE-10 | [Material](../build-e/r3-source/export/R3-active/03-definitions-dock/generator/) |
+| ABI SkyLight modificatori (`GG-PATCH-UI-INPUT-002`) | Reconciliere necesară | GG-ISSUE-13 | [Material](../build-e/r3-source/export/R3-active/03-definitions-dock/generator/) |
+| Candidat compatibilitate CoreWiFi (`GG-PATCH-NET-COREWIFI-001`) | Reconciliere necesară | GG-ISSUE-31, GG-ISSUE-32 | [Registru](../governance/ISSUES.ro.md) |
+| Adaptare textură ColorRamps legacy (`GG-PATCH-GFX-COLORRAMPS-001`) | Activ raportat | GG-ISSUE-27, GG-ISSUE-27A | [Material](../build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1e-active-src/) |
+| Experiment shadere AIR / mini-hartă (`GG-PATCH-GFX-AIR-MINIMAP-001`) | Referință istorică | GG-ISSUE-15, GG-ISSUE-28 | [Registru](../governance/ISSUES.ro.md) |
+| Adaptare texturi ASTC legacy (`GG-PATCH-GFX-ASTC-001`) | Activ raportat | GG-ISSUE-28, GG-ISSUE-27, GG-ISSUE-27A | [Material](../build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1e-active-src/) |
+| Contracte interfață overlay FN MenuBarAgent (`GG-PATCH-SWIFT-OSD-001`) | Candidat privat | GG-ISSUE-25A | [Registru](../governance/ISSUES.ro.md) |
+| Candidat acoperire interfețe Xcode (`GG-PATCH-SWIFT-XCODE-001`) | Candidat privat | GG-ISSUE-36A, GG-ISSUE-20 | [Registru](../governance/ISSUES.ro.md) |
+| Cercetare identitate executabil rutat (`GG-PATCH-CORE-EXECIDENT-001`) | Cercetare | GG-ISSUE-36B, GG-ISSUE-36A | [Registru](../governance/ISSUES.ro.md) |
+| ABI Boolean egalitate procese Dock (`GG-PATCH-UI-CPS-001`) | Activ raportat | GG-ISSUE-11, GG-ISSUE-20 | [Material](../build-e/r4-source/README.ro.md) |
+| Ordinea semnăturilor native generate (`GG-PATCH-CORE-AGGSPI-001`) | Activ raportat | GG-ISSUE-46, GG-ISSUE-20, GG-ISSUE-43, GG-ISSUE-46A | [Material](../build-e/r3-source/export/R3-active/00-hao-core/series/03-AGGSPI-ORDER-r1.patch) |
+| Cercetare contract display compositor (`GG-PATCH-GFX-WSG-001`) | Activ raportat | GG-ISSUE-45, GG-ISSUE-03, GG-ISSUE-16B, GG-ISSUE-45A, GG-ISSUE-45B | [Material](../build-e/r4-source/README.ro.md) |
+| Rezolvare coerentă importuri opționale de date (`GG-PATCH-CORE-UNRESOLVED-DATA-001`) | Activ raportat | GG-ISSUE-22B, GG-ISSUE-47 | [Material](../build-e/r3-source/export/R3-active/00-hao-core/series/04-UNRESOLVED-DATA-r1.patch) |
+| Compatibilitate preferință arhitectură Python CLT (`GG-PATCH-CORE-SPAWN-ARMPREF-001`) | Activ raportat | GG-ISSUE-35B, GG-ISSUE-35C, GG-ISSUE-43A | [Material](../build-e/r3-source/export/R3-active/00-hao-core/series/05-SPAWN-ARMPREF-r1.patch) |
+| Candidat rută drivere kernel FAT/exFAT (`GG-PATCH-FS-FAT-001`) | Activ raportat | GG-ISSUE-34, GG-ISSUE-34A | [Material](../build-e/r4-source/README.ro.md) |
+| Cercetare compatibilitate NTFS / FSKit (`GG-PATCH-FS-NTFS-001`) | Cercetare | GG-ISSUE-34, GG-ISSUE-39A | [Registru](../governance/ISSUES.ro.md) |
+| Coerența bufferelor GPU (`GG-PATCH-GFX-BUFCOH-001`) | Activ raportat | GG-ISSUE-17, GG-ISSUE-16B, GG-ISSUE-18 | [Material](../build-e/r4-source/README.ro.md) |
+| Compatibilitatea descriptorilor de textură (`GG-PATCH-GFX-TEXGUARD-001`) | Activ raportat | GG-ISSUE-27A, GG-ISSUE-16C | [Material](../build-e/r4-source/README.ro.md) |
+| Orientarea comenzilor și pictogramelor (`GG-PATCH-UI-RTL-001`) | Activ raportat | GG-ISSUE-24, GG-ISSUE-25A | [Material](../build-e/r4-source/README.ro.md) |
+| Integrarea NTFS la pornire (`GG-PATCH-FS-NTFS-FUSE-001`) | Activ raportat | GG-ISSUE-34B, GG-ISSUE-34C | [Material](../build-e/r4-source/README.ro.md) |
+| Compatibilitate depth/stencil (`GG-PATCH-GFX-DSGUARD-001`) | Candidat privat | GG-ISSUE-27A | [Material](../build-e/r4-source/README.ro.md) |
+| ABI rezultate generice Swift native (`GG-PATCH-SWIFT-GENRES-001`) | Cercetare | GG-ISSUE-46A, GG-ISSUE-46B | [Material](../build-e/r4-source/README.ro.md) |
 
-[Checkpoint R3](../build-e/CHECKPOINT-20261207-R3.ro.md) · [Surse R3 și dovezi publicate](../build-e/r3-source/README.ro.md). Nu activa automat. Fără distribuție binare Apple sau payload-uri private. G5 necesită aprobare Cryptex distinctă. Istoric R1: [index anterior](https://github.com/StefanAlMare/GoldenGate-HAO/blob/f8f10ab640b20120825ba9dcad5addd2b947cc1f/golden-gate/patch-registry/PATCHES.ro.md).
+Versiunile exacte, observațiile originale și proveniența sunt în inventarul JSON. Documentele istorice rămân la revizia anterioară.
 
-## Publicarea surselor — 7 decembrie 2026
-
-[Exportul verificat R3](../build-e/r3-source/README.ro.md) este legat de toate cele 16 intervenții active raportate. Seria originală de cinci patch-uri, AGGSPI, modulele, bonurile build și testele anonimizate sunt publicate. Vezi [manifestul surselor](../build-e/r3-source/export/SOURCE-MANIFEST.json) și [limitele](../build-e/r3-source/export/MISSING.md). Registrul executorului de la 18:45 include doi candidați R4 neinstalați suplimentari (RTL și K1f-tg); numărătorile și stările fizice R3 rămân neschimbate. Fără activare automată.
+[Registrul R3](https://github.com/StefanAlMare/GoldenGate-HAO/blob/e892480b2c7082703c5f6a2b5aaf7ffa05d18880/golden-gate/patch-registry/PATCHES.ro.md)

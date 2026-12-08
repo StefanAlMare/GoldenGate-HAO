@@ -1,12 +1,14 @@
 # Build E — the update-oriented compatibility baseline
 
-**7 December 2026 · 16:35 EET · R3 physical reference: MacBookPro9,1 (Mid 2012, 15-inch), Intel HD 4000 + GeForce GT 650M, Golden 27.2.1 (26B131)**
+**8 December 2026 · R4 physical reference: MacBookPro9,1, Mid 2012, 15-inch · Intel HD 4000 + GeForce GT 650M · 26B131**
 
-**English** · [Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Project homepage](../../README.md)
+[Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Project homepage](../../README.md)
 
-## Current checkpoint — Build E / R3 · 7 December 2026
+## Current checkpoint — Build E / R4
 
-R3 3E52E2F0 booted at 15:40; 51 PASS / 2 script FAIL / 4 INFO, 16 local active interventions, 958 AOT v10 caches regenerated. Dock/Cmd+Tab, Weather animation/mini-map, Share, camera without WindowServer reset, LTO and Python recovered in tested scopes. [Full R3 checkpoint](CHECKPOINT-20261207-R3.md) · [Source availability](r3-source/README.md) · [Current register](../governance/ISSUES.md).
+Two reported physical boots, snapshot 0EAC206B. NVIDIA flicker and control orientation fixed within tested scope; Xcode Command+B succeeds, R3 functions and 958 AOT v10 files retained. BOOTCAMP NTFS via macFUSE/ntfs-3g and exFAT work in observed scope; ordinary iPhone calls owner-confirmed. First acceptance 60 PASS / 3 FAIL / 7 INFO / 5 NOT_VERIFIED; second 36 PASS / 0 FAIL / 1 INFO / 4 NOT_VERIFIED. Weather layer switching, Safari Settings, AirDrop and full recovery remain open.
+
+[R4 checkpoint](CHECKPOINT-20261208-R4.md) · [Sources and evidence](r4-source/README.md) · [R3 checkpoint](CHECKPOINT-20261207-R3.md) · [R3 sources](r3-source/README.md).
 
 **The following sections preserve the historical K1c checkpoint of 5 December.**
 

@@ -8,7 +8,7 @@
 
 Versiuni mai noi de macOS pe calculatoare Intel, cu un obiectiv clar: un sistem care să poată evolua în continuare.
 
-**Etapa actuală: Build E / R3 · macOS 27.2.1 · Dezvoltare experimentală**
+**Etapa actuală: Build E / R4 · macOS 27.2.1 · Dezvoltare experimentală**
 
 [**ENGLISH**](PROJECT-JOURNEY.md) &nbsp; | &nbsp; **ROMÂNĂ**
 
@@ -28,31 +28,18 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 
 **Cercetări independente și inspirație tehnică:** [KGP](https://github.com/kgp-macPro/HAO-X299), [Henrique](https://github.com/henriquejsza/hao-patcher/tree/vostro3520), [Moon Tran](https://github.com/minhnhan-tran/macOS27-HacktinMac), [Trung Kiên](https://github.com/trungkiengrxer/GoldenGateGlassBackport), [Tarek Wasfy](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26) și [JulioNectar](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe).
 
-[Runtime HAO original](https://github.com/lythka/hao-runtime) · [Resurse HAO](https://github.com/lythka/hao-assets) · [Creditele detaliate ale cercetării](governance/EXTERNAL-RESEARCH.ro.md) · [Notificări și licențe terțe](../NOTICE.md)
+[Runtime HAO original](https://github.com/lythka/hao-runtime) · [Resurse HAO](https://github.com/lythka/hao-assets) · [Creditele detaliate ale cercetării](governance/EXTERNAL-RESEARCH.ro.md) · [Notificări și licențe terțe](LEGAL.ro.md)
 
 ---
 
 <!-- GG:LATEST:START -->
 ## Ultima realizare
 
-**Primul boot fizic și acceptanță delimitată pe MacBookPro9,1 (2012).** macOS 27.2.1 / 26B131, Intel HD 4000 + NVIDIA GT 650M, HAO e0422273 cu reparațiile Golden Gate reconciliate.
+![Realizări fizice recente](images/project/milestone-20261208-ro.svg)
 
-| Funcționează în probele R3 raportate | Rămâne de calificat |
-|---|---|
-| Pictograme bară, comenzi Control Center | Orientare slidere/icoane, transparențe/flicker NVIDIA |
-| Biluțe Dock și Cmd+Tab (16/16) | Straturi hartă mare Vremea, Safari Configurări |
-| Fundal animat și mini-hartă Vremea | EFI/FAT/exFAT/NTFS, Wi-Fi auto-join/wake |
-| Partajează, previzualizare cameră fără reset | CMIO, apeluri FaceTime, crash sharingd distinct |
-| xcrun, LTO ARM64 autentic, Python CLT | Xcode Cmd+B / SwiftPM, al doilea boot și recuperare |
-| Actualizare HAO independentă, 958 AOT v10 regenerate | Installer USB / coexistență APFS și OTA nativ |
+**8 decembrie 2026 — progres pe MacBook Pro Mid 2012.** Pâlpâirea NVIDIA remediată în domeniul testat; monitor extern direct stabil, orientarea comenzilor corectată, compilarea Xcode din interfața grafică recuperată. Montarea exFAT păstrată, BOOTCAMP NTFS read-write demonstrat prin integrarea macFUSE. Telefonia prin iPhone confirmată de proprietar.
 
-**51 PASS / 2 FAIL / 4 INFO** (ambele eșecuri atribuite scriptului; rerularea corectată restantă). **16 intervenții locale active**, 3 candidați neinstalați la 16:35; 69 intrări canonice, 17 închideri fizice delimitate, nu procent de compatibilitate. OCLP, PSP, EFI și Cryptex neschimbate în tranzacția R3 raportată.
-
-**Publicarea surselor R3:** exportul verificat este acum în repository: seria HAO originală de cinci patch-uri, modulele, datele de interfață, definițiile, scripturile build/integrare și bonurile anonimizate, corelate cu cele 16 intervenții active. 300/300 hash-uri originale verificate; digest-urile base/core/full coincid offline. Sursa exactă a lowerer-ului și unele dovezi de rebuild/dependențe rămân restante. Nu declarăm installer sau acceptanță fizică nouă.
-
-[Checkpoint R3 complet](build-e/CHECKPOINT-20261207-R3.ro.md) · [Surse originale R3 și dovezi](build-e/r3-source/README.ro.md) · [Ce rămâne deschis](governance/ISSUES.ro.md)
-
-![Registrul R3](images/project/progress-ro.svg)
+[Checkpoint fizic](build-e/CHECKPOINT-20261208-R4.ro.md) · [Surse și dovezi](build-e/r4-source/README.ro.md) · [Registrul complet](governance/ISSUES.ro.md).
 
 <!-- GG:LATEST:END -->
 
@@ -129,6 +116,10 @@ Dezvoltarea a fost reluată din componente originale, păstrând experiența și
 
 Actualizare HAO e0422273 cu reparațiile proprii reconciliate; 3E52E2F0 boot și acceptanță fizică delimitată. [Dovezi R3](build-e/CHECKPOINT-20261207-R3.ro.md).
 
+### 8 decembrie — R4
+
+Două porniri fizice. Coerența bufferelor GPU, orientarea comenzilor și compilarea Xcode îmbunătățite fără schimbarea runtime-ului. [Dosar](build-e/CHECKPOINT-20261208-R4.ro.md).
+
 ## Galerie foto
 
 Capturi reale de pe MacBook Pro-ul de test, din etape anterioare de dezvoltare, nu ilustrații ale unor funcții viitoare.
@@ -156,7 +147,7 @@ Capturi reale de pe MacBook Pro-ul de test, din etape anterioare de dezvoltare, 
 </tr>
 </table>
 
-**[Descoperă galeria foto completă](GALLERY.md)**
+**[Descoperă galeria foto completă](GALLERY.ro.md)**
 
 ## Privind spre viitor
 

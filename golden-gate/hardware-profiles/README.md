@@ -1,6 +1,6 @@
 # Golden Gate hardware catalog
 
-**2026-12-07 — evidence inventory, NOT installable packages.**
+**2026-12-08 — evidence inventory, NOT installable packages.**
 
 [Română](README.ro.md) · [Structured data](CATALOG.json) · [Patch registry](../patch-registry/PATCHES.md) · [Architecture](../governance/ARCHITECTURE.md)
 
@@ -8,16 +8,17 @@ This catalog collects physical configurations with documented evidence, includin
 
 ## Genuine Apple Macs
 
-### [MacBookPro9,1](apple/MacBookPro9,1.json)
+### [MacBookPro9,1](apple/MacBookPro9,1.md)
 
 **StefanAlMare / Golden Gate** · `OWN_PROFILE_DRAFT` · 26B131 / macOS 27.2.1
 
 Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
 
-**R3, 7 December 2026 — reported physical acceptance.** K1c historical icon persistence retained. R3 boot/login, menu bar icons, Control Center controls, Dock/Cmd+Tab, Weather animation/mini-map, Share menu, camera preview without display reset, xcrun/LTO and CLT Python accepted in observed scopes. 958 AOT v10 regenerated. Corrected acceptance rerun, second boot, exact source export, complete recovery and live hardware inventory remain pending. [R3 checkpoint](../build-e/CHECKPOINT-20261207-R3.md) · [Source availability](../build-e/r3-source/README.md). Native OTA and universal installation not certified.
+**R4, 8 December 2026 — scoped physical acceptance reported.** Two R4 physical boots; NVIDIA GT650M flicker absent for 80 s, 0/59 temporal differences; direct external display stable; sliders and FN 10/10; Xcode Command+B 140.1 s; R3 icons, Weather mini-map, WeatherMenu, Dock, and 958 AOT v10 files retained. BOOTCAMP NTFS read-write via macFUSE/ntfs-3g; exFAT retained. Ordinary iPhone calls owner-confirmed.
 
-[Current checkpoint](../build-e/CHECKPOINT-20261207.md) · [Patch registry](../patch-registry/PATCHES.md).
-Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.
+First acceptance 60 PASS/3 FAIL/7 INFO/5 NOT_VERIFIED; second 36 PASS/0 FAIL/1 INFO/4 NOT_VERIFIED. Weather layer switch, Safari Settings, AirDrop, CMIO, FaceTime video/HEVC, Elgato hub and full rollback remain open or limited. USB FAT/EFI retest, NTFS hot-plug/eject, live hardware inventory and full rebuild closure remain. Installer/OTA not certified.
+
+[Current checkpoint](../build-e/CHECKPOINT-20261208-R4.md) · [Sources and evidence](../build-e/r4-source/README.md) · [Structured profile](apple/MacBookPro9,1.json).
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 
@@ -81,7 +82,7 @@ No general project-wide license verified; upstream HAO MIT applies to its origin
 | Family / component | Evidence and limits | State |
 |---|---|---|
 | graphics: Intel HD 4000 / Ivy Bridge | Shared legacy Metal capability; dual-GPU initialization remains profile-specific. | `OWN_AND_UPSTREAM_SCOPED` |
-| graphics: NVIDIA GT 650M / Kepler + GMUX | K1c reported scoped physical persistence; retain separate GPU/topology contracts. | `OWN_SCOPED` |
+| graphics: NVIDIA GT 650M / Kepler + GMUX | R4 scoped physical flicker closure on GT650M; separate GPU/topology contracts. | `OWN_SCOPED` |
 | graphics: AMD FirePro D500 / GCN | External pixel tests on a different architecture; do not adopt modified Apple driver. | `REFERENCE_ONLY` |
 | graphics: Intel Iris Xe 8086:46a8 | Experimental desktop report; no driver import. | `REFERENCE_ONLY` |
 | graphics: AMD RX580 / Polaris | Documented render/compute/media tests; isolate actual provider and test on exact hardware. | `REFERENCE_ONLY` |

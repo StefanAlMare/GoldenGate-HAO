@@ -8,17 +8,20 @@ Acest index separă dosarele detaliate de inginerie de prezentarea publică. Exp
 
 | Dosar | Conținut |
 |---|---|
-| [Inginerie A/B](ENGINEERING.md) | Hardware, primul boot și frontierele serviciilor native |
+| [Inginerie A/B](ENGINEERING.ro.md) | Hardware, primul boot și frontierele serviciilor native |
 | [Cronologie A/B](ISTORIC-A-B.md) · [Registrul reparațiilor](REGISTRU-TEHNIC-B.md) | Încercări, măsurători și reparații originale |
 | [Build C](build-c/README.ro.md) · [Cronologie](build-c/CHRONOLOGY.ro.md) | Clang, Xcode, LTO, MacPorts, Vremea, APFS |
 | [Cronologia Build D și E](build-e/CHRONOLOGY.ro.md) | Cercetările D, E0, intervenții și realizări datate |
 | [Build E](build-e/README.ro.md) | Checkpoint fizic actual, genealogie HAO activă, domeniul dovezilor și recuperare |
+| [Acceptanța fizică R4](build-e/CHECKPOINT-20261208-R4.ro.md) | Probe, limite, rezerve și recuperare |
+| [Sursele R4](build-e/r4-source/README.ro.md) · [Reconstruirea grafică](build-e/r4-source/BUILD.ro.md) | Cod exact, definiții, dovezi, inventar verificabil și limite |
+| [Installer universal](installer/README.ro.md) | Arhitectura fluxului, starea și criteriile de acceptare |
 | [Acceptanța fizică R3](build-e/CHECKPOINT-20261207-R3.ro.md) | Domeniu raportat, rezultate și lucrări restante |
 | [Disponibilitatea surselor R3](build-e/r3-source/README.ro.md) | 16 intervenții active raportate; serie originală, surse module, dovezi și limite explicite |
 | [Persistența pictogramelor — K1c](build-e/ICON-PERSISTENCE-K1c.ro.md) | Inițializare dual-GPU, eșecurile K1/K1b, corecția K1c și probele restart/cold boot |
 | [Reconciliere runtime RT2](milestones/gg-i07/rt2-reconcile-v1/MILESTONE.ro.md) | Prototip istoric GG-I07 testat la nivel sursă; actualizare fizică delimitată R3 raportată, recuperare deschisă |
 | [Arhiva construcției inițiale](etape-a/INDEX.md) | Scripturi istorice și înregistrări ale construcției |
-| [Galerie foto](GALLERY.md) | Capturi autentice și descrierile lor originale |
+| [Galerie foto](GALLERY.ro.md) | Capturi autentice și descrierile lor originale |
 
 ## Progresul tehnic actual
 
@@ -37,7 +40,7 @@ Registrul păstrează ID-urile stabile, dependențele, prioritățile, dovezile 
 | [Instrucțiuni agenți](../AGENTS.ro.md) | Coordonare, istoric surse, validare, rollback și publicare incrementală |
 | [Șablon handover](governance/HANDOVER.ro.md) | Bonuri, delta problemelor și curățare |
 | [Cercetare externă](governance/EXTERNAL-RESEARCH.ro.md) | Referințe sursă datate, proveniență și criterii de licențiere |
-| [Notificări terțe](../NOTICE.md) | Atribuire și licențe |
+| [Notificări terțe](LEGAL.ro.md) | Atribuire și licențe |
 
 ## Prezentări conservate
 
@@ -51,6 +54,6 @@ Refacerea paginii nu elimină istoricul intervențiilor, testele, dovezile brute
 
 ## Catalog hardware și registrul patch-urilor (2026-12-06)
 
-[Profiluri și dovezi](hardware-profiles/README.ro.md) · [Rețete R0](patch-registry/PATCHES.ro.md) · [Cronologie și galerie](PROJECT-JOURNEY.ro.md)
+[Profiluri și dovezi](hardware-profiles/README.ro.md) · [Registrul patch-urilor](patch-registry/PATCHES.ro.md) · [Cronologie și galerie](PROJECT-JOURNEY.ro.md)
 
 Separă catalogul de pachetele acceptate. Nu declara suport sau import executabil pe baza unei surse externe.

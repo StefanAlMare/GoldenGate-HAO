@@ -1,5 +1,7 @@
 # Golden Gate A pe MacBookPro9,1
 
+[English](INDEX.en.md)
+
 Construcția inițială a folosit HAO `6bd75aab112d1078acd8e75180eb510672461365` și macOS Golden `26B131`. Pentru etapele 2–4 s-au regăsit bonurile originale și modificările de profil păstrate în Git, la `0b3d86a`. Pentru etapele 5–13 s-au regăsit 24 de scripturi istorice, inclusiv variantele intermediare, și două patch-uri de text.
 
 | Etapă | Ce consemnează bonul | Sursa de urmărit |

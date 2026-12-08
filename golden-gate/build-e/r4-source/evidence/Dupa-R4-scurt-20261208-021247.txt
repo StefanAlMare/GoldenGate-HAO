@@ -1,0 +1,89 @@
+GG_SNAPD4 start 2026-12-08 02:12:47 mod scurt
+[02:12:47] verific MacBook-ul prin SSH
+[02:13:20] pornit pe MacBook (pid 926); aștept prima linie (maximum 30 s)
+[02:13:25] test de viață trecut
+VIATA_SNAPD4 2026-12-08 02:13:20 pid 926
+[02:13:20] === pas 0: snapshot, fișiere instalate, definiții, autentificare (≤60 s)
+[02:13:21] pornit la: 2026-12-08 02:06:48; uptime: up 7 mins, 1 user, load averages: 239,49 114,62 46,98; mod: scurt
+[02:13:22] snapshot de pornire: 0EAC206B-REDACTED (așteptat: 0EAC206B-REDACTED)
+[02:13:22] PASS  pornit pe snapshotul R4 0EAC206B-REDACTED
+[02:13:22] PASS  libhao-R3-neschimbat instalat (libhao.dylib = d8a7b8c54ca0d356)
+[02:13:23] PASS  identitate instalat (libhao_identity.dylib = 0c8c395f7f5b69c2)
+[02:13:23] PASS  K1f-bc instalat (libGGKeplerFramebuffer.dylib = 57b07924b3696b8d)
+[02:13:23] PASS  ingress-R4 instalat (libGGMetalABIIngress.dylib = c79544cf09074d2b)
+[02:13:23] PASS  lansatorul hao neschimbat (d838eee0)
+[02:13:23] PASS  if/: cele 9 unități neschimbate
+[02:13:23] definiții pe Data: 26B131-1.haodefs 26B131-2.haodefs 26B131-3.haodefs 26B131-4.haodefs (cea mai mare: 4)
+[02:13:24] PASS  definiții: 26B131-4 fam (577094c7) e revizia activă
+[02:13:24] PASS  26B131-3 (9560842e) păstrată neschimbată
+[02:13:24] PASS  rândul ifunit 21acabfa din 26B131-4 = unitatea fam d6a9d814 (Dock + 42 funcții SkyLight, printre care RTL)
+[02:13:24]     /Library/Application Support/hao/definitions/26B131-4.haodefs: accepted: format 1, build 26B131, version 4
+[02:13:24] PASS  libhao instalat acceptă 26B131-4 (hao --defs-check)
+[02:13:24] utilizator la consolă: alex
+[02:13:24] PASS  autentificare: sesiune deschisă (alex la consolă)
+[02:13:24] PASS  proces viu: WindowServer
+[02:13:25] PASS  proces viu: loginwindow
+[02:13:25] PASS  proces viu: Dock
+[02:13:25] PASS  proces viu: Finder
+[02:13:25] PASS  proces viu: SystemUIServer
+[02:13:25] PASS  proces viu: ControlCenter
+[02:13:29] sistem /dev/disk3s2, Data /dev/disk3s1, container disk3; Volume Group: 6EE3990C-REDACTED / 6EE3990C-REDACTED
+[02:13:29] PASS  A: System și Data în același APFS Volume Group (6EE3990C-REDACTED)
+[02:13:29] NOT_VERIFIED  B: snapshoturile nu se pot lista fără root (3E52E2F0)
+[02:13:30] NOT_VERIFIED  B: snapshoturile nu se pot lista fără root (90FEAB55)
+[02:13:30] NOT_VERIFIED  B: snapshoturile nu se pot lista fără root (BE08ECE5)
+[02:13:30] NOT_VERIFIED  B: EFI, OCLP/PSP (inclusiv payload-urile protejate), Cryptex și fișierele Apple se citesc doar ca root: verificate de tranzacție la pasul [E] (raportul Snap-R4--apply), nu în această sesiune
+[02:13:32] WindowServer pid 178; ecranul e pe: NVIDIA GeForce GT 650M
+[02:13:32] 
+[02:13:33] === pas 1: crash-uri de la pornire, refuzuri HAO, jurnalul modulelor R4 (≤90 s)
+[02:13:35] PASS  WindowServer: 0 crash-uri de la pornire
+[02:13:35] PASS  loginwindow: 0 crash-uri de la pornire
+[02:13:35] PASS  ControlCenter: 0 crash-uri de la pornire
+[02:13:35] PASS  Dock: 0 crash-uri de la pornire
+[02:13:35] PASS  MenuBarAgent: 0 crash-uri de la pornire
+[02:13:35] PASS  nsurlsessiond: 0 crash-uri de la pornire (GG-ISS-027)
+[02:14:01]   linii HAO refuz/thunk/ifunit în jurnal: 2
+[02:14:01] PASS  niciun refuz „thunk pair not loaded”
+[02:14:26]   linii ale modulelor R4 în jurnal de la pornire: 181
+[02:14:26] PASS  WindowServer: BUFCOH armat (ingress R4)
+[02:14:26]      armed lifecycle=1 cap=262144 devices=0 buffers=0 blits=0
+[02:14:26] PASS  WindowServer: cârligele BUFCOH puse pe NVMTLDevice
+[02:14:26]     WindowServer GG_BUFCOH skip_didModifyRange: 1 linii (se jurnalizează doar primele 12 evenimente)
+[02:14:26]     WindowServer GG_BUFCOH skip_synchronizeResource: 0 linii (se jurnalizează doar primele 12 evenimente)
+[02:14:26]     WindowServer GG_BUFCOH shared: 11 linii (se jurnalizează doar primele 12 evenimente)
+[02:14:26] PASS  WindowServer: garda camerei WSG r2 instalată (din ingress-ul R4)
+[02:14:26]     procese cu BUFCOH armat: MenuBarAgent×2; iconservicesagent×2; WindowServer×1; WeatherMenu×1; TextInputMenuAgent×1; talagentd×1; SystemUIServer×1; System×1; 
+[02:14:26]     procese cu TexGuard armat: com.apple.dock.extra ControlCenter Finder iconservicesagent Installer loginwindow MenuBarAgent NotificationCenter 
+[02:14:26] INFO  BUFCOH armat în 18 procese de la pornire
+[02:14:26] 
+[02:14:26] === pas 2: orientarea (GG-ISS-004)
+[02:14:38]     RTL arm64 import_murdar=0/300 dlsym_murdar=0/300 citit_RTL=0/300 exemplu=0x00000000 | tema_murdar=0/300 | mod=import
+[02:14:38]   3/3 rulări; murdar: import 0/900, dlsym 0/900; citit RTL 0/900; unitatea: 50 records, 35 at their addresses
+[02:14:38] PASS  orientare: SkyLight RTL curat la arm64 prin HAO instalat (0/900 murdar, 0/900 RTL; GG-ISS-004)
+[02:14:38] PASS  unitatea fam din 26B131-4 încărcată (50 records, 35 at their addresses)
+[02:14:38] 
+[02:14:38] === pas 6: Dock (_CPSEqualProcess prin HAO instalat, unitatea fam)
+[02:14:47]   16 perechi (procese: 0x2002 0xd00d 0xe00e 0x32032 ); greșeli: 0; unitate: 50 records, 35 at their addresses
+[02:14:47] PASS  Dock: _CPSEqualProcess corect prin HAO instalat (16 perechi, 0 greșeli; GG-ISS-013)
+[02:14:47] PASS  Dock: unitatea fam din 26B131-4 încărcată (50 records, 35 at their addresses)
+[02:14:47] 
+[02:14:47] === pas 8: AOT (neatins de R4) și încărcarea
+[02:14:47] marker auto-aot.done: libhao 62007fa88a313058a8a65fa821fb57b4
+[02:14:47]   cache-uri .aot: 958; v10 libhao 62007FA8: 958
+[02:14:47] PASS  AOT neatins: markerul rămâne pentru libhao R3 (62007FA8), cache-urile v10 rămân valabile (libhao neschimbat în R4)
+[02:14:47] PASS  nsurlsessiond: 0 crash-uri în 7 min de la pornire
+[02:14:47] PASS  WindowServer: 0 crash-uri pe toată proba
+[02:14:47]   load:  72,29 91,92 44,75 ; uptime: up 8 mins, 1 user, load averages: 72,29 91,92 44,75
+[02:14:47]     top:  91,8 /Applications/IORegistryExplorer.app/Contents/MacOS/IORegistryExplorer
+[02:14:48]     top:  55,8 /usr/bin/powermetrics
+[02:14:48]     top:   9,9 /usr/libexec/sysmond
+[02:14:48]     top:   8,5 /Applications/AppleMonitorCenter.app/Contents/MacOS/AppleMonitorCenter
+[02:14:48]     top:   3,6 /usr/libexec/locationd
+[02:14:48] 
+[02:14:48] REZULTAT R4-DUPA (scurt): PASS=36 FAIL=0 INFO=1 NOT_VERIFIED=4
+[02:14:48] arhivez dovezile
+[02:14:48] dovezi: 12 KB
+[02:14:48] GG_SNAPD4_REMOTE_END
+[02:14:49] dovezi copiate: /Users/OWNER/Desktop/Golden/GG-SNAPSHOT-R4/rapoarte/Dovezi-Dupa-R4-scurt-20261208-021247.tgz
+curățare MacBook: ZERO LEFTOVERS (în afară de ~/Developer/GG-R3, păstrat până la curățarea aprobată)
+GG_SNAPD4_END 2026-12-08 02:14:49

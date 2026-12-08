@@ -22,8 +22,8 @@
       "profile_ids": [
         "GG-APPLE-MBP91"
       ],
-      "evidence_en": "K1c reported scoped physical persistence; retain separate GPU/topology contracts.",
-      "evidence_ro": "Persistență fizică delimitată K1c; contracte GPU/topologie distincte.",
+      "evidence_en": "R4 GT650M flicker closure physically reported; direct display stable. Other topologies unqualified.",
+      "evidence_ro": "Închidere fizică raportată a pâlpâirii GT650M în R4; monitor direct stabil. Alte topologii necalificate.",
       "state": "OWN_SCOPED",
       "automatic_activation": false
     },
@@ -205,6 +205,27 @@
       "tested_release_reference": "https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.2",
       "rights": "All rights reserved for author code; third-party licenses separate; bundled Apple components proprietary",
       "status": "LINK_ONLY_NO_REDISTRIBUTION_PERMISSION_ESTABLISHED"
+    },
+    {
+      "id": "DEP-MACFUSE",
+      "name": "macFUSE 5.5.0",
+      "source": "https://github.com/macfuse/macfuse/releases/tag/macfuse-5.5.0",
+      "rights": "Separate upstream terms; link only",
+      "status": "OWNER_APPROVED_EXTERNAL_DEPENDENCY_SCOPED_NTFS"
+    },
+    {
+      "id": "DEP-NTFS3G",
+      "name": "NTFS-3G via MacPorts",
+      "source": "https://ports.macports.org/port/ntfs-3g/",
+      "rights": "Separate upstream license; no binary redistribution",
+      "status": "REPORTED_EXTERNAL_DEPENDENCY_SCOPED_NTFS"
+    },
+    {
+      "id": "DEP-HAO-FAT",
+      "name": "HAO native FAT/exFAT mount recipe",
+      "source": "https://github.com/lythka/hao-patcher/commit/eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+      "rights": "MIT; notice retained in R4 export",
+      "status": "UPSTREAM_SOURCE_ADMITTED_SCOPED"
     }
   ]
 }

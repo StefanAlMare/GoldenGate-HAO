@@ -1,0 +1,96 @@
+GG_SNAPD3 start 2026-12-07 19:06:01 mod scurt
+[19:06:01] verific MacBook-ul prin SSH
+[19:06:05] pornit pe MacBook (pid 9619); aștept prima linie (maximum 30 s)
+[19:06:10] test de viață trecut
+VIATA_SNAPD3 2026-12-07 19:06:05 pid 9619
+[19:06:05] === pas 0: snapshot, fișiere instalate, definiții, autentificare (≤60 s)
+[19:06:05] pornit la: 2026-12-07 17:32:31; uptime: up  1:34, 1 user, load averages: 1,71 2,70 2,84; mod: scurt
+[19:06:05] snapshot de pornire: 3E52E2F0-REDACTED (așteptat: 3E52E2F0-REDACTED)
+[19:06:05] PASS  pornit pe snapshotul R3 3E52E2F0-REDACTED
+[19:06:06] PASS  libhao-R3-full instalat (libhao.dylib = d8a7b8c54ca0d356)
+[19:06:06] PASS  identitate instalat (libhao_identity.dylib = 0c8c395f7f5b69c2)
+[19:06:06] PASS  K1e instalat (libGGKeplerFramebuffer.dylib = c3d4a1cdadd842d3)
+[19:06:06] PASS  WSG-r2 instalat (libGGMetalABIIngress.dylib = 97dc51c765677741)
+[19:06:06] PASS  lansatorul hao neschimbat (d838eee0)
+[19:06:06] PASS  if/: cele 9 unități neschimbate
+[19:06:06] definiții pe Data: 26B131-1.haodefs 26B131-2.haodefs 26B131-3.haodefs (cea mai mare: 3)
+[19:06:06] PASS  definiții: 26B131-3 (9560842e) e revizia activă
+[19:06:06]     /Library/Application Support/hao/definitions/26B131-3.haodefs: accepted: format 1, build 26B131, version 3
+[19:06:06] PASS  libhao R3 acceptă 26B131-3 (hao --defs-check)
+[19:06:06] utilizator la consolă: alex
+[19:06:06] PASS  autentificare: sesiune deschisă (alex la consolă)
+[19:06:06] PASS  proces viu: WindowServer
+[19:06:06] PASS  proces viu: loginwindow
+[19:06:06] PASS  proces viu: Dock
+[19:06:06] PASS  proces viu: Finder
+[19:06:06] PASS  proces viu: SystemUIServer
+[19:06:07] PASS  proces viu: ControlCenter
+[19:06:07] WindowServer pid 177
+[19:06:07] 
+[19:06:07] === pas 1: crash-uri de la pornire și refuzuri HAO (≤90 s)
+[19:06:07]   crash-uri de la pornire: com.apple.cmio.registerassistantservice = 1
+[19:06:07]     com.apple.cmio.registerassistantservice-2026-12-07-185339.ips: "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "CFRunLoopRun" "start" "_pthread_keys" "_pthread_tsd_cleanup" "_pthread_exit" "_pthread_wqthread_exit" "_pthread_wqthread" "start_wqthread" 
+[19:06:07] PASS  WindowServer: 0 crash-uri de la pornire
+[19:06:07] PASS  loginwindow: 0 crash-uri de la pornire
+[19:06:07] PASS  ControlCenter: 0 crash-uri de la pornire
+[19:06:07] PASS  Dock: 0 crash-uri de la pornire
+[19:06:07] PASS  nsurlsessiond: 0 crash-uri de la pornire (GG-ISS-027)
+[19:06:46] (puls) 0m31s fără linii noi, total 0 min | pas: PASS  nsurlsessiond: 0 crash-uri de la pornire (GG-ISS-027) | activ: log 00:39 98,7%;  | load: 2,26 2,71 2,84
+[19:07:13]   linii HAO refuz/thunk/ifunit în jurnal: 3
+[19:07:13]        1 process="findmylocateagent"
+[19:07:13] PASS  niciun refuz „thunk pair not loaded”
+[19:07:13] 
+[19:07:13] === pas 3s: WeatherMenu exersat la cerere
+[19:07:14] WeatherMenu înainte: 
+
+>>> Deschide vremea din bara de meniu sus (clic pe vreme/temperatură; dacă nu e acolo, adaug-o din Centrul de control sau deschide widgetul Vremea) și uită-te 10 s la prognoză. Apoi Enter. (o = se deschide și arată vremea, n = nu se deschide sau e gol, c = s-a închis, s = n-am de unde s-o deschid) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [19:08:07] răspuns Alex (WMENU): o
+[19:08:07] (puls) 0m50s fără linii noi, total 1 min | pas: @@ASK WMENU Deschide vremea din bara de meniu sus (clic pe vreme/temperatură; dacă nu e ac | activ: nimic în afară de script | load: 1,82 2,48 2,74
+[19:08:07] răspuns Alex (WMENU): o
+[19:08:12] WeatherMenu după: 
+[19:08:14] PASS  WeatherMenu RECONFIRMAT FIZIC: exersat la cerere, arată vremea (Alex), 0 crash-uri
+[19:08:14] 
+[19:08:14] === pas 5s: Xcode ⌘B
+
+>>> În Xcode deschide proiectul tău de test și apasă ⌘B. Build Succeeded? (o = da, x = eroare, s = sar peste) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [19:08:50] răspuns Alex (XCODE): Xcode se deschide, dar proiectul de test nu mai există.
+[19:08:51] (puls) 0m33s fără linii noi, total 2 min | pas: @@ASK XCODE În Xcode deschide proiectul tău de test și apasă ⌘B. Build Succeeded? (o = da, | activ: nimic în afară de script | load: 1,52 2,30 2,66
+[19:08:51] răspuns Alex (XCODE): Xcode se deschide dar proiectul de test 
+[19:08:51] INFO  Xcode ⌘B: nefăcut, NU se declară reconfirmat
+[19:08:51] PASS  nsurlsessiond stabil: 0 crash-uri în 96 min de la pornire (GG-ISS-027, a doua pornire)
+[19:08:51] 
+[19:08:51] === pas 9: Dock (_CPSEqualProcess prin HAO instalat)
+[19:08:59]     hao[hao:10376]: definitions file /Library/Application Support/hao/definitions/26B131-3.haodefs: 3 ifunit rows
+[19:08:59]     hao[hao:10376]: interface unit 21acabfab6cc3ec9a3cf6d4d6b637f5a from the definitions file (/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight): 8 records, 4 at their addresses
+[19:08:59]   16 perechi (procese: 0x2002 0x21021 0x7007 0xa00a ); greșeli: 0; unitate: 351 records, 351 at their addresses
+[19:08:59] PASS  Dock: _CPSEqualProcess corect prin HAO instalat (16 perechi, 0 greșeli; GG-ISS-013)
+[19:08:59] INFO  Dock: linia unității: 351 records, 351 at their addresses
+
+>>> Deschide pe rând 5 aplicații din Dock (ex.: Calendar, Notițe, Calculator, Previzualizare, Găsire), apoi Enter. Biluța rămâne sub fiecare și iconița nu mai sare? (o = da, b = biluțe dispar, s = iconița sare) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [19:09:21] răspuns Alex (DOCK): o
+[19:09:22] răspuns Alex (DOCK): o
+[19:09:22] PASS  Dock: biluțele rămân (Alex)
+
+>>> Ține Cmd+Tab: apar toate aplicațiile deschise? (o = da, l = lipsesc unele) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [19:09:36] răspuns Alex (CMDTAB): o
+[19:09:37] răspuns Alex (CMDTAB): o
+[19:09:37] PASS  Cmd+Tab complet (Alex)
+[19:09:37] 
+[19:09:37] === pas 10: AOT și performanța
+[19:09:37] marker auto-aot.done: libhao 62007fa88a313058a8a65fa821fb57b4
+[19:09:38]   cache-uri .aot: 958; v10 libhao 62007FA8: 958
+[19:09:38] PASS  AOT v10: regenerarea automată s-a încheiat pentru libhao R3 (62007FA8) ⇒ stare STABILIZATĂ
+[19:09:38]   load:  1,85 2,30 2,64 ; uptime: up  1:37, 1 user, load averages: 1,85 2,30 2,64
+[19:09:38]     top:  13,9 /Applications/AppleMonitorCenter.app/Contents/MacOS/AppleMonitorCenter
+[19:09:38]     top:  10,8 /usr/libexec/sysmond
+[19:09:38]     top:   8,9 /usr/libexec/locationd
+[19:09:38]     top:   3,0 /usr/libexec/airportd
+[19:09:38]     top:   1,5 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+[19:09:38] 
+[19:09:38] REZULTAT R3-DUPA (scurt): PASS=28 FAIL=0 INFO=2
+[19:09:38] arhivez dovezile
+[19:09:38] dovezi: 12 KB
+[19:09:38] GG_SNAPD3_REMOTE_END
+[19:09:42] dovezi copiate: /Users/OWNER/Desktop/Golden/GG-SNAPSHOT-R3/rapoarte/Dovezi-Dupa-R3-scurt-20261207-190601.tgz
+curățare MacBook: ZERO LEFTOVERS (în afară de ~/Developer/GG-R3, păstrat până la acceptanță)
+GG_SNAPD3_END 2026-12-07 19:09:42

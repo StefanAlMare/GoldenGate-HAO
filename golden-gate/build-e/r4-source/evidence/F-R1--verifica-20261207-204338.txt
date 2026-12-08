@@ -1,0 +1,33 @@
+[20:44:12] GG-FSKIT-F-R1 --verifica · 2026-12-07 20:44:12 · uid 501
+[20:44:12] INFO  /Library/Preferences/FeatureFlags/Domain/FSKit.plist sha=b7dc0af3576bef7d8e19f4bfd238b2e11fb2215d69686cebcc189b76f7d6fa1b root:wheel 644
+[20:44:12] INFO  /Library/Preferences/FeatureFlags/Domain/DiskArbitration.plist sha=1f75b871fe6e00ac32d1e269f7e831078dd7993c1e10cc6e9c1370cddca4b947 root:wheel 644
+[20:44:12] INFO  /Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist sha=10c4befe17025b25770cf532d6f56bf0df921346d5e231afb2d4e62c8dfe5082 root:wheel 644
+[20:44:12] INFO  fstab sha=115348242c23c1b0a9f4dadf6951148e64d04722fe4907f33924b8c6ca98d3e6
+[20:44:12]       fstab activ: UUID=E5B6F154-REDACTED none auto ro,noauto 0 0
+[20:44:12]       fstab suspendat: #GG-F-R1 UUID=28514C67-REDACTED none auto ro,noauto 0 0
+[20:44:12] INFO  chei: msdosUseFSKitModule=false FSKitModulesProbe=false DAMountMethod=kext
+[20:44:15] PASS  de la boot: fără „Skipping msdos.fs/exfat.fs”
+[20:44:32]       /dev/disk4s1 on /Volumes/GGFAT32 (msdos, local, nodev, nosuid, noowners, mounted by OWNER)
+[20:44:32] PASS  msdos montat prin DA cu driverul kernel (msdos)
+[20:44:32] PASS  msdos scriere/citire pe imaginea de test
+[20:44:42] PASS  msdos demontat
+[20:44:54]       /dev/disk4s1 on /Volumes/GGEXFAT (exfat, local, nodev, nosuid, noowners, mounted by OWNER)
+[20:44:54] PASS  exfat montat prin DA cu driverul kernel (exfat)
+[20:44:54] PASS  exfat scriere/citire pe imaginea de test
+[20:45:02] PASS  exfat demontat
+[20:45:02]    Volumele reale (montare naturală, fără limitările noastre):
+[20:45:03] PASS  diskutil list răspunde (DA nu e blocat)
+[20:45:04] INFO  disk0s1 msdos (EFI) MONTAT: /dev/disk0s1 on /Volumes/EFI (msdos, asynchronous, local, nodev, nosuid, noowners)
+[20:45:05] INFO  disk0s3 ntfs (Microsoft Basic Data) NEMONTAT
+[20:45:07] INFO  disk0s6 exfat (Microsoft Basic Data) MONTAT: /dev/disk0s6 on /Volumes/Backup (exfat, asynchronous, local, noowners)
+[20:45:07] PASS  disk0s6 exfat montat natural prin driverul kernel
+[20:45:10] INFO  disk2s1 EFI nemontat (normal: EFI nu se montează automat; test manual cu ESP Mounter/Hackintool/diskutil)
+[20:45:15]       kext:   202    1 0xffffff7f9712d000 0xbf77     0xbf77     com.apple.filesystems.exfat (1.4) 6DC2CED5-REDACTED <9 8 7 6 3 1>
+[20:45:15]       kext:   206    1 0xffffff7f97144000 0xd2f0     0xd2f0     com.apple.filesystems.msdosfs (1.10) A0BA2BFD-REDACTED <9 8 7 6 3 1>
+[20:45:19] FAIL  RAM disk
+[20:45:19] INFO  EFI internă disk0s1 vizibilă; montarea ei se face manual (ESP Mounter/Hackintool/diskutil), nu aici
+[20:45:19]       ps:   137 Ss   /usr/libexec/diskarbitrationd
+[20:45:19]       ps:   205 Ss   /usr/libexec/fskitd
+[20:45:19]       montări APFS: 7
+[20:45:19] VERDICT F-R1 --verifica · PASS 9 · FAIL 1 · INFO 10
+[20:45:19] GG_F_END

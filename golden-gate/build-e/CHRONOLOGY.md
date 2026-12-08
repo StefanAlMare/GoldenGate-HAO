@@ -2,7 +2,7 @@
 
 **English** · [Română](CHRONOLOGY.ro.md) · [Build E](README.md) · [Register](../governance/ISSUES.md)
 
-Checkpoint 7 December 2026, 16:35 EET (R3). Times are Romanian local time when specified; approximate dates are not converted into invented timestamps. Failed attempts and historical results are retained; recent E receipts are executor/owner reports, not published raw logs.
+Checkpoint 8 December 2026 (R4). Times are Romanian local time when specified; approximate dates are not converted into invented timestamps. Failed attempts and historical results are retained; recent E receipts are executor/owner reports, not published raw logs.
 
 | Date | Stage | Result and limits |
 |---|---|---|
@@ -32,7 +32,10 @@ Checkpoint 7 December 2026, 16:35 EET (R3). Times are Romanian local time when s
 | 2026-12-07 11:38–15:25 EET | R3 qualification | Owner approves upstream with proven repairs; private build 25/0, MODA 20/0, AGGSPI 12/0, NSURL 14/0, Python 15/0, Dock 14/0; preflight PASS. |
 | 2026-12-07 15:40–16:35 EET | R3 physical | 3E52E2F0 boot/login, 51 PASS / 2 script FAIL / 4 INFO; 958 AOT v10; 16 local active interventions, 3 candidates. [R3 checkpoint](CHECKPOINT-20261207-R3.md). |
 | 2026-12-07, export 18:45 EET | R3 source publication | Original archive 300/300 checks; exact five-patch series reproduces base/core/full source trees offline. Reviewed modules, definitions, tests and sanitized receipts published with explicit lowerer/rebuild gaps; R4 candidates remain separate. [Sources](r3-source/README.md). |
+| 2026-12-07–08 | R3 / storage | Second boot 28 PASS/0 FAIL. Native-driver FAT/exFAT mounting and owner-approved macFUSE/ntfs-3g NTFS integration. BOOTCAMP read-write confirmed; USB/eject and native FSKit remain separate. |
+| 2026-12-08 | R4 / physical hardware | Two boots, NVIDIA no flicker for 80 s, 0/59 temporal frames, orientation 10/10, Xcode Command+B 140.1 s. Runtime and AOT retained. 60/3/7/5 and 36/0/1/4 in PASS/FAIL/INFO/NOT_VERIFIED order. [Evidence](CHECKPOINT-20261208-R4.md). |
+| 2026-12-08 | R5 / research | DSGUARD and G5 privately qualified, not installed; AirDrop/GENRES-BARE open. Cryptex verification and coherent recovery are gates for the next transaction. [R4 sources](r4-source/README.md). |
 
 [K1c technical dossier](ICON-PERSISTENCE-K1c.md).
 
-**Historical public references:** [A/B](../ISTORIC-A-B.md) · [B ledger](../REGISTRU-TEHNIC-B.md) · [C chronology](../build-c/CHRONOLOGY.md) · [C Weather](../build-c/WEATHER-MENUBAR-20261125.md) · [GG-I07](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md).
+**Historical public references:** [A/B](../ISTORIC-A-B.en.md) · [B ledger](../REGISTRU-TEHNIC-B.en.md) · [C chronology](../build-c/CHRONOLOGY.md) · [C Weather](../build-c/WEATHER-MENUBAR-20261125.md) · [GG-I07](../milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md).

@@ -1,0 +1,235 @@
+GG_VREME_R2_P3 start 2026-12-08 02:15:12
+=== pas 0: verificări
+  sursă DSGuard.m 42db0a05e4f877b5
+  sursă dsfprintf.c 4fe7e9fe120dffcb
+  sursă dsprobe.m 498885bde1e748af
+[02:15:20] sistem: 27.2.1 (26B131); snapshot 0EAC206B-REDACTED
+[02:15:20] K1f instalat: 57b07924b3696b8d (R4 = 57b07924b3696b8d); libmetal-framebuffer 50d01dadc4be156f
+[02:15:20] === pas 1: construire pe MacBook
+[02:15:40]   candidat: construit, sha d24e57100cac7d9e; exporturi: _gg_hao_dsguard_install _gg_hao_dsguard_pass_stats _gg_hao_dsguard_state _gg_hao_dsguard_stats 
+[02:15:40]   avertismente: 2
+[02:15:54]   dsprobe construit
+[02:15:54] === pas 2: matricea (fiecare caz ≤40 s)
+[02:15:54] --- GPU intel
+[02:15:55]   PASS  ctl-intel: abort (semnal 6); fără rezultat — failed assertion `Render Pipeline Descriptor Validation must match. 
+[02:15:55]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:15:55]   PASS  ctlk-intel: abort (semnal 6); fără rezultat — failed assertion `Render Pipeline Descriptor Validation must match. 
+[02:15:55]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:15:57]   PASS  pipe0-intel: rc=0; PASS
+[02:15:57]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:15:57]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:15:57]         DS DESEN separat samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:15:57]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=1 pass_skip=0 commandbuffers=1
+[02:15:57]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:15:57]         GG_DSGUARD combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:15:57]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:15:57]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:15:57]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:15:57]         GG_DSGUARD pass_combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=2/2 store=0/0
+[02:15:59]   PASS  pipe-intel: rc=0; PASS
+[02:15:59]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:15:59]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:15:59]         DS DESEN separat samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:15:59]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=1 pass_skip=0 commandbuffers=1
+[02:15:59]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:15:59]         GG_DSGUARD combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:15:59]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:15:59]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:15:59]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:15:59]         GG_DSGUARD pass_combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=2/2 store=0/0
+[02:15:59]   PASS  comb-intel: rc=0; PASS
+[02:15:59]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:15:59]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:15:59]         DS DESEN combinat samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:15:59]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=0 pass_skip=0 commandbuffers=1
+[02:15:59]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:15:59]         GG_DSGUARD combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:15:59]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:15:59]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:15:59]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:00]   PASS  msaa-intel: rc=0; PASS
+[02:16:00]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:16:00]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:00]         DS DESEN separat samples=4 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:00]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=1 pass_skip=0 commandbuffers=1
+[02:16:00]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:00]         GG_DSGUARD combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 samples=4 label=gg-dsprobe
+[02:16:00]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:00]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:00]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:00]         GG_DSGUARD pass_combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 64x64 samples=4 load=2/2 store=0/0
+[02:16:00]   PASS  msaac-intel: rc=0; PASS
+[02:16:00]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:16:00]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:00]         DS DESEN combinat samples=4 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:00]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=0 pass_skip=0 commandbuffers=1
+[02:16:00]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:00]         GG_DSGUARD combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 samples=4 label=gg-dsprobe
+[02:16:00]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:00]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:00]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:00]   PASS  load-intel: rc=0; PASS
+[02:16:00]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:16:00]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:00]         DS DESEN separat 2pass samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:00]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=2 pass_skip=0 commandbuffers=1
+[02:16:00]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:00]         GG_DSGUARD combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:16:00]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:00]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:00]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:00]         GG_DSGUARD pass_combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=1/1 store=0/0
+[02:16:00]         GG_DSGUARD pass_combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=2/2 store=1/1
+[02:16:01]   PASS  loadm-intel: rc=0; PASS
+[02:16:01]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:16:01]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:01]         DS DESEN separat 2pass samples=4 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:01]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=2 pass_skip=0 commandbuffers=1
+[02:16:01]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:01]         GG_DSGUARD combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 samples=4 label=gg-dsprobe
+[02:16:01]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:01]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:01]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:01]         GG_DSGUARD pass_combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 64x64 samples=4 load=1/1 store=0/0
+[02:16:01]         GG_DSGUARD pass_combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 64x64 samples=4 load=2/2 store=1/1
+[02:16:01]   PASS  par-intel: rc=0; PASS
+[02:16:01]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:16:01]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:01]         DS DESEN separat paralel samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:01]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=1 pass_skip=0 commandbuffers=1
+[02:16:01]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:01]         GG_DSGUARD combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:16:01]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:01]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:01]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:01]         GG_DSGUARD pass_combined class=MTLIGAccelDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=2/2 store=0/0
+[02:16:02]   PASS  neatins-intel: rc=0; PASS (nimic convertit, toate create)
+[02:16:02]         DS GPU Intel HD Graphics 4000 (MTLIGAccelDevice) apple=0
+[02:16:02]         DS neatins depth=252 stencil=0 → creat
+[02:16:02]         DS neatins depth=0 stencil=253 → creat
+[02:16:02]         DS neatins depth=260 stencil=260 → creat
+[02:16:02]         DS neatins depth=0 stencil=0 → creat
+[02:16:02]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:02]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:02]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:02]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:02] --- GPU nvidia
+[02:16:02]   PASS  ctl-nvidia: abort (semnal 6); fără rezultat — failed assertion `Render Pipeline Descriptor Validation must match. 
+[02:16:02]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:02]   PASS  ctlk-nvidia: abort (semnal 6); fără rezultat — failed assertion `Render Pipeline Descriptor Validation must match. 
+[02:16:02]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:04]   PASS  pipe0-nvidia: rc=0; PASS
+[02:16:04]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:04]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:04]         DS DESEN separat samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:04]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=1 pass_skip=0 commandbuffers=2
+[02:16:04]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:04]         GG_DSGUARD combined class=NVMTLDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:16:04]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:04]         GG_DSGUARD hooked commandbuffer=NVMTLCommandBuffer paths=22
+[02:16:04]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:04]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:04]         GG_DSGUARD pass_combined class=NVMTLDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=2/2 store=0/0
+[02:16:06]   PASS  pipe-nvidia: rc=0; PASS
+[02:16:06]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:06]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:06]         DS DESEN separat samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:06]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=1 pass_skip=0 commandbuffers=2
+[02:16:06]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:06]         GG_DSGUARD combined class=NVMTLDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:16:06]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:06]         GG_DSGUARD hooked commandbuffer=NVMTLCommandBuffer paths=22
+[02:16:06]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:06]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:06]         GG_DSGUARD pass_combined class=NVMTLDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=2/2 store=0/0
+[02:16:06]   PASS  comb-nvidia: rc=0; PASS
+[02:16:06]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:06]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:06]         DS DESEN combinat samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:06]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=0 pass_skip=0 commandbuffers=2
+[02:16:07]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:07]         GG_DSGUARD combined class=NVMTLDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:16:07]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:07]         GG_DSGUARD hooked commandbuffer=NVMTLCommandBuffer paths=22
+[02:16:07]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:07]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:07]   PASS  msaa-nvidia: rc=0; PASS
+[02:16:07]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:07]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:07]         DS DESEN separat samples=4 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:07]         DS STAT după desen fixed=4 seen=17 devices=2 pass_combined=1 pass_skip=0 commandbuffers=2
+[02:16:07]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:07]         GG_DSGUARD combined class=NVMTLDevice depth=252 stencil=253 -> 260 samples=4 label=gg-dsprobe
+[02:16:07]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:07]         GG_DSGUARD hooked commandbuffer=NVMTLCommandBuffer paths=22
+[02:16:07]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:07]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:07]         GG_DSGUARD pass_combined class=NVMTLDevice depth=252 stencil=253 -> 260 64x64 samples=4 load=2/2 store=0/0
+[02:16:07]   PASS  msaac-nvidia: rc=0; PASS
+[02:16:07]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:07]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:07]         DS DESEN combinat samples=4 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:07]         DS STAT după desen fixed=4 seen=17 devices=2 pass_combined=0 pass_skip=0 commandbuffers=2
+[02:16:07]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:07]         GG_DSGUARD combined class=NVMTLDevice depth=252 stencil=253 -> 260 samples=4 label=gg-dsprobe
+[02:16:07]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:07]         GG_DSGUARD hooked commandbuffer=NVMTLCommandBuffer paths=22
+[02:16:07]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:07]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:08]   PASS  load-nvidia: rc=0; PASS
+[02:16:08]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:08]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:08]         DS DESEN separat 2pass samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:08]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=2 pass_skip=0 commandbuffers=2
+[02:16:08]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:08]         GG_DSGUARD combined class=NVMTLDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:16:08]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:08]         GG_DSGUARD hooked commandbuffer=NVMTLCommandBuffer paths=22
+[02:16:08]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:08]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:08]         GG_DSGUARD pass_combined class=NVMTLDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=1/1 store=0/0
+[02:16:08]         GG_DSGUARD pass_combined class=NVMTLDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=2/2 store=1/1
+[02:16:08]   PASS  loadm-nvidia: rc=0; PASS
+[02:16:08]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:08]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:08]         DS DESEN separat 2pass samples=4 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:08]         DS STAT după desen fixed=4 seen=17 devices=2 pass_combined=2 pass_skip=0 commandbuffers=2
+[02:16:08]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:08]         GG_DSGUARD combined class=NVMTLDevice depth=252 stencil=253 -> 260 samples=4 label=gg-dsprobe
+[02:16:08]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:08]         GG_DSGUARD hooked commandbuffer=NVMTLCommandBuffer paths=22
+[02:16:08]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:08]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:08]         GG_DSGUARD pass_combined class=NVMTLDevice depth=252 stencil=253 -> 260 64x64 samples=4 load=1/1 store=0/0
+[02:16:08]         GG_DSGUARD pass_combined class=NVMTLDevice depth=252 stencil=253 -> 260 64x64 samples=4 load=2/2 store=1/1
+[02:16:09]   PASS  par-nvidia: rc=0; PASS
+[02:16:09]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:09]         DS căi: sync_opt=1 sync_err=1 async=1 async_opt=1; descriptorul aplicației după: depth=252 stencil=253 (neschimbat = 252/253)
+[02:16:09]         DS DESEN separat paralel samples=1 stânga=0,255,0 (verde) dreapta=255,255,255 (alb) → CORECT
+[02:16:09]         DS STAT după desen fixed=4 seen=4 devices=2 pass_combined=1 pass_skip=0 commandbuffers=2
+[02:16:09]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:09]         GG_DSGUARD combined class=NVMTLDevice depth=252 stencil=253 -> 260 samples=1 label=gg-dsprobe
+[02:16:09]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:09]         GG_DSGUARD hooked commandbuffer=NVMTLCommandBuffer paths=22
+[02:16:09]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:09]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:09]         GG_DSGUARD pass_combined class=NVMTLDevice depth=252 stencil=253 -> 260 64x64 samples=1 load=2/2 store=0/0
+[02:16:09]   PASS  neatins-nvidia: rc=0; PASS (nimic convertit, toate create)
+[02:16:09]         DS GPU NVIDIA GeForce GT 650M (NVMTLDevice) apple=0
+[02:16:09]         DS neatins depth=252 stencil=0 → creat
+[02:16:09]         DS neatins depth=0 stencil=253 → creat
+[02:16:09]         DS neatins depth=260 stencil=260 → creat
+[02:16:09]         DS neatins depth=0 stencil=0 → creat
+[02:16:09]         GG_DSGUARD armed r2 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+[02:16:09]         GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+[02:16:09]         GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+[02:16:09]         GG_DSGUARD hooked device=NVMTLDevice paths=2222
+[02:16:09] === rezultat: PASS 22 / FAIL 0
+[02:16:09]   (ctl/ctlk trebuie să CADĂ cu aserția Vremii; pipe = garda pe pipeline cu texturi separate; comb = cu textură combinată;
+[02:16:09]    r2: pipe, msaa, load, loadm, par trebuie CORECT pe ambele GPU (umbra combinată din render pass))
+[02:16:09] --- .ips noi ale probei: 0 (rapoartele căderilor de control se șterg din dosarul probei, nu din sistem)
+[02:16:09] dovezi: 16 KB
+[02:16:09] GG_VR2P3_REMOTE_END
+[02:16:10] dovezi copiate: /Users/OWNER/Desktop/Golden/GG-VREME-R2/rapoarte/Dovezi-VREME-R2-P3-20261208-021512.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_VREME_R2_P3_END 2026-12-08 02:16:10

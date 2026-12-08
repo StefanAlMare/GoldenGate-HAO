@@ -2,7 +2,7 @@
 
 [English](ROADMAP.md) · [GG-ARCH-2.3](ARCHITECTURE.ro.md) · [Instrucțiuni agenți](../../AGENTS.ro.md)
 
-**Referință, 2026-11-30:** dovezi hardware publice până la Build C (2026-11-25) pe MacBookPro9,1: desktop/restart, toolchain x86_64, compilare ARM64/Universal 2, inventar MacPorts 15/173 active, pornirea Vremea și harta mare, orientarea iconurilor baterie/sunet. Vezi [Build C](../build-c/README.ro.md), [cronologia](../build-c/CHRONOLOGY.ro.md), [dosarul tehnic](../ENGINEERING.md). Mini-harta Vremea, iconurile Wi-Fi/Bluetooth, unele căi grafice/de stocare și Control Center rămân deschise în documentația respectivă. Build-urile experimentale ulterioare necesită propriile dovezi; fără afirmație de instalare universală sau OTA validate.
+**Referință, 2026-11-30:** dovezi hardware publice până la Build C (2026-11-25) pe MacBookPro9,1: desktop/restart, toolchain x86_64, compilare ARM64/Universal 2, inventar MacPorts 15/173 active, pornirea Vremea și harta mare, orientarea iconurilor baterie/sunet. Vezi [Build C](../build-c/README.ro.md), [cronologia](../build-c/CHRONOLOGY.ro.md), [dosarul tehnic](../ENGINEERING.ro.md). Mini-harta Vremea, iconurile Wi-Fi/Bluetooth, unele căi grafice/de stocare și Control Center rămân deschise în documentația respectivă. Build-urile experimentale ulterioare necesită propriile dovezi; fără afirmație de instalare universală sau OTA validate.
 
 | Prag | Obiectiv | Criteriu de acceptare | Stadiu |
 |:--|:--|:--|:--|
@@ -65,3 +65,9 @@ Pragurile installer/update publicate anterior rămân deschise conform tabelului
 [Checkpoint R3](../build-e/CHECKPOINT-20261207-R3.ro.md). Al doilea boot R3 și recuperarea coerentă mai întâi; transparențele NVIDIA/Kepler sunt prioritatea grafică imediată. Măsoară descriptorul Vremea la schimbarea stratului, reconciliază G5 și păstrează semantica Metal originală. Apoi orientare, EFI/FAT/exFAT/NTFS, Xcode/SwiftPM, CMIO și sharingd independente, apeluri; cercetarea sigură poate continua în paralel. Strategia USB/APFSVolumeTarget continuă fără atingerea Tahoe intern.
 
 GG-I03: destinație APFSVolumeTarget în constructorul existent, grup Golden Gate separat lângă Tahoe, fără ștergere container; calificare virtuală înaintea testului fizic. Closure al runtime-ului, rețetelor și pachetului USB; protecție Preboot/Recovery și rollback. OTA nativ nevalidat.
+
+## 8 decembrie 2026 — checkpoint R4 și următorii pași
+
+R4: două porniri fizice, corecția flicker NVIDIA, orientarea comenzilor, Command+B și păstrarea AOT. [Checkpoint](../build-e/CHECKPOINT-20261208-R4.ro.md) · [Surse](../build-e/r4-source/README.ro.md). Această acceptanță nu închide GG-I01/I03/I07, installerul universal sau OTA.
+
+R5: califică separat DSGUARD, combinația G5 + identitate, integritatea Cryptex și rollback-ul; fără instalare neautorizată. AirDrop/GENRES-BARE și SwiftPM rămân direcții de cercetare. Protejează R4 și Tahoe. Extinde testele ordinii rețetelor la matricea hardware/set/donator. [Strategia installerului universal](../installer/README.ro.md).

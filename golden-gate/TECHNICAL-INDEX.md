@@ -9,15 +9,18 @@ This index separates detailed engineering records from the public introduction. 
 | Dossier | Contents |
 |---|---|
 | [A/B engineering](ENGINEERING.md) | Hardware, first boot and native service boundaries |
-| [A/B chronology](ISTORIC-A-B.md) · [Repair ledger](REGISTRU-TEHNIC-B.md) | Original attempts, measurements and repairs |
+| [A/B chronology](ISTORIC-A-B.en.md) · [Repair ledger](REGISTRU-TEHNIC-B.en.md) | Original attempts, measurements and repairs |
 | [Build C](build-c/README.md) · [Chronology](build-c/CHRONOLOGY.md) | Clang, Xcode, LTO, MacPorts, Weather, APFS |
 | [Build D and E chronology](build-e/CHRONOLOGY.md) | D-era investigations, E0, dated interventions and milestones |
 | [Build E](build-e/README.md) | Current physical checkpoint, active HAO lineage, evidence scope and recovery |
+| [R4 physical acceptance](build-e/CHECKPOINT-20261208-R4.md) | Observations, limits, reserves and recovery |
+| [R4 sources](build-e/r4-source/README.md) · [Graphics rebuild](build-e/r4-source/BUILD.md) | Exact code, definitions, evidence, verifiable inventory and gaps |
+| [Universal installer](installer/README.md) | Lifecycle architecture, status and acceptance gates |
 | [R3 physical acceptance](build-e/CHECKPOINT-20261207-R3.md) | Reported scope, test results and remaining work |
 | [R3 source availability](build-e/r3-source/README.md) | Sixteen reported active interventions; original series, source modules, evidence and explicit gaps |
 | [Icon persistence — K1c](build-e/ICON-PERSISTENCE-K1c.md) | Dual-GPU initialization, K1/K1b failures, K1c repair and restart/cold-boot evidence |
 | [RT2 runtime reconciliation](milestones/gg-i07/rt2-reconcile-v1/MILESTONE.md) | Historical GG-I07 source-tested prototype; R3 scoped physical update now reported, recovery open |
-| [Original construction archive](etape-a/INDEX.md) | Historical scripts and construction records |
+| [Original construction archive](etape-a/INDEX.en.md) | Historical scripts and construction records |
 | [Photo gallery](GALLERY.md) | Authentic screenshots and their original captions |
 
 ## Current technical progress
@@ -51,6 +54,6 @@ No intervention history, tests, raw evidence, issue IDs or prior engineering rec
 
 ## Hardware catalog and patch registry (2026-12-06)
 
-[Profiles and evidence](hardware-profiles/README.md) · [R0 recipes](patch-registry/PATCHES.md) · [Journey and gallery](PROJECT-JOURNEY.md)
+[Profiles and evidence](hardware-profiles/README.md) · [Patch registry](patch-registry/PATCHES.md) · [Journey and gallery](PROJECT-JOURNEY.md)
 
 Keep catalog entries separate from accepted packages. Do not declare support or executable import from external reports alone.

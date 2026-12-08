@@ -1,0 +1,83 @@
+GG_R4_K1F start 2026-12-07 18:17:16
+=== pas 0: verificări (≤30 s)
+[18:17:16] verific MacBook-ul prin SSH
+[18:17:40] iMac: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+sursă neschimbată: GG-METAL-KEPLER-R1-Candidat/kepler/Encoder.m
+sursă neschimbată: GG-METAL-KEPLER-R1-Candidat/kepler/kepler_log.h
+sursă neschimbată: GG-METAL-KEPLER-R1-Candidat/kepler/frontend.h
+sursă neschimbată: GG-VREME-R1/K1e/WeatherRamp.m
+sursă neschimbată: GG-VREME-R1/K1e/WeatherASTC.m
+sursă neschimbată: GG-VREME-R1/K1e/KeplerHAO.m
+sursă neschimbată: GG-VREME-R1/K1e/gg_at.h
+sursă K1f-tg: TexGuard.m bca114e42b4d3c59
+sursă K1f-tg: KeplerHAO.m 58b2be9ebc91c7b8
+sursă K1f-tg: tgtest.m 387b15a032f027f8
+sursă K1f-tg: k1etest.m e115b689396428be
+KeplerHAO.m K1f = K1e + 2 rânduri (declarația și apelul gărzii), nimic șters
+=== pas 1: construire pe iMac (≤120 s)
+[18:17:44] K1e refăcut = c3d4a1cdadd8 (identic cu cel instalat): construirea e reproductibilă
+[18:17:45] K1f-tg construit: 2e6543bc90ed (136336 octeți); avertismente: 2
+exporturi noi față de K1e: _gg_hao_texguard_install _gg_hao_texguard_stats 
+constructori statici în K1f-tg: 0 (așteptat 0)
+dependențe K1f-tg = K1e (aceleași 6 biblioteci)
+[18:17:47] păstrat pentru R4: /Users/OWNER/Desktop/Golden/GG-R4/K1f-tg/build (bibliotecă + SHA256SUMS.txt); nimic instalat
+[18:17:47] pornit pe MacBook (pid 4471); aștept prima linie (maximum 30 s)
+[18:17:52] test de viață trecut
+VIATA_K1F 2026-12-07 18:17:47 pid 4471
+[18:17:47] === pas 2: pe MacBook (≤4 min)
+[18:17:48] sistem: 27.2.1 (26B131); instalat acum: libGGKeplerFramebuffer c3d4a1cdadd8
+[18:17:48] --- P13: garda de descriptori (≤120 s)
+[18:17:50] programul: semnal 6 în 2 s
+[18:17:50]       Intel HD Graphics 4000 control fără gardă: aserție Metal → oprit (reproduce GG-ISS-033)
+[18:17:50]       NVIDIA GeForce GT 650M control fără gardă: aserție Metal → oprit (reproduce GG-ISS-033)
+[18:17:50] PASS Intel HD Graphics 4000: memoryless cu garda: aserția Metal originală rămâne, garda nu-l atinge (cod 77)
+[18:17:50] PASS NVIDIA GeForce GT 650M: memoryless cu garda: aserția Metal originală rămâne, garda nu-l atinge (cod 77)
+[18:17:50] rampa/ASTC K1e (forțat): 2
+[18:17:50] garda: stare 2
+[18:17:50] --- Intel HD Graphics 4000 (lowPower=1, Apple1=0)
+[18:17:50] PASS Intel HD Graphics 4000: adâncime multisample Shared (WeatherMaps) → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 0)
+[18:17:50] PASS Intel HD Graphics 4000: adâncime 2D Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[18:17:50] PASS Intel HD Graphics 4000: adâncime+stencil 2D Managed → creată (storage 2, fmt 260, samples 1; descriptorul aplicației: storage 1)
+[18:17:50] PASS Intel HD Graphics 4000: culoare multisample Shared → creată (storage 2, fmt 70, samples 4; descriptorul aplicației: storage 0)
+[18:17:50] PASS Intel HD Graphics 4000: adâncime 2D array (3 felii) Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[18:17:50] PASS Intel HD Graphics 4000: control: culoare 2D Managed rămâne Managed → creată (storage 1, fmt 70, samples 1; descriptorul aplicației: storage 1)
+[18:17:50] PASS Intel HD Graphics 4000: control: adâncime multisample Private rămâne Private → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 2)
+[18:17:50]   stderr:    4 TGT_CONTROL_ABORT
+[18:17:50]   stderr:    4 -[MTLTextureDescriptorInternal validateWithDevice:]:1421: failed assertion `Texture Descriptor Validation
+[18:17:50]   stderr:    3 GG_TEXGUARD observed heap=NVMTLHeap
+[18:17:50]   stderr:    3 GG_TEXGUARD hooked device=NVMTLDevice
+[18:17:50]   stderr:    3 GG_TEXGUARD hooked device=MTLIGAccelDevice
+[18:17:50]   stderr:    2 MTLTextureDescriptor: Multisample textures cannot be allocated with MTLStorageModeShared or MTLStorageModeManaged on this device.
+[18:17:50]   stderr:    2 MTLTextureDescriptor: MTLResourceStorageModeMemoryless is not a supported storage mode on this device.
+[18:17:50]   stderr:    2 MTLTextureDescriptor: Depth, Stencil, DepthStencil textures cannot be allocated with MTLStorageModeShared or MTLStorageModeManaged on this device.
+[18:17:51]   stderr:    2 GG_TEXGUARD armed lifecycle=1 drivers=0 segments=0 devices=0 heaps=0
+[18:17:51]   stderr:    1 GG_TEXGUARD private class=MTLIGAccelDevice fmt=70 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[18:17:51]   stderr:    1 GG_TEXGUARD private class=MTLIGAccelDevice fmt=260 type=2 samples=1 storage=1 64x64 usage=0x4 ok=1
+[18:17:51]   stderr:    1 GG_TEXGUARD private class=MTLIGAccelDevice fmt=252 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[18:17:51]   stderr:    1 GG_TEXGUARD private class=MTLIGAccelDevice fmt=252 type=3 samples=1 storage=0 64x64 usage=0x5 ok=1
+[18:17:51]   stderr:    1 GG_TEXGUARD private class=MTLIGAccelDevice fmt=252 type=2 samples=1 storage=0 64x64 usage=0x4 ok=1
+[18:17:51]   stderr:    1 GG_TEXGUARD armed lifecycle=1 drivers=3 segments=10 devices=2 heaps=1
+[18:17:51] --- regresia K1e cu biblioteca K1f-tg (≤60 s)
+[18:17:52] programul: rc=0 în 2 s
+[18:17:52]   poarta în alt proces decât Vremea: 3 (așteptat 3) PASS
+[18:17:52]   armare forțată (doar proba): 2 (așteptat 2) PASS
+[18:17:52]   dala de referință ASTC 8×8 512×512 cu transparență: eroare medie 0.72
+[18:17:52]   Intel HD Graphics 4000: clasa MTLIGAccelDevice; newTextureWithDescriptor: emulat de K1e
+[18:17:52]     textura 212: creată, fără aserție (format real 70, clasa MTLIGAccelTexture)
+[18:17:52]     ASTC prin replaceRegion (Managed): PASS | prin blit din buffer (Private): PASS | vedere 212: PASS
+[18:17:52]     textură RGBA8 obișnuită (trebuie neatinsă): PASS
+[18:17:52]     rampa VFX (K1d) încă merge: PASS
+[18:17:52]   NVIDIA GeForce GT 650M: clasa NVMTLDevice; newTextureWithDescriptor: emulat de K1e
+[18:17:52]     textura 212: creată, fără aserție (format real 70, clasa NVMTLTexture)
+[18:17:52]     ASTC prin replaceRegion (Managed): PASS | prin blit din buffer (Private): PASS | vedere 212: PASS
+[18:17:52]     textură RGBA8 obișnuită (trebuie neatinsă): PASS
+[18:17:52]     rampa VFX (K1d) încă merge: PASS
+[18:17:53]   statistici ASTC: texturi 4, încărcări 2, blituri 2, vederi 2, eșecuri 0
+[18:17:53]   REZULTAT PASS
+[18:17:55]   raport de crash al probei (copiat în dovezi, șters din DiagnosticReports): tgtest-2026-12-07-181753.ips
+[18:17:55] REZULTAT P13: garda ; regresia K1e PASS
+[18:17:56] dovezi: 8 KB
+[18:17:56] GG_K1F_REMOTE_END
+[18:17:58] dovezi copiate: /Users/OWNER/Desktop/Golden/GG-R4/rapoarte/Dovezi-R4-K1f-tg-20261207-181716.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_R4_K1F_END 2026-12-07 18:17:58

@@ -1,0 +1,20 @@
+=== GG-XCODE-SWBENV-Offline-R1 aplicare 2026-12-08 00:26:42
+[00:26:44] discul E: sistem /dev/disk10s2 (GoldenGate-E-R6), Data /dev/disk10s1 (GoldenGate-E-R6 - Data), container disk10
+[00:26:44] Data montat de sistem în /Volumes/GoldenGate-E-R6 - Data, proprietari respectați
+[00:26:44] contul alex pe Data: proprietar 501:20 (alex:staff pe iMac)
+[00:26:44] serviciul nativ Intel: /Users/OWNER/Developer/GoldenGateToolchain/Proba-SwiftBuild-Intel-4f0vg0uo/Din-surse/SwiftBuild-Surse-r9d7hkub/Proba-2/ServiceBuild/x86_64-apple-macosx/debug/SWBBuildServiceBundle
+[00:26:46]   Mach-O 64-bit executable x86_64, 67117056 B, sha256 78bee2709c159cd0
+[00:26:46] creat Users/alex/Library/LaunchAgents (501:20, 755)
+[00:26:46] agent: /Users/OWNER/Library/LaunchAgents/ro.goldengate.xcode-swbservice.plist
+[00:26:46]   -rw-r--r-- 501:20 707 B, sha256 8b98d2f11897f526
+    {
+      "Label" => "ro.goldengate.xcode-swbservice"
+      "ProgramArguments" => [
+        0 => "/bin/sh"
+        1 => "-c"
+        2 => "/bin/launchctl setenv SWBBUILDSERVICE_PATH "$0" && /bin/launchctl setenv XCBBUILDSERVICE_PATH "$0""
+        3 => "/Users/OWNER/Developer/GoldenGateToolchain/Proba-SwiftBuild-Intel-4f0vg0uo/Din-surse/SwiftBuild-Surse-r9d7hkub/Proba-2/ServiceBuild/x86_64-apple-macosx/debug/SWBBuildServiceBundle"
+      ]
+      "RunAtLoad" => true
+    }
+[00:26:46] GG_SWBENV_OFFLINE=PASS (agentul e pe Data; pornește la primul login după R4; ⌘B se verifică atunci cu GG-XCODE-SWBENV-R1.command)

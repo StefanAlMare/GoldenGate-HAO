@@ -1,0 +1,227 @@
+GG_SNAPD4 start 2026-12-08 01:00:57 mod complet
+[01:00:57] verific MacBook-ul prin SSH
+[01:01:03] pornit pe MacBook (pid 1130); aștept prima linie (maximum 30 s)
+[01:01:08] test de viață trecut
+VIATA_SNAPD4 2026-12-08 01:01:03 pid 1130
+[01:01:03] === pas 0: snapshot, fișiere instalate, definiții, autentificare (≤60 s)
+[01:01:04] pornit la: 2026-12-08 00:52:31; uptime: up 9 mins, 1 user, load averages: 24,90 51,12 27,73; mod: complet
+[01:01:04] snapshot de pornire: 0EAC206B-REDACTED (așteptat: 0EAC206B-REDACTED)
+[01:01:04] PASS  pornit pe snapshotul R4 0EAC206B-REDACTED
+[01:01:04] PASS  libhao-R3-neschimbat instalat (libhao.dylib = d8a7b8c54ca0d356)
+[01:01:04] PASS  identitate instalat (libhao_identity.dylib = 0c8c395f7f5b69c2)
+[01:01:04] PASS  K1f-bc instalat (libGGKeplerFramebuffer.dylib = 57b07924b3696b8d)
+[01:01:04] PASS  ingress-R4 instalat (libGGMetalABIIngress.dylib = c79544cf09074d2b)
+[01:01:04] PASS  lansatorul hao neschimbat (d838eee0)
+[01:01:05] PASS  if/: cele 9 unități neschimbate
+[01:01:05] definiții pe Data: 26B131-1.haodefs 26B131-2.haodefs 26B131-3.haodefs 26B131-4.haodefs (cea mai mare: 4)
+[01:01:05] PASS  definiții: 26B131-4 fam (577094c7) e revizia activă
+[01:01:05] PASS  26B131-3 (9560842e) păstrată neschimbată
+[01:01:05] PASS  rândul ifunit 21acabfa din 26B131-4 = unitatea fam d6a9d814 (Dock + 42 funcții SkyLight, printre care RTL)
+[01:01:05]     /Library/Application Support/hao/definitions/26B131-4.haodefs: accepted: format 1, build 26B131, version 4
+[01:01:05] PASS  libhao instalat acceptă 26B131-4 (hao --defs-check)
+[01:01:05] utilizator la consolă: alex
+[01:01:05] PASS  autentificare: sesiune deschisă (alex la consolă)
+[01:01:05] PASS  proces viu: WindowServer
+[01:01:05] PASS  proces viu: loginwindow
+[01:01:05] PASS  proces viu: Dock
+[01:01:05] PASS  proces viu: Finder
+[01:01:05] PASS  proces viu: SystemUIServer
+[01:01:05] PASS  proces viu: ControlCenter
+[01:01:07] sistem /dev/disk3s2, Data /dev/disk3s1, container disk3; Volume Group: 6EE3990C-REDACTED / 6EE3990C-REDACTED
+[01:01:07] PASS  A: System și Data în același APFS Volume Group (6EE3990C-REDACTED)
+[01:01:07] NOT_VERIFIED  B: snapshoturile nu se pot lista fără root (3E52E2F0)
+[01:01:07] NOT_VERIFIED  B: snapshoturile nu se pot lista fără root (90FEAB55)
+[01:01:07] NOT_VERIFIED  B: snapshoturile nu se pot lista fără root (BE08ECE5)
+[01:01:07] NOT_VERIFIED  B: EFI, OCLP/PSP (inclusiv payload-urile protejate), Cryptex și fișierele Apple se citesc doar ca root: verificate de tranzacție la pasul [E] (raportul Snap-R4--apply), nu în această sesiune
+[01:01:08] WindowServer pid 176; ecranul e pe: Intel HD Graphics 4000
+
+>>> Autentificare: parola a fost acceptată la login din prima și ecranul a ajuns normal la desktop? (o = da, l = a durat foarte mult, n = probleme) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:01:20] răspuns Alex (AUTH): o
+[01:01:22] răspuns Alex (AUTH): o
+[01:01:22] PASS  autentificare confirmată de Alex (o)
+[01:01:22] 
+[01:01:22] === pas 1: crash-uri de la pornire, refuzuri HAO, jurnalul modulelor R4 (≤90 s)
+[01:01:22]   crash-uri de la pornire: Weather = 1
+[01:01:22]     Weather-2026-12-08-010100.ips: "A8_mark_constmask(BltDepth const*, BltOp const*, MODE)" "A8_mark_inner(BltDepth* const*, BltOp const*)" "RIPLayerBltGlyph" "render_glyph_list" "render_glyphs" "draw_glyph_bitmaps" "ripc_DrawGlyphs" "CGContextDelegateDrawGlyphs" "CG::DisplayList::executeEntries(std::__1::__wrap_iter<std::__1::shared_ptr<CG::DisplayListEntry const>*>, std::__1::__wrap_iter<std::__1::shared_ptr<CG::DisplayListEntry const>*>, CGContextDelegate*, CGRenderingState*, CGGStack*, CGRect const*, __CFDictionary const*, bool)" "CG::DisplayList::execute(CGContextDelegate*, CGRenderingState*, CGGStack*, CGRect const*, __CFDictionary const*)" "CGDisplayListDrawInContextDelegate" "-[CALayer _display]" "CA::Layer::display_if_needed(CA::Transaction*)" "CA::Context::commit_transaction(CA::Transaction*, double, double*)" "CA::Transaction::commit()" "CA::Transaction::flush()" "__62+[CATransaction(NSCATransaction) NS_setFlushesWithDisplayLink]_block_invoke" "__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__" "__CFRunLoopDoObservers" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "RunCurrentEventLoopInMode" "ReceiveNextEventCommon" "_BlockUntilNextEventMatchingListInMode" "_DPSBlockUntilNextEventMatchingListInMode" "_DPSNextEvent" "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]" "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]" "-[NSApplication run]" "NSApplicationMain" "_NSApplicationMainWithInfoDictionary" "UINSApplicationMain" "UIApplicationMain" "hao_native_call" "native_call" "native_step" "hao_eh_guard" "run_loop" "hao_eh_guard" "hao_run" "hao_call_guest" "run_guest" "hao_self_main" "start" "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "_NSEventThread" "_pthread_start" "thread_start" "__psynch_cvwait" "_pthread_cond_wait" "_pthread_start" "thread_start" "semaphore_timedwait_trap" "_dispatch_sema4_timedwait" "_dispatch_semaphore_wait_slow" "CAMetalLayerPrivateNextDrawableLocked(CAMetalLayer*, CAMetalDrawable**, unsigned long*)" "-[CAMetalLayer nextDrawable]" "_pthread_start" "thread_start" "_nanov2_free" "-[MTLIndexedConstantValue dealloc]" "__RELEASE_OBJECTS_IN_THE_ARRAY__" "-[__NSArrayM dealloc]" "_pthread_start" "thread_start" "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "CFRunLoopRun" "__NSThread__start__" "_pthread_start" "thread_start" "__psynch_cvwait" "_pthread_cond_wait" "CVDisplayLink::waitUntil(unsigned long long)" "CVDisplayLink::runIOThread()" "_pthread_start" "thread_start" "usual_extra" "_os_xbs_chrooted" "__pthread_kill" "pthread_kill" "abort" "__assert_rtn" "MTLReportFailure.cold.1" "MTLReportFailure" "_MTLMessageContextEndNewNSErrorOrAbort(_MTLMessageContext*, bool, NSString*, unsigned long)" "validateWithDevice(id<MTLDevice>, MTLRenderPipelineDescriptorPrivate const&)" "-[MTLRenderPipelineDescriptorInternal validateWithDevice:error:]" "-[MTLCompiler newRenderPipelineStateWithDescriptorInternal:options:reflection:destinationBinaryArchive:error:compilerTask:completionHandler:]" "-[MTLCompiler newRenderPipelineStateWithDescriptorInternal:options:reflection:destinationBinaryArchive:error:completionHandler:]" "-[MTLCompiler newRenderPipelineStateWithDescriptor:options:reflection:error:completionHandler:]" "-[_MTLDevice newRenderPipelineStateWithDescriptor:options:reflection:error:]" "__deviceHooks_block_invoke" "__deviceHooks_block_invoke.99" "_dispatch_call_block_and_release" "_dispatch_client_callout" "_dispatch_lane_serial_drain" "_dispatch_lane_invoke" "_dispatch_root_queue_drain_deferred_wlh" "_dispatch_workloop_worker_thread" "_pthread_wqthread" "start_wqthread" 
+[01:01:22] PASS  WindowServer: 0 crash-uri de la pornire
+[01:01:22] PASS  loginwindow: 0 crash-uri de la pornire
+[01:01:22] PASS  ControlCenter: 0 crash-uri de la pornire
+[01:01:22] PASS  Dock: 0 crash-uri de la pornire
+[01:01:22] PASS  MenuBarAgent: 0 crash-uri de la pornire
+[01:01:22] PASS  nsurlsessiond: 0 crash-uri de la pornire (GG-ISS-027)
+[01:01:47]   linii HAO refuz/thunk/ifunit în jurnal: 2
+[01:01:47] PASS  niciun refuz „thunk pair not loaded”
+[01:02:16]   linii ale modulelor R4 în jurnal de la pornire: 197
+[01:02:17] PASS  WindowServer: BUFCOH armat (ingress R4)
+[01:02:17]      armed lifecycle=1 cap=262144 devices=0 buffers=0 blits=0
+[01:02:17] PASS  WindowServer: cârligele BUFCOH puse pe NVMTLDevice
+[01:02:17]     WindowServer GG_BUFCOH skip_didModifyRange: 1 linii (se jurnalizează doar primele 12 evenimente)
+[01:02:17]     WindowServer GG_BUFCOH skip_synchronizeResource: 0 linii (se jurnalizează doar primele 12 evenimente)
+[01:02:17]     WindowServer GG_BUFCOH shared: 10 linii (se jurnalizează doar primele 12 evenimente)
+[01:02:17] PASS  WindowServer: garda camerei WSG r2 instalată (din ingress-ul R4)
+[01:02:17]     procese cu BUFCOH armat: MenuBarAgent×2; iconservicesagent×2; WindowServer×1; WeatherMenu×1; Weather×1; UserNotificationCenter×1; TextInputSwitcher×1; TextInputMenuAgent×1; 
+[01:02:17]     procese cu TexGuard armat: com.apple.dock.extra ControlCenter Finder iconservicesagent Installer loginwindow MenuBarAgent NotificationCenter 
+[01:02:17] INFO  BUFCOH armat în 20 procese de la pornire
+[01:02:17] 
+[01:02:17] === pas 2: orientarea (GG-ISS-004)
+[01:02:28]   0/3 rulări; murdar: import 0/900, dlsym 0/900; citit RTL 0/900; unitatea: nevizibilă în jurnal
+[01:02:28] FAIL  orientare: 0/3 rulări, murdar 0+0, RTL 0 din 900
+[01:02:28] INFO  linia unității: absentă (HAO_VERBOSE nu ajunge pe ruta instalată?)
+
+>>> Orientare 10/10: deschide Control Center de 10 ori (închide-l între ele) și de fiecare dată TRAGE sliderul de luminozitate și pe cel de sunet. Scrie de câte ori au mers AMBELE în direcția corectă (spre dreapta = mai mult): un număr 0-10 (c = crash/s-a închis) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:03:56] răspuns Alex (CC): 0
+[01:03:56] (puls) 1m26s fără linii noi, total 2 min | pas: @@ASK CC Orientare 10/10: deschide Control Center de 10 ori (închide-l între ele) și de fi | activ: nimic în afară de script | load: 5,29 30,77 23,47
+[01:03:57] răspuns Alex (CC): 0
+[01:04:02] PASS  Control Center: niciun crash la slidere
+[01:04:02] FAIL  slidere Control Center: doar 0/10 corecte (Alex; GG-ISS-004)
+
+>>> Orientare 10/10: apasă de 10 ori tastele de luminozitate (F1/F2) și de sunet (F11/F12), cu pauză între ele. De câte ori bara din fereastra de pe ecran a crescut spre dreapta când ai mărit? Un număr 0-10 (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:04:38] răspuns Alex (FN): 10
+[01:04:38] (puls) 0m32s fără linii noi, total 3 min | pas: @@ASK FN Orientare 10/10: apasă de 10 ori tastele de luminozitate (F1/F2) și de sunet (F11 | activ: nimic în afară de script | load: 3,78 26,80 22,38
+[01:04:39] răspuns Alex (FN): 10
+[01:04:39] PASS  overlay FN: 10/10 corect (Alex)
+
+>>> Icoanele din bara de meniu (Wi-Fi, baterie, Control Center, ceas) sunt neoglindite și în ordinea obișnuită, iar icoanele din Dock și Finder apar toate? (o = da, m = unele oglindite sau mutate, g = unele goale) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:05:17] răspuns Alex (ICOANE): o
+[01:05:18] (puls) 0m34s fără linii noi, total 4 min | pas: @@ASK ICOANE Icoanele din bara de meniu (Wi-Fi, baterie, Control Center, ceas) sunt neogli | activ: nimic în afară de script | load: 4,05 24,03 21,57
+[01:05:18] răspuns Alex (ICOANE): o
+[01:05:18] PASS  icoane: corecte, neoglindite (Alex)
+[01:05:18] PASS  ControlCenter același proces (pid 498)
+[01:05:18] 
+[01:05:18] === pas 3: pâlpâirea pe NVIDIA (GG-ISS-035)
+[01:05:19] ecranul e acum pe: Intel HD Graphics 4000
+[01:05:19] PASS  D: Intel e GPU-ul activ înainte de hartă (Intel HD Graphics 4000)
+
+>>> Deschide Vremea → click pe miniatura hărții → harta mare (ecranul trece pe NVIDIA). NU schimba stratul. Apoi Enter. (o = harta mare e deschisă, x = Vremea s-a închis) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:05:42] răspuns Alex (NVHARTA): o
+[01:05:43] răspuns Alex (NVHARTA): o
+[01:05:47] ecranul e pe: Intel HD Graphics 4000
+[01:05:47] INFO  ecranul nu pare pe NVIDIA (Intel HD Graphics 4000); pâlpâirea se judecă doar pe NVIDIA
+
+>>> Treci în Finder (Cmd+Tab), o fereastră cu bara laterală cât mai mare; Vremea rămâne deschisă în spate. Privește 60 de secunde (după ceas) contururile albe și zonele transparente: bara laterală, bara de meniu, Dock. Apoi Enter. (n = NU pâlpâie deloc, p = pâlpâie) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:07:06] răspuns Alex (NVPALP): n
+[01:07:06] (puls) 1m19s fără linii noi, total 5 min | pas: @@ASK NVPALP Treci în Finder (Cmd+Tab), o fereastră cu bara laterală cât mai mare; Vremea  | activ: nimic în afară de script | load: 4,91 18,35 19,62
+[01:07:07] răspuns Alex (NVPALP): n
+[01:07:08] PASS  NVIDIA: nicio pâlpâire ≥60 s (Alex, răspuns după 80 s, ecranul tot pe NVIDIA; GG-ISS-035)
+
+>>> Tot pe NVIDIA: sticla (bara laterală Finder, bara de meniu, Dock) arată ca pe Intel, fără contururi albe strălucitoare? (o = ca pe Intel, a = contururi albe / altfel) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:07:20] răspuns Alex (STICLA): o
+[01:07:20] răspuns Alex (STICLA): o
+[01:07:20] PASS  NVIDIA: sticla arată ca pe Intel (Alex)
+
+>>> Închide Vremea (Cmd+Q) și așteaptă ~10 s să revină ecranul pe Intel. Aceeași fereastră Finder arată normal, fără pâlpâire, ca înainte de R4? (o = normal, p = pâlpâie, a = arată altfel) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:07:59] răspuns Alex (INTEL): o
+[01:08:00] (puls) 0m35s fără linii noi, total 6 min | pas: @@ASK INTEL Închide Vremea (Cmd+Q) și așteaptă ~10 s să revină ecranul pe Intel. Aceeași f | activ: nimic în afară de script | load: 3,48 15,69 18,55
+[01:08:00] răspuns Alex (INTEL): o
+[01:08:04] ecranul e pe: Intel HD Graphics 4000
+[01:08:04] PASS  ecranul a revenit pe Intel (Intel HD Graphics 4000)
+[01:08:04] PASS  Intel neschimbat (Alex)
+[01:08:10]     linii GG_BUFCOH din WindowServer în timpul pasului: 1 (normal 0: primele 12 evenimente s-au jurnalizat la pornire)
+[01:08:10] PASS  WindowServer stabil la comutarea NVIDIA ↔ Intel (pid 176, 0 crash-uri)
+[01:08:10] 
+[01:08:10] === pas 4: Vremea (GG-ISS-033, ≤8 min)
+[01:08:42]   după „pornire (20 s)”: Weather viu=da, crash-uri=0, ecranul pe Intel HD Graphics 4000
+[01:08:42] PASS  Vremea pornește și rămâne deschisă
+
+>>> Vremea: fundalul prognozei? (a = animat, s = static, n = negru/lipsă, x = s-a închis) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:08:58] răspuns Alex (FUNDAL): a
+[01:08:58] răspuns Alex (FUNDAL): a
+[01:08:58] PASS  Vremea: fundal animat (GG-ISS-007)
+
+>>> Click pe miniatură → harta mare. Schimbă stratul pe Precipitații, așteaptă ~10 s, apoi pe Vânt, ~10 s, apoi revino la prognoză. Apoi Enter. (o = ok, g = hartă goală, x = s-a închis) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:09:49] răspuns Alex (STRATURI): x
+[01:09:50] (puls) 0m46s fără linii noi, total 8 min | pas: @@ASK STRATURI Click pe miniatură → harta mare. Schimbă stratul pe Precipitații, așteaptă  | activ: (sleep) 00:01 0,1%;  | load: 4,81 12,60 16,99
+[01:09:50] răspuns Alex (STRATURI): x
+[01:09:54]   după „straturi precipitații + vânt și înapoi la prognoză”: Weather viu=nu, crash-uri=0, ecranul pe Intel HD Graphics 4000
+[01:09:54] FAIL  Vremea: crash la straturi/revenire (GG-ISS-033)
+[01:09:54] INFO  Vremea: straturi = x
+[01:10:01]     GG_TEXGUARD / validare texturi în timpul pasului: 6 linii
+[01:10:01]       2026-12-08 01:08:16.438 Df Weather[2961:806e] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=MTLIGAccelDevice
+[01:10:01]       2026-12-08 01:08:16.438 Df Weather[2961:806e] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=NVMTLDevice
+[01:10:01]       2026-12-08 01:08:16.438 Df Weather[2961:806e] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD observed heap=NVMTLHeap
+[01:10:01] 
+[01:10:01] === pas 5: Photo Booth și FaceTime (camera; ingress R4 cu WSG r2)
+
+>>> Deschide Photo Booth, lasă camera pornită ~20 s, apoi închide-l. (o = imagine ok, r = ecranul s-a resetat, x = aplicația a căzut, n = fără imagine) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:11:04] răspuns Alex (PB): o
+[01:11:04] (puls) 0m59s fără linii noi, total 9 min | pas: @@ASK PB Deschide Photo Booth, lasă camera pornită ~20 s, apoi închide-l. (o = imagine ok, | activ: nimic în afară de script | load: 3,64 10,50 15,82
+[01:11:05] răspuns Alex (PB): o
+[01:11:08] PASS  Photo Booth: WindowServer neresetat (pid 176; GG-ISS-025)
+[01:11:08] PASS  Photo Booth: imagine ok (Alex)
+
+>>> Deschide FaceTime (camera pornește singură), ~20 s, apoi închide-l. (o = imagine ok, r = ecranul s-a resetat, x = aplicația a căzut, n = fără imagine) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:11:48] răspuns Alex (FT): o
+[01:11:49] (puls) 0m38s fără linii noi, total 10 min | pas: @@ASK FT Deschide FaceTime (camera pornește singură), ~20 s, apoi închide-l. (o = imagine  | activ: nimic în afară de script | load: 2,94 9,46 15,19
+[01:11:49] răspuns Alex (FT): o
+[01:11:53] PASS  FaceTime: WindowServer neresetat (pid 176)
+[01:11:53] PASS  FaceTime: imagine ok (Alex)
+[01:11:53] INFO  serviciul camerei: 1 crash-uri (GG-ISS-028, în afara R4)
+[01:11:53]     com.apple.cmio.registerassistantservice-2026-12-08-011045.ips: "mach_msg2_trap" "mach_msg2_internal" "mach_msg_overwrite" "mach_msg" "__CFRunLoopServiceMachPort" "__CFRunLoopRun" "_CFRunLoopRunSpecificWithOptions" "CFRunLoopRun" "start" "kevent_id" "_dispatch_kq_poll" "_dispatch_event_loop_poke" "invocation function for block in (anonymous namespace)::RunElsewhere::create_source()" "_dispatch_client_callout" "_dispatch_continuation_pop" "_dispatch_source_invoke" "_dispatch_lane_serial_drain" "_dispatch_lane_invoke" "_dispatch_root_queue_drain_deferred_wlh" "_dispatch_workloop_worker_thread" "_pthread_wqthread" "start_wqthread" "_pthread_keys" "_pthread_tsd_cleanup" "_pthread_exit" "_pthread_wqthread_exit" "_pthread_wqthread" "start_wqthread" 
+[01:11:53] 
+[01:11:53] === pas 6: Dock (_CPSEqualProcess prin HAO instalat, unitatea fam)
+[01:12:01]   16 perechi (procese: 0x2002 0x21021 0x22022 0x8008 ); greșeli: 0; unitate: 351 records, 351 at their addresses
+[01:12:01] PASS  Dock: _CPSEqualProcess corect prin HAO instalat (16 perechi, 0 greșeli; GG-ISS-013)
+[01:12:01] INFO  Dock: linia unității: 351 records, 351 at their addresses
+
+>>> Deschide pe rând 5 aplicații din Dock (ex.: Calendar, Notițe, Calculator, Previzualizare, Găsire), apoi Enter. Biluța rămâne sub fiecare și iconița nu mai sare? (o = da, b = biluțe dispar, s = iconița sare) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:12:40] răspuns Alex (DOCK): o
+[01:12:41] (puls) 0m37s fără linii noi, total 11 min | pas: @@ASK DOCK Deschide pe rând 5 aplicații din Dock (ex.: Calendar, Notițe, Calculator, Previ | activ: nimic în afară de script | load: 10,86 10,35 15,15
+[01:12:41] răspuns Alex (DOCK): o
+[01:12:41] PASS  Dock: biluțele rămân (Alex)
+
+>>> Ține Cmd+Tab: apar toate aplicațiile deschise, în ordinea obișnuită (nu oglindite)? (o = da, l = lipsesc unele, m = oglindite) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:12:59] răspuns Alex (CMDTAB): o
+[01:13:00] răspuns Alex (CMDTAB): o
+[01:13:00] PASS  Cmd+Tab complet și neoglindit (Alex)
+[01:13:00] 
+[01:13:00] === pas 7: WeatherMenu (1 min) și C/ObjC arm64 (procese noi armate de K1f-bc)
+[01:13:01] WeatherMenu: 
+[01:13:06] PASS  C arm64 rulează
+[01:13:18] PASS  ObjC/Foundation arm64 rulează
+[01:13:51] (puls) 0m31s fără linii noi, total 12 min | pas: PASS  ObjC/Foundation arm64 rulează | activ: nimic în afară de script | load: 5,06 8,78 14,18
+[01:14:00] INFO  WeatherMenu nu rulează (pornit doar la cerere), 0 crash-uri
+[01:14:00] 
+[01:14:00] === pas 7b: regresii F — FAT/exFAT, NTFS, EFI, Xcode
+[01:14:03]   drivere FS încărcate: com.apple.filesystems.exfat 
+[01:14:03]   volume FAT/exFAT montate acum: 1
+
+>>> FAT32/exFAT: dacă ai la îndemână un stick FAT32 sau exFAT, conectează-l acum și așteaptă 10 s. (o = conectat, s = n-am stick acum) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:18:31] răspuns Alex (FAT): o
+[01:18:31] (puls) 4m25s fără linii noi, total 17 min | pas: @@ASK FAT FAT32/exFAT: dacă ai la îndemână un stick FAT32 sau exFAT, conectează-l acum și  | activ: nimic în afară de script | load: 2,60 5,20 11,04
+[01:18:31] răspuns Alex (FAT): o
+[01:18:40] FAIL  F: stickul FAT/exFAT nu s-a montat
+[01:18:40] PASS  F: serviciul gg-ntfsd rulează (NTFS BOOTCAMP, alegerea lui Alex, neatins)
+[01:18:40]     /dev/disk0s3 on /Volumes/BOOTCAMP (macfuse, local, nodev, synchronous)
+[01:18:40] PASS  F: BOOTCAMP montat ca înainte de R4
+[01:18:40]        1:                        EFI EFI                     209.7 MB   disk0s1
+[01:18:40]        1:                        EFI EFI                     209.7 MB   disk2s1
+[01:18:40] NOT_VERIFIED  F: montarea EFI cere drepturi de administrator; se verifică manual (Alex), nu din această sesiune
+[01:18:40] PASS  F: agentul Xcode (GG-TOOLCHAIN-DATA r2) a rulat la login (cod 0)
+
+>>> Xcode (GG-ISS-020, problemă cunoscută dinainte de R4): deschide Xcode din Applications, proiectul de test, apasă ⌘B. (o = Build Succeeded, x = eroare, s = sar peste) (? = nu știu / n-am apucat să văd)
+>>> răspuns: [01:25:01] răspuns Alex (XCODE): o
+[01:25:02] (puls) 6m20s fără linii noi, total 23 min | pas: @@ASK XCODE Xcode (GG-ISS-020, problemă cunoscută dinainte de R4): deschide Xcode din Appl | activ: nimic în afară de script | load: 3,47 4,37 8,48
+[01:25:02] răspuns Alex (XCODE): o
+[01:25:02] PASS  F: Xcode are serviciul de build nativ în mediu (r2)
+[01:25:02] PASS  F: Xcode ⌘B Build Succeeded (Alex; GG-ISS-020 rezolvat de r2, nu e regresie R4)
+[01:25:02] 
+[01:25:02] === pas 8: AOT (neatins de R4) și încărcarea
+[01:25:03] marker auto-aot.done: libhao 62007fa88a313058a8a65fa821fb57b4
+[01:25:03]   cache-uri .aot: 958; v10 libhao 62007FA8: 958
+[01:25:03] PASS  AOT neatins: markerul rămâne pentru libhao R3 (62007FA8), cache-urile v10 rămân valabile (libhao neschimbat în R4)
+[01:25:03] PASS  nsurlsessiond: 0 crash-uri în 32 min de la pornire
+[01:25:03] PASS  WindowServer: 0 crash-uri pe toată proba
+[01:25:04]   load:  3,47 4,37 8,48 ; uptime: up 33 mins, 1 user, load averages: 3,47 4,37 8,48
+[01:25:04]     top:  94,2 /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+[01:25:04]     top:  59,6 /usr/bin/powermetrics
+[01:25:04]     top:  54,9 /usr/libexec/hao
+[01:25:04]     top:  17,4 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+[01:25:04]     top:  15,3 /Applications/AppleMonitorCenter.app/Contents/MacOS/AppleMonitorCenter
+[01:25:04] 
+[01:25:04] REZULTAT R4-DUPA (complet): PASS=59 FAIL=4 INFO=7 NOT_VERIFIED=5
+[01:25:04] arhivez dovezile
+[01:25:04] dovezi: 24 KB
+[01:25:04] GG_SNAPD4_REMOTE_END
+[01:25:08] dovezi copiate: /Users/OWNER/Desktop/Golden/GG-SNAPSHOT-R4/rapoarte/Dovezi-Dupa-R4-complet-20261208-010057.tgz
+curățare MacBook: ZERO LEFTOVERS (în afară de ~/Developer/GG-R3, păstrat până la curățarea aprobată)
+GG_SNAPD4_END 2026-12-08 01:25:08

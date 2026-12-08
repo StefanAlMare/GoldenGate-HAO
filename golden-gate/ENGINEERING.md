@@ -1,11 +1,13 @@
 # Engineering dossier — Golden Gate / MacBookPro9,1
 
-**[English project homepage](../README.md) · [Română](../README.ro.md) · [Physical test record](STAGE-1.md)**
+**[English project homepage](../README.md) · [Română](ENGINEERING.ro.md) · [Physical test record](STAGE-1.md)**
 
 This document separates **verified hardware measurements**, **operator observations**, **build provenance**, and **unresolved issues**. The subject is the 15-inch MacBookPro9,1 adaptation of [lythka's HAO](https://github.com/lythka/hao-patcher), not the upstream single-GPU MacBookPro9,2.
 
 > [!IMPORTANT]
 > **Stage C technical supplement (21–25 November 2026):** [Chronology](build-c/CHRONOLOGY.md), [CLT/Clang evidence](build-c/TOOLCHAIN-EVIDENCE.md), [Xcode Intel/ARM64/Universal 2](build-c/XCODE.md), and the [live MacPorts ledger](build-c/MACPORTS.md). The measurements below describe the earlier hardware A/B milestone and remain in chronological context.
+
+**Historical dossier:** [current R4 checkpoint](build-e/CHECKPOINT-20261208-R4.md).
 
 ## The engineering question
 
@@ -40,7 +42,7 @@ The original Image A SHA256 identifies **80 GiB before GPT/APFS expansion**, not
 | **12** | 80 GiB APFS image, System/Data, Preboot, EFI | 31 assembly stages completed; EFI validated |
 | **13** | Image written to external SSD and fully read back; GPT/APFS extended | 80 GiB readback hash matched |
 
-[Original sources and receipts](etape-a/INDEX.md).
+[Original sources and receipts](etape-a/INDEX.en.md).
 
 ## Setup Assistant — the first blocker
 
@@ -85,7 +87,7 @@ Image B retained Intel HD 4000 and GT 650M drivers but removed two Kepler overri
 | Window dragging | SkyLight Option-state ABI correction | Normal dragging without unwanted tiling |
 | Battery preferences | Foundation Swift <code>DateComponents</code> bridge fix | Pane opens, period selectors work; charts remain wrong |
 
-[Image B repair ledger](REGISTRU-TEHNIC-B.md) · [A/B chronology](ISTORIC-A-B.md). These are the historical A/B results, not the current C application state.
+[Image B repair ledger](REGISTRU-TEHNIC-B.en.md) · [A/B chronology](ISTORIC-A-B.en.md). These are the historical A/B results, not the current C application state.
 
 ## Remaining engineering boundaries
 
@@ -99,7 +101,7 @@ Image B retained Intel HD 4000 and GT 650M drivers but removed two Kepler overri
 
 ## Technical navigation
 
-[Original build archive](etape-a/INDEX.md) · [First boot and GPU evidence](STAGE-1.md) · [A/B chronology](ISTORIC-A-B.md) · [Image B repair ledger](REGISTRU-TEHNIC-B.md) · [Volume test kit](kit-volume/README.md) · [Future photo gallery](GALLERY.md) · [Licenses](../NOTICE.md)
+[Original build archive](etape-a/INDEX.en.md) · [First boot and GPU evidence](STAGE-1.md) · [A/B chronology](ISTORIC-A-B.en.md) · [Image B repair ledger](REGISTRU-TEHNIC-B.en.md) · [Volume test kit](kit-volume/README.md) · [Future photo gallery](GALLERY.md) · [Licenses](../NOTICE.md)
 
 **Attribution:** Original HAO — [lythka](https://github.com/lythka); MacBookPro9,1 project direction and hardware validation — **[StefanAlMare](https://github.com/StefanAlMare)**; implementation assistance — Codex (OpenAI), with Dortania/Acidanthera and other upstream contributions acknowledged in [NOTICE.md](../NOTICE.md).
 

@@ -1,0 +1,98 @@
+GG_NVFLICKER_P10 start 2026-12-07 23:01:53
+=== pas 0: verificări (≤30 s)
+[23:01:53] verific MacBook-ul prin SSH
+
+>>> CE VEI FACE: nimic la MacBook în timpul testului (~2–4 min, automat, ecranul rămâne cum e).
+>>>   la final nu e nicio întrebare; spune-mi doar „Gata”.
+>>> Apasă Enter aici ca să încep (Ctrl+C = renunț; proba se oprește și pe MacBook).
+[23:02:24] pornit pe MacBook (pid 3889); aștept prima linie (maximum 30 s)
+[23:02:30] test de viață trecut
+VIATA_NV10 2026-12-07 23:02:25 pid 3889
+[23:02:25] === pas 1: construiesc testul (nimic instalat, se șterge la final; ≤90 s)
+[23:02:39]   test: OK (2d4f32768f5a)
+[23:02:44]   ecranul înainte: IG FBs 1 EG FBs 0
+[23:02:44] === pas 2: Intel (memorie unificată), referința: M, MW, S, SW (2000 operații fiecare)
+[23:02:46]   DEV Intel HD Graphics 4000 unified=1; varianta M (buffer managed + synchronizeResource); 2000 operații, până la 8 în zbor
+[23:02:46]   REZULTAT intel M: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 11877 op/s
+[23:02:46]   ieșire intel-M: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:02:47]   DEV Intel HD Graphics 4000 unified=1; varianta MW (buffer managed + synchronizeResource + scrieri CPU în alte felii); 2000 operații, până la 8 în zbor
+[23:02:47]   REZULTAT intel MW: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 9464 op/s
+[23:02:47]   ieșire intel-MW: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:02:48]   DEV Intel HD Graphics 4000 unified=1; varianta S (buffer shared, fără synchronizeResource); 2000 operații, până la 8 în zbor
+[23:02:48]   REZULTAT intel S: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 10180 op/s
+[23:02:48]   ieșire intel-S: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:02:50]   DEV Intel HD Graphics 4000 unified=1; varianta SW (buffer shared, fără synchronizeResource + scrieri CPU în alte felii); 2000 operații, până la 8 în zbor
+[23:02:50]   REZULTAT intel SW: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 10152 op/s
+[23:02:50]   ieșire intel-SW: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:02:50] === pas 3: NVIDIA, cum face WindowServer azi (buffer managed): M, MW
+[23:02:53]   DEV NVIDIA GeForce GT 650M unified=0; varianta M (buffer managed + synchronizeResource); 2000 operații, până la 8 în zbor
+[23:02:53]   REZULTAT nvidia M: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 6856 op/s
+[23:02:53]   ieșire nvidia-M: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:02:54]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW (buffer managed + synchronizeResource + scrieri CPU în alte felii); 2000 operații, până la 8 în zbor
+[23:02:54]   REZULTAT nvidia MW: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 1864 | date CPU suprascrise 1984 | erori GPU 0 | 6809 op/s
+[23:02:54]     exemplu: op 2: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:02:54]     exemplu: op 2: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:02:54]     exemplu: op 3: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:02:54]     exemplu: op 3: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:02:54]     exemplu: op 4: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:02:54]     exemplu: op 4: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:02:54]   ieșire nvidia-MW: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:02:54] === pas 4: NVIDIA cu comportamentul „memorie unificată” (buffer shared, candidatul): S, SW
+[23:02:55]   DEV NVIDIA GeForce GT 650M unified=0; varianta S (buffer shared, fără synchronizeResource); 2000 operații, până la 8 în zbor
+[23:02:55]   REZULTAT nvidia S: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 9917 op/s
+[23:02:55]   ieșire nvidia-S: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:02:56]   DEV NVIDIA GeForce GT 650M unified=0; varianta SW (buffer shared, fără synchronizeResource + scrieri CPU în alte felii); 2000 operații, până la 8 în zbor
+[23:02:57]   REZULTAT nvidia SW: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 9192 op/s
+[23:02:57]   ieșire nvidia-SW: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:02:57] === pas 5: NVIDIA fără adaptarea Kepler din HAO (GG_KEPLER_DISABLE=1): M, MW
+[23:02:58]   DEV NVIDIA GeForce GT 650M unified=0; varianta M (buffer managed + synchronizeResource); 2000 operații, până la 8 în zbor
+[23:02:58]   REZULTAT nvidia M: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 8035 op/s
+[23:02:58]   ieșire nvidia-farakepler-M: semnal 4; stderr: GG_E_R4_ABI PROFILE_OK class=MTLRenderPipelineColorAttachmentDescriptorInternal offset=8 size=8 GG_E_R4_ABI PREPARED exact descriptor ABI; legacy callers only 
+[23:03:00]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW (buffer managed + synchronizeResource + scrieri CPU în alte felii); 2000 operații, până la 8 în zbor
+[23:03:00]   REZULTAT nvidia MW: luminozitate corectă 2000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 1857 | date CPU suprascrise 1984 | erori GPU 0 | 7470 op/s
+[23:03:00]     exemplu: op 2: GPU a văzut date CPU vechi (sumă 60928, corect 42721)
+[23:03:00]     exemplu: op 2: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:03:00]     exemplu: op 3: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:03:00]     exemplu: op 3: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:03:00]     exemplu: op 4: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:03:00]     exemplu: op 4: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:03:00]   ieșire nvidia-farakepler-MW: semnal 4; stderr: GG_E_R4_ABI PROFILE_OK class=MTLRenderPipelineColorAttachmentDescriptorInternal offset=8 size=8 GG_E_R4_ABI PREPARED exact descriptor ABI; legacy callers only 
+[23:03:00] === pas 6: NVIDIA, rulare lungă (10000 operații) pentru erori rare: MW și SW
+[23:03:03]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW (buffer managed + synchronizeResource + scrieri CPU în alte felii); 10000 operații, până la 8 în zbor
+[23:03:03]   REZULTAT nvidia MW: luminozitate corectă 10000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 8721 | date CPU suprascrise 9829 | erori GPU 0 | 6081 op/s
+[23:03:03]     exemplu: op 2: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:03:03]     exemplu: op 2: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:03:03]     exemplu: op 3: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:03:03]     exemplu: op 3: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:03:03]     exemplu: op 4: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:03:03]     exemplu: op 4: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:03:03]   ieșire nvidia-lung-MW: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:03:05]   DEV NVIDIA GeForce GT 650M unified=0; varianta SW (buffer shared, fără synchronizeResource + scrieri CPU în alte felii); 10000 operații, până la 8 în zbor
+[23:03:05]   REZULTAT nvidia SW: luminozitate corectă 10000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 7925 op/s
+[23:03:05]   ieșire nvidia-lung-SW: semnal 4; stderr: GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=0 intel_hooked=2 intel_added=4 GG_KEPLER_ENCODER_HOOKS NVMTLDevice 
+[23:03:07]   ecranul după: IG FBs 1 EG FBs 0
+[23:03:07] === pas 7: concluzie
+[23:03:07]   intel-M: corect (11877 op/s)
+[23:03:07]   intel-MW: corect (9464 op/s)
+[23:03:07]   intel-S: corect (10180 op/s)
+[23:03:08]   intel-SW: corect (10152 op/s)
+[23:03:08]   nvidia-farakepler-M: corect (8035 op/s)
+[23:03:08]   nvidia-farakepler-MW: PROBLEMĂ: GPU a văzut date vechi 1857, date CPU suprascrise 1984 (7470 op/s)
+[23:03:08]   nvidia-lung-MW: PROBLEMĂ: GPU a văzut date vechi 8721, date CPU suprascrise 9829 (6081 op/s)
+[23:03:08]   nvidia-lung-SW: corect (7925 op/s)
+[23:03:08]   nvidia-M: corect (6856 op/s)
+[23:03:08]   nvidia-MW: PROBLEMĂ: GPU a văzut date vechi 1864, date CPU suprascrise 1984 (6809 op/s)
+[23:03:08]   nvidia-S: corect (9917 op/s)
+[23:03:08]   nvidia-SW: corect (9192 op/s)
+[23:03:08] === pas 8: erori GPU/WindowServer în timpul testului (≤60 s)
+[23:03:09]   linii: 4
+[23:03:09]        1 Timestamp               Ty Process[PID:TID]
+[23:03:10]        1 kernel[N:NaN] (AppleMuxControl) AGC:: *******> PEG powerup took: N.Ns
+[23:03:10]        1 kernel[N:dNcN] (AppleMuxControl) AGC:: :::::::> PEG start powerup [Nm N.Ns downtime]
+[23:03:10]        1 kernel[N:dNbb] (AppleMuxControl) AGC:: mux-regs N N Nf N N N severity N WS-ready N switch-state N IG FBs N EG FBs N:f power-state N ND idle HDA idle system-state N power-
+[23:03:10] dovezi: 8 KB
+[23:03:10] GG_NV10_REMOTE_END
+[23:03:12] dovezi copiate: /Users/OWNER/Desktop/Golden/GG-NVFLICKER-R1/Dovezi-NVFLICKER-P10-20261207-230153.tgz
+curățare MacBook: ZERO LEFTOVERS
+
+GG_NVFLICKER_P10_END 2026-12-07 23:03:12

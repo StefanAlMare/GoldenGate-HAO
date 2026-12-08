@@ -2,7 +2,7 @@
 
 [English](CHRONOLOGY.md) · **Română** · [Build E](README.ro.md) · [Registru](../governance/ISSUES.ro.md)
 
-Checkpoint 7 decembrie 2026, 16:35 EET (R3). Orele sunt ora României când sunt precizate; datele aproximative nu sunt transformate în timestampuri inventate. Păstrăm încercările eșuate și rezultatele istorice; bonurile E recente sunt raportări ale executorului/proprietarului, nu jurnale brute publicate.
+Checkpoint 8 decembrie 2026 (R4). Orele sunt ora României când sunt precizate; datele aproximative nu sunt transformate în timestampuri inventate. Păstrăm încercările eșuate și rezultatele istorice; bonurile E recente sunt raportări ale executorului/proprietarului, nu jurnale brute publicate.
 
 | Data | Etapă | Rezultat și limite |
 |---|---|---|
@@ -32,6 +32,9 @@ Checkpoint 7 decembrie 2026, 16:35 EET (R3). Orele sunt ora României când sunt
 | 2026-12-07 11:38–15:25 EET | Calificare R3 | Proprietarul aprobă noul upstream cu reparațiile demonstrate; build privat 25/0, MODA 20/0, AGGSPI 12/0, NSURL 14/0, Python 15/0, Dock 14/0; preflight PASS. |
 | 2026-12-07 15:40–16:35 EET | R3 fizic | 3E52E2F0 boot/login, 51 PASS / 2 FAIL script / 4 INFO; 958 AOT v10; 16 intervenții locale active, 3 candidați. [Checkpoint R3](CHECKPOINT-20261207-R3.ro.md). |
 | 2026-12-07, export 18:45 EET | Publicare surse R3 | Arhivă originală 300/300 verificări; seria exactă de cinci patch-uri reproduce arborii base/core/full offline. Module, definiții, teste și bonuri anonimizate publicate cu limite lowerer/rebuild explicite; candidații R4 separați. [Surse](r3-source/README.ro.md). |
+| 2026-12-07–08 | R3 / stocare | A doua pornire 28 PASS/0 FAIL. Montare FAT/exFAT prin drivere native, integrare NTFS prin macFUSE/ntfs-3g aprobată de proprietar. BOOTCAMP read-write confirmat; USB/Eject și FSKit nativ rămân distincte. |
+| 2026-12-08 | R4 / hardware real | Două porniri, NVIDIA fără flicker 80 s, 0/59 cadre temporale, orientare 10/10, Xcode Command+B 140,1 s. Runtime și AOT păstrate. 60/3/7/5 și 36/0/1/4 în ordinea PASS/FAIL/INFO/NOT_VERIFIED. [Dovezi](CHECKPOINT-20261208-R4.ro.md). |
+| 2026-12-08 | R5 / cercetare | DSGUARD și G5 calificate privat, neinstalate; AirDrop/GENRES-BARE deschis. Verificarea Cryptex și recuperarea coerentă sunt criterii pentru următoarea tranzacție. [Sursele R4](r4-source/README.ro.md). |
 
 [Dosarul K1c](ICON-PERSISTENCE-K1c.ro.md).
 

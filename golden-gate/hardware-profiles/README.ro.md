@@ -1,6 +1,6 @@
 # Catalogul hardware Golden Gate
 
-**2026-12-07 — inventar de dovezi, NU pachete instalabile.**
+**2026-12-08 — inventar de dovezi, NU pachete instalabile.**
 
 [English](README.md) · [Date structurate](CATALOG.json) · [Registrul patch-urilor](../patch-registry/PATCHES.ro.md) · [Arhitectură](../governance/ARCHITECTURE.ro.md)
 
@@ -8,16 +8,17 @@ Catalogul colectează configurații fizice cu dovezi documentate, inclusiv rezul
 
 ## Mac-uri originale
 
-### [MacBookPro9,1](apple/MacBookPro9,1.json)
+### [MacBookPro9,1](apple/MacBookPro9,1.ro.md)
 
 **StefanAlMare / Golden Gate** · `OWN_PROFILE_DRAFT` · 26B131 / macOS 27.2.1
 
 Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
 
-**R3, 7 decembrie 2026 — acceptanță fizică raportată.** Persistența istorică K1c păstrată. Boot/login, icoane bară, comenzi Control Center, Dock/Cmd+Tab, animație/mini-hartă Vremea, Partajează, previzualizare cameră fără reset, xcrun/LTO și Python CLT acceptate în domeniile observate. 958 AOT v10 regenerate. Rerulare corectată, al doilea boot, exportul exact de surse, recuperarea completă și inventarul hardware live restante. [Checkpoint R3](../build-e/CHECKPOINT-20261207-R3.ro.md) · [Disponibilitatea surselor](../build-e/r3-source/README.ro.md). OTA nativ și instalarea universală necertificate.
+**R4, 8 decembrie 2026 — acceptanță fizică delimitată raportată.** Două porniri fizice R4; GT650M fără pâlpâire timp de 80 s, 0/59 diferențe temporale; monitor extern direct stabil; slidere și FN 10/10; Xcode Command+B 140,1 s; icoane R3, mini-harta Vremea, WeatherMenu, Dock și 958 fișiere AOT v10 păstrate. NTFS BOOTCAMP read-write prin macFUSE/ntfs-3g; exFAT păstrat. Apeluri obișnuite prin iPhone confirmate de proprietar.
 
-[Checkpoint actual](../build-e/CHECKPOINT-20261207.ro.md) · [Registrul patch-urilor](../patch-registry/PATCHES.ro.md).
-Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.
+Prima acceptanță 60 PASS/3 FAIL/7 INFO/5 NOT_VERIFIED; a doua 36 PASS/0 FAIL/1 INFO/4 NOT_VERIFIED. Schimbarea stratului Vremea, Safari Configurări, AirDrop, CMIO, FaceTime video/HEVC, hub Elgato și rollback integral rămân deschise sau limitate. Retest USB FAT/EFI, NTFS hot-plug/Eject, inventar live și reproducere integrală restante. Installer/OTA necertificate.
+
+[Checkpoint actual](../build-e/CHECKPOINT-20261208-R4.ro.md) · [Surse și dovezi](../build-e/r4-source/README.ro.md) · [Date structurate](apple/MacBookPro9,1.json).
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 
@@ -81,7 +82,7 @@ Nu este verificată o licență generală a proiectului; MIT upstream privește 
 | Familie / componentă | Dovezi și limite | Stare |
 |---|---|---|
 | graphics: Intel HD 4000 / Ivy Bridge | Capabilitate Metal legacy comună; inițializarea dual-GPU rămâne specifică profilului. | `OWN_AND_UPSTREAM_SCOPED` |
-| graphics: NVIDIA GT 650M / Kepler + GMUX | Persistență fizică delimitată K1c; contracte GPU/topologie distincte. | `OWN_SCOPED` |
+| graphics: NVIDIA GT 650M / Kepler + GMUX | Închidere fizică delimitată a pâlpâirii GT650M în R4; contracte GPU/topologie distincte. | `OWN_SCOPED` |
 | graphics: AMD FirePro D500 / GCN | Probe pixel externe pe altă arhitectură; fără driver Apple modificat. | `REFERENCE_ONLY` |
 | graphics: Intel Iris Xe 8086:46a8 | Desktop experimental raportat; fără import driver. | `REFERENCE_ONLY` |
 | graphics: AMD RX580 / Polaris | Probe documentate render/compute/media; izolare provider și test hardware exact. | `REFERENCE_ONLY` |

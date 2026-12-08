@@ -1,0 +1,16 @@
+CORECȚIE la Dupa-R4-complet-20261208-010057.txt (raportul brut rămâne neschimbat, ca dovadă)
+Data: 2026-12-08 01:30 (ora României)
+
+1. [01:04:02] „FAIL  slidere Control Center: doar 0/10 corecte” → PASS 10/10.
+   Alex, 08.12 01:28: „Sliderele au mers 10 din 10.” Răspunsul „0” din Terminal însemna 0 greșeli.
+2. Rezultat corectat: PASS 60 / FAIL 3 / INFO 7 / NOT_VERIFIED 5.
+3. Cele 3 FAIL rămase, clasificate:
+   - [01:02:28] orientare 0/3 rulări: defect al instrumentului (rtl-arm legat cu căutare plată; importurile SkyLight cu ordinal -2
+     nu sunt rezolvate de HAO). NOT_VERIFIED automat; orientarea e ACCEPTATĂ FIZIC (FN 10/10, Control Center 10/10, icoane).
+   - [01:09:54] Vremea: crash la straturi (GG-ISS-033, existent înainte de R4; nu e regresie). Acum cade validarea pipeline-ului
+     refăcut de libmetal-framebuffer (Weather-2026-12-08-010100.ips). Preluat de firul Vremii.
+   - [01:18:40] stickul FAT/exFAT nu s-a montat: niciun disc nou în fereastra de 10 s (instrument/moment). exFAT funcționează
+     (partiția internă Backup, disk0s6, montată); Alex confirmă cardul SDXC în slotul SD. Nu e regresie R4.
+4. Xcode ⌘B: Build Succeeded (01:24, 140,1 s, 3 avertismente libSwiftScan/libclang din serviciul nativ x86_64, GG-TOOLCHAIN-DATA r2;
+   neînregistrate înainte, nu țin de R4, neblocante).
+5. Monitor extern pe NVIDIA: fără pâlpâire (Alex, 01:25).

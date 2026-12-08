@@ -65,3 +65,9 @@ The previously published installer/update gates remain open as listed. The curre
 [R3 checkpoint](../build-e/CHECKPOINT-20261207-R3.md). R3 second boot and coherent recovery first; NVIDIA/Kepler transparency is the immediate graphics priority. Measure Weather layer-change descriptor, reconcile G5 and preserve original Metal semantics. Then orientation, EFI/FAT/exFAT/NTFS, Xcode/SwiftPM, independent CMIO and sharingd, calls; parallel safe research allowed. USB/APFSVolumeTarget strategy proceeds without touching internal Tahoe.
 
 GG-I03: APFSVolumeTarget in the existing assembler, separate Golden Gate group beside Tahoe, no container erase; virtual qualification before physical test. Runtime, recipe and USB payload closure; scoped Preboot/Recovery and rollback. Native OTA remains unvalidated.
+
+## 8 December 2026 — R4 checkpoint and next steps
+
+R4: two physical boots, NVIDIA flicker correction, control orientation, Command+B and AOT retention. [Checkpoint](../build-e/CHECKPOINT-20261208-R4.md) · [Sources](../build-e/r4-source/README.md). This scoped acceptance does not close GG-I01/I03/I07, the universal installer or OTA.
+
+R5: qualify DSGUARD, combined G5 + identity, Cryptex integrity and rollback independently; no unauthorized deployment. AirDrop/GENRES-BARE and SwiftPM remain research directions. Protect R4 and Tahoe. Expand recipe-order tests to supported hardware/set/donor combinations. [Universal installer strategy](../installer/README.md).

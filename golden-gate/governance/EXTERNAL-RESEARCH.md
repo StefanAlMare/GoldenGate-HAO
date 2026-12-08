@@ -59,3 +59,12 @@ The K1c repair was accepted separately on MacBookPro9,1; none of these reference
 - **KGP** — [experimental.4](https://github.com/kgp-macPro/HAO-X299/blob/83664509b88593689ed39ce86ff67d0bd145705d/docs/EXPERIMENTAL-4-PROGRESS.md), Radeon VII widgets, dynamic icons, Weather/Maps/CC/Freeform, residual flicker. Reference only, no import or universal claim. **steelbrain** — [Memoryless semantics](https://github.com/steelbrain/metal2vulkan/commit/3cd6c95f933e9cb4c33d245f86e05de77a892d24), GPL/LGPL reference only, no copying; do not turn Metal errors into artificial success.
 
 Before delegating a new problem: reconcile all three monitoring streams, own history, external solutions and delivery status; disclose access gaps. The references above are not locally validated repairs unless the R3 evidence supports that scope.
+
+## 8 December 2026 — R4 contributions and dependencies
+
+- [lythka / HAO](https://github.com/lythka/hao-patcher/commit/eb2beab7d468c1d9b96c7e028fb09da503cbbec5): native-driver FAT/exFAT mount recipe; MIT files and notice included in the [R4 export](../build-e/r4-source/README.md). Native NTFS is a separate issue.
+- [KGP / Codex, X299](https://github.com/kgp-macPro/HAO-X299/commit/707a645008b4be8bad95762cf88c30e96075bd4e): external Xcode/SwiftPM and native Intel Swift Build service results. Research reference only; no direct import of code with unresolved rights. Preserve locally demonstrated LTO and Universal 2.
+- [Moon Tran](https://github.com/minhnhan-tran/macOS27-HacktinMac/commit/0c36bf1dfc38c440fb4860a331e683a08d69bd46): recipe ordering across profiles, useful for installer tests; no import of Apple-file patches.
+- [macFUSE](https://github.com/macfuse/macfuse) 5.5.0 and [NTFS-3G via MacPorts](https://ports.macports.org/port/ntfs-3g/): third-party dependencies, not Golden Gate-authored code. Owner-controlled EFI injection and BOOTCAMP mounting integration reported physically; not a general x86_64 AuxKC fix. No redistribution of binaries or personal EFI.
+
+External qualifications remain distinct from local R4 results.

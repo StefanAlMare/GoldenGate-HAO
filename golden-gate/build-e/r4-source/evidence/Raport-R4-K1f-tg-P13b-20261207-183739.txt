@@ -1,0 +1,68 @@
+GG_R4_K1F_P13b start 2026-12-07 18:37:39
+=== pas 0: verificări (≤30 s)
+[18:37:39] verific MacBook-ul prin SSH
+[18:37:43] iMac: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+biblioteca păstrată K1f-tg = 2e6543bc90ed (din P13 18:17)
+TexGuard.m = sursa bibliotecii (bca114e42b4d)
+sursă tgtest.m 0e549181b3b7a164
+=== pas 1: construire pe iMac, doar tgtest (≤60 s)
+[18:37:44] tgtest construit (0 avertismente)
+[18:37:44] pornit pe MacBook (pid 7634); aștept prima linie (maximum 30 s)
+[18:37:49] test de viață trecut
+VIATA_K1F 2026-12-07 18:37:45 pid 7634
+[18:37:45] === pas 2: pe MacBook (≤4 min)
+[18:37:45] sistem: 27.2.1 (26B131); instalat acum: libGGKeplerFramebuffer c3d4a1cdadd8
+[18:37:45] --- P13b: garda de descriptori (≤120 s)
+[18:37:47] programul: rc=1 în 2 s
+[18:37:47]       Intel HD Graphics 4000 control fără gardă: aserție Metal → oprit (reproduce GG-ISS-033)
+[18:37:47]       NVIDIA GeForce GT 650M control fără gardă: aserție Metal → oprit (reproduce GG-ISS-033)
+[18:37:47] PASS Intel HD Graphics 4000: memoryless cu garda: aserția Metal originală rămâne, garda nu-l atinge (cod 77)
+[18:37:47] PASS NVIDIA GeForce GT 650M: memoryless cu garda: aserția Metal originală rămâne, garda nu-l atinge (cod 77)
+[18:37:47] rampa/ASTC K1e (forțat): 2
+[18:37:47] garda: stare 2
+[18:37:47] --- Intel HD Graphics 4000 (lowPower=1, Apple1=0)
+[18:37:47] PASS Intel HD Graphics 4000: adâncime multisample Shared (WeatherMaps) → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 0)
+[18:37:47] PASS Intel HD Graphics 4000: adâncime 2D Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[18:37:47] PASS Intel HD Graphics 4000: adâncime+stencil 2D Managed → creată (storage 2, fmt 260, samples 1; descriptorul aplicației: storage 1)
+[18:37:47] PASS Intel HD Graphics 4000: culoare multisample Shared → creată (storage 2, fmt 70, samples 4; descriptorul aplicației: storage 0)
+[18:37:47] PASS Intel HD Graphics 4000: adâncime 2D array (3 felii) Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[18:37:47] PASS Intel HD Graphics 4000: control: culoare 2D Managed rămâne Managed → creată (storage 1, fmt 70, samples 1; descriptorul aplicației: storage 1)
+[18:37:47] PASS Intel HD Graphics 4000: control: adâncime multisample Private rămâne Private → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 2)
+[18:37:47]       Intel HD Graphics 4000 MSAA rezolvat: ff0000ff (așteptat ff0000ff); adâncime convertită citită: 0.2500 (așteptat 0.2500)
+[18:37:47] PASS Intel HD Graphics 4000: atașamente convertite (MSAA curățat și rezolvat, adâncime curățată și citită prin blit): cod 0
+[18:37:47] PASS Intel HD Graphics 4000: ASTC 8×8 (K1e) înlănțuit cu garda → creată fmt 70
+[18:37:47] --- NVIDIA GeForce GT 650M (lowPower=0, Apple1=0)
+[18:37:47] PASS NVIDIA GeForce GT 650M: adâncime multisample Shared (WeatherMaps) → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 0)
+[18:37:47] PASS NVIDIA GeForce GT 650M: adâncime 2D Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[18:37:47] PASS NVIDIA GeForce GT 650M: adâncime+stencil 2D Managed → creată (storage 2, fmt 260, samples 1; descriptorul aplicației: storage 1)
+[18:37:47] PASS NVIDIA GeForce GT 650M: culoare multisample Shared → creată (storage 2, fmt 70, samples 4; descriptorul aplicației: storage 0)
+[18:37:47] PASS NVIDIA GeForce GT 650M: adâncime 2D array (3 felii) Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[18:37:47] PASS NVIDIA GeForce GT 650M: control: culoare 2D Managed rămâne Managed → creată (storage 1, fmt 70, samples 1; descriptorul aplicației: storage 1)
+[18:37:47] PASS NVIDIA GeForce GT 650M: control: adâncime multisample Private rămâne Private → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 2)
+[18:37:47] FAIL NVIDIA GeForce GT 650M: atașamente convertite (MSAA curățat și rezolvat, adâncime curățată și citită prin blit): cod 77 (aserție/abort)
+[18:37:47] PASS NVIDIA GeForce GT 650M: ASTC 8×8 (K1e) înlănțuit cu garda → creată fmt 70
+[18:37:47] statistici gardă: convertite=10 heap_invalid=0 clase_dispozitiv=2 clase_heap=1
+[18:37:47] REZULTAT FAIL (PASS=21 FAIL=1)
+[18:37:47]   stderr:    5 TGT_CONTROL_ABORT
+[18:37:47]   stderr:    5 GG_TEXGUARD observed heap=NVMTLHeap
+[18:37:47]   stderr:    5 GG_TEXGUARD hooked device=NVMTLDevice
+[18:37:47]   stderr:    5 GG_TEXGUARD hooked device=MTLIGAccelDevice
+[18:37:47]   stderr:    4 GG_TEXGUARD armed lifecycle=1 drivers=0 segments=0 devices=0 heaps=0
+[18:37:47]   stderr:    4 -[MTLTextureDescriptorInternal validateWithDevice:]:1421: failed assertion `Texture Descriptor Validation
+[18:37:47]   stderr:    2 MTLTextureDescriptor: Multisample textures cannot be allocated with MTLStorageModeShared or MTLStorageModeManaged on this device.
+[18:37:47]   stderr:    2 MTLTextureDescriptor: MTLResourceStorageModeMemoryless is not a supported storage mode on this device.
+[18:37:47]   stderr:    2 MTLTextureDescriptor: Depth, Stencil, DepthStencil textures cannot be allocated with MTLStorageModeShared or MTLStorageModeManaged on this device.
+[18:37:47]   stderr:    2 GG_TEXGUARD private class=NVMTLDevice fmt=252 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[18:37:47]   stderr:    2 GG_TEXGUARD private class=NVMTLDevice fmt=252 type=2 samples=1 storage=0 64x64 usage=0x4 ok=1
+[18:37:47]   stderr:    2 GG_TEXGUARD private class=MTLIGAccelDevice fmt=70 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[18:37:47]   stderr:    2 GG_TEXGUARD private class=MTLIGAccelDevice fmt=252 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[18:37:47]   stderr:    2 GG_TEXGUARD private class=MTLIGAccelDevice fmt=252 type=2 samples=1 storage=0 64x64 usage=0x4 ok=1
+[18:37:47]   stderr:    1 GG_TEXGUARD private class=NVMTLDevice fmt=70 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[18:37:47]   stderr:    1 GG_TEXGUARD private class=NVMTLDevice fmt=260 type=2 samples=1 storage=1 64x64 usage=0x4 ok=1
+[18:37:50]   niciun raport de crash al programelor de probă
+[18:37:50] REZULTAT P13b: garda FAIL (PASS=21 FAIL=1); regresia K1e: PASS deja în P13 18:17 (aceeași bibliotecă)
+[18:37:50] dovezi: 4 KB
+[18:37:50] GG_K1F_REMOTE_END
+[18:37:55] dovezi copiate: /Users/OWNER/Desktop/Golden/GG-R4/rapoarte/Dovezi-R4-K1f-tg-P13b-20261207-183739.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_R4_K1F_P13b_END 2026-12-07 18:37:55

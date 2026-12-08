@@ -1,41 +1,42 @@
 {
   "schema_version": "0.2-public-index",
-  "derived_from": "R1 index + 2026-12-07 16:35 EET R3 handover; logical families, not a byte-level install manifest; reviewed original R3 source export 2026-12-07 18:45",
+  "derived_from": "Reviewed R4 physical checkpoint and source export, 8 December 2026; R3 source history retained.",
   "baseline": {
     "model": "MacBookPro9,1",
     "os_build": "26B131",
-    "reported_snapshot_prefix": "3E52E2F0",
-    "rollback_reference": "90FEAB55",
+    "reported_snapshot_prefix": "0EAC206B",
+    "rollback_reference": "3E52E2F0",
     "reported_runtime": "d8a7b8c54ca0d356",
     "reported_identity": "0c8c395f",
     "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
     "reported_if_files": 9,
-    "secondary_rollback_reference": "BE08ECE5",
+    "secondary_rollback_reference": "90FEAB55",
     "reported_runtime_uuid_prefix": "62007fa8",
     "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
-    "reported_definitions": "26B131-3.haodefs / 9560842e",
-    "reported_kepler_framebuffer": "c3d4a1cd",
-    "reported_ingress": "97dc51c765677741",
+    "reported_definitions": "26B131-4.haodefs / 577094c7",
+    "reported_kepler_framebuffer": "57b07924",
+    "reported_ingress": "c79544cf",
     "reported_aot": {
       "format": 10,
       "count": 958
     },
     "reported_cache_family": "262FA161",
-    "physical_acceptance": "FIRST_BOOT_AND_SCOPED_FUNCTIONS_REPORTED; second boot and rollback pending"
+    "physical_acceptance": "TWO_BOOTS_AND_SCOPED_FUNCTIONS_REPORTED; coherent rollback unexercised",
+    "additional_rollback_reference": "BE08ECE5"
   },
-  "status": "INVENTORY_ONLY_NOT_DEPLOYABLE",
+  "status": "EVIDENCE_INDEX_NOT_DEPLOYABLE",
   "package_ready": false,
   "automatic_activation": false,
   "counts": {
-    "recipe_families": 27,
+    "recipe_families": 33,
     "by_status": {
-      "REPORTED_ACTIVE": 16,
+      "REPORTED_ACTIVE": 21,
       "RECONCILE_REQUIRED": 5,
       "HISTORICAL_REFERENCE": 1,
-      "PRIVATE_PASS_CANDIDATE": 2,
+      "PRIVATE_PASS_CANDIDATE": 3,
       "STUDY": 3
     },
-    "related_issue_ids": 53
+    "related_issue_ids": 57
   },
   "issue_register": "../governance/ISSUES.json",
   "historical_reference": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
@@ -85,10 +86,10 @@
         "GG-ISSUE-16",
         "GG-ISSUE-16B"
       ],
-      "evidence_note": "R3 ingress WSG r2 97dc51c7; prior scheduler and ABI ingress retained; provider lineage qualification continues.",
+      "evidence_note": "R4 ingress c79544cf; WSG and buffer coherence integrated; broader provider activation remains open.",
       "automatic_activation": false,
-      "active_revision_reported": "Ingress + WSG r2",
-      "source_reference": "../build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/Scheduler-HAO-src/",
+      "active_revision_reported": "R4 ingress",
+      "source_reference": "../build-e/r4-source/README.md",
       "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
@@ -157,10 +158,10 @@
         "GG-ISSUE-18",
         "GG-ISSUE-27A"
       ],
-      "evidence_note": "K1e replaces K1c; owner confirms icons in R3. Historical dual-GPU private probes retained; NVIDIA flicker and GMUX coverage open.",
+      "evidence_note": "R4 physical flicker closure, retained icon persistence; Weather layer switching and other GPU families not accepted.",
       "automatic_activation": false,
-      "active_revision_reported": "K1e",
-      "source_reference": "../build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1c-kepler-src/",
+      "active_revision_reported": "K1f-bc",
+      "source_reference": "../build-e/r4-source/README.md",
       "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
@@ -211,7 +212,7 @@
         "GG-ISSUE-22A",
         "GG-ISSUE-26"
       ],
-      "evidence_note": "WeatherKit unit retained; R3 Weather launches; WeatherMenu R1 accepted, R3 on-demand retest pending.",
+      "evidence_note": "R3 on-demand WeatherMenu accepted; retained R4.",
       "automatic_activation": false,
       "active_revision_reported": "R1-C retained",
       "source_reference": "../build-e/r3-source/export/R3-active/02-swift-if/weatherkit/GoldenGate-D-WeatherKit.py",
@@ -370,10 +371,10 @@
         "GG-ISSUE-11",
         "GG-ISSUE-20"
       ],
-      "evidence_note": "Merged SkyLight interface in 26B131-3 admitted; 16/16 installed process-pair checks, owner confirms dots and Cmd+Tab. Independent Moon Tran 7f04ad49 confirms ABI family.",
+      "evidence_note": "R4 definition family includes earlier CPS correction; Dock 16/16.",
       "automatic_activation": false,
-      "active_revision_reported": "definitions r3",
-      "source_reference": "../build-e/r3-source/export/R3-active/03-definitions-dock/",
+      "active_revision_reported": "definitions 26B131-4",
+      "source_reference": "../build-e/r4-source/README.md",
       "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
@@ -408,10 +409,10 @@
         "GG-ISSUE-45A",
         "GG-ISSUE-45B"
       ],
-      "evidence_note": "WSG r2 private 5/5; installed camera preview without WindowServer reset; independent CMIO crash remains. Compare lythka display-filter contract without weakening policy.",
+      "evidence_note": "WSG r2 carried into R4 ingress; no reported WindowServer reset; independent CMIO still open.",
       "automatic_activation": false,
-      "active_revision_reported": "r2",
-      "source_reference": "../build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/",
+      "active_revision_reported": "R4 ingress",
+      "source_reference": "../build-e/r4-source/README.md",
       "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
@@ -452,13 +453,16 @@
       "family": "storage.filesystem",
       "title_en": "FAT/exFAT kernel-driver route candidate",
       "title_ro": "Candidat rută drivere kernel FAT/exFAT",
-      "status": "STUDY",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-34",
         "GG-ISSUE-34A"
       ],
-      "evidence_note": "Upstream lythka beda9a71, reported EFI/FAT16/FAT32/exFAT QEMU tests; local Data preference reconciliation and physical tests pending. No new import.",
-      "automatic_activation": false
+      "evidence_note": "Native-driver mount 9/10 in R3; exFAT retained R4; FAT USB/EFI user-session retest open. Credit lythka.",
+      "automatic_activation": false,
+      "active_revision_reported": "native driver FAT/exFAT integration on Data",
+      "source_reference": "../build-e/r4-source/README.md",
+      "source_status": "UPSTREAM_MIT_SEEDS_AND_INTEGRATION_REFERENCE"
     },
     {
       "id": "GG-PATCH-FS-NTFS-001",
@@ -470,8 +474,103 @@
         "GG-ISSUE-34",
         "GG-ISSUE-39A"
       ],
-      "evidence_note": "Moon Tran isolated NTFS setup stall; external Apple Info.plist edit not adopted. Reversible mitigation distinct from actual repair.",
+      "evidence_note": "Native FSKit route remains open; distinct macFUSE integration tracked separately.",
       "automatic_activation": false
+    },
+    {
+      "id": "GG-PATCH-GFX-BUFCOH-001",
+      "family": "graphics.common",
+      "title_en": "GPU buffer coherence",
+      "title_ro": "Coerența bufferelor GPU",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-17",
+        "GG-ISSUE-16B",
+        "GG-ISSUE-18"
+      ],
+      "evidence_note": "Physical GT650M 80 s without flicker; 0/59 temporal differences. Intel zero conversions. Other GPUs unqualified.",
+      "automatic_activation": false,
+      "active_revision_reported": "BUFCOH R4",
+      "source_reference": "../build-e/r4-source/README.md",
+      "source_status": "PUBLISHED_EXACT_SOURCE"
+    },
+    {
+      "id": "GG-PATCH-GFX-TEXGUARD-001",
+      "family": "graphics.common",
+      "title_en": "Texture descriptor compatibility",
+      "title_ro": "Compatibilitatea descriptorilor de textură",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-27A",
+        "GG-ISSUE-16C"
+      ],
+      "evidence_note": "First incompatible texture path addressed; Weather layer switching still fails. DSGUARD remains private candidate.",
+      "automatic_activation": false,
+      "active_revision_reported": "TEXGUARD R4",
+      "source_reference": "../build-e/r4-source/README.md",
+      "source_status": "PUBLISHED_EXACT_SOURCE"
+    },
+    {
+      "id": "GG-PATCH-UI-RTL-001",
+      "family": "core.swift_abi",
+      "title_en": "Control and icon orientation",
+      "title_ro": "Orientarea comenzilor și pictogramelor",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-24",
+        "GG-ISSUE-25A"
+      ],
+      "evidence_note": "FN and Control Center 10/10; 0/900 dirty results. Exact definitions published; generator incomplete.",
+      "automatic_activation": false,
+      "active_revision_reported": "26B131-4",
+      "source_reference": "../build-e/r4-source/README.md",
+      "source_status": "PUBLISHED_EXACT_DEFINITIONS_GENERATOR_GAP"
+    },
+    {
+      "id": "GG-PATCH-FS-NTFS-FUSE-001",
+      "family": "storage.filesystem",
+      "title_en": "NTFS boot-time integration",
+      "title_ro": "Integrarea NTFS la pornire",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-34B",
+        "GG-ISSUE-34C"
+      ],
+      "evidence_note": "Owner-approved macFUSE 5.5.0 in EFI plus ntfs-3g and gg-ntfsd; BOOTCAMP read-write reported. Corrected daemon candidate source, not exact installed daemon. Third-party binaries not distributed.",
+      "automatic_activation": false,
+      "active_revision_reported": "External dependencies + local integration",
+      "source_reference": "../build-e/r4-source/README.md",
+      "source_status": "LINK_ONLY_DEPENDENCIES_CANDIDATE_DAEMON_SOURCE",
+      "count_as_own_patch": false
+    },
+    {
+      "id": "GG-PATCH-GFX-DSGUARD-001",
+      "family": "graphics.common",
+      "title_en": "Depth/stencil compatibility",
+      "title_ro": "Compatibilitate depth/stencil",
+      "status": "PRIVATE_PASS_CANDIDATE",
+      "related_issue_ids": [
+        "GG-ISSUE-27A"
+      ],
+      "evidence_note": "Private candidate; no physical acceptance or active deployment.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r4-source/README.md",
+      "source_status": "RESEARCH_RECEIPTS_ONLY"
+    },
+    {
+      "id": "GG-PATCH-SWIFT-GENRES-001",
+      "family": "core.swift_abi",
+      "title_en": "Generic Swift native-result ABI",
+      "title_ro": "ABI rezultate generice Swift native",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-46A",
+        "GG-ISSUE-46B"
+      ],
+      "evidence_note": "Research only; AirDrop transfer remains broken.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r4-source/README.md",
+      "source_status": "RESEARCH_REFERENCE_ONLY"
     }
   ],
   "excluded": [
@@ -488,6 +587,52 @@
   ],
   "gate": "Original R3 patch series and reviewed export published; source digests base/core/full verified offline. Exact lowerer, retained identity rebuild, complete dependency closure, sanitized-script qualification, security and full recovery gates remain. Not a deployment manifest.",
   "local_checkpoint": {
+    "source": "GG-E-Handover-ChatGPT-20261208-R4-instalat.md",
+    "reported_issues": {
+      "total": 45
+    },
+    "reported_active_interventions": {
+      "total": 19
+    },
+    "acceptance": {
+      "first": {
+        "pass": 60,
+        "fail": 3,
+        "info": 7,
+        "not_verified": 5
+      },
+      "second": {
+        "pass": 36,
+        "fail": 0,
+        "info": 1,
+        "not_verified": 4
+      },
+      "aot_v10_retained": 958
+    },
+    "scope_note": "Local interventions and canonical logical recipe families are different inventories."
+  },
+  "auxiliary_adaptation": {
+    "name": "Xcode launcher and toolchain projection on Data",
+    "status": "REPORTED_PHYSICAL_SCOPED",
+    "active_revision_reported": "GG-TOOLCHAIN-DATA r2",
+    "limits": "Command+B completed in 140.1 s with native Intel Swift Build service; SwiftPM and translated service remain open.",
+    "source_reference": "../build-e/r4-source/README.md"
+  },
+  "next_candidate": "R5: DSGUARD and G5, with coherent Cryptex/System recovery; GENRES-BARE AirDrop investigation separate.",
+  "source_publication": {
+    "status": "PUBLISHED_REVIEWED_R4_DELTA_WITH_EXPLICIT_GAPS",
+    "inventory": "../build-e/r4-source/SOURCE-INVENTORY.json",
+    "review": "../build-e/r4-source/README.md",
+    "physical_checkpoint": "../build-e/CHECKPOINT-20261208-R4.md",
+    "prior_sources": "../build-e/r3-source/README.md",
+    "uninstalled_research": [
+      "DSGUARD",
+      "G5",
+      "GENRES-BARE"
+    ],
+    "active_interventions_reported": 19
+  },
+  "previous_local_checkpoint": {
     "source": "GG-E-Handover-ChatGPT-20261207-R3-acceptanta.md, 2026-12-07 16:35 EET (reported; raw receipts not published)",
     "reported_issues": {
       "total": 36,
@@ -508,13 +653,7 @@
     },
     "scope_note": "Local executor tally, not equivalent to canonical entries or public recipe families. Local register contains stale historical fields; current state derived from checkpoint and acceptance sections, not a deployable manifest."
   },
-  "auxiliary_adaptation": {
-    "name": "Xcode launcher and toolchain projection on Data",
-    "status": "REPORTED_PRESENT_NOT_HAO_ROOT_RECIPE",
-    "limits": "Managed interpreter, normal GUI environment and provenance consolidation pending"
-  },
-  "next_candidate": "R4 research only: prioritize NVIDIA, measured Weather texture contract and G5 (separate Cryptex approval); requalify U/X97; FSKit and EFI. 18:45 executor export records RTL private PASS and K1f-tg partial private candidate; no physical R4 admission.",
-  "source_publication": {
+  "previous_source_publication": {
     "status": "PUBLISHED_REVIEWED_SOURCE_EXPORT_WITH_EXPLICIT_GAPS",
     "inventory": "../build-e/r3-source/SOURCE-INVENTORY.json",
     "manifest": "../build-e/r3-source/export/SOURCE-MANIFEST.json",

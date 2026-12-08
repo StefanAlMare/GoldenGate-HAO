@@ -1,12 +1,14 @@
 # Build E — referința de compatibilizare orientată către update-uri
 
-**7 decembrie 2026 · 16:35 EET · referință fizică R3: MacBookPro9,1 (Mid 2012, 15″), Intel HD 4000 + GeForce GT 650M, Golden 27.2.1 (26B131)**
+**8 decembrie 2026 · referință fizică R4: MacBookPro9,1, Mid 2012, 15″ · Intel HD 4000 + GeForce GT 650M · 26B131**
 
-[English](README.md) · **Română** · [Cronologie](CHRONOLOGY.ro.md) · [Registrul problemelor](../governance/ISSUES.ro.md) · [Pagina proiectului](../../README.ro.md)
+[English](README.md) · [Cronologie](CHRONOLOGY.ro.md) · [Registru](../governance/ISSUES.ro.md) · [Pagina proiectului](../../README.ro.md)
 
-## Checkpoint curent — Build E / R3 · 7 decembrie 2026
+## Checkpoint curent — Build E / R4
 
-R3 3E52E2F0 a pornit la 15:40; 51 PASS / 2 FAIL script / 4 INFO, 16 intervenții locale active, 958 AOT v10 regenerate. Dock/Cmd+Tab, Vremea (animație și mini-hartă), Partajează, camera fără reset WindowServer, LTO și Python recuperate în domeniul testat. [Checkpoint complet R3](CHECKPOINT-20261207-R3.ro.md) · [Surse disponibile](r3-source/README.ro.md) · [Registru curent](../governance/ISSUES.ro.md).
+Două porniri fizice raportate, snapshot 0EAC206B. Pâlpâirea NVIDIA și orientarea comenzilor remediate în domeniul testat; Xcode Command+B reușit, funcțiile R3 și 958 fișiere AOT v10 păstrate. NTFS BOOTCAMP prin macFUSE/ntfs-3g și exFAT funcționale în domeniul probat; apeluri telefonice prin iPhone confirmate de proprietar. Prima acceptanță 60 PASS / 3 FAIL / 7 INFO / 5 NOT_VERIFIED; a doua 36 PASS / 0 FAIL / 1 INFO / 4 NOT_VERIFIED. Schimbarea stratului Vremea, Safari Configurări, AirDrop și recuperarea integrală rămân deschise.
+
+[Checkpoint R4](CHECKPOINT-20261208-R4.ro.md) · [Surse și dovezi](r4-source/README.ro.md) · [Checkpoint R3](CHECKPOINT-20261207-R3.ro.md) · [Surse R3](r3-source/README.ro.md).
 
 **Secțiunile următoare păstrează checkpointul istoric K1c de la 5 decembrie.**
 

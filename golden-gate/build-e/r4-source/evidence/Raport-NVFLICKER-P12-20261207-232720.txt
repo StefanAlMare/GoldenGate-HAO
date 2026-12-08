@@ -1,0 +1,194 @@
+GG_NVFLICKER_P12 start 2026-12-07 23:27:20
+=== pas 0: verificări (≤30 s)
+[23:27:20] verific MacBook-ul prin SSH
+
+>>> CE VEI FACE: nimic la MacBook în timpul testului (~5–8 min, automat, ecranul rămâne cum e).
+>>>   la final nu e nicio întrebare; spune-mi doar „Gata”.
+>>> Apasă Enter aici ca să încep (Ctrl+C = renunț; proba se oprește și pe MacBook).
+[23:28:07] pornit pe MacBook (pid 5933); aștept prima linie (maximum 30 s)
+[23:28:12] test de viață trecut
+VIATA_NV12 2026-12-07 23:28:07 pid 5933
+[23:28:07] === pas 1: construiesc testul cu modulul exact (nimic instalat, se șterge la final; ≤3 min)
+[23:28:07]   modul BufCoherence.m: d008a2aa57175838
+[23:28:50] (puls) 0m31s fără linii noi, total 0 min | pas: modul BufCoherence.m: d008a2aa57175838 | activ: hao 00:07 0,0%; hao 00:06 98,5%;  | load: 4,02 2,25 2,49
+[23:29:12]   test: OK
+[23:29:16]   ecranul înainte: IG FBs 1 EG FBs 0
+[23:29:16] === pas 2: NVIDIA cu modulul: cursa din P10/P11 (3000 operații; 10000 la final)
+[23:29:17]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:17]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW, 8 în zbor; bufferul cerut managed, creat shared (date CPU: shared); 3000 operații
+[23:29:17]   REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 8324 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:29:17]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2)
+[23:29:18]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:18]   DEV NVIDIA GeForce GT 650M unified=0; varianta M, 8 în zbor; bufferul cerut managed, creat shared (date CPU: shared); 3000 operații
+[23:29:18]   REZULTAT nvidia M în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 8636 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:29:18]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 1, sincronizări sărite 3000 (stare 2)
+[23:29:18]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:18]   DEV NVIDIA GeForce GT 650M unified=0; varianta MWn, 8 în zbor; bufferul cerut managed, creat shared (date CPU: shared) (rezultatul în buffer shared separat; datele CPU în buffer managed cu didModifyRange, fără synchronizeResource); 3000 operații
+[23:29:19]   REZULTAT nvidia MWn în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 8732 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:29:19]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 0 (stare 2)
+[23:29:19]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:19]   DEV NVIDIA GeForce GT 650M unified=0; varianta Msep, 8 în zbor; bufferul cerut managed, creat shared (date CPU: shared) (luminozitate și date CPU în buffere separate); 3000 operații
+[23:29:19]   REZULTAT nvidia Msep în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 8420 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:29:19]   BUFCOH contoare: buffere convertite 2, texturi din buffere convertite 0, didModifyRange sărite 3002, sincronizări sărite 3000 (stare 2)
+[23:29:21]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:21]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW, 1 în zbor; bufferul cerut managed, creat shared (date CPU: shared); 3000 operații
+[23:29:21]   REZULTAT nvidia MW în_zbor=1 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 2825 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:29:21]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2)
+[23:29:22]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:22]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW, 8 în zbor; bufferul cerut managed, creat shared (date CPU: shared); 10000 operații
+[23:29:22]   REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 10000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 7828 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:29:22]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 10001, sincronizări sărite 10000 (stare 2)
+[23:29:22]   A/B: același test cu modulul oprit (GG_BUFCOH_DISABLE=1) — trebuie să reapară defectul
+[23:29:23]   MODUL BUFCOH: gg_bufcoh_install()=-1 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:23]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW, 8 în zbor; bufferul cerut managed, creat managed (date CPU: managed); 3000 operații
+[23:29:23]   REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 2378 | date CPU suprascrise 2910 | erori GPU 0 | 7145 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:29:23]     exemplu: op 6: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:29:23]     exemplu: op 6: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:29:23]     exemplu: op 7: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:29:23]     exemplu: op 7: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:29:23]     exemplu: op 8: GPU a văzut date CPU vechi (sumă 60928, corect 32640)
+[23:29:23]     exemplu: op 8: 255 octeți scriși de CPU au fost suprascriși după sincronizare
+[23:29:23]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare -1)
+[23:29:23] === pas 3: Intel cu modulul (trebuie să rămână neschimbat: 0 buffere convertite)
+[23:29:24]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:24]   DEV Intel HD Graphics 4000 unified=1; varianta MW, 8 în zbor; bufferul cerut managed, creat managed (date CPU: managed); 3000 operații
+[23:29:24]   REZULTAT intel MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 9806 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:29:24]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:29:24] === pas 4: buffer NoCopy cerut Managed + texturi din buffer (ca QuartzCore copy_image_to_texture)
+[23:29:25]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:25]   DEV NVIDIA GeForce GT 650M unified=0
+[23:29:25]   REZULTAT nocopy nvidia: buffer cerut managed, creat shared; [varianta 0: textura shared, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 1: textura shared, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 2: textura shared, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] => corect
+[23:29:25]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 2, didModifyRange sărite 6, sincronizări sărite 0 (stare 2)
+[23:29:25]   MODUL BUFCOH: neinstalat (comportamentul de azi)
+[23:29:25]   DEV NVIDIA GeForce GT 650M unified=0
+[23:29:25]   REZULTAT nocopy nvidia: buffer cerut managed, creat managed; [varianta 0: textura managed, GPU a citit 0 apoi 3213 (corect 1606 apoi 3213)] [varianta 1: textura managed, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 2: textura managed, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] => PROBLEMĂ
+[23:29:26]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:26]   DEV Intel HD Graphics 4000 unified=1
+[23:29:26]   REZULTAT nocopy intel: buffer cerut managed, creat managed; [varianta 0: textura managed, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 1: textura managed, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 2: textura managed, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] => corect
+[23:29:26]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:29:26] === pas 5: scena reală QuartzCore cu urmărirea luminozității și contururi (120 cadre fără așteptare, ca WindowServer)
+[23:29:36]   MODUL BUFCOH: neinstalat (comportamentul de azi)
+[23:29:36]   DEV NVIDIA GeForce GT 650M unified=0
+[23:29:36]   REZULTAT luma nvidia nv-luma-azi: 3 straturi CABackdropLayer cu urmărirea luminozității; apeluri luminozitate 0; cadre diferite de referință 0 din 111 (primul -1), pixeli diferiți max 0, diferență maximă 0; medie referință 0.0; 2210.1 cadre/s
+[23:29:46]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:46]   DEV NVIDIA GeForce GT 650M unified=0
+[23:29:46]   REZULTAT luma nvidia nv-luma-modul: 3 straturi CABackdropLayer cu urmărirea luminozității; apeluri luminozitate 0; cadre diferite de referință 0 din 111 (primul -1), pixeli diferiți max 0, diferență maximă 0; medie referință 0.0; 2186.7 cadre/s
+[23:29:46]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:29:47]   MODUL BUFCOH: neinstalat (comportamentul de azi)
+[23:29:47]   DEV Intel HD Graphics 4000 unified=1
+[23:29:47]   REZULTAT luma intel in-luma-azi: 3 straturi CABackdropLayer cu urmărirea luminozității; apeluri luminozitate 0; cadre diferite de referință 0 din 111 (primul -1), pixeli diferiți max 0, diferență maximă 0; medie referință 0.0; 4857.0 cadre/s
+[23:29:48]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:48]   DEV Intel HD Graphics 4000 unified=1
+[23:29:48]   REZULTAT luma intel in-luma-modul: 3 straturi CABackdropLayer cu urmărirea luminozității; apeluri luminozitate 0; cadre diferite de referință 0 din 111 (primul -1), pixeli diferiți max 0, diferență maximă 0; medie referință 0.0; 5639.2 cadre/s
+[23:29:48]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:29:48]   nv: cadrele cu modul sunt IDENTICE cu cele de azi
+[23:29:48]   in: cadrele cu modul sunt IDENTICE cu cele de azi
+[23:29:48] === pas 6: sticla reală (scena P7, NSGlassEffectView) cu și fără modul
+[23:29:52]   MODUL BUFCOH: neinstalat (comportamentul de azi)
+[23:29:52]   DEV NVIDIA GeForce GT 650M unified=0 kepler_disable=0
+[23:29:52]   REZULTAT nvidia-sticla-azi: din care alternanță A/B (identic cu cadrul de acum 2): 0/0/0/0
+[23:29:52]   REZULTAT nvidia-sticla-azi: cadre (din 59) cu schimbări oriunde în imagine: 0
+[23:29:52]   REZULTAT nvidia-sticla-azi: cadre (din 59) în care elementul de sticlă s-a schimbat: buton=0, butoane-dublu=0, buton-mic=0, panou=0; diferențe maxime 1/1/0/1
+[23:29:55]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:29:55]   DEV NVIDIA GeForce GT 650M unified=0 kepler_disable=0
+[23:29:55]   REZULTAT nvidia-sticla-modul: din care alternanță A/B (identic cu cadrul de acum 2): 0/0/0/0
+[23:29:55]   REZULTAT nvidia-sticla-modul: cadre (din 59) cu schimbări oriunde în imagine: 0
+[23:29:55]   REZULTAT nvidia-sticla-modul: cadre (din 59) în care elementul de sticlă s-a schimbat: buton=0, butoane-dublu=0, buton-mic=0, panou=0; diferențe maxime 1/1/0/2
+[23:29:55]   BUFCOH contoare: buffere convertite 5, texturi din buffere convertite 0, didModifyRange sărite 67, sincronizări sărite 0 (stare 2)
+[23:29:55]   nvidia: sticla cu modul DIFERĂ de cea de azi (dovezi/cadre/nvidia-sticla-azi-cadre.raw dovezi/cadre/nvidia-sticla-modul-cadre.raw differ: char 81331, line 1)
+[23:29:58]   MODUL BUFCOH: neinstalat (comportamentul de azi)
+[23:29:58]   DEV Intel HD Graphics 4000 unified=1 kepler_disable=0
+[23:29:58]   REZULTAT intel-sticla-azi: din care alternanță A/B (identic cu cadrul de acum 2): 0/0/0/0
+[23:29:58]   REZULTAT intel-sticla-azi: cadre (din 59) cu schimbări oriunde în imagine: 0
+[23:29:58]   REZULTAT intel-sticla-azi: cadre (din 59) în care elementul de sticlă s-a schimbat: buton=0, butoane-dublu=0, buton-mic=0, panou=0; diferențe maxime 1/1/0/1
+[23:30:01]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:30:01]   DEV Intel HD Graphics 4000 unified=1 kepler_disable=0
+[23:30:01]   REZULTAT intel-sticla-modul: din care alternanță A/B (identic cu cadrul de acum 2): 0/0/0/0
+[23:30:01]   REZULTAT intel-sticla-modul: cadre (din 59) cu schimbări oriunde în imagine: 0
+[23:30:01]   REZULTAT intel-sticla-modul: cadre (din 59) în care elementul de sticlă s-a schimbat: buton=0, butoane-dublu=0, buton-mic=0, panou=0; diferențe maxime 1/1/0/1
+[23:30:01]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:30:01]   intel: sticla cu modul DIFERĂ de cea de azi (dovezi/cadre/intel-sticla-azi-cadre.raw dovezi/cadre/intel-sticla-modul-cadre.raw differ: char 5698421, line 8579)
+[23:30:01] === pas 7: costul GPU pe NVIDIA, bufferul cerut Managed: cu modul (≤1 MiB devine shared) vs modul oprit
+[23:30:01]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:30:01]   DEV NVIDIA GeForce GT 650M unified=0
+[23:30:01]   PERF nvidia managed 256 KiB x 20 desene: 1.95 ms GPU, 2.68 GB/s citire vârfuri
+[23:30:01]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 1, sincronizări sărite 0 (stare 2)
+[23:30:02]   MODUL BUFCOH: gg_bufcoh_install()=-1 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:30:02]   DEV NVIDIA GeForce GT 650M unified=0
+[23:30:02]   PERF nvidia managed 256 KiB x 20 desene: 1.70 ms GPU, 3.08 GB/s citire vârfuri
+[23:30:02]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare -1)
+[23:30:02]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:30:02]   DEV NVIDIA GeForce GT 650M unified=0
+[23:30:02]   PERF nvidia managed 1024 KiB x 20 desene: 12.89 ms GPU, 1.63 GB/s citire vârfuri
+[23:30:02]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 1, sincronizări sărite 0 (stare 2)
+[23:30:03]   MODUL BUFCOH: gg_bufcoh_install()=-1 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:30:03]   DEV NVIDIA GeForce GT 650M unified=0
+[23:30:03]   PERF nvidia managed 1024 KiB x 20 desene: 6.52 ms GPU, 3.22 GB/s citire vârfuri
+[23:30:03]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare -1)
+[23:30:03]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:30:03]   DEV NVIDIA GeForce GT 650M unified=0
+[23:30:03]   PERF nvidia managed 4096 KiB x 20 desene: 26.51 ms GPU, 3.16 GB/s citire vârfuri
+[23:30:03]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:30:03]   MODUL BUFCOH: gg_bufcoh_install()=-1 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:30:03]   DEV NVIDIA GeForce GT 650M unified=0
+[23:30:03]   PERF nvidia managed 4096 KiB x 20 desene: 26.62 ms GPU, 3.15 GB/s citire vârfuri
+[23:30:03]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare -1)
+[23:30:05]   ecranul după: IG FBs 1 EG FBs 0
+[23:30:05] === pas 8: ce a agățat modulul și cine a cerut bufferele (primele linii GG_BUFCOH)
+[23:30:05]     16 GG_BUFCOH hooked device=NVMTLDevice
+[23:30:05]     16 GG_BUFCOH hooked device=MTLIGAccelDevice
+[23:30:05]     16 GG_BUFCOH guarded blit=NVMTLBlitCommandEncoder_KEPLER_A
+[23:30:05]     16 GG_BUFCOH armed lifecycle=1 cap=1048576 devices=0 buffers=0 blits=0
+[23:30:05]     14 GG_BUFCOH shared class=NVMTLBuffer arg=N caller=?
+[23:30:05]     12 GG_BUFCOH guarded buffer=NVMTLBuffer
+[23:30:05]     10 GG_BUFCOH skip_didModifyRange class=NVMTLBuffer arg=N caller=?
+[23:30:05]      8 GG_BUFCOH guarded blit=NVMTLBlitCommandEncoder_KEPLER_A_Device
+[23:30:05]      5 GG_BUFCOH skip_synchronizeResource class=NVMTLBlitCommandEncoder_KEPLER_A arg=N caller=?
+[23:30:05]      4 GG_BUFCOH guarded buffer=MTLIGAccelBuffer
+[23:30:05]      4 GG_BUFCOH disabled
+[23:30:05]      3 GG_BUFCOH guarded blit=MTLIGAccelBlitCommandEncoder
+[23:30:05]      1 GG_BUFCOH shared_nocopy class=NVMTLBuffer arg=N caller=?
+[23:30:05]      1 GG_BUFCOH linear_texture_shared class=NVMTLBuffer arg=N caller=?
+[23:30:06]      1 GG_BUFCOH buffer_texture_shared class=NVMTLBuffer arg=N caller=?
+[23:30:06] === pas 9: concluzie
+[23:30:06]   a1-nv-MW-modul: corect (8324 op/s) | buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2)
+[23:30:06]   a2-nv-M-modul: corect (8636 op/s) | buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 1, sincronizări sărite 3000 (stare 2)
+[23:30:06]   a3-nv-MWn-modul: corect (8732 op/s) | buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 0 (stare 2)
+[23:30:06]   a4-nv-Msep-modul: corect (8420 op/s) | buffere convertite 2, texturi din buffere convertite 0, didModifyRange sărite 3002, sincronizări sărite 3000 (stare 2)
+[23:30:06]   a5-nv-MW1-modul: corect (2825 op/s) | buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2)
+[23:30:06]   a6-nv-lung-modul: corect (7828 op/s) | buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 10001, sincronizări sărite 10000 (stare 2)
+[23:30:06]   a7-nv-MW-oprit: PROBLEMĂ: GPU a văzut date vechi 2378, date CPU suprascrise 2910 (7145 op/s) | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare -1)
+[23:30:06]   b1-in-MW-modul: corect (9806 op/s) | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:30:06]   c1-nv-nocopy-modul: nocopy nvidia: buffer cerut managed, creat shared; [varianta 0: textura shared, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 1: textura shared, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 2: text | buffere convertite 1, texturi din buffere convertite 2, didModifyRange sărite 6, sincronizări sărite 0 (stare 2)
+[23:30:06]   c2-nv-nocopy-azi: nocopy nvidia: buffer cerut managed, creat managed; [varianta 0: textura managed, GPU a citit 0 apoi 3213 (corect 1606 apoi 3213)] [varianta 1: textura managed, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 2: text | 
+[23:30:06]   c3-in-nocopy-modul: nocopy intel: buffer cerut managed, creat managed; [varianta 0: textura managed, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 1: textura managed, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 2: te | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:30:06]   d1-nv-luma-azi: luma nvidia nv-luma-azi: 3 straturi CABackdropLayer cu urmărirea luminozității; apeluri luminozitate 0; cadre diferite de referință 0 din 111 (primul -1), pixeli diferiți max 0, diferență maximă 0; medie referință 0.0; 2210.1 cadr | 
+[23:30:06]   d2-nv-luma-modul: luma nvidia nv-luma-modul: 3 straturi CABackdropLayer cu urmărirea luminozității; apeluri luminozitate 0; cadre diferite de referință 0 din 111 (primul -1), pixeli diferiți max 0, diferență maximă 0; medie referință 0.0; 2186.7 ca | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:30:06]   d3-in-luma-azi: luma intel in-luma-azi: 3 straturi CABackdropLayer cu urmărirea luminozității; apeluri luminozitate 0; cadre diferite de referință 0 din 111 (primul -1), pixeli diferiți max 0, diferență maximă 0; medie referință 0.0; 4857.0 cadre | 
+[23:30:06]   d4-in-luma-modul: luma intel in-luma-modul: 3 straturi CABackdropLayer cu urmărirea luminozității; apeluri luminozitate 0; cadre diferite de referință 0 din 111 (primul -1), pixeli diferiți max 0, diferență maximă 0; medie referință 0.0; 5639.2 cad | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:30:06]   e-intel-sticla-azi: corect ( op/s) | 
+[23:30:06]   e-intel-sticla-modul: corect ( op/s) | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:30:06]   e-nvidia-sticla-azi: corect ( op/s) | 
+[23:30:06]   e-nvidia-sticla-modul: corect ( op/s) | buffere convertite 5, texturi din buffere convertite 0, didModifyRange sărite 67, sincronizări sărite 0 (stare 2)
+[23:30:07]   f-nv-1024-modul: 1024 KiB x 20 desene: 12.89 ms GPU, 1.63 GB/s citire vârfuri
+[23:30:07]   f-nv-1024-oprit: 1024 KiB x 20 desene: 6.52 ms GPU, 3.22 GB/s citire vârfuri
+[23:30:07]   f-nv-256-modul: 256 KiB x 20 desene: 1.95 ms GPU, 2.68 GB/s citire vârfuri
+[23:30:07]   f-nv-256-oprit: 256 KiB x 20 desene: 1.70 ms GPU, 3.08 GB/s citire vârfuri
+[23:30:07]   f-nv-4096-modul: 4096 KiB x 20 desene: 26.51 ms GPU, 3.16 GB/s citire vârfuri
+[23:30:07]   f-nv-4096-oprit: 4096 KiB x 20 desene: 26.62 ms GPU, 3.15 GB/s citire vârfuri
+[23:30:07] === pas 10: erori GPU/WindowServer în timpul testului (≤60 s)
+[23:30:09]   linii: 31
+[23:30:09]        5 kernel[N:NaN] (AppleMuxControl) AGC:: *******> PEG powerup took: N.Ns
+[23:30:09]        4 kernel[N:NaN] (AppleMuxControl) AGC:: *******> PEG powerdown took: N.Ns
+[23:30:09]        2 kernel[N:NfN] (AppleMuxControl) AGC:: mux-regs N N N N N N severity N WS-ready N switch-state N IG FBs N EG FBs N:N power-state N ND idle HDA idle system-state N power-le
+[23:30:09]        2 kernel[N:NfN] (AppleMuxControl) AGC:: :::::::> PEG start powerup [Nm N.Ns downtime]
+[23:30:09]        2 kernel[N:NfN] (AppleMuxControl) AGC:: :::::::> PEG start powerdown [Nm N.Ns uptime]
+[23:30:09]        2 kernel[N:Nd] (AppleMuxControl) AGC:: mux-regs N N Nf N N N severity N WS-ready N switch-state N IG FBs N EG FBs N:f power-state N ND idle HDA idle system-state N power-le
+[23:30:09]        2 kernel[N:Nd] (AppleMuxControl) AGC:: :::::::> PEG start powerup [Nm N.Ns downtime]
+[23:30:09]        1 Timestamp               Ty Process[PID:TID]
+[23:30:10] dovezi: 11716 KB
+[23:30:11] GG_NV12_REMOTE_END
+[23:30:14] dovezi copiate: /Users/OWNER/Desktop/Golden/GG-NVFLICKER-R1/Dovezi-NVFLICKER-P12-20261207-232720.tgz
+curățare MacBook: ZERO LEFTOVERS
+
+GG_NVFLICKER_P12_END 2026-12-07 23:30:14

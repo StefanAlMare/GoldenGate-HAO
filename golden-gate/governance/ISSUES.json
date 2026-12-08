@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checkpoint": "2026-12-07T16:35:00+02:00",
+  "checkpoint": "2026-12-08T02:25:00+02:00",
   "build": "26B131",
-  "reference": "Build E / GG-SNAPSHOT-R3 / 3E52E2F0",
+  "reference": "Build E / GG-SNAPSHOT-R4 / 0EAC206B",
   "hardware": "MacBookPro9,1",
-  "evidence_level": "executor and owner reported scoped physical acceptance; raw receipts and complete source archive not independently available",
+  "evidence_level": "Executor physical receipts and owner observations; archived files and selected source identities reviewed by Installer; no independent hardware rerun",
   "next_issue": "GG-ISSUE-48",
   "status_policy": {
     "resolved": "Scope-specific current physical or owner-confirmed visual evidence only; reopen stable ID on regression.",
@@ -14,15 +14,15 @@
   },
   "counts": {
     "main": 47,
-    "sub": 22,
-    "closed": 9,
-    "closedSub": 8,
-    "total": 69,
+    "sub": 30,
+    "closed": 12,
+    "closedSub": 11,
+    "total": 77,
     "closed_without_patch": 1,
     "by_status": {
-      "RESOLVED_SCOPED": 17,
-      "PARTIAL": 23,
-      "OPEN": 16,
+      "RESOLVED_SCOPED": 23,
+      "PARTIAL": 26,
+      "OPEN": 15,
       "APPLIED_UNVERIFIED": 1,
       "HISTORICAL_PASS": 4,
       "IN_PROGRESS": 4,
@@ -41,11 +41,15 @@
       "first_documented": "2026-12-03",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "R3 snapshot 3E52E2F0 booted and login succeeded on the first attempt. K1c restart/cold boot historical PASS retained; R3 second boot and full recovery still pending.",
-        "ro": "Snapshotul R3 3E52E2F0 a pornit și autentificarea a reușit din prima. Restart/cold boot K1c rămân PASS istoric; al doilea boot R3 și recuperarea integrală sunt restante."
+        "en": "R4 physical boot and login, including a second successful boot. Recovery was not exercised.",
+        "ro": "R4 a pornit fizic și a permis autentificarea, inclusiv la a doua pornire. Recuperarea nu a fost exercitată."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
-      "dependencies": []
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "dependencies": [],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
+      ]
     },
     {
       "id": "GG-ISSUE-02",
@@ -94,15 +98,19 @@
       "first_documented": "2026-12-03",
       "status": "PARTIAL",
       "scope": {
-        "en": "No WindowServer or loginwindow crash in the reported 43-minute R3 window; camera-triggered reset recovered in 45. Independent CMIO crashes and NVIDIA compositing remain open.",
-        "ro": "Niciun crash WindowServer/loginwindow în fereastra raportată R3 de 43 min; resetarea la cameră recuperată la 45. Crash-urile CMIO independente și compoziția NVIDIA rămân deschise."
+        "en": "No WindowServer crash in the reported R4 observations; NVIDIA flicker resolved in its tested scope. Independent camera-service failure and broader stress testing remain.",
+        "ro": "Niciun crash WindowServer în observațiile R4 raportate; pâlpâirea NVIDIA rezolvată în domeniul testat. Rămân eroarea independentă a camerei și testarea extinsă."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-01",
         "GG-ISSUE-14",
         "GG-ISSUE-16",
         "GG-ISSUE-45"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -150,12 +158,16 @@
       "first_documented": "2026-12-02",
       "status": "PARTIAL",
       "scope": {
-        "en": "R3 runtime d8a7b8c5, identity 0c8c395f, K1e, WSG r2 and definitions v3 reported and checked. Definitions accepted; AOT v10 regenerated. Exact source export, complete provider lineage and hardware inventory still pending.",
-        "ro": "Runtime R3 d8a7b8c5, identity 0c8c395f, K1e, WSG r2 și definiții v3 raportate și verificate. Definiții admise; AOT v10 regenerat. Exportul surselor exacte, proveniența integrală a providerilor și inventarul hardware rămân restante."
+        "en": "R4 targeted delta and two physical boots documented; source export and retained runtime/cache evidence available. Full reproducibility and recovery remain open.",
+        "ro": "Delta R4 și două porniri fizice documentate; exportul surselor și dovezile runtime/cache păstrate sunt disponibile. Reproductibilitatea integrală și recuperarea rămân deschise."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-42"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -211,16 +223,20 @@
       "first_documented": "2026-12-07",
       "status": "OPEN",
       "scope": {
-        "en": "Two CMIO service crashes reported since R3 boot despite stable WindowServer; identify actual TSD destructor owner and image lifetime. Do not equate preview recovery with CMIO stability.",
-        "ro": "Două crash-uri CMIO raportate după boot R3 deși WindowServer stabil; identifică proprietarul destructorului TSD și durata de viață a imaginii. Recuperarea previzualizării nu înseamnă stabilitate CMIO."
+        "en": "Independent CMIO service crash remains an accepted limitation for this milestone; camera preview and WindowServer reset are separate.",
+        "ro": "Crash-ul independent CMIO rămâne limitare acceptată pentru acest milestone; previzualizarea camerei și resetarea WindowServer sunt distincte."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-45",
         "GG-ISSUE-03"
       ],
       "local_work_ids": [
         "GG-ISS-028"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -480,14 +496,18 @@
         "ro": "Activarea providerului grafic comun HAO"
       },
       "first_documented": "2026-12-03",
-      "status": "IN_PROGRESS",
+      "status": "PARTIAL",
       "scope": {
-        "en": "K1e and WSG r2 active. G4 withdrawn; G5 common adapter candidate uninstalled, separate Cryptex transaction. Avoid blanket activation; preserve native and HAO paths.",
-        "ro": "K1e și WSG r2 active. G4 retras; candidatul adaptor comun G5 neinstalat, tranzacție Cryptex separată. Evită activarea generală; păstrează rutele native și HAO."
+        "en": "R4 uses shared graphics provider with WSG and buffer-coherence correction. Some driver-internal routes without adapter activation remain unqualified.",
+        "ro": "R4 utilizează providerul grafic comun cu WSG și corecția coerenței bufferelor. Unele trasee interne ale driverului fără activarea adaptorului rămân necalificate."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-14A"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -498,18 +518,22 @@
         "ro": "Transparențe și artefacte NVIDIA"
       },
       "first_documented": "2026-11-20",
-      "status": "OPEN",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Historical NVIDIA transparency artifacts persist on GT650M driving displays; owner reports flicker and white boundary outlines. R4 high priority, not a proven R3 regression. Compare backdrop/vibrancy, dirty regions, load/store and synchronization on both GPUs.",
-        "ro": "Artefactele NVIDIA istorice persistă când GT650M conduce afișajele; proprietarul raportează pâlpâire și contururi albe la limite. Prioritate mare R4, nu regresie R3 demonstrată. Compară backdrop/vibrancy, dirty regions, load/store și sincronizare pe ambele GPU."
+        "en": "GT650M: 80 seconds of Weather map without visible flicker; 0/59 temporal frame differences, external direct monitor stable, Intel zero conversions. Static Intel/NVIDIA comparison is not pixel-identical. No general discrete-GPU claim.",
+        "ro": "GT650M: 80 secunde de hartă Vremea fără pâlpâire vizibilă; 0/59 diferențe temporale între cadre, monitor extern direct stabil, Intel zero conversii. Comparația statică Intel/NVIDIA nu este identică pixel cu pixel. Fără generalizare la toate GPU-urile discrete."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24); ENGINEERING.md A/B/C; lythka filter r12; Henrique dirty-region reference",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-14",
         "GG-ISSUE-15"
       ],
       "local_work_ids": [
         "GG-ISS-035"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -541,12 +565,16 @@
       "first_documented": "2026-11-20",
       "status": "OPEN",
       "scope": {
-        "en": "Historical failure; validate exact route separately from direct adapter.",
-        "ro": "Eșec istoric; validează traseul exact separat de adaptorul direct."
+        "en": "Historical HDMI hot-unplug blackout remains distinct from the newly reported Elgato hub no-image case. Direct adapter works.",
+        "ro": "Ecranul negru istoric la deconectarea HDMI rămâne distinct de noul caz Elgato fără imagine. Adaptorul direct funcționează."
       },
-      "evidence": "A/B engineering",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-18"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -559,16 +587,20 @@
       "first_documented": "2026-12-07",
       "status": "IN_PROGRESS",
       "scope": {
-        "en": "Safari Settings candidate G5 remains uninstalled; G4 withdrawn. Native route requires separate qualified Cryptex transaction; current Safari Settings repair not claimed.",
-        "ro": "Candidatul G5 Safari Configurări rămâne neinstalat; G4 retras. Ruta nativă necesită tranzacție Cryptex calificată separat; nu declarăm repararea Safari Configurări."
+        "en": "Safari Settings still crashes in R4. G5 privately qualified with real RenderBox archive; combined identity/provider and Cryptex recovery require qualification before installation.",
+        "ro": "Safari Configurări încă se închide în R4. G5 calificat privat cu arhiva RenderBox reală; combinația identitate/provider și recuperarea Cryptex trebuie calificate înaintea instalării."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-16A",
         "GG-ISSUE-16B"
       ],
       "local_work_ids": [
         "GG-ISS-024"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -639,16 +671,20 @@
       "first_documented": "2026-12-07",
       "status": "PARTIAL",
       "scope": {
-        "en": "UNRESOLVED-DATA candidate passes private 14/0; no nsurlsessiond crash in reported 43-minute R3 window, versus 25 in earlier 48 hours. Provisional; observe actual trigger and second boot.",
-        "ro": "Candidatul UNRESOLVED-DATA trece privat 14/0; fără crash nsurlsessiond în fereastra R3 de 43 min, față de 25 anterior în 48 h. Provizoriu; observă declanșatorul real și al doilea boot."
+        "en": "No nsurlsessiond crash in the reported 96-minute R3 observation; exact trigger and long-duration behavior not qualified.",
+        "ro": "Niciun crash nsurlsessiond în observația R3 raportată de 96 minute; declanșatorul exact și comportamentul îndelungat rămân necalificate."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-22",
         "GG-ISSUE-20"
       ],
       "local_work_ids": [
         "GG-ISS-027"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -680,18 +716,22 @@
         "ro": "Crash distinct sharingd Swift error/ownership"
       },
       "first_documented": "2026-12-07",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "scope": {
-        "en": "One R3 crash before Share test (objc_retain(0x2)); distinct from fixed signature order. Swift error-register, enum representation and ownership hypotheses unproven; upstream already has register bridge.",
-        "ro": "Un crash R3 înaintea probei Partajează (objc_retain(0x2)); distinct de ordinea semnăturii reparate. Ipoteze registru error Swift, reprezentare enum și ownership nedovedite; upstream are deja puntea registrelor."
+        "en": "Distinct sharingd failure investigated at Swift generic native-result ABI boundary; GENRES-BARE research not installed.",
+        "ro": "Eroarea distinctă sharingd investigată la frontiera ABI a rezultatelor generice Swift native; cercetarea GENRES-BARE neinstalată."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-46",
         "GG-ISSUE-20"
       ],
       "local_work_ids": [
         "GG-ISS-036"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -704,13 +744,17 @@
       "first_documented": "2026-12-07",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Owner confirmed WeatherMenu in R1. In R3 process was not running and had no crash; this is not a functional retest. Exercise on demand.",
-        "ro": "Proprietarul a confirmat WeatherMenu pe R1. Pe R3 procesul nu rula și nu avea crash; aceasta nu este retestare funcțională. Verifică la cerere."
+        "en": "WeatherMenu on-demand operation confirmed in the second R3 boot; retained in R4 observations.",
+        "ro": "WeatherMenu la cerere confirmat la a doua pornire R3; păstrat în observațiile R4."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-20",
         "GG-ISSUE-26"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -757,17 +801,21 @@
         "ro": "Orientare pictograme baterie / sunet"
       },
       "first_documented": "2026-11-25",
-      "status": "IN_PROGRESS",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Owner confirms inverted sound/brightness sliders and FN overlay icons remain on R3. Separate logical orientation, geometry and rendering; GG-ORIENT-R1 pending.",
-        "ro": "Proprietarul confirmă sliderele sunet/luminozitate și icoanele overlay FN inversate pe R3. Separă orientarea logică, geometria și randarea; GG-ORIENT-R1 restantă."
+        "en": "R4 definition correction: sliders and icons confirmed physically, 0/900 dirty results in persistence check.",
+        "ro": "Corecția definițiilor R4: sliderele și pictogramele confirmate fizic, 0/900 rezultate murdare la verificarea persistenței."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-30"
       ],
       "local_work_ids": [
         "GG-ISS-004"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -798,18 +846,22 @@
         "ro": "Overlay comenzi FN"
       },
       "first_documented": "2026-12-07",
-      "status": "PARTIAL",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "FN overlay appears on R3; orientation remains wrong (24). Module U uninstalled and necessity to be reassessed, not a proven missing-overlay repair.",
-        "ro": "Overlay FN apare pe R3; orientarea rămâne greșită (24). Modulul U neinstalat și necesitatea sa de reevaluat, nu remediere demonstrată a lipsei overlay."
+        "en": "FN overlay orientation and controls 10/10 physically. Previous U candidate remains uninstalled, reassess necessity.",
+        "ro": "Orientarea și comenzile overlay FN 10/10 fizic. Candidatul anterior U rămâne neinstalat; reevaluează necesitatea."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-20",
         "GG-ISSUE-25"
       ],
       "local_work_ids": [
         "GG-ISS-012"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -843,10 +895,10 @@
       "first_documented": "2026-11-25",
       "status": "PARTIAL",
       "scope": {
-        "en": "K1e restores animated background and large-map entry/return without changing layer; owner confirms. Layer switching and return still reproduce a crash (27A); do not claim all map features.",
-        "ro": "K1e recuperează fundalul animat și intrarea/ieșirea din harta mare fără schimbarea stratului; proprietar confirmă. Schimbarea stratului și revenirea reproduc crash (27A); fără afirmație de funcționalitate integrală."
+        "en": "Animated background, overview and ordinary large-map operation retained; NVIDIA flicker resolved. Layer switching remains a distinct open defect (27A).",
+        "ro": "Fundalul animat, mini-harta și utilizarea obișnuită a hărții mari păstrate; pâlpâirea NVIDIA rezolvată. Schimbarea stratului rămâne defect separat (27A)."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-14",
         "GG-ISSUE-20"
@@ -854,6 +906,10 @@
       "local_work_ids": [
         "GG-ISS-007",
         "GG-ISS-033"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -864,12 +920,12 @@
         "ro": "Schimbarea stratului hărții Vremea și revenirea"
       },
       "first_documented": "2026-12-07",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "scope": {
-        "en": "Repeatable crash after changing the large map layer. Texture descriptor rejection in Intel driver; exact field not yet measured. Suspected previously latent path, not demonstrated R3 regression. P12 before generalization.",
-        "ro": "Crash reproductibil după schimbarea stratului hărții mari. Descriptor respins în driver Intel; câmpul exact nemăsurat. Traseu probabil latent anterior, nu regresie R3 demonstrată. P12 înaintea generalizării."
+        "en": "Still crashes physically in R4; TEXGUARD removes the first cause, private DSGUARD candidate addresses the depth/stencil mismatch. Not installed or physically accepted.",
+        "ro": "Încă provoacă un crash fizic în R4; TEXGUARD elimină prima cauză, candidatul privat DSGUARD abordează incompatibilitatea depth/stencil. Neinstalat și neacceptat fizic."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-27",
         "GG-ISSUE-28",
@@ -877,6 +933,10 @@
       ],
       "local_work_ids": [
         "GG-ISS-033"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -1020,12 +1080,12 @@
         "ro": "Apeluri audio/video FaceTime cu telefonul"
       },
       "first_documented": "2026-12-07",
-      "status": "OPEN",
+      "status": "PARTIAL",
       "scope": {
-        "en": "Camera preview works; calls not yet functional per owner. Separate regular FaceTime, iPhone Continuity, IDS, AWDL/Bluetooth and CMIO before attributing cause.",
-        "ro": "Previzualizarea camerei funcționează; apelurile încă nefuncționale conform proprietarului. Separă FaceTime obișnuit, Continuity iPhone, IDS, AWDL/Bluetooth și CMIO înaintea atribuirii cauzei."
+        "en": "Ordinary iPhone phone calls owner-confirmed separately; FaceTime video remains limited by the current HEVC path. Camera preview is not proof of video calls.",
+        "ro": "Apelurile telefonice obișnuite prin iPhone confirmate separat de proprietar; FaceTime video rămâne limitat de traseul HEVC actual. Previzualizarea camerei nu demonstrează apelurile video."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-45",
         "GG-ISSUE-45A",
@@ -1034,6 +1094,10 @@
       ],
       "local_work_ids": [
         "GG-ISS-034"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -1044,14 +1108,18 @@
         "ro": "Montare NTFS / exFAT și interacțiunea cu boot"
       },
       "first_documented": "2026-11-19",
-      "status": "OPEN",
+      "status": "PARTIAL",
       "scope": {
-        "en": "A/B noauto test preserved; upstream FAT/exFAT kernel-driver recipe beda9a71 reports QEMU EFI/FAT16/FAT32/exFAT mounts; Moon Tran reports physical FAT/exFAT and isolates NTFS setup stall. Local actual mount still unqualified. EFI GUI failure tracked in 34A. NTFS noauto is mitigation, not repair.",
-        "ro": "Testul noauto A/B păstrat; rețeta upstream beda9a71 pentru drivere kernel FAT/exFAT raportează montări EFI/FAT16/FAT32/exFAT în QEMU; Moon Tran raportează FAT/exFAT fizic și izolează blocajul NTFS Setup. Montarea locală încă necalificată. EFI GUI urmărit la 34A. NTFS noauto este prevenție, nu reparație."
+        "en": "FAT32/exFAT native-driver mounting demonstrated before R4 (9 PASS/1 RAM-disk FAIL); exFAT retained. BOOTCAMP NTFS through macFUSE/ntfs-3g separately proven in scope. USB hot-plug/eject and native NTFS remain open.",
+        "ro": "Montarea FAT32/exFAT prin drivere native demonstrată înainte de R4 (9 PASS/1 FAIL RAM disk); exFAT păstrat. BOOTCAMP NTFS prin macFUSE/ntfs-3g demonstrat separat. Hot-plug/Eject USB și NTFS nativ rămân deschise."
       },
-      "evidence": "A/B ENGINEERING.md; lythka beda9a71; Moon Tran issues #1 and #20",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-02"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -1062,14 +1130,18 @@
         "ro": "Montare partiție EFI prin Disk Arbitration"
       },
       "first_documented": "2026-12-07",
-      "status": "OPEN",
+      "status": "PARTIAL",
       "scope": {
-        "en": "Owner reports ESP Mounter Pro Tahoe and Hackintool cannot mount EFI on R3. Candidate FAT/exFAT recipe and direct read-only comparison; verify DA versus helper authorization without writing EFI.",
-        "ro": "Proprietarul raportează că ESP Mounter Pro Tahoe și Hackintool nu montează EFI pe R3. Candidat rețetă FAT/exFAT și comparație directă read-only; separă DA de autorizarea helperului fără scrieri EFI."
+        "en": "EFI mounting physically demonstrated in R3; user-session EFI retest not verified in R4. No automatic EFI modification.",
+        "ro": "Montarea EFI demonstrată fizic în R3; retestarea în sesiunea utilizatorului nu a fost verificată în R4. Fără modificare automată EFI."
       },
-      "evidence": "Owner 7 December report; upstream beda9a71; ESP Mounter Pro Tahoe source; existing assembler mount_msdos",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-34"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -1164,17 +1236,21 @@
         "ro": "Xcode GUI / First Launch"
       },
       "first_documented": "2026-11-22",
-      "status": "PARTIAL",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Xcode opens on R3; Cmd+B with actual project not rerun. Earlier adapted GUI and project-build evidence retained. X97 and SwiftPM separate.",
-        "ro": "Xcode se deschide pe R3; Cmd+B cu proiect real nu a fost reluat. Dovezile anterioare GUI adaptat și compilare proiecte păstrate. X97 și SwiftPM distincte."
+        "en": "Xcode opens and Command+B succeeds on a new project (140.1 s, three non-blocking warnings) using native Intel Swift Build service. SwiftPM and translated ARM64 service remain separate.",
+        "ro": "Xcode se deschide și Command+B reușește pe proiect nou (140,1 s, trei avertismente neblocante) folosind serviciul nativ Intel Swift Build. SwiftPM și serviciul ARM64 translatat rămân distincte."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-35",
         "GG-ISSUE-20",
         "GG-ISSUE-36A",
         "GG-ISSUE-36B"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -1305,10 +1381,10 @@
       "first_documented": "2026-12-01",
       "status": "PARTIAL",
       "scope": {
-        "en": "R3 demonstrates reported physical HAO update with retained compatible repairs, AOT v8→v10 and first boot. Second boot, coherent rollback System/Data/Preboot, repeatability and full install/update/repair remain unvalidated.",
-        "ro": "R3 demonstrează actualizarea fizică HAO raportată cu reparații compatibile păstrate, AOT v8→v10 și primul boot. Al doilea boot, rollback coerent System/Data/Preboot, repetabilitatea și ciclul integral install/update/repair rămân nevalidate."
+        "en": "R3 independent HAO update and second boot reported; R4 retains runtime and 958 AOT v10 files. Full coherent recovery and lifecycle qualification remain open.",
+        "ro": "Actualizarea independentă HAO și a doua pornire R3 raportate; R4 păstrează runtime-ul și 958 fișiere AOT v10. Recuperarea coerentă și calificarea integrală a ciclului rămân deschise."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-05",
         "GG-ISSUE-06",
@@ -1316,6 +1392,10 @@
       ],
       "local_work_ids": [
         "GG-ISS-031"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -1348,12 +1428,16 @@
       "first_documented": "2026-12-03",
       "status": "PARTIAL",
       "scope": {
-        "en": "958 AOT v10 regenerated automatically after R3 runtime replacement; previous v8 archived. Shared-cache metadata family unchanged; general dependency-aware cache reconciliation remains open.",
-        "ro": "958 AOT v10 regenerate automat după înlocuirea runtime R3; v8 arhivate. Familia shared-cache metadata neschimbată; reconcilierea generală a cache-urilor după dependențe rămâne deschisă."
+        "en": "958 AOT v10 files retained by R4; general dependency-aware regeneration and cache-family reconciliation remain open.",
+        "ro": "958 fișiere AOT v10 păstrate de R4; regenerarea în funcție de dependențe și reconcilierea generală a familiilor cache rămân deschise."
       },
-      "evidence": "R3 acceptance handover, 2026-12-07 16:35 EET (reported; physical test 16:09–16:24)",
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
       "dependencies": [
         "GG-ISSUE-06"
+      ],
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
       ]
     },
     {
@@ -1398,9 +1482,215 @@
       "local_work_ids": [
         "GG-ISS-032"
       ]
+    },
+    {
+      "id": "GG-ISSUE-16C",
+      "priority": "P2A",
+      "title": {
+        "en": "Driver-internal Metal pipeline without adapter activation",
+        "ro": "Pipeline Metal intern fără activarea adaptorului"
+      },
+      "first_documented": "2026-12-08",
+      "status": "OPEN",
+      "scope": {
+        "en": "Driver-internal layouts crash observed on a route without the adapter active; TEXGUARD excluded as cause in private probe.",
+        "ro": "Crash layouts intern al driverului observat pe un traseu fără adaptor activ; TEXGUARD exclus drept cauză în proba privată."
+      },
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
+      ],
+      "dependencies": [
+        "GG-ISSUE-16B",
+        "GG-ISSUE-17"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-19A",
+      "priority": "P2A",
+      "title": {
+        "en": "Thunderbolt HDMI hub — no display",
+        "ro": "Hub Thunderbolt HDMI — fără imagine"
+      },
+      "first_documented": "2026-12-08",
+      "status": "OPEN",
+      "scope": {
+        "en": "Elgato hub HDMI has no image, unlike the direct Mini DP–HDMI adapter. Regression reported relative to A/B; investigation pending.",
+        "ro": "HDMI prin hub Elgato nu are imagine, spre deosebire de adaptorul direct Mini DP–HDMI. Regresie raportată față de A/B; investigație restantă."
+      },
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
+      ],
+      "dependencies": [
+        "GG-ISSUE-19"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-34B",
+      "priority": "P4",
+      "title": {
+        "en": "BOOTCAMP NTFS automatic read-write mounting",
+        "ro": "Montare automată NTFS BOOTCAMP read-write"
+      },
+      "first_documented": "2026-12-08",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "Owner-confirmed automatic read-write at boot after disabling Windows hibernation; retained R4. macFUSE EFI injection was owner-controlled; no general NTFS safety claim.",
+        "ro": "Montare automată read-write la boot confirmată de proprietar după dezactivarea hibernării Windows; păstrată R4. Injecția macFUSE în EFI a fost controlată de proprietar; fără afirmație generală de siguranță NTFS."
+      },
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
+      ],
+      "dependencies": [
+        "GG-ISSUE-34"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-34C",
+      "priority": "P4",
+      "title": {
+        "en": "Third-party x86_64 auxiliary kernel collection",
+        "ro": "Colecția auxiliară de kexturi terțe x86_64"
+      },
+      "first_documented": "2026-12-08",
+      "status": "OPEN",
+      "scope": {
+        "en": "Investigated AuxKC builder rejects x86_64; owner-approved macFUSE injection provides a separate boot-time route, not a repair of demand-loading or AuxKC.",
+        "ro": "Constructorul AuxKC investigat refuză x86_64; injecția macFUSE aprobată de proprietar oferă un traseu separat la boot, nu repararea încărcării la cerere sau AuxKC."
+      },
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
+      ],
+      "dependencies": [
+        "GG-ISSUE-34",
+        "GG-ISSUE-34B"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-39B",
+      "priority": "P4",
+      "title": {
+        "en": "Transaction and recovery audit reserves",
+        "ro": "Rezerve audit tranzacție și recuperare"
+      },
+      "first_documented": "2026-12-08",
+      "status": "PARTIAL",
+      "scope": {
+        "en": "Three of eight reserves addressed in tested R4 scope: volume-group match, actual boot snapshot, exit status. EFI/Preboot error propagation, complete protected-content proof, coherent rollback, token binding and broader GPU qualification remain.",
+        "ro": "Trei din opt rezerve adresate în domeniul R4 testat: apartenența la grup, snapshotul pornit, codurile de ieșire. Rămân propagarea erorilor EFI/Preboot, dovada completă a integrității, rollback-ul coerent, legarea tokenului și calificarea GPU extinsă."
+      },
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
+      ],
+      "dependencies": [
+        "GG-ISSUE-39A",
+        "GG-ISSUE-40",
+        "GG-ISSUE-42"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-45C",
+      "priority": "P3",
+      "title": {
+        "en": "Camera indicator after service crash",
+        "ro": "Indicator cameră după crash-ul serviciului"
+      },
+      "first_documented": "2026-12-08",
+      "status": "OPEN",
+      "scope": {
+        "en": "Owner-accepted limitation: green indicator may persist after CMIO failure; clears after restart.",
+        "ro": "Limitare acceptată de proprietar: indicatorul verde poate persista după eroarea CMIO; dispare după restart."
+      },
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
+      ],
+      "dependencies": [
+        "GG-ISSUE-45A"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-45D",
+      "priority": "P3",
+      "title": {
+        "en": "iPhone cellular call continuity",
+        "ro": "Continuitatea apelurilor telefonice prin iPhone"
+      },
+      "first_documented": "2026-12-08",
+      "status": "RESOLVED_SCOPED",
+      "scope": {
+        "en": "Owner confirms ordinary phone calls work without issues. No independent call trace supplied; distinct from FaceTime video.",
+        "ro": "Proprietarul confirmă funcționarea fără probleme a apelurilor telefonice obișnuite. Nu există un bon independent al apelului; distinct de FaceTime video."
+      },
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
+      ],
+      "dependencies": [
+        "GG-ISSUE-45B"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-46B",
+      "priority": "P2B",
+      "title": {
+        "en": "AirDrop transfer after acceptance",
+        "ro": "Transfer AirDrop după acceptare"
+      },
+      "first_documented": "2026-12-08",
+      "status": "OPEN",
+      "scope": {
+        "en": "Transfer fails after recipient ASK; sharingd objc_retain(0x2) investigated. No installed fix or successful end-to-end transfer reported.",
+        "ro": "Transferul eșuează după ASK al destinatarului; sharingd objc_retain(0x2) investigat. Nicio reparație instalată sau transfer integral reușit raportat."
+      },
+      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261208-R4.md",
+        "../build-e/r4-source/README.md"
+      ],
+      "dependencies": [
+        "GG-ISSUE-46A",
+        "GG-ISSUE-20"
+      ]
     }
   ],
   "local_checkpoint": {
+    "source": "GG-E-Handover-ChatGPT-20261208-R4-instalat.md / reviewed publication checkpoint",
+    "reported_issues": {
+      "total": 45
+    },
+    "reported_active_interventions": {
+      "total": 19
+    },
+    "acceptance": {
+      "first": {
+        "pass": 60,
+        "fail": 3,
+        "info": 7,
+        "not_verified": 5
+      },
+      "second": {
+        "pass": 36,
+        "fail": 0,
+        "info": 1,
+        "not_verified": 4
+      },
+      "aot_v10_retained": 958
+    },
+    "scope_note": "Executor tally is not equivalent to canonical entries or public logical recipe families; first acceptance includes Weather layer crash and two instrument-related failures. Second boot is not a full matrix retest."
+  },
+  "previous_local_checkpoint": {
     "source": "GG-E-Handover-ChatGPT-20261207-R3-acceptanta.md, 2026-12-07 16:35 EET (reported; raw receipts not published)",
     "reported_issues": {
       "total": 36,

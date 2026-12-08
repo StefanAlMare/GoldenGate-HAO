@@ -1,0 +1,38 @@
+GG_R5ID start 2026-12-08 02:16:43
+[02:17:05] intrări copiate; pornesc (limită totală 15 min)
+[02:17:05] VIATA_R5ID 2026-12-08 02:17:05
+[02:17:05] === pas 0: stare
+[02:17:06] identitate instalată 0c8c395f7f5b69c2; libhao d8a7b8c54ca0d356; snapshot 0EAC206B-REDACTED
+[02:17:06] === pas 1: compilare identități
+[02:17:35]   base: avertismente 2
+[02:18:09]   r5: avertismente 2
+[02:18:12]   PASS reproducere: baza construită = identitatea instalată (0c8c395f7f5b69c2)
+[02:18:13]   PASS r5: aceleași exporturi ca instalata (22)
+[02:18:13]   PASS r5 conține ambele UUID-uri admise (BAC8CC00 + D7513343)
+[02:18:13]   r5 sha256: 932f873a540499ac79be92a5e6122577158efa7df1d787b0c765805ba93f7abd
+[02:18:13] === pas 2: hao privat + oaspete
+[02:18:27]   PASS hao privat construit (2 variante: identitate instalată / r5)
+[02:18:41]   PASS oaspetele NU leagă Metal (îl primește implicit prin QuartzCore)
+[02:18:58] === pas 3: matricea (fiecare ≤25 s)
+[02:18:59]   inst/implicit: rc=0 | dispozitiv MTLIGAccelDevice | GG-REZ arhiva=nil eroare=The operation couldn’t be completed. (MTLBinaryArchiveDomain error 1.)
+[02:18:59]     (INFO: instalata n-a căzut aici)
+[02:19:00]   inst/implicit-wait: rc=0 | dispozitiv MTLIGAccelDevice | GG-REZ arhiva=nil eroare=The operation couldn’t be completed. (MTLBinaryArchiveDomain error 1.)
+[02:19:00]     (INFO: instalata n-a căzut aici)
+[02:19:00]   inst/dlopen: rc=0 | dispozitiv MTLIGAccelDevice | GG-REZ arhiva=nil eroare=The operation couldn’t be completed. (MTLBinaryArchiveDomain error 1.)
+[02:19:00]   PASS instalata + dlopen: garda r3 lucrează
+[02:19:00]   r5/implicit: rc=0 | dispozitiv MTLIGAccelDevice | GG-REZ arhiva=nil eroare=The operation couldn’t be completed. (MTLBinaryArchiveDomain error 1.)
+[02:19:00]   PASS r5/implicit: nil + eroare, fără abort
+[02:19:01]   r5/implicit-wait: rc=0 | dispozitiv MTLIGAccelDevice | GG-REZ arhiva=nil eroare=The operation couldn’t be completed. (MTLBinaryArchiveDomain error 1.)
+[02:19:01]   PASS r5/implicit-wait: nil + eroare, fără abort
+[02:19:01]   r5/dlopen: rc=0 | dispozitiv MTLIGAccelDevice | GG-REZ arhiva=nil eroare=The operation couldn’t be completed. (MTLBinaryArchiveDomain error 1.)
+[02:19:01]   PASS r5/dlopen: nil + eroare, fără abort
+[02:19:01] === pas 4: regresie r5 + jurnal
+[02:19:01]   PASS C arm64 prin hao r5
+[02:19:02]   PASS ObjC/Foundation arm64 prin hao r5
+[02:19:08]   jurnal:   31 GG_E_R2_ARCHIVE ADMISSION factory=1 init=1 release=1
+[02:19:08]   jurnal:    6 GG_E_R2_ARCHIVE UNSUPPORTED_LEGACY route=device-factory genuine_error=1
+[02:19:08] === rezumat: PASS=11 FAIL=0
+[02:19:08] pe MacBook rămâne doar: keep / (libhao_identity-r5.dylib sha.txt )
+[02:19:08] GG_R5ID_REMOTE_END
+[02:19:08] copiat pe iMac: /Users/OWNER/Desktop/Golden/GG-G5-R1/r5/build/libhao_identity-r5.dylib (932f873a540499ac)
+GG_R5ID_END 2026-12-08 02:19:08

@@ -1,5 +1,7 @@
 # Reparațiile și probele A/B pentru MacBookPro9,1
 
+[English](PROBE-A-B.en.md)
+
 Sursele se citesc împreună cu ramura `golden-gate/mbp91-stage-1`. Directorul `diagnostics` păstrează sondele pentru Finder și IconServices, Dock, ferestre, bateria și bara de meniu, precum și uneltele pentru imaginea B și referința grafică Intel/NVIDIA. Sonda Finder–Elgato este experimentală. Nu s-a identificat un rezultat fizic documentat pentru ea. Manifestele fixează amprentele componentelor și ale imaginilor de referință.
 
 Fișierele `.in` sunt șabloane inactive. Păstrează validările originale pentru model, build, utilizator, volume, snapshoturi, proveniența fișierelor și identitatea mediului USB. Valorile operatorului se completează din bonurile și inventarul propriu. Amprentele imaginilor A și B rămân cele originale. Copia locală rezultată include datele completate și se păstrează în afara depozitului.

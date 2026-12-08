@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1-public-evidence-index",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "status": "RESEARCH_CATALOG_NOT_INSTALLER",
   "policy": "GG-ARCH-2.3/E0/§12",
   "models": [
@@ -23,17 +23,18 @@
       },
       "evidence_status": "OWN_REPORTED_PHYSICAL_SCOPED",
       "admission": "OWN_PROFILE_DRAFT",
-      "source": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/README.md",
+      "source": "../../build-e/CHECKPOINT-20261208-R4.md",
       "sources": [
         "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
-        "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/governance/ISSUES.json"
+        "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/governance/ISSUES.json",
+        "../../build-e/r4-source/README.md"
       ],
       "build": "26B131 / macOS 27.2.1",
-      "tested": "2026-12-07 15:40 R3 first boot, 16:09–16:24 acceptance, owner visual checks",
-      "evidence_en": "R3 boot/login, icons, Control Center controls, Dock/Cmd+Tab 16/16, Weather animation/mini-map, Share menu, camera preview without WindowServer reset, xcrun/LTO and CLT Python reported accepted. AOT v10 958/958 regenerated.",
-      "evidence_ro": "R3 boot/login, pictograme, comenzi Control Center, Dock/Cmd+Tab 16/16, animație/mini-hartă Vremea, Partajează, previzualizare cameră fără reset WindowServer, xcrun/LTO și Python CLT acceptate raportat. AOT v10 958/958 regenerate.",
-      "limits_en": "Raw test 51 PASS / 2 script FAIL / 4 INFO; corrected rerun, second boot, full rollback, exact source export and live PCI inventory pending. NVIDIA flicker, Weather layer change, Safari Settings, orientation, storage/EFI, SwiftPM, CMIO, sharingd and calls open; native OTA/universal installer not validated.",
-      "limits_ro": "Raport brut 51 PASS / 2 FAIL script / 4 INFO; rerulare corectată, al doilea boot, rollback integral, export surse exacte și inventar PCI live restante. Flicker NVIDIA, strat Vremea, Safari Configurări, orientare, stocare/EFI, SwiftPM, CMIO, sharingd și apeluri deschise; OTA/installer universal nevalidate.",
+      "tested": "2026-12-08 — R4 two boots and scoped physical acceptance",
+      "evidence_en": "Two R4 physical boots; NVIDIA GT650M flicker absent for 80 s, 0/59 temporal differences; direct external display stable; sliders and FN 10/10; Xcode Command+B 140.1 s; R3 icons, Weather mini-map, WeatherMenu, Dock, and 958 AOT v10 files retained. BOOTCAMP NTFS read-write via macFUSE/ntfs-3g; exFAT retained. Ordinary iPhone calls owner-confirmed.",
+      "evidence_ro": "Două porniri fizice R4; GT650M fără pâlpâire timp de 80 s, 0/59 diferențe temporale; monitor extern direct stabil; slidere și FN 10/10; Xcode Command+B 140,1 s; icoane R3, mini-harta Vremea, WeatherMenu, Dock și 958 fișiere AOT v10 păstrate. NTFS BOOTCAMP read-write prin macFUSE/ntfs-3g; exFAT păstrat. Apeluri obișnuite prin iPhone confirmate de proprietar.",
+      "limits_en": "First acceptance 60 PASS/3 FAIL/7 INFO/5 NOT_VERIFIED; second 36 PASS/0 FAIL/1 INFO/4 NOT_VERIFIED. Weather layer switch, Safari Settings, AirDrop, CMIO, FaceTime video/HEVC, Elgato hub and full rollback remain open or limited. USB FAT/EFI retest, NTFS hot-plug/eject, live hardware inventory and full rebuild closure remain. Installer/OTA not certified.",
+      "limits_ro": "Prima acceptanță 60 PASS/3 FAIL/7 INFO/5 NOT_VERIFIED; a doua 36 PASS/0 FAIL/1 INFO/4 NOT_VERIFIED. Schimbarea stratului Vremea, Safari Configurări, AirDrop, CMIO, FaceTime video/HEVC, hub Elgato și rollback integral rămân deschise sau limitate. Retest USB FAT/EFI, NTFS hot-plug/Eject, inventar live și reproducere integrală restante. Installer/OTA necertificate.",
       "rights_en": "Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.",
       "rights_ro": "Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.",
       "recipe_registry": "../../patch-registry/PATCHES.json",
@@ -51,32 +52,30 @@
       "reported_state": {
         "model": "MacBookPro9,1",
         "os_build": "26B131",
-        "reported_snapshot_prefix": "3E52E2F0",
-        "rollback_reference": "90FEAB55",
+        "reported_snapshot_prefix": "0EAC206B",
+        "rollback_reference": "3E52E2F0",
         "reported_runtime": "d8a7b8c54ca0d356",
         "reported_identity": "0c8c395f",
         "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
         "reported_if_files": 9,
-        "secondary_rollback_reference": "BE08ECE5",
+        "secondary_rollback_reference": "90FEAB55",
         "reported_runtime_uuid_prefix": "62007fa8",
         "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
-        "reported_definitions": "26B131-3.haodefs / 9560842e",
-        "reported_kepler_framebuffer": "c3d4a1cd",
-        "reported_ingress": "97dc51c765677741",
+        "reported_definitions": "26B131-4.haodefs / 577094c7",
+        "reported_kepler_framebuffer": "57b07924",
+        "reported_ingress": "c79544cf",
         "reported_aot": {
           "format": 10,
           "count": 958
         },
         "reported_cache_family": "262FA161",
-        "physical_acceptance": "FIRST_BOOT_AND_SCOPED_FUNCTIONS_REPORTED; second boot and rollback pending"
+        "physical_acceptance": "TWO_BOOTS_AND_SCOPED_FUNCTIONS_REPORTED; coherent rollback unexercised",
+        "additional_rollback_reference": "BE08ECE5"
       },
       "reported_active_interventions": {
-        "total": 16,
-        "system_hao": 14,
-        "data_definition": 1,
-        "data_toolchain_adaptation": 1
+        "total": 19
       },
-      "latest_checkpoint": "../../build-e/CHECKPOINT-20261207-R3.md"
+      "latest_checkpoint": "../../build-e/CHECKPOINT-20261208-R4.md"
     },
     {
       "id": "GG-APPLE-MBP92",
@@ -248,8 +247,8 @@
       "profile_ids": [
         "GG-APPLE-MBP91"
       ],
-      "evidence_en": "K1c reported scoped physical persistence; retain separate GPU/topology contracts.",
-      "evidence_ro": "Persistență fizică delimitată K1c; contracte GPU/topologie distincte.",
+      "evidence_en": "R4 GT650M flicker closure physically reported; direct display stable. Other topologies unqualified.",
+      "evidence_ro": "Închidere fizică raportată a pâlpâirii GT650M în R4; monitor direct stabil. Alte topologii necalificate.",
       "state": "OWN_SCOPED",
       "automatic_activation": false
     },
@@ -431,6 +430,27 @@
       "tested_release_reference": "https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.2",
       "rights": "All rights reserved for author code; third-party licenses separate; bundled Apple components proprietary",
       "status": "LINK_ONLY_NO_REDISTRIBUTION_PERMISSION_ESTABLISHED"
+    },
+    {
+      "id": "DEP-MACFUSE",
+      "name": "macFUSE 5.5.0",
+      "source": "https://github.com/macfuse/macfuse/releases/tag/macfuse-5.5.0",
+      "rights": "Separate upstream terms; link only",
+      "status": "OWNER_APPROVED_EXTERNAL_DEPENDENCY_SCOPED_NTFS"
+    },
+    {
+      "id": "DEP-NTFS3G",
+      "name": "NTFS-3G via MacPorts",
+      "source": "https://ports.macports.org/port/ntfs-3g/",
+      "rights": "Separate upstream license; no binary redistribution",
+      "status": "REPORTED_EXTERNAL_DEPENDENCY_SCOPED_NTFS"
+    },
+    {
+      "id": "DEP-HAO-FAT",
+      "name": "HAO native FAT/exFAT mount recipe",
+      "source": "https://github.com/lythka/hao-patcher/commit/eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+      "rights": "MIT; notice retained in R4 export",
+      "status": "UPSTREAM_SOURCE_ADMITTED_SCOPED"
     }
   ],
   "admission_stages": [

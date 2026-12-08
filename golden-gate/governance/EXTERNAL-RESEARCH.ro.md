@@ -59,3 +59,12 @@ K1c a fost acceptată separat pe MacBookPro9,1; handoverul K1c nu identifică ac
 - **KGP** — [experimental.4](https://github.com/kgp-macPro/HAO-X299/blob/83664509b88593689ed39ce86ff67d0bd145705d/docs/EXPERIMENTAL-4-PROGRESS.md), Radeon VII: widgeturi, icoane dinamice, Weather/Maps/CC/Freeform; flicker rezidual. Referință, fără import sau afirmație universală. **steelbrain** — [semantica Memoryless](https://github.com/steelbrain/metal2vulkan/commit/3cd6c95f933e9cb4c33d245f86e05de77a892d24), referință GPL/LGPL, fără copiere; nu transforma automat erorile Metal în succes.
 
 Înainte de delegarea unei probleme noi: reconciliază toate cele trei monitorizări, istoricul propriu, soluțiile externe și starea transmiterii; documentează golurile de acces. Contribuțiile de mai sus nu sunt reparații locale validate dacă nu sunt susținute de bonul R3.
+
+## 8 decembrie 2026 — contribuții și dependențe relevante R4
+
+- [lythka / HAO](https://github.com/lythka/hao-patcher/commit/eb2beab7d468c1d9b96c7e028fb09da503cbbec5): rețeta montării FAT/exFAT prin drivere native; fișierele MIT și notificarea sunt incluse în [exportul R4](../build-e/r4-source/README.ro.md). Montarea NTFS nativă este o problemă separată.
+- [KGP / Codex, X299](https://github.com/kgp-macPro/HAO-X299/commit/707a645008b4be8bad95762cf88c30e96075bd4e): rezultate externe Xcode/SwiftPM și serviciul nativ Intel Swift Build. Referință de cercetare, fără import direct de cod cu drepturi neclarificate. Păstrăm LTO și Universal 2 demonstrate local.
+- [Moon Tran](https://github.com/minhnhan-tran/macOS27-HacktinMac/commit/0c36bf1dfc38c440fb4860a331e683a08d69bd46): ordinea rețetelor pe profiluri diferite, utilă pentru testele installerului; fără preluarea patch-urilor Apple.
+- [macFUSE](https://github.com/macfuse/macfuse) 5.5.0 și [NTFS-3G prin MacPorts](https://ports.macports.org/port/ntfs-3g/): dependențe terțe, nu cod propriu Golden Gate. Injecția EFI controlată de proprietar și integrarea montării BOOTCAMP sunt raportate fizic; nu repară generic AuxKC x86_64. Fără redistribuirea binarelor și EFI personal.
+
+Toate validările externe rămân distincte de rezultatele locale R4.

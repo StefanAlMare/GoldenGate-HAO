@@ -1,0 +1,204 @@
+GG_R4_K1F_BC start 2026-12-07 23:49:53
+=== pas 0: verificări (≤30 s)
+[23:49:53] verific MacBook-ul prin SSH
+[23:50:05] iMac: Apple clang version 21.0.0 (clang-2100.1.1.101); K1: MacOSX26.5.sdk; ingress (rețeta r2): MacOSX26.5.sdk
+neschimbat: GG-METAL-KEPLER-R1-Candidat/kepler/Encoder.m b28f1da0
+neschimbat: GG-METAL-KEPLER-R1-Candidat/kepler/kepler_log.h 7275a0b5
+neschimbat: GG-METAL-KEPLER-R1-Candidat/kepler/frontend.h 3c16f895
+neschimbat: GG-VREME-R1/K1e/WeatherRamp.m a5104000
+neschimbat: GG-VREME-R1/K1e/WeatherASTC.m d9f2ae0f
+neschimbat: GG-VREME-R1/K1e/KeplerHAO.m 3fa000cf
+neschimbat: GG-VREME-R1/K1e/gg_at.h 05e9af79
+neschimbat: GG-R4/K1f-tg/TexGuard.m bca114e4
+neschimbat: GG-R4/K1f-tg/KeplerHAO.m 58b2be9e
+neschimbat: GG-R4/K1f-tg/tgtest.m 0e549181
+neschimbat: GG-R4/K1f-tg/k1etest.m e115b689
+neschimbat: GG-R4/K1f-bc/BufCoherence.m f7029790
+neschimbat: GG-R4/K1f-bc/KeplerHAO.m a06d0514
+neschimbat: GG-R4/K1f-bc/bc_k1f.h b779349e
+neschimbat: GG-R4/K1f-bc/bcshim.c 73b59183
+neschimbat: GG-R4/K1f-bc/p12.m 11bcd7d9
+neschimbat: GG-R4/K1f-bc/nv7.m ac2c683b
+neschimbat: GG-R4/K1f-bc/nv11.m e29320e0
+neschimbat: GG-R4/K1f-bc/ingress/ws_bufcoh.c c3db2bb4
+neschimbat: GG-R4/K1f-bc/ingress/bc_ingress.h ddd46be1
+neschimbat: GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2/source/gate4.c a4ab19ee
+neschimbat: GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2/source/cache_namespace.c d371f8a7
+neschimbat: GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2/source/ws_display_guard.c ee7715ee
+neschimbat: GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2/source/trampoline.s 72b3cc86
+neschimbat: GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2/source/diag.h c531c3b3
+neschimbat: GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2/source/gg_ws_profile.h 7ec6c56d
+neschimbat: GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2/source/retry.h ce2daf8c
+neschimbat: GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2/source/scheduler.h 7b3be147
+neschimbat: GG-FACETIME-R1/GG-WS-CA-DISPLAY-GUARD-R2/work-20261207-031621/r2/libGGMetalABIIngress.dylib 97dc51c7
+bază ingress: SkyLight.link-only.dylib e07ba83d
+bază ingress: libGGMetalABI.dylib 0af430c6
+KeplerHAO.m K1f-bc = K1f-tg + 2 rânduri (declarația și apelul gg_bufcoh_install), nimic șters
+=== pas 1: construire pe iMac (≤3 min)
+[23:50:08] K1e refăcut = c3d4a1cdadd8 (identic cu cel instalat)
+[23:50:09] K1f-tg refăcut = 2e6543bc90ed (identic cu cel calificat în P13/P13b)
+[23:50:10] K1f-bc construit: 57b07924b369 (156688 octeți); avertismente BufCoherence.m: 0
+K1f-bc: exporturi noi față de K1f-tg: _gg_bufcoh_install _gg_bufcoh_state _gg_bufcoh_stats 
+K1f-bc: constructori statici: 0 (așteptat 0)
+K1f-bc: dependențe = K1f-tg = K1e (6 biblioteci)
+--- ingress (rețeta WSG r2: SDK implicit, macOS 13.0, aceleași legături)
+[23:50:11] ingress r2 refăcut = 97dc51c76567 (identic cu cel instalat în 3E52E2F0)
+[23:50:12] ingress R4 construit: c79544cf0907 (81936 octeți), semnătură OK; avertismente BufCoherence.m: 0
+ingress R4: dependențe față de r2: > /usr/lib/libobjc.A.dylib 
+ingress R4: exporturi gg_ noi față de r2: _gg_bufcoh_install _gg_bufcoh_state _gg_bufcoh_stats 
+ingress R4: constructori statici r2=2, R4=3 (așteptat r2+1: ws_bufcoh)
+ingress R4: importuri noi față de r2: __NSConcreteStackBlock __dyld_get_image_vmaddr_slide __dyld_image_count _class_addMethod _class_conformsToProtocol _class_getImageName _class_getInstanceMethod _class_getName _class_getSuperclass _class_isMetaClass _imp_implementationWithBlock _method_getImplementation _method_getTypeEncoding _method_setImplementation _objc_getAssociatedObject _objc_lookUpClass _objc_msgSend _objc_opt_respondsToSelector _objc_release _objc_setAssociatedObject _object_getClassName _sel_registerName _strlen _strrchr 
+ingress R4: fără dispatch/pthread_create (selecția planificatorului clasic rămâne pe firul principal)
+--- programele de probă
+[23:50:14] păstrat pentru R4: /Users/OWNER/Desktop/Golden/GG-R4/K1f-bc/build (K1f-bc + ingress R4 + SHA256SUMS.txt); nimic instalat
+[23:50:14] pornit pe MacBook (pid 7907); aștept prima linie (maximum 30 s)
+[23:50:19] test de viață trecut
+VIATA_BC 2026-12-07 23:50:14 pid 7907
+[23:50:14] === pas 2: pe MacBook (≤12 min, automat)
+[23:50:15] sistem: 27.2.1 (26B131); instalat acum: K1 c3d4a1cdadd8, ingress 97dc51c76567
+[23:50:15] probate (neinstalate): K1f-bc 57b07924b369, ingress R4 c79544cf0907
+[23:50:15] --- 2a: garda de texturi cu K1f-bc (≤120 s; așteptat ca P13b: 21 PASS, singurul FAIL = randarea NVIDIA, limita programului de probă)
+[23:50:16] programul: rc=1 în 1 s
+[23:50:16] PASS Intel HD Graphics 4000: memoryless cu garda: aserția Metal originală rămâne, garda nu-l atinge (cod 77)
+[23:50:16] PASS NVIDIA GeForce GT 650M: memoryless cu garda: aserția Metal originală rămâne, garda nu-l atinge (cod 77)
+[23:50:16] PASS Intel HD Graphics 4000: adâncime multisample Shared (WeatherMaps) → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 0)
+[23:50:16] PASS Intel HD Graphics 4000: adâncime 2D Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[23:50:17] PASS Intel HD Graphics 4000: adâncime+stencil 2D Managed → creată (storage 2, fmt 260, samples 1; descriptorul aplicației: storage 1)
+[23:50:17] PASS Intel HD Graphics 4000: culoare multisample Shared → creată (storage 2, fmt 70, samples 4; descriptorul aplicației: storage 0)
+[23:50:17] PASS Intel HD Graphics 4000: adâncime 2D array (3 felii) Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[23:50:17] PASS Intel HD Graphics 4000: control: culoare 2D Managed rămâne Managed → creată (storage 1, fmt 70, samples 1; descriptorul aplicației: storage 1)
+[23:50:17] PASS Intel HD Graphics 4000: control: adâncime multisample Private rămâne Private → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 2)
+[23:50:17] PASS Intel HD Graphics 4000: atașamente convertite (MSAA curățat și rezolvat, adâncime curățată și citită prin blit): cod 0
+[23:50:17] PASS Intel HD Graphics 4000: ASTC 8×8 (K1e) înlănțuit cu garda → creată fmt 70
+[23:50:17] PASS NVIDIA GeForce GT 650M: adâncime multisample Shared (WeatherMaps) → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 0)
+[23:50:17] PASS NVIDIA GeForce GT 650M: adâncime 2D Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[23:50:17] PASS NVIDIA GeForce GT 650M: adâncime+stencil 2D Managed → creată (storage 2, fmt 260, samples 1; descriptorul aplicației: storage 1)
+[23:50:17] PASS NVIDIA GeForce GT 650M: culoare multisample Shared → creată (storage 2, fmt 70, samples 4; descriptorul aplicației: storage 0)
+[23:50:17] PASS NVIDIA GeForce GT 650M: adâncime 2D array (3 felii) Shared → creată (storage 2, fmt 252, samples 1; descriptorul aplicației: storage 0)
+[23:50:17] PASS NVIDIA GeForce GT 650M: control: culoare 2D Managed rămâne Managed → creată (storage 1, fmt 70, samples 1; descriptorul aplicației: storage 1)
+[23:50:17] PASS NVIDIA GeForce GT 650M: control: adâncime multisample Private rămâne Private → creată (storage 2, fmt 252, samples 4; descriptorul aplicației: storage 2)
+[23:50:17] FAIL NVIDIA GeForce GT 650M: atașamente convertite (MSAA curățat și rezolvat, adâncime curățată și citită prin blit): cod 77 (aserție/abort)
+[23:50:17] PASS NVIDIA GeForce GT 650M: ASTC 8×8 (K1e) înlănțuit cu garda → creată fmt 70
+[23:50:17] REZULTAT FAIL (PASS=21 FAIL=1)
+[23:50:17] --- 2a': același tgtest, legat și de Cocoa/QuartzCore (ca p12, care desenează pe NVIDIA): încercare de a închide limita probei
+[23:50:18] programul: rc=1 în 2 s
+[23:50:18] PASS Intel HD Graphics 4000: atașamente convertite (MSAA curățat și rezolvat, adâncime curățată și citită prin blit): cod 0
+[23:50:18] FAIL NVIDIA GeForce GT 650M: atașamente convertite (MSAA curățat și rezolvat, adâncime curățată și citită prin blit): cod 77 (aserție/abort)
+[23:50:18] REZULTAT FAIL (PASS=21 FAIL=1)
+[23:50:18] --- 2b: regresia K1e cu K1f-bc (≤60 s)
+[23:50:19] programul: rc=0 în 1 s
+[23:50:19]   REZULTAT PASS
+[23:50:19] --- 2c: fixture-ul P12 NESCHIMBAT, legat de biblioteci prin bcshim.c (construit pe MacBook, ca în P12; ≤3 min)
+[23:50:55] (puls) 0m31s fără linii noi, total 0 min | pas: --- 2c: fixture-ul P12 NESCHIMBAT, legat de biblioteci prin bcshim.c (construit pe MacBook | activ: hao 00:08 0.0%; hao 00:07 100.0%;  | load: 2.17 3.05 2.85
+[23:51:10]   fixture OK; simboluri gg_bufcoh exportate de executabil: 0 (așteptat 0: modulul nu le poate confunda)
+[23:51:10] --- 2d: modulul din K1f-bc, cu garda de texturi armată în același proces (GG_BC_TG=1)
+[23:51:11]   SHIM stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:11]   SHIM garda de texturi: gg_hao_texguard_install()=2
+[23:51:11]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:11]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW, 8 în zbor; bufferul cerut managed, creat shared (date CPU: shared); 3000 operații
+[23:51:11]   REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 9261 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:51:11]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2)
+[23:51:12]   SHIM stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:12]   SHIM garda de texturi: gg_hao_texguard_install()=2
+[23:51:12]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:12]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW, 8 în zbor; bufferul cerut managed, creat shared (date CPU: shared); 10000 operații
+[23:51:12]   REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 10000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 9367 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:51:12]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 10001, sincronizări sărite 10000 (stare 2)
+[23:51:12]   A/B: același test cu modulul oprit (GG_BUFCOH_DISABLE=1): defectul trebuie să reapară
+[23:51:13]   SHIM stare înainte=0; install prin GG_BC_LIB=-1; stare proprie GG_BC_LIB=-1; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:13]   MODUL BUFCOH: gg_bufcoh_install()=-1 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:13]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW, 8 în zbor; bufferul cerut managed, creat managed (date CPU: managed); 3000 operații
+[23:51:13]   REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 2491 | date CPU suprascrise 2928 | erori GPU 0 | 7101 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:51:13]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare -1)
+[23:51:13]   SHIM stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:13]   SHIM garda de texturi: gg_hao_texguard_install()=2
+[23:51:13]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:14]   DEV Intel HD Graphics 4000 unified=1; varianta MW, 8 în zbor; bufferul cerut managed, creat managed (date CPU: managed); 3000 operații
+[23:51:14]   REZULTAT intel MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 10924 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:51:14]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:51:14]   SHIM stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:14]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:14]   DEV NVIDIA GeForce GT 650M unified=0
+[23:51:14]   REZULTAT nocopy nvidia: buffer cerut managed, creat shared; [varianta 0: textura shared, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 1: textura shared, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 2: textura shared, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213
+[23:51:14]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 2, didModifyRange sărite 6, sincronizări sărite 0 (stare 2)
+[23:51:17]   SHIM stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:17]   SHIM garda de texturi: gg_hao_texguard_install()=2
+[23:51:17]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:17]   DEV NVIDIA GeForce GT 650M unified=0 kepler_disable=0
+[23:51:17]   REZULTAT nv-sticla: din care alternanță A/B (identic cu cadrul de acum 2): 0/0/0/0
+[23:51:17]   REZULTAT nv-sticla: cadre (din 59) cu schimbări oriunde în imagine: 0
+[23:51:17]   REZULTAT nv-sticla: cadre (din 59) în care elementul de sticlă s-a schimbat: buton=0, butoane-dublu=0, buton-mic=0, panou=0; diferențe maxime 1/1/0/2
+[23:51:17]   BUFCOH contoare: buffere convertite 5, texturi din buffere convertite 0, didModifyRange sărite 67, sincronizări sărite 0 (stare 2)
+[23:51:20]   SHIM stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:20]   SHIM garda de texturi: gg_hao_texguard_install()=2
+[23:51:20]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:20]   DEV Intel HD Graphics 4000 unified=1 kepler_disable=0
+[23:51:20]   REZULTAT in-sticla: din care alternanță A/B (identic cu cadrul de acum 2): 0/0/0/0
+[23:51:20]   REZULTAT in-sticla: cadre (din 59) cu schimbări oriunde în imagine: 0
+[23:51:20]   REZULTAT in-sticla: cadre (din 59) în care elementul de sticlă s-a schimbat: buton=0, butoane-dublu=0, buton-mic=0, panou=0; diferențe maxime 1/1/0/1
+[23:51:20]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:51:21]   sticla NVIDIA (cu modul) față de Intel (cu modul): 211004 din 1872000 pixeli diferă, diferență maximă 3
+[23:51:21] --- 2e: modulul din ingress-ul R4 (constructorul trebuie să tacă în afara WindowServer; jurnal unificat)
+[23:51:21]   SHIM stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:21]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:21]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW, 8 în zbor; bufferul cerut managed, creat shared (date CPU: shared); 3000 operații
+[23:51:21]   REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 8175 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:51:21]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2)
+[23:51:22]   SHIM stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:22]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:22]   DEV Intel HD Graphics 4000 unified=1; varianta MW, 8 în zbor; bufferul cerut managed, creat managed (date CPU: managed); 3000 operații
+[23:51:22]   REZULTAT intel MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 11877 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:51:22]   BUFCOH contoare: buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2)
+[23:51:22] --- 2f: amândouă în același proces, ingress-ul încărcat înainte (ca în WindowServer): o singură instalare
+[23:51:23]   SHIM stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=0; stare GG_BC_PRE=2 (-9 = fără imagine dinainte)
+[23:51:23]   SHIM garda de texturi: gg_hao_texguard_install()=2
+[23:51:23]   MODUL BUFCOH: gg_bufcoh_install()=2 (2 = armat, -1 = oprit cu GG_BUFCOH_DISABLE)
+[23:51:23]   DEV NVIDIA GeForce GT 650M unified=0; varianta MW, 8 în zbor; bufferul cerut managed, creat shared (date CPU: shared); 3000 operații
+[23:51:23]   REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 8912 op/s | buffere convertite 0, didModifyRange sărite 0, synchronizeResource sărite 0
+[23:51:23]   BUFCOH contoare: buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2)
+[23:51:23] --- 2g: jurnalul unificat al probei (GG_BUFCOH, GG_E_R4_NATIVE, GG_TEXGUARD; ≤60 s)
+[23:51:25]      5 tgtestc (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD observed heap=NVMTLHeap
+[23:51:25]      5 tgtestc (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=NVMTLDevice
+[23:51:25]      5 tgtestc (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=MTLIGAccelDevice
+[23:51:25]      5 tgtest (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD observed heap=NVMTLHeap
+[23:51:25]      5 tgtest (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=NVMTLDevice
+[23:51:25]      5 tgtest (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=MTLIGAccelDevice
+[23:51:25]      4 tgtestc (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD armed lifecycle=1 drivers=0 segments=0 devices=0 heaps=0
+[23:51:25]      4 tgtest (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD armed lifecycle=1 drivers=0 segments=0 devices=0 heaps=0
+[23:51:25]      2 tgtestc (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD private class=NVMTLDevice fmt=252 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[23:51:25]      2 tgtestc (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD private class=NVMTLDevice fmt=252 type=2 samples=1 storage=0 64x64 usage=0x4 ok=1
+[23:51:25]      2 tgtestc (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD private class=MTLIGAccelDevice fmt=70 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[23:51:25]      2 tgtestc (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD private class=MTLIGAccelDevice fmt=252 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[23:51:25]      2 tgtestc (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD private class=MTLIGAccelDevice fmt=252 type=2 samples=1 storage=0 64x64 usage=0x4 ok=1
+[23:51:25]      2 tgtest (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD private class=NVMTLDevice fmt=252 type=4 samples=4 storage=0 64x64 usage=0x4 ok=1
+[23:51:25]   rânduri GG_BUFCOH armed în stderr (o instalare pe proces): 9 în 10 procese (oprit: 1 „disabled”)
+[23:51:25]   stderr:    9 GG_BUFCOH hooked device=NVMTLDevice
+[23:51:25]   stderr:    9 GG_BUFCOH hooked device=MTLIGAccelDevice
+[23:51:25]   stderr:    9 GG_BUFCOH guarded blit=NVMTLBlitCommandEncoder_KEPLER_A
+[23:51:25]   stderr:    9 GG_BUFCOH armed lifecycle=1 cap=262144 devices=0 buffers=0 blits=0
+[23:51:25]   stderr:    6 GG_BUFCOH guarded buffer=NVMTLBuffer
+[23:51:25]   stderr:    5 GG_BUFCOH skip_didModifyRange class=NVMTLBuffer arg=N caller=libhao.dylib
+[23:51:25]   stderr:    5 GG_BUFCOH shared class=NVMTLBuffer arg=N caller=QuartzCore
+[23:51:25]   stderr:    5 GG_BUFCOH guarded blit=NVMTLBlitCommandEncoder_KEPLER_A_Device
+[23:51:25]   stderr:    4 GG_BUFCOH skip_synchronizeResource class=NVMTLBlitCommandEncoder_KEPLER_A arg=N caller=libhao.dylib
+[23:51:25]   stderr:    4 GG_BUFCOH shared class=NVMTLBuffer arg=N caller=libhao.dylib
+[23:51:25]   stderr:    3 GG_BUFCOH guarded buffer=MTLIGAccelBuffer
+[23:51:25]   stderr:    3 GG_BUFCOH guarded blit=MTLIGAccelBlitCommandEncoder
+[23:51:28]   niciun raport de crash al programelor de probă
+[23:51:28] === concluzie pe MacBook
+[23:51:28]   garda de texturi (K1f-bc): FAIL (PASS=21 FAIL=1); cu Cocoa: FAIL (PASS=21 FAIL=1); regresia K1e: PASS
+[23:51:28]   d1-nv-MW: REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 8 | buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2) | stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=0; stare GG_BC_PRE=2 (-9 = fără imagine dinainte)
+[23:51:28]   i1-nv-MW: REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 8 | buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2) | stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:28]   i2-in-MW: REZULTAT intel MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 11 | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2) | stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:28]   k1-nv-MW: REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 9 | buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 3001, sincronizări sărite 3000 (stare 2) | stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:28]   k2-nv-lung: REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 10000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 |  | buffere convertite 1, texturi din buffere convertite 0, didModifyRange sărite 10001, sincronizări sărite 10000 (stare 2) | stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:28]   k3-nv-MW-oprit: REZULTAT nvidia MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 2491 | date CPU suprascrise 2928 | erori GPU | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare -1) | stare înainte=0; install prin GG_BC_LIB=-1; stare proprie GG_BC_LIB=-1; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:28]   k4-in-MW: REZULTAT intel MW în_zbor=8 reparație=0: luminozitate corectă 3000, greșită 0 (zero 0, neatinsă 0; abatere maximă 0%) | GPU a văzut date CPU vechi 0 | date CPU suprascrise 0 | erori GPU 0 | 10 | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2) | stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:28]   k5-nv-nocopy: REZULTAT nocopy nvidia: buffer cerut managed, creat shared; [varianta 0: textura shared, GPU a citit 1606 apoi 3213 (corect 1606 apoi 3213)] [varianta 1: textura shared, GPU a citit 1606 apoi 3213 (co | buffere convertite 1, texturi din buffere convertite 2, didModifyRange sărite 6, sincronizări sărite 0 (stare 2) | stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:28]   k6-nv-sticla: REZULTAT nv-sticla: cadre (din 59) în care elementul de sticlă s-a schimbat: buton=0, butoane-dublu=0, buton-mic=0, panou=0; diferențe maxime 1/1/0/2 | buffere convertite 5, texturi din buffere convertite 0, didModifyRange sărite 67, sincronizări sărite 0 (stare 2) | stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:29]   k7-in-sticla: REZULTAT in-sticla: cadre (din 59) în care elementul de sticlă s-a schimbat: buton=0, butoane-dublu=0, buton-mic=0, panou=0; diferențe maxime 1/1/0/1 | buffere convertite 0, texturi din buffere convertite 0, didModifyRange sărite 0, sincronizări sărite 0 (stare 2) | stare înainte=0; install prin GG_BC_LIB=2; stare proprie GG_BC_LIB=2; stare GG_BC_PRE=-9 (-9 = fără imagine dinainte)
+[23:51:29] dovezi: 5492 KB
+[23:51:29] GG_BC_REMOTE_END
+[23:51:32] dovezi copiate: /Users/OWNER/Desktop/Golden/GG-R4/rapoarte/Dovezi-R4-K1f-bc-20261207-234953.tgz
+curățare MacBook: ZERO LEFTOVERS
+GG_R4_K1F_BC_END 2026-12-07 23:51:33

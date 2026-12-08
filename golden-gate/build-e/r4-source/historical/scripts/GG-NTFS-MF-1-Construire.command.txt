@@ -1,0 +1,39 @@
+#!/bin/bash
+# GG-NTFS-MF-1 — PASUL 1 (pe iMac, nu atinge MacBook-ul): construiește ntfs-3g x86_64 cu prefixul /usr/local/gg-ntfs3g, legat DOAR de libfuse din macFUSE
+#   (fără biblioteci MacPorts la rulare), și descarcă macFUSE 5.5.0 oficial (verificare semnătură Developer ID). Totul în ~/Desktop/Golden/GG-FSKIT-R2/MF.
+set -u; export LC_ALL=C
+D="$HOME/Desktop/Golden/GG-FSKIT-R2/MF"; W="$HOME/Developer/gg-ntfs3g-build"; P=/usr/local/gg-ntfs3g
+NTFS3G_TAG=2022.10.3; MF_VER=5.5.0
+mkdir -p "$D/rapoarte" "$W"; OUT="$D/rapoarte/MF-1-$(date +%Y%m%d-%H%M%S).txt"
+exec > >(tee "$OUT") 2>&1
+ok(){ echo "PASS  $*"; }; ko(){ echo "FAIL  $*"; echo GG_MF1_END; exit 1; }
+echo "GG-NTFS-MF-1 · $(date '+%F %T') · $(sw_vers -productVersion) $(uname -m)"
+[ -f /usr/local/lib/pkgconfig/fuse.pc ] && ok "libfuse macFUSE: $(PKG_CONFIG_PATH=/usr/local/lib/pkgconfig pkg-config --modversion fuse)" || ko "lipsește /usr/local/lib/pkgconfig/fuse.pc (macFUSE pe iMac)"
+cd "$W" || exit 1
+echo "== sursa ntfs-3g $NTFS3G_TAG (github.com/tuxera/ntfs-3g)"
+curl -fsSL -o ntfs-3g-$NTFS3G_TAG.tar.gz "https://github.com/tuxera/ntfs-3g/archive/refs/tags/$NTFS3G_TAG.tar.gz" || ko "descărcare ntfs-3g"
+echo "   sha256 sursă: $(shasum -a 256 ntfs-3g-$NTFS3G_TAG.tar.gz | cut -d' ' -f1)"
+rm -rf src && mkdir src && tar -xzf ntfs-3g-$NTFS3G_TAG.tar.gz -C src --strip-components 1 || ko "dezarhivare"
+cd src
+export PATH="/opt/local/bin:$PATH" LIBTOOLIZE=glibtoolize PKG_CONFIG_PATH=/usr/local/lib/pkgconfig PKG_CONFIG_LIBDIR=/usr/local/lib/pkgconfig
+export CFLAGS="-arch x86_64 -O2 -mmacosx-version-min=11.0" LDFLAGS="-arch x86_64 -mmacosx-version-min=11.0"
+./autogen.sh >../autogen.log 2>&1 || { tail -20 ../autogen.log; ko "autogen"; }
+./configure --prefix=$P --exec-prefix=$P --sbindir=$P/sbin --with-fuse=external --disable-ldconfig --disable-ntfsprogs --disable-mtab --disable-dependency-tracking >../configure.log 2>&1 || { tail -30 ../configure.log; ko "configure"; }
+ok "configure"
+make -j4 >../make.log 2>&1 || { tail -30 ../make.log; ko "make"; }
+ok "make"
+rm -rf ../stage && make install DESTDIR="$W/stage" >../install.log 2>&1 || { tail -20 ../install.log; ko "make install (staging)"; }
+B="$W/stage$P/bin/ntfs-3g"; [ -x "$B" ] || ko "ntfs-3g lipsă în staging"
+echo "   arhitecturi: $(lipo -archs $B)"; otool -L $B | sed 's/^/   otool: /'
+otool -L $B "$W/stage$P"/lib/*.dylib 2>/dev/null | grep -q /opt/local && ko "legături către /opt/local (MacPorts)" || ok "fără legături MacPorts"
+"$B" --version 2>&1 | head -2 | sed 's/^/   /'
+( cd "$W/stage" && tar -czf "$D/gg-ntfs3g-$NTFS3G_TAG-x86_64.tgz" usr ) && ok "pachet: $D/gg-ntfs3g-$NTFS3G_TAG-x86_64.tgz sha256=$(shasum -a 256 "$D/gg-ntfs3g-$NTFS3G_TAG-x86_64.tgz" | cut -d' ' -f1)"
+echo "== macFUSE $MF_VER (github.com/macfuse/macfuse)"
+cd "$D"; [ -f macfuse-$MF_VER.dmg ] || curl -fsSL -o macfuse-$MF_VER.dmg "https://github.com/macfuse/macfuse/releases/download/macfuse-$MF_VER/macfuse-$MF_VER.dmg" || ko "descărcare macFUSE"
+echo "   sha256 dmg: $(shasum -a 256 macfuse-$MF_VER.dmg | cut -d' ' -f1)"
+M=$(hdiutil attach -nobrowse -readonly macfuse-$MF_VER.dmg | awk -F'\t' '/\/Volumes\//{print $NF}' | tail -1)
+PKG=$(ls "$M"/*.pkg 2>/dev/null | head -1)
+pkgutil --check-signature "$PKG" | sed 's/^/   /' | head -6
+pkgutil --check-signature "$PKG" | grep -q "Developer ID Installer: Benjamin Fleischer" && ok "semnătură macFUSE oficială" || echo "INFO  verifică manual semnătura de mai sus"
+hdiutil detach "$M" -quiet
+echo GG_MF1_END
