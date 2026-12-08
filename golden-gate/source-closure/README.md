@@ -1,0 +1,53 @@
+# Source closure — code, provenance and reproducibility
+
+[Română](README.ro.md) · [R4 source export](../build-e/r4-source/README.md) · [Technical index](../TECHNICAL-INDEX.md)
+
+**Objective:** every project-owned repair has its exact source, build contract and evidence. Third-party source is preserved or pinned to an immutable upstream revision, with the original license and attribution. An installed binary, a candidate source tree and a reproducible build are different evidence levels.
+
+The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recovery and dependency inventory, not a deployable recipe. The R3 and R4 verified source exports remain intact.
+
+## Project-owned and mixed-lineage work still to collect
+
+| ID | Material | Current scope |
+|---|---|---|
+| SRC-01 | Exact Metal framebuffer lowerer build | Historical upstream candidate is published; exact installed build provenance remains open. |
+| SRC-02 | Orientation definitions generator | Exact before/after definitions published; generator and complete original private qualification need recovery. |
+| SRC-03 | Installed NTFS daemon source | Corrected candidate source published; recover original installed daemon, build and launchd contract. |
+| SRC-04 | Native Intel Swift Build | Recover exact local commit, source delta, dependency resolution and build receipt. |
+| SRC-05 | Metal ABI provider and Cryptex builder | Recover original producer, cache assembly and Cryptex transaction/recovery sources. |
+| SRC-06 | Retained HAO identity | Original source already published; exact identity reproduction reported by executor. Preserve build tree and receipt. |
+| SRC-07 | Common update engine / OfflineKit | Recover historical source/test bundles; not required for the currently installed R4 delta. |
+| SRC-08 | Full IF data set and generator | Selected units published; exact full archive and generator provenance remain open. |
+| SRC-09 | Uninstalled research | Preserve candidate source separately, without implying R4 admission. |
+
+### Recovered provenance
+
+The lowerer candidate's 21 published files were compared to [lythka's initial framebuffer recipe](https://github.com/lythka/hao-patcher/tree/1e2ab1462c2b1f1c2a39ce2d92c88bb7d6cdcc2d/patches/golden-gate-metal-framebuffer): **16 identical Git blobs**, 5 different or local. This does not establish that the candidate produced installed SHA-256 `50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b`. The historical recipe includes an Apple-driver edit; its activation is not authorized in Build E.
+
+[Metal ABI adapter source](../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/reference/adapter.m) and [archive guard](../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/source/archive_guard.h) already match the reported G5 source digests. The exact combined provider build and cache integration are not established by those two source matches alone. [Retained identity source](../build-e/r3-source/export/R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c) matches the base used in the [R5ID test receipt](../build-e/r4-source/evidence/research/Proba-R5ID-20261208-021643.txt), which reports reproducing the R3/R4 installed identity. No independent macOS recompilation is claimed.
+
+## Upstream and third-party dependencies
+
+| Dependency | Source and status |
+|---|---|
+| HAO runtime | [Original archived source and exact local series](../build-e/r3-source/export/R3-active/00-hao-core/). |
+| FAT/exFAT | [Complete original MIT recipe](vendor/hao-fat-exfat/README.md), declaration, three seed files and tests, pinned to `eb2beab7`. This is a source reference; no automatic activation. |
+| HAO interface data | [Official release](https://github.com/lythka/hao-runtime/releases/tag/v0.0.1-beta.1) and published asset digest pinned; full locally recorded IF archive digest listed separately. Asset bytes and generator still need recovery. |
+| macFUSE 5.5.0 | [Exact upstream source revision](https://github.com/macfuse/macfuse/tree/60ce6003f470896a0dfb6bf6649360d8484d2a65), submodule revisions and official release digest pinned. The kernel extension is closed source according to upstream; use the official dependency, not an alleged source rebuild. |
+| NTFS-3G | [Original 2022.10.3 reference source](https://github.com/tuxera/ntfs-3g/tree/78414d93613532fd82f3a82aba5d4a1c32898781). This is the separately recorded build candidate, not confirmation of the installed MacPorts port version. |
+| Swift Build | [Upstream source](https://github.com/swiftlang/swift-build); installed local source revision and modifications still need recovery. |
+| Apple SDK / macOS donors | Authorized local inputs only. No redistribution of proprietary software, donor images or personal EFI. |
+
+The full FAT/exFAT recipe is copied byte-for-byte, with its original [MIT notice](vendor/hao-fat-exfat/LICENSE). The three seed files match the earlier published R4 export. Run its original source tests in a development checkout:
+
+```sh
+python3 -B -m unittest discover -s golden-gate/source-closure/vendor/hao-fat-exfat/tests
+```
+
+The `plutil` byte-generation case requires Apple's compatible macOS tool. The test command does not install a recipe. The other upstream dependencies remain separately licensed; pinned Git revisions and official assets must not be confused with a redistributable full binary package.
+
+## Acceptance
+
+For each recovered tree, record origin, exact revision or original SHA-256, local changes, dependencies, compiler/SDK identities, output digests and tests. Retain original evidence separately from redactions. Reconcile only the missing dependency; do not rebuild unchanged components merely to collect sources. Do not mark the source collection complete until every project-owned gap is closed or a precise, independently verifiable limitation is recorded.
+
+This inventory does not authorize EFI writes, installation, Cryptex replacement, or changes to original macOS/OCLP/PSP.

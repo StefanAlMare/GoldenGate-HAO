@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "baseline": "04b554e06f17bc91f19fe080d27734b45ff1dfc0",
+  "scope": "R4 source closure; research and external dependencies are not deployment admission",
+  "complete": false,
+  "automatic_activation": false,
+  "local_recovery": [
+    {
+      "id": "SRC-01",
+      "name": "Metal framebuffer lowerer",
+      "owner": "MIXED_UPSTREAM_AND_LOCAL_LINEAGE",
+      "status": "EXACT_BUILD_PROVENANCE_OPEN",
+      "artifact": {
+        "name": "libmetal-framebuffer.dylib",
+        "size": 326752,
+        "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b"
+      },
+      "published": "../build-e/r3-source/export/R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer/",
+      "recovery": "Original step10 builder, historical D/29 November source archives, local HAO checkouts; source tree, build.json, toolchain and input identities. Do not replay old Apple-file edits."
+    },
+    {
+      "id": "SRC-02",
+      "name": "Interface orientation definitions",
+      "owner": "GOLDEN_GATE",
+      "status": "GENERATED_OUTPUT_PUBLISHED_GENERATOR_MISSING",
+      "published": "../build-e/r4-source/source/definitions/26B131-4.haodefs",
+      "recovery": "GG-ORIENT-R2, RTL-R1/R2: exact generator, selected family, original input, complete 17/0 receipt and source comparison."
+    },
+    {
+      "id": "SRC-03",
+      "name": "Installed NTFS daemon and integration",
+      "owner": "GOLDEN_GATE",
+      "status": "EXACT_INSTALLED_PRE_CORRECTION_SOURCE_MISSING",
+      "published": "../build-e/r4-source/source/storage/ntfs/gg-ntfsd.c",
+      "recovery": "Recover source of daemon actually installed 7 December, 22:47, its launchd plist, original compile receipt and binary digest. Published R2 logging-race correction is not the installed source."
+    },
+    {
+      "id": "SRC-04",
+      "name": "Swift Build native Intel toolchain",
+      "owner": "MIXED_UPSTREAM_AND_LOCAL",
+      "status": "LOCAL_REVISION_AND_DELTA_OPEN",
+      "reported_reference": "78bee270",
+      "published": "../build-e/r3-source/export/R3-active/07-toolchain-data/",
+      "recovery": "Read-only git remote/HEAD, local diff including untracked project-owned sources, exact source tree, package/dependency lock, build receipt from GoldenGateToolchain. The short reference is not a verified upstream Git commit."
+    },
+    {
+      "id": "SRC-05",
+      "name": "Cached Metal ABI provider and Cryptex constructor",
+      "owner": "MIXED_UPSTREAM_AND_LOCAL",
+      "status": "CONSTRUCTOR_AND_LINK_INPUT_PROVENANCE_OPEN",
+      "published": "../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/",
+      "recovery": "Original R7R4 producer and assembly, R7R5/R7R5R1 Cryptex preparation and R7R6 journal/recovery; source patches, provider link contract, SkyLight link-only generation procedure. Keep Apple images and link-only binaries private."
+    },
+    {
+      "id": "SRC-06",
+      "name": "Retained HAO identity",
+      "owner": "MIXED_UPSTREAM_AND_LOCAL",
+      "status": "SOURCE_PRESENT_REBUILD_REPORTED",
+      "published": "../build-e/r3-source/export/R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c",
+      "sha256": "b71492d75d6e997697e966a85fba473e91ebdc60a8cf579a23cf6bc7d00de323",
+      "evidence": "../build-e/r4-source/evidence/research/Proba-R5ID-20261208-021643.txt",
+      "recovery": "Preserve original build tree and exact command/receipt for 0c8c395f; executor reproduced the installed identity, no independent rebuild by publication agent."
+    },
+    {
+      "id": "SRC-07",
+      "name": "HAO common update and recovery engine",
+      "owner": "GOLDEN_GATE",
+      "status": "HISTORICAL_IMPLEMENTATION_RECOVERY",
+      "recovery": "GG-I07 RT4.x, OfflineKit, source/test trees and receipts. Not an R4 runtime dependency; keep experimental scripts separate from deployment."
+    },
+    {
+      "id": "SRC-08",
+      "name": "Original HAO IF selection and full generated data set",
+      "owner": "UPSTREAM_DATA_LOCAL_SELECTION",
+      "status": "LOCAL_ARCHIVE_AND_GENERATOR_PROVENANCE_OPEN",
+      "published": "../build-e/r3-source/export/R3-active/02-swift-if/",
+      "recovery": "Recover exact hao-if-497f126.tar.gz and generation provenance; selected installed units already published. Do not infer the generator is in the public runtime release."
+    },
+    {
+      "id": "SRC-09",
+      "name": "R5 candidate source preservation",
+      "owner": "GOLDEN_GATE",
+      "status": "SEPARATE_RESEARCH_NOT_ACTIVE_R4",
+      "recovery": "Keep DSGUARD, G5/r5, and GENRES-BARE research sources and receipts separate. Publish as clearly labelled candidate material only following source/rights review; no physical success claim."
+    }
+  ],
+  "external_dependencies": [
+    {
+      "id": "HAO-RUNTIME-R3",
+      "kind": "source",
+      "repository": "https://github.com/lythka/hao-runtime",
+      "commit": "e0422273b6c78d35b065c903c2342cb3205b5286",
+      "license": "MIT",
+      "status": "ORIGINAL_SOURCE_ARCHIVE_ALREADY_PUBLISHED",
+      "published": "../build-e/r3-source/export/R3-active/00-hao-core/upstream/",
+      "source_archive_sha256": "be131f4c53cc6230a53c22d1419fceae5d9004ed7e1096524b2c3c610a3c3683",
+      "local_series": "../build-e/r3-source/export/R3-active/00-hao-core/series/SERIES"
+    },
+    {
+      "id": "HAO-IF-RELEASE",
+      "kind": "official_release_reference",
+      "repository": "https://github.com/lythka/hao-runtime",
+      "release": "v0.0.1-beta.1",
+      "release_tag_commit": "a2e29a4c430e2aa796450685b3c3c8028ab6b5d0",
+      "payload_label": "497f12609b76",
+      "url": "https://github.com/lythka/hao-runtime/releases/download/v0.0.1-beta.1/hao-runtime-26B131-497f12609b76-public.tar.gz",
+      "sha256": "d5b3f8dddb30cb289810624240411ae6d6a28448ed3597404fb92edfaacfbdc2",
+      "size": 4296658,
+      "expected_local_if_archive": {
+        "name": "hao-if-497f126.tar.gz",
+        "sha256": "756160d6b10155d1621ce385b17f64137fed11e5bee9b6484384abff8df61fe0",
+        "size": 844733,
+        "reported_units": 1902
+      },
+      "status": "RELEASE_METADATA_VERIFIED_BYTES_NOT_RETRIEVED",
+      "note": "The payload label is not a currently resolvable public commit. The release asset is not proven identical to the separate IF archive, and generator availability is unconfirmed."
+    },
+    {
+      "id": "HAO-FAT-EXFAT",
+      "kind": "vendored_source",
+      "repository": "https://github.com/lythka/hao-patcher",
+      "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+      "original_path": "patches/golden-gate-fat-kext-mount",
+      "license": "MIT",
+      "status": "COMPLETE_RECIPE_SOURCE_AND_TESTS_MIRRORED",
+      "published": "vendor/hao-fat-exfat/"
+    },
+    {
+      "id": "HAO-FRAMEBUFFER-INITIAL",
+      "kind": "source_lineage",
+      "repository": "https://github.com/lythka/hao-patcher",
+      "commit": "1e2ab1462c2b1f1c2a39ce2d92c88bb7d6cdcc2d",
+      "original_path": "patches/golden-gate-metal-framebuffer",
+      "license": "MIT upstream; local additions subject to own provenance",
+      "status": "CANDIDATE_COMPARISON_ONLY",
+      "comparison": {
+        "exported_files": 21,
+        "identical_git_blobs": 16,
+        "different_or_local": [
+          "README.md",
+          "build/tests/test_lower.py",
+          "edits/driver.json",
+          "patch.json",
+          "tests/test_edits.py"
+        ]
+      },
+      "note": "Not a reproduction proof for installed lowerer. Historical driver edit recipe is not authorized for Build E."
+    },
+    {
+      "id": "MACFUSE-5.5.0",
+      "kind": "mixed_open_and_closed_dependency",
+      "repository": "https://github.com/macfuse/macfuse",
+      "commit": "60ce6003f470896a0dfb6bf6649360d8484d2a65",
+      "tag": "macfuse-5.5.0",
+      "license_url": "https://github.com/macfuse/macfuse/blob/60ce6003f470896a0dfb6bf6649360d8484d2a65/LICENSE.txt",
+      "source_modules": [
+        {
+          "path": "Framework",
+          "repository": "https://github.com/macfuse/framework",
+          "commit": "d9804252e29a8c7eba9684ee367c2a3e8bd8a3d6"
+        },
+        {
+          "path": "Library-2",
+          "repository": "https://github.com/macfuse/library",
+          "commit": "e9c0433a0ef4694802474c82f47ca024a572153b"
+        },
+        {
+          "path": "Library-3",
+          "repository": "https://github.com/macfuse/library",
+          "commit": "85f89460c4962ae94a84e25037326b22efb7f0e0"
+        },
+        {
+          "path": "Mount",
+          "repository": "https://github.com/macfuse/mount",
+          "commit": "395aa1b3bb90e907c10d1cae03dcee314a2d2a8a"
+        }
+      ],
+      "official_release": {
+        "url": "https://github.com/macfuse/macfuse/releases/download/macfuse-5.5.0/macfuse-5.5.0.dmg",
+        "sha256": "92c21ef2db4199bcf5bddc8e6efb57b23ecb9715f74ab38cba2c77ab226d3830",
+        "size": 22946514
+      },
+      "status": "PINNED_OFFICIAL_SOURCE_AND_RELEASE_REFERENCE",
+      "note": "The upstream README explicitly says kernel extension and other components are closed source. No complete source reconstruction of the kext or automatic binary distribution is claimed."
+    },
+    {
+      "id": "NTFS3G-REFERENCE",
+      "kind": "upstream_candidate_build_source",
+      "repository": "https://github.com/tuxera/ntfs-3g",
+      "commit": "78414d93613532fd82f3a82aba5d4a1c32898781",
+      "tag": "2022.10.3",
+      "license_url": "https://github.com/tuxera/ntfs-3g/blob/78414d93613532fd82f3a82aba5d4a1c32898781/COPYING",
+      "status": "PINNED_HISTORICAL_BUILD_REFERENCE_NOT_INSTALLED_VERSION",
+      "note": "Original separate iMac build script uses this tag; installed BOOTCAMP route uses MacPorts. Recover port version/revision, Portfile, patches, variant selection and source checksums before declaring exact installed dependency closure."
+    },
+    {
+      "id": "SWIFT-BUILD",
+      "kind": "source_dependency",
+      "repository": "https://github.com/swiftlang/swift-build",
+      "status": "REFERENCE_ONLY_EXACT_LOCAL_COMMIT_UNRESOLVED",
+      "note": "Do not substitute latest upstream HEAD for the reported short local reference 78bee270. Recover local Git metadata and changes first."
+    },
+    {
+      "id": "APPLE-SDK-AND-DONORS",
+      "kind": "proprietary_local_inputs",
+      "status": "AUTHORIZED_USER_SUPPLIED_INPUTS_ONLY",
+      "note": "macOS, Xcode/SDK, donor/PSP Apple binaries and SkyLight link-only artifact are not distributed. Reproduce the project's build and extraction contract from authorized local inputs."
+    }
+  ],
+  "verified_existing_source_references": [
+    {
+      "path": "../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/reference/adapter.m",
+      "sha256": "f42a1fcca4135a6563e207abb223c3287f46650a60249a9fc782f31458af82cb"
+    },
+    {
+      "path": "../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/source/archive_guard.h",
+      "sha256": "7d8860d807c5ecdd08a673954ee29bf2d2e51fe2739b6a405412246665c311cc"
+    },
+    {
+      "path": "../build-e/r3-source/export/R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c",
+      "sha256": "b71492d75d6e997697e966a85fba473e91ebdc60a8cf579a23cf6bc7d00de323"
+    }
+  ],
+  "vendor_files": [
+    {
+      "path": "vendor/hao-fat-exfat/README.md",
+      "git_sha": "c604ed063f618e6731f85950104b60c3ee7d2a17",
+      "origin": {
+        "repo": "lythka/hao-patcher",
+        "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+        "path": "patches/golden-gate-fat-kext-mount/README.md"
+      }
+    },
+    {
+      "path": "vendor/hao-fat-exfat/patch.json",
+      "git_sha": "dd7c3dc93e5743982ece4c526438cd652a45e23b",
+      "origin": {
+        "repo": "lythka/hao-patcher",
+        "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+        "path": "patches/golden-gate-fat-kext-mount/patch.json"
+      }
+    },
+    {
+      "path": "vendor/hao-fat-exfat/tests/test_recipe.py",
+      "git_sha": "831a22b575514e79971ebb92ec3cd9cb1c38fd26",
+      "origin": {
+        "repo": "lythka/hao-patcher",
+        "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+        "path": "patches/golden-gate-fat-kext-mount/tests/test_recipe.py"
+      }
+    },
+    {
+      "path": "vendor/hao-fat-exfat/src/DiskArbitration.plist",
+      "git_sha": "f27b6d4a7530d712d05c6e865e1090a9887539ce",
+      "origin": {
+        "repo": "lythka/hao-patcher",
+        "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+        "path": "patches/golden-gate-fat-kext-mount/src/DiskArbitration.plist"
+      }
+    },
+    {
+      "path": "vendor/hao-fat-exfat/src/FSKit.plist",
+      "git_sha": "d654a60ba73bcc0ab65d7401226ee3a83b294cb7",
+      "origin": {
+        "repo": "lythka/hao-patcher",
+        "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+        "path": "patches/golden-gate-fat-kext-mount/src/FSKit.plist"
+      }
+    },
+    {
+      "path": "vendor/hao-fat-exfat/src/com.apple.DiskArbitration.diskarbitrationd.plist",
+      "git_sha": "170e83001a3392154fc3ddc99b883238226bce0c",
+      "origin": {
+        "repo": "lythka/hao-patcher",
+        "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+        "path": "patches/golden-gate-fat-kext-mount/src/com.apple.DiskArbitration.diskarbitrationd.plist"
+      }
+    },
+    {
+      "path": "vendor/hao-fat-exfat/LICENSE",
+      "git_sha": "4b99f16b8f75ab099ba63aae2094dbf2741e2eb3",
+      "origin": {
+        "repo": "lythka/hao-patcher",
+        "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+        "path": "LICENSE"
+      }
+    }
+  ]
+}

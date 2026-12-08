@@ -57,3 +57,7 @@ Refacerea paginii nu elimină istoricul intervențiilor, testele, dovezile brute
 [Profiluri și dovezi](hardware-profiles/README.ro.md) · [Registrul patch-urilor](patch-registry/PATCHES.ro.md) · [Cronologie și galerie](PROJECT-JOURNEY.ro.md)
 
 Separă catalogul de pachetele acceptate. Nu declara suport sau import executabil pe baza unei surse externe.
+
+## Completarea surselor
+
+[Inventarul recuperării surselor proprii și dependențelor externe](source-closure/README.ro.md) · [Registrul structurat](source-closure/SOURCE-CLOSURE.json). Rețete upstream exacte, proveniență, revizii fixate și lipsuri de reproducere.

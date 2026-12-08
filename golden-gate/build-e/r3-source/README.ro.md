@@ -54,3 +54,7 @@ A doua comandă este opțională: restaurează numai cele două arhive tar.gz f�
 Checkpointul fizic 16:35 rămâne referința R3: 51 PASS / 2 FAIL script explicate / 4 INFO, rerularea corectată, al doilea boot și recuperarea restante. Registrul local 18:45 enumeră 39 probleme locale și cinci candidați R4 neinstalați ([U, X97, G5, RTL, K1f-tg](export/R4-CANDIDATES-NOT-INSTALLED.md)). Nu sunt reparații R3 și sursele candidaților nu sunt admise aici. Registrul canonic numără alte domenii. Consultă [MISSING.md](export/MISSING.md) înaintea unei afirmații de reproducibilitate completă: lowerer 50d01dad, rebuild identity păstrat, arbore Swift Build integral și calificarea Install/Recovery.
 
 Nu publicăm binare Apple, imagini macOS, EFI personală, credențiale sau jurnale brute private. Păstrăm drepturile upstream/terților, GG-ARCH-2.3/E0 și EFI sub controlul proprietarului. Identificatorii istorici și hash-urile sunt dovezi, nu criterii de eligibilitate fixe.
+
+## Completarea colecției de surse
+
+[Registrul recuperării surselor și al dependențelor fixate](../../source-closure/README.ro.md) inventariază lipsurile proprii și proveniența terță. Rețeta upstream FAT/exFAT completă și testele originale sunt conservate cu licența MIT. Sursele adaptorului Metal ABI și ale gărzii arhivei au fost identificate în exportul existent; bonul ulterior R5ID raportează reproducerea identității instalate. Limitele compilării exacte a lowererului și ale dependențelor locale rămân explicite.

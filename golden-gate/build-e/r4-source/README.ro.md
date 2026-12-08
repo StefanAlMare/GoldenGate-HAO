@@ -41,3 +41,7 @@ Tranzacția R4 schimbă două biblioteci HAO System și definițiile Data; nucle
 ## Drepturi și proveniență
 
 Fișierele inițiale FAT/exFAT sunt exact cele din [rețeta upstream MIT a lui lythka](https://github.com/lythka/hao-patcher/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-fat-kext-mount), cu [notificarea MIT](source/storage/fat-exfat/upstream/LICENSE). Codul și testele Golden Gate păstrează atribuirea și notificările aplicabile repository-ului. macFUSE, NTFS-3G, MacPorts, Swift Build, OpenCore și OCLP sunt dependențe independente; nu revendicăm codul sau binarele lor. Consultă [notificările proiectului](../../LEGAL.ro.md) și [cercetarea externă](../../governance/EXTERNAL-RESEARCH.ro.md).
+
+## Completarea colecției de surse
+
+[Registrul recuperării surselor și al dependențelor fixate](../../source-closure/README.ro.md) inventariază lipsurile proprii și proveniența terță. Rețeta upstream FAT/exFAT completă și testele originale sunt conservate cu licența MIT. Sursele adaptorului Metal ABI și ale gărzii arhivei au fost identificate în exportul existent; bonul ulterior R5ID raportează reproducerea identității instalate. Limitele compilării exacte a lowererului și ale dependențelor locale rămân explicite.

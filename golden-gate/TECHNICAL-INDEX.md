@@ -57,3 +57,7 @@ No intervention history, tests, raw evidence, issue IDs or prior engineering rec
 [Profiles and evidence](hardware-profiles/README.md) · [Patch registry](patch-registry/PATCHES.md) · [Journey and gallery](PROJECT-JOURNEY.md)
 
 Keep catalog entries separate from accepted packages. Do not declare support or executable import from external reports alone.
+
+## Source closure
+
+[Project source recovery and external dependencies](source-closure/README.md) · [Structured register](source-closure/SOURCE-CLOSURE.json). Exact upstream recipes, provenance, immutable revisions and reproducibility gaps.

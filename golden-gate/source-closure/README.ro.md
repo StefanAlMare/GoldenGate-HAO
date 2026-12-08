@@ -1,0 +1,53 @@
+# Completarea surselor — cod, proveniență și reproducibilitate
+
+[English](README.md) · [Exportul R4](../build-e/r4-source/README.ro.md) · [Index tehnic](../TECHNICAL-INDEX.ro.md)
+
+**Obiectiv:** fiecare reparație proprie are sursa exactă, contractul de compilare și dovezile. Sursele terțe se conservă sau se fixează la o revizie upstream imuabilă, cu licența originală și atribuirea autorului. Un binar instalat, un arbore candidat și o compilare reproductibilă reprezintă niveluri de dovadă diferite.
+
+[Registrul structurat al completării surselor](SOURCE-CLOSURE.json) este inventar de recuperare și dependențe, nu rețetă instalabilă. Exporturile R3 și R4 verificate rămân intacte.
+
+## Muncă proprie și cu proveniență mixtă, de recuperat
+
+| ID | Material | Stadiu |
+|---|---|---|
+| SRC-01 | Compilarea exactă a lowererului Metal | Candidatul istoric upstream este publicat; proveniența exactă a binarului instalat rămâne deschisă. |
+| SRC-02 | Generatorul definițiilor de orientare | Definițiile înainte/după sunt publicate; generatorul și bonul privat complet rămân de recuperat. |
+| SRC-03 | Sursa daemonului NTFS instalat | Sursa candidat corectată este publicată; recuperează daemonul original instalat, compilarea și configurația launchd. |
+| SRC-04 | Swift Build nativ Intel | Recuperează commitul local exact, diferențele sursă, dependențele și bonul de compilare. |
+| SRC-05 | Provider Metal ABI și constructor Cryptex | Recuperează producerul original, asamblarea cache-ului, tranzacția și recuperarea Cryptex. |
+| SRC-06 | Identitatea HAO păstrată | Sursa originală este deja publicată; reproducerea exactă a identității raportată de executor. Conservă arborele și bonul. |
+| SRC-07 | Motorul comun de actualizare / OfflineKit | Recuperează pachetele istorice de surse și teste; nu sunt dependență a deltei R4 instalate. |
+| SRC-08 | Setul IF complet și generatorul | Unitățile selectate publicate; arhiva completă exactă și proveniența generatorului rămân deschise. |
+| SRC-09 | Cercetare neinstalată | Conservă separat sursele candidate, fără a implica admiterea în R4. |
+
+### Proveniență recuperată
+
+Cele 21 de fișiere publicate ale lowererului candidat au fost comparate cu [rețeta inițială a lui lythka](https://github.com/lythka/hao-patcher/tree/1e2ab1462c2b1f1c2a39ce2d92c88bb7d6cdcc2d/patches/golden-gate-metal-framebuffer): **16 obiecte Git identice**, cinci diferite sau locale. Aceasta nu demonstrează că acel candidat a produs binarul instalat cu SHA-256 `50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b`. Rețeta istorică include o modificare de driver Apple; activarea ei nu este autorizată în Build E.
+
+[Sursa adaptorului Metal ABI](../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/reference/adapter.m) și [garda arhivei](../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/source/archive_guard.h) coincid deja cu amprentele surselor G5 raportate. Coincidența celor două surse nu demonstrează compilarea completă a providerului și integrarea în cache. [Sursa identității păstrate](../build-e/r3-source/export/R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c) coincide cu baza din [bonul R5ID](../build-e/r4-source/evidence/research/Proba-R5ID-20261208-021643.txt), care raportează reproducerea identității instalate R3/R4. Nu declarăm recompilare macOS independentă.
+
+## Dependențe upstream și terțe
+
+| Dependență | Sursă și stadiu |
+|---|---|
+| Runtime HAO | [Sursa originală arhivată și seria locală exactă](../build-e/r3-source/export/R3-active/00-hao-core/). |
+| FAT/exFAT | [Rețeta MIT originală completă](vendor/hao-fat-exfat/README.ro.md), declarația, trei fișiere și testele, la `eb2beab7`. Referință de sursă, fără activare automată. |
+| Datele IF HAO | [Release oficial](https://github.com/lythka/hao-runtime/releases/tag/v0.0.1-beta.1) și digestul activului publicat fixate; digestul arhivei IF locale consemnat separat. Octeții activului și generatorul rămân de recuperat. |
+| macFUSE 5.5.0 | [Revizia sursă exactă](https://github.com/macfuse/macfuse/tree/60ce6003f470896a0dfb6bf6649360d8484d2a65), reviziile submodulelor și digestul release-ului oficial fixate. Extensia kernel este closed-source conform upstream; folosim dependența oficială, nu o pretinsă reproducere din surse. |
+| NTFS-3G | [Sursa de referință 2022.10.3](https://github.com/tuxera/ntfs-3g/tree/78414d93613532fd82f3a82aba5d4a1c32898781). Candidat de compilare consemnat separat, nu confirmarea versiunii portului MacPorts instalat. |
+| Swift Build | [Sursa upstream](https://github.com/swiftlang/swift-build); revizia locală instalată și modificările rămân de recuperat. |
+| SDK Apple / donatori macOS | Numai intrări locale autorizate. Fără redistribuirea software-ului proprietar, imaginilor donatoare sau EFI personal. |
+
+Rețeta FAT/exFAT completă este copiată identic octet cu octet, cu [notificarea MIT originală](vendor/hao-fat-exfat/LICENSE). Cele trei fișiere corespund exportului R4 publicat anterior. Testele originale de sursă pot fi rulate într-un checkout de dezvoltare:
+
+```sh
+python3 -B -m unittest discover -s golden-gate/source-closure/vendor/hao-fat-exfat/tests
+```
+
+Testul generării octet cu octet prin `plutil` necesită utilitarul Apple compatibil pe macOS. Comanda nu instalează rețeta. Celelalte dependențe păstrează licențele proprii; reviziile Git și activele oficiale fixate nu constituie pachet binar complet redistribuibil.
+
+## Acceptanță
+
+Pentru fiecare arbore recuperat consemnează proveniența, revizia exactă sau SHA-256 original, modificările locale, dependențele, compilatorul/SDK, amprentele produselor și testele. Conservă separat dovezile originale de copiile anonimizate. Reconciliază numai dependența lipsă; nu recompila componente neschimbate doar pentru colectarea surselor. Nu declara colecția completă înaintea închiderii lipsurilor codului propriu sau a consemnării unei limitări precise și verificabile.
+
+Inventarul nu autorizează scrieri EFI, instalare, înlocuire Cryptex sau modificarea macOS/OCLP/PSP originale.

@@ -41,3 +41,7 @@ The R4 transaction changed two HAO System libraries and Data definitions; the ex
 ## Rights and provenance
 
 The FAT/exFAT seed plists are the exact upstream files from [lythka's MIT-licensed recipe](https://github.com/lythka/hao-patcher/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-fat-kext-mount), with [MIT notice](source/storage/fat-exfat/upstream/LICENSE). Golden Gate code and tests retain project attribution and applicable repository notices. macFUSE, NTFS-3G, MacPorts, Swift Build, OpenCore and OCLP are independent dependencies; no claim to their code or binaries. Consult [project notices](../../LEGAL.md) and [external research](../../governance/EXTERNAL-RESEARCH.md).
+
+## Source collection closure
+
+The [source recovery and pinned dependency register](../../source-closure/README.md) inventories project-owned gaps and third-party provenance. The complete upstream FAT/exFAT recipe and its original tests are preserved with the MIT notice. The adapter and archive-guard sources have been located in the existing export; the later R5ID receipt reports reproducing the installed identity. Exact lowerer build and local dependency gaps remain explicit.

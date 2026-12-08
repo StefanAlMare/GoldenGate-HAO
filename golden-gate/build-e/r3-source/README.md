@@ -54,3 +54,7 @@ The optional second command only restores the two source tar.gz files without ov
 The 16:35 physical checkpoint remains the authority for R3: 51 PASS / 2 explained script FAIL / 4 INFO, corrected rerun and second boot/recovery still pending. The 18:45 local register lists 39 local issues and five uninstalled R4 candidates ([U, X97, G5, RTL, K1f-tg](export/R4-CANDIDATES-NOT-INSTALLED.md)). These are not R3 repairs, and their source candidates are not admitted here. The canonical issue register counts different scopes. Read [MISSING.md](export/MISSING.md) before claiming complete reproducibility, especially the lowerer 50d01dad, the retained identity rebuild, the complete Swift Build source tree, and full install/recovery qualification.
 
 No Apple binaries, macOS images, personal EFI, credentials or private original disk logs are included in this publication. Preserve upstream and third-party rights, GG-ARCH-2.3/E0 and the owner-controlled EFI boundary. Historical identifiers and hashes are evidence, not fixed eligibility rules.
+
+## Source collection closure
+
+The [source recovery and pinned dependency register](../../source-closure/README.md) inventories project-owned gaps and third-party provenance. The complete upstream FAT/exFAT recipe and its original tests are preserved with the MIT notice. The adapter and archive-guard sources have been located in the existing export; the later R5ID receipt reports reproducing the installed identity. Exact lowerer build and local dependency gaps remain explicit.
