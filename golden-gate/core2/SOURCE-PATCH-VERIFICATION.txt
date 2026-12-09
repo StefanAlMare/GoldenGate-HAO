@@ -1,0 +1,9 @@
+Core 2 source-only verification, 9 December 2026. No historical scripts executed, no macOS build or hardware test.
+Upstream runtime e0422273b6c78d35b065c903c2342cb3205b5286 archive SHA-256 be131f4c53cc6230a53c22d1419fceae5d9004ed7e1096524b2c3c610a3c3683
+PASS GG-C2-HAO-PROFILE-PENRYN-P5.diff: 16 preimages and 16/16 postimages match patch Git blob prefixes; SHA-256 ad89767e08e1b5ebbe0f91bb26b46175d9ae9c663ce00393931879c13629c13e
+PASS GG-C2-HAO-VARSNIFF-VEX.diff: 1 preimages and 1/1 postimages match patch Git blob prefixes; SHA-256 2714f6a21177d90f03daf18b066d752e7d625754f9857284eee396c87785221b
+PASS GG-C2-HAO-RUNTIME-REV2.diff: 9 preimages and 9/9 postimages match patch Git blob prefixes; SHA-256 c344d675ee9897cc38e67998e077fde7cc10e72a5aeacc6a099e5a2f7295bf8b
+PASS GG-C2-HAO-GOLDEN-SERIES-PENRYN.diff: 10 preimages and 10/10 postimages match patch Git blob prefixes; SHA-256 db7fd533658f408334fe9ff89577110fa23d8faa660c358102227e78decd249e
+Reconstructed source manifest SHA-256 cea511ff93efe3d485370b4f02d11e6036beae8b777e5ef40dc6dc6fd1d8e687; 1089 files. No authoritative full-tree manifest or original Git object graph supplied; exact local commit and binary reconstruction not established.
+WindowServer scheduler source comparison: 11 paths; differences ['source/cache_namespace.c']
+P1, P2, P3 and P5 are cumulative checkpoints. Do not apply all four. Keep prior diff receipts and exact sources; runtime physical qualification occurred under Tahoe, not a fresh test here.

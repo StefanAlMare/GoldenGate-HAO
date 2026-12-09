@@ -1,17 +1,11 @@
 # MacBookPro9,1 — first Golden Gate reference Mac
 
-[Română](MacBookPro9,1.ro.md) · [Hardware catalog](../README.md) · [Home](../../../README.md)
+[Română](MacBookPro9,1.ro.md) · [Catalog](../README.md)
 
-| Hardware | Reference configuration |
-|---|---|
-| Model | MacBook Pro, 15-inch Mid 2012 |
-| Processor | Intel Core i7-3615QM (Ivy Bridge) |
-| Integrated GPU | Intel HD 4000 |
-| Discrete GPU | NVIDIA GeForce GT 650M (Kepler), GMUX |
-| System under test | macOS 27.2.1 / 26B131; Build E / R4 |
+**15-inch Mid 2012 · Intel Core i7-3615QM · Intel HD 4000 · NVIDIA GT 650M · GMUX · 26B131**
 
-The reference machine completed two reported physical boots with R4. NVIDIA transparency/flicker and direct external display were accepted in the tested scope; interface orientation and Xcode Command-B were demonstrated; existing storage interoperability and the R3 desktop were retained. See [physical checkpoint](../../build-e/CHECKPOINT-20261208-R4.md) and [sources and receipts](../../build-e/r4-source/README.md). Historical [journey and gallery](../../PROJECT-JOURNEY.md) preserve earlier screenshots and results.
+R6E owner-confirmed Safari Settings, menu-bar icons and widgets, Weather map layers, scoped Spotlight, wallpaper/camera detection and Xcode tool icons. R4 flicker and orientation evidence preserved historically. BOOTCAMP boot mount confirmed; NTFS guard r3 installed.
 
-Remaining qualification: Weather layer change, Safari Settings, AirDrop, SwiftPM, HEVC video calls, camera lifecycle, hub-specific HDMI, USB NTFS/eject, other GPU families, complete rollback and installer/update gates. Exact current PCI/USB, audio and network controller inventory must be discovered dynamically. This is an evidence profile, not an installable package or a general compatibility claim.
+R6E acceptance 46 PASS/6 FAIL/6 NOT_VERIFIED (three genuine failures); USDZ, CMIO, AirDrop, Finder sidebar, Swift background services, Metal compiler, Xcode build path and full recovery remain open. FaceTime video/HEVC accepted limitation. No universal installer certification.
 
-[Installer project](../../installer/README.md) · [Issue register](../../governance/ISSUES.md) · [Structured profile](MacBookPro9,1.json).
+[Physical checkpoint](../../build-e/CHECKPOINT-20261209-R6E.md) · [Sources and evidence](../../build-e/r6e-source/README.md) · [Journey](../../PROJECT-JOURNEY.md) · [JSON](MacBookPro9,1.json).

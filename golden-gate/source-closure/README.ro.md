@@ -51,3 +51,9 @@ Testul generării octet cu octet prin `plutil` necesită utilitarul Apple compat
 Pentru fiecare arbore recuperat consemnează proveniența, revizia exactă sau SHA-256 original, modificările locale, dependențele, compilatorul/SDK, amprentele produselor și testele. Conservă separat dovezile originale de copiile anonimizate. Reconciliază numai dependența lipsă; nu recompila componente neschimbate doar pentru colectarea surselor. Nu declara colecția completă înaintea închiderii lipsurilor codului propriu sau a consemnării unei limitări precise și verificabile.
 
 Inventarul nu autorizează scrieri EFI, instalare, înlocuire Cryptex sau modificarea macOS/OCLP/PSP originale.
+
+## Completare 9 decembrie — două platforme
+
+[Surse R6E](../build-e/r6e-source/README.ro.md): întreaga predare text publicabilă, seria runtime reconstruită offline, adaptor/cache, NTFS r3 și candidații separați. Sursa completă K1f-ds4, generatorul definițiilor, r5f, producerul R7R4 și toolchain-ul exact rămân de recuperat.
+
+[Surse Core 2](../core2/SOURCE-STATUS.ro.md): patru delte Penryn verificate, 36 intrări pre/post verificate, manifest arbore sursă. Nu demonstrăm reproducerea integrală a binarelor sau a grafului Git local. Dovezile Golden brute private nu sunt redistribuite. Inventarul JSON rămâne complete=false.

@@ -1,0 +1,18 @@
+--- ../GG-METAL-ADAPTER-R1/source/adapter.m	2026-12-06 21:49:38.247224000 +0000
++++ source/adapter.m	2026-12-08 14:03:59.343364000 +0000
+@@ -42,6 +42,7 @@
+ }
+ static bool legacy(const void *p){return owner(p,intel_path,intel_uuid)||owner(p,nvidia_path,nvidia_uuid);}
+ #include "archive_guard.h"
++#include "gl_tsd_pin.h"
+ static bool pointer_method(Method m,const char *tag){
+  if(!m){gg_diag("GG_E_R4_ABI R4R1 METHOD_MISSING tag=%s",tag);return false;}
+  unsigned n=method_getNumberOfArguments(m);
+@@ -109,6 +110,7 @@
+ }
+ PUB int gg_metal_abi_status(void){pthread_mutex_lock(&lock);int r=ready;pthread_mutex_unlock(&lock);return r;}
+ PUB int gg_metal_abi_prepare(void){
++ gg_glpin_install(); /* GG-LEGACY-GL-TSD-PIN r1: independent of the ABI admission below */
+  pthread_mutex_lock(&lock);if(ready){pthread_mutex_unlock(&lock);return 1;}
+  Method a=NULL,b=NULL;ptrdiff_t ao=0,bo=0;bool render_ok=actual_layout("MTLRenderPipelineDescriptorInternal",GG_RENDER_ENCODING,"MTLRenderPipelineDescriptorPrivate",GG_NEW_SIZE,&a,&ao);
+  bool color_ok=actual_layout("MTLRenderPipelineColorAttachmentDescriptorInternal",GG_COLOR_ENCODING,"MTLRenderPipelineAttachmentDescriptorPrivate",GG_COLOR_SIZE,&b,&bo);

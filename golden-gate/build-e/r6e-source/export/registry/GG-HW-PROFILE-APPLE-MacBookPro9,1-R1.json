@@ -1,0 +1,157 @@
+{
+ "id": "GG-APPLE-MacBookPro9,1",
+ "revizie": "R1 (actualizat la R6E și LS-SLICE r2, 09.12)",
+ "data": "2026-12-09",
+ "tip": "Mac original Apple",
+ "selectie": {
+  "regula": "Mac original: model fizic (hw.model / SMBIOS din ROM-ul Apple) ȘI hardware-ul detectat efectiv (ioreg/PCI). Un modul se activează doar dacă dispozitivul lui e detectat; modelul singur nu e suficient.",
+  "chei_model": {
+   "hw.model": "MacBookPro9,1",
+   "board-id": "Mac-4B7AC7E43945597E",
+   "an": "Mid 2012, 15\""
+  },
+  "verificare": "DE COLECTAT pe 3E52E2F0 (citire): sysctl hw.model, ioreg -l -p IODeviceTree board-id, ioreg PCI vendor/device. Valorile PCI de mai jos sunt cele publice ale modelului, nu încă citite de pe țintă."
+ },
+ "baza_software": {
+  "macOS": "27.2.1 (26B131), dyld cache 262FA161",
+  "volum": "GoldenGate-E-R6 (grup 6EE3990C…)",
+  "snapshot_pornire": "46C43500-3C25-4BA6-BC7B-3854F0517665 (GG-SNAPSHOT-R5F3r3 din 473967BD, 08.12 21:50: identitatea r5e 208e1ed1 + libhao GENRES-BARE r1 17cf46cb, 9C25E00B șters, 26 snapshoturi; Cryptex R6E os.dmg a7708f62 = cache 65aaf8bc, adaptorul R6C ea40049d / 41549E3B fără redirecționarea și fără interpunerea _MTLCopyAllDevicesWithObserver, instalat 09.12 01:16; R6C 9328096a = regresia GG-ISS-051, R6D d8cd2a9b nereușit; R6E confirmat de Alex 09.12 ~01:30: fundal, Photo Booth, FaceTime; acceptarea 02:14 cu 3 criterii corectate și 3 căderi reale de citit). Data: GG-HAO-ARM64-LS-SLICE r1c activ, r2 dat 09.12. Anterior 473967BD-BDA4-4371-87A2-6AD346A704DA (R5B, 08.12 19:13: GG-SNAPSHOT-R5F3r2 din 224990E0 = K1f-ds4 a2a23150 + Spotlight GG-HAO-X86-OBJC-GAP r0; Cryptex os.dmg 1c47f2ca = cache 8e3bffdd cu adaptorul G5 D7513343, o singură instanță; ACCEPTAT FIZIC de Alex 08.12 19:33; 9C25E00B NEȘTERS: refuzat la iMac -69460 (volumul de sistem nemontat cu scriere) și pe MacBook pornit -69854; ștergerea mutată în tranzacția de instalare R6C, cu volumul de sistem montat cu scriere); TRANȘA R6C ÎN CURS (08.12 ~20:00): adaptorul R6C (G5 + GLPIN r2 + NATIVE-EXPORTS + KEPLER-NATIVE-ADMIT, ea40049d / 41549E3B) calificat 20:37 (Reevaluare PASS 16/0), identitatea r5e 208e1ed1; GG-R6C-Construire PASS 21:09 (os.dmg 9328096a sigilat, cache 392981e9, o instanță a adaptorului); probele private 21:05–21:24: AirDrop rev. 4 PASS (libhao 17cf46cb), R1b FAIL la digest (07 după R6C), ISS-045 INCONCLUSIV pe R5B (se reface pe R6C), GG-R49 (if/ gol: X97D infirmat); garda NTFS r3 pe Data 21:13 (PASS 5/0); GG-R6C-Instalare PASS 21:32–21:50: Cryptex R6C 9328096a + r5e 208e1ed1 + libhao GENRES-BARE 17cf46cb în snapshotul NOU 46C43500-3C25-4BA6-BC7B-3854F0517665 (RootTo; referința 473967BD păstrată), 9C25E00B ȘTERS; prima pornire pe 46C43500 (22:00): REGRESIE GG-ISS-051 (fundal gri, Photo Booth fără cameră, FaceTime → repornire; cauza dovedită: _tlv_bootstrap_error în învelișul WithObserver al adaptorului R6C, prin VideoToolbox; GG-R6C-Acceptare oprită la pasul 2, după tgtest/tgtestc PASS 20/0); REGRESIE SELECTIVĂ R6D în curs (decizia Alex 22:35 „scoatem ceea ce provoacă problemele, nu scoatem toate”): doar perechea Cryptex se reface fără redirecționarea _MTLCopyAllDevicesWithObserver (GG-R6D-Construire 1c712754 PASS 23:24: os.dmg d8cd2a9b, cache 3ebe05a6; GG-R6D-Instalare c2647fa8 PASS 23:53: Cryptex = R6D d8cd2a9b, snapshotul 46C43500 neschimbat) — FĂRĂ EFECT (Alex 00:22): interpunerea WithObserver rămăsese în 4 sloturi GOT ale cache-ului; R6E (09.12 00:45: fără cârligul de interpunere, exact cele 24 de sloturi R7R4, GG-R6E-Construire f157eec5 && GG-R6E-Instalare 55b23ba8, fără MacBook) INSTALAT 01:16: Cryptex = R6E a7708f62 (cache 65aaf8bc), snapshotul 46C43500 neschimbat; CONFIRMAT FIZIC de Alex 09.12 (fundal, Photo Booth, FaceTime, fără repornire); acceptanța GG-R6C-Acceptare d4654505 (+ GG-R49b) în curs; snapshotul 46C43500, r5e, libhao GENRES-BARE, garda NTFS, GLPIN, KEPLER-NATIVE-ADMIT și celelalte 2 redirecționări rămân || anterior: 224990E0-35CC-4F3E-98ED-EA0C859CD744 (rollback-ul fazei 2, 08.12 17:24, GG_SNAP_R5F2_ROLLBACK=PASS: conținut identic cu AC9DC9AB = faza 1: K1f-ds3 + r5c; fără rootul G5; 9C25E00B de șters cu aprobarea lui Alex) || anterior: 9C25E00B-CA21-4269-A9FC-003C63B84F50 (GG-SNAPSHOT-R5F2 faza 2, aplicat 08.12 16:52 pe discul E la iMac, GG_SNAP_R5F2_APLICARE=PASS: adaptorul G5 ef4b6ba1 ca fișier nou /usr/lib/hao/libGGMetalABI.dylib; restul = faza 1; NEPORNIT încă, acceptanța GG-R5-Dupa-Faza2) || anterior: AC9DC9AB-51AF-408F-8A7A-C15DB5A6276A (GG-SNAPSHOT-R5 faza 1, aplicat 08.12 15:16 pe discul E la iMac, GG_SNAP_R5_APLICARE=PASS: K1f-ds3 710d3a9b = K1f-bc + DSGUARD r3, identitatea r5c 37017ef0; restul = R4; prima pornire 08.12 15:18:35, Dupa-R5-complet 15:29–15:53: PASS 71 / FAIL 0, fără regresii, DAR Vremea cade la a doua trecere prin hartă (PASS fals al testului, GG-ISS-033) și Safari → Configurări cade (țintă faza 2, GG-ISS-024); R5 neacceptat; IP-ul MacBook-ului s-a schimbat în 192.0.2.142 (DHCP), scripturile îl găsesc acum după cheia SSH (GG-RETEA/gg-macbook.sh); rollback: GG-SNAPSHOT-R5 --rollback --approve d46e021caa → conținutul 0EAC206B). Anterior 0EAC206B-55E7-4755-A526-E2503E196CC2 (GG-SNAPSHOT-R4, aplicat 08.12 00:50 pe discul E la iMac, GG_SNAP_R4_APLICARE=PASS: K1f-bc 57b07924, ingress R4 c79544cf, definiții 26B131-4 577094c7; libhao R3 d8a7b8c5 și AOT neatinse; prima pornire 08.12 00:52:31, Dupa-R4-complet 01:01–01:25: PASS 60 / FAIL 3 corectat (slidere CC 10/10 confirmate de Alex; FAIL-urile = instrument/timp, nu R4); NVIDIA fără pâlpâire și sticla ca pe Intel, monitor extern fără pâlpâire, FN 10/10, icoane, Dock, cameră, ⌘B acceptate; proba NVIDIA GG-R4-NV-Dupa 01:31: C PASS, TexGuard 21/22 lămurit (GG-ISS-042); a doua pornire 02:06:48, Dupa-R4-scurt 02:12: PASS 36 / FAIL 0 / INFO 1 / NOT_VERIFIED 4, RTL 0/900 murdar, Dock 16/0, AOT v10 958 neatins, 0 crash-uri de sistem; deschise în firele proprii: straturile Vremii (ISS-033), Safari (ISS-024); limitări acceptate: pictograma camerei (ISS-043), cmio (ISS-028); verdict Installer 08.12 02:42: R4 ACCEPTAT în domeniul fizic demonstrat, rezerve deschise 2, 3, 6, 7, 8, rollback-ul R4 neexercitat; acceptarea finală a proprietarului separată; R5 pregătit în două faze, neaplicat). Anterior 3E52E2F0-C484-43E4-89EF-7C330EDD8BC5 (GG-SNAPSHOT-R3, 07.12 15:40; ACCEPTAT FIZIC Dupa-R3 16:09, PASS 51; a doua pornire 17:32 reconfirmată Dupa-R3-scurt 19:06, PASS 28 / FAIL 0 / INFO 2; inventar R4 ca root 23:41: pornire din 3E52E2F0, NTFS protejat, os.dmg G5 neatins din 03.12, snapshoturile de rollback nelistabile pe sistemul pornit (se verifică în preflight-ul R4, mod disc țintă); AOT v10 stabilizat, 958 cache-uri)",
+  "snapshot_rollback": "Cryptex: R6E → R6D cu gg_r6e_cryptex --rollback (NErecomandat, R6D are regresia ISS-051); înapoi la R5B: gg_r6c_cryptex.py --rollback (1c47f2ca) + GG-SNAPSHOT-R5F3r3 --rollback --approve 186670baaf (disc la iMac); Data: LS-SLICE r2 --rollback, apoi r1c --rollback. Mai vechi: 224990E0 (GG-SNAPSHOT-R5F3r2 --rollback --approve b0c766e79d, disc la iMac) + Cryptex f6812d1a (GG-R5B-Instalare.command --revenire-cryptex); apoi AC9DC9AB (faza 1; GG-SNAPSHOT-R5F2 --rollback --approve 560f969022, disc la iMac), apoi 0EAC206B (R4; GG-SNAPSHOT-R5 --rollback --approve d46e021caa, disc la iMac; refuză cât timp rootul G5 al fazei 2 e pe volum), apoi 3E52E2F0-C484-43E4-89EF-7C330EDD8BC5 (GG-SNAPSHOT-R3; RTOKEN R4 588713a6ce), apoi 90FEAB55-59D2-404E-BB19-06AD907495F5 (GG-SNAPSHOT-R1; RTOKEN R3 35ae7a1ac7), apoi BE08ECE5-9557-4E6E-AEC0-021A49BAB568 (token f93f0d544e)",
+  "OCLP": "b36abba (original)",
+  "PSP": "2.0.9 (original)",
+  "EFI": "OpenCore + HaoExec 0.3.0 + Lilu 1.7.3 — al proprietarului, separat de profil. Hash-ul partiției EFI imediat înainte de R4 (preflight 08.12 00:44): 9db61d24…; diferă de ultimul cunoscut 465d57f3… (schimbare a proprietarului, nu a tranzacțiilor GG); R4 nu scrie EFI; după aplicare (08.12 00:51) EFI identic, 9db61d24. După R4 hash-ul brut EFI a devenit b4eddef2… (preflight R5 08.12 14:46); Alex nu a modificat fișiere, cauza probabilă = o montare a EFI (GG-ISS-047, neblocant; inventar doar-citire GG-EFI-R5-Inventar după R5, la nevoie)"
+ },
+ "nucleu_hao_comun": {
+  "descriere": "Independent de hardware. Același pentru orice Mac Intel cu 26B131. Selecție după build macOS și UUID-urile imaginilor.",
+  "componente": [
+   "/usr/libexec/hao d838eee0 (upstream)",
+   "/usr/lib/hao/libhao.dylib d8a7b8c5 (UUID 62007fa8) = HAO upstream e0422273 + seria R3: 01 GG-CORE-XCRUN-MAIN r1 + GG-CORE-DYLD-IMAGE-VERSIONS r2, 02 GG-CORE-ROUTED-DYLD r2, 03 GG-CORE-AGGSPI-ORDER r1, 04 GG-CORE-UNRESOLVED-DATA r1, 05 GG-CORE-SPAWN-ARMPREF r1 (în 90FEAB55: dc4bd934 pe f3abab48)",
+   "/usr/lib/hao/libhao_identity.dylib 0c8c395f = upstream + GG-CORE-ROUTED-DYLD (+ cod grafic găzduit temporar: vezi module)",
+   "/usr/lib/hao/libhao_swift_compat.dylib (upstream)",
+   "/usr/lib/hao/if/: GG-CORE-IF-SWIFTUI-CC r1 (8) + GG-CORE-IF-WEATHERKIT-STACKPACK r1 (1)",
+   "GG-I01-HAO-DEFINITIONS r3 (Data: 26B131-3.haodefs 9560842e, cu reparația Dock 21acabfa)",
+   "AOT: cache-urile v8 ale libhao f3960130 retrase la R3 (chitanță Data private/var/db/gg-r3-aot-20261207-153703, 3,5 GB / 960 fișiere la inventarul ca root 07.12 23:41, PĂSTRATĂ până la inventarul de curățare aprobat de Alex, după confirmarea în preflight-ul R4 a snapshoturilor 90FEAB55 și BE08ECE5); regenerare automată hao.aot pentru libhao 62007fa8 după primul login (cache, nu patch)"
+  ]
+ },
+ "module_hardware": [
+  {
+   "modul": "cpu-intel-ivybridge",
+   "dispozitiv": "Intel Core i7 Ivy Bridge (3615QM/3720QM/3820QM), fără AVX2",
+   "detectie": "sysctl machdep.cpu.features (AVX1.0 da, AVX2 nu)",
+   "stare": "fără rețetă activă",
+   "retete": [],
+   "note": "Build E #8 golden-gate-av1-encoder-x86 (NEDOVEDIT) aparține aici. FaceTime (07.12): AVConference exclude familia CPU Ivy Bridge (cpuFamily 0x1f65e835, -[VCHardwareSettingsMac canDoHEVC]) → fără HEVC în apeluri; video FaceTime spre iPhone indisponibil (GG-ISS-034, LIMITARE ACCEPTATĂ, reconfirmată 08.12; singura cale ar fi falsificarea cpuFamily din EFI + decodare HEVC software, ambele excluse); H264 hardware există (HD4000), HEVC doar software în VideoToolbox. Spotlight (08.12, GG-ISS-046): corespotlightd/managedcorespotlightd/hybridsearchd rulează NATIV x86_64 și cad pe felia x86_64 a framework-urilor Apple 27.x, care rămâne în urma feliei arm64e (metode ObjC lipsă: -[CSSearchQueryContext compiledRankingFactsConfiguration]); proprietate a oricărui Mac Intel cu 26B131, nu a Ivy Bridge anume; reparație propusă în stratul HAO: GG-HAO-X86-OBJC-GAP (nescrisă)."
+  },
+  {
+   "modul": "gpu-intel-hd4000",
+   "dispozitiv": "Intel HD Graphics 4000",
+   "detectie": "PCI 8086:0166; driver AppleIntelHD4000GraphicsMTLDriver (PSP)",
+   "stare": "lowerer framebuffer activ (atribuit canonic aici)",
+   "retete": [
+    "GG-GFX-FB-LOWERER r1 (canonic GG-PATCH-GPU-IVY-FB-001; de reconciliat cu Kepler)"
+   ],
+   "note": "Build E #9, #13–#16 (HOLD_PSP_COLLISION) nu se aplică; orice adaptare intră pe rută HAO."
+  },
+  {
+   "modul": "gpu-nvidia-kepler",
+   "dispozitiv": "NVIDIA GeForce GT 650M (GK107)",
+   "detectie": "PCI 10de:0fd5; GeForceMTLDriver 16.0.14 (UUID 8eca20a6)",
+   "stare": "ACTIV",
+   "retete": [
+    "GG-KEPLER-ACTIVATION r1",
+    "GG-KEPLER-FRAMEBUFFER (în fișierul K1e)",
+    "GG-GFX-FB-LOWERER r1 (încărcat de K1; atribuire de reconciliat)"
+   ],
+   "note": "În 0EAC206B (R4, 08.12 00:50) fișierul libGGKeplerFramebuffer e K1f-bc 57b07924 = K1e + GG-LEGACY-METAL-TEXGUARD r1 + GG-LEGACY-METAL-BUFCOH r1, iar ingress-ul WindowServer e c79544cf = WSG r2 + BUFCOH; acceptanța fizică pe NVIDIA (≥60 s fără pâlpâire, sticla) în curs. În 3E52E2F0: K1e c3d4a1cd (înlocuiește K1c 5010f742; conține și GG-LEGACY-METAL-WEATHER r2). DESCHIS, PRIORITATE MAXIMĂ R4: GG-ISS-035 (canonic GG-ISSUE-17) — pâlpâire în materialele translucide cu GT 650M ca GPU al ecranului. P4 07.12: defectul e în imaginea compusă de WindowServer (sticla alternează cadru cu cadru: corect / fundal lipsă / contur alb); desenul QuartzCore offscreen pe GT 650M e corect (P3); afișarea/GMUX exclusă. P5 în curs. LIMITĂ DE ACTIVARE (GG-SECAGENT-R1, 08.12, GG-ISS-023): armarea Kepler stă doar în identitatea HAO, deci procesele NATIVE care randează pe GT 650M (DOVEDIT 08.12 18:10: SecurityAgent 90 compilări, 0 reușite, 0 armări Kepler; Safari 0 armări, 484 eșecuri) rămân fără lowerer; propunere sistemică GG-KEPLER-NATIVE-ADMIT r1 (admiterea Kepler și din poarta adaptorului comun libGGMetalABI), neconstruită."
+  },
+  {
+   "modul": "gfx-legacy-metal",
+   "dispozitiv": "orice GPU pe drivere Metal legacy (HD4000, Kepler)",
+   "detectie": "driver fără metoda newTextureView…swizzle:, fără ASTC, fără binary archive",
+   "stare": "ACTIV parțial",
+   "retete": [
+    "GG-LEGACY-METAL-ARCHIVE-GUARD r3",
+    "GG-METAL-ABI-INGRESS (planificator)",
+    "GG-WS-CA-DISPLAY-GUARD r2 (3E52E2F0; în ingress R4 în 0EAC206B)",
+    "GG-LEGACY-METAL-WEATHER r2 (K1e, 3E52E2F0; în K1f-bc în 0EAC206B)",
+    "GG-LEGACY-METAL-DSGUARD r2 (K1f-ds 0873c870 calificat privat 08.12; P4 12/0 + LIMITĂ f_mixed) → r3 (umbra pass-ului doar pe NVIDIA; Intel nativ) în K1f-ds3 710d3a9b calificat privat 08.12 04:04; + GG-LEGACY-METAL-CPUGUARD r1 (replaceRegion/getBytes pe texturi Private → prin GPU; K1f-ds4 a2a23150 calificat automat 08.12 17:39, neinstalat); GG-ISS-033 a doua cauză, neinstalat; R5",
+    "GG-LEGACY-METAL-TEXGUARD r1 (K1f-bc, 0EAC206B, acceptanță în curs)",
+    "GG-LEGACY-METAL-BUFCOH r1 (K1f-bc + ingress R4, 0EAC206B, doar GPU fără memorie unificată; acceptanță în curs)"
+   ],
+   "note": "GG-ISS-042 (08.12, GG-ISS042-R1): adaptorul ABI e activ în toate procesele HAO, dar în procesele NATIVE x86_64 doar când dispozitivul e cerut din interiorul cache-ului dyld (24 sloturi); aplicațiile native terțe care cer singure dispozitivul rămân fără conversie pe GT 650M. Reparație: GG-METAL-ABI-NATIVE-EXPORTS r1 (exporturile Metal în cache), pregătită 08.12 18:20 (dry-run PASS), intră în reconstruirea Cryptex cu GLPIN. GG-ISS-045 (08.12, STUDIU): compilarea Metal la prima folosire a fiecărei aplicații noi durează ~180 s pentru un pipeline (MTLCompilerService, drivere legacy; OCC, PlistEdit Pro, TextMate), apoi cache-ul per aplicație o ascunde; punctul comun e MTLCompilerService, în afara HAO; R3: pasul lent e IGILair_ldst_handling/isValueUsed din libIGIL-Metal 16.5.14 (compilatorul HD4000, PSP) ⇒ limitare documentată. Selecție după capabilitatea driverului, nu după model. LIPSĂ: garda generală de descriptori de textură (formatele comprimate ale GPU-urilor Apple, proprietăți fără suport) pentru toate procesele; azi doar ASTC 8×8 în Vremea. Cazul deschis: GG-ISS-033 (harta mare a Vremii), candidat R4. 08.12: garda generală de descriptori (TEXGUARD r1) instalată în 0EAC206B; verificarea fizică pe ambele GPU în Dupa-R4."
+  },
+  {
+   "modul": "gmux",
+   "dispozitiv": "Apple GMUX (comutare HD4000 ↔ GT650M)",
+   "detectie": "ioreg AppleMuxControl / gmux ACPI",
+   "stare": "comutarea rămâne nativă; candidat de enumerare GPU (neinstalat)",
+   "retete": [
+    "GG-METAL-LOWPOWER-ROUTE r1 (CANDIDAT 08.12, neinstalat; GG-ISS-045, adaptorul comun, peste R6C)"
+   ],
+   "note": "Interacțiunea cu ordinea de încărcare a driverelor e documentată în ISS-015 (K1 result=6). GG-ISS-045 (08.12 seara): cadrele aleg GPU-ul low-power din MTLCopyAllDevices ⇒ HD 4000 compilează RenderBox ~180 s; candidatul scoate HD 4000 din enumerare când există GT 650M (WindowServer și VideoToolbox excluse)."
+  },
+  {
+   "modul": "wifi-bcm4331",
+   "dispozitiv": "Broadcom BCM4331 (802.11n)",
+   "detectie": "PCI 14e4:4331",
+   "stare": "fără rețetă activă în HAO",
+   "retete": [],
+   "note": "HAOWiFiBridge 0.1.2 (kext, EFI) dezactivat de Alex. Pictograma Ethernet/Wi-Fi = comportament nativ Apple, FĂRĂ PATCH (ISS-014). GG-ISS-034: Wi-Fi/AWDL EXONERAT (R18: legăturile relay/P2P cu iPhone-ul se conectează; eșecul e negocierea HEVC)."
+  },
+  {
+   "modul": "bluetooth-bcm20702",
+   "dispozitiv": "Broadcom BCM20702 (USB)",
+   "detectie": "USB vendor 05ac/0a5c, IOBluetoothHostController",
+   "stare": "neinventariat",
+   "retete": [],
+   "note": "GG-ISS-034: Bluetooth EXONERAT (R18: apelul ajunge la iPhone și audio merge; eșecul e negocierea HEVC)."
+  },
+  {
+   "modul": "audio-cs4206",
+   "dispozitiv": "Cirrus Logic CS4206 pe Intel 7-series HDA",
+   "detectie": "PCI 8086:1e20, AppleHDA layout",
+   "stare": "neinventariat",
+   "retete": [],
+   "note": "Nicio problemă înregistrată."
+  },
+  {
+   "modul": "ethernet-bcm57765",
+   "dispozitiv": "Broadcom BCM57765 Gigabit (en0)",
+   "detectie": "PCI 14e4:16b4",
+   "stare": "nativ, funcțional (R38: en0 primar)",
+   "retete": [],
+   "note": ""
+  },
+  {
+   "modul": "storage-fs",
+   "dispozitiv": "SSD/HDD SATA intern (Intel 7-series AHCI) cu partiții NTFS (disk0s3) și exFAT (disk0s6) + EFI FAT; stick-uri USB FAT/exFAT/NTFS",
+   "detectie": "diskutil (Type Bundle ntfs/exfat/msdos), /System/Library/Filesystems/*.fs FSImplementation",
+   "stare": "FAT/exFAT/NTFS nemontabile prin FSKit (lifs.kext Tahoe 737 vs FSKit 974); protecție istorică fstab ro,noauto (GG-E-DEFER-NTFS-EXFAT-R1, de confirmat pe R3)",
+   "retete": [
+    "GG-DATA-FAT-KEXT-MOUNT r1 (activ)",
+    "GG-DATA-NTFS-DA-GUARD r1 (CANDIDAT 08.12, neaplicat)"
+   ],
+   "note": "08.12: garda DA sistemică NTFS pregătită (GG-FSKIT-R2/NTFS-GUARD-R3): /Library/Filesystems/ggntfs.fs revendică orice NTFS (GPT, MBR, Recovery, disc întreg; sectoare 512/4Kn) înaintea FSKit/lifs, autodiskmount=false; gg-ntfsd r3 montează prin ntfs-3g; detecție după semnătura sectorului de boot, nu după model. GG-ISS-037 / GG-ISSUE-34. Candidat GG-DATA-FAT-KEXT-MOUNT r1 (Lythka, Data, reconciliere + rollback) după GG-FSKIT-R2-Proba. NTFS: protecție fstab generalizată; montarea efectivă după N2-P1. Fără modificarea ntfs.fs/lifs.kext Apple."
+  },
+  {
+   "modul": "altele",
+   "dispozitiv": "USB 3 xHCI 7-series (8086:1e31), SD BCM57765 (14e4:16bc), Thunderbolt DSL3510, FireWire 800, FaceTime HD, SMC/baterie, tastatură/trackpad",
+   "detectie": "ioreg",
+   "stare": "neinventariat",
+   "retete": [],
+   "note": "Build E #29 deep-sleep-off ține de power/SMC. Camera FaceTime HD: GG-ISS-025 reparat și acceptat în 3E52E2F0 (WSG r2; camera nu mai doboară WindowServer). Deschis: GG-ISS-028 (serviciul camerei cade la ieșirea unui worker; reparația GG-LEGACY-GL-TSD-PIN r1 în R5). GG-ISS-034 (video FaceTime cu iPhone-ul) = LIMITARE ACCEPTATĂ, fără patch (reevaluat 08.12: nicio cale în reguli). Thunderbolt DSL3510 (TB1, port comun cu Mini DisplayPort): adaptorul pasiv Mini DP→HDMI dă imagine pe R4; hubul Elgato Thunderbolt 2 Dock e enumerat complet pe R4 (tuneluri PCIe și DisplayPort active, monitorul online la 319,75 MHz), dar HDMI-ul dockului rămâne negru; un monitor 1920×1080 conectat la cald pe HDMI-ul dockului nu e văzut deloc; DOVEDIT (GG-TBHUB-R2): la conectarea la cald, AppleThunderboltDPAdapterFamily creează calea DP și o distruge după ~10 ms, iar AppleMuxControl nu vede monitorul extern și nu trece pe NVIDIA; la pornire calea vine din EFI și merge (GG-ISS-044; investigația oprită la cererea lui Alex, 08.12)."
+  }
+ ],
+ "hackintosh": "Nu se aplică acestui profil. Pentru Hackintosh selecția se face după componentele reale și contractele ABI (driver, UUID imagini, capabilități), nu după SMBIOS.",
+ "corespondenta_canonica": {
+  "id_canonic": "GG-APPLE-MBP91",
+  "fisier_canonic": "golden-gate/hardware-profiles/apple/MacBookPro9,1.json",
+  "module_canon": {
+   "gpu-intel-hd4000": "graphics.intel.ivy_bridge (GG-PATCH-GPU-IVY-FB-001)",
+   "gpu-nvidia-kepler": "graphics.nvidia.kepler (GG-PATCH-GPU-KEPLER-FB-001)",
+   "gfx-legacy-metal": "graphics.common (GFX-ABI-001, GFX-ARCHIVE-001, COLORRAMPS-001, ASTC-001, WSG-001)",
+   "wifi-bcm4331": "wifi.broadcom (NET-COREWIFI-001, RECONCILE_REQUIRED)",
+   "gmux": "— (GG-ISSUE-18 PARTIAL, fără familie)"
+  }
+ }
+}

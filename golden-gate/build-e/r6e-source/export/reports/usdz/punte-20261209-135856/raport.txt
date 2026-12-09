@@ -1,0 +1,186 @@
+[13:58:56] GG_USDZ_PUNTE r2 start 2026-12-09 13:58:56
+[13:58:59] [13:58:59] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[13:58:59] === conexiune MacBook (singura parolă)
+[13:59:05]   (Preview se deschide pe ecranul MacBook-ului o dată sau de două ori, câte cel mult ~75 s)
+[13:59:05] === 1: libhao S2b = R3 full + 06 + 07 + 08 + 09 (GG-CORE-CXX-TYPEINFO r1)
+[13:59:11]   PASS arborele S2b (R3+06+07+08+09): digest f677e2f2
+[14:00:11]   [14:00:11] compilare libhao S2b: 1 min (limită 60 min)
+[14:00:51]   compilare libhao S2b: rc=0 în 101 s
+[14:00:51]   avertismente în codul 09: 0
+[14:01:01]   compilare hao-r: rc=0 în 10 s
+[14:01:02]   libhao S2b: sha 25dce136a210d8f21da51cbbe581acafcc9d599ca0d2a3caa407073df80062f3 uuid DCB0FE8E-226A-38A1-80A0-8666AC5B1A73 4833584 B
+[14:01:02]   PASS 09 e în libhao S2b (hao_type_names_canon)
+[14:01:03] === 2: Preview + cubul USDZ sub hao-r + libhao S2b (75 s; HAO_VERBOSE=1 ca să se vadă 09 la lucru)
+[14:01:14] bash: line 76: 17135 Abort trap: 6           env HAO_NO_AOT=1 $xe "$h" -- "$PB" "$W/q/GG-cub.usdz" < /dev/null > "$KP/pv-$n.out" 2> "$KP/pv-$n.err"
+[14:01:16]   [c09] pid 17135: SIGABRT după 11 s | ferestre: niciuna | stderr 118 linii
+[14:01:33]       jurnal unificat: 112 linii, refuzuri HAO: 1
+[14:01:33]       jurnal: 2026-12-09 14:01:05.781 Df hao-r[17135:576f9] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[14:01:33]       jurnal: 2026-12-09 14:01:05.781 Df hao-r[17135:576f9] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[14:01:33]       jurnal: 2026-12-09 14:01:05.875 Df hao-r[17135:576f9] [com.apple.WritingTools:Default] <compose failure [shared UUID]>
+[14:01:33]       jurnal: 2026-12-09 14:01:05.880 Df hao-r[17135:576f9] [com.apple.WritingTools:Default] <compose failure [shared UUID]>
+[14:01:33]       jurnal: 2026-12-09 14:01:06.046 Df hao-r[17135:576f9] (libhao_identity.dylib) GG_E_KEPLER REFUSED reason=library_missing_or_unsafe dir=/Users/USER/Developer/GG-USDZP/priv
+[14:01:33]       jurnal: 2026-12-09 14:01:10.163 E  hao-r[17135:577a1] [com.hao:refusal] hao-refusal v1 kind=binding process="Preview" key="__ZN32pxrInternal__aapl__pxrReserved__16HfPluginRegistry11_SetFactoryERNS_6TfTypeERNSt3__18functionIFPNS_12HfPlugin
+[14:01:38]       .ips hao-r-2026-12-09-140137.ips (după 5 s)
+[14:01:39]     proces hao-r pid 17135 | /System/Applications/Preview.app/Contents/MacOS/Preview | lansat 2026-12-09 14:01:04.0825 +0200 | cădere 2026-12-09 14:01:10.3666 +0200
+[14:01:39]     excepție EXC_BAD_ACCESS SIGABRT KERN_INVALID_ADDRESS at 0x0000000d00000000 0x0000000000000001, 0x0000000d00000000
+[14:01:39]     terminare Abort trap: 6 Preview None
+[14:01:39]     regiune 0xd00000000 is not in any region.  Bytes after previous region: 41679683585  Bytes before following region: 12884852736 /       REGION TYPE                    START - END         [ VSIZE] PRT/MAX SHRMOD  REGION DETAIL /       Un
+[14:01:39]     asi libsystem_c.dylib | abort() called
+[14:01:39]     firul 0  com.apple.main-thread
+[14:01:39]       libsystem_kernel.dylib +0x77f6 __pthread_kill+10
+[14:01:39]       libsystem_pthread.dylib +0x5a9b pthread_kill+259
+[14:01:39]       libsystem_c.dylib +0x813f8 abort+126
+[14:01:39]       libhao.dylib +0x9dd0 hao_bridge_refused+224
+[14:01:39]       libhao.dylib +0x35dbf native_step+1823
+[14:01:39]       libhao.dylib +0xffd75 hao_eh_guard+21
+[14:01:39]       libhao.dylib +0x280fa run_loop+506
+[14:01:39]       libhao.dylib +0xffd75 hao_eh_guard+21
+[14:01:39]       libhao.dylib +0x27d64 hao_run+340
+[14:01:39]       libhao.dylib +0x59cd9 hao_callback_with_sig+4025
+[14:01:39]       libhao.dylib +0x29193 hao_callback+291
+[14:01:39]       libhao.dylib +0xffb9f hao_callback_entry+207
+[14:01:39]       libdispatch.dylib +0x1798a _dispatch_client_callout+6
+[14:01:39]       libdispatch.dylib +0x36ca _dispatch_once_callout+20
+[14:01:39]       libhao.dylib +0xff9ec hao_native_call+316
+[14:01:39]       libhao.dylib +0x36d08 native_call+616
+[14:01:39]       libhao.dylib +0x35d0d native_step+1645
+[14:01:39]       libhao.dylib +0xffd75 hao_eh_guard+21
+[14:01:39]       libhao.dylib +0x280fa run_loop+506
+[14:01:39]       libhao.dylib +0xffd75 hao_eh_guard+21
+[14:01:39]       libhao.dylib +0x27d64 hao_run+340
+[14:01:39]       libhao.dylib +0x59cd9 hao_callback_with_sig+4025
+[14:01:39]       libhao.dylib +0x29193 hao_callback+291
+[14:01:39]       libhao.dylib +0xffb9f hao_callback_entry+207
+[14:01:39]       libdispatch.dylib +0x1616 _dispatch_call_block_and_release+12
+[14:01:39]       libdispatch.dylib +0x1798a _dispatch_client_callout+6
+[14:01:39]       libdispatch.dylib +0x32a35 _dispatch_main_queue_drain.cold.6+842
+[14:01:39]       libdispatch.dylib +0xde92 _dispatch_main_queue_drain+107
+[14:01:39]       libdispatch.dylib +0xde19 _dispatch_main_queue_callback_4CF+31
+[14:01:39]       CoreFoundation +0xb9b57 __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__+9
+[14:01:39]     registre rip=0x10caa97f6 rsp=0x7ff7b3653658 rbp=0x7ff7b3653680 rdi=0x103 rsi=0x6 rdx=0x0 rcx=0x7ff7b3653658 rax=0x0 rbx=0x6 r8=0x7ff85853e510 r12=0x16338aaa0 r13=0x7ffe357f3faa r14=0x103 r15=0x16 cr2=0x0
+[14:01:39]     imagini 17 | HAO/USD: hao-r libusd_ms.dylib swift.thunks
+[14:01:39]   09 la lucru: 9 imagini cu nume unificate; total: 2267 names, 2335 fields
+[14:01:39]     hao: type names: one name per non-unique C++ type (GG-CORE-CXX-TYPEINFO)
+[14:01:39]     /usr/lib/libc++.1.dylib: 73 non-unique names made one per type (73 new; process: 73 names, 73 fields)
+[14:01:39]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libIlmThread.dylib: 1 non-unique names made one per type (1 new; process: 74 names, 74 fields)
+[14:01:39]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libOpenEXR.dylib: 31 non-unique names made one per type (31 new; process: 105 names, 105 fields)
+[14:01:39]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libOpenImageDenoise_core.dylib: 31 non-unique names made one per type (29 new; process: 134 names, 136 fields)
+[14:01:39]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libOpenImageDenoise.dylib: 3 non-unique names made one per type (0 new; process: 134 names, 139 fields)
+[14:01:39]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libOpenImageIO_Util.dylib: 68 non-unique names made one per type (68 new; process: 202 names, 207 fields)
+[14:01:39]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libOpenImageIO.dylib: 43 non-unique names made one per type (11 new; process: 213 names, 250 fields)
+[14:01:39]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libSeExpr2.dylib: 23 non-unique names made one per type (23 new; process: 236 names, 273 fields)
+[14:01:39]     refuz: hao[Preview:17135]: hao-refusal v1 kind=binding process="Preview" key="__ZN32pxrInternal__aapl__pxrReserved__16HfPluginRegistry11_SetFactoryERNS_6TfTypeERNSt3__18functionIFPNS_12HfPluginBaseEvEEE" reason="a std::string, std::function or string stream (layout differs between arm64 and x86_64) in a na
+[14:01:39]     refuz: hao[Preview:17135]: bridge: REFUSED call to __ZN32pxrInternal__aapl__pxrReserved__16HfPluginRegistry11_SetFactoryERNS_6TfTypeERNSt3__18functionIFPNS_12HfPluginBaseEvEEE (0x7ffe357f3faa): a std::string, std::function or string stream (layout differs between arm64 and x86_64) in a native C++ signature
+[14:01:39]     hao: bridge Preview[17135]: bound exact=1912 typed=633 refused=227 unknown=17309 (traps=127 varsniff=4 unit=1571 tables=858); entry points exact=790 typed=429 refused=206 unknown=5225 masked=796; proven=0/0 (entry points/calls, subset of exact/typed); called e
+[14:01:39]     stderr: hao: bridge: unknown          6  _pthread_getspecific
+[14:01:39]     stderr: hao: bridge: unknown          6  _pthread_self
+[14:01:39]     stderr: hao: bridge: unknown          5  _os_log_create
+[14:01:39]     stderr: hao: bridge: unknown          4  __ZN32pxrInternal__aapl__pxrReserved__6TfType11_DefineImplERKSt9type_infoPPS2_PPFPvS6_bEmmbb
+[14:01:39]     stderr: hao: bridge: unknown          4  _dispatch_async
+[14:01:39]     stderr: hao: bridge: unknown          4  _pthread_mutex_init
+[14:01:39]     stderr: hao: bridge: unknown          4  __Block_object_assign
+[14:01:39]     stderr: hao: bridge: unknown          3  _dispatch_once
+[14:01:39]     stderr: hao: bridge: unknown          2  __os_log_error_impl
+[14:01:39]     stderr: hao: bridge: unknown          1  _CFStringGetLength
+[14:01:39]     stderr: hao: bridge: unknown          1  _CFURLCopyAbsoluteURL
+[14:01:39]     stderr: hao: bridge: unknown          1  _pthread_setspecific
+[14:01:39] === 3: suprafața C++ refuzată, dintr-o rulare (construire de PROBĂ 09 + T-REFUZ-LISTA, nelivrată)
+[14:01:59]   compilare libhao de probă (09+T): rc=0 în 20 s
+[14:02:11] bash: line 76: 17286 Abort trap: 6           env HAO_NO_AOT=1 $xe "$h" -- "$PB" "$W/q/GG-cub.usdz" < /dev/null > "$KP/pv-$n.out" 2> "$KP/pv-$n.err"
+[14:02:13]   [c09T] pid 17286: SIGABRT după 12 s | ferestre: niciuna | stderr 245 linii
+[14:02:14]       jurnal unificat: 112 linii, refuzuri HAO: 1
+[14:02:14]       jurnal: 2026-12-09 14:02:02.673 Df hao-r[17286:57d81] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[14:02:14]       jurnal: 2026-12-09 14:02:02.673 Df hao-r[17286:57d81] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[14:02:14]       jurnal: 2026-12-09 14:02:02.767 Df hao-r[17286:57d81] [com.apple.WritingTools:Default] <compose failure [shared UUID]>
+[14:02:14]       jurnal: 2026-12-09 14:02:02.773 Df hao-r[17286:57d81] [com.apple.WritingTools:Default] <compose failure [shared UUID]>
+[14:02:14]       jurnal: 2026-12-09 14:02:02.914 Df hao-r[17286:57d81] (libhao_identity.dylib) GG_E_KEPLER REFUSED reason=library_missing_or_unsafe dir=/Users/USER/Developer/GG-USDZP/priv
+[14:02:14]       jurnal: 2026-12-09 14:02:06.878 E  hao-r[17286:57e28] [com.hao:refusal] hao-refusal v1 kind=binding process="Preview" key="__ZN32pxrInternal__aapl__pxrReserved__16HfPluginRegistry11_SetFactoryERNS_6TfTypeERNSt3__18functionIFPNS_12HfPlugin
+[14:02:19]       .ips hao-r-2026-12-09-140211.ips (după 5 s)
+[14:02:20]     proces hao-r pid 17286 | /System/Applications/Preview.app/Contents/MacOS/Preview | lansat 2026-12-09 14:02:01.0013 +0200 | cădere 2026-12-09 14:02:07.0753 +0200
+[14:02:20]     excepție EXC_BAD_ACCESS SIGABRT KERN_INVALID_ADDRESS at 0x0000000d00000000 0x0000000000000001, 0x0000000d00000000
+[14:02:20]     terminare Abort trap: 6 Preview None
+[14:02:20]     regiune 0xd00000000 is not in any region.  Bytes after previous region: 41679683585  Bytes before following region: 12884852736 /       REGION TYPE                    START - END         [ VSIZE] PRT/MAX SHRMOD  REGION DETAIL /       Un
+[14:02:20]     asi libsystem_c.dylib | abort() called
+[14:02:20]     firul 0  com.apple.main-thread
+[14:02:20]       libsystem_kernel.dylib +0x77f6 __pthread_kill+10
+[14:02:20]       libsystem_pthread.dylib +0x5a9b pthread_kill+259
+[14:02:20]       libsystem_c.dylib +0x813f8 abort+126
+[14:02:20]       libhao.dylib +0x9dd0 hao_bridge_refused+224
+[14:02:20]       libhao.dylib +0x35e6f native_step+1823
+[14:02:20]       libhao.dylib +0xffe25 hao_eh_guard+21
+[14:02:20]       libhao.dylib +0x281aa run_loop+506
+[14:02:20]       libhao.dylib +0xffe25 hao_eh_guard+21
+[14:02:20]       libhao.dylib +0x27e14 hao_run+340
+[14:02:20]       libhao.dylib +0x59d89 hao_callback_with_sig+4025
+[14:02:20]       libhao.dylib +0x29243 hao_callback+291
+[14:02:20]       libhao.dylib +0xffc4f hao_callback_entry+207
+[14:02:20]       libdispatch.dylib +0x1798a _dispatch_client_callout+6
+[14:02:20]       libdispatch.dylib +0x36ca _dispatch_once_callout+20
+[14:02:20]       libhao.dylib +0xffa9c hao_native_call+316
+[14:02:20]       libhao.dylib +0x36db8 native_call+616
+[14:02:20]       libhao.dylib +0x35dbd native_step+1645
+[14:02:20]       libhao.dylib +0xffe25 hao_eh_guard+21
+[14:02:20]       libhao.dylib +0x281aa run_loop+506
+[14:02:20]       libhao.dylib +0xffe25 hao_eh_guard+21
+[14:02:20]       libhao.dylib +0x27e14 hao_run+340
+[14:02:20]       libhao.dylib +0x59d89 hao_callback_with_sig+4025
+[14:02:20]       libhao.dylib +0x29243 hao_callback+291
+[14:02:20]       libhao.dylib +0xffc4f hao_callback_entry+207
+[14:02:20]       libdispatch.dylib +0x1616 _dispatch_call_block_and_release+12
+[14:02:20]       libdispatch.dylib +0x1798a _dispatch_client_callout+6
+[14:02:20]       libdispatch.dylib +0x32a35 _dispatch_main_queue_drain.cold.6+842
+[14:02:20]       libdispatch.dylib +0xde92 _dispatch_main_queue_drain+107
+[14:02:20]       libdispatch.dylib +0xde19 _dispatch_main_queue_callback_4CF+31
+[14:02:20]       CoreFoundation +0xb9b57 __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__+9
+[14:02:20]     registre rip=0x10bfbf7f6 rsp=0x7ff7b413d628 rbp=0x7ff7b413d650 rdi=0x103 rsi=0x6 rdx=0x0 rcx=0x7ff7b413d628 rax=0x0 rbx=0x6 r8=0x7ff85853e510 r12=0x162891aa0 r13=0x7ffe357f3faa r14=0x103 r15=0x16 cr2=0x0
+[14:02:20]     imagini 17 | HAO/USD: hao-r libusd_ms.dylib swift.thunks
+[14:02:20]   importuri refuzate de punte: 206 (raportat de proces: 206)
+[14:02:20]   după motiv:
+[14:02:20]      200 a std::string, std::function or string stream 
+[14:02:20]        1 the arm64 slice reads x8 
+[14:02:20]        1 std::string inside another parameter type 
+[14:02:20]        1 slot not established 
+[14:02:20]        1 parameter pxrInternal__aapl__pxrReserved__::UsdStage::InitialLoadSet by value: its registe
+[14:02:20]        1 VtDictionary holds std::map<std::string, VtValue> 
+[14:02:20]        1 SdfAssetPath holds std::string members its inline accessors return 
+[14:02:20]   după bibliotecă (pxr = USD):
+[14:02:20]      106 MaterialX__aapl
+[14:02:20]       88 pxrInternal__aapl__pxrReserved__
+[14:02:20]       12 openvdb
+[14:02:20]     MaterialX__aapl::ShaderNode::addInput(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, MaterialX__aapl::TypeDesc)
+[14:02:20]     MaterialX__aapl::ShaderNode::getInput(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+[14:02:20]     MaterialX__aapl::ShaderNode::getOutput(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+[14:02:20]     MaterialX__aapl::trimSpaces(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+[14:02:20]     MaterialX__aapl::ShaderGraph::addInputSocket(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, MaterialX__aapl::TypeDesc)
+[14:02:20]     MaterialX__aapl::ShaderStage::getInputBlock(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+[14:02:20]     MaterialX__aapl::ShaderStage::getOutputBlock(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+[14:02:20]     MaterialX__aapl::ShaderStage::getUniformBlock(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+[14:02:20]     MaterialX__aapl::ShaderStage::addLine(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, bool)
+[14:02:20]     MaterialX__aapl::splitString(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<
+[14:02:20]     MaterialX__aapl::GraphElement::addMaterialNode(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::shared_ptr<MaterialX__aapl::Node const>)
+[14:02:20]     MaterialX__aapl::GraphElement::flattenSubgraphs(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::function<bool (std::__1::shared_ptr<MaterialX__aa
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<MaterialX__aapl::Color3>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<MaterialX__aapl::Color4>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<MaterialX__aapl::Vector2>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<MaterialX__aapl::Vector3>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<MaterialX__aapl::Vector4>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<MaterialX__aapl::Matrix33>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<MaterialX__aapl::Matrix44>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, st
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<std::__1::vector<bool, std::__1::allocator<bool>>>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<std::__1::vector<float, std::__1::allocator<float>>>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<std::__1::vector<int, std::__1::allocator<int>>>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<bool>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<float>()
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const& MaterialX__aapl::getTypeString<int>()
+[14:02:20]     MaterialX__aapl::incrementName(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> MaterialX__aapl::toValueString<MaterialX__aapl::Color3>(MaterialX__aapl::Color3 const&)
+[14:02:20]     std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> MaterialX__aapl::toValueString<MaterialX__aapl::Color4>(MaterialX__aapl::Color4 const&)
+[14:02:20]   verdict: CADE (SIGABRT după 11 s; REFUSED call to __ZN32pxrInternal__aapl__pxrReserved__16HfPluginRegistry11_SetFactoryERNS_6TfTypeERNSt3__18functionIFPNS_12HfPluginBaseEvEEE)
+[14:02:20] GG_USDZ_PUNTE=CADE (SIGABRT după 11 s; REFUSED call to __ZN32pxrInternal__aapl__pxrReserved__16HfPluginRegistry11_SetFactoryERNS_6TfTypeERNSt3__18functionIFPNS_12HfPluginBaseEvEEE)
+[14:02:20] GG_USDZ_PUNTE_REMOTE_END
+[14:02:23]   date pe iMac: /Users/USER/Desktop/Golden/GG-ETAPA2/usdz/punte-20261209-135856/keep (11 fișiere)
+[14:02:23]   libhao S2b (artefact, neinstalat): /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao-S2b.dylib sha 25dce136a210d8f21da51cbbe581acafcc9d599ca0d2a3caa407073df80062f3
+[14:02:23] ZERO LEFTOVERS
+[14:02:23] GG_USDZ_PUNTE_END 2026-12-09 14:02:23

@@ -1,0 +1,65 @@
+{
+  "id": "GG-PC-P5Q-Q9300-GTX780Ti",
+  "as_of": "2026-12-09",
+  "status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
+  "source": "R3 handover and owner confirmation",
+  "board": "ASUS P5Q / P45 / ICH10R",
+  "vt_d": false,
+  "cpu": {
+    "name": "Intel Core 2 Quad Q9300",
+    "microarchitecture": "Penryn/Yorkfield",
+    "native_available": [
+      "SSE4.1",
+      "SSSE3",
+      "CMPXCHG16B"
+    ],
+    "native_absent": [
+      "SSE4.2",
+      "POPCNT",
+      "AVX",
+      "AVX2"
+    ]
+  },
+  "ram": "8 GB DDR2",
+  "gpu": "NVIDIA GeForce GTX 780 Ti (GK110B)",
+  "golden": {
+    "build": "26B131",
+    "darwin": "27.2.0",
+    "assembly_reference": "Build E R13 + R4 HAO / generic Cryptex",
+    "donor_build": "25G342",
+    "kdk_build": "25G342",
+    "runtime_upstream": "e0422273b6c78d35b065c903c2342cb3205b5286",
+    "runtime_local": "951851083a0c52d66b7d6a276ff25f599c45caaa",
+    "profile": "hao-x86_64-penryn-cx16-v1",
+    "physical_desktop": "OWNER_CONFIRMED_BOOT_R3_DESKTOP_REPORTED",
+    "graphics": "ACCELERATION_REPORTED_FULL_ACCEPTANCE_OPEN",
+    "usb2": "OWNER_CONFIRMED_PATCH_009",
+    "ethernet": "REPORTED_WORKING",
+    "wifi": "OPEN",
+    "terminal": "OPEN",
+    "safari_settings": "OPEN",
+    "jsc_native_jit": "OPEN_SIGILL_AVX",
+    "toolchain": "COPIED_PORT_RUNS_XCRUN_CLANG_OPEN",
+    "filesystems": "OPEN",
+    "arm64_only_apps": "OPEN",
+    "performance": "OPEN"
+  },
+  "runtime_tests": {
+    "os": "Tahoe 25G429",
+    "p8": {
+      "pass": 52,
+      "fail": 0
+    },
+    "p9": {
+      "pass": 58,
+      "fail": 0
+    },
+    "not_full_golden_acceptance": true
+  },
+  "registry_revision": "R32",
+  "hardware_profile_revision": "R3",
+  "automatic_activation": false,
+  "deployable": false,
+  "source_closure_complete": false,
+  "note": "Editorial reconciliation; not an installation manifest. Some historical R32/R3 top-level fields are stale."
+}

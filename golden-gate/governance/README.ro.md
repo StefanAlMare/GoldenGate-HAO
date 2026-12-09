@@ -13,6 +13,9 @@ Acest director este stratul versionat de coordonare a întregului proiect. Ramur
 | Cercetare externă și credite | [Registru](EXTERNAL-RESEARCH.ro.md) |
 | Registrul viu al problemelor | [Probleme](ISSUES.ro.md) |
 | Build E | [Checkpoint RO](../build-e/README.ro.md) |
+| R6E checkpoint | [Stare](../build-e/CHECKPOINT-20261209-R6E.ro.md) |
+| Surse R6E | [Arhivă](../build-e/r6e-source/README.ro.md) |
+| Core 2 | [Dosar](../core2/README.ro.md) |
 | Acceptanță fizică R4 | [R4](../build-e/CHECKPOINT-20261208-R4.ro.md) |
 | Surse R4 | [Surse](../build-e/r4-source/README.ro.md) |
 | Installer universal | [Strategie](../installer/README.ro.md) |

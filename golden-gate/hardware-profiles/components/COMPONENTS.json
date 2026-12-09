@@ -171,6 +171,42 @@
       "evidence_ro": "Hardware enumerat; dovadă funcțională necesară înainte de admitere.",
       "state": "REFERENCE_ONLY",
       "automatic_activation": false
+    },
+    {
+      "id": "CPU-PENRYN-NONAVX",
+      "family": "cpu",
+      "name": "Intel Penryn / non-AVX",
+      "profile_ids": [
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ],
+      "evidence_en": "Interpreter/JIT/AOT and 16-byte atomics via CMPXCHG16B; 58/58 runtime checks under Tahoe; Golden boot confirmed, broader native JIT open.",
+      "evidence_ro": "Interpreter/JIT/AOT și atomice 16 octeți CMPXCHG16B; 58/58 probe runtime sub Tahoe; boot Golden confirmat, JIT nativ extins deschis.",
+      "state": "OWN_REPORTED_PHYSICAL_SCOPED",
+      "automatic_activation": false
+    },
+    {
+      "id": "GFX-KEPLER-DISCRETE",
+      "family": "graphics",
+      "name": "NVIDIA Kepler / single GPU",
+      "profile_ids": [
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ],
+      "evidence_en": "GTX 780 Ti acceleration reported. Shared ingress and classic scheduler, no GMUX inheritance; full acceptance open.",
+      "evidence_ro": "Accelerare GTX 780 Ti raportată. Ingress comun și scheduler clasic, fără moștenire GMUX; acceptanță integrală deschisă.",
+      "state": "OWN_REPORTED_PHYSICAL_SCOPED",
+      "automatic_activation": false
+    },
+    {
+      "id": "USB-EHCI-LOWDMA",
+      "family": "usb",
+      "name": "EHCI without VT-d / low DMA",
+      "profile_ids": [
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ],
+      "evidence_en": "Owner-confirmed USB 2 after Darwin 27.2.0-specific OpenCore patch; no generalized kernel patch admission.",
+      "evidence_ro": "USB 2 confirmat de proprietar după patch OpenCore specific Darwin 27.2.0; fără admitere generalizată patch kernel.",
+      "state": "OWN_REPORTED_PHYSICAL_SCOPED",
+      "automatic_activation": false
     }
   ],
   "dependencies": [

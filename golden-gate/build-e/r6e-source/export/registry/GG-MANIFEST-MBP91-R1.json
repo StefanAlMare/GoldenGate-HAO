@@ -1,0 +1,232 @@
+{
+ "id": "GG-MANIFEST-MBP91",
+ "revizie": "R1",
+ "snapshot": "90FEAB55-59D2-404E-BB19-06AD907495F5",
+ "rollback": "BE08ECE5 (f93f0d544e)",
+ "registru_canonic": "github.com/StefanAlMare/GoldenGate-HAO@f8f10ab640b20120825ba9dcad5addd2b947cc1f",
+ "instalat": [
+  {
+   "cale": "/usr/libexec/hao",
+   "marime_B": 9504,
+   "sha256": "d838eee06c923edbd3324c2569c726928dd29b0d128573a4ceaa3154b1ca5dbb",
+   "reteta_locala": "GG-CORE-HAO-RUNTIME-BASE",
+   "familie_canonica": "— (bază upstream f3abab48, nu e familie)",
+   "provenienta": "lythka/hao-runtime (identic 5277488/497f126/f3abab48; R29 recompilat = identic)",
+   "introdus_in": "Build E R0/R2"
+  },
+  {
+   "cale": "/usr/lib/hao/libhao.dylib",
+   "marime_B": 4715040,
+   "sha256": "dc4bd9346b939bfd2a8fe329475144d1d89b2049b142a7f8143426c443ffd0a2",
+   "reteta_locala": "GG-CORE-HAO-RUNTIME-BASE + GG-CORE-XCRUN-MAIN r1 + GG-CORE-DYLD-IMAGE-VERSIONS r2 + GG-CORE-ROUTED-DYLD r1",
+   "familie_canonica": "GG-PATCH-CORE-DYLD-001 + GG-PATCH-CORE-REEXEC-001 + GG-PATCH-CORE-XCRUN-001 + — (bază upstream f3abab48, nu e familie)",
+   "provenienta": "f3abab48 + gg-local-on-f3abab48.diff + GG-MODA-R1.patch; construit pe MacBook ~/Developer/GG-MODA-R1/priv",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/libhao_identity.dylib",
+   "marime_B": 95040,
+   "sha256": "0c8c395f7f5b69c27c98b67d60a9a81d9177ef90232ac7ac738a666b9e10ea85",
+   "reteta_locala": "GG-CORE-ROUTED-DYLD r1 + GG-LEGACY-METAL-ARCHIVE-GUARD r3 + GG-KEPLER-ACTIVATION r1",
+   "familie_canonica": "GG-PATCH-CORE-REEXEC-001 + GG-PATCH-GFX-ARCHIVE-001 + GG-PATCH-GPU-KEPLER-FB-001",
+   "provenienta": "upstream f3abab48 process_identity.c/oslog.c + native_bundle_identity.gg.c (îmbinare 3 căi b71492d7…) + MODA-R1",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/libhao_swift_compat.dylib",
+   "marime_B": 33648,
+   "sha256": "DE COLECTAT",
+   "reteta_locala": "GG-CORE-HAO-RUNTIME-BASE",
+   "familie_canonica": "— (bază upstream f3abab48, nu e familie)",
+   "provenienta": "upstream (sursă neschimbată 5277488→f3abab48)",
+   "introdus_in": "Build E"
+  },
+  {
+   "cale": "/usr/lib/hao/libGGKeplerFramebuffer.dylib",
+   "marime_B": 92080,
+   "sha256": "5010f7426be5405fd3adc54cd4b499c928ca990d4b9963b57db906a36e308248",
+   "reteta_locala": "GG-KEPLER-FRAMEBUFFER r3 (K1c)",
+   "familie_canonica": "GG-PATCH-GPU-KEPLER-FB-001",
+   "provenienta": "GG-METAL-KEPLER-R1/kepler + K1b/K1c; refăcut reproductibil pe iMac (bon VREME §15)",
+   "introdus_in": "71BD809E"
+  },
+  {
+   "cale": "/usr/lib/hao/libmetal-framebuffer.dylib",
+   "marime_B": 326752,
+   "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
+   "reteta_locala": "GG-GFX-FB-LOWERER r1",
+   "familie_canonica": "GG-PATCH-GPU-IVY-FB-001 (canonic: Intel; local: încărcat de K1 — de reconciliat)",
+   "provenienta": "„lowerer D”; payload K1 din proiect are 319,1 KB → DE RECONCILIAT; surse native-metal-framebuffer lipsă",
+   "introdus_in": "89B73D94"
+  },
+  {
+   "cale": "/usr/lib/hao/libGGMetalABIIngress.dylib",
+   "marime_B": 41952,
+   "sha256": "DE COLECTAT",
+   "reteta_locala": "GG-METAL-ABI-INGRESS r?",
+   "familie_canonica": "GG-PATCH-GFX-ABI-001",
+   "provenienta": "familia GoldenGate-E-HAO-Metal-R5/R7R1 (4 versiuni locale) — revizia instalată DE RECUPERAT înainte de orice modificare (handover R3 §5)",
+   "introdus_in": "Build E (înainte de 8020E1F3)"
+  },
+  {
+   "cale": "/usr/lib/hao/stub-identities",
+   "marime_B": 167571,
+   "sha256": "DE COLECTAT",
+   "reteta_locala": "— (artefact generat)",
+   "familie_canonica": "— (necontabilizat)",
+   "provenienta": "generat de hao-stub/libhao_identity; necontabilizat",
+   "introdus_in": "Build E"
+  },
+  {
+   "cale": "/usr/lib/hao/trusted-cdhashes",
+   "marime_B": 152757,
+   "sha256": "DE COLECTAT",
+   "reteta_locala": "— (artefact generat)",
+   "familie_canonica": "— (necontabilizat)",
+   "provenienta": "generat; necontabilizat",
+   "introdus_in": "Build E"
+  },
+  {
+   "cale": "/usr/lib/hao/install.json",
+   "marime_B": 954,
+   "sha256": "DE COLECTAT",
+   "reteta_locala": "— (registru de instalare)",
+   "familie_canonica": "— (necontabilizat)",
+   "provenienta": "generat; necontabilizat",
+   "introdus_in": "Build E"
+  },
+  {
+   "cale": "/usr/lib/hao/if/0ce597f8a4db3f90a7248147a168bd48",
+   "marime_B": null,
+   "sha256": "62820710be17de9720ac14ae123edd7f6ea1bdc58e1162f62b57e0e2a815819a",
+   "reteta_locala": "GG-CORE-IF-SWIFTUI-CC r1",
+   "familie_canonica": "GG-PATCH-SWIFT-INTERFACE-001",
+   "provenienta": "hao-if-497f126 (756160d6…), selecție R34–R36",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/if/3825ddec72013b968fe9ab77c58742cf",
+   "marime_B": null,
+   "sha256": "6b44bd768c101bd05d669c2642e434cf8cba620d0bdb4afef36522a07eab63b2",
+   "reteta_locala": "GG-CORE-IF-SWIFTUI-CC r1",
+   "familie_canonica": "GG-PATCH-SWIFT-INTERFACE-001",
+   "provenienta": "idem",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/if/49108603ba403392aba48e7815296603",
+   "marime_B": null,
+   "sha256": "5b92e3a3373a3fede98b171e01a7c0a6569bb4a0fb6f0734b43ffe705f0a1875",
+   "reteta_locala": "GG-CORE-IF-SWIFTUI-CC r1",
+   "familie_canonica": "GG-PATCH-SWIFT-INTERFACE-001",
+   "provenienta": "idem",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/if/54f671eeb22d3f02930c2cc027116e14",
+   "marime_B": null,
+   "sha256": "c0b2cc8db6845973d4807a830493a96cb7ef3dfde8ce310550ee5bdbe9828e81",
+   "reteta_locala": "GG-CORE-IF-SWIFTUI-CC r1",
+   "familie_canonica": "GG-PATCH-SWIFT-INTERFACE-001",
+   "provenienta": "idem",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/if/710e7a8a45ae3a1ead5fbaac223c3dee",
+   "marime_B": null,
+   "sha256": "1761838cc0b3ddf1884f21d4716510fd09902cfd749dc35fee203c5159720b1a",
+   "reteta_locala": "GG-CORE-IF-SWIFTUI-CC r1",
+   "familie_canonica": "GG-PATCH-SWIFT-INTERFACE-001",
+   "provenienta": "idem",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/if/a56d71461c963bb99fe47fa8b6a66c69",
+   "marime_B": null,
+   "sha256": "50bad45f0647f19e77ea3d5c95592acc656c3f9a3c98900f1e0ffd4a8df5851d",
+   "reteta_locala": "GG-CORE-IF-SWIFTUI-CC r1",
+   "familie_canonica": "GG-PATCH-SWIFT-INTERFACE-001",
+   "provenienta": "idem",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/if/e6ffda98360b399e801cfb42cba208d6",
+   "marime_B": null,
+   "sha256": "1848ef4ed10a402e3328d9d3407d9f3094951f8a35eb84bb1731ff3f4d34d1be",
+   "reteta_locala": "GG-CORE-IF-SWIFTUI-CC r1",
+   "familie_canonica": "GG-PATCH-SWIFT-INTERFACE-001",
+   "provenienta": "idem",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/if/swift.thunks",
+   "marime_B": null,
+   "sha256": "de64ffaaa10d1de075bcd8960f3b61c98e0caa7ab4119eb8cabde84d8ae58e76",
+   "reteta_locala": "GG-CORE-IF-SWIFTUI-CC r1",
+   "familie_canonica": "GG-PATCH-SWIFT-INTERFACE-001",
+   "provenienta": "idem (semnat ad hoc x86_64 + arm64e)",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/usr/lib/hao/if/e87ba82e89d6375fa93b64bde904a68d",
+   "marime_B": 2800,
+   "sha256": "c1d7ccf983d239d054af26138a8052ea27670717a16af0755b023b5ff0ec9572",
+   "reteta_locala": "GG-CORE-IF-WEATHERKIT-STACKPACK r1",
+   "familie_canonica": "GG-PATCH-SWIFT-STACKPACK-001",
+   "provenienta": "GoldenGate-D-WeatherKit.py (Build D)",
+   "introdus_in": "90FEAB55"
+  },
+  {
+   "cale": "/Library/Application Support/hao/definitions/26B131-1.haodefs (Data)",
+   "marime_B": 1072,
+   "sha256": "b73a054f65a83a6585aa02184fbd989137cf598b533b5e8f78cd9a9e993bc769",
+   "reteta_locala": "GG-I01-HAO-DEFINITIONS r2",
+   "familie_canonica": "GG-PATCH-SWIFT-CALENDAR-001 + GG-PATCH-UI-INPUT-001 + GG-PATCH-UI-INPUT-002 (toate RECONCILE_REQUIRED)",
+   "provenienta": "GG-E-HAO-Reparatie-Cumulativa-R2.command (ae1d648b…)",
+   "introdus_in": "Data, 04.12 — prezența pe 90FEAB55 NEVERIFICATĂ"
+  }
+ ],
+ "candidati_neinstalati": [
+  {
+   "cale": "/usr/lib/hao/libhao.dylib",
+   "sha256": "08026b68f401a7ae3ed92ddb32766f5ee663e5986ddead15d1a7ea1a82484293",
+   "reteta_locala": "GG-CORE-ROUTED-DYLD r2 (MODA-R2)",
+   "familie_canonica": "GG-PATCH-CORE-REEXEC-001",
+   "dovezi": "MODA-R2 PASS 14/0",
+   "sursa": "~/Developer/GG-MODA-R2/priv (MacBook Data); GG-MODA-R1R2-complet.patch"
+  },
+  {
+   "cale": "/usr/lib/hao/libGGKeplerFramebuffer.dylib",
+   "sha256": "c3d4a1cdadd842d33ad6c0921f9067e03b3b27f6e91b856da87beb320496a643",
+   "reteta_locala": "GG-LEGACY-METAL-WEATHER r2 (K1e)",
+   "familie_canonica": "GG-PATCH-GFX-COLORRAMPS-001 + GG-PATCH-GFX-ASTC-001",
+   "dovezi": "P8, P10, P11 PASS",
+   "sursa": "~/Desktop/Golden/GG-VREME-R1/K1e (SHA256SUMS.txt)"
+  },
+  {
+   "cale": "/usr/lib/hao/if/ +6",
+   "sha256": "vezi GG-SNAPSHOT-R2/payload/if.sha256",
+   "reteta_locala": "GG-CORE-IF-MENUBARAGENT r1 (modul U)",
+   "familie_canonica": "GG-PATCH-SWIFT-OSD-001",
+   "dovezi": "OSD-R1..R3",
+   "sursa": "GG-SNAPSHOT-R2/payload/if"
+  },
+  {
+   "cale": "/usr/lib/hao/if/ +88",
+   "sha256": "vezi GG-R45/units-xcodebuild.txt (UUID); hash-urile din hao-if-497f126",
+   "reteta_locala": "GG-CORE-IF-XCODEBUILD r1",
+   "familie_canonica": "GG-PATCH-SWIFT-XCODE-001",
+   "dovezi": "R45, R46 (X97) — boot și rezolvarea reală nedovedite",
+   "sursa": "GG-SWIFT-CC-R5/GG-R32/hao-if-497f126.tar.gz"
+  }
+ ],
+ "de_colectat": [
+  "/usr/lib/hao/libhao_swift_compat.dylib",
+  "/usr/lib/hao/libGGMetalABIIngress.dylib",
+  "/usr/lib/hao/stub-identities",
+  "/usr/lib/hao/trusted-cdhashes",
+  "/usr/lib/hao/install.json",
+  "/Library/Application Support/hao/definitions/26B131-1.haodefs (Data)"
+ ],
+ "nota": "Manifest de inventar, nu de instalare. Hash-urile marcate DE COLECTAT se citesc doar prin citire, fără a întrerupe reparațiile în curs."
+}

@@ -1,16 +1,16 @@
 # Build E — the update-oriented compatibility baseline
 
-**8 December 2026 · R4 physical reference: MacBookPro9,1, Mid 2012, 15-inch · Intel HD 4000 + GeForce GT 650M · 26B131**
+**9 December 2026 · MBP9,1 · 26B131 · 46C43500 + Cryptex R6E**
 
-[Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Project homepage](../../README.md)
+[Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Home](../../README.md)
 
-## Current checkpoint — Build E / R4
+## Current checkpoint
 
-Two reported physical boots, snapshot 0EAC206B. NVIDIA flicker and control orientation fixed within tested scope; Xcode Command+B succeeds, R3 functions and 958 AOT v10 files retained. BOOTCAMP NTFS via macFUSE/ntfs-3g and exFAT work in observed scope; ordinary iPhone calls owner-confirmed. First acceptance 60 PASS / 3 FAIL / 7 INFO / 5 NOT_VERIFIED; second 36 PASS / 0 FAIL / 1 INFO / 4 NOT_VERIFIED. Weather layer switching, Safari Settings, AirDrop and full recovery remain open.
+Safari Settings, icons/widgets, Weather layers, scoped Spotlight, wallpaper/camera detection and Xcode tool icons are accepted in the reported physical scope. 46 PASS / 6 FAIL / 6 NOT_VERIFIED; three genuine functional failures. USDZ, CMIO, AirDrop, Finder Network, Swift services, Metal compilation and Xcode build remain open. No full acceptance or exercised coherent rollback claim.
 
-[R4 checkpoint](CHECKPOINT-20261208-R4.md) · [Sources and evidence](r4-source/README.md) · [R3 checkpoint](CHECKPOINT-20261207-R3.md) · [R3 sources](r3-source/README.md).
+[R6E checkpoint](CHECKPOINT-20261209-R6E.md) · [Sources and evidence](r6e-source/README.md) · [Historical R4](CHECKPOINT-20261208-R4.md) · [Historical R3](CHECKPOINT-20261207-R3.md) · [Core 2, separate platform](../core2/README.md).
 
-**The following sections preserve the historical K1c checkpoint of 5 December.**
+The following sections preserve the historical K1c milestone and original strategy. Later specifically approved Spotlight and Xcode exceptions are recorded in the current checkpoint; they do not authorize general modification of original macOS.
 
 ## Why E replaces D as the development direction
 

@@ -1,0 +1,30 @@
+# Starea surselor și publicării
+
+Predarea R3 conține seria locală de patch-uri HAO Penryn, surse și șabloane de probe, sursa de referință și modificată a planificatorului WindowServer, rețete de asamblare/diagnostic și fragmente EFI limitate la build. Baza upstream este `lythka/hao-runtime@e0422273b6c78d35b065c903c2342cb3205b5286`; commitul local final `951851083a0c52d66b7d6a276ff25f599c45caaa`. Commiturile locale sunt proveniență, nu linkuri publice funcționale până la publicarea efectivă.
+
+Auditul surselor trebuie să conserve notele MIT upstream și să confirme drepturile pentru adăugirile proiectului și celelalte dependențe. Diff-urile P1/P2/P3/P5 sunt checkpointuri de dezvoltare care se pot suprapune; verifică baza/indexurile și lanțul înainte de a declara reproducerea integrală. Nu aplica orbește toate diff-urile cumulative.
+
+R3 nu include clonele surselor, binarele testate, componentele Apple proprietare, imaginea de disc, kexturile EFI și diagnosticul live privat. Recompilarea exactă independentă nu este demonstrată. Lacunele surselor MBP9,1, inclusiv lowerer-ul moștenit, rămân de reconciliat. Purtătorul WindowServer instalat folosește un `dss_shim` cu un load command; diferențiază codul HAO de purtătorul nativ și auditează proveniența/excepția GG-ARCH-2.3 înainte de a afirma că macOS a rămas integral nemodificat. Boot arguments au fost alese de proprietar; nu descrie politica de securitate ca standard și recuperarea ca integral calificată.
+
+Publică doar sursele proprii și materialul upstream/terț redistribuibil legal. Nu redistribui binare Apple, imagini de disc, EFI complet, identificatori ai mașinii sau jurnale private. Fișierele source-review cu substituții de confidențialitate sunt copii istorice de audit, nu artefactele exacte executate. Fără activare automată ori instalare generală.
+
+## Verificarea independentă a surselor
+
+Arhiva de transfer: 134/134 intrări SHA-256 conforme; 115/115 înregistrări de proveniență conforme. Toate cele 135 de fișiere primite sunt reprezentate în [arhiva de studiu](archive/), inclusiv manifestul de intrare și versiunile istorice. În cele două scripturi de inventar am eliminat payloadul Mach-O compilat încorporat și am dezactivat execuția copiei publice. Sursele probei CPU sunt păstrate. Nu distribuim binare Apple, imagini de disc, EFI personal sau dovezi brute private.
+
+[Inventar public și amprente](PUBLICATION-INTEGRITY.json) · [Manifestul copiei publice](archive/PUBLIC-SHA256SUMS.txt) · [Licența MIT HAO originală](HAO-UPSTREAM-LICENSE).
+
+### Lanț verificat al runtime-ului Penryn
+
+Am extras arhiva upstream deja verificată a runtime-ului e0422273 din exportul R3 și am aplicat, într-un director izolat, aceste patru diferențe, în ordine:
+
+1. [Profil cumulativ Penryn P5](archive/source-review/R3/C2-03/patches/GG-C2-HAO-PROFILE-PENRYN-P5.diff).
+2. [VARSNIFF VEX](archive/source-review/R3/C2-03/patches/GG-C2-HAO-VARSNIFF-VEX.diff).
+3. [Runtime revizia 2](archive/source-review/R3/C2-03/patches/GG-C2-HAO-RUNTIME-REV2.diff).
+4. [Seria Golden Penryn](archive/source-review/R3/C2-05/GG-C2-HAO-GOLDEN-SERIES-PENRYN.diff).
+
+Toate cele 36 de intrări de modificare au preimaginile și postimaginile Git conforme. P1–P3 sunt checkpointuri cumulative istorice, nu patch-uri suplimentare de aplicat peste P5. [Bonul independent](SOURCE-PATCH-VERIFICATION.txt) și [manifestul arborelui reconstruit](CORE2-PENRYN-SOURCE.manifest) permit verificarea sursei. Nu deținem graful Git local sau manifestul complet de referință; nu declarăm reproducerea exactă a commitului local sau a binarului instalat.
+
+[Sursele schedulerului](archive/source-review/R3/C2-06/E0/ws-scheduler/) și [diferența verificată](archive/source-review/CORE2-WINDOWSERVER-SCHEDULER-DELTA.diff) sunt pentru studiu. [Fragmentul USB low-DMA](archive/source-review/R3/C2-06/E0/kit/GG-C2-12-USB-LOWDMA.fragment.plist) este specific Darwin 27.2.0; nu este EFI-ul utilizatorului și nu este autorizat pentru activare automată. Integrarea carrierului implică o modificare a load command; nu distribuim binarul Apple și nu extrapolăm aprobările proprietarului. Originalele, notificările MIT și licențele terțe sunt respectate.
+
+Toate scripturile istorice rămân documente de cercetare: conțin selectori locali și valori anonimizate, unele pot scrie pe disc. Nu le executa neschimbate. Calificarea unui installer general și reproducerea completă a E0 rămân deschise.

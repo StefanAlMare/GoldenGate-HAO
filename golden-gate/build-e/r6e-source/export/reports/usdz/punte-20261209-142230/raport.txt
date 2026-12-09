@@ -1,0 +1,45 @@
+[14:22:30] GG_USDZ_PUNTE r3 start 2026-12-09 14:22:30
+[14:22:33] [14:22:33] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[14:22:33] === conexiune MacBook (singura parolă)
+[14:22:42]   (Preview se deschide pe ecranul MacBook-ului o dată sau de două ori, câte cel mult ~2 min)
+[14:22:42] === 1: libhao S2c = R3 full + 06 + 07 + 08 + 09 (GG-CORE-CXX-TYPEINFO r1) + 10 (GG-CORE-USD-GUEST r1)
+[14:22:48]   PASS arborele S2b (R3+06+07+08+09): digest f677e2f2
+[14:22:48]   PASS arborele S2c (R3+06+07+08+09+10): digest 53ff5c65
+[14:23:48]   [14:23:48] compilare libhao S2c: 1 min (limită 60 min)
+[14:24:49]   [14:24:49] compilare libhao S2c: 2 min (limită 60 min)
+[14:25:09]   compilare libhao S2c: rc=0 în 141 s
+[14:25:09]   avertismente în codul 09+10: 0
+[14:25:20]   compilare hao-r: rc=0 în 10 s
+[14:25:21]   libhao S2c: sha aaaa9f9d158f3a9079fb575b3765c26b8431e757bcdea36c593bf147d3c7d84d uuid 958B14BA-95F8-357A-9928-5662D7615308 4838608 B
+[14:25:21]   PASS 09 e în libhao S2c (hao_type_names_canon)
+[14:25:21]   PASS 10 e în libhao S2c (hao_dsc_usd_closure)
+[14:25:21] === 2: Preview + cubul USDZ sub hao-r + libhao S2c (120 s; HAO_VERBOSE=1 ca să se vadă 09 și 10 la lucru)
+[14:27:28] bash: line 81: 18403 Terminated: 15          env HAO_NO_AOT=1 $xe "$h" -- "$PB" "$W/q/GG-cub.usdz" < /dev/null > "$KP/pv-$n.out" 2> "$KP/pv-$n.err"
+[14:27:28]   [c10] pid 18403: în viață la 122 s (oprit de probă) | ferestre: niciuna | stderr 6 linii
+[14:27:37]       jurnal unificat: 1 linii, refuzuri HAO: 0
+[14:27:37]   10: închiderea USD în cache-ul arm64e: 0 imagini ( raportate de libhao)
+[14:27:37]   10 la lucru: 0 imagini USD trecute pe cod oaspete, 0 rămase native (copia nativă era deja încărcată)
+[14:27:37]   copii duble (aceeași imagine USD și oaspete, și nativă): 0 (din 50 imagini native ale procesului viu)
+[14:27:37]   libusd_ms nativ încărcat în proces: 0
+[14:27:37]   la lansarea Preview (înainte ca .usdz să ceară CoreUSDEdit, linia —): 0 imagini USD oaspete; restul vin odată cu .usdz
+[14:27:37]   09 la lucru: 0 imagini cu nume unificate; total: 
+[14:27:37]     stderr: hao[hao-r:18403]: /System/Applications/Preview.app/Contents/MacOS/Preview: Apple signature (trusted cdhash list), identifier com.apple.Preview, cdhash 88ef60a8184d315567597559fd3019a5eb3a8e09; checked in 107235 us; its e
+[14:27:37]     stderr: hao[hao-r:18403]: definitions file /Library/Application Support/hao/definitions/26B131-4.haodefs: 3 ifunit rows
+[14:27:37]     stderr: hao[hao-r:18403]: interface units from /usr/lib/hao/if
+[14:27:37]     stderr: hao[hao-r:18403]: thunk library /usr/lib/hao/if/swift.thunks (guest half at 0x1072f6000)
+[14:27:37]     stderr: hao: arm64e shared cache /System/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_arm64e: 4115 images, 103 mappings at 0x180000000 (slide 0)
+[14:27:37] === 3: suprafața C++ refuzată rămasă, dintr-o rulare (construire de PROBĂ 09 + 10 + T-REFUZ-LISTA, nelivrată)
+[14:27:59]   compilare libhao de probă (09+10+T): rc=0 în 20 s
+[14:30:07] bash: line 81: 18677 Terminated: 15          env HAO_NO_AOT=1 $xe "$h" -- "$PB" "$W/q/GG-cub.usdz" < /dev/null > "$KP/pv-$n.out" 2> "$KP/pv-$n.err"
+[14:30:07]   [c10T] pid 18677: în viață la 122 s (oprit de probă) | ferestre: niciuna | stderr 2 linii
+[14:30:10]       jurnal unificat: 1 linii, refuzuri HAO: 0
+[14:30:10]   importuri refuzate de punte: 0 (raportat de proces: 0; la 14:02, fără 10: 206)
+[14:30:10]   după motiv:
+[14:30:10]   după bibliotecă (pxr = USD):
+[14:30:11]   verdict: VIU-FARA-FEREASTRA (Preview trăiește 120 s, fără fereastră)
+[14:30:11] GG_USDZ_PUNTE=VIU-FARA-FEREASTRA (Preview trăiește 120 s, fără fereastră)
+[14:30:11] GG_USDZ_PUNTE_REMOTE_END
+[14:30:14]   date pe iMac: /Users/USER/Desktop/Golden/GG-ETAPA2/usdz/punte-20261209-142230/keep (16 fișiere)
+[14:30:14]   libhao S2c (artefact, neinstalat): /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao-S2c.dylib sha aaaa9f9d158f3a9079fb575b3765c26b8431e757bcdea36c593bf147d3c7d84d
+[14:30:14] ZERO LEFTOVERS
+[14:30:14] GG_USDZ_PUNTE_END 2026-12-09 14:30:14

@@ -1,0 +1,179 @@
+[12:49:28] [12:49:28] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[12:49:28] GG_S2_CALIFICARE start 2026-12-09 12:49:28 țintă user@MBP91-TEST.local
+[12:49:28] === pas 0: intrări și construire (iMac)
+[12:49:29]   PASS sursele adaptorului = R6C, mai puțin gl_tsd_pin.h (r2 f5fa5345 → r3 b6c256ff): domeniul schimbării = garda GL
+[12:49:29] toolchain: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+[12:49:29]   CANDIDAT S2 sha e96bfa5fb10c125b333858b522a385cf85bc4072997ad5e0b80d6843ddf118ef uuid 988A1EED-7A41-32A4-9508-C25EFE0446C3 109008 B
+[12:49:29]   PASS exporturi = R6C ea40049d + _gg_glpin_pthread_key_create/_delete (7)
+[12:49:29]   PASS dependențe + install_name identice cu R6C: /usr/lib/hao/libGGMetalABI.dylib /usr/lib/libobjc.A.dylib /System/Library/Frameworks/Metal.framework/Versions/A/Metal /usr/lib/libSystem.B.dylib 
+[12:49:29]   PASS __interpose neschimbat (3 rânduri): r3 nu adaugă interpunere, intră prin trie
+[12:49:29]   PASS marcajul GLPIN r3 prezent
+[12:49:29]   PASS admiterea Kepler nativă prezentă (neschimbată)
+[12:49:29]   PASS funcțiile interne rămân ascunse (doar cele 2 ținte noi exportate)
+[12:49:29] === pas 0b: antetul identității r5f (admite și 988A1EED-7A41-32A4-9508-C25EFE0446C3; păstrează BAC8CC00, D7513343, ECA7A4A4, 41549E3B)
+[12:49:29]   PASS diff r5e→r5f: 3 linii (1 tabel nou, condiția variantei 2)
+[12:49:29]   antet r5f 78c0986a
+[12:49:31] === conexiune MacBook (singura parolă)
+[12:49:35] === pas 1: garda GL r3 pe MacBook (candidat S2 + simularea trie-ului din etapa 2)
+[12:49:36] COPIAT
+[12:49:36] VIATA_S2_GLPIN 2026-12-09 12:49:36; snapshot 46C43500-3C25-4BA6-BC7B-3854F0517665; candidat e96bfa5f
+[12:49:44]   [u5 ctl unload 5 own] SIGSEGV | GeForceGLDriver DESCARCAT dupa 2 iteratii |  | GPU la 7 s=0 | 0 GUARDED | 0 rute trie
+[12:49:44]   PASS martor (R6E instalat, driverul GL fără cerere Metal înainte, ca în cmio): ISS-028 reprodus (SIGSEGV)
+[12:49:53]   [u0 ctlm unload 5 own] SIGSEGV | GeForceGLDriver DESCARCAT dupa 2 iteratii |  | GPU la 7 s=0 | 0 GUARDED | 0 rute trie
+[12:49:53]       GG_E_GLPIN INSTALLED r2
+[12:49:53]       GG_E_GLPIN REBOUND mh=0x21e2fb000 pointers=0 failed=1
+[12:49:53]       GG_E_GLPIN REBOUND mh=0x2539e5000 pointers=0 failed=2
+[12:49:53]   INFO R6E instalat cu Metal întâi: SIGSEGV
+[12:50:01]   [u7 sim unload 5 own] rc=0 | GeForceGLDriver DESCARCAT dupa 2 iteratii | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=0 | 2 GUARDED | 3 rute trie
+[12:50:01]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:01]       GG_E_GLPIN GUARDED key=265 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:01]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[12:50:01]       GG_E_GLPIN GUARDED key=266 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[12:50:01]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:01]       GG_E_GLPIN NEUTRALIZED mh=0x18840c000 keys=1
+[12:50:01]   PASS r3: cheile GeForceGLDriver păzite prin intrarea trie-ului, fără nicio cerere Metal; firul iese fără cădere după descărcare
+[12:50:01]   PASS r3: destructorii driverului descărcat neutralizați (notificarea de descărcare înregistrată leneș)
+[12:50:01]   PASS rutele trie vin din driverele GL (din afara cache-ului)
+[12:50:27]   [u8 sim unload 25] rc=0 | GeForceGLDriver DESCARCAT dupa 2 iteratii | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=6 | 2 GUARDED | 3 rute trie
+[12:50:27]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:27]       GG_E_GLPIN GUARDED key=265 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:27]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[12:50:27]       GG_E_GLPIN GUARDED key=266 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[12:50:27]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:27]       GG_E_GLPIN NEUTRALIZED mh=0x18cbbc000 keys=1
+[12:50:27]   PASS r3: worker GCD, 25 s, fără cădere
+[12:50:35]   [u9 simm unload 5 own] rc=0 | GeForceGLDriver DESCARCAT dupa 2 iteratii | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=0 | 2 GUARDED | 0 rute trie
+[12:50:35]       GG_E_GLPIN INSTALLED r3
+[12:50:35]       GG_E_GLPIN REBOUND mh=0x2170a1000 pointers=1 failed=0
+[12:50:35]       GG_E_GLPIN REBOUND mh=0x24c78b000 pointers=2 failed=0
+[12:50:35]       GG_E_GLPIN GUARDED key=267 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:35]       GG_E_GLPIN GUARDED key=268 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[12:50:35]       GG_E_GLPIN NEUTRALIZED mh=0x2170a1000 keys=1
+[12:50:35]   PASS r3 + r2 împreună (Metal întâi, ambele gărzi armate): fără cădere
+[12:50:35]   PASS codul candidatului S2 rulează (GG_E_GLPIN INSTALLED r3)
+[12:50:43]   [u10 simoff unload 5 own] SIGBUS |  |  | GPU la 7 s=0 | 0 GUARDED | 8 rute trie
+[12:50:43]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:43]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:43]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:43]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:43]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:43]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:43]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:43]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:43]   FAIL comutator: SIGBUS, 0 GUARDED (martor SIGSEGV)
+[12:50:51]   [u11 simws unload 5 own] SIGBUS |  |  | GPU la 7 s=0 | 0 GUARDED | 8 rute trie
+[12:50:51]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:51]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:51]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:51]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:51]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:51]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:51]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:51]       GG_TRIE_SIM route caller=/Users/USER/Developer/GG-S2-GLPIN/gg_trie_sim.dylib
+[12:50:51]   FAIL WindowServer: SIGBUS, 0 GUARDED (martor SIGSEGV)
+[12:50:59]   [u12 candm unload 5 own] rc=0 | GeForceGLDriver DESCARCAT dupa 2 iteratii | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=0 | 2 GUARDED | 0 rute trie
+[12:50:59]       GG_E_GLPIN INSTALLED r3
+[12:50:59]       GG_E_GLPIN INSTALLED r2
+[12:50:59]       GG_E_GLPIN REBOUND mh=0x2223c5000 pointers=1 failed=0
+[12:50:59]       GG_E_GLPIN REBOUND mh=0x257aaf000 pointers=2 failed=0
+[12:50:59]       GG_E_GLPIN REBOUND mh=0x2223c5000 pointers=0 failed=1
+[12:50:59]       GG_E_GLPIN REBOUND mh=0x257aaf000 pointers=0 failed=2
+[12:50:59]       GG_E_GLPIN GUARDED key=267 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:50:59]       GG_E_GLPIN GUARDED key=268 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[12:50:59]       GG_E_GLPIN NEUTRALIZED mh=0x2223c5000 keys=1
+[12:50:59]   PASS regresia r2 (candidatul S2 cu Metal întâi): fără cădere
+[12:51:12]   [c-cgl ctl cgl 12] rc=0 |  | GL_DRIVER_LA_FINAL INCARCAT | GPU la 7 s=6 | 0 GUARDED | 0 rute trie
+[12:51:26]   [k-cgl sim cgl 12] rc=0 |  | GL_DRIVER_LA_FINAL INCARCAT | GPU la 7 s=6 | 2 GUARDED | 3 rute trie
+[12:51:26]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:51:26]       GG_E_GLPIN GUARDED key=265 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:51:26]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[12:51:26]       GG_E_GLPIN GUARDED key=266 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[12:51:26]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:51:26]   PASS scenariu cgl fără regresie (martor și r3 rc=0)
+[12:51:26]   PASS scenariu cgl: conexiuni GPU la repaus egale cu martorul (6)
+[12:51:39]   [c-ci ctl ci 12] rc=0 |  | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=5 | 0 GUARDED | 0 rute trie
+[12:51:39]       GG_E_GLPIN INSTALLED r2
+[12:51:52]   [k-ci sim ci 12] rc=0 |  | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=5 | 0 GUARDED | 0 rute trie
+[12:51:52]   PASS scenariu ci fără regresie (martor și r3 rc=0)
+[12:51:52]   PASS scenariu ci: conexiuni GPU la repaus egale cu martorul (5)
+[12:52:04]   [c-mtl ctl mtl 12] rc=0 |  | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=5 | 0 GUARDED | 0 rute trie
+[12:52:04]       GG_E_GLPIN INSTALLED r2
+[12:52:17]   [k-mtl sim mtl 12] rc=0 |  | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=5 | 0 GUARDED | 0 rute trie
+[12:52:17]       GG_E_GLPIN INSTALLED r3
+[12:52:17]   PASS scenariu mtl fără regresie (martor și r3 rc=0)
+[12:52:17]   PASS scenariu mtl: conexiuni GPU la repaus egale cu martorul (5)
+[12:52:17]   păzit: +0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[12:52:17]   păzit: +0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[12:52:17]   PASS nicio cheie Metal/AIR atinsă (domeniul gărzii = driverele GL/CL)
+[12:52:17]   FAIL redirecționare r2 eșuată (REBOUND failed>0)
+[12:52:20]   .ips gg_glpin_probe-2026-12-09-124949.ips: __ulock_wait _pthread_join main start _dispatch_workloop_worker_thread _pthread_wqthread 
+[12:52:20]   .ips WindowServer-2026-12-09-125048.ips: __ulock_wait _pthread_join main start mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const mach_o::UnsafeHeader::preferredLoadAddress() const 
+[12:52:20]   .ips gg_glpin_probe-2026-12-09-125040.ips: __ulock_wait _pthread_join main start mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const mach_o::UnsafeHeader::preferredLoadAddress() const 
+[12:52:20]   .ips gg_glpin_probe-2026-12-09-124943.ips: __ulock_wait _pthread_join main start _pthread_keys _pthread_tsd_cleanup 
+[12:52:20]   rapoarte .ips noi ale probei: 4 (așteptat: martorul, comutatorul, WindowServer)
+[12:52:20] === rezumat GLPIN r3: PASS 15 / FAIL 3
+[12:52:20] GG_S2_GLPIN=FAIL
+[12:52:20] ZERO LEFTOVERS GLPIN
+[12:52:20] === pas 2: identitatea r5f (rețeta r5e, pe MacBook)
+[12:53:27]   instalată 208e1ed10266d05f | r5e reconstruită 208e1ed10266d05f | r5f de874c0fd45372e8 (95296 B)
+[12:53:27]   PASS reproducere: r5e reconstruită acum = identitatea instalată (rețeta și sursele sunt cele calificate)
+[12:53:28]   PASS r5f: aceleași exporturi ca instalata (22)
+[12:53:28]   PASS r5f admite UUID-ul bac8cc00
+[12:53:28]   PASS r5f admite UUID-ul d7513343
+[12:53:28]   PASS r5f admite UUID-ul eca7a4a4
+[12:53:29]   PASS r5f admite UUID-ul 41549e3b
+[12:53:29]   PASS r5f admite UUID-ul 988a1eed
+[12:53:29]   PASS r5f (producție) folosește calea /usr/lib/hao/libGGMetalABI.dylib
+[12:53:29] === rezumat identitate: PASS 8 / FAIL 0
+[12:53:29] GG_S2_ID=PASS
+[12:53:29]   IDENTITATE r5f pe iMac: /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao_identity-r5f.dylib sha de874c0fd45372e8226ef17b79338b487da3ece470f98e554c59f79151253abe uuid 9BC3E258-5B3C-37AF-8972-DD1589ACCDD9
+[12:53:29] ZERO LEFTOVERS ID
+[12:53:29] === pas 3: libhao etapa 2 (R3 full + 06 + 07 + 08) și Preview cu cubul USDZ
+[12:53:30]   (compilarea incrementală rulează pe MacBook; Preview se deschide de două ori pe ecranul MacBook-ului, câte ~75 s)
+[12:53:30] VIATA_S2_LIBHAO 2026-12-09 12:53:30; libhao instalat 17cf46cbffaea065; identitate 208e1ed10266d05f
+[12:53:34]   PASS arbore = R3 full c8fca352
+[12:53:34]   PASS arbore etapa 2 = c8fca352 + 06 + 07 + 08 (digest 79f636f1; 06+07 = 82d12eb1, 08 schimbă doar src/cxxstr.c)
+[12:54:35]   [12:54:35] compilare libhao: 1 min (limită 60 min)
+[12:54:40]   compilare libhao: rc=0 în 66 s
+[12:54:40]   PASS recompilate exact fișierele schimbate: src/cxxstr.c src/runtime.c src/swiftcc.c 
+[12:54:50]   compilare hao-r: rc=0 în 10 s
+[12:54:50]   CANDIDAT libhao 4832416 B, sha256 a5198e0addd34bc73f148c5316cc17729d7324feeeeb987b46294bc27667aa64, UUID 16C6ACD0-792D-3B09-BF42-8F944F93491E
+[12:54:51]   PASS dependențe identice cu libhao instalat
+[12:54:52]   PASS exporturi identice cu libhao instalat
+[12:54:52]   PASS tabela 'V' conține AppendUserPluginPaths
+[12:55:14]   PASS C arm64 prin candidat
+[12:55:14]   PASS ObjC arm64 prin candidat
+[12:55:14]   INFO instalat: „hao: unresolved import dyld_stub_binder (ordinal 1) in /Users/USER/Developer/GG-S2-LH/t/sl-arm” (ISS-030, mesajul python)
+[12:55:14]   PASS 07: candidatul nu mai scrie linia dyld_stub_binder, programul rulează
+[12:55:14] --- Preview cu cubul USDZ (instalat față de candidat; JIT în ambele, HAO_NO_AOT=1)
+[12:56:33] bash: line 54: 13489 Terminated: 15          env HAO_NO_AOT=1 "$h" -- "$PB" "$W/q/GG-S2-cub.usdz" < /dev/null > "$W/pv-$n.out" 2> "$W/pv-$n.err"
+[12:56:51]   [baza] pid 13489: în viață la 76 s (oprit de probă) | ferestre: niciuna | refuzuri HAO ale procesului: 0
+[12:57:07] bash: line 54: 13618 Segmentation fault: 11  env HAO_NO_AOT=1 "$h" -- "$PB" "$W/q/GG-S2-cub.usdz" < /dev/null > "$W/pv-$n.out" 2> "$W/pv-$n.err"
+[12:57:13]   [cand] pid 13618: semnal 11 după 16 s | ferestre: niciuna | refuzuri HAO ale procesului: 0
+[12:57:13]   FAIL Preview cu USDZ: candidatul nu a rămas în viață
+[12:57:13]   INFO AppendUserPluginPaths neexersat în această rulare
+[12:57:14] === rezumat libhao: PASS 9 / FAIL 1 / INFO 2
+[12:57:14] GG_S2_LIBHAO=FAIL
+[12:57:15]   LIBHAO S2 pe iMac: /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao-S2.dylib sha a5198e0addd34bc73f148c5316cc17729d7324feeeeb987b46294bc27667aa64 uuid 16C6ACD0-792D-3B09-BF42-8F944F93491E
+[12:57:16] ZERO LEFTOVERS LIBHAO
+[12:57:16] === pas 4: date (doar citire) — Vremea (ISS-052), jurnalul HAO (ISS-053), AddEntitlement (USD)
+[12:57:17]   Vremea: 6.0 arhitecturi arm64e arm64e.x1 x86_64
+[12:57:17]     GeForceAIRPlugin 41744 B | 
+[12:57:18]     GeForceAIRPlugin_real.dylib 5459792 B | 
+[12:57:18]     MTLCompilerService .ips: 39 total, ultimul MTLCompilerService-2026-12-09-013815.ips
+[12:57:18]   ISS-053: 43 rapoarte WallpaperAgent/findmylocateagent; ultimul findmylocateagent-2026-12-09-115238.ips
+[12:57:18]     ls: /private/var/log/hao/user: Permission denied
+[12:57:18]     ls: /private/var/log/hao/user/501: Permission denied
+[12:57:18]     drwxr--r--  3 root  wheel  96  3 dec.  01:49 /private/var/log/hao
+[12:57:18]     ls: fts_read: Permission denied
+[12:57:18]     total 0
+[12:57:19]   SYM SDInitializeConfiguration14AddEntitlementERKNSt3__112basic_stringIcNS1 ADDR 0x7ffe3508312e BYTES 554889e54889f24889fe5de9f6746800554889e54889f85dc390554889e54883c718488b06488b56084889c65de98c93
+[12:57:19]   SYM sd_initializeERKNS_26USDInitializeConfigurationE ADDR 0x7ffe35082fcc BYTES 554889e541574156534883ec484989ff4c8d75a84c89f74c89fee8ed239ffe488d5dc04983c7184889df4c89fee8da23
+[12:57:19] GG_S2_DATE_END
+[12:57:19] === REZULTAT
+[12:57:19]   adaptor S2: /Users/USER/Desktop/Golden/GG-ETAPA2/build/libGGMetalABI-S2.dylib sha e96bfa5fb10c125b333858b522a385cf85bc4072997ad5e0b80d6843ddf118ef uuid 988A1EED-7A41-32A4-9508-C25EFE0446C3
+[12:57:19]   antet identitate r5f: /Users/USER/Desktop/Golden/GG-ETAPA2/build/r5f/gg_cache_provider.h 78c0986a636d5520 (+ r5e-la-r5f-gg_cache_provider.diff)
+[12:57:19]   identitate r5f: /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao_identity-r5f.dylib sha de874c0fd45372e8226ef17b79338b487da3ece470f98e554c59f79151253abe uuid 9BC3E258-5B3C-37AF-8972-DD1589ACCDD9
+[12:57:19]   libhao S2: /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao-S2.dylib sha a5198e0addd34bc73f148c5316cc17729d7324feeeeb987b46294bc27667aa64 uuid 16C6ACD0-792D-3B09-BF42-8F944F93491E
+[12:57:19] GG_S2_CALIFICARE_END 2026-12-09 12:57:19
+GG_S2_CALIFICARE_VERDICT=FAIL motiv=FAIL comutator: SIGBUS, 0 GUARDED (martor SIGSEGV)

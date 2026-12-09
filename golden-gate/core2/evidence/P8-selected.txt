@@ -1,0 +1,24 @@
+# Selected lines, not full log. Host redacted.
+# Source: C2-03/GG-C2-PROBE-P8.out
+# Original SHA-256: f067cee9d038a005d2149dfbe40fee636e0798ed5d28baf880d79a75c3099444
+
+GG-C2-PROBE-P8 CORE2 runtime=e0422273+core2/penryn-p1@3491892(revision 2) kit_sha256=1b0ea79da4c24d08f3b1b4f96e51e9d2305c490ba45e8b1123a74be59520d37f
+start_utc=2026-12-08T22:05:08Z host=[REDACTED] os=26.7.4/25G429
+T0 traces of earlier probes (P1-P7, collector R1/R2)
+T1 AOT caches made here for every guest binary (revision 2, CPU profile 0)
+  caches=29/29
+T2 Swift: key paths, dynamic casts, metadata with layout strings, Float16 descriptions, async nil
+T3 Swift concurrency: async/await, task groups, actors, continuations, cancellation, native async callers
+T4 Objective-C: metadata, protocols across images, IMPs, blocks (incl. section 5) and bit fields
+T5 revision 2 on this CPU: guest pair16 (pair atomicity, writeback, read-only pages, CMGT .2D) and ro16
+T6 upstream translator tests linked against revision 2, on this CPU's features
+T7 timings on this CPU: the same guests under the P5-P7 runtime and under revision 2 (JIT, best of 2, ms)
+  bench  P5-P7 runtime   ms fib 90.7 pair 239.1 cmgt2d 2.8    jit_declined=2 
+  bench  revision 2      ms fib 23.6 pair 94.6 cmgt2d 0.6     jit_declined=0 jit_ldp_faults=0 
+T8 x86 census of the boundary (T2-T4, dyld's list) and of the whole dyld shared cache, LZCNT and TZCNT apart
+T9 HAO's own files (revision 2) and the guests' native helpers (Penryn builds: no SSE4.2/POPCNT)
+  leftovers=0
+  ZERO_TRACES_PASS
+SUMMARY pass=52 fail=0 (expected: pass=52 fail=0)
+RESULT P8 PASS
+end_utc=2026-12-08T22:12:13Z

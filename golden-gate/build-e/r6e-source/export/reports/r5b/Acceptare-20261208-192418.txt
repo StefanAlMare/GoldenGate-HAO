@@ -1,0 +1,103 @@
+[19:24:18] GG_R5B_ACCEPTARE start 2026-12-08 19:24:18
+[19:24:20] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[19:24:20] țintă user@MBP91-TEST.local
+[19:24:25] === pas 0: ce a pornit
+[19:24:26] pornit: 2026-12-08 19:16:18; snapshot 473967BD-BDA4-4371-87A2-6AD346A704DA
+[19:24:26] PASS  pornit din snapshotul nou R5F3r2 473967BD
+[19:24:26] PASS  K1f-ds4 a2a23150 activ (Vremea)
+[19:24:27] PASS  rootul /usr/lib/hao/libGGMetalABI.dylib absent (adaptorul vine doar din cache)
+[19:24:27] PASS  libhao.dylib d8a7b8c5 neschimbat
+[19:24:27] PASS  libhao_identity.dylib 37017ef0 neschimbat
+[19:24:27] PASS  libGGMetalABIIngress.dylib c79544cf neschimbat
+[19:24:27] === pas 1: Cryptex
+[19:24:28]   cache montat: 8e3bffdd22d839b79971beadb665d0f6; construit: 8e3bffdd22d839b79971beadb665d0f6
+[19:24:28] PASS  cache-ul Cryptex montat = cel construit de GG-R5B (G5 în locul BAC8CC00)
+[19:24:29]   gpu0: fără imagine GGMetalABI înregistrată | fără rezultat | rc=134
+[19:24:29] FAIL  gpu0: G5 D7513343 nu apare în procesul nativ
+[19:24:29] FAIL  gpu0: arhiva RenderBox rc=134 
+[19:24:29]   gpu1: fără imagine GGMetalABI înregistrată | fără rezultat | rc=134
+[19:24:29] FAIL  gpu1: G5 D7513343 nu apare în procesul nativ
+[19:24:29] FAIL  gpu1: arhiva RenderBox rc=134 
+[19:24:30] === pas 2: verificările tale pe MacBook
+[19:27:50] PASS  Safari → Configurări fără crash (Alex)
+[19:28:04] PASS  iconițe și widgeturi normale (Alex)
+[19:30:39] PASS  Vremea: harta mare deschisă și închisă (Alex)
+[19:30:39] === pas 3: o singură instanță a adaptorului
+[19:30:40] PASS  Safari: nicio copie libGGMetalABI de pe disc mapată (doar cea din cache)
+[19:30:40] PASS  com.apple.WebKit.WebContent: nicio copie libGGMetalABI de pe disc mapată (doar cea din cache)
+[19:30:41] PASS  Dock: nicio copie libGGMetalABI de pe disc mapată (doar cea din cache)
+[19:30:41] PASS  ControlCenter: nicio copie libGGMetalABI de pe disc mapată (doar cea din cache)
+[19:30:41] PASS  NotificationCenter: nicio copie libGGMetalABI de pe disc mapată (doar cea din cache)
+[19:30:41] PASS  Weather: nicio copie libGGMetalABI de pe disc mapată (doar cea din cache)
+[19:30:41] === pas 4: crash-uri de la pornire
+[19:30:42]   rapoarte de la pornire: 24
+[19:30:42]     hybridsearchd-2026-12-05-170137.ips
+[19:30:42]     MTLCompilerService-2026-12-07-163735.ips
+[19:30:42]     ExcUserFault_Safari-2026-12-08-192542.ips
+[19:30:42]     hybridsearchd-2026-12-08-192701.ips
+[19:30:42]     MTLCompilerService-2026-12-07-155212.ips
+[19:30:42]     symptomsd-2026-12-08-192450.ips
+[19:30:42]     symptomsd-2026-12-08-192336.ips
+[19:30:42]     symptomsd-2026-12-08-192254.ips
+[19:30:42]     symptomsd-2026-12-08-193002.ips
+[19:30:42]     symptomsd-2026-12-08-192331.ips
+[19:30:42]     symptomsd-2026-12-08-192318.ips
+[19:30:42]     symptomsd-2026-12-08-192654.ips
+[19:30:42]     symptomsd-2026-12-08-192546.ips
+[19:30:42]     symptomsd-2026-12-08-192357.ips
+[19:30:42]     symptomsd-2026-12-08-192418.ips
+[19:30:42]     symptomsd-2026-12-08-192346.ips
+[19:30:42]     symptomsd-2026-12-08-192408.ips
+[19:30:42]     JetsamEvent-2026-12-08-192245.ips
+[19:30:42]     symptomsd-2026-12-08-192429.ips
+[19:30:42]     symptomsd-2026-12-08-192249.ips
+[19:30:42]     symptomsd-2026-12-08-192301.ips
+[19:30:42]     symptomsd-2026-12-08-192315.ips
+[19:30:42] PASS  zero crash-uri sliceIDForDevice noi
+[19:30:42] PASS  Safari: 0 crash-uri
+[19:30:42] PASS  Maps: 0 crash-uri
+[19:30:42] PASS  ControlCenter: 0 crash-uri
+[19:30:42] PASS  NotificationCenter: 0 crash-uri
+[19:30:42] PASS  WeatherMenu: 0 crash-uri
+[19:30:42] PASS  Weather: 0 crash-uri
+[19:30:42] PASS  WindowServer: 0 crash-uri
+[19:30:42] PASS  Dock: 0 crash-uri
+[19:30:42] PASS  com.apple.WebKit: 0 crash-uri
+[19:30:42] PASS  iconservicesagent: 0 crash-uri
+[19:30:42] PASS  chronod: 0 crash-uri
+[19:30:42] PASS  SystemUIServer: 0 crash-uri
+[19:30:42] INFO  camera/FaceTime: 0 rapoarte (GG-ISS-028 se repară în tranșa GLPIN, nu în aceasta)
+[19:30:42] === pas 5: jurnal (PREPARED, gărzi de arhivă)
+[19:30:42]   PREPARED pe proces:
+[19:30:42] NOT_VERIFIED  PREPARED în Safari (nu apare în jurnal)
+[19:30:42] NOT_VERIFIED  PREPARED în Dock (nu apare în jurnal)
+[19:30:42] NOT_VERIFIED  PREPARED în WindowServer (nu apare în jurnal)
+[19:30:42]   gărzi de arhivă: maxim pe proces = 0
+[19:30:42] NOT_VERIFIED  nicio admitere de gardă în jurnal
+[19:30:42] === pas 5b: Spotlight (GG-ISS-046)
+[19:30:42] PASS  libGGX86ObjCGap.dylib prezent
+[19:30:43] PASS  corespotlightd încarcă libGGX86ObjCGap (felia x86_64)
+[19:30:43] PASS  corespotlightd: 0 crash-uri de la pornire
+[19:30:44] PASS  managedcorespotlightd încarcă libGGX86ObjCGap (felia x86_64)
+[19:30:44] PASS  managedcorespotlightd: 0 crash-uri de la pornire
+[19:30:44]   jurnal GG_X86_OBJC_GAP:
+[19:30:44]        1 
+[19:30:44] NOT_VERIFIED  GG_X86_OBJC_GAP ADDED nu apare în jurnal (daemonul poate să nu fi pornit încă)
+[19:31:06] PASS  corespotlightd stabil după o căutare (pid 490 în 20 s)
+[19:31:06] PASS  căutarea Spotlight întoarce rezultate (516 aplicații)
+[19:31:06] === rezumat ruta B + K1f-ds4 + Spotlight: PASS 36 / FAIL 4 / NOT_VERIFIED 5
+[19:31:06] === pas 6: hybridsearchd (doar Data; aprobat de Alex 18:14)
+[19:31:08]   hybridsearchd: dezactivat (gui/501; revenire: launchctl enable gui/501/com.apple.hybridsearchd)
+[19:31:08] === pas 7: Xcode R6 (GG-ISS-049, doar Data)
+[19:31:31]     [19:31:14] la 192.0.2.142 nu răspunde nimic
+[19:31:31]     [19:31:17] la 192.0.2.138 nu răspunde nimic
+[19:31:31]     [19:31:17] caut MacBook-ul în rețeaua locală (Bonjour, câteva secunde)
+[19:31:31]     [19:31:31] STOP: MacBook-ul nu e găsit în rețea. Verifică dacă a terminat pornirea, dacă are rețea și dacă e activ Partajare → Login la distanță.
+[19:31:31]   Xcode R6: PLAN_FAIL (nimic aplicat)
+[19:31:31] === pas 8: ștergerea snapshotului 9C25E00B (faza 2, inutil; aprobată de Alex)
+[19:31:32]   rezultat: fără rezultat (parola refuzată sau conexiune întreruptă)
+[19:31:32]   9C25E00B: NEȘTERS (fără rezultat); nimic altceva atins
+[19:31:32] GG_R5B_ACCEPTARE=FAIL  (hybridsearchd: dezactivat; Xcode R6: PLAN_FAIL (nimic aplicat); 9C25E00B: NEȘTERS)
+[19:31:32] GG_R5B_ACCEPTARE_END 2026-12-08 19:31:32
+[19:31:32] Raport: /Users/USER/Desktop/Golden/GG-R5B/rapoarte/Acceptare-20261208-192418.txt
+[19:31:32] Spune-mi „Gata”.

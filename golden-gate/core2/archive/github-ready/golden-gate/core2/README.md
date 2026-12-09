@@ -1,0 +1,42 @@
+# Golden Gate — Core 2 / Penryn / Kepler
+
+**Physical boot milestone — 2026-12-09.** Experimental research, not a release or a universal compatibility claim.
+
+[Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Runtime evidence](evidence/README.md) · [Hardware profile](PROFILE.json) · [Source and publication status](SOURCE-STATUS.md)
+
+## Target
+
+| Component | Hardware |
+|---|---|
+| Motherboard | ASUS P5Q, Intel P45 / ICH10R, no VT-d |
+| CPU | Intel Core 2 Quad Q9300 (Penryn/Yorkfield), 4 cores, SSE4.1 and CMPXCHG16B; no native SSE4.2, POPCNT or AVX |
+| Memory | 8 GB DDR2 |
+| Graphics | NVIDIA GeForce GTX 780 Ti, Kepler GK110B |
+| USB | ICH10 USB 2 and FL1100 USB 3 controller |
+| Network | BCM94360 Wi-Fi, Atheros/Attansic Ethernet |
+| System | Golden 26B131, Darwin 27.2.0; Tahoe donor/KDK 25G342, separate APFS container beside existing systems |
+| Runtime | Shared HAO, Penryn profile `hao-x86_64-penryn-cx16-v1`; local Golden runtime commit `951851083a0c52d66b7d6a276ff25f599c45caaa` |
+
+## What changed
+
+- An authentic Penryn CPU profile in HAO: interpreter, guarded JIT emission, SSE2 implementation of signed 64-bit comparisons, 16-byte atomics through CMPXCHG16B, and CPU-specific AOT caches. No false CPUID capability claims.
+- Build E integration: R13 foundation, generic x86_64 Cryptex, R4 HAO layer with the Penryn runtime. The live system subsequently received targeted fixes; the initial E0 image is not the final repaired state.
+- Physical boot recovery: corrected HAO directory permissions, WindowServer Metal ingress/carrier integration and the classic Metal scheduler for a single-GPU system.
+- USB 2 recovered on the P45/ICH10R platform without VT-d: a Darwin 27.2.0-specific OpenCore low-DMA allocation patch. The owner applied EFI changes; the patch is not a general kernel-generation recipe.
+
+## Evidence and limits
+
+P8: 52/52; P9: 58/58. These tests were performed on the physical Q9300 **under Tahoe 25G429**, not on the Golden desktop. Selected results and their original log hashes are in the evidence directory. P9 includes interpreter/JIT/AOT, Swift/Objective-C, atomics and native boundary checks, plus cleanup confirmation. The owner confirmed physical Golden boot; Claude R3 reports desktop, login, graphics acceleration, USB 2 and Ethernet/SSH. Full graphics acceptance, sustained workloads, cold-boot/recovery and reproducible fresh install remain unqualified. The separate private Golden diagnostic archive is not included in this publication transfer.
+
+| Working at R3 checkpoint | Still open |
+|---|---|
+| Boot to desktop and login | Wi-Fi |
+| Graphics acceleration reported | Safari Settings crash, Terminal hang |
+| USB 2 recovery, USB 3, Ethernet/SSH | JavaScriptCore JIT SIGILL on AVX |
+| Most apps reported to launch | FAT/exFAT/NTFS, arm64-only app compatibility |
+| Xcode/CLT/MacPorts copied; `port` runs | `xcrun`/`clang` execution, full Xcode qualification |
+| Existing systems retained (installer checks reported) | Performance, full rollback qualification |
+
+**Not production-ready.** The original R3 registry contains stale historical top-level fields; [PROFILE.json](PROFILE.json) and the chronology are a reconciled editorial snapshot, not an installer manifest. Original evidence and source identity must be kept separately.
+
+Credits: lythka (original HAO), StefanAlMare (project and physical validation), ChatGPT (architecture and coordination), Claude (implementation). OpenCore/OCLP and other third-party contributions remain subject to their own attribution and licenses.

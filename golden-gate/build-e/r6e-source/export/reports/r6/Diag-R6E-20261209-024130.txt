@@ -1,0 +1,110 @@
+GG_R6E_DIAG start 2026-12-09 02:41:33 · țintă user@MBP91-TEST.local
+pornit: 2026-12-09 01:18:37
+rapoarte în fereastră: 17
+copiate: 7
+  /Library/Logs/DiagnosticReports/com.apple.cmio.registerassistantservice-2026-12-09-013342.ips
+  /Library/Logs/DiagnosticReports/com.apple.cmio.registerassistantservice-2026-12-09-021745.ips
+  /Users/USER/Library/Logs/DiagnosticReports/MTLCompilerService-2026-12-09-013757.ips
+  /Users/USER/Library/Logs/DiagnosticReports/MTLCompilerService-2026-12-09-013759.ips
+  /Users/USER/Library/Logs/DiagnosticReports/MTLCompilerService-2026-12-09-013815.ips
+  /Users/USER/Library/Logs/DiagnosticReports/WallpaperAgent-2026-12-09-012612.ips
+  /Users/USER/Library/Logs/DiagnosticReports/findmylocateagent-2026-12-09-021618.ips
+--- ultimele porniri și opriri
+  reboot time                                Wed Dec  9 01:18
+  shutdown time                              Wed Dec  9 00:29
+  reboot time                                Wed Dec  9 00:15
+  reboot time                                Wed Dec  9 00:02
+  shutdown time                              Tue Dec  8 23:34
+  reboot time                                Tue Dec  8 22:32
+GGD3_REMOTE_END
+copiat pe iMac: 7 fișiere în /Users/USER/Desktop/Golden/GG-R6C/rapoarte/Diag-R6E-20261209-024130
+  com.apple.cmio.registerassistantservice-2026-12-09-013342.ips com.apple.cmio.registerassistantservice EXC_BAD_ACCESS SIGSEGV KERN_INVALID_ADDRESS at 0x000000022872672d | term: Segmentation fault: 11 
+       00000000-0000-0000-0000-000000000000 ? 0x22872672d
+       libsystem_pthread.dylib _pthread_tsd_cleanup 0x3dfc
+       libsystem_pthread.dylib _pthread_exit 0x6426
+       libsystem_pthread.dylib _pthread_wqthread_exit 0x3bbe
+       libsystem_pthread.dylib _pthread_wqthread 0x290e
+       libsystem_pthread.dylib start_wqthread 0x185b
+  com.apple.cmio.registerassistantservice-2026-12-09-021745.ips com.apple.cmio.registerassistantservice EXC_BAD_ACCESS SIGSEGV KERN_INVALID_ADDRESS at 0x0000000221d0772d | term: Segmentation fault: 11 
+       00000000-0000-0000-0000-000000000000 ? 0x221d0772d
+       libsystem_pthread.dylib _pthread_tsd_cleanup 0x3dfc
+       libsystem_pthread.dylib _pthread_exit 0x6426
+       libsystem_pthread.dylib _pthread_wqthread_exit 0x3bbe
+       libsystem_pthread.dylib _pthread_wqthread 0x290e
+       libsystem_pthread.dylib start_wqthread 0x185b
+  findmylocateagent-2026-12-09-021618.ips findmylocateagent EXC_BAD_ACCESS SIGSEGV KERN_INVALID_ADDRESS at 0x0000000000000000 | term: Segmentation fault: 11 
+       00000000-0000-0000-0000-000000000000 ? 0x12c5e7002
+       libhao.dylib run_loop 0x27fc5
+       libhao.dylib hao_eh_guard 0xff215
+       libhao.dylib hao_run 0x27c94
+       libhao.dylib callback_plain 0x297d2
+       libhao.dylib callback_plain_local 0x296b8
+       libhao.dylib hao_callback 0x2914a
+       libhao.dylib hao_callback_entry 0xff03f
+       libswift_Concurrency.dylib swift::runJobInEstablishedExecutorContext(swift::Job*, swift::SerialExecutorRef, swift::TaskExecutorRef) 0x2a87
+       libswift_Concurrency.dylib (anonymous namespace)::ProcessOutOfLineJob::process(swift::Job*) 0x6076
+       libswift_Concurrency.dylib swift::runJobInEstablishedExecutorContext(swift::Job*, swift::SerialExecutorRef, swift::TaskExecutorRef) 0x2b77
+       libswift_Concurrency.dylib swift_job_runImpl(swift::Job*, swift::SerialExecutorRef) 0x460c
+       libdispatch.dylib _dispatch_root_queue_drain.cold.4 0x32dfa
+       libdispatch.dylib _dispatch_root_queue_drain 0x1091a
+  MTLCompilerService-2026-12-09-013757.ips MTLCompilerService EXC_BAD_ACCESS SIGSEGV UNKNOWN_0xD at 0x0000000000000000 | term: Segmentation fault: 11 
+       libLLVM.dylib llvm::parseBitcodeFile(llvm::MemoryBufferRef, llvm::LLVMContext&) 0x153c96
+       libLLVM.dylib LLVMParseBitcodeInContext 0x153081
+       GeForceAIRPlugin MTLCompilerBuildRequestWithSerializedBitcode 0x708
+       MTLCompiler MTLCompilerPluginInterface::compilerBuildRequest(bool, unsigned int, void const*, unsigned long, unsigned int, void const*, BackendCompilationOutput&) 0x9cbed
+       MTLCompiler MTLCompilerObject::backendCompileModule(BinaryRequestData&, BackendCompilationOutput&, unsigned long long, std::__1::vector<CompileTimeData, std::__1::allocator<CompileTimeData>>&) 0x962fc
+       MTLCompiler MTLCompilerObject::backendCompileExecutableRequest(BinaryRequestData&) 0x9d181
+       MTLCompiler MTLCompilerObject::buildRequest(unsigned int, unsigned int, void const*, unsigned long, void (unsigned int, void const*, unsigned long, char const*) block_pointer) 0xa0fff
+       MTLCompiler split_stack_call 0xac2ad
+       MTLCompiler MTLCodeGenServiceBuildRequest 0x9dba6
+       libMTLRestore.dylib buildLegacyAIR 0xa31
+       libMTLRestore.dylib request32023 0x958
+       MTLCompilerService compileRequestMain 0xecf
+       MTLCompilerService MTLCompilerService::messageHandler(NSObject<OS_xpc_object>*) 0x1f25
+       libxpc.dylib _xpc_connection_call_event_handler 0xdca6
+  MTLCompilerService-2026-12-09-013759.ips MTLCompilerService EXC_BAD_ACCESS SIGSEGV UNKNOWN_0xD at 0x0000000000000000 | term: Segmentation fault: 11 
+       libLLVM.dylib llvm::parseBitcodeFile(llvm::MemoryBufferRef, llvm::LLVMContext&) 0x153c96
+       libLLVM.dylib LLVMParseBitcodeInContext 0x153081
+       GeForceAIRPlugin MTLCompilerBuildRequestWithSerializedBitcode 0x708
+       MTLCompiler MTLCompilerPluginInterface::compilerBuildRequest(bool, unsigned int, void const*, unsigned long, unsigned int, void const*, BackendCompilationOutput&) 0x9cbed
+       MTLCompiler MTLCompilerObject::backendCompileModule(BinaryRequestData&, BackendCompilationOutput&, unsigned long long, std::__1::vector<CompileTimeData, std::__1::allocator<CompileTimeData>>&) 0x962fc
+       MTLCompiler MTLCompilerObject::backendCompileExecutableRequest(BinaryRequestData&) 0x9d181
+       MTLCompiler MTLCompilerObject::buildRequest(unsigned int, unsigned int, void const*, unsigned long, void (unsigned int, void const*, unsigned long, char const*) block_pointer) 0xa0fff
+       MTLCompiler split_stack_call 0xac2ad
+       MTLCompiler MTLCodeGenServiceBuildRequest 0x9dba6
+       libMTLRestore.dylib buildLegacyAIR 0xa31
+       libMTLRestore.dylib request32023 0x958
+       MTLCompilerService compileRequestMain 0xecf
+       MTLCompilerService MTLCompilerService::messageHandler(NSObject<OS_xpc_object>*) 0x1f25
+       libxpc.dylib _xpc_connection_call_event_handler 0xdca6
+  MTLCompilerService-2026-12-09-013815.ips MTLCompilerService EXC_BAD_ACCESS SIGSEGV UNKNOWN_0xD at 0x0000000000000000 | term: Segmentation fault: 11 
+       libLLVM.dylib llvm::parseBitcodeFile(llvm::MemoryBufferRef, llvm::LLVMContext&) 0x153c96
+       libLLVM.dylib LLVMParseBitcodeInContext 0x153081
+       GeForceAIRPlugin MTLCompilerBuildRequestWithSerializedBitcode 0x708
+       MTLCompiler MTLCompilerPluginInterface::compilerBuildRequest(bool, unsigned int, void const*, unsigned long, unsigned int, void const*, BackendCompilationOutput&) 0x9cbed
+       MTLCompiler MTLCompilerObject::backendCompileModule(BinaryRequestData&, BackendCompilationOutput&, unsigned long long, std::__1::vector<CompileTimeData, std::__1::allocator<CompileTimeData>>&) 0x962fc
+       MTLCompiler MTLCompilerObject::backendCompileExecutableRequest(BinaryRequestData&) 0x9d181
+       MTLCompiler MTLCompilerObject::buildRequest(unsigned int, unsigned int, void const*, unsigned long, void (unsigned int, void const*, unsigned long, char const*) block_pointer) 0xa0fff
+       MTLCompiler split_stack_call 0xac2ad
+       MTLCompiler MTLCodeGenServiceBuildRequest 0x9dba6
+       libMTLRestore.dylib buildLegacyAIR 0xa31
+       libMTLRestore.dylib request32023 0x958
+       MTLCompilerService compileRequestMain 0xecf
+       MTLCompilerService MTLCompilerService::messageHandler(NSObject<OS_xpc_object>*) 0x1f25
+       libxpc.dylib _xpc_connection_call_event_handler 0xdca6
+  WallpaperAgent-2026-12-09-012612.ips WallpaperAgent EXC_BAD_ACCESS SIGSEGV KERN_INVALID_ADDRESS at 0x0000000000000000 | term: Segmentation fault: 11 
+       00000000-0000-0000-0000-000000000000 ? 0x134b81190
+       libhao.dylib run_loop 0x27fc5
+       libhao.dylib hao_eh_guard 0xff215
+       libhao.dylib hao_run 0x27c94
+       libhao.dylib callback_plain 0x297d2
+       libhao.dylib callback_plain_local 0x296b8
+       libhao.dylib hao_callback 0x2914a
+       libhao.dylib hao_callback_entry 0xff03f
+       libswift_Concurrency.dylib swift::runJobInEstablishedExecutorContext(swift::Job*, swift::SerialExecutorRef, swift::TaskExecutorRef) 0x2a87
+       libswift_Concurrency.dylib (anonymous namespace)::ProcessOutOfLineJob::process(swift::Job*) 0x6076
+       libswift_Concurrency.dylib swift::runJobInEstablishedExecutorContext(swift::Job*, swift::SerialExecutorRef, swift::TaskExecutorRef) 0x2b77
+       libswift_Concurrency.dylib swift_job_runImpl(swift::Job*, swift::SerialExecutorRef) 0x460c
+       libdispatch.dylib _dispatch_root_queue_drain.cold.4 0x32dfa
+       libdispatch.dylib _dispatch_root_queue_drain 0x1091a
+GG_R6E_DIAG_END 2026-12-09 02:41:34

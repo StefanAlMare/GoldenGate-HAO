@@ -1,0 +1,22 @@
+[01:02:19] GG_R6E_INSTALARE start 2026-12-09 01:02:19 (instalare)
+[01:02:19] === 0. intrări (doar citire)
+[01:02:19]   disc E: volumul de sistem /dev/disk10s2
+[01:02:20]   construirea: Construire-R6E-20261209-003007.txt PASS; os.dmg R6E a7708f623227 (14772338688 B); WithObserver neredirecționat și neinterpus (24 sloturi = R7R4) ✓; cache UUID 65aaf8bcc21a34738d00c7d140f89b39
+[01:02:20]   snapshoturi: 26; selectat pentru pornire 46C43500 ✓; lanțul complet ✓ (neatinse de această comandă)
+[01:02:20] === 1. Cryptex: os.dmg + os.clone.dmg (~15 min; revenire automată la R6D d8cd2a9b dacă un pas eșuează)
+[01:16:05]     [    0 s] disc E: sistem /dev/disk10s2, container disk10, Preboot /dev/disk10s3, liber 166.60 GB
+[01:16:05]     [    1 s] Cryptex: 6EE3990C-FDAC-4790-A9B0-38AD150F40E4/cryptex1/current; os.dmg 14772338688 B mtime 1796766413; atribute 0o644 0:0
+[01:16:05]     [    1 s] verific imaginea nouă (iMac, SHA-256)
+[01:16:05]     [   26 s] verific copia de revenire R6D d8cd2a9b (iMac, SHA-256)
+[01:16:05]     [   53 s] perechea veche ștearsă; copiez imaginea în Preboot
+[01:16:05]     [  449 s] citesc înapoi os.dmg din Preboot (SHA-256)
+[01:16:05]   GG_R6E_CRYPTEX=PASS os.dmg=a7708f623227570d8aafabbb899f4b8500aa02faae1f0e46bc720a2919e28836 (+ os.clone.dmg clonă) în 6EE3990C-FDAC-4790-A9B0-38AD150F40E4/cryptex1/current
+[01:16:05]   Cryptex: perechea R6E a7708f623227 scrisă și verificată prin citire înapoi ✓
+[01:16:05] === gata
+[01:16:05]   Cryptex: R6E a7708f623227 (adaptorul R6C 41549E3B-0827-3DEF-97D0-D34DD7CA1F39, fără redirecționarea și fără interpunerea WithObserver). Snapshot, identitate r5e, libhao, Data: neatinse.
+[01:16:05]   Revenire Cryptex la R6D: bash ~/Desktop/Golden/GG-R6C/GG-R6E-Instalare.command --revenire-cryptex
+[01:16:05]   Pasul următor: ejectează discul, pune-l în MacBook și pornește-l.
+[01:16:05] durata: 13 min
+[01:16:05] GG_R6E_INSTALARE=PASS
+[01:16:05] Raport: /Users/USER/Desktop/Golden/GG-R6C/rapoarte/Instalare-R6E-20261209-010219.txt
+[01:16:05] Spune-mi „Gata”.

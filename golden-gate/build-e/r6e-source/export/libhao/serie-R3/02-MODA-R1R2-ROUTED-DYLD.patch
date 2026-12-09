@@ -1,0 +1,222 @@
+diff -ru -x build -x *.o -x *.d a/src/libval.c b/src/libval.c
+--- a/src/libval.c	2026-12-06 00:46:35
++++ b/src/libval.c	2026-12-06 22:03:27
+@@ -331,6 +331,16 @@
+     return cs->platform != 0 || (cs->flags & (CS_RUNTIME | CS_REQUIRE_LV)) != 0;
+ }
+ 
++/* GG module A R2: is KEY true in the entitlements the signature seals? Read
++ * as s->dlv is: the XML form where there is one, else the DER form. */
++bool hao_codesig_entitled(const hao_codesig *cs, const char *key);
++bool hao_codesig_entitled(const hao_codesig *cs, const char *key)
++{
++    if (!cs->cd || !key) return false;
++    return cs->ents ? xml_true(cs->ents + 8, cs->ents_len - 8, key)
++                    : cs->der_ents && der_true(cs->der_ents + 8, cs->der_ents_len - 8, key);
++}
++
+ /* ------------------------------------------------ integrity of a slice */
+ 
+ typedef struct { uint64_t off, end; } hao_range;   /* slice offsets [off, end) */
+diff -ru -x build -x *.o -x *.d a/src/main.c b/src/main.c
+--- a/src/main.c	2026-12-06 00:46:35
++++ b/src/main.c	2026-12-06 22:03:27
+@@ -883,6 +883,129 @@
+  * guest's signature on that descriptor (guest_sig.c) and loads the image
+  * from it. Stage 1 checks nothing.
+  */
++/* GG module A R2: would dyld keep DYLD_* natively for the program in fd?
++ * Natively AMFI removes them from a restricted process (set-ID, SF_RESTRICTED,
++ * CS_RESTRICT, a __RESTRICT segment in the main executable) and from one under
++ * the hardened runtime (CS_RUNTIME) whose signature does not carry
++ * com.apple.security.cs.allow-dyld-environment-variables. Read here from the
++ * guest's own load commands and signature, through the one signature reader
++ * (hao_codesig_parse, libval.c). Every arm64 slice of the file must allow it;
++ * anything unsigned, unread or malformed refuses. The identity the security
++ * mechanisms use is not touched: this only decides whether carried text is
++ * handed back to the guest's getenv. */
++#include <mach-o/fat.h>
++bool hao_codesig_entitled(const hao_codesig *cs, const char *key);
++#define GG_CS_RESTRICT 0x800u
++#define GG_CS_RUNTIME 0x10000u
++#define GG_DYLD_ENT "com.apple.security.cs.allow-dyld-environment-variables"
++static bool gg_slice_allows_dyld(int fd, uint64_t off, uint64_t size)
++{
++    struct mach_header_64 mh;
++    if (size < sizeof mh || pread(fd, &mh, sizeof mh, (off_t)off) != (ssize_t)sizeof mh) return false;
++    if (mh.magic != MH_MAGIC_64 || mh.cputype != CPU_TYPE_ARM64) return false;
++    if (!mh.sizeofcmds || mh.sizeofcmds > (1u << 20) || sizeof mh + (uint64_t)mh.sizeofcmds > size) return false;
++    uint8_t *cmds = malloc(mh.sizeofcmds);
++    if (!cmds) return false;
++    bool ok = pread(fd, cmds, mh.sizeofcmds, (off_t)(off + sizeof mh)) == (ssize_t)mh.sizeofcmds;
++    bool restricted = false;
++    uint32_t sig_off = 0, sig_size = 0;
++    for (uint32_t i = 0, q = 0; ok && i < mh.ncmds; i++) {
++        if (mh.sizeofcmds - q < sizeof(struct load_command)) { ok = false; break; }
++        const struct load_command *lc = (const void *)(cmds + q);
++        if (lc->cmdsize < sizeof *lc || lc->cmdsize > mh.sizeofcmds - q) { ok = false; break; }
++        if (lc->cmd == LC_SEGMENT_64 && lc->cmdsize >= sizeof(struct segment_command_64) &&
++            !strncmp(((const struct segment_command_64 *)(const void *)lc)->segname, "__RESTRICT", 16))
++            restricted = true;
++        if (lc->cmd == LC_CODE_SIGNATURE && lc->cmdsize >= sizeof(struct linkedit_data_command)) {
++            sig_off = ((const struct linkedit_data_command *)(const void *)lc)->dataoff;
++            sig_size = ((const struct linkedit_data_command *)(const void *)lc)->datasize;
++        }
++        q += lc->cmdsize;
++    }
++    free(cmds);
++    if (!ok || restricted || !sig_size || sig_size > (16u << 20) || (uint64_t)sig_off + sig_size > size) return false;
++    uint8_t *sb = malloc(sig_size);
++    if (!sb) return false;
++    hao_codesig cs;
++    char why[160];
++    memset(&cs, 0, sizeof cs);
++    ok = pread(fd, sb, sig_size, (off_t)(off + sig_off)) == (ssize_t)sig_size && hao_codesig_parse(sb, sig_size, &cs, why, sizeof why);
++    if (ok) ok = !(cs.flags & GG_CS_RESTRICT) && (!(cs.flags & GG_CS_RUNTIME) || hao_codesig_entitled(&cs, GG_DYLD_ENT));
++    free(sb);   /* cs points into sb: read above */
++    return ok;
++}
++
++static bool gg_guest_dyld_env_allowed(int fd)
++{
++    struct stat st;
++    uint32_t magic;
++    if (fstat(fd, &st) != 0 || st.st_size <= 0 || pread(fd, &magic, sizeof magic, 0) != (ssize_t)sizeof magic) return false;
++    uint64_t fsz = (uint64_t)st.st_size;
++    if (magic == MH_MAGIC_64) return gg_slice_allows_dyld(fd, 0, fsz);
++    if (magic != FAT_CIGAM && magic != FAT_CIGAM_64) return false;
++    struct fat_header fh;
++    if (pread(fd, &fh, sizeof fh, 0) != (ssize_t)sizeof fh) return false;
++    uint32_t n = __builtin_bswap32(fh.nfat_arch), narm = 0;
++    bool is64 = magic == FAT_CIGAM_64;
++    if (!n || n > 64) return false;
++    for (uint32_t k = 0; k < n; k++) {
++        uint64_t off, size;
++        int32_t cpu;
++        if (is64) {
++            struct fat_arch_64 fa;
++            if (pread(fd, &fa, sizeof fa, (off_t)(sizeof fh + k * sizeof fa)) != (ssize_t)sizeof fa) return false;
++            cpu = (int32_t)__builtin_bswap32((uint32_t)fa.cputype); off = __builtin_bswap64(fa.offset); size = __builtin_bswap64(fa.size);
++        } else {
++            struct fat_arch fa;
++            if (pread(fd, &fa, sizeof fa, (off_t)(sizeof fh + k * sizeof fa)) != (ssize_t)sizeof fa) return false;
++            cpu = (int32_t)__builtin_bswap32((uint32_t)fa.cputype); off = __builtin_bswap32(fa.offset); size = __builtin_bswap32(fa.size);
++        }
++        if (cpu != CPU_TYPE_ARM64) continue;
++        if (off > fsz || size > fsz - off) return false;
++        narm++;
++        if (!gg_slice_allows_dyld(fd, off, size)) return false;
++    }
++    return narm > 0;
++}
++
++/* GG module A. /usr/libexec/hao is SIP-restricted, so dyld removed every
++ * DYLD_* variable from this process's environment before main. A translated
++ * parent carries the DYLD_* entries of a routed exec as
++ * HAO_ROUTED_DYLD_<n>=<entry> (process_identity.c). They are always taken out
++ * of the environment here; when BIND holds (the carriers came with the
++ * HAO_ROUTED_PATH of the file this stage opened) and the guest itself would
++ * not be restricted natively (not set-ID, no SF_RESTRICTED flag, not a
++ * set-ID tier), each entry whose name the environment does not already hold
++ * is handed back as text for the guest's own getenv: a program that set
++ * DYLD_LIBRARY_PATH and re-executed itself (ld's libLTO relaunch) finds it,
++ * as it would natively. Nothing in hao loads from these variables, and
++ * native dyld read its configuration at launch. Returns how many it set. */
++static size_t routed_dyld_restore(bool bind, int fd)
++{
++    char **ev = *_NSGetEnviron();
++    const char *keep[64];
++    size_t nk = 0, w = 0;
++    for (size_t r = 0; ev && ev[r]; r++) {
++        if (strncmp(ev[r], "HAO_ROUTED_DYLD_", 16)) { ev[w++] = ev[r]; continue; }
++        const char *eq = strchr(ev[r], '=');
++        if (eq && nk < sizeof keep / sizeof *keep && !strncmp(eq + 1, "DYLD_", 5) && strchr(eq + 6, '=')) keep[nk++] = eq + 1;
++    }
++    if (ev) ev[w] = NULL;
++    if (!bind || !nk || hao_env_tier() == HAO_ENV_SETUGID) return 0;
++    struct stat st;
++    if (fstat(fd, &st) != 0 || (st.st_mode & (S_ISUID | S_ISGID)) || (st.st_flags & SF_RESTRICTED)) return 0;
++    if (!gg_guest_dyld_env_allowed(fd)) return 0;   /* R2: AMFI rule for __RESTRICT, CS_RESTRICT, hardened runtime */
++    size_t set = 0;
++    for (size_t k = 0; k < nk; k++) {
++        const char *eq = strchr(keep[k], '=');
++        char *name = strndup(keep[k], (size_t)(eq - keep[k]));
++        if (!name) continue;
++        if (!getenv(name) && setenv(name, eq + 1, 0) == 0) set++;
++        free(name);
++    }
++    return set;
++}
++
+ /* Capability, not authority: an older runtime's argument parser cannot
+  * consume the identity library's early routed-argument snapshot. */
+ const int hao_cli_routed_start_version = 1;
+@@ -1011,6 +1134,7 @@
+     unsetenv("HAO_ROUTED_PATH");
+     unsetenv("HAO_ROUTED_ARGV0");
+     if (original_arg) argv[0] = original_arg; /* process-lifetime argv storage */
++    if (routed_dyld_restore(original_arg != NULL && !arm_app, fd)) envp = *_NSGetEnviron();
+     if (arm_app) memcpy(hao_app_domain_root, app_root, strlen(app_root) + 1);
+     /* The kernel named this process after hao's file. Its long name (p_name:
+      * proc_name, proc_pidinfo's pbi_name) is settable, as setprogname does:
+Only in b/src: main.c.orig
+diff -ru -x build -x *.o -x *.d a/src/process_identity.c b/src/process_identity.c
+--- a/src/process_identity.c	2026-12-06 00:46:35
++++ b/src/process_identity.c	2026-12-06 22:03:27
+@@ -836,6 +836,12 @@
+  * MAP_FAILED means the required handoff failed, with errno set. */
+ #define ROUTED_PATH "HAO_ROUTED_PATH="
+ #define ROUTED_ARGV0 "HAO_ROUTED_ARGV0="
++/* GG module A: DYLD_* entries of a routed exec's environment, carried as
++ * HAO_ROUTED_DYLD_<n>=<entry>. /usr/libexec/hao is SIP-restricted, so dyld
++ * removes DYLD_* from its environment before hao runs; stage 2 (main.c)
++ * hands the carried entries back to the guest's environment as text, bound
++ * to the same routed file as HAO_ROUTED_ARGV0. Nothing loads from them. */
++#define ROUTED_DYLD "HAO_ROUTED_DYLD_"
+ char **hao_identity_exec_env2(const char *path, char *const *argv, char *const *envp, size_t *len)
+ {
+     int saved = errno;
+@@ -844,19 +850,39 @@
+         errno = saved;
+         return hao_identity_exec_env(path, envp, len);
+     }
+-    size_t n = 0;
+-    while (envp && envp[n]) n++;
++    size_t n = 0, nd = 0, dbytes = 0;
++    for (; envp && envp[n]; n++)
++        if (!strncmp(envp[n], "DYLD_", 5) && strchr(envp[n], '=')) {
++            size_t el = strnlen(envp[n], ARG_MAX);
++            if (el == ARG_MAX) { errno = E2BIG; return MAP_FAILED; }
++            nd++;
++            dbytes += sizeof ROUTED_DYLD + 20 + 1 + el + 1;   /* key, index digits, '=', entry, NUL */
++        }
+     size_t plen = strlen(canonical), alen = strnlen(argv[0], ARG_MAX);
+     if (alen == ARG_MAX || n > ARG_MAX / sizeof(char *)) { errno = E2BIG; return MAP_FAILED; }
+-    size_t bytes = (n + 4) * sizeof(char *) + sizeof ROUTED_PATH + plen + sizeof ROUTED_ARGV0 + alen;
++    size_t bytes = (n + nd + 4) * sizeof(char *) + sizeof ROUTED_PATH + plen + sizeof ROUTED_ARGV0 + alen + dbytes;
+     char **v = mmap(NULL, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+     if (v == MAP_FAILED) return MAP_FAILED;
+-    char *p = (char *)(v + n + 4);
++    char *p = (char *)(v + n + nd + 4);
+     size_t used = 0;
+     for (size_t k = 0; k < n; k++)
+         if (strncmp(envp[k], ROUTED_PATH, sizeof ROUTED_PATH - 1) &&
+             strncmp(envp[k], ROUTED_ARGV0, sizeof ROUTED_ARGV0 - 1) &&
++            strncmp(envp[k], ROUTED_DYLD, sizeof ROUTED_DYLD - 1) &&
+             strncmp(envp[k], TAG_KEY, sizeof TAG_KEY - 1)) v[used++] = envp[k];
++    for (size_t k = 0, i = 0; k < n; k++) {
++        if (strncmp(envp[k], "DYLD_", 5) || !strchr(envp[k], '=')) continue;
++        char digits[24];
++        size_t dn = 0;
++        size_t x = i++;
++        do { digits[dn++] = (char)('0' + x % 10); x /= 10; } while (x);
++        v[used++] = p;
++        memcpy(p, ROUTED_DYLD, sizeof ROUTED_DYLD - 1); p += sizeof ROUTED_DYLD - 1;
++        while (dn) *p++ = digits[--dn];
++        *p++ = '=';
++        size_t el = strlen(envp[k]);
++        memcpy(p, envp[k], el + 1); p += el + 1;
++    }
+     v[used++] = tag_on;
+     v[used++] = p;
+     memcpy(p, ROUTED_PATH, sizeof ROUTED_PATH - 1); p += sizeof ROUTED_PATH - 1;

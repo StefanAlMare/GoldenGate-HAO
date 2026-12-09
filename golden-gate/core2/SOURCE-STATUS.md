@@ -1,0 +1,30 @@
+# Source and publication status
+
+Source transfer R3 contains the local HAO Penryn patch series, test source and templates, WindowServer scheduler reference/modified source, installer and diagnostic recipes and build-scoped EFI fragments. The upstream base is `lythka/hao-runtime@e0422273b6c78d35b065c903c2342cb3205b5286`; final local commit is `951851083a0c52d66b7d6a276ff25f599c45caaa`. Local commits are provenance, not publicly resolvable URLs until actually published.
+
+Source review must retain upstream MIT notices and confirm rights for the project additions and other dependencies. P1/P2/P3/P5 diffs are development checkpoints that may overlap; inspect their base/indexes and reconstruct the intended chain before claiming a complete reproducible source release. Do not apply every cumulative diff blindly.
+
+The R3 transfer lacks source clones, actual tested binaries, proprietary Apple components, disk image, EFI kexts, and private live diagnostics. The exact rebuild is not independently demonstrated. The inherited lowerer and other MBP9,1 source gaps remain to be reconciled. The installed WindowServer carrier uses a `dss_shim` with a load command; distinguish HAO code from the native carrier and audit the GG-ARCH-2.3 exception/provenance before claiming original macOS untouched. Boot arguments were owner-selected; do not describe the security policy as stock or recovery as fully qualified.
+
+Only publish original project-owned source or legally redistributable upstream/third-party material. Do not redistribute Apple binaries, disk images, full EFI configurations, machine identities or private logs. Source-review files with privacy substitutions are historical review copies, not the exact executed artifacts. No automatic activation or general deployment is authorized.
+
+## Independent source verification
+
+Transfer integrity: 134/134 SHA-256 entries and 115/115 source-provenance rows verified. All 135 received files are represented in the [research archive](archive/), including the intake manifest and historical versions. The two inventory collectors have their embedded compiled Mach-O probe payload omitted and execution disabled in the public copies. Probe CPU source is retained. No Apple binaries, disk images, personal EFI or private raw evidence are distributed.
+
+[Public inventory and hashes](PUBLICATION-INTEGRITY.json) · [Public checksum list](archive/PUBLIC-SHA256SUMS.txt) · [Original HAO MIT license](HAO-UPSTREAM-LICENSE).
+
+### Verified Penryn runtime source chain
+
+The already verified upstream e0422273 runtime archive from the R3 export was extracted into an isolated directory and these four deltas were applied in order:
+
+1. [Cumulative Penryn P5 profile](archive/source-review/R3/C2-03/patches/GG-C2-HAO-PROFILE-PENRYN-P5.diff).
+2. [VARSNIFF VEX](archive/source-review/R3/C2-03/patches/GG-C2-HAO-VARSNIFF-VEX.diff).
+3. [Runtime revision 2](archive/source-review/R3/C2-03/patches/GG-C2-HAO-RUNTIME-REV2.diff).
+4. [Golden Penryn series](archive/source-review/R3/C2-05/GG-C2-HAO-GOLDEN-SERIES-PENRYN.diff).
+
+All 36 changed-file preimages and postimages match the Git blob prefixes in the patches. P1–P3 are historical cumulative checkpoints, not additional patches to apply over P5. The [independent receipt](SOURCE-PATCH-VERIFICATION.txt) and [reconstructed source manifest](CORE2-PENRYN-SOURCE.manifest) permit source inspection. The original local Git object graph and authoritative full-tree manifest were not supplied; exact local commit or binary reproduction is not claimed.
+
+[WindowServer scheduler sources](archive/source-review/R3/C2-06/E0/ws-scheduler/) and [verified delta](archive/source-review/CORE2-WINDOWSERVER-SCHEDULER-DELTA.diff) are for study. The [USB low-DMA fragment](archive/source-review/R3/C2-06/E0/kit/GG-C2-12-USB-LOWDMA.fragment.plist) is Darwin 27.2.0-specific, not the owner's EFI and not an automatic activation recipe. The carrier integration involves a load-command adaptation; no Apple carrier binary is redistributed and the specific owner approval is not generalized. Original MIT notices and third-party rights are preserved.
+
+Historical scripts are research records: some contain local selectors, privacy placeholders and disk-writing operations. Do not execute unchanged. General installer qualification and full E0 reproducibility remain open.

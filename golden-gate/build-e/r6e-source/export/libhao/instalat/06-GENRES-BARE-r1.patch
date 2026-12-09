@@ -1,0 +1,161 @@
+--- a/src/swiftcc.c
++++ b/src/swiftcc.c
+@@ -1020,7 +1020,7 @@
+ typedef struct genres {
+     uint64_t native;
+     char *context;          /* the entity's context, "Swift.ThrowingTaskGroup.Iterator" */
+-    char result[8];         /* G? mangled: "xSg", "q_Sg", "q0_Sg", ... */
++    char result[8];         /* G? mangled: "xSg", "q_Sg", "q0_Sg", ...; a bare G (GG-CORE-GENRES-BARE r1): "x", "q_", ... */
+     uint8_t is_async, throwing;
+     int8_t self_reg;        /* -2 not found yet, -1 none, 0-7 x0-x7, 20 x20 */
+     /* a module-level generic function: its formal parameters' registers and generic parameters (ngen 0: a method) */
+@@ -1071,6 +1071,12 @@
+     return !strncmp(q, " -> ", 4) ? q + 4 : NULL;
+ }
+ 
++/* "A".."L" alone: a bare depth-0 parameter's index, else -1 (GG-CORE-GENRES-BARE r1) */
++static int genres_param_bare(const char *t)
++{
++    return t[0] >= 'A' && t[0] <= 'L' && !t[1] ? t[0] - 'A' : -1;
++}
++
+ /* "A?" or "Swift.Optional<A>", A..L: the parameter's index, else -1 */
+ static int genres_param(const char *t)
+ {
+@@ -1079,9 +1085,34 @@
+     return -1;
+ }
+ 
++static bool genres_demangled(const char *d, char *context, size_t n, int *param, bool *throwing, bool bare);
++
+ /* Parse a demangled entity (tests/host/bridge.c checks the spellings) */
+ bool hao_swift_genres_demangled(const char *d, char *context, size_t n, int *param, bool *throwing)
+ {
++    return genres_demangled(d, context, n, param, throwing, false);
++}
++
++/* GG-CORE-GENRES-BARE r1: the same entities whose result is a bare depth-0
++ * parameter ("... async [throws] -> A", "....getter : B"). A native generic
++ * method builds such a result with the native witnesses of the parameter's
++ * type too: when that type is itself an Optional (or holds one inline) and
++ * native code made its empty case (a witness, `nil` of an
++ * ExpressibleByNilLiteral parameter, an Optional the callee unwrapped into
++ * it), the value in the guest's storage carries x86_64's encoding. Bound
++ * only for ASYNC callees: synchronous ones of a generic context are the
++ * generic-call path's (gencall, hao_swift_gencall_*), which converts bare
++ * parameter results already. The conversion is the same walk as for G?
++ * (hao_swift_native_result_to_guest): driven by the instantiated type, so a
++ * value whose type has no differing encoding is never touched, and a live
++ * payload stays as it is (tests/host/bridge.c, GG-GENRES-R1 probe). */
++bool hao_swift_genres_bare_demangled(const char *d, char *context, size_t n, int *param, bool *throwing)
++{
++    return genres_demangled(d, context, n, param, throwing, true);
++}
++
++static bool genres_demangled(const char *d, char *context, size_t n, int *param, bool *throwing, bool bare)
++{
+     *throwing = false;
+     if (!strncmp(d, "static ", 7)) d += 7;
+     if (*d == '(' || strstr(d, "(extension in ") || strstr(d, " in ")) return false;   /* extensions, local entities */
+@@ -1098,7 +1129,8 @@
+     for (const char *p = d; p < end; p++) if (*p == '.') dot = p;
+     if (!dot || dot == d || (size_t)(dot - d) >= n) return false;
+     for (const char *p = d; p < dot; p++) if (*p == '<' || *p == ' ' || *p == '(') return false;
+-    if ((*param = genres_param(t)) < 0) return false;
++    if (bare) for (const char *p = dot + 1; p < end; p++) if (*p == '<' || *p == ' ') return false;   /* name<A>: a module-level function's */
++    if ((*param = bare ? genres_param_bare(t) : genres_param(t)) < 0) return false;
+     memcpy(context, d, (size_t)(dot - d));
+     context[dot - d] = 0;
+     return true;
+@@ -1755,6 +1787,14 @@
+     return s->nlend || s->result;
+ }
+ 
++/* a bare parameter (GG-CORE-GENRES-BARE r1): "x", "q_", "q0_", ... */
++static void genres_mangle_bare(char out[8], int index)
++{
++    if (index == 0) snprintf(out, 8, "x");
++    else if (index == 1) snprintf(out, 8, "q_");
++    else snprintf(out, 8, "q%d_", index - 2);
++}
++
+ static void genres_mangle(char out[8], int index)
+ {
+     /* Mangling.rst: 'x' is depth 0 index 0, 'q' INDEX for index N+1 (INDEX: '_' for 0, NATURAL '_' for N+1) */
+@@ -1857,6 +1897,7 @@
+     bool parsed = false;
+     /* a module-level generic function first: its "Module.name<A>" would read as a method of a type Module */
+     uint8_t params[8] = {0};
++    bool bare = false;   /* GG-CORE-GENRES-BARE r1 */
+     hao_gencall_shape shape;
+     genres gtmp;
+     bool gc = false;
+@@ -1881,6 +1922,9 @@
+     } else {
+         ngen = 0;
+         parsed = hao_swift_genres_demangled(d, context, sizeof context, &param, &throwing);
++        /* GG-CORE-GENRES-BARE r1: an async method or getter whose result is a bare parameter */
++        if (!parsed && is_async && hao_swift_genres_bare_demangled(d, context, sizeof context, &param, &throwing))
++            parsed = bare = true;
+     }
+     demangled_free(d, buf);
+     if (!parsed) return false;
+@@ -1901,7 +1945,8 @@
+         memcpy(g->params, params, sizeof params);
+         g->sym = own;
+         g->type_start = own + (ftype - sym);
+-    } else genres_mangle(g->result, param);
++    } else if (bare) genres_mangle_bare(g->result, param);
++    else genres_mangle(g->result, param);
+     g->is_async = is_async;
+     g->throwing = throwing;
+     g->self_reg = -2;
+--- a/tests/host/bridge.c
++++ b/tests/host/bridge.c
+@@ -61,6 +61,9 @@
+ /* Exercise the frame assembled by the signatureless callback entry. A guest
+  * trap observes its register file before any guest instruction changes it. */
+ extern uint64_t hao_callback(hao_cb_frame *frame);
++/* GG-CORE-GENRES-BARE r1 (swiftcc.c): declared here, not in hao/runtime.h, so that the candidate
++ * rebuilds swiftcc.o alone instead of every object that includes the header */
++extern bool hao_swift_genres_bare_demangled(const char *d, char *context, size_t n, int *param, bool *throwing);
+ 
+ static void capture_args(hao_thread *t, uint64_t output)
+ {
+@@ -329,6 +332,36 @@
+     }
+     printf("genres     %s  native generic results G? from demangled entities%s\n", gmis ? "FAIL" : "PASS", gfirst);
+     if (gmis) fail = 1;
++    /* GG-CORE-GENRES-BARE r1: bare parameter results (bound for async callees only, swiftcc.c) */
++    static const struct { const char *d, *context; int param; bool throwing; } bares[] = {
++        {"SharingCore.SFProgressTask.finalValue.getter : B", "SharingCore.SFProgressTask", 1, false},
++        {"GGGen.Box.finalValue.getter : A", "GGGen.Box", 0, false},
++        {"GGGen.Box.value() async throws -> A", "GGGen.Box", 0, true},
++        {"GGGen.Box.pair() async -> (A, B)", NULL, 0, false},                              /* a tuple */
++        {"GGGen.Box.opt() async -> Swift.Optional<A>", NULL, 0, false},                    /* G?: the existing rule */
++        {"GGGen.Box.arr() async -> [A]", NULL, 0, false},
++        {"GGGen.Box.int() async -> Swift.Int", NULL, 0, false},
++        {"Swift.Set.Iterator.next() -> A.Element", NULL, 0, false},                        /* an associated type */
++        {"(extension in Swift):Swift.Task< where B == Swift.Error>.value.getter : A", NULL, 0, false},
++        {"Swift.withCheckedContinuation<A>(isolation: isolated Swift.Optional<Swift.Actor>, function: Swift.String, "
++         "_: (Swift.CheckedContinuation<A, Swift.Never>) -> ()) async -> A", NULL, 0, false},
++        {"closure #1 () async -> A in GGGen.Box.value() async throws -> A", NULL, 0, false},
++    };
++    int gbmis = 0;
++    char gbfirst[200] = "";
++    for (size_t k = 0; k < sizeof bares / sizeof *bares; k++) {
++        char ctx[256];
++        int param = -1;
++        bool thr = false, ok = hao_swift_genres_bare_demangled(bares[k].d, ctx, sizeof ctx, &param, &thr);
++        bool want = bares[k].context != NULL;
++        if (ok != want || (ok && (strcmp(ctx, bares[k].context) || param != bares[k].param || thr != bares[k].throwing)))
++            if (!gbmis++) snprintf(gbfirst, sizeof gbfirst, ": %s", bares[k].d);
++        /* the G? rule must not take them */
++        if (want && hao_swift_genres_demangled(bares[k].d, ctx, sizeof ctx, &param, &thr) && !gbmis++)
++            snprintf(gbfirst, sizeof gbfirst, " (G? rule took): %s", bares[k].d);
++    }
++    printf("genresbare %s  native generic results, bare parameter (GG-CORE-GENRES-BARE r1)%s\n", gbmis ? "FAIL" : "PASS", gbfirst);
++    if (gbmis) fail = 1;
+     /* protocol requirements' dispatch thunks whose result is A.Assoc? (libswiftCore, libswift_Concurrency) */
+     static const struct { const char *d, *proto, *assoc; bool throwing; } thunks[] = {
+         {"dispatch thunk of Swift.AsyncIteratorProtocol.next(isolation: isolated Swift.Optional<Swift.Actor>) async "

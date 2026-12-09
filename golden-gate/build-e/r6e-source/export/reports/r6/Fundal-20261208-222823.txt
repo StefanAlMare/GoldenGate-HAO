@@ -1,0 +1,151 @@
+GG_R6C_FUNDAL start 2026-12-08 22:28:25 · țintă user@MBP91-TEST.local
+pornit: 2026-12-08 21:56:34; snapshot: 46C43500-3C25-4BA6-BC7B-3854F0517665; acum: 2026-12-08 22:28:55
+--- procese cu „wallpaper” în nume (acum)
+  601     1 28:02 /System/Library/CoreServices/WallpaperAgent.app/Contents/MacOS/WallpaperAgent
+  638     1 27:49 /usr/libexec/wallpaperexportd
+ 1131     1 24:40 /System/Library/ExtensionKit/Extensions/WallpaperLegacyExtension.appex/Contents/MacOS/WallpaperLegacyExtension -BSServiceDomains {"XPCService":{"Services":{"MainService":{}}}} -LaunchArguments eyJzZXJ2a
+ 1132     1 24:40 /System/Library/ExtensionKit/Extensions/WallpaperImageExtension.appex/Contents/MacOS/WallpaperImageExtension -BSServiceDomains {"XPCService":{"Services":{"MainService":{}}}} -LaunchArguments eyJ0eXBlIjo
+ 1465     1 21:52 /System/Library/ExtensionKit/Extensions/WallpaperSettingsIntents.appex/Contents/MacOS/WallpaperSettingsIntents -BSServiceDomains {"XPCService":{"Services":{"MainService":{}}}} -LaunchArguments eyJzZXJ2a
+--- binarele de fundal (arhitecturi; x86_64 = nativ, doar arm64 = tradus de HAO)
+  /System/Library/CoreServices/WallpaperAgent.app → WallpaperAgent [arm64e arm64e.x1 x86_64]
+  /System/Library/ExtensionKit/Extensions/NeptuneOneWallpaper.appex → NeptuneOneWallpaper [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/Wallpaper.appex → Wallpaper [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex → WallpaperAerialsExtension [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperDynamicExtension.appex → WallpaperDynamicExtension [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperGradientExtension.appex → WallpaperGradientExtension [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperImageExtension.appex → WallpaperImageExtension [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperLegacyExtension.appex → WallpaperLegacyExtension [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperMacintoshExtension.appex → WallpaperMacintoshExtension [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperMontereyExtension.appex → WallpaperMontereyExtension [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperSequoiaExtension.appex → WallpaperSequoiaExtension [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperSettingsIntents.appex → WallpaperSettingsIntents [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperSonomaExtension.appex → WallpaperSonomaExtension [x86_64 arm64e arm64e.x1]
+  /System/Library/ExtensionKit/Extensions/WallpaperVenturaExtension.appex → WallpaperVenturaExtension [x86_64 arm64e arm64e.x1]
+--- rapoarte de crash de la pornire (toate procesele, numărate)
+  10 avconferenced
+   6 symptomsd
+   2 Wallpaper
+   1 WallpaperAerialsExtension
+   1 SafeEjectGPUService
+   1 JetsamEvent
+   1 DisplaysExt
+--- rapoarte relevante (copiate pe iMac): 3
+  /Users/USER/Library/Logs/DiagnosticReports/Wallpaper-2026-12-08-220432.ips
+    proces: Wallpaper
+    exceptie: "codes":"0x0000000000000000, 0x0000000000000000","rawCodes":[0,0],"type":"EXC_CRASH","signal":"SIGABRT"
+    terminare: "flags":0,"code":6,"namespace":"SIGNAL","indicator":"Abort trap: 6","byProc":"Wallpaper","byPid":1124
+    firul căzut: 10
+  /Users/USER/Library/Logs/DiagnosticReports/Wallpaper-2026-12-08-220805.ips
+    proces: Wallpaper
+    exceptie: "codes":"0x0000000000000000, 0x0000000000000000","rawCodes":[0,0],"type":"EXC_CRASH","signal":"SIGABRT"
+    terminare: "flags":0,"code":6,"namespace":"SIGNAL","indicator":"Abort trap: 6","byProc":"Wallpaper","byPid":1554
+    firul căzut: 10
+  /Users/USER/Library/Logs/DiagnosticReports/WallpaperAerialsExtension-2026-12-08-220144.ips
+    proces: WallpaperAerialsExtension
+    exceptie: "codes":"0x0000000000000000, 0x0000000000000000","rawCodes":[0,0],"type":"EXC_CRASH","signal":"SIGABRT"
+    terminare: "flags":0,"code":6,"namespace":"SIGNAL","indicator":"Abort trap: 6","byProc":"WallpaperAerialsExtension","byPid":642
+    firul căzut: 4
+--- jurnal: procesele de fundal de la pornire (erori, ieșiri, GG_E_*, Metal, HAO; max 150 s)
+  linii: 11686
+  pe proces:
+    1197 			com.apple.assertiond.app-state-monitor
+     961 	
+     756 			com.apple.assertiond.app-state-monitor,
+     354 			]> inheritanceManager:<RBClientInheritanceManager|  inheritances:[
+     342 			com.apple.runningboard.process-state,
+     306 	]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00dom prevSus runningReason:20246 legRes:0 doms:com.apple.launchservicesd:RoleUserInteractive invOnConds:(null)> processState:<RBProcessState| role:UserInteractive> suspended: attributes:[
+     306 	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"RoleUserInteractive" sourceEnvironment:"(null)">
+     215 			com.apple.runningboard.launchprocess,
+     213 	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"RoleNonUserInteractive" sourceEnvironment:"(null)">
+     172 			com.apple.runningboard.launchprocess
+  GG_E_* în procesele de fundal:
+       6 GG_E_KEPLER GG_DSGUARD hooked
+       4 GG_E_KEPLER GG_TEXGUARD hooked
+       4 GG_E_KEPLER GG_BUFCOH hooked
+       2 GG_E_KEPLER GG_TEXGUARD observed
+       2 GG_E_KEPLER GG_TEXGUARD armed
+       2 GG_E_KEPLER GG_KEPLER_LIFECYCLE_REGISTERED
+       2 GG_E_KEPLER GG_KEPLER_ENCODER_HOOKS NVMTLDevice
+       2 GG_E_KEPLER GG_KEPLER_ARM result=0
+       2 GG_E_KEPLER GG_DSGUARD armed
+       2 GG_E_KEPLER GG_CPUGUARD hooked
+       2 GG_E_KEPLER GG_CPUGUARD armed
+       2 GG_E_KEPLER GG_BUFCOH guarded
+       2 GG_E_KEPLER GG_BUFCOH armed
+  primele 25 de linii:
+    Timestamp               Ty Process[PID:TID]
+    2026-12-08 22:01:12.610 E  WallpaperAerialsExtension[642:15a8] [com.apple.wallpaper:extension] <compose failure [shared UUID]>
+    2026-12-08 22:01:12.610 E  WallpaperAerialsExtension[642:15a8] [com.apple.wallpaper:extension] <compose failure [shared UUID]>
+    2026-12-08 22:01:12.611 E  WallpaperAerialsExtension[642:15a8] [com.apple.wallpaper:extension] <compose failure [shared UUID]>
+    2026-12-08 22:01:12.629 E  WallpaperAerialsExtension[642:15a7] [com.apple.wallpaper:extension] <compose failure [shared UUID]>
+    2026-12-08 22:01:12.702 E  WallpaperAerialsExtension[642:15a7] [com.apple.wallpaper:extension] <compose failure [shared UUID]>
+    2026-12-08 22:01:12.778 E  WallpaperAerialsExtension[642:155a] [com.apple.wallpaper:extension] <compose failure [shared UUID]>
+    2026-12-08 22:01:12.847 E  WallpaperAerialsExtension[642:15aa] [com.apple.wallpaper:extension] <compose failure [shared UUID]>
+    2026-12-08 22:01:12.926 E  WallpaperAerialsExtension[642:15a7] [com.apple.wallpaper:extension] <compose failure [shared UUID]>
+    2026-12-08 22:01:13.693 E  tccd[208:156a] [com.apple.TCC:access] Refusing TCCAccessRequest for service kTCCServiceListenEvent from extension Sub:{com.apple.wallpaper.extension.aerials}Resp:{TCCDProcess: identifier=com.apple.wallpaper.extension.aerials, pid=642
+    2026-12-08 22:01:13.693 E  tccd[208:1001] [com.apple.TCC:access] Failed to create LSApplicationRecord for file:///System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/: 'Operația nu a putut fi efectuată. (eroare -10811 OSStatus.)'
+    2026-12-08 22:01:13.704 E  tccd[208:156a] [com.apple.TCC:access] Refusing TCCAccessRequest for service kTCCServiceListenEvent from extension Sub:{com.apple.wallpaper.extension.aerials}Resp:{TCCDProcess: identifier=com.apple.wallpaper.extension.aerials, pid=642
+    2026-12-08 22:01:13.705 E  tccd[208:1001] [com.apple.TCC:access] Failed to create LSApplicationRecord for file:///System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/: 'Operația nu a putut fi efectuată. (eroare -10811 OSStatus.)'
+    2026-12-08 22:01:13.714 E  tccd[208:15db] [com.apple.TCC:access] Refusing TCCAccessRequest for service kTCCServiceListenEvent from extension Sub:{com.apple.wallpaper.extension.aerials}Resp:{TCCDProcess: identifier=com.apple.wallpaper.extension.aerials, pid=642
+    2026-12-08 22:01:13.714 E  tccd[208:1001] [com.apple.TCC:access] Failed to create LSApplicationRecord for file:///System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/: 'Operația nu a putut fi efectuată. (eroare -10811 OSStatus.)'
+    2026-12-08 22:01:14.620 Sd runningboardd[211:0] (B8CBCD9E-EACC-36CE-99C8-855D5D91830D) RBSStateCaptureSet Segment 5
+    <RBConnectionClient| 624 name:osservice<com.apple.lockdownmoded(501)> entitlements:<RBEntitlements| [
+    			com.apple.assertiond.app-state-monitor
+    			]> inheritanceManager:<RBClientInheritanceManager| >><RBAssertion| identifier:211-149-107 target:[osservice<com.apple.wallpaper.agent(501)>:601] explanation:"uielement:601" active originator:[osservice<com.apple.coreservices.launchservicesd>:149] transientS
+    	
+    	]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00dom prevSus runningReason:20246 legRes:0 doms:com.apple.launchservicesd:RoleUserInteractive invOnConds:(null)> processState:<RBProcessState| role:UserInteractiv
+    	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"RoleUserInteractive" sourceEnvironment:"(null)">
+    	]><RBAssertion| identifier:211-120-111 target:[osservice<com.apple.financed(501)>:559] explanation:"App is holding power assertion" active originator:[osservice<com.apple.powerd>:120] transientState:<RBAssertionTransientState| policies:[
+    	
+    	]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00dom prevSus runningReason:20244 legRes:0 doms:com.apple.appnap:PowerAssertion invOnConds:(null)> processState:<RBProcessState| role:Background> suspended: attri
+  ultimele 40 de linii:
+    			com.apple.assertiond.app-state-monitor,
+    			com.apple.private.applemediaservices
+    			]> inheritanceManager:<RBClientInheritanceManager| >><RBConnectionClient| 518 name:osservice<com.apple.linkd(501)> entitlements:<RBEntitlements| [
+    			com.apple.assertiond.app-state-monitor,
+    			com.apple.runningboard.process-state,
+    			com.apple.runningboard.launchprocess
+    			]> inheritanceManager:<RBClientInheritanceManager| >><RBConnectionClient| 1059 name:xpcservice<com.apple.WorkflowKit.ShortcutsViewService(no host)(501)>{vt hash: 0}{definition:com.apple.WorkflowKit.ShortcutsViewService[standard][user]}:1059 entitlements:<RB
+    			com.apple.assertiond.app-state-monitor,
+    			com.apple.runningboard.process-state,
+    			com.apple.runningboard.launchprocess,
+    			com.apple.runningboard.assertions.siri
+    			]> inheritanceManager:<RBClientInheritanceManager|  inheritances:[
+    	<RBSInheritance| environment:(none) name:com.apple.launchservices.userfacing origID:211-149-707 0>
+    	]>><RBConnectionClient| 858 name:xpcservice<com.apple.reminders.spotlightindexextension([osservice<com.apple.corespotlightd(501)>:504])(501)>{vt hash: 0}{definition:com.apple.reminders.spotlightindexextension[extension][client]} entitlements:<RBEntitlements| 
+    			com.apple.assertiond.app-state-monitor
+    			]> inheritanceManager:<RBClientInheritanceManager| >><RBConnectionClient| 691 name:osservice<com.apple.ModelCatalogAgent(501)> entitlements:<RBEntitlements| [
+    			com.apple.assertiond.app-state-monitor
+    			]> inheritanceManager:<RBClientInheritanceManager| >><RBConnectionClient| 1436 name:extension<com.apple.SiriSetup.SiriSetupSettingsIntents[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):518)(501)> entitlements:<RBEntitlements| [
+    			com.apple.assertiond.app-state-monitor
+    			]> inheritanceManager:<RBClientInheritanceManager| >><RBAssertion| identifier:211-523-428 target:[app<Unknown(728)(501)>:728] explanation:"com.apple.frontboard.after-life.interrupted" originator:[osservice<com.apple.MenuBarAgent(501)>:523] intransientState:
+    	<RBSDomainAttribute| domain:"com.apple.frontboard" name:"AfterLife-Interrupted" sourceEnvironment:"(null)">
+    	]><RBConnectionClient| 559 name:osservice<com.apple.financed(501)> entitlements:<RBEntitlements| [
+    			com.apple.assertiond.app-state-monitor
+    			]> inheritanceManager:<RBClientInheritanceManager| >><RBAssertion| identifier:211-149-2472 target:[extension<com.apple.Accessibility-Settings.extension[config:6E69CA09-34E3-3493-B8FC-B5021E1ACB71]((null):1534)(501)>:2182] explanation:"viewBridge:2182" activ
+    	
+    	]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00dom prevSus runningReason:20251 legRes:0 doms:com.apple.launchservicesd:RoleViewBridge invOnConds:(null)> processState:<RBProcessState| role:UserInteractiveNonF
+    	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"RoleViewBridge" sourceEnvironment:"(null)">
+    	]><RBAssertion| identifier:211-803-460 target:[xpcservice<com.apple.CampoRemoteService(no host)(501)>{vt hash: 0}{definition:com.apple.CampoRemoteService[standard][user]}:803:803] explanation:"AppNap adapter assertion" active originator:[xpcservice<com.apple.
+    	
+    	]> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00dom runningReason:0 legRes:0 doms:com.apple.appnap:Enable,com.apple.appnap:PreventTimerThrottleTier5 invOnConds:(null)> processState:<RBProcessState| role:None>
+    	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>,
+    	<RBSDomainAttribute| domain:"com.apple.appnap" name:"Enable" sourceEnvironment:"(null)">,
+    	<RBSDomainAttribute| domain:"com.apple.appnap" name:"PreventTimerThrottleTier5" sourceEnvironment:"(null)">
+    	]><RBAssertion| identifier:211-177-2765 target:[app<application.com.apple.systempreferences.1152921500311893190.1152921500311893196(501)>:1534] explanation:"FUSBProcessWindowState: visible" active originator:[osservice<com.apple.WindowServer(88)>:177] transie
+    	
+    	] tags:[
+    	SupportsBackgroundAudio> intransientState:<RBAssertionIntransientState| strt:Unspecified end:WarnOnly nvld:0.00 warn:0.00dreldom prevSus runningReason:10000 legRes:0 doms:com.apple.fuseboard:Visible invOnConds:(null)> processState:<RBProcessState| role:UserIn
+    	<RBSDomainAttribute| domain:"com.apple.fuseboard" name:"Visible" sourceEnvironment:"(null)">,
+    	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>
+    	]>
+--- refuzuri HAO de la pornire (toate procesele)
+--- comutatoare GG pe Data
+--- stocul fundalului
+    total 8
+    drwxr-xr-x@ 3 USER  staff   96 Dec  8 22:01 .
+    drwxr-xr-x@ 4 USER  staff  128 Dec  3 15:22 ..
+    -rw-r--r--@ 1 USER  staff  560 Dec  8 22:01 Index.plist
+GGF_REMOTE_END
+copiat pe iMac: 4 fișiere în /Users/USER/Desktop/Golden/GG-R6C/rapoarte/Fundal-20261208-222823
+GG_R6C_FUNDAL_END 2026-12-08 22:30:54

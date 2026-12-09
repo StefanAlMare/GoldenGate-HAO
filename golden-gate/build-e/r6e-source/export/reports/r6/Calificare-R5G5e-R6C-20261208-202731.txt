@@ -1,0 +1,75 @@
+GG_R5G5 start 2026-12-08 20:27:31
+intrări iMac: identitate fccdf91f, antet d5880bc6, G5 ea40049d
+[20:27:35] intrări copiate; pornesc (limită totală 15 min)
+[20:27:35] VIATA_R5G5 2026-12-08 20:27:35
+[20:27:35] === pas 0: stare
+[20:27:36] identitate instalată 37017ef06610c7a5; libhao d8a7b8c54ca0d356; snapshot 473967BD-BDA4-4371-87A2-6AD346A704DA
+[20:27:36]   PASS copia privată G5 = ea40049d
+[20:27:36] === pas 1: compilare identități
+[20:28:06]   base: avertismente 2
+[20:28:40]   r5: avertismente 2
+[20:29:13]   r5g5: avertismente 2
+[20:29:16]   INFO baza construită 0c8c395f7f5b69c2 ≠ instalată 37017ef06610c7a5
+[20:29:17]   PASS r5c: aceleași exporturi ca instalata (22)
+[20:29:17]   PASS r5c conține ambele UUID-uri admise
+[20:29:17]   PASS r5c (producție) folosește calea /usr/lib/hao/libGGMetalABI.dylib
+[20:29:17]   PASS r5c-g5 (doar test) folosește copia privată G5
+[20:29:17]   r5c sha256: 208e1ed10266d05fd17e75d762f9b4679ce268df5db756148a6b05f115d11021
+[20:29:17] === pas 2: hao privat + oaspete
+[20:29:35]   PASS hao privat construit (instalată / r5c / r5c-g5)
+[20:29:49]   PASS oaspetele NU leagă Metal (implicit prin QuartzCore, ca Safari)
+[20:30:05] === pas 3: matricea (fiecare ≤30 s)
+[20:30:06]   inst/implicit: rc=0 pid=7571 | GG-REZ arhiva=nil domeniu=MTLBinaryArchiveDomain cod=1 | GG-PIPE ok
+[20:30:06]       gardă: init→/usr/lib/hao/libGGMetalABI.dylib  fabrică→/usr/lib/hao/libGGMetalABI.dylib
+[20:30:06]   PASS inst/implicit: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:06]   PASS inst/implicit: pipeline normal
+[20:30:06]   inst/dlopen: rc=0 pid=7596 | GG-REZ arhiva=nil domeniu=MTLBinaryArchiveDomain cod=1 | GG-PIPE ok
+[20:30:06]       gardă: init→/usr/lib/hao/libGGMetalABI.dylib  fabrică→/usr/lib/hao/libGGMetalABI.dylib
+[20:30:06]   PASS inst/dlopen: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:06]   PASS inst/dlopen: pipeline normal
+[20:30:07]   r5/implicit: rc=0 pid=7621 | GG-REZ arhiva=nil domeniu=MTLBinaryArchiveDomain cod=1 | GG-PIPE ok
+[20:30:07]       gardă: init→/usr/lib/hao/libGGMetalABI.dylib  fabrică→/usr/lib/hao/libGGMetalABI.dylib
+[20:30:07]   PASS r5/implicit: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:07]   PASS r5/implicit: pipeline normal
+[20:30:07]   PASS r5e/implicit: adaptorul din cache-ul instalat (G5 R5B) admis ca variantă 2; garda = adaptorul
+[20:30:07]   r5/dlopen: rc=0 pid=7646 | GG-REZ arhiva=nil domeniu=MTLBinaryArchiveDomain cod=1 | GG-PIPE ok
+[20:30:07]       gardă: init→/usr/lib/hao/libGGMetalABI.dylib  fabrică→/usr/lib/hao/libGGMetalABI.dylib
+[20:30:07]   PASS r5/dlopen: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:07]   PASS r5/dlopen: pipeline normal
+[20:30:07]   PASS r5e/dlopen: adaptorul din cache-ul instalat (G5 R5B) admis ca variantă 2; garda = adaptorul
+[20:30:07]   r5g5/implicit: rc=0 pid=7671 | GG-REZ arhiva=nil domeniu=MTLBinaryArchiveDomain cod=1 | GG-PIPE ok
+[20:30:07]       gardă: init→/usr/lib/hao/libGGMetalABI.dylib  fabrică→/usr/lib/hao/libGGMetalABI.dylib
+[20:30:07]   PASS r5g5/implicit: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:07]   PASS r5g5/implicit: pipeline normal
+[20:30:07]   FAIL r5c-g5/implicit: proprietarul gărzii neașteptat (/usr/lib/hao/libGGMetalABI.dylib / /usr/lib/hao/libGGMetalABI.dylib)
+[20:30:08]   r5g5/dlopen: rc=0 pid=7696 | GG-REZ arhiva=nil domeniu=MTLBinaryArchiveDomain cod=1 | GG-PIPE ok
+[20:30:08]       gardă: init→/Users/USER/Developer/GG-G5-R5G5e/g5/libGGMetalABI.dylib  fabrică→/Users/USER/Developer/GG-G5-R5G5e/g5/libGGMetalABI.dylib
+[20:30:08]   PASS r5g5/dlopen: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:08]   PASS r5g5/dlopen: pipeline normal
+[20:30:08]   PASS r5c-g5/dlopen: G5 admis; garda = adaptorul 41549E3B (confirmată prin IMP)
+[20:30:08] === pas 4: jurnal + regresie
+[20:30:14]   inst/implicit pid=7571: gărzi arhivă=0, K1f admis=0
+[20:30:14]   inst/dlopen pid=7596: gărzi arhivă=0, K1f admis=0
+[20:30:14]   r5/implicit pid=7621: gărzi arhivă=0, K1f admis=0
+[20:30:14]   FAIL r5/implicit: garda de arhivă instalată de 0 ori
+[20:30:14]   r5/dlopen pid=7646: gărzi arhivă=0, K1f admis=0
+[20:30:14]   FAIL r5/dlopen: garda de arhivă instalată de 0 ori
+[20:30:14]   r5g5/implicit pid=7671: gărzi arhivă=2, K1f admis=0
+[20:30:14]   FAIL r5g5/implicit: garda de arhivă instalată de 2 ori
+[20:30:14]   r5g5/dlopen pid=7696: gărzi arhivă=1, K1f admis=0
+[20:30:14]   PASS r5g5/dlopen: garda de arhivă instalată exact o dată
+[20:30:14]   PASS r5/implicit: K1f admis ca la instalată (0)
+[20:30:14]   PASS r5g5/implicit: K1f admis ca la instalată (0)
+[20:30:14]   PASS r5/dlopen: K1f admis ca la instalată (0)
+[20:30:14]   PASS r5g5/dlopen: K1f admis ca la instalată (0)
+[20:30:14]   PASS C arm64 prin hao r5
+[20:30:14]   PASS ObjC arm64 prin hao r5
+[20:30:14]   PASS C arm64 prin hao r5g5
+[20:30:15]   PASS ObjC arm64 prin hao r5g5
+[20:30:15]   NOT_TESTED: varianta 2 fără gardă confirmată (nu există un 41549E3B fără gardă; ramura cade pe copia identității)
+[20:30:15]   NOT_TESTED: ingress/WindowServer (r5c nu atinge ingress-ul; se verifică fizic după instalare)
+[20:30:15] === rezumat: PASS=31 FAIL=4
+[20:30:15] pe MacBook rămâne doar: keep / (libhao_identity-r5e.dylib sha.txt )
+[20:30:15] GG_R5G5_REMOTE_END
+[20:30:15] copiat pe iMac: /Users/USER/Desktop/Golden/GG-G5-R1/r5/build/libhao_identity-r5e.dylib (208e1ed10266d05f)
+GG_R5G5_END 2026-12-08 20:30:15

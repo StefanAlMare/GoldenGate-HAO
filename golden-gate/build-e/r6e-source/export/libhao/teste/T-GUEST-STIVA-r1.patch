@@ -1,0 +1,27 @@
+T-GUEST-STIVA r1 (DOAR PROBĂ, NELIVRAT; GG-USDZ-Punte r6, 09.12.2026) — după 06, 07, 08, 09, 10 r4, 11.
+La o cădere a gazdei, raportul HAO (fault_diag) adaugă lanțul de cadre oaspete (x29) al firului: adresa de întoarcere
+a fiecărui cadru, cu imaginea și deplasamentul (simbolizate apoi pe iMac/MacBook din cache-ul arm64e). Fișier: src/runtime.c.
+
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -3249,6 +3249,20 @@
+         dl_add(&l, " (no guest state on this thread)");
+     if (t) dl_add(&l, " depth=%d", t->depth);
+     if (crit) dl_add(&l, "\n  inside a hao critical section (depth %d)", crit);
++    if (t && t->stack) {   /* T-GUEST-STIVA (proba GG-USDZ-Punte r6, nelivrat): the guest frame-pointer chain */
++        uint64_t glo = (uint64_t)(uintptr_t)t->stack, ghi = glo + t->stack_size, fp = t->cpu.x[29];
++        dl_add(&l, "\n  guest frames (x29 chain): fp=%#llx", (unsigned long long)fp);
++        dl_flush(&l);
++        for (int k = 0; k < 40 && fp >= glo && fp + 16 <= ghi && !(fp & 7); k++) {
++            const uint64_t *f = (const uint64_t *)(uintptr_t)fp;
++            uint64_t ret = f[1] & 0x00007fffffffffffull;
++            dl_add(&l, "\n  g#%d %#llx", k, (unsigned long long)ret);
++            if (hao_image_for_code(ret)) dl_guest_addr(&l, ret); else dl_native_addr(&l, ret);
++            dl_flush(&l);
++            if (f[0] <= fp) break;
++            fp = f[0];
++        }
++    }
+     const _STRUCT_X86_THREAD_STATE64 *ss = &uc->uc_mcontext->__ss;
+ #define R(x) (unsigned long long)ss->__##x
+     dl_add(&l, "\n  host regs: rdi=%#llx rsi=%#llx rdx=%#llx rax=%#llx rcx=%#llx rbx=%#llx rbp=%#llx rsp=%#llx\n", R(rdi), R(rsi),

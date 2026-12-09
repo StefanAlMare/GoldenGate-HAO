@@ -8,7 +8,7 @@
 
 Bringing newer macOS software to Intel computers, with a clear goal: a system that can continue to evolve.
 
-**Current stage: Build E / R4 · macOS 27.2.1 · Experimental development**
+**Current stage: Build E / R6E · macOS 27.2.1 · Experimental development**
 
 **ENGLISH** &nbsp; | &nbsp; [**ROMÂNĂ**](PROJECT-JOURNEY.ro.md)
 
@@ -35,11 +35,13 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 <!-- GG:LATEST:START -->
 ## Latest achievement
 
-![Recent physical achievements](images/project/milestone-20261208-en.svg)
+![Core 2 first boot](images/project/core2-milestone-20261209-en.svg)
 
-**8 December 2026 — progress on the Mid 2012 MacBook Pro.** NVIDIA flicker resolved in the tested scope; direct external display stable, controls oriented correctly and Xcode GUI building recovered. exFAT retained, BOOTCAMP NTFS read-write demonstrated through macFUSE integration. iPhone cellular calls owner-confirmed.
+**9 December — Core 2:** physical boot on Q9300 and GTX 780 Ti without native AVX; 58/58 runtime checks under Tahoe. [Separate Core 2 dossier](core2/README.md).
 
-[Physical checkpoint](build-e/CHECKPOINT-20261208-R4.md) · [Sources and evidence](build-e/r4-source/README.md) · [Full issue register](governance/ISSUES.md).
+![MBP9,1 achievements](images/project/milestone-20261209-en.svg)
+
+**9 December — MBP9,1:** Safari Settings, Weather layers, icons/widgets, scoped Spotlight, wallpaper/camera detection and Xcode icons recovered in reported scope. [R6E checkpoint](build-e/CHECKPOINT-20261209-R6E.md) · [Sources and evidence](build-e/r6e-source/README.md).
 
 <!-- GG:LATEST:END -->
 
@@ -68,7 +70,7 @@ This is why the current work matters. The aim is to move toward a straightforwar
 
 ## Development journey
 
-![The five main stages of Golden Gate development](images/project/timeline-en.svg)
+![A–E development journey](images/project/build-journey-en.svg)
 
 ### Build A — The first desktop
 
@@ -119,6 +121,16 @@ HAO e0422273 updated with reconciled local repairs; 3E52E2F0 boot and scoped phy
 ### 8 December — R4
 
 Two physical boots. GPU buffer coherence, control orientation and Xcode building improved without replacing the runtime. [Dossier](build-e/CHECKPOINT-20261208-R4.md).
+
+### 9 December — R6E
+
+Cached Metal provider removes icon regression; removing WithObserver interposition recovers wallpaper and camera detection. Safari, Weather layers, Spotlight and Xcode icons accepted within scope. [Evidence](build-e/CHECKPOINT-20261209-R6E.md).
+
+## Second platform — Core 2 Hackintosh
+
+![Core 2 development journey](images/project/core2-journey-en.svg)
+
+[Core 2 dossier](core2/README.md) · [Chronology](core2/CHRONOLOGY.md) · [Penryn sources](core2/SOURCE-STATUS.md).
 
 ## Photo gallery
 

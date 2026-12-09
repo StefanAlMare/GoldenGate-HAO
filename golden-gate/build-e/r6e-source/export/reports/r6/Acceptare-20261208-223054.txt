@@ -1,0 +1,28 @@
+[22:30:54] GG_R6C_ACCEPTARE start 2026-12-08 22:30:54
+[22:30:54] adaptor R6C: UUID 41549E3B…; identitate r5e: 208e1ed1…
+[22:30:56] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[22:30:56] țintă user@MBP91-TEST.local
+[22:30:56] === pas 0: ce a pornit
+[22:30:57] pornit: 2026-12-08 21:56:34; snapshot 46C43500-3C25-4BA6-BC7B-3854F0517665
+[22:30:57] PASS  pornit din snapshotul nou R5F3r3 46C43500
+[22:30:57] PASS  identitatea r5e 208e1ed1 activă (admite UUID-ul R6C)
+[22:30:57] PASS  K1f-ds4 a2a23150 neschimbat (Vremea)
+[22:30:57] PASS  rootul /usr/lib/hao/libGGMetalABI.dylib absent (adaptorul vine doar din cache)
+[22:30:58] PASS  libhao libhao-genres-bare-r1 17cf46cb activ (AirDrop/sharingd)
+[22:30:58] PASS  libGGMetalABIIngress.dylib c79544cf neschimbat
+[22:30:58] PASS  BOOTCAMP montat la boot prin gg-ntfsd/ntfs-3g (garda NTFS r3)
+[22:30:58] === pas 1: Cryptex
+[22:30:58]   cache montat: 392981e9e96e3f2699cf9f687f886244; construit: 392981e9e96e3f2699cf9f687f886244
+[22:30:58] PASS  cache-ul Cryptex montat = cel construit de GG-R6C
+[22:30:59]   gpu0: fără imagine GGMetalABI înregistrată | RESULT obj=nil err=MTLBinaryArchiveDomain/1 | rc=0
+[22:30:59] FAIL  gpu0: adaptorul R6C 41549E3B nu apare în procesul nativ
+[22:30:59] PASS  gpu0: arhiva RenderBox → nil + domeniu 1, fără abort
+[22:30:59]   gpu1: fără imagine GGMetalABI înregistrată | RESULT obj=nil err=MTLBinaryArchiveDomain/1 | rc=0
+[22:30:59] FAIL  gpu1: adaptorul R6C 41549E3B nu apare în procesul nativ
+[22:30:59] PASS  gpu1: arhiva RenderBox → nil + domeniu 1, fără abort
+[22:30:59] === pas 1b: NVIDIA NATIVE-EXPORTS (GG-ISS-042): program nativ x86_64 din afara cache-ului, fără libhao
+[22:31:03]   tgtest: REZULTAT PASS (PASS=20 FAIL=0); linii adaptor ABI: 62, RENDER_CONVERTED: 8
+[22:31:03] PASS  tgtest: 0 FAIL pe ambele GPU, adaptorul ABI activ în procesul nativ (NATIVE-EXPORTS)
+[22:31:04]   tgtestc: REZULTAT PASS (PASS=20 FAIL=0); linii adaptor ABI: 62, RENDER_CONVERTED: 8
+[22:31:04] PASS  tgtestc: 0 FAIL pe ambele GPU, adaptorul ABI activ în procesul nativ (NATIVE-EXPORTS)
+[22:31:04] === pas 2: verificările tale pe MacBook

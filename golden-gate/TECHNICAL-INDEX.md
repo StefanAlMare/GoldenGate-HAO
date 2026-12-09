@@ -13,6 +13,9 @@ This index separates detailed engineering records from the public introduction. 
 | [Build C](build-c/README.md) · [Chronology](build-c/CHRONOLOGY.md) | Clang, Xcode, LTO, MacPorts, Weather, APFS |
 | [Build D and E chronology](build-e/CHRONOLOGY.md) | D-era investigations, E0, dated interventions and milestones |
 | [Build E](build-e/README.md) | Current physical checkpoint, active HAO lineage, evidence scope and recovery |
+| [R6E physical checkpoint](build-e/CHECKPOINT-20261209-R6E.md) | Physical status, regressions and limits |
+| [R6E sources](build-e/r6e-source/README.md) · [Evidence](build-e/r6e-source/EVIDENCE.md) | Complete supplied publishable handover, manifest and offline verification |
+| [Core 2](core2/README.md) · [Penryn sources](core2/SOURCE-STATUS.md) | Non-AVX profile, Tahoe tests and distinct Golden physical boot |
 | [R4 physical acceptance](build-e/CHECKPOINT-20261208-R4.md) | Observations, limits, reserves and recovery |
 | [R4 sources](build-e/r4-source/README.md) · [Graphics rebuild](build-e/r4-source/BUILD.md) | Exact code, definitions, evidence, verifiable inventory and gaps |
 | [Universal installer](installer/README.md) | Lifecycle architecture, status and acceptance gates |

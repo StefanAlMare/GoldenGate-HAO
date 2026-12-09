@@ -1,0 +1,29 @@
+[18:41:02] GG_R5B_CONSTRUIRE start 2026-12-08 18:41:02  dosar: /Users/USER/Desktop/Golden/GG-R5B/run-20261208-174920
+[18:41:02] === reluare: doar pasul 4 (împachetarea), pe familia deja construită și verificată
+[18:41:02]   familie: /Users/USER/Desktop/Golden/GG-R5B/run-20261208-174920/family, verificată PASS (8e3bffdd22d839b79971beadb665d0f6), neschimbată de atunci ✓
+[18:41:02]   parola de administrator (o singură dată):
+[18:41:05] === 4. os.dmg nou, sigilat (root; ~12 min) + verificare + SHA-256
+[18:41:06]   baza nu e montată nicăieri ✓
+[18:41:06]     [     0 s] montez baza (os.dmg Apple) doar-citire; verific că familia a fost construită din cache-ul ei
+[18:41:36]     [    30 s] imagine brută nouă (33.5 GB logic), APFS ca baza
+[18:41:36]   "disk14" ejected.
+[18:41:36]     [    31 s] copiez Cryptex-ul de bază (ditto, păstrează proprietari și atribute)
+[18:43:09]     [   123 s] înlocuiesc familia x86_64 cu cea construită
+[18:45:44]   "disk14" ejected.
+[18:45:45]   "disk12" ejected.
+[18:45:45]     [   279 s] compactez imaginea la cât ocupă (ca fold/R7R5R1)
+[18:45:45]   "disk13" ejected.
+[18:47:12]   "disk13" ejected.
+[18:47:13]   "disk11" ejected.
+[18:47:14]     [   368 s] sigilez (apfs_prepare_cryptex)
+[18:51:51]   "disk11" ejected.
+[18:51:51]     [   645 s] citire înapoi: imaginea nouă față de bază și de familia construită
+[18:54:22]   "disk13" ejected.
+[18:54:22]   "disk11" ejected.
+[18:54:22]     [   797 s] SHA-256 os.dmg
+[18:54:50]   GG_R5B_PACK=PASS os.dmg=1c47f2ca48e186f8728a8e9a32b38f24411748b9754dec8a392037c4d08ecb83 bytes=14772338688
+[18:54:51]   os.dmg nou: /Users/USER/Desktop/Golden/GG-R5B/run-20261208-174920/os.dmg  14772338688 B  sha256 1c47f2ca48e186f8728a8e9a32b38f24411748b9754dec8a392037c4d08ecb83
+[18:54:51]   cache UUID nou: 8e3bffdd22d839b79971beadb665d0f6; adaptor în cache: G5 D7513343 (o singură instanță)
+[18:54:51] durata: 13 min
+[18:54:51] GG_R5B_CONSTRUIRE=PASS os.dmg=1c47f2ca48e186f8728a8e9a32b38f24411748b9754dec8a392037c4d08ecb83 bytes=14772338688
+[18:54:51] Raport: /Users/USER/Desktop/Golden/GG-R5B/rapoarte/Construire-20261208-184102.txt

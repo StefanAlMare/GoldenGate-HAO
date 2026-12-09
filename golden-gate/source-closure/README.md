@@ -51,3 +51,9 @@ The `plutil` byte-generation case requires Apple's compatible macOS tool. The te
 For each recovered tree, record origin, exact revision or original SHA-256, local changes, dependencies, compiler/SDK identities, output digests and tests. Retain original evidence separately from redactions. Reconcile only the missing dependency; do not rebuild unchanged components merely to collect sources. Do not mark the source collection complete until every project-owned gap is closed or a precise, independently verifiable limitation is recorded.
 
 This inventory does not authorize EFI writes, installation, Cryptex replacement, or changes to original macOS/OCLP/PSP.
+
+## 9 December addendum — two platforms
+
+[R6E sources](../build-e/r6e-source/README.md): complete supplied publishable text handover, runtime tree reconstructed offline, adapter/cache tools, NTFS r3 and separate candidates. Full K1f-ds4 source, definition generator, r5f delta, R7R4 producer and exact toolchain remain to recover.
+
+[Core 2 sources](../core2/SOURCE-STATUS.md): four verified Penryn deltas, 36 verified pre/post entries and source-tree manifest. No full binary or local Git object graph reproduction claim. Private raw Golden evidence is not redistributed. The JSON inventory remains complete=false.

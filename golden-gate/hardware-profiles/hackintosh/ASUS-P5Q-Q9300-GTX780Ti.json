@@ -1,0 +1,46 @@
+{
+  "id": "GG-PC-P5Q-Q9300-GTX780Ti",
+  "kind": "hackintosh",
+  "file": "hackintosh/ASUS-P5Q-Q9300-GTX780Ti.json",
+  "name": "ASUS P5Q / Core 2 Quad Q9300 / GTX 780 Ti",
+  "author": "StefanAlMare / Golden Gate",
+  "hardware": {
+    "board": "ASUS P5Q / P45 / ICH10R; no VT-d",
+    "cpu": "Intel Core 2 Quad Q9300 / Penryn; no native AVX, SSE4.2 or POPCNT",
+    "ram": "8 GB DDR2",
+    "graphics": [
+      "NVIDIA GTX 780 Ti / Kepler GK110B"
+    ],
+    "display_topology": "Single discrete GPU",
+    "wifi": "BCM94360; open",
+    "usb": "ICH10 EHCI and FL1100"
+  },
+  "evidence_status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
+  "admission": "OWN_PROFILE_DRAFT",
+  "source": "../../core2/README.md",
+  "sources": [
+    "../../core2/PROFILE.json",
+    "../../core2/CURRENT-STATUS.json",
+    "../../core2/SOURCE-STATUS.md",
+    "../../core2/evidence/README.md"
+  ],
+  "build": "26B131 / macOS 27.2.1 / Darwin 27.2.0",
+  "tested": "2026-12-09 — owner-confirmed physical boot and USB 2; 58/58 runtime checks under Tahoe",
+  "evidence_en": "Reported Golden desktop, login, graphics acceleration, USB 2, Ethernet/SSH. Authentic Penryn HAO profile; source patch tree verified offline. 58/58 runtime checks under Tahoe, not full Golden acceptance.",
+  "evidence_ro": "Desktop Golden, login, accelerare grafică, USB 2 și Ethernet/SSH raportate. Profil Penryn HAO autentic; arbore patch-uri verificat offline. 58/58 probe runtime sub Tahoe, nu acceptanță Golden integrală.",
+  "limits_en": "Wi-Fi, Terminal, Safari Settings, JavaScriptCore non-AVX JIT, performance, filesystems, ARM-only apps and xcrun/clang remain open. Full Golden diagnostic archive private; no independent hardware rerun. Build-specific EFI and native carrier exception recorded.",
+  "limits_ro": "Wi-Fi, Terminal, Safari Configurări, JIT JavaScriptCore non-AVX, performanță, filesystem, aplicații doar ARM și xcrun/clang rămân deschise. Arhivă diagnostic Golden privată; fără retest hardware independent. EFI specific buildului și excepția purtătorului nativ documentate.",
+  "rights_en": "Retain HAO MIT and third-party notices; private EFI and Apple binaries excluded.",
+  "rights_ro": "Licența MIT HAO și notificările terțe păstrate; EFI privat și binare Apple excluse.",
+  "deployable": false,
+  "automatic_activation": false,
+  "engine": "GG-I01/GG-I07",
+  "selection": "Real capabilities and exact compatible build; no model-only admission.",
+  "validation": [
+    "Exact target hardware and OS build",
+    "License and dependency closure",
+    "Isolated tests and negative controls",
+    "Physical cold boot, restart and feature-specific acceptance",
+    "Recovery and no unnecessary residuals"
+  ]
+}

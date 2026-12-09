@@ -1,0 +1,97 @@
+From 730f6a45543e467faf03cccf20c5dc51cf0d9c72 Mon Sep 17 00:00:00 2001
+From: Alex (Golden Gate CORE2) <noreply@localhost>
+Date: Tue, 8 Dec 2026 21:37:54 +0200
+Subject: [PATCH] CORE2: varsniff reads VEX-encoded va_start XMM saves (x86_64h
+ dyld cache)
+
+Haswell and later Macs load the x86_64h dyld shared cache, whose code saves
+the va_start XMM area with vmovaps (c5 f8 29 ...) rather than movaps. The
+prologue decoder only knew the legacy forms, so a variadic native method
+such as -[__NSCFString appendFormat:] (CoreFoundation, macOS 26.7.3 x86_64h)
+was not recognised and the guest's variadic arguments were lost (the
+upstream objcmeta test printed [0 0.0 0] for [b 2.5 3]). The decoder now
+reads both encodings, before and after the testb %al, for every variadic
+function and method it sniffs. Plain x86_64 caches (Penryn, Ivy Bridge) use
+the legacy form and are unchanged in behaviour.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/varsniff.c | 46 +++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 41 insertions(+), 5 deletions(-)
+
+diff --git a/src/varsniff.c b/src/varsniff.c
+index 2777d5b..a9f4b71 100644
+--- a/src/varsniff.c
++++ b/src/varsniff.c
+@@ -43,6 +43,25 @@ static int modrm_len(const uint8_t *p, int rex, int *base, int32_t *disp)
+     return n;
+ }
+ 
++/* A VEX prefix (c5, or c4 with map 0F) for a 128-bit operation on xmm0-7 with no second source (vvvv = 1111):
++ * its length, the implied prefix (pp: 0 none, 1 = 66) and REX.B for the ModRM base; 0 for anything else.
++ * x86_64h libraries (the Haswell and later dyld cache) save the va_start XMM area with vmovaps, not movaps:
++ * c5 f8 29 85 40 ff ff ff in -[__NSCFString appendFormat:] (CoreFoundation, macOS 26.7.3 x86_64h). */
++static int vex128_0f(const uint8_t *p, int *pp, int *rexb)
++{
++    if (p[0] == 0xc5) {
++        if (!(p[1] & 0x80) || ((p[1] >> 3) & 15) != 15 || (p[1] & 4)) return 0;
++        *pp = p[1] & 3, *rexb = 0;
++        return 2;
++    }
++    if (p[0] == 0xc4) {
++        if ((p[1] & 0x1f) != 1 || !(p[1] & 0x80) || !(p[1] & 0x40) || ((p[2] >> 3) & 15) != 15 || (p[2] & 4)) return 0;
++        *pp = p[2] & 3, *rexb = !(p[1] & 0x20);
++        return 3;
++    }
++    return 0;
++}
++
+ #define VA_ST 24
+ typedef struct { int8_t base; uint8_t kind; int32_t disp; int64_t v; } va_store;
+ 
+@@ -124,20 +143,37 @@ static bool prologue(const uint8_t *p, int *ngp, int *nfp, bool six)
+             i += modrm_len(p + i, rex, &base, &disp);
+             continue;
+         }
++        if (!rex && (op == 0xc5 || op == 0xc4)) {                       /* vmovups/vmovaps (and pd) xmm moves */
++            int pp, rb, v = vex128_0f(p + i - 1, &pp, &rb);
++            uint8_t o2 = v ? p[i - 1 + v] : 0;
++            if (v && pp <= 1 && (o2 == 0x10 || o2 == 0x11 || o2 == 0x28 || o2 == 0x29)) {
++                i += v - 1 + 1;
++                i += modrm_len(p + i, rb, &base, &disp);
++                continue;
++            }
++            break;
++        }
+         if (op == 0x84 && p[i] == 0xc0 && !rex && !after) {             /* testb %al, %al */
+             i++;
+             if (p[i] == 0x74) i += 2;
+             else if (p[i] == 0x0f && p[i + 1] == 0x84) i += 6;
+             else return false;
+             int first = -1, last = -1;
+-            for (;;) {                                                  /* movaps or movapd %xmmN, mem (xmm0-7) */
+-                int o = p[i] == 0x66 ? 1 : 0;
+-                if (p[i + o] != 0x0f || p[i + o + 1] != 0x29) break;
+-                int r = (p[i + o + 2] >> 3) & 7;
++            for (;;) {                       /* movaps or movapd %xmmN, mem (xmm0-7), legacy or VEX (vmovaps, vmovapd) */
++                int o, pp, rb = 0, v = vex128_0f(p + i, &pp, &rb);
++                if (v) {
++                    if (pp > 1 || p[i + v] != 0x29) break;
++                    o = v + 1;
++                } else {
++                    o = p[i] == 0x66 ? 1 : 0;
++                    if (p[i + o] != 0x0f || p[i + o + 1] != 0x29) break;
++                    o += 2;
++                }
++                int r = (p[i + o] >> 3) & 7;
+                 if (first < 0) first = r;
+                 else if (r != last + 1) return false;
+                 last = r;
+-                i += o + 2 + modrm_len(p + i + o + 2, 0, &base, &disp);
++                i += o + modrm_len(p + i + o, rb, &base, &disp);
+             }
+             if (first < 0 || last != 7) return false;
+             /* r9 is saved at area+40; the saved GPRs are the ones after the fixed arguments */
+-- 
+2.56.1
+

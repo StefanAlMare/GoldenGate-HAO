@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "hardware": "MacBookPro9,1",
+  "os": "macOS 27.2.1",
+  "build": "26B131",
+  "checkpoint": "2026-12-09T16:52:00+02:00",
+  "evidence_level": "REPORTED_PHYSICAL_SCOPED",
+  "deployable": false,
+  "automatic_activation": false,
+  "system_snapshot": "46C43500-3C25-4BA6-BC7B-3854F0517665",
+  "cryptex": {
+    "revision": "R6E",
+    "os_dmg_sha256": "a7708f623227570d8aafabbb899f4b8500aa02faae1f0e46bc720a2919e28836",
+    "cache_uuid": "65AAF8BC-C21A-3473-8D00-C7D140F89B39",
+    "adapter_sha256_prefix": "ea40049d",
+    "adapter_uuid_prefix": "41549E3B",
+    "with_observer_redirected": false,
+    "with_observer_interposed": false,
+    "slots_reported": 24
+  },
+  "system_hao": {
+    "libhao": "17cf46cb",
+    "upstream": "e0422273b6c78d35b065c903c2342cb3205b5286",
+    "identity": "208e1ed1",
+    "framebuffer": "a2a23150",
+    "ingress": "c79544cf",
+    "objc_gap": "d8c87c04",
+    "lowerer": "50d01dad"
+  },
+  "data": {
+    "definitions": "26B131-4 / 577094c7",
+    "xcode_ls_slice": "r1c + r2 cfe8ce60 + r2b d6d62be4",
+    "ntfs_guard": "r3 / b32050d4",
+    "toolchain": "TOOLCHAIN-DATA r2",
+    "hybridsearchd": "owner-approved disabled; reversible"
+  },
+  "acceptance": {
+    "r5b": {
+      "pass": 36,
+      "fail": 4,
+      "not_verified": 5,
+      "note": "Historical raw acceptance. Four failed probe checks were attributed to cache/disk mismatch; owner physical observations are separate. Overall command ended FAIL due to later network interruption."
+    },
+    "r6e": {
+      "pass": 46,
+      "fail": 6,
+      "not_verified": 6,
+      "note": "Raw R6C acceptance on mounted R6E; instrument checks and genuine CMIO/sharingd/WallpaperAgent failures retained. No full post-R6E matrix claim."
+    }
+  },
+  "aot": {
+    "r4_historical_count": 958,
+    "current_count": "NOT_RECONCILED_AFTER_RUNTIME_CHANGE"
+  },
+  "reported_local": {
+    "counted_interventions": 24,
+    "issues": 55,
+    "reported_candidates_summary": 4,
+    "note": "Not equivalent to canonical registry entries; local inventory includes historical wording and candidate branches."
+  },
+  "candidate_state": {
+    "camera_S2": "qualified not built or installed",
+    "USDZ_08_14": "research only; r7 fails",
+    "ERRBOX_XI": "research only",
+    "07": "not installed"
+  },
+  "protected": {
+    "OCLP_PSP": "reported original",
+    "EFI": "owner-controlled; not read or modified by this export",
+    "Apple_exceptions": "Owner-approved OBJC-GAP load command in x86_64 Spotlight daemons and recorded Xcode LS-SLICE changes; not general permission"
+  },
+  "recovery": {
+    "r5b": "473967BD with Cryptex 1c47f2ca",
+    "previous": "224990E0, AC9DC9AB, 0EAC206B, 3E52E2F0, 90FEAB55, BE08ECE5",
+    "scope": "Historical recovery plan; verify actual paired System/Data/Cryptex before any authorized rollback. 9C25E00B removed by executor. Full coherent recovery not exercised in this audit."
+  },
+  "original_handover": "export/docs/GG-MBP91-Handover-ChatGPT-20261209-R1.md",
+  "source_manifest_warning": "Received registry/GG-MANIFEST-MBP91-R1.json still describes R1 snapshot 90FEAB55; preserve as historical evidence, not current installed or deployment manifest."
+}

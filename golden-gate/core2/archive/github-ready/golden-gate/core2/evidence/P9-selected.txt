@@ -1,0 +1,30 @@
+# Selected lines, not full log. Host redacted.
+# Source: C2-03/GG-C2-PROBE-P9.out
+# Original SHA-256: 8bc0a6fc9a546dbe25b15d9e51fe0400e7d272d89c6fa2d412c39e167e5f9b91
+
+GG-C2-PROBE-P9 CORE2 runtime=e0422273+core2/golden-penryn-r1@9518510(Golden libhao, Penryn rev2) kit_sha256=85498f90112e8420fb974989474e31a02de64ca70a56bc34b7fa185d5120ef2b
+start_utc=2026-12-08T23:00:10Z host=[REDACTED] os=26.7.4/25G429
+T0 traces of earlier probes (P1-P8, collector R1/R2)
+T1 AOT caches made here for every guest binary (revision 2, CPU profile 0)
+  caches=29/29
+T2 Swift: key paths, dynamic casts, metadata with layout strings, Float16 descriptions, async nil
+T3 Swift concurrency: async/await, task groups, actors, continuations, cancellation, native async callers
+T4 Objective-C: metadata, protocols across images, IMPs, blocks (incl. section 5) and bit fields
+T5 revision 2 on this CPU: guest pair16 (pair atomicity, writeback, read-only pages, CMGT .2D) and ro16
+T6 upstream translator tests linked against revision 2, on this CPU's features
+T7 timings on this CPU: the same guests under the P5-P7 runtime and under revision 2 (JIT, best of 2, ms)
+  bench  P5-P7 runtime   ms fib 77.2 pair 216.5 cmgt2d 2.7    jit_declined=2 
+  bench  Golden+Penryn   ms fib 23.0 pair 78.7 cmgt2d 0.6     jit_declined=0 jit_ldp_faults=0 
+T8 x86 census of the boundary (T2-T4, dyld's list) and of the whole dyld shared cache, LZCNT and TZCNT apart
+T9 HAO's own files (revision 2) and the guests' native helpers (Penryn builds: no SSE4.2/POPCNT)
+T10 the Golden patches on this CPU: GENRES (06) against the native oracle, STUB-BINDER-QUIET (07)
+  native oracle: rc=0 73 lines, last: REZ gata viu=0 SFARSIT
+  GENRES jit/all: = native
+  GENRES jit/d: = native
+  GENRES interp/all: = native
+  GENRES aot/all (1 cache files): = native
+  leftovers=0
+  ZERO_TRACES_PASS
+SUMMARY pass=58 fail=0 (expected: pass=58 fail=0)
+RESULT P9 PASS
+end_utc=2026-12-08T23:06:40Z

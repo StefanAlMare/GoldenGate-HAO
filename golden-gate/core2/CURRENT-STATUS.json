@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "platform": "GG-PC-P5Q-Q9300-GTX780Ti",
+  "checkpoint": "2026-12-09T18:25:00+02:00",
+  "source": "archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md",
+  "historical_registry": "archive/source-review/R3/GG-C2-PATCH-REGISTRY.json",
+  "raw_registry_counts": {
+    "issues": 45,
+    "recipes": 12
+  },
+  "automatic_activation": false,
+  "deployable": false,
+  "scope": "selected current state; historical registry retained; no MBP91 ID merging",
+  "issues": [
+    {
+      "id": "GG-C2-ISS-001",
+      "status": "PHYSICAL_RUNTIME_PASS",
+      "title": {
+        "en": "Penryn CPU profile, 58/58 runtime checks under Tahoe",
+        "ro": "Profil CPU Penryn, 58/58 probe runtime sub Tahoe"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-034",
+      "status": "RESOLVED_SCOPED",
+      "title": {
+        "en": "HAO permissions and non-root launch",
+        "ro": "Permisiuni HAO și pornirea proceselor non-root"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-035",
+      "status": "RESOLVED_SCOPED",
+      "title": {
+        "en": "WindowServer Metal ingress/carrier",
+        "ro": "WindowServer, ingress Metal/carrier"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-036",
+      "status": "RESOLVED_SCOPED",
+      "title": {
+        "en": "Classic scheduler, login recovered",
+        "ro": "Planificator clasic, login recuperat"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-033",
+      "status": "RESOLVED_SCOPED",
+      "title": {
+        "en": "USB 2 on no-VT-d platform; owner-applied build-scoped EFI patch",
+        "ro": "USB 2 pe platforma fără VT-d; patch EFI specific buildului aplicat de proprietar"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-037",
+      "status": "OPEN",
+      "title": {
+        "en": "Wi-Fi",
+        "ro": "Wi-Fi"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-038",
+      "status": "DEFERRED",
+      "title": {
+        "en": "FAT/exFAT/NTFS",
+        "ro": "FAT/exFAT/NTFS"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-039",
+      "status": "OPEN",
+      "title": {
+        "en": "Native JavaScriptCore JIT emits AVX",
+        "ro": "JIT JavaScriptCore nativ emite AVX"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-040",
+      "status": "OPEN",
+      "title": {
+        "en": "Performance and indexing",
+        "ro": "Performanță și indexare"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-041",
+      "status": "OPEN",
+      "title": {
+        "en": "Safari Settings crash",
+        "ro": "Crash Configurări Safari"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-042",
+      "status": "OPEN",
+      "title": {
+        "en": "Terminal hang",
+        "ro": "Terminal blocat"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-044",
+      "status": "OPEN",
+      "title": {
+        "en": "ARM64-only app icons / LaunchServices",
+        "ro": "Icoane aplicații doar ARM64 / LaunchServices"
+      }
+    },
+    {
+      "id": "GG-C2-ISS-045",
+      "status": "OPEN",
+      "title": {
+        "en": "xcrun and clang fail after toolchain copy; port runs",
+        "ro": "xcrun și clang eșuează după copiere; port funcționează"
+      }
+    }
+  ],
+  "recipe_states": {
+    "001-005": "Penryn runtime qualified under Tahoe, incorporated into Golden E0 as reported",
+    "006": "owner-reported physical login recovery",
+    "007": "reported applied carrier adaptation",
+    "008": "reported applied HAO permissions",
+    "009": "owner-confirmed USB 2 after EFI change",
+    "010": "prepared / NOT_TESTED",
+    "011": "copied toolchain; port runs; xcrun/clang remain open",
+    "012": "prepared / NOT_TESTED"
+  }
+}

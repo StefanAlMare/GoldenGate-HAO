@@ -1,0 +1,155 @@
+Analysis of sampling hao-r (pid 18403) every 1 millisecond
+Process:         Preview [18403]
+Path:            /Users/*/hao-r
+Load Address:    0x1071a6000
+Identifier:      hao-r
+Version:         0
+Code Type:       X86-64
+Platform:        macOS
+Parent Process:  bash [18084]
+Target Type:     live task (Roots Present)
+
+Date/Time:       2026-12-09 14:27:24.492 +0200
+Launch Time:     2026-12-09 14:25:22.915 +0200
+OS Version:      macOS 27.2.1 (26B131)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         4112K
+Physical footprint (peak):  4112K
+Idle exit:                  untracked
+----
+
+Call graph:
+    16 Thread_390326   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 16 start  (in dyld) + 3253  [0x7ff8186d30f5]
+    +   16 hao_cli_main  (in libhao.dylib) + 7467  [0x1076f7e6b]  main.c:1149
+    +     16 run_guest  (in libhao.dylib) + 915  [0x1076f84f3]  main.c:1463
+    +       16 hao_load_main_image  (in libhao.dylib) + 224  [0x10767aee0]  runtime.c:4220
+    +         16 hao_load_image_fd_cb  (in libhao.dylib) + 32  [0x1076601e0]  macho.c:1516
+    +           16 load_image  (in libhao.dylib) + 7672  [0x10765f688]  macho.c:1933
+    +             16 hao_resume_image_binding  (in libhao.dylib) + 157  [0x107657f8d]  macho.c:968
+    +               16 hao_resolve_import  (in libhao.dylib) + 91  [0x10767b04b]  runtime.c:5741
+    +                 16 dep_handle  (in libhao.dylib) + 152  [0x10767ccc8]  runtime.c:5393
+    +                   16 open_library  (in libhao.dylib) + 692  [0x107685814]  runtime.c:5327
+    +                     16 for_each_candidate  (in libhao.dylib) + 352  [0x10767c860]  runtime.c:4332
+    +                       16 try_candidate  (in libhao.dylib) + 828  [0x107685c2c]  runtime.c:5180
+    +                         16 hao_dsc_usd_closure  (in libhao.dylib) + 478  [0x1076669ae]  dsc.c:2003
+    +                           16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                             16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                               16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                 16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                   16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                     16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                       16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                         16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                           16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                             16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                               16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                 16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                   16 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                     15 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                     ! 14 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                     ! : 12 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                     ! : | 9 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                     ! : | + 8 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                     ! : | + ! 6 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                     ! : | + ! : 4 usd_reaches  (in libhao.dylib) + 380  [0x107666bfc]  dsc.c:1976
+    +                                                     ! : | + ! : | 4 bsearch  (in libsystem_c.dylib) + 57  [0x7ff8187c8ee7]
+    +                                                     ! : | + ! : |   3 _platform_strcmp  (in libsystem_platform.dylib) + 90,227,...  [0x10728997a,0x107289a03,...]
+    +                                                     ! : | + ! : |   1 usd_ix_cmp  (in libhao.dylib) + 0  [0x107666a70]  dsc.c:1948
+    +                                                     ! : | + ! : 2 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                     ! : | + ! :   2 usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+    +                                                     ! : | + ! :     2 usd_reaches  (in libhao.dylib) + 380  [0x107666bfc]  dsc.c:1976
+    +                                                     ! : | + ! :       1 bsearch  (in libsystem_c.dylib) + 57  [0x7ff8187c8ee7]
+    +                                                     ! : | + ! :       + 1 _platform_strcmp  (in libsystem_platform.dylib) + 27  [0x10728993b]
+    +                                                     ! : | + ! :       1 bsearch  (in libsystem_c.dylib) + 48  [0x7ff8187c8ede]
+    +                                                     ! : | + ! 2 usd_reaches  (in libhao.dylib) + 380  [0x107666bfc]  dsc.c:1976
+    +                                                     ! : | + !   2 bsearch  (in libsystem_c.dylib) + 57  [0x7ff8187c8ee7]
+    +                                                     ! : | + !     2 _platform_strcmp  (in libsystem_platform.dylib) + 19,221  [0x107289933,0x1072899fd]
+    +                                                     ! : | + 1 usd_reaches  (in libhao.dylib) + 380  [0x107666bfc]  dsc.c:1976
+    +                                                     ! : | +   1 bsearch  (in libsystem_c.dylib) + 57  [0x7ff8187c8ee7]
+    +                                                     ! : | +     1 _platform_strcmp  (in libsystem_platform.dylib) + 218  [0x1072899fa]
+    +                                                     ! : | 3 usd_reaches  (in libhao.dylib) + 380  [0x107666bfc]  dsc.c:1976
+    +                                                     ! : |   3 bsearch  (in libsystem_c.dylib) + 57  [0x7ff8187c8ee7]
+    +                                                     ! : |     3 _platform_strcmp  (in libsystem_platform.dylib) + 10,176,...  [0x10728992a,0x1072899d0,...]
+    +                                                     ! : 1 usd_reaches  (in libhao.dylib) + 305  [0x107666bb1]  dsc.c:1973
+    +                                                     ! : | 1 _platform_memchr$VARIANT$Base  (in libsystem_platform.dylib) + 181  [0x1072902f5]
+    +                                                     ! : 1 usd_reaches  (in libhao.dylib) + 380  [0x107666bfc]  dsc.c:1976
+    +                                                     ! :   1 bsearch  (in libsystem_c.dylib) + 57  [0x7ff8187c8ee7]
+    +                                                     ! :     1 _platform_strcmp  (in libsystem_platform.dylib) + 233  [0x107289a09]
+    +                                                     ! 1 usd_reaches  (in libhao.dylib) + 380  [0x107666bfc]  dsc.c:1976
+    +                                                     !   1 bsearch  (in libsystem_c.dylib) + 57  [0x7ff8187c8ee7]
+    +                                                     !     1 usd_ix_cmp  (in libhao.dylib) + 10  [0x107666a7a]  dsc.c:1948
+    +                                                     1 usd_reaches  (in libhao.dylib) + 380  [0x107666bfc]  dsc.c:1976
+    +                                                       1 bsearch  (in libsystem_c.dylib) + 57  [0x7ff8187c8ee7]
+    +                                                         1 _platform_strcmp  (in libsystem_platform.dylib) + 186  [0x1072899da]
+    16 Thread_390330
+      16 thread_start  (in libsystem_pthread.dylib) + 15  [0x1072a886f]
+        16 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x1072acd89]
+          16 bridge_periodic  (in libhao.dylib) + 63  [0x1076546cf]  bridge.c:2194
+            16 sleep  (in libsystem_c.dylib) + 41  [0x7ff8187db336]
+              16 nanosleep  (in libsystem_c.dylib) + 199  [0x7ff8187d018c]
+                16 __semwait_signal  (in libsystem_kernel.dylib) + 10  [0x1073a85ee]
+
+Total number in stack (recursive counted multiple, when >=5):
+        21       usd_reaches  (in libhao.dylib) + 408  [0x107666c18]  dsc.c:1976
+        8       bsearch  (in libsystem_c.dylib) + 57  [0x7ff8187c8ee7]
+        8       usd_reaches  (in libhao.dylib) + 380  [0x107666bfc]  dsc.c:1976
+        7       _platform_strcmp  (in libsystem_platform.dylib) + 0  [0x107289920]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __semwait_signal  (in libsystem_kernel.dylib)        16
+        _platform_strcmp  (in libsystem_platform.dylib)        12
+
+Binary Images:
+       0x1071a6000 -        0x1071a66c3 +hao-r (0) <49F7B3F3-700C-31E5-9D9C-B10748068E90> /Users/*/hao-r
+       0x1071c4000 -        0x1071d4dfb +libhao_identity.dylib (0) <78949B91-044D-3AAD-A43B-B89EEB5E51C4> /Users/*/libhao_identity.dylib
+       0x107289000 -        0x107292f71  libsystem_platform.dylib (402.40.3) <A56D7146-1C96-3BB9-9FE4-7FA8B6A66C69> /usr/lib/system/libsystem_platform.dylib
+       0x1072a7000 -        0x1072b2f07  libsystem_pthread.dylib (553.40.2) <A17136CE-9E4F-3F75-B5F3-5E69724BABC3> /usr/lib/system/libsystem_pthread.dylib
+       0x10730a000 -        0x107310137  swift.thunks (0) <BE268C1A-63E9-3B84-841C-7400E4A39E72> /usr/lib/hao/if/swift.thunks
+       0x1073a5000 -        0x1073e474f  libsystem_kernel.dylib (13432.41.4) <7C05B244-CDE5-3C39-83AB-59559F7940AE> /usr/lib/system/libsystem_kernel.dylib
+       0x10764a000 -        0x107a715ef +libhao.dylib (0) <958B14BA-95F8-357A-9928-5662D7615308> /Users/*/libhao.dylib
+    0x7ff81864f000 -     0x7ff818691ddb  libobjc.A.dylib (973.1) <E6FFDA98-360B-399E-801C-FB42CBA208D6> /usr/lib/libobjc.A.dylib
+    0x7ff818692000 -     0x7ff8186b2eb9  libdyld.dylib (27104) <33F53D54-1ED5-30FE-9ED2-75F1D0857C91> /usr/lib/system/libdyld.dylib
+    0x7ff8186b3000 -     0x7ff818762117  dyld (1.0.0 - 27104) <2D6E2E57-1C1C-3595-86A9-363187DB4C00> /usr/lib/dyld
+    0x7ff8187af000 -     0x7ff8187c03c9  libsystem_notify.dylib (368.40.2) <EA8A8B38-2624-39D0-80E9-848D7461473F> /usr/lib/system/libsystem_notify.dylib
+    0x7ff8187c1000 -     0x7ff81884ab7f  libsystem_c.dylib (1786.40.6) <710E7A8A-45AE-3A1E-AD5F-BAAC223C3DEE> /usr/lib/system/libsystem_c.dylib
+    0x7ff81a14f000 -     0x7ff81a1a4df1  libsystem_malloc.dylib (886.41.1) <1D3CF470-93A2-34FF-9E2D-4E8F78412758> /usr/lib/system/libsystem_malloc.dylib
+    0x7ff81a1a5000 -     0x7ff81a1af889  libsystem_darwin.dylib (1786.40.6) <5A111E89-22A8-34DC-A58D-51DDFC061690> /usr/lib/system/libsystem_darwin.dylib
+    0x7ff81d04e000 -     0x7ff81d0a0df5  libxpc.dylib (3298.40.28) <E44ECAD4-14F7-3A4C-A6BE-CA0E476000A8> /usr/lib/system/libxpc.dylib
+    0x7ff81d0a1000 -     0x7ff81d16ccef  libcorecrypto.dylib (2109.40.22) <5803BC67-05A0-3C1A-94B7-B1394FD3C6BE> /usr/lib/system/libcorecrypto.dylib
+    0x7ff81d16d000 -     0x7ff81d19ae57  libsystem_info.dylib (603.40.2) <ADC93443-A840-34F3-B0B8-6A23DC6D9F1E> /usr/lib/system/libsystem_info.dylib
+    0x7ff81d19b000 -     0x7ff81d1b20e5  libc++abi.dylib (2200.32) <6B6B495C-EBF6-33F6-A36D-F0F0ABF49B48> /usr/lib/libc++abi.dylib
+    0x7ff81d848000 -     0x7ff81d84e2db  libsystem_coreservices.dylib (203.1.1) <4A41E387-79A0-33C0-A103-493F71E95412> /usr/lib/system/libsystem_coreservices.dylib
+    0x7ff81d9a6000 -     0x7ff81d9c61c1  libsystem_trace.dylib (1966.40.15.0.2) <32232699-295E-3396-BE4C-5573EEF28F16> /usr/lib/system/libsystem_trace.dylib
+    0x7ff81d9c7000 -     0x7ff81d9ca577  libsystem_blocks.dylib (98.1) <BC6C0344-0CE1-32EB-840F-60228983F927> /usr/lib/system/libsystem_blocks.dylib
+    0x7ff81d9cb000 -     0x7ff81da128e9  libdispatch.dylib (1605.40.4) <EBEC2F3F-D8B6-3938-A805-AC599EA93DC5> /usr/lib/system/libdispatch.dylib
+    0x7ff81da1d000 -     0x7ff81da1fda3  libsystem_featureflags.dylib (111) <B35765D4-6F0B-3EEA-9237-9A1C216D8489> /usr/lib/system/libsystem_featureflags.dylib
+    0x7ff81da20000 -     0x7ff81daae68d  libc++.1.dylib (2200.32) <9187FE19-587D-3005-A745-F5BF0630DBDA> /usr/lib/libc++.1.dylib
+    0x7ff822dee000 -     0x7ff822e28d2f  libsystem_containermanager.dylib (833.40.18.0.1) <92D6EC07-2BA8-3764-90E4-FCBF1E2EEB72> /usr/lib/system/libsystem_containermanager.dylib
+    0x7ff8234b6000 -     0x7ff8234ccf9d  libsystem_asl.dylib (409.40.3) <9C587EB3-1432-3C08-A274-16A749A11039> /usr/lib/system/libsystem_asl.dylib
+    0x7ff82990b000 -     0x7ff829924bad  libsystem_networkextension.dylib (2365.40.3.0.2) <B549336E-7795-37C7-A350-B5B45B4FACEB> /usr/lib/system/libsystem_networkextension.dylib
+    0x7ff82a176000 -     0x7ff82a17d615  libsystem_sandbox.dylib (3051.41.1) <D7A77471-EB12-3F7D-86D9-2A8EE03902FD> /usr/lib/system/libsystem_sandbox.dylib
+    0x7ff82c375000 -     0x7ff82c37cafd  libsystem_symptoms.dylib (2394.40.17) <91D470E5-5A87-36B8-BEF6-84E2B2E9473B> /usr/lib/system/libsystem_symptoms.dylib
+    0x7ff834fba000 -     0x7ff834fbd861  libsystem_configuration.dylib (1453.40.1) <40775B1B-1812-32D7-AD7D-EAB081A51806> /usr/lib/system/libsystem_configuration.dylib
+    0x7ff92e2cb000 -     0x7ff92e2d3693  libsystem_dnssd.dylib (3111.40.45) <3A978BEB-6F40-3864-BE38-6D3EB5E8C1D1> /usr/lib/system/libsystem_dnssd.dylib
+    0x7ff93460f000 -     0x7ff934611d95  libquarantine.dylib (217.40.5) <05B0BD81-7F1C-3C7C-89B3-770B719919CE> /usr/lib/system/libquarantine.dylib
+    0x7ff935fd7000 -     0x7ff935fe2d85  libcopyfile.dylib (260.40.4) <31C76BC0-92DD-3572-9286-79838175EB57> /usr/lib/system/libcopyfile.dylib
+    0x7ff939bfb000 -     0x7ff939c025dd  libRosetta.dylib (385) <0F0B58F6-CFF7-37B5-9D84-DBB6ACC4CB5C> /usr/lib/libRosetta.dylib
+    0x7ffc2044d000 -     0x7ffc20452451  libffi.dylib (40) <D60A5DD8-03B2-30E1-A9B8-5E002EEA5F23> /usr/lib/libffi.dylib
+    0x7ffe31763000 -     0x7ffe31764bad  libSystem.B.dylib (1359.40.3) <5309B2D9-A789-3925-BF98-CF2ABD793605> /usr/lib/libSystem.B.dylib
+    0x7ffe3351f000 -     0x7ffe33524005  libcache.dylib (95) <BCCC3217-578B-3D2E-887F-5E2E9466DDFE> /usr/lib/system/libcache.dylib
+    0x7ffe33525000 -     0x7ffe33530ebb  libcommonCrypto.dylib (600041.40.3) <5AFFAEBD-C396-331A-8E15-AC7EDFBAA962> /usr/lib/system/libcommonCrypto.dylib
+    0x7ffe33531000 -     0x7ffe33538b01  libcompiler_rt.dylib (103.4) <F94835EC-07D5-3BFB-99E9-ED1778BE007C> /usr/lib/system/libcompiler_rt.dylib
+    0x7ffe336ae000 -     0x7ffe336aeb3f  libkeymgr.dylib (31) <92D401E2-0EA2-330B-A835-3EE93EBFBA21> /usr/lib/system/libkeymgr.dylib
+    0x7ffe336c7000 -     0x7ffe336ca643  libmacho.dylib (27104) <46160A3F-519F-3476-ACAF-4697B3D42833> /usr/lib/system/libmacho.dylib
+    0x7ffe336cb000 -     0x7ffe336cd795  libremovefile.dylib (96.40.3) <4D74A0CA-BD27-30BA-AEC8-643D46CA16EE> /usr/lib/system/libremovefile.dylib
+    0x7ffe336ce000 -     0x7ffe336d3123  libsystem_collections.dylib (1786.40.6) <D0594178-9BEB-39D0-83FB-D800FF8CFF19> /usr/lib/system/libsystem_collections.dylib
+    0x7ffe336d4000 -     0x7ffe336d800d  libsystem_darwindirectory.dylib (129.0.1) <B42B063A-9B5A-38A3-A351-CDB588F939CC> /usr/lib/system/libsystem_darwindirectory.dylib
+    0x7ffe336d9000 -     0x7ffe336e44fb  libsystem_eligibility.dylib (446.41.1) <3E527FDC-ECF3-33EB-89A5-576A831E7B86> /usr/lib/system/libsystem_eligibility.dylib
+    0x7ffe336e5000 -     0x7ffe3375d583  libsystem_m.dylib (3326.40.2) <86EC70BF-AB53-3FDF-8D2C-E06F9C837E17> /usr/lib/system/libsystem_m.dylib
+    0x7ffe3375e000 -     0x7ffe33767d0f  libsystem_sanitizers.dylib (32) <6071CDAF-3271-3DCA-A6B7-78EE1372BFEA> /usr/lib/system/libsystem_sanitizers.dylib
+    0x7ffe33768000 -     0x7ffe3376b013  libsystem_secinit.dylib (182.40.2) <9BC65BF3-CE13-38B7-AD87-E7C5C2099895> /usr/lib/system/libsystem_secinit.dylib
+    0x7ffe3376c000 -     0x7ffe3376ca5d  libsystem_trial.dylib (511.1.2) <104950B3-B010-39B4-9583-36D11DD51B26> /usr/lib/system/libsystem_trial.dylib
+    0x7ffe3376e000 -     0x7ffe33776857  libunwind.dylib (2200.5) <B7762A90-D9C7-3077-911E-BBEE7D23E050> /usr/lib/system/libunwind.dylib

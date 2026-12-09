@@ -68,3 +68,7 @@ K1c a fost acceptată separat pe MacBookPro9,1; handoverul K1c nu identifică ac
 - [macFUSE](https://github.com/macfuse/macfuse) 5.5.0 și [NTFS-3G prin MacPorts](https://ports.macports.org/port/ntfs-3g/): dependențe terțe, nu cod propriu Golden Gate. Injecția EFI controlată de proprietar și integrarea montării BOOTCAMP sunt raportate fizic; nu repară generic AuxKC x86_64. Fără redistribuirea binarelor și EFI personal.
 
 Toate validările externe rămân distincte de rezultatele locale R4.
+
+## 9 decembrie — direcții pentru următoarea calificare
+
+[OpenUSD — inițializarea Darwin](https://github.com/PixarAnimationStudios/OpenUSD/blob/9b0c13b2efa6233c8a4a4af411833628c5435bde/pxr/base/arch/attributes.cpp): referință de cercetare USDZ, nu import sau reparație fizică. [Moon Tran — stivă guest](https://github.com/minhnhan-tran/macOS27-HacktinMac/commit/77f71d5494c0ee765e6aec5d106c88fb1238c5fa) și [Reims — martor arhitectură](https://github.com/steelbrain/reims-vgpu/commit/cba8614710103a4bdff4e81647c05630126949f7): referințe de diagnostic, fără import automat. Core 2 reutilizează lecțiile MBP9,1, cu calificare separată. [Cercetare R6E](../build-e/r6e-source/RESEARCH.ro.md) · [Core 2](../core2/README.ro.md).

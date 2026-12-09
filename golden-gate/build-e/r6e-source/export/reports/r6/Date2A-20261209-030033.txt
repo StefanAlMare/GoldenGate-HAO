@@ -1,0 +1,245 @@
+GG_ETAPA2A_DATE start 2026-12-09 03:00:34 · țintă user@MBP91-TEST.local
+pornit: 2026-12-09 01:18:37 · build 26B131 · snapshot 46C43500-3C25-4BA6-BC7B-3854F0517665
+=== A. GG-ISS-028: garda GLPIN de la pornire, pe procese
+  linii GG_E_GLPIN: 0
+--- cmio pid 175 (2026-12-09 01:20:30 → 2026-12-09 01:33:33):     1501 linii; imaginile care au scris în jurnal:
+   104 (65AAF8BC-C21A-3473-8D00-C7D140F89B39)
+    17 (libGGKeplerFramebuffer.dylib)
+  liniile GG_E_ (ordinea în timp):
+    2026-12-09 01:32:18.271 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_LIFECYCLE_REGISTERED
+    2026-12-09 01:32:18.271 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=1 intel_hooked=2 intel_ad
+    2026-12-09 01:32:18.275 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=MTLIGAccelDevice
+    2026-12-09 01:32:18.275 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD armed lifecycle=1 drivers=1 segments=4 devices=1 heaps=0
+    2026-12-09 01:32:18.276 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_BUFCOH hooked device=MTLIGAccelDevice
+    2026-12-09 01:32:18.279 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_BUFCOH armed lifecycle=1 cap=262144 devices=1 buffers=0 blits=0
+    2026-12-09 01:32:18.283 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+    2026-12-09 01:32:18.283 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+    2026-12-09 01:32:18.286 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_DSGUARD armed r3 pass_force=0 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+    2026-12-09 01:32:18.290 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_CPUGUARD hooked texture=MTLIGAccelTexture paths=2222
+    2026-12-09 01:32:18.293 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_CPUGUARD armed r1 lifecycle=1 drivers=1 segments=4 textures=1
+    2026-12-09 01:32:18.315 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD observed heap=NVMTLHeap
+    2026-12-09 01:32:18.317 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_BUFCOH guarded blit=NVMTLBlitCommandEncoder_KEPLER_A
+    2026-12-09 01:32:18.317 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_ENCODER_HOOKS NVMTLDevice
+    2026-12-09 01:32:18.317 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=NVMTLDevice
+    2026-12-09 01:32:18.317 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_BUFCOH hooked device=NVMTLDevice
+    2026-12-09 01:32:18.318 Df com.apple.cmio.registerassistantservice[175:2f17] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_DSGUARD hooked device=NVMTLDevice paths=2222
+  primele linii ale driverelor GL/CL și OpenGL:
+--- cmio pid 1976 (2026-12-09 01:33:28 → 2026-12-09 02:17:34):      954 linii; imaginile care au scris în jurnal:
+    78 (65AAF8BC-C21A-3473-8D00-C7D140F89B39)
+    17 (libGGKeplerFramebuffer.dylib)
+  liniile GG_E_ (ordinea în timp):
+    2026-12-09 02:17:05.010 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_LIFECYCLE_REGISTERED
+    2026-12-09 02:17:05.011 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=1 intel_hooked=2 intel_a
+    2026-12-09 02:17:05.017 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=MTLIGAccelDevice
+    2026-12-09 02:17:05.017 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD armed lifecycle=1 drivers=1 segments=4 devices=1 heaps=0
+    2026-12-09 02:17:05.018 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_BUFCOH hooked device=MTLIGAccelDevice
+    2026-12-09 02:17:05.021 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_BUFCOH armed lifecycle=1 cap=262144 devices=1 buffers=0 blits=0
+    2026-12-09 02:17:05.027 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_DSGUARD hooked device=MTLIGAccelDevice paths=2222
+    2026-12-09 02:17:05.027 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_DSGUARD hooked commandbuffer=MTLIGAccelCommandBuffer paths=22
+    2026-12-09 02:17:05.030 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_DSGUARD armed r3 pass_force=0 lifecycle=1 drivers=1 segments=4 devices=1 commandbuffers=1
+    2026-12-09 02:17:05.034 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_CPUGUARD hooked texture=MTLIGAccelTexture paths=2222
+    2026-12-09 02:17:05.037 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_CPUGUARD armed r1 lifecycle=1 drivers=1 segments=4 textures=1
+    2026-12-09 02:17:05.047 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD observed heap=NVMTLHeap
+    2026-12-09 02:17:05.050 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_BUFCOH guarded blit=NVMTLBlitCommandEncoder_KEPLER_A
+    2026-12-09 02:17:05.050 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_KEPLER_ENCODER_HOOKS NVMTLDevice
+    2026-12-09 02:17:05.050 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_TEXGUARD hooked device=NVMTLDevice
+    2026-12-09 02:17:05.050 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_BUFCOH hooked device=NVMTLDevice
+    2026-12-09 02:17:05.050 Df com.apple.cmio.registerassistantservice[1976:7d04] (libGGKeplerFramebuffer.dylib) GG_E_KEPLER GG_DSGUARD hooked device=NVMTLDevice paths=2222
+  primele linii ale driverelor GL/CL și OpenGL:
+  rulează acum: 7031 /System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/com.apple.cmio.registerassistantservice
+=== B. Căderile oaspetelui HAO în joburi Swift Concurrency
+--- WallpaperAgent pid 578:       79 linii în ultimul minut; sursele:
+    69 (65AAF8BC-C21A-3473-8D00-C7D140F89B39)
+  ultimele 45 de linii lizibile:
+    2026-12-09 01:25:24.226 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.253 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.263 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.351 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.362 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.418 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.428 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.466 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.588 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.596 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.620 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.647 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:24.661 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:26.157 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:26.165 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:26.199 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:26.217 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:26.267 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:26.273 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.606 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.613 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.675 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.681 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.715 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.732 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.840 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.851 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.856 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.887 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:27.894 A  WallpaperAgent[578:2394] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:28.031 A  WallpaperAgent[578:3068] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:28.063 A  WallpaperAgent[578:3068] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:28.168 A  WallpaperAgent[578:3068] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:28.176 A  WallpaperAgent[578:3068] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:28.255 A  WallpaperAgent[578:3068] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:28.263 A  WallpaperAgent[578:3068] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:25:44.792 Df WallpaperAgent[578:1350] [com.apple.wallpaper:agent] Remote process 984:2581 attempting to connect
+    2026-12-09 01:25:44.792 Df WallpaperAgent[578:1350] [com.apple.wallpaper:agent] <compose failure [shared UUID]>
+    2026-12-09 01:25:44.792 Df WallpaperAgent[578:1350] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:25:44.792 Df WallpaperAgent[578:1350] [com.apple.wallpaper:agent] <compose failure [shared UUID]>
+    2026-12-09 01:25:44.792 Df WallpaperAgent[578:3068] [com.apple.wallpaper:agent] <compose failure [shared UUID]>
+    2026-12-09 01:25:44.836 Df WallpaperAgent[578:1350] [com.apple.wallpaper:agent] <compose failure [shared UUID]>
+    2026-12-09 01:25:44.836 Df WallpaperAgent[578:1350] [com.apple.wallpaper:agent] <compose failure [shared UUID]>
+    2026-12-09 01:25:44.865 Df WallpaperAgent[578:3068] [com.apple.wallpaper:agent] <compose failure [shared UUID]>
+    2026-12-09 01:25:44.865 Df WallpaperAgent[578:3068] [com.apple.wallpaper:agent] <compose failure [shared UUID]>
+--- findmylocateagent pid 6877:      518 linii în ultimul minut; sursele:
+    64 (65AAF8BC-C21A-3473-8D00-C7D140F89B39)
+  ultimele 45 de linii lizibile:
+    2026-12-09 02:15:58.489 A  findmylocateagent[6877:1bab2] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 02:15:58.489 Df findmylocateagent[6877:1babd] [com.apple.findmy.findmylocateagent:settingsService] Added settings session XPCClient(bundle=com.apple.sharingd, id=B04464D1-04F4-4E21-BE20-D9C65A6E9160)
+    2026-12-09 02:15:58.489 Df findmylocateagent[6877:1babd] [com.apple.findmy.findmylocateagent:settingsService] Added settings session XPCClient(bundle=com.apple.rapportd, id=23F40EDD-62C8-4880-A09E-BC3B82632A8F)
+    2026-12-09 02:15:58.489 Df findmylocateagent[6877:1babd] [com.apple.findmy.findmylocateagent:settingsService] activeLocationSharingDevice cached: false
+    2026-12-09 02:15:58.489 Df findmylocateagent[6877:1bacb] [com.apple.findmy.findmylocateagent:FriendshipService] Added friendship session XPCClient(bundle=com.apple.imagent, id=683E42C5-AED7-4883-9BB6-29F018EE3CA1)
+    2026-12-09 02:15:58.492 Df findmylocateagent[6877:1bacd] [com.apple.findmy.findmylocateagent:settingsService] SettingsService: send meDevice Update to all clients:
+    clients[1]: [XPCClient(bundle=com.apple.icloud.searchpartyuseragent, id=7756FC54-349D-4262-99DA-FC3DA4FBCF88)]
+    updates:<mask.hash: 'VyKvcFbdWBsqKUGMtwPktA=='>
+    2026-12-09 02:15:58.492 Df findmylocateagent[6877:1bacb] [com.apple.findmy.findmylocateagent:settingsService] verifyDataManagerStatus() DataManager is ready
+    2026-12-09 02:15:58.493 Df findmylocateagent[6877:1ba8b] [com.apple.findmy.findmylocateagent:settingsService] verifyDataManagerStatus() DataManager is ready
+    2026-12-09 02:15:58.493 Df findmylocateagent[6877:1babd] [com.apple.findmy.findmylocateagent:LocalStorageService] LocalStorage Service read all server settings
+    2026-12-09 02:15:58.494 Df findmylocateagent[6877:1babd] [com.apple.findmy.findmylocateagent:settingsService] [reverseXPC] sending preferencesUpdate to XPCClient(bundle=com.apple.icloud.searchpartyuseragent, id=7756FC54-349D-4262-
+    2026-12-09 02:15:58.496 Df findmylocateagent[6877:1ba8a] [com.apple.findmy.findmylocateagent:DataManager] registerExpiryAlarmHandler()
+    2026-12-09 02:15:58.499 Df findmylocateagent[6877:1ba8a] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) <compose failure [shared UUID]>
+    2026-12-09 02:15:58.499 Df findmylocateagent[6877:1ba8a] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.499 Df findmylocateagent[6877:1bacb] [com.apple.findmy.findmylocateagent:LocalStorageService] LocalStorage Service read all devices
+    2026-12-09 02:15:58.500 Df findmylocateagent[6877:1ba8a] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.500 Df findmylocateagent[6877:1ba8a] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.500 Df findmylocateagent[6877:1ba8a] [com.apple.corespotlight:default] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.502 Df findmylocateagent[6877:1bab1] [com.apple.findmy.FindMyStorage:database] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.503 Df findmylocateagent[6877:1babd] [com.apple.findmy.findmylocateagent:settingsService] [reverseXPC] sent preferencesUpdate to XPCClient(bundle=com.apple.icloud.searchpartyuseragent, id=7756FC54-349D-4262-99D
+    2026-12-09 02:15:58.503 A  findmylocateagent[6877:1bab1] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 02:15:58.505 Df findmylocateagent[6877:1bab3] [com.apple.findmy.FindMyStorage:database] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.505 A  findmylocateagent[6877:1bab3] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 02:15:58.509 A  findmylocateagent[6877:1ba8a] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 02:15:58.509 Df findmylocateagent[6877:1bab3] [com.apple.findmy.framework.FindMyCloudKit:cloudKit] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.509 Df findmylocateagent[6877:1bab2] [com.apple.findmy:xpcSessionManager] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.509 Df findmylocateagent[6877:1bab2] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.510 Df findmylocateagent[6877:1ba89] [com.apple.findmy.findmylocateagent:settingsService] startMonitoringPreferencesChangeForClient(): Keep SettingsConnection active
+    2026-12-09 02:15:58.511 A  findmylocateagent[6877:1ba89] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 02:15:58.512 Df findmylocateagent[6877:1ba89] [com.apple.cloudkit:OP] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.512 Df findmylocateagent[6877:1bab3] [com.apple.findmy.findmylocateagent:settingsService] Added settings session XPCClient(bundle=com.apple.remindd, id=77D56DBD-8465-4C1E-AB49-D8725C306ACA)
+    2026-12-09 02:15:58.513 A  findmylocateagent[6877:1bacd] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 02:15:58.513 Df findmylocateagent[6877:1bacd] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.514 Df findmylocateagent[6877:1bab3] [com.apple.findmy.findmylocateagent:DataManager] Monitoring AccountState stream
+    2026-12-09 02:15:58.514 Df findmylocateagent[6877:1bacd] [com.apple.findmy:ReferenceClock] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.515 Df findmylocateagent[6877:1ba89] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.515 Df findmylocateagent[6877:1bab2] [com.apple.findmy.findmylocateagent:LocalStorageStore] LocalStorage.db is good
+    2026-12-09 02:15:58.515 Df findmylocateagent[6877:1bab2] [com.apple.findmy.findmylocateagent:LocalStorageService] There's no localDB migration performed, not force refreshClient
+    2026-12-09 02:15:58.516 Df findmylocateagent[6877:1bab2] [com.apple.findmy.FindMyDaemonSupport:daemon] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.516 A  findmylocateagent[6877:1bab2] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 02:15:58.516 Df findmylocateagent[6877:1ba89] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 02:15:58.516 Df findmylocateagent[6877:1bab2] [com.apple.findmy.findmylocateagent:settingsService] startMonitoringPreferencesChangeForClient(): Keep SettingsConnection active
+    2026-12-09 02:15:58.516 Df findmylocateagent[6877:1bab3] [com.apple.findmy.findmylocateagent:DataManager] Account is available
+    2026-12-09 02:15:58.517 Df findmylocateagent[6877:1bab3] [com.apple.findmy.findmylocateagent:DataManager] Already initialized.
+  ls: /private/var/log/hao/user/501: Permission denied
+  ls: fts_read: Permission denied
+  /private/var/log/hao:
+  total 0
+=== C. MTLCompilerService (Vremea) · GeForceAIRPlugin · versiunea AIR
+  rapoarte MTLCompilerService de la pornire:        9
+  MTLCompilerService-2026-12-09-013757.ips "coalitionName" : "com.apple.weather"
+  MTLCompilerService-2026-12-09-013759.ips "coalitionName" : "com.apple.weather"
+  MTLCompilerService-2026-12-09-013801.000.ips "coalitionName" : "com.apple.weather"
+  MTLCompilerService-2026-12-09-013801.ips "coalitionName" : "com.apple.weather"
+  MTLCompilerService-2026-12-09-013803.ips "coalitionName" : "com.apple.weather"
+  MTLCompilerService-2026-12-09-013808.ips "coalitionName" : "com.apple.weather"
+  MTLCompilerService-2026-12-09-013813.000.ips "coalitionName" : "com.apple.weather"
+  MTLCompilerService-2026-12-09-013813.ips "coalitionName" : "com.apple.weather"
+  MTLCompilerService-2026-12-09-013815.ips "coalitionName" : "com.apple.weather"
+  total 10752
+  drwxr-xr-x  4 root  wheel      128 Dec  2 18:33 .
+  drwxr-xr-x  8 root  wheel      256 Dec  2 18:33 ..
+  -rwxr-xr-x  1 root  wheel    41744 Dec  2 18:33 GeForceAIRPlugin
+  -rwxr-xr-x  1 root  wheel  5459792 Dec  2 18:33 GeForceAIRPlugin_real.dylib
+  GeForceAIRPlugin sha=bcb45dc429a7 arch=x86_64
+      	/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin (compatibility version 0.0.0, current version 0.0.0)
+      	/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib (compatibility version 0.0.0, current version 0.0.0, reexport)
+      	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+  GeForceAIRPlugin_real.dylib sha=062ce12e7f29 arch=x86_64
+      	/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib (compatibility version 0.0.0, current version 0.0.0)
+      	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.11)
+      	/System/Library/Frameworks/Metal.framework/Versions/A/Metal (compatibility version 1.0.0, current version 257.24.0)
+      	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 56.0.0)
+      	/System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator (compatibility version 1.0.0, current version 1.0.0)
+      	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+      	/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libLLVM.dylib (compatibility version 1.0.0, current version 3802.6.8)
+      	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1200.3.0)
+  Identifier=com.apple.GeForceAIRPlugin
+  CodeDirectory v=20400 size=403 flags=0x0(none) hashes=6+3 location=embedded
+  TeamIdentifier=not set
+    str: /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libLLVM.dylib
+    str: /System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib
+    str: /System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTLCompilerHelper.dylib
+    "CFBundleIdentifier" => "com.apple.GeForceAIRPlugin"
+    "CFBundleInfoDictionaryVersion" => "6.0"
+    "CFBundleShortVersionString" => "16.0.14"
+    "CFBundleVersion" => "16.0.0"
+  Vremea: /Volumes/2012/System/Applications/Weather.app x86_64 arm64e
+  jurnal 01:37:40–01:38:10:     3738 linii; cele despre compilare:
+    2026-12-09 01:37:40.335 Df Weather[2422:a215] [com.apple.weather:VFX] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.342 Df Weather[2422:a359] [com.apple.weather:VFX] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.390 Df Weather[2422:a359] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.390 Df Weather[2422:a359] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.390 Df Weather[2422:a529] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.390 Df Weather[2422:a354] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.391 Df Weather[2422:a529] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.391 Df Weather[2422:a529] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.391 Df Weather[2422:a359] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.391 Df Weather[2422:a354] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.784 Df Weather[2422:a215] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.787 Df Weather[2422:a215] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:37:40.788 Df Weather[2422:a215] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.119 Df Weather[2422:a359] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.119 Df Weather[2422:a359] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.123 Df Weather[2422:a359] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.133 Df Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.134 Df Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.134 E  Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.134 Df Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.137 Df Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.137 E  Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.462 Df Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.462 E  Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.462 E  Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.464 Df Weather[2422:a359] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.464 Df Weather[2422:a529] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.466 Df Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.466 E  Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.466 E  Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.468 Df Weather[2422:a529] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.469 Df Weather[2422:a529] [com.apple.AppleMediaServices:accounts] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.469 Df Weather[2422:a529] [com.apple.AppleMediaServices:accounts] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.470 Df Weather[2422:a529] [com.apple.AppleMediaServices:accounts] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.470 Df Weather[2422:a40f] [com.apple.AppleMediaServices:accounts] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.470 Df Weather[2422:a40f] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.471 Df Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.471 Df Weather[2422:a529] [com.apple.AppleMediaServices:bag] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.471 Df Weather[2422:a529] [com.apple.network:activity] <compose failure [shared UUID]>
+    2026-12-09 01:37:41.471 Df Weather[2422:a433] [com.apple.weather:Analytics] <compose failure [shared UUID]>
+=== D. USDZ / CXXSTR-VEC: refuzurile HAO de la pornire (toate procesele)
+  înregistrări de refuz: 1
+     1  | 
+  exporturi libusd_ms:    65110; AppendUserPluginPaths:
+            0x01748148  __ZN32pxrInternal__aapl__pxrReserved__26USDInitializeConfiguration21AppendUserPluginPathsERKNSt3__16vectorINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS6_IS8_EEEE
+    SYM __ZN32pxrInternal__aapl__pxrReserved__26USDInitializeConfiguration21AppendUserPluginPathsERKNSt3__16vectorINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS6_IS8_EEEE
+    ADDR 0x7ffe35083148
+    BYTES 554889e54883c718488b06488b56084889c65de98c93b5ff554889e5488d47185dc300554889e54157415641554154534881ec18010000488b074c8b30e8827b62004889c3488d3d74efaa01e8296ff1014189c784c074664885db746d4889dfe80f6ff101488945c848ffc04883f80272604889dfe8f46ef10184c07454488d8570ffffff66c700000048890424c744240802000000488d3d1b7e8bfe4c8d055164d8014c8d0dbd4dd9014889deba01000000488b4dc8e82e6bf101eb14488d
+  exporturile C++ cu std::string din tot cache-ul x86_64 (pentru tabela generată):
+    12408 exporturi; în 142 biblioteci
+GG2A_REMOTE_END
+  MacBook: /tmp/gg2a șters
+copiat pe iMac: 10 fișiere în /Users/USER/Desktop/Golden/GG-R6C/rapoarte/Date2A-20261209-030033
+GG_ETAPA2A_DATE_END 2026-12-09 03:04:00

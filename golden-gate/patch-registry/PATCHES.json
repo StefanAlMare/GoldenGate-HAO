@@ -1,42 +1,43 @@
 {
   "schema_version": "0.2-public-index",
-  "derived_from": "Reviewed R4 physical checkpoint and source export, 8 December 2026; R3 source history retained.",
+  "derived_from": "Reviewed R6E source archive, 9 December 2026",
   "baseline": {
     "model": "MacBookPro9,1",
     "os_build": "26B131",
-    "reported_snapshot_prefix": "0EAC206B",
-    "rollback_reference": "3E52E2F0",
-    "reported_runtime": "d8a7b8c54ca0d356",
-    "reported_identity": "0c8c395f",
+    "reported_snapshot_prefix": "46C43500",
+    "rollback_reference": "473967BD with Cryptex 1c47f2ca",
+    "reported_runtime": "17cf46cb",
+    "reported_identity": "208e1ed1",
     "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
     "reported_if_files": 9,
     "secondary_rollback_reference": "90FEAB55",
-    "reported_runtime_uuid_prefix": "62007fa8",
+    "reported_runtime_uuid_prefix": null,
     "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
     "reported_definitions": "26B131-4.haodefs / 577094c7",
-    "reported_kepler_framebuffer": "57b07924",
+    "reported_kepler_framebuffer": "a2a23150",
     "reported_ingress": "c79544cf",
     "reported_aot": {
-      "format": 10,
-      "count": 958
+      "historical_r4_count": 958,
+      "current": "NOT_RECONCILED_AFTER_RUNTIME_CHANGE"
     },
-    "reported_cache_family": "262FA161",
-    "physical_acceptance": "TWO_BOOTS_AND_SCOPED_FUNCTIONS_REPORTED; coherent rollback unexercised",
-    "additional_rollback_reference": "BE08ECE5"
+    "reported_cache_family": "65AAF8BC",
+    "physical_acceptance": "SCOPED_REPORTED_PHYSICAL; recovery and full matrix open",
+    "additional_rollback_reference": "BE08ECE5",
+    "reported_cryptex": "R6E / a7708f62"
   },
   "status": "EVIDENCE_INDEX_NOT_DEPLOYABLE",
   "package_ready": false,
   "automatic_activation": false,
   "counts": {
-    "recipe_families": 33,
+    "recipe_families": 47,
     "by_status": {
-      "REPORTED_ACTIVE": 21,
+      "REPORTED_ACTIVE": 28,
       "RECONCILE_REQUIRED": 5,
       "HISTORICAL_REFERENCE": 1,
-      "PRIVATE_PASS_CANDIDATE": 3,
-      "STUDY": 3
+      "PRIVATE_PASS_CANDIDATE": 2,
+      "STUDY": 11
     },
-    "related_issue_ids": 57
+    "related_issue_ids": 62
   },
   "issue_register": "../governance/ISSUES.json",
   "historical_reference": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
@@ -86,10 +87,10 @@
         "GG-ISSUE-16",
         "GG-ISSUE-16B"
       ],
-      "evidence_note": "R4 ingress c79544cf; WSG and buffer coherence integrated; broader provider activation remains open.",
+      "evidence_note": "R6E provider ea40049d; ingress c79544cf retained. WithObserver withdrawn; internal pipeline acceptance open.",
       "automatic_activation": false,
-      "active_revision_reported": "R4 ingress",
-      "source_reference": "../build-e/r4-source/README.md",
+      "active_revision_reported": "R6E cached provider + R4 ingress",
+      "source_reference": "../build-e/r6e-source/README.md",
       "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
@@ -107,8 +108,8 @@
     {
       "id": "GG-PATCH-GFX-ARCHIVE-001",
       "family": "graphics.common",
-      "title_en": "Legacy Binary Archive guard g2",
-      "title_ro": "Protecție Binary Archive legacy g2",
+      "title_en": "Metal Binary Archive compatibility",
+      "title_ro": "Compatibilitate Metal Binary Archive",
       "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-16A",
@@ -117,13 +118,11 @@
         "GG-ISSUE-16B",
         "GG-ISSUE-44"
       ],
-      "evidence_note": "Existing g2/r3 scope retained; G4 withdrawn; G5 separate Cryptex candidate, not installed. Native Safari Settings open.",
+      "evidence_note": "R5B G5 in cache; Safari Settings physically accepted; retained R6E. Disk override withdrawn.",
       "automatic_activation": false,
-      "active_revision_reported": "g2/r3",
-      "candidate_revisions": [
-        "G5 (separate cache transaction)"
-      ],
-      "source_reference": "../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/",
+      "active_revision_reported": "G5 in cached R6E provider",
+      "candidate_revisions": [],
+      "source_reference": "../build-e/r6e-source/README.md",
       "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     },
     {
@@ -158,11 +157,11 @@
         "GG-ISSUE-18",
         "GG-ISSUE-27A"
       ],
-      "evidence_note": "R4 physical flicker closure, retained icon persistence; Weather layer switching and other GPU families not accepted.",
+      "evidence_note": "R4 framebuffer and flicker repairs retained; R5B icons restored. Active K1f-ds4 full source missing.",
       "automatic_activation": false,
-      "active_revision_reported": "K1f-bc",
-      "source_reference": "../build-e/r4-source/README.md",
-      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+      "active_revision_reported": "K1f-ds4 a2a23150",
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "PARTIAL_EXACT_ACTIVE_SOURCE_GAP"
     },
     {
       "id": "GG-PATCH-CORE-REEXEC-001",
@@ -536,11 +535,11 @@
         "GG-ISSUE-34B",
         "GG-ISSUE-34C"
       ],
-      "evidence_note": "Owner-approved macFUSE 5.5.0 in EFI plus ntfs-3g and gg-ntfsd; BOOTCAMP read-write reported. Corrected daemon candidate source, not exact installed daemon. Third-party binaries not distributed.",
+      "evidence_note": "BOOTCAMP boot mount accepted; hot-plug/eject pending. Third-party dependencies separate.",
       "automatic_activation": false,
-      "active_revision_reported": "External dependencies + local integration",
-      "source_reference": "../build-e/r4-source/README.md",
-      "source_status": "LINK_ONLY_DEPENDENCIES_CANDIDATE_DAEMON_SOURCE",
+      "active_revision_reported": "macFUSE/NTFS-3G and gg-ntfsd guard r3",
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "GUARD_R3_SOURCE_EXPORTED",
       "count_as_own_patch": false
     },
     {
@@ -548,29 +547,238 @@
       "family": "graphics.common",
       "title_en": "Depth/stencil compatibility",
       "title_ro": "Compatibilitate depth/stencil",
-      "status": "PRIVATE_PASS_CANDIDATE",
+      "status": "REPORTED_ACTIVE",
       "related_issue_ids": [
         "GG-ISSUE-27A"
       ],
-      "evidence_note": "Private candidate; no physical acceptance or active deployment.",
+      "evidence_note": "Weather layer changes physically accepted R5B; complete active source recovery outstanding.",
       "automatic_activation": false,
-      "source_reference": "../build-e/r4-source/README.md",
-      "source_status": "RESEARCH_RECEIPTS_ONLY"
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "PARTIAL_EXACT_ACTIVE_SOURCE_GAP",
+      "active_revision_reported": "DSGUARD r3 in K1f-ds4"
     },
     {
       "id": "GG-PATCH-SWIFT-GENRES-001",
       "family": "core.swift_abi",
       "title_en": "Generic Swift native-result ABI",
       "title_ro": "ABI rezultate generice Swift native",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-46A",
+        "GG-ISSUE-46B"
+      ],
+      "evidence_note": "Installed and source tree reconstructed; sharingd crash persists. Not an AirDrop closure.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXACT_PATCH_SOURCE_PUBLISHED",
+      "active_revision_reported": "06 GENRES-BARE / runtime 17cf46cb"
+    },
+    {
+      "id": "GG-PATCH-GFX-CPUGUARD-001",
+      "family": "graphics.common",
+      "title_en": "CPU/graphics guard",
+      "title_ro": "Gardă CPU/grafică",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-27A",
+        "GG-ISSUE-16"
+      ],
+      "evidence_note": "R5B reported active; exact framebuffer tree missing.",
+      "automatic_activation": false,
+      "active_revision_reported": "CPUGUARD r1 in K1f-ds4",
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "PARTIAL_EXACT_ACTIVE_SOURCE_GAP"
+    },
+    {
+      "id": "GG-PATCH-GFX-GLPIN-001",
+      "family": "graphics.common",
+      "title_en": "OpenGL lifecycle guard",
+      "title_ro": "Gardă ciclul OpenGL",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-45A",
+        "GG-ISSUE-45C"
+      ],
+      "evidence_note": "GL r4/S2 privately qualified, not built or installed.",
+      "automatic_activation": false,
+      "active_revision_reported": "GLPIN r2 in R6E",
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-GFX-NATIVEADMIT-001",
+      "family": "graphics.common",
+      "title_en": "Native Metal admission and exports",
+      "title_ro": "Admitere și exporturi Metal native",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-02A",
+        "GG-ISSUE-16C",
+        "GG-ISSUE-45E"
+      ],
+      "evidence_note": "WithObserver redirect and interposition removed; acceptance open.",
+      "automatic_activation": false,
+      "active_revision_reported": "R6E two native redirects",
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-CORE-OBJC-GAP-001",
+      "family": "core.objc",
+      "title_en": "Native Objective-C compatibility gap",
+      "title_ro": "Gol compatibilitate Objective-C nativă",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-48"
+      ],
+      "evidence_note": "Owner-approved specific native daemon load-command adaptation; not general permission.",
+      "automatic_activation": false,
+      "active_revision_reported": "OBJC-GAP r0",
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-UI-LSSLICE-001",
+      "family": "data.toolchain",
+      "title_en": "Application launch slice and icon projection",
+      "title_ro": "Felia de lansare și proiecția icoanelor",
+      "status": "REPORTED_ACTIVE",
+      "related_issue_ids": [
+        "GG-ISSUE-36C",
+        "GG-ISSUE-36"
+      ],
+      "evidence_note": "Owner-approved specific application/root projections; no current compilation closure.",
+      "automatic_activation": false,
+      "active_revision_reported": "LS-SLICE r2/r2b",
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-SWIFT-ERRBOX-001",
+      "family": "core.swift_abi",
+      "title_en": "Nested Swift error result ABI",
+      "title_ro": "ABI rezultat Swift error imbricat",
       "status": "STUDY",
       "related_issue_ids": [
         "GG-ISSUE-46A",
         "GG-ISSUE-46B"
       ],
-      "evidence_note": "Research only; AirDrop transfer remains broken.",
+      "evidence_note": "Independent AirDrop candidate; first fixture failed; not installed.",
       "automatic_activation": false,
-      "source_reference": "../build-e/r4-source/README.md",
-      "source_status": "RESEARCH_REFERENCE_ONLY"
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-CORE-STUB-BINDER-001",
+      "family": "core.loader",
+      "title_en": "Classic lazy binder diagnostic",
+      "title_ro": "Diagnostic binder leneș clasic",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-35C"
+      ],
+      "evidence_note": "07 candidate, not installed.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-USD-CXXSTR-VEC-001",
+      "family": "research.runtime",
+      "title_en": "C++ vector/string ABI",
+      "title_ro": "ABI vector/string C++",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-47"
+      ],
+      "evidence_note": "08 candidate; not installed. Source tree verified offline, Preview still fails.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-USD-CXX-TYPEINFO-001",
+      "family": "research.runtime",
+      "title_en": "C++ RTTI compatibility",
+      "title_ro": "Compatibilitate RTTI C++",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-47"
+      ],
+      "evidence_note": "09 candidate; type identity qualification open; not installed. Source tree verified offline, Preview still fails.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-USD-USD-GUEST-001",
+      "family": "research.runtime",
+      "title_en": "OpenUSD coherent guest domain",
+      "title_ro": "Domeniu guest OpenUSD coerent",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-47"
+      ],
+      "evidence_note": "10 r4 candidate; broad closure and duplicate native state unresolved; not installed. Source tree verified offline, Preview still fails.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-USD-SWIFT-LAYOUT-STATE-001",
+      "family": "research.runtime",
+      "title_en": "Swift metadata initialization state",
+      "title_ro": "Starea inițializării metadatelor Swift",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-47"
+      ],
+      "evidence_note": "11 candidate; not installed. Source tree verified offline, Preview still fails.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-USD-OBJC-DATA-MASK-001",
+      "family": "research.runtime",
+      "title_en": "Objective-C class data mask",
+      "title_ro": "Masca datelor claselor Objective-C",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-47"
+      ],
+      "evidence_note": "12 candidate; not installed. Source tree verified offline, Preview still fails.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-USD-DYLD-IMAGE-NOTIFY-001",
+      "family": "research.runtime",
+      "title_en": "Guest image notification",
+      "title_ro": "Notificarea imaginilor guest",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-47"
+      ],
+      "evidence_note": "13 not exercised in r7; not installed. Source tree verified offline, Preview still fails.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
+    },
+    {
+      "id": "GG-PATCH-USD-OBJC-BATCH-PREPARE-001",
+      "family": "research.runtime",
+      "title_en": "Objective-C batch preparation",
+      "title_ro": "Pregătire colectivă Objective-C",
+      "status": "STUDY",
+      "related_issue_ids": [
+        "GG-ISSUE-47"
+      ],
+      "evidence_note": "14 candidate; not installed. Source tree verified offline, Preview still fails.",
+      "automatic_activation": false,
+      "source_reference": "../build-e/r6e-source/README.md",
+      "source_status": "EXPORTED_SOURCE_SEE_LIMITATIONS"
     }
   ],
   "excluded": [
@@ -585,8 +793,53 @@
     "Failed native injection experiment withdrawn; no new native-framework patch admitted",
     "Superseded MODA-R1, K1c as current binary (historical), G4 withdrawn; AOT v8/v10 generated artifacts not logical repairs."
   ],
-  "gate": "Original R3 patch series and reviewed export published; source digests base/core/full verified offline. Exact lowerer, retained identity rebuild, complete dependency closure, sanitized-script qualification, security and full recovery gates remain. Not a deployment manifest.",
+  "gate": "Exact R6E runtime source tree reconstructed offline; full active framebuffer source, producer, toolchain, IF generator, exact binary reproduction and coherent recovery remain open.",
   "local_checkpoint": {
+    "source": "../build-e/r6e-source/INSTALLED-STATE.json",
+    "reported_issues": {
+      "total": 55
+    },
+    "reported_active_interventions": {
+      "total": 24
+    },
+    "reported_candidates_summary": 4,
+    "acceptance": {
+      "r5b": {
+        "pass": 36,
+        "fail": 4,
+        "not_verified": 5
+      },
+      "r6e": {
+        "pass": 46,
+        "fail": 6,
+        "not_verified": 6
+      }
+    },
+    "scope_note": "Local interventions and canonical families have different counting scopes."
+  },
+  "auxiliary_adaptation": {
+    "name": "Xcode launcher and toolchain projection on Data",
+    "status": "REPORTED_PHYSICAL_SCOPED",
+    "active_revision_reported": "GG-TOOLCHAIN-DATA r2",
+    "limits": "Historical R4 Command+B 140.1 s; R6E icon/launch repair accepted; current build path open.",
+    "source_reference": "../build-e/r6e-source/README.md"
+  },
+  "next_candidate": "S2 camera offline build and USDZ initialization diagnosis; AirDrop branch independent. No automatic activation.",
+  "source_publication": {
+    "status": "PUBLISHED_REVIEWED_R6E_TEXT_ARCHIVE_WITH_EXPLICIT_GAPS",
+    "inventory": "../build-e/r6e-source/PUBLICATION-INTEGRITY.json",
+    "review": "../build-e/r6e-source/README.md",
+    "physical_checkpoint": "../build-e/CHECKPOINT-20261209-R6E.md",
+    "prior_sources": "../build-e/r4-source/README.md",
+    "uninstalled_research": [
+      "S2 camera",
+      "ERRBOX-XI",
+      "USDZ 08–14",
+      "07 stub binder"
+    ],
+    "active_interventions_reported": 24
+  },
+  "previous_local_checkpoint": {
     "source": "GG-E-Handover-ChatGPT-20261208-R4-instalat.md",
     "reported_issues": {
       "total": 45
@@ -611,15 +864,7 @@
     },
     "scope_note": "Local interventions and canonical logical recipe families are different inventories."
   },
-  "auxiliary_adaptation": {
-    "name": "Xcode launcher and toolchain projection on Data",
-    "status": "REPORTED_PHYSICAL_SCOPED",
-    "active_revision_reported": "GG-TOOLCHAIN-DATA r2",
-    "limits": "Command+B completed in 140.1 s with native Intel Swift Build service; SwiftPM and translated service remain open.",
-    "source_reference": "../build-e/r4-source/README.md"
-  },
-  "next_candidate": "R5: DSGUARD and G5, with coherent Cryptex/System recovery; GENRES-BARE AirDrop investigation separate.",
-  "source_publication": {
+  "previous_source_publication": {
     "status": "PUBLISHED_REVIEWED_R4_DELTA_WITH_EXPLICIT_GAPS",
     "inventory": "../build-e/r4-source/SOURCE-INVENTORY.json",
     "review": "../build-e/r4-source/README.md",
@@ -632,42 +877,36 @@
     ],
     "active_interventions_reported": 19
   },
-  "previous_local_checkpoint": {
-    "source": "GG-E-Handover-ChatGPT-20261207-R3-acceptanta.md, 2026-12-07 16:35 EET (reported; raw receipts not published)",
-    "reported_issues": {
-      "total": 36,
-      "candidate_or_standby": 3
+  "previous_baseline": {
+    "model": "MacBookPro9,1",
+    "os_build": "26B131",
+    "reported_snapshot_prefix": "0EAC206B",
+    "rollback_reference": "3E52E2F0",
+    "reported_runtime": "d8a7b8c54ca0d356",
+    "reported_identity": "0c8c395f",
+    "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
+    "reported_if_files": 9,
+    "secondary_rollback_reference": "90FEAB55",
+    "reported_runtime_uuid_prefix": "62007fa8",
+    "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+    "reported_definitions": "26B131-4.haodefs / 577094c7",
+    "reported_kepler_framebuffer": "57b07924",
+    "reported_ingress": "c79544cf",
+    "reported_aot": {
+      "format": 10,
+      "count": 958
     },
-    "reported_active_interventions": {
-      "total": 16,
-      "system_hao": 14,
-      "data_definition": 1,
-      "data_toolchain_adaptation": 1
-    },
-    "acceptance": {
-      "pass": 51,
-      "fail": 2,
-      "info": 4,
-      "fail_note": "Two script errors explained by executor; corrected run pending",
-      "aot_v10_regenerated": 958
-    },
-    "scope_note": "Local executor tally, not equivalent to canonical entries or public recipe families. Local register contains stale historical fields; current state derived from checkpoint and acceptance sections, not a deployable manifest."
+    "reported_cache_family": "262FA161",
+    "physical_acceptance": "TWO_BOOTS_AND_SCOPED_FUNCTIONS_REPORTED; coherent rollback unexercised",
+    "additional_rollback_reference": "BE08ECE5"
   },
-  "previous_source_publication": {
-    "status": "PUBLISHED_REVIEWED_SOURCE_EXPORT_WITH_EXPLICIT_GAPS",
-    "inventory": "../build-e/r3-source/SOURCE-INVENTORY.json",
-    "manifest": "../build-e/r3-source/export/SOURCE-MANIFEST.json",
-    "proof": "../build-e/r3-source/export/R3-active/08-integration-GG-I07-R3/Dupa-R3-complet-20261207-160907.txt",
-    "limitations": "../build-e/r3-source/export/MISSING.md",
-    "local_export": "2026-12-07T18:45+02:00",
-    "local_issue_count": 39,
-    "active_interventions": 16,
-    "uninstalled_candidates": [
-      "U",
-      "X97",
-      "G5",
-      "RTL",
-      "K1f-tg"
-    ]
+  "platform_addenda": {
+    "core2": {
+      "status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
+      "current": "../core2/CURRENT-STATUS.json",
+      "source": "../core2/SOURCE-STATUS.md",
+      "profile": "../core2/PROFILE.json",
+      "note": "Shared Penryn engine and platform-specific recipes; not active MBP91 inventory."
+    }
   }
 }

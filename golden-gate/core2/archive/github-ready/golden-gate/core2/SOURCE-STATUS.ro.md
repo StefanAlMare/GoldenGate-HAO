@@ -1,0 +1,9 @@
+# Starea surselor și publicării
+
+Predarea R3 conține seria locală de patch-uri HAO Penryn, surse și șabloane de probe, sursa de referință și modificată a planificatorului WindowServer, rețete de asamblare/diagnostic și fragmente EFI limitate la build. Baza upstream este `lythka/hao-runtime@e0422273b6c78d35b065c903c2342cb3205b5286`; commitul local final `951851083a0c52d66b7d6a276ff25f599c45caaa`. Commiturile locale sunt proveniență, nu linkuri publice funcționale până la publicarea efectivă.
+
+Auditul surselor trebuie să conserve notele MIT upstream și să confirme drepturile pentru adăugirile proiectului și celelalte dependențe. Diff-urile P1/P2/P3/P5 sunt checkpointuri de dezvoltare care se pot suprapune; verifică baza/indexurile și lanțul înainte de a declara reproducerea integrală. Nu aplica orbește toate diff-urile cumulative.
+
+R3 nu include clonele surselor, binarele testate, componentele Apple proprietare, imaginea de disc, kexturile EFI și diagnosticul live privat. Recompilarea exactă independentă nu este demonstrată. Lacunele surselor MBP9,1, inclusiv lowerer-ul moștenit, rămân de reconciliat. Purtătorul WindowServer instalat folosește un `dss_shim` cu un load command; diferențiază codul HAO de purtătorul nativ și auditează proveniența/excepția GG-ARCH-2.3 înainte de a afirma că macOS a rămas integral nemodificat. Boot arguments au fost alese de proprietar; nu descrie politica de securitate ca standard și recuperarea ca integral calificată.
+
+Publică doar sursele proprii și materialul upstream/terț redistribuibil legal. Nu redistribui binare Apple, imagini de disc, EFI complet, identificatori ai mașinii sau jurnale private. Fișierele source-review cu substituții de confidențialitate sunt copii istorice de audit, nu artefactele exacte executate. Fără activare automată ori instalare generală.

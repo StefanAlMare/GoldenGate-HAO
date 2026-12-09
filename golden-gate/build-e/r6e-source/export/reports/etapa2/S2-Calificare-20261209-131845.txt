@@ -1,0 +1,266 @@
+[13:18:48] [13:18:48] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[13:18:48] GG_S2_CALIFICARE r2 start 2026-12-09 13:18:48 țintă user@MBP91-TEST.local (reia FAIL-ul din S2-Calificare-20261209-124925)
+[13:18:48] === pas 0: intrări și construire (iMac)
+[13:18:49]   PASS sursele adaptorului = R6C, mai puțin gl_tsd_pin.h (r2 f5fa5345 → r4 f3792863): domeniul schimbării = garda GL
+[13:18:49] toolchain: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+[13:18:50]   CANDIDAT S2 sha 3ad4bd5547249eb4f1476c0d05a09d5cb794abe3e8568c2c5874cc35abc1835c uuid 17B4A9E9-CF23-3F07-A548-C5B6756B9146 108624 B
+[13:18:50]   PASS exporturi = R6C ea40049d + _gg_glpin_pthread_key_create/_delete (7)
+[13:18:50]   PASS dependențe + install_name identice cu R6C: /usr/lib/hao/libGGMetalABI.dylib /usr/lib/libobjc.A.dylib /System/Library/Frameworks/Metal.framework/Versions/A/Metal /usr/lib/libSystem.B.dylib 
+[13:18:50]   PASS __interpose neschimbat (3 rânduri): r4 nu adaugă interpunere, intră prin trie
+[13:18:50]   PASS marcajul GLPIN r4 prezent
+[13:18:50]   PASS r4: rescrierea pointerilor altor imagini (REBOUND) nu mai există în adaptor (în R6C exista)
+[13:18:50]   INFO importuri R6C→S2 (- scos, + nou): -__dyld_register_func_for_add_image -_mach_task_self_ -_vm_page_size -_vm_protect 
+[13:18:50]   PASS admiterea Kepler nativă prezentă (neschimbată)
+[13:18:50]   PASS funcțiile interne rămân ascunse (doar cele 2 ținte noi exportate)
+[13:18:50] === pas 0b: antetul identității r5f (admite și 17B4A9E9-CF23-3F07-A548-C5B6756B9146; păstrează BAC8CC00, D7513343, ECA7A4A4, 41549E3B)
+[13:18:50]   PASS diff r5e→r5f: 3 linii (1 tabel nou, condiția variantei 2)
+[13:18:50]   antet r5f c6129e09
+[13:18:51] === conexiune MacBook (singura parolă)
+[13:19:11] === pas 1: garda GL r4 pe MacBook (candidat S2 + simularea trie-ului r2)
+[13:19:12] COPIAT
+[13:19:12] VIATA_S2_GLPIN 2026-12-09 13:19:12; snapshot 46C43500-3C25-4BA6-BC7B-3854F0517665; candidat 3ad4bd55
+[13:19:21]   [u5 ctl unload 5 own] SIGSEGV | GeForceGLDriver DESCARCAT dupa 2 iteratii |  | GPU la 7 s=0 | 0 GUARDED | 0 rute trie
+[13:19:21]   PASS martor (R6E instalat, driverul GL fără cerere Metal înainte, ca în cmio): ISS-028 reprodus (SIGSEGV)
+[13:19:29]   [u7 sim unload 5 own] rc=0 | GeForceGLDriver DESCARCAT dupa 2 iteratii | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=0 | 2 GUARDED | 3 rute trie
+[13:19:29]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:29]       GG_E_GLPIN GUARDED key=265 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:29]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[13:19:29]       GG_E_GLPIN GUARDED key=266 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[13:19:29]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:29]       GG_E_GLPIN NEUTRALIZED mh=0x18fdba000 keys=1
+[13:19:29]   PASS r4: cheile GeForceGLDriver păzite prin intrarea trie-ului, fără nicio cerere Metal; firul iese fără cădere după descărcare
+[13:19:29]   PASS r4: destructorii driverului descărcat neutralizați
+[13:19:29]   PASS rutele trie vin din driverele GL (din afara cache-ului)
+[13:19:37]   [u9 simm unload 5 own] rc=0 | GeForceGLDriver DESCARCAT dupa 2 iteratii | GL_DRIVER_LA_FINAL DESCARCAT | GPU la 7 s=0 | 2 GUARDED | 3 rute trie
+[13:19:37]       GG_E_GLPIN INSTALLED r4 trie
+[13:19:37]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:37]       GG_E_GLPIN GUARDED key=267 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:37]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[13:19:37]       GG_E_GLPIN GUARDED key=268 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[13:19:37]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:37]       GG_E_GLPIN NEUTRALIZED mh=0x22604d000 keys=1
+[13:19:37]   PASS r4 cu Metal întâi: cheile păzite tot prin trie (nicio rescriere), fără cădere
+[13:19:37]   PASS codul candidatului S2 r4 rulează și pe calea Metal (INSTALLED r4 trie)
+[13:19:37]   PASS nicio rescriere de pointeri în procesul cu Metal întâi
+[13:19:45]   [u10 simoff unload 5 own] SIGSEGV | GeForceGLDriver DESCARCAT dupa 2 iteratii |  | GPU la 7 s=0 | 0 GUARDED | 3 rute trie
+[13:19:45]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:45]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[13:19:45]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:45]   PASS comutatorul GG_GLPIN_DISABLE: trecere directă, comportament = martor (SIGSEGV; martor SIGSEGV), simularea nu se mai reapelează
+[13:19:53]   [u11 simws unload 5 own] SIGSEGV | GeForceGLDriver DESCARCAT dupa 2 iteratii |  | GPU la 7 s=0 | 0 GUARDED | 3 rute trie
+[13:19:53]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:53]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[13:19:53]       GG_TRIE_SIM route caller=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:53]   PASS WindowServer: trecere directă (nicio cheie păzită), comportament = martor (SIGSEGV; martor SIGSEGV)
+[13:19:53]   păzit: +0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[13:19:53]   păzit: +0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[13:19:53]   PASS nicio cheie Metal/AIR atinsă (domeniul gărzii = driverele GL/CL)
+[13:19:56]   .ips gg_glpin_probe-2026-12-09-131941.ips: __ulock_wait _pthread_join main start _pthread_keys _pthread_tsd_cleanup 
+[13:19:56]   .ips WindowServer-2026-12-09-131949.ips: __ulock_wait _pthread_join main start _pthread_keys _pthread_tsd_cleanup 
+[13:19:56]   .ips gg_glpin_probe-2026-12-09-131920.ips: __ulock_wait _pthread_join main start _pthread_keys _pthread_tsd_cleanup 
+[13:19:56]   rapoarte .ips noi ale probei: 3 (așteptat 3: martorul, comutatorul, WindowServer)
+[13:19:56] === rezumat GLPIN r4: PASS 10 / FAIL 0
+[13:19:56] GG_S2_GLPIN=PASS
+[13:19:56] ZERO LEFTOVERS GLPIN
+[13:19:56] === pas 2: identitatea r5f (rețeta r5e, pe MacBook)
+[13:21:04]   instalată 208e1ed10266d05f | r5e reconstruită 208e1ed10266d05f | r5f a0a3a1afece9c47d (95296 B)
+[13:21:04]   PASS reproducere: r5e reconstruită acum = identitatea instalată (rețeta și sursele sunt cele calificate)
+[13:21:05]   PASS r5f: aceleași exporturi ca instalata (22)
+[13:21:05]   PASS r5f admite UUID-ul bac8cc00
+[13:21:05]   PASS r5f admite UUID-ul d7513343
+[13:21:05]   PASS r5f admite UUID-ul eca7a4a4
+[13:21:05]   PASS r5f admite UUID-ul 41549e3b
+[13:21:05]   PASS r5f admite UUID-ul 17b4a9e9
+[13:21:05]   PASS r5f (producție) folosește calea /usr/lib/hao/libGGMetalABI.dylib
+[13:21:05] === rezumat identitate: PASS 8 / FAIL 0
+[13:21:05] GG_S2_ID=PASS
+[13:21:05]   IDENTITATE r5f pe iMac: /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao_identity-r5f.dylib sha a0a3a1afece9c47ddabc4417f1ee511730628f7482448b7f765cac9e48794be5 uuid DC1F1E3B-8AC7-315A-BF50-930C41ACB43C
+[13:21:05] ZERO LEFTOVERS ID
+[13:21:05] === pas 3: libhao S2 — DATE despre căderea Preview a candidatului (fără verdict; contractele au trecut la 12:55)
+[13:21:06]   (Preview se deschide pe ecranul MacBook-ului de 1 până la 3 ori, câte cel mult ~75 s)
+[13:21:06] --- 3a: căderea de la 12:57:07 (pid 13618, hao-r + libhao S2), din ce a rămas pe MacBook (doar citire)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130316.000.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130320.000.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-013757.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130329.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130316.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130303.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130307.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130306.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130304.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130320.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130334.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130308.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130337.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130322.ips)
+[13:21:06]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130326.ips)
+[13:21:06]   .ips hao-r-2026-12-09-125726.ips
+[13:21:07]     proces hao-r pid 13618 | /System/Applications/Preview.app/Contents/MacOS/Preview | lansat 2026-12-09 12:56:52.1994 +0200 | cădere 2026-12-09 12:57:03.4525 +0200
+[13:21:07]     excepție EXC_BAD_ACCESS SIGSEGV UNKNOWN_0xD at 0x0000000000000000 0x000000000000000d, 0x0000000000000000
+[13:21:07]     terminare Segmentation fault: 11 Preview None
+[13:21:07]     regiune 0 is not in any region.  Bytes before following region: 4359348224 /       REGION TYPE                    START - END         [ VSIZE] PRT/MAX SHRMOD  REGION DETAIL /       UNUSED SPACE AT START / --->  
+[13:21:07]     firul 0  com.apple.main-thread
+[13:21:07]       libsystem_kernel.dylib +0x77f6 __pthread_kill+10
+[13:21:07]       libsystem_pthread.dylib +0x5a9b pthread_kill+259
+[13:21:07]       libhao.dylib +0x4add2 hao_signal_giveup+466
+[13:21:07]       libhao.dylib +0x2d752 hao_on_fault+3346
+[13:21:07]       libsystem_platform.dylib +0x341d _sigtramp+29
+[13:21:07]       ? +0xffffffff00000003 
+[13:21:07]       libusd_ms.dylib +0x1197776 pxrInternal__aapl__pxrReserved__::TfType::GetCanonicalTypeName(std::type_info const&)+136
+[13:21:07]       libusd_ms.dylib +0x119aeba pxrInternal__aapl__pxrReserved__::TfType::_DeclareImpl(std::type_info const&, std::type_info const**, unsigned long)+158
+[13:21:07]       libusd_ms.dylib +0x119b02a pxrInternal__aapl__pxrReserved__::TfType::_DefineImpl(std::type_info const&, std::type_info const**, void* (**)(void*, bool), unsigned long, unsigned long, bool, bool)+74
+[13:21:07]       libhao.dylib +0xff1ac hao_native_call+316
+[13:21:07]       libhao.dylib +0x364e8 native_call+616
+[13:21:07]       libhao.dylib +0x354ed native_step+1645
+[13:21:07]       libhao.dylib +0xff535 hao_eh_guard+21
+[13:21:07]       libhao.dylib +0x2802a run_loop+506
+[13:21:07]       libhao.dylib +0xff535 hao_eh_guard+21
+[13:21:07]       libhao.dylib +0x27c94 hao_run+340
+[13:21:07]       libhao.dylib +0x59499 hao_callback_with_sig+4025
+[13:21:07]       libhao.dylib +0x290c3 hao_callback+291
+[13:21:07]       libhao.dylib +0xff35f hao_callback_entry+207
+[13:21:07]       libdispatch.dylib +0x1798a _dispatch_client_callout+6
+[13:21:07]       libdispatch.dylib +0x36ca _dispatch_once_callout+20
+[13:21:07]       libhao.dylib +0xff1ac hao_native_call+316
+[13:21:07]       libhao.dylib +0x364e8 native_call+616
+[13:21:07]       libhao.dylib +0x354ed native_step+1645
+[13:21:07]       libhao.dylib +0xff535 hao_eh_guard+21
+[13:21:07]       libhao.dylib +0x2802a run_loop+506
+[13:21:07]       libhao.dylib +0xff535 hao_eh_guard+21
+[13:21:07]       libhao.dylib +0x27c94 hao_run+340
+[13:21:07]       libhao.dylib +0x59499 hao_callback_with_sig+4025
+[13:21:07]       libhao.dylib +0x290c3 hao_callback+291
+[13:21:07]     registre rip=0x103f6c7f6 rsp=0x7ff7bc18ffc8 rbp=0x7ff7bc18fff0 rdi=0x103 rsi=0xb rdx=0x0 rcx=0x7ff7bc18ffc8 rax=0x0 rbx=0xb r8=0x103e46878 r12=0x1 r13=0x1 r14=0x103 r15=0x16 cr2=0x0
+[13:21:07]     imagini 16 | HAO/USD: hao-r libusd_ms.dylib swift.thunks
+[13:21:07]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130333.ips)
+[13:21:07]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130331.ips)
+[13:21:07]   (alt raport în fereastră: MTLCompilerService-2026-12-09-130343.ips)
+[13:21:19]   jurnal unificat pid 13618: 111 linii; ultimele 20:
+[13:21:19]     2026-12-09 12:56:54.172 Df hao-r[13618:429ac] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.172 Df hao-r[13618:429ac] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.172 Df hao-r[13618:429ac] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.172 Df hao-r[13618:429ac] [com.apple.GenerativeModels:availability] <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.189 Df hao-r[13618:429ac] [com.apple.xpc:connection] <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.234 Df hao-r[13618:429de] [com.apple.synapse:DocumentWorkflows] <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.234 E  hao-r[13618:429de] [com.apple.Preview:UI] No LAST MODIFIED document attributes found (error: (null))
+[13:21:19]     2026-12-09 12:56:54.235 Df hao-r[13618:429de] [com.apple.synapse:DocumentWorkflows] <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.235 E  hao-r[13618:429de] [com.apple.Preview:UI] No ORIGINAL document attributes found (error: (null))
+[13:21:19]     2026-12-09 12:56:54.237 A  hao-r[13618:429e2] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+[13:21:19]     2026-12-09 12:56:54.238 A  hao-r[13618:429e2] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+[13:21:19]     2026-12-09 12:56:54.240 Df hao-r[13618:429de] [com.apple.xpc:connection] <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.252 Df hao-r[13618:429ac] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.252 Df hao-r[13618:429ac] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.252 Df hao-r[13618:429ac] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.252 Df hao-r[13618:429ac] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.252 Df hao-r[13618:429ac] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.254 Df hao-r[13618:429ac] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.255 Df hao-r[13618:429ac] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) <compose failure [shared UUID]>
+[13:21:19]     2026-12-09 12:56:54.255 Df hao-r[13618:429ac] (libhao_identity.dylib) GG_E_KEPLER REFUSED reason=library_missing_or_unsafe dir=/Users/USER/Developer/GG-S2-LH/priv
+[13:21:19] --- 3b: importurile USD (pxr) ale feliei arm64e din Preview.app (doar citire)
+[13:21:21]   leagă: 	/System/Library/Frameworks/ModelIO.framework/Versions/A/ModelIO (compatibility version 1.0.0, current version 270.1.3)
+[13:21:21]   leagă: 	/System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit (compatibility version 1.0.0, current version 612.101.0)
+[13:21:21]   leagă: 	/System/Library/Frameworks/QuickLook.framework/Versions/A/QuickLook (compatibility version 1.0.0, current version 0.0.0)
+[13:21:21]   leagă: 	/System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI (compatibility version 1.0.0, current version 0.0.0)
+[13:21:21]   leagă: 	/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+[13:21:21]   leagă: 	/usr/lib/swift/libswiftSceneKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)
+[13:21:21] --- 3c: candidatul refăcut (R3 full + 06 + 07 + 08, ca la 12:54) și o rulare Preview cu stderr păstrat
+[13:22:26]   compilare libhao: rc=0 în 61 s
+[13:22:36]   compilare hao-r: rc=0 în 10 s
+[13:22:36]   PASS libhao refăcut = libhao S2 de la 12:54 (a5198e0a, reproductibil)
+[13:22:47] bash: line 86: 15201 Segmentation fault: 11  env HAO_NO_AOT=1 "$h" -- "$PB" "$W/q/GG-S2-cub.usdz" < /dev/null > "$KP/pv-$n.out" 2> "$KP/pv-$n.err"
+[13:22:50]   [cand] pid 15201: semnal 11 după 12 s | ferestre: niciuna | stderr 48 linii
+[13:22:50]       stderr:   #2 0x7ffe34ad602a libusd_ms.dylib`_ZN32pxrInternal__aapl__pxrReserved__6TfType11_DefineImplERKSt9type_infoPPS2_PPFPvS6_bEmmbb+0x4a
+[13:22:50]       stderr:   #3 0x10c6911ac libhao.dylib`hao_native_call+0x13c
+[13:22:50]       stderr:   #4 0x10c5c84e8 libhao.dylib`native_call+0x268
+[13:22:50]       stderr:   #5 0x10c5c74ed libhao.dylib`native_step+0x66d
+[13:22:50]       stderr:   #6 0x10c691535 libhao.dylib`hao_eh_guard+0x15
+[13:22:50]       stderr:   #7 0x10c5ba02a libhao.dylib`run_loop+0x1fa
+[13:22:50]       stderr:   #8 0x10c691535 libhao.dylib`hao_eh_guard+0x15
+[13:22:50]       stderr:   #9 0x10c5b9c94 libhao.dylib`hao_run+0x154
+[13:22:50]       stderr:   #10 0x10c5eb499 libhao.dylib`hao_callback_with_sig+0xfb9
+[13:22:50]       stderr:   #11 0x10c5bb0c3 libhao.dylib`hao_callback+0x123
+[13:22:50]       stderr:   #12 0x10c69135f libhao.dylib`hao_callback_entry+0xcf
+[13:22:50]       stderr:   #13 0x7ff81d9e298a libdispatch.dylib`_dispatch_client_callout+0x6
+[13:22:50]       stderr:   #14 0x7ff81d9ce6ca libdispatch.dylib`_dispatch_once_callout+0x14
+[13:22:50]       stderr:   #15 0x10c6911ac libhao.dylib`hao_native_call+0x13c
+[13:22:50]       stderr:   #16 0x10c5c84e8 libhao.dylib`native_call+0x268
+[13:22:50]       stderr:   #17 0x10c5c74ed libhao.dylib`native_step+0x66d
+[13:22:50]       stderr:   #18 0x10c691535 libhao.dylib`hao_eh_guard+0x15
+[13:22:50]       stderr:   #19 0x10c5ba02a libhao.dylib`run_loop+0x1fa
+[13:22:50]       stderr:   #20 0x10c691535 libhao.dylib`hao_eh_guard+0x15
+[13:22:50]       stderr:   #21 0x10c5b9c94 libhao.dylib`hao_run+0x154
+[13:22:50]       stderr:   #22 0x10c5eb499 libhao.dylib`hao_callback_with_sig+0xfb9
+[13:22:50]       stderr:   #23 0x10c5bb0c3 libhao.dylib`hao_callback+0x123
+[13:22:50]       stderr:   #24 0x10c69135f libhao.dylib`hao_callback_entry+0xcf
+[13:22:50]       stderr:   #25 0x7ff81d9cc616 libdispatch.dylib`_dispatch_call_block_and_release+0xc
+[13:22:50]       stderr:   #26 0x7ff81d9e298a libdispatch.dylib`_dispatch_client_callout+0x6
+[13:22:50]       stderr:   #27 0x7ff81d9fda35 libdispatch.dylib`_dispatch_main_queue_drain.cold.6+0x34a
+[13:22:50]       stderr:   #28 0x7ff81d9d8e92 libdispatch.dylib`_dispatch_main_queue_drain+0x6b
+[13:22:50]       stderr:   #29 0x7ff81d9d8e19 libdispatch.dylib`_dispatch_main_queue_callback_4CF+0x1f
+[13:22:50]       stderr:   #30 0x7ff81cca1b57 CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__+0x9
+[13:22:50]       stderr:   #31 0x7ff81cc65c18 CoreFoundation`__CFRunLoopRun+0x98b
+[13:22:51]       jurnal unificat: 111 linii, refuzuri HAO: 1
+[13:22:51]       jurnal: 2026-12-09 13:22:39.395 Df hao-r[15201:4b684] [com.apple.SkyLight:default] <compose failure [shared UUID]>
+[13:22:51]       jurnal: 2026-12-09 13:22:39.591 Df hao-r[15201:4b684] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[13:22:51]       jurnal: 2026-12-09 13:22:39.591 Df hao-r[15201:4b684] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[13:22:51]       jurnal: 2026-12-09 13:22:39.591 Df hao-r[15201:4b684] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[13:22:51]       jurnal: 2026-12-09 13:22:39.591 Df hao-r[15201:4b684] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[13:22:51]       jurnal: 2026-12-09 13:22:39.680 Df hao-r[15201:4b684] [com.apple.WritingTools:Default] <compose failure [shared UUID]>
+[13:22:51]       jurnal: 2026-12-09 13:22:39.684 Df hao-r[15201:4b684] [com.apple.WritingTools:Default] <compose failure [shared UUID]>
+[13:22:51]       jurnal: 2026-12-09 13:22:39.875 Df hao-r[15201:4b684] (libhao_identity.dylib) GG_E_KEPLER REFUSED reason=library_missing_or_unsafe dir=/Users/USER/Developer/GG-S2-LH/priv
+[13:23:02]       .ips hao-r-2026-12-09-132300.ips (după 10 s)
+[13:23:02]     proces hao-r pid 15201 | /System/Applications/Preview.app/Contents/MacOS/Preview | lansat 2026-12-09 13:22:37.9687 +0200 | cădere 2026-12-09 13:22:44.2663 +0200
+[13:23:02]     excepție EXC_BAD_ACCESS SIGSEGV UNKNOWN_0xD at 0x0000000000000000 0x000000000000000d, 0x0000000000000000
+[13:23:02]     terminare Segmentation fault: 11 Preview None
+[13:23:02]     regiune 0 is not in any region.  Bytes before following region: 4497276928 /       REGION TYPE                    START - END         [ VSIZE] PRT/MAX SHRMOD  REGION DETAIL /       UNUSED SPACE AT START / --->  
+[13:23:02]     firul 0  com.apple.main-thread
+[13:23:02]       libsystem_kernel.dylib +0x77f6 __pthread_kill+10
+[13:23:02]       libsystem_pthread.dylib +0x5a9b pthread_kill+259
+[13:23:02]       libhao.dylib +0x4add2 hao_signal_giveup+466
+[13:23:02]       libhao.dylib +0x2d752 hao_on_fault+3346
+[13:23:02]       libsystem_platform.dylib +0x341d _sigtramp+29
+[13:23:02]       ? +0xffffffff00000003 
+[13:23:02]       libusd_ms.dylib +0x1197776 pxrInternal__aapl__pxrReserved__::TfType::GetCanonicalTypeName(std::type_info const&)+136
+[13:23:02]       libusd_ms.dylib +0x119aeba pxrInternal__aapl__pxrReserved__::TfType::_DeclareImpl(std::type_info const&, std::type_info const**, unsigned long)+158
+[13:23:02]       libusd_ms.dylib +0x119b02a pxrInternal__aapl__pxrReserved__::TfType::_DefineImpl(std::type_info const&, std::type_info const**, void* (**)(void*, bool), unsigned long, unsigned long, bool, bool)+74
+[13:23:02]       libhao.dylib +0xff1ac hao_native_call+316
+[13:23:02]       libhao.dylib +0x364e8 native_call+616
+[13:23:02]       libhao.dylib +0x354ed native_step+1645
+[13:23:02]       libhao.dylib +0xff535 hao_eh_guard+21
+[13:23:02]       libhao.dylib +0x2802a run_loop+506
+[13:23:02]       libhao.dylib +0xff535 hao_eh_guard+21
+[13:23:02]       libhao.dylib +0x27c94 hao_run+340
+[13:23:02]       libhao.dylib +0x59499 hao_callback_with_sig+4025
+[13:23:02]       libhao.dylib +0x290c3 hao_callback+291
+[13:23:02]       libhao.dylib +0xff35f hao_callback_entry+207
+[13:23:02]       libdispatch.dylib +0x1798a _dispatch_client_callout+6
+[13:23:02]       libdispatch.dylib +0x36ca _dispatch_once_callout+20
+[13:23:02]       libhao.dylib +0xff1ac hao_native_call+316
+[13:23:02]       libhao.dylib +0x364e8 native_call+616
+[13:23:02]       libhao.dylib +0x354ed native_step+1645
+[13:23:02]       libhao.dylib +0xff535 hao_eh_guard+21
+[13:23:02]       libhao.dylib +0x2802a run_loop+506
+[13:23:02]       libhao.dylib +0xff535 hao_eh_guard+21
+[13:23:02]       libhao.dylib +0x27c94 hao_run+340
+[13:23:02]       libhao.dylib +0x59499 hao_callback_with_sig+4025
+[13:23:02]       libhao.dylib +0x290c3 hao_callback+291
+[13:23:02]     registre rip=0x10c2f67f6 rsp=0x7ff7b3e05fd8 rbp=0x7ff7b3e06000 rdi=0x103 rsi=0xb rdx=0x0 rcx=0x7ff7b3e05fd8 rax=0x0 rbx=0xb r8=0x10c1d0878 r12=0x1 r13=0x1 r14=0x103 r15=0x16 cr2=0x0
+[13:23:02]     imagini 16 | HAO/USD: hao-r libusd_ms.dylib swift.thunks
+[13:23:02] --- 3d: izolare: hao-r + libhao INSTALAT (06, 17cf46cb) — front-end-ul nou fără 07/08
+[13:23:10]   [hr-inst] pid 15270: rc=126 după 6 s | ferestre: niciuna | stderr 3 linii
+[13:23:10]       stderr: hao[hao-r:15270]: no W^X mapping for translated code (memory entry or protection refused); running interpreted, native->guest calls take the fault path
+[13:23:10]       stderr: hao[hao-r:15270]: /System/Applications/Preview.app/Contents/MacOS/Preview: it requires library validation (platform, runtime), and this process cannot be made to require it (CS_REQUIRE_LV: Invalid argument)
+[13:23:10]       stderr: hao[hao-r:15270]: hao-refusal v1 kind=startup process="hao-r" key="/System/Applications/Preview.app/Contents/MacOS/Preview" reason="/System/Applications/Preview.app/Contents/MacOS/Preview: it requires library validation (platform,
+[13:23:12]       jurnal unificat: 1 linii, refuzuri HAO: 0
+[13:24:12]       .ips: niciunul în 60 s
+[13:24:12]   CONCLUZIE-DATE: cade și cu libhao instalat sub hao-r ⇒ cauza e în front-end-ul hao-r / modul de lansare, nu în 07 sau 08
+[13:24:13] GG_S2_LIBHAO_DATE_END
+[13:24:13]   DATE libhao pe iMac: /Users/USER/Desktop/Golden/GG-ETAPA2/rapoarte/S2-date-20261209-131845/keep (9 fișiere)
+[13:24:13] ZERO LEFTOVERS LIBHAO
+[13:24:13] === REZULTAT
+[13:24:13]   adaptor S2 (GLPIN r4): /Users/USER/Desktop/Golden/GG-ETAPA2/build/libGGMetalABI-S2.dylib sha 3ad4bd5547249eb4f1476c0d05a09d5cb794abe3e8568c2c5874cc35abc1835c uuid 17B4A9E9-CF23-3F07-A548-C5B6756B9146
+[13:24:13]   antet identitate r5f: /Users/USER/Desktop/Golden/GG-ETAPA2/build/r5f/gg_cache_provider.h c6129e09bea2c912 (+ r5e-la-r5f-gg_cache_provider.diff)
+[13:24:13]   identitate r5f: /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao_identity-r5f.dylib sha a0a3a1afece9c47ddabc4417f1ee511730628f7482448b7f765cac9e48794be5 uuid DC1F1E3B-8AC7-315A-BF50-930C41ACB43C
+[13:24:13]   libhao S2: în lucru (date în /Users/USER/Desktop/Golden/GG-ETAPA2/rapoarte/S2-date-20261209-131845); intră în tranzacție după calificarea lui separată
+[13:24:13] GG_S2_CALIFICARE_END 2026-12-09 13:24:13
+GG_S2_CALIFICARE_VERDICT=PASS adaptor_sha=3ad4bd5547249eb4f1476c0d05a09d5cb794abe3e8568c2c5874cc35abc1835c adaptor_uuid=17B4A9E9-CF23-3F07-A548-C5B6756B9146 r5f_sha=a0a3a1afece9c47ddabc4417f1ee511730628f7482448b7f765cac9e48794be5 glpin=r4

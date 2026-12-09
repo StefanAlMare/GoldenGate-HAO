@@ -1,0 +1,62 @@
+diff -ruN a/docs/ISSUES.md b/docs/ISSUES.md
+--- a/docs/ISSUES.md	2026-12-07 06:00:55.000000000 +0000
++++ b/docs/ISSUES.md	2026-12-09 00:02:46.389317117 +0000
+@@ -8716,3 +8716,18 @@
+ tests now cover the entry form only. No coverage change is claimed; records
+ that were shipped only as files must be built into the region.
+ 
++
++## `(any Error)??` nils: the Error box's inhabitants (GG-CORE-ERRBOX-XI r1)
++
++The walk planned no nil over an existential with a special representation,
++the Error box among them, so `(any Error)??` had no conversion rule: a
++native generic result of that type (AsyncThrowingStream<(any Error)?, any
++Error>.Iterator.next() at the end of the stream) reached guest code with
++the x86_64 outer nil 2, which arm64 code reads as a live error and retains
++(swift_errorRetain, objc_retain(0x2)): sharingd's AirDrop ASK fan-out on
++26B131. With ObjC interop `any Error` has Builtin.UnknownObject's witnesses
++($sBOWV), so its word has a class reference's inhabitants (XI0 0, XI k k on
++arm64 and 2k on x86_64); the leaf rule takes it on that exact table. A
++present box is not walked (an object word, as before). Test: the probe
++GG-ERRBOX-R1 (AsyncThrowingStream, AsyncStream, ThrowingTaskGroup and
++Dictionary results of `(any Error)?`, against the native x86_64 oracle).
+diff -ruN a/src/swiftvalue/Recipe.c b/src/swiftvalue/Recipe.c
+--- a/src/swiftvalue/Recipe.c	2026-12-07 06:00:55.000000000 +0000
++++ b/src/swiftvalue/Recipe.c	2026-12-09 00:02:32.082267824 +0000
+@@ -336,8 +336,9 @@
+      * object word, then the tables. That metadata or object word carries the
+      * extra inhabitants: 0 first, then 1 on arm64 and 2 on x86_64, measured
+      * for `(any P)??`, `(any Q: AnyObject)??` and `AnyObject??` in native
+-     * programs of both. The Error box (special protocol 1) and any other
+-     * special representation stay out. */
++     * programs of both. The Error box (special protocol 1) has a class
++     * reference's word (GG-CORE-ERRBOX-XI r1, below); any other special
++     * representation stays out. */
+     /* A Swift class reference (MetadataKind::Class, its value witness table
+      * Builtin.NativeObject's, or Builtin.UnknownObject's for a class with ObjC
+      * ancestry such as NSKeyValueObservation): the same inhabitants, measured
+@@ -375,6 +376,24 @@
+     }
+     if (kind == 0x303) {
+         uint32_t flags; memcpy(&flags, (const char *)type + 8, 4);
++        /* GG-CORE-ERRBOX-XI r1: the Error box (special protocol Error, 1).
++         * With ObjC interop the runtime gives `any Error` the witnesses of
++         * Builtin.UnknownObject ($sBOWV; Metadata.cpp
++         * getExistentialValueWitnesses, SpecialProtocol::Error): one object
++         * word whose inhabitants are a class reference's, XI0 0, XI k k on
++         * arm64 and 2k on x86_64 (as `C??` above). Taken only on that exact
++         * table, so every path that plans an Optional's nil (native generic
++         * results, witnesses, published values) converts `(any Error)??`:
++         * AsyncThrowingStream<(any Error)?, any Error>.Iterator.next() ended
++         * sharingd's AirDrop ASK fan-out with the native outer nil 2, read
++         * as a live error (swift_errorRetain -> objc_retain(0x2)). A present
++         * box stays as before (an object word; not walked). */
++        if ((flags & 0x3f000000u) == 0x01000000u) {
++            if (!v || !r->unknown_box || v != r->unknown_box || v->size != 8 || v->stride != 8 ||
++                (v->flags & 255) != 7 || v->extra < 2) return 0;
++            *out = (empty_plan){8, 0, 0};
++            return 1;
++        }
+         uint64_t tables = flags & 0xffffff, offset = (flags & 0x80000000u) ? 24 : 0;
+         if ((flags & 0x3f000000u) || (offset && (flags & 0x40000000u)) || tables > 64 ||
+             v->size != 8 * ((offset ? 4 : 1) + tables) || v->stride != v->size ||

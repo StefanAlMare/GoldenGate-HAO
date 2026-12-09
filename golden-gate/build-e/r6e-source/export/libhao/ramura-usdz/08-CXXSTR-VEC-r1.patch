@@ -1,0 +1,167 @@
+--- a/src/cxxstr.c	2026-12-07 06:00:55.000000000 +0000
++++ b/src/cxxstr.c	2026-12-09 01:19:19.216102789 +0000
+@@ -25,6 +25,18 @@
+  * Native code that throws destroys the native strings on the way out
+  * (cleanup; this file is built with -fexceptions); the guest string is then
+  * left as it was.
++ *
++ * GG-CORE-CXXSTR-VEC r1 (role 'V'): a std::vector<std::string> by const
++ * reference or by value. libc++'s vector is {begin, end, end of storage} on
++ * both ABIs; only its elements differ. The call gets a native vector whose
++ * storage (native operator new) holds one native string per guest element,
++ * built with the same native members as a single string, and both are
++ * destroyed afterwards (also when the callee throws). The guest's vector is
++ * never written: by value, the caller owns the argument on both ABIs and the
++ * callee may only consume the native copy. Functions with a 'V' role are in
++ * cxxstr_vec_tab below (not in the generated table: its generator and the
++ * interface-unit checker, hao_cxxstr_enc_ok in hao/bridge.h, know only the
++ * roles '-', 'r', 'v', 'w'); each entry is read from the x86_64 code.
+  */
+ #include "hao/runtime.h"
+ #include "hao/gen_stamp.h"
+@@ -39,25 +51,59 @@
+ #include "cxxstr_gen.inc"
+ };
+ 
+-void hao_cxxstr_names(hao_name_fn cb, void *ctx)
++/* GG-CORE-CXXSTR-VEC r1: the functions with a 'V' role. Sorted by name. */
++static const cxxstr_ent cxxstr_vec_tab[] = {
++    /* libusd_ms (macOS 27.2.1 26B131) +0x1748148: push rbp; mov rbp,rsp; add rdi,0x18; mov rax,[rsi];
++     * mov rdx,[rsi+8]; mov rsi,rax; pop rbp; jmp: a member function (rdi = this), rsi = the vector by
++     * const reference. Preview's USDZ path calls it (abort in hao_bridge_refused, GG-ISS-032). */
++    {"__ZN32pxrInternal__aapl__pxrReserved__26USDInitializeConfiguration21AppendUserPluginPathsERKNSt3__16vectorINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS6_IS8_EEEE",
++     ".-V", NULL},
++};
++
++/* hao_cxxstr_enc_ok plus 'V'; an entry here names at least one 'V' */
++static bool vec_enc_ok(const char *e)
+ {
+-    for (size_t k = 0; k < sizeof cxxstr_tab / sizeof *cxxstr_tab; k++) cb(cxxstr_tab[k].name, ctx);
++    if (!e || (e[0] != 'P' && e[0] != '.')) return false;
++    size_t n = 0, roles = 0, vec = 0;
++    for (const char *p = e + 1; *p; p++, n++) {
++        if (*p != '-' && *p != 'r' && *p != 'v' && *p != 'w' && *p != 'V') return false;
++        if (*p != '-') roles++;
++        if (*p == 'V') vec++;
++    }
++    return n >= 1 && n <= 6 && roles && vec;
+ }
+ 
+-int hao_cxxstr_lookup(const char *name, const char **enc, const char **why)
++static const cxxstr_ent *tab_find(const cxxstr_ent *t, size_t cnt, const char *name)
+ {
+-    size_t lo = 0, hi = sizeof cxxstr_tab / sizeof *cxxstr_tab;
++    size_t lo = 0, hi = cnt;
+     while (lo < hi) {
+         size_t mid = lo + (hi - lo) / 2;
+-        int r = strcmp(name, cxxstr_tab[mid].name);
+-        if (!r) {
+-            if (cxxstr_tab[mid].enc && hao_cxxstr_enc_ok(cxxstr_tab[mid].enc)) { *enc = cxxstr_tab[mid].enc; return 1; }
+-            *why = cxxstr_tab[mid].why;
+-            return -1;
+-        }
++        int r = strcmp(name, t[mid].name);
++        if (!r) return &t[mid];
+         if (r < 0) hi = mid; else lo = mid + 1;
+     }
+-    return 0;
++    return NULL;
++}
++
++void hao_cxxstr_names(hao_name_fn cb, void *ctx)
++{
++    for (size_t k = 0; k < sizeof cxxstr_tab / sizeof *cxxstr_tab; k++) cb(cxxstr_tab[k].name, ctx);
++    for (size_t k = 0; k < sizeof cxxstr_vec_tab / sizeof *cxxstr_vec_tab; k++) cb(cxxstr_vec_tab[k].name, ctx);
++}
++
++int hao_cxxstr_lookup(const char *name, const char **enc, const char **why)
++{
++    const cxxstr_ent *t = tab_find(cxxstr_tab, sizeof cxxstr_tab / sizeof *cxxstr_tab, name);
++    if (t) {
++        if (t->enc && hao_cxxstr_enc_ok(t->enc)) { *enc = t->enc; return 1; }
++        *why = t->why;
++        return -1;
++    }
++    t = tab_find(cxxstr_vec_tab, sizeof cxxstr_vec_tab / sizeof *cxxstr_vec_tab, name);
++    if (!t) return 0;
++    if (t->enc && vec_enc_ok(t->enc)) { *enc = t->enc; return 1; }
++    *why = t->why ? t->why : "cxxstr_vec_tab: malformed roles";
++    return -1;
+ }
+ 
+ typedef char *(*demangle_fn)(const char *, char *, size_t *, int *);
+@@ -205,12 +251,52 @@
+     g[2] = alloc | ARM_LONG;
+ }
+ 
+-typedef struct { nstr s[6]; uint8_t live[6]; } cxxstr_frame;
++typedef struct { nstr *begin, *end, *cap; } nvec;    /* an x86_64 libc++ std::vector<std::string> */
++
++#define VEC_MAX ((size_t)1 << 24)    /* elements: a guest vector larger than this is not a vector */
++
++typedef struct {
++    nstr s[6];
++    uint8_t live[6];
++    nvec v[6];
++    size_t vbuilt[6];                /* elements of v[k] already constructed */
++} cxxstr_frame;
+ 
+ static void frame_cleanup(cxxstr_frame *f)
+ {
+-    for (int k = 0; k < 6; k++)
++    for (int k = 0; k < 6; k++) {
+         if (f->live[k]) { f->live[k] = 0; n_dtor(&f->s[k]); }
++        if (f->v[k].begin) {
++            for (size_t i = f->vbuilt[k]; i > 0; i--) n_dtor(&f->v[k].begin[i - 1]);
++            f->vbuilt[k] = 0;
++            n_del(f->v[k].begin);
++            f->v[k].begin = f->v[k].end = f->v[k].cap = NULL;
++        }
++    }
++}
++
++/* native vector = the guest's (arm64) vector<string> at g, element by element */
++static void v_build(cxxstr_frame *f, int k, const uint64_t *g)
++{
++    uint64_t b = g[0], e = g[1];
++    if (e < b || (e - b) % 24 || (e - b) / 24 > VEC_MAX) {
++        HAO_LOG(0, "cxxstr: argument %d is not a std::vector<std::string> (begin %#llx end %#llx)\n", k,
++                (unsigned long long)b, (unsigned long long)e);
++        abort();
++    }
++    size_t n = (size_t)(e - b) / 24;
++    f->v[k].begin = f->v[k].end = f->v[k].cap = NULL;
++    f->vbuilt[k] = 0;
++    if (!n) return;
++    nstr *a = n_new(n * sizeof(nstr));
++    f->v[k].begin = a;
++    for (size_t i = 0; i < n; i++) {
++        size_t len;
++        const char *p = g_view((const uint64_t *)(uintptr_t)(b + 24 * i), &len);
++        n_init(&a[i], p, len);
++        f->vbuilt[k] = i + 1;
++    }
++    f->v[k].end = f->v[k].cap = a + n;
+ }
+ 
+ void hao_cxxstr_call(hao_cpu *c, uint64_t pc, const char *enc)
+@@ -218,12 +304,19 @@
+     resolve();
+     __attribute__((cleanup(frame_cleanup))) cxxstr_frame f;
+     memset(f.live, 0, sizeof f.live);
++    memset(f.v, 0, sizeof f.v);
++    memset(f.vbuilt, 0, sizeof f.vbuilt);
+     uint64_t g[6] = {0};
+     const char *roles = enc + 1;
+     int nr = (int)strlen(roles);
+     for (int k = 0; k < nr && k < 6; k++) {
+         if (roles[k] == '-') continue;
+         g[k] = c->x[k];
++        if (roles[k] == 'V') {
++            v_build(&f, k, (const uint64_t *)(uintptr_t)g[k]);
++            c->x[k] = (uint64_t)(uintptr_t)&f.v[k];
++            continue;
++        }
+         size_t n;
+         const char *p = g_view((const uint64_t *)(uintptr_t)g[k], &n);
+         n_init(&f.s[k], p, n);

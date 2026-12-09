@@ -1,0 +1,216 @@
+[20:24:39] [20:24:39] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[20:24:39] GG_R6C_ADAPTOR start 2026-12-08 20:24:39 țintă user@MBP91-TEST.local
+[20:24:39] === pas 0: construire (iMac)
+[20:24:39] toolchain: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+[20:24:40] surse: adapter.m af9076e3, demand.h 2973efc3, kepler_native_admit.h f91033b8, native_demand.c 033869ed
+[20:24:40]   CANDIDAT sha ea40049d6268f0470cdd312f9c007456504b01c82a8eefd280ada8801639f16d uuid 41549E3B-0827-3DEF-97D0-D34DD7CA1F39 108752 B
+[20:24:40]   PASS exporturi = GLPIN 63db738d + _gg_native_copy_devices_observer (5)
+[20:24:40]   PASS dependențe + install_name identice: /usr/lib/hao/libGGMetalABI.dylib /usr/lib/libobjc.A.dylib /System/Library/Frameworks/Metal.framework/Versions/A/Metal /usr/lib/libSystem.B.dylib 
+[20:24:40]   PASS __interpose: 2 → 3 rânduri (+ perechea MTLCopyAllDevicesWithObserver)
+[20:24:40]   PASS marcajul GLPIN prezent
+[20:24:40]   PASS marcajul admiterii Kepler native prezent
+[20:24:40]   PASS admiterea Kepler nu e exportată (simbol ascuns)
+[20:24:40] === pas 0b: antetul identității r5e (variantă 2 și pentru 41549E3B-0827-3DEF-97D0-D34DD7CA1F39; păstrează D7513343 și ECA7A4A4)
+[20:24:40]   PASS diff r5d→r5e: 3 linii (1 tabel nou, condiția variantei 2)
+[20:24:40]   antet r5e d5880bc6
+[20:24:42] === conexiune MacBook (singura parolă)
+[20:24:46] === pas 1: regresia G5 cu noul adaptor (scripturile calificate, neschimbate în logică)
+[20:24:46] --- GG-G5-R1-Proba
+[20:24:54] === pas 0: candidat + compilare
+[20:24:54] candidat ea40049d (așteptat ea40049d)
+[20:24:54] candidat pe MacBook: ea40049d
+[20:24:54] === pas 1b: ce adaptor se încarcă implicit (fără candidat)
+[20:24:54]   INFO martor gpu0 fără abort (rc=0) — ruta nu se reproduce în programul de test
+[20:24:54]   PASS candidat init gpu0: nil + MTLBinaryArchiveDomain 1
+[20:24:54]   PASS candidat desc gpu0: nil + eroare
+[20:24:54]   PASS candidat fișier gol gpu0: rezultatul Metal (RESULT obj=nil err=MTLBinaryArchiveDomain/2)
+[20:24:54]   PASS candidat pipeline normal gpu0
+[20:24:54]   PASS candidatul 41549E3B încărcat în proces (gpu0)
+[20:24:54]   PASS adaptorul vechi D7513343 absent din proces (gpu0)
+[20:24:54]   INFO martor gpu1 fără abort (rc=0) — ruta nu se reproduce în programul de test
+[20:24:54]   PASS candidat init gpu1: nil + MTLBinaryArchiveDomain 1
+[20:24:54]   PASS candidat desc gpu1: nil + eroare
+[20:24:54]   PASS candidat fișier gol gpu1: rezultatul Metal (RESULT obj=nil err=MTLBinaryArchiveDomain/2)
+[20:24:54]   PASS candidat pipeline normal gpu1
+[20:24:54]   PASS candidatul 41549E3B încărcat în proces (gpu1)
+[20:24:54]   PASS adaptorul vechi D7513343 absent din proces (gpu1)
+[20:24:54] === rezumat: PASS 12 / FAIL 0
+[20:24:54] GG_G5_R1=PASS
+[20:24:54] ZERO LEFTOVERS (~/Developer/GG-G5-R1 șters; doar rapoartele .ips ale martorului)
+[20:24:54] --- GG-G5-R1c-RenderBox
+[20:25:00] === pas 2: martor (fără candidat), gpu0, opțiunile 1, 2, 3, 4 până la primul abort
+[20:25:00]   REPRODUS cu opțiunea 1
+[20:25:00] === pas 3: martor vs. candidat pe arhiva reală, ambele GPU
+[20:25:00]   PASS UUID încărcat = candidatul 41549E3B (gpu0)
+[20:25:00]   PASS candidat init gpu0 fără abort
+[20:25:00]   PASS candidat desc gpu0 fără abort
+[20:25:00]   PASS pipeline normal gpu0
+[20:25:00]   PASS UUID încărcat = candidatul 41549E3B (gpu1)
+[20:25:00]   PASS candidat init gpu1 fără abort
+[20:25:00]   PASS candidat desc gpu1 fără abort
+[20:25:00]   PASS pipeline normal gpu1
+[20:25:00] === rezumat: PASS 8 / FAIL 0
+[20:25:00] GG_G5_R1c=PASS
+[20:25:00] ZERO LEFTOVERS
+[20:25:00] === pas 2: regresia GLPIN pe MacBook (adaptorul R6C)
+[20:25:00] COPIAT
+[20:25:02]   INFO driver GeForceGLDriver: legături /System/Library/Frameworks/OpenCL.framework /System/Library/Frameworks/OpenGL.framework /System/Library/PrivateFrameworks/GPUSupport.framework libclh.dylib | pthread_key_create 2
+[20:25:03]   INFO driver libclh.dylib: legături /System/Library/PrivateFrameworks/GPUSupport.framework libclh.dylib | pthread_key_create 2
+[20:25:03]   INFO driver AppleIntelHD4000GraphicsGLDriver: legături /System/Library/Frameworks/OpenCL.framework /System/Library/Frameworks/OpenGL.framework /System/Library/PrivateFrameworks/GPUSupport.framework | pthread_key_create 0
+[20:25:04] VIATA_GLPIN 2026-12-08 20:25:03; snapshot 473967BD-BDA4-4371-87A2-6AD346A704DA; candidat ea40049d
+[20:25:12]   [u0 ctl unload 5 own] SIGSEGV | GeForceGLDriver DESCARCAT dupa 2 iteratii |  | conexiuni GPU la 7 s=0 | 0 GUARDED
+[20:25:12]   PASS martor: căderea ISS-028 reprodusă (SIGSEGV la ieșirea firului după descărcarea GeForceGLDriver)
+[20:25:20]   [u1 cand unload 5 own] rc=0 | GeForceGLDriver DESCARCAT dupa 2 iteratii | GL_DRIVER_LA_FINAL DESCARCAT | conexiuni GPU la 7 s=0 | 2 GUARDED
+[20:25:20]       GG_E_GLPIN INSTALLED r2
+[20:25:20]       GG_E_GLPIN REBOUND mh=0x216a3b000 pointers=1 failed=0
+[20:25:20]       GG_E_GLPIN REBOUND mh=0x24c125000 pointers=2 failed=0
+[20:25:20]       GG_E_GLPIN GUARDED key=266 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[20:25:20]       GG_E_GLPIN GUARDED key=267 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[20:25:20]       GG_E_GLPIN NEUTRALIZED mh=0x216a3b000 keys=1
+[20:25:20]   PASS candidat: cheile GeForceGLDriver păzite, firul iese fără cădere după descărcare
+[20:25:20]   PASS candidat: destructorii driverului descărcat neutralizați (NEUTRALIZED)
+[20:25:47]   [u2 cand unload 25] rc=0 | GeForceGLDriver DESCARCAT dupa 2 iteratii | GL_DRIVER_LA_FINAL DESCARCAT | conexiuni GPU la 7 s=10 | 2 GUARDED
+[20:25:47]       GG_E_GLPIN INSTALLED r2
+[20:25:47]       GG_E_GLPIN REBOUND mh=0x21c7ad000 pointers=1 failed=0
+[20:25:47]       GG_E_GLPIN REBOUND mh=0x251e97000 pointers=2 failed=0
+[20:25:47]       GG_E_GLPIN GUARDED key=266 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[20:25:47]       GG_E_GLPIN GUARDED key=267 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[20:25:47]       GG_E_GLPIN NEUTRALIZED mh=0x21c7ad000 keys=1
+[20:25:47]   PASS candidat: worker GCD, 25 s, fără cădere
+[20:25:54]   [u3 off unload 5 own] SIGSEGV | GeForceGLDriver DESCARCAT dupa 2 iteratii |  | conexiuni GPU la 7 s=0 | 0 GUARDED
+[20:25:54]       GG_E_GLPIN DISABLED env=GG_GLPIN_DISABLE
+[20:25:54]   PASS comutatorul GG_GLPIN_DISABLE: comportament = martor (SIGSEGV)
+[20:25:54]   PASS comutator raportat (GG_E_GLPIN DISABLED)
+[20:26:08]   [c-cgl ctl cgl 12] rc=0 |  | GL_DRIVER_LA_FINAL INCARCAT | conexiuni GPU la 7 s=10 | 0 GUARDED
+[20:26:24]   [k-cgl cand cgl 12] rc=0 |  | GL_DRIVER_LA_FINAL INCARCAT | conexiuni GPU la 7 s=10 | 2 GUARDED
+[20:26:24]       GG_E_GLPIN INSTALLED r2
+[20:26:24]       GG_E_GLPIN REBOUND mh=0x21cb19000 pointers=1 failed=0
+[20:26:24]       GG_E_GLPIN REBOUND mh=0x252203000 pointers=2 failed=0
+[20:26:24]       GG_E_GLPIN GUARDED key=266 dtor=+0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[20:26:24]       GG_E_GLPIN GUARDED key=267 dtor=+0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[20:26:24]   PASS scenariu cgl fără regresie (martor și candidat rc=0)
+[20:26:24]   PASS scenariu cgl: conexiuni GPU la repaus egale cu martorul (10) — driverul fixat nu ține GPU-ul
+[20:26:37]   [c-ci ctl ci 12] rc=0 |  | GL_DRIVER_LA_FINAL DESCARCAT | conexiuni GPU la 7 s=5 | 0 GUARDED
+[20:26:50]   [k-ci cand ci 12] rc=0 |  | GL_DRIVER_LA_FINAL DESCARCAT | conexiuni GPU la 7 s=5 | 0 GUARDED
+[20:26:50]       GG_E_GLPIN INSTALLED r2
+[20:26:50]   PASS scenariu ci fără regresie (martor și candidat rc=0)
+[20:26:50]   PASS scenariu ci: conexiuni GPU la repaus egale cu martorul (5) — driverul fixat nu ține GPU-ul
+[20:27:05]   [c-mtl ctl mtl 12] rc=0 |  | GL_DRIVER_LA_FINAL DESCARCAT | conexiuni GPU la 7 s=5 | 0 GUARDED
+[20:27:17]   [k-mtl cand mtl 12] rc=0 |  | GL_DRIVER_LA_FINAL DESCARCAT | conexiuni GPU la 7 s=5 | 0 GUARDED
+[20:27:18]       GG_E_GLPIN INSTALLED r2
+[20:27:18]   PASS scenariu mtl fără regresie (martor și candidat rc=0)
+[20:27:18]   PASS scenariu mtl: conexiuni GPU la repaus egale cu martorul (5) — driverul fixat nu ține GPU-ul
+[20:27:18]   PASS u1: codul candidatului rulează (GG_E_GLPIN INSTALLED), nu rootul vechi
+[20:27:18]   PASS u2: codul candidatului rulează (GG_E_GLPIN INSTALLED), nu rootul vechi
+[20:27:18]   PASS k-cgl: codul candidatului rulează (GG_E_GLPIN INSTALLED), nu rootul vechi
+[20:27:18]   PASS k-ci: codul candidatului rulează (GG_E_GLPIN INSTALLED), nu rootul vechi
+[20:27:18]   PASS k-mtl: codul candidatului rulează (GG_E_GLPIN INSTALLED), nu rootul vechi
+[20:27:18]   păzit: +0x27172d path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver
+[20:27:18]   păzit: +0x62a020 path=/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib
+[20:27:18]   PASS nicio cheie Metal/AIR atinsă (domeniul r2)
+[20:27:18]   PASS redirecționările fără eșec
+[20:27:21]   .ips gg_glpin_probe-2026-12-08-202551.ips: __ulock_wait _pthread_join main start _pthread_keys _pthread_tsd_cleanup 
+[20:27:21]   .ips gg_glpin_probe-2026-12-08-202509.ips: __ulock_wait _pthread_join main start _dispatch_source_invoke _dispatch_lane_serial_drain 
+[20:27:24]   rapoarte .ips noi ale probei: 2 (așteptat: doar ale martorului / comutatorului)
+[20:27:24] === rezumat GLPIN: PASS 19 / FAIL 0
+[20:27:24] GG_GLPIN_PROBA=PASS
+[20:27:24] ZERO LEFTOVERS
+[20:27:24] === pas 2b: admiterea Kepler nativă (GG-KEPLER-NATIVE-ADMIT r1) pe MacBook
+[20:27:24] COPIAT
+[20:27:25] VIATA_KNA 2026-12-08 20:27:24; snapshot 473967BD-BDA4-4371-87A2-6AD346A704DA; K1f a2a23150; candidat ea40049d
+[20:27:26]   [M] rc=0 | GG_KNA_ARM prog=gg_kna_probe disable=0 adapter=- uuid=?
+[20:27:26]       GG_KNA_KEPLER when=after_first_request loaded=0 path=- state=0 ready=0 pipelines=0
+[20:27:26]       GG_KNA_ORACLE device=Intel HD Graphics 4000 lowpower=1 good=0/4
+[20:27:26]       GG_KNA_ORACLE device=NVIDIA GeForce GT 650M lowpower=0 good=0/4
+[20:27:26]       GG_KNA_REPEAT default=1 all=2
+[20:27:26]   [K] rc=0 | GG_KNA_ARM prog=gg_kna_probe disable=1 adapter=/Users/USER/Developer/GG-R6C-KNA/libGGMetalABI.dylib uuid=41549E3B
+[20:27:26]       GG_KNA_KEPLER when=after_first_request loaded=0 path=- state=0 ready=0 pipelines=0
+[20:27:26]       GG_KNA_ORACLE device=Intel HD Graphics 4000 lowpower=1 good=0/4
+[20:27:26]       GG_KNA_ORACLE device=NVIDIA GeForce GT 650M lowpower=0 good=0/4
+[20:27:26]       GG_KNA_REPEAT default=1 all=2
+[20:27:26]       stderr:    1 GG_E_KEPLER_NATIVE DISABLED env=GG_KEPLER_DISABLE process=gg_kna_probe
+[20:27:27]   [C] rc=0 | GG_KNA_ARM prog=gg_kna_probe disable=0 adapter=/Users/USER/Developer/GG-R6C-KNA/libGGMetalABI.dylib uuid=41549E3B
+[20:27:27]       GG_KNA_KEPLER when=after_first_request loaded=1 path=/Users/USER/Developer/GG-R6C-KNA/libGGKeplerFramebuffer.dylib state=2 ready=1 pipelines=0
+[20:27:27]       GG_KNA_ORACLE device=Intel HD Graphics 4000 lowpower=1 good=4/4
+[20:27:27]       GG_KNA_ORACLE device=NVIDIA GeForce GT 650M lowpower=0 good=4/4
+[20:27:27]       GG_KNA_REPEAT default=1 all=2
+[20:27:27]       stderr:    1 GG_E_KEPLER_NATIVE ADMISSION armed=1 result=0 process=gg_kna_probe dir=/Users/USER/Developer/GG-R6C-KNA
+[20:27:27]       stderr:    1 GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=1 intel_hooked=2 intel_added=4
+[20:27:27]   [W] rc=0 | GG_KNA_ARM prog=WindowServer disable=0 adapter=/Users/USER/Developer/GG-R6C-KNA/libGGMetalABI.dylib uuid=41549E3B
+[20:27:27]       GG_KNA_KEPLER when=after_first_request loaded=0 path=- state=0 ready=0 pipelines=0
+[20:27:27]       GG_KNA_ORACLE device=Intel HD Graphics 4000 lowpower=1 good=0/4
+[20:27:27]       GG_KNA_ORACLE device=NVIDIA GeForce GT 650M lowpower=0 good=0/4
+[20:27:27]       GG_KNA_REPEAT default=1 all=2
+[20:27:27]       stderr:    1 GG_E_KEPLER_NATIVE SKIPPED process=WindowServer
+[20:27:28]   [C2] rc=0 | GG_KNA_ARM prog=gg_kna_probe disable=0 adapter=/Users/USER/Developer/GG-R6C-KNA/libGGMetalABI.dylib uuid=41549E3B
+[20:27:28]       GG_KNA_KEPLER when=after_first_request loaded=1 path=/Users/USER/Developer/GG-R6C-KNA/libGGKeplerFramebuffer.dylib state=2 ready=1 pipelines=0
+[20:27:28]       GG_KNA_ORACLE device=Intel HD Graphics 4000 lowpower=1 good=4/4
+[20:27:28]       GG_KNA_ORACLE device=NVIDIA GeForce GT 650M lowpower=0 good=4/4
+[20:27:28]       GG_KNA_REPEAT default=1 all=2
+[20:27:28]       stderr:    1 GG_E_KEPLER_NATIVE ADMISSION armed=1 result=0 process=gg_kna_probe dir=/Users/USER/Developer/GG-R6C-KNA
+[20:27:28]       stderr:    1 GG_KEPLER_ARM result=0 lowerer=1 lifecycle=1 ready=0 intel_present=1 intel_preloaded=1 intel_hooked=2 intel_added=4
+[20:27:28]   NVIDIA: martor 0/4, fără Kepler (comutator) 0/4, candidat 4/4 și 4/4, nume WindowServer 0/4
+[20:27:28]   Intel : martor 0/4, comutator 0/4, candidat 4/4, WindowServer 0/4
+[20:27:28]   PASS K: procesul încarcă candidatul 41549E3B
+[20:27:28]   PASS C: procesul încarcă candidatul 41549E3B
+[20:27:28]   PASS W: procesul încarcă candidatul 41549E3B
+[20:27:28]   PASS C2: procesul încarcă candidatul 41549E3B
+[20:27:28]   PASS candidat: oracolul K1 pe NVIDIA 4/4 (de 2 ori, procese separate)
+[20:27:28]   PASS control fără Kepler (GG_KEPLER_DISABLE): NVIDIA 0/4 < 4 ⇒ diferența vine din admiterea Kepler
+[20:27:28]   PASS Intel fără regresie: candidat 4/4, control 0/4 (K1c preîncarcă driverul Intel: 4/4 așteptat)
+[20:27:28]   PASS admitere raportată o singură dată (idempotentă la cereri repetate)
+[20:27:28]   PASS Kepler armat înainte de prima enumerare, din directorul adaptorului (copia privată)
+[20:27:28]   PASS comutatorul GG_KEPLER_DISABLE: Kepler neîncărcat, raportat
+[20:27:28]   PASS WindowServer exclus (Kepler neîncărcat)
+[20:27:31]   rapoarte .ips noi: 0 (martorul fără adaptor poate cădea; brațele cu adaptor nu)
+[20:27:31] === rezumat KNA: PASS 11 / FAIL 0
+[20:27:31] GG_KNA_PROBA=PASS
+[20:27:31] ZERO LEFTOVERS
+[20:27:31] === pas 3: identitatea r5e (GG-G5-R5G5c cu antetul r5e și adaptorul R6C)
+[20:30:15]   PASS copia privată G5 = ea40049d
+[20:30:15]   PASS r5c: aceleași exporturi ca instalata (22)
+[20:30:15]   PASS r5c conține ambele UUID-uri admise
+[20:30:15]   PASS r5c (producție) folosește calea /usr/lib/hao/libGGMetalABI.dylib
+[20:30:15]   PASS r5c-g5 (doar test) folosește copia privată G5
+[20:30:15]   PASS hao privat construit (instalată / r5c / r5c-g5)
+[20:30:15]   PASS oaspetele NU leagă Metal (implicit prin QuartzCore, ca Safari)
+[20:30:15]   PASS inst/implicit: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:16]   PASS inst/implicit: pipeline normal
+[20:30:16]   PASS inst/dlopen: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:16]   PASS inst/dlopen: pipeline normal
+[20:30:16]   PASS r5/implicit: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:16]   PASS r5/implicit: pipeline normal
+[20:30:16]   PASS r5e/implicit: adaptorul din cache-ul instalat (G5 R5B) admis ca variantă 2; garda = adaptorul
+[20:30:16]   PASS r5/dlopen: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:16]   PASS r5/dlopen: pipeline normal
+[20:30:16]   PASS r5e/dlopen: adaptorul din cache-ul instalat (G5 R5B) admis ca variantă 2; garda = adaptorul
+[20:30:16]   PASS r5g5/implicit: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:16]   PASS r5g5/implicit: pipeline normal
+[20:30:16]   FAIL r5c-g5/implicit: proprietarul gărzii neașteptat (/usr/lib/hao/libGGMetalABI.dylib / /usr/lib/hao/libGGMetalABI.dylib)
+[20:30:16]   PASS r5g5/dlopen: arhiva incompatibilă → nil + MTLBinaryArchiveDomain 1 (fără succes fictiv, fără abort)
+[20:30:16]   PASS r5g5/dlopen: pipeline normal
+[20:30:16]   PASS r5c-g5/dlopen: G5 admis; garda = adaptorul 41549E3B (confirmată prin IMP)
+[20:30:16]   FAIL r5/implicit: garda de arhivă instalată de 0 ori
+[20:30:16]   FAIL r5/dlopen: garda de arhivă instalată de 0 ori
+[20:30:16]   FAIL r5g5/implicit: garda de arhivă instalată de 2 ori
+[20:30:16]   PASS r5g5/dlopen: garda de arhivă instalată exact o dată
+[20:30:16]   PASS r5/implicit: K1f admis ca la instalată (0)
+[20:30:16]   PASS r5g5/implicit: K1f admis ca la instalată (0)
+[20:30:16]   PASS r5/dlopen: K1f admis ca la instalată (0)
+[20:30:16]   PASS r5g5/dlopen: K1f admis ca la instalată (0)
+[20:30:16]   PASS C arm64 prin hao r5
+[20:30:16]   PASS ObjC arm64 prin hao r5
+[20:30:16]   PASS C arm64 prin hao r5g5
+[20:30:16]   PASS ObjC arm64 prin hao r5g5
+[20:30:16]   NOT_TESTED: varianta 2 fără gardă confirmată (nu există un 41549E3B fără gardă; ramura cade pe copia identității)
+[20:30:16]   NOT_TESTED: ingress/WindowServer (r5c nu atinge ingress-ul; se verifică fizic după instalare)
+[20:30:16] === rezumat: PASS=31 FAIL=4
+[20:30:16] pe MacBook rămâne doar: keep / (libhao_identity-r5e.dylib sha.txt )
+[20:30:16] copiat pe iMac: /Users/USER/Desktop/Golden/GG-G5-R1/r5/build/libhao_identity-r5e.dylib (208e1ed10266d05f)
+[20:30:16]   IDENTITATE r5e: /Users/USER/Desktop/Golden/GG-G5-R1/r5/build/libhao_identity-r5e.dylib sha 208e1ed10266d05fd17e75d762f9b4679ce268df5db756148a6b05f115d11021 uuid 78949B91-044D-3AAD-A43B-B89EEB5E51C4
+[20:30:16] === REZULTAT
+[20:30:16]   adaptor R6C: /Users/USER/Desktop/Golden/GG-R6C/build/libGGMetalABI-R6C.dylib sha ea40049d6268f0470cdd312f9c007456504b01c82a8eefd280ada8801639f16d uuid 41549E3B-0827-3DEF-97D0-D34DD7CA1F39
+[20:30:16]   antet identitate r5e: /Users/USER/Desktop/Golden/GG-R6C/build/r5e/gg_cache_provider.h d5880bc6c26f0ae1 (+ r5d-la-r5e-gg_cache_provider.diff)
+[20:30:16]   identitate r5e: /Users/USER/Desktop/Golden/GG-G5-R1/r5/build/libhao_identity-r5e.dylib sha 208e1ed10266d05fd17e75d762f9b4679ce268df5db756148a6b05f115d11021 uuid 78949B91-044D-3AAD-A43B-B89EEB5E51C4
+[20:30:16] GG_R6C_ADAPTOR_END 2026-12-08 20:30:16
+GG_R6C_ADAPTOR_VERDICT=FAIL motiv=FAIL r5c-g5/implicit: proprietarul gărzii neașteptat (/usr/lib/hao/libGGMetalABI.dylib / /usr/lib/hao/libGGMetalABI.dylib)

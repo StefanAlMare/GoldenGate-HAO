@@ -1,0 +1,273 @@
+[21:32:41] GG_R6C_INSTALARE start 2026-12-08 21:32:41 (instalare)
+[21:32:41] === 0. intrări (doar citire)
+[21:32:42]   disc E: volumul de sistem /dev/disk10s2
+[21:32:42]   construirea: Construire-20261208-203708.txt PASS; os.dmg nou 9328096a5cbb (14772338688 B)
+[21:32:42]   identitate r5e: motorul GG-SNAPSHOT-R5F3r3 db01db84 prezent
+[21:32:42]   fișierul de instalat: identitatea r5e 208e1ed1 (hash fixat din verdictul GG-R6C-Adaptor) ✓
+[21:32:42]   fișierul de instalat: libhao GENRES-BARE r1 17cf46cb (hash fixat din verdictul probei) ✓
+[21:32:47]   snapshoturi: 26; selectat pentru pornire 473967BD (R5B) ✓; lanțul complet ✓
+[21:32:47] === 1. Cryptex: os.dmg + os.clone.dmg (~15 min; revenire automată la R5B 1c47f2ca dacă un pas eșuează)
+[21:46:31]     [    0 s] disc E: sistem /dev/disk10s2, container disk10, Preboot /dev/disk10s3, liber 166.80 GB
+[21:46:31]     [    1 s] Cryptex: 6EE3990C-FDAC-4790-A9B0-38AD150F40E4/cryptex1/current; os.dmg 14772338688 B mtime 1796749342; atribute 0o644 0:0
+[21:46:31]     [    1 s] verific imaginea nouă (iMac, SHA-256)
+[21:46:31]     [   28 s] verific copia de revenire R5B 1c47f2ca (iMac, SHA-256)
+[21:46:31]     [   56 s] perechea veche ștearsă; copiez imaginea în Preboot
+[21:46:31]     [  455 s] citesc înapoi os.dmg din Preboot (SHA-256)
+[21:46:31]   GG_R6C_CRYPTEX=PASS os.dmg=9328096a5cbbdc30309a44555d5b7cf8603d9d5636c600e397fa5c94e0b4508b (+ os.clone.dmg clonă) în 6EE3990C-FDAC-4790-A9B0-38AD150F40E4/cryptex1/current
+[21:46:31]   Cryptex: perechea nouă 9328096a5cbb scrisă și verificată prin citire înapoi ✓
+[21:46:31] === 2. identitatea r5e + libhao GENRES-BARE r1 + ștergerea 9C25E00B: GG-SNAPSHOT-R5F3r3 (preflight ~3 min, apoi aplicare ~5 min)
+[21:48:23]   [21:46:31] GG-SNAPSHOT-R5F3r3 --preflight (identitatea r5e + libhao GENRES-BARE dacă e fixat; referința 473967BD; K1f, Spotlight, ingress, definiții, Data și Cryptex neatinse)
+[21:48:23]   [21:46:31] raport: /Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/rapoarte/Snap-R5F3r3--preflight-20261208-214631.txt
+[21:48:23]   [21:46:31] etape: 0 payload · A disc · B referința (473967BD) + volum viu + Data (doar citire) + inventare · TOKEN (nimic scris pe disc)
+[21:48:23]   [21:46:31] pornit (pid 57199); aștept prima linie (maximum 30 s)
+[21:48:23]   [21:46:32] test de viață trecut
+[21:48:23]   VIATA_SNAP_R5F3 2026-12-08 21:46:31 pid 57205
+[21:48:23]   [21:46:31] === GG-SNAPSHOT-R5F3r3 (R6C, peste R5B) --preflight  module: I L  libhao: libhao-genres-bare-r1 17cf46cb  2026-12-08 21:46:31 +0200 ===
+[21:48:23]   [21:46:31] 
+[21:48:23]   [21:46:31] --- [0] payload-ul candidatului ---
+[21:48:23]   [21:46:31] module în r3: I L; referința = snapshotul R5B 473967BD; rootul adaptorului trebuie să lipsească
+[21:48:23]   [21:46:31] identitate-r5e 208e1ed10266 ✓
+[21:48:23]   [21:46:31] libhao-genres-bare-r1 17cf46cbffae ✓
+[21:48:23]   [21:46:31]   libhao_identity.dylib: Mach-O x86_64 (filetype 6), codesign --verify --strict ✓
+[21:48:23]   [21:46:31]   libhao.dylib: Mach-O x86_64 (filetype 6), codesign --verify --strict ✓
+[21:48:23]   [21:46:31]   nume de instalare: I @rpath/libhao_identity.dylib ✓
+[21:48:23]   [21:46:31]   nume de instalare: L @rpath/libhao.dylib ✓
+[21:48:23]   [21:46:31] autotest mecanisme (atribute pe fișiere sintetice)...
+[21:48:23]   [21:46:32] autotest: ✓
+[21:48:23]   [21:46:32] iMac SIP: System Integrity Protection status: enabled.
+[21:48:23]   [21:46:32] 
+[21:48:23]   [21:46:32] --- [A] discul E: volumul cu snapshotul 473967BD (R5B) ---
+[21:48:23]   [21:46:33] țintă: /dev/disk10s2 'GoldenGate-E-R6' UUID=588E99C8-6D8A-4B7B-963C-9D4E60DF0864 container=disk10
+[21:48:23]   [21:46:33] snapshoturi: 26; RootTo=true: 473967BD-BDA4-4371-87A2-6AD346A704DA 
+[21:48:23]   [21:46:33] volum viu: /Volumes/GoldenGate-E-R6
+[21:48:23]   [21:46:33] EFI: necitit și neatins (al proprietarului; decizia Alex 08.12)
+[21:48:23]   [21:46:34] Preboot: /dev/disk10s3 grup 6EE3990C-FDAC-4790-A9B0-38AD150F40E4
+[21:48:23]   [21:46:34] Data: /dev/disk10s1 'GoldenGate-E-R6 - Data'; volume cu rolul Data în container: 1; Volume Group: sistem 6EE3990C-FDAC-4790-A9B0-38AD150F40E4, Data 6EE3990C-FDAC-4790-A9B0-38AD150F40E4 (citit din listVolumeGroups, plist)
+[21:48:23]   [21:46:34]   System și Data în același APFS Volume Group (6EE3990C-FDAC-4790-A9B0-38AD150F40E4) ✓
+[21:48:23]   [21:46:34] 
+[21:48:23]   [21:46:34] --- [B] referința (snapshotul de pornire), volumul viu și Data (doar citire) ---
+[21:48:23]   [21:46:34] referința de rollback: 473967BD-BDA4-4371-87A2-6AD346A704DA (com.apple.bless.A83955E5-7FAA-4ED4-B8DB-BACD9AC0A161)
+[21:48:23]   [21:46:34] referință: libhao d8a7b8c54ca0, ingress c79544cf0907, K1f a2a23150e68b, identitate 37017ef06610, adaptor , if/ 9 fișiere
+[21:48:23]   [21:46:35] absențe: hao-cache-provider, *.region, *.swmd, *.aot9 și cache-uri în usr/lib/hao/aot — niciunul ✓
+[21:48:23]   [21:46:35] volum viu: libhao d8a7b8c54ca0, identitate 37017ef06610, if/ 9 fișiere
+[21:48:23]   [21:46:35]   lansator usr/libexec/hao (neatins): d838eee06c92
+[21:48:23]   [21:46:35] Data: /dev/disk10s1 în /Volumes/GoldenGate-E-R6 - Data (montat de sistem, proprietari respectați ✓)
+[21:48:23]   [21:46:35] definiții pe Data: 26B131-1.haodefs 26B131-2.haodefs 26B131-3.haodefs 26B131-4.haodefs (activă: 26B131-4)
+[21:48:23]   [21:46:35]   26B131-4 = 577094c7008f activă, 26B131-3 păstrată ✓ (faza 1 nu le atinge)
+[21:48:23]   [21:46:35]   AOT (informativ, neatins): 958 cache-uri în private/var/db/hao
+[21:48:23]   [21:46:36]   inventarul activ măsurat: 20 fișiere HAO în sistem, 4 definiții → GG-SNAPSHOT-R5F3/GG-R5F3-inventar-activ-masurat.txt
+[21:48:23]   [21:46:36] copie R5B pe iMac (/Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/rapoarte/copii-R5B): libhao_identity.dylib 37017ef0 ✓
+[21:48:23]   [21:46:36] copie R5B pe iMac (/Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/rapoarte/copii-R5B): libhao.dylib d8a7b8c5 ✓
+[21:48:23]   [21:46:36]   libhao_identity.dylib: bibliotecile încărcate = referința ✓
+[21:48:23]   [21:46:36]   libhao_identity.dylib: nume de instalare @rpath/libhao_identity.dylib = R5B ✓
+[21:48:23]   [21:46:36]   libhao.dylib: bibliotecile încărcate = referința ✓
+[21:48:23]   [21:46:36]   libhao.dylib: nume de instalare @rpath/libhao.dylib = R5B ✓
+[21:48:23]   [21:46:36]   identitate-r5e: exporturi identice cu R5B (22) ✓
+[21:48:23]   [21:46:36]   libhao-genres-bare-r1: cele 882 exporturi ale libhao d8a7b8c5 păstrate + _hao_swift_genres_bare_demangled ✓
+[21:48:23]   [21:46:36] L: libhao d8a7b8c54ca0 (UUID 62007FA8-8A31-3058-A8A6-5FA821FB57B4) -> libhao-genres-bare-r1 17cf46cbffae (UUID 2CB5D14A-4427-3CEB-8EEC-32AE3EB00DCE) ✓
+[21:48:23]   [21:46:36]    AOT: Data neatinsă; cache-urile v10 ale d8a7b8c5 devin învechite (generația = LC_UUID libhao) și nu se mai încarcă; hao.aot --auto le reface după primul login
+[21:48:23]   [21:46:36] izolez volumul de sistem de Data (test)...
+[21:48:23]   [21:46:36]   Data /dev/disk10s1 demontat cât timp se lucrează pe volumul de sistem ✓
+[21:48:23]   [21:46:36]   firmlink-uri: toate rămân în volumul de sistem ✓
+[21:48:23]   [21:46:37]   ▸ inventar de metadate al referinței (limită 20 min 0 s)
+[21:48:23]   [21:47:08] (puls) 0m30s fără linii noi, total 0 min | pas: ▸ inventar de metadate al referinței (limită 20 min 0 s) | activ: find 00:32 27.4%;  | load:  3.18 2.53 2.60 
+[21:48:23]   [21:47:15]   ◂ inventar de metadate al referinței: gata în 38 s
+[21:48:23]   [21:47:15]   520943 intrări
+[21:48:23]   [21:47:15]   ▸ volumul viu față de referință (limită 20 min 0 s)
+[21:48:23]   [21:47:47] (puls) 0m30s fără linii noi, total 1 min | pas: ▸ volumul viu față de referință (limită 20 min 0 s) | activ: find 00:32 45.3%;  | load:  3.58 2.69 2.65 
+[21:48:23]   [21:47:55]   ◂ volumul viu față de referință: gata în 40 s
+[21:48:23]   [21:47:55]   volum viu = referință ✓ (mtime diferit la 0 nume)
+[21:48:23]   [21:47:56] snapshoturi (toate rămân; nu se șterge nimic):
+[21:48:23]   [21:47:56]   CA42DFF8 XID=384 RootTo=false com.apple.bless.EE8A27EB-DF12-4C48-B33D-A22109D4A16D
+[21:48:23]   [21:47:56]   453BD976 XID=863 RootTo=false com.apple.bless.1CC16313-AFDC-4760-8540-BAFC477DBDDB
+[21:48:23]   [21:47:56]   99646782 XID=1074 RootTo=false com.apple.bless.AA43081D-739E-414C-B01F-EBABA736D871
+[21:48:23]   [21:47:56]   D3596984 XID=1233 RootTo=false com.apple.bless.4C48D55D-562E-4FFA-9513-899C3D555D74
+[21:48:23]   [21:47:56]   E6E41496 XID=1401 RootTo=false com.apple.bless.CC2C0C3B-C237-40AE-84F6-2001465B37C9
+[21:48:24]   [21:47:56]   25342FC4 XID=1767 RootTo=false com.apple.bless.9DF04E5B-589C-4044-8C1D-E24EB1D0E0B6
+[21:48:24]   [21:47:56]   625F5383 XID=1801 RootTo=false com.apple.bless.CC181390-2BA5-405A-A51F-7C574D0B3A34
+[21:48:24]   [21:47:56]   61BD548C XID=2865 RootTo=false com.apple.bless.1D503997-B5BC-4BE3-8CF9-5F66CDD9EE44
+[21:48:24]   [21:47:56]   4FFA8E76 XID=3081 RootTo=false com.apple.bless.84637717-2E21-4C36-9DB2-EEF48DFC835B
+[21:48:24]   [21:47:56]   FD8B7A66 XID=3274 RootTo=false com.apple.bless.BC9BB23B-F8CC-4F14-AB93-210DDEE1871D
+[21:48:24]   [21:47:56]   91F63CC8 XID=3912 RootTo=false com.apple.bless.3D38FEFE-19A2-4E69-8B83-D08C33744ACD
+[21:48:24]   [21:47:56]   B3A1398D XID=4667 RootTo=false com.apple.bless.52527CCB-D987-4BE7-98E8-DB70A50B9212
+[21:48:24]   [21:47:56]   8020E1F3 XID=44646 RootTo=false com.apple.bless.47B5AA41-9FD4-450D-B952-DF4EEAD32680
+[21:48:24]   [21:47:56]   89B73D94 XID=46301 RootTo=false com.apple.bless.AD4339F8-FAB6-4EEE-9918-47F75DE529A3
+[21:48:24]   [21:47:56]   C3DFCA4C XID=52309 RootTo=false com.apple.bless.B2BA4B48-55F3-406E-AB79-FA000449F41A
+[21:48:24]   [21:47:56]   71BD809E XID=54922 RootTo=false com.apple.bless.82F0136E-F650-4C3A-B158-E0E56CF2417F
+[21:48:24]   [21:47:56]   7DAB76B9 XID=69309 RootTo=false com.apple.bless.B3893BA4-D159-4AF5-A9B3-9779AE119B44
+[21:48:24]   [21:47:56]   5B8CB9B7 XID=74363 RootTo=false com.apple.bless.4AA2FF99-0CB5-4E3E-A030-7422F350A635
+[21:48:24]   [21:47:56]   BE08ECE5 XID=80033 RootTo=false com.apple.bless.BB1DCB29-89D3-4B60-AED9-17A23FFEF8D5
+[21:48:24]   [21:47:56]   90FEAB55 XID=92658 RootTo=false com.apple.bless.C20939E7-7CC8-48CF-98D0-86D2A45159E9
+[21:48:24]   [21:47:56]   3E52E2F0 XID=114713 RootTo=false com.apple.bless.48E5CD13-DB08-49A7-BD7D-FFC81550DD9F
+[21:48:24]   [21:47:56]   0EAC206B XID=133953 RootTo=false com.apple.bless.634D9585-4B5F-44F0-B3EE-F8E7EA50E5E1
+[21:48:24]   [21:47:56]   AC9DC9AB XID=149127 RootTo=false com.apple.bless.412A04ED-A194-414B-8837-785D7431F9CF
+[21:48:24]   [21:47:56]   9C25E00B XID=157916 RootTo=false com.apple.bless.65C5EF9C-C059-4392-9AC6-D8E51F88D88B
+[21:48:24]   [21:47:56]   224990E0 XID=163717 RootTo=false com.apple.bless.426486EA-14CB-48A8-AB2E-E9A0C96F1F0C
+[21:48:24]   [21:47:56]   473967BD XID=166645 RootTo=true com.apple.bless.A83955E5-7FAA-4ED4-B8DB-BACD9AC0A161  [REFERINȚĂ ROLLBACK]
+[21:48:24]   [21:47:56] atribute /usr/lib/hao: identice referință/viu ✓
+[21:48:24]   [21:47:56]   snapshot 473967BD (R5B) prezent ✓ (recuperabil)
+[21:48:24]   [21:47:57]   snapshot 224990E0 (R5-rollback-faza2) prezent ✓ (recuperabil)
+[21:48:24]   [21:47:57]   snapshot AC9DC9AB (R5-faza1) prezent ✓ (recuperabil)
+[21:48:24]   [21:47:57]   snapshot 0EAC206B (R4) prezent ✓ (recuperabil)
+[21:48:24]   [21:47:57]   snapshot 3E52E2F0 (R3) prezent ✓ (recuperabil)
+[21:48:24]   [21:47:57]   snapshot 90FEAB55 (R1) prezent ✓ (recuperabil)
+[21:48:24]   [21:47:57]   snapshot BE08ECE5 (inainte-de-R1) prezent ✓ (recuperabil)
+[21:48:24]   [21:47:57]   ▸ inventar Preboot (limită 10 min 0 s)
+[21:48:24]   [21:48:11]   ◂ inventar Preboot: gata în 14 s
+[21:48:24]   [21:48:11]   Preboot: 222 intrări; Cryptex: 18 fișiere (16 cu SHA-256; 2 imagini ≥512 MB, os.dmg/os.clone.dmg, doar prin mărime + mtime: faza 1 nu le atinge)
+[21:48:24]   [21:48:20]   ▸ hash OCLP/PSP/patcher (limită 10 min 0 s)
+[21:48:24]   [21:48:21]   ◂ hash OCLP/PSP/patcher: gata în 1 s
+[21:48:24]   [21:48:21]   OCLP/PSP/patcher: 157 fișiere cu hash salvat
+[21:48:24]   [21:48:21]   amprenta precondițiilor (Cryptex + OCLP/PSP; EFI exclus, al proprietarului): 3c5caa7b2dc1435a
+[21:48:24]   [21:48:21]   Data /dev/disk10s1 remontat (cum era) ✓
+[21:48:24]   [21:48:21] 
+[21:48:24]   [21:48:21] GG_SNAP_R5F3_PREFLIGHT=PASS (r3: module I L; libhao, ingress, definiții, AOT, Cryptex neatinse; nimic scris pe discul E; referințe în /Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/rapoarte/checkpoint)
+[21:48:24]   [21:48:21] TOKEN aplicare : 7336110341
+[21:48:24]   [21:48:21] TOKEN rollback : 186670baaf
+[21:48:24]   [21:48:21] Aplicare : bash ~/Desktop/Golden/GG-SNAPSHOT-R5F3r3/GG-SNAPSHOT-R5F3r3.command --apply --approve 7336110341
+[21:48:24]   [21:48:21] Rollback : bash ~/Desktop/Golden/GG-SNAPSHOT-R5F3r3/GG-SNAPSHOT-R5F3r3.command --rollback --approve 186670baaf
+[21:48:24]   [21:48:21] GG_SNAP_R5F3_SFARSIT rc=0
+[21:48:24]   
+[21:48:24]   Raport: /Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/rapoarte/Snap-R5F3r3--preflight-20261208-214631.txt
+[21:50:48]   [21:48:23] GG-SNAPSHOT-R5F3r3 --apply (identitatea r5e + libhao GENRES-BARE dacă e fixat; referința 473967BD; K1f, Spotlight, ingress, definiții, Data și Cryptex neatinse)
+[21:50:48]   [21:48:23] raport: /Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/rapoarte/Snap-R5F3r3--apply-20261208-214823.txt
+[21:50:48]   [21:48:23] etape: 0 payload · A disc · B referință + precondiții · C sistem (identitatea r5e) · D updatePreboot + bless · E verificare + dovadă · F ștergerea 9C25E00B
+[21:50:48]   [21:48:23] pornit (pid 59695); aștept prima linie (maximum 30 s)
+[21:50:48]   [21:48:24] test de viață trecut
+[21:50:48]   VIATA_SNAP_R5F3 2026-12-08 21:48:23 pid 59707
+[21:50:48]   [21:48:23] === GG-SNAPSHOT-R5F3r3 (R6C, peste R5B) --apply  module: I L  libhao: libhao-genres-bare-r1 17cf46cb  2026-12-08 21:48:23 +0200 ===
+[21:50:48]   [21:48:23] 
+[21:50:48]   [21:48:23] --- [0] payload-ul candidatului ---
+[21:50:48]   [21:48:23] module în r3: I L; referința = snapshotul R5B 473967BD; rootul adaptorului trebuie să lipsească
+[21:50:48]   [21:48:24] identitate-r5e 208e1ed10266 ✓
+[21:50:48]   [21:48:24] libhao-genres-bare-r1 17cf46cbffae ✓
+[21:50:48]   [21:48:24]   libhao_identity.dylib: Mach-O x86_64 (filetype 6), codesign --verify --strict ✓
+[21:50:48]   [21:48:24]   libhao.dylib: Mach-O x86_64 (filetype 6), codesign --verify --strict ✓
+[21:50:48]   [21:48:24]   nume de instalare: I @rpath/libhao_identity.dylib ✓
+[21:50:48]   [21:48:24]   nume de instalare: L @rpath/libhao.dylib ✓
+[21:50:48]   [21:48:24] autotest mecanisme (atribute pe fișiere sintetice)...
+[21:50:48]   [21:48:24] autotest: ✓
+[21:50:48]   [21:48:24] iMac SIP: System Integrity Protection status: enabled.
+[21:50:48]   [21:48:24] 
+[21:50:48]   [21:48:24] --- [A] discul E: volumul cu snapshotul 473967BD (R5B) ---
+[21:50:48]   [21:48:28] țintă: /dev/disk10s2 'GoldenGate-E-R6' UUID=588E99C8-6D8A-4B7B-963C-9D4E60DF0864 container=disk10
+[21:50:48]   [21:48:28] snapshoturi: 26; RootTo=true: 473967BD-BDA4-4371-87A2-6AD346A704DA 
+[21:50:48]   [21:48:28] volum viu: /Volumes/GoldenGate-E-R6
+[21:50:48]   [21:48:29] EFI: necitit și neatins (al proprietarului; decizia Alex 08.12)
+[21:50:48]   [21:48:29] Preboot: /dev/disk10s3 grup 6EE3990C-FDAC-4790-A9B0-38AD150F40E4
+[21:50:48]   [21:48:29] Data: /dev/disk10s1 'GoldenGate-E-R6 - Data'; volume cu rolul Data în container: 1; Volume Group: sistem 6EE3990C-FDAC-4790-A9B0-38AD150F40E4, Data 6EE3990C-FDAC-4790-A9B0-38AD150F40E4 (citit din listVolumeGroups, plist)
+[21:50:48]   [21:48:29]   System și Data în același APFS Volume Group (6EE3990C-FDAC-4790-A9B0-38AD150F40E4) ✓
+[21:50:48]   [21:48:29] 
+[21:50:48]   [21:48:29] --- [B] referința (snapshotul de pornire), volumul viu și Data (doar citire) ---
+[21:50:48]   [21:48:29] referința de rollback: 473967BD-BDA4-4371-87A2-6AD346A704DA (com.apple.bless.A83955E5-7FAA-4ED4-B8DB-BACD9AC0A161)
+[21:50:48]   [21:48:30] referință: libhao d8a7b8c54ca0, ingress c79544cf0907, K1f a2a23150e68b, identitate 37017ef06610, adaptor , if/ 9 fișiere
+[21:50:48]   [21:48:30] absențe: hao-cache-provider, *.region, *.swmd, *.aot9 și cache-uri în usr/lib/hao/aot — niciunul ✓
+[21:50:48]   [21:48:30] volum viu: libhao d8a7b8c54ca0, identitate 37017ef06610, if/ 9 fișiere
+[21:50:48]   [21:48:30]   lansator usr/libexec/hao (neatins): d838eee06c92
+[21:50:48]   [21:48:30] Data: /dev/disk10s1 în /Volumes/GoldenGate-E-R6 - Data (montat de sistem, proprietari respectați ✓)
+[21:50:48]   [21:48:31] definiții pe Data: 26B131-1.haodefs 26B131-2.haodefs 26B131-3.haodefs 26B131-4.haodefs (activă: 26B131-4)
+[21:50:48]   [21:48:31]   26B131-4 = 577094c7008f activă, 26B131-3 păstrată ✓ (faza 1 nu le atinge)
+[21:50:48]   [21:48:31]   AOT (informativ, neatins): 958 cache-uri în private/var/db/hao
+[21:50:48]   [21:48:31] copie R5B pe iMac (/Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/rapoarte/copii-R5B): libhao_identity.dylib 37017ef0 ✓
+[21:50:48]   [21:48:31] copie R5B pe iMac (/Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/rapoarte/copii-R5B): libhao.dylib d8a7b8c5 ✓
+[21:50:48]   [21:48:31]   libhao_identity.dylib: bibliotecile încărcate = referința ✓
+[21:50:48]   [21:48:31]   libhao_identity.dylib: nume de instalare @rpath/libhao_identity.dylib = R5B ✓
+[21:50:48]   [21:48:31]   libhao.dylib: bibliotecile încărcate = referința ✓
+[21:50:48]   [21:48:31]   libhao.dylib: nume de instalare @rpath/libhao.dylib = R5B ✓
+[21:50:48]   [21:48:31]   identitate-r5e: exporturi identice cu R5B (22) ✓
+[21:50:48]   [21:48:31]   libhao-genres-bare-r1: cele 882 exporturi ale libhao d8a7b8c5 păstrate + _hao_swift_genres_bare_demangled ✓
+[21:50:48]   [21:48:31] L: libhao d8a7b8c54ca0 (UUID 62007FA8-8A31-3058-A8A6-5FA821FB57B4) -> libhao-genres-bare-r1 17cf46cbffae (UUID 2CB5D14A-4427-3CEB-8EEC-32AE3EB00DCE) ✓
+[21:50:48]   [21:48:31]    AOT: Data neatinsă; cache-urile v10 ale d8a7b8c5 devin învechite (generația = LC_UUID libhao) și nu se mai încarcă; hao.aot --auto le reface după primul login
+[21:50:48]   [21:48:31]   ▸ inventar de metadate al referinței (limită 20 min 0 s)
+[21:50:48]   [21:49:03] (puls) 0m31s fără linii noi, total 0 min | pas: ▸ inventar de metadate al referinței (limită 20 min 0 s) | activ: (stat) 00:00 17.1%; find 00:32 47.5%;  | load:  3.73 2.93 2.74 
+[21:50:48]   [21:49:09]   ◂ inventar de metadate al referinței: gata în 38 s
+[21:50:48]   [21:49:09]   520943 intrări
+[21:50:48]   [21:49:09] atribute /usr/lib/hao: identice referință/viu ✓
+[21:50:48]   [21:49:09]   snapshot 473967BD (R5B) prezent ✓ (recuperabil)
+[21:50:48]   [21:49:09]   snapshot 224990E0 (R5-rollback-faza2) prezent ✓ (recuperabil)
+[21:50:48]   [21:49:09]   snapshot AC9DC9AB (R5-faza1) prezent ✓ (recuperabil)
+[21:50:48]   [21:49:09]   snapshot 0EAC206B (R4) prezent ✓ (recuperabil)
+[21:50:48]   [21:49:09]   snapshot 3E52E2F0 (R3) prezent ✓ (recuperabil)
+[21:50:48]   [21:49:09]   snapshot 90FEAB55 (R1) prezent ✓ (recuperabil)
+[21:50:48]   [21:49:10]   snapshot BE08ECE5 (inainte-de-R1) prezent ✓ (recuperabil)
+[21:50:48]   [21:49:10]   ▸ inventar Preboot (limită 10 min 0 s)
+[21:50:48]   [21:49:24]   ◂ inventar Preboot: gata în 14 s
+[21:50:48]   [21:49:24]   Preboot: 222 intrări; Cryptex: 18 fișiere (16 cu SHA-256; 2 imagini ≥512 MB, os.dmg/os.clone.dmg, doar prin mărime + mtime: faza 1 nu le atinge)
+[21:50:48]   [21:49:33]   ▸ hash OCLP/PSP/patcher (limită 10 min 0 s)
+[21:50:48]   [21:49:34]   ◂ hash OCLP/PSP/patcher: gata în 1 s
+[21:50:48]   [21:49:34]   OCLP/PSP/patcher: 157 fișiere cu hash salvat
+[21:50:48]   [21:49:34]   amprenta precondițiilor (Cryptex + OCLP/PSP; EFI exclus, al proprietarului): 3c5caa7b2dc1435a
+[21:50:48]   [21:49:34] 
+[21:50:48]   [21:49:34] --- [C] APLICARE pe volumul de sistem (faza 1 nu scrie pe Data) ---
+[21:50:48]   [21:49:34] izolez volumul de sistem de Data...
+[21:50:48]   [21:49:34]   Data /dev/disk10s1 demontat cât timp se lucrează pe volumul de sistem ✓
+[21:50:48]   [21:49:35]   firmlink-uri: toate rămân în volumul de sistem ✓
+[21:50:48]   [21:49:35]   scris: usr/lib/hao/libhao_identity.dylib = 208e1ed10266
+[21:50:48]   [21:49:35]   scris: usr/lib/hao/libhao.dylib = 17cf46cbffae
+[21:50:48]   [21:49:35]   verificări înainte de bless:
+[21:50:48]   [21:49:35]     usr/libexec/hao neatins ✓
+[21:50:48]   [21:49:35]     libhao = libhao-genres-bare-r1 17cf46cb ✓
+[21:50:48]   [21:49:35]     ingress R4 c79544cf neatins ✓
+[21:50:48]   [21:49:35]     trusted-cdhashes, stub-identities, install.json neatinse ✓
+[21:50:48]   [21:49:35]     if/: cele 9 unități neatinse ✓
+[21:50:48]   [21:49:35]   ▸ diferența completă față de referință (limită 20 min 0 s)
+[21:50:48]   [21:50:07] (puls) 0m30s fără linii noi, total 1 min | pas: ▸ diferența completă față de referință (limită 20 min 0 s) | activ: find 00:33 57.1%;  | load:  3.77 3.13 2.83 
+[21:50:48]   [21:50:13]   ◂ diferența completă față de referință: gata în 38 s
+[21:50:48]   [21:50:13]     în setul așteptat: 4; ALTELE: 0 (așteptat 0)
+[21:50:48]   [21:50:13] --- [D] updatePreboot + bless --create-snapshot ---
+[21:50:48]   [21:50:13]   Data /dev/disk10s1 remontat (cum era) ✓
+[21:50:48]   [21:50:14]   ▸ updatePreboot (limită 20 min 0 s)
+[21:50:48]   [21:50:21]   ◂ updatePreboot: gata în 7 s
+[21:50:48]   [21:50:21] UpdatePreboot: Exiting Update Preboot operation with overall error=(ZeroMeansSuccess)=0
+[21:50:48]   [21:50:21] Finished APFS operation
+[21:50:48]   [21:50:21]   ▸ bless --create-snapshot (limită 10 min 0 s)
+[21:50:48]   [21:50:28]   ◂ bless --create-snapshot: gata în 7 s
+[21:50:48]   [21:50:28]   snapshot nou: 46C43500-3C25-4BA6-BC7B-3854F0517665
+[21:50:48]   [21:50:28] 
+[21:50:48]   [21:50:28] --- [E] VERIFICARE ---
+[21:50:48]   [21:50:28] RootTo=true: 46C43500-3C25-4BA6-BC7B-3854F0517665; snapshoturi: 27
+[21:50:48]   [21:50:28]   RootTo = snapshot nou ✓
+[21:50:48]   [21:50:28]   referința 473967BD-BDA4-4371-87A2-6AD346A704DA păstrată ✓
+[21:50:48]   [21:50:28]   niciun snapshot de dinainte șters în afară de 9C25E00B (473967BD, 224990E0, AC9DC9AB, 0EAC206B, 3E52E2F0, 90FEAB55, BE08ECE5 prezente) ✓
+[21:50:48]   [21:50:28]   usr/lib/hao/libhao_identity.dylib = 208e1ed10266, atribute ca în referință ✓
+[21:50:48]   [21:50:28]   usr/lib/hao/libhao.dylib = 17cf46cbffae, atribute ca în referință ✓
+[21:50:48]   [21:50:28]   ingress = c79544cf (neschimbat) ✓
+[21:50:48]   [21:50:28]   usr/libexec/hao = referință ✓
+[21:50:48]   [21:50:29]   if/: cele 9 unități ca în referință ✓
+[21:50:48]   [21:50:29]   ▸ hash OCLP/PSP/patcher (limită 10 min 0 s)
+[21:50:48]   [21:50:30]   ◂ hash OCLP/PSP/patcher: gata în 1 s
+[21:50:48]   [21:50:30]   OCLP/PSP/patcher: 157 fișiere identice ✓
+[21:50:48]   [21:50:30]   ▸ inventar Preboot după (limită 10 min 0 s)
+[21:50:48]   [21:50:44]   ◂ inventar Preboot după: gata în 14 s
+[21:50:48]   [21:50:44]   Cryptex: neschimbat (18 fișiere: cele mici prin SHA-256, os.dmg/os.clone.dmg prin mărime + mtime; nu e o identitate criptografică integrală) ✓
+[21:50:48]   [21:50:44]   restul Preboot: regenerat de updatePreboot (informativ)
+[21:50:48]   [21:50:45]   referința 473967BD-BDA4-4371-87A2-6AD346A704DA intactă ✓
+[21:50:48]   [21:50:45]   EFI (informativ): necitit la început; tranzacția nu scrie în EFI
+[21:50:48]   [21:50:45]   definiții: activ 26B131-4 (577094c7008f), neatinse ✓
+[21:50:48]   [21:50:45]   AOT (informativ, neatins): 958 cache-uri în private/var/db/hao
+[21:50:48]   [21:50:45] 
+[21:50:48]   [21:50:45] dovada tranzacției: /Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/GG-R5F3r3-tranzactie.json
+[21:50:48]   [21:50:45] GG_SNAP_R5F3_APLICARE=PASS (r3; snapshot nou 46C43500-3C25-4BA6-BC7B-3854F0517665 selectat pentru pornire; module I L; K1f, Spotlight, ingress, definiții și Data neatinse; libhao GENRES-BARE: AOT refăcut de hao.aot după primul login; 473967BD, 224990E0, AC9DC9AB, 0EAC206B, 3E52E2F0, 90FEAB55 și BE08ECE5 păstrate; OCLP/PSP neschimbate; Cryptex neschimbat de această etapă).
+[21:50:48]   [21:50:45] 
+[21:50:48]   [21:50:45] --- [F] ștergerea snapshotului 9C25E00B (faza 2, inutil) ---
+[21:50:48]   [21:50:45]   volumul de sistem: montat cu scriere ✓
+[21:50:48]   [21:50:46]   Started APFS operation
+[21:50:48]   [21:50:46]   Finished APFS operation
+[21:50:48]   [21:50:46]   9C25E00B șters ✓ (27 -> 26 snapshoturi)
+[21:50:48]   [21:50:46] GG_SNAP_R5F3_9C25E00B=STERS
+[21:50:48]   [21:50:46]   snapshotul nou 46C43500-3C25-4BA6-BC7B-3854F0517665 rămâne selectat pentru pornire ✓
+[21:50:48]   [21:50:46]   lanțul păstrat: 473967BD 224990E0 AC9DC9AB 0EAC206B 3E52E2F0 90FEAB55 BE08ECE5 ✓
+[21:50:48]   [21:50:46] Pasul următor: ejectează discul, pune-l în MacBook, pornește; apoi comanda de acceptare GG-R6C-Acceptare.command.
+[21:50:48]   [21:50:46] Rollback (disc la iMac): bash ~/Desktop/Golden/GG-SNAPSHOT-R5F3r3/GG-SNAPSHOT-R5F3r3.command --rollback --approve 186670baaf
+[21:50:48]   [21:50:46] GG_SNAP_R5F3_SFARSIT rc=0
+[21:50:48]   
+[21:50:48]   Raport: /Users/USER/Desktop/Golden/GG-SNAPSHOT-R5F3r3/rapoarte/Snap-R5F3r3--apply-20261208-214823.txt
+[21:50:48] === gata
+[21:50:48]   Cryptex: adaptorul R6C în cache (os.dmg 9328096a5cbb); identitatea r5e și libhao GENRES-BARE r1 17cf46cb în snapshotul nou; 9C25E00B: șters
+[21:50:48]   Revenire Cryptex: bash ~/Desktop/Golden/GG-R6C/GG-R6C-Instalare.command --revenire-cryptex
+[21:50:48]   Revenire identitate și libhao: bash ~/Desktop/Golden/GG-SNAPSHOT-R5F3r3/GG-SNAPSHOT-R5F3r3.command --rollback --approve 186670baaf
+[21:50:48]   Pasul următor: ejectează discul, pune-l în MacBook și pornește-l.
+[21:50:48] durata: 18 min
+[21:50:48] GG_R6C_INSTALARE=PASS
+[21:50:48] Raport: /Users/USER/Desktop/Golden/GG-R6C/rapoarte/Instalare-20261208-213241.txt
+[21:50:48] Spune-mi „Gata”.

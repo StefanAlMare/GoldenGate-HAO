@@ -1,0 +1,329 @@
+GG-CORE-USD-GUEST r3 (patch 10, Build E, 09.12.2026) — HAO R3 full + 06 + 07 + 08 + 09.
+Reparație SISTEMICĂ pentru GG-ISS-032 (Preview cade la deschiderea unui .usdz): OpenUSD (/usr/lib/usd/, libusd_ms) și
+fiecare imagine din cache-ul arm64e construită pe el (dependențe tari sau re-exportate care ajung la /usr/lib/usd/)
+rulează ca cod oaspete pentru codul oaspete, cum rulează deja libc++. Cauza: o rulare Preview leagă 206 importuri C++
+din libusd_ms pe care puntea le refuză, iar USD ține std::string în propriile structuri (TfToken, SdfAssetPath,
+VtValue, VtDictionary) citite de clienți cu cod inline, deci o punte apel-cu-apel nu le poate converti.
+r3: închiderea are 400 de imagini în cache (printre ele Safari, Notes, Mail, Spotlight); r2 le trecea pe cod oaspete
+în orice proces cu program principal oaspete. Acum doar într-un proces al cărui program principal (dependențele lui,
+inclusiv cele încărcate leneș, LC_LAZY_LOAD_DYLIB_INFO) ajunge, prin imagini fără copie nativă, la un client OpenUSD
+doar-arm64e (Preview -> CoreUSDEdit). Decizia se ia o dată pe proces, înainte de prima încărcare; restul proceselor
+rămân exact ca înainte de 10. r2 (2e4945f3): Tarjan iterativ; r1 (46f06a53) bloca încărcarea.
+Comutator de izolare: GG_USD_GUEST_DISABLE=1. Fișiere: src/dsc.c, src/runtime.c (antetele rămân neschimbate).
+patch -p1 după 06, 07, 08, 09.
+
+--- a/src/dsc.c
++++ b/src/dsc.c
+@@ -1934,6 +1934,202 @@
+     return r;
+ }
+ 
++/* GG-CORE-USD-GUEST (10): OpenUSD as Apple ships it (/usr/lib/usd/) and the cache images built on it.
++ * An image is in the closure when it lies under /usr/lib/usd/ or one of its strong or re-exported
++ * dependencies (LC_LOAD_DYLIB, LC_REEXPORT_DYLIB; not weak, not upward) is, through the arm64e cache's
++ * own load commands. Decided once per image (dsc_lock) by Tarjan's strongly connected components,
++ * iteratively: one visit per image and one look per dependency, cycles included (an image and its
++ * cycle are in the closure together). Paths are found through a sorted index built once.
++ * Declared here and in runtime.c, not in a header (an edited header recompiles every object of libhao). */
++typedef struct { const char *path; uint32_t idx; } usd_ix_ent;
++typedef struct { uint32_t node; const uint8_t *lc, *end; } usd_frame;
++static usd_ix_ent *usd_ix;
++static uint32_t usd_nix;
++static uint8_t *usd_reach;            /* per image: 0 not visited, 1 visited (on the SCC stack), 2 in the closure, 3 not */
++static uint8_t *usd_acc;              /* a root, or an edge to an image in the closure, met so far */
++static uint32_t *usd_index, *usd_low, *usd_stk, usd_counter;
++static usd_frame *usd_frames;
++
++static int usd_ix_cmp(const void *a, const void *b) { return strcmp(((const usd_ix_ent *)a)->path, ((const usd_ix_ent *)b)->path); }
++
++static bool usd_root(const char *p) { return !strncmp(p, "/usr/lib/usd/", 13); }
++
++static int usd_find(const char *path)
++{
++    usd_ix_ent key = {path, 0};
++    const usd_ix_ent *e = bsearch(&key, usd_ix, usd_nix, sizeof *usd_ix, usd_ix_cmp);
++    return e ? (int)e->idx : -1;
++}
++
++/* the frame's next dependency: a root (*root) or another cache image (*dep); false when none is left */
++static bool usd_next_dep(usd_frame *f, int *dep, bool *root)
++{
++    while (f->lc && f->lc + sizeof(struct load_command) <= f->end) {
++        const struct load_command *lc = (const void *)f->lc;
++        if (lc->cmdsize < sizeof *lc || lc->cmdsize > (size_t)(f->end - f->lc)) break;
++        f->lc += lc->cmdsize;
++        if ((lc->cmd != LC_LOAD_DYLIB && lc->cmd != LC_REEXPORT_DYLIB) || lc->cmdsize < sizeof(struct dylib_command)) continue;
++        uint32_t off = ((const struct dylib_command *)lc)->dylib.name.offset;
++        if (off < sizeof(struct dylib_command) || off >= lc->cmdsize || !memchr((const char *)lc + off, 0, lc->cmdsize - off)) continue;
++        const char *p = (const char *)lc + off;
++        *root = usd_root(p);
++        *dep = *root ? -1 : usd_find(p);
++        if (*root || *dep >= 0) return true;
++    }
++    f->lc = NULL;
++    return false;
++}
++
++static void usd_visit(uint32_t v, uint32_t *nf, uint32_t *ns)
++{
++    usd_index[v] = usd_low[v] = ++usd_counter;
++    usd_reach[v] = 1;
++    usd_acc[v] = usd_root(D.images[v].path);
++    usd_stk[(*ns)++] = v;
++    usd_frame *f = &usd_frames[(*nf)++];
++    const struct mach_header_64 *mh = usd_acc[v] ? NULL : image_header(v);
++    f->node = v;
++    f->lc = mh ? (const uint8_t *)(mh + 1) : NULL;
++    f->end = mh ? (const uint8_t *)(mh + 1) + mh->sizeofcmds : NULL;
++}
++
++static bool usd_reaches(uint32_t s)
++{
++    if (usd_reach[s] >= 2) return usd_reach[s] == 2;
++    uint32_t nf = 0, ns = 0;
++    usd_visit(s, &nf, &ns);
++    while (nf) {
++        usd_frame *f = &usd_frames[nf - 1];
++        uint32_t v = f->node;
++        int w;
++        bool root;
++        if (usd_next_dep(f, &w, &root)) {
++            if (root) usd_acc[v] = 1;
++            else if (usd_reach[w] == 0) usd_visit((uint32_t)w, &nf, &ns);
++            else if (usd_reach[w] == 1) { if (usd_index[w] < usd_low[v]) usd_low[v] = usd_index[w]; }   /* on the stack: same component */
++            else if (usd_reach[w] == 2) usd_acc[v] = 1;
++            continue;
++        }
++        nf--;
++        if (usd_low[v] == usd_index[v]) {   /* v roots a component: it is in the closure if any member met one */
++            uint32_t k = ns;
++            uint8_t in = 0;
++            do { k--; in |= usd_acc[usd_stk[k]]; } while (usd_stk[k] != v);
++            for (uint32_t j = k; j < ns; j++) usd_reach[usd_stk[j]] = in ? 2 : 3;
++            ns = k;
++        }
++        if (nf) {
++            uint32_t u = usd_frames[nf - 1].node;
++            if (usd_low[v] < usd_low[u]) usd_low[u] = usd_low[v];
++            if (usd_reach[v] == 2 || (usd_reach[v] == 1 && usd_acc[v])) usd_acc[u] = 1;
++        }
++    }
++    return usd_reach[s] == 2;
++}
++
++/* the closure's tables and path index, built once (dsc_lock held, the cache open) */
++static bool usd_tables(void)
++{
++    if (usd_ix) return true;
++    usd_ix = hao_alloc_check(calloc(D.nimages, sizeof *usd_ix), "shared cache tables");
++    usd_reach = hao_alloc_check(calloc(D.nimages, 1), "shared cache tables");
++    usd_acc = hao_alloc_check(calloc(D.nimages, 1), "shared cache tables");
++    usd_index = hao_alloc_check(calloc(D.nimages, sizeof *usd_index), "shared cache tables");
++    usd_low = hao_alloc_check(calloc(D.nimages, sizeof *usd_low), "shared cache tables");
++    usd_stk = hao_alloc_check(calloc(D.nimages, sizeof *usd_stk), "shared cache tables");
++    usd_frames = hao_alloc_check(calloc(D.nimages, sizeof *usd_frames), "shared cache tables");
++    for (uint32_t k = 0; k < D.nimages; k++) {
++        uint32_t j = k;   /* alias entries share the address of the real image (find_image) */
++        while (j > 0 && D.images[j - 1].addr == D.images[k].addr) j--;
++        usd_ix[usd_nix++] = (usd_ix_ent){D.images[k].path, j};
++    }
++    qsort(usd_ix, usd_nix, sizeof *usd_ix, usd_ix_cmp);
++    if (hao_verbose) {   /* the whole closure, once: what GG-CORE-USD-GUEST can move to guest code */
++        uint32_t n = 0;
++        for (uint32_t k = 0; k < D.nimages; k++) {
++            if (k && D.images[k - 1].addr == D.images[k].addr) continue;
++            if (usd_reaches(k)) { n++; fprintf(stderr, "hao: dsc: USD closure: %s\n", D.images[k].path); }
++        }
++        fprintf(stderr, "hao: dsc: USD closure: %u arm64e cache images reach /usr/lib/usd/\n", n);
++    }
++    return true;
++}
++
++/* 1: path is an arm64e cache image in the OpenUSD closure; 0: a cache image outside it; -1: not one */
++int hao_dsc_usd_closure(const char *path);
++int hao_dsc_usd_closure(const char *path)
++{
++    hao_crit_enter();
++    pthread_mutex_lock(&dsc_lock);
++    int r = -1;
++    if (!dsc_open() || !D.nimages || !usd_tables()) goto out;
++    int idx = usd_find(path);
++    if (idx >= 0) r = usd_reaches((uint32_t)idx) ? 1 : 0;
++out:
++    pthread_mutex_unlock(&dsc_lock);
++    hao_crit_leave();
++    return r;
++}
++
++/* GG-CORE-USD-GUEST r3 (10): whether a process needs OpenUSD as guest code at all. From ROOTS (its guest
++ * main image's dependencies, the lazily loaded ones included) through the cache images that would run
++ * as guest code there (GUEST_ONLY: no native copy; every dependency kind, since any of them may load),
++ * the process reaches a member of the closure: an arm64e-only client of OpenUSD, whose strings and
++ * type_info only a guest OpenUSD reads right. Only then does the closure run as guest code in it; a
++ * process that reaches none keeps every native copy (Safari, Notes, Mail: the closure lists their
++ * frameworks, they use no arm64e-only USD client). 1 yes (*WHY: the member met first, breadth first),
++ * 0 no, -1 no arm64e cache. One visit per image. */
++int hao_dsc_usd_world(const char *const *roots, int nroots, bool (*guest_only)(const char *path), const char **why);
++int hao_dsc_usd_world(const char *const *roots, int nroots, bool (*guest_only)(const char *path), const char **why)
++{
++    hao_crit_enter();
++    pthread_mutex_lock(&dsc_lock);
++    int r = -1;
++    uint32_t *queue = NULL;
++    uint8_t *seen = NULL;
++    if (!dsc_open() || !D.nimages || !usd_tables()) goto out;
++    queue = hao_alloc_check(calloc(D.nimages, sizeof *queue), "shared cache tables");
++    seen = hao_alloc_check(calloc(D.nimages, 1), "shared cache tables");
++    uint32_t head = 0, tail = 0;
++    r = 0;
++    for (int k = 0; k < nroots; k++) {
++        int v = roots[k] ? usd_find(roots[k]) : -1;
++        if (v < 0 || seen[v]) continue;
++        seen[v] = 1;
++        if (guest_only(D.images[v].path)) queue[tail++] = (uint32_t)v;
++    }
++    while (head < tail) {
++        uint32_t u = queue[head++];
++        if (usd_reaches(u)) {
++            r = 1;
++            if (why) *why = D.images[u].path;
++            break;
++        }
++        const struct mach_header_64 *mh = image_header(u);
++        if (!mh) continue;
++        const uint8_t *lc = (const uint8_t *)(mh + 1), *end = lc + mh->sizeofcmds;
++        while (lc + sizeof(struct load_command) <= end) {
++            const struct load_command *c = (const void *)lc;
++            if (c->cmdsize < sizeof *c || c->cmdsize > (size_t)(end - lc)) break;
++            lc += c->cmdsize;
++            if ((c->cmd != LC_LOAD_DYLIB && c->cmd != LC_LOAD_WEAK_DYLIB && c->cmd != LC_REEXPORT_DYLIB &&
++                 c->cmd != LC_LOAD_UPWARD_DYLIB && c->cmd != LC_LAZY_LOAD_DYLIB) || c->cmdsize < sizeof(struct dylib_command)) continue;
++            uint32_t off = ((const struct dylib_command *)c)->dylib.name.offset;
++            if (off < sizeof(struct dylib_command) || off >= c->cmdsize || !memchr((const char *)c + off, 0, c->cmdsize - off)) continue;
++            int v = usd_find((const char *)c + off);
++            if (v < 0 || seen[v]) continue;
++            seen[v] = 1;
++            if (guest_only(D.images[v].path)) queue[tail++] = (uint32_t)v;
++        }
++    }
++out:
++    free(queue);
++    free(seen);
++    pthread_mutex_unlock(&dsc_lock);
++    hao_crit_leave();
++    return r;
++}
++
+ hao_image *hao_dsc_load(const char *path, hao_mapped_fn mapped, void *ctx, char *err, size_t errlen)
+ {
+     hao_crit_enter();
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -4842,6 +4842,97 @@
+ }
+ 
+ /*
++ * GG-CORE-USD-GUEST (10). OpenUSD (/usr/lib/usd/, libusd_ms) keeps std::string inside its object
++ * model (a TfToken's rep, SdfAssetPath, VtValue, VtDictionary) and its clients read those strings with
++ * inline code compiled into them (TfToken::GetText, GetString): a native libusd_ms hands guest code
++ * x86_64-layout strings that guest code reads in the arm64 layout, and its interface takes and returns
++ * std::string, std::function and containers of them (GG-ISS-032: one Preview run binds 206 such
++ * imports, all REFUSED). No call bridge converts data a client reads without a call. So OpenUSD and
++ * every arm64e cache image built on it (hao_dsc_usd_closure: strong or re-exported dependencies that
++ * reach /usr/lib/usd/) run as guest code for guest code, as libc++ does: one C++ ABI inside, the
++ * boundary at the C, ObjC and Swift interfaces the bridge carries. Not when the image's native copy
++ * is loaded already (one copy of its state; HAO_VERBOSE says so once per image), nor without guest
++ * libc++ (HAO_NATIVE_LIBCXX), nor (r3) in a process that reaches no arm64e-only client of OpenUSD
++ * (usd_world): the closure lists 400 images (Safari's, Notes', Mail's frameworks among them), and a
++ * process that needs none of them as guest code keeps them native. GG_USD_GUEST_DISABLE=1 keeps the
++ * native copies everywhere.
++ */
++int hao_dsc_usd_closure(const char *path);   /* dsc.c (not in a header: see hao_dsc_store_ptr) */
++int hao_dsc_usd_world(const char *const *roots, int nroots, bool (*guest_only)(const char *path), const char **why);
++
++/* GG-CORE-USD-GUEST r3: an image that would run as guest code here (no native copy in the cache, no file) */
++static bool usd_world_guest_only(const char *path)
++{
++    return !_dyld_shared_cache_contains_path(path) && access(path, F_OK) != 0;
++}
++
++/* GG-CORE-USD-GUEST r3: the closure runs as guest code only in a process whose guest main image reaches an
++ * arm64e-only client of OpenUSD (hao_dsc_usd_world: Preview, which lazily links CoreUSDEdit); every other
++ * process keeps its native copies, as before 10. Decided once, from the main image's dependencies and its
++ * lazily loaded libraries (LC_LAZY_LOAD_DYLIB_INFO), before any of them loads (the main image is
++ * published before its binding). A native main executable never decides: its native frameworks load
++ * natively before any guest code, so a guest copy there would be a second one. */
++static bool usd_world(void)
++{
++    static int state = -1;   /* -1 not decided, 0 off, 1 on */
++    int s = __atomic_load_n(&state, __ATOMIC_ACQUIRE);
++    if (s >= 0) return s == 1;
++    const hao_image *m = hao_main_image;
++    if (!m) return false;
++    const char *roots[HAO_MAX_DEPS + HAO_MAX_LAZY];
++    int n = 0;
++    for (int k = 0; k < m->ndeps && n < HAO_MAX_DEPS; k++) if (m->deps[k]) roots[n++] = m->deps[k];
++    for (int k = 0; k < m->nlazy; k++) {   /* the blob's first word: the library path's offset in it */
++        const uint8_t *b = m->lazy_info[k];
++        uint32_t size = m->lazy_info_size[k], off;
++        if (!b || size < 24) continue;
++        memcpy(&off, b, 4);
++        if (off < size && memchr(b + off, 0, size - off)) roots[n++] = (const char *)b + off;
++    }
++    const char *why = NULL;
++    int r = hao_dsc_usd_world(roots, n, usd_world_guest_only, &why);
++    s = r == 1;
++    __atomic_store_n(&state, s, __ATOMIC_RELEASE);
++    if (hao_verbose) {
++        if (r == 1) fprintf(stderr, "hao: USD world: on (%s reaches %s, an arm64e-only client of OpenUSD)\n", m->path, why);
++        else fprintf(stderr, "hao: USD world: off (%s reaches no arm64e-only client of OpenUSD%s)\n", m->path,
++                     r < 0 ? "; no arm64e cache" : "");
++    }
++    return s == 1;
++}
++
++static hao_image *guest_usd_closure(hao_image *loader, const char *cand, bool os)
++{
++    static int off = -1;
++    if (off < 0) { const char *e = getenv("GG_USD_GUEST_DISABLE"); off = e && *e && strcmp(e, "0"); }
++    /* guest OpenUSD needs guest libc++ (its strings are inline arm64 code) */
++    if (off || !os || cand[0] != '/' || !strcmp(cand, LIBCXX) || hao_opt.native_libcxx || libcxx_state < 0) return NULL;
++    if (hao_dsc_usd_closure(cand) != 1 || !usd_world()) return NULL;
++    if (glib_known(cand)) return glib_find(cand);
++    if (access(cand, F_OK) == 0) return NULL;   /* a file on disk: guest_cxx_library's rule */
++    void *h = runtime_dlopen(cand, RTLD_LAZY | RTLD_NOLOAD);
++    if (h) {
++        dlclose(h);
++        static pthread_mutex_t said_lock = PTHREAD_MUTEX_INITIALIZER;
++        static char *said[64];   /* the paths said already (a closure holds a few dozen images) */
++        bool fresh = true;
++        if (!hao_verbose) return NULL;
++        hao_crit_enter();
++        pthread_mutex_lock(&said_lock);
++        unsigned k = 0;
++        for (; k < 64 && said[k]; k++) if (!strcmp(said[k], cand)) { fresh = false; break; }
++        if (fresh && k < 64) said[k] = strdup(cand);
++        pthread_mutex_unlock(&said_lock);
++        hao_crit_leave();
++        if (fresh) fprintf(stderr, "hao: USD closure: %s stays native: its native copy is loaded already\n", cand);
++        return NULL;
++    }
++    hao_image *g = load_cache_image(loader, cand);
++    if (g && hao_verbose) fprintf(stderr, "hao: USD closure: %s runs as guest code at %#llx\n", cand, (unsigned long long)g->base);
++    return g;
++}
++
++/*
+  * A library guest code calls with C++ names (an import named __Z...) whose
+  * file also has an arm64 slice runs as guest code too: its interface has the
+  * same layout-divergent types as libc++'s, if it passes the
+@@ -5132,7 +5223,8 @@
+         if (x->guest) return true;
+         goto failed;   /* never bypass guest signature/library validation with a native fallback */
+     }
+-    hao_image *gl = guest_libcxx(x->loader, cand, os);
++    hao_image *gl = guest_usd_closure(x->loader, cand, os);   /* GG-CORE-USD-GUEST (10) */
++    if (!gl) gl = guest_libcxx(x->loader, cand, os);
+     if (!gl && x->cxx) gl = guest_cxx_library(x->loader, cand, os);
+     if (gl) { x->guest = gl; return true; }
+     native_load_scope scope = {.previous=native_load, .owner=x->loader, .ordinal=x->ordinal, .fd=-1};

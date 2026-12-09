@@ -1,6 +1,6 @@
 # Golden Gate hardware catalog
 
-**2026-12-08 — evidence inventory, NOT installable packages.**
+**2026-12-09 — evidence inventory, NOT installable packages.**
 
 [Română](README.ro.md) · [Structured data](CATALOG.json) · [Patch registry](../patch-registry/PATCHES.md) · [Architecture](../governance/ARCHITECTURE.md)
 
@@ -12,13 +12,11 @@ This catalog collects physical configurations with documented evidence, includin
 
 **StefanAlMare / Golden Gate** · `OWN_PROFILE_DRAFT` · 26B131 / macOS 27.2.1
 
-Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
+Ivy Bridge i7-3615QM; Intel HD 4000 + GeForce GT 650M / GMUX.
 
-**R4, 8 December 2026 — scoped physical acceptance reported.** Two R4 physical boots; NVIDIA GT650M flicker absent for 80 s, 0/59 temporal differences; direct external display stable; sliders and FN 10/10; Xcode Command+B 140.1 s; R3 icons, Weather mini-map, WeatherMenu, Dock, and 958 AOT v10 files retained. BOOTCAMP NTFS read-write via macFUSE/ntfs-3g; exFAT retained. Ordinary iPhone calls owner-confirmed.
+R6E, 9 December: Safari Settings, icons/widgets, Weather layers, scoped Spotlight, wallpaper/camera detection and Xcode tool icons physically accepted in reported scope. USDZ, CMIO, AirDrop, Network sidebar, Swift services, Metal compiler and Xcode build remain open.
 
-First acceptance 60 PASS/3 FAIL/7 INFO/5 NOT_VERIFIED; second 36 PASS/0 FAIL/1 INFO/4 NOT_VERIFIED. Weather layer switch, Safari Settings, AirDrop, CMIO, FaceTime video/HEVC, Elgato hub and full rollback remain open or limited. USB FAT/EFI retest, NTFS hot-plug/eject, live hardware inventory and full rebuild closure remain. Installer/OTA not certified.
-
-[Current checkpoint](../build-e/CHECKPOINT-20261208-R4.md) · [Sources and evidence](../build-e/r4-source/README.md) · [Structured profile](apple/MacBookPro9,1.json).
+[R6E checkpoint](../build-e/CHECKPOINT-20261209-R6E.md) · [Sources and evidence](../build-e/r6e-source/README.md) · [JSON](apple/MacBookPro9,1.json).
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 
@@ -43,6 +41,14 @@ Author reports physical USB boot, live desktop at 2560×1440, and 9/9 discrete-G
 Repository LICENSE.txt contains Dortania four-clause BSD terms. Separate rights on new work and proprietary dependencies require review.
 
 ## Hackintosh
+
+### [ASUS P5Q / Q9300 / GTX 780 Ti](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.md)
+
+**StefanAlMare / Golden Gate** · `PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL` · 26B131
+
+Core 2 Penryn without native AVX/SSE4.2/POPCNT; 8 GB DDR2; Kepler GK110B. Shared Penryn HAO profile, 58/58 runtime checks under Tahoe, owner-confirmed Golden boot. Desktop, acceleration, USB 2 and Ethernet/SSH reported. Wi-Fi, Safari, Terminal, JavaScriptCore, storage, toolchain and performance remain unqualified.
+
+[Core 2 dossier](../core2/README.md) · [Sources](../core2/SOURCE-STATUS.md) · [JSON](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.json).
 
 ### [Dell Vostro 3520](hackintosh/Dell-Vostro-3520.json)
 

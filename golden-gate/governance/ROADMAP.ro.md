@@ -71,3 +71,9 @@ GG-I03: destinație APFSVolumeTarget în constructorul existent, grup Golden Gat
 R4: două porniri fizice, corecția flicker NVIDIA, orientarea comenzilor, Command+B și păstrarea AOT. [Checkpoint](../build-e/CHECKPOINT-20261208-R4.ro.md) · [Surse](../build-e/r4-source/README.ro.md). Această acceptanță nu închide GG-I01/I03/I07, installerul universal sau OTA.
 
 R5: califică separat DSGUARD, combinația G5 + identitate, integritatea Cryptex și rollback-ul; fără instalare neautorizată. AirDrop/GENRES-BARE și SwiftPM rămân direcții de cercetare. Protejează R4 și Tahoe. Extinde testele ordinii rețetelor la matricea hardware/set/donator. [Strategia installerului universal](../installer/README.ro.md).
+
+## 9 decembrie 2026 — R6E și prima pornire Core 2
+
+MBP9,1: păstrează R6E; continuă USDZ, camera S2, AirDrop, Finder și serviciile rămase. [Checkpoint](../build-e/CHECKPOINT-20261209-R6E.ro.md).
+
+Core 2: boot fizic confirmat, profil Penryn comun; calificarea perifericelor, JIT nativ, aplicațiilor, performanței și toolchain continuă separat. [Dosar](../core2/README.ro.md). Nu închide automat GG-I06/GG-I10 sau installerul universal; recuperarea și actualizarea rămân criterii independente.

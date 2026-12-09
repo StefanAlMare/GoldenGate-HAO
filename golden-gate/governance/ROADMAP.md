@@ -71,3 +71,9 @@ GG-I03: APFSVolumeTarget in the existing assembler, separate Golden Gate group b
 R4: two physical boots, NVIDIA flicker correction, control orientation, Command+B and AOT retention. [Checkpoint](../build-e/CHECKPOINT-20261208-R4.md) · [Sources](../build-e/r4-source/README.md). This scoped acceptance does not close GG-I01/I03/I07, the universal installer or OTA.
 
 R5: qualify DSGUARD, combined G5 + identity, Cryptex integrity and rollback independently; no unauthorized deployment. AirDrop/GENRES-BARE and SwiftPM remain research directions. Protect R4 and Tahoe. Expand recipe-order tests to supported hardware/set/donor combinations. [Universal installer strategy](../installer/README.md).
+
+## 9 December 2026 — R6E and first Core 2 physical boot
+
+MBP9,1: retain R6E; continue USDZ, S2 camera, AirDrop, Finder and remaining service work. [Checkpoint](../build-e/CHECKPOINT-20261209-R6E.md).
+
+Core 2: physical boot confirmed, common Penryn profile; peripheral, native JIT, application, performance and toolchain qualification continue separately. [Dossier](../core2/README.md). GG-I06/GG-I10 and universal installer gates are not automatically closed; recovery and updates remain independent.

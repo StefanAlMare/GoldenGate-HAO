@@ -1,0 +1,71 @@
+GG_R49 start 2026-12-08 21:19:17
+[21:19:19] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[21:19:19] țintă: user@MBP91-TEST.local (dacă cere parola MacBook-ului, scrie-o o dată)
+[21:19:25] copiez unitățile R32, lista R45, cubul USDZ și unealta de ferestre
+[21:19:27] pornit pe MacBook (pid 13077); aștept prima linie (maximum 30 s)
+[21:19:32] test de viață trecut
+VIATA_R49 2026-12-08 21:19:27 pid 13077
+[21:19:27] start 21:19:27; sistem 27.2.1 (26B131); libhao d8a7b8c5; if/: 9 fișiere; definiții: 26B131-1.haodefs 26B131-2.haodefs 26B131-3.haodefs 26B131-4.haodefs 
+[21:19:27] Xcode: /Applications/Xcode-27.2.app; load:  4,92 4,40 3,20 
+[21:19:27] 
+[21:19:27] === 0. pregătire: unitățile, copia hao, oglinda Xcode cu xcodebuild semnat ad-hoc (maximum 2 min)
+[21:19:32]   X0=9 fișiere, X1=98, X2=1898 (fără SkyLight; cele 9 instalate au prioritate)
+[21:19:35]   copia xcodebuild: arhitecturi arm64; semnătură: flags=0x2(adhoc) hashes=5+2 location=embedded Signature=adhoc 
+[21:19:36]   rpath-uri: @executable_path/../../.. @executable_path/../../../Frameworks @executable_path/../../../SharedFrameworks 
+[21:19:36] 
+[21:19:36] === A. xcodebuild -resolvePackageDependencies prin copia ad-hoc (fiecare maximum 240 s)
+[21:19:36] pornește X0 (HAO_IF_DIR=dX0)
+[21:20:01] --- X0: rc=74 în 25 s; unități din HAO_IF_DIR încărcate: 6; respinse: 0; refuzuri: 0
+[21:20:01]     hao: hao: library validation off (neither platform nor hardened)
+[21:20:01]     hao: loaded /Users/USER/Developer/GG-R49/Xm.app/Contents/Developer/usr/bin/xcodebuild at 0x10a1ce000 (slide 0xa1ce000): 184 rebases, 113 binds, 0 auth, 0 unresolved
+[21:20:01]     hao: Swift value report-only: skipped_patches=0 reason=unresolved active representation (guest call of a native witness) type=Swift.Optional<Swift.Task<(), Swift.Never>>
+[21:20:01]     Details:  No locator class for device extension 'Xcode.Device.MacDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.IDEOSXSupportCore, 
+[21:20:01]     Resolved source packages:
+[21:20:03]     curat
+[21:20:03] pornește X1 (HAO_IF_DIR=dX1)
+[21:20:19] --- X1: rc=74 în 16 s; unități din HAO_IF_DIR încărcate: 73; respinse: 0; refuzuri: 0
+[21:20:19]     hao: hao: library validation off (neither platform nor hardened)
+[21:20:19]     hao: loaded /Users/USER/Developer/GG-R49/Xm.app/Contents/Developer/usr/bin/xcodebuild at 0x10d790000 (slide 0xd790000): 184 rebases, 113 binds, 0 auth, 0 unresolved
+[21:20:19]     hao: Swift value report-only: skipped_patches=0 reason=unresolved active representation (guest call of a native witness) type=Swift.Optional<Swift.Task<(), Swift.Never>>
+[21:20:19]     Details:  No locator class for device extension 'Xcode.Device.MacDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.IDEOSXSupportCore, 
+[21:20:19]     Resolved source packages:
+[21:20:20]     curat
+[21:20:20] pornește X2 (HAO_IF_DIR=dX2)
+[21:20:36] --- X2: rc=74 în 15 s; unități din HAO_IF_DIR încărcate: 107; respinse: 0; refuzuri: 0
+[21:20:36]     hao: hao: library validation off (neither platform nor hardened)
+[21:20:36]     hao: loaded /Users/USER/Developer/GG-R49/Xm.app/Contents/Developer/usr/bin/xcodebuild at 0x10d398000 (slide 0xd398000): 184 rebases, 113 binds, 0 auth, 0 unresolved
+[21:20:36]     hao: Swift value report-only: skipped_patches=0 reason=unresolved active representation (guest call of a native witness) type=Swift.Optional<Swift.Task<(), Swift.Never>>
+[21:20:36]     Details:  No locator class for device extension 'Xcode.Device.MacDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.IDEOSXSupportCore, 
+[21:20:36]     Resolved source packages:
+[21:20:37]     curat
+[21:20:37] 
+[21:20:37] === B. refuzuri HAO în ultimele 24 h (jurnal public com.hao, maximum 3 min)
+[21:21:02]   linii: 2
+[21:21:02]        1 findmylocateagent
+[21:21:02]   MenuBarAgent: pid 521 pornit Mar  8 dec. 2026 19:20:09   ; refuzuri 24 h: 0
+[21:21:02]   crash-uri 7 zile: MenuBarAgent 10, ControlCenter 6, Dock 57
+[21:21:02] 
+[21:21:02] === C. USDZ în Quick Look și Preview
+[21:21:03]   Preview: arm64e arm64e.x1 x86_64
+[21:21:04]   QuickLookUIService: lipo: file not found '/System/Library/CoreServices/QuickLookUIService.app/Contents/MacOS/QuickLookUIService'
+[21:21:10]   extensie: ExtensionKit/Extensions/CoreMotionFoundationModelExtension.appex [x86_64 arm64e arm64e.x1]
+[21:21:10]   extensie: ExtensionKit/Extensions/PegasusData.appex [x86_64 arm64e arm64e.x1]
+[21:21:10]   extensie: ExtensionKit/Extensions/USDAppIntents.appex [x86_64 arm64e arm64e.x1]
+[21:21:10]   CoreUSDEdit pe disc: DA
+[21:21:49] (puls) pas: CoreUSDEdit pe disc: DA · fără linii noi de 0m31s · total 2m · activ: qlmanage (pid 13907, de 00:39) | load 2,43 3,56 3,03
+[21:22:10]   miniatură GG-R49-cub.usdz: TIMEOUT în 60 s; fără PNG: 
+[21:22:42] (puls) pas: miniatură GG-R49-cub.usdz: TIMEOUT în 60 s; fără PNG:  · fără linii noi de 0m32s · total 3m · activ: qlmanage (pid 14012, de 00:32) | load 1,86 3,22 2,94
+[21:23:10]   miniatură GG-R49-sistem.usdz: TIMEOUT în 60 s; fără PNG: 
+[21:23:10]   >>> UITE-TE ACUM LA MACBOOK: se deschide cubul portocaliu în Preview (20 s), apoi în panoul Quick Look (15 s).
+[21:23:31]   Preview: NU MAI RULEAZĂ
+[21:23:31]     WIN_N 0
+[21:23:46]   panou Quick Look: qlmanage în viață
+[21:23:46]   crash-uri noi de la 2026-12-08 21:19:27:
+[21:23:47]   refuzuri și mesaje HAO în fereastra probei (Preview/QuickLook/Thumbnail):
+[21:23:50] 
+[21:23:50] === D. citire automată
+[21:23:50]   A: unitățile au fost acceptate și eroarea rămâne în X1 și X2: H3 INFIRMAT. X97D NU repară xcodebuild; nu se instalează pentru asta.
+[21:23:50] REZULTAT R49 (sfârșit 21:23:50, 263 s)
+[21:23:52]     curat
+[21:23:53] GG_R49_REMOTE_END
+GG_R49_END 2026-12-08 21:23:56

@@ -13,6 +13,9 @@ Acest index separă dosarele detaliate de inginerie de prezentarea publică. Exp
 | [Build C](build-c/README.ro.md) · [Cronologie](build-c/CHRONOLOGY.ro.md) | Clang, Xcode, LTO, MacPorts, Vremea, APFS |
 | [Cronologia Build D și E](build-e/CHRONOLOGY.ro.md) | Cercetările D, E0, intervenții și realizări datate |
 | [Build E](build-e/README.ro.md) | Checkpoint fizic actual, genealogie HAO activă, domeniul dovezilor și recuperare |
+| [Acceptanța R6E](build-e/CHECKPOINT-20261209-R6E.ro.md) | Stare fizică, regresii și limite |
+| [Surse R6E](build-e/r6e-source/README.ro.md) · [Dovezi](build-e/r6e-source/EVIDENCE.ro.md) | Arhivă integrală a predării publicabile, manifest și verificare offline |
+| [Core 2](core2/README.ro.md) · [Surse Penryn](core2/SOURCE-STATUS.ro.md) | Profil non-AVX, teste Tahoe și boot fizic Golden distinct |
 | [Acceptanța fizică R4](build-e/CHECKPOINT-20261208-R4.ro.md) | Probe, limite, rezerve și recuperare |
 | [Sursele R4](build-e/r4-source/README.ro.md) · [Reconstruirea grafică](build-e/r4-source/BUILD.ro.md) | Cod exact, definiții, dovezi, inventar verificabil și limite |
 | [Installer universal](installer/README.ro.md) | Arhitectura fluxului, starea și criteriile de acceptare |

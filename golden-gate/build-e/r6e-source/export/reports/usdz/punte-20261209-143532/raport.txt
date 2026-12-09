@@ -1,0 +1,210 @@
+[14:35:32] GG_USDZ_PUNTE r4 start 2026-12-09 14:35:32
+[14:35:35] [14:35:35] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[14:35:35] === conexiune MacBook (singura parolă)
+[14:35:47]   (Preview se deschide pe ecranul MacBook-ului o dată sau de două ori, câte cel mult ~2 min)
+[14:35:47] === 1: libhao S2c = R3 full + 06 + 07 + 08 + 09 (GG-CORE-CXX-TYPEINFO r1) + 10 (GG-CORE-USD-GUEST r2)
+[14:35:52]   PASS arborele S2b (R3+06+07+08+09): digest f677e2f2
+[14:35:53]   PASS arborele S2c (R3+06+07+08+09+10 r2): digest b9c2f2d0
+[14:36:53]   [14:36:53] compilare libhao S2c: 1 min (limită 60 min)
+[14:37:33]   compilare libhao S2c: rc=0 în 101 s
+[14:37:33]   avertismente în codul 09+10: 0
+[14:37:43]   compilare hao-r: rc=0 în 10 s
+[14:37:44]   libhao S2c: sha c38b4ff8335978d16808ced50cacbab84f87a40755d049fb8dfb41497151be37 uuid 3EC0FC42-7707-3BB9-B6A3-D5460F0F6A68 4839376 B
+[14:37:44]   PASS 09 e în libhao S2c (hao_type_names_canon)
+[14:37:45]   PASS 10 e în libhao S2c (hao_dsc_usd_closure)
+[14:37:45] === 2: Preview + cubul USDZ sub hao-r + libhao S2c (120 s; HAO_VERBOSE=1 ca să se vadă 09 și 10 la lucru)
+[14:38:11] bash: line 81: 19374 Illegal instruction: 4  env HAO_NO_AOT=1 $xe "$h" -- "$PB" "$W/q/GG-cub.usdz" < /dev/null > "$KP/pv-$n.out" 2> "$KP/pv-$n.err"
+[14:38:13]   [c10] pid 19374: semnal 4 după 26 s | ferestre: niciuna | stderr 1329 linii
+[14:38:15]       jurnal unificat: 111 linii, refuzuri HAO: 0
+[14:38:15]       jurnal: 2026-12-09 14:38:02.673 Df hao-r[19374:6351f] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[14:38:15]       jurnal: 2026-12-09 14:38:02.673 Df hao-r[19374:6351f] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[14:38:15]       jurnal: 2026-12-09 14:38:02.673 Df hao-r[19374:6351f] [com.apple.dt.xctest:Default] <compose failure [shared UUID]>
+[14:38:15]       jurnal: 2026-12-09 14:38:02.779 Df hao-r[19374:6351f] [com.apple.WritingTools:Default] <compose failure [shared UUID]>
+[14:38:15]       jurnal: 2026-12-09 14:38:02.784 Df hao-r[19374:6351f] [com.apple.WritingTools:Default] <compose failure [shared UUID]>
+[14:38:15]       jurnal: 2026-12-09 14:38:02.897 Df hao-r[19374:6351f] (libhao_identity.dylib) GG_E_KEPLER REFUSED reason=library_missing_or_unsafe dir=/Users/USER/Developer/GG-USDZP/priv
+[14:38:25]       .ips hao-r-2026-12-09-143824.ips (după 10 s)
+[14:38:25]     proces hao-r pid 19374 | /System/Applications/Preview.app/Contents/MacOS/Preview | lansat 2026-12-09 14:37:46.4861 +0200 | cădere 2026-12-09 14:38:07.6439 +0200
+[14:38:25]     excepție EXC_BAD_INSTRUCTION SIGILL None 0x0000000000000001, 0x0000000000000000
+[14:38:25]     terminare Illegal instruction: 4 exc handler None
+[14:38:25]     asi libsystem_platform.dylib | Abort Cause 259
+[14:38:25]     firul 0  com.apple.main-thread
+[14:38:25]       libsystem_platform.dylib +0x7cbb _os_unfair_lock_recursive_abort+23
+[14:38:25]       libsystem_platform.dylib +0x18ea _os_unfair_lock_lock_slow+232
+[14:38:25]       libswiftCore.dylib +0x7b000 swift::MetadataCacheEntryBase<(anonymous namespace)::SingletonMetadataCacheEntry, int>::awaitSatisfyingState(swift::ConcurrencyControl&, swift::MetadataRequest)+480
+[14:38:25]       libswiftCore.dylib +0x72f78 swift::blockOnMetadataDependency(swift::MetadataDependency, swift::MetadataDependency)+2280
+[14:38:25]       libswiftCore.dylib +0x759e8 swift::MetadataCacheEntryBase<swift::GenericCacheEntry, void const*>::doInitialization(swift::MetadataWaitQueue::Worker&, swift::MetadataRequest)+184
+[14:38:25]       libswiftCore.dylib +0x757f6 swift::MetadataCacheEntryBase<swift::GenericCacheEntry, void const*>::awaitSatisfyingState(swift::ConcurrencyControl&, swift::MetadataRequest)+518
+[14:38:25]       libswiftCore.dylib +0x718bf swift::MetadataResponse performOnMetadataCache<swift::MetadataResponse, swift_checkMetadataState::CheckStateCallbacks>(swift::TargetMetadata<swift::InProcess> const*, swift_checkMetadataState::CheckStateCal
+[14:38:25]       libswiftCore.dylib +0x329b swift_checkMetadataState+27
+[14:38:25]       libswiftCore.dylib +0x8a70d swift_getTypeByMangledNodeImpl(swift::MetadataRequest, swift::Demangle::__runtime::Demangler&, swift::Demangle::__runtime::Node*, void const* const*, std::__1::function<void const* (unsigned int, unsigned i
+[14:38:25]       libswiftCore.dylib +0x874a1 swift_getTypeByMangledNode+225
+[14:38:25]       libswiftCore.dylib +0x8aee3 swift_getTypeByMangledNameImpl(swift::MetadataRequest, __swift::__runtime::llvm::StringRef, void const* const*, std::__1::function<void const* (unsigned int, unsigned int)>, std::__1::function<swift::Target
+[14:38:25]       libswiftCore.dylib +0x85681 swift_getTypeByMangledName+225
+[14:38:25]       libswiftCore.dylib +0x20936 (anonymous namespace)::getFieldAt(swift::TargetMetadata<swift::InProcess> const*, unsigned int)+582
+[14:38:25]       libswiftCore.dylib +0xa6017 swift_reflectionMirror_recursiveChildMetadata+407
+[14:38:25]       libhao.dylib +0xe8ec3 reflect_entry+595
+[14:38:25]       libhao.dylib +0xe63a8 reflect_field+24
+[14:38:25]       libhao.dylib +0xe3525 arm_xi+309
+[14:38:25]       libhao.dylib +0xe327c arm_struct_xi+444
+[14:38:25]       libhao.dylib +0xc349d hao_swift_struct_layout_done+285
+[14:38:25]       libhao.dylib +0x100855 hao_eh_guard+21
+[14:38:25]       libhao.dylib +0x2895a run_loop+506
+[14:38:25]       libhao.dylib +0x100855 hao_eh_guard+21
+[14:38:25]       libhao.dylib +0x285c4 hao_run+340
+[14:38:25]       libhao.dylib +0x2a102 callback_plain+258
+[14:38:25]       libhao.dylib +0x29ace hao_callback+510
+[14:38:25]       libhao.dylib +0x10067f hao_callback_entry+207
+[14:38:25]       libswiftCore.dylib +0x7b34b swift::MetadataCacheEntryBase<(anonymous namespace)::SingletonMetadataCacheEntry, int>::doInitialization(swift::MetadataWaitQueue::Worker&, swift::MetadataRequest)+315
+[14:38:25]       libswiftCore.dylib +0xc8f9 swift_getSingletonMetadata+777
+[14:38:25]       libhao.dylib +0x1004cc hao_native_call+316
+[14:38:25]       libhao.dylib +0x537e6 trap_swift_class_init+70
+[14:38:25]     registre rip=0x106befcbb rsp=0x7ff7b93e9e58 rbp=0x7ff7b93e9ea0 rdi=0x103 rsi=0x103 rdx=0x1 rcx=0x106bf0402 rax=0x103 rbx=0x0 r8=0x0 r12=0x600000f2dfb8 r13=0x1000002 r14=0x103 r15=0x0 cr2=0x0
+[14:38:25]     imagini 17 | HAO/USD: hao-r swift.thunks
+[14:38:26]   10: închiderea USD în cache-ul arm64e: 400 imagini (400 raportate de libhao)
+[14:38:26]     membru: /System/Library/PrivateFrameworks/CorePhotogrammetry.framework/Versions/A/CorePhotogrammetry
+[14:38:26]     membru: /System/Library/PrivateFrameworks/Safari.framework/Versions/A/Safari
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/SharedWithYou.framework/Versions/A/SharedWithYou
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/SocialLayer.framework/Versions/A/SocialLayer
+[14:38:26]     membru: /System/Library/PrivateFrameworks/iCloudQuotaUI.framework/Versions/A/iCloudQuotaUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/StoreFoundation.framework/Versions/A/StoreFoundation
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SpotlightServices.framework/Versions/A/SpotlightServices
+[14:38:26]     membru: /System/Library/PrivateFrameworks/WorkflowKit.framework/Versions/A/WorkflowKit
+[14:38:26]     membru: /System/Library/PrivateFrameworks/NotesUI.framework/Versions/A/NotesUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SafariSharedUI.framework/Versions/A/SafariSharedUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/CommerceKit
+[14:38:26]     membru: /System/Library/Frameworks/AuthenticationServices.framework/Versions/A/AuthenticationServices
+[14:38:26]     membru: /System/Library/PrivateFrameworks/VFX.framework/Versions/A/VFX
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/MessageUI.framework/Versions/A/MessageUI
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/QuickLook.framework/Versions/A/QuickLook
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit
+[14:38:26]     membru: /System/Library/PrivateFrameworks/GenerativeAssistantSettings.framework/Versions/A/GenerativeAssistantSettings
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/VFX.framework/Versions/A/VFX
+[14:38:26]     membru: /System/Library/PrivateFrameworks/NotesShared.framework/Versions/A/NotesShared
+[14:38:26]     membru: /System/Library/PrivateFrameworks/WallpaperExtensionKit.framework/Versions/A/WallpaperExtensionKit
+[14:38:26]     membru: /System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/VoiceShortcuts
+[14:38:26]     membru: /System/Library/PrivateFrameworks/ContentKit.framework/Versions/A/ContentKit
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SiriUI.framework/Versions/A/SiriUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/WidgetRenderer.framework/Versions/A/WidgetRenderer
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/EventKitUI.framework/Versions/A/EventKitUI
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/MapsUI.framework/Versions/A/MapsUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/GenerativeExperiencesRuntime
+[14:38:26]     membru: /System/Library/Frameworks/ImagePlayground.framework/Versions/A/ImagePlayground
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/SpriteKit.framework/Versions/A/SpriteKit
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/MarkupUI.framework/Versions/A/MarkupUI
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/AvatarKit.framework/Versions/A/AvatarKit
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/AnnotationKit.framework/Versions/A/AnnotationKit
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/ARKit.framework/Versions/A/ARKit
+[14:38:26]     membru: /System/Library/PrivateFrameworks/PhotosIntelligence.framework/Versions/A/PhotosIntelligence
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SearchUI.framework/Versions/A/SearchUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SiriSuggestions.framework/Versions/A/SiriSuggestions
+[14:38:26]     membru: /System/Library/PrivateFrameworks/AOSUI.framework/Versions/A/AOSUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/ActionKit.framework/Versions/A/ActionKit
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/PhotosUICore.framework/Versions/A/PhotosUICore
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/ChatKit.framework/Versions/A/ChatKit
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SocialServices.framework/Versions/A/SocialServices
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/PhotosUIPrivate.framework/Versions/A/PhotosUIPrivate
+[14:38:26]     membru: /System/Library/PrivateFrameworks/GenerativePartnerServiceUI.framework/Versions/A/GenerativePartnerServiceUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/PhotosUICore.framework/Versions/A/PhotosUICore
+[14:38:26]     membru: /System/Library/PrivateFrameworks/MailUI.framework/Versions/A/MailUI
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/RealityKit.framework/Versions/A/RealityKit
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/WeatherUI.framework/Versions/A/WeatherUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/ConversationKit.framework/Versions/A/ConversationKit
+[14:38:26]     membru: /System/Library/PrivateFrameworks/DeviceExpertIntents.framework/Versions/A/DeviceExpertIntents
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SpotlightUIServices.framework/Versions/A/SpotlightUIServices
+[14:38:26]     membru: /System/Library/PrivateFrameworks/Spotlight.framework/Versions/A/Spotlight
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SiriAutoComplete.framework/Versions/A/SiriAutoComplete
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SiriSuggestionsSupport.framework/Versions/A/SiriSuggestionsSupport
+[14:38:26]     membru: /System/Library/PrivateFrameworks/SiriInformationSearch.framework/Versions/A/SiriInformationSearch
+[14:38:26]     membru: /System/Library/PrivateFrameworks/IntelligenceFlowPlannerSupport.framework/Versions/A/IntelligenceFlowPlannerSupport
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/HomeDataModel.framework/Versions/A/HomeDataModel
+[14:38:26]     membru: /System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/Versions/A/AppleMediaServicesUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/AppStoreKit.framework/Versions/A/AppStoreKit
+[14:38:26]     membru: /System/Library/PrivateFrameworks/GameCenterUI.framework/Versions/A/GameCenterUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/AppleMediaServicesUIPaymentSheets.framework/Versions/A/AppleMediaServicesUIPaymentSheets
+[14:38:26]     membru: /System/Library/PrivateFrameworks/AccountsUISettings.framework/Versions/A/AccountsUISettings
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/ConversationKit.framework/Versions/A/ConversationKit
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/CommunicationsUI.framework/Versions/A/CommunicationsUI
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/FaceTimeSettingsUI.framework/Versions/A/FaceTimeSettingsUI
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/CallsDialer.framework/Versions/A/CallsDialer
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/FaceTimeMac.framework/Versions/A/FaceTimeMac
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/FaceTimeNotificationUI.framework/Versions/A/FaceTimeNotificationUI
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/CallsAppServices.framework/Versions/A/CallsAppServices
+[14:38:26]     membru: /System/Library/PrivateFrameworks/FamilyCircleUI.framework/Versions/A/FamilyCircleUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/ImagePlaygroundInternal.framework/Versions/A/ImagePlaygroundInternal
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/DataDetectorsUI.framework/Versions/A/DataDetectorsUI
+[14:38:26]     membru: /System/iOSSupport/System/Library/Frameworks/SafariServices.framework/Versions/A/SafariServices
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/MapsDesign.framework/Versions/A/MapsDesign
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/AvatarUI.framework/Versions/A/AvatarUI
+[14:38:26]     membru: /System/Library/Frameworks/StickerKit.framework/Versions/A/StickerKit
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/MessagesSupport.framework/Versions/A/MessagesSupport
+[14:38:26]     membru: /System/iOSSupport/System/Library/PrivateFrameworks/CoreSuggestionsUI.framework/Versions/A/CoreSuggestionsUI
+[14:38:26]     membru: /System/Library/PrivateFrameworks/MusicUI_Mac.framework/Versions/A/MusicUI_Mac
+[14:38:26]     membru: /System/Library/PrivateFrameworks/CalculateUI.framework/Versions/A/CalculateUI
+[14:38:26]   10 la lucru: 31 imagini USD trecute pe cod oaspete, 0 rămase native (copia nativă era deja încărcată)
+[14:38:26]     oaspete: /usr/lib/usd/libusd_ms.dylib
+[14:38:26]     oaspete: /System/Library/Frameworks/ModelIO.framework/Versions/A/ModelIO
+[14:38:26]     oaspete: /System/Library/Frameworks/PHASE.framework/Versions/A/PHASE
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/USDObjCKit.framework/Versions/A/USDObjCKit
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/CoreRE.framework/Versions/A/CoreRE
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/CoreRealityIO.framework/Versions/A/CoreRealityIO
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/MXI.framework/Versions/A/MXI
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/RealityFusion.framework/Versions/A/RealityFusion
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/CorePhotogrammetry.framework/Versions/A/CorePhotogrammetry
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/CoreOC.framework/Versions/A/CoreOC
+[14:38:26]     oaspete: /System/Library/Frameworks/RealityFoundation.framework/Versions/A/RealityFoundation
+[14:38:26]     oaspete: /System/Library/SubFrameworks/RealityFoundationCloth.framework/Versions/A/RealityFoundationCloth
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/RealityIO.framework/Versions/A/RealityIO
+[14:38:26]     oaspete: /usr/lib/swift/libswiftMetalKit.dylib
+[14:38:26]     oaspete: /System/Library/Frameworks/RealityKit.framework/Versions/A/RealityKit
+[14:38:26]     oaspete: /System/Library/Frameworks/Charts.framework/Versions/A/Charts
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/CalculateUI.framework/Versions/A/CalculateUI
+[14:38:26]     oaspete: /System/Library/Frameworks/PaperKit.framework/Versions/A/PaperKit
+[14:38:26]     oaspete: /System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/GESS.framework/Versions/A/GESS
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/AdaptiveMesh.framework/Versions/A/AdaptiveMesh
+[14:38:26]     oaspete: /System/Library/Frameworks/USDKit.framework/Versions/A/USDKit
+[14:38:26]     oaspete: /System/Library/Frameworks/ImmersiveMediaSupport.framework/Versions/A/ImmersiveMediaSupport
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/USDSync.framework/Versions/A/USDSync
+[14:38:26]     oaspete: /System/Library/Frameworks/_RealityKit_SwiftUI.framework/Versions/A/_RealityKit_SwiftUI
+[14:38:26]     oaspete: /System/Library/Frameworks/_USDKit_RealityKit.framework/Versions/A/_USDKit_RealityKit
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/Eryx.framework/Versions/A/Eryx
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/SpatialProxy.framework/Versions/A/SpatialProxy
+[14:38:26]     oaspete: /System/Library/Frameworks/_SpatialPreview_USDKit.framework/Versions/A/_SpatialPreview_USDKit
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/SpatialSync.dylib
+[14:38:26]     oaspete: /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/CoreUSDEdit
+[14:38:26]   la lansarea Preview (înainte ca .usdz să ceară CoreUSDEdit, linia 1228): 19 imagini USD oaspete; restul vin odată cu .usdz
+[14:38:26]   09 la lucru: 24 imagini cu nume unificate; total: 8399 names, 8882 fields
+[14:38:26]     /usr/lib/usd/libusd_ms.dylib: 6174 non-unique names made one per type (6174 new; process: 6247 names, 6247 fields)
+[14:38:26]     /System/Library/Frameworks/USDKit.framework/Versions/A/USDKit: 34 non-unique names made one per type (2 new; process: 6387 names, 6554 fields)
+[14:38:26]     /System/Library/Frameworks/_USDKit_RealityKit.framework/Versions/A/_USDKit_RealityKit: 1 non-unique names made one per type (0 new; process: 6417 names, 6589 fields)
+[14:38:26]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libIlmThread.dylib: 1 non-unique names made one per type (1 new; process: 6428 names, 6621 fields)
+[14:38:26]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libOpenEXR.dylib: 31 non-unique names made one per type (31 new; process: 6459 names, 6652 fields)
+[14:38:26]     /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/libOpenImageDenoise_core.dylib: 31 non-unique names made one per type (27 new; process: 6486 names, 6683 fields)
+[14:38:26]     stderr: hao[Preview:19374]: ImmersiveMediaSupport: 3724 Swift metadata fields -> 2640 island entries (116 KB, 13827 us)
+[14:38:26]     stderr: hao[Preview:19374]: 32@0:8{CGPoint=dd}16: malformed or too large; not marshalled
+[14:38:26]     stderr: hao[Preview:19374]: 24@0:816: malformed or too large; not marshalled
+[14:38:26]     stderr: hao[Preview:19374]: 40@0:8{?=ddd}16: malformed or too large; not marshalled
+[14:38:26]     stderr: hao[Preview:19374]: {?=[4]}24@0:8@16: malformed or too large; not marshalled
+[14:38:26]     stderr: hao[Preview:19374]: {?=[4]}32@0:816: malformed or too large; not marshalled
+[14:38:26]     stderr: hao[Preview:19374]: USDSync: 4122 Swift metadata fields -> 2816 island entries (120 KB, 20174 us)
+[14:38:26]     stderr: hao[Preview:19374]: v96@0:8{?=[4]}16@"NSString"80@?<v@?@"NSError">88: malformed or too large; not marshalled
+[14:38:26]     stderr: hao[Preview:19374]: v48@0:8{?=}16@"NSString"32@?<v@?@"NSError">40: malformed or too large; not marshalled
+[14:38:26]     stderr: hao[Preview:19374]: {?=}24@0:8@16: malformed or too large; not marshalled
+[14:38:26]     stderr: hao[Preview:19374]: v88@0:8{?=[4]}16@80: malformed or too large; not marshalled
+[14:38:26]     stderr: hao[Preview:19374]: v40@0:8{?=}16@32: malformed or too large; not marshalled
+[14:38:26] === 3: suprafața C++ refuzată rămasă, dintr-o rulare (construire de PROBĂ 09 + 10 + T-REFUZ-LISTA, nelivrată)
+[14:38:46]   compilare libhao de probă (09+10+T): rc=0 în 20 s
+[14:38:55]   [c10T] pid 19565: rc=126 după 6 s | ferestre: niciuna | stderr 5 linii
+[14:38:56]       jurnal unificat: 1 linii, refuzuri HAO: 0
+[14:39:57]       .ips: niciunul în 60 s
+[14:39:57]   importuri refuzate de punte: 0 (raportat de proces: 0; la 14:02, fără 10: 206)
+[14:39:57]   după motiv:
+[14:39:57]   după bibliotecă (pxr = USD):
+[14:39:57]   verdict: CADE (semnal 4 după 26 s)
+[14:39:57] GG_USDZ_PUNTE=CADE (semnal 4 după 26 s)
+[14:39:57] GG_USDZ_PUNTE_REMOTE_END
+[14:39:59]   date pe iMac: /Users/USER/Desktop/Golden/GG-ETAPA2/usdz/punte-20261209-143532/keep (13 fișiere)
+[14:39:59]   libhao S2c (artefact, neinstalat): /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao-S2c.dylib sha c38b4ff8335978d16808ced50cacbab84f87a40755d049fb8dfb41497151be37
+[14:39:59] ZERO LEFTOVERS
+[14:39:59] GG_USDZ_PUNTE_END 2026-12-09 14:39:59

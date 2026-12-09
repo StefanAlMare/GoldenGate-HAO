@@ -1,0 +1,44 @@
+# Golden Gate — Core 2 / Penryn / Kepler
+
+**Etapă: pornire fizică, 9 decembrie 2026.** Cercetare experimentală, nu release și nu afirmație de compatibilitate universală.
+
+[English](README.md) · [Cronologie](CHRONOLOGY.ro.md) · [Dovezi runtime](evidence/README.ro.md) · [Profil hardware](PROFILE.json) · [Starea surselor](SOURCE-STATUS.ro.md)
+
+## Ținta
+
+| Componentă | Hardware |
+|---|---|
+| Placă de bază | ASUS P5Q, Intel P45 / ICH10R, fără VT-d |
+| CPU | Intel Core 2 Quad Q9300 (Penryn/Yorkfield), 4 nuclee, SSE4.1 și CMPXCHG16B; fără SSE4.2, POPCNT și AVX native |
+| Memorie | 8 GB DDR2 |
+| Grafică | NVIDIA GeForce GTX 780 Ti, Kepler GK110B |
+| USB | ICH10 USB 2 și controller FL1100 USB 3 |
+| Rețea | Wi-Fi BCM94360, Ethernet Atheros/Attansic |
+| Sistem | Golden 26B131, Darwin 27.2.0; donor și KDK Tahoe 25G342; container APFS separat lângă sistemele existente |
+| Runtime | HAO comun, profil `hao-x86_64-penryn-cx16-v1`; commit local Golden Penryn `951851083a0c52d66b7d6a276ff25f599c45caaa` |
+
+## Contribuțiile tehnice
+
+- Profil Penryn autentic în HAO: interpreter, emisie JIT gardată, comparații semnate de 64 de biți din SSE2, atomice de 16 octeți prin CMPXCHG16B și AOT dependent de CPU. Fără declararea unor capabilități CPUID inexistente.
+- Integrare Build E: fundație R13, Cryptex generic x86_64, strat HAO R4 cu runtime Penryn. Sistemul live a primit apoi corecții punctuale; imaginea E0 inițială nu include toate aceste corecții.
+- Recuperarea pornirii: permisiuni HAO corecte, integrarea purtătorului/ingress-ului Metal pentru WindowServer și planificator clasic Metal pe GPU unic.
+- USB 2 recuperat pe P45/ICH10R fără VT-d printr-un patch OpenCore de alocare DMA joasă, limitat la Darwin 27.2.0. EFI aplicat de proprietar; patch-ul nu este calificat generic pe alte kerneluri.
+
+## Dovezi și limite
+
+P8: 52/52; P9: 58/58. Aceste teste au fost efectuate pe Q9300 fizic **sub Tahoe 25G429**, nu în desktopul Golden. Rezultatele selectate și hash-urile jurnalelor originale sunt în directorul dovezilor. P9 acoperă interpreter/JIT/AOT, Swift/Objective-C, atomice și frontiere native, cu confirmarea curățării probelor. Proprietarul a confirmat pornirea fizică Golden; handover-ul Claude R3 raportează desktop, login, accelerare grafică, USB 2 și Ethernet/SSH. Calificarea grafică integrală, sarcinile susținute, cold boot/recuperarea și instalarea reproductibilă rămân deschise. Arhiva privată de diagnostic Golden nu este inclusă în această predare.
+
+| Funcționează la checkpointul R3 | Rămâne deschis |
+|---|---|
+| Boot la desktop, login | Wi-Fi |
+| Accelerare grafică raportată | Crash Safari Configurări, blocaj Terminal |
+| USB 2 recuperat, USB 3, Ethernet/SSH | SIGILL AVX în JavaScriptCore JIT |
+| Majoritatea aplicațiilor pornesc, raportat | FAT/exFAT/NTFS, aplicații doar ARM64 |
+| Xcode/CLT/MacPorts copiate; `port` rulează | `xcrun`/`clang`, calificarea Xcode |
+| Sistemele existente conservate (verificări de instalare raportate) | Performanță, calificarea recuperării integrale |
+
+**Nu este pregătit pentru producție.** Registrul R3 original conține câmpuri istorice de stare rămase în urmă; profilul public și cronologia sunt o reconciliere editorială, nu manifest de instalare. Sursele și dovezile originale se păstrează distinct.
+
+Credit: lythka (HAO original), StefanAlMare (proiect și validare fizică), ChatGPT (arhitectură și coordonare), Claude (implementare). OpenCore/OCLP și celelalte contribuții păstrează creditul și licențele proprii.
+
+[Predarea R3 (istoric, română)](archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md) · [Verificarea surselor](SOURCE-STATUS.ro.md) · [Registru original R32](archive/source-review/R3/GG-C2-PATCH-REGISTRY.json) · [Inventar public](PUBLICATION-INTEGRITY.json).

@@ -1,0 +1,24 @@
+T-REFUZ-LISTA r1 — PROBĂ, NU SE LIVREAZĂ (nu e patch activ). Se aplică doar în construirea de probă, peste 06+07+08+09.
+Cu GG_REFUZ_LISTA=1 și HAO_BRIDGE_STATS=1, raportul punții listează fiecare import legat pe care puntea îl
+refuză (GG_REFUZ nume | motiv), ca suprafața C++ rămasă a USDZ să se vadă dintr-o singură rulare.
+
+--- a/src/bridge.c	2026-12-07 06:00:55.000000000 +0000
++++ b/src/bridge.c	2026-12-09 11:49:03.658410077 +0000
+@@ -2097,6 +2097,17 @@
+         qsort(top, (size_t)ntop, sizeof *top, top_cmp);
+         if (ntop > TOP) ntop = TOP;
+     }
++    /* GG T-REFUZ-LISTA r1 (PROBĂ, nu se livrează): cu GG_REFUZ_LISTA=1, fiecare import legat pe care puntea îl refuză */
++    if (getenv("GG_REFUZ_LISTA")) {
++        unsigned nr = 0;
++        for (uint32_t k = 0; t && k <= t->mask; k++) {
++            if (!t->s[k].key) continue;
++            const hao_plan *rp = t->s[k].plan;
++            if (rp->cls != HAO_BR_REFUSED) continue;
++            if (nr++ < 800) fprintf(f, "GG_REFUZ %s | %s\n", rp->name ? rp->name : "?", rp->why ? rp->why : "-");
++        }
++        fprintf(f, "GG_REFUZ_TOTAL %u\n", nr);
++    }
+     fprintf(f, "hao: bridge %s[%d]: bound exact=%llu typed=%llu refused=%llu unknown=%llu (traps=%llu varsniff=%llu unit=%llu "
+                "tables=%llu); entry points exact=%llu typed=%llu refused=%llu unknown=%llu masked=%llu; ",
+             getprogname(), (int)getpid(), (unsigned long long)st_bind_cls[HAO_BR_EXACT], (unsigned long long)st_bind_cls[HAO_BR_TYPED],

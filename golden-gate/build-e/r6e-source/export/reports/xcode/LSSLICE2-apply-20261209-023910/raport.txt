@@ -1,0 +1,111 @@
+== GG-HAO-ARM64-LS-SLICE r2 --apply  20261209-023910  țintă user@MBP91-TEST.local
+-- parola MacBook (o dată)
+== Mie  9 dec. 2026 02:39:16 EET  build=26B131  MacBookPro9,1  snapshot pornit=46C43500-3C25-4BA6-BC7B-3854F0517665
+== Mie  9 dec. 2026 02:39:16 EET  build=26B131  MacBookPro9,1  snapshot pornit=46C43500-3C25-4BA6-BC7B-3854F0517665
+-- 1 inventar: toate pachetele de aplicație pe care le vede macOS
+-- 1 inventar: toate pachetele de aplicație pe care le vede macOS
+surse: LaunchServices 513
+surse: LaunchServices 513
+surse: Spotlight +493
+surse: Spotlight +493
+surse: locuri standard +1
+surse: locuri standard +1
+surse: procese +2
+surse: procese +2
+inventar: de_tratat=2, fara_drept=4, protejat=0, alt_volum=3, alta_platforma=0, exclus=0 (pachete văzute: 994)
+inventar: de_tratat=2, fara_drept=4, protejat=0, alt_volum=3, alta_platforma=0, exclus=0 (pachete văzute: 994)
+   de tratat: /Applications/Xcode-27.2.app
+   de tratat: /Applications/Xcode-27.2.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/PrivateApplications/CoreDeviceExtensions.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+   de tratat: /Users/USER/Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/PrivateApplications/CoreDeviceExtensions.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+   de tratat: /Users/USER/Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app
+INFO  doar-arm64 pe alt volum, neatins: /Volumes/2012/System/Applications/Image Playground.app
+INFO  doar-arm64 pe alt volum, neatins: /Volumes/2012/System/Library/CoreServices/Medical Imaging Calibrator.app
+INFO  doar-arm64 pe alt volum, neatins: /Volumes/2012/System/Library/CoreServices/Rosetta 2 Updater.app
+-- programe doar-arm64 de tratat: 2
+-- 2 programe deschise (un program care rulează nu se rescrie)
+INFO  doar-arm64 pe alt volum, neatins: /Volumes/2012/System/Applications/Image Playground.app
+INFO  doar-arm64 pe alt volum, neatins: /Volumes/2012/System/Library/CoreServices/Medical Imaging Calibrator.app
+INFO  doar-arm64 pe alt volum, neatins: /Volumes/2012/System/Library/CoreServices/Rosetta 2 Updater.app
+-- programe doar-arm64 de tratat: 2
+-- 2 programe deschise (un program care rulează nu se rescrie)
+PASS  niciun program țintă deschis
+-- 3 probă de legare pentru fiecare program (dosar de lucru, nimic instalat); copiile identice primesc fișierul originalului
+PASS  niciun program țintă deschis
+-- 3 probă de legare pentru fiecare program (dosar de lucru, nimic instalat); copiile identice primesc fișierul originalului
+   se leagă: /Applications/Xcode-27.2.app/Contents/MacOS/Xcode
+   se leagă: /Applications/Xcode-27.2.app/Contents/MacOS/Xcode
+   copie identică: /Users/USER/Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app/Contents/MacOS/Xcode  ←  /Applications/Xcode-27.2.app/Contents/MacOS/Xcode
+   copie identică: /Users/USER/Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app/Contents/MacOS/Xcode  ←  /Applications/Xcode-27.2.app/Contents/MacOS/Xcode
+PASS  probă: 1 programe se leagă, 1 copii identice le urmează
+PASS  probă: 1 programe se leagă, 1 copii identice le urmează
+-- 4 rezerva r2 (/Users/USER/Developer/GG-LSSLICE/rezerva-r2) și handler-ele de documente de dinainte
+-- 4 rezerva r2 (/Users/USER/Developer/GG-LSSLICE/rezerva-r2) și handler-ele de documente de dinainte
+   2 fișiere salvate; 154 tipuri de documente, 143 la lansator
+-- 5 felia x86_64 (hao-embed --in-place), apoi copiile identice
+   2 fișiere salvate; 154 tipuri de documente, 143 la lansator
+-- 5 felia x86_64 (hao-embed --in-place), apoi copiile identice
+PASS  hao-embed --in-place: 1 programe
+PASS  hao-embed --in-place: 1 programe
+PASS  copie identică actualizată: /Users/USER/Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app/Contents/MacOS/Xcode
+PASS  copie identică actualizată: /Users/USER/Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app/Contents/MacOS/Xcode
+-- 6 LaunchServices: reînregistrare, documentele Xcode rămân la lansator, Dock și Finder reîmprospătate
+-- 6 LaunchServices: reînregistrare, documentele Xcode rămân la lansator, Dock și Finder reîmprospătate
+PASS  handler-fix: 0 tipuri readuse la ro.goldengate.xcode-single, 0 nereușite
+PASS  handler-fix: 0 tipuri readuse la ro.goldengate.xcode-single, 0 nereușite
+PASS  aplicat; rezerva r2: /Users/USER/Developer/GG-LSSLICE/rezerva-r2
+-- 7 verificare automată
+PASS  aplicat; rezerva r2: /Users/USER/Developer/GG-LSSLICE/rezerva-r2
+-- 7 verificare automată
+PASS  rezerva: 15 programe au felia x86_64
+PASS  rezerva: 15 programe au felia x86_64
+PASS  rezerva-r2: 2 programe au felia x86_64
+PASS  rezerva-r2: 2 programe au felia x86_64
+surse: LaunchServices 513
+surse: LaunchServices 513
+surse: Spotlight +495
+surse: Spotlight +495
+surse: locuri standard +1
+surse: locuri standard +1
+surse: procese +2
+surse: procese +2
+inventar: de_tratat=0, fara_drept=4, protejat=0, alt_volum=3, alta_platforma=0, exclus=0 (pachete văzute: 996)
+inventar: de_tratat=0, fara_drept=4, protejat=0, alt_volum=3, alta_platforma=0, exclus=0 (pachete văzute: 996)
+PASS  nicio aplicație Mac doar-arm64 rămasă pe Data (LaunchServices nu mai are ce marca)
+PASS  nicio aplicație Mac doar-arm64 rămasă pe Data (LaunchServices nu mai are ce marca)
+FAIL  rămâne marcat (fara_drept): /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+FAIL  rămâne marcat (fara_drept): /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+FAIL  rămâne marcat (fara_drept): /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app
+FAIL  rămâne marcat (fara_drept): /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/PrivateApplications/CoreDeviceExtensions.app
+FAIL  rămâne marcat (fara_drept): /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app
+FAIL  rămâne marcat (fara_drept): /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/PrivateApplications/CoreDeviceExtensions.app
+FAIL  rămâne marcat (fara_drept): /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+FAIL  rămâne marcat (fara_drept): /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+INFO  3 pachete neatinse prin regulă (alt volum, iOS/simulator, copii de rezervă); lista în dovezi/inventar-dupa.tsv
+INFO  3 pachete neatinse prin regulă (alt volum, iOS/simulator, copii de rezervă); lista în dovezi/inventar-dupa.tsv
+PASS  proiecția lansatorului = Xcode-27.2 octet cu octet (arm64 x86_64)
+PASS  proiecția lansatorului = Xcode-27.2 octet cu octet (arm64 x86_64)
+PASS  niciun tip de document Xcode nu trece la Xcode-27.2 direct (143 la lansator)
+PASS  niciun tip de document Xcode nu trece la Xcode-27.2 direct (143 la lansator)
+PASS  main.swift se deschide cu lansatorul
+PASS  main.swift se deschide cu lansatorul
+PASS  Proba.xcodeproj se deschide cu lansatorul
+PASS  Proba.xcodeproj se deschide cu lansatorul
+PASS  Proba.xcworkspace se deschide cu lansatorul
+PASS  Proba.xcworkspace se deschide cu lansatorul
+-- 8 probă de lansare: Xcode prin lansator (rămâne deschis; uită-te la fereastra de bun venit)
+-- 8 probă de lansare: Xcode prin lansator (rămâne deschis; uită-te la fereastra de bun venit)
+PASS  Xcode pornit prin lansator (PID 8702), viu după 30 s
+PASS  Xcode pornit prin lansator (PID 8702), viu după 30 s
+REZULTAT PASS=15 FAIL=8 INFO=4
+REZULTAT PASS=15 FAIL=8 INFO=4
+GG_LSSLICE2_apply=FAIL
+GG_LSSLICE2_apply=FAIL
+raport: /Users/USER/Desktop/Golden/GG-XCODE-ICON-R1/rapoarte/LSSLICE2-apply-20261209-023910/raport.txt

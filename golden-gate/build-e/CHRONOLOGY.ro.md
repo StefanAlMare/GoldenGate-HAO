@@ -2,7 +2,7 @@
 
 [English](CHRONOLOGY.md) · **Română** · [Build E](README.ro.md) · [Registru](../governance/ISSUES.ro.md)
 
-Checkpoint 8 decembrie 2026 (R4). Orele sunt ora României când sunt precizate; datele aproximative nu sunt transformate în timestampuri inventate. Păstrăm încercările eșuate și rezultatele istorice; bonurile E recente sunt raportări ale executorului/proprietarului, nu jurnale brute publicate.
+Checkpoint 9 decembrie 2026 (R6E; Core 2 separat). Orele sunt ora României când sunt precizate; datele aproximative nu sunt transformate în timestampuri inventate. Păstrăm încercările eșuate și rezultatele istorice; Bonurile și sursele publicabile sunt în dosarele R6E; dovezile brute private rămân excluse.
 
 | Data | Etapă | Rezultat și limite |
 |---|---|---|
@@ -35,6 +35,10 @@ Checkpoint 8 decembrie 2026 (R4). Orele sunt ora României când sunt precizate;
 | 2026-12-07–08 | R3 / stocare | A doua pornire 28 PASS/0 FAIL. Montare FAT/exFAT prin drivere native, integrare NTFS prin macFUSE/ntfs-3g aprobată de proprietar. BOOTCAMP read-write confirmat; USB/Eject și FSKit nativ rămân distincte. |
 | 2026-12-08 | R4 / hardware real | Două porniri, NVIDIA fără flicker 80 s, 0/59 cadre temporale, orientare 10/10, Xcode Command+B 140,1 s. Runtime și AOT păstrate. 60/3/7/5 și 36/0/1/4 în ordinea PASS/FAIL/INFO/NOT_VERIFIED. [Dovezi](CHECKPOINT-20261208-R4.ro.md). |
 | 2026-12-08 | R5 / cercetare | DSGUARD și G5 calificate privat, neinstalate; AirDrop/GENRES-BARE deschis. Verificarea Cryptex și recuperarea coerentă sunt criterii pentru următoarea tranzacție. [Sursele R4](r4-source/README.ro.md). |
+| 2026-12-08 | R5 faza 2 → R5B | Regresia icoanelor/widgeturilor prin providerul Metal pe disc, rollback și G5 în cache. Safari Configurări, straturi Vremea, icoane și Spotlight acceptate fizic. |
+| 2026-12-08–09 | R6C → R6D → R6E | R6C: regresie fundal/cameră din WithObserver. R6D păstrează patru sloturi GOT. R6E le elimină; fundal/cameră recuperate. Snapshot 46C43500, Cryptex a7708f62. LS-SLICE r2/r2b și NTFS guard r3 consemnate. |
+| 2026-12-09 | Cercetare USDZ / cameră / AirDrop | S2 calificat privat, neconstruit; șapte probe USDZ, ultima cade; ERRBOX candidat separat. Nicio instalare a seriilor de cercetare. [Dovezi](CHECKPOINT-20261209-R6E.ro.md). |
+| 2026-12-09 | Core 2 — profil distinct | Boot fizic pe ASUS P5Q/Q9300/GTX 780 Ti confirmat; 58/58 probe runtime sub Tahoe, nu acceptanță Golden. [Cronologie separată](../core2/CHRONOLOGY.ro.md). |
 
 [Dosarul K1c](ICON-PERSISTENCE-K1c.ro.md).
 

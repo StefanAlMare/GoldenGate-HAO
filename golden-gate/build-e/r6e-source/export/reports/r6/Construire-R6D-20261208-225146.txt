@@ -1,0 +1,75 @@
+[22:51:46] GG_R6D_CONSTRUIRE start 2026-12-08 22:51:46  dosar: /Users/USER/Desktop/Golden/GG-R6C/run-r6d-20261208-225146
+[22:51:46] === 1. intrări
+[22:51:46]   adaptor R6C ea40049d / 41549E3B-0827-3DEF-97D0-D34DD7CA1F39 (din R6C-Adaptor-20261208-203708-reevaluare.txt), semnătură OK; producătorul R7R4 și familia instalată prezente; liber 217 GB
+[22:51:46]   parola de administrator (o singură dată; folosită doar la pasul 4, împachetarea):
+[22:51:49] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[22:51:55]   de pe MacBook (user@MBP91-TEST.local, doar citire): 26B131, dyld 2fc4e0d5 identic cu R7R4
+[22:51:55] === 2. construire (producătorul R7R4, unelte gazdă R7R4 refolosite, + etapa NATIVE-EXPORTS FĂRĂ WithObserver; ~35 min)
+[22:51:56]   GG R6D: etapa GG-ISS042 FĂRĂ _MTLCopyAllDevicesWithObserver (exporturile Metal → adaptorul 41549E3B-0827-3DEF-97D0-D34DD7CA1F39) legată după conformance
+[22:51:56]   Read cache and selected providers
+[22:54:23]   emit
+[23:00:18]   GG R5B: unelte gazdă R7R4 refolosite (fără reconstruire)
+[23:00:31]   tables
+[23:02:50]   bootstrap
+[23:03:56]   package
+[23:03:57]   GG R5B: rețeta globală normalizată (3 bazine de nume goale omise)
+[23:03:57]   assemble
+[23:06:29]   Rebuild Swift conformance lookups
+[23:08:38]   GG ISS042: exporturi Metal redirecționate: _MTLCopyAllDevices, _MTLCreateSystemDefaultDevice; neacoperite: —
+[23:08:38]   Finish without prebuilt loaders
+[23:08:38]   no-loaders
+[23:10:16]   rebuilt_cache - /Users/USER/Desktop/Golden/GG-R6C/run-r6d-20261208-225146/family
+[23:10:17]   familie: 15 fișiere; 18 min de la start
+[23:10:17] === 3. verificarea familiei noi față de cea instalată (R7R4R1) + exporturile Metal (exact 2 redirecționate, WithObserver identic)
+[23:10:33]   {
+[23:10:33]    "schema": 1,
+[23:10:33]    "kind": "GG-R5B/family-readback",
+[23:10:33]    "new": "/Users/USER/Desktop/Golden/GG-R6C/run-r6d-20261208-225146/family",
+[23:10:33]    "old": "/Users/USER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/family",
+[23:10:33]    "cache_uuid": {
+[23:10:33]     "old": "8b9def43660a3542b571a0fc6927bd84",
+[23:10:33]     "new": "3ebe05a6107e3361936aefd8f635f2d5"
+[23:10:33]    },
+[23:10:33]    "adapter": {
+[23:10:33]     "old_address": "0x7ff828048000",
+[23:10:33]     "new_address": "0x7ff828048000",
+[23:10:33]     "old_uuid": "bac8cc00a717302dbe1280dcc1524b96",
+[23:10:33]     "new_uuid": "41549e3b08273def97d0d34dd7ca1f39",
+[23:10:33]     "old_uuid_ok": true,
+[23:10:33]     "new_uuid_ok": true
+[23:10:33]    },
+[23:10:33]    "verdict": "PASS"
+[23:10:33]   }
+[23:10:33]   1_files_and_count {"old_images": 3946, "new_images": 3946, "subcaches": 8}
+[23:10:33]   2_apple_images {"count": 3945, "moved": [], "moved_count": 0, "uuid_changed": [], "uuid_changed_count": 0}
+[23:10:33]   3_apple_code {"sections": 7734, "bytes": 3624757644, "differences": [], "difference_count": 0}
+[23:10:33]   5_metal_slots {"count": 24, "bad": [], "sample": [{"symbol": "_MTLCopyAllDevices", "location": "0x7ffa405dc638", "slide_version": 2, "old": "0x7ff82804dc30", "recorded_old": "0x7ff82804dc30", "new": "0x7ff828057720", "expected_new": "0x7ff828057720"}, {"symbol": "_MTLCreateSystemDefaultDevice", "location": "0x7ffa405dc640", "slide_version": 2, "old": "0x7ff82804db50", "recorded_old": "0x7ff82804db50", "new": "0x7ff828057640", "expected_new": "0x7ff828057640"}]}
+[23:10:33]   6_metal_native_exports {"version": "GG-METAL-ABI-NATIVE-EXPORTS r1", "redirected": ["_MTLCopyAllDevices", "_MTLCreateSystemDefaultDevice"], "unchanged": 1533, "allowed_ranges": [{"what": "trie-ul de exporturi Metal", "address": "0x7ff880d7d348", "size": 46648}], "not_redirected": "_MTLCopyAllDevicesWithObserver"}
+[23:10:33]   GG_ISS042_READBACK=PASS
+[23:10:33]   GG_R6D_READBACK=PASS
+[23:10:33] === 4. os.dmg nou, sigilat (root; ~12 min) + verificare + SHA-256
+[23:10:33]   baza nu e montată nicăieri ✓
+[23:10:33]     [     0 s] montez baza (os.dmg Apple) doar-citire; verific că familia a fost construită din cache-ul ei
+[23:11:03]     [    30 s] imagine brută nouă (33.5 GB logic), APFS ca baza
+[23:11:03]   "disk11" ejected.
+[23:11:04]     [    31 s] copiez Cryptex-ul de bază (ditto, păstrează proprietari și atribute)
+[23:12:17]     [   104 s] înlocuiesc familia x86_64 cu cea construită
+[23:14:48]   "disk11" ejected.
+[23:14:49]   "disk9" ejected.
+[23:14:49]     [   256 s] compactez imaginea la cât ocupă (ca fold/R7R5R1)
+[23:14:50]   "disk11" ejected.
+[23:16:56]   "disk11" ejected.
+[23:16:57]   "disk9" ejected.
+[23:16:57]     [   384 s] sigilez (apfs_prepare_cryptex)
+[23:21:27]   "disk9" ejected.
+[23:21:27]     [   654 s] citire înapoi: imaginea nouă față de bază și de familia construită
+[23:23:51]   "disk11" ejected.
+[23:23:52]   "disk9" ejected.
+[23:23:52]     [   799 s] SHA-256 os.dmg
+[23:24:20]   GG_R5B_PACK=PASS os.dmg=d8cd2a9bead37f3acd6885f82c1543b387578fd763f634394fcc957cf843874c bytes=14772338688
+[23:24:20]   os.dmg nou: /Users/USER/Desktop/Golden/GG-R6C/run-r6d-20261208-225146/os.dmg  14772338688 B  sha256 d8cd2a9bead37f3acd6885f82c1543b387578fd763f634394fcc957cf843874c
+[23:24:20]   cache UUID nou: 3ebe05a6107e3361936aefd8f635f2d5; adaptor în cache: R6C 41549E3B-0827-3DEF-97D0-D34DD7CA1F39 (o singură instanță); MTLCreateSystemDefaultDevice + MTLCopyAllDevices → adaptor; WithObserver neredirecționat (ca R5B)
+[23:24:20] durata: 32 min
+[23:24:20] GG_R6D_CONSTRUIRE=PASS os.dmg=d8cd2a9bead37f3acd6885f82c1543b387578fd763f634394fcc957cf843874c bytes=14772338688
+[23:24:20] Raport: /Users/USER/Desktop/Golden/GG-R6C/rapoarte/Construire-R6D-20261208-225146.txt
+[23:24:20] Spune-mi „Gata”.

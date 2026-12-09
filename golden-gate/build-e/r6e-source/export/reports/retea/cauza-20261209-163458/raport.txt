@@ -1,0 +1,196 @@
+GG_RETEA_CAUZA start 2026-12-09 16:34:58
+[16:34:59] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+=== MacBook (macOS 27, prin SSH)
+=== 1: ultimul eșec NetworkBrowser și ce l-a precedat
+  ultimul: 2026-12-09 01:23:03.502 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.NetworkBrowser failed to load.
+  tot ce a scris sharedfilelistd pid 575 între 2026-12-09 01:22:38 și 2026-12-09 01:23:06:
+    2026-12-09 01:22:41.758 A  xpcproxy[575:131b] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.137 A  sharedfilelistd[575:131c] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.146 Df sharedfilelistd[575:131c] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.146 Df sharedfilelistd[575:1323] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.177 Df sharedfilelistd[575:131c] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.179 A  sharedfilelistd[575:1323] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.179 E  sharedfilelistd[575:1323] [com.apple.libsqlite3:logging-persist] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.179 E  sharedfilelistd[575:1323] [com.apple.libsqlite3:logging-persist] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.182 Df sharedfilelistd[575:1323] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.183 I  sharedfilelistd[575:1323] [com.apple.launchservices:cas] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.184 Df sharedfilelistd[575:1323] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.185 A  sharedfilelistd[575:1323] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.185 Df sharedfilelistd[575:1324] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.233 E  sharedfilelistd[575:1324] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.mobilephone failed to load.
+    2026-12-09 01:22:42.233 A  sharedfilelistd[575:1324] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.234 I  sharedfilelistd[575:1327] [com.apple.CarbonCore:coreservicesdaemon] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.234 I  sharedfilelistd[575:1327] [com.apple.CarbonCore:coreservicesdaemon] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.234 I  sharedfilelistd[575:1327] [com.apple.CarbonCore:coreservicesdaemon] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.234 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.234 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.235 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.235 E  sharedfilelistd[575:1324] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.mobilesms failed to load.
+    2026-12-09 01:22:42.235 A  sharedfilelistd[575:1324] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.235 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.236 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.236 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.237 E  sharedfilelistd[575:1324] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.apps.launcher failed to load.
+    2026-12-09 01:22:42.237 A  sharedfilelistd[575:1324] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.237 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.237 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.237 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.237 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.238 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.safari failed to load.
+    2026-12-09 01:22:42.238 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.240 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.tv failed to load.
+    2026-12-09 01:22:42.240 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.241 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.reminders failed to load.
+    2026-12-09 01:22:42.241 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.242 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.photobooth failed to load.
+    2026-12-09 01:22:42.242 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.318 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.appstore failed to load.
+    2026-12-09 01:22:42.318 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.331 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.mail failed to load.
+    2026-12-09 01:22:42.331 A  sharedfilelistd[575:1324] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.331 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.332 A  sharedfilelistd[575:1327] VolumeManager.handleEvent
+    2026-12-09 01:22:42.333 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.diskutility failed to load.
+    2026-12-09 01:22:42.333 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.335 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.systempreferences failed to load.
+    2026-12-09 01:22:42.335 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.336 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.maps failed to load.
+    2026-12-09 01:22:42.336 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.338 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.notes failed to load.
+    2026-12-09 01:22:42.338 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.354 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.facetime failed to load.
+    2026-12-09 01:22:42.354 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.379 Df sharedfilelistd[575:1324] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.380 I  sharedfilelistd[575:1324] [com.apple.launchservices:db] <compose failure [shared UUID]>
+    2026-12-09 01:22:42.393 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.ical failed to load.
+    2026-12-09 01:22:42.393 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.394 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.addressbook failed to load.
+    2026-12-09 01:22:42.394 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.396 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.games failed to load.
+    2026-12-09 01:22:42.396 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:42.397 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.music failed to load.
+    2026-12-09 01:22:42.397 A  sharedfilelistd[575:1327] (65AAF8BC-C21A-3473-8D00-C7D140F89B39) 
+    2026-12-09 01:22:50.008 Df sharedfilelistd[575:1327] [com.apple.launchservices:db] <compose failure [shared UUID]>
+    2026-12-09 01:22:51.927 Df sharedfilelistd[575:1323] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:23:03.501 Df sharedfilelistd[575:1327] [com.apple.xpc:connection] <compose failure [shared UUID]>
+    2026-12-09 01:23:03.502 E  sharedfilelistd[575:1327] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.NetworkBrowser failed to load.
+  alte mesaje sharedfilelistd cu 'load'/'plugin'/'class'/'selector'/'architecture' (30 h):
+       1 E  sharedfilelistd[597:12e1] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.iCloudItems failed to load.
+       1 E  sharedfilelistd[597:12e1] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.TopSidebarSection failed to load.
+       1 E  sharedfilelistd[597:12e1] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.NetworkBrowser failed to load.
+       1 E  sharedfilelistd[597:12e1] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.tv failed to load.
+       1 E  sharedfilelistd[597:12e1] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.music failed to load.
+       1 E  sharedfilelistd[597:12e1] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.maps failed to load.
+       1 E  sharedfilelistd[597:12e1] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.games failed to load.
+       1 E  sharedfilelistd[597:12e1] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.appstore failed to load.
+       1 E  sharedfilelistd[597:12e1] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.addressbook failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.systempreferences failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.safari failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.reminders failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.photobooth failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.notes failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.mobilesms failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.mobilephone failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.mail failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.ical failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.facetime failed to load.
+       1 E  sharedfilelistd[597:12e0] [com.apple.sharedfilelist:default] SharedFileList com.apple.LSSharedFileList.ApplicationRecentDocuments/com.apple.diskutility failed to load.
+  imaginile încărcate acum în sharedfilelistd (fără cele din cache):
+    /System/Library/CoreServices/sharedfilelistd
+    /System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi
+    /private/var/db/diagnostics/logd/.plist-cache.QRn3APSu
+    /private/var/db/timezone/tz/2026f.1.0/icutz/icutz44l.dat
+    /usr/lib/system/libsystem_kernel.dylib
+    /usr/lib/system/libsystem_platform.dylib
+    /usr/lib/system/libsystem_pthread.dylib
+    /usr/share/icu/icudt78l.dat
+=== 2: componentele listei pe MacBook
+  sistem: 27.2.1 26B131 | MacBookPro9,1
+  sharedfilelistd: x86_64 arm64e arm64e.x1 | c7b69e58e3e9322e
+  ce numește sharedfilelistd (șiruri):
+    %@.sfl
+    %@.sfl%ld
+    com.apple.sfltool.clear
+    com.apple.sfltool.export
+    com.apple.sfltool.resetlist
+  bibliotecile lui sharedfilelistd:
+   	/System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS (compatibility version 1.0.0, current version 1.0.0)
+   	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+   	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+   	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 62460.40.78)
+   	/usr/lib/libbsm.0.dylib (compatibility version 1.0.0, current version 1.0.0)
+   	/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)
+   	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 5027.1.8)
+   	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+   	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+   	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)
+  componente pe disc (nume cu NetworkBrowser / SharedFileList / sfl / NetFS / NetAuth):
+    /System/Library/CoreServices/NetAuthAgent.app | exec NetAuthAgent arm64e arm64e.x1 x86_64
+        /System/Library/CoreServices/NetAuthAgent.app/Contents/Info.plist
+        /System/Library/CoreServices/NetAuthAgent.app/Contents/version.plist
+    /System/Library/CoreServices/UAUPlugins/NetAuthAccountUpdater.bundle | exec NetAuthAccountUpdater x86_64 arm64e
+        /System/Library/CoreServices/UAUPlugins/NetAuthAccountUpdater.bundle/Contents/Info.plist
+        /System/Library/CoreServices/UAUPlugins/NetAuthAccountUpdater.bundle/Contents/version.plist
+    /System/Library/CoreServices/sharedfilelistd | exec sharedfilelistd x86_64 arm64e arm64e.x1
+    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework |  (fără executabil pe disc / în cache)
+        /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/Resources/Info.plist
+        /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/Resources/version.plist
+    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/SharedFileList | exec SharedFileList (fără executabil pe disc / în cache)
+    /System/Library/Frameworks/NetFS.framework |  (fără executabil pe disc / în cache)
+        /System/Library/Frameworks/NetFS.framework/Versions/A/Resources/Info.plist
+        /System/Library/Frameworks/NetFS.framework/Versions/A/Resources/version.plist
+    /System/Library/Frameworks/NetFS.framework/NetFS | exec NetFS (fără executabil pe disc / în cache)
+    /System/Library/PrivateFrameworks/NetAuth.framework |  (fără executabil pe disc / în cache)
+        /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/Resources/Info.plist
+        /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/Resources/version.plist
+    /System/Library/PrivateFrameworks/NetAuth.framework/NetAuth | exec NetAuth (fără executabil pe disc / în cache)
+    /System/Library/PrivateFrameworks/NetFSServer.framework |  (fără executabil pe disc / în cache)
+        /System/Library/PrivateFrameworks/NetFSServer.framework/Versions/A/Resources/Info.plist
+        /System/Library/PrivateFrameworks/NetFSServer.framework/Versions/A/Resources/version.plist
+    /System/Library/PrivateFrameworks/NetFSServer.framework/NetFSServer | exec NetFSServer (fără executabil pe disc / în cache)
+=== 3: aceleași componente pe iMac (referința Tahoe, local)
+  sistem: 26.7.3 25G342 | iMac20,2
+  sharedfilelistd: x86_64 arm64e | 8f2117e16c2840e8
+  ce numește sharedfilelistd (șiruri):
+    %@.sfl
+    %@.sfl%ld
+    com.apple.sfltool.clear
+    com.apple.sfltool.export
+    com.apple.sfltool.resetlist
+  bibliotecile lui sharedfilelistd:
+   	/System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS (compatibility version 1.0.0, current version 1.0.0)
+   	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+   	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+   	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.160.44)
+   	/usr/lib/libbsm.0.dylib (compatibility version 1.0.0, current version 1.0.0)
+   	/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 382.0.0)
+   	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 5026.6.7)
+   	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+   	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+   	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5026.6.7)
+  componente pe disc (nume cu NetworkBrowser / SharedFileList / sfl / NetFS / NetAuth):
+    /System/Library/CoreServices/NetAuthAgent.app | exec NetAuthAgent x86_64 arm64e
+        /System/Library/CoreServices/NetAuthAgent.app/Contents/Info.plist
+        /System/Library/CoreServices/NetAuthAgent.app/Contents/version.plist
+    /System/Library/CoreServices/UAUPlugins/NetAuthAccountUpdater.bundle | exec NetAuthAccountUpdater x86_64 arm64e
+        /System/Library/CoreServices/UAUPlugins/NetAuthAccountUpdater.bundle/Contents/Info.plist
+        /System/Library/CoreServices/UAUPlugins/NetAuthAccountUpdater.bundle/Contents/version.plist
+    /System/Library/CoreServices/sharedfilelistd | exec sharedfilelistd x86_64 arm64e
+    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework |  (fără executabil pe disc / în cache)
+        /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/Resources/Info.plist
+        /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/Resources/version.plist
+    /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/SharedFileList | exec SharedFileList (fără executabil pe disc / în cache)
+    /System/Library/Frameworks/NetFS.framework |  (fără executabil pe disc / în cache)
+        /System/Library/Frameworks/NetFS.framework/Versions/A/Resources/Info.plist
+        /System/Library/Frameworks/NetFS.framework/Versions/A/Resources/version.plist
+    /System/Library/Frameworks/NetFS.framework/NetFS | exec NetFS (fără executabil pe disc / în cache)
+    /System/Library/PrivateFrameworks/NetAuth.framework |  (fără executabil pe disc / în cache)
+        /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/Resources/Info.plist
+        /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/Resources/version.plist
+    /System/Library/PrivateFrameworks/NetAuth.framework/NetAuth | exec NetAuth (fără executabil pe disc / în cache)
+    /System/Library/PrivateFrameworks/NetFSServer.framework |  (fără executabil pe disc / în cache)
+        /System/Library/PrivateFrameworks/NetFSServer.framework/Versions/A/Resources/Info.plist
+        /System/Library/PrivateFrameworks/NetFSServer.framework/Versions/A/Resources/version.plist
+    /System/Library/PrivateFrameworks/NetFSServer.framework/NetFSServer | exec NetFSServer (fără executabil pe disc / în cache)
+Raport: /Users/USER/Desktop/Golden/GG-ETAPA2/retea/cauza-20261209-163458/raport.txt
+GG_RETEA_CAUZA_END 2026-12-09 16:35:45

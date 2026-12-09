@@ -1,0 +1,26 @@
+GG_R6C_REEVALUARE start 2026-12-08 20:37:08
+=== 1. dovezile rulării de la 20:24, neschimbate
+PASS  raportul R6C-Adaptor-20261208-202436 (32b6e106)
+PASS  raportul Calificare-R5G5e-R6C-20261208-202731 (be18c2ef)
+=== 2. pașii 0–2b: neschimbați, PASS
+PASS  GG_G5_R1=PASS
+PASS  GG_G5_R1c=PASS
+PASS  GG_GLPIN_PROBA=PASS
+PASS  GG_KNA_PROBA=PASS
+PASS  GG_R6C_ADAPTOR_END
+PASS  ZERO LEFTOVERS pe MacBook (toate cele 4 probe)
+=== 3. singurele FAIL = cele 4 ale calibrării vechi
+PASS  exact cele 4 FAIL cunoscute, niciun alt FAIL sau STOP
+=== 4. matricea gărzii: identitatea r5e = identitatea instalată (rândul de bază „inst”)
+PASS  inst/implicit: garda = adaptorul G5 din cache (starea R5B acceptată), 0 linii ADMISSION
+PASS  r5e/implicit: același proprietar al gărzii și aceleași 0 linii ca instalata ⇒ fără regresie, o singură gardă
+PASS  inst/dlopen: garda = adaptorul G5 din cache (starea R5B acceptată), 0 linii ADMISSION
+PASS  r5e/dlopen: același proprietar al gărzii și aceleași 0 linii ca instalata ⇒ fără regresie, o singură gardă
+PASS  r5g5/dlopen: copia R6C singură în proces ⇒ garda R6C confirmată prin IMP, instalată exact o dată
+INFO  r5g5/implicit: 2 gărzi, proprietar G5 din cache: varianta doar de test (copie privată R6C + G5 din cache-ul R5B în același proces); nu există în producție
+=== 5. fișierele calificate
+PASS  adaptor R6C ea40049d, UUID 41549E3B-0827-3DEF-97D0-D34DD7CA1F39
+PASS  identitate r5e 208e1ed1, UUID 78949B91-044D-3AAD-A43B-B89EEB5E51C4
+NOT_TESTED (rămân pentru acceptarea după instalare): procesele reale cu cache-ul R6C, ingress/WindowServer
+GG_R6C_REEVALUARE_END 2026-12-08 20:37:08
+GG_R6C_ADAPTOR_VERDICT=PASS adaptor_sha=ea40049d6268f0470cdd312f9c007456504b01c82a8eefd280ada8801639f16d adaptor_uuid=41549E3B-0827-3DEF-97D0-D34DD7CA1F39 adaptor_path=/Users/USER/Desktop/Golden/GG-R6C/build/libGGMetalABI-R6C.dylib r5e_sha=208e1ed10266d05fd17e75d762f9b4679ce268df5db756148a6b05f115d11021 r5e_uuid=78949B91-044D-3AAD-A43B-B89EEB5E51C4 r5e_path=/Users/USER/Desktop/Golden/GG-G5-R1/r5/build/libhao_identity-r5e.dylib

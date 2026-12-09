@@ -2,87 +2,148 @@
 
 <img src="golden-gate/images/project/hero-en.svg" width="100%" alt="Golden Gate — HAO. A new future for Intel Macs" />
 
-**A hardware-driven compatibility project built on [lythka’s HAO](https://github.com/lythka/hao-patcher).**
+**An independent, hardware-driven compatibility project built on [lythka’s HAO](https://github.com/lythka/hao-patcher).**
 
-[Română](README.ro.md) · [Source code & evidence](golden-gate/build-e/r4-source/README.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md) · [Universal installer](golden-gate/installer/README.md)
+[Română](README.ro.md) · [Source code & evidence](golden-gate/build-e/r6e-source/README.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md) · [Universal installer](golden-gate/installer/README.md)
 
-**macOS 27.2.1 · Physical Intel development · 8 December 2026**
+**macOS 27.2.1 · Physical Intel development · 9 December 2026**
 
 </div>
 
-I started Golden Gate to make newer macOS software useful on real Intel computers — not just to make it boot. The goal is a modular compatibility layer that can evolve independently, preserve native functionality and support future installation and updates.
+<!-- GG:FEATURED:CORE2:START -->
+## Golden Gate reaches Core 2 — first physical boot
+
+<img src="golden-gate/images/project/core2-milestone-20261209-en.svg" width="100%" alt="Golden Gate on Core 2 Quad Q9300: desktop, login, graphics and USB 2" />
+
+**9 December 2026.** Golden Gate has booted on an ASUS P5Q with an Intel Core 2 Quad Q9300 and NVIDIA GeForce GTX 780 Ti, without native AVX, SSE4.2 or POPCNT. The owner confirms the physical boot; the engineering handover reports a desktop and graphics acceleration. The Penryn profile extends the shared HAO engine. Its 58/58 runtime checks were performed under Tahoe, not a full Golden acceptance test.
+
+[Core 2 milestone, source code and evidence](golden-gate/core2/README.md)
+<!-- GG:FEATURED:CORE2:END -->
+
+I started Golden Gate to give Intel computers a future beyond their original macOS support — not simply to make them boot, but to make them useful, reliable and capable of evolving. Our ambition is one hardware-aware HAO compatibility architecture for genuine Apple Macs and Intel Hackintosh systems.
 
 <!-- GG:LATEST:START -->
-## The latest milestone — 8 December 2026
+## The latest milestone — 9 December 2026
 
-<img src="golden-gate/images/project/milestone-20261208-en.svg" width="100%" alt="Stable NVIDIA graphics, corrected interface, storage access and Xcode compilation" />
+<img src="golden-gate/images/project/milestone-20261209-en.svg" width="100%" alt="Safari, Weather, desktop, Spotlight, camera detection and Xcode icons" />
 
-| Graphics and interface | Storage and development |
-|:--|:--|
-| **NVIDIA flicker repaired.** Stable transparent surfaces and white-outline removal, confirmed on the reference GeForce GT 650M, including a direct external monitor. | **EFI, FAT32 and exFAT mounting recovered.** Original drivers, with integration of lythka’s FAT/exFAT work. |
-| **Correct interface orientation.** Brightness and sound sliders, function-key overlays and menu-bar icons now behave correctly. | **NTFS read-write.** macFUSE 5.5.0 through OpenCore/EFI, ntfs-3g and automatic mounting of BOOTCAMP. |
-| **A persistent desktop.** The new milestone starts, logs in and restarts successfully; Dock, Finder and Control Center retain the observed functionality. | **Xcode project compilation recovered.** Command-B completes using the Intel build service, with the established development-tool foundation retained. |
+These repairs are confirmed within the observed scope on the reference MacBook. Spotlight works with an accepted service limitation. Camera detection is distinct from full camera-service stability. Xcode compilation and AirDrop remain under investigation.
 
-**Communication:** phone calls through iPhone work, as confirmed by the owner. FaceTime video remains limited by the current HEVC path. AirDrop and Safari Settings remain under development; Weather’s large map is stable in the observed scenario, but switching map layers still needs repair.
-
-[Read the physical checkpoint](golden-gate/build-e/CHECKPOINT-20261208-R4.md) · [Original source delta, reproducibility guide and test records](golden-gate/build-e/r4-source/README.md) · [Remaining work](golden-gate/governance/ISSUES.md)
+[Physical checkpoint](golden-gate/build-e/CHECKPOINT-20261209-R6E.md) · [Sources, tests and evidence](golden-gate/build-e/r6e-source/README.md) · [Claim-to-evidence map](golden-gate/build-e/r6e-source/EVIDENCE.md)
 <!-- GG:LATEST:END -->
 
-## First reference machine: a real Mac
+## 01 — Genuine Apple hardware
 
 <table>
-<tr><td width="43%" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="Earlier physical Golden Gate desktop on the 2012 MacBook Pro" /></a><br/><sub>Authentic earlier screenshot, 20 November 2026. Not an image of the latest milestone.</sub></td><td valign="top"><h3>MacBook Pro (15-inch, Mid 2012)</h3><strong>MacBookPro9,1</strong><br/>Intel Core i7 · Intel HD 4000 · NVIDIA GeForce GT 650M · Dual graphics / GMUX<br/><br/>The first physical reference profile for Golden Gate. The current development system has completed two successful boots with the latest compatibility changes.<br/><br/><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.md">Reference machine and evidence →</a><br/><a href="golden-gate/PROJECT-JOURNEY.md">Development journey and gallery →</a></td></tr>
+<tr><td width="43%" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="Authentic earlier MacBookPro9,1 desktop" /></a><br/><sub>Authentic screenshot, 20 November 2026. Not presented as the latest milestone.</sub></td><td valign="top"><h3>MacBook Pro (15-inch, Mid 2012)</h3><strong>MacBookPro9,1</strong><br/>Intel Core i7 · Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/>First physical reference platform. Each additional computer is independently qualified.<br/><br/><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.md">Hardware profile and evidence</a><br/><a href="golden-gate/GALLERY.md">Authentic photo gallery</a></td></tr>
 </table>
 
-Other genuine Intel Macs and Hackintosh configurations will follow through measured hardware-based qualification, not assumptions of universal support.
+## From first boot to everyday usability
 
-## Our strategy: preserve, adapt, evolve
+<img src="golden-gate/images/project/build-journey-en.svg" width="100%" alt="A–E journey: challenges, repairs and open work" />
 
-<img src="golden-gate/images/project/strategy-en.svg" width="100%" alt="Preserve original system components, adapt HAO and evolve through one lifecycle" />
+Each stage preserves its obstacles, repairs and failures in chronological context. The trajectory is qualitative, not a compatibility percentage.
 
-**Preserve the originals.** Keep genuine macOS, OpenCore Legacy Patcher and PatcherSupportPkg inputs intact. **Adapt through HAO.** Prefer systemic, reusable repairs selected by actual hardware and compatibility requirements. **Keep EFI separate.** OpenCore remains the separately authorized startup and hardware layer. **Evolve safely.** Use one reversible lifecycle for installation, updates, verification and repair; rebuild only what has actually changed.
+[Build A](golden-gate/ISTORIC-A-B.en.md) · [Build B](golden-gate/REGISTRU-TEHNIC-B.en.md) · [Build C](golden-gate/build-c/README.md) · [Build D](golden-gate/build-e/CHRONOLOGY.md) · [Build E](golden-gate/build-e/CHECKPOINT-20261209-R6E.md) · [Full project journey](golden-gate/PROJECT-JOURNEY.md)
+
+## Where we stand today
+
+<img src="golden-gate/images/project/status-working-en.svg" width="100%" alt="Demonstrated physical working features" />
+
+<img src="golden-gate/images/project/status-remaining-en.svg" width="100%" alt="Remaining research and qualification" />
+
+**Communication:** ordinary iPhone phone calls work, as confirmed by the owner; FaceTime video remains limited by HEVC. **Storage:** FAT/exFAT use native drivers; BOOTCAMP NTFS uses macFUSE 5.5.0 through owner-controlled OpenCore and NTFS-3G. Hot-plug/eject and complete recovery still need qualification.
+
+[Full issue register](golden-gate/governance/ISSUES.md) · [Current research](golden-gate/build-e/r6e-source/RESEARCH.md)
+
+## 02 — Intel Core 2 Hackintosh
+
+**ASUS P5Q · Core 2 Quad Q9300 · 8 GB DDR2 · GTX 780 Ti (Kepler).** The second physical platform journey, with an authentic non-AVX CPU profile, not a copy of the MacBook's qualification.
+
+<img src="golden-gate/images/project/core2-journey-en.svg" width="100%" alt="Core 2 journey: runtime, qualification, login and desktop" />
+
+| Working in the reported scope | Still to qualify |
+|:--|:--|
+| Boot, login, desktop and reported graphics acceleration | Wi-Fi, Safari Settings, Terminal |
+| USB 2 recovered, Ethernet and SSH | Native non-AVX JavaScriptCore JIT, performance |
+| Xcode/CLT/MacPorts copied; `port` runs | xcrun/clang, ARM64-only app icons, FAT/exFAT/NTFS |
+
+Experimental system. No general installer or full binary reproduction claim. [Hardware profile, chronology, sources and evidence](golden-gate/core2/README.md) · [Penryn source verification](golden-gate/core2/SOURCE-STATUS.md).
+
+## One HAO. Many Intel computers.
+
+<img src="golden-gate/images/project/hardware-architecture-en.svg" width="100%" alt="Shared HAO foundation and hardware modules" />
+
+Preserve genuine macOS inputs and original OCLP/PatcherSupportPkg; prefer systemic HAO repairs, with owner-controlled OpenCore/EFI as the separate startup layer. Exceptional Apple-file adaptations are individually authorized and documented. Select modules by actual CPU, GPU, connectivity and topology rather than maintaining a separate HAO for each computer. MacBookPro9,1 and Core 2 now have distinct journeys; future platforms follow the same evidence-based qualification model.
 
 ## The universal installer project
 
-The next major objective is a bootable USB installer for real Intel Macs and Hackintosh systems, using common compatibility recipes and hardware-specific profiles. It will assemble a fresh system directly on an authorized destination, including a separate APFS volume group beside an existing Tahoe installation, rather than clone a finished experimental disk.
+<img src="golden-gate/images/project/installer-vision-en.svg" width="100%" alt="USB installer, APFS, HAO and future macOS updates" />
 
-```mermaid
-flowchart LR
-    A[Discover actual hardware] --> B[Select common repairs and hardware profile]
-    B --> C[Assemble authorized APFS target]
-    C --> D[Verify before first boot]
-    D --> E[Independent HAO updates and recovery]
-```
+The goal is a bootable USB installer that assembles a clean system directly, including a separate APFS group beside Tahoe, without cloning an experimental disk. Independent HAO updates and future macOS upgrades must preserve personal data and verified recovery. These are development objectives, not released universal features.
 
-The long-term goal is macOS updates and upgrades with personal data preserved. The universal installer and native macOS update path are **development objectives, not released features**.
+[Installer project](golden-gate/installer/README.md) · [Architecture](golden-gate/governance/ARCHITECTURE.md) · [Roadmap](golden-gate/governance/ROADMAP.md)
 
-[Installer project](golden-gate/installer/README.md) · [Architecture](golden-gate/governance/ARCHITECTURE.md) · [Development roadmap](golden-gate/governance/ROADMAP.md)
-
-## Explore, reproduce and contribute
+## Explore. Reproduce. Contribute.
 
 | Start here | What you will find |
 |:--|:--|
-| [Latest sources and evidence](golden-gate/build-e/r4-source/README.md) | Reviewed source files, exact dependency references, test records and integrity verification |
-| [Earlier source foundation](golden-gate/build-e/r3-source/README.md) | Original core patch series and retained source modules |
-| [Hardware catalog](golden-gate/hardware-profiles/README.md) | Genuine Macs, Hackintosh profiles and evidence-based compatibility research |
-| [Project journey](golden-gate/PROJECT-JOURNEY.md) | From first boot to a more usable desktop and development machine |
-| [Technical index](golden-gate/TECHNICAL-INDEX.md) | Engineering records, build details, patch and issue registers |
+| [Latest sources and evidence](golden-gate/build-e/r6e-source/README.md) | Reviewed source archive, build references, tests and integrity |
+| [Source completeness](golden-gate/source-closure/README.md) | Recovery inventory and exact dependency gaps |
+| [Hardware catalog](golden-gate/hardware-profiles/README.md) | Individual profiles and evidence-based compatibility |
+| [Engineering records](golden-gate/TECHNICAL-INDEX.md) | Chronology, patch families and issues |
+| [Real hardware gallery](golden-gate/GALLERY.md) | Authentic earlier physical screenshots |
 
-The source collection is published for study, comparison and development. Its verification tools do not install macOS; complete rebuild and deployment gaps are explicitly documented. Do not run historical scripts against an arbitrary disk or use someone else’s EFI.
+Source code, negative results and reproducibility gaps remain visible. The archive is not a ready-to-install package; do not run historical scripts against arbitrary disks.
 
-## People and contributions
+## The people behind Golden Gate
 
-<table>
-<tr><td width="50%" valign="top"><h3><a href="https://github.com/lythka/hao-patcher">lythka — original HAO</a></h3>The original project and foundation, including the FAT/exFAT research used in this milestone.</td><td valign="top"><h3><a href="https://github.com/StefanAlMare">StefanAlMare — Golden Gate</a></h3>Project creator and owner: strategy, decisions and physical hardware testing.</td></tr>
-<tr><td valign="top"><h3>ChatGPT · OpenAI</h3>AI project coordination, technical audit, documentation and architecture.</td><td valign="top"><h3>Claude · Anthropic</h3>AI implementation and engineering, with earlier assistance from Codex (OpenAI).</td></tr>
-</table>
+| Contributor | Role and contribution | Project / source |
+|:--|:--|:--|
+| **[lythka](https://github.com/lythka)** | Original HAO author and foundation | [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime) |
+| **[StefanAlMare](https://github.com/StefanAlMare)** | Golden Gate creator, project owner, strategy and physical hardware validation | [Official site](https://github.com/StefanAlMare) |
+| **[ChatGPT · OpenAI](https://openai.com)** | AI project coordination, architecture, technical research, audit and documentation | [Official site](https://openai.com) |
+| **[Claude · Anthropic](https://www.anthropic.com)** | AI implementation engineer, diagnostics, code and qualification | [Official site](https://www.anthropic.com) |
+| **[Codex · OpenAI](https://openai.com)** | Earlier implementation and engineering assistance | [Official site](https://openai.com) |
 
-**Open-source foundations:** [OpenCore](https://github.com/acidanthera/OpenCorePkg) · [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) · [macFUSE](https://github.com/macfuse/macfuse) · NTFS-3G · MacPorts · Swift Build.
+### Independent researchers and technical contributions
 
-**Independent research:** KGP, Moon Tran / moony-agent, Henrique, Trung Kiên, Tarek Wasfy, JulioNectar, cook0001, laobamac and other contributors credited in the [research register](golden-gate/governance/EXTERNAL-RESEARCH.md). Acknowledgement distinguishes original work, adopted contributions and research references; it does not imply code import or endorsement. See [notices and licenses](golden-gate/LEGAL.md).
+| Contributor | Role and contribution | Project / source |
+|:--|:--|:--|
+| **[KGP](https://github.com/kgp-macPro)** | X299, Radeon graphics and compatibility research | [HAO-X299](https://github.com/kgp-macPro/HAO-X299) |
+| **[Moon Tran / moony-agent](https://github.com/minhnhan-tran)** | Hackintosh, Swift ABI and system integration research | [macOS27-HacktinMac](https://github.com/minhnhan-tran/macOS27-HacktinMac) |
+| **[Henrique](https://github.com/henriquejsza)** | Intel Iris Xe and Dell Vostro research | [Vostro 3520](https://github.com/henriquejsza/hao-patcher/tree/vostro3520) |
+| **[Trung Kiên](https://github.com/trungkiengrxer)** | Graphics and Liquid Glass research | [GoldenGateGlassBackport](https://github.com/trungkiengrxer/GoldenGateGlassBackport) |
+| **[Tarek Wasfy](https://github.com/tarekwasfy01)** | Intel Xcode compatibility research | [Intel HAO Xcode](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26) |
+| **[JulioNectar](https://github.com/JulioNectar)** | Intel Iris Xe and Hackintosh research | [XPS13 Plus](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe) |
+| **[cook0001](https://github.com/cook0001)** | Native Intel Golden Gate and Recovery research | [OpenCore-Patcher-GoldenGate](https://github.com/cook0001/OpenCore-Patcher-GoldenGate) |
+| **[laobamac](https://github.com/laobamac)** | Broadcom Wi-Fi and native audio research | [SimpleBCM](https://github.com/laobamac/SimpleBCM) · [SimpleHDA](https://github.com/laobamac/SimpleHDA) |
+
+Attribution distinguishes original work, adopted contributions and research references; it does not imply code adoption, endorsement or qualification on our hardware.
+
+### Open-source foundations and dependencies
+
+| Author / project | Material |
+|:--|:--|
+| [Dortania](https://github.com/dortania/OpenCore-Legacy-Patcher) | OpenCore Legacy Patcher |
+| [Acidanthera](https://github.com/acidanthera) | OpenCore / Lilu / MacKernelSDK |
+| [macFUSE](https://github.com/macfuse/macfuse) | macFUSE |
+| [NTFS-3G](https://github.com/tuxera/ntfs-3g) | NTFS-3G |
+| [MacPorts](https://github.com/macports) | MacPorts |
+| [Swift Build](https://github.com/swiftlang/swift-build) | Swift Build |
+
+[Detailed research credits](golden-gate/governance/EXTERNAL-RESEARCH.md) · [Licences and notices](golden-gate/LEGAL.md)
+
+## Use, sharing and commercial permissions
+
+Golden Gate encourages personal use, education, independent research and the sharing of technical knowledge. For original Golden Gate materials expressly designated non-commercial, resale, commercial redistribution and incorporation into commercial products require prior written permission from [StefanAlMare](https://github.com/StefanAlMare). Rights already granted under MIT and other applicable licences remain unchanged.
+
+[Use and sharing policy](golden-gate/USE-AND-SHARING.md) · [MIT](LICENSE) · [Notices](NOTICE.md)
+
+AI-assisted development is subject to the applicable service terms: [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) and [Anthropic Consumer Terms](https://www.anthropic.com/legal/consumer-terms). These terms do not replace software licences.
 
 ---
 <div align="center">
 <strong>Golden Gate — built on HAO, developed to evolve.</strong><br/>
-<sub>Independent experimental research. Not affiliated with Apple. No proprietary Apple software, disk images or personal EFI are distributed.</sub>
+<sub>Independent experimental research. Not affiliated with Apple. No proprietary Apple software, macOS images or personal EFI are distributed.</sub>
 </div>

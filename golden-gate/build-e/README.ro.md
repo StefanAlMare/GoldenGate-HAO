@@ -1,16 +1,16 @@
-# Build E — referința de compatibilizare orientată către update-uri
+# Build E — referința orientată către actualizări
 
-**8 decembrie 2026 · referință fizică R4: MacBookPro9,1, Mid 2012, 15″ · Intel HD 4000 + GeForce GT 650M · 26B131**
+**9 decembrie 2026 · MBP9,1 · 26B131 · 46C43500 + Cryptex R6E**
 
-[English](README.md) · [Cronologie](CHRONOLOGY.ro.md) · [Registru](../governance/ISSUES.ro.md) · [Pagina proiectului](../../README.ro.md)
+[English](README.md) · [Cronologie](CHRONOLOGY.ro.md) · [Registru](../governance/ISSUES.ro.md) · [Acasă](../../README.ro.md)
 
-## Checkpoint curent — Build E / R4
+## Checkpoint curent
 
-Două porniri fizice raportate, snapshot 0EAC206B. Pâlpâirea NVIDIA și orientarea comenzilor remediate în domeniul testat; Xcode Command+B reușit, funcțiile R3 și 958 fișiere AOT v10 păstrate. NTFS BOOTCAMP prin macFUSE/ntfs-3g și exFAT funcționale în domeniul probat; apeluri telefonice prin iPhone confirmate de proprietar. Prima acceptanță 60 PASS / 3 FAIL / 7 INFO / 5 NOT_VERIFIED; a doua 36 PASS / 0 FAIL / 1 INFO / 4 NOT_VERIFIED. Schimbarea stratului Vremea, Safari Configurări, AirDrop și recuperarea integrală rămân deschise.
+Safari Configurări, icoanele/widgeturile, straturile Vremea, Spotlight delimitat, fundalul/detectarea camerei și icoanele uneltelor Xcode sunt acceptate în domeniul fizic raportat. 46 PASS / 6 FAIL / 6 NOT_VERIFIED; trei eșecuri funcționale reale. USDZ, CMIO, AirDrop, Finder Rețea, serviciile Swift, compilarea Metal și Xcode build rămân deschise. Nu declarăm acceptanță integrală sau rollback exercitat.
 
-[Checkpoint R4](CHECKPOINT-20261208-R4.ro.md) · [Surse și dovezi](r4-source/README.ro.md) · [Checkpoint R3](CHECKPOINT-20261207-R3.ro.md) · [Surse R3](r3-source/README.ro.md).
+[Checkpoint R6E](CHECKPOINT-20261209-R6E.ro.md) · [Surse și dovezi](r6e-source/README.ro.md) · [R4 istoric](CHECKPOINT-20261208-R4.ro.md) · [R3 istoric](CHECKPOINT-20261207-R3.ro.md) · [Core 2, platformă separată](../core2/README.ro.md).
 
-**Secțiunile următoare păstrează checkpointul istoric K1c de la 5 decembrie.**
+Secțiunile de mai jos păstrează istoria și strategia inițială K1c. Excepțiile punctuale aprobate ulterior pentru Spotlight și Xcode sunt consemnate în checkpointul curent; nu autorizează modificări generale ale macOS original.
 
 ## De ce E înlocuiește D ca direcție de dezvoltare
 

@@ -1,0 +1,187 @@
+{"app_name":"hao-r","timestamp":"2026-12-09 15:55:30.00 +0200","app_version":"","slice_uuid":"49f7b3f3-700c-31e5-9d9c-b10748068e90","build_version":"","platform":1,"share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 27.2.1 (26B131)","roots_installed":0,"incident_id":"454DA800-242A-4BAF-B088-07539D777CEA","name":"hao-r"}
+{
+  "uptime" : 21000,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "MacBookPro9,1",
+  "coalitionID" : 2936,
+  "osVersion" : {
+    "train" : "macOS 27.2.1",
+    "build" : "26B131",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-12-09 15:55:09.0499 +0200",
+  "codeSigningMonitor" : 0,
+  "incident" : "454DA800-242A-4BAF-B088-07539D777CEA",
+  "pid" : 22961,
+  "cpuType" : "X86-64",
+  "procLaunch" : "2026-12-09 15:54:36.8865 +0200",
+  "procStartAbsTime" : 21313627405559,
+  "procExitAbsTime" : 21345532316247,
+  "procName" : "hao-r",
+  "procPath" : "\/Users\/USER\/*\/hao-r",
+  "parentProc" : "bash",
+  "parentPid" : 22575,
+  "coalitionName" : "com.openssh.sshd.7AF014CE-3233-49BF-9D1B-2220EF9997A9",
+  "crashReporterKey" : "<mascat>",
+  "chargingStatus" : {"externalSourceConnected":true},
+  "developerMode" : 1,
+  "responsiblePid" : 22557,
+  "codeSigningID" : "hao-5555494449f7b3f3700c31e59d9cb10748068e90",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570433537,
+  "codeSigningValidationCategory" : 1,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "bootSessionUUID" : "0EEE1842-3A28-4AF8-AD7F-6E45C180F5A9",
+  "wakeTime" : 11569,
+  "sleepWakeUUID" : "<mascat>",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0 is not in any region.  Bytes before following region: 4386344960\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      105725000-105726000    [    4K] r-x\/r-x SM=COW  \/Users\/USER\/*\/hao-r",
+  "exception" : {"codes":"0x000000000000000d, 0x0000000000000000","rawCodes":[13,0],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"UNKNOWN_0xD at 0x0000000000000000"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"Preview","byPid":22961},
+  "ktriageinfo" : "VM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\nVM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\nVM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\nVM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\nVM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\n",
+  "vmregioninfo" : "0 is not in any region.  Bytes before following region: 4386344960\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      105725000-105726000    [    4K] r-x\/r-x SM=COW  \/Users\/USER\/*\/hao-r",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":509124,"instructionState":{"instructionStream":{"bytes":[128,125,215,0,15,132,149,4,0,0,72,137,93,176,72,141,61,187,92,63,0,72,141,85,176,72,137,198,232,79,53,13,0,76,139,107,32,73,131,229,248,116,11,65,131,125,0,0,15,136,250,3,0,0,76,137,117,192,72,141,67,8,72,137,69,200,76,139,115,8,65,128,188,36,92,4,0,0,1,117,37,76,137,247,232,119,10,0,0,73,137,198,72,139,125,200,72,57,7,116,17,190,8,0,0,0,232,209,21,253,255,72,139,69,200,76,137,48,76,137,109,184,77,133,237,15,149,192,77,133,246,15,149,193,32,193,128,249,1,117,36,76,137,231,76,137,246,232,72,164,251,255,72,133,192,116,20,68,137,249,255,193,76,137,231,76,137,246,72,139,85,192,232,255,254,255,255,76,139,43,77,133,237,15,149,192,65,34,132,36,92,4],"offset":43}},"threadState":{"r13":{"value":1},"rax":{"value":0},"rflags":{"value":582},"cpu":{"value":0},"r14":{"value":259},"rsi":{"value":11},"r8":{"value":4387264616},"cr2":{"value":0},"rdx":{"value":0},"r10":{"value":4388713280,"symbolLocation":0,"symbol":"_os_xbs_chrooted"},"r9":{"value":4387265232},"r15":{"value":22},"rbx":{"value":11},"trap":{"value":133},"err":{"value":33554760},"r11":{"value":582},"rip":{"value":4388468726,"matchesCrashFrame":1},"rbp":{"value":140701962433584},"rsp":{"value":140701962433544},"r12":{"value":1},"rcx":{"value":140701962433544},"flavor":"x86_THREAD_STATE","rdi":{"value":259}},"queue":"com.apple.main-thread","frames":[{"imageOffset":30710,"symbol":"__pthread_kill","symbolLocation":10,"imageIndex":3},{"imageOffset":23195,"symbol":"pthread_kill","symbolLocation":259,"imageIndex":5},{"imageOffset":316850,"symbol":"hao_signal_giveup","symbolLocation":466,"imageIndex":1},{"imageOffset":192066,"symbol":"hao_on_fault","symbolLocation":3346,"imageIndex":1},{"imageOffset":13341,"symbol":"_sigtramp","symbolLocation":29,"imageIndex":4},{"imageOffset":320,"imageIndex":8},{"imageOffset":323296,"symbol":"read_image","symbolLocation":576,"imageIndex":1},{"imageOffset":710572,"symbol":"hao_guest_image_init","symbolLocation":108,"imageIndex":1},{"imageOffset":219951,"symbol":"init_tree","symbolLocation":159,"imageIndex":1},{"imageOffset":219929,"symbol":"init_tree","symbolLocation":137,"imageIndex":1},{"imageOffset":219929,"symbol":"init_tree","symbolLocation":137,"imageIndex":1},{"imageOffset":219646,"symbol":"hao_run_initializers","symbolLocation":2430,"imageIndex":1},{"imageOffset":720777,"symbol":"run_guest","symbolLocation":1433,"imageIndex":1},{"imageOffset":718587,"symbol":"hao_cli_main","symbolLocation":7467,"imageIndex":1},{"imageOffset":131317,"symbol":"start","symbolLocation":3253,"imageIndex":9}]},{"id":509128,"frames":[{"imageOffset":13806,"symbol":"__semwait_signal","symbolLocation":10,"imageIndex":3},{"imageOffset":61836,"symbol":"nanosleep","symbolLocation":199,"imageIndex":10},{"imageOffset":107318,"symbol":"sleep","symbolLocation":41,"imageIndex":10},{"imageOffset":42703,"symbol":"bridge_periodic","symbolLocation":63,"imageIndex":1},{"imageOffset":23945,"symbol":"_pthread_start","symbolLocation":115,"imageIndex":5},{"imageOffset":6255,"symbol":"thread_start","symbolLocation":15,"imageIndex":5}],"threadState":{"r13":{"value":0},"rax":{"value":4},"rflags":{"value":583},"cpu":{"value":0},"r14":{"value":123145529102168},"rsi":{"value":0},"r8":{"value":120},"cr2":{"value":0},"rdx":{"value":1},"r10":{"value":1},"r9":{"value":0},"r15":{"value":0},"rbx":{"value":123145529102184},"trap":{"value":133},"err":{"value":33554766},"r11":{"value":582},"rip":{"value":4388451822},"rbp":{"value":123145529102144},"rsp":{"value":123145529102088},"r12":{"value":65742},"rcx":{"value":123145529102088},"flavor":"x86_THREAD_STATE","rdi":{"value":2307}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 4386344960,
+    "size" : 4096,
+    "uuid" : "49f7b3f3-700c-31e5-9d9c-b10748068e90",
+    "path" : "\/Users\/USER\/*\/hao-r",
+    "name" : "hao-r"
+  },
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 4391223296,
+    "size" : 4366336,
+    "uuid" : "f92963cf-68eb-31dd-b111-2ddd20e908a9",
+    "path" : "\/Users\/USER\/*\/libhao.dylib",
+    "name" : "libhao.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 4386467840,
+    "size" : 69632,
+    "uuid" : "78949b91-044d-3aad-a43b-b89eeb5e51c4",
+    "path" : "\/Users\/USER\/*\/libhao_identity.dylib",
+    "name" : "libhao_identity.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 4388438016,
+    "size" : 262144,
+    "uuid" : "7c05b244-cde5-3c39-83ab-59559f7940ae",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 4387274752,
+    "size" : 40960,
+    "uuid" : "a56d7146-1c96-3bb9-9fe4-7fa8b6a66c69",
+    "path" : "\/usr\/lib\/system\/libsystem_platform.dylib",
+    "name" : "libsystem_platform.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 4387397632,
+    "size" : 49152,
+    "uuid" : "a17136ce-9e4f-3f75-b5f3-5e69724babc3",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 4387803136,
+    "size" : 28672,
+    "uuid" : "be268c1a-63e9-3b84-841c-7400e4a39e72",
+    "path" : "\/usr\/lib\/hao\/if\/swift.thunks",
+    "name" : "swift.thunks"
+  },
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 5038153728,
+    "CFBundleShortVersionString" : "1.0",
+    "CFBundleIdentifier" : "com.apple.CoreWiFi",
+    "size" : 4804608,
+    "uuid" : "dad48f73-1529-e94c-1129-1f3f7053e229",
+    "path" : "\/System\/Library\/PrivateFrameworks\/CoreWiFi.framework\/Versions\/A\/CoreWiFi",
+    "name" : "CoreWiFi",
+    "CFBundleVersion" : "1042.8"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 140703538294784,
+    "size" : 717080,
+    "uuid" : "2d6e2e57-1c1c-3595-86a9-363187db4c00",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "source" : "P",
+    "arch" : "x86_64",
+    "base" : 140703539400704,
+    "size" : 564096,
+    "uuid" : "710e7a8a-45ae-3a1e-ad5f-baac223c3dee",
+    "path" : "\/usr\/lib\/system\/libsystem_c.dylib",
+    "name" : "libsystem_c.dylib"
+  }
+],
+  "sharedCache" : {
+  "base" : 140703482507264,
+  "size" : 30064771072,
+  "uuid" : "65aaf8bc-c21a-3473-8d00-c7d140f89b39"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=1.4G resident=0K(0%) swapped_out_or_unallocated=1.4G(100%)\nWritable regions: Total=1.6G written=0K(0%) resident=0K(0%) swapped_out=0K(0%) unallocated=1.6G(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nDyld Private Memory                640K        5 \nMalloc                           687.8M      154 \nMalloc Guard Page                   32K        8 \nOS Alloc Once                        8K        1 \nStack                             8712K        2 \nStack Guard                       56.0M        2 \nUntagged                         940.2M      261 \nUntagged (reserved)              721.6M       24         reserved VM address space (unallocated)\n__CACHE_GOT                        336K        1 \n__CTF                               824        1 \n__DATA                            38.4M      888 \n__DATA_CONST                     116.9M      939 \n__DATA_DIRTY                      14.5M      833 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       163.8M       10 \n__OBJC_RO                        102.6M        1 \n__OBJC_RW                         2732K        1 \n__TEXT                             1.2G      974 \n__TPRO_CONST                         8K        4 \nmapped file                        6.7G    12915 \nshared memory                       44K        4 \n===========                     =======  ======= \nTOTAL                             10.7G    17030 \nTOTAL, minus reserved VM space    10.0G    17030 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "b9e318a15a8e7e76bffcbc904ca637eab797c673",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "trmStatus" : 2105856,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "654439cdafbf5b61207873a9",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000004
+    },
+    {
+      "rolloutId" : "645197bf528fbf3c3af54105",
+      "factorPackIds" : [
+        "663e65b4a1526e1ca0e288a1"
+      ],
+      "deploymentId" : 240000002
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}

@@ -1,0 +1,277 @@
+[15:51:01] GG_USDZ_PUNTE r6 start 2026-12-09 15:51:01
+[15:51:04] [15:51:04] MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+[15:51:04] === conexiune MacBook (singura parolă)
+[15:51:12]   (Preview se deschide pe ecranul MacBook-ului o dată, cel mult ~2 min)
+[15:51:12] === 0: mărime reală, doar citire, înainte de compilare: regula 10 r4 pe cache-ul arm64e și pe cache-ul nativ reale, lumea USD, simularea lui Preview
+[15:52:11]   rc=0
+[15:52:11]   cache arm64e: /System/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_arm64e | 4115 imagini (4115 adrese) | comenzi LC_LAZY_LOAD_DYLIB_INFO: 95
+[15:52:11]   cache nativ (în proces): dyld_v1  x86_64 | 3946 intrări, 3946 imagini, 18 doar-native
+[15:52:11]   închiderea USD r3 (doar comenzile arm64e tari/re-exportate): 400 imagini
+[15:52:11]   închiderea USD r4 (+ comenzile încărcate ale copiei native): 1111 imagini (711 în plus față de r3)
+[15:52:11]   membri r3 fără copie nativă (clienți USD doar-arm64e): 58
+[15:52:11]   aplicații: 204 cu felie arm64e analizate, 12 sărite
+[15:52:11]   LUMEA USD PORNITĂ în 1 aplicații:
+[15:52:11]     ON  /System/Applications/Preview.app  <- /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/CoreUSDEdit (3 imagini doar-arm64e atinse)
+[15:52:11]   lumea USD OPRITĂ (nativ, ca înainte de 10) în 203 aplicații
+[15:52:11]   GG_USD_WORLD on=1 off=203 skip=12
+[15:52:11]   SIMULARE /System/Applications/Preview.app: r3 -> 45 oaspete, 1059 native, 13 DUBLE | r4 -> 98 oaspete, 994 native, 0 DUBLE
+[15:52:11]     r3 DUBLU /System/Library/Frameworks/ModelIO.framework/Versions/A/ModelIO  <- nativ prin /usr/lib/swift/libswiftModelIO.dylib <- /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/SpatialSync.dylib
+[15:52:11]     r3 DUBLU /System/Library/Frameworks/PHASE.framework/Versions/A/PHASE  <- nativ prin /System/Library/PrivateFrameworks/CoreRE.framework/Versions/A/CoreRE <- /System/Library/Frameworks/RealityFoundation.framework/Versions/A/RealityFoundatio
+[15:52:11]     r3 DUBLU /System/Library/Frameworks/RealityFoundation.framework/Versions/A/RealityFoundation  <- nativ prin /System/Library/PrivateFrameworks/PhotosSpatialMediaCore.framework/Versions/A/PhotosSpatialMediaCore <- /System/Library/PrivateFra
+[15:52:11]     r3 DUBLU /System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit  <- nativ prin /System/Library/PrivateFrameworks/VFX.framework/Versions/A/VFX <- /System/Library/PrivateFrameworks/Portrait.framework/Versions/A/Portrait <- /Syste
+[15:52:11]     r3 DUBLU /System/Library/PrivateFrameworks/CoreOC.framework/Versions/A/CoreOC  <- nativ prin /System/Library/Frameworks/RealityFoundation.framework/Versions/A/RealityFoundation <- /System/Library/PrivateFrameworks/PhotosSpatialMediaCore.f
+[15:52:11]     r3 DUBLU /System/Library/PrivateFrameworks/CorePhotogrammetry.framework/Versions/A/CorePhotogrammetry  <- nativ prin /System/Library/PrivateFrameworks/CoreOC.framework/Versions/A/CoreOC <- /System/Library/Frameworks/RealityFoundation.fram
+[15:52:11]     r3 DUBLU /System/Library/PrivateFrameworks/CoreRE.framework/Versions/A/CoreRE  <- nativ prin /System/Library/Frameworks/RealityFoundation.framework/Versions/A/RealityFoundation <- /System/Library/PrivateFrameworks/PhotosSpatialMediaCore.f
+[15:52:11]     r3 DUBLU /System/Library/PrivateFrameworks/CoreRealityIO.framework/Versions/A/CoreRealityIO  <- nativ prin /System/Library/Frameworks/RealityFoundation.framework/Versions/A/RealityFoundation <- /System/Library/PrivateFrameworks/PhotosSpat
+[15:52:11]     r3 DUBLU /System/Library/PrivateFrameworks/MXI.framework/Versions/A/MXI  <- nativ prin /System/Library/PrivateFrameworks/PhotosIntelligence.framework/Versions/A/PhotosIntelligence <- /System/Library/PrivateFrameworks/MediaAnalysis.framewo
+[15:52:11]     r3 DUBLU /System/Library/PrivateFrameworks/RealityFusion.framework/Versions/A/RealityFusion  <- nativ prin /System/Library/Frameworks/RealityFoundation.framework/Versions/A/RealityFoundation <- /System/Library/PrivateFrameworks/PhotosSpat
+[15:52:11]     r3 DUBLU /System/Library/PrivateFrameworks/USDObjCKit.framework/Versions/A/USDObjCKit  <- nativ prin /System/Library/PrivateFrameworks/MXI.framework/Versions/A/MXI <- /System/Library/PrivateFrameworks/PhotosIntelligence.framework/Versions
+[15:52:11]     r3 DUBLU /usr/lib/swift/libswiftMetalKit.dylib  <- nativ prin /System/Library/PrivateFrameworks/VFX.framework/Versions/A/VFX <- /System/Library/PrivateFrameworks/Portrait.framework/Versions/A/Portrait <- /System/Library/PrivateFrameworks/
+[15:52:11]     r3 DUBLU /usr/lib/usd/libusd_ms.dylib  <- nativ prin /System/Library/Frameworks/ModelIO.framework/Versions/A/ModelIO <- /usr/lib/swift/libswiftModelIO.dylib <- /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/Libraries/S
+[15:52:11]     modelul reproduce copiile duble văzute în r4/r5 (SceneKit, ModelIO, libusd_ms): DA
+[15:52:11]   GG_USD_R4=PASS (r4: 0 copii duble prezise; 1111 imagini în închidere, 711 în plus față de r3; modelul confirmat de r5)
+[15:52:11]     r4+ /System/Library/Accounts/Authentication/DAAccountAuthenticator.bundle/Contents/MacOS/DAAccountAuthenticator  <- nativ /System/Library/PrivateFrameworks/AccountsUI.framework/Versions/A/AccountsUI
+[15:52:11]     r4+ /System/Library/Accounts/Notification/PhotosAccountNotificationPlugin.bundle/Contents/MacOS/PhotosAccountNotificationPlugin  <- nativ /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/PhotoLibraryServices
+[15:52:11]     r4+ /System/Library/Assistant/Plugins/HMAssistant.assistantBundle/Contents/MacOS/HMAssistant  <- nativ /System/Library/PrivateFrameworks/HomeKit.framework/Versions/A/HomeKit
+[15:52:11]     r4+ /System/Library/Assistant/UIPlugins/SiriFindMyUIPlugin.siriUIBundle/Contents/Frameworks/SiriFindMyUI.framework/Versions/A/SiriFindMyUI  <- nativ /System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI
+[15:52:11]     r4+ /System/Library/Frameworks/AVKit.framework/Versions/A/AVKit  <- nativ /System/Library/PrivateFrameworks/VisionKitCore.framework/Versions/A/VisionKitCore
+[15:52:11]     r4+ /System/Library/Frameworks/Automator.framework/Versions/A/Automator  <- nativ /System/Library/Frameworks/Quartz.framework/Versions/A/Quartz
+[15:52:11]     r4+ /System/Library/Frameworks/Cinematic.framework/Versions/A/Cinematic  <- nativ /System/Library/PrivateFrameworks/Portrait.framework/Versions/A/Portrait
+[15:52:11]     r4+ /System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI  <- nativ /System/Library/PrivateFrameworks/DataDetectors.framework/Versions/A/DataDetectors
+[15:52:11]     r4+ /System/Library/Frameworks/CreateMLComponents.framework/Versions/A/CreateMLComponents  <- nativ /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/MediaAnalysis
+[15:52:11]     r4+ /System/Library/Frameworks/GLKit.framework/Versions/A/GLKit  <- nativ /System/Library/Frameworks/ModelIO.framework/Versions/A/ModelIO
+[15:52:11]     r4+ /System/Library/Frameworks/GameplayKit.framework/Versions/A/GameplayKit  <- nativ /System/Library/Frameworks/SpriteKit.framework/Versions/A/SpriteKit
+[15:52:11]     r4+ /System/Library/Frameworks/IdentityDocumentServicesUI.framework/Versions/A/IdentityDocumentServicesUI  <- nativ /System/Library/PrivateFrameworks/CoreIDVUI.framework/Versions/A/CoreIDVUI
+[15:52:11]     r4+ /System/Library/Frameworks/MediaIntelligence.framework/Versions/A/MediaIntelligence  <- nativ /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/MediaAnalysis
+[15:52:11]     r4+ /System/Library/Frameworks/Photos.framework/Versions/A/Photos  <- nativ /System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Versions/A/CloudPhotoLibrary
+[15:52:11]     r4+ /System/Library/Frameworks/PhotosUI.framework/Versions/A/PhotosUI  <- nativ /System/Library/PrivateFrameworks/PhotosSwiftUICore.framework/Versions/A/PhotosSwiftUICore
+[15:52:11]     r4+ /System/Library/Frameworks/Quartz.framework/Versions/A/Frameworks/ImageKit.framework/Versions/A/ImageKit  <- nativ /System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI
+[15:52:11]     r4+ /System/Library/Frameworks/Quartz.framework/Versions/A/Quartz  <- nativ /System/Library/Frameworks/Quartz.framework/Versions/A/Frameworks/ImageKit.framework/Versions/A/ImageKit
+[15:52:11]     r4+ /System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI  <- nativ /System/Library/PrivateFrameworks/ScreenTimeUI.framework/Versions/A/ScreenTimeUI
+[15:52:11]     r4+ /System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/ScreenCaptureKit  <- nativ /System/Library/PrivateFrameworks/PhotosFormats.framework/Versions/A/PhotosFormats
+[15:52:11]     r4+ /System/Library/Frameworks/ScreenSaver.framework/Versions/A/ScreenSaver  <- nativ /System/Library/PrivateFrameworks/iLifeMediaBrowser.framework/Versions/A/iLifeMediaBrowser
+[15:52:11]     r4+ /System/Library/Frameworks/SuggestedActions.framework/Versions/A/SuggestedActions  <- nativ /System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI
+[15:52:11]     r4+ /System/Library/Frameworks/TelephonyMessagingKit.framework/Versions/A/TelephonyMessagingKit  <- nativ /System/Library/PrivateFrameworks/CTLazuliSupport.framework/Versions/A/CTLazuliSupport
+[15:52:11]     r4+ /System/Library/Frameworks/VisionKit.framework/Versions/A/VisionKit  <- nativ /System/Library/PrivateFrameworks/VisionKitCore.framework/Versions/A/VisionKitCore
+[15:52:11]     r4+ /System/Library/Frameworks/_Intents_TipKit.framework/Versions/A/_Intents_TipKit  <- nativ /System/Library/PrivateFrameworks/SiriSuggestionsAPI.framework/Versions/A/SiriSuggestionsAPI
+[15:52:11]     r4+ /System/Library/Frameworks/_PassKit_SwiftUI.framework/Versions/A/_PassKit_SwiftUI  <- nativ /System/Library/Frameworks/PassKit.framework/Versions/A/PassKit
+[15:52:11]     r4+ /System/Library/Frameworks/_PhotosUI_SwiftUI.framework/Versions/A/_PhotosUI_SwiftUI  <- nativ /System/Library/PrivateFrameworks/PhotosSwiftUICore.framework/Versions/A/PhotosSwiftUICore
+[15:52:11]     r4+ /System/Library/Frameworks/_PhotosUI_WidgetKit.framework/Versions/A/_PhotosUI_WidgetKit  <- nativ /System/Library/Frameworks/_PhotosUI_SwiftUI.framework/Versions/A/_PhotosUI_SwiftUI
+[15:52:11]     r4+ /System/Library/Frameworks/_Photos_AppIntents.framework/Versions/A/_Photos_AppIntents  <- nativ /System/Library/Frameworks/Photos.framework/Versions/A/Photos
+[15:52:11]     r4+ /System/Library/Frameworks/_QuickLook_SwiftUI.framework/Versions/A/_QuickLook_SwiftUI  <- nativ /System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI
+[15:52:11]     r4+ /System/Library/Frameworks/_ScreenCaptureKit_SwiftUI.framework/Versions/A/_ScreenCaptureKit_SwiftUI  <- nativ /System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/ScreenCaptureKit
+[15:52:11]     r4+ /System/Library/Frameworks/_SpatialPreview_SwiftUI.framework/Versions/A/_SpatialPreview_SwiftUI  <- nativ ?
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AMPDesktopUI.framework/Versions/A/AMPDesktopUI  <- nativ /System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AVConference.framework/Versions/A/AVConference  <- nativ /System/Library/PrivateFrameworks/VideoProcessing.framework/Versions/A/VideoProcessing
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AVKitMacHelper.framework/Versions/A/AVKitMacHelper  <- nativ /System/Library/PrivateFrameworks/UIKitMacHelper.framework/Versions/A/UIKitMacHelper
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AccessibilityAudit.framework/Versions/A/AccessibilityAudit  <- nativ /System/Library/PrivateFrameworks/UIUnderstanding.framework/Versions/A/UIUnderstanding
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AccessibilitySettingsUI.framework/Versions/A/AccessibilitySettingsUI  <- nativ /System/Library/PrivateFrameworks/TextToSpeechVoiceBankingUI.framework/Versions/A/TextToSpeechVoiceBankingUI
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AccountsUI.framework/Versions/A/AccountsUI  <- nativ /System/Library/PrivateFrameworks/SocialServices.framework/Versions/A/SocialServices
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/ActionPredictionHeuristics.framework/Versions/A/ActionPredictionHeuristics  <- nativ /System/Library/PrivateFrameworks/ActionPredictionHeuristicsInternal.framework/Versions/A/ActionPredictionHeuristic
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/ActionPredictionHeuristicsInternal.framework/Versions/A/ActionPredictionHeuristicsInternal  <- nativ /System/Library/PrivateFrameworks/IntelligencePlatform.framework/Versions/A/IntelligencePlatform
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AdaptiveVoiceShortcuts.framework/Versions/A/AdaptiveVoiceShortcuts  <- nativ /System/Library/PrivateFrameworks/CoreSpeech.framework/Versions/A/CoreSpeech
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AgentCanvasPersistence.framework/Versions/A/AgentCanvasPersistence  <- nativ /System/Library/PrivateFrameworks/AgentSessionKit.framework/Versions/A/AgentSessionKit
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AgentCanvasUICore.framework/Versions/A/AgentCanvasUICore  <- nativ /System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AgentSessionKit.framework/Versions/A/AgentSessionKit  <- nativ /System/Library/Frameworks/Photos.framework/Versions/A/Photos
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AgentSessionKitRuntime.framework/Versions/A/AgentSessionKitRuntime  <- nativ /System/Library/PrivateFrameworks/AgentSessionKit.framework/Versions/A/AgentSessionKit
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AlarmUIFramework.framework/Versions/A/AlarmUIFramework  <- nativ /System/Library/PrivateFrameworks/SiriTimeAlarmInternal.framework/Versions/A/SiriTimeAlarmInternal
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AnnotationKit.framework/Versions/A/AnnotationKit  <- nativ /System/Library/Frameworks/Quartz.framework/Versions/A/Quartz
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AppleAccountUI.framework/Versions/A/AppleAccountUI  <- nativ /System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/ArchetypeEngine.framework/Versions/A/ArchetypeEngine  <- nativ /System/Library/Frameworks/Photos.framework/Versions/A/Photos
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/ArchetypeUI.framework/Versions/A/ArchetypeUI  <- nativ /System/Library/PrivateFrameworks/ArchetypeEngine.framework/Versions/A/ArchetypeEngine
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AskToDaemon.framework/Versions/A/AskToDaemon  <- nativ /System/Library/PrivateFrameworks/IMCore.framework/Versions/A/IMCore
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AskToMacBridge.framework/Versions/A/AskToMacBridge  <- nativ /System/Library/PrivateFrameworks/UIKitMacHelper.framework/Versions/A/UIKitMacHelper
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AskToUI.framework/Versions/A/AskToUI  <- nativ /System/Library/PrivateFrameworks/ScreenTimeUI.framework/Versions/A/ScreenTimeUI
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AssetMetricsCoreV2.framework/Versions/A/AssetMetricsCoreV2  <- nativ /System/Library/PrivateFrameworks/DeepThought.framework/Versions/A/DeepThought
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AssistantActionSuggestionCore.framework/Versions/A/AssistantActionSuggestionCore  <- nativ /System/Library/Frameworks/Photos.framework/Versions/A/Photos
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AudioAnalyticsBase.framework/Versions/A/AudioAnalyticsBase  <- nativ /System/Library/Frameworks/CreateMLComponents.framework/Versions/A/CreateMLComponents
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AudioAnalyticsExternal.framework/Versions/A/AudioAnalyticsExternal  <- nativ /System/Library/PrivateFrameworks/AudioAnalyticsBase.framework/Versions/A/AudioAnalyticsBase
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/AutoFillUI.framework/Versions/A/AutoFillUI  <- nativ /System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/BehaviorMiner.framework/Versions/A/BehaviorMiner  <- nativ /System/Library/Frameworks/Photos.framework/Versions/A/Photos
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/BiometricKitUI.framework/Versions/A/BiometricKitUI  <- nativ /System/Library/Frameworks/Quartz.framework/Versions/A/Quartz
+[15:52:11]     r4+ /System/Library/PrivateFrameworks/BlastDoor.framework/Versions/A/BlastDoor  <- nativ /System/Library/PrivateFrameworks/PhotosFormats.framework/Versions/A/PhotosFormats
+[15:52:11]     … încă 704 (în /Users/USER/Developer/GG-USDZP/keep/lumea-usd.txt)
+[15:52:11]   PASS pasul 0: PASS (r4: 0 copii duble prezise; 1111 imagini în închidere, 711 în plus față de r3; modelul confirmat de r5)
+[15:52:11] === 1: libhao S2eT = R3 full + 06 + 07 + 08 + 09 + 10 r4 (GG-CORE-USD-GUEST) + 11 (GG-CORE-SWIFT-LAYOUT-STATE r1) + T-GUEST-STIVA (doar probă)
+[15:52:16]   PASS arborele S2b (R3+06+07+08+09): digest f677e2f2
+[15:52:16]   PASS arborele S2c r4 (R3+06+07+08+09+10 r4): digest 53342be9
+[15:52:16]   PASS arborele S2e (R3+06+07+08+09+10 r4+11): digest d49a6880
+[15:52:17]   PASS arborele de probă S2eT (S2e + T-GUEST-STIVA): digest 1269bb53
+[15:53:17]   [15:53:17] compilare libhao S2eT: 1 min (limită 60 min)
+[15:54:18]   [15:54:18] compilare libhao S2eT: 2 min (limită 60 min)
+[15:54:23]   compilare libhao S2eT: rc=0 în 126 s
+[15:54:23]   avertismente în codul 09+10+11+T: 0
+[15:54:33]   compilare hao-r: rc=0 în 10 s
+[15:54:34]   libhao S2eT: sha 6a8d93d485fed1d9a01c0df1c68238cb8d95caa2d6200b18255c4bee1c68a994 uuid F92963CF-68EB-31DD-B111-2DDD20E908A9 4849984 B
+[15:54:34]   PASS 09 e în libhao S2eT (hao_type_names_canon)
+[15:54:35]   PASS 10 r4 e în libhao S2eT (hao_dsc_usd_members)
+[15:54:35]   PASS 10 r4: închiderea pe ambele cache-uri
+[15:54:35]   PASS 11 e în libhao S2eT (cererea la starea LayoutComplete)
+[15:54:35]   PASS T-GUEST-STIVA e în libhao S2eT (doar probă)
+[15:54:35] === 2: Preview + cubul USDZ sub hao-r + libhao S2eT (120 s; HAO_VERBOSE=1 ca să se vadă 09, 10 r4, 11 și paza la lucru)
+[15:55:12] bash: line 99: 22961 Segmentation fault: 11  env HAO_NO_AOT=1 $xe "$h" -- "$PB" "$W/q/GG-cub.usdz" < /dev/null > "$KP/pv-$n.out" 2> "$KP/pv-$n.err"
+[15:55:14]   [c10] pid 22961: semnal 11 după 37 s | ferestre: niciuna | stderr 1801 linii
+[15:55:28]       jurnal unificat: 1 linii, refuzuri HAO: 0
+[15:55:33]       .ips hao-r-2026-12-09-155530.ips (după 5 s)
+[15:55:33]     proces hao-r pid 22961 | /Users/USER/*/hao-r | lansat 2026-12-09 15:54:36.8865 +0200 | cădere 2026-12-09 15:55:09.0499 +0200
+[15:55:33]     excepție EXC_BAD_ACCESS SIGSEGV UNKNOWN_0xD at 0x0000000000000000 0x000000000000000d, 0x0000000000000000
+[15:55:33]     terminare Segmentation fault: 11 Preview None
+[15:55:33]     regiune 0 is not in any region.  Bytes before following region: 4386344960 /       REGION TYPE                    START - END         [ VSIZE] PRT/MAX SHRMOD  REGION DETAIL /       UNUSED SPACE AT START / --->  
+[15:55:33]     firul 0  com.apple.main-thread
+[15:55:33]       libsystem_kernel.dylib +0x77f6 __pthread_kill+10
+[15:55:33]       libsystem_pthread.dylib +0x5a9b pthread_kill+259
+[15:55:33]       libhao.dylib +0x4d5b2 hao_signal_giveup+466
+[15:55:33]       libhao.dylib +0x2ee42 hao_on_fault+3346
+[15:55:33]       libsystem_platform.dylib +0x341d _sigtramp+29
+[15:55:33]       ? +0x140 
+[15:55:33]       libhao.dylib +0x4eee0 read_image+576
+[15:55:33]       libhao.dylib +0xad7ac hao_guest_image_init+108
+[15:55:33]       libhao.dylib +0x35b2f init_tree+159
+[15:55:33]       libhao.dylib +0x35b19 init_tree+137
+[15:55:33]       libhao.dylib +0x35b19 init_tree+137
+[15:55:33]       libhao.dylib +0x359fe hao_run_initializers+2430
+[15:55:33]       libhao.dylib +0xaff89 run_guest+1433
+[15:55:33]       libhao.dylib +0xaf6fb hao_cli_main+7467
+[15:55:33]       dyld +0x200f5 start+3253
+[15:55:33]     registre rip=0x10592b7f6 rsp=0x7ff7ba7d7408 rbp=0x7ff7ba7d7430 rdi=0x103 rsi=0xb rdx=0x0 rcx=0x7ff7ba7d7408 rax=0x0 rbx=0xb r8=0x105805868 r12=0x1 r13=0x1 r14=0x103 r15=0x16 cr2=0x0
+[15:55:33]     imagini 11 | HAO/USD: hao-r swift.thunks
+[15:55:33]   10 r4, decizia lumii USD: hao: USD world: on (/System/Applications/Preview.app/Contents/MacOS/Preview reaches /System/Library/PrivateFrameworks/CoreUSDEdit.framework/Versions/A/CoreUSDEdit, an arm64e-only client of OpenUSD)
+[15:55:33]   11: structuri Swift cu numărul de locuitori arm64 pus la așezare: 0
+[15:55:33]   10 r4: închiderea USD: 1111 imagini | images reach /usr/lib/usd/ (400 through the arm64e cache's load commands, 711 more through the native cache's, 0 of them native-only; native cache: 3946 entries)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/WritingToolsUI.framework/Versions/A/WritingToolsUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/DataDetectors.framework/Versions/A/DataDetectors (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/XCTAutomationSupport.framework/Versions/A/XCTAutomationSupport (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/PhotoImaging.framework/Versions/A/PhotoImaging (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/Frameworks/Quartz.framework/Versions/A/Frameworks/ImageKit.framework/Versions/A/ImageKit (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/QuickLookNonBaseSystem.framework/Versions/A/QuickLookNonBaseSystem (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/UIKitMacHelper.framework/Versions/A/UIKitMacHelper (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/PrivateFrameworks/FuseBoard.framework/Versions/A/FuseBoard (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/IntelligencePlatform.framework/Versions/A/IntelligencePlatform (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/PhotoLibraryServices (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/PhotoLibraryServicesCore.framework/Versions/A/PhotoLibraryServicesCore (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/Frameworks/Photos.framework/Versions/A/Photos (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/Frameworks/_AppIntents_UIKit.framework/Versions/A/_AppIntents_UIKit (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/MediaAnalysis (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/IMSharedUtilities.framework/Versions/A/IMSharedUtilities (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/AutoFillUI.framework/Versions/A/AutoFillUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/AVConference.framework/Versions/A/AVConference (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/iCloudQuota.framework/Versions/A/iCloudQuota (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/HomeKit.framework/Versions/A/HomeKit (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/DeepThought.framework/Versions/A/DeepThought (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/Mail.framework/Versions/A/Mail (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/MetricsFramework.framework/Versions/A/MetricsFramework (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/DeepThoughtBiomeFoundation.framework/Versions/A/DeepThoughtBiomeFoundation (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/PhotosFormats.framework/Versions/A/PhotosFormats (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/IMCore.framework/Versions/A/IMCore (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/ReminderKitInternal.framework/Versions/A/ReminderKitInternal (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/ScreenCaptureKit (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/VideoProcessing.framework/Versions/A/VideoProcessing (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/BlastDoor.framework/Versions/A/BlastDoor (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/QueryUnderstanding.framework/Versions/A/QueryUnderstanding (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/QueryParser.framework/Versions/A/QueryParser (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/CDMFoundation.framework/Versions/A/CDMFoundation (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/MailCore.framework/Versions/A/MailCore (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/BusinessChatService.framework/Versions/A/BusinessChatService (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Versions/A/CloudPhotoLibrary (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/SiriSuggestionsKit.framework/Versions/A/SiriSuggestionsKit (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/SiriAutoCompleteAPI.framework/Versions/A/SiriAutoCompleteAPI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/SiriSuggestionsAPI.framework/Versions/A/SiriSuggestionsAPI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/SiriRemembers.framework/Versions/A/SiriRemembers (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/Frameworks/ScreenSaver.framework/Versions/A/ScreenSaver (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/VisionKitCore.framework/Versions/A/VisionKitCore (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/IntelligencePlatformCore (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/CalendarUIKit.framework/Versions/A/CalendarUIKit (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/Library/PrivateFrameworks/AVKitMacHelper.framework/Versions/A/AVKitMacHelper (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/AccessibilityBundles/AccessibilitySettingsLoader.bundle/Versions/A/AccessibilitySettingsLoader (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/PrivateFrameworks/VisionKitCore.framework/Versions/A/VisionKitCore (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/PrivateFrameworks/AppSupportUI.framework/Versions/A/AppSupportUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/PrivateFrameworks/AuthKitUI.framework/Versions/A/AuthKitUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/Frameworks/MapKit.framework/Versions/A/MapKit (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/PrivateFrameworks/OnBoardingKit.framework/Versions/A/OnBoardingKit (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/PrivateFrameworks/TextInputUI.framework/Versions/A/TextInputUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/PrivateFrameworks/AccessibilityUIUtilities.framework/Versions/A/AccessibilityUIUtilities (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/PrivateFrameworks/BaseBoardUI.framework/Versions/A/BaseBoardUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/Frameworks/IntentsUI.framework/Versions/A/IntentsUI (through its native copy's load commands)
+[15:55:33]     membru nou r4: /System/iOSSupport/System/Library/Frameworks/AVKit.framework/Versions/A/AVKit (through its native copy's load commands)
+[15:55:33]   10 la lucru: 63 imagini USD trecute pe cod oaspete, 0 rămase native (copia nativă era deja încărcată)
+[15:55:33]     oaspete: /usr/lib/usd/libusd_ms.dylib
+[15:55:33]     oaspete: /System/Library/Frameworks/ModelIO.framework/Versions/A/ModelIO
+[15:55:33]     oaspete: /System/Library/Frameworks/GLKit.framework/Versions/A/GLKit
+[15:55:33]     oaspete: /System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit
+[15:55:33]     oaspete: /usr/lib/swift/libswiftModelIO.dylib
+[15:55:33]     oaspete: /usr/lib/swift/libswiftGLKit.dylib
+[15:55:33]     oaspete: /usr/lib/swift/libswiftMetalKit.dylib
+[15:55:34]     oaspete: /usr/lib/swift/libswiftSceneKit.dylib
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/VFX.framework/Versions/A/VFX
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/CinematicCommunication.framework/Versions/A/CinematicCommunication
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/Portrait.framework/Versions/A/Portrait
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/PhotosFormats.framework/Versions/A/PhotosFormats
+[15:55:34]     oaspete: /System/Library/Frameworks/ScreenCaptureKit.framework/Versions/A/ScreenCaptureKit
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/Lookup.framework/Versions/A/Lookup
+[15:55:34]     oaspete: /System/Library/Frameworks/Quartz.framework/Versions/A/Frameworks/ImageKit.framework/Versions/A/ImageKit
+[15:55:34]     oaspete: /System/Library/Frameworks/Quartz.framework/Versions/A/Quartz
+[15:55:34]     oaspete: /System/Library/Frameworks/ContactsUI.framework/Versions/A/ContactsUI
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/ScreenTimeUI.framework/Versions/A/ScreenTimeUI
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/AnnotationKit.framework/Versions/A/AnnotationKit
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/MarkupUI.framework/Versions/A/MarkupUI
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/QuickLookNonBaseSystem.framework/Versions/A/QuickLookNonBaseSystem
+[15:55:34]     oaspete: /System/Library/Frameworks/QuickLookUI.framework/Versions/A/QuickLookUI
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/DataDetectors.framework/Versions/A/DataDetectors
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/Reveal.framework/Versions/A/Reveal
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/VisionKitCore.framework/Versions/A/VisionKitCore
+[15:55:34]     oaspete: /System/Library/Frameworks/PHASE.framework/Versions/A/PHASE
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/USDObjCKit.framework/Versions/A/USDObjCKit
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/CoreRE.framework/Versions/A/CoreRE
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/CoreRealityIO.framework/Versions/A/CoreRealityIO
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/MXI.framework/Versions/A/MXI
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/RealityFusion.framework/Versions/A/RealityFusion
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/CorePhotogrammetry.framework/Versions/A/CorePhotogrammetry
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/CoreOC.framework/Versions/A/CoreOC
+[15:55:34]     oaspete: /System/Library/Frameworks/RealityFoundation.framework/Versions/A/RealityFoundation
+[15:55:34]     oaspete: /System/Library/SubFrameworks/RealityFoundationCloth.framework/Versions/A/RealityFoundationCloth
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/RealityIO.framework/Versions/A/RealityIO
+[15:55:34]     oaspete: /System/Library/Frameworks/RealityKit.framework/Versions/A/RealityKit
+[15:55:34]     oaspete: /System/Library/Frameworks/Charts.framework/Versions/A/Charts
+[15:55:34]     oaspete: /System/Library/PrivateFrameworks/CalculateUI.framework/Versions/A/CalculateUI
+[15:55:34]     oaspete: /System/Library/Frameworks/PaperKit.framework/Versions/A/PaperKit
+[15:55:34]   COPII DUBLE: 3 clase ObjC duble (r5: 336) 3 /System/Library/Frameworks/ReplayKit.framework/Versions/A/ReplayKit; 
+[15:55:34]   paza 10 r4: 0 copii native încărcate după decizie, 0 încărcate înainte
+[15:55:34]   la lansarea Preview (înainte ca .usdz să ceară CoreUSDEdit, linia —): 63 imagini USD oaspete; restul vin odată cu .usdz
+[15:55:34]   09 la lucru: 15 imagini cu nume unificate; total: 6698 names, 6832 fields
+[15:55:34]     /usr/lib/usd/libusd_ms.dylib: 6174 non-unique names made one per type (6174 new; process: 6247 names, 6247 fields)
+[15:55:34]     stivă:   #0 0x105c1aee0 libhao.dylib`read_image+0x240
+[15:55:34]     stivă:   #1 0x105c797ac libhao.dylib`hao_guest_image_init+0x6c
+[15:55:34]     stivă:   #2 0x105c01b2f libhao.dylib`init_tree+0x9f
+[15:55:34]     stivă:   #3 0x105c01b19 libhao.dylib`init_tree+0x89
+[15:55:34]     stivă:   #4 0x105c01b19 libhao.dylib`init_tree+0x89
+[15:55:34]     stivă:   #5 0x105c019fe libhao.dylib`hao_run_initializers+0x97e
+[15:55:34]     stivă:   #6 0x105c7bf89 libhao.dylib`run_guest+0x599
+[15:55:34]     stivă:   #7 0x105c7b6fb libhao.dylib`hao_cli_main+0x1d2b
+[15:55:34]     stivă:   #8 0x7ff8186d30f5 dyld`start+0xcb5
+[15:55:34]     stivă:   #9 0 ?
+[15:55:34]   cadrele oaspete la cădere (numite din cache-ul arm64e): nicio adresă oaspete în raport
+[15:55:34]     stderr: objc[22961]: Class RPAudioMixUtility is implemented in both /System/Library/Frameworks/ReplayKit.framework/Versions/A/ReplayKit (0x7ffa58c3d5a8) and ?? (0x1ef0ccc88). This may cause spurious casting failures and mysterio
+[15:55:34]     stderr: objc[22961]: Class RPFeatureFlagUtility is implemented in both /System/Library/Frameworks/ReplayKit.framework/Versions/A/ReplayKit (0x7ffa58c3d6e8) and ?? (0x1ef0ccf08). This may cause spurious casting failures and myste
+[15:55:34]     stderr: hao[Preview:22961]: QuickLookUI: 117 Swift metadata fields -> 102 island entries (36 KB, 1768 us)
+[15:55:34]     stderr: hao[Preview:22961]: VisionKitCore: 32 Swift metadata fields -> 32 island entries (36 KB, 834 us)
+[15:55:34]     stderr: hao[Preview:22961]: host fault sig=11 addr=0 rip=0x105c1f02b [prepare_class+0x7b] guest pc=0 lr=0
+[15:55:34]     stderr:   x0=0 x1=0 x2=0 x3=0 x4=0 x5=0 x6=0 x7=0 depth=0
+[15:55:34]     stderr:   guest frames (x29 chain): fp=0
+[15:55:34]     stderr:   host regs: rdi=0x106014cd0 rsi=0x106705680 rdx=0x7ff7ba7d7cb0 rax=0x1066ff000 rcx=0xb4d rbx=0x276091158 rbp=0x7ff7ba7d7d00 rsp=0x7ff7ba7d7ca0
+[15:55:34]     stderr:              r8=0 r9=0xd8edf031be950c38 r10=0x106014cd0 r11=0x1066ff018 r12=0x7f919de27600 r13=0x80007f919fa04330 r14=0x7ff7ba7d7d30 r15=0 rflags=0x10286
+[15:55:34]     stderr:   [rsp]: 0xf69ec00940001000 0x7ff81a15ffff 0x276091158 0x26c3c43c0
+[15:55:34]     stderr:   [rsp] as a return address: (none)
+[15:55:34]     stderr:   native image: libhao.dylib (__TEXT,__text)
+[15:55:34]   importuri refuzate de punte în rulare: 0 (fără 10: 206; cu 10: 0)
+[15:55:34]   verdict: CADE (semnal 11 după 37 s); clase ObjC duble: 3
+[15:55:35] GG_USDZ_PUNTE=CADE (semnal 11 după 37 s); clase ObjC duble: 3
+[15:55:35] GG_USDZ_PUNTE_REMOTE_END
+[15:55:36]   date pe iMac: /Users/USER/Desktop/Golden/GG-ETAPA2/usdz/punte-20261209-155101/keep (14 fișiere)
+[15:55:36]   libhao S2eT (artefact de probă, cu T, neinstalat): /Users/USER/Desktop/Golden/GG-ETAPA2/build/libhao-S2eT.dylib sha 6a8d93d485fed1d9a01c0df1c68238cb8d95caa2d6200b18255c4bee1c68a994
+[15:55:36] ZERO LEFTOVERS
+[15:55:36] GG_USDZ_PUNTE_END 2026-12-09 15:55:36

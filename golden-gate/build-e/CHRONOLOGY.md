@@ -2,7 +2,7 @@
 
 **English** · [Română](CHRONOLOGY.ro.md) · [Build E](README.md) · [Register](../governance/ISSUES.md)
 
-Checkpoint 8 December 2026 (R4). Times are Romanian local time when specified; approximate dates are not converted into invented timestamps. Failed attempts and historical results are retained; recent E receipts are executor/owner reports, not published raw logs.
+Checkpoint 9 December 2026 (R6E; Core 2 separate). Times are Romanian local time when specified; approximate dates are not converted into invented timestamps. Failed attempts and historical results are retained; Reviewed receipts and sources are in the R6E dossier; private raw evidence remains excluded.
 
 | Date | Stage | Result and limits |
 |---|---|---|
@@ -35,6 +35,10 @@ Checkpoint 8 December 2026 (R4). Times are Romanian local time when specified; a
 | 2026-12-07–08 | R3 / storage | Second boot 28 PASS/0 FAIL. Native-driver FAT/exFAT mounting and owner-approved macFUSE/ntfs-3g NTFS integration. BOOTCAMP read-write confirmed; USB/eject and native FSKit remain separate. |
 | 2026-12-08 | R4 / physical hardware | Two boots, NVIDIA no flicker for 80 s, 0/59 temporal frames, orientation 10/10, Xcode Command+B 140.1 s. Runtime and AOT retained. 60/3/7/5 and 36/0/1/4 in PASS/FAIL/INFO/NOT_VERIFIED order. [Evidence](CHECKPOINT-20261208-R4.md). |
 | 2026-12-08 | R5 / research | DSGUARD and G5 privately qualified, not installed; AirDrop/GENRES-BARE open. Cryptex verification and coherent recovery are gates for the next transaction. [R4 sources](r4-source/README.md). |
+| 2026-12-08 | R5 phase 2 → R5B | Disk Metal provider regressed icons/widgets; rollback and cached G5 route. Safari Settings, Weather layers, icons and Spotlight physically accepted. |
+| 2026-12-08–09 | R6C → R6D → R6E | R6C WithObserver wallpaper/camera regression; R6D retained four GOT slots. R6E removes those slots; wallpaper/camera detection recovered. Snapshot 46C43500, Cryptex a7708f62. LS-SLICE r2/r2b and NTFS guard r3 recorded. |
+| 2026-12-09 | USDZ / camera / AirDrop research | S2 privately qualified, unbuilt; seven USDZ probes, latest fails; ERRBOX separate candidate. No research-series deployment. [Evidence](CHECKPOINT-20261209-R6E.md). |
+| 2026-12-09 | Core 2 — separate profile | Owner-confirmed physical boot on ASUS P5Q/Q9300/GTX 780 Ti; 58/58 runtime checks under Tahoe, not Golden acceptance. [Separate chronology](../core2/CHRONOLOGY.md). |
 
 [K1c technical dossier](ICON-PERSISTENCE-K1c.md).
 

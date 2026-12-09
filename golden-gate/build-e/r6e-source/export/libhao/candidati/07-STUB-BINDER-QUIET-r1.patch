@@ -1,0 +1,13 @@
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -5482,6 +5482,10 @@
+     *found = false;
+     unlock_loads();
+     if (weak) return 0;
++    /* GG-CORE-STUB-BINDER-QUIET r1: dyld_stub_binder is the classic lazy-binding helper. Legacy lazy
++     * pointers are resolved eagerly (macho.c), so no guest call ever reaches it: bind it to its named
++     * trap without the stderr line, which only broke the captured output of scripts (GG-ISS-030). */
++    if (!strcmp(name, "dyld_stub_binder")) return unresolved_trap(name);
+     fprintf(stderr, "hao: unresolved import %s (ordinal %d) in %s\n", name, ordinal, img->path);
+     /* A missing class is nil, as for a missing weak import: guest messages to
+      * it return zero, and the ObjC registration ignores the image's classes

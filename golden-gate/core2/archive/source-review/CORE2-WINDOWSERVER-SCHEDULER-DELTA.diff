@@ -1,0 +1,29 @@
+--- ref/source/cache_namespace.c
++++ c2/source/cache_namespace.c
+@@ -170,6 +170,7 @@
+     }
+ }
+ 
++static bool scheduler_tried;
+ /* Caller serializes registration with the existing ingress mutex. */
+ __attribute__((visibility("hidden"))) void gg_prepare_cache_namespace(void) {
+     if(published || !load_objc())return;
+@@ -180,6 +181,10 @@
+     if(!method||objc.method(accel,sel)!=method) return;
+     IMP imp=objc.implementation(method); Dl_info image={0};
+     if(!imp||!dladdr((const void *)imp,&image)||!image.dli_fname||strcmp(image.dli_fname,metal_path)||!profile(image.dli_fbase,imp))return;
++    /* CORE2 GG-C2-ISS-036: the classic compiler scheduler belongs to the legacy Metal compiler
++     * path on every GPU topology (one or two GPUs). Only the per-GPU cache namespace below needs
++     * two GPUs. Attempted once, on the first SLXServer call, before any graphics work. */
++    if(!scheduler_tried){scheduler_tried=true;select_native_scheduler(image.dli_fbase);}
+     const char *methods[]={"setCpuType:","setSubType:","cpuType","subType"};
+     for(unsigned i=0;i<4;i++)if(!objc.method(arch,objc.selector(methods[i])))return;
+     if(!discover_gpus())return;
+@@ -192,7 +197,6 @@
+     cache_caller=(const uint8_t *)image.dli_fbase+0x189a39;
+     if(objc.add(accel,sel,(IMP)cache_architecture,objc.encoding(method))) {
+         published=true;
+-        select_native_scheduler(image.dli_fbase);
+         os_log(OS_LOG_DEFAULT,"GG_E_GPU_CACHE registered WindowServer PCI %{public}u_%{public}u and %{public}u_%{public}u",devices[0].vendor,devices[0].device,devices[1].vendor,devices[1].device);
+         return;
+     }

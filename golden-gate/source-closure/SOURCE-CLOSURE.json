@@ -30,9 +30,10 @@
       "id": "SRC-03",
       "name": "Installed NTFS daemon and integration",
       "owner": "GOLDEN_GATE",
-      "status": "EXACT_INSTALLED_PRE_CORRECTION_SOURCE_MISSING",
+      "status": "R6E_GUARD_R3_SOURCE_EXPORTED_HISTORICAL_GAP_REMAINS",
       "published": "../build-e/r4-source/source/storage/ntfs/gg-ntfsd.c",
-      "recovery": "Recover source of daemon actually installed 7 December, 22:47, its launchd plist, original compile receipt and binary digest. Published R2 logging-race correction is not the installed source."
+      "recovery": "Recover source of daemon actually installed 7 December, 22:47, its launchd plist, original compile receipt and binary digest. Published R2 logging-race correction is not the installed source.",
+      "current_source": "../build-e/r6e-source/export/data/ntfs-guard-r3/gg-ntfsd.c"
     },
     {
       "id": "SRC-04",
@@ -47,19 +48,21 @@
       "id": "SRC-05",
       "name": "Cached Metal ABI provider and Cryptex constructor",
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
-      "status": "CONSTRUCTOR_AND_LINK_INPUT_PROVENANCE_OPEN",
+      "status": "R6E_ADAPTER_AND_CACHE_TOOLS_EXPORTED_PRODUCER_GAP_REMAINS",
       "published": "../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/",
-      "recovery": "Original R7R4 producer and assembly, R7R5/R7R5R1 Cryptex preparation and R7R6 journal/recovery; source patches, provider link contract, SkyLight link-only generation procedure. Keep Apple images and link-only binaries private."
+      "recovery": "Original R7R4 producer and assembly, R7R5/R7R5R1 Cryptex preparation and R7R6 journal/recovery; source patches, provider link contract, SkyLight link-only generation procedure. Keep Apple images and link-only binaries private.",
+      "current_source": "../build-e/r6e-source/README.md"
     },
     {
       "id": "SRC-06",
       "name": "Retained HAO identity",
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
-      "status": "SOURCE_PRESENT_REBUILD_REPORTED",
+      "status": "R6E_IDENTITY_R5E_MATERIAL_EXPORTED_R5F_DELTA_OPEN",
       "published": "../build-e/r3-source/export/R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c",
       "sha256": "b71492d75d6e997697e966a85fba473e91ebdc60a8cf579a23cf6bc7d00de323",
       "evidence": "../build-e/r4-source/evidence/research/Proba-R5ID-20261208-021643.txt",
-      "recovery": "Preserve original build tree and exact command/receipt for 0c8c395f; executor reproduced the installed identity, no independent rebuild by publication agent."
+      "recovery": "Preserve original build tree and exact command/receipt for 0c8c395f; executor reproduced the installed identity, no independent rebuild by publication agent.",
+      "current_source": "../build-e/r6e-source/export/adapter/identitate-r5e/"
     },
     {
       "id": "SRC-07",
@@ -80,8 +83,25 @@
       "id": "SRC-09",
       "name": "R5 candidate source preservation",
       "owner": "GOLDEN_GATE",
-      "status": "SEPARATE_RESEARCH_NOT_ACTIVE_R4",
-      "recovery": "Keep DSGUARD, G5/r5, and GENRES-BARE research sources and receipts separate. Publish as clearly labelled candidate material only following source/rights review; no physical success claim."
+      "status": "R6E_RESEARCH_ARCHIVE_PUBLISHED_NOT_INSTALLED",
+      "recovery": "Keep DSGUARD, G5/r5, and GENRES-BARE research sources and receipts separate. Publish as clearly labelled candidate material only following source/rights review; no physical success claim.",
+      "current_source": "../build-e/r6e-source/RESEARCH.md"
+    },
+    {
+      "id": "SRC-10",
+      "name": "R6E active K1f-ds4 framebuffer",
+      "owner": "GOLDEN_GATE",
+      "status": "EXACT_ACTIVE_SOURCE_GAP",
+      "recovery": "Recover complete active framebuffer tree, DSGUARD r3 and CPUGUARD r1 with compile receipt and output a2a23150.",
+      "published": "../build-e/r6e-source/README.md"
+    },
+    {
+      "id": "SRC-11",
+      "name": "Core 2 Penryn and platform build closure",
+      "owner": "MIXED_UPSTREAM_AND_LOCAL",
+      "status": "PATCH_LINEAGE_VERIFIED_BINARY_AND_PHYSICAL_RECEIPTS_OPEN",
+      "recovery": "Retain exact four Penryn deltas and source manifest, reconcile active E0 plus post-install repairs, producer/EFI provenance, authorized local inputs and complete recovery. Private Golden logs not public.",
+      "published": "../core2/SOURCE-STATUS.md"
     }
   ],
   "external_dependencies": [
@@ -285,5 +305,16 @@
         "path": "LICENSE"
       }
     }
-  ]
+  ],
+  "current_checkpoint": "2026-12-09",
+  "publication_addenda": {
+    "r6e": {
+      "source": "../build-e/r6e-source/README.md",
+      "state": "RUNTIME_TREE_RECONSTRUCTED_FULL_BINARY_CLOSURE_OPEN"
+    },
+    "core2": {
+      "source": "../core2/SOURCE-STATUS.md",
+      "state": "PENRYN_SOURCE_DELTAS_VERIFIED_FULL_BINARY_CLOSURE_OPEN"
+    }
+  }
 }

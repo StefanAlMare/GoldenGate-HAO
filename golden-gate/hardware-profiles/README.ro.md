@@ -1,6 +1,6 @@
 # Catalogul hardware Golden Gate
 
-**2026-12-08 — inventar de dovezi, NU pachete instalabile.**
+**2026-12-09 — inventar de dovezi, NU pachete instalabile.**
 
 [English](README.md) · [Date structurate](CATALOG.json) · [Registrul patch-urilor](../patch-registry/PATCHES.ro.md) · [Arhitectură](../governance/ARCHITECTURE.ro.md)
 
@@ -12,13 +12,11 @@ Catalogul colectează configurații fizice cu dovezi documentate, inclusiv rezul
 
 **StefanAlMare / Golden Gate** · `OWN_PROFILE_DRAFT` · 26B131 / macOS 27.2.1
 
-Ivy Bridge i7-3615QM; Intel HD 4000 + NVIDIA GeForce GT 650M (Kepler) / GMUX.
+Ivy Bridge i7-3615QM; Intel HD 4000 + GeForce GT 650M / GMUX.
 
-**R4, 8 decembrie 2026 — acceptanță fizică delimitată raportată.** Două porniri fizice R4; GT650M fără pâlpâire timp de 80 s, 0/59 diferențe temporale; monitor extern direct stabil; slidere și FN 10/10; Xcode Command+B 140,1 s; icoane R3, mini-harta Vremea, WeatherMenu, Dock și 958 fișiere AOT v10 păstrate. NTFS BOOTCAMP read-write prin macFUSE/ntfs-3g; exFAT păstrat. Apeluri obișnuite prin iPhone confirmate de proprietar.
+R6E, 9 decembrie: Safari Configurări, icoane/widgeturi, straturi Vremea, Spotlight delimitat, fundal/detectarea camerei și icoane unelte Xcode acceptate fizic în domeniul raportat. USDZ, CMIO, AirDrop, bara Rețea, servicii Swift, compilator Metal și Xcode build rămân deschise.
 
-Prima acceptanță 60 PASS/3 FAIL/7 INFO/5 NOT_VERIFIED; a doua 36 PASS/0 FAIL/1 INFO/4 NOT_VERIFIED. Schimbarea stratului Vremea, Safari Configurări, AirDrop, CMIO, FaceTime video/HEVC, hub Elgato și rollback integral rămân deschise sau limitate. Retest USB FAT/EFI, NTFS hot-plug/Eject, inventar live și reproducere integrală restante. Installer/OTA necertificate.
-
-[Checkpoint actual](../build-e/CHECKPOINT-20261208-R4.ro.md) · [Surse și dovezi](../build-e/r4-source/README.ro.md) · [Date structurate](apple/MacBookPro9,1.json).
+[Checkpoint R6E](../build-e/CHECKPOINT-20261209-R6E.ro.md) · [Surse și dovezi](../build-e/r6e-source/README.ro.md) · [JSON](apple/MacBookPro9,1.json).
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 
@@ -43,6 +41,14 @@ Autorul raportează boot fizic USB, desktop la 2560×1440 și 9/9 probe pixel pe
 LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii noi și ale dependențelor proprietare necesită audit.
 
 ## Hackintosh
+
+### [ASUS P5Q / Q9300 / GTX 780 Ti](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.ro.md)
+
+**StefanAlMare / Golden Gate** · `PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL` · 26B131
+
+Core 2 Penryn fără AVX/SSE4.2/POPCNT native; 8 GB DDR2; Kepler GK110B. Profilul HAO comun Penryn, 58/58 probe sub Tahoe, boot Golden confirmat de proprietar. Desktop, accelerare, USB 2 și Ethernet/SSH raportate. Wi-Fi, Safari, Terminal, JavaScriptCore, stocare, toolchain și performanță necalificate integral.
+
+[Dosar Core 2](../core2/README.ro.md) · [Surse](../core2/SOURCE-STATUS.ro.md) · [JSON](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.json).
 
 ### [Dell Vostro 3520](hackintosh/Dell-Vostro-3520.json)
 

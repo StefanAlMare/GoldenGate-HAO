@@ -1,0 +1,48 @@
+hao: unresolved import _kC3DIOSceneSourceTriggerOptionsForRealtimeViewer (ordinal 18) in /System/Applications/Preview.app/Contents/MacOS/Preview
+2026-12-09 13:22:39.539 Preview[15201:308868] Could not find image named 'TB_usdObjectProperties'.
+GG_E_GLPIN INSTALLED r2
+GG_E_R4_ABI R4R1 METHOD_ABI_OK tag=MTLRenderPipelineDescriptorPrivate argc=2 return=r^{MTLRenderPipelineDescriptorPrivate=@[8Q]QQQQcQQQQQcqqq(?=QQ)Q(?=If)QQ(?=[2I]{?=b2b2b1b2b1b1b1b1b1b1b1b1b1b1b8b3b1b4b1 self=@ cmd=:
+GG_E_R4_ABI PROFILE_OK class=MTLRenderPipelineDescriptorInternal offset=48 size=736
+GG_E_R4_ABI R4R1 METHOD_ABI_OK tag=MTLRenderPipelineAttachmentDescriptorPrivate argc=2 return=r^{MTLRenderPipelineAttachmentDescriptorPrivate=(?={?=b2b3b3b5b5b5b5b5b1b4b22}{?=Q})} self=@ cmd=:
+GG_E_R4_ABI PROFILE_OK class=MTLRenderPipelineColorAttachmentDescriptorInternal offset=8 size=8
+GG_E_R2_ARCHIVE ADMISSION factory=1 init=1 release=1
+GG_E_R4_ABI PREPARED exact descriptor ABI; legacy callers only
+hao[Preview:15201]: host fault sig=11 addr=0 rip=0x10c1d3f72 [_platform_strlen+0x12] guest pc=0x7ffe34ad5fe0 lr=0x2821c962c (CoreUSDEdit+0x2c962c, file vmaddr 0x2821c962c)
+  x0=0x2dab440e8 x1=0x10de59638 x2=0x10de59630 x3=0x1 x4=0x30 x5=0 x6=0 x7=0x42 depth=3
+  host regs: rdi=0x8000000283353db0 rsi=0x2f rdx=0x8000000283353db8 rax=0 rcx=0x8000000283353db8 rbx=0x1 rbp=0x7ff7b3e06870 rsp=0x7ff7b3e06870
+             r8=0x65 r9=0x154 r10=0xdeadbeefdeadbeef r11=0xfffffffffffffccf r12=0x8000000283353db8 r13=0x7ff7b3e06950 r14=0x7ff7b3e06970 r15=0x600000f85fe0 rflags=0x10282
+  [rsp]: 0x7ff7b3e06920 0x7ffe34ad2776 0x7ff7b3e06970 0
+  [rsp] as a return address: (none)
+  native image: libsystem_platform.dylib (__TEXT,__text)
+  #0 0x7ffe34ad2776 libusd_ms.dylib`_ZN32pxrInternal__aapl__pxrReserved__6TfType20GetCanonicalTypeNameERKSt9type_info+0x88
+  #1 0x7ffe34ad5eba libusd_ms.dylib`_ZN32pxrInternal__aapl__pxrReserved__6TfType12_DeclareImplERKSt9type_infoPPS2_m+0x9e
+  #2 0x7ffe34ad602a libusd_ms.dylib`_ZN32pxrInternal__aapl__pxrReserved__6TfType11_DefineImplERKSt9type_infoPPS2_PPFPvS6_bEmmbb+0x4a
+  #3 0x10c6911ac libhao.dylib`hao_native_call+0x13c
+  #4 0x10c5c84e8 libhao.dylib`native_call+0x268
+  #5 0x10c5c74ed libhao.dylib`native_step+0x66d
+  #6 0x10c691535 libhao.dylib`hao_eh_guard+0x15
+  #7 0x10c5ba02a libhao.dylib`run_loop+0x1fa
+  #8 0x10c691535 libhao.dylib`hao_eh_guard+0x15
+  #9 0x10c5b9c94 libhao.dylib`hao_run+0x154
+  #10 0x10c5eb499 libhao.dylib`hao_callback_with_sig+0xfb9
+  #11 0x10c5bb0c3 libhao.dylib`hao_callback+0x123
+  #12 0x10c69135f libhao.dylib`hao_callback_entry+0xcf
+  #13 0x7ff81d9e298a libdispatch.dylib`_dispatch_client_callout+0x6
+  #14 0x7ff81d9ce6ca libdispatch.dylib`_dispatch_once_callout+0x14
+  #15 0x10c6911ac libhao.dylib`hao_native_call+0x13c
+  #16 0x10c5c84e8 libhao.dylib`native_call+0x268
+  #17 0x10c5c74ed libhao.dylib`native_step+0x66d
+  #18 0x10c691535 libhao.dylib`hao_eh_guard+0x15
+  #19 0x10c5ba02a libhao.dylib`run_loop+0x1fa
+  #20 0x10c691535 libhao.dylib`hao_eh_guard+0x15
+  #21 0x10c5b9c94 libhao.dylib`hao_run+0x154
+  #22 0x10c5eb499 libhao.dylib`hao_callback_with_sig+0xfb9
+  #23 0x10c5bb0c3 libhao.dylib`hao_callback+0x123
+  #24 0x10c69135f libhao.dylib`hao_callback_entry+0xcf
+  #25 0x7ff81d9cc616 libdispatch.dylib`_dispatch_call_block_and_release+0xc
+  #26 0x7ff81d9e298a libdispatch.dylib`_dispatch_client_callout+0x6
+  #27 0x7ff81d9fda35 libdispatch.dylib`_dispatch_main_queue_drain.cold.6+0x34a
+  #28 0x7ff81d9d8e92 libdispatch.dylib`_dispatch_main_queue_drain+0x6b
+  #29 0x7ff81d9d8e19 libdispatch.dylib`_dispatch_main_queue_callback_4CF+0x1f
+  #30 0x7ff81cca1b57 CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__+0x9
+  #31 0x7ff81cc65c18 CoreFoundation`__CFRunLoopRun+0x98b

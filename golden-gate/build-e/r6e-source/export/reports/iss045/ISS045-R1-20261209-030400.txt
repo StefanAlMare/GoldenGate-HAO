@@ -1,0 +1,47 @@
+GG_ISS045_R1 start 2026-12-09 03:04:00
+=== 1. candidatul (sursele R6C + lowpower_route.h; install_name de probă, ca să nu se ciocnească cu adaptorul din cache)
+  cand.dylib 69ca99ca; lowpower_route.h ce14529b
+MacBook găsit: user@MBP91-TEST.local (cheia SSH verificată ca a MacBook-ului)
+=== 2. MacBook user@MBP91-TEST.local (o singură parolă; ~5 minute; pe ecranul MacBook apare o fereastră TextMate/OCC și se închide singură)
+lansat
+  [2] t=10 compilator_ocupat_pid=0 
+  [3] t=20 compilator_ocupat_pid=0 
+  [4] t=30 compilator_ocupat_pid=0 
+  [5] t=35 compilator_ocupat_pid=0 
+  [6] GATA t=35 compilator_ocupat_pid=0 
+ZERO_RESTURI
+=== 3. rezultate
+--- bundle
+/Applications/TextMate.app com.gg.iss045.r1.20261209-030400
+--- context
+69ca99cad473a7711685dedd0af23ea40b1d9cdd047f700bd74e9772c408c825  cand.dylib
+a2a23150e68be6b5da6a4986cbd38239960feb257431671e8327a518ff617c40  /usr/lib/hao/libGGKeplerFramebuffer.dylib
+UUID: 2FA51056-098F-37C4-8CE0-5E2FAE885FDD (x86_64) cand.dylib
+ 3:04  up  1:46, 1 user, load averages: 1,77 1,82 2,08
+      Chipset Model: Intel HD Graphics 4000
+          Main Display: Yes
+          Online: Yes
+      Chipset Model: NVIDIA GeForce GT 650M
+ gpuswitch            2
+snapshot 46C43500-3C25-4BA6-BC7B-3854F0517665
+--- semn
+/Users/USER/Developer/GG-ISS045-R1/X.app: replacing existing signature
+Identifier=com.gg.iss045.r1.20261209-030400
+CodeDirectory v=20400 size=46521 flags=0x2(adhoc) hashes=1447+3 location=embedded
+TeamIdentifier=not set
+--- durata
+durata_pana_la_liniste_s=35 aplicatia_vie_la_final=1
+--- imagini
+/System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver
+/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver
+/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/KeplerHeapCompat.dylib
+/Users/USER/Developer/GG-ISS045-R1/cand.dylib
+--- curatare
+ls: /Users/USER/Developer/GG-ISS045-R1/X.app: No such file or directory
+ls: /Users/USER/Library/Preferences/com.gg.iss045.r1.20261209-030400.plist: No such file or directory
+ls: /var/folders/t5/fcymw8n96990g51r7y3mqt1m0000gn/C/com.gg.iss045.r1.20261209-030400: No such file or directory
+curățare terminată
+aplicatie= compilari=0 max_aplicatie_ms=0 max_WebKitGPU_ms=0 (WebKit GPU e proces de platformă: îl repară doar instalarea în cache)
+GG_E_LPR_ROUTED=0 KEPLER_ARMED=0 Compiler_failed_sau_precondition=0 libIGIL_in_sample=0 aplicatia_vie=1
+GG_ISS045_R1=INCONCLUSIV
+GG_ISS045_R1 gata 2026-12-09 03:05:08

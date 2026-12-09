@@ -17,18 +17,19 @@
   },
   "evidence_status": "OWN_REPORTED_PHYSICAL_SCOPED",
   "admission": "OWN_PROFILE_DRAFT",
-  "source": "../../build-e/CHECKPOINT-20261208-R4.md",
+  "source": "../../build-e/CHECKPOINT-20261209-R6E.md",
   "sources": [
     "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
     "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/governance/ISSUES.json",
-    "../../build-e/r4-source/README.md"
+    "../../build-e/r4-source/README.md",
+    "../../build-e/r6e-source/README.md"
   ],
   "build": "26B131 / macOS 27.2.1",
-  "tested": "2026-12-08 — R4 two boots and scoped physical acceptance",
-  "evidence_en": "Two R4 physical boots; NVIDIA GT650M flicker absent for 80 s, 0/59 temporal differences; direct external display stable; sliders and FN 10/10; Xcode Command+B 140.1 s; R3 icons, Weather mini-map, WeatherMenu, Dock, and 958 AOT v10 files retained. BOOTCAMP NTFS read-write via macFUSE/ntfs-3g; exFAT retained. Ordinary iPhone calls owner-confirmed.",
-  "evidence_ro": "Două porniri fizice R4; GT650M fără pâlpâire timp de 80 s, 0/59 diferențe temporale; monitor extern direct stabil; slidere și FN 10/10; Xcode Command+B 140,1 s; icoane R3, mini-harta Vremea, WeatherMenu, Dock și 958 fișiere AOT v10 păstrate. NTFS BOOTCAMP read-write prin macFUSE/ntfs-3g; exFAT păstrat. Apeluri obișnuite prin iPhone confirmate de proprietar.",
-  "limits_en": "First acceptance 60 PASS/3 FAIL/7 INFO/5 NOT_VERIFIED; second 36 PASS/0 FAIL/1 INFO/4 NOT_VERIFIED. Weather layer switch, Safari Settings, AirDrop, CMIO, FaceTime video/HEVC, Elgato hub and full rollback remain open or limited. USB FAT/EFI retest, NTFS hot-plug/eject, live hardware inventory and full rebuild closure remain. Installer/OTA not certified.",
-  "limits_ro": "Prima acceptanță 60 PASS/3 FAIL/7 INFO/5 NOT_VERIFIED; a doua 36 PASS/0 FAIL/1 INFO/4 NOT_VERIFIED. Schimbarea stratului Vremea, Safari Configurări, AirDrop, CMIO, FaceTime video/HEVC, hub Elgato și rollback integral rămân deschise sau limitate. Retest USB FAT/EFI, NTFS hot-plug/Eject, inventar live și reproducere integrală restante. Installer/OTA necertificate.",
+  "tested": "2026-12-09 — R6E scoped owner-confirmed physical results",
+  "evidence_en": "R6E owner-confirmed Safari Settings, menu-bar icons and widgets, Weather map layers, scoped Spotlight, wallpaper/camera detection and Xcode tool icons. R4 flicker and orientation evidence preserved historically. BOOTCAMP boot mount confirmed; NTFS guard r3 installed.",
+  "evidence_ro": "R6E: Safari Configurări, icoane bară și widgeturi, straturi Vremea, Spotlight delimitat, fundal/detectarea camerei și icoane unelte Xcode confirmate de proprietar. Dovezile R4 pentru flicker și orientare păstrate istoric. Montare BOOTCAMP la boot confirmată; garda NTFS r3 instalată.",
+  "limits_en": "R6E acceptance 46 PASS/6 FAIL/6 NOT_VERIFIED (three genuine failures); USDZ, CMIO, AirDrop, Finder sidebar, Swift background services, Metal compiler, Xcode build path and full recovery remain open. FaceTime video/HEVC accepted limitation. No universal installer certification.",
+  "limits_ro": "Acceptanță R6E 46 PASS/6 FAIL/6 NOT_VERIFIED (trei eșecuri reale); USDZ, CMIO, AirDrop, bara laterală Finder, servicii Swift, compilator Metal, compilarea Xcode și recuperarea integrală rămân deschise. FaceTime video/HEVC limitare acceptată. Fără certificarea installerului universal.",
   "rights_en": "Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.",
   "rights_ro": "Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.",
   "recipe_registry": "../../patch-registry/PATCHES.json",
@@ -46,28 +47,29 @@
   "reported_state": {
     "model": "MacBookPro9,1",
     "os_build": "26B131",
-    "reported_snapshot_prefix": "0EAC206B",
-    "rollback_reference": "3E52E2F0",
-    "reported_runtime": "d8a7b8c54ca0d356",
-    "reported_identity": "0c8c395f",
+    "reported_snapshot_prefix": "46C43500",
+    "rollback_reference": "473967BD with Cryptex 1c47f2ca",
+    "reported_runtime": "17cf46cb",
+    "reported_identity": "208e1ed1",
     "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
     "reported_if_files": 9,
     "secondary_rollback_reference": "90FEAB55",
-    "reported_runtime_uuid_prefix": "62007fa8",
+    "reported_runtime_uuid_prefix": null,
     "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
     "reported_definitions": "26B131-4.haodefs / 577094c7",
-    "reported_kepler_framebuffer": "57b07924",
+    "reported_kepler_framebuffer": "a2a23150",
     "reported_ingress": "c79544cf",
     "reported_aot": {
-      "format": 10,
-      "count": 958
+      "historical_r4_count": 958,
+      "current": "NOT_RECONCILED_AFTER_RUNTIME_CHANGE"
     },
-    "reported_cache_family": "262FA161",
-    "physical_acceptance": "TWO_BOOTS_AND_SCOPED_FUNCTIONS_REPORTED; coherent rollback unexercised",
-    "additional_rollback_reference": "BE08ECE5"
+    "reported_cache_family": "65AAF8BC",
+    "physical_acceptance": "SCOPED_REPORTED_PHYSICAL; recovery and full matrix open",
+    "additional_rollback_reference": "BE08ECE5",
+    "reported_cryptex": "R6E / a7708f62"
   },
   "reported_active_interventions": {
-    "total": 19
+    "total": 24
   },
-  "latest_checkpoint": "../../build-e/CHECKPOINT-20261208-R4.md"
+  "latest_checkpoint": "../../build-e/CHECKPOINT-20261209-R6E.md"
 }

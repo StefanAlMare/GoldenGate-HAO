@@ -1,0 +1,43 @@
+== GG-HAO-ARM64-LS-SLICE r2 --apply-root  20261209-025837  țintă user@MBP91-TEST.local
+-- parola MacBook (o dată)
+== Mie  9 dec. 2026 02:58:38 EET  build=26B131  MacBookPro9,1  snapshot pornit=46C43500-3C25-4BA6-BC7B-3854F0517665
+-- R1 aplicațiile doar-arm64 ale sistemului de pe Data (proprietar root): pregătite ca utilizator, nimic scris în ele
+surse: LaunchServices 513
+surse: Spotlight +495
+surse: locuri standard +1
+surse: procese +2
+inventar: de_tratat=0, fara_drept=4, protejat=0, alt_volum=3, alta_platforma=0, exclus=0 (pachete văzute: 996)
+   4 aplicații
+PASS  pregătit: /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+PASS  pregătit: /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app
+PASS  pregătit: /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/PrivateApplications/CoreDeviceExtensions.app
+PASS  pregătit: /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+   plan: 4 fișiere
+REZULTAT PASS=4 FAIL=0 INFO=0
+GG_LSSLICE2_prep-root=PASS
+-- parola de ADMINISTRATOR a MacBook-ului (sudo), o dată:
+Password:
+PASS  felie x86_64 (root): /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+PASS  felie x86_64 (root): /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app
+PASS  felie x86_64 (root): /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/PrivateApplications/CoreDeviceExtensions.app
+PASS  felie x86_64 (root): /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+PASS  python3 din Command Line Tools pornește (import json, heapq, sqlite3)
+ROOT_REZULTAT aplicate=4 probleme=0
+Shared connection to MBP91-TEST.local closed.
+   (sudo rc=0)
+== Mie  9 dec. 2026 03:00:04 EET  build=26B131  MacBookPro9,1  snapshot pornit=46C43500-3C25-4BA6-BC7B-3854F0517665
+-- R3 LaunchServices, Dock/Finder și verificarea întregului sistem (utilizator + root)
+PASS  felie x86_64: /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+PASS  felie x86_64: /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app
+PASS  felie x86_64: /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/PrivateApplications/CoreDeviceExtensions.app
+PASS  felie x86_64: /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+surse: LaunchServices 514
+surse: Spotlight +497
+surse: locuri standard +1
+surse: procese +2
+inventar: de_tratat=0, fara_drept=0, protejat=0, alt_volum=3, alta_platforma=0, exclus=0 (pachete văzute: 999)
+PASS  nicio aplicație Mac doar-arm64 pe acest sistem (utilizator, root, volum sigilat)
+INFO  3 aplicații doar-arm64 pe ALT volum (alt sistem), neatinse: /Volumes/2012/System/Applications/Image Playground.app;/Volumes/2012/System/Library/CoreServices/Medical Imaging Calibrator.app;/Volumes/2012/System/Library/CoreServices/Rosetta 2 Updater.app;
+REZULTAT PASS=5 FAIL=0 INFO=1
+GG_LSSLICE2_verify-root=PASS
+raport: /Users/USER/Desktop/Golden/GG-XCODE-ICON-R1/rapoarte/LSSLICE2-apply-root-20261209-025837/raport.txt

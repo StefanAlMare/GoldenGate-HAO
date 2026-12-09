@@ -1,0 +1,819 @@
+From 951851083a0c52d66b7d6a276ff25f599c45caaa Mon Sep 17 00:00:00 2001
+From: Alex (Golden Gate CORE2) <noreply@localhost>
+Date: Wed, 9 Dec 2026 00:52:26 +0200
+Subject: [PATCH] CORE2: Golden libhao series on the Penryn profile (C2-05,
+ GG-C2-ISS-028)
+
+The Golden Gate libhao of Build E is hao-runtime e0422273 plus the R3
+series (01 XCRUN-MAIN + DYLD-IMAGE-VERSIONS, 02 MODA ROUTED-DYLD,
+03 AGGSPI-ORDER, 04 UNRESOLVED-DATA, 05 SPAWN-ARMPREF) and the AirDrop
+patches 06 GENRES-BARE r1 and 07 STUB-BINDER-QUIET r1. Applied unchanged
+(patch -p1, offsets only) over the Penryn runtime revision 2 (3491892).
+Sources: GG-R3-UPSTREAM/R3-sursa and GG-AIRDROP-R1/GENRES-BARE-r1.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/aggspi_gen.inc     |   2 +-
+ src/interpose.c        |  61 +++++++++++++++++++
+ src/libval.c           |  10 ++++
+ src/main.c             | 124 ++++++++++++++++++++++++++++++++++++++
+ src/process_identity.c |  34 +++++++++--
+ src/runtime.c          |  82 +++++++++++++++++++++++---
+ src/spawn_pref.c       | 131 +++++++++++++++++++++++++++++++++++++++++
+ src/spawn_pref.h       |   5 ++
+ src/swiftcc.c          |  51 +++++++++++++++-
+ tests/host/bridge.c    |  33 +++++++++++
+ 10 files changed, 516 insertions(+), 17 deletions(-)
+
+diff --git a/src/aggspi_gen.inc b/src/aggspi_gen.inc
+index 7721992..087f25d 100644
+--- a/src/aggspi_gen.inc
++++ b/src/aggspi_gen.inc
+@@ -360,7 +360,7 @@
+     {"_DADiskMountWithArgumentsAndBlockAndAuditToken",                  "v^v^vi^v^v" AUDIT_TOKEN},
+     {"_clientHasEntitlement",                                           "B^v" AUDIT_TOKEN},
+     {"_CWFIsCodesignedByApple",                                         "B" AUDIT_TOKEN},
+-    {"_SFProcessCanShareURL",                                           "B" AUDIT_TOKEN "^v"},
++    {"_SFProcessCanShareURL",                                           "B^v" AUDIT_TOKEN},
+     {"_SFSupportsNetworkConnection",                                    "B" AUDIT_TOKEN},
+     {"_SLSScreenWatcherNotificationItemGetAuditToken",                  AUDIT_TOKEN "^v"},
+     {"_CFPasteboardGeneratePasteVerificationToken",                     "v^v" AUDIT_TOKEN "^v^v"},
+diff --git a/src/interpose.c b/src/interpose.c
+index 53a8a1c..dea8852 100644
+--- a/src/interpose.c
++++ b/src/interpose.c
+@@ -1018,6 +1018,66 @@ static void trap_dyld_main(hao_thread *t, uint64_t kind)
+     }
+ }
+ 
++/* GG-XCRUN-R1-versions-v2: dyld_get_image_versions(mh, ^(platform, sdk, minos)) from translated code.
++ * xcrun asks it (dispatch_once block, entered by native libdispatch through hao_callback) for the versions of the
++ * image that made the call, to learn the host OS version: natively that is libdispatch, whose minos/sdk are the
++ * OS's. In translated code that caller's address is hao's return sentinel, no image, so the header query
++ * answers NULL and dyld dereferences it. Guest images are not registered with dyld either.
++ *  - MH a guest image: its own load commands (LC_BUILD_VERSION, LC_VERSION_MIN_*), like dyld reads them;
++ *  - MH NULL (the caller was native, not a guest image): the host's system image, libdispatch, as the native
++ *    caller of such a block is, answered by dyld itself;
++ *  - any other MH is a native image: dyld answers.
++ * dyld's answers are collected with a native block and handed to the guest's block one at a time. The guest
++ * block's invoke is a guest function (a native thunk is mapped back to it). */
++extern void dyld_get_image_versions(const struct mach_header *mh, void (^cb)(uint32_t platform, uint32_t sdk, uint32_t minos));
++extern void dispatch_once_f(void *pred, void *ctx, void (*fn)(void *));
++typedef struct { uint32_t n, platform[16], sdk[16], minos[16]; } ver_rec;
++static void ver_add(ver_rec *r, uint32_t platform, uint32_t sdk, uint32_t minos)
++{
++    if (r->n >= 16) return;
++    r->platform[r->n] = platform; r->sdk[r->n] = sdk; r->minos[r->n] = minos; r->n++;
++}
++static void trap_dyld_versions(hao_thread *t, uint64_t a)
++{
++    (void)a;
++    hao_cpu *c = &t->cpu;
++    uint64_t mh = c->x[0], blk = c->x[1];
++    if (!blk) return;
++    uint64_t inv = a64_xpac(*(uint64_t *)(uintptr_t)(blk + 16), false);
++    uint64_t g = hao_guest_of_entry(inv);
++    if (g) inv = g;
++    if (!inv) return;
++    ver_rec rec = {0};
++    ver_rec *r = &rec;
++    hao_image *im = mh ? hao_image_for_addr(mh) : NULL;
++    if (im && im->base == mh) {
++        const struct mach_header_64 *h = (const struct mach_header_64 *)(uintptr_t)mh;
++        if (h->magic != MH_MAGIC_64) return;
++        const struct load_command *lc = (const void *)(h + 1);
++        for (uint32_t i = 0; i < h->ncmds && lc->cmdsize; i++, lc = (const void *)((const char *)lc + lc->cmdsize)) {
++            if (lc->cmd == LC_BUILD_VERSION && lc->cmdsize >= sizeof(struct build_version_command)) {
++                const struct build_version_command *b = (const void *)lc;
++                ver_add(r, b->platform, b->sdk, b->minos);
++            } else if ((lc->cmd == LC_VERSION_MIN_MACOSX || lc->cmd == LC_VERSION_MIN_IPHONEOS ||
++                        lc->cmd == LC_VERSION_MIN_TVOS || lc->cmd == LC_VERSION_MIN_WATCHOS) &&
++                       lc->cmdsize >= sizeof(struct version_min_command)) {
++                const struct version_min_command *v = (const void *)lc;
++                ver_add(r, lc->cmd == LC_VERSION_MIN_MACOSX ? 1 : lc->cmd == LC_VERSION_MIN_IPHONEOS ? 2 :
++                           lc->cmd == LC_VERSION_MIN_TVOS ? 3 : 4, v->sdk, v->version);
++            }
++        }
++    } else {
++        const struct mach_header *nmh = mh ? (const struct mach_header *)(uintptr_t)mh
++                                           : dyld_image_header_containing_address((const void *)dispatch_once_f);
++        if (!nmh) return;
++        dyld_get_image_versions(nmh, ^(uint32_t platform, uint32_t sdk, uint32_t minos) { ver_add(r, platform, sdk, minos); });
++    }
++    for (uint32_t k = 0; k < rec.n; k++) {
++        uint64_t args[4] = {blk, rec.platform[k], rec.sdk[k], rec.minos[k]};
++        hao_call_guest(t, inv, args, 4);
++    }
++}
++
+ /* libmacho's implicit-main-executable functions, on the guest's header
+  * (same results as libmacho's: unslid addresses, as there). The
+  * deprecated *fromheader_64 calls are libmacho's own definitions of them. */
+@@ -1162,6 +1222,7 @@ static const struct { const char *name; hao_trap_fn fn; uint64_t arg; } fixed[]
+     {"__dyld_get_prog_image_header", trap_dyld_main, DY_PROG_HEADER}, {"__dyld_get_image_slide", trap_dyld_main, DY_SLIDE},
+     {"_dyld_image_path_containing_address", trap_dyld_main, DY_PATH_AT},
+     {"_dyld_image_header_containing_address", trap_dyld_main, DY_HEADER_AT},
++    {"_dyld_get_image_versions", trap_dyld_versions, 0},   /* GG-XCRUN-R1-versions */
+     {"_getsectbyname", trap_macho_main, MO_SECTBYNAME}, {"_getsegbyname", trap_macho_main, MO_SEGBYNAME},
+     {"_getsectdata", trap_macho_main, MO_SECTDATA}, {"_get_end", trap_macho_main, MO_END},
+     {"_get_etext", trap_macho_main, MO_ETEXT}, {"_get_edata", trap_macho_main, MO_EDATA},
+diff --git a/src/libval.c b/src/libval.c
+index b47f4f6..97c5fe1 100644
+--- a/src/libval.c
++++ b/src/libval.c
+@@ -331,6 +331,16 @@ bool hao_codesig_library_validated(const hao_codesig *cs)
+     return cs->platform != 0 || (cs->flags & (CS_RUNTIME | CS_REQUIRE_LV)) != 0;
+ }
+ 
++/* GG module A R2: is KEY true in the entitlements the signature seals? Read
++ * as s->dlv is: the XML form where there is one, else the DER form. */
++bool hao_codesig_entitled(const hao_codesig *cs, const char *key);
++bool hao_codesig_entitled(const hao_codesig *cs, const char *key)
++{
++    if (!cs->cd || !key) return false;
++    return cs->ents ? xml_true(cs->ents + 8, cs->ents_len - 8, key)
++                    : cs->der_ents && der_true(cs->der_ents + 8, cs->der_ents_len - 8, key);
++}
++
+ /* ------------------------------------------------ integrity of a slice */
+ 
+ typedef struct { uint64_t off, end; } hao_range;   /* slice offsets [off, end) */
+diff --git a/src/main.c b/src/main.c
+index 6c2ac17..78a719e 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -884,6 +884,129 @@ static bool cli_app_injected(char **envp)
+  * guest's signature on that descriptor (guest_sig.c) and loads the image
+  * from it. Stage 1 checks nothing.
+  */
++/* GG module A R2: would dyld keep DYLD_* natively for the program in fd?
++ * Natively AMFI removes them from a restricted process (set-ID, SF_RESTRICTED,
++ * CS_RESTRICT, a __RESTRICT segment in the main executable) and from one under
++ * the hardened runtime (CS_RUNTIME) whose signature does not carry
++ * com.apple.security.cs.allow-dyld-environment-variables. Read here from the
++ * guest's own load commands and signature, through the one signature reader
++ * (hao_codesig_parse, libval.c). Every arm64 slice of the file must allow it;
++ * anything unsigned, unread or malformed refuses. The identity the security
++ * mechanisms use is not touched: this only decides whether carried text is
++ * handed back to the guest's getenv. */
++#include <mach-o/fat.h>
++bool hao_codesig_entitled(const hao_codesig *cs, const char *key);
++#define GG_CS_RESTRICT 0x800u
++#define GG_CS_RUNTIME 0x10000u
++#define GG_DYLD_ENT "com.apple.security.cs.allow-dyld-environment-variables"
++static bool gg_slice_allows_dyld(int fd, uint64_t off, uint64_t size)
++{
++    struct mach_header_64 mh;
++    if (size < sizeof mh || pread(fd, &mh, sizeof mh, (off_t)off) != (ssize_t)sizeof mh) return false;
++    if (mh.magic != MH_MAGIC_64 || mh.cputype != CPU_TYPE_ARM64) return false;
++    if (!mh.sizeofcmds || mh.sizeofcmds > (1u << 20) || sizeof mh + (uint64_t)mh.sizeofcmds > size) return false;
++    uint8_t *cmds = malloc(mh.sizeofcmds);
++    if (!cmds) return false;
++    bool ok = pread(fd, cmds, mh.sizeofcmds, (off_t)(off + sizeof mh)) == (ssize_t)mh.sizeofcmds;
++    bool restricted = false;
++    uint32_t sig_off = 0, sig_size = 0;
++    for (uint32_t i = 0, q = 0; ok && i < mh.ncmds; i++) {
++        if (mh.sizeofcmds - q < sizeof(struct load_command)) { ok = false; break; }
++        const struct load_command *lc = (const void *)(cmds + q);
++        if (lc->cmdsize < sizeof *lc || lc->cmdsize > mh.sizeofcmds - q) { ok = false; break; }
++        if (lc->cmd == LC_SEGMENT_64 && lc->cmdsize >= sizeof(struct segment_command_64) &&
++            !strncmp(((const struct segment_command_64 *)(const void *)lc)->segname, "__RESTRICT", 16))
++            restricted = true;
++        if (lc->cmd == LC_CODE_SIGNATURE && lc->cmdsize >= sizeof(struct linkedit_data_command)) {
++            sig_off = ((const struct linkedit_data_command *)(const void *)lc)->dataoff;
++            sig_size = ((const struct linkedit_data_command *)(const void *)lc)->datasize;
++        }
++        q += lc->cmdsize;
++    }
++    free(cmds);
++    if (!ok || restricted || !sig_size || sig_size > (16u << 20) || (uint64_t)sig_off + sig_size > size) return false;
++    uint8_t *sb = malloc(sig_size);
++    if (!sb) return false;
++    hao_codesig cs;
++    char why[160];
++    memset(&cs, 0, sizeof cs);
++    ok = pread(fd, sb, sig_size, (off_t)(off + sig_off)) == (ssize_t)sig_size && hao_codesig_parse(sb, sig_size, &cs, why, sizeof why);
++    if (ok) ok = !(cs.flags & GG_CS_RESTRICT) && (!(cs.flags & GG_CS_RUNTIME) || hao_codesig_entitled(&cs, GG_DYLD_ENT));
++    free(sb);   /* cs points into sb: read above */
++    return ok;
++}
++
++static bool gg_guest_dyld_env_allowed(int fd)
++{
++    struct stat st;
++    uint32_t magic;
++    if (fstat(fd, &st) != 0 || st.st_size <= 0 || pread(fd, &magic, sizeof magic, 0) != (ssize_t)sizeof magic) return false;
++    uint64_t fsz = (uint64_t)st.st_size;
++    if (magic == MH_MAGIC_64) return gg_slice_allows_dyld(fd, 0, fsz);
++    if (magic != FAT_CIGAM && magic != FAT_CIGAM_64) return false;
++    struct fat_header fh;
++    if (pread(fd, &fh, sizeof fh, 0) != (ssize_t)sizeof fh) return false;
++    uint32_t n = __builtin_bswap32(fh.nfat_arch), narm = 0;
++    bool is64 = magic == FAT_CIGAM_64;
++    if (!n || n > 64) return false;
++    for (uint32_t k = 0; k < n; k++) {
++        uint64_t off, size;
++        int32_t cpu;
++        if (is64) {
++            struct fat_arch_64 fa;
++            if (pread(fd, &fa, sizeof fa, (off_t)(sizeof fh + k * sizeof fa)) != (ssize_t)sizeof fa) return false;
++            cpu = (int32_t)__builtin_bswap32((uint32_t)fa.cputype); off = __builtin_bswap64(fa.offset); size = __builtin_bswap64(fa.size);
++        } else {
++            struct fat_arch fa;
++            if (pread(fd, &fa, sizeof fa, (off_t)(sizeof fh + k * sizeof fa)) != (ssize_t)sizeof fa) return false;
++            cpu = (int32_t)__builtin_bswap32((uint32_t)fa.cputype); off = __builtin_bswap32(fa.offset); size = __builtin_bswap32(fa.size);
++        }
++        if (cpu != CPU_TYPE_ARM64) continue;
++        if (off > fsz || size > fsz - off) return false;
++        narm++;
++        if (!gg_slice_allows_dyld(fd, off, size)) return false;
++    }
++    return narm > 0;
++}
++
++/* GG module A. /usr/libexec/hao is SIP-restricted, so dyld removed every
++ * DYLD_* variable from this process's environment before main. A translated
++ * parent carries the DYLD_* entries of a routed exec as
++ * HAO_ROUTED_DYLD_<n>=<entry> (process_identity.c). They are always taken out
++ * of the environment here; when BIND holds (the carriers came with the
++ * HAO_ROUTED_PATH of the file this stage opened) and the guest itself would
++ * not be restricted natively (not set-ID, no SF_RESTRICTED flag, not a
++ * set-ID tier), each entry whose name the environment does not already hold
++ * is handed back as text for the guest's own getenv: a program that set
++ * DYLD_LIBRARY_PATH and re-executed itself (ld's libLTO relaunch) finds it,
++ * as it would natively. Nothing in hao loads from these variables, and
++ * native dyld read its configuration at launch. Returns how many it set. */
++static size_t routed_dyld_restore(bool bind, int fd)
++{
++    char **ev = *_NSGetEnviron();
++    const char *keep[64];
++    size_t nk = 0, w = 0;
++    for (size_t r = 0; ev && ev[r]; r++) {
++        if (strncmp(ev[r], "HAO_ROUTED_DYLD_", 16)) { ev[w++] = ev[r]; continue; }
++        const char *eq = strchr(ev[r], '=');
++        if (eq && nk < sizeof keep / sizeof *keep && !strncmp(eq + 1, "DYLD_", 5) && strchr(eq + 6, '=')) keep[nk++] = eq + 1;
++    }
++    if (ev) ev[w] = NULL;
++    if (!bind || !nk || hao_env_tier() == HAO_ENV_SETUGID) return 0;
++    struct stat st;
++    if (fstat(fd, &st) != 0 || (st.st_mode & (S_ISUID | S_ISGID)) || (st.st_flags & SF_RESTRICTED)) return 0;
++    if (!gg_guest_dyld_env_allowed(fd)) return 0;   /* R2: AMFI rule for __RESTRICT, CS_RESTRICT, hardened runtime */
++    size_t set = 0;
++    for (size_t k = 0; k < nk; k++) {
++        const char *eq = strchr(keep[k], '=');
++        char *name = strndup(keep[k], (size_t)(eq - keep[k]));
++        if (!name) continue;
++        if (!getenv(name) && setenv(name, eq + 1, 0) == 0) set++;
++        free(name);
++    }
++    return set;
++}
++
+ /* Capability, not authority: an older runtime's argument parser cannot
+  * consume the identity library's early routed-argument snapshot. */
+ const int hao_cli_routed_start_version = 1;
+@@ -1012,6 +1135,7 @@ int hao_cli_main(int argc, char **argv, char **envp)
+     unsetenv("HAO_ROUTED_PATH");
+     unsetenv("HAO_ROUTED_ARGV0");
+     if (original_arg) argv[0] = original_arg; /* process-lifetime argv storage */
++    if (routed_dyld_restore(original_arg != NULL && !arm_app, fd)) envp = *_NSGetEnviron();
+     if (arm_app) memcpy(hao_app_domain_root, app_root, strlen(app_root) + 1);
+     /* The kernel named this process after hao's file. Its long name (p_name:
+      * proc_name, proc_pidinfo's pbi_name) is settable, as setprogname does:
+diff --git a/src/process_identity.c b/src/process_identity.c
+index b1bb94e..2650022 100644
+--- a/src/process_identity.c
++++ b/src/process_identity.c
+@@ -836,6 +836,12 @@ char **hao_identity_exec_env(const char *path, char *const *envp, size_t *len)
+  * MAP_FAILED means the required handoff failed, with errno set. */
+ #define ROUTED_PATH "HAO_ROUTED_PATH="
+ #define ROUTED_ARGV0 "HAO_ROUTED_ARGV0="
++/* GG module A: DYLD_* entries of a routed exec's environment, carried as
++ * HAO_ROUTED_DYLD_<n>=<entry>. /usr/libexec/hao is SIP-restricted, so dyld
++ * removes DYLD_* from its environment before hao runs; stage 2 (main.c)
++ * hands the carried entries back to the guest's environment as text, bound
++ * to the same routed file as HAO_ROUTED_ARGV0. Nothing loads from them. */
++#define ROUTED_DYLD "HAO_ROUTED_DYLD_"
+ char **hao_identity_exec_env2(const char *path, char *const *argv, char *const *envp, size_t *len)
+ {
+     int saved = errno;
+@@ -844,19 +850,39 @@ char **hao_identity_exec_env2(const char *path, char *const *argv, char *const *
+         errno = saved;
+         return hao_identity_exec_env(path, envp, len);
+     }
+-    size_t n = 0;
+-    while (envp && envp[n]) n++;
++    size_t n = 0, nd = 0, dbytes = 0;
++    for (; envp && envp[n]; n++)
++        if (!strncmp(envp[n], "DYLD_", 5) && strchr(envp[n], '=')) {
++            size_t el = strnlen(envp[n], ARG_MAX);
++            if (el == ARG_MAX) { errno = E2BIG; return MAP_FAILED; }
++            nd++;
++            dbytes += sizeof ROUTED_DYLD + 20 + 1 + el + 1;   /* key, index digits, '=', entry, NUL */
++        }
+     size_t plen = strlen(canonical), alen = strnlen(argv[0], ARG_MAX);
+     if (alen == ARG_MAX || n > ARG_MAX / sizeof(char *)) { errno = E2BIG; return MAP_FAILED; }
+-    size_t bytes = (n + 4) * sizeof(char *) + sizeof ROUTED_PATH + plen + sizeof ROUTED_ARGV0 + alen;
++    size_t bytes = (n + nd + 4) * sizeof(char *) + sizeof ROUTED_PATH + plen + sizeof ROUTED_ARGV0 + alen + dbytes;
+     char **v = mmap(NULL, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+     if (v == MAP_FAILED) return MAP_FAILED;
+-    char *p = (char *)(v + n + 4);
++    char *p = (char *)(v + n + nd + 4);
+     size_t used = 0;
+     for (size_t k = 0; k < n; k++)
+         if (strncmp(envp[k], ROUTED_PATH, sizeof ROUTED_PATH - 1) &&
+             strncmp(envp[k], ROUTED_ARGV0, sizeof ROUTED_ARGV0 - 1) &&
++            strncmp(envp[k], ROUTED_DYLD, sizeof ROUTED_DYLD - 1) &&
+             strncmp(envp[k], TAG_KEY, sizeof TAG_KEY - 1)) v[used++] = envp[k];
++    for (size_t k = 0, i = 0; k < n; k++) {
++        if (strncmp(envp[k], "DYLD_", 5) || !strchr(envp[k], '=')) continue;
++        char digits[24];
++        size_t dn = 0;
++        size_t x = i++;
++        do { digits[dn++] = (char)('0' + x % 10); x /= 10; } while (x);
++        v[used++] = p;
++        memcpy(p, ROUTED_DYLD, sizeof ROUTED_DYLD - 1); p += sizeof ROUTED_DYLD - 1;
++        while (dn) *p++ = digits[--dn];
++        *p++ = '=';
++        size_t el = strlen(envp[k]);
++        memcpy(p, envp[k], el + 1); p += el + 1;
++    }
+     v[used++] = tag_on;
+     v[used++] = p;
+     memcpy(p, ROUTED_PATH, sizeof ROUTED_PATH - 1); p += sizeof ROUTED_PATH - 1;
+diff --git a/src/runtime.c b/src/runtime.c
+index 0769d18..c224a2a 100644
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -5345,8 +5345,14 @@ static void trap_guest_spawn(hao_thread *t, uint64_t address)
+         eligible = hao_spawn_generation(target);
+         unlock_loads();
+     }
++    /* GG-CORE-SPAWN-ARMPREF r1: an arm64 preference this host cannot honor,
++     * for a target whose x86_64 route runs its ARM code (spawn_pref.c) */
++    posix_spawnattr_t gg_host = NULL;
++    _Alignas(16) uint8_t gg_buf[256];
++    bool gg = !eligible && gg_spawn_arm_pref_host(hao_bridge_original((const void *)spawn),path,attr,&gg_host,gg_buf);
++    if (gg && hao_verbose) fprintf(stderr, "hao: posix_spawn %s: arm64 preference passed as x86_64 (hao route)\n", path);
+     errno = incoming_errno;
+-    int result = spawn(pid,eligible ? target : path,actions,attr,args,env);
++    int result = spawn(pid,eligible ? target : path,actions,gg ? &gg_host : attr,args,env);
+     int spawn_errno = errno;
+     if (eligible && result == EBADARCH) {
+         posix_spawnattr_t host;
+@@ -5361,6 +5367,30 @@ static void trap_guest_spawn(hao_thread *t, uint64_t address)
+     t->cpu.x[0] = (uint32_t)result;
+ }
+ 
++/* GG-CORE-SPAWN-ARMPREF r1: posix_spawnp, whose libsystem_c body calls
++ * posix_spawn inside the shared cache, out of reach of the trap above */
++static void trap_guest_spawnp(hao_thread *t, uint64_t address)
++{
++    typedef int (*spawn_fn)(pid_t *, const char *, const posix_spawn_file_actions_t *,
++                            const posix_spawnattr_t *, char *const [], char *const []);
++    spawn_fn spawnp = (spawn_fn)(uintptr_t)address;
++    pid_t *pid = (void *)(uintptr_t)t->cpu.x[0];
++    const char *file = (const void *)(uintptr_t)t->cpu.x[1];
++    const posix_spawn_file_actions_t *actions = (const void *)(uintptr_t)t->cpu.x[2];
++    const posix_spawnattr_t *attr = (const void *)(uintptr_t)t->cpu.x[3];
++    char *const *args = (void *)(uintptr_t)t->cpu.x[4], *const *env = (void *)(uintptr_t)t->cpu.x[5];
++    int incoming_errno = errno;
++    char resolved[PATH_MAX];
++    posix_spawnattr_t gg_host = NULL;
++    _Alignas(16) uint8_t gg_buf[256];
++    bool gg = attr && gg_spawnp_resolve(file,resolved) &&
++              gg_spawn_arm_pref_host(hao_bridge_original(dlsym(RTLD_DEFAULT,"posix_spawn")),resolved,attr,&gg_host,gg_buf);
++    if (gg && hao_verbose) fprintf(stderr, "hao: posix_spawnp %s: arm64 preference passed as x86_64 (hao route)\n", resolved);
++    errno = incoming_errno;
++    int result = spawnp(pid,file,actions,gg ? &gg_host : attr,args,env);
++    t->cpu.x[0] = (uint32_t)result;
++}
++
+ static bool native_sym(void *h, const char *name, bool flat, uint64_t *addr)
+ {
+     const char *sym = name[0] == '_' ? name + 1 : name;
+@@ -5390,6 +5420,9 @@ static bool native_sym(void *h, const char *name, bool flat, uint64_t *addr)
+     if (!strcmp(name, "_posix_spawn") && hao_spawn_attr_abi(hao_bridge_original(p))) {
+         *addr = hao_trap_address(name, trap_guest_spawn, (uint64_t)(uintptr_t)p);
+         hao_bridge_bind_trap(name, HAO_BRS_TRAP);
++    } else if (!strcmp(name, "_posix_spawnp") && hao_spawn_attr_abi(hao_bridge_original(dlsym(RTLD_DEFAULT, "posix_spawn")))) {
++        *addr = hao_trap_address(name, trap_guest_spawnp, (uint64_t)(uintptr_t)p);
++        hao_bridge_bind_trap(name, HAO_BRS_TRAP);
+     } else if (hao_bridge_trap_at((uint64_t)(uintptr_t)p, &trap) > 0) {
+         if (hao_verbose > 1) fprintf(stderr, "hao: %s -> trap %#llx (another name of its function)\n", name, (unsigned long long)trap);
+         hao_bridge_bind_trap(name, HAO_BRS_TRAP);
+@@ -5458,6 +5491,25 @@ static bool guest_lookup(hao_image *im, const char *name, uint64_t *addr, int de
+     return false;
+ }
+ 
++/* GG-CORE-UNRESOLVED-DATA r1 (Golden Gate, GG-ISS-027). One rule for every binding
++ * path: two-level, flat and weak-definition imports (hao_resolve_import) and
++ * LC_LAZY_LOAD_DYLIB_INFO libraries (lazy_bind). A symbol whose address the guest
++ * uses as an object (an Objective-C class or metaclass, Swift class metadata) is
++ * nil when it cannot be bound, as dyld leaves the classes of a missing weak or
++ * lazily loaded library: code such as `if ([TapToRadarService class])` then takes
++ * its "not available" branch. A trap address would be dereferenced as a class
++ * (objc_opt_class, objc_msgSend, objc_readClassPair) and fault far from the cause
++ * (nsurlsessiond: TapToRadarKit, AppleInternal, absent on every retail Mac).
++ * Every other unresolved symbol keeps its named trap. */
++static uint64_t gg_unresolved_value(const char *name)
++{
++    size_t len = strlen(name);
++    if (!strncmp(name, "_OBJC_CLASS_$_", 14) || !strncmp(name, "_OBJC_METACLASS_$_", 18) ||
++        (!strncmp(name, "_$s", 3) && len > 5 && !strcmp(name + len - 2, "CN")))
++        return 0;
++    return unresolved_trap(name);
++}
++
+ uint64_t hao_resolve_import(hao_image *img, int ordinal, const char *name, bool weak, bool *found)
+ {
+     uint64_t a = 0;
+@@ -5499,6 +5551,10 @@ unresolved:
+     *found = false;
+     unlock_loads();
+     if (weak) return 0;
++    /* GG-CORE-STUB-BINDER-QUIET r1: dyld_stub_binder is the classic lazy-binding helper. Legacy lazy
++     * pointers are resolved eagerly (macho.c), so no guest call ever reaches it: bind it to its named
++     * trap without the stderr line, which only broke the captured output of scripts (GG-ISS-030). */
++    if (!strcmp(name, "dyld_stub_binder")) return unresolved_trap(name);
+     fprintf(stderr, "hao: unresolved import %s (ordinal %d) in %s\n", name, ordinal, img->path);
+     /* A missing class is nil, as for a missing weak import: guest messages to
+      * it return zero, and the ObjC registration ignores the image's classes
+@@ -5506,12 +5562,7 @@ unresolved:
+      * A trap address here would be dereferenced as a class (objc_readClassPair
+      * reads superclass->data) and fault. Swift class metadata ("$s...CN") is
+      * what Swift subclasses and extensions (categories) point at. */
+-    size_t len = strlen(name);
+-    if (!strncmp(name, "_OBJC_CLASS_$_", 14) || !strncmp(name, "_OBJC_METACLASS_$_", 18) ||
+-        (!strncmp(name, "_$s", 3) && len > 5 && !strcmp(name + len - 2, "CN")))
+-        return 0;
+-    /* A call lands in a trap that names the symbol instead of jumping to 0. */
+-    return unresolved_trap(name);
++    return gg_unresolved_value(name);   /* GG-CORE-UNRESOLVED-DATA r1 */
+ out:
+     /* Two-level imports already have a dependency edge. Record actual flat
+      * guest providers too, so a later failed cycle cannot leave a bound
+@@ -5833,6 +5884,9 @@ static bool local_only_image(const hao_image *im)
+     }
+     return local;
+ }
++#define GG_XCRUN_PROVIDER "/Library/Developer/CommandLineTools/usr/lib/libxcrun.dylib"
++#define GG_XCRUN_SYMBOL "xcrun_main"
++#define GG_XCRUN_ENCODING "v^ci^^c^c" /* void(const char *, int, char **, const char *) */
+ static int bundle_sym(void *handle, const char *name, bool guest_caller, void **result)
+ {
+     lock_loads();
+@@ -5867,7 +5921,17 @@ static int bundle_sym(void *handle, const char *name, bool guest_caller, void **
+      * (trap_cfbundle_fn) return to it: a guest caller too. */
+     hao_thread *self = hao_current_peek();
+     if (self && self->guest_bundle_lookup) guest_caller = true;
+-    if (found && !guest_caller && hao_image_for_code(address)) found = false;
++    /* GG-XCRUN-R1: one exact typed native entry for the Apple CLT's xcrun_main, the only untyped C export a
++     * native caller (the Intel xcrun shim) is given. Provider path, symbol and verified image are pinned and the
++     * signature is the demonstrated ABI void(const char *, int, char **, const char *). Every other untyped
++     * guest export stays refused below; an entry that cannot be made exactly leaves the refusal in place. */
++    bool gg_typed = false;
++    if (found && !guest_caller && h && name && !strcmp(name, GG_XCRUN_SYMBOL) && !strcmp(h->image->path, GG_XCRUN_PROVIDER) &&
++        h->image->cdhash_type && hao_is_guest_function(address)) {
++        uint64_t entry = hao_guest_entry_for_exact_sig(address, GG_XCRUN_ENCODING);
++        if (entry) { address = entry; gg_typed = true; }
++    }
++    if (found && !guest_caller && !gg_typed && hao_image_for_code(address)) found = false;
+     *result = found ? (void *)(uintptr_t)address : NULL;
+     unlock_loads();
+     return found;
+@@ -5968,7 +6032,7 @@ static int lazy_bind(hao_image *img, const uint8_t *b, uint32_t size)
+                                   : h != MISSING_DEP && (interposed(name, &a, true) || native_sym(h, name, true, &a)));
+         if (!ok) {
+             if (h != MISSING_DEP) fprintf(stderr, "hao: unresolved lazy import %s from %s in %s\n", name, lib, img->path);
+-            a = unresolved_trap(name);
++            a = gg_unresolved_value(name);   /* GG-CORE-UNRESOLVED-DATA r1: same rule as eager binds */
+         }
+         if (provisional_lazy_provider(hao_image_for_addr(a))) {
+             result = HAO_LAZY_DEFERRED;
+diff --git a/src/spawn_pref.c b/src/spawn_pref.c
+index 24c5276..8ad3ab5 100644
+--- a/src/spawn_pref.c
++++ b/src/spawn_pref.c
+@@ -73,6 +73,7 @@ bool hao_spawn_host_attr(const void *original, const posix_spawnattr_t *guest, p
+ #include <sys/mman.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
++#include <stdlib.h>
+ 
+ #define GENERATIONS "/private/var/db/hao-spawn-generations/"
+ #define SAFE_OPEN (O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_CLOFORK | O_NONBLOCK)
+@@ -241,3 +242,133 @@ out:
+     close(fd);
+     return ok;
+ }
++
++/* ---- GG-CORE-SPAWN-ARMPREF r1 (Golden Gate, GG-ISS-029)
++ * A guest that asks posix_spawn for the arm64 slice (posix_spawnattr_setbinpref_np
++ * or _setarchpref_np with CPU_TYPE_ARM64, as the CLT python3 launcher, arch,
++ * xpcproxy, atos, vmmap... do) names the architecture it runs in. This host's
++ * kernel can never honor that preference: it returns EBADARCH without exec'ing,
++ * whatever the target. The ARM code of such a target runs here through the
++ * x86_64 route (HaoExec for an ARM-only Mach-O, hao's front-end slice in a fat
++ * one), which is what the guest asked for. So, before the call and for every
++ * spawn entry point that reaches here, a preference list with no entry this
++ * host can honor and at least one ARM64 entry is passed with each ARM64 entry
++ * replaced by x86_64 - only when the target (or its "#!" interpreter) is one
++ * whose x86_64 route runs ARM code through hao. A target with a native x86_64
++ * slice, an x86-only target, or a list the host can already honor keep the
++ * caller's attributes and the kernel's answer. No allocation: OUT points to the
++ * caller's 256-byte buffer, a shallow copy whose pointer fields are shared and
++ * must not be destroyed. */
++static bool gg_links_hao(int fd, uint64_t off, uint64_t fsize)
++{
++    struct mach_header_64 mh;
++    if (off > fsize || fsize - off < sizeof mh || pread(fd, &mh, sizeof mh, (off_t)off) != (ssize_t)sizeof mh ||
++        mh.magic != MH_MAGIC_64 || mh.cputype != CPU_TYPE_X86_64 || mh.sizeofcmds > (1u << 20) ||
++        fsize - off - sizeof mh < mh.sizeofcmds) return false;
++    uint8_t cmds[32768];
++    size_t len = mh.sizeofcmds < sizeof cmds ? mh.sizeofcmds : sizeof cmds;
++    if (pread(fd, cmds, len, (off_t)(off + sizeof mh)) != (ssize_t)len) return false;
++    const uint8_t *lc = cmds, *end = cmds + len;
++    for (uint32_t i = 0; i < mh.ncmds && end - lc >= (long)sizeof(struct load_command); i++) {
++        const struct load_command *c = (const void *)lc;
++        if (c->cmdsize < sizeof *c || c->cmdsize > (uint64_t)(end - lc)) break;
++        if ((c->cmd == LC_LOAD_DYLIB || c->cmd == LC_LOAD_WEAK_DYLIB || c->cmd == LC_REEXPORT_DYLIB ||
++             c->cmd == LC_LAZY_LOAD_DYLIB || c->cmd == LC_LOAD_UPWARD_DYLIB) && c->cmdsize > sizeof(struct dylib_command)) {
++            uint32_t at = ((const struct dylib_command *)c)->dylib.name.offset;
++            if (at < c->cmdsize) {
++                const char *nm = (const char *)lc + at;
++                size_t nl = strnlen(nm, c->cmdsize - at);
++                if (nl >= 12 && !memcmp(nm + nl - 12, "libhao.dylib", 12) && (nl == 12 || nm[nl - 13] == '/')) return true;
++            }
++        }
++        lc += c->cmdsize;
++    }
++    return false;
++}
++
++/* PATH runs ARM code through hao when exec'd with an x86_64 preference. */
++static bool gg_arm_routed(const char *path, int depth)
++{
++    int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK);
++    if (fd < 0) return false;
++    bool r = false;
++    struct stat st;
++    uint8_t h[1024];
++    ssize_t n = fstat(fd, &st) == 0 && S_ISREG(st.st_mode) ? pread(fd, h, sizeof h, 0) : -1;
++    uint32_t magic = 0;
++    if (n >= 4) memcpy(&magic, h, 4);
++    if (n >= 3 && h[0] == '#' && h[1] == '!') {
++        if (depth == 0) {
++            char ip[sizeof h];
++            ssize_t k = 2, j = 0;
++            while (k < n && (h[k] == ' ' || h[k] == '\t')) k++;
++            while (k < n && h[k] != ' ' && h[k] != '\t' && h[k] != '\n' && h[k]) ip[j++] = (char)h[k++];
++            ip[j] = 0;
++            if (j && k < n) r = gg_arm_routed(ip, 1);
++        }
++    } else if (n >= (ssize_t)sizeof(struct mach_header_64) && magic == MH_MAGIC_64) {
++        r = ((const struct mach_header_64 *)(const void *)h)->cputype == CPU_TYPE_ARM64;
++    } else if (n >= (ssize_t)sizeof(struct fat_header) && (magic == FAT_CIGAM || magic == FAT_CIGAM_64)) {
++        uint32_t na = OSSwapBigToHostInt32(((const struct fat_header *)(const void *)h)->nfat_arch);
++        uint64_t esz = magic == FAT_CIGAM_64 ? sizeof(struct fat_arch_64) : sizeof(struct fat_arch);
++        bool arm = false, x86 = false, x86hao = false;
++        for (uint32_t k = 0; k < na && sizeof(struct fat_header) + (k + 1) * esz <= (uint64_t)n; k++) {
++            const uint8_t *a = h + sizeof(struct fat_header) + k * esz;
++            uint32_t cpu;
++            uint64_t o;
++            if (magic == FAT_CIGAM_64) {
++                const struct fat_arch_64 *x = (const void *)a;
++                cpu = OSSwapBigToHostInt32((uint32_t)x->cputype); o = OSSwapBigToHostInt64(x->offset);
++            } else {
++                const struct fat_arch *x = (const void *)a;
++                cpu = OSSwapBigToHostInt32((uint32_t)x->cputype); o = OSSwapBigToHostInt32(x->offset);
++            }
++            if (cpu == CPU_TYPE_ARM64) arm = true;
++            else if (cpu == CPU_TYPE_X86_64) { x86 = true; x86hao = gg_links_hao(fd, o, (uint64_t)st.st_size); }
++        }
++        r = arm && (!x86 || x86hao);
++    }
++    close(fd);
++    return r;
++}
++
++bool gg_spawn_arm_pref_host(const void *original, const char *path, const posix_spawnattr_t *attr,
++                            posix_spawnattr_t *out, void *buf256)
++{
++    if (!path || !attr || !*attr || !hao_spawn_attr_abi(original) || malloc_size(*attr) != 256) return false;
++    cpu_type_t t[4] = {0};
++    cpu_subtype_t s[4] = {0};
++    size_t n = 0;
++    if (posix_spawnattr_getarchpref_np(attr, 4, t, s, &n) || n > 4) return false;
++    size_t k = 0;
++    bool arm = false;
++    for (; k < n && t[k]; k++) {
++        if (t[k] == CPU_TYPE_ANY || t[k] == CPU_TYPE_X86_64 || t[k] == CPU_TYPE_X86) return false;   /* honored here */
++        if (t[k] == CPU_TYPE_ARM64) { arm = true; t[k] = CPU_TYPE_X86_64; }
++    }
++    if (!arm || !gg_arm_routed(path, 0)) return false;
++    memcpy(buf256, *attr, 256);
++    *out = buf256;
++    size_t actual = 0;
++    return !posix_spawnattr_setbinpref_np(out, k, t, &actual) && actual == k;
++}
++
++/* posix_spawnp's file as libsystem_c resolves it: as given with a '/', else the
++ * first executable regular file along PATH (default path when unset). */
++bool gg_spawnp_resolve(const char *file, char path[PATH_MAX])
++{
++    if (!file || !*file) return false;
++    if (strchr(file, '/')) return strlcpy(path, file, PATH_MAX) < PATH_MAX;
++    const char *p = getenv("PATH");
++    if (!p) p = "/usr/bin:/bin:/usr/sbin:/sbin";
++    while (*p) {
++        const char *e = strchr(p, ':');
++        size_t dl = e ? (size_t)(e - p) : strlen(p);
++        int w = dl ? snprintf(path, PATH_MAX, "%.*s/%s", (int)dl, p, file) : snprintf(path, PATH_MAX, "%s", file);
++        struct stat st;
++        if (w > 0 && w < PATH_MAX && !access(path, X_OK) && !stat(path, &st) && S_ISREG(st.st_mode)) return true;
++        if (!e) break;
++        p = e + 1;
++    }
++    return false;
++}
+diff --git a/src/spawn_pref.h b/src/spawn_pref.h
+index 0d710d3..f4411c3 100644
+--- a/src/spawn_pref.h
++++ b/src/spawn_pref.h
+@@ -6,3 +6,8 @@ bool hao_spawn_attr_abi(const void *original);
+ bool hao_spawn_host_attr(const void *original, const posix_spawnattr_t *guest, posix_spawnattr_t *out);
+ bool hao_spawn_generation(const char *path);
+ void hao_spawn_process_start(void);
++/* GG-CORE-SPAWN-ARMPREF r1 */
++bool gg_spawn_arm_pref_host(const void *original, const char *path, const posix_spawnattr_t *attr,
++                            posix_spawnattr_t *out, void *buf256);
++#include <limits.h>
++bool gg_spawnp_resolve(const char *file, char path[PATH_MAX]);
+diff --git a/src/swiftcc.c b/src/swiftcc.c
+index effb5fc..9be172c 100644
+--- a/src/swiftcc.c
++++ b/src/swiftcc.c
+@@ -1020,7 +1020,7 @@ uint64_t hao_swift_async_extend_result(uint64_t target, uint64_t x0)
+ typedef struct genres {
+     uint64_t native;
+     char *context;          /* the entity's context, "Swift.ThrowingTaskGroup.Iterator" */
+-    char result[8];         /* G? mangled: "xSg", "q_Sg", "q0_Sg", ... */
++    char result[8];         /* G? mangled: "xSg", "q_Sg", "q0_Sg", ...; a bare G (GG-CORE-GENRES-BARE r1): "x", "q_", ... */
+     uint8_t is_async, throwing;
+     int8_t self_reg;        /* -2 not found yet, -1 none, 0-7 x0-x7, 20 x20 */
+     /* a module-level generic function: its formal parameters' registers and generic parameters (ngen 0: a method) */
+@@ -1071,6 +1071,12 @@ static const char *genres_function_result(const char *open, bool *throwing)
+     return !strncmp(q, " -> ", 4) ? q + 4 : NULL;
+ }
+ 
++/* "A".."L" alone: a bare depth-0 parameter's index, else -1 (GG-CORE-GENRES-BARE r1) */
++static int genres_param_bare(const char *t)
++{
++    return t[0] >= 'A' && t[0] <= 'L' && !t[1] ? t[0] - 'A' : -1;
++}
++
+ /* "A?" or "Swift.Optional<A>", A..L: the parameter's index, else -1 */
+ static int genres_param(const char *t)
+ {
+@@ -1079,8 +1085,33 @@ static int genres_param(const char *t)
+     return -1;
+ }
+ 
++static bool genres_demangled(const char *d, char *context, size_t n, int *param, bool *throwing, bool bare);
++
+ /* Parse a demangled entity (tests/host/bridge.c checks the spellings) */
+ bool hao_swift_genres_demangled(const char *d, char *context, size_t n, int *param, bool *throwing)
++{
++    return genres_demangled(d, context, n, param, throwing, false);
++}
++
++/* GG-CORE-GENRES-BARE r1: the same entities whose result is a bare depth-0
++ * parameter ("... async [throws] -> A", "....getter : B"). A native generic
++ * method builds such a result with the native witnesses of the parameter's
++ * type too: when that type is itself an Optional (or holds one inline) and
++ * native code made its empty case (a witness, `nil` of an
++ * ExpressibleByNilLiteral parameter, an Optional the callee unwrapped into
++ * it), the value in the guest's storage carries x86_64's encoding. Bound
++ * only for ASYNC callees: synchronous ones of a generic context are the
++ * generic-call path's (gencall, hao_swift_gencall_*), which converts bare
++ * parameter results already. The conversion is the same walk as for G?
++ * (hao_swift_native_result_to_guest): driven by the instantiated type, so a
++ * value whose type has no differing encoding is never touched, and a live
++ * payload stays as it is (tests/host/bridge.c, GG-GENRES-R1 probe). */
++bool hao_swift_genres_bare_demangled(const char *d, char *context, size_t n, int *param, bool *throwing)
++{
++    return genres_demangled(d, context, n, param, throwing, true);
++}
++
++static bool genres_demangled(const char *d, char *context, size_t n, int *param, bool *throwing, bool bare)
+ {
+     *throwing = false;
+     if (!strncmp(d, "static ", 7)) d += 7;
+@@ -1098,7 +1129,8 @@ bool hao_swift_genres_demangled(const char *d, char *context, size_t n, int *par
+     for (const char *p = d; p < end; p++) if (*p == '.') dot = p;
+     if (!dot || dot == d || (size_t)(dot - d) >= n) return false;
+     for (const char *p = d; p < dot; p++) if (*p == '<' || *p == ' ' || *p == '(') return false;
+-    if ((*param = genres_param(t)) < 0) return false;
++    if (bare) for (const char *p = dot + 1; p < end; p++) if (*p == '<' || *p == ' ') return false;   /* name<A>: a module-level function's */
++    if ((*param = bare ? genres_param_bare(t) : genres_param(t)) < 0) return false;
+     memcpy(context, d, (size_t)(dot - d));
+     context[dot - d] = 0;
+     return true;
+@@ -1755,6 +1787,14 @@ static bool gc_bind_context(genres *g, const char *sym)
+     return s->nlend || s->result;
+ }
+ 
++/* a bare parameter (GG-CORE-GENRES-BARE r1): "x", "q_", "q0_", ... */
++static void genres_mangle_bare(char out[8], int index)
++{
++    if (index == 0) snprintf(out, 8, "x");
++    else if (index == 1) snprintf(out, 8, "q_");
++    else snprintf(out, 8, "q%d_", index - 2);
++}
++
+ static void genres_mangle(char out[8], int index)
+ {
+     /* Mangling.rst: 'x' is depth 0 index 0, 'q' INDEX for index N+1 (INDEX: '_' for 0, NATURAL '_' for N+1) */
+@@ -1857,6 +1897,7 @@ bool hao_swift_genres_bind(uint64_t native, const char *sym, bool is_async)
+     bool parsed = false;
+     /* a module-level generic function first: its "Module.name<A>" would read as a method of a type Module */
+     uint8_t params[8] = {0};
++    bool bare = false;   /* GG-CORE-GENRES-BARE r1 */
+     hao_gencall_shape shape;
+     genres gtmp;
+     bool gc = false;
+@@ -1881,6 +1922,9 @@ bool hao_swift_genres_bind(uint64_t native, const char *sym, bool is_async)
+     } else {
+         ngen = 0;
+         parsed = hao_swift_genres_demangled(d, context, sizeof context, &param, &throwing);
++        /* GG-CORE-GENRES-BARE r1: an async method or getter whose result is a bare parameter */
++        if (!parsed && is_async && hao_swift_genres_bare_demangled(d, context, sizeof context, &param, &throwing))
++            parsed = bare = true;
+     }
+     demangled_free(d, buf);
+     if (!parsed) return false;
+@@ -1901,7 +1945,8 @@ bool hao_swift_genres_bind(uint64_t native, const char *sym, bool is_async)
+         memcpy(g->params, params, sizeof params);
+         g->sym = own;
+         g->type_start = own + (ftype - sym);
+-    } else genres_mangle(g->result, param);
++    } else if (bare) genres_mangle_bare(g->result, param);
++    else genres_mangle(g->result, param);
+     g->is_async = is_async;
+     g->throwing = throwing;
+     g->self_reg = -2;
+diff --git a/tests/host/bridge.c b/tests/host/bridge.c
+index c11e97f..3909259 100644
+--- a/tests/host/bridge.c
++++ b/tests/host/bridge.c
+@@ -61,6 +61,9 @@ static void *reader(void *arg)
+ /* Exercise the frame assembled by the signatureless callback entry. A guest
+  * trap observes its register file before any guest instruction changes it. */
+ extern uint64_t hao_callback(hao_cb_frame *frame);
++/* GG-CORE-GENRES-BARE r1 (swiftcc.c): declared here, not in hao/runtime.h, so that the candidate
++ * rebuilds swiftcc.o alone instead of every object that includes the header */
++extern bool hao_swift_genres_bare_demangled(const char *d, char *context, size_t n, int *param, bool *throwing);
+ 
+ static void capture_args(hao_thread *t, uint64_t output)
+ {
+@@ -329,6 +332,36 @@ int main(int argc, char **argv)
+     }
+     printf("genres     %s  native generic results G? from demangled entities%s\n", gmis ? "FAIL" : "PASS", gfirst);
+     if (gmis) fail = 1;
++    /* GG-CORE-GENRES-BARE r1: bare parameter results (bound for async callees only, swiftcc.c) */
++    static const struct { const char *d, *context; int param; bool throwing; } bares[] = {
++        {"SharingCore.SFProgressTask.finalValue.getter : B", "SharingCore.SFProgressTask", 1, false},
++        {"GGGen.Box.finalValue.getter : A", "GGGen.Box", 0, false},
++        {"GGGen.Box.value() async throws -> A", "GGGen.Box", 0, true},
++        {"GGGen.Box.pair() async -> (A, B)", NULL, 0, false},                              /* a tuple */
++        {"GGGen.Box.opt() async -> Swift.Optional<A>", NULL, 0, false},                    /* G?: the existing rule */
++        {"GGGen.Box.arr() async -> [A]", NULL, 0, false},
++        {"GGGen.Box.int() async -> Swift.Int", NULL, 0, false},
++        {"Swift.Set.Iterator.next() -> A.Element", NULL, 0, false},                        /* an associated type */
++        {"(extension in Swift):Swift.Task< where B == Swift.Error>.value.getter : A", NULL, 0, false},
++        {"Swift.withCheckedContinuation<A>(isolation: isolated Swift.Optional<Swift.Actor>, function: Swift.String, "
++         "_: (Swift.CheckedContinuation<A, Swift.Never>) -> ()) async -> A", NULL, 0, false},
++        {"closure #1 () async -> A in GGGen.Box.value() async throws -> A", NULL, 0, false},
++    };
++    int gbmis = 0;
++    char gbfirst[200] = "";
++    for (size_t k = 0; k < sizeof bares / sizeof *bares; k++) {
++        char ctx[256];
++        int param = -1;
++        bool thr = false, ok = hao_swift_genres_bare_demangled(bares[k].d, ctx, sizeof ctx, &param, &thr);
++        bool want = bares[k].context != NULL;
++        if (ok != want || (ok && (strcmp(ctx, bares[k].context) || param != bares[k].param || thr != bares[k].throwing)))
++            if (!gbmis++) snprintf(gbfirst, sizeof gbfirst, ": %s", bares[k].d);
++        /* the G? rule must not take them */
++        if (want && hao_swift_genres_demangled(bares[k].d, ctx, sizeof ctx, &param, &thr) && !gbmis++)
++            snprintf(gbfirst, sizeof gbfirst, " (G? rule took): %s", bares[k].d);
++    }
++    printf("genresbare %s  native generic results, bare parameter (GG-CORE-GENRES-BARE r1)%s\n", gbmis ? "FAIL" : "PASS", gbfirst);
++    if (gbmis) fail = 1;
+     /* protocol requirements' dispatch thunks whose result is A.Assoc? (libswiftCore, libswift_Concurrency) */
+     static const struct { const char *d, *proto, *assoc; bool throwing; } thunks[] = {
+         {"dispatch thunk of Swift.AsyncIteratorProtocol.next(isolation: isolated Swift.Optional<Swift.Actor>) async "
+-- 
+2.56.1
+

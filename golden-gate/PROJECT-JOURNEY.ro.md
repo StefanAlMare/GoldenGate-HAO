@@ -8,7 +8,7 @@
 
 Versiuni mai noi de macOS pe calculatoare Intel, cu un obiectiv clar: un sistem care să poată evolua în continuare.
 
-**Etapa actuală: Build E / R4 · macOS 27.2.1 · Dezvoltare experimentală**
+**Etapa actuală: Build E / R6E · macOS 27.2.1 · Dezvoltare experimentală**
 
 [**ENGLISH**](PROJECT-JOURNEY.md) &nbsp; | &nbsp; **ROMÂNĂ**
 
@@ -35,11 +35,13 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 <!-- GG:LATEST:START -->
 ## Ultima realizare
 
-![Realizări fizice recente](images/project/milestone-20261208-ro.svg)
+![Primul boot Core 2](images/project/core2-milestone-20261209-ro.svg)
 
-**8 decembrie 2026 — progres pe MacBook Pro Mid 2012.** Pâlpâirea NVIDIA remediată în domeniul testat; monitor extern direct stabil, orientarea comenzilor corectată, compilarea Xcode din interfața grafică recuperată. Montarea exFAT păstrată, BOOTCAMP NTFS read-write demonstrat prin integrarea macFUSE. Telefonia prin iPhone confirmată de proprietar.
+**9 decembrie — Core 2:** boot fizic pe Q9300 și GTX 780 Ti, fără AVX nativ; 58/58 probe runtime sub Tahoe. [Dosar separat Core 2](core2/README.ro.md).
 
-[Checkpoint fizic](build-e/CHECKPOINT-20261208-R4.ro.md) · [Surse și dovezi](build-e/r4-source/README.ro.md) · [Registrul complet](governance/ISSUES.ro.md).
+![Realizări MBP9,1](images/project/milestone-20261209-ro.svg)
+
+**9 decembrie — MBP9,1:** Safari Configurări, straturi Vremea, icoane/widgeturi, Spotlight delimitat, fundal/cameră și icoane Xcode recuperate în domeniul raportat. [Checkpoint R6E](build-e/CHECKPOINT-20261209-R6E.ro.md) · [Surse și dovezi](build-e/r6e-source/README.ro.md).
 
 <!-- GG:LATEST:END -->
 
@@ -68,7 +70,7 @@ De aici vine importanța dezvoltării actuale. Obiectivul este o instalare simpl
 
 ## Evoluția dezvoltării
 
-![Cele cinci etape principale de dezvoltare Golden Gate](images/project/timeline-ro.svg)
+![Evoluția A–E](images/project/build-journey-ro.svg)
 
 ### Build A — Primul desktop
 
@@ -119,6 +121,16 @@ Actualizare HAO e0422273 cu reparațiile proprii reconciliate; 3E52E2F0 boot și
 ### 8 decembrie — R4
 
 Două porniri fizice. Coerența bufferelor GPU, orientarea comenzilor și compilarea Xcode îmbunătățite fără schimbarea runtime-ului. [Dosar](build-e/CHECKPOINT-20261208-R4.ro.md).
+
+### 9 decembrie — R6E
+
+Providerul Metal în cache elimină regresia icoanelor; corecția interpunerii WithObserver recuperează fundalul și camera. Safari, straturile Vremea, Spotlight și icoanele Xcode acceptate delimitat. [Dovezi](build-e/CHECKPOINT-20261209-R6E.ro.md).
+
+## A doua platformă — Core 2 Hackintosh
+
+![Evoluția Core 2](images/project/core2-journey-ro.svg)
+
+[Dosar Core 2](core2/README.ro.md) · [Cronologie](core2/CHRONOLOGY.ro.md) · [Surse Penryn](core2/SOURCE-STATUS.ro.md).
 
 ## Galerie foto
 

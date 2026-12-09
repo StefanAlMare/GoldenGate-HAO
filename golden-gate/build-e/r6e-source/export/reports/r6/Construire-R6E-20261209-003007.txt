@@ -1,0 +1,77 @@
+[00:30:07] GG_R6E_CONSTRUIRE start 2026-12-09 00:30:07  dosar: /Users/USER/Desktop/Golden/GG-R6C/run-r6e-20261209-003007
+[00:30:07] === 1. intrări
+[00:30:09]   adaptor R6C ea40049d / 41549E3B-0827-3DEF-97D0-D34DD7CA1F39 (din R6C-Adaptor-20261208-203708-reevaluare.txt), semnătură OK; producătorul R7R4 și familia instalată prezente; liber 190 GB
+[00:30:09]   parola de administrator (o singură dată; folosită doar la pasul 4, împachetarea):
+[00:30:26]   vederea de sistem din construirea R6D (citită de pe MacBook la 22:51): 26B131, dyld 2fc4e0d5 identic cu R7R4; MacBook-ul nu e necesar
+[00:30:26] === 2. construire (producătorul R7R4, unelte gazdă R7R4 refolosite, + etapa NATIVE-EXPORTS FĂRĂ WithObserver, fără interpunerea WithObserver; ~35 min)
+[00:30:27]   GG R6E: etapa GG-ISS042 FĂRĂ _MTLCopyAllDevicesWithObserver (exporturile Metal → adaptorul 41549E3B-0827-3DEF-97D0-D34DD7CA1F39) legată după conformance; interpunerea WithObserver va fi scoasă la prepare
+[00:30:27]   Read cache and selected providers
+[00:31:42]   GG R6E: interpunerea _MTLCopyAllDevicesWithObserver scoasă (3 cârlige → 2: _MTLCopyAllDevices, _MTLCreateSystemDefaultDevice)
+[00:33:17]   emit
+[00:38:51]   GG R5B: unelte gazdă R7R4 refolosite (fără reconstruire)
+[00:39:03]   tables
+[00:41:04]   bootstrap
+[00:41:58]   package
+[00:41:59]   GG R5B: rețeta globală normalizată (3 bazine de nume goale omise)
+[00:41:59]   assemble
+[00:44:27]   Rebuild Swift conformance lookups
+[00:46:30]   GG ISS042: exporturi Metal redirecționate: _MTLCopyAllDevices, _MTLCreateSystemDefaultDevice; neacoperite: —
+[00:46:30]   Finish without prebuilt loaders
+[00:46:30]   no-loaders
+[00:48:07]   rebuilt_cache - /Users/USER/Desktop/Golden/GG-R6C/run-r6e-20261209-003007/family
+[00:48:08]   familie: 15 fișiere; 18 min de la start
+[00:48:08] === 3. verificarea familiei noi față de cea instalată (R7R4R1) + exporturile Metal (exact 2) + sloturile de interpunere (exact cele 24 R7R4)
+[00:48:23]   {
+[00:48:23]    "schema": 1,
+[00:48:23]    "kind": "GG-R5B/family-readback",
+[00:48:23]    "new": "/Users/USER/Desktop/Golden/GG-R6C/run-r6e-20261209-003007/family",
+[00:48:23]    "old": "/Users/USER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/family",
+[00:48:23]    "cache_uuid": {
+[00:48:23]     "old": "8b9def43660a3542b571a0fc6927bd84",
+[00:48:23]     "new": "65aaf8bcc21a34738d00c7d140f89b39"
+[00:48:23]    },
+[00:48:23]    "adapter": {
+[00:48:23]     "old_address": "0x7ff828048000",
+[00:48:23]     "new_address": "0x7ff828048000",
+[00:48:23]     "old_uuid": "bac8cc00a717302dbe1280dcc1524b96",
+[00:48:23]     "new_uuid": "41549e3b08273def97d0d34dd7ca1f39",
+[00:48:23]     "old_uuid_ok": true,
+[00:48:23]     "new_uuid_ok": true
+[00:48:23]    },
+[00:48:23]    "verdict": "PASS"
+[00:48:23]   }
+[00:48:23]   1_files_and_count {"old_images": 3946, "new_images": 3946, "subcaches": 8}
+[00:48:23]   2_apple_images {"count": 3945, "moved": [], "moved_count": 0, "uuid_changed": [], "uuid_changed_count": 0}
+[00:48:23]   3_apple_code {"sections": 7734, "bytes": 3624757644, "differences": [], "difference_count": 0}
+[00:48:23]   5_metal_slots {"count": 24, "bad": [], "sample": [{"symbol": "_MTLCopyAllDevices", "location": "0x7ffa405dc638", "slide_version": 2, "old": "0x7ff82804dc30", "recorded_old": "0x7ff82804dc30", "new": "0x7ff828057720", "expected_new": "0x7ff828057720"}, {"symbol": "_MTLCreateSystemDefaultDevice", "location": "0x7ffa405dc640", "slide_version": 2, "old": "0x7ff82804db50", "recorded_old": "0x7ff82804db50", "new": "0x7ff828057640", "expected_new": "0x7ff828057640"}]}
+[00:48:23]   6_metal_native_exports {"version": "GG-METAL-ABI-NATIVE-EXPORTS r1", "redirected": ["_MTLCopyAllDevices", "_MTLCreateSystemDefaultDevice"], "unchanged": 1533, "allowed_ranges": [{"what": "trie-ul de exporturi Metal", "address": "0x7ff880d7d348", "size": 46648}], "not_redirected": "_MTLCopyAllDevicesWithObserver"}
+[00:48:24]   GG_ISS042_READBACK=PASS
+[00:48:24]   7_interpose_slots {"edits": 24, "symbols": ["_MTLCopyAllDevices", "_MTLCreateSystemDefaultDevice"], "equals_reference": true, "observer_got_slots_identical": ["0x7ff840020a50", "0x7ffd4001e6d8", "0x7ffe40017bf8", "0x7ffe40017c00"]}
+[00:48:24]   GG_R6E_SLOTS=PASS
+[00:48:24]   GG_R6E_READBACK=PASS
+[00:48:24] === 4. os.dmg nou, sigilat (root; ~12 min) + verificare + SHA-256
+[00:48:24]   baza nu e montată nicăieri ✓
+[00:48:24]     [     0 s] montez baza (os.dmg Apple) doar-citire; verific că familia a fost construită din cache-ul ei
+[00:48:53]     [    29 s] imagine brută nouă (33.5 GB logic), APFS ca baza
+[00:48:53]   "disk13" ejected.
+[00:48:54]     [    30 s] copiez Cryptex-ul de bază (ditto, păstrează proprietari și atribute)
+[00:50:24]     [   120 s] înlocuiesc familia x86_64 cu cea construită
+[00:53:25]   "disk13" ejected.
+[00:53:26]   "disk11" ejected.
+[00:53:26]     [   302 s] compactez imaginea la cât ocupă (ca fold/R7R5R1)
+[00:53:26]   "disk13" ejected.
+[00:55:15]   "disk13" ejected.
+[00:55:15]   "disk11" ejected.
+[00:55:16]     [   412 s] sigilez (apfs_prepare_cryptex)
+[00:59:27]   "disk11" ejected.
+[00:59:27]     [   663 s] citire înapoi: imaginea nouă față de bază și de familia construită
+[01:01:52]   "disk13" ejected.
+[01:01:52]   "disk11" ejected.
+[01:01:52]     [   809 s] SHA-256 os.dmg
+[01:02:19]   GG_R5B_PACK=PASS os.dmg=a7708f623227570d8aafabbb899f4b8500aa02faae1f0e46bc720a2919e28836 bytes=14772338688
+[01:02:19]   os.dmg nou: /Users/USER/Desktop/Golden/GG-R6C/run-r6e-20261209-003007/os.dmg  14772338688 B  sha256 a7708f623227570d8aafabbb899f4b8500aa02faae1f0e46bc720a2919e28836
+[01:02:19]   cache UUID nou: 65aaf8bcc21a34738d00c7d140f89b39; adaptor în cache: R6C 41549E3B-0827-3DEF-97D0-D34DD7CA1F39 (o singură instanță); MTLCreateSystemDefaultDevice + MTLCopyAllDevices → adaptor; WithObserver neredirecționat și neinterpus (24 de sloturi = R7R4)
+[01:02:19] durata: 32 min
+[01:02:19] GG_R6E_CONSTRUIRE=PASS os.dmg=a7708f623227570d8aafabbb899f4b8500aa02faae1f0e46bc720a2919e28836 bytes=14772338688
+[01:02:19] Raport: /Users/USER/Desktop/Golden/GG-R6C/rapoarte/Construire-R6E-20261209-003007.txt
+[01:02:19] Spune-mi „Gata”.

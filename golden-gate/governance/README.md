@@ -13,6 +13,9 @@ This directory is the project-wide, versioned coordination layer. The current de
 | External research and credits | [Register](EXTERNAL-RESEARCH.md) |
 | Living issue register | [Issues](ISSUES.md) |
 | Build E | [Checkpoint](../build-e/README.md) |
+| R6E checkpoint | [Status](../build-e/CHECKPOINT-20261209-R6E.md) |
+| R6E source archive | [Sources](../build-e/r6e-source/README.md) |
+| Core 2 | [Dossier](../core2/README.md) |
 | R4 physical acceptance | [R4](../build-e/CHECKPOINT-20261208-R4.md) |
 | R4 source delta | [Sources](../build-e/r4-source/README.md) |
 | Universal installer | [Strategy](../installer/README.md) |

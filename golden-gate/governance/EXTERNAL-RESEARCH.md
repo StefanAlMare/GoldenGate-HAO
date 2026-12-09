@@ -68,3 +68,7 @@ Before delegating a new problem: reconcile all three monitoring streams, own his
 - [macFUSE](https://github.com/macfuse/macfuse) 5.5.0 and [NTFS-3G via MacPorts](https://ports.macports.org/port/ntfs-3g/): third-party dependencies, not Golden Gate-authored code. Owner-controlled EFI injection and BOOTCAMP mounting integration reported physically; not a general x86_64 AuxKC fix. No redistribution of binaries or personal EFI.
 
 External qualifications remain distinct from local R4 results.
+
+## 9 December — references for further qualification
+
+[OpenUSD — Darwin initialization](https://github.com/PixarAnimationStudios/OpenUSD/blob/9b0c13b2efa6233c8a4a4af411833628c5435bde/pxr/base/arch/attributes.cpp): USDZ research reference, not imported code or a physical repair. [Moon Tran — guest backtrace](https://github.com/minhnhan-tran/macOS27-HacktinMac/commit/77f71d5494c0ee765e6aec5d106c88fb1238c5fa) and [Reims — architecture witness](https://github.com/steelbrain/reims-vgpu/commit/cba8614710103a4bdff4e81647c05630126949f7): diagnostic references, no automatic import. Core 2 reuses MBP9,1 lessons with independent qualification. [R6E research](../build-e/r6e-source/RESEARCH.md) · [Core 2](../core2/README.md).
