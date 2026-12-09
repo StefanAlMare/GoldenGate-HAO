@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "graphics/kepler-single-gpu",
+  "category": "graphics",
+  "title": {
+    "en": "Kepler GTX 780 Ti / single GPU",
+    "ro": "Kepler GTX 780 Ti / GPU unic"
+  },
+  "profiles": [
+    "GG-PC-P5Q-Q9300-GTX780Ti"
+  ],
+  "hardware_match": {
+    "gpu_family": "Kepler GK110B",
+    "topology": "single discrete GPU",
+    "requires_pci_id": true
+  },
+  "dependencies": [
+    "graphics/kepler-common"
+  ],
+  "source_state": "PARTIAL",
+  "source_refs": [
+    {
+      "path": "golden-gate/core2/archive/source-review/R3/C2-06/E0/ws-scheduler/c2",
+      "git_sha": "0467d940189f7f4d735b733ab026c5c7238eadfa",
+      "type": "tree",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/archive/source-review/CORE2-WINDOWSERVER-SCHEDULER-DELTA.diff",
+      "git_sha": "84857d3e8bfd381f3f61e790fc49686917215128",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/archive/source-review/R3/C2-06/E0/kit/GG-C2-09-WS-CARRIER.sh",
+      "git_sha": "0a62f824e85ed517bc34386aa3ffdd7b7a93a59f",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/archive/source-review/R3/C2-06/E0/kit/GG-C2-10-WS-SCHEDULER.sh",
+      "git_sha": "106ec8f2ce48e287198fcab19cdb78e5bc51439f",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/SOURCE-STATUS.md",
+      "git_sha": "94b2de9086a13e18af2f3ae0dc260744c2a4dce1",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "Classic scheduler and ingress/carrier integration reported. No GMUX import. Historical carrier adaptation requires explicit owner exception; no Apple binary distributed.",
+    "ro": "Scheduler clasic și integrare ingress/carrier raportate. Fără GMUX. Adaptarea purtătorului cere excepție explicită; fără binar Apple distribuit."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

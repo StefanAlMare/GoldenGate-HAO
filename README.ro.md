@@ -17,6 +17,15 @@
 
 **9 decembrie 2026.** Golden Gate a pornit pe ASUS P5Q cu Intel Core 2 Quad Q9300 și NVIDIA GeForce GTX 780 Ti, fără AVX, SSE4.2 sau POPCNT native. Proprietarul confirmă pornirea fizică, iar predarea raportează desktop și accelerare grafică. Profilul Penryn face parte din motorul comun HAO; cele 58/58 probe runtime au fost efectuate sub Tahoe, nu constituie acceptanță integrală Golden.
 
+**Un disc. Un OpenCore. Mai multe sisteme de operare.** Golden Gate a fost instalat exclusiv pe fosta partiție Backup, în propriul container APFS, lângă instalarea macOS Tahoe existentă pe același disc fizic — fără ștergerea sau restaurarea întregului disc. Verificările de instalare au raportat conservarea celorlalte partiții. Proprietarul confirmă că ambele instalații macOS pornesc prin același OpenCore. Este o realizare fizică la nivel de partiție; instalarea într-un grup System/Data separat în interiorul unui container APFS deja partajat rămâne un obiectiv distinct.
+
+<div align="center">
+<a href="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp"><img src="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Golden Gate 27.2.1 pe Q9300 și GTX 780 Ti — captură autentică" /></a>
+<sub>Prima captură autentică a desktopului Core 2, 9 decembrie 2026, 18:52:59 EET. MacCPUID, Hackintool, AppleMonitorCenter și About This Hack afișează Q9300/Penryn, GTX 780 Ti, macOS 27.2.1 (26B131) și SMBIOS-ul declarat MacPro7,1. Doar numele gazdei a fost mascat. Nu este un benchmark de performanță.</sub>
+</div>
+
+[Instalare pe partiție și OpenCore comun](golden-gate/core2/INSTALLATION-LAYOUT.ro.md) · [Dovezi vizuale](golden-gate/core2/evidence/README.ro.md)
+
 [Realizarea Core 2, sursele și dovezile](golden-gate/core2/README.ro.md)
 <!-- GG:FEATURED:CORE2:END -->
 
@@ -75,6 +84,8 @@ Sistem experimental. Nu declarăm un installer general sau reproducerea integral
 <img src="golden-gate/images/project/hardware-architecture-ro.svg" width="100%" alt="Nucleu HAO comun și module hardware" />
 
 Păstrăm intrările originale macOS, OCLP și PatcherSupportPkg și preferăm reparațiile sistemice HAO; OpenCore/EFI rămâne stratul de pornire controlat de proprietar. Excepțiile Apple sunt individual aprobate și documentate. Selectăm modulele după CPU, GPU, conectivitate și topologie reală. Nu întreținem un HAO diferit pentru fiecare calculator. Traiectoriile MacBookPro9,1 și Core 2 sunt publicate separat; platformele viitoare urmează aceeași regulă, după sincronizarea dovezilor cu responsabilul fiecăreia.
+
+[Pachete sursă modulare — CPU, GPU, conectivitate și platforme](golden-gate/hardware-profiles/packages/README.ro.md)
 
 ## Proiectul installerului universal
 

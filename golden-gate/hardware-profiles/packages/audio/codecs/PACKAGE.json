@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "audio/codecs",
+  "category": "audio",
+  "title": {
+    "en": "Audio codec modules",
+    "ro": "Module codec audio"
+  },
+  "profiles": [
+    "GG-APPLE-MBP91",
+    "GG-PC-P5Q-Q9300-GTX780Ti"
+  ],
+  "hardware_match": {
+    "requires_codec_id": true,
+    "requires_layout": true,
+    "requires_provider": true
+  },
+  "dependencies": [],
+  "source_state": "INVENTORY_REQUIRED",
+  "source_refs": [
+    {
+      "path": "golden-gate/hardware-profiles/CATALOG.json",
+      "git_sha": "02b5ba73b8c0f8938e35eb5af5a39ec5c395c426",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/apple/MacBookPro9,1.json",
+      "git_sha": "448c973e3f695670c64101583aa6c719133a40d7",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/PROFILE.json",
+      "git_sha": "57827ebc80456572078d5e3e9d9a2652ca80052e",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "Exact codec/layout and original provider required; no copied AppleHDA or automatic SimpleHDA selection.",
+    "ro": "Codec/layout și provider original exact obligatorii; fără AppleHDA copiat sau selectare automată SimpleHDA."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

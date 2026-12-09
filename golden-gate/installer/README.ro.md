@@ -19,3 +19,13 @@ Punctul de plecare este constructorul existent. Adaugă destinația grup de volu
 Integrările FAT/exFAT și macFUSE/NTFS trebuie exprimate prin rețete versionate, cu proveniență, dependențe și siguranță, nu prin starea fixă a unui calculator. Scrierea NTFS trebuie să respecte hibernarea și consistența sistemului de fișiere. Consultă [sursele și dovezile R4](../build-e/r4-source/README.ro.md), [catalogul hardware](../hardware-profiles/README.ro.md), [registrul rețetelor](../patch-registry/PATCHES.ro.md).
 
 Criteriile de acceptanță sunt în [foaia de parcurs canonică](../governance/ROADMAP.ro.md). Un desktop funcțional nu înlocuiește proba unei instalări curate, recuperării independente ori actualizării native macOS.
+
+## Milestone fizic: destinație la nivel de partiție
+
+**Un disc. Un OpenCore. Mai multe sisteme de operare.** Golden Gate a fost instalat exclusiv pe fosta partiție Backup, în containerul APFS propriu, lângă macOS Tahoe existent pe același disc fizic. Verificările R3 raportează conservarea celorlalte partiții; proprietarul confirmă mediul de pornire OpenCore comun. Nu este o restaurare a întregului disc. Un grup de volume separat într-un container APFS existent rămâne o destinație distinctă, necalificată încă.
+
+[Dovada instalării Core 2](../core2/INSTALLATION-LAYOUT.ro.md). Motorul comun trebuie să distingă destinația disc integral, partiția autorizată cu container propriu și grupul de volume într-un container existent. Interzice ruta DiskTarget pentru o autorizare exclusivă de partiție. Califică independent destinația APFSVolumeTarget și recuperarea.
+
+## Pachete sursă modulare
+
+[Catalogul de pachete hardware](../hardware-profiles/packages/README.ro.md) oferă profile MBP9,1 și Core 2 cu module distincte CPU/GPU, platformă, conectivitate, audio, USB, stocare și toolchain. Folosește [manifestul structurat](../hardware-profiles/packages/PACKAGES.json) ca intrare pentru calificarea motorului comun. Verifică sursele, ABI-ul real, dependențele și conflictele înainte de asamblare. Nu combina variante runtime sau provideri incompatibili. Aceste pachete nu sunt instalatoare binare calificate.

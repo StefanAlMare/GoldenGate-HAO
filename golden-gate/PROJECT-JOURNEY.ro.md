@@ -192,3 +192,12 @@ Cercetare experimentală independentă, realizată de StefanAlMare. Fără afili
 
 ---
 Prezentarea anterioară completă, conservată: [2026-12-05](https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/README.ro.md).
+
+<div align="center">
+<a href="images/core2/core2-first-desktop-20261209-185259.webp"><img src="images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Primul desktop Golden Gate pe Core 2"/></a>
+<sub>Captură autentică furnizată de proprietar, 9 decembrie 2026, 18:52:59 EET. Numele gazdei mascat; nu este benchmark.</sub>
+</div>
+
+**Un disc. Un OpenCore. Mai multe sisteme de operare.** Golden Gate a fost instalat exclusiv pe fosta partiție Backup, în containerul APFS propriu, lângă macOS Tahoe existent pe același disc fizic. Verificările R3 raportează conservarea celorlalte partiții; proprietarul confirmă mediul de pornire OpenCore comun. Nu este o restaurare a întregului disc. Un grup de volume separat într-un container APFS existent rămâne o destinație distinctă, necalificată încă.
+
+[Topologie și dovezi](core2/INSTALLATION-LAYOUT.ro.md).

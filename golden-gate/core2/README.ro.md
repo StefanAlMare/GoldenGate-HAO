@@ -17,6 +17,17 @@
 | Sistem | Golden 26B131, Darwin 27.2.0; donor și KDK Tahoe 25G342; container APFS separat lângă sistemele existente |
 | Runtime | HAO comun, profil `hao-x86_64-penryn-cx16-v1`; commit local Golden Penryn `951851083a0c52d66b7d6a276ff25f599c45caaa` |
 
+## Instalare pe un disc cu mai multe sisteme
+
+**Un disc. Un OpenCore. Mai multe sisteme de operare.** Golden Gate a fost instalat exclusiv pe fosta partiție Backup, în propriul container APFS, lângă instalarea macOS Tahoe existentă pe același disc fizic — fără ștergerea sau restaurarea întregului disc. Verificările de instalare au raportat conservarea celorlalte partiții. Proprietarul confirmă că ambele instalații macOS pornesc prin același OpenCore. Este o realizare fizică la nivel de partiție; instalarea într-un grup System/Data separat în interiorul unui container APFS deja partajat rămâne un obiectiv distinct.
+
+[Topologie și dovezi](INSTALLATION-LAYOUT.ro.md)
+
+<div align="center">
+<a href="../images/core2/core2-first-desktop-20261209-185259.webp"><img src="../images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Golden Gate 27.2.1 pe Q9300 și GTX 780 Ti — captură autentică" /></a>
+<sub>Prima captură autentică a desktopului Core 2, 9 decembrie 2026, 18:52:59 EET. MacCPUID, Hackintool, AppleMonitorCenter și About This Hack afișează Q9300/Penryn, GTX 780 Ti, macOS 27.2.1 (26B131) și SMBIOS-ul declarat MacPro7,1. Doar numele gazdei a fost mascat. Nu este un benchmark de performanță.</sub>
+</div>
+
 ## Contribuțiile tehnice
 
 - Profil Penryn autentic în HAO: interpreter, emisie JIT gardată, comparații semnate de 64 de biți din SSE2, atomice de 16 octeți prin CMPXCHG16B și AOT dependent de CPU. Fără declararea unor capabilități CPUID inexistente.

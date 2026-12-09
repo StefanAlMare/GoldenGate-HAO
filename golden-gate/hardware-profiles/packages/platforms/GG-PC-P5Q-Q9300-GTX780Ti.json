@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "GG-PC-P5Q-Q9300-GTX780Ti",
+  "model": "ASUS P5Q / Q9300 / GTX780Ti",
+  "runtime_variant": "cpu/penryn-nonavx",
+  "modules": [
+    "foundation/hao-original",
+    "network/broadcom-wifi",
+    "network/ethernet",
+    "bluetooth/controllers",
+    "audio/codecs",
+    "storage/fat-exfat",
+    "storage/ntfs-macfuse",
+    "toolchain/native-intel",
+    "cpu/penryn-nonavx",
+    "graphics/kepler-common",
+    "graphics/kepler-single-gpu",
+    "platform/p45-ich10-ehci",
+    "usb/fl1100"
+  ],
+  "profile_source": {
+    "path": "golden-gate/core2/PROFILE.json",
+    "git_sha": "57827ebc80456572078d5e3e9d9a2652ca80052e",
+    "type": "blob",
+    "role": "source or engineering reference"
+  },
+  "physical_checkpoint": {
+    "path": "golden-gate/core2/CURRENT-STATUS.json",
+    "git_sha": "ef7db6dba738a312f618804dd62455485ac85313",
+    "type": "blob",
+    "role": "source or engineering reference"
+  },
+  "destination_status": "partition-scoped on existing disk, shared OpenCore owner-confirmed; shared existing APFS container not tested",
+  "deployable": false,
+  "automatic_activation": false,
+  "admission": "SOURCE_BUNDLE_ONLY",
+  "selection_rule": "Actual hardware, source closure, ABI, dependency, conflict and owner-authorization gates required. Module membership is an inventory, not install approval. Resolve overlapping deltas into one coherent provider/runtime per target."
+}

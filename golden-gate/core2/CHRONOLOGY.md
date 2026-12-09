@@ -16,3 +16,6 @@ Times are Romanian local time (EET). Events and statuses follow Claude R3/R2 and
 | 2026-12-09 16:47 | PATCH-009 | USB 2 recovered by owner-applied OpenCore low-DMA patch. |
 | 2026-12-09 18:14 | PATCH-011 | Toolchain copied; MacPorts port runs, xcrun/clang unresolved. |
 | 2026-12-09 18:20–18:25 | R3 | Owner confirms Golden boot; R3 reports desktop/login and graphics acceleration, with remaining defects. |
+| 2026-12-09 18:52:59 | Physical capture | First authentic Q9300/GTX 780 Ti desktop image, macOS 27.2.1 (26B131); hostname masked. [Evidence](evidence/README.md). |
+
+**Additional owner confirmation:** partition-only installation, existing Tahoe on the same physical disk retained, both using the same OpenCore boot environment. [Layout](INSTALLATION-LAYOUT.md).

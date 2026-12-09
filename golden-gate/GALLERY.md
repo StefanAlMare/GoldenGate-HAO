@@ -127,3 +127,16 @@
 **Credits:** Original HAO: [lythka](https://github.com/lythka). MacBookPro9,1 adaptation, hardware experiments and screenshots: [StefanAlMare](https://github.com/StefanAlMare). Implementation assistance: Codex (OpenAI).
 
 **Current status:** [8 December 2026 physical checkpoint](build-e/CHECKPOINT-20261208-R4.md). The gallery does not yet contain new R4 photographs.
+
+---
+
+## 07 — Core 2: first desktop, 9 December 2026
+
+<div align="center">
+<a href="images/core2/core2-first-desktop-20261209-185259.webp"><img src="images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="First Golden Gate desktop on Core 2"/></a>
+<sub>Authentic owner-supplied screenshot, 9 December 2026, 18:52:59 EET. Hostname masked; not a benchmark.</sub>
+</div>
+
+**One drive. One OpenCore. Multiple operating systems.** Golden Gate was installed exclusively on the former Backup partition in its own APFS container, beside existing macOS Tahoe on the same physical drive. The R3 installation checks report that the other partitions were retained; the owner confirms the shared OpenCore boot environment. This is not a full-disk restore. A separate volume group inside an existing shared APFS container is still a distinct, unqualified installer target.
+
+[Core 2 dossier](core2/README.md) · [Screenshot provenance](core2/evidence/SCREENSHOT-20261209-185259.json).

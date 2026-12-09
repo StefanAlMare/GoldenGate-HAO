@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "storage/fat-exfat",
+  "category": "storage",
+  "title": {
+    "en": "Native FAT32/exFAT mounting",
+    "ro": "Montare FAT32/exFAT nativă"
+  },
+  "profiles": [
+    "GG-APPLE-MBP91",
+    "GG-PC-P5Q-Q9300-GTX780Ti"
+  ],
+  "hardware_match": {
+    "filesystem": [
+      "fat32",
+      "exfat"
+    ],
+    "requires_compatible_diskarbitration_contract": true
+  },
+  "dependencies": [],
+  "source_state": "UPSTREAM_RECIPE_COMPLETE",
+  "source_refs": [
+    {
+      "path": "golden-gate/source-closure/vendor/hao-fat-exfat",
+      "git_sha": "94d8bfb9b9b3eea5c41c743cdb33bf0984799989",
+      "type": "tree",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/build-e/r4-source/README.md",
+      "git_sha": "e1d15fc79b2a6aa999669df4a6955ed0eb681b66",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/archive/source-review/R3/C2-06/E0/kit/GG-C2-12-FS-IMAC.sh",
+      "git_sha": "d7d893f3502dedd329bf6d974ebc4be15c00ec79",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "Complete upstream MIT recipe and tests. MBP scoped physical evidence; Core 2 application remains untested. Do not run historical script against a disk.",
+    "ro": "Rețetă MIT upstream completă și teste. Dovezi MBP delimitate; aplicare Core 2 netestată. Nu rula scriptul istoric pe disc."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

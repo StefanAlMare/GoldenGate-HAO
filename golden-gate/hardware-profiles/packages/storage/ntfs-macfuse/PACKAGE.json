@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "storage/ntfs-macfuse",
+  "category": "storage",
+  "title": {
+    "en": "NTFS through macFUSE and NTFS-3G",
+    "ro": "NTFS prin macFUSE și NTFS-3G"
+  },
+  "profiles": [
+    "GG-APPLE-MBP91",
+    "GG-PC-P5Q-Q9300-GTX780Ti"
+  ],
+  "hardware_match": {
+    "filesystem": "ntfs",
+    "requires_clean_non_hibernated_volume": true,
+    "requires_owner_efi": true,
+    "requires_exact_dependency_versions": true
+  },
+  "dependencies": [],
+  "source_state": "PARTIAL",
+  "source_refs": [
+    {
+      "path": "golden-gate/build-e/r6e-source/export/data/ntfs-guard-r3",
+      "git_sha": "3d7fb516f5cdfe984b9b88650396eb6d5c99194d",
+      "type": "tree",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/build-e/r4-source/source/storage/ntfs/GG-OC-KernelAdd-macfuse.plist",
+      "git_sha": "2188e0abd4754425313aac1c12d0aba19d4f8448",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/source-closure/SOURCE-CLOSURE.json",
+      "git_sha": "c3fc2ec4621a76a11e03caf62d5eaf339fcd1f81",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/CURRENT-STATUS.json",
+      "git_sha": "ef7db6dba738a312f618804dd62455485ac85313",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "Current guard source; separate macFUSE/NTFS-3G dependencies. BOOTCAMP RW reported on MBP; Core 2 not qualified. Never force unsafe RW.",
+    "ro": "Sursa gărzii curente; dependențe macFUSE/NTFS-3G separate. BOOTCAMP RW raportat pe MBP; Core 2 necalificat. Fără RW nesigur."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

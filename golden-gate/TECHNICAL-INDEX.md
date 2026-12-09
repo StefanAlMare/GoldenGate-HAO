@@ -64,3 +64,5 @@ Keep catalog entries separate from accepted packages. Do not declare support or 
 ## Source closure
 
 [Project source recovery and external dependencies](source-closure/README.md) · [Structured register](source-closure/SOURCE-CLOSURE.json). Exact upstream recipes, provenance, immutable revisions and reproducibility gaps.
+
+[Modular hardware source packages](hardware-profiles/packages/README.md) · [Core 2 installation layout](core2/INSTALLATION-LAYOUT.md) · [Core 2 visual evidence](core2/evidence/README.md).

@@ -77,3 +77,5 @@ R5: califică separat DSGUARD, combinația G5 + identitate, integritatea Cryptex
 MBP9,1: păstrează R6E; continuă USDZ, camera S2, AirDrop, Finder și serviciile rămase. [Checkpoint](../build-e/CHECKPOINT-20261209-R6E.ro.md).
 
 Core 2: boot fizic confirmat, profil Penryn comun; calificarea perifericelor, JIT nativ, aplicațiilor, performanței și toolchain continuă separat. [Dosar](../core2/README.ro.md). Nu închide automat GG-I06/GG-I10 sau installerul universal; recuperarea și actualizarea rămân criterii independente.
+
+**Completare Core 2:** destinație dedicată la nivel de partiție demonstrată fizic; Tahoe pe același disc păstrat și OpenCore comun confirmat de proprietar. Nu echivalează cu calificarea destinației într-un container APFS existent sau cu release USB. [Topologie și dovezi](../core2/INSTALLATION-LAYOUT.ro.md).

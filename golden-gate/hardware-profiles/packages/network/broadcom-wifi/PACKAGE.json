@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "network/broadcom-wifi",
+  "category": "wifi",
+  "title": {
+    "en": "Broadcom Wi-Fi family",
+    "ro": "Familie Wi-Fi Broadcom"
+  },
+  "profiles": [
+    "GG-APPLE-MBP91",
+    "GG-PC-P5Q-Q9300-GTX780Ti"
+  ],
+  "hardware_match": {
+    "requires_pci_id": true,
+    "requires_firmware": true,
+    "requires_driver_revision": true
+  },
+  "dependencies": [],
+  "source_state": "DEPENDENCY_REFERENCE",
+  "source_refs": [
+    {
+      "path": "golden-gate/hardware-profiles/CATALOG.json",
+      "git_sha": "02b5ba73b8c0f8938e35eb5af5a39ec5c395c426",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/CURRENT-STATUS.json",
+      "git_sha": "ef7db6dba738a312f618804dd62455485ac85313",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/apple/MacBookPro9,1.json",
+      "git_sha": "448c973e3f695670c64101583aa6c719133a40d7",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "Do not infer exact driver from family. MBP9,1 evidence retained; Core 2 BCM94360 remains open. Link original SimpleBCM only after exact release and licence review.",
+    "ro": "Nu deduce driverul exact din familie. Dovezi MBP9,1 păstrate; BCM94360 Core 2 deschis. SimpleBCM original după verificarea versiunii și licenței."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

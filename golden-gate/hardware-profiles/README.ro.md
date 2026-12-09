@@ -118,3 +118,13 @@ Nu este verificată o licență generală a proiectului; MIT upstream privește 
 O sursă este evaluată după autor, revizie, licență exactă, hardware real, build, probe pozitive și negative, dependențe și rollback. Se preferă soluția upstream dacă există. Se integrează numai codul permis, adaptat, testat și aprobat; referințele externe nu devin automat rețete. Nu se distribuie fișiere Apple proprietare sau EFI personal. OCLP/PSP originale și EFI sub controlul proprietarului. Reconcilierea se face prin GG-I01/GG-I07. Un rezultat eșuat rămâne în registru, fără promovare.
 
 Prima ediție nu este exhaustivă. Nicio contribuție executabilă externă nouă nu a fost admisă.
+
+## Coexistență pe același disc
+
+**Un disc. Un OpenCore. Mai multe sisteme de operare.** Golden Gate a fost instalat exclusiv pe fosta partiție Backup, în containerul APFS propriu, lângă macOS Tahoe existent pe același disc fizic. Verificările R3 raportează conservarea celorlalte partiții; proprietarul confirmă mediul de pornire OpenCore comun. Nu este o restaurare a întregului disc. Un grup de volume separat într-un container APFS existent rămâne o destinație distinctă, necalificată încă.
+
+[Dovada Core 2](../core2/INSTALLATION-LAYOUT.ro.md).
+
+## Pachete hardware pentru installer
+
+[18 module și două profile sursă](packages/README.ro.md) · [Manifest structurat](packages/PACKAGES.json). Referințele sunt verificate, dar nu autorizează instalarea automată.

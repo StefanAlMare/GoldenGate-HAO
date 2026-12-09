@@ -17,6 +17,15 @@
 
 **9 December 2026.** Golden Gate has booted on an ASUS P5Q with an Intel Core 2 Quad Q9300 and NVIDIA GeForce GTX 780 Ti, without native AVX, SSE4.2 or POPCNT. The owner confirms the physical boot; the engineering handover reports a desktop and graphics acceleration. The Penryn profile extends the shared HAO engine. Its 58/58 runtime checks were performed under Tahoe, not a full Golden acceptance test.
 
+**One drive. One OpenCore. Multiple operating systems.** Golden Gate was installed on the dedicated former Backup partition, creating its own APFS container alongside the existing macOS Tahoe installation on the same physical drive — not by erasing or restoring the whole drive. The existing partitions were reported preserved by the installation checks. The owner confirms that both macOS installations boot through the same OpenCore. This is a physical partition-scoped milestone; installing a separate System/Data group inside an already shared APFS container is still a distinct installer objective.
+
+<div align="center">
+<a href="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp"><img src="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Golden Gate 27.2.1 on Q9300 and GTX 780 Ti — authentic physical desktop" /></a>
+<sub>First authentic Core 2 desktop capture, 9 December 2026, 18:52:59 EET. MacCPUID, Hackintool, AppleMonitorCenter and About This Hack show the actual Q9300/Penryn, GTX 780 Ti, macOS 27.2.1 (26B131) and declared MacPro7,1 SMBIOS. The hostname alone is masked. This is not a performance benchmark.</sub>
+</div>
+
+[Partition-only installation and shared OpenCore](golden-gate/core2/INSTALLATION-LAYOUT.md) · [Visual evidence](golden-gate/core2/evidence/README.md)
+
 [Core 2 milestone, source code and evidence](golden-gate/core2/README.md)
 <!-- GG:FEATURED:CORE2:END -->
 
@@ -75,6 +84,8 @@ Experimental system. No general installer or full binary reproduction claim. [Ha
 <img src="golden-gate/images/project/hardware-architecture-en.svg" width="100%" alt="Shared HAO foundation and hardware modules" />
 
 Preserve genuine macOS inputs and original OCLP/PatcherSupportPkg; prefer systemic HAO repairs, with owner-controlled OpenCore/EFI as the separate startup layer. Exceptional Apple-file adaptations are individually authorized and documented. Select modules by actual CPU, GPU, connectivity and topology rather than maintaining a separate HAO for each computer. MacBookPro9,1 and Core 2 now have distinct journeys; future platforms follow the same evidence-based qualification model.
+
+[Modular hardware source packages — CPU, GPU, connectivity and platforms](golden-gate/hardware-profiles/packages/README.md)
 
 ## The universal installer project
 

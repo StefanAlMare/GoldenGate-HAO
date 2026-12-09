@@ -118,3 +118,13 @@ No general project-wide license verified; upstream HAO MIT applies to its origin
 Evaluate author, revision, exact license, physical hardware, build, positive and negative tests, dependencies and rollback. Prefer upstream solutions where available. Integrate only permitted, adapted, tested and approved code; external references do not automatically become recipes. Do not distribute proprietary Apple files or personal EFI. Keep original OCLP/PSP and owner-controlled EFI. Reconcile through GG-I01/GG-I07. Preserve negative results without promotion.
 
 This first edition is not exhaustive. No new external executable contribution has been admitted.
+
+## Coexisting systems on one drive
+
+**One drive. One OpenCore. Multiple operating systems.** Golden Gate was installed exclusively on the former Backup partition in its own APFS container, beside existing macOS Tahoe on the same physical drive. The R3 installation checks report that the other partitions were retained; the owner confirms the shared OpenCore boot environment. This is not a full-disk restore. A separate volume group inside an existing shared APFS container is still a distinct, unqualified installer target.
+
+[Core 2 evidence](../core2/INSTALLATION-LAYOUT.md).
+
+## Hardware source packages for the installer
+
+[18 modules and two platform source bundles](packages/README.md) · [Structured manifest](packages/PACKAGES.json). Source references are verified; automatic installation is not authorized.

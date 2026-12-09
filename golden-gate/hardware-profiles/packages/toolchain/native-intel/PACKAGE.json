@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "toolchain/native-intel",
+  "category": "toolchain",
+  "title": {
+    "en": "Intel development tools integration",
+    "ro": "Integrarea uneltelor de dezvoltare Intel"
+  },
+  "profiles": [
+    "GG-APPLE-MBP91",
+    "GG-PC-P5Q-Q9300-GTX780Ti"
+  ],
+  "hardware_match": {
+    "requires_actual_xcode_clt_build": true,
+    "requires_native_service_qualification": true
+  },
+  "dependencies": [
+    "foundation/hao-original"
+  ],
+  "source_state": "PARTIAL",
+  "source_refs": [
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/07-toolchain-data",
+      "git_sha": "c2d50af92c4a224ccded11828b6e74dd8656e3f0",
+      "type": "tree",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/build-e/r6e-source/export/scripts/xcode",
+      "git_sha": "bf659fc73973bbf8e5817b4a9a2662c391b9aa53",
+      "type": "tree",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/archive/source-review/R3/C2-06/E0/kit/GG-C2-15-UNELTE-COPIE.sh",
+      "git_sha": "4ac2e115788b0a1899a4cf2d1cce8e8b2e8cf6f9",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/CURRENT-STATUS.json",
+      "git_sha": "ef7db6dba738a312f618804dd62455485ac85313",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "MBP Command+B historical PASS, current Xcode unresolved. Core 2 port runs, xcrun/clang open. Reconcile toolchain source closure.",
+    "ro": "MBP Command+B PASS istoric, Xcode actual deschis. Core 2 port rulează, xcrun/clang restante. Reconciliere surse toolchain."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

@@ -127,3 +127,16 @@ Aplicația **Vremea pornește și rămâne deschisă** pe MacBookPro9,1 real. Ca
 **Credite:** HAO original — [lythka](https://github.com/lythka); adaptare, experimente și capturi — [StefanAlMare](https://github.com/StefanAlMare); asistență implementare — Codex (OpenAI).
 
 **Starea curentă:** [checkpoint fizic 8 decembrie 2026](build-e/CHECKPOINT-20261208-R4.ro.md). Galeria nu conține încă fotografii noi R4.
+
+---
+
+## 07 — Core 2: primul desktop, 9 decembrie 2026
+
+<div align="center">
+<a href="images/core2/core2-first-desktop-20261209-185259.webp"><img src="images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Primul desktop Golden Gate pe Core 2"/></a>
+<sub>Captură autentică furnizată de proprietar, 9 decembrie 2026, 18:52:59 EET. Numele gazdei mascat; nu este benchmark.</sub>
+</div>
+
+**Un disc. Un OpenCore. Mai multe sisteme de operare.** Golden Gate a fost instalat exclusiv pe fosta partiție Backup, în containerul APFS propriu, lângă macOS Tahoe existent pe același disc fizic. Verificările R3 raportează conservarea celorlalte partiții; proprietarul confirmă mediul de pornire OpenCore comun. Nu este o restaurare a întregului disc. Un grup de volume separat într-un container APFS existent rămâne o destinație distinctă, necalificată încă.
+
+[Dosar Core 2](core2/README.ro.md) · [Proveniență captură](core2/evidence/SCREENSHOT-20261209-185259.json).

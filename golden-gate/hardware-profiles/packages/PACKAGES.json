@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-09",
+  "engine": "GG-I01/GG-I07",
+  "status": "SOURCE_BUNDLES_NOT_INSTALLABLE",
+  "automatic_activation": false,
+  "deployable": false,
+  "source_provenance_base": "78b314aa76366c34a1cec8aa2d80e9fce1c13dc0",
+  "policy": "One common HAO engine; per-component sources and distinct physical profiles. Build/ABI reconciliation and authorization required. No historical script auto-run or owner EFI writes.",
+  "modules": [
+    {
+      "id": "foundation/hao-original",
+      "path": "foundation/hao-original/PACKAGE.json",
+      "category": "foundation",
+      "source_state": "SOURCE_REFERENCE_VERIFIED",
+      "profiles": [
+        "GG-APPLE-MBP91",
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "cpu/ivy-bridge-avx",
+      "path": "cpu/ivy-bridge-avx/PACKAGE.json",
+      "category": "cpu",
+      "source_state": "SOURCE_CHAIN_VERIFIED",
+      "profiles": [
+        "GG-APPLE-MBP91"
+      ]
+    },
+    {
+      "id": "cpu/penryn-nonavx",
+      "path": "cpu/penryn-nonavx/PACKAGE.json",
+      "category": "cpu",
+      "source_state": "SOURCE_CHAIN_VERIFIED",
+      "profiles": [
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "graphics/intel-hd4000",
+      "path": "graphics/intel-hd4000/PACKAGE.json",
+      "category": "graphics",
+      "source_state": "PARTIAL",
+      "profiles": [
+        "GG-APPLE-MBP91"
+      ]
+    },
+    {
+      "id": "graphics/kepler-common",
+      "path": "graphics/kepler-common/PACKAGE.json",
+      "category": "graphics",
+      "source_state": "PARTIAL",
+      "profiles": [
+        "GG-APPLE-MBP91",
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "graphics/kepler-gmux",
+      "path": "graphics/kepler-gmux/PACKAGE.json",
+      "category": "graphics",
+      "source_state": "PARTIAL",
+      "profiles": [
+        "GG-APPLE-MBP91"
+      ]
+    },
+    {
+      "id": "graphics/kepler-single-gpu",
+      "path": "graphics/kepler-single-gpu/PACKAGE.json",
+      "category": "graphics",
+      "source_state": "PARTIAL",
+      "profiles": [
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "platform/p45-ich10-ehci",
+      "path": "platform/p45-ich10-ehci/PACKAGE.json",
+      "category": "platform",
+      "source_state": "EXACT_BUILD_SCOPED_REFERENCE",
+      "profiles": [
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "usb/fl1100",
+      "path": "usb/fl1100/PACKAGE.json",
+      "category": "usb",
+      "source_state": "EVIDENCE_ONLY",
+      "profiles": [
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "network/broadcom-wifi",
+      "path": "network/broadcom-wifi/PACKAGE.json",
+      "category": "wifi",
+      "source_state": "DEPENDENCY_REFERENCE",
+      "profiles": [
+        "GG-APPLE-MBP91",
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "network/ethernet",
+      "path": "network/ethernet/PACKAGE.json",
+      "category": "ethernet",
+      "source_state": "EVIDENCE_ONLY",
+      "profiles": [
+        "GG-APPLE-MBP91",
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "bluetooth/controllers",
+      "path": "bluetooth/controllers/PACKAGE.json",
+      "category": "bluetooth",
+      "source_state": "INVENTORY_REQUIRED",
+      "profiles": [
+        "GG-APPLE-MBP91",
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "audio/codecs",
+      "path": "audio/codecs/PACKAGE.json",
+      "category": "audio",
+      "source_state": "INVENTORY_REQUIRED",
+      "profiles": [
+        "GG-APPLE-MBP91",
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "storage/fat-exfat",
+      "path": "storage/fat-exfat/PACKAGE.json",
+      "category": "storage",
+      "source_state": "UPSTREAM_RECIPE_COMPLETE",
+      "profiles": [
+        "GG-APPLE-MBP91",
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "storage/ntfs-macfuse",
+      "path": "storage/ntfs-macfuse/PACKAGE.json",
+      "category": "storage",
+      "source_state": "PARTIAL",
+      "profiles": [
+        "GG-APPLE-MBP91",
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "toolchain/native-intel",
+      "path": "toolchain/native-intel/PACKAGE.json",
+      "category": "toolchain",
+      "source_state": "PARTIAL",
+      "profiles": [
+        "GG-APPLE-MBP91",
+        "GG-PC-P5Q-Q9300-GTX780Ti"
+      ]
+    },
+    {
+      "id": "graphics/amd-reference",
+      "path": "graphics/amd-reference/PACKAGE.json",
+      "category": "graphics",
+      "source_state": "REFERENCE_ONLY",
+      "profiles": [
+        "GG-PC-B460M-RX580",
+        "GG-PC-X299-VEGA20",
+        "GG-APPLE-MP61"
+      ]
+    },
+    {
+      "id": "graphics/iris-xe-reference",
+      "path": "graphics/iris-xe-reference/PACKAGE.json",
+      "category": "graphics",
+      "source_state": "REFERENCE_ONLY",
+      "profiles": [
+        "GG-PC-VOSTRO3520"
+      ]
+    }
+  ],
+  "platforms": [
+    {
+      "id": "GG-APPLE-MBP91",
+      "path": "platforms/GG-APPLE-MBP91.json",
+      "runtime": "cpu/ivy-bridge-avx"
+    },
+    {
+      "id": "GG-PC-P5Q-Q9300-GTX780Ti",
+      "path": "platforms/GG-PC-P5Q-Q9300-GTX780Ti.json",
+      "runtime": "cpu/penryn-nonavx"
+    }
+  ],
+  "checks": {
+    "module_count": 18,
+    "platform_count": 2,
+    "source_references": 67,
+    "duplicate_module_ids": 0,
+    "dependency_cycles": 0,
+    "missing_profile_dependencies": 0,
+    "all_source_refs_present": true
+  }
+}

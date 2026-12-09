@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "graphics/iris-xe-reference",
+  "category": "graphics",
+  "title": {
+    "en": "Intel Iris Xe — research reference",
+    "ro": "Intel Iris Xe — referință de cercetare"
+  },
+  "profiles": [
+    "GG-PC-VOSTRO3520"
+  ],
+  "hardware_match": {
+    "gpu_family": "Intel Iris Xe",
+    "requires_pci_id": true
+  },
+  "dependencies": [],
+  "source_state": "REFERENCE_ONLY",
+  "source_refs": [
+    {
+      "path": "golden-gate/hardware-profiles/CATALOG.json",
+      "git_sha": "02b5ba73b8c0f8938e35eb5af5a39ec5c395c426",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/governance/EXTERNAL-RESEARCH.md",
+      "git_sha": "afe8a4de170bea98419c14194fc62cbb61946d91",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "External research only; no local qualification or driver import.",
+    "ro": "Doar cercetare externă; fără calificare locală sau import driver."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

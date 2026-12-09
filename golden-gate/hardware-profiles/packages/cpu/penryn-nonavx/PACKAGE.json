@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "cpu/penryn-nonavx",
+  "category": "cpu",
+  "title": {
+    "en": "Intel Penryn / non-AVX runtime",
+    "ro": "Runtime Intel Penryn / non-AVX"
+  },
+  "profiles": [
+    "GG-PC-P5Q-Q9300-GTX780Ti"
+  ],
+  "hardware_match": {
+    "cpu_family": "Penryn",
+    "required_native_features": [
+      "SSE4.1",
+      "CMPXCHG16B"
+    ],
+    "absent_native_features": [
+      "AVX",
+      "SSE4.2",
+      "POPCNT"
+    ],
+    "inventory_other_required_features": true
+  },
+  "dependencies": [
+    "foundation/hao-original"
+  ],
+  "source_state": "SOURCE_CHAIN_VERIFIED",
+  "source_refs": [
+    {
+      "path": "golden-gate/core2/SOURCE-STATUS.md",
+      "git_sha": "94b2de9086a13e18af2f3ae0dc260744c2a4dce1",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/SOURCE-PATCH-VERIFICATION.txt",
+      "git_sha": "e3704378594e3d5774c985f5816b6b73a545b35b",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/CORE2-PENRYN-SOURCE.manifest",
+      "git_sha": "376006975ae9ba208713e9b011e1de174f205084",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/archive/source-review/R3/C2-03/patches/GG-C2-HAO-PROFILE-PENRYN-P5.diff",
+      "git_sha": "09cd45d7692fd3ce95a5834d29f792a0f2048528",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/archive/source-review/R3/C2-03/patches/GG-C2-HAO-VARSNIFF-VEX.diff",
+      "git_sha": "f4e1b5d83def292e5383bd090f4281bba46b673e",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/archive/source-review/R3/C2-03/patches/GG-C2-HAO-RUNTIME-REV2.diff",
+      "git_sha": "4aac83d0103b91f8dba6a4ae615e784462acc132",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/archive/source-review/R3/C2-05/GG-C2-HAO-GOLDEN-SERIES-PENRYN.diff",
+      "git_sha": "e3885b778f7c54434ddf019557b6606eaef2bb96",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/evidence/P9-selected.txt",
+      "git_sha": "3b32eb86e6830ac8aa55bea1a79bc34467c8a691",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "36 changed-file pre/postimages verified; ordered deltas, no cumulative P1–P3 stacking. Runtime qualified under Tahoe, Golden boot observed; native JSC JIT and complete rebuild open.",
+    "ro": "36 pre/postimagini verificate; delte ordonate, fără suprapunerea P1–P3. Runtime calificat sub Tahoe, boot Golden observat; JIT JSC nativ și reproducere integrală restante."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

@@ -64,3 +64,5 @@ Separă catalogul de pachetele acceptate. Nu declara suport sau import executabi
 ## Completarea surselor
 
 [Inventarul recuperării surselor proprii și dependențelor externe](source-closure/README.ro.md) · [Registrul structurat](source-closure/SOURCE-CLOSURE.json). Rețete upstream exacte, proveniență, revizii fixate și lipsuri de reproducere.
+
+[Pachete hardware modulare](hardware-profiles/packages/README.ro.md) · [Topologie Core 2](core2/INSTALLATION-LAYOUT.ro.md) · [Dovezi vizuale Core 2](core2/evidence/README.ro.md).

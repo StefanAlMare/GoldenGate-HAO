@@ -16,3 +16,6 @@ Orele sunt locale, România (EET). Evenimentele și stările urmează R3/R2 Clau
 | 2026-12-09 16:47 | PATCH-009 | USB 2 recuperat prin patch OpenCore LOWDMA aplicat de proprietar. |
 | 2026-12-09 18:14 | PATCH-011 | Toolchain copiat; MacPorts port rulează, xcrun/clang nerezolvate. |
 | 2026-12-09 18:20–18:25 | R3 | Proprietarul confirmă bootul Golden; R3 raportează desktop/login și accelerare grafică, cu defecte restante. |
+| 2026-12-09 18:52:59 | Captură fizică | Prima imagine autentică pe Q9300/GTX 780 Ti, macOS 27.2.1 (26B131); numele gazdei mascat. [Dovadă](evidence/README.ro.md). |
+
+**Confirmare ulterioară a proprietarului:** instalare doar pe partiția dedicată, Tahoe păstrat pe același disc fizic, pornire din același OpenCore. [Topologie](INSTALLATION-LAYOUT.ro.md).

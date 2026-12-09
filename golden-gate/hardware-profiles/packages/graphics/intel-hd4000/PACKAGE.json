@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "graphics/intel-hd4000",
+  "category": "graphics",
+  "title": {
+    "en": "Intel HD 4000 / Ivy Bridge",
+    "ro": "Intel HD 4000 / Ivy Bridge"
+  },
+  "profiles": [
+    "GG-APPLE-MBP91"
+  ],
+  "hardware_match": {
+    "gpu_family": "Ivy Bridge HD4000",
+    "requires_pci_id": true
+  },
+  "dependencies": [
+    "cpu/ivy-bridge-avx"
+  ],
+  "source_state": "PARTIAL",
+  "source_refs": [
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer",
+      "git_sha": "47bdc827ef21c83e4d720cba7f5754e285d05e25",
+      "type": "tree",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/build-e/r4-source/BUILD.md",
+      "git_sha": "1a8558c7e0a454a9af7c700c12e75459746d545d",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/source-closure/SOURCE-CLOSURE.json",
+      "git_sha": "c3fc2ec4621a76a11e03caf62d5eaf339fcd1f81",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "Historical lowerer source available; exact installed lowerer not reproduced.",
+    "ro": "Sursa istorică lowerer disponibilă; binarul exact instalat nereprodus."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

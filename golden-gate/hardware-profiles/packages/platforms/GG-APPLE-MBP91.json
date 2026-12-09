@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "GG-APPLE-MBP91",
+  "model": "MacBookPro9,1",
+  "runtime_variant": "cpu/ivy-bridge-avx",
+  "modules": [
+    "foundation/hao-original",
+    "network/broadcom-wifi",
+    "network/ethernet",
+    "bluetooth/controllers",
+    "audio/codecs",
+    "storage/fat-exfat",
+    "storage/ntfs-macfuse",
+    "toolchain/native-intel",
+    "cpu/ivy-bridge-avx",
+    "graphics/intel-hd4000",
+    "graphics/kepler-common",
+    "graphics/kepler-gmux"
+  ],
+  "profile_source": {
+    "path": "golden-gate/hardware-profiles/apple/MacBookPro9,1.json",
+    "git_sha": "448c973e3f695670c64101583aa6c719133a40d7",
+    "type": "blob",
+    "role": "source or engineering reference"
+  },
+  "physical_checkpoint": {
+    "path": "golden-gate/build-e/r6e-source/INSTALLED-STATE.json",
+    "git_sha": "be7bfb7e924fbd3cb0162bc2e04d1e5cad1bbe94",
+    "type": "blob",
+    "role": "source or engineering reference"
+  },
+  "destination_status": "external reference system; internal coexistence target not qualified",
+  "deployable": false,
+  "automatic_activation": false,
+  "admission": "SOURCE_BUNDLE_ONLY",
+  "selection_rule": "Actual hardware, source closure, ABI, dependency, conflict and owner-authorization gates required. Module membership is an inventory, not install approval. Resolve overlapping deltas into one coherent provider/runtime per target."
+}

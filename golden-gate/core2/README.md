@@ -17,6 +17,17 @@
 | System | Golden 26B131, Darwin 27.2.0; Tahoe donor/KDK 25G342, separate APFS container beside existing systems |
 | Runtime | Shared HAO, Penryn profile `hao-x86_64-penryn-cx16-v1`; local Golden runtime commit `951851083a0c52d66b7d6a276ff25f599c45caaa` |
 
+## Installation on a shared physical drive
+
+**One drive. One OpenCore. Multiple operating systems.** Golden Gate was installed on the dedicated former Backup partition, creating its own APFS container alongside the existing macOS Tahoe installation on the same physical drive — not by erasing or restoring the whole drive. The existing partitions were reported preserved by the installation checks. The owner confirms that both macOS installations boot through the same OpenCore. This is a physical partition-scoped milestone; installing a separate System/Data group inside an already shared APFS container is still a distinct installer objective.
+
+[Layout and evidence](INSTALLATION-LAYOUT.md)
+
+<div align="center">
+<a href="../images/core2/core2-first-desktop-20261209-185259.webp"><img src="../images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Golden Gate 27.2.1 on Q9300 and GTX 780 Ti — authentic physical desktop" /></a>
+<sub>First authentic Core 2 desktop capture, 9 December 2026, 18:52:59 EET. MacCPUID, Hackintool, AppleMonitorCenter and About This Hack show the actual Q9300/Penryn, GTX 780 Ti, macOS 27.2.1 (26B131) and declared MacPro7,1 SMBIOS. The hostname alone is masked. This is not a performance benchmark.</sub>
+</div>
+
 ## What changed
 
 - An authentic Penryn CPU profile in HAO: interpreter, guarded JIT emission, SSE2 implementation of signed 64-bit comparisons, 16-byte atomics through CMPXCHG16B, and CPU-specific AOT caches. No false CPUID capability claims.

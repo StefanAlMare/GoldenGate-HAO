@@ -77,3 +77,5 @@ R5: qualify DSGUARD, combined G5 + identity, Cryptex integrity and rollback inde
 MBP9,1: retain R6E; continue USDZ, S2 camera, AirDrop, Finder and remaining service work. [Checkpoint](../build-e/CHECKPOINT-20261209-R6E.md).
 
 Core 2: physical boot confirmed, common Penryn profile; peripheral, native JIT, application, performance and toolchain qualification continue separately. [Dossier](../core2/README.md). GG-I06/GG-I10 and universal installer gates are not automatically closed; recovery and updates remain independent.
+
+**Core 2 addendum:** a dedicated partition destination demonstrated physically; retained Tahoe on the same disk and shared OpenCore owner-confirmed. This does not qualify a target within an existing APFS container or release the universal USB installer. [Layout and evidence](../core2/INSTALLATION-LAYOUT.md).

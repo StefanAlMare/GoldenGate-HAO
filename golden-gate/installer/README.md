@@ -19,3 +19,13 @@ The existing assembler is the starting point. Add an APFS-volume-group destinati
 FAT/exFAT and macFUSE/NTFS integrations must be expressed as versioned recipes with provenance, dependency and safety checks, not hardcoded machine state. NTFS write access must respect hibernation and filesystem consistency. See [R4 source and evidence](../build-e/r4-source/README.md), [hardware catalog](../hardware-profiles/README.md), [recipe registry](../patch-registry/PATCHES.md).
 
 The acceptance gates are the [canonical roadmap](../governance/ROADMAP.md). No desktop milestone substitutes for a clean install, independent recovery or actual native macOS update.
+
+## Physical milestone: partition-scoped destination
+
+**One drive. One OpenCore. Multiple operating systems.** Golden Gate was installed exclusively on the former Backup partition in its own APFS container, beside existing macOS Tahoe on the same physical drive. The R3 installation checks report that the other partitions were retained; the owner confirms the shared OpenCore boot environment. This is not a full-disk restore. A separate volume group inside an existing shared APFS container is still a distinct, unqualified installer target.
+
+[Core 2 installation evidence](../core2/INSTALLATION-LAYOUT.md). The common engine must distinguish an entire disk, an explicitly authorized partition with its own container, and a volume group in an existing container. Never use a whole-disk DiskTarget for partition-only authorization. Independently qualify APFSVolumeTarget and recovery.
+
+## Modular source packages
+
+The [hardware source package catalog](../hardware-profiles/packages/README.md) provides separate MBP9,1 and Core 2 profiles with CPU/GPU, platform, connectivity, audio, USB, storage and toolchain modules. Use the [structured index](../hardware-profiles/packages/PACKAGES.json) as input to common-engine qualification. Reconcile source closure, actual ABI, dependencies and conflicts before assembly; do not combine incompatible runtime/provider variants. These source packages are not qualified binary installers.

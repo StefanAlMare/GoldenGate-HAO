@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "graphics/amd-reference",
+  "category": "graphics",
+  "title": {
+    "en": "AMD graphics families — research reference",
+    "ro": "Familii grafice AMD — referințe de cercetare"
+  },
+  "profiles": [
+    "GG-PC-B460M-RX580",
+    "GG-PC-X299-VEGA20",
+    "GG-APPLE-MP61"
+  ],
+  "hardware_match": {
+    "gpu_families": [
+      "Polaris",
+      "Vega 20",
+      "GCN"
+    ],
+    "requires_pci_id": true,
+    "requires_driver_and_rights_review": true
+  },
+  "dependencies": [],
+  "source_state": "REFERENCE_ONLY",
+  "source_refs": [
+    {
+      "path": "golden-gate/hardware-profiles/CATALOG.json",
+      "git_sha": "02b5ba73b8c0f8938e35eb5af5a39ec5c395c426",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/governance/EXTERNAL-RESEARCH.md",
+      "git_sha": "afe8a4de170bea98419c14194fc62cbb61946d91",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "External Radeon/GCN results are distinct; no local admission or imported executable code. Add separate GPU module after independent qualification.",
+    "ro": "Rezultatele Radeon/GCN externe sunt distincte; fără admitere locală sau import executabil. Adaugă modul GPU separat după calificare independentă."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

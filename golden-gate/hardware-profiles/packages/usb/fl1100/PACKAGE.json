@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "usb/fl1100",
+  "category": "usb",
+  "title": {
+    "en": "FL1100 USB 3 controller",
+    "ro": "Controler USB 3 FL1100"
+  },
+  "profiles": [
+    "GG-PC-P5Q-Q9300-GTX780Ti"
+  ],
+  "hardware_match": {
+    "controller": "FL1100",
+    "requires_pci_id": true
+  },
+  "dependencies": [],
+  "source_state": "EVIDENCE_ONLY",
+  "source_refs": [
+    {
+      "path": "golden-gate/core2/PROFILE.json",
+      "git_sha": "57827ebc80456572078d5e3e9d9a2652ca80052e",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/core2/README.md",
+      "git_sha": "3fd2aae015e42bcb7917f2bb61962bd7104c00a7",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "Runtime USB 3 reported. Preboot controller and boot-media path remain independently unqualified.",
+    "ro": "USB 3 în sistem raportat. Controlerul preboot și ruta USB boot rămân necalificate separat."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

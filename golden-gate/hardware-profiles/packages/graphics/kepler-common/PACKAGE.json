@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "graphics/kepler-common",
+  "category": "graphics",
+  "title": {
+    "en": "NVIDIA Kepler — shared Metal repair sources",
+    "ro": "NVIDIA Kepler — surse comune Metal"
+  },
+  "profiles": [
+    "GG-APPLE-MBP91",
+    "GG-PC-P5Q-Q9300-GTX780Ti"
+  ],
+  "hardware_match": {
+    "gpu_family": "NVIDIA Kepler",
+    "requires_pci_id": true
+  },
+  "dependencies": [
+    "foundation/hao-original"
+  ],
+  "source_state": "PARTIAL",
+  "source_refs": [
+    {
+      "path": "golden-gate/build-e/r4-source/source/graphics/K1f-bc",
+      "git_sha": "d4dc6faf6c0087ee39b3407e4982998a806ab1d9",
+      "type": "tree",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/build-e/r4-source/source/graphics/K1f-tg",
+      "git_sha": "ac8e463a17c3d513660c414abe6593ec30d56f92",
+      "type": "tree",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/build-e/r4-source/BUILD.md",
+      "git_sha": "1a8558c7e0a454a9af7c700c12e75459746d545d",
+      "type": "blob",
+      "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/build-e/r6e-source/BUILD.md",
+      "git_sha": "82b572aa7687309e878fa8942ed269468e0297f8",
+      "type": "blob",
+      "role": "source or engineering reference"
+    }
+  ],
+  "scope": {
+    "en": "Reusable source families, not a single combined binary. Select a topology-specific coherent provider and runtime revision; R6E and Core 2 versions differ.",
+    "ro": "Familii sursă reutilizabile, nu binar combinat unic. Selectează providerul și runtime-ul coerent pentru topologie; reviziile R6E și Core 2 diferă."
+  },
+  "engine": "GG-I01/GG-I07",
+  "automatic_activation": false,
+  "deployable": false,
+  "admission": "SOURCE_REVIEW_ONLY",
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+}

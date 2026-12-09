@@ -37,6 +37,16 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 
 ![Core 2 first boot](images/project/core2-milestone-20261209-en.svg)
 
+<div align="center">
+<a href="images/core2/core2-first-desktop-20261209-185259.webp"><img src="images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="First Golden Gate desktop on Core 2"/></a>
+<sub>Authentic owner-supplied screenshot, 9 December 2026, 18:52:59 EET. Hostname masked; not a benchmark.</sub>
+</div>
+
+**One drive. One OpenCore. Multiple operating systems.** Golden Gate was installed exclusively on the former Backup partition in its own APFS container, beside existing macOS Tahoe on the same physical drive. The R3 installation checks report that the other partitions were retained; the owner confirms the shared OpenCore boot environment. This is not a full-disk restore. A separate volume group inside an existing shared APFS container is still a distinct, unqualified installer target.
+
+[Layout and evidence](core2/INSTALLATION-LAYOUT.md).
+
+
 **9 December — Core 2:** physical boot on Q9300 and GTX 780 Ti without native AVX; 58/58 runtime checks under Tahoe. [Separate Core 2 dossier](core2/README.md).
 
 ![MBP9,1 achievements](images/project/milestone-20261209-en.svg)
