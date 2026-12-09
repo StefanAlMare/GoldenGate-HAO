@@ -108,3 +108,23 @@ This replaces the previous requirement to duplicate the complete issue checklist
 This decision supersedes only earlier homepage presentation requirements: keep README concise with the idea, architecture, method, contributors and links; maintain chronology/gallery/milestones in PROJECT-JOURNEY and the technical index. Maintain the issue register separately from the patch registry.
 
 Continuously extend the hardware catalog through READ-ONLY research, with exact sources, author, license, hardware/build, tests and limits. Catalog entries are NOT installable packages. For genuine Macs select physical model plus actual components; for Hackintosh use real components and topology, not SMBIOS. Reuse common recipes. Only permitted, tested, documented and approved contributions may become active; no proprietary Apple binaries, automatic EFI copying, OCLP/PSP modification or bypass. Retain classifications and attribution, update both languages, use GG-I01/GG-I07. Do not interrupt ongoing repairs.
+
+---
+
+## Permanent visual identity — owner decision, 9 December 2026
+
+**The original Golden Gate HAO hero is immutable.** Keep the existing file [hero-en.svg](golden-gate/images/project/hero-en.svg) as the first visual element of the main `README.md`, at its present position and full proportional width. The canonical reference is the exact Git blob `5c601d379a516811e66b0d448e48e8e3567eae23` at commit `49ac0da431a0dd79bfed398d135d5d94f94e0a13`. Preserve the file byte for byte: its 1200 × 340 composition, navy and gold gradients, typography, spacing, original two-tower bridge illustration and exact text:
+
+- INTEL • HAO • RESEARCH
+- Golden Gate
+- HAO
+- A new future for Intel Macs
+- Preserve macOS. Adapt HAO. Build to evolve.
+
+The existing separate Romanian hero, [hero-ro.svg](golden-gate/images/project/hero-ro.svg), Git blob `b1bcc80e23e80f7b64a6d906500f69b639623046`, is likewise preserved byte for byte at the top of `README.ro.md`. This is the established localized asset, not permission to redesign the identity.
+
+Do not redraw, regenerate with AI, crop, recolor, reword, resize out of proportion, move, replace or reinterpret either banner. New milestone graphics, build histories and hardware-specific journeys belong **below** this common identity and should extend its visual language. MacBookPro9,1, Core 2 and every future platform share this identity; each platform may have its own evidence-based development trajectory underneath it.
+
+The owner's homepage direction supersedes the earlier requirement to preserve the generic installer-process graphic: replace that graphic with the actual build-by-build history of problems, demonstrated repairs, regressions and remaining work. Keep the hardware-aware installer objective and the shared HAO architecture visible. Coordinate platform-specific histories with the responsible Installer sessions, without claiming physical qualification of one machine from another's evidence.
+
+Before publishing any homepage or graphic change, verify that both hero blobs and the top-of-page image references are unchanged. Only a separate, explicit owner decision specifically authorizing a change to this identity may supersede this rule. This is a fixed branding asset, not a hard-coded technical compatibility restriction.

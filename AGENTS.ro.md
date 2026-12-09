@@ -108,3 +108,23 @@ Această regulă înlocuiește cerința anterioară de duplicare a listei comple
 Această decizie înlocuiește doar cerințele anterioare de prezentare a primei pagini: README rămâne scurt, cu ideea, structura, metoda, contributorii și linkurile; cronologia/galeria/milestone-urile se mențin în PROJECT-JOURNEY și indexul tehnic. Păstrează și actualizează registrul problemelor separat de registrul patch-urilor.
 
 Extinde continuu catalogul hardware prin cercetare READ-ONLY, cu surse exacte, autor, licență, hardware/build, teste și limitări. Catalogul NU este un pachet instalabil. Pentru Mac-uri originale selectează modelul fizic plus componente; pentru Hackintosh componentele reale și topologia, nu SMBIOS. Reutilizează rețetele comune. Numai contribuțiile permise, testate, documentate și aprobate pot deveni active; fără binare Apple proprietare, copiere automată EFI, modificări OCLP/PSP sau bypass. Păstrează clasificările și autorii, actualizează bilingv, folosește GG-I01/GG-I07. Nu întrerupe reparațiile active.
+
+---
+
+## Identitate vizuală permanentă — decizia proprietarului, 9 decembrie 2026
+
+**Bannerul original Golden Gate HAO este imuabil.** Păstrează fișierul existent [hero-en.svg](golden-gate/images/project/hero-en.svg) ca primul element vizual din pagina principală `README.md`, în poziția actuală și la lățimea proporțională integrală. Referința canonică este exact obiectul Git `5c601d379a516811e66b0d448e48e8e3567eae23` din commitul `49ac0da431a0dd79bfed398d135d5d94f94e0a13`. Păstrează fișierul octet cu octet: compoziția de 1200 × 340, degradeurile bleumarin și auriu, tipografia, spațierea, desenul original al podului cu cele două turnuri și textele exacte:
+
+- INTEL • HAO • RESEARCH
+- Golden Gate
+- HAO
+- A new future for Intel Macs
+- Preserve macOS. Adapt HAO. Build to evolve.
+
+Bannerul românesc separat, [hero-ro.svg](golden-gate/images/project/hero-ro.svg), obiect Git `b1bcc80e23e80f7b64a6d906500f69b639623046`, se păstrează de asemenea octet cu octet în partea de sus a `README.ro.md`. Este versiunea localizată existentă, nu o permisiune de redesenare a identității.
+
+Nu redesena, nu regenera prin AI, nu decupa, nu recolora, nu reformula, nu deforma proporțiile, nu muta, nu înlocui și nu reinterpreta niciunul dintre bannere. Grafica nouă pentru realizări, istoricul build-urilor și traiectoriile hardware distincte se dezvoltă **sub** această identitate comună, continuând limbajul ei vizual. MacBookPro9,1, Core 2 și toate platformele viitoare au aceeași identitate; fiecare platformă poate avea sub ea propria traiectorie de dezvoltare, bazată pe dovezi.
+
+Noua direcție a proprietarului pentru pagina principală înlocuiește cerința anterioară de păstrare a graficului generic de instalare: acesta este înlocuit cu istoricul real al build-urilor, problemelor, reparațiilor demonstrate, regresiilor și lucrărilor restante. Obiectivul installerului adaptat hardware și arhitectura comună HAO rămân vizibile. Sincronizează traiectoriile platformelor cu sesiunile Installer responsabile, fără a extrapola validarea fizică de la un calculator la altul.
+
+Înaintea oricărei publicări care modifică prima pagină sau grafica, verifică identitatea ambelor obiecte Git ale bannerelor și păstrarea referințelor imaginilor în partea de sus a paginilor. Numai o decizie separată și explicită a proprietarului care autorizează în mod specific modificarea identității poate înlocui această regulă. Este un element fix de identitate vizuală, nu o restricție tehnică de compatibilitate fixată arbitrar.
