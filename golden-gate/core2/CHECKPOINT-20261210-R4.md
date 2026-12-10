@@ -1,5 +1,8 @@
 # CORE2 — R4 checkpoint, 10 December 2026
 
+[Step-by-step build](BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](CHECKPOINT-20261210-R4.ro.md) · [Core 2 dossier](README.md) · [Chronology](CHRONOLOGY.md) · [Claim/evidence matrix](R4-CLAIM-EVIDENCE.json)
 
 **Source and evidence intake, not a release.** Claude R4 handover, 02:35 EET. ASUS P5Q / Q9300 / GTX 780 Ti, Golden 26B131, HAO Penryn 9518510, reported Cryptex R6E and r5e identity. E0, R3 history and the P9 Tahoe qualification are preserved.

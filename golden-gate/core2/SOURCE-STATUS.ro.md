@@ -1,5 +1,8 @@
 # Starea surselor și publicării
 
+[Construire pas cu pas](BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 Predarea R3 conține seria locală de patch-uri HAO Penryn, surse și șabloane de probe, sursa de referință și modificată a planificatorului WindowServer, rețete de asamblare/diagnostic și fragmente EFI limitate la build. Baza upstream este `lythka/hao-runtime@e0422273b6c78d35b065c903c2342cb3205b5286`; commitul local final `951851083a0c52d66b7d6a276ff25f599c45caaa`. Commiturile locale sunt proveniență, nu linkuri publice funcționale până la publicarea efectivă.
 
 Auditul surselor trebuie să conserve notele MIT upstream și să confirme drepturile pentru adăugirile proiectului și celelalte dependențe. Diff-urile P1/P2/P3/P5 sunt checkpointuri de dezvoltare care se pot suprapune; verifică baza/indexurile și lanțul înainte de a declara reproducerea integrală. Nu aplica orbește toate diff-urile cumulative.

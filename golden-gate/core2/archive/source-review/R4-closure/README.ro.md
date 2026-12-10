@@ -1,5 +1,8 @@
 # Recuperare surse CORE2 R4 — verificare incrementală
 
+[Construire pas cu pas](../../../BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](README.md) · [Dosar R4](../../../CHECKPOINT-20261210-R4.ro.md) · [Inventar de intrare și proveniență](INTAKE.json) · [SHA-256](SHA256SUMS.txt)
 
 Predarea Claude conține 86 membri publici în două ZIP-uri, toate căile și dimensiunile declarate fiind regăsite. Manifestul declară suplimentar 218 înregistrări private, 13 hash-only și 43 referințe identice deja publicate. Aceste înregistrări nu sunt toate verificate individual și arhiva privată nu a fost transmisă. Nu este release sau închidere integrală a surselor.

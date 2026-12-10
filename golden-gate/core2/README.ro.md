@@ -1,5 +1,8 @@
 # Golden Gate — Core 2 / Penryn / Kepler
 
+[Construire pas cu pas](BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 **Etapă: pornire fizică, 9 decembrie 2026.** Cercetare experimentală, nu release și nu afirmație de compatibilitate universală.
 
 [English](README.md) · [Cronologie](CHRONOLOGY.ro.md) · [Dovezi runtime](evidence/README.ro.md) · [Profil hardware](PROFILE.json) · [Starea surselor](SOURCE-STATUS.ro.md)

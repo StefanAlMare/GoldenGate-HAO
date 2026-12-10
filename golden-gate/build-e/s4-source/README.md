@@ -1,5 +1,8 @@
 # MBP9,1 — R2 / S4 candidate source dossier
 
+[Step-by-step build](BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](README.ro.md) · [R1 source intake](../s3-k1g-source/README.md) · [Source closure](../../source-closure/SOURCE-CLOSURE.json)
 
 **Checkpoint: 10 December 2026, 20:45 EET. Research sources, not a release.**

@@ -1,5 +1,8 @@
 # Source and publication status
 
+[Step-by-step build](BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 Source transfer R3 contains the local HAO Penryn patch series, test source and templates, WindowServer scheduler reference/modified source, installer and diagnostic recipes and build-scoped EFI fragments. The upstream base is `lythka/hao-runtime@e0422273b6c78d35b065c903c2342cb3205b5286`; final local commit is `951851083a0c52d66b7d6a276ff25f599c45caaa`. Local commits are provenance, not publicly resolvable URLs until actually published.
 
 Source review must retain upstream MIT notices and confirm rights for the project additions and other dependencies. P1/P2/P3/P5 diffs are development checkpoints that may overlap; inspect their base/indexes and reconstruct the intended chain before claiming a complete reproducible source release. Do not apply every cumulative diff blindly.

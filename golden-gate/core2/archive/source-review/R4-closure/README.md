@@ -1,5 +1,8 @@
 # CORE2 R4 source recovery — incremental verification
 
+[Step-by-step build](../../../BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](README.ro.md) · [R4 dossier](../../../CHECKPOINT-20261210-R4.md) · [Intake and provenance](INTAKE.json) · [SHA-256](SHA256SUMS.txt)
 
 Claude's transfer contains 86 public members in two ZIP archives; all declared member names and sizes reconcile. The manifest additionally lists 218 private rows, 13 hash-only rows and 43 reportedly identical published references. These rows have not all been independently verified and the private archive was not supplied. This is not a release or full source closure.

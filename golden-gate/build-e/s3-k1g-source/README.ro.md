@@ -1,5 +1,8 @@
 # MBP9,1 — S3 / K1g · predare surse
 
+[Construire pas cu pas](BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](README.md) · [Checkpoint](../CHECKPOINT-20261210-S3-K1g.ro.md) · [Audit JSON](INTAKE-AUDIT.json)
 
 Patru documente ale executantului au fost citite; auditul reciproc al arhivei este raportat de Installer Core 2. Installer MBP9,1 nu a putut citi direct ZIP-ul original, bonurile interne, FILE-INVENTORY.tsv sau REDACTIONS.json. Nu declarăm reproducere independentă, integrarea surselor brute sau certificare instalabilă.
@@ -41,3 +44,7 @@ Metadatele integrale corectate rămân în arhiva A1 primită; auditul public î
 Blocajul anterior de acces la arhivă este istoric. Reader permite acum inspecția directă a membrilor ZIP; șapte manifeste de integrare consemnează 90 de fișiere recuperate și hashurile verificate. Seria runtime de 22 patch-uri și utilitarul de reproducere sursă sunt publicate. Restul intrărilor arhivei nu este complet reconciliat; nu șterge originalele unice.
 
 [Seria runtime ordonată](../reproduction/RUNTIME-REPLAY.json) · [R2](../s4-source/README.ro.md).
+
+## Reconciliere ulterioară R1
+
+Arhiva integrală a fost verificată: 1.161/1.161 SHA-256, 1.162 membri incluzând manifestul. Inventarul distinge fișierele exacte publicate, aliasurile de conținut, materialele păstrate pentru revizuire și sursele încă neintegrate. Nu este închiderea integrală a surselor sau calificarea fizică. [Inventar](R1-ARCHIVE-RECONCILIATION.tsv) · [Verificator local](../reproduction/verify_public_intake.py).

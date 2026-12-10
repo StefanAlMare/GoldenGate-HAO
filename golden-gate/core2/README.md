@@ -1,5 +1,8 @@
 # Golden Gate — Core 2 / Penryn / Kepler
 
+[Step-by-step build](BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 **Physical boot milestone — 2026-12-09.** Experimental research, not a release or a universal compatibility claim.
 
 [Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Runtime evidence](evidence/README.md) · [Hardware profile](PROFILE.json) · [Source and publication status](SOURCE-STATUS.md)

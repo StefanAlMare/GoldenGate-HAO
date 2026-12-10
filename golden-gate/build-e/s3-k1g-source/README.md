@@ -1,5 +1,8 @@
 # MBP9,1 — S3 / K1g · source intake
 
+[Step-by-step build](BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](README.ro.md) · [Checkpoint](../CHECKPOINT-20261210-S3-K1g.md) · [Audit JSON](INTAKE-AUDIT.json)
 
 Four executor documents were read; the reciprocal archive audit is reported by Installer Core 2. Installer MBP9,1 could not directly read the original ZIP, its nested receipts, FILE-INVENTORY.tsv or REDACTIONS.json. No independent reproduction, raw source intake or deployable certification is claimed.
@@ -41,3 +44,7 @@ Full corrected metadata stays in the received A1 archive; this public audit reco
 The earlier archive-access blocker above is historical. Reader now permits direct ZIP member inspection; seven intake manifests record 90 recovered files and their verified source hashes. The 22-patch runtime sequence and a source replay helper are published. The remaining archive entries are not yet fully reconciled; do not delete unique originals.
 
 [Ordered runtime source](../reproduction/RUNTIME-REPLAY.json) · [R2](../s4-source/README.md).
+
+## Subsequent R1 reconciliation
+
+The complete archive was checked: 1,161/1,161 SHA-256 entries, 1,162 members including its manifest. The inventory distinguishes published exact files, content aliases, review holds and source not yet integrated. This is not complete source closure or physical qualification. [Inventory](R1-ARCHIVE-RECONCILIATION.tsv) · [Local verifier](../reproduction/verify_public_intake.py).

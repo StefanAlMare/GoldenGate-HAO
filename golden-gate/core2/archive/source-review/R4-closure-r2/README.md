@@ -1,5 +1,8 @@
 # CORE2 — source recovery R2, registry R85
 
+[Step-by-step build](../../../BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](README.ro.md) · [Complete transfer inventory](R2-INVENTORY.json) · [Received report (Romanian historical record)](RECEIVED-REPORT.ro.md) · [R85 reconciliation](09-Registru/R85-STATE-RECONCILIATION.json)
 
 Batch 20261210T020140Z-dvd533eeec-10426cbf: six files located; five text documents independently SHA-256 checked and identical to their ZIP members. 394 manifest rows: 333 export references (321 unique names), 61 hash-only. The ZIP has 324 members including manifest, report and SHA256SUMS. One ambiguous flattened name referred to two different hashes; both timestamped LS-SLICE inventories were separately verified and retained. The inventory records actual published/reused locations, hash-only material and material available for further source review. No complete member audit or independent reproduction is claimed.

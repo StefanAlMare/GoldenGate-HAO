@@ -1,5 +1,8 @@
 # MBP9,1 — R2 / S4 dosar surse candidat
 
+[Construire pas cu pas](BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](README.md) · [Predare surse R1](../s3-k1g-source/README.ro.md) · [Completare surse](../../source-closure/SOURCE-CLOSURE.json)
 
 **Checkpoint: 10 decembrie 2026, 20:45 EET. Surse de cercetare, nu release.**

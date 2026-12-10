@@ -1,5 +1,8 @@
 # CORE2 — checkpoint R4, 10 decembrie 2026
 
+[Construire pas cu pas](BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](CHECKPOINT-20261210-R4.md) · [Dosar Core 2](README.ro.md) · [Cronologie](CHRONOLOGY.ro.md) · [Matrice surse/dovezi](R4-CLAIM-EVIDENCE.json)
 
 **Predare de surse și dovezi, nu release.** Handover Claude R4, ora 02:35 EET. ASUS P5Q / Q9300 / GTX 780 Ti, Golden 26B131, HAO Penryn 9518510, Cryptex R6E și identitate r5e raportate. E0, istoricul R3 și calificarea P9 sub Tahoe se păstrează.

@@ -1,5 +1,8 @@
 # CORE2 — recuperarea surselor R2, registrul R85
 
+[Construire pas cu pas](../../../BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](README.md) · [Inventarul complet al predării](R2-INVENTORY.json) · [Raportul istoric primit](RECEIVED-REPORT.ro.md) · [Reconcilierea R85](09-Registru/R85-STATE-RECONCILIATION.json)
 
 Batch 20261210T020140Z-dvd533eeec-10426cbf: șase fișiere identificate și cinci documente text verificate SHA-256 și identice cu membrii ZIP. 394 rânduri în manifest: 333 referințe la exporturi (321 nume unice), 61 hash-only. ZIP are 324 membri, incluzând manifest, raport și SHA256SUMS. Un nume plat ambigu avea două hash-uri; am păstrat ambele inventare LS-SLICE cu timestamp, verificate separat. Inventarul indică pentru fiecare rând locul efectiv publicat, reutilizat, hash-only sau rămas la sursă pentru audit. Nu pretindem audit integral al tuturor membrilor sau reproducere independentă.
