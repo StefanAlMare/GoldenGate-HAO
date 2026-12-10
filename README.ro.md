@@ -32,13 +32,13 @@
 Am inițiat Golden Gate pentru a oferi calculatoarelor Intel un viitor dincolo de suportul lor macOS original — nu doar să pornească, ci să fie utile, fiabile și capabile să evolueze. Obiectivul nostru este o arhitectură HAO comună, adaptată hardware, pentru Mac-uri Apple originale și sisteme Hackintosh Intel.
 
 <!-- GG:LATEST:START -->
-## Realizarea MacBookPro9,1 — 9 decembrie 2026
+## Realizarea MacBookPro9,1 — 10 decembrie 2026
 
-<img src="golden-gate/images/project/milestone-20261209-ro.svg" width="100%" alt="Safari, Vremea, desktop, Spotlight, cameră și icoane Xcode" />
+<img src="golden-gate/images/project/milestone-20261210-mbp91-ro.svg" width="100%" alt="S3 23/0/2; K1g în acceptanță" />
 
-Reparațiile sunt confirmate în domeniul observat pe MacBook-ul de referință. Spotlight funcționează cu limitarea de serviciu acceptată. Recuperarea camerei nu înseamnă repararea completă a serviciului CMIO. Compilarea Xcode și AirDrop rămân în cercetare.
+S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indicatorul verde al camerei recuperate; zero căderi compilator Metal, WindowServer sau WallpaperAgent în fereastra observată. Finder Rețea a reapărut fără patch dedicat. K1g este instalat, fără acceptanță fizică. USDZ rămâne blocat de limita hardware Placement heap GT 650M; AirDrop, verificările punctuale de autentificare/servicii și recuperarea coerentă rămân deschise.
 
-[Checkpoint fizic](golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md) · [Surse, teste și dovezi](golden-gate/build-e/r6e-source/README.ro.md) · [Afirmații și dovezi](golden-gate/build-e/r6e-source/EVIDENCE.ro.md)
+[Checkpoint fizic](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse și lacune](golden-gate/build-e/s3-k1g-source/README.ro.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md)
 <!-- GG:LATEST:END -->
 
 ## 01 — Hardware Apple original
@@ -53,9 +53,11 @@ Reparațiile sunt confirmate în domeniul observat pe MacBook-ul de referință.
 
 Fiecare etapă păstrează problemele, reparațiile și rezultatele negative în contextul lor cronologic. Traiectoria este calitativă, nu un procent de compatibilitate.
 
-[Build A](golden-gate/ISTORIC-A-B.md) · [Build B](golden-gate/REGISTRU-TEHNIC-B.md) · [Build C](golden-gate/build-c/README.ro.md) · [Build D](golden-gate/build-e/CHRONOLOGY.ro.md) · [Build E](golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md) · [Istoricul complet](golden-gate/PROJECT-JOURNEY.ro.md)
+[Build A](golden-gate/ISTORIC-A-B.md) · [Build B](golden-gate/REGISTRU-TEHNIC-B.md) · [Build C](golden-gate/build-c/README.ro.md) · [Build D](golden-gate/build-e/CHRONOLOGY.ro.md) · [Build E](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Istoricul complet](golden-gate/PROJECT-JOURNEY.ro.md)
 
 ## Unde suntem astăzi
+
+Prezentare istorică R6E (9 decembrie); delta actuală S3/K1g este mai sus.
 
 <img src="golden-gate/images/project/status-working-ro.svg" width="100%" alt="Funcționalități fizice demonstrate" />
 

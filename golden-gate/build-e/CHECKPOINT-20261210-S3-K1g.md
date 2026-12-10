@@ -1,0 +1,21 @@
+# 10 December 2026 — S3 scoped acceptance; K1g installed, acceptance pending
+
+[Română](CHECKPOINT-20261210-S3-K1g.ro.md) · [R6E](CHECKPOINT-20261209-R6E.md) · [Source intake](s3-k1g-source/README.md)
+
+**MacBookPro9,1 · macOS 27.2.1 / 26B131**
+
+Four executor documents were read; the reciprocal archive audit is reported by Installer Core 2. Installer MBP9,1 could not directly read the original ZIP, its nested receipts, FILE-INVENTORY.tsv or REDACTIONS.json. No independent reproduction, raw source intake or deployable certification is claimed.
+
+S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g is installed, not physically accepted. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open.
+
+| State | Snapshot | Runtime / Cryptex | Acceptance |
+|---|---|---|---|
+| S2 | F237AE10 | r5f / 422070e9 | CMIO acceptance failed, 9 Dec |
+| S3 | CC484768 | L1 fbafeff5 / 5e52428f | 23 PASS / 0 FAIL / 2 NOT_VERIFIED (14:07) |
+| K1g | 46BA8228 | L1 fbafeff5 / 5e52428f | Installed 16:52; physical acceptance pending |
+
+S3 reports GLPIN r5, compiler guard r1c, live-libsystem r2, DIAG-QUIET r1 and Kepler native admission/exports. K1g changes only libGGKeplerFramebuffer.dylib (275d24e9), with TEXVIEW r1 and ASTC r2; animated clouds and precipitation preview remain unaccepted. K1f-ds4 a2a23150 bit-identical reproduction is an executor report, pending direct audit of manifests. L1 comprises the reported 06–21 series; exact order and overlapping branches 08/17 need archive reconciliation. No cross-platform binary reuse is authorized.
+
+157 OCLP/PSP files reportedly unchanged; EFI not read or written. Local register: 62 issues, 62 recipes, 48 counted active, distinct from canonical public family counts.
+
+[Structured reported state](s3-k1g-source/REPORTED-STATE.json) · [Intake audit](s3-k1g-source/INTAKE-AUDIT.json)

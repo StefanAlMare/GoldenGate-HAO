@@ -1,16 +1,16 @@
 # Build E — referința orientată către actualizări
 
-**9 decembrie 2026 · MBP9,1 · 26B131 · 46C43500 + Cryptex R6E**
+**10 decembrie 2026 · MBP9,1 · 26B131 · S3 CC484768 / K1g 46BA8228**
 
 [English](README.md) · [Cronologie](CHRONOLOGY.ro.md) · [Registru](../governance/ISSUES.ro.md) · [Acasă](../../README.ro.md)
 
 ## Checkpoint curent
 
-Safari Configurări, icoanele/widgeturile, straturile Vremea, Spotlight delimitat, fundalul/detectarea camerei și icoanele uneltelor Xcode sunt acceptate în domeniul fizic raportat. 46 PASS / 6 FAIL / 6 NOT_VERIFIED; trei eșecuri funcționale reale. USDZ, CMIO, AirDrop, Finder Rețea, serviciile Swift, compilarea Metal și Xcode build rămân deschise. Nu declarăm acceptanță integrală sau rollback exercitat.
+S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indicatorul verde al camerei recuperate; zero căderi compilator Metal, WindowServer sau WallpaperAgent în fereastra observată. Finder Rețea a reapărut fără patch dedicat. K1g este instalat, fără acceptanță fizică. USDZ rămâne blocat de limita hardware Placement heap GT 650M; AirDrop, verificările punctuale de autentificare/servicii și recuperarea coerentă rămân deschise.
 
-[Checkpoint R6E](CHECKPOINT-20261209-R6E.ro.md) · [Surse și dovezi](r6e-source/README.ro.md) · [R4 istoric](CHECKPOINT-20261208-R4.ro.md) · [R3 istoric](CHECKPOINT-20261207-R3.ro.md) · [Core 2, platformă separată](../core2/README.ro.md).
+Patru documente ale executantului au fost citite; auditul reciproc al arhivei este raportat de Installer Core 2. Installer MBP9,1 nu a putut citi direct ZIP-ul original, bonurile interne, FILE-INVENTORY.tsv sau REDACTIONS.json. Nu declarăm reproducere independentă, integrarea surselor brute sau certificare instalabilă.
 
-Secțiunile de mai jos păstrează istoria și strategia inițială K1c. Excepțiile punctuale aprobate ulterior pentru Spotlight și Xcode sunt consemnate în checkpointul curent; nu autorizează modificări generale ale macOS original.
+[S3 / K1g](CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse](s3-k1g-source/README.ro.md) · [R6E](CHECKPOINT-20261209-R6E.ro.md) · [Core 2](../core2/README.ro.md).
 
 ## De ce E înlocuiește D ca direcție de dezvoltare
 

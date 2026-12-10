@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "audited_git_head": "8dd64e894636dc602d2e4bfcad0c3387b94f2c36",
+  "archive": "GG-MBP91-SOURCE-CLOSURE-R1.zip",
+  "status": "REPORTED_STATE_ONLY; RAW_ARCHIVE_NOT_DIRECTLY_AUDITED",
+  "documents_read": [
+    "HANDOVER.md",
+    "CLAIM-EVIDENCE.json",
+    "CURRENT-STATE.json",
+    "MISSING.md"
+  ],
+  "reciprocal_core2_report": {
+    "zip_files": 1162,
+    "sha256": "1161/1161 PASS",
+    "separate_documents_identical": 4,
+    "present_inventory": "1158/1158",
+    "common_kepler_git_references": "10/10"
+  },
+  "missing_manifests": [
+    {
+      "path": "evidence/vreme-r4-k1g/K1g/build/SHA256SUMS.txt",
+      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
+      "exact_git_path_match": false,
+      "expected_sha256": null,
+      "identity_under_other_name": "NOT_VERIFIED"
+    },
+    {
+      "path": "evidence/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/build/SHA256SUMS.txt",
+      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
+      "exact_git_path_match": false,
+      "expected_sha256": null,
+      "identity_under_other_name": "NOT_VERIFIED"
+    },
+    {
+      "path": "evidence/vreme-r2-dsguard/DSGUARD/K1f-ds3/build/SHA256SUMS.txt",
+      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
+      "exact_git_path_match": false,
+      "expected_sha256": null,
+      "identity_under_other_name": "NOT_VERIFIED"
+    },
+    {
+      "path": "evidence/vreme-r2-dsguard/DSGUARD/K1f-ds/build/SHA256SUMS.txt",
+      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
+      "exact_git_path_match": false,
+      "expected_sha256": null,
+      "identity_under_other_name": "NOT_VERIFIED"
+    },
+    {
+      "path": "evidence/r4-k1f-bc-tg/K1f-tg/build/SHA256SUMS.txt",
+      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
+      "exact_git_path_match": false,
+      "expected_sha256": null,
+      "identity_under_other_name": "NOT_VERIFIED"
+    },
+    {
+      "path": "evidence/r4-k1f-bc-tg/K1f-bc/build/SHA256SUMS.txt",
+      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
+      "exact_git_path_match": false,
+      "expected_sha256": null,
+      "identity_under_other_name": "NOT_VERIFIED"
+    },
+    {
+      "path": "evidence/orient-r2/payload-r4/SHA256SUMS.txt",
+      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
+      "exact_git_path_match": false,
+      "expected_sha256": null,
+      "identity_under_other_name": "NOT_VERIFIED"
+    }
+  ],
+  "inventory_redactions_correction": "PENDING_ORIGINAL_BYTES; no fabricated digest or entry",
+  "shared_reference": "../../core2/archive/source-review/R4-closure-r2/06-Cryptex/",
+  "shared_open": [
+    "SkyLight link-only",
+    "R7R6 journal"
+  ],
+  "next": "Read original inventory, verify expected SHA-256 against Git; request only original unmatched manifests; correct inventory and redactions. No rebuild or repeated tests."
+}

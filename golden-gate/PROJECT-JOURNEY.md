@@ -8,7 +8,7 @@
 
 Bringing newer macOS software to Intel computers, with a clear goal: a system that can continue to evolve.
 
-**Current stage: Build E / R6E · macOS 27.2.1 · Experimental development**
+**Current stage: Build E / S3 · K1g pending · macOS 27.2.1 · Experimental development**
 
 **ENGLISH** &nbsp; | &nbsp; [**ROMÂNĂ**](PROJECT-JOURNEY.ro.md)
 
@@ -52,6 +52,10 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 ![MBP9,1 achievements](images/project/milestone-20261209-en.svg)
 
 **9 December — MBP9,1:** Safari Settings, Weather layers, icons/widgets, scoped Spotlight, wallpaper/camera detection and Xcode icons recovered in reported scope. [R6E checkpoint](build-e/CHECKPOINT-20261209-R6E.md) · [Sources and evidence](build-e/r6e-source/README.md).
+
+![S3 / K1g](images/project/milestone-20261210-mbp91-en.svg)
+
+**10 December 2026 — S3 scoped acceptance; K1g installed, acceptance pending.** S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g is installed, not physically accepted. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open. [Checkpoint](build-e/CHECKPOINT-20261210-S3-K1g.md).
 
 <!-- GG:LATEST:END -->
 

@@ -1,16 +1,16 @@
 # Build E — the update-oriented compatibility baseline
 
-**9 December 2026 · MBP9,1 · 26B131 · 46C43500 + Cryptex R6E**
+**10 December 2026 · MBP9,1 · 26B131 · S3 CC484768 / K1g 46BA8228**
 
 [Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Home](../../README.md)
 
 ## Current checkpoint
 
-Safari Settings, icons/widgets, Weather layers, scoped Spotlight, wallpaper/camera detection and Xcode tool icons are accepted in the reported physical scope. 46 PASS / 6 FAIL / 6 NOT_VERIFIED; three genuine functional failures. USDZ, CMIO, AirDrop, Finder Network, Swift services, Metal compilation and Xcode build remain open. No full acceptance or exercised coherent rollback claim.
+S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g is installed, not physically accepted. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open.
 
-[R6E checkpoint](CHECKPOINT-20261209-R6E.md) · [Sources and evidence](r6e-source/README.md) · [Historical R4](CHECKPOINT-20261208-R4.md) · [Historical R3](CHECKPOINT-20261207-R3.md) · [Core 2, separate platform](../core2/README.md).
+Four executor documents were read; the reciprocal archive audit is reported by Installer Core 2. Installer MBP9,1 could not directly read the original ZIP, its nested receipts, FILE-INVENTORY.tsv or REDACTIONS.json. No independent reproduction, raw source intake or deployable certification is claimed.
 
-The following sections preserve the historical K1c milestone and original strategy. Later specifically approved Spotlight and Xcode exceptions are recorded in the current checkpoint; they do not authorize general modification of original macOS.
+[S3 / K1g](CHECKPOINT-20261210-S3-K1g.md) · [Source intake](s3-k1g-source/README.md) · [R6E](CHECKPOINT-20261209-R6E.md) · [Core 2](../core2/README.md).
 
 ## Why E replaces D as the development direction
 

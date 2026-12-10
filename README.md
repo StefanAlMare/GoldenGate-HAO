@@ -32,13 +32,13 @@
 I started Golden Gate to give Intel computers a future beyond their original macOS support — not simply to make them boot, but to make them useful, reliable and capable of evolving. Our ambition is one hardware-aware HAO compatibility architecture for genuine Apple Macs and Intel Hackintosh systems.
 
 <!-- GG:LATEST:START -->
-## MacBookPro9,1 milestone — 9 December 2026
+## MacBookPro9,1 milestone — 10 December 2026
 
-<img src="golden-gate/images/project/milestone-20261209-en.svg" width="100%" alt="Safari, Weather, desktop, Spotlight, camera detection and Xcode icons" />
+<img src="golden-gate/images/project/milestone-20261210-mbp91-en.svg" width="100%" alt="S3 23/0/2; K1g pending" />
 
-These repairs are confirmed within the observed scope on the reference MacBook. Spotlight works with an accepted service limitation. Camera detection is distinct from full camera-service stability. Xcode compilation and AirDrop remain under investigation.
+S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g is installed, not physically accepted. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open.
 
-[Physical checkpoint](golden-gate/build-e/CHECKPOINT-20261209-R6E.md) · [Sources, tests and evidence](golden-gate/build-e/r6e-source/README.md) · [Claim-to-evidence map](golden-gate/build-e/r6e-source/EVIDENCE.md)
+[Physical checkpoint](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake and gaps](golden-gate/build-e/s3-k1g-source/README.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.md)
 <!-- GG:LATEST:END -->
 
 ## 01 — Genuine Apple hardware
@@ -53,9 +53,11 @@ These repairs are confirmed within the observed scope on the reference MacBook. 
 
 Each stage preserves its obstacles, repairs and failures in chronological context. The trajectory is qualitative, not a compatibility percentage.
 
-[Build A](golden-gate/ISTORIC-A-B.en.md) · [Build B](golden-gate/REGISTRU-TEHNIC-B.en.md) · [Build C](golden-gate/build-c/README.md) · [Build D](golden-gate/build-e/CHRONOLOGY.md) · [Build E](golden-gate/build-e/CHECKPOINT-20261209-R6E.md) · [Full project journey](golden-gate/PROJECT-JOURNEY.md)
+[Build A](golden-gate/ISTORIC-A-B.en.md) · [Build B](golden-gate/REGISTRU-TEHNIC-B.en.md) · [Build C](golden-gate/build-c/README.md) · [Build D](golden-gate/build-e/CHRONOLOGY.md) · [Build E](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Full project journey](golden-gate/PROJECT-JOURNEY.md)
 
 ## Where we stand today
+
+Historical R6E overview (9 December); the current S3/K1g delta is above.
 
 <img src="golden-gate/images/project/status-working-en.svg" width="100%" alt="Demonstrated physical working features" />
 
