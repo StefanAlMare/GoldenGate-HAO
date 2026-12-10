@@ -61,3 +61,5 @@ Detaliile reviziilor, limitele și dovezile rămân în JSON. Candidații USDZ/A
 ## 10 decembrie — delta raportată S3/K1g
 
 Registru local 62 rețete / 48 active contabilizate; L1 06–21 și K1g instalate conform raportului. Tabelul canonic de mai sus rămâne R6E până la reconcilierea exactă a surselor/inventarului; fără activare automată. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.ro.md).
+
+**A1 17:55 EET:** K1g instalat, neacceptat; TEXVIEW 6/0 și rampă OK raportate, fundal dinamic Vremea absent. `GG-LEGACY-METAL-AIR-AMPLIFICATION` este candidat pe traseul compilatorului, neconstruit și neadmis. Acceptanța S3 neschimbată. Șapte manifeste verificate; filiația sursă R1 încă de integrat. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.ro.md).

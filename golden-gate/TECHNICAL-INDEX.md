@@ -28,7 +28,7 @@ This index separates detailed engineering records from the public introduction. 
 
 ## Current technical progress
 
-![Living issue register](images/project/progress-en.svg)
+![Living issue register](images/project/progress-20261210-mbp91-en.svg)
 
 [Full technical register](governance/ISSUES.md) · [Structured register](governance/ISSUES.json)
 
@@ -66,3 +66,8 @@ Keep catalog entries separate from accepted packages. Do not declare support or 
 [Project source recovery and external dependencies](source-closure/README.md) · [Structured register](source-closure/SOURCE-CLOSURE.json). Exact upstream recipes, provenance, immutable revisions and reproducibility gaps.
 
 [Modular hardware source packages](hardware-profiles/packages/README.md) · [Core 2 installation layout](core2/INSTALLATION-LAYOUT.md) · [Core 2 visual evidence](core2/evidence/README.md).
+
+
+## S3 / K1g — A1
+
+S3/K1g A1 (10 Dec, 17:55): S3 accepted 23/0/2; K1g installed, not accepted. Seven manifests independently verified; original R1 payload still pending. [Checkpoint](build-e/CHECKPOINT-20261210-S3-K1g.md) · [Intake audit](build-e/s3-k1g-source/INTAKE-AUDIT.json).

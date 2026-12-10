@@ -65,3 +65,7 @@ This inventory does not authorize EFI writes, installation, Cryptex replacement,
 ## 10 December addendum — MBP9,1 S3/K1g
 
 Executor-reported recoveries only; the R1 ZIP could not be opened directly. Seven manifests remain unmatched by exact Git path; expected SHA-256 values not accessible. Original inventory and redaction corrections pending. [Intake audit](../build-e/s3-k1g-source/README.md).
+
+## A1 update — seven manifests recovered (10 December, 17:55 EET)
+
+The earlier seven-manifest omission is closed: 11/11 A1 checksums, 7/7 manifests, 1,860 inventory rows and 514/514 redaction rows reconciled. The nested manifests are published with exact delivered Git-blob identities. This does not close SRC-02/SRC-10 or the full R1 source intake. The full corrected metadata remains in the received A1 archive. [A1 audit](../build-e/s3-k1g-source/INTAKE-AUDIT.json).

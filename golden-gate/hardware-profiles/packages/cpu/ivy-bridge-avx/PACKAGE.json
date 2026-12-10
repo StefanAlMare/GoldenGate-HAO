@@ -21,7 +21,7 @@
   "dependencies": [
     "foundation/hao-original"
   ],
-  "source_state": "SOURCE_CHAIN_VERIFIED",
+  "source_state": "PARTIAL",
   "source_refs": [
     {
       "path": "golden-gate/build-e/r6e-source/BUILD.md",
@@ -55,12 +55,14 @@
     }
   ],
   "scope": {
-    "en": "MBP9,1 R6E source chain; installed output not independently rebuilt. Do not copy AOT to other CPU profiles.",
-    "ro": "Lanțul sursă MBP9,1 R6E; binarul instalat nu a fost recompilat independent. Nu copia AOT către alte profile CPU."
+    "en": "Historical R6E source chain verified; current S3 L1 installation reported, R1 ordered source intake pending. Do not copy AOT or Ivy Bridge binaries to Penryn.",
+    "ro": "Lanțul istoric R6E verificat; instalarea curentă S3 L1 raportată, predarea ordonată a surselor R1 restantă. Nu copia AOT sau binare Ivy Bridge către Penryn."
   },
   "engine": "GG-I01/GG-I07",
   "automatic_activation": false,
   "deployable": false,
   "admission": "SOURCE_REVIEW_ONLY",
-  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation.",
+  "reported_checkpoint": "golden-gate/build-e/s3-k1g-source/REPORTED-STATE.json",
+  "reported_checkpoint_git_blob": "ff4d7e44ed8b3062b40ff1a0a0237c0a42a637a9"
 }

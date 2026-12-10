@@ -28,7 +28,7 @@ Acest index separă dosarele detaliate de inginerie de prezentarea publică. Exp
 
 ## Progresul tehnic actual
 
-![Registrul viu al problemelor](images/project/progress-ro.svg)
+![Registrul viu al problemelor](images/project/progress-20261210-mbp91-ro.svg)
 
 [Registrul tehnic complet](governance/ISSUES.ro.md) · [Registru structurat](governance/ISSUES.json)
 
@@ -66,3 +66,8 @@ Separă catalogul de pachetele acceptate. Nu declara suport sau import executabi
 [Inventarul recuperării surselor proprii și dependențelor externe](source-closure/README.ro.md) · [Registrul structurat](source-closure/SOURCE-CLOSURE.json). Rețete upstream exacte, proveniență, revizii fixate și lipsuri de reproducere.
 
 [Pachete hardware modulare](hardware-profiles/packages/README.ro.md) · [Topologie Core 2](core2/INSTALLATION-LAYOUT.ro.md) · [Dovezi vizuale Core 2](core2/evidence/README.ro.md).
+
+
+## S3 / K1g — A1
+
+S3/K1g A1 (10 dec., 17:55): S3 acceptat 23/0/2; K1g instalat, neacceptat. Șapte manifeste verificate independent; sursele R1 originale încă de integrat. [Checkpoint](build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Audit predare](build-e/s3-k1g-source/INTAKE-AUDIT.json).

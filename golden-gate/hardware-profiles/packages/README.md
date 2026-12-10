@@ -16,11 +16,11 @@ These **source packages and manifests** organize published code and evidence wit
 | Component | Manifest | Scope and limitations |
 |---|---|---|
 | Original HAO foundation | [JSON](foundation/hao-original/PACKAGE.json) | Shared upstream base; preserve MIT notices and actual ABI. Select exactly one compatible runtime variant below. |
-| Intel Ivy Bridge / AVX runtime | [JSON](cpu/ivy-bridge-avx/PACKAGE.json) | MBP9,1 R6E source chain; installed output not independently rebuilt. Do not copy AOT to other CPU profiles. |
+| Intel Ivy Bridge / AVX runtime | [JSON](cpu/ivy-bridge-avx/PACKAGE.json) | Historical R6E source chain verified; current S3 L1 installation reported, R1 ordered source intake pending. Do not copy AOT or Ivy Bridge binaries to Penryn. |
 | Intel Penryn / non-AVX runtime | [JSON](cpu/penryn-nonavx/PACKAGE.json) | 36 changed-file pre/postimages verified; ordered deltas, no cumulative P1–P3 stacking. Runtime qualified under Tahoe, Golden boot observed; R6F JSC JIT re-enabled as reported, DFG/FTL tier proof and complete rebuild open. |
 | Intel HD 4000 / Ivy Bridge | [JSON](graphics/intel-hd4000/PACKAGE.json) | Historical lowerer source available; exact installed lowerer not reproduced. |
 | NVIDIA Kepler — shared Metal repair sources | [JSON](graphics/kepler-common/PACKAGE.json) | Reusable source families, not a single combined binary. Select a topology-specific coherent provider and runtime revision; R6E and Core 2 versions differ. |
-| Kepler GT 650M / dual-GPU GMUX | [JSON](graphics/kepler-gmux/PACKAGE.json) | Keep verified Intel initialization and GMUX behaviour; exact current K1f-ds4 source/build closure remains open. |
+| Kepler GT 650M / dual-GPU GMUX | [JSON](graphics/kepler-gmux/PACKAGE.json) | Preserve verified Intel/GMUX behaviour. K1f-ds4 bit-identical reproduction reported; seven A1 checksum manifests verified. K1g installed but not accepted: dynamic Weather background missing, reported compiler metadata blocker. R1 source payload pending. |
 | Kepler GTX 780 Ti / single GPU | [JSON](graphics/kepler-single-gpu/PACKAGE.json) | Classic scheduler and ingress/carrier integration reported; R6 PCQ/Kepler r3 Safari navigation, 96/96 pipelines reported. No GMUX import. Raw receipts and generalized cache reuse open; historical carrier adaptation requires explicit owner exception. |
 | P45 / ICH10R without VT-d — USB 2 | [JSON](platform/p45-ich10-ehci/PACKAGE.json) | Owner-confirmed USB 2 on Darwin 27.2.0. Build-specific EFI proposal, never automatic EFI writes or blind patch reuse. |
 | FL1100 USB 3 controller | [JSON](usb/fl1100/PACKAGE.json) | Runtime USB 3 reported. Preboot controller and boot-media path remain independently unqualified. |

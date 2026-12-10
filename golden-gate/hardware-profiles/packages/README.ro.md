@@ -16,11 +16,11 @@ Aceste pachete **de surse și manifest** organizează codul și dovezile deja pu
 | Componentă | Manifest | Domeniu și limite |
 |---|---|---|
 | Fundația HAO originală | [JSON](foundation/hao-original/PACKAGE.json) | Fundație upstream comună; păstrează MIT și ABI-ul efectiv. Selectează o singură variantă runtime compatibilă. |
-| Runtime Intel Ivy Bridge / AVX | [JSON](cpu/ivy-bridge-avx/PACKAGE.json) | Lanțul sursă MBP9,1 R6E; binarul instalat nu a fost recompilat independent. Nu copia AOT către alte profile CPU. |
+| Runtime Intel Ivy Bridge / AVX | [JSON](cpu/ivy-bridge-avx/PACKAGE.json) | Lanțul istoric R6E verificat; instalarea curentă S3 L1 raportată, predarea ordonată a surselor R1 restantă. Nu copia AOT sau binare Ivy Bridge către Penryn. |
 | Runtime Intel Penryn / non-AVX | [JSON](cpu/penryn-nonavx/PACKAGE.json) | 36 pre/postimagini verificate; delte ordonate, fără suprapunerea P1–P3. Runtime calificat sub Tahoe, boot Golden observat; JIT JSC reactivat raportat în R6F, dovada DFG/FTL și reproducerea integrală restante. |
 | Intel HD 4000 / Ivy Bridge | [JSON](graphics/intel-hd4000/PACKAGE.json) | Sursa istorică lowerer disponibilă; binarul exact instalat nereprodus. |
 | NVIDIA Kepler — surse comune Metal | [JSON](graphics/kepler-common/PACKAGE.json) | Familii sursă reutilizabile, nu binar combinat unic. Selectează providerul și runtime-ul coerent pentru topologie; reviziile R6E și Core 2 diferă. |
-| Kepler GT 650M / dual-GPU GMUX | [JSON](graphics/kepler-gmux/PACKAGE.json) | Păstrează inițializarea Intel și GMUX validate; sursa și compilarea exactă K1f-ds4 rămân restante. |
+| Kepler GT 650M / dual-GPU GMUX | [JSON](graphics/kepler-gmux/PACKAGE.json) | Păstrează inițializarea Intel/GMUX validată. Reproducerea identică K1f-ds4 raportată; șapte manifeste checksum A1 verificate. K1g instalat, dar neacceptat: fundal dinamic Vremea absent, blocaj raportat la metadatele compilatorului. Surse R1 restante. |
 | Kepler GTX 780 Ti / GPU unic | [JSON](graphics/kepler-single-gpu/PACKAGE.json) | Scheduler clasic și integrare ingress/carrier raportate; R6 PCQ/Kepler r3, navigare Safari și 96/96 pipeline-uri raportate. Fără GMUX. Bonuri brute și reutilizare generală cache restante; adaptarea purtătorului cere excepție explicită. |
 | P45 / ICH10R fără VT-d — USB 2 | [JSON](platform/p45-ich10-ehci/PACKAGE.json) | USB 2 confirmat de proprietar pe Darwin 27.2.0. Propunere EFI specifică buildului, fără scrieri automate sau reutilizare oarbă. |
 | Controler USB 3 FL1100 | [JSON](usb/fl1100/PACKAGE.json) | USB 3 în sistem raportat. Controlerul preboot și ruta USB boot rămân necalificate separat. |

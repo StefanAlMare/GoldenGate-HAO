@@ -65,3 +65,7 @@ Inventarul nu autorizează scrieri EFI, instalare, înlocuire Cryptex sau modifi
 ## Completare 10 decembrie — MBP9,1 S3/K1g
 
 Recuperări raportate de executant; ZIP R1 nu a putut fi deschis direct. Șapte manifeste fără corespondent de cale Git exactă; digesturi SHA-256 așteptate inaccesibile. Corectarea inventarului și redactărilor originale restantă. [Audit predare](../build-e/s3-k1g-source/README.ro.md).
+
+## Actualizare A1 — șapte manifeste recuperate (10 decembrie, 17:55 EET)
+
+Omisiunea celor șapte manifeste este închisă: 11/11 checksum A1, 7/7 manifeste, 1.860 intrări inventar și 514/514 redactări reconciliate. Manifestele sunt publicate cu identitățile Git exacte ale octeților livrați. Nu închide SRC-02/SRC-10 sau integrarea completă a surselor R1. Metadatele integrale corectate rămân în arhiva A1 primită. [Audit A1](../build-e/s3-k1g-source/INTAKE-AUDIT.json).

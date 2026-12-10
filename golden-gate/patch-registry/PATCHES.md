@@ -61,3 +61,5 @@ Revision details, limits and evidence remain in JSON. USDZ/AirDrop/S2 candidates
 ## 10 December — reported S3/K1g delta
 
 Local register 62 recipes / 48 counted active; L1 06–21 and K1g installed as reported. Canonical family table above remains R6E until exact source/inventory reconciliation; no automatic activation. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.md).
+
+**A1 17:55 EET:** K1g installed, not accepted; TEXVIEW 6/0 and ramp OK reported, dynamic Weather background missing. `GG-LEGACY-METAL-AIR-AMPLIFICATION` is a compiler-path candidate, not built or admitted. S3 acceptance unchanged. Seven manifests verified; R1 source lineage intake still open. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.md).
