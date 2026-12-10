@@ -1,5 +1,8 @@
 # 10 decembrie 2026 — S3 acceptat delimitat; K1g instalat, neacceptat
 
+[Construire pas cu pas](s3-k1g-source/BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](CHECKPOINT-20261210-S3-K1g.md) · [R6E](CHECKPOINT-20261209-R6E.ro.md) · [Predare surse](s3-k1g-source/README.ro.md)
 
 **MacBookPro9,1 · macOS 27.2.1 / 26B131**

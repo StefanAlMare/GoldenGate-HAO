@@ -1,5 +1,8 @@
 # 10 December 2026 — S3 scoped acceptance; K1g installed, not accepted
 
+[Step-by-step build](s3-k1g-source/BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](CHECKPOINT-20261210-S3-K1g.ro.md) · [R6E](CHECKPOINT-20261209-R6E.md) · [Source intake](s3-k1g-source/README.md)
 
 **MacBookPro9,1 · macOS 27.2.1 / 26B131**

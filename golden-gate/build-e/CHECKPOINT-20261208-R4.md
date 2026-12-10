@@ -1,5 +1,8 @@
 # Build E / R4 — physical checkpoint, 8 December 2026
 
+[Step-by-step build](r4-source/BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](CHECKPOINT-20261208-R4.ro.md) · [Build E](README.md) · [R4 source and evidence](r4-source/README.md) · [Issue register](../governance/ISSUES.md)
 
 **MacBookPro9,1, 15-inch Mid 2012 · Intel i7-3615QM · HD 4000 and GT 650M / GMUX · macOS 27.2.1 (26B131).** Reported boot snapshot prefix `0EAC206B`; retained recovery references `3E52E2F0`, `90FEAB55`, `BE08ECE5`. HAO upstream `e0422273` with the original R3 patch series and reconciled modules. No claim of a stock Apple seal.

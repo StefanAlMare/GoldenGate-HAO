@@ -1,5 +1,8 @@
 # Build E — checkpoint fizic și calificare R3
 
+[Construire pas cu pas](r3-source/BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 **7 decembrie 2026, 00:14 EET · MacBookPro9,1 · 26B131**
 
 [English](CHECKPOINT-20261207.md) · [Registrul problemelor](../governance/ISSUES.ro.md) · [Registrul patch-urilor](../patch-registry/PATCHES.ro.md)

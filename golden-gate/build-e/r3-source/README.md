@@ -1,5 +1,8 @@
 # R3 — published source, provenance and evidence
 
+[Step-by-step build](BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](README.ro.md) · [JSON inventory](SOURCE-INVENTORY.json) · [Physical checkpoint](../CHECKPOINT-20261207-R3.md)
 
 **Published reviewed source export — not a ready-to-install package.** R3 (snapshot prefix `3E52E2F0`, macOS 27.2.1 / 26B131, MacBookPro9,1). The source export delivered by Claude at 18:45 EET on 7 December 2026 covers all 16 reported active interventions. The original archive SHA-256 is `2671a66f2a25b687fba0f0a3e816c6dde442228c83e4678a3d25ef08f3106c87`; all 300 original manifest entries were verified. The exact five-patch HAO series was applied offline without fuzz, reproducing the recorded base/core/full tree digests. No macOS rebuild or hardware retest is claimed by this publication.

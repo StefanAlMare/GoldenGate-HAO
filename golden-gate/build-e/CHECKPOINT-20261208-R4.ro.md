@@ -1,5 +1,8 @@
 # Build E / R4 — checkpoint fizic, 8 decembrie 2026
 
+[Construire pas cu pas](r4-source/BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](CHECKPOINT-20261208-R4.md) · [Build E](README.ro.md) · [Surse și dovezi R4](r4-source/README.ro.md) · [Registrul problemelor](../governance/ISSUES.ro.md)
 
 **MacBookPro9,1, 15 inchi Mid 2012 · Intel i7-3615QM · HD 4000 și GT 650M / GMUX · macOS 27.2.1 (26B131).** Prefixul snapshotului pornit `0EAC206B`; referințe de recuperare păstrate `3E52E2F0`, `90FEAB55`, `BE08ECE5`. HAO upstream `e0422273` cu seria originală de patch-uri R3 și modulele reconciliate. Nu pretindem un sigiliu Apple stock.

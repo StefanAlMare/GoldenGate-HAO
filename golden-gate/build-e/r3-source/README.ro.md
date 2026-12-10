@@ -1,5 +1,8 @@
 # R3 — surse publicate, proveniență și dovezi
 
+[Construire pas cu pas](BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](README.md) · [Inventar JSON](SOURCE-INVENTORY.json) · [Checkpoint fizic](../CHECKPOINT-20261207-R3.ro.md)
 
 **Export public verificat la nivel sursă — nu pachet gata de instalare.** R3 (prefix snapshot `3E52E2F0`, macOS 27.2.1 / 26B131, MacBookPro9,1). Exportul predat de Claude la 18:45 EET, 7 decembrie 2026, acoperă cele 16 intervenții active raportate. SHA-256 al arhivei originale: `2671a66f2a25b687fba0f0a3e816c6dde442228c83e4678a3d25ef08f3106c87`; toate cele 300 de intrări au fost verificate. Seria exactă de cinci patch-uri HAO a fost aplicată offline, fără fuzz, reproducând digest-urile base/core/full consemnate. Publicarea nu pretinde recompilare macOS sau retestare fizică.

@@ -1,5 +1,8 @@
 # Build E / R6E — physical development checkpoint
 
+[Step-by-step build](r6e-source/BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](CHECKPOINT-20261209-R6E.ro.md) · [Build E](README.md) · [Sources](r6e-source/README.md) · [Evidence map](r6e-source/EVIDENCE.md) · [Remaining work](r6e-source/RESEARCH.md)
 
 **9 December 2026, 16:52 EET · MacBookPro9,1 · macOS 27.2.1 / 26B131.** Executor handover and reported owner physical observations, reviewed by Installer. The stable desktop reference is snapshot `46C43500` with Cryptex R6E, not an unrestricted compatibility or release certificate.

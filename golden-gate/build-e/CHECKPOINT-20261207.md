@@ -1,5 +1,8 @@
 # Build E — physical checkpoint and R3 qualification
 
+[Step-by-step build](r3-source/BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 **7 December 2026, 00:14 EET · MacBookPro9,1 · 26B131**
 
 [Română](CHECKPOINT-20261207.ro.md) · [Issue register](../governance/ISSUES.md) · [Patch registry](../patch-registry/PATCHES.md)

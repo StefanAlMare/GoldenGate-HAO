@@ -1,5 +1,8 @@
 # Build E / R6E — checkpoint de dezvoltare fizică
 
+[Construire pas cu pas](r6e-source/BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](CHECKPOINT-20261209-R6E.md) · [Build E](README.ro.md) · [Surse](r6e-source/README.ro.md) · [Dovezi](r6e-source/EVIDENCE.ro.md) · [Restanțe](r6e-source/RESEARCH.ro.md)
 
 **9 decembrie 2026, 16:52 EET · MacBookPro9,1 · macOS 27.2.1 / 26B131.** Handover executor și observații fizice raportate de proprietar, auditate de Installer. Referința desktop funcțională este snapshotul `46C43500` cu Cryptex R6E, nu certificare generală de compatibilitate sau release.

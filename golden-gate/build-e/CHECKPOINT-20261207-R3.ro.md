@@ -1,5 +1,8 @@
 # Build E / R3 — checkpoint fizic, 7 decembrie 2026
 
+[Construire pas cu pas](r3-source/BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](CHECKPOINT-20261207-R3.md) · [Build E](README.ro.md) · [Probleme](../governance/ISSUES.ro.md) · [Surse R3](r3-source/README.ro.md)
 
 **MacBookPro9,1 (15-inch Mid-2012), i7-3615QM, HD 4000 + GT 650M / GMUX, macOS 27.2.1 (26B131).**

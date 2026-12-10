@@ -1,5 +1,8 @@
 # Build E / R3 — physical checkpoint, 7 December 2026
 
+[Step-by-step build](r3-source/BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](CHECKPOINT-20261207-R3.ro.md) · [Build E](README.md) · [Issues](../governance/ISSUES.md) · [R3 source availability](r3-source/README.md)
 
 **MacBookPro9,1 (15-inch Mid-2012), i7-3615QM, HD 4000 + GT 650M / GMUX, macOS 27.2.1 (26B131).**
