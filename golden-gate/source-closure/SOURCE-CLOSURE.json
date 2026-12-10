@@ -79,10 +79,15 @@
         "limit": "Not current runtime integration or native Swift Build source closure."
       },
       "core2_native_swift": {
-        "status": "EXACT_GIT_IDENTITY_RECOVERED_BUILD_RECEIPTS_OPEN",
+        "status": "EXACT_UPSTREAM_TRACKED_TREE_VERIFIED_BUILD_CONTRACT_OPEN",
         "reference": "../core2/archive/source-review/R6.2-R7-recovery/git/Core2-SwiftBuild/",
         "head": "2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
-        "limit": "Separate from MBP Swift Build historical source. R163 reports scoped Swift Xcode results, raw build matrix and exact link contract remain open."
+        "tree": "bb993399bfcc4034a8e12d397c883143df244fa2",
+        "upstream": "https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
+        "tracked_entries_verified": 1310,
+        "tracked_mismatches": 0,
+        "evidence": "recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json",
+        "limit": "Exact tracked source is available from official upstream; no source duplication required. Separate from MBP Swift Build historical source. Actual compiler/SDK, build/link commands, dependency resolution, raw build matrix and binary reproduction remain open."
       }
     },
     {

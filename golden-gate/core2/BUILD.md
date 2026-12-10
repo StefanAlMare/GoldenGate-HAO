@@ -72,3 +72,19 @@ Repeat the step 1 make command with `OUT="$HOME/GG-build-C2-L1"` and a new build
 )
 ```
 Results: four tools in a new directory. Commands are compilation references, not permission to run them against Apple files. For `gg_pcq` and `gg_xgc` the report confirms only __text identity, not byte-identical files; exact original link flags remain missing. For Core 2 framebuffer r3, CoreWiFi, CoreSpotlight, Cryptex R6F and JSC, follow the [exact R6 build and reproducibility table](archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-REPRODUCTIBILITATE-R6.md) and [claim matrix](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). The shared framebuffer inputs are Kepler sources, but the Core 2 binary is not MBP K1g. Apple inputs and restricted SimpleBCM are not distributed; the original GoldenGateStart and some receipts/flags remain gaps. The commands above were not independently executed on macOS during publication.
+
+## Swift Build — exact upstream source acquisition (SRC-04)
+
+The local Core 2 source manifest matches the official commit and all 1,310 tracked entries. From the Golden Gate checkout root, obtain the source in a new directory and compare its Git tree:
+
+```sh
+ROOT="$(pwd -P)"
+OUT="$(mktemp -d "$HOME/gg-swiftbuild-source.XXXXXX")"
+git clone --no-checkout https://github.com/swiftlang/swift-build.git "$OUT" &&
+git -C "$OUT" checkout --detach 2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09 &&
+test "$(git -C "$OUT" rev-parse 'HEAD^{tree}')" = 'bb993399bfcc4034a8e12d397c883143df244fa2' &&
+git -C "$OUT" ls-tree -r HEAD > "$OUT/../$(basename "$OUT")-TRACKED-TREE.txt" &&
+diff -u "$ROOT/golden-gate/core2/archive/source-review/R6.2-R7-recovery/git/Core2-SwiftBuild/TRACKED-TREE.txt" "$OUT/../$(basename "$OUT")-TRACKED-TREE.txt"
+```
+
+The [audit](../source-closure/recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json) verifies the upstream objects; this acquisition command has not been run on the macOS host. This is a source-only step, not the historical compilation contract: recover actual compiler, SDK, dependencies, linking and raw GG-C2-68/Xcode receipts before claiming binary reproduction. Preserve the upstream licence with Runtime Library Exception. Do not copy the MBP build or install on Core 2 based on this check.

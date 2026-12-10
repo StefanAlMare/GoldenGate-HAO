@@ -16,7 +16,7 @@
 | SRC-01 | Compilarea exactă a lowererului Metal | Candidatul istoric upstream este publicat; proveniența exactă a binarului instalat rămâne deschisă. |
 | SRC-02 | Generatorul definițiilor de orientare | Definițiile înainte/după sunt publicate; generatorul și bonul privat complet rămân de recuperat. |
 | SRC-03 | Sursa daemonului NTFS instalat | Sursa candidat corectată este publicată; recuperează daemonul original instalat, compilarea și configurația launchd. |
-| SRC-04 | Swift Build nativ Intel | Recuperează commitul local exact, diferențele sursă, dependențele și bonul de compilare. |
+| SRC-04 | Swift Build nativ Intel | Sursa urmărită exactă Core 2 verificată față de upstream oficial (1.310/1.310); revizia locală MBP, contractul real de compilare/linkare, dependențele și bonurile brute rămân deschise. |
 | SRC-05 | Provider Metal ABI și constructor Cryptex | Recuperează producerul original, asamblarea cache-ului, tranzacția și recuperarea Cryptex. |
 | SRC-06 | Identitatea HAO păstrată | Sursa originală este deja publicată; reproducerea exactă a identității raportată de executor. Conservă arborele și bonul. |
 | SRC-07 | Motorul comun de actualizare / OfflineKit | Recuperează pachetele istorice de surse și teste; nu sunt dependență a deltei R4 instalate. |
@@ -96,3 +96,7 @@ Inventarul iMac localizează binarul istoric framebuffer exact și arhiva sursă
 [Corespondența surselor framebuffer și procedura de refacere](recovery-20261210/framebuffer-candidate/README.ro.md): toate cele 68 de conținuturi arhivate distincte au obiecte Git concordante; proveniența exactă lowerer instalat rămâne deschisă.
 
 **Referință curentă pentru închiderea surselor Core 2:** [Proiecție R163](../core2/archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). Bonurile ISA LS-SLICE și calificare C2-L1 au fost recuperate; nu se solicită din nou. Bonurile brute aplicare/verificare GG-C2-70/71, GG-C2-68 și compilare Swift/Xcode, flag-urile exacte de linkare PCQ/Xgc, sursa originală GoldenGateStart, intrările compilării C2-L1 și rollback-ul fizic rămân deschise. Închiderea surselor rămâne incompletă.
+
+## 11 decembrie — SRC-04 identitatea sursei upstream Core 2
+
+Commitul local recuperat [2d847030](https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09) și arborele `bb993399bfcc4034a8e12d397c883143df244fa2` concordă cu upstream oficial Swift Build. Toate cele 1.310 căi urmărite, moduri, tipuri de obiect și SHA-uri concordă, zero diferențe. [Audit independent](recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json) · [Ghid de construire](../core2/BUILD.ro.md). Păstrează licența upstream Apache 2.0 cu Runtime Library Exception; fără duplicare de surse. Contractul de compilare/linkare, dependențele, bonurile brute, revizia MBP și calificarea fizică rămân deschise.

@@ -16,7 +16,7 @@ The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recover
 | SRC-01 | Exact Metal framebuffer lowerer build | Historical upstream candidate is published; exact installed build provenance remains open. |
 | SRC-02 | Orientation definitions generator | Exact before/after definitions published; generator and complete original private qualification need recovery. |
 | SRC-03 | Installed NTFS daemon source | Corrected candidate source published; recover original installed daemon, build and launchd contract. |
-| SRC-04 | Native Intel Swift Build | Recover exact local commit, source delta, dependency resolution and build receipt. |
+| SRC-04 | Native Intel Swift Build | Core 2 exact tracked source verified against official upstream (1,310/1,310); MBP local revision, actual build/link contract, dependencies and raw receipts remain open. |
 | SRC-05 | Metal ABI provider and Cryptex builder | Recover original producer, cache assembly and Cryptex transaction/recovery sources. |
 | SRC-06 | Retained HAO identity | Original source already published; exact identity reproduction reported by executor. Preserve build tree and receipt. |
 | SRC-07 | Common update engine / OfflineKit | Recover historical source/test bundles; not required for the currently installed R4 delta. |
@@ -96,3 +96,7 @@ The iMac recovery inventory locates the exact historical framebuffer binary and 
 [Framebuffer source crosswalk and reconstruction procedure](recovery-20261210/framebuffer-candidate/README.md): all 68 archived distinct contents have matching Git blobs; exact installed lowerer provenance still open.
 
 **Current Core 2 source-closure reference:** [R163 projection](../core2/archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). The LS-SLICE ISA and C2-L1 qualification receipts have been recovered; do not request them again. Raw GG-C2-70/71 apply/verification, GG-C2-68 and Swift/Xcode build receipts, exact PCQ/Xgc link flags, original GoldenGateStart source, C2-L1 build inputs and physical rollback remain open. Source closure remains incomplete.
+
+## 11 December — SRC-04 Core 2 upstream source identity
+
+The recovered local commit [2d847030](https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09) and tree `bb993399bfcc4034a8e12d397c883143df244fa2` match official Swift Build upstream. All 1,310 tracked paths, modes, object types and SHAs match, zero differences. [Independent audit](recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json) · [Build guide](../core2/BUILD.md). Retain the upstream Apache 2.0 licence with Runtime Library Exception; no duplicate source import. Build/link contract, dependency resolution, raw receipts, MBP revision and physical qualification remain open.

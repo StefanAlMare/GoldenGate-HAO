@@ -72,3 +72,19 @@ Repetă comanda make din pasul 1 cu `OUT="$HOME/GG-build-C2-L1"` și un nume de 
 )
 ```
 Rezultate: patru unelte în director nou. Comenzile sunt referințe de compilare, nu permisiune de executare pe fișiere Apple. Pentru `gg_pcq` și `gg_xgc` raportul confirmă doar identitatea secțiunii __text, nu fișiere identice; lipsesc flag-urile exacte originale. Pentru framebuffer Core 2 r3, CoreWiFi, CoreSpotlight, Cryptex R6F și JSC, urmează [tabelul exact de construcție și reproducere R6](archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-REPRODUCTIBILITATE-R6.md) și [matricea afirmațiilor](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Constructorul framebuffer comun folosește intrări Kepler, dar nu confundă binarul Core 2 cu K1g MBP. Datele Apple și SimpleBCM restricționat nu sunt distribuite; GoldenGateStart original și unele bonuri/flag-uri rămân lacune. Comenzile de mai sus nu au fost executate independent pe macOS în timpul publicării.
+
+## Swift Build — obținerea exactă a sursei upstream (SRC-04)
+
+Manifestul sursă local Core 2 concordă cu commitul oficial și toate cele 1.310 intrări urmărite. Din rădăcina checkout-ului Golden Gate, obține sursa într-un director nou și compară arborele Git:
+
+```sh
+ROOT="$(pwd -P)"
+OUT="$(mktemp -d "$HOME/gg-swiftbuild-source.XXXXXX")"
+git clone --no-checkout https://github.com/swiftlang/swift-build.git "$OUT" &&
+git -C "$OUT" checkout --detach 2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09 &&
+test "$(git -C "$OUT" rev-parse 'HEAD^{tree}')" = 'bb993399bfcc4034a8e12d397c883143df244fa2' &&
+git -C "$OUT" ls-tree -r HEAD > "$OUT/../$(basename "$OUT")-TRACKED-TREE.txt" &&
+diff -u "$ROOT/golden-gate/core2/archive/source-review/R6.2-R7-recovery/git/Core2-SwiftBuild/TRACKED-TREE.txt" "$OUT/../$(basename "$OUT")-TRACKED-TREE.txt"
+```
+
+[Auditul](../source-closure/recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json) verifică obiectele upstream; comanda de obținere nu a fost executată pe gazda macOS. Este un pas exclusiv de sursă, nu contractul istoric de compilare: recuperează compilerul, SDK-ul, dependențele, linkarea și bonurile brute GG-C2-68/Xcode înainte de a declara reproducerea binară. Păstrează licența upstream cu Runtime Library Exception. Nu copia buildul MBP și nu instala pe Core 2 pe baza acestei verificări.

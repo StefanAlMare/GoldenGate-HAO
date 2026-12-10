@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "scope": "SRC-04 Core 2 tracked Swift Build source identity only; no compile or installation",
+  "golden_gate_basis": "841fc1ac168089386b19676ad22d6b206f42157d",
+  "local_record": {
+    "path": "golden-gate/core2/archive/source-review/R6.2-R7-recovery/git/Core2-SwiftBuild/",
+    "head": "2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
+    "tree": "bb993399bfcc4034a8e12d397c883143df244fa2",
+    "tracked_manifest": "TRACKED-TREE.txt",
+    "tracked_manifest_git_blob": "4e0df9ce77d1f2fa7d2238738b576be8ad60bf5c"
+  },
+  "upstream": {
+    "repository": "https://github.com/swiftlang/swift-build",
+    "commit": "2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
+    "tree": "bb993399bfcc4034a8e12d397c883143df244fa2",
+    "commit_url": "https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
+    "commit_date": "2026-10-05T17:31:29Z",
+    "license": "Apache-2.0 with Runtime Library Exception; preserve upstream notices",
+    "license_url": "https://github.com/swiftlang/swift-build/blob/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09/LICENSE.txt",
+    "license_git_blob": "61b0c78195f2d00acaf658000eeca6ad406a3a29"
+  },
+  "verification": {
+    "method": "Read original recovered HEAD/TREE/TRACKED-TREE from Golden Gate; GitHub upstream commit and recursive Git tree; compare each tracked entry's path, mode, object type and SHA. No truncation.",
+    "local_tracked_entries": 1310,
+    "upstream_tracked_entries": 1310,
+    "matching_entries": 1310,
+    "mismatches": 0,
+    "parse_failures": 0,
+    "upstream_tree_truncated": false,
+    "commit_match": true,
+    "tree_match": true
+  },
+  "result": "EXACT_TRACKED_UPSTREAM_SOURCE_IDENTIFIED",
+  "remaining": [
+    "Actual local build/link command and SDK/compiler; dependency resolution and locally generated/untracked build inputs where applicable",
+    "Raw GG-C2-68 and Swift/Xcode build receipts; physical rollback and SwiftPM xcodebuild qualification",
+    "MBP9,1 reference 78bee270 remains unresolved; upstream commit endpoint returned 422 No commit found for SHA: 78bee270; do not infer a local or upstream commit identity"
+  ],
+  "automatic_activation": false,
+  "deployable": false,
+  "source_to_binary_reproduction": false
+}

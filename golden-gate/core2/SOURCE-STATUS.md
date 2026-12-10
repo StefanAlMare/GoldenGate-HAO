@@ -51,3 +51,5 @@ Historical scripts are research records: some contain local selectors, privacy p
 ## R6.2 / R7 recovery, later R163 register
 
 [Recovered evidence and build contracts](archive/source-review/R6.2-R7-recovery/README.md) · [R163 scoped state](archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). R6.2 receipts and C2-L1 build/ISA contract are recovered. GG-C2-69: 18/0/1; R6G installed and 14/0 verification reported in R7. Exact PCQ/Xgc linking flags and raw GG-C2-70/71, later Swift Build matrix and physical rollback remain open. No new physical test was run. Historical scripts are not deployment admission.
+
+**SRC-04, 11 December:** the recovered Swift Build Git tree is exactly reproducible from [official upstream 2d847030](https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09); 1,310/1,310 tracked entries match. [Verification](../source-closure/recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json). The actual local toolchain/build/link inputs, receipts and physical qualification remain separate open items.
