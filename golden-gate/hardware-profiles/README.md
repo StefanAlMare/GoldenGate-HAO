@@ -14,9 +14,9 @@ This catalog collects physical configurations with documented evidence, includin
 
 Ivy Bridge i7-3615QM; Intel HD 4000 + GeForce GT 650M / GMUX.
 
-R6E, 9 December: Safari Settings, icons/widgets, Weather layers, scoped Spotlight, wallpaper/camera detection and Xcode tool icons physically accepted in reported scope. USDZ, CMIO, AirDrop, Network sidebar, Swift services, Metal compiler and Xcode build remain open.
+S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camera indicator and Metal compiler recovered in observed window; Finder Network reappeared without patch. K1g installed but not accepted: dynamic Weather background missing at 17:15, reported AIR metadata rejection in legacy GeForce compiler.
 
-[R6E checkpoint](../build-e/CHECKPOINT-20261209-R6E.md) · [Sources and evidence](../build-e/r6e-source/README.md) · [JSON](apple/MacBookPro9,1.json).
+[S3/K1g](../build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake](../build-e/s3-k1g-source/README.md) · [JSON](apple/MacBookPro9,1.json).
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 

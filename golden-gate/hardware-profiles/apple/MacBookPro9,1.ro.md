@@ -4,8 +4,8 @@
 
 **15-inch Mid 2012 · Intel Core i7-3615QM · Intel HD 4000 · NVIDIA GT 650M · GMUX · 26B131**
 
-R6E: Safari Configurări, icoane bară și widgeturi, straturi Vremea, Spotlight delimitat, fundal/detectarea camerei și icoane unelte Xcode confirmate de proprietar. Dovezile R4 pentru flicker și orientare păstrate istoric. Montare BOOTCAMP la boot confirmată; garda NTFS r3 instalată.
+S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicator verde și compilator Metal recuperate în fereastra observată; Finder Rețea reapărut fără patch. K1g instalat, dar neacceptat: fundal dinamic Vremea absent la 17:15, refuz raportat al metadatei AIR în compilatorul GeForce vechi.
 
-Acceptanță R6E 46 PASS/6 FAIL/6 NOT_VERIFIED (trei eșecuri reale); USDZ, CMIO, AirDrop, bara laterală Finder, servicii Swift, compilator Metal, compilarea Xcode și recuperarea integrală rămân deschise. FaceTime video/HEVC limitare acceptată. Fără certificarea installerului universal.
+Limită hardware Placement heap USDZ; AirDrop, verificări punctuale autentificare/servicii, build Xcode și recuperare coerentă deschise. Șapte manifeste A1 verificate; sursele R1 originale neintegrate direct. Fără certificare instalabilă.
 
-[Checkpoint fizic](../../build-e/CHECKPOINT-20261209-R6E.ro.md) · [Surse și dovezi](../../build-e/r6e-source/README.ro.md) · [Evoluție](../../PROJECT-JOURNEY.ro.md) · [JSON](MacBookPro9,1.json).
+[Checkpoint fizic](../../build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Surse și dovezi](../../build-e/s3-k1g-source/README.ro.md) · [Evoluție](../../PROJECT-JOURNEY.ro.md) · [JSON](MacBookPro9,1.json).

@@ -14,9 +14,9 @@ Catalogul colectează configurații fizice cu dovezi documentate, inclusiv rezul
 
 Ivy Bridge i7-3615QM; Intel HD 4000 + GeForce GT 650M / GMUX.
 
-R6E, 9 decembrie: Safari Configurări, icoane/widgeturi, straturi Vremea, Spotlight delimitat, fundal/detectarea camerei și icoane unelte Xcode acceptate fizic în domeniul raportat. USDZ, CMIO, AirDrop, bara Rețea, servicii Swift, compilator Metal și Xcode build rămân deschise.
+S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicator verde și compilator Metal recuperate în fereastra observată; Finder Rețea reapărut fără patch. K1g instalat, dar neacceptat: fundal dinamic Vremea absent la 17:15, refuz raportat al metadatei AIR în compilatorul GeForce vechi.
 
-[Checkpoint R6E](../build-e/CHECKPOINT-20261209-R6E.ro.md) · [Surse și dovezi](../build-e/r6e-source/README.ro.md) · [JSON](apple/MacBookPro9,1.json).
+[S3/K1g](../build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse](../build-e/s3-k1g-source/README.ro.md) · [JSON](apple/MacBookPro9,1.json).
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 
