@@ -1,0 +1,86 @@
+[12:03:49] GG_S3_CONSTRUIRE start 2026-12-10 12:03:49  dosar: /Users/gg/Desktop/Golden/GG-ETAPA2/run-s3-20261210-120349
+[12:03:49] === 1. intrări
+[12:03:49]   adaptor S3 d76e4be4 / F68F36C2-ACB3-3658-AFA3-A01B652A2BDA (din S3-Adaptor-20261210-120222.txt), semnătură OK; identitatea r5g îl admite; producătorul R7R4 și familia instalată prezente; liber 138 GB
+[12:03:49]   parola de administrator (o singură dată; folosită doar la pasul 4, împachetarea):
+[12:05:31]   vederea de sistem din construirea R6D (citită de pe MacBook la 22:51): 26B131, dyld 2fc4e0d5 identic cu R7R4; MacBook-ul nu e necesar
+[12:05:31] === 2. construire (producătorul R7R4, unelte gazdă R7R4 refolosite, + etapa exporturilor S3 r2: S2 neschimbată + libSystem.B 2 noi + MTLCompiler 32023/32024, fără interpunerea WithObserver; ~35 min)
+[12:05:32]   GG S3: etapa GG-S3-EXPORTS r2 (S3 r1 neschimbat + GG-METAL-COMPILER-GUARD r1: MTLCompiler 32023/32024, redirecționare + original) (Metal 2 + libsystem_pthread 2 + libSystem.B 2 noi + MTLCompiler 32023/32024 → adaptorul F68F36C2-ACB3-3658-AFA3-A01B652A2BDA) legată după conformance; interpunerea WithObserver va fi scoasă la prepare
+[12:05:32]   Read cache and selected providers
+[12:06:26]   GG S3: interpunerea _MTLCopyAllDevicesWithObserver scoasă (3 cârlige → 2: _MTLCopyAllDevices, _MTLCreateSystemDefaultDevice)
+[12:07:49]   emit
+[12:13:31]   GG R5B: unelte gazdă R7R4 refolosite (fără reconstruire)
+[12:13:43]   tables
+[12:15:53]   bootstrap
+[12:16:56]   package
+[12:16:57]   GG R5B: rețeta globală normalizată (3 bazine de nume goale omise)
+[12:16:57]   assemble
+[12:19:21]   Rebuild Swift conformance lookups
+[12:21:41]   GG S3: exporturi redirecționate: _MTLCopyAllDevices→_gg_native_copy_devices, _MTLCreateSystemDefaultDevice→_gg_native_default_device, _pthread_key_create→_gg_glpin_pthread_key_create, _pthread_key_delete→_gg_glpin_pthread_key_delete
+[12:21:41]   GG S3: exporturi noi: libSystem.B.dylib:_pthread_key_create→_gg_glpin_pthread_key_create, libSystem.B.dylib:_pthread_key_delete→_gg_glpin_pthread_key_delete
+[12:21:41]   GG S3: trie libSystem.B relocat 0x7ffe8d9c98d0 → 0x7ffe97c34e60 (520 → 576 B)
+[12:21:41]   GG S3: MTLCompiler 32023: _MTLCodeGenServiceBuildRequest→_gg_mtlc_build_request_32023 + _gg_mtlc_build_request_orig (original 0x7ffd17bd3a9d); trie relocat 0x7ffd8195cdc8 → 0x7ffd90be0010 (520 → 552 B)
+[12:21:41]   GG S3: MTLCompiler 32024: _MTLCodeGenServiceBuildRequest→_gg_mtlc_build_request_32024 + _gg_mtlc_build_request_orig (original 0x7ffb0f749009); trie relocat 0x7ffb811f6950 → 0x7ffb8b3d4b60 (520 → 552 B)
+[12:21:41]   Finish without prebuilt loaders
+[12:21:41]   no-loaders
+[12:23:14]   rebuilt_cache - /Users/gg/Desktop/Golden/GG-ETAPA2/run-s3-20261210-120349/family
+[12:23:15]   familie: 15 fișiere; 19 min de la start
+[12:23:15] === 3. verificarea familiei noi față de cea de referință (R7R4R1) + exporturile (Metal 2, libsystem_pthread 2, libSystem.B 2 noi, MTLCompiler 32023/32024) + sloturile de interpunere (exact cele 24 R7R4)
+[12:23:32]   {
+[12:23:32]    "schema": 1,
+[12:23:32]    "kind": "GG-R5B/family-readback",
+[12:23:32]    "new": "/Users/gg/Desktop/Golden/GG-ETAPA2/run-s3-20261210-120349/family",
+[12:23:32]    "old": "/Users/gg/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/family",
+[12:23:32]    "cache_uuid": {
+[12:23:32]     "old": "8b9def43660a3542b571a0fc6927bd84",
+[12:23:32]     "new": "cfa34da51dcd3fe7963b0ad4547b5430"
+[12:23:32]    },
+[12:23:32]    "adapter": {
+[12:23:32]     "old_address": "0x7ff828048000",
+[12:23:32]     "new_address": "0x7ff828048000",
+[12:23:32]     "old_uuid": "bac8cc00a717302dbe1280dcc1524b96",
+[12:23:32]     "new_uuid": "f68f36c2acb33658afa3a01b652a2bda",
+[12:23:32]     "old_uuid_ok": true,
+[12:23:32]     "new_uuid_ok": true
+[12:23:32]    },
+[12:23:32]    "verdict": "PASS"
+[12:23:32]   }
+[12:23:32]   1_files_and_count {"old_images": 3946, "new_images": 3946, "subcaches": 8}
+[12:23:32]   2_apple_images {"count": 3945, "moved": [], "moved_count": 0, "uuid_changed": [], "uuid_changed_count": 0}
+[12:23:32]   3_apple_code {"sections": 7734, "bytes": 3624757644, "differences": [], "difference_count": 0}
+[12:23:32]   5_metal_slots {"count": 24, "bad": [], "sample": [{"symbol": "_MTLCopyAllDevices", "location": "0x7ffa405dc638", "slide_version": 2, "old": "0x7ff82804dc30", "recorded_old": "0x7ff82804dc30", "new": "0x7ff8280582f0", "expected_new": "0x7ff8280582f0"}, {"symbol": "_MTLCreateSystemDefaultDevice", "location": "0x7ffa405dc640", "slide_version": 2, "old": "0x7ff82804db50", "recorded_old": "0x7ff82804db50", "new": "0x7ff828057ec0", "expected_new": "0x7ff828057ec0"}]}
+[12:23:32]   6_s3_exports {"version": "GG-S3-EXPORTS r2 (S3 r1 neschimbat + GG-METAL-COMPILER-GUARD r1: MTLCompiler 32023/32024, redirec\u021bionare + original)", "redirected": ["_MTLCopyAllDevices", "_MTLCreateSystemDefaultDevice", "_pthread_key_create", "_pthread_key_delete"], "unchanged": 1740, "allowed_ranges": [{"what": "trie-ul de exporturi /System/Library/Frameworks/Metal.framework/Versions/A/Metal", "address": "0x7ff880d7d348", "size": 46648}, {"what": "trie-ul de exporturi /usr/lib/system/libsystem_pthread.dylib", "address": "0x7ff88038b120", "size": 4608}, {"what": "datasize al comenzii de exporturi /usr/lib/system/libsystem_pthread.dylib", "address": "0x7ff803624634", "size": 4}, {"what": "trie-ul nou /usr/lib/libSystem.B.dylib", "address": "0x7ffe97c34e60", "size": 576}, {"what": "offset+m\u0103rime ale comenzii de exporturi /usr/lib/libSystem.B.dylib", "address": "0x7ffe1c5e44e8", "size": 8}, {"what": "trie-ul nou /System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/32023/MTLCompiler", "address": "0x7ffd90be0010", "size": 552}, {"what": "offset+m\u0103rime ale comenzii de exporturi /System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/32023/MTLCompiler", "address": "0x7ff
+[12:23:32]   GG_S3_EXPORTS_READBACK=PASS
+[12:23:32]   7_interpose_slots {"edits": 24, "symbols": ["_MTLCopyAllDevices", "_MTLCreateSystemDefaultDevice"], "equals_reference": true, "observer_got_slots_identical": ["0x7ff840020a50", "0x7ffd4001e6d8", "0x7ffe40017bf8", "0x7ffe40017c00"]}
+[12:23:32]   GG_S3_SLOTS=PASS
+[12:23:32]   GG_S3_READBACK=PASS
+[12:23:32]   față de S2 instalat (537ae900): 9 fișiere cache diferite: dyld_shared_cache_x86_64 dyld_shared_cache_x86_64.01 dyld_shared_cache_x86_64.02 dyld_shared_cache_x86_64.03 dyld_shared_cache_x86_64.04 dyld_shared_cache_x86_64.05 dyld_shared_cache_x86_64.06 dyld_shared_cache_x86_64.07 dyld_shared_cache_x86_64.08; identice: 0
+[12:23:34]   uuidtext (GG-ISS-057): /Users/gg/Desktop/Golden/GG-ETAPA2/run-s3-20261210-120349/dsc/CFA34DA51DCD3FE7963B0AD4547B5430 187218651 B, sha af440f49070f152a, verificat față de familie (se instalează în GG-S3-Dupa)
+[12:23:34] === 4. os.dmg nou, sigilat (root; ~12 min) + verificare + SHA-256
+[12:23:34]   baza nu e montată nicăieri ✓
+[12:23:34]     [     0 s] montez baza (os.dmg Apple) doar-citire; verific că familia a fost construită din cache-ul ei
+[12:24:04]     [    29 s] imagine brută nouă (33.5 GB logic), APFS ca baza
+[12:24:04]   "disk15" ejected.
+[12:24:04]     [    30 s] copiez Cryptex-ul de bază (ditto, păstrează proprietari și atribute)
+[12:25:07]     [    93 s] înlocuiesc familia x86_64 cu cea construită
+[12:27:28]   "disk15" ejected.
+[12:27:28]   "disk13" ejected.
+[12:27:28]     [   234 s] compactez imaginea la cât ocupă (ca fold/R7R5R1)
+[12:27:29]   "disk15" ejected.
+[12:28:57]   "disk15" ejected.
+[12:28:58]   "disk13" ejected.
+[12:28:58]     [   324 s] sigilez (apfs_prepare_cryptex)
+[12:32:51]   "disk13" ejected.
+[12:32:51]     [   556 s] citire înapoi: imaginea nouă față de bază și de familia construită
+[12:35:11]   "disk15" ejected.
+[12:35:12]   "disk13" ejected.
+[12:35:12]     [   697 s] SHA-256 os.dmg
+[12:35:38]   GG_R5B_PACK=PASS os.dmg=5e52428f3f472ef4c363e22e9d5705b41f4c05f16d1743f2df376e6331ed661b bytes=14772338688
+[12:35:38]   os.dmg nou: /Users/gg/Desktop/Golden/GG-ETAPA2/run-s3-20261210-120349/os.dmg  14772338688 B  sha256 5e52428f3f472ef4c363e22e9d5705b41f4c05f16d1743f2df376e6331ed661b
+[12:35:38]   cache UUID nou: cfa34da51dcd3fe7963b0ad4547b5430; adaptor în cache: S3 F68F36C2-ACB3-3658-AFA3-A01B652A2BDA (o singură instanță); MTLCreateSystemDefaultDevice + MTLCopyAllDevices → adaptor; libSystem.B: pthread_key_create/_delete NOI → garda GL; MTLCompiler 32023/32024: MTLCodeGenServiceBuildRequest → garda compilatorului (+ originalul exportat); libsystem_pthread ca în S2 (inert); WithObserver neredirecționat și neinterpus (24 de sloturi = R7R4)
+[12:35:38] durata: 31 min
+[12:35:38] GG_S3_CONSTRUIRE=PASS os.dmg=5e52428f3f472ef4c363e22e9d5705b41f4c05f16d1743f2df376e6331ed661b bytes=14772338688
+[12:35:38] Raport: /Users/gg/Desktop/Golden/GG-ETAPA2/rapoarte/Construire-S3-20261210-120349.txt
+[12:35:38] Spune-mi „Gata”.
+[12:35:38] /Users/gg/Desktop/Golden/GG-ETAPA2/GG-S3-Construire-r2.command: line 46: 16454 Terminated: 15          ( while kill -0 $$ 2> /dev/null; do
+[12:35:38]     sudo -n -v 2> /dev/null; sleep 50;
+[12:35:38] done )

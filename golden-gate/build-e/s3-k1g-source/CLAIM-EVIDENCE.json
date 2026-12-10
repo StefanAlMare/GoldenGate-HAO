@@ -1,0 +1,205 @@
+{
+ "id": "GG-MBP91-SOURCE-CLOSURE-R1 / CLAIM-EVIDENCE",
+ "label": "MBP91",
+ "as_of": "2026-12-10T17:00+02:00",
+ "path_convention": "paths relative to the package root; 'published:' = GitHub 66eebf67",
+ "claims": [
+  {
+   "id": "MBP91-S2",
+   "claim": "S2 installed: identity r5f + Cryptex S2 (TSD guard r4 via libsystem_pthread trie)",
+   "hardware_macos_abi": "MacBookPro9,1 (GT 650M + HD 4000), macOS 27.2.1 26B131, HAO x86_64",
+   "component": "libhao_identity a0a3a1af; os.dmg 422070e9; adapter S2 17B4A9E9",
+   "source": [
+    "sources/etapa2/build/r5f/gg_cache_provider.h",
+    "patches/etapa2/build/r5f/r5e-la-r5f-gg_cache_provider.diff",
+    "generators/etapa2/tools/gg_s2_*",
+    "golden-gate/build-e/r6e-source (adapter S2, GG-S2-Calificare-r2, published)"
+   ],
+   "patch_order_dependencies": "r5e→r5f identity; adapter = R6C + gl_tsd_pin r4",
+   "build": "build-contracts/etapa2/GG-S2-Construire.command (6e9cdd3f; older 6a519948/f9bd4a07 published)",
+   "offline_integration": "install-recipes/etapa2/GG-S2-Instalare.command + install-recipes/snapshot-s2/GG-SNAPSHOT-S2.command",
+   "verify": "GG-S2-Dupa, GG-S2-Cadere, GG-S2-Garda",
+   "existing_results": "Construire 20:42 PASS; Instalare 21:33–21:52 PASS (F237AE10); Dupa 22:14 FAIL (cmio cade, pastila verde)",
+   "rollback": "rollback/ROLLBACK.md (S2 row)",
+   "limits": "Guard r4 inert: libsystem_pthread loaded from disk; superseded by S3",
+   "validation": {
+    "source_verification": "yes",
+    "binary_rebuild": "producer R7R4 at Core 2",
+    "isolated_test": "S2-Calificare 13:24 PASS",
+    "physical_acceptance": "FAIL (CMIO) — superseded",
+    "installer_qualification": "PASS"
+   }
+  },
+  {
+   "id": "MBP91-S3",
+   "claim": "S3 installed and accepted: identity r5g, libhao L1, Cryptex S3 with adapter F68F36C2",
+   "hardware_macos_abi": "MacBookPro9,1 (GT 650M + HD 4000), macOS 27.2.1 26B131, HAO x86_64",
+   "component": "dccce48d, fbafeff5, os.dmg 5e52428f, adapter d76e4be4",
+   "source": [
+    "sources/etapa2/adapter-s3/*",
+    "sources/etapa2/build/r5g/gg_cache_provider.h",
+    "patches/etapa2/build/r5g/r5f-la-r5g-gg_cache_provider.diff",
+    "generators/etapa2/tools/gg_s3r2_*"
+   ],
+   "patch_order_dependencies": "adapter S2 → +GLPIN r5 (libSystem.B trie) +compiler_guard r1c +live_libsystem r2 +diag r1; exports S3 r2 over S2",
+   "build": "build-contracts/etapa2/GG-S3-Construire-r2.command; GG-S3-Adaptor (sources/etapa2)",
+   "offline_integration": "install-recipes/etapa2/GG-S3-Instalare.command + install-recipes/snapshot-s3/GG-SNAPSHOT-S3.command",
+   "verify": "GG-S3-Calificare r2; GG-S3-Dupa 7635ac7e",
+   "existing_results": "S3-Adaptor 12:02 PASS; Construire 12:03 PASS; Instalare 13:08–13:27 PASS (CC484768); Dupa 13:57 PASS 23/0/2",
+   "rollback": "rollback/ROLLBACK.md (S3 row: Cryptex first)",
+   "limits": "Cryptex image is Apple-derived, not redistributable; later transactions verify it only by size+mtime",
+   "validation": {
+    "source_verification": "yes",
+    "binary_rebuild": "adapter yes (iMac); cache via producer at Core 2",
+    "isolated_test": "S3-Calificare private mapping",
+    "physical_acceptance": "PASS 23/0/2",
+    "installer_qualification": "PASS"
+   }
+  },
+  {
+   "id": "MBP91-L1",
+   "claim": "libhao L1 = R3 + 06..21 repairs the HAO side of Preview/USDZ, AirDrop ERRBOX and related",
+   "hardware_macos_abi": "MacBookPro9,1 (GT 650M + HD 4000), macOS 27.2.1 26B131, HAO x86_64",
+   "component": "libhao.dylib fbafeff5",
+   "source": [
+    "build-contracts/L1-LIBHAO-BUILD.md",
+    "patches/etapa2/libhao/15-r2,16-r2,18,19,20,21",
+    "evidence/etapa2/build/L1-candidat.txt",
+    "published: r6e-source export/libhao (06..14, 17)"
+   ],
+   "patch_order_dependencies": "R3 c8fca352 → 06..17 (6db41e1f) → 18 (e333f4da) → 19,20,21 (c3c11435)",
+   "build": "make build/libhao.dylib (see contract)",
+   "offline_integration": "via GG-SNAPSHOT-S3 module L",
+   "verify": "sources/etapa2/l1/GG-L1-Calificare.command; sources/etapa2/usdz/GG-USDZ-R15-Martor.command",
+   "existing_results": "L1-Calificare 01:49: HAO defect fixed, Preview stops at Placement-heap HW limit (script FAIL only on 120 s alive)",
+   "rollback": "rollback/ROLLBACK.md (S3 row)",
+   "limits": "Preview/USDZ NOT declared fixed; AirDrop acceptance pending (GG-S3-Inventar)",
+   "validation": {
+    "source_verification": "yes (tree digests)",
+    "binary_rebuild": "on MBP91; third-party bit-identity unproven",
+    "isolated_test": "R13/R15 differential, L1-Calificare",
+    "physical_acceptance": "system PASS via S3-Dupa; feature-level pending",
+    "installer_qualification": "PASS"
+   }
+  },
+  {
+   "id": "MBP91-USDZ-R13",
+   "claim": "Patch 18 qualified by differential witness R13; Preview still crashed at 3D draw",
+   "hardware_macos_abi": "MacBookPro9,1 (GT 650M + HD 4000), macOS 27.2.1 26B131, HAO x86_64",
+   "component": "18-GUEST-DLSYM-DEPENDENTS-r1 e491740a",
+   "source": [
+    "sources/etapa2/usdz/GG-USDZ-R13-Martor.command (6b10cbaa)",
+    "sources/etapa2/usdz/GG-USDZ-R13-Fapte.command (57b5ab7a)",
+    "sources/etapa2/usdz/r13/gg_usd_r13.py (0c84c926)"
+   ],
+   "patch_order_dependencies": "on S2fT+15 r2+16 r2",
+   "build": "private build on MBP91",
+   "offline_integration": "none (probe only)",
+   "verify": "R13 Martor/Fapte",
+   "existing_results": "R13 22:59–23:08 PASS for 18; crash report 23:09 (evidence/etapa2/usdz/r13-20261209-225916/keep/*.ips, redacted)",
+   "rollback": "n/a",
+   "limits": "Witness pass ≠ Preview fixed",
+   "validation": {
+    "source_verification": "yes",
+    "binary_rebuild": "private",
+    "isolated_test": "yes",
+    "physical_acceptance": "n/a",
+    "installer_qualification": "n/a"
+   }
+  },
+  {
+   "id": "MBP91-K1F-DS4",
+   "claim": "K1f-ds4 a2a23150 source closure (SRC-10)",
+   "hardware_macos_abi": "MacBookPro9,1 (GT 650M + HD 4000), macOS 27.2.1 26B131, HAO x86_64",
+   "component": "libGGKeplerFramebuffer a2a23150",
+   "source": [
+    "build-contracts/K1F-DS4-K1G-KEPLER-BUILD.md",
+    "sources/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/*"
+   ],
+   "patch_order_dependencies": "K1e → K1f-tg (+TexGuard) → K1f-bc (+BufCoherence) → K1f-ds4 (+DSGuard r3 +CpuGuard r1)",
+   "build": "GG-VREME-R4-K1g.command step 1",
+   "offline_integration": "R5F3r2 (historical)",
+   "verify": "SHA256SUMS in K1f-ds4/build and K1g/build",
+   "existing_results": "rebuilt bit-identical a2a23150 (10.12)",
+   "rollback": "K1g --revert restores it",
+   "limits": "GPU-UUID gated",
+   "validation": {
+    "source_verification": "yes",
+    "binary_rebuild": "yes, bit-identical",
+    "isolated_test": "VREME-R3 PASS",
+    "physical_acceptance": "08.12 19:33 accepted",
+    "installer_qualification": "R5F3r2 PASS"
+   }
+  },
+  {
+   "id": "MBP91-K1G",
+   "claim": "K1g installed: texture views (5-arg) for all formats + ASTC on all paths (ISS-060/061)",
+   "hardware_macos_abi": "MacBookPro9,1 (GT 650M + HD 4000), macOS 27.2.1 26B131, HAO x86_64",
+   "component": "libGGKeplerFramebuffer 275d24e9",
+   "source": [
+    "sources/vreme-r4-k1g/K1g/*"
+   ],
+   "patch_order_dependencies": "K1f-ds4 + WeatherRamp TEXVIEW r1 + WeatherASTC r2 + 1 line KeplerHAO.m",
+   "build": "GG-VREME-R4-K1g.command",
+   "offline_integration": "install-recipes/vreme-r4-k1g/GG-K1g-Instalare.command + install-recipes/snapshot-k1g/GG-SNAPSHOT-K1g.command",
+   "verify": "GG-VREME-R4-K1g r3 (private), GG-K1g-Dupa (after boot)",
+   "existing_results": "probe 16:18 PASS; install 16:47–16:52 PASS (46BA8228, one file, OTHERS 0)",
+   "rollback": "GG-K1g-Instalare --revert",
+   "limits": "Physical acceptance pending",
+   "validation": {
+    "source_verification": "yes",
+    "binary_rebuild": "yes",
+    "isolated_test": "PASS",
+    "physical_acceptance": "PENDING",
+    "installer_qualification": "PASS"
+   }
+  },
+  {
+   "id": "MBP91-NET-FINDER",
+   "claim": "Finder 'Network' reappeared after S2 boot",
+   "hardware_macos_abi": "MacBookPro9,1 (GT 650M + HD 4000), macOS 27.2.1 26B131, HAO x86_64",
+   "component": "none",
+   "source": [
+    "sources/etapa2/retea/*",
+    "evidence/etapa2/retea/*"
+   ],
+   "patch_order_dependencies": "none",
+   "build": "none",
+   "offline_integration": "none",
+   "verify": "GG-Retea-* (read-only)",
+   "existing_results": "Alex 09.12 22:15 observation",
+   "rollback": "n/a",
+   "limits": "Observed recovery without dedicated patch; probable cause (unproven): sharingd restarted after ISS-036 crash stopped Bonjour browse",
+   "validation": {
+    "source_verification": "n/a",
+    "binary_rebuild": "n/a",
+    "isolated_test": "n/a",
+    "physical_acceptance": "observed",
+    "installer_qualification": "n/a"
+   }
+  },
+  {
+   "id": "MBP91-IF-DATA",
+   "claim": "Installed IF units 8/9 come from official hao-runtime v0.0.1-beta.1 payload",
+   "hardware_macos_abi": "MacBookPro9,1 (GT 650M + HD 4000), macOS 27.2.1 26B131, HAO x86_64",
+   "component": "/usr/lib/hao/if",
+   "source": [
+    "evidence/registry/if-497f126-units.sha256"
+   ],
+   "patch_order_dependencies": "selection R34–R36",
+   "build": "upstream release",
+   "offline_integration": "GG-SNAPSHOT-R1 (historical)",
+   "verify": "sha comparison",
+   "existing_results": "1,899 files identical; digest 13af23c9 both",
+   "rollback": "n/a",
+   "limits": "generator upstream not available; e87ba82e is Build D generated",
+   "validation": {
+    "source_verification": "yes (data)",
+    "binary_rebuild": "n/a",
+    "isolated_test": "n/a",
+    "physical_acceptance": "since 90FEAB55",
+    "installer_qualification": "n/a"
+   }
+  }
+ ]
+}

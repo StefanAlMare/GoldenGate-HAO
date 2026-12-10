@@ -1,0 +1,60 @@
+[13:57:43] GG_S3_DUPA start 2026-12-10 13:57:43
+[13:57:45] MacBook găsit: <user>@<lan-ip> (cheia SSH verificată ca a MacBook-ului)
+[13:57:45] țintă <user>@<lan-ip>
+[13:57:54] === pas 0: ce a pornit
+[13:57:55] pornit: 2026-12-10 13:43:13; snapshot CC484768-DCE5-4D4C-873D-14E4EA254383
+[13:57:55] PASS  pornit din snapshotul nou S3 CC484768
+[13:57:55] PASS  identitatea r5g dccce48d activă (admite adaptorul S3 F68F36C2)
+[13:57:55] PASS  libhao L1 fbafeff5 activ (06..21)
+[13:57:55] PASS  K1f-ds4 a2a23150 neschimbat
+[13:57:55] PASS  ingress c79544cf neschimbat
+[13:57:55] PASS  rootul libGGMetalABI.dylib absent (adaptorul doar în cache)
+[13:57:55] === pas 1: Cryptex
+[13:57:56]   cache montat: cfa34da51dcd3fe7963b0ad4547b5430; construit: cfa34da51dcd3fe7963b0ad4547b5430
+[13:57:56] PASS  cache-ul Cryptex montat = cel construit în run-s3-20261210-120349 (adaptorul S3)
+[13:57:56] === pas 1b: fișierul de șiruri al jurnalului pentru cache-ul S3 (GG-ISS-057)
+[13:57:58]   ranges: 6495 in file, 6495 string sections in cache, 0 not matching, 0 of the cache missing
+[13:57:58]   GG_DSC_UUIDTEXT verify CFA34DA51DCD3FE7963B0AD4547B5430: PASS
+[13:58:36]   sudo -S: parola acceptată
+[13:58:42]   instalarea: rc=0 
+[13:58:43] PASS  fișierul de șiruri S3 instalat: /private/var/db/uuidtext/dsc/CFA34DA51DCD3FE7963B0AD4547B5430 root:wheel 0644, sha af440f49 (revenire: sudo rm acel fișier)
+[13:58:43] === pas 2: verificările tale pe MacBook
+[14:02:30] PASS  camera: Photo Booth + FaceTime, ⌘Q, pastila verde dispare (Alex; GG-ISS-043)
+[14:03:27] NOT_VERIFIED  Vremea
+[14:04:53] PASS  fundal vizibil (Alex; fără regresia GG-ISS-051)
+[14:04:53]   aștept 3 minute: căderea cmio (GG-ISS-028) venea la 1–3 min după oprirea camerei
+[14:05:53]   … 1 min
+[14:06:53]   … 2 min
+[14:07:53]   … 3 min
+[14:07:53] === pas 3: rapoarte de crash
+[14:07:53]     symptomsd-2026-12-05-173121.ips
+[14:07:53] PASS  com.apple.cmio.registerassistantservice: 0 căderi în probă și în cele 3 minute de după (GG-ISS-028)
+[14:07:53] PASS  MTLCompilerService: 0 căderi de la deschiderea Vremii (GG-ISS-052; pe S2: 11 în 18 s)
+[14:07:53] PASS  Vremea: 0 căderi
+[14:07:53] PASS  camera/WindowServer/fundal: 0 alte rapoarte în probă
+[14:07:54]   rapoarte de la pornire: 4
+[14:07:54]     symptomsd-2026-12-05-173121.ips
+[14:07:54]     symptomsd-2026-12-07-174029.ips
+[14:07:54]     symptomsd-2026-12-10-135456.ips
+[14:07:54]     symptomsd-2026-12-10-135351.ips
+[14:07:54] PASS  com.apple.cmio.registerassistantservice: 0 crash-uri de la pornire
+[14:07:54] PASS  MTLCompilerService: 0 crash-uri de la pornire
+[14:07:54] PASS  avconferenced: 0 crash-uri de la pornire
+[14:07:54] PASS  WindowServer: 0 crash-uri de la pornire
+[14:07:54] PASS  WallpaperAgent: 0 crash-uri de la pornire
+[14:07:54] PASS  Dock: 0 crash-uri de la pornire
+[14:07:54] PASS  Safari: 0 crash-uri de la pornire
+[14:07:54] PASS  SecurityAgent: 0 crash-uri de la pornire
+[14:07:54] PASS  zero crash-uri _tlv_bootstrap_error (regresia R6C)
+[14:07:54] === pas 4: jurnalul gărzilor (GG_E_GLPIN, GG_E_COMPILER_GUARD)
+[14:07:54]   pe tip:
+[14:07:54]   GLPIN pe proces:
+[14:07:54] NOT_VERIFIED  registerassistantservice: GUARDED nu apare în jurnal (criteriul rămâne pasul 3)
+[14:07:54] INFO  linia ARMED a gărzii compilatorului nu apare în jurnal de la pornire
+[14:07:54] INFO  garda compilatorului: nicio cerere conținută (nicio cădere a compilatorului în această sesiune)
+[14:07:54] INFO  AOT: libhao L1 are LC_UUID nou; hao.aot reface cache-urile după primul login (prima pornire a aplicațiilor poate fi mai lentă)
+[14:07:54] === rezumat S3: PASS 23 / FAIL 0 / NOT_VERIFIED 2
+[14:07:54] GG_S3_DUPA=PASS  (Cryptex: run-s3-20261210-120349; snapshot CC484768)
+[14:07:54] GG_S3_DUPA_END 2026-12-10 14:07:54
+[14:07:54] Raport: /Users/gg/Desktop/Golden/GG-ETAPA2/rapoarte/Dupa-S3-20261210-135743.txt
+[14:07:54] Spune-mi „Gata”.

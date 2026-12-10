@@ -1,0 +1,90 @@
+GG_L1_CALIFICARE start 2026-12-10 01:27:20
+=== 0: intrări
+  16 patch-uri fixate (06 07 08 09 10 11 12 13 14 15 16r2 17 18 19 20 21); T-GUEST-STIVA nu intră
+  fixture-uri Swift compilate pe iMac (errnil x86_64/arm64 -Onone/-O, GENRES rev. 4: libGGGen nativ x86_64, ca în ERRBOX-R1)
+  martorul OpenUSD r5 compilat (arm64 oaspete, x86_64 nativ) + bibliotecile de test dlsym (libgga → libggb, libggc → libgga)
+[01:27:38] MacBook găsit: <user>@<host> (cheia SSH verificată ca a MacBook-ului)
+=== conexiune MacBook (singura parolă)
+  (la pasul 6 Preview se deschide pe ecranul MacBook-ului cel mult 2 minute; nu-l atinge)
+  PASS  instalat = libhao 17cf46cb (referința exporturilor)
+=== 1: arborele R3 + 06..14 + 15 r2 + 16 r2 + 17 (fără T) + 18 + 19 + 20 + 21
+  PASS  baza = R3 full c8fca352
+  PASS  arborele L1 = digestul verificat offline 6db41e1f (12 patch-uri, fără fuzz)
+  PASS  runtime.c 34d9e99f (= D din R12 − T), dsc.c c70d9469 (= D), Recipe.c f9f5b2e1 (+ 17)
+  PASS  + 18 = e333f4da (arborele C din R15, E din R13)
+  PASS  arborele final = c3c11435 (= F din R15)
+  PASS  dsc.c 5d667f51, runtime.c 4fd9b169, objc.c 13226a71, abi.c 478bbea8, bridge.c c4cfeab0, runtime.h da9bf45f (verificate în container și VM)
+  [01:30:06] compilare libhao L1: 1 min (limită 60 min)
+  [01:31:07] compilare libhao L1: 2 min (limită 60 min)
+  [01:32:07] compilare libhao L1: 3 min (limită 60 min)
+  [01:33:07] compilare libhao L1: 4 min (limită 60 min)
+  [01:34:08] compilare libhao L1: 5 min (limită 60 min)
+  [01:35:08] compilare libhao L1: 6 min (limită 60 min)
+  [01:36:09] compilare libhao L1: 7 min (limită 60 min)
+  [01:37:09] compilare libhao L1: 8 min (limită 60 min)
+  [01:38:10] compilare libhao L1: 9 min (limită 60 min)
+  [01:39:10] compilare libhao L1: 10 min (limită 60 min)
+  [01:40:06] compilare libhao L1: 11 min (limită 60 min)
+  [01:41:06] compilare libhao L1: 12 min (limită 60 min)
+  [01:42:07] compilare libhao L1: 13 min (limită 60 min)
+  compilare libhao L1: rc=0 în 806 s
+  INFO  avertismente la compilare: 2 (src/ffi_bridge.c:389:10: warning: 'ffi_prep_closure' is deprecated [-Wdeprecated-declarations] src/main.c:1307:52: warning: 'getsegbyname' is deprecated: first deprecated in macOS 13.0 - No longer supported [-Wdepre )
+  compilare hao-r: rc=0 în 10 s
+=== 2: față de libhao instalat 17cf46cb
+  candidat L1: sha256 fbafeff519f3d2ef6b3f75645bdc040cfd09e90d48cfe76d37760953f739d603, 4861280 B, UUID E1F74400-F2CF-3577-A396-C5C3E499BB8E
+  PASS  LC_UUID nou (cache-urile AOT ale 17cf46cb devin învechite și se refac)
+  PASS  dependențe identice cu 17cf46cb
+  PASS  toate cele 883 exporturi ale 17cf46cb păstrate
+  exporturi NOI (L_ADD pentru tranzacție): _hao_dsc_canonical _hao_dsc_sel_args _hao_dsc_sels_mapped_args _hao_dsc_store_ptr _hao_dsc_usd_closure _hao_dsc_usd_members _hao_dsc_usd_world _hao_dyld_guest_image_added _hao_image_bound_hook _hao_objc_prepare_image _hao_type_names_canon 
+=== mediul privat = oglinda /usr/lib/hao instalat (S2), doar libhao.dylib = L1
+  PASS  oglinda priv = /usr/lib/hao (fără libhao.dylib)
+=== 3: ERRBOX (AirDrop): (any Error)?? făcut de cod generic nativ, față de oracolul nativ x86_64
+  PASS  nativ x86_64: next() la sfârșit scrie nil-ul exterior 2
+  PASS  errnil cand = nativ (9 linii REZ)
+  PASS  errnil candO = nativ (9 linii REZ)
+  PASS  errnil interp = nativ (9 linii REZ)
+  PASS  candidat: nil-ul exterior ajunge la codul arm64 ca 1
+  AOT privat errnil: rc=0 în 5 s
+  PASS  errnil AOT privat (1 fișiere) = nativ
+=== 4: GENRES rev. 4 și 07
+  PASS  GENRES cand/all = nativ (73 linii)
+  PASS  GENRES cand/dall = nativ (69 linii)
+  PASS  GENRES interp/all = nativ (73 linii)
+  AOT privat GENRES: rc=0 în 5 s
+  PASS  GENRES AOT privat (1 fișiere) = nativ
+  PASS  07: fără linia dyld_stub_binder, programul rulează
+  INFO  07 import lipsă: [hao: unresolved import _gg_absent_fn (ordinal -2) in /Users/gg/Developer/GG-L1/t/sb-arm]
+=== 5: USDZ: martorul r4, testele alias și dlopen (ca D din R12)
+    GG_M alias rezumat: ModelIO PASS SceneKit PASS CoreUSDEdit PASS
+  PASS  martor alias: PASS, 0 copii native după decizie (rc=0)
+    GG_M dlopen copia OpenUSD: dlsym usd_initialize 0x2d1c04ef4, legat direct 0x2d1c04ef4 | FindByName 0x2d1632a38, legat direct 0x2d1632a38 | aceeași copie: da
+    GG_M dlopen modul light_physical: deschis | on_register_module găsit
+  PASS  martor dlopen: PASS, 0 copii native după decizie (rc=0)
+  PASS  alias: aceeași copie pe toate cele 6 căi (ModelIO, SceneKit, CoreUSDEdit × forma scurtă, Versions/Current)
+    GG_M dlsym deschise: libgga da libggb da libggc da
+    GG_M dlsym dependența directă (libgga → libggb): da | dlsym(libgga) 0x10ffa2378, dlsym(libggb) 0x10ffa2378
+    GG_M dlsym apelul prin adresa găsită: da | gg_dep_fn() = 0x4242
+    GG_M dlsym gradul 2 (libggc → libgga → libggb): da | dlsym(libggc) 0x10ffa2378
+  PASS  martor dlsym-dep: PASS ca nativul (rc=0; patch-ul 18)
+    GG_M dlsym real: dlopen _USDKit_RealityKit deschis
+    GG_M dlsym real USDLib_PostPluginLoadCallback prin dependența USDKit: da | dlsym(_USDKit_RealityKit) 0x25c642480, dlsym(USDKit) 0x25c642480 (funcția nu se apelează)
+  PASS  martor dlsym-real: PASS ca nativul (rc=0; patch-ul 18)
+=== 6: Preview + cubul USDZ sub candidat, 120 s (brațul F din R15)
+bash: line 113: 15090 Abort trap: 6           env HAO_NO_AOT=1 HAO_VERBOSE=1 HAO_BRIDGE_STATS=1 HAO_BRIDGE_CHECK=1 HAO_CRASH_TRACE=1 MallocDebugReport=stderr "$H" -- "$PB" "$W/q/GG-cub.usdz" < /dev/null > "$KP/pv.out" 2> "$KP/pv.err"
+  [Preview] pid 15090: semnal 6 după 62 s | ferestre: niciuna | stderr 3830 linii | selectori nepatch-uiți 296/18440 | dealloc CoreRE nepatch-uit 0
+    hao[Preview:15090]: signal 6 guest pc=0x2812b60f8 (CoreRE+0xeb20f8, file vmaddr 0x2812b60f8) lr=0x2812b60f8 (CoreRE+0xeb20f8, file vmaddr 0x2812b60f8)
+    .ips hao-r-2026-12-10-014640.ips (după 15 s)
+  PASS  Preview: selectorul dealloc din CoreRE patch-uit (C din R15: nepatch-uit)
+  PASS  Preview: fără eliberarea greșită (C din R15: pointer being freed was not allocated)
+  FAIL  Preview cade altfel sub candidat: semnal 6 după 62 s (date în keep, de analizat)
+  INFO  selectori construiți în cod nepatch-uiți: 296/18440 (C din R15: 300/20412)
+GG_L1_PREVIEW=CADE semnal 6 după 62 s dealloc=0 eliberare_gresita=0 nepatchuiti=296/18440
+
+REZULTAT L1: PASS=29 FAIL=1 INFO=3
+GG_L1_VERDICT=FAIL
+GG_L1_REMOTE_END
+libhao L1 pe iMac: /Users/gg/Desktop/Golden/GG-ETAPA2/build/libhao-L1.dylib sha256 fbafeff519f3d2ef6b3f75645bdc040cfd09e90d48cfe76d37760953f739d603 (+ build/L1-candidat.txt)
+  INFO binar identic cu libhao F din r15-20261210-010154 (compilare reproductibilă)
+  datele Preview pe iMac: /Users/gg/Desktop/Golden/GG-ETAPA2/rapoarte/L1-Calificare-20261210-012719-keep (3 fișiere)
+ZERO LEFTOVERS pe MacBook
+GG_L1_CALIFICARE_END 2026-12-10 01:49:14
