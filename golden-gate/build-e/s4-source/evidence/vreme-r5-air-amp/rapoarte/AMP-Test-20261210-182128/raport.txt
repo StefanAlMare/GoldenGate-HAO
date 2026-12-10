@@ -1,0 +1,36 @@
+GG_AMP_TEST r3 start 2026-12-10 18:21:28 pe 26.7.3 x86_64
+  PASS intrările (surse r1, diag.h S3, copiile LLVM 3802 și VFX default.metallib)
+  toolchain: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+=== pas 1: testul (GG_AIR_AMP_NO_HOOK)
+  PASS compilat fără avertismente (-Wall -Wextra -Werror)
+=== pas 2: cârligul complet (GOT dlsym, ambalajele, instalarea) se compilează și se leagă ca în adaptor
+  PASS cârligul se compilează și se leagă (nu se rulează)
+=== pas 3: testul pe LLVM 3802 al MacBook-ului
+  PASS the 3802 LLVM image has every C function the rewrite uses
+  LLVM: /Users/gg/Desktop/Golden/GG-VREME-R4/rapoarte/VFX-Date-20261210-173700/bin/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libLLVM.dylib
+  PASS test module (2 stage functions with amplification inputs, 1 without) parses
+  PASS the caller's module is untouched
+  PASS a rewritten clone is returned (2 functions)
+  PASS no amplification kind remains
+  PASS signatures: vertex 3→2, fragment 4→2, plain vertex unchanged
+  PASS later input indices are renumbered (vid 2 → 1, texture 2 → 1)
+  PASS named types keep their exact names (struct._texture_2d_t), parameter attributes kept
+  PASS the module identifier is kept
+  PASS uses of the amplification id are the constant 0 (also the function-constant ushort form)
+  PASS uses of the amplification count are the constant 1
+  PASS no temporary name or list remains
+  PASS the clone passes the LLVM verifier
+    
+  PASS the clone serializes to bitcode and parses back
+  PASS a second pass finds nothing (idempotent)
+  PASS stage lists keep their entries (2 vertex, 1 fragment)
+  PASS a module without amplification is passed as is
+GG_E_AIR_AMP REFUSED reason=rewrite function=0
+  PASS a malformed amplification input (float) is refused: the original goes on
+  metallib: 649 AIR modules, 19 declare amplification inputs; read by this LLVM: 0 (0 with amplification), not readable 649 — first error: Invalid value
+  PASS the metallib holds AIR modules
+  INFO no amplification module is readable directly by this LLVM (OCLP converts the bitcode before the backend); only the synthetic tests count
+GG_AIR_AMP_TEST=PASS 19/19
+  cod ieșire 0
+  fișiere: 1-original.ll 2-rewritten.ll c1.log c2.log hook-link-check hook.c raport.txt 
+GG_AMP_TEST_VERDICT=PASS raport=/Users/gg/Desktop/Golden/GG-VREME-R5/rapoarte/AMP-Test-20261210-182128

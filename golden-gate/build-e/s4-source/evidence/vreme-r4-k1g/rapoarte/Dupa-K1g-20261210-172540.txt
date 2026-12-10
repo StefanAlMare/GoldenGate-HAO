@@ -1,0 +1,96 @@
+GG_K1G_DUPA r2 start 2026-12-10 17:25:40
+[17:25:43] MacBook găsit: <user>@<host> (cheia SSH verificată ca a MacBook-ului)
+conectare la <user>@<host> (parola SSH a MacBook-ului, o dată; citirea jurnalului durează până la ~6 min)
+sistem: 27.2.1 (26B131); pornit: 2026-12-10 16:54:22 (de 31 min)
+biblioteca Kepler instalată: 275d24e9d99f = K1g ✓
+volum pornit: GoldenGate-E-R6 com.apple.bless.EF2B7F3E-92E9-4EA8-9296-92C829389639 
+Vremea: 942 pornită Thu Dec 10 17:04:20 2026    
+--- jurnal K1g de la pornire: 778 linii
+procese armate (GG_WEATHER_RAMP armed):    2 MenuBarAgent;   2 iconservicesagent;   1 WeatherMenu;   1 Weather;   1 WallpaperAerialsExtension;   1 VTDecoderXPCService;   1 visualintelligenced;   1 VDCAssistant;   1 TextInputSwitcher;   1 TextInputMenuAgent;   1 SystemUIServer;   1 Siri;
+admitere Kepler (GG_E_KEPLER*), pe proces:
+  12   Weather GG_E_KEPLER GG_WEATHER_ASTC
+  10   MenuBarAgent GG_E_KEPLER GG_DSGUARD
+  10   MenuBarAgent GG_E_KEPLER GG_BUFCOH
+  10   iconservicesagent GG_E_KEPLER GG_DSGUARD
+  10   iconservicesagent GG_E_KEPLER GG_BUFCOH
+   8   visualintelligenced GG_E_KEPLER GG_BUFCOH
+   8   MenuBarAgent GG_E_KEPLER GG_TEXGUARD
+   8   iconservicesagent GG_E_KEPLER GG_TEXGUARD
+   6   Weather GG_E_KEPLER GG_WEATHER_RAMP
+   6   Weather GG_E_KEPLER GG_TEXVIEW
+   6   Weather GG_E_KEPLER GG_BUFCOH
+   6   VTDecoderXPCService GG_E_KEPLER GG_BUFCOH
+rampa (GG_WEATHER_RAMP), pe tip:
+   2   Weather view class=NVMTLTexture slice=0 ok=1
+   2   MenuBarAgent wrapped class=MTLIGAccelTexture driver=Intel
+   2   MenuBarAgent armed force=2 geforce=1 intel=1
+   2   MenuBarAgent added class=NVMTLTexture driver=GeForce
+   2   iconservicesagent wrapped class=MTLIGAccelTexture driver=Intel
+   2   iconservicesagent armed force=2 geforce=1 intel=1
+   2   iconservicesagent added class=NVMTLTexture driver=GeForce
+   1   WeatherMenu wrapped class=MTLIGAccelTexture driver=Intel
+   1   WeatherMenu armed force=2 geforce=1 intel=1
+   1   WeatherMenu added class=NVMTLTexture driver=GeForce
+   1   Weather wrapped class=MTLIGAccelTexture driver=Intel
+   1   Weather view class=NVMTLTexture slice=1 ok=1
+   1   Weather armed force=2 geforce=1 intel=1
+   1   Weather added class=NVMTLTexture driver=GeForce
+drumuri ASTC (path=), pe proces:
+   1   Weather real_class_hooked
+texturi ASTC create (texture fmt=…):
+   4 texture fmt=212 → 70 512x512 type=2 storage=1 usage=0x1 mips=1 class=MTLIGAccelTexture device=MTLIGAccelDevice
+vederi K1g-a: 6 create, 0 refuzate:
+   2   Weather view class=NVMTLTexture format=55 type=0 src_format=55 src_type=1 slices=1+1 ok=1
+   2   Weather view class=NVMTLTexture format=55 type=0 src_format=55 src_type=1 slices=0+1 ok=1
+   1 log [com.apple.log:] log run noninteractively, parent: 6296 (bash), args: 'log' 'show' '--start' '2026-12-10 16:54:22' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "GG_WEATHER_" OR eventMessage CONTAINS "GG_TEXVIEW" OR eventMessage CONTAINS "GG_E_KEPLER" OR eventM
+   1 log [com.apple.log:] log run noninteractively, parent: 1302 (bash), args: 'log' 'show' '--start' '1970-01-11 06:25:38' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "GG_WEATHER_" OR eventMessage CONTAINS "GG_TEXVIEW"'
+   1   Weather view class=NVMTLTexture format=55 type=0 src_format=55 src_type=1 slices=3+1 ok=1
+   1   Weather view class=NVMTLTexture format=55 type=0 src_format=55 src_type=1 slices=2+1 ok=1
+decodare ASTC: 1 linii de eroare
+--- jurnalul Vremii (Weather, WeatherWidget, MTLCompilerService): 862405 linii; cele mai dese mesaje (normalizate):
+  613169 Weather [com.apple.vfx:VFX] Compilation failed: RenderPipelineDescriptor(particle_quad_vert, particle_quad_frag)
+  204392 Weather [com.apple.vfx:VFX] Compilation failed: RenderPipelineDescriptor(particle_quad_vert, NA)
+  32181 Weather [com.apple.vfx:VFX] Compilation failed: RenderPipelineDescriptor(custom_mesh_vert, vfx_custom_shader_WeatherVNDefaultBackground_shader_N::vfx_fragment)
+  10727 Weather [com.apple.vfx:VFX] Compilation failed: RenderPipelineDescriptor(custom_mesh_vert, NA)
+   212 MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=Weather_N) Build request: MTLBuildFunctions - pipeline
+   179 Weather (Metal) Metal Compiling Shader
+   151 Weather [com.apple.imageio:Weather] IIOScanner:96: *** IIOScanner: created with invalid buffer size: 0
+    70 Weather [com.apple.NanoUniverse:nanouniverse] AegirResourceManager: missing artwork for <private>
+    56 Weather [com.apple.coreanimation:API] cannot add handler to 0 from 0 - dropping
+    44 outputs: [:]
+    37 MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=loginwindow_N) Build request: MTLBuildFunctions - pipeline
+    36 Weather [com.apple.weather:WeatherService] Unknown default; availableDataSets=unknown
+    31 Weather [com.apple.weather:WeatherService] Unknown default; availableDataSets=WeatherQuery<Optional<ResponseMetadata>>(dailyDateInterval: nil, hourlyDateInterval: nil, dailyRelativeRange: nil, hourlyRelativeRange: nil, marineHourl
+    28 Weather (Metal) Compiler failed to build request
+    25 Weather [com.apple.vfx:VFX] Unable to compile render pipeline state. Error info: Error Domain=CompilerError Code=2 "Unhandled metadata type: air.amplification_id" UserInfo={NSLocalizedDescription=Unhandled metadata type: air.ampli
+    22 Weather [com.apple.vfx:VFX] GraphScriptConfig[Main]: unable to find output: 'OUT_Main/7/Position/position' in.. 
+    22 inputs: [:]
+    20 WeatherWidget [com.apple.network:] nw_protocol_implementation_lookup_path [C5.1.1.1.1.3:2] No path found for 5dNbe8aN
+    20 WeatherWidget [com.apple.network:] nw_protocol_implementation_lookup_path [C12.1.1.1.1.3:2] No path found for 7f5bNc5fNcd3
+    20 WeatherWidget [com.apple.network:] nw_protocol_implementation_lookup_path [C1.1.1.1.1.3:2] No path found for 7eNd4b02b66c3a
+    18 Weather [com.apple.weather:WeatherService] Unknown default; availableDataSets=news
+    17 Weather [com.apple.weather:Analytics] Skipping session data for key: <private>, because diagnostics consent is not given.
+    17 Weather [com.apple.runtime-issues:SwiftUI] Accessing State<<private>>'s value without being installed on a View. This will create a new <private> instance each time.
+    16 WeatherWidget [com.apple.network:] nw_protocol_implementation_lookup_path [C5.1.2.1.1.1:2] No path found for ff71aNdN
+    16 Weather [com.apple.Gestures:Critical] [!] <private> has been in <private> phase for <private>
+    11 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Cumulus_SingleM_N_POS.ktx will be loaded and converted using ImageIO
+    11 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Cumulus_SingleM_N_NEG.ktx will be loaded and converted using ImageIO
+    11 Weather [com.apple.vfx:VFX] GraphScriptConfig[Spawn]: unable to find output: 'OUT_Spawn/72/ParticleBurstSpawn/count' in.. 
+    11 Weather [com.apple.vfx:VFX] GraphScriptConfig[Init]: unable to find output: 'OUT_Init/11/ParticleSizeInit/x' in.. 
+    11 Weather [com.apple.vfx:VFX] GraphComponents.setupGraphScript[Spawn]: Unable to find input: 'IN_MAIN/Bindings/starBrightParticleCount_1/starBrightParticleCount' in..
+    11 Weather [com.apple.vfx:VFX] GraphComponents.setupGraphScript[Init]: Unable to find input: 'IN_MAIN/Bindings/starBrightSize_59/starBrightSize' in..
+    10 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Altostratus_SingleS_N_POS.ktx will be loaded and converted using ImageIO
+    10 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Altostratus_SingleS_N_NEG.ktx will be loaded and converted using ImageIO
+     9 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Altostratus_SingleL_N_POS.ktx will be loaded and converted using ImageIO
+     9 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Altostratus_SingleL_N_NEG.ktx will be loaded and converted using ImageIO
+     8 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Cumulus_SingleL_N_POS.ktx will be loaded and converted using ImageIO
+     8 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Cumulus_SingleL_N_NEG.ktx will be loaded and converted using ImageIO
+     8 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Cirrostratus_SingleL_N_POS.ktx will be loaded and converted using ImageIO
+     8 Weather [com.apple.vfx:VFX] PixelFormat not natively supported -> Cirrostratus_SingleL_N_NEG.ktx will be loaded and converted using ImageIO
+     8 Weather (libGGMetalABI.dylib) GG_E_R4_ABI RENDER_LEGACY_ENTER caller=GeForceMTLDriver offset=0x…
+rapoarte de crash de la pornire cu Vremea/Kepler: 1
+  Weather_2026-12-10-170736_<host>.cpu_resource.diag 
+jurnale complete: /Users/gg/Desktop/Golden/GG-VREME-R4/rapoarte/jurnal/Jurnal-K1g-20261210-172540.txt și Vremea-20261210-172540.txt
+GG_K1G_DUPA=FAIL crash
+Raport: /Users/gg/Desktop/Golden/GG-VREME-R4/rapoarte/Dupa-K1g-20261210-172540.txt
+Spune-mi „Gata”.

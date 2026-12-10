@@ -1,0 +1,28 @@
+GG-Xcode-Mutare r1 mod=aplica start 2026-12-10 20:16:35
+MacBook găsit: <user>@<host> (cheia SSH verificată ca a MacBook-ului)
+=== 1: verificare
+  PASS  /Applications/Xcode-27.2.app = com.apple.dt.Xcode 27.2
+  PASS  același volum: mutarea e o redenumire
+  legături simbolice spre /Applications/Xcode-27.2.app: 594
+    INFO text istoric (neactiv, lăsat): /Users/gg/Library/Application Support/GoldenGate/Xcode-Locations/Inlocuire-f024zvev/Xcode.app/Contents/Resources/selector.command
+    INFO text istoric (neactiv, lăsat): /Users/gg/Developer/GoldenGateToolchain/candidates/Etapa-C-jsa96gjl/r12/build_r12.py
+    INFO binar istoric (neactiv, lăsat): /Users/gg/Developer/GoldenGateToolchain/Proba-SWBBuildService-9l4h3zcj/Beta-integrata/runtime-release-6kwgn_0e/libhao.dylib
+    INFO binar istoric (neactiv, lăsat): /Users/gg/Developer/GoldenGateToolchain/Proba-SWBBuildService-9l4h3zcj/Beta-integrata/Serviciu/.service-view/Xcode-27.2.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/MacOS/GoldenGateServiceLaunch
+    INFO binar istoric (neactiv, lăsat): /Users/gg/Developer/GoldenGateToolchain/Proba-SWBBuildService-9l4h3zcj/Beta-oficiala/Serviciu/.service-view/Xcode-27.2.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/MacOS/GoldenGateServiceLaunch
+  PASS  nicio trimitere activă în binare; 0 fișiere text active de actualizat
+=== 2: mutare
+  PASS  mutat: /Applications/Xcode-27.2.app → /Users/gg/Library/Application Support/GoldenGate/Xcode-Real/Xcode-27.2.app
+=== 3: legături și fișiere
+  PASS  594 legături reîndreptate spre /Users/gg/Library/Application Support/GoldenGate/Xcode-Real/Xcode-27.2.app
+  PASS  0 fișiere text actualizate (copii .gg-bak)
+=== 4: LaunchServices
+  PASS  noul loc înregistrat
+  PASS  vechiul loc scos din LaunchServices
+=== 5: verificare după
+  PASS  toate legăturile proiecției se rezolvă
+  PASS  xcodebuild -version prin proiecție: Xcode 27.2
+  PASS  /Applications are acum un singur Xcode (lansatorul)
+  jurnal pentru anulare: /Users/gg/Library/Application Support/GoldenGate/Xcode-Real/mutare-20261210-202119.tsv
+REZULTAT: PASS=11 FAIL=0
+GG_XCODE_MUTARE=PASS
+dosar: /Users/gg/Desktop/Golden/GG-ETAPA2/rapoarte/Xcode-Mutare-aplica-20261210-201635

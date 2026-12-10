@@ -1,0 +1,35 @@
+dlopen /System/Library/PrivateFrameworks/Symptoms.framework/Versions/A/Frameworks/SymptomEvaluator.framework/Versions/A/SymptomEvaluator: ok
+dlopen /System/Library/PrivateFrameworks/Symptoms.framework/Frameworks/SymptomEvaluator.framework/SymptomEvaluator: ok
+dlopen /System/Library/PrivateFrameworks/CoreWiFi.framework/CoreWiFi: ok
+dlopen /System/Library/Frameworks/CoreWLAN.framework/CoreWLAN: ok
+-[WiFiShim networkProfileAttributes] la 0x7ffc0f64949c în /System/Library/PrivateFrameworks/Symptoms.framework/Versions/A/Frameworks/SymptomEvaluator.framework/Versions/A/SymptomEvaluator, tipuri @16@0:8
+  +  38  sel currentKnownNetworkProfile
+  +  95  sel isHotspot
+  + 115  sel numberWithBool:
+  + 172  sel isPersonalHotspot
+  + 191  sel numberWithBool:
+  + 239  sel isCarPlay
+  + 258  sel numberWithBool:
+  + 306  sel isCaptive
+  + 325  sel numberWithBool:
+  + 373  sel isAddReasonCarrierBundle
+  + 392  sel numberWithBool:
+  + 440  sel isEAP
+  + 459  sel numberWithBool:
+  + 510  sel isOpen
+  + 572  sel isConnectivityAssistEnabled
+  + 626  sel dictionaryWithObjects:forKeys:count:
+  + 807  sel PHYMode
+selector currentKnownNetworkProfile implementat de: CWFInterface
+selector isHotspot implementat de: CWFNetworkProfile CWFScanResult WiFiStateRelay WiFiShim
+selector numberWithBool: implementat de: NICIUNA (printre CW*/WiFi*)
+selector isPersonalHotspot implementat de: CWTrimmedNetwork CWNetworkProfile CWNetwork CWFNetworkProfile CWFScanResult NSDictionary
+selector isCarPlay implementat de: CWFNetworkProfile WiFiStateRelay WiFiShim
+selector isCaptive implementat de: CWFWiFiNetworkSharingNetwork CWFNetworkProfile WiFiStateRelay WiFiShim
+selector isAddReasonCarrierBundle implementat de: CWFNetworkProfile
+selector isEAP implementat de: CWFNetworkProfile CWFScanResult WiFiStateRelay WiFiShim
+selector isOpen implementat de: CWTrimmedNetwork CWNetwork CWFNetworkProfile CWFScanResult WiFiStateRelay WiFiShim
+selector isConnectivityAssistEnabled implementat de: WiFiShim
+selector dictionaryWithObjects:forKeys:count: implementat de: NICIUNA (printre CW*/WiFi*)
+selector PHYMode implementat de: CWFHostAPConfiguration CWFInterface CWFScanParameters
+GG_WIFISEL=GATA selectori=12

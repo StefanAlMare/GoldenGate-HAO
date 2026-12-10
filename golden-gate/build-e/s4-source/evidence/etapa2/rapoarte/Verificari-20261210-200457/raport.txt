@@ -1,0 +1,27 @@
+[20:04:57] GG_VERIFICARI r3 start 2026-12-10 20:04:57 dosar: /Users/gg/Desktop/Golden/GG-ETAPA2/rapoarte/Verificari-20261210-200457
+[20:05:00] MacBook găsit: <user>@<host> (cheia SSH verificată ca a MacBook-ului)
+[20:05:00] țintă <user>@<host>
+[20:05:09]   macOS 26B131, pornit la 2026-12-10 16:54:22, snapshot 46BA8228-C855-4F7C-91FB-DCDFA7573076 46BA8228-C855-4F7C-91FB-DCDFA7573076 CA42DFF8-544C-4308-AF24-8B49C14B638F 453BD976-4A76-4284-B64C-FC8E7D9B0F2B 99646782-AEFB-4F54-92D3-8D67991AD898 D3596984-AD52-4096-8438-87B52A3AA11E E6E41496-BD69-438E-B8DA-DC7497087F3A 25342FC4-8D9C-4DD8-A1C1-60125E27E1E3 625F5383-AA0B-4F53-99FF-FBE3A0549C09 61BD548C-739C-4E9E-AF2F-DADF86A0C715 4FFA8E76-B054-4654-873A-67DC31C7E305 FD8B7A66-575F-4B34-9AB8-963D949B870D 91F63CC8-457E-4C1C-9FAD-BDA09E325AE3 B3A1398D-8EE6-46BF-A8B4-5943532CD984 8020E1F3-4691-4EFC-93FB-7B863803E0F9 89B73D94-33AA-4ACE-AEEB-6F25F4ADE73A C3DFCA4C-D649-480C-87C4-CA7372660E4F 71BD809E-2BCC-42DD-B31C-AE99CF491C15 7DAB76B9-CBFC-468F-B813-1DD7A2896270 5B8CB9B7-3688-4DB1-B91B-A9DC58D68F99 BE08ECE5-9557-4E6E-AEC0-021A49BAB568 90FEAB55-59D2-404E-BB19-06AD907495F5 3E52E2F0-C484-43E4-89EF-7C330EDD8BC5 0EAC206B-55E7-4755-A526-E2503E196CC2 AC9DC9AB-51AF-408F-8A7A-C15DB5A6276A 224990E0-35CC-4F3E-98ED-EA0C859CD744 473967BD-BDA4-4371-87A2-6AD346A704DA 46C43500-3C25-4BA6-BC7B-3854F0517665 F237AE10-384D-4810-AD4C-DECF0CC74EED CC484768-DCE5-4D4C-873D-14E4EA254383 46BA8228-C855-4F7C-91FB-DCDFA7573076 
+[20:05:09] === pas 1: matricea de compilare — PASS 12/12 în r2 (Verificari-20261210-194804), nu se reface
+[20:05:09] === pas 2: xcodebuild (pachet SwiftPM nou + cel mai recent proiect .xcodeproj)
+[20:06:24]   REZ SPM x86_64 rc=74 35s hao: error: Could not resolve package dependencies:
+[20:06:24]   REZ SPM arm64 rc=74 22s hao: error: Could not resolve package dependencies:
+[20:06:24]   INFO niciun .xcodeproj în Desktop/Documents/Developer (proiectul de la ⌘B se testează în Xcode)
+[20:06:24]   FAIL  xcodebuild SPM x86_64 rc=74 35s hao: error: Could not resolve package dependencies:
+[20:06:24]   FAIL  xcodebuild SPM arm64 rc=74 22s hao: error: Could not resolve package dependencies:
+[20:06:24] === pas 3: GG-ISS-023 / GG-ISS-042 — compilarea Metal de la pornire (2026-12-10 16:54:22), pe procese
+[20:12:00]   1117 linii de jurnal
+[20:12:00]   MTLCompilerService           eșecuri=0 reușite=1088 renderbox=0 layouts=0
+[20:12:00]   Weather                      eșecuri=28 reușite=0 renderbox=0 layouts=0
+[20:12:00]   PASS  GG-ISS-023: SecurityAgent fără eșecuri de compilare Metal de la pornire
+[20:12:00]   PASS  GG-ISS-042: 0 „_MTLFunctionInternal layouts” de la pornire
+[20:12:00]   total eșecuri de compilare Metal de la pornire: 28 (toate procesele)
+[20:12:00] === pas 4: GG-ISS-053 — findmylocateagent / WallpaperAgent de la pornire
+[20:12:00]   PASS  GG-ISS-053: 0 căderi findmylocateagent/WallpaperAgent de la pornire
+[20:12:00]   48 h: 10 rapoarte
+[20:12:00] === pas 5: GG-ISS-054 — sharingd (Rețea în Finder depinde de el)
+[20:12:01]   10996 Thu Dec 10 17:59:18 2026     /usr/libexec/sharingd
+[20:12:01]   INFO  sharingd: 1 căderi de la pornire (GG-ISS-056, garda în S4); verifică vizual Rețea în Finder
+[20:12:02] 
+[20:12:02] REZULTAT: PASS=3 FAIL=2
+[20:12:02] GG_VERIFICARI=GATA dosar=/Users/gg/Desktop/Golden/GG-ETAPA2/rapoarte/Verificari-20261210-200457

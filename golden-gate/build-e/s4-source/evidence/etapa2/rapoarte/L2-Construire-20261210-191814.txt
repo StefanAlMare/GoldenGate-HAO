@@ -1,0 +1,86 @@
+GG_L2_CONSTRUIRE start 2026-12-10 19:18:14
+=== 0: intrări
+  17 patch-uri fixate (06 07 08 09 10 11 12 13 14 15 16r2 17 18 19 20 21 22); T-GUEST-STIVA nu intră
+  fixture-uri Swift compilate pe iMac (errnil x86_64/arm64 -Onone/-O, GENRES rev. 4: libGGGen nativ x86_64, ca în ERRBOX-R1)
+  martorul OpenUSD r5 compilat (arm64 oaspete, x86_64 nativ) + bibliotecile de test dlsym (libgga → libggb, libggc → libgga)
+[19:18:35] MacBook găsit: <user>@<host> (cheia SSH verificată ca a MacBook-ului)
+=== conexiune MacBook (singura parolă)
+  PASS  instalat = libhao L1 fbafeff5 (referința exporturilor)
+=== 1: arborele R3 + 06..14 + 15 r2 + 16 r2 + 17 (fără T) + 18 + 19 + 20 + 21
+  PASS  baza = R3 full c8fca352
+  PASS  arborele L1 = digestul verificat offline 6db41e1f (12 patch-uri, fără fuzz)
+  PASS  runtime.c 34d9e99f (= D din R12 − T), dsc.c c70d9469 (= D), Recipe.c f9f5b2e1 (+ 17)
+  PASS  + 18 = e333f4da (arborele C din R15, E din R13)
+  PASS  arborele final = c3c11435 (= F din R15)
+  PASS  dsc.c 5d667f51, runtime.c 4fd9b169, objc.c 13226a71, abi.c 478bbea8, bridge.c c4cfeab0, runtime.h da9bf45f (verificate în container și VM)
+  PASS  + 22 PLANWORD-GUARD = 63830ec8 (verificat în VM)
+  PASS  bridge.c 11620fd6, runtime.c fdc5a30c, runtime.h 92777009
+  [19:21:00] compilare libhao L2: 1 min (limită 60 min)
+  [19:21:58] compilare libhao L2: 2 min (limită 60 min)
+  [19:23:01] compilare libhao L2: 3 min (limită 60 min)
+  [19:23:59] compilare libhao L2: 4 min (limită 60 min)
+  [19:25:01] compilare libhao L2: 5 min (limită 60 min)
+  [19:25:58] compilare libhao L2: 6 min (limită 60 min)
+  [19:27:01] compilare libhao L2: 7 min (limită 60 min)
+  [19:27:59] compilare libhao L2: 8 min (limită 60 min)
+  [19:29:01] compilare libhao L2: 9 min (limită 60 min)
+  [19:29:58] compilare libhao L2: 10 min (limită 60 min)
+  [19:31:00] compilare libhao L2: 11 min (limită 60 min)
+  [19:32:02] compilare libhao L2: 12 min (limită 60 min)
+  [19:32:59] compilare libhao L2: 13 min (limită 60 min)
+  [19:34:02] compilare libhao L2: 14 min (limită 60 min)
+  [19:34:59] compilare libhao L2: 15 min (limită 60 min)
+  compilare libhao L2: rc=0 în 932 s
+  INFO  avertismente la compilare: 2 (src/ffi_bridge.c:389:10: warning: 'ffi_prep_closure' is deprecated [-Wdeprecated-declarations] src/main.c:1307:52: warning: 'getsegbyname' is deprecated: first deprecated in macOS 13.0 - No longer supported [-Wdepre )
+  compilare hao-r: rc=0 în 11 s
+=== 2: față de libhao L1 instalat fbafeff5
+  candidat L2: sha256 86be8804af2bc151658ebcb2e12f53784c92acbcf5fdb576ef7052dad678fe75, 4874656 B, UUID F802E94D-62AF-3833-9A44-AF84E5763DCC
+  PASS  LC_UUID nou (cache-urile AOT ale L1 devin învechite și se refac)
+  PASS  dependențe identice cu L1
+  PASS  toate cele 894 exporturi ale L1 păstrate
+  exporturi NOI (L_ADD pentru tranzacție): _hao_pw_arena_hi _hao_pw_arena_lo _hao_pw_hit _hao_pw_is_plan_word _hao_pw_static_len _hao_pw_static_lo 
+=== mediul privat = oglinda /usr/lib/hao instalat, doar libhao.dylib = L2
+  PASS  oglinda priv = /usr/lib/hao (fără libhao.dylib)
+=== 3: ERRBOX (AirDrop): (any Error)?? făcut de cod generic nativ, față de oracolul nativ x86_64
+  PASS  nativ x86_64: next() la sfârșit scrie nil-ul exterior 2
+  PASS  errnil cand = nativ (9 linii REZ)
+  PASS  errnil candO = nativ (9 linii REZ)
+  PASS  errnil interp = nativ (9 linii REZ)
+  PASS  candidat: nil-ul exterior ajunge la codul arm64 ca 1
+  AOT privat errnil: rc=0 în 5 s
+  PASS  errnil AOT privat (1 fișiere) = nativ
+=== 4: GENRES rev. 4 și 07
+  PASS  GENRES cand/all = nativ (73 linii)
+  PASS  GENRES cand/dall = nativ (69 linii)
+  PASS  GENRES interp/all = nativ (73 linii)
+  AOT privat GENRES: rc=0 în 5 s
+  PASS  GENRES AOT privat (1 fișiere) = nativ
+  PASS  07: fără linia dyld_stub_binder, programul rulează
+  INFO  07 import lipsă: [hao: unresolved import _gg_absent_fn (ordinal -2) in /Users/gg/Developer/GG-L2/t/sb-arm]
+=== 5: USDZ: martorul r4, testele alias și dlopen (ca D din R12)
+    GG_M alias rezumat: ModelIO PASS SceneKit PASS CoreUSDEdit PASS
+  PASS  martor alias: PASS, 0 copii native după decizie (rc=0)
+    GG_M dlopen copia OpenUSD: dlsym usd_initialize 0x2d1c04ef4, legat direct 0x2d1c04ef4 | FindByName 0x2d1632a38, legat direct 0x2d1632a38 | aceeași copie: da
+    GG_M dlopen modul light_physical: deschis | on_register_module găsit
+  PASS  martor dlopen: PASS, 0 copii native după decizie (rc=0)
+  PASS  alias: aceeași copie pe toate cele 6 căi (ModelIO, SceneKit, CoreUSDEdit × forma scurtă, Versions/Current)
+    GG_M dlsym deschise: libgga da libggb da libggc da
+    GG_M dlsym dependența directă (libgga → libggb): da | dlsym(libgga) 0x157e76378, dlsym(libggb) 0x157e76378
+    GG_M dlsym apelul prin adresa găsită: da | gg_dep_fn() = 0x4242
+    GG_M dlsym gradul 2 (libggc → libgga → libggb): da | dlsym(libggc) 0x157e76378
+  PASS  martor dlsym-dep: PASS ca nativul (rc=0; patch-ul 18)
+    GG_M dlsym real: dlopen _USDKit_RealityKit deschis
+    GG_M dlsym real USDLib_PostPluginLoadCallback prin dependența USDKit: da | dlsym(_USDKit_RealityKit) 0x25c642480, dlsym(USDKit) 0x25c642480 (funcția nu se apelează)
+  PASS  martor dlsym-real: PASS ca nativul (rc=0; patch-ul 18)
+=== 6: garda nu dă alarme false în probele de mai sus (jurnalul unificat, de la pornirea pasului 3)
+  FAIL  GG_HAO_PLANWORD: 1 alarme în probe
+    2026-12-10 19:38:53.794 Df log[23486:49f25] [com.apple.log:] log run noninteractively, parent: 23485 (bash), args: 'log' 'show' '--start' '2026-12-10 19:35:49' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "GG_HAO_PLANW
+    2026-12-10 19:39:00.833 Df log[23502:4a030] [com.apple.log:] log run noninteractively, parent: 19909 (bash), args: 'log' 'show' '--start' '2026-12-10 19:35:49' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "GG_HAO_PLANW
+  PASS  garda e în binar (_hao_pw_hit)
+
+REZULTAT L2: PASS=30 FAIL=1 INFO=2
+GG_L2_VERDICT=FAIL
+GG_L2_REMOTE_END
+libhao L2 pe iMac: /Users/gg/Desktop/Golden/GG-ETAPA2/build/libhao-L2.dylib sha256 86be8804af2bc151658ebcb2e12f53784c92acbcf5fdb576ef7052dad678fe75 (+ build/L2-candidat.txt)
+ZERO LEFTOVERS pe MacBook
+GG_L2_CONSTRUIRE_END 2026-12-10 19:39:06

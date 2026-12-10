@@ -1,0 +1,86 @@
+[18:53:55] GG_S4_DATE r3 start 2026-12-10 18:53:55 dosar: /Users/gg/Desktop/Golden/GG-ETAPA2/rapoarte/S4-Date-20261210-185355
+[18:53:59] MacBook găsit: <user>@<host> (cheia SSH verificată ca a MacBook-ului)
+[18:53:59] țintă <user>@<host>
+[18:54:01]   macOS 26B131; lldb: /Library/Developer/CommandLineTools/usr/bin/lldb
+[18:54:01] === pas 1: symptomsd / CoreWiFi (GG-ISS-062)
+[18:54:06]   SymptomEvaluator: /System/Library/PrivateFrameworks/Symptoms.framework/Versions/A/Frameworks/SymptomEvaluator.framework/Versions/A/SymptomEvaluator
+[18:54:07]   dlopen /System/Library/PrivateFrameworks/Symptoms.framework/Versions/A/Frameworks/SymptomEvaluator.framework/Versions/A/SymptomEvaluator: ok
+[18:54:07]   dlopen /System/Library/PrivateFrameworks/Symptoms.framework/Frameworks/SymptomEvaluator.framework/SymptomEvaluator: ok
+[18:54:07]   dlopen /System/Library/PrivateFrameworks/CoreWiFi.framework/CoreWiFi: ok
+[18:54:07]   dlopen /System/Library/Frameworks/CoreWLAN.framework/CoreWLAN: ok
+[18:54:07]   -[WiFiShim networkProfileAttributes] la 0x7ffc0f64949c în /System/Library/PrivateFrameworks/Symptoms.framework/Versions/A/Frameworks/SymptomEvaluator.framework/Versions/A/SymptomEvaluator, tipuri @16@0:8
+[18:54:07]     +  38  sel currentKnownNetworkProfile
+[18:54:07]     +  95  sel isHotspot
+[18:54:07]     + 115  sel numberWithBool:
+[18:54:07]     + 172  sel isPersonalHotspot
+[18:54:08]     + 191  sel numberWithBool:
+[18:54:08]     + 239  sel isCarPlay
+[18:54:08]     + 258  sel numberWithBool:
+[18:54:08]     + 306  sel isCaptive
+[18:54:08]     + 325  sel numberWithBool:
+[18:54:08]     + 373  sel isAddReasonCarrierBundle
+[18:54:08]     + 392  sel numberWithBool:
+[18:54:08]     + 440  sel isEAP
+[18:54:08]     + 459  sel numberWithBool:
+[18:54:08]     + 510  sel isOpen
+[18:54:08]     + 572  sel isConnectivityAssistEnabled
+[18:54:08]     + 626  sel dictionaryWithObjects:forKeys:count:
+[18:54:08]     + 807  sel PHYMode
+[18:54:08]   selector currentKnownNetworkProfile implementat de: CWFInterface
+[18:54:08]   selector isHotspot implementat de: CWFNetworkProfile CWFScanResult WiFiStateRelay WiFiShim
+[18:54:08]   selector numberWithBool: implementat de: NICIUNA (printre CW*/WiFi*)
+[18:54:08]   selector isPersonalHotspot implementat de: CWTrimmedNetwork CWNetworkProfile CWNetwork CWFNetworkProfile CWFScanResult NSDictionary
+[18:54:08]   selector isCarPlay implementat de: CWFNetworkProfile WiFiStateRelay WiFiShim
+[18:54:08]   selector isCaptive implementat de: CWFWiFiNetworkSharingNetwork CWFNetworkProfile WiFiStateRelay WiFiShim
+[18:54:08]   selector isAddReasonCarrierBundle implementat de: CWFNetworkProfile
+[18:54:08]   selector isEAP implementat de: CWFNetworkProfile CWFScanResult WiFiStateRelay WiFiShim
+[18:54:08]   selector isOpen implementat de: CWTrimmedNetwork CWNetwork CWFNetworkProfile CWFScanResult WiFiStateRelay WiFiShim
+[18:54:08]   selector isConnectivityAssistEnabled implementat de: WiFiShim
+[18:54:08]   selector dictionaryWithObjects:forKeys:count: implementat de: NICIUNA (printre CW*/WiFi*)
+[18:54:08]   selector PHYMode implementat de: CWFHostAPConfiguration CWFInterface CWFScanParameters
+[18:54:08]   GG_WIFISEL=GATA selectori=12
+[18:54:08] === pas 2: sharingd pid 536 (GG-ISS-056)
+[18:54:18]   584 linii; hao: 2; ultimele 25:
+[18:54:18]     2026-12-10 17:59:18.845 F  sharingd[536:1daf3] [com.apple.network:quic] quic_stream_app_read connection bytes read 12464 > inorder offset 12318
+[18:54:18]     2026-12-10 17:59:18.845 A  sharingd[536:1daf3] (libsystem_trace.dylib) Activity for state dumps
+[18:54:18]     2026-12-10 17:59:18.851 Df sharingd[536:1daf3] [com.apple.sharing:AirDropNW] Message id: <private>, message: <private>
+[18:54:18]     2026-12-10 17:59:18.851 Df sharingd[536:1daf3] [com.apple.sharing:AirDropNW] Added quic connection <private>
+[18:54:18]     2026-12-10 17:59:18.851 Df sharingd[536:1daf3] [com.apple.sharing:AirDropNW] Received ASK request
+[18:54:18]     2026-12-10 17:59:18.851 Df sharingd[536:1daf3] [com.apple.sharing:AirDropNW] Received ASK request
+[18:54:18]     2026-12-10 17:59:18.857 A  sharingd[536:1daf3] (Security) SecKeyVerifySignature
+[18:54:18]     2026-12-10 17:59:18.857 A  sharingd[536:1daf3] (Security) SecTrustEvaluateIfNecessary
+[18:54:18]     2026-12-10 17:59:18.862 Df sharingd[536:1daf3] [com.apple.sharing:AirDrop] Verified validation record data (<private> ms)
+[18:54:18]     2026-12-10 17:59:18.862 A  sharingd[536:1daf3] (Security) SecKeyVerifySignature
+[18:54:18]     2026-12-10 17:59:18.863 A  sharingd[536:1daf3] (Security) SecTrustEvaluateIfNecessary
+[18:54:18]     2026-12-10 17:59:18.866 Df sharingd[536:1daf3] [com.apple.sharing:AirDrop] Verified validation record data (<private> ms)
+[18:54:18]     2026-12-10 17:59:18.867 Df sharingd[536:1daf3] [com.apple.sharing:AirDropNW] Attempting to verify auth tag for contact lookup
+[18:54:18]     2026-12-10 17:59:18.867 Df sharingd[536:10e2] [com.apple.xpc:connection] [0x7fd2cb3ad920] activating connection: mach=true listener=false peer=false name=com.apple.rapport
+[18:54:18]     2026-12-10 17:59:18.870 Df sharingd[536:10e2] [com.apple.rapport:RPClient] Invalidating
+[18:54:18]     2026-12-10 17:59:18.870 Df sharingd[536:10e2] [com.apple.xpc:connection] [0x7fd2cb3ad920] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+[18:54:18]     2026-12-10 17:59:18.870 E  sharingd[536:1daf3] [com.apple.sharing:AirDropNW] Auth tag verified against none of <private> ad-hoc paired identities, last error: <private>
+[18:54:18]     2026-12-10 17:59:18.871 A  sharingd[536:1daf3] (Security) SecKeyVerifySignature
+[18:54:18]     2026-12-10 17:59:18.871 A  sharingd[536:1daf3] (Security) SecTrustEvaluateIfNecessary
+[18:54:18]     2026-12-10 17:59:18.878 Df sharingd[536:1daf3] [com.apple.sharing:AirDrop] Verified validation record data (<private> ms)
+[18:54:18]     2026-12-10 17:59:18.878 Df sharingd[536:1daf3] [com.apple.sharing:AirDropNW] Sender validation record verified
+[18:54:18]     2026-12-10 17:59:18.887 Df sharingd[536:1daf3] [com.apple.sharing:AirDropNW.Discovery] Matching endpoint found <private>
+[18:54:18]     2026-12-10 17:59:18.887 Df sharingd[536:1daf3] [com.apple.sharing:AirDropNW.Discovery] Matched senderID <private> to <private>
+[18:54:18]     2026-12-10 17:59:18.892 A  sharingd[536:1daf3] (CoreFoundation) Loading Preferences From User CFPrefsD
+[18:54:18]     2026-12-10 17:59:18.900 Df sharingd[536:1daf3] [com.apple.sharing:AirDrop.A7573430] Receive StateMachine PreChecks START
+[18:54:18] === pas 3: logd_reporter pid 6979 (GG-ISS-063)
+[18:54:21]   39 linii; ultimele 15:
+[18:54:21]     2026-12-10 17:31:22.979 Df logd_reporter[6979:10e7a] [com.apple.xpc.activity:Client] _xpc_activity_dispatch: lower half, activity name com.apple.logd_reporter.report_statistics (0x7f89ef71adb0), seqno from top half was 0
+[18:54:21]     2026-12-10 17:31:22.979 Df logd_reporter[6979:10e7a] [com.apple.xpc:connection] [0x7f89ef71abf0] activating connection: mach=false listener=false peer=false name=(anonymous)
+[18:54:21]     2026-12-10 17:31:22.979 Df logd_reporter[6979:10e7a] [com.apple.xpc.activity:Client] _xpc_activity_dispatch: created connection 0x7f89ef71abf0 for activity name com.apple.logd_reporter.report_statistics (0x7f89ef71adb0), seqno 0
+[18:54:21]     2026-12-10 17:31:22.979 Df logd_reporter[6979:10e7a] [com.apple.xpc.activity:Client] _xpc_activity_set_state: com.apple.logd_reporter.report_statistics (0x7f89ef71adb0), 2
+[18:54:21]     2026-12-10 17:31:22.979 Df logd_reporter[6979:10e7a] [com.apple.xpc.activity:Client] _xpc_activity_set_state: send new state to CTS: com.apple.logd_reporter.report_statistics (0x7f89ef71adb0), 2
+[18:54:21]     2026-12-10 17:31:22.980 Df logd_reporter[6979:10e79] [com.apple.xpc.activity:Client] _xpc_activity_set_state_from_cts: com.apple.logd_reporter.report_statistics (0x7f89ef71adb0), set activity state to 2
+[18:54:21]     2026-12-10 17:31:22.980 Df logd_reporter[6979:10e79] [com.apple.xpc.activity:Client] __XPC_ACTIVITY_CALLING_HANDLER__: com.apple.logd_reporter.report_statistics (0x7f89ef71adb0), current state 2, pending state 0
+[18:54:21]     2026-12-10 17:31:22.982 Df logd_reporter[6979:10e79] [com.apple.logd_reporter:Main] Activity eligible to run
+[18:54:21]     2026-12-10 17:31:22.992 Df logd_reporter[6979:10e79] [com.apple.logd_reporter:Main] Statistics report requested
+[18:54:21]     2026-12-10 17:31:23.020 A  logd_reporter[6979:10e79] (libsystem_info.dylib) Retrieve User by ID
+[18:54:21]     2026-12-10 17:31:23.022 Df logd_reporter[6979:10e79] [com.apple.xpc:connection] [0x7f89f19055c0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+[18:54:21]     2026-12-10 17:31:23.053 Df logd_reporter[6979:10e79] [com.apple.logd_reporter:ReadStatistics] Error getting filehandle, file: /private/var/db/diagnostics/logdata.statistics.1.jsonl, error: Error Domain=NSCocoaErrorDomain Code=4 "T
+[18:54:21]     2026-12-10 17:31:25.777 Df logd_reporter[6979:10e7c] [com.apple.xpc.activity:Client] _xpc_activity_dispatch: xpc_connection_set_event_handler: com.apple.logd_reporter.report_statistics (0x7f89ef71adb0): found an activity with matc
+[18:54:21]     2026-12-10 17:31:27.991 Df logd_reporter[6979:10e7c] [com.apple.logd_reporter:ReportStatistics] Trying to stop in-flight reporting work.
+[18:54:21]     2026-12-10 17:31:27.993 Df logd_reporter[6979:10e7c] [com.apple.logd_reporter:ReportStatistics] Defer timer cancelled
+[18:54:22] GG_S4_DATE=GATA dosar=/Users/gg/Desktop/Golden/GG-ETAPA2/rapoarte/S4-Date-20261210-185355

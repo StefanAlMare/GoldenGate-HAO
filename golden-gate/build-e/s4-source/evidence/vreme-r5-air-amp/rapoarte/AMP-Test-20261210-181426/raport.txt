@@ -1,0 +1,12 @@
+GG_AMP_TEST r1 start 2026-12-10 18:14:26 pe 26.7.3 x86_64
+  PASS intrările (surse r1, diag.h S3, copiile LLVM 3802 și VFX default.metallib)
+  toolchain: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+=== pas 1: testul (GG_AIR_AMP_NO_HOOK)
+  PASS compilat fără avertismente (-Wall -Wextra -Werror)
+=== pas 2: cârligul complet (GOT dlsym, ambalajele, instalarea) se compilează și se leagă ca în adaptor
+  PASS cârligul se compilează și se leagă (nu se rulează)
+=== pas 3: testul pe LLVM 3802 al MacBook-ului
+/Users/gg/Desktop/Golden/GG-VREME-R5/GG-AMP-Test.command: line 38: 53409 Segmentation fault: 11  GG_DIAG_STDERR=1 "$R/build/gg_amp_test" "$LLVM" "$OUT" "$LIB" 2>&1
+  cod ieșire 139
+  fișiere: 1-original.ll c1.log c2.log hook-link-check hook.c raport.txt 
+GG_AMP_TEST_VERDICT=FAIL raport=/Users/gg/Desktop/Golden/GG-VREME-R5/rapoarte/AMP-Test-20261210-181426

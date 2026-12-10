@@ -1,0 +1,139 @@
+{
+ "id": "GG-MBP91-HANDOVER-R2 / CLAIM-EVIDENCE",
+ "label": "MBP91",
+ "as_of": "2026-12-10T20:45+02:00",
+ "path_convention": "paths relative to the package root",
+ "claims": [
+  {
+   "id": "K1G-NOT-ACCEPTED",
+   "claim": "K1g (46BA8228) does not restore the Weather background; cause is outside K1g",
+   "evidence": [
+    "evidence/vreme-r4-k1g/rapoarte/Dupa-K1g-20261210-172540.txt",
+    "evidence/vreme-r4-k1g/rapoarte/jurnal/Jurnal-K1g-20261210-172540.txt",
+    "evidence/vreme-r4-k1g/rapoarte/VFX-Date-20261210-173700/raport.txt",
+    "evidence/etapa2/rapoarte/Verificari-20261210-200457/metal.txt"
+   ],
+   "limits": "Dupa r1 invalid (boot time 1970); Dupa r2 FAIL = false positive (.diag)"
+  },
+  {
+   "id": "AIR-AMP",
+   "claim": "Rewriting air.amplification_id to 0 / count 1 yields a verified AIR clone accepted by LLVM 3802",
+   "component": "adapter S4 6fb542f6 / 4DEF3949",
+   "source": [
+    "sources/etapa2/adapter-s4/",
+    "sources/vreme-r5-air-amp/"
+   ],
+   "build": "sources/etapa2/GG-S4-Privat.command",
+   "verify": [
+    "evidence/vreme-r5-air-amp/rapoarte/AMP-Test-20261210-182128/raport.txt (19/19)",
+    "evidence/etapa2/rapoarte/S4-Privat-20261210-203228/raport.txt"
+   ],
+   "validation": {
+    "source_verification": "yes",
+    "binary_rebuild": "yes (iMac)",
+    "isolated_test": "yes",
+    "physical_acceptance": "no (not installed)",
+    "installer_qualification": "no"
+   }
+  },
+  {
+   "id": "R5H",
+   "claim": "Identity r5h = r5g + admission of 4DEF3949; r5g recipe reproduced bit for bit",
+   "source": [
+    "sources/etapa2/build/r5h/gg_cache_provider.h",
+    "patches/etapa2/build/r5h/r5g-la-r5h-gg_cache_provider.diff"
+   ],
+   "build": "sources/etapa2/GG-S4-Identitate.command",
+   "verify": [
+    "evidence/etapa2/rapoarte/S4-Identitate-20261210-203528.txt"
+   ],
+   "validation": {
+    "source_verification": "yes",
+    "binary_rebuild": "yes (MBP91)",
+    "isolated_test": "yes",
+    "physical_acceptance": "no",
+    "installer_qualification": "no"
+   }
+  },
+  {
+   "id": "L2-PLANWORD",
+   "claim": "libhao L2 (patch 22) keeps HAO plan addresses out of guest registers after every native call and callback; regression tests pass",
+   "problem": "GG-ISS-056 (sharingd SIGBUS, AirDrop iMac to MacBook)",
+   "source": [
+    "patches/etapa2/libhao/22-HAO-PLANWORD-GUARD-r1.patch"
+   ],
+   "build": "build-contracts/etapa2/l2/GG-L2-Construire.command",
+   "verify": [
+    "evidence/etapa2/rapoarte/L2-Construire-20261210-191814.txt",
+    "evidence/etapa2/build/L2-candidat.txt",
+    "evidence/etapa2/rapoarte/S3-Inventar-20261210-175627/ips-airdrop/"
+   ],
+   "limits": "guard + diagnostic; root writer not pinned statically (disassembler unavailable); proof after S4 = AirDrop + GG_HAO_PLANWORD log line",
+   "validation": {
+    "source_verification": "yes",
+    "binary_rebuild": "yes (MBP91)",
+    "isolated_test": "yes (ERRBOX, GENRES, 07, USDZ; 0 alarms)",
+    "physical_acceptance": "no",
+    "installer_qualification": "no"
+   }
+  },
+  {
+   "id": "OBJCGAP-R1",
+   "claim": "symptomsd crash = missing -isConnectivityAssistEnabled in the x86_64 CoreWiFi slice; OBJC-GAP r1 adds it",
+   "problem": "GG-ISS-062",
+   "source": [
+    "sources/etapa2/objcgap-r1/gg_x86_objc_gap.c",
+    "sources/etapa2/tools/gg_wifisel.m"
+   ],
+   "verify": [
+    "evidence/etapa2/rapoarte/S4-Date-20261210-185355/wifisel.txt",
+    "evidence/etapa2/rapoarte/S4-Privat-20261210-203228/raport.txt"
+   ],
+   "validation": {
+    "source_verification": "yes",
+    "binary_rebuild": "yes (iMac)",
+    "isolated_test": "table check",
+    "physical_acceptance": "no",
+    "installer_qualification": "no"
+   }
+  },
+  {
+   "id": "XCODE-REAL",
+   "claim": "Duplicate Xcode in Dock Applications removed by moving the real Xcode bundle; Xcode and Cmd-B still work",
+   "problem": "GG-ISS-064, GG-ISS-020",
+   "source": [
+    "sources/etapa2/xcode-real/",
+    "sources/etapa2/GG-Xcode-Dublura-Diag.command",
+    "sources/etapa2/GG-Xcode-Referinte-Diag.command"
+   ],
+   "verify": [
+    "evidence/etapa2/rapoarte/Xcode-Mutare-aplica-20261210-201635/raport.txt",
+    "evidence/etapa2/rapoarte/Xcode-Referinte-20261210-200650/raport.txt",
+    "evidence/etapa2/xcode-real/GG-XCODE-REAL-LOCATION-r1-Rezumat-Portabil.md"
+   ],
+   "rollback": "GG-Xcode-Mutare-Anulare.command + undo journal",
+   "validation": {
+    "physical_acceptance": "yes (Alex 20:24, 20:32)"
+   }
+  },
+  {
+   "id": "CLOSED-OUTSIDE-S4",
+   "claim": "ISS-020, 023, 042 closed; ISS-053 0 since boot; ISS-054 confirmed by Alex",
+   "verify": [
+    "evidence/etapa2/rapoarte/Verificari-20261210-200457/",
+    "evidence/etapa2/rapoarte/Verificari-20261210-194804/matrice.txt",
+    "evidence/etapa2/rapoarte/SecAgent-20261210-201445/"
+   ],
+   "limits": "Verificari r2 invalid (boot time); ISS-023 closed on evidence (no compile in the window, earlier 90/90)"
+  },
+  {
+   "id": "ISS-063",
+   "claim": "logd_reporter crash: objc_retain on a non-object (isa 0x50301) after Cocoa error 4; not fixed",
+   "verify": [
+    "evidence/etapa2/rapoarte/S3-Inventar-20261210-175627/ips/Library/Logs/DiagnosticReports/logd_reporter-2026-12-10-173138.ips",
+    "evidence/etapa2/rapoarte/S4-Date-20261210-185355/jurnal-logd_reporter-6979.txt"
+   ],
+   "next": "runtime probe on S4"
+  }
+ ]
+}

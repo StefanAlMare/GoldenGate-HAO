@@ -1,0 +1,30 @@
+GG_S4_PRIVAT r1 start 2026-12-10 20:32:28
+  PASS sursele = S3 + air_amplification.h, adapter.m +1 linie (include), compiler_guard.h +1 linie (gg_amp_install)
+  toolchain: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+=== pas 1: adaptorul S4
+  CANDIDAT S4 sha 6fb542f64670210f50acfe7621fe878200fce26fa86ee6da754cacdb69dc4a92 uuid 4DEF3949-BEF5-3069-9BE1-4CAF83C95737 133712 B (S3: 114352 B)
+  PASS exporturi identice cu S3 (9): reparația nu adaugă intrări în trie
+  PASS dependențe + install_name identice cu S3
+  PASS __interpose neschimbat (3 rânduri)
+  PASS __thread_vars neschimbat (0x0000000000000030)
+  PASS __thread_data neschimbat (absent)
+  PASS __thread_bss neschimbat (0x0000000000000010)
+  PASS __mod_init_func neschimbat (absent)
+  PASS __init_offsets neschimbat (absent)
+  PASS marcaj: GG_E_AIR_AMP ARMED r1
+  PASS marcaj: GG_E_AIR_AMP ENTRY
+  PASS marcaj: GG_E_AIR_AMP REWRITTEN
+  PASS marcaj: GG_AIR_AMP_DISABLE
+  PASS marcaj: MTLCompilerBuildRequestWithOptions
+  PASS marcaj: GG_E_COMPILER_GUARD ARMED r1c
+  PASS funcțiile gg_amp_* rămân ascunse
+  importuri noi față de S3: ____chkstk_darwin ___bzero __dyld_register_func_for_add_image _calloc _getsectiondata _memcmp _memmove _mprotect _strchr _strdup 
+=== pas 2: libGGX86ObjCGap r1
+  CANDIDAT GAP r1 sha e047a436ef162c13d9b6a9f1b4e2b08f460b179e4ebf6d7e5e21ed97ed2599fd uuid A6AE09F3-9E31-355F-971A-292D40A298A0 32848 B
+  PASS tabelă: CWFNetworkProfile
+  PASS tabelă: isConnectivityAssistEnabled
+  PASS tabelă: CSSearchQueryContext
+  PASS tabelă: compiledRankingFactsConfiguration
+  PASS tabelă: B16@0:8
+  dependențe: /usr/lib/hao/libGGX86ObjCGap.dylib /System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight /usr/lib/libobjc.A.dylib /usr/lib/libSystem.B.dylib 
+GG_S4_PRIVAT=PASS eșecuri=0 raport=/Users/gg/Desktop/Golden/GG-ETAPA2/rapoarte/S4-Privat-20261210-203228

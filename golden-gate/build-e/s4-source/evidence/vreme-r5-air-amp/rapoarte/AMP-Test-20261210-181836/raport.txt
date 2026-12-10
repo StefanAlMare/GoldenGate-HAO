@@ -1,0 +1,23 @@
+GG_AMP_TEST r2 start 2026-12-10 18:18:36 pe 26.7.3 x86_64
+  PASS intrările (surse r1, diag.h S3, copiile LLVM 3802 și VFX default.metallib)
+  toolchain: Apple clang version 21.0.0 (clang-2100.1.1.101); sdk MacOSX26.5.sdk
+=== pas 1: testul (GG_AIR_AMP_NO_HOOK)
+  PASS compilat fără avertismente (-Wall -Wextra -Werror)
+=== pas 2: cârligul complet (GOT dlsym, ambalajele, instalarea) se compilează și se leagă ca în adaptor
+  PASS cârligul se compilează și se leagă (nu se rulează)
+=== pas 3: testul pe LLVM 3802 al MacBook-ului
+  PASS the 3802 LLVM image has every C function the rewrite uses
+  LLVM: /Users/gg/Desktop/Golden/GG-VREME-R4/rapoarte/VFX-Date-20261210-173700/bin/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libLLVM.dylib
+  PASS test module (2 stage functions with amplification inputs, 1 without) parses
+
+  CRASH signal 11 at step: rewrite: attributes
+0   gg_amp_test                         0x0000000102344048 on_crash + 88
+1   libsystem_platform.dylib            0x00007ff8059d73bd _sigtramp + 29
+2   ???                                 0x00007ff7bdbb77d8 0x0 + 140702016829400
+3   gg_amp_test                         0x0000000102345160 gg_amp_prepare + 1152
+4   gg_amp_test                         0x000000010234393e main + 670
+5   dyld                                0x00007ff8055e81d8 start + 3240
+GG_AIR_AMP_TEST=FAIL crash at step: rewrite: attributes
+  cod ieșire 3
+  fișiere: 1-original.ll c1.log c2.log hook-link-check hook.c raport.txt 
+GG_AMP_TEST_VERDICT=FAIL raport=/Users/gg/Desktop/Golden/GG-VREME-R5/rapoarte/AMP-Test-20261210-181836
