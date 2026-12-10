@@ -1,0 +1,159 @@
+diff -ruN a/include/hao/runtime.h b/include/hao/runtime.h
+--- a/include/hao/runtime.h	2026-12-10 16:35:37.009342377 +0000
++++ b/include/hao/runtime.h	2026-12-10 17:13:45.592451505 +0000
+@@ -202,10 +202,26 @@
+ /* unwind.c: the return address of the first native frame, not hao's, that entered t's innermost
+  * segment (what a guest frame's lr is natively when hao's is HAO_RETURN_MAGIC), or 0 */
+ uint64_t hao_seg_native_caller(struct hao_thread *t);
++/* GG-HAO-PLANWORD-GUARD r1 (bridge.c): no guest register may hold a bridge plan's address */
++extern const uint8_t *const hao_pw_static_lo;
++extern const uint64_t hao_pw_static_len;
++extern uint64_t hao_pw_arena_lo, hao_pw_arena_hi;
++bool hao_pw_is_plan_word(uint64_t v);
++void hao_pw_hit(const char *site, uint64_t fn, hao_cpu *cpu, int reg);
++static inline __attribute__((always_inline)) bool hao_pw_maybe(uint64_t v)
++{
++    return v - (uint64_t)(uintptr_t)hao_pw_static_lo < hao_pw_static_len ||
++           (v >= __atomic_load_n(&hao_pw_arena_lo, __ATOMIC_RELAXED) && v < __atomic_load_n(&hao_pw_arena_hi, __ATOMIC_RELAXED));
++}
+ static inline __attribute__((always_inline)) void hao_native_invoke(uint64_t fn, hao_cpu *cpu, uint64_t nstack)
+ {
+     if (__builtin_expect(__atomic_load_n(&hao_tsan_sync_end, __ATOMIC_RELAXED) != NULL, 0)) hao_tsan_native_call(fn, cpu, nstack);
+     else hao_native_call(fn, cpu, nstack);
++    /* the result registers hao_native_call copied back (x0-x3, swifterror x21), also when the callee
++     * tail-called a guest continuation (runtime.c resume_async_tail) */
++    static const int pw_regs[5] = {0, 1, 2, 3, 21};
++    for (int k = 0; k < 5; k++)
++        if (__builtin_expect(hao_pw_maybe(cpu->x[pw_regs[k]]), 0)) hao_pw_hit("native-result", fn, cpu, pw_regs[k]);
+ }
+ void hao_callback_entry(void);
+ /* Call fn(seg) in a frame whose personality is hao_eh_personality; returns
+diff -ruN a/src/bridge.c b/src/bridge.c
+--- a/src/bridge.c	2026-12-10 16:35:37.010342377 +0000
++++ b/src/bridge.c	2026-12-10 17:15:51.271457498 +0000
+@@ -31,6 +31,7 @@
+ #include <mach/mach.h>
+ #include <mach/mach_vm.h>
+ #include <mach/mach_time.h>
++#include <os/log.h>   /* GG-HAO-PLANWORD-GUARD */
+ #include <pthread.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -71,6 +72,62 @@
+     return p == MAP_FAILED ? NULL : p;
+ }
+ 
++/*
++ * GG-HAO-PLANWORD-GUARD r1 (Golden Gate, Build E S4, GG-ISS-056). A bridge plan (hao_plan, and everything else
++ * this arena holds) is hao's own: no guest register may ever hold its address. sharingd (AirDrop receive) died
++ * retaining the address of the shared plan unknown_import_sitepack as the object word of a Character, in three
++ * reports on three libhao builds; static analysis of the source leaves two paths that hand native register words
++ * to the guest unfiltered (the results rax/rdx/rcx/r8 copied to x0-x3 after any native call, the tail-called
++ * async continuation's x1-x3). Systemic: every native call the guest makes goes through hao_native_invoke, which
++ * after the call tests x0-x3 and x21 against the shared plans (one range) and the arena's bounding range, and
++ * only on a hit calls hao_pw_hit: a precise test against the arena chunks, then one unified-log fault per
++ * (native target, register) naming them, and the word cleared (a plan's address is never a value). Callback
++ * arguments get the same test (runtime.c plain_arg). Nothing else changes.
++ */
++#define PW_CHUNKS 4096
++static uint64_t pw_chunk[PW_CHUNKS];
++static unsigned pw_nchunks;
++uint64_t hao_pw_arena_lo = ~0ull, hao_pw_arena_hi;
++/* under bridge_lock */
++static void hao_pw_arena_note(const uint8_t *c)
++{
++    uint64_t a = (uint64_t)(uintptr_t)c;
++    unsigned n = __atomic_load_n(&pw_nchunks, __ATOMIC_RELAXED);
++    if (n < PW_CHUNKS) { __atomic_store_n(&pw_chunk[n], a, __ATOMIC_RELAXED); __atomic_store_n(&pw_nchunks, n + 1, __ATOMIC_RELEASE); }
++    if (a < __atomic_load_n(&hao_pw_arena_lo, __ATOMIC_RELAXED)) __atomic_store_n(&hao_pw_arena_lo, a, __ATOMIC_RELAXED);
++    if (a + ARENA_CHUNK > __atomic_load_n(&hao_pw_arena_hi, __ATOMIC_RELAXED)) __atomic_store_n(&hao_pw_arena_hi, a + ARENA_CHUNK, __ATOMIC_RELAXED);
++}
++bool hao_pw_is_plan_word(uint64_t v)
++{
++    if (v - (uint64_t)(uintptr_t)hao_pw_static_lo < hao_pw_static_len) return true;
++    unsigned n = __atomic_load_n(&pw_nchunks, __ATOMIC_ACQUIRE);
++    for (unsigned k = 0; k < n; k++)
++        if (v - __atomic_load_n(&pw_chunk[k], __ATOMIC_RELAXED) < ARENA_CHUNK) return true;
++    return false;
++}
++static uint64_t pw_seen[128];
++void hao_pw_hit(const char *site, uint64_t fn, hao_cpu *cpu, int reg)
++{
++    uint64_t v = cpu->x[reg];
++    if (!hao_pw_is_plan_word(v)) return;
++    cpu->x[reg] = 0;
++    uint64_t key = fn * 64 + (uint64_t)reg + 1;
++    for (int i = 0; i < 128; i++) {
++        uint64_t k = __atomic_load_n(&pw_seen[i], __ATOMIC_RELAXED);
++        if (k == key) return;
++        if (!k && __atomic_compare_exchange_n(&pw_seen[i], &k, key, false, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) break;
++        if (i == 127) return;
++    }
++    Dl_info df = {0}, dl = {0};
++    const char *fs = dladdr((const void *)(uintptr_t)fn, &df) && df.dli_sname ? df.dli_sname : "?";
++    uint64_t lr = cpu->x[30];
++    const char *li = dladdr((const void *)(uintptr_t)lr, &dl) && dl.dli_fname ? dl.dli_fname : "?";
++    os_log_fault(OS_LOG_DEFAULT, "GG_HAO_PLANWORD site=%{public}s reg=x%d word=%#llx static=%d target=%{public}s+%#llx lr=%#llx lr_image=%{public}s+%#llx",
++                 site, reg, (unsigned long long)v, (int)(v - (uint64_t)(uintptr_t)hao_pw_static_lo < hao_pw_static_len), fs,
++                 (unsigned long long)(fn - (uint64_t)(uintptr_t)df.dli_saddr), (unsigned long long)lr, li,
++                 (unsigned long long)(lr - (uint64_t)(uintptr_t)dl.dli_fbase));
++}
++
+ /* under bridge_lock */
+ static void *arena_alloc(size_t n)
+ {
+@@ -79,6 +136,7 @@
+     if (!arena_p || (size_t)(arena_end - arena_p) < n) {
+         uint8_t *c = map_zero(ARENA_CHUNK);
+         if (!c) return NULL;
++        hao_pw_arena_note(c);   /* GG-HAO-PLANWORD-GUARD: plans live in these chunks */
+         arena_p = c;
+         arena_end = c + ARENA_CHUNK;
+         arena_bytes += ARENA_CHUNK;
+@@ -184,14 +242,21 @@
+ 
+ /* ------------------------------------------------------- static plans */
+ 
+-/* Shared by every UNKNOWN entry point while nothing counts per symbol. */
+-static const hao_plan unknown_import = {.cls = HAO_BR_UNKNOWN, .argmask = HAO_BR_SCAN_ALL};
+-static const hao_plan unknown_bare = {.cls = HAO_BR_UNKNOWN, .argmask = HAO_BR_SCAN_ALL, .flags = HAO_PLAN_DLADDR};
+-/* the same for a synchronous Swift function (packed stack arguments from the call site) */
+-static const hao_plan unknown_import_sitepack = {.cls = HAO_BR_UNKNOWN, .argmask = HAO_BR_SCAN_ALL, .kind = HAO_KIND_SITEPACK,
+-                                                 .swiftfn = 1};
+-static const hao_plan unknown_bare_sitepack = {.cls = HAO_BR_UNKNOWN, .argmask = HAO_BR_SCAN_ALL, .flags = HAO_PLAN_DLADDR,
+-                                               .kind = HAO_KIND_SITEPACK, .swiftfn = 1};
++/* Shared by every UNKNOWN entry point while nothing counts per symbol: the first two; the last two the same
++ * for a synchronous Swift function (packed stack arguments from the call site). One array, so that
++ * GG-HAO-PLANWORD-GUARD (hao_native_invoke) tests every shared plan with one range compare. */
++static const hao_plan hao_unknown_plans[4] = {
++    {.cls = HAO_BR_UNKNOWN, .argmask = HAO_BR_SCAN_ALL},
++    {.cls = HAO_BR_UNKNOWN, .argmask = HAO_BR_SCAN_ALL, .flags = HAO_PLAN_DLADDR},
++    {.cls = HAO_BR_UNKNOWN, .argmask = HAO_BR_SCAN_ALL, .kind = HAO_KIND_SITEPACK, .swiftfn = 1},
++    {.cls = HAO_BR_UNKNOWN, .argmask = HAO_BR_SCAN_ALL, .flags = HAO_PLAN_DLADDR, .kind = HAO_KIND_SITEPACK, .swiftfn = 1},
++};
++#define unknown_import hao_unknown_plans[0]
++#define unknown_bare hao_unknown_plans[1]
++#define unknown_import_sitepack hao_unknown_plans[2]
++#define unknown_bare_sitepack hao_unknown_plans[3]
++const uint8_t *const hao_pw_static_lo = (const uint8_t *)hao_unknown_plans;
++const uint64_t hao_pw_static_len = sizeof hao_unknown_plans;
+ 
+ /* bind counts: edges (one per resolved import) by class and source */
+ static uint64_t st_bind_cls[HAO_BR_NCLASS], st_bind_src[HAO_BRS_N], st_bare, st_bare_named, st_bare_typed, st_bare_skipped;
+diff -ruN a/src/runtime.c b/src/runtime.c
+--- a/src/runtime.c	2026-12-10 16:35:37.011342377 +0000
++++ b/src/runtime.c	2026-12-10 17:13:45.593451505 +0000
+@@ -1851,6 +1851,13 @@
+  * holds whatever was there. Words that are hao's own are passed as 0. */
+ static uint64_t plain_arg(const hao_thread *t, uint64_t word)
+ {
++    if (__builtin_expect(hao_pw_maybe(word), 0) && hao_pw_is_plan_word(word)) {   /* GG-HAO-PLANWORD-GUARD r1 */
++        hao_cpu tmp;
++        tmp.x[0] = word;
++        tmp.x[30] = t->cpu.x[30];
++        hao_pw_hit("callback-arg", 0, &tmp, 0);
++        return 0;
++    }
+     return word - (uintptr_t)t < sizeof(*t) ? 0 : word;
+ }
+ 
