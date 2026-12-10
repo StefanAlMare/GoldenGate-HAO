@@ -100,11 +100,12 @@
       "name": "Core 2 Penryn and platform build closure",
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
       "status": "PATCH_LINEAGE_VERIFIED_BINARY_AND_PHYSICAL_RECEIPTS_OPEN",
-      "recovery": "Retain exact four Penryn deltas and source manifest, reconcile active E0 plus post-install repairs, producer/EFI provenance, authorized local inputs and complete recovery. Private Golden logs not public. R4 source intake archived; recover exact per-claim generator/build inputs and existing physical receipts listed in R4-CLAIM-EVIDENCE.json. Do not equate reported repair with deployable reproduction. Incremental seven-patch series recovered with matching SHA-256 and Git index-chain comparison; XCRUN payload manifests recovered. Exact build and redacted physical receipts remain open.",
+      "recovery": "Retain exact four Penryn deltas and source manifest, reconcile active E0 plus post-install repairs, producer/EFI provenance, authorized local inputs and complete recovery. Private Golden logs not public. R4 source intake archived; recover exact per-claim generator/build inputs and existing physical receipts listed in R4-CLAIM-EVIDENCE.json. Do not equate reported repair with deployable reproduction. Incremental seven-patch series recovered with matching SHA-256 and Git index-chain comparison; XCRUN payload manifests recovered. Exact build and redacted physical receipts remain open. R85 source-recovery export: producer scripts and selected receipts recovered; see per-file disposition and remaining concrete requests. Raw active manifest inconsistent, no deployment admission.",
       "published": "../core2/SOURCE-STATUS.md",
       "current_source": "../core2/CHECKPOINT-20261210-R4.md",
       "recovery_requests": "../core2/R4-CLAIM-EVIDENCE.json",
-      "incremental_recovery": "../core2/archive/source-review/R4-closure/INTAKE.json"
+      "incremental_recovery": "../core2/archive/source-review/R4-closure/INTAKE.json",
+      "r2_recovery": "../core2/archive/source-review/R4-closure-r2/R2-INVENTORY.json"
     }
   ],
   "external_dependencies": [
@@ -321,7 +322,8 @@
       "r4_checkpoint": "2026-12-10",
       "r4_review": "../core2/CHECKPOINT-20261210-R4.md",
       "r4_evidence_matrix": "../core2/R4-CLAIM-EVIDENCE.json",
-      "r4_incremental_recovery": "../core2/archive/source-review/R4-closure/README.md"
+      "r4_incremental_recovery": "../core2/archive/source-review/R4-closure/README.md",
+      "r85_source_recovery": "../core2/archive/source-review/R4-closure-r2/README.md"
     }
   }
 }

@@ -2,7 +2,7 @@
   "id": "GG-PC-P5Q-Q9300-GTX780Ti",
   "as_of": "2026-12-10",
   "status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
-  "source": "R3 physical boot and owner evidence; R4 handover and source intake, receipt recovery pending",
+  "source": "R3/R4 physical and owner evidence; R85 source recovery R2 with selected receipts read at source",
   "board": "ASUS P5Q / P45 / ICH10R",
   "vt_d": false,
   "cpu": {
@@ -35,18 +35,19 @@
     "graphics": "ACCELERATION_REPORTED_FULL_ACCEPTANCE_OPEN",
     "usb2": "OWNER_CONFIRMED_PATCH_009",
     "ethernet": "REPORTED_WORKING",
-    "wifi": "OWNER_CONFIRMED_IN_R4_SOURCE_RECEIPTS_PENDING",
+    "wifi": "OWNER_CONFIRMED_POST_CHANGE_RECEIPT_PENDING",
     "terminal": "R3_HANG_R4_NOT_CLOSED",
     "safari_settings": "OWNER_CONFIRMED_IN_R4_RECEIPTS_PENDING",
-    "jsc_native_jit": "WORKAROUND_JIT_DISABLED_NATIVE_FIX_OPEN",
-    "toolchain": "XCRUN_CLANG_XCODE_LAUNCH_REPORTED_FULL_QUALIFICATION_OPEN",
-    "filesystems": "NTFS_RW_OWNER_CONFIRMED_IN_R4_FAT_EXFAT_EFI_OPEN",
-    "arm64_only_apps": "PARTIAL_DATA_APPLIED_SIP4_HOLD",
+    "jsc_native_jit": "WORKAROUND_RECEIPT_PASS_NATIVE_FIX_OPEN",
+    "toolchain": "XCRUN_INSTALL_AND_XCODE_FIRSTLAUNCH_RECEIPTS_PASS_FULL_QUALIFICATION_OPEN",
+    "filesystems": "NTFS_RW_POST_RESTART_RECEIPT_FAT_EXFAT_EFI_OPEN",
+    "arm64_only_apps": "PARTIAL_7_USER_2_ROOT_4_SIP_UNTOUCHED_HANDLER_PASS",
     "performance": "OPEN",
-    "safari_navigation": "OPEN_ISS_054_GPU_PROCESS_LOOP",
-    "cryptex": "R6E_REPORTED_APPLIED",
+    "safari_navigation": "OPEN_ISS_054_XGC_PIPELINE_REPORTED_SLOW_NAVIGATION_NO_REUSE_PROOF",
+    "cryptex": "R6E_TRANSACTION_RECEIPT_PASS",
     "identity": "r5e_REPORTED_APPLIED",
-    "log_strings": "R6E_REPORTED_APPLIED"
+    "log_strings": "R6E_REPORTED_APPLIED",
+    "probe": "CAPTURE_R1_INSTALL_RECEIPT_R2_IDENTITY_PENDING"
   },
   "runtime_tests": {
     "os": "Tahoe 25G429",
@@ -60,7 +61,7 @@
     },
     "not_full_golden_acceptance": true
   },
-  "registry_revision": "R78",
+  "registry_revision": "R85",
   "hardware_profile_revision": "R4",
   "automatic_activation": false,
   "deployable": false,
@@ -87,6 +88,13 @@
     "handover": "archive/source-review/R4/GG-C2-HANDOVER-CHATGPT-R4.md",
     "claim_evidence": "R4-CLAIM-EVIDENCE.json",
     "recovery_requests": "CHECKPOINT-20261210-R4.md",
+    "automatic_activation": false
+  },
+  "r85_source_review": {
+    "checkpoint": "2026-12-10T03:56:55+02:00",
+    "source_inventory": "archive/source-review/R4-closure-r2/R2-INVENTORY.json",
+    "historical_registry": "archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json",
+    "reconciliation": "archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json",
     "automatic_activation": false
   }
 }

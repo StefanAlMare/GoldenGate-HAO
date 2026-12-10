@@ -1,0 +1,67 @@
+== GG-HAO-ARM64-LS-SLICE r2 --apply  20261209-202224  țintă OWNER@<IP-LAN>
+-- parola contului din Golden (o dată; login-ul poate dura)
+Warning: Permanently added '<IP-LAN>' (ED25519) to the list of known hosts.
+== Mie  9 dec. 2026 20:22:32 EET  build=26B131  MacPro7,1  snapshot pornit=E872A308-C59A-44E0-B262-450194A205CF
+-- 1 inventar: toate pachetele de aplicație pe care le vede macOS
+surse: LaunchServices 431
+surse: Spotlight +209
+surse: locuri standard +0
+surse: procese +2
+inventar: de_tratat=7, fara_drept=6, protejat=0, alt_volum=1, alta_platforma=0, exclus=0 (pachete văzute: 636)
+   de tratat: /Applications/Xcode-27.2.app
+   de tratat: /Applications/Xcode-27.2.app/Contents/Applications/Accessibility Inspector.app
+   de tratat: /Applications/Xcode-27.2.app/Contents/Applications/Create ML.app
+   de tratat: /Applications/Xcode-27.2.app/Contents/Applications/DeviceHub.app
+   de tratat: /Applications/Xcode-27.2.app/Contents/Applications/FileMerge.app
+   de tratat: /Applications/Xcode-27.2.app/Contents/Applications/Icon Composer.app
+   de tratat: /Applications/Xcode-27.2.app/Contents/Applications/Instruments.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Apple/System/Library/CoreServices/XProtect.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileDeviceHelper.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileSync.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/MobileDeviceUpdater.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+FAIL  doar-arm64, fără drept de scriere (cere root, etapa 2): /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+INFO  doar-arm64 pe alt volum, neatins: /Volumes/P5Q/System/Applications/Image Playground.app
+-- programe doar-arm64 de tratat: 7
+-- 2 programe deschise (un program care rulează nu se rescrie)
+PASS  niciun program țintă deschis
+-- 3 probă de legare pentru fiecare program (dosar de lucru, nimic instalat); copiile identice primesc fișierul originalului
+   se leagă: /Applications/Xcode-27.2.app/Contents/Applications/Accessibility Inspector.app/Contents/MacOS/Accessibility Inspector
+   se leagă: /Applications/Xcode-27.2.app/Contents/Applications/Create ML.app/Contents/MacOS/Create ML
+   se leagă: /Applications/Xcode-27.2.app/Contents/Applications/DeviceHub.app/Contents/MacOS/DevicesTrampoline
+   se leagă: /Applications/Xcode-27.2.app/Contents/Applications/FileMerge.app/Contents/MacOS/FileMerge
+   se leagă: /Applications/Xcode-27.2.app/Contents/Applications/Icon Composer.app/Contents/MacOS/Icon Composer
+   se leagă: /Applications/Xcode-27.2.app/Contents/Applications/Instruments.app/Contents/MacOS/Instruments
+   se leagă: /Applications/Xcode-27.2.app/Contents/MacOS/Xcode
+PASS  probă: 7 programe se leagă, 0 copii identice le urmează
+-- 4 rezerva r2 (/Users/OWNER/Developer/GG-LSSLICE/rezerva-r2) și handler-ele de documente de dinainte
+   7 fișiere salvate; 1 tipuri de documente, 0 la lansator
+-- 5 felia x86_64 (hao-embed --in-place), apoi copiile identice
+PASS  hao-embed --in-place: 7 programe
+-- 6 LaunchServices: reînregistrare, documentele Xcode rămân la lansator, Dock și Finder reîmprospătate
+PASS  handler-fix: 0 tipuri readuse la ro.goldengate.xcode-single, 0 nereușite
+PASS  aplicat; rezerva r2: /Users/OWNER/Developer/GG-LSSLICE/rezerva-r2
+-- 7 verificare automată
+PASS  rezerva-r2: 7 programe au felia x86_64
+surse: LaunchServices 437
+surse: Spotlight +217
+surse: locuri standard +0
+surse: procese +2
+inventar: de_tratat=0, fara_drept=6, protejat=0, alt_volum=1, alta_platforma=0, exclus=0 (pachete văzute: 650)
+PASS  nicio aplicație Mac doar-arm64 rămasă pe Data (LaunchServices nu mai are ce marca)
+FAIL  rămâne marcat (fara_drept): /Library/Apple/System/Library/CoreServices/XProtect.app
+FAIL  rămâne marcat (fara_drept): /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileDeviceHelper.app
+FAIL  rămâne marcat (fara_drept): /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileSync.app
+FAIL  rămâne marcat (fara_drept): /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/MobileDeviceUpdater.app
+FAIL  rămâne marcat (fara_drept): /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+FAIL  rămâne marcat (fara_drept): /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+INFO  1 pachete neatinse prin regulă (alt volum, iOS/simulator, copii de rezervă); lista în dovezi/inventar-dupa.tsv
+PASS  niciun tip de document Xcode nu trece la Xcode-27.2 direct (0 la lansator)
+FAIL  main.swift se deschide cu: /Applications/Xcode-27.2.app (trebuie /Applications/Xcode.app)
+FAIL  Proba.xcodeproj se deschide cu: /Applications/Xcode-27.2.app (trebuie /Applications/Xcode.app)
+FAIL  Proba.xcworkspace se deschide cu: /Applications/Xcode-27.2.app (trebuie /Applications/Xcode.app)
+-- 8 probă de lansare: Xcode prin lansator (rămâne deschis; uită-te la fereastra de bun venit)
+INFO  open din SSH nu a ajuns la lansator (rc=0: ); proba se face la prima deschidere manuală
+REZULTAT PASS=8 FAIL=15 INFO=3
+GG_LSSLICE2_apply=FAIL
+raport: /Users/OWNER/Desktop/Golden/GG-CORE2/C2-06/E0/rapoarte/LSSLICE-C2-apply-20261209-202224/raport.txt

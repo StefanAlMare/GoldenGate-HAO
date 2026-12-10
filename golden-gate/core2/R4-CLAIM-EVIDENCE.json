@@ -31,7 +31,18 @@
         "golden-gate/core2/archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md"
       ],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GoldenGate-D-SimpleBCM-Native.py",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GoldenGate-D-SimpleBCM-Resume.py",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GoldenGate-D-SimpleBCM-Release.py",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GoldenGate-SimpleBCM-1.2.1-MBP91.py",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/DEPENDENTE.json",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GG-Receipt.json",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-037_C2-06_E0_rapoarte_verifica-golden-20261209-190811_verifica-20261209T170612Z_2-wifi.txt"
+      ],
+      "r2_review": "Producer chain recovered; old Wi-Fi witness predates successful kext change. Owner confirmation only for post-change state.",
+      "r2_remaining_ro": "Bonul de conectare de după 19:42, UUID 5544E0D3, asociere/IP redactate. Nu folosi bonul de la 19:08 drept dovadă a reparației."
     },
     {
       "id": "ISS-038",
@@ -54,7 +65,15 @@
         "golden-gate/build-e/r6e-source/export/data/ntfs-guard-r3/ggntfs_util.c"
       ],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/04-NTFS/F-R1-corp-rulat.sh",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/04-NTFS/macFUSE-PROVENIENTA.json",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-041_ISS-049_C2-06_E0_rapoarte_dupa-36-20261210-013836.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-038_C2-06_E0_rapoarte_verifica-golden-20261209-190811_verifica-20261209T170612Z_1-fs-dyld.txt"
+      ],
+      "r2_review": "Post-restart NTFS RW receipt read; F-R1 applied, FAT/exFAT/EFI not independently closed.",
+      "r2_remaining_ro": "Portfile ntfs-3g 2026.9.28_0, variante și hash-uri din registru, identitatea macFUSE kext efectiv din EFI; martori FAT/exFAT/EFI numai dacă există."
     },
     {
       "id": "ISS-044",
@@ -76,7 +95,17 @@
         "golden-gate/build-e/r6e-source/export/tools/xcode/gg_root_install.sh"
       ],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/03-LS-SLICE/GG-RECON-R29.command",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/03-LS-SLICE/GG-RECON-R30.command",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/03-LS-SLICE/build-out_build.log",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-20261209-202224_raport.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-root-20261209-203105_raport.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-044_C2-06_E0_rapoarte_lansator-20261209-204106.txt"
+      ],
+      "r2_review": "7 user + 2 root adaptations; both overall verdicts FAIL; 4 protected apps untouched; document handler witness PASS.",
+      "r2_remaining_ro": "Bon exact ISA al stub-urilor folosite pe Penryn, generatorul activ reconciliat; PATCH-015 HOLD."
     },
     {
       "id": "ISS-045",
@@ -96,7 +125,15 @@
         "golden-gate/core2/CORE2-PENRYN-SOURCE.manifest"
       ],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/02-XCRUN/GG-XCRUN-Payload-R1.sh",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/02-XCRUN/GG-XCRUN-Candidat-Build-R7.sh",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/02-XCRUN/INVOCARE-hao-install.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-045_C2-06_E0_rapoarte_xcrun-20261209-201244.txt"
+      ],
+      "r2_review": "Installation receipt PASS, bless rc=0; exact generator chain recovered. Later compiler operation reported, not full toolchain qualification.",
+      "r2_remaining_ro": "Martorul efectiv xcrun/clang din 20:22 și readback/rollback dacă există; nu reconstrui doar pentru audit."
     },
     {
       "id": "ISS-046",
@@ -112,7 +149,13 @@
       ],
       "existing_sources": [],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-038_C2-06_E0_rapoarte_verifica-golden-20261209-190811_verifica-20261209T170612Z_1-fs-dyld.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-038_C2-06_E0_kit_GG-C2-17-REPARA-IMAC.sh"
+      ],
+      "r2_review": "Post-reboot /usr/bin/true silent; transaction script available.",
+      "r2_remaining_ro": "Reconcilierea rollback-ului și bonurilor dyld înainte/după disponibile în Reader (nu reexporta)."
     },
     {
       "id": "ISS-039 / ISS-047",
@@ -130,7 +173,12 @@
       ],
       "existing_sources": [],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-039_ISS-047_C2-06_E0_rapoarte_jsc-20261209-222530.txt"
+      ],
+      "r2_review": "No-JIT workaround receipt PASS; native JIT open.",
+      "r2_remaining_ro": "Reparația JIT nativă rămâne cercetare; nu reactiva în timpul Safari."
     },
     {
       "id": "ISS-051",
@@ -145,7 +193,13 @@
       ],
       "existing_sources": [],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/meniu-golden-20261209-225141.tgz__meniu-224909_ps.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/meniu-golden-20261209-225141.tgz__meniu-224909_hao.txt"
+      ],
+      "r2_review": "Owner attribution to AppleMonitorCenter; diagnostic excerpts, not independent causal experiment.",
+      "r2_remaining_ro": "Confirmarea existentă înainte/după, dacă disponibilă; fără patch nou."
     },
     {
       "id": "ISS-052",
@@ -163,7 +217,13 @@
         "golden-gate/core2/evidence/MACPORTS-20261210-OWNER-EXCERPT.txt"
       ],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-052_C2-06_E0_rapoarte_macports-user-20261209-231050.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-041_ISS-049_C2-06_E0_rapoarte_dupa-36-20261210-013836.txt"
+      ],
+      "r2_review": "Account repair receipt PASS; owner maintenance separate.",
+      "r2_remaining_ro": "Nu actualiza porturile. Rollback dacă a fost deja verificat."
     },
     {
       "id": "ISS-053",
@@ -185,7 +245,15 @@
         "golden-gate/build-e/r3-source/export/R3-active/07-toolchain-data/GG-XCODE-LANSATOR-Reparatie-R1.sh"
       ],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/05-Xcode/GoldenGate-D-Xcode-Launcher-R7.py",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-053_C2-06_E0_rapoarte_prepare-20261209-232937.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-053_C2-06_E0_rapoarte_proiectie-20261209-233308.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-053_C2-06_E0_rapoarte_licenta-234909.txt"
+      ],
+      "r2_review": "Projection and FirstLaunch receipts PASS; original GoldenGateStart source not found.",
+      "r2_remaining_ro": "Recuperează din istoricul C/D sursa GoldenGateStart; reconstrucție distinctă dacă originalul e indisponibil."
     },
     {
       "id": "ISS-041 / ISS-049",
@@ -210,7 +278,18 @@
         "golden-gate/build-e/r6e-source/export/reports/r6/Construire-R6E-20261209-003007.txt"
       ],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/06-Cryptex/GoldenGate-E-R7R4-Local-Cache-Build.command",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/06-Cryptex/R7R4_producer-local.diff",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/06-Cryptex/R7R4_LocalHostTools.json",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/06-Cryptex/R7R4_Result.json",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/06-Cryptex/R7R5R1_Result.json",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-041_ISS-049_C2-06_E0_rapoarte_cryptex-20261210-011158.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-041_ISS-049_C2-06_E0_rapoarte_dupa-36-20261210-013836.txt"
+      ],
+      "r2_review": "R6E transaction PASS and no crashes in observed interval; historical producer recovered. R7R4 HOLD/R7R5R1 private staging, not deployment.",
+      "r2_remaining_ro": "Separă fixture-urile și bonurile codificate din R7R4R1/R7R5R1; reconciliază complet intrările și rollback. Navigarea e ISS-054 separat."
     },
     {
       "id": "PATCH-021",
@@ -228,7 +307,12 @@
       ],
       "existing_sources": [],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-054_C2-06_E0_rapoarte_jurnal-web-020851.txt"
+      ],
+      "r2_review": "Readable WebKit journal excerpt; generator previously published.",
+      "r2_remaining_ro": "Bonul exact verify 3946/3946 și comanda generatorului, dacă nu este deja în materialul disponibil."
     },
     {
       "id": "ISS-054",
@@ -252,7 +336,18 @@
         "golden-gate/build-e/r6e-source/export/adapter/R6C-instalat/archive_guard.h"
       ],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/ISS-054-capture-r1/GG-C2-47-CAPTURA.sh",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/ISS-054-capture-r1/pipeline-captura/src/Encoder.m",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/ISS-054-capture-r1/pipeline-captura/build.sh",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-054_C2-06_E0_rapoarte_captura-20261210-031204.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-054_C2-06_E0_rapoarte_cereri-20261210-025113.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-054_C2-06_E0_rapoarte_metalcache-20261210-021318.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-054_C2-06_E0_rapoarte_compilator-20261210-022837.txt"
+      ],
+      "r2_review": "Capture r1 install receipt PASS, not Safari fix. R85 reports exact Xgc pipeline and slow navigation; complete capture r2 and reuse proof not supplied.",
+      "r2_remaining_ro": "Bonul GG-C2-48, identitatea r2 efectiv instalată, sursele și rezultatul GG-C2-49/50; nu distribui bitcode Apple. GG-C2-45 suspendat."
     },
     {
       "id": "ISS-048 / ISS-050 / ISS-040",
@@ -268,7 +363,15 @@
       ],
       "existing_sources": [],
       "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
-      "public_pass": false
+      "public_pass": false,
+      "r2_evidence": [
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-048_ISS-050_ISS-040_ISS-042_C2-06_E0_rapoarte_web-camera-20261210-015424.txt"
+      ],
+      "r2_review": "Open; diagnostic excerpt only.",
+      "r2_remaining_ro": "Recuperează materialele existente la sursă; nu promova camera înainte de calificare. Terminal rămâne deschis."
     }
-  ]
+  ],
+  "r2_inventory": "golden-gate/core2/archive/source-review/R4-closure-r2/R2-INVENTORY.json",
+  "r2_registry": "R85",
+  "r2_state_reconciliation": "golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json"
 }

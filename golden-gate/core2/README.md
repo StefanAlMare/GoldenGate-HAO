@@ -53,3 +53,5 @@ P8: 52/52; P9: 58/58. These tests were performed on the physical Q9300 **under T
 Credits: lythka (original HAO), StefanAlMare (project and physical validation), ChatGPT (architecture and coordination), Claude (implementation). OpenCore/OCLP and other third-party contributions remain subject to their own attribution and licenses.
 
 [Original R3 handover (Romanian historical record)](archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md) · [Source verification](SOURCE-STATUS.md) · [Original R32 register](archive/source-review/R3/GG-C2-PATCH-REGISTRY.json) · [Publication inventory](PUBLICATION-INTEGRITY.json).
+
+**R85 update — 10 December:** [Recovered sources and receipts](archive/source-review/R4-closure-r2/README.md) detail scoped results including post-restart NTFS read-write, XCRUN, FirstLaunch and partial LS-SLICE (7+2 apps, four protected apps untouched). Safari navigation remains open. Received manifest is not installable; the inventory identifies each remaining gap.

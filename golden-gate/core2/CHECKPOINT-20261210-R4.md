@@ -125,3 +125,7 @@ Claude is requested to provide `GG-C2-R4-SOURCE-CLOSURE-EXPORT.zip` with SHA-256
 ## Incremental recovery — 10 December 2026
 
 [Original seven-patch Penryn series and XCRUN manifests](archive/source-review/R4-closure/README.md) · [Intake and remaining requests](archive/source-review/R4-closure/INTAKE.json). SHA-256 verified for ten selected recovered files. Penryn incremental chain agrees with the previously verified cumulative series at the Git identity level for 27 files; use only one series. Three XCRUN helpers match upstream 52774882 exactly. This is not an independent rebuild, new physical acceptance or complete source closure; private receipts, producers and rights remain to be recovered. No recipe is admitted to automatic activation.
+
+## R2 recovery — registry R85, 10 December 2026
+
+[Source and receipt dossier](archive/source-review/R4-closure-r2/README.md) · [Per-file disposition inventory](archive/source-review/R4-closure-r2/R2-INVENTORY.json) · [Active-manifest reconciliation](archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json). SimpleBCM/XCRUN/LS-SLICE generators, R7R4 producer and selected receipts recovered. LS-SLICE 7+2 adaptations, four SIP-protected apps untouched; NTFS RW post-restart receipt. Registry has 54 issues and 22 historical recipes, not 22 active patches. Safari navigation remains open; capture r1 is a probe, not a repair. No complete reproduction or automatic activation claim.

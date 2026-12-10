@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "platform": "GG-PC-P5Q-Q9300-GTX780Ti",
-  "checkpoint": "2026-12-10T02:35:00+02:00",
-  "source": "archive/source-review/R4/GG-C2-HANDOVER-CHATGPT-R4.md",
-  "historical_registry": "archive/source-review/R4/GG-C2-PATCH-REGISTRY.json",
+  "checkpoint": "2026-12-10T03:56:55+02:00",
+  "source": "archive/source-review/R4-closure-r2/RECEIVED-REPORT.ro.md",
+  "historical_registry": "archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json",
   "raw_registry_counts": {
-    "problem_list_entries": 55,
-    "issue_ids": 54,
-    "recipe_list_entries": 20,
-    "recipe_ids": 21,
-    "classification_note": "PATCH-018 is in the problem list; includes withdrawn/pending recipes, not 21 accepted active fixes"
+    "issues": 54,
+    "historical_recipes": 22,
+    "raw_active_manifest_rows": 11,
+    "reported_applied_or_embedded_ids": 19,
+    "note": "19 historical IDs, not independent deployable modules; 8 omitted from raw active manifest; reconcile historical status"
   },
   "automatic_activation": false,
   "deployable": false,
-  "scope": "Selected R4 reported state; R3 accepted scope retained; exact source and receipt recovery tracked separately; no MBP91 ID merging",
+  "scope": "R85 source-recovery checkpoint; selected receipts read; not an installation manifest or independent reproduction",
   "issues": [
     {
       "id": "GG-C2-ISS-001",
@@ -57,7 +57,7 @@
     },
     {
       "id": "GG-C2-ISS-037",
-      "status": "OWNER_CONFIRMED_IN_R4_RECEIPTS_PENDING",
+      "status": "OWNER_CONFIRMED_POST_CHANGE_RECEIPT_PENDING",
       "title": {
         "en": "Wi-Fi via SimpleBCM",
         "ro": "Wi-Fi prin SimpleBCM"
@@ -66,7 +66,7 @@
     },
     {
       "id": "GG-C2-ISS-038",
-      "status": "NTFS_RW_REPORTED_FAT_EXFAT_EFI_OPEN",
+      "status": "NTFS_RW_POST_RESTART_RECEIPT_FAT_EXFAT_EFI_OPEN",
       "title": {
         "en": "NTFS read-write reported; other filesystem qualification open",
         "ro": "NTFS read-write raportat; celelalte filesystem necalificate"
@@ -75,7 +75,7 @@
     },
     {
       "id": "GG-C2-ISS-039",
-      "status": "WORKAROUND_APPLIED_NATIVE_JIT_OPEN",
+      "status": "WORKAROUND_RECEIPT_PASS_NATIVE_JIT_OPEN",
       "title": {
         "en": "JSC JIT disabled as workaround; native non-AVX JIT open",
         "ro": "JIT JSC dezactivat ca workaround; JIT nativ non-AVX deschis"
@@ -92,7 +92,7 @@
     },
     {
       "id": "GG-C2-ISS-041",
-      "status": "OWNER_CONFIRMED_IN_R4_RECEIPTS_PENDING",
+      "status": "R6E_TRANSACTION_AND_RUNNING_RECEIPT_SETTINGS_OWNER_CONFIRMED",
       "title": {
         "en": "Safari Settings crash reported removed",
         "ro": "Crash Safari Configurări raportat eliminat"
@@ -110,7 +110,7 @@
     },
     {
       "id": "GG-C2-ISS-044",
-      "status": "PARTIAL_APPLIED_REPORTED_SIP4_HOLD",
+      "status": "PARTIAL_7_USER_2_ROOT_4_SIP_UNTOUCHED_HANDLER_PASS",
       "title": {
         "en": "ARM64 app Data stage reported applied; SIP4 not applied",
         "ro": "Etapa ARM64 pe Data raportată aplicată; SIP4 neaplicat"
@@ -119,7 +119,7 @@
     },
     {
       "id": "GG-C2-ISS-045",
-      "status": "OWNER_CONFIRMED_IN_R4_RECEIPTS_PENDING",
+      "status": "XCRUN_INSTALL_RECEIPT_PASS_COMPILER_REPORTED",
       "title": {
         "en": "xcrun and clang reported working",
         "ro": "xcrun și clang raportate funcționale"
@@ -128,7 +128,7 @@
     },
     {
       "id": "GG-C2-ISS-046",
-      "status": "REPORTED_CONFIRMED_AFTER_REBOOT",
+      "status": "POST_RESTART_TRUE_SILENT_RECEIPT",
       "title": {
         "en": "dyld ENOENT message reported removed",
         "ro": "Mesaj dyld ENOENT raportat eliminat"
@@ -182,7 +182,7 @@
     },
     {
       "id": "GG-C2-ISS-052",
-      "status": "REPORTED_REPAIRED_RECEIPTS_PENDING",
+      "status": "ACCOUNT_REPAIR_RECEIPT_PASS",
       "title": {
         "en": "MacPorts service account repair",
         "ro": "Reparare cont serviciu MacPorts"
@@ -191,7 +191,7 @@
     },
     {
       "id": "GG-C2-ISS-053",
-      "status": "OWNER_CONFIRMED_LAUNCH_ONLY",
+      "status": "PROJECTION_FIRSTLAUNCH_RECEIPTS_PASS_ORIGINAL_LAUNCHER_SOURCE_OPEN",
       "title": {
         "en": "Xcode launcher reported working",
         "ro": "Lansator Xcode raportat funcțional"
@@ -200,7 +200,7 @@
     },
     {
       "id": "GG-C2-ISS-054",
-      "status": "OPEN",
+      "status": "OPEN_XGC_REPORTED_CAPTURE_R1_INSTALLED_NO_REUSE_PROOF",
       "title": {
         "en": "Safari navigation GPUProcess termination loop",
         "ro": "Navigare Safari, buclă terminare GPUProcess"
@@ -216,7 +216,7 @@
     "009": "owner-confirmed USB 2 after EFI change",
     "010": "NTFS read-write reported; remaining filesystem acceptance open",
     "011": "toolchain copied; preserved",
-    "012": "Data stage applied as reported; partial",
+    "012": "7 user + 2 root adapted; 4 protected untouched; overall apply/apply-root FAIL; handler witness PASS",
     "013": "dyld symlink applied as reported",
     "014": "XCRUN stubs applied as reported; Apple-file exception",
     "015": "HOLD not installed",
@@ -224,8 +224,9 @@
     "017": "withdrawn",
     "018": "MacPorts account repair reported",
     "019": "Xcode launcher reported",
-    "020": "Cryptex R6E / r5e reported applied; Safari navigation open",
-    "021": "unified-log strings reported applied"
+    "020": "transaction receipt PASS; navigation open",
+    "021": "unified-log strings reported applied",
+    "022": "suspended GG-C2-45; not installed"
   },
   "supplemental_owner_evidence": {
     "captured": "2026-12-09T18:52:59+02:00",
@@ -244,5 +245,11 @@
     "screenshot": "evidence/SCREENSHOT-20261209-185259.json"
   },
   "claim_evidence": "R4-CLAIM-EVIDENCE.json",
-  "recovery_requests": "CHECKPOINT-20261210-R4.md"
+  "recovery_requests": "CHECKPOINT-20261210-R4.md",
+  "active_manifest_review": "archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json",
+  "active_probe": {
+    "id": "GG-C2-PROBA-47",
+    "status": "R1 install receipt PASS; r2 reported prepared; actual r2 readback not supplied",
+    "artifact": "cd1de901"
+  }
 }

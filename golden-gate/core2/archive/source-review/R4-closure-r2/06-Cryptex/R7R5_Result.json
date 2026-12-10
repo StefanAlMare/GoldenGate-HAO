@@ -1,0 +1,912 @@
+{
+  "id": "GG-E-R7R5-CACHE-RECONCILE",
+  "contract": "GG-ARCH-2.3 + E0",
+  "canonical_commit": "cc58e60bb7c520614f8c32760a31914258f4fbfa",
+  "status": "GG_E_R7R5_HOLD",
+  "commands": [
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "list",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-000.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "/"
+      ],
+      "exit": 0,
+      "log": "command-001.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk10"
+      ],
+      "exit": 0,
+      "log": "command-002.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk11s2"
+      ],
+      "exit": 0,
+      "log": "command-003.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk11s1"
+      ],
+      "exit": 0,
+      "log": "command-004.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "listSnapshots",
+        "disk11s2",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-005.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "log": "command-006.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-007.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "attach",
+        "-readonly",
+        "-nobrowse",
+        "-owners",
+        "on",
+        "-plist",
+        "/Users/OWNER/Desktop/Golden/GoldenGate-BuildE-R0/R4-Foundation-20261202-163619-46466/cryptex-cache/in/b9ec002b5e7ead9aab4e8b0b/os.dmg"
+      ],
+      "exit": 0,
+      "log": "command-008.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-009.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "list",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-010.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk11s3"
+      ],
+      "exit": 0,
+      "log": "command-011.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "mount",
+        "readOnly",
+        "-mountOptions",
+        "nobrowse",
+        "disk11s3"
+      ],
+      "exit": 0,
+      "log": "command-012.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk11s3"
+      ],
+      "exit": 0,
+      "log": "command-013.log"
+    },
+    {
+      "argv": [
+        "/opt/local/bin/python3.14",
+        "-I",
+        "-B",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R5-CACHE-RECONCILE-20261203-203242-68344/runtime-oracles/tools/hao_catalog_gate.py",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/family/dyld_shared_cache_x86_64",
+        "--base-cache",
+        "/Volumes/FizzB26B131.arm64eSystemCryptex/System/Library/dyld/dyld_shared_cache_x86_64",
+        "--json",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R5-CACHE-RECONCILE-20261203-203242-68344/Upstream-catalog-gate.json"
+      ],
+      "exit": 1,
+      "log": "command-014.log"
+    },
+    {
+      "argv": [
+        "/opt/local/bin/python3.14",
+        "-I",
+        "-B",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer/patches/golden-gate-userspace/src/swift_refs.py",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/family",
+        "--arch",
+        "x86_64"
+      ],
+      "exit": 0,
+      "log": "command-015.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-016.log"
+    },
+    {
+      "argv": [
+        "diskutil",
+        "info",
+        "-plist",
+        "/Volumes/FizzB26B131.arm64eSystemCryptex"
+      ],
+      "exit": 0,
+      "log": "command-017.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "attach",
+        "-nomount",
+        "-plist",
+        "-imagekey",
+        "diskimage-class=CRawDiskImage",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R5-CACHE-RECONCILE-20261203-203242-68344/cryptex-stage/os.dmg"
+      ],
+      "exit": 0,
+      "log": "command-018.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "/dev/disk14"
+      ],
+      "exit": 0,
+      "log": "command-019.log"
+    },
+    {
+      "argv": [
+        "/System/Library/Filesystems/apfs.fs/Contents/Resources/newfs_apfs",
+        "-i",
+        "-U",
+        "0",
+        "-G",
+        "0",
+        "-v",
+        "FizzB26B131.arm64eSystemCryptex",
+        "/dev/disk14"
+      ],
+      "exit": 0,
+      "log": "command-020.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "detach",
+        "/dev/disk14"
+      ],
+      "exit": 0,
+      "log": "command-021.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "attach",
+        "-nobrowse",
+        "-owners",
+        "on",
+        "-mountpoint",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R5-CACHE-RECONCILE-20261203-203242-68344/cryptex-stage/folded-os",
+        "-plist",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R5-CACHE-RECONCILE-20261203-203242-68344/cryptex-stage/os.dmg"
+      ],
+      "exit": 0,
+      "log": "command-022.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "list",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-023.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "/"
+      ],
+      "exit": 0,
+      "log": "command-024.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk10"
+      ],
+      "exit": 0,
+      "log": "command-025.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "listSnapshots",
+        "disk11s2",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-026.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-027.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "detach",
+        "/dev/disk12"
+      ],
+      "exit": 16,
+      "log": "command-028.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk11s3"
+      ],
+      "exit": 0,
+      "log": "command-029.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "unmount",
+        "disk11s3"
+      ],
+      "exit": 0,
+      "log": "command-030.log"
+    }
+  ],
+  "warnings": [
+    "Cleanup image: Command failed: command-028.log hdiutil: couldn't unmount \"disk13\" - Resursă ocupată\n"
+  ],
+  "target_writes": 0,
+  "PSP_writes": 0,
+  "OCLP_writes": 0,
+  "EFI_writes": 0,
+  "snapshot_writes": 0,
+  "runtime_writes": 0,
+  "cache_rebuilt": false,
+  "activation_authorized": false,
+  "physical_boot_validated": false,
+  "production_eligible": false,
+  "history_preflight": {
+    "R7R4R1": "1b8af6bd3b03f6041361a29c1cb4d6f04c74e9b831c3cfcffc63c8179e2dfb75",
+    "reused": "24 native patch slots; two callthroughs; two RenderBox calls; signed 3946-image family; R7R4 host tools; original R4 Cryptex",
+    "GG-I07": "AOT tied to runtime generation, guest and CPU; IF tied to image UUID; upstream cache-derived tables need explicit reproof",
+    "upstream": "hao-runtime 5277488 tools/hao_catalog_gate.py and hao-runtime-fold; cryptex.py and fold.py at dde50c38",
+    "avoid": "no recompile, no fold.install or retire, no snapshot write, no new runtime, no restamping generated.lock"
+  },
+  "protected_before": {
+    "usr/lib/hao/libhao.dylib": "4a05c081f726630693ba7da9615043d2bf8f9d7c59d0de6ab97292c07cd6d620",
+    "usr/lib/hao/libhao_identity.dylib": "f476cd2a811a0a87f85cf0097118d58e31eb6630c85c919b40aa1029c774522b",
+    "usr/lib/hao/libGGMetalABIIngress.dylib": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7",
+    "usr/lib/dss_shim.dylib": "95be6e60f42873f4e666d6c75dbc1db02524efd17d6c6462ea0ec2f18f46c80d",
+    "usr/lib/dyld": "2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04",
+    "System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer": "2914fa4b03a5d35bf2790a4f479cbe07f8eaf9786796ff5ea2026ed9d9e1b932",
+    "System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib": "7414df0982cc32d0dd8451524f0363a624f803ec71cfd884807f0409665c199a",
+    "System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver": "da6b05f5ae9737524a5a91de90996b07cc6aad747489593fa17b04916c7ebda0",
+    "System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver": "ef7b365bd3e65e502b93b8bb87679bff38f60c46fd66f45c95c230b46008204d",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin": "bcb45dc429a7632a0496b4d9f6f2d8df20f170ff1481a0a67979a9ad266d123e",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib": "062ce12e7f293136882eb98a50e450057d5d138d7d72410f0c568f793382cb62"
+  },
+  "target": {
+    "container": "disk11",
+    "system": "disk11s2",
+    "data": "disk11s1",
+    "part": "disk10s2",
+    "whole": "disk10"
+  },
+  "snapshot_before": "4FFA8E76-B054-4654-873A-67DC31C7E305",
+  "candidate_verified": {
+    "family": "/Users/OWNER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/family",
+    "files": {
+      "dyld_shared_cache_x86_64": {
+        "bytes": 921649152,
+        "sha256": "c426466ef536aa9746e0c767163c1ad2ffea5811acab0c401c1be323e29581bf"
+      },
+      "dyld_shared_cache_x86_64.01": {
+        "bytes": 1015922688,
+        "sha256": "6de7a4832bb570a279708e9cf28189572c7f7fd5e24f1b66d9460f2caa025a41"
+      },
+      "dyld_shared_cache_x86_64.02": {
+        "bytes": 994820096,
+        "sha256": "8eb982bb274d6ba908c249e9f7338bebb0c211a153b654ceb86e2fae0afe3df2"
+      },
+      "dyld_shared_cache_x86_64.03": {
+        "bytes": 948043776,
+        "sha256": "1663526719df22e714d474397bdcdb6a5a9d310db09028dadf7ea7e115bad83b"
+      },
+      "dyld_shared_cache_x86_64.04": {
+        "bytes": 895401984,
+        "sha256": "01253350b3cd99dee2725457d9f304786d5130355f79fe8b5a3ba5913993715d"
+      },
+      "dyld_shared_cache_x86_64.05": {
+        "bytes": 1050001408,
+        "sha256": "f6177f0292b27611581a0ce5673969d7b513b78f37ed2c9e8a40ae9336f418be"
+      },
+      "dyld_shared_cache_x86_64.06": {
+        "bytes": 1076133888,
+        "sha256": "556efd8a514acc27b91f962f9538324f3d232be03889285028004d6f8848a675"
+      },
+      "dyld_shared_cache_x86_64.07": {
+        "bytes": 704512,
+        "sha256": "e970efef136223f58e6d0c4b6f7bf85ff7dc76962c94ae1e683aedabe073d6d2"
+      },
+      "dyld_shared_cache_x86_64.08": {
+        "bytes": 458481664,
+        "sha256": "bc91de8d51b3ed5fbc250af19eb62aec34936cd38730549e086a8adc300766da"
+      },
+      "dyld_shared_cache_x86_64.atlas": {
+        "bytes": 2081959,
+        "sha256": "9c8bd04a30c6596e0fcd2e119d743729ac798b2ecc0d3fc7219333eea7b9fa07"
+      },
+      "dyld_shared_cache_x86_64.map": {
+        "bytes": 1266966,
+        "sha256": "7ae3034b4c31b7c574bbb77904906b56336a99ba8c3e126ba2b67a227cabbf77"
+      }
+    },
+    "cache_uuid": "8b9def43660a3542b571a0fc6927bd84",
+    "provider_sha256": "529818a72faea3c3d2c7cf5716f0824a5b1a25e07bee3fb5eabf26d257ecdd48"
+  },
+  "current_cryptex": {
+    "os.dmg": {
+      "sha256": "2f4acd996769c6d80f6bb0acce28056a5f78ae1149b1f54a267d347ed2345ab0",
+      "bytes": 14295236608,
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "flags": 0
+    },
+    "os.clone.dmg": {
+      "sha256": "2f4acd996769c6d80f6bb0acce28056a5f78ae1149b1f54a267d347ed2345ab0",
+      "bytes": 14295236608,
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "flags": 0
+    },
+    "app.dmg": {
+      "sha256": "c5a2fca9256f8104fc770fddbdf9c317c179936c1d1474e45a5f08e6b3660f22",
+      "bytes": 316669952,
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "flags": 0
+    }
+  },
+  "container_free_bytes": 14491574272,
+  "runtime_source_provenance": {
+    "generated.lock": {
+      "git_blob": "070e76a74e4cbf8fc5363ce714db7516f5e0c13d",
+      "source": "local:/Users/OWNER/Desktop/Hao/hao-runtime-main/generated.lock"
+    },
+    "tools/hao_catalog_gate.py": {
+      "git_blob": "aa74a8b0455c6709d40709c154a63fc50e4ded92",
+      "source": "local:/Users/OWNER/Desktop/Hao/hao-runtime-main/tools/hao_catalog_gate.py"
+    },
+    "tools/hao_fat.py": {
+      "git_blob": "6c8a568110911c4d2bcadcdd96bf234b7b0dee9b",
+      "source": "local:/Users/OWNER/Desktop/Hao/hao-runtime-main/tools/hao_fat.py"
+    },
+    "tools/hao_ifunit.py": {
+      "git_blob": "c79a961735bbbd4c9feeeee7e839d5224eda6640",
+      "source": "local:/Users/OWNER/Desktop/Hao/hao-runtime-main/tools/hao_ifunit.py"
+    },
+    "tools/hao_macho.py": {
+      "git_blob": "9e613ee33f513ade5e6c9d9014cc5badfe99dffc",
+      "source": "local:/Users/OWNER/Desktop/Hao/hao-runtime-main/tools/hao_macho.py"
+    },
+    "tools/value-contracts/optional-data-26A428.json": {
+      "git_blob": "511b335fb965513510008b8f1be2aea2fac3c188",
+      "source": "local:/Users/OWNER/Desktop/Hao/hao-runtime-main/tools/value-contracts/optional-data-26A428.json"
+    },
+    "tools/value-contracts/optional-data-26B131-7c4bc5cb.json": {
+      "git_blob": "d920f2d51b53aeb691b8653c2797b75a44eac303",
+      "source": "local:/Users/OWNER/Desktop/Hao/hao-runtime-main/tools/value-contracts/optional-data-26B131-7c4bc5cb.json"
+    },
+    "tools/value-contracts/optional-data-26B131-b3c88154.json": {
+      "git_blob": "d39bc67909eb5b9e522a20658139d24f284630b9",
+      "source": "local:/Users/OWNER/Desktop/Hao/hao-runtime-main/tools/value-contracts/optional-data-26B131-b3c88154.json"
+    },
+    "tools/value-contracts/optional-data-26B131.json": {
+      "git_blob": "2d27a66950bfe2751f91dc4c4fa58a5c84b0a2e0",
+      "source": "local:/Users/OWNER/Desktop/Hao/hao-runtime-main/tools/value-contracts/optional-data-26B131.json"
+    }
+  },
+  "native_differential": {
+    "images": 3945,
+    "added_provider": "/usr/lib/hao/libGGMetalABI.dylib",
+    "export_checks": 3945,
+    "semantic_trie_comparisons": 0,
+    "instruction_sections": 7734,
+    "instruction_bytes": 3624757644,
+    "differences": [],
+    "pass": true
+  },
+  "installed_payload_identity": {
+    "version": "26B131-5277488223ff",
+    "commit": "5277488223fffc73a5a88ccdbd0d2121ad4150a2",
+    "os_build": "26B131",
+    "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+    "layout_version": 1
+  },
+  "hao_files": {
+    "install.json": {
+      "sha256": "664c0093ce82e78978ccab75d9efb6e6936570b75be1865f8d87bf51d0f30306",
+      "mode": "0o644",
+      "bytes": 5949
+    },
+    "libhao.dylib": {
+      "sha256": "4a05c081f726630693ba7da9615043d2bf8f9d7c59d0de6ab97292c07cd6d620",
+      "mode": "0o755",
+      "bytes": 4677728
+    },
+    "libhao_identity.dylib": {
+      "sha256": "f476cd2a811a0a87f85cf0097118d58e31eb6630c85c919b40aa1029c774522b",
+      "mode": "0o755",
+      "bytes": 67248
+    },
+    "libhao_swift_compat.dylib": {
+      "sha256": "0d40a6c4ad52dc988d44d3c13876ea26d720c47da4574244dc770bf811a0bfb4",
+      "mode": "0o755",
+      "bytes": 33648
+    },
+    "libGGMetalABI.dylib": {
+      "sha256": "8f06ef9369b238192449d36856c21776c725338ab4a9f2123877dd6b09fbd2b7",
+      "mode": "0o755",
+      "bytes": 64144
+    },
+    "libGGMetalABIIngress.dylib": {
+      "sha256": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7",
+      "mode": "0o755",
+      "bytes": 32336
+    }
+  },
+  "hao_dependency_reconcile": {
+    "runtime_generation": "e0c4aab9796034fd96975554745659ae",
+    "interface_units": [],
+    "definitions": [],
+    "changed_bindings": [],
+    "aot_inventory": {
+      "headers": 140,
+      "matching_generation": 140,
+      "other_generation": 0,
+      "unknown": 0
+    },
+    "aot_policy": "Reuse only after original HAO guest/CPU/format/trust checks; no cache relabel, no host execution of target guest",
+    "binding_identity_pass": true
+  },
+  "contract_reproof": {
+    "contracts": [
+      {
+        "name": "optional-data-26A428.json",
+        "source_cache_uuid": "7f7daa1e793b33b985af9ad54f5fe702",
+        "images": [],
+        "anchors": [
+          {
+            "role": "setter-and-body-closure",
+            "address": "0x7ff8055bb930",
+            "size": 122,
+            "source_matches": false,
+            "candidate_matches": false
+          },
+          {
+            "role": "cow-mutation-helper",
+            "address": "0x7ff8055be5b0",
+            "size": 284,
+            "source_matches": false,
+            "candidate_matches": false
+          },
+          {
+            "role": "optional-data-release",
+            "address": "0x7ff804ebd2f0",
+            "size": 26,
+            "source_matches": false,
+            "candidate_matches": false
+          },
+          {
+            "role": "getter-nil-constructor",
+            "address": "0x7ff8055bb7b0",
+            "size": 140,
+            "source_matches": false,
+            "candidate_matches": false
+          }
+        ],
+        "applicable_source": false
+      },
+      {
+        "name": "optional-data-26B131-7c4bc5cb.json",
+        "source_cache_uuid": "7c4bc5cbba52307a9bdcef4364623ea1",
+        "images": [
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+        ],
+        "anchors": [
+          {
+            "role": "setter-and-body-closure",
+            "address": "0x7ff80494abb0",
+            "size": 122,
+            "source_matches": true,
+            "candidate_matches": true
+          },
+          {
+            "role": "cow-mutation-helper",
+            "address": "0x7ff80494d830",
+            "size": 284,
+            "source_matches": true,
+            "candidate_matches": true
+          },
+          {
+            "role": "optional-data-release",
+            "address": "0x7ff8041f3370",
+            "size": 26,
+            "source_matches": true,
+            "candidate_matches": true
+          },
+          {
+            "role": "getter-nil-constructor",
+            "address": "0x7ff80494aa30",
+            "size": 140,
+            "source_matches": true,
+            "candidate_matches": true
+          }
+        ],
+        "applicable_source": false
+      },
+      {
+        "name": "optional-data-26B131-b3c88154.json",
+        "source_cache_uuid": "b3c88154f62f378883f5a49ffb1c2828",
+        "images": [
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+        ],
+        "anchors": [
+          {
+            "role": "setter-and-body-closure",
+            "address": "0x7ff80494abb0",
+            "size": 122,
+            "source_matches": true,
+            "candidate_matches": true
+          },
+          {
+            "role": "cow-mutation-helper",
+            "address": "0x7ff80494d830",
+            "size": 284,
+            "source_matches": true,
+            "candidate_matches": true
+          },
+          {
+            "role": "optional-data-release",
+            "address": "0x7ff8041f3370",
+            "size": 26,
+            "source_matches": true,
+            "candidate_matches": true
+          },
+          {
+            "role": "getter-nil-constructor",
+            "address": "0x7ff80494aa30",
+            "size": 140,
+            "source_matches": true,
+            "candidate_matches": true
+          }
+        ],
+        "applicable_source": false
+      },
+      {
+        "name": "optional-data-26B131.json",
+        "source_cache_uuid": "262fa161f25b34f2b18bc7ed4369d620",
+        "images": [
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"
+        ],
+        "anchors": [
+          {
+            "role": "setter-and-body-closure",
+            "address": "0x7ff80494abb0",
+            "size": 122,
+            "source_matches": true,
+            "candidate_matches": true
+          },
+          {
+            "role": "cow-mutation-helper",
+            "address": "0x7ff80494d830",
+            "size": 284,
+            "source_matches": true,
+            "candidate_matches": true
+          },
+          {
+            "role": "optional-data-release",
+            "address": "0x7ff8041f3370",
+            "size": 26,
+            "source_matches": true,
+            "candidate_matches": true
+          },
+          {
+            "role": "getter-nil-constructor",
+            "address": "0x7ff80494aa30",
+            "size": 140,
+            "source_matches": true,
+            "candidate_matches": true
+          }
+        ],
+        "applicable_source": true
+      }
+    ],
+    "cache_derived_tables": [
+      {
+        "path": "src/aggspi_gen.inc",
+        "sha256": "1733f21dda1059fd3709ae2ea43524c3422737557e9aabf2f157912b897d96c0",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": [
+          "7C4BC5CBBA52307A9BDCEF4364623EA1",
+          "B3C88154F62F378883F5A49FFB1C2828"
+        ]
+      },
+      {
+        "path": "src/archdiff_gen.inc",
+        "sha256": "c712d3ce746f283a13b23cfa501da17a16f0853f961cb4698e662776afb16723",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": [
+          "7C4BC5CBBA52307A9BDCEF4364623EA1",
+          "B3C88154F62F378883F5A49FFB1C2828"
+        ]
+      },
+      {
+        "path": "src/cxxstr_gen.inc",
+        "sha256": "1b0806ab2db64052560868ec682e97178b1a725aff16faea0e67be876245be53",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": [
+          "7C4BC5CBBA52307A9BDCEF4364623EA1",
+          "B3C88154F62F378883F5A49FFB1C2828"
+        ]
+      },
+      {
+        "path": "src/fmtfamily_gen.inc",
+        "sha256": "edbd1672fbd90f06a3c346697b6f670eee0cdc37b2bdf94c2051f2e75ed9b502",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": [
+          "7C4BC5CBBA52307A9BDCEF4364623EA1",
+          "B3C88154F62F378883F5A49FFB1C2828"
+        ]
+      },
+      {
+        "path": "src/frozenstruct_gen.inc",
+        "sha256": "880375cdbd8b07bf1eae61fc37e856e5e32950ff89c85c3a1f371ada14524db6",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": [
+          "7C4BC5CBBA52307A9BDCEF4364623EA1",
+          "B3C88154F62F378883F5A49FFB1C2828"
+        ]
+      },
+      {
+        "path": "src/mpenum_gen.inc",
+        "sha256": "d0071f4e248420d98f7acaab1bc21e5d3850c0bb5e9ede904b1f02affe5e2351",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": [
+          "7C4BC5CBBA52307A9BDCEF4364623EA1",
+          "B3C88154F62F378883F5A49FFB1C2828"
+        ]
+      },
+      {
+        "path": "src/regvar_gen.inc",
+        "sha256": "651669d7b6f2da5adb18868c93fb901908a0c40db3421fe98153ffe55748dd6f",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": [
+          "7C4BC5CBBA52307A9BDCEF4364623EA1",
+          "B3C88154F62F378883F5A49FFB1C2828"
+        ]
+      },
+      {
+        "path": "src/swiftcall_gen.inc",
+        "sha256": "e71688c1e07cbb7ab940db65d5bb6c90eb56cc9606f6d2794d8aabe9f1b882bd",
+        "cache_uuid": "954AA5DE1C5D3D479921AF7AF681D333",
+        "checked_cache_uuids": []
+      },
+      {
+        "path": "src/swiftguest_gen.inc",
+        "sha256": "2582dd6321e33c887545f47d8ef2c3aec48b5c4991f1d1c486753406d7caecd8",
+        "cache_uuid": "954AA5DE1C5D3D479921AF7AF681D333",
+        "checked_cache_uuids": []
+      },
+      {
+        "path": "src/swiftwalk_gen.inc",
+        "sha256": "08fe849eb34df29dcdb76ae46de71593b0c6f22f043d907518c3f5ea7b1bf8ad",
+        "cache_uuid": "954AA5DE1C5D3D479921AF7AF681D333",
+        "checked_cache_uuids": []
+      },
+      {
+        "path": "src/variants_gen.inc",
+        "sha256": "34dc44dc293a8a7231985be0f70fafba7a0294054fe7365164121cb6d9e228af",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": [
+          "7C4BC5CBBA52307A9BDCEF4364623EA1",
+          "B3C88154F62F378883F5A49FFB1C2828"
+        ]
+      },
+      {
+        "path": "src/vlist_gen.inc",
+        "sha256": "ed326b71ab5a7309a9402862ac544169510055e0f17885095e4999099ead386e",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": [
+          "7C4BC5CBBA52307A9BDCEF4364623EA1",
+          "B3C88154F62F378883F5A49FFB1C2828"
+        ]
+      },
+      {
+        "path": "tools/value-contracts/optional-data-26B131.json",
+        "sha256": "358e31b3e0cf98b797dcd0058f6c4a15701f07b0f8072097572d542689b58350",
+        "cache_uuid": "262FA161F25B34F2B18BC7ED4369D620",
+        "checked_cache_uuids": []
+      },
+      {
+        "path": "tools/value-contracts/optional-data-26B131-7c4bc5cb.json",
+        "sha256": "a73d6bc86bed13bbc2060c704692c175bf3dc5e26653f968f25cbd33b3584de4",
+        "cache_uuid": "7C4BC5CBBA52307A9BDCEF4364623EA1",
+        "checked_cache_uuids": []
+      },
+      {
+        "path": "tools/value-contracts/optional-data-26B131-b3c88154.json",
+        "sha256": "f543ae8af4c2783c96cc9a8a9d9e90582467c91d1c9031aee830fa6f1f94ee6f",
+        "cache_uuid": "B3C88154F62F378883F5A49FFB1C2828",
+        "checked_cache_uuids": []
+      }
+    ],
+    "upstream_lock_reconciliation_required": true,
+    "applicable_anchors_pass": true
+  },
+  "upstream_catalog_gate_rc": 1,
+  "upstream_catalog_gate": {
+    "cache_uuid": "8B9DEF43660A3542B571A0FC6927BD84",
+    "entries": 2762,
+    "sources": {
+      "string-keyed": 0,
+      "pointer-keyed table": 2762,
+      "flat list": 2762,
+      "table only": 0,
+      "flat only": 0,
+      "same key, other metadata": 0
+    },
+    "pass": false,
+    "optional": {
+      "pass": true,
+      "other_witnesses": []
+    },
+    "fast_paths": {
+      "struct: MISS (witnesses outside libswiftCore)": 505,
+      "class (no value witnesses compared)": 1188,
+      "struct: libswiftCore table $sBbWV": 638,
+      "struct: libswiftCore table $sBoWV": 85,
+      "struct: libswiftCore table $sBi64_WV": 241,
+      "struct: libswiftCore table $sytWV": 37,
+      "struct: own table, witnesses in libswiftCore": 58,
+      "struct: libswiftCore table $sBi32_WV": 10,
+      "miss": 505
+    },
+    "bound_inputs": {
+      "pass": false,
+      "lines": [
+        "gate 3 inputs bound to the cache (8B9DEF43660A3542B571A0FC6927BD84):",
+        "  generated.lock: 15 cache-derived tables, 15 made for another cache",
+        "  FAIL src/aggspi_gen.inc: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/archdiff_gen.inc: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/cxxstr_gen.inc: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/fmtfamily_gen.inc: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/frozenstruct_gen.inc: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/mpenum_gen.inc: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/regvar_gen.inc: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/swiftcall_gen.inc: made for cache 954AA5DE1C5D3D479921AF7AF681D333, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/swiftguest_gen.inc: made for cache 954AA5DE1C5D3D479921AF7AF681D333, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/swiftwalk_gen.inc: made for cache 954AA5DE1C5D3D479921AF7AF681D333, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/variants_gen.inc: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL src/vlist_gen.inc: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL tools/value-contracts/optional-data-26B131.json: made for cache 262FA161F25B34F2B18BC7ED4369D620, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL tools/value-contracts/optional-data-26B131-7c4bc5cb.json: made for cache 7C4BC5CBBA52307A9BDCEF4364623EA1, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL tools/value-contracts/optional-data-26B131-b3c88154.json: made for cache B3C88154F62F378883F5A49FFB1C2828, regenerate for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  base cache 262FA161F25B34F2B18BC7ED4369D620",
+        "  contract optional-data-26A428.json: its x86_64 image e832cdd3ec433fde950b4b2ddd2ee627 is not in this cache (not applicable)",
+        "  FAIL contract optional-data-26B131-7c4bc5cb.json (/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation): proven for cache 7C4BC5CBBA52307A9BDCEF4364623EA1; anchor hashes still match; re-prove it for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL contract optional-data-26B131-b3c88154.json (/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation): proven for cache B3C88154F62F378883F5A49FFB1C2828; anchor hashes still match; re-prove it for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  FAIL contract optional-data-26B131.json (/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation): proven for cache 262FA161F25B34F2B18BC7ED4369D620; anchor hashes still match; re-prove it for 8B9DEF43660A3542B571A0FC6927BD84",
+        "  rebuilt family: 1 images checked were placed again (same LC_UUID, __TEXT size, export offsets)",
+        "  images changed under the same UUID among those checked: 0"
+      ]
+    }
+  },
+  "optional_no_new_regression": true,
+  "swift_references_rc": 0,
+  "native_structural_compatibility": true,
+  "failure": "Private attachment identity not unique",
+  "protected_after": {
+    "usr/lib/hao/libhao.dylib": "4a05c081f726630693ba7da9615043d2bf8f9d7c59d0de6ab97292c07cd6d620",
+    "usr/lib/hao/libhao_identity.dylib": "f476cd2a811a0a87f85cf0097118d58e31eb6630c85c919b40aa1029c774522b",
+    "usr/lib/hao/libGGMetalABIIngress.dylib": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7",
+    "usr/lib/dss_shim.dylib": "95be6e60f42873f4e666d6c75dbc1db02524efd17d6c6462ea0ec2f18f46c80d",
+    "usr/lib/dyld": "2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04",
+    "System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer": "2914fa4b03a5d35bf2790a4f479cbe07f8eaf9786796ff5ea2026ed9d9e1b932",
+    "System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib": "7414df0982cc32d0dd8451524f0363a624f803ec71cfd884807f0409665c199a",
+    "System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver": "da6b05f5ae9737524a5a91de90996b07cc6aad747489593fa17b04916c7ebda0",
+    "System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver": "ef7b365bd3e65e502b93b8bb87679bff38f60c46fd66f45c95c230b46008204d",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin": "bcb45dc429a7632a0496b4d9f6f2d8df20f170ff1481a0a67979a9ad266d123e",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib": "062ce12e7f293136882eb98a50e450057d5d138d7d72410f0c568f793382cb62"
+  },
+  "snapshot_after": "4FFA8E76-B054-4654-873A-67DC31C7E305"
+}

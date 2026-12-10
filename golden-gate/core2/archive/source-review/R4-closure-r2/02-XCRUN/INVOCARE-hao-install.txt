@@ -1,0 +1,45 @@
+# Invocarea exactă a generatorului celor 3 stub-uri (extras din GG-XCRUN-HAO-Aplicare-R5.command; liniile originale numerotate)
+# Stub-urile xcrun/ar/actool sunt produse de instalatorul HAO oficial tools/hao-install.py din payload (embed la instalare), nu de cod scris de mână.
+
+   1: #!/bin/bash
+   2: # GG-XCRUN-HAO-APLICARE-R5 — APLICARE TRANZACȚIONALĂ a corecției xcrun în HAO-ul instalat pe discul Golden atașat la iMac (procedura K1/R3).
+   3: # Scrie DOAR pe volumul de sistem GoldenGate-E-R6 (volumul viu), apoi updatePreboot + bless --create-snapshot:
+   4: #   usr/lib/hao/libhao.dylib       4a05c081… -> candidatul testat (corecțiile xcrun_main tipat + trap dyld_get_image_versions v2)
+   5: #   usr/lib/hao/trusted-cdhashes   + rânduri noi (cdhash-urile slice-urilor arm ale celor 3 programe)
+   6: #   usr/lib/hao/stub-identities    + 3 rânduri noi (stub -> slice arm Apple)
+   7: #   usr/lib/hao/install.json       înregistrarea instalatorului
+   8: #   usr/bin/xcrun, usr/bin/ar (78 de nume = 1 fișier), usr/bin/actool (16 nume = 1 fișier): slice-ul x86_64 -> stub HAO tradus, pe loc, același inode
+   9: # prin instalatorul HAO oficial (tools/hao-install.py din payload), nu prin cod scris de mână.
+  10: # După verificare, în același tranzacție/token: ștergerea snapshoturilor defecte E239E159 și 53423D24 (doar acestea).
+  11: # NU atinge: OCLP, PSP, macOS original, EFI, Data, shared cache, Cryptex, KC. Nu șterge alt snapshot. Snapshotul de pornire de acum rămâne referința de rollback.
+  12: #   --preflight            citire   găsește volumul, snapshotul de pornire (RootTo), verifică starea, salvează referințele, dă TOKEN.
+ 296: 
+ 297: log "=== GG-XCRUN-HAO-APLICARE-R5 $MODE $(/bin/date '+%F %T %z') ==="
+ 298: log ''; log '--- [0] payload-ul sursă (GG-XCRUN-Payload-R1, colectat pe iMac) ---'
+ 299: [[ -f $SRC/payload-manifest.json && -f $SRC/hao-install.py ]] || die "payload lipsă în $SRC."
+ 300: PYI=""
+ 301: for c in /opt/local/bin/python3.14 /opt/local/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
+ 302:   [[ -x $c ]] || continue
+ 303:   "$c" -B -I - "$SRC/hao-install.py" >/dev/null 2>&1 <<'PYI_T' && { PYI=$c; break; }
+ 304: import sys
+ 305: sys.dont_write_bytecode = True
+ 306: import importlib.util
+ 307: spec = importlib.util.spec_from_file_location("hi", sys.argv[1]); hi = importlib.util.module_from_spec(spec); spec.loader.exec_module(hi)
+ 308: sys.exit(0 if hasattr(hi, "embed_programs") and hasattr(hi, "load_payload") and hasattr(hi, "payload_inventory") else 1)
+ 309: PYI_T
+ 310: done
+ 490:   [[ $APPROVE == "$TOKEN" ]] || die 'tokenul de aprobare lipsește sau nu corespunde (cel din --preflight).'
+ 491:   echo "$CK" > "$OUT/ultima-tranzactie.txt"; TX=open; COMP_DONE=0; jrn INCEPUT
+ 492:   log '--- [C] APLICARE prin hao-install.py (eșec înainte de bless → compensare automată din snapshotul de referință) ---'
+ 493:   /sbin/mount -uw "$mpt" || die 'nu pot remonta volumul cu scriere.'
+ 494:   "$PYI" -B -I "$PAY/hao-install.py" "$mpt" "$PAY" > "$CK/hao-install.out" 2>&1; hrc=$?
+ 495:   /usr/bin/head -30 "$CK/hao-install.out" | /usr/bin/tee -a "$report"; log "  hao-install rc=$hrc"
+ 496:   nerr=$(/usr/bin/sed -nE 's/^hao: installed .*; ([0-9]+) errors$/\1/p' "$CK/hao-install.out" | /usr/bin/tail -1)
+ 497:   elines=$(/usr/bin/grep -c '^hao: error:' "$CK/hao-install.out")
+ 498:   /usr/bin/grep -q '^hao: installed .* embedded 3 executables;.* 0 missing;' "$CK/hao-install.out" || die 'instalatorul nu raportează 3 programe înglobate și 0 lipsă.'
+ 499:   if [[ $hrc == 0 && $nerr == 0 ]]; then log '  instalator: 0 erori ✓'
+ 500:   elif [[ $hrc == 1 && $nerr == 1 && $elines == 1 ]] && /usr/bin/grep -qxF 'hao: error: usr/libexec/hao (a hao stub without a __hao_slice record (legacy: it would run any arm slice))' "$CK/hao-install.out"; then
+ 501:     log '  instalator: o singură eroare, cea acceptată (lansatorul usr/libexec/hao, neatins) ✓'
+ 502:   else die "hao-install.py a eșuat (rc=$hrc, erori=${nerr:-?})."; fi
+
+# Pe CORE2 (GG-C2-20): aceleași 3 rezultate, octet cu octet: xcrun 3e14620e, ar 36862751, actool fdb808e7 (vezi manifest R1 grup ISS-045).

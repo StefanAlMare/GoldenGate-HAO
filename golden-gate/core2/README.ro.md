@@ -53,3 +53,5 @@ P8: 52/52; P9: 58/58. Aceste teste au fost efectuate pe Q9300 fizic **sub Tahoe 
 Credit: lythka (HAO original), StefanAlMare (proiect și validare fizică), ChatGPT (arhitectură și coordonare), Claude (implementare). OpenCore/OCLP și celelalte contribuții păstrează creditul și licențele proprii.
 
 [Predarea R3 (istoric, română)](archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md) · [Verificarea surselor](SOURCE-STATUS.ro.md) · [Registru original R32](archive/source-review/R3/GG-C2-PATCH-REGISTRY.json) · [Inventar public](PUBLICATION-INTEGRITY.json).
+
+**Actualizare R85 — 10 decembrie:** [Sursele și bonurile recuperate](archive/source-review/R4-closure-r2/README.ro.md) detaliază rezultatele confirmate delimitat, inclusiv NTFS read-write după restart, XCRUN, FirstLaunch și LS-SLICE parțial (7+2 aplicații, 4 protejate neatinse). Safari navigare rămâne deschisă. Manifestul primit nu este instalabil; inventarul explică fiecare lacună.

@@ -1,0 +1,222 @@
+== /Users/OWNER/Library/Application Support/GoldenGate/Xcode-Locations/Sessions/Single-UhmAp769/Lansare.log
+Selector: [Errno 2] No such file or directory: '/Users/OWNER/Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a'
+Pregătirea sesiunii a eșuat (wait status 256).
+== /Users/OWNER/Library/Application Support/GoldenGate/Xcode-Locations/Sessions/Single-UhmAp769/Selector.log
+== prepare.py
+"""Hold the Xcode selector reservation for the lifetime of Finder's exact PID."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import select
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+
+BASE = Path.home() / "Library/Application Support/GoldenGate/Xcode-Locations"
+SESSIONS = BASE / "Sessions"
+BUNDLE = Path("/Applications/Xcode.app")
+GUEST_BUNDLE = BASE / "v1-d82da1eaba5f8a885a4a/Xcode.app"
+DARWIN_TEMP = None
+SLOT = "LSHelper.xcodeproj"
+
+
+def ps_stamp(pid):
+    row = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "stat=,uid=,lstart="],
+                         env={**os.environ, "LC_ALL": "C"}, stdout=subprocess.PIPE, text=True,
+                         stderr=subprocess.DEVNULL, timeout=8)
+    if row.returncode == 1:
+        return ""
+    row.check_returncode()
+    fields = row.stdout.strip().split(None, 1)
+    if (len(fields) != 2 or fields[0].startswith("Z")
+            or fields[1].split()[0] != str(os.getuid())):
+        return ""
+    return fields[1]
+
+
+def private_dir(path):
+    info = path.lstat()
+    if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o022):
+        raise RuntimeError("Director de sesiune nevalid: " + str(path))
+
+
+def validate(pid, bundle, session):
+    global DARWIN_TEMP
+    if os.getuid() != os.geteuid() or not os.getuid() or os.getuid() != os.stat("/dev/console").st_uid:
+        raise RuntimeError("Este necesară sesiunea utilizatorului local al MacBook-ului.")
+    if (bundle != BUNDLE or bundle.is_symlink() or not bundle.is_dir()
+            or session.parent != SESSIONS or not re.fullmatch(r"Single-[a-zA-Z0-9_-]{6,32}", session.name)
+            or pid <= 1):
+        raise RuntimeError("Aplicația sau directorul sesiunii nu corespunde lansatorului.")
+    for path in (BASE, GUEST_BUNDLE.parent, GUEST_BUNDLE, SESSIONS, session):
+        private_dir(path)
+    reported = subprocess.check_output(["/usr/bin/getconf", "DARWIN_USER_TEMP_DIR"], text=True, timeout=8).strip()
+    if not reported or not Path(reported).is_absolute():
+        raise RuntimeError("Directorul temporar Darwin nu a putut fi determinat.")
+    DARWIN_TEMP = Path(reported).resolve(strict=True)
+    private_dir(DARWIN_TEMP)
+
+
+def write_json(path, data):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+        try:
+            json.dump(data, tmp)
+            tmp.flush()
+            os.replace(tmp_path, path)
+        finally:
+            tmp_path.unlink(missing_ok=True)
+
+
+def known_previous_tokens():
+    tokens = set()
+    for name, pattern in (("current_single.json", r"Single-[a-zA-Z0-9_-]{6,32}"),
+                          ("current.json", r"Xcode-[a-zA-Z0-9_-]+")):
+        try:
+            record = json.loads((SESSIONS / name).read_text())
+            folder = record["session"]
+            pid = record["pid"]
+            stamp = record.get("stamp") or record.get("start")
+            if (not isinstance(folder, str) or not re.fullmatch(pattern, folder)
+                    or type(pid) != int or pid <= 1 or not isinstance(stamp, str) or not stamp):
+                continue
+            if ps_stamp(pid) == stamp:
+                raise RuntimeError("O sesiune Xcode este deja activă (PID " + str(pid) + ").")
+            marker = json.loads((SESSIONS / folder / "Selector-sesiune.json").read_text())
+            if ((marker.get("pid"), marker.get("stamp")) == (pid, stamp)
+                    and re.fullmatch(r"\.gg-xcode-[0-9a-f]{32}", str(marker.get("token", "")))):
+                tokens.add(marker["token"])
+        except (FileNotFoundError, KeyError, ValueError, TypeError):
+            continue
+    return tokens
+
+
+def slot_token(fd):
+    try:
+        info = os.stat(SLOT, dir_fd=fd, follow_symlinks=False)
+        if stat.S_ISLNK(info.st_mode) and info.st_uid == os.getuid():
+            return os.readlink(SLOT, dir_fd=fd)
+        return ""
+    except FileNotFoundError:
+        return None
+
+
+def reserve(fd, token, prior):
+    limit = time.monotonic() + 7
+    while True:
+        try:
+            os.symlink(token, SLOT, dir_fd=fd)
+            return
+        except FileExistsError:
+            existing = slot_token(fd)
+            if existing is not None and existing not in prior:
+                raise RuntimeError("LSHelper.xcodeproj este ocupat de un element străin; lansarea a fost oprită.")
+            if time.monotonic() >= limit:
+                raise RuntimeError("Sesiunea Xcode anterioară nu și-a eliberat încă rezervarea.")
+            time.sleep(0.1)
+
+
+def monitor(pid, session, identity):
+    fd = os.open(DARWIN_TEMP, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    token = ".gg-xcode-" + secrets.token_hex(16)
+    queue = None
+    acquired = False
+    try:
+        try:
+            queue = select.kqueue()
+            event = select.kevent(pid, filter=select.KQ_FILTER_PROC,
+                                  flags=select.KQ_EV_ADD | select.KQ_EV_ONESHOT, fflags=select.KQ_NOTE_EXIT)
+            queue.control([event], 0, 0)
+        except (AttributeError, OSError):
+            if queue is not None:
+                queue.close()
+            queue = None
+        if ps_stamp(pid) != identity:
+            raise RuntimeError("Procesul lansatorului s-a închis înainte de pregătire.")
+        lock_fd = os.open(SESSIONS / "single-launch.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(lock_fd, "r+b") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            reserve(fd, token, known_previous_tokens())
+            acquired = True
+            if ps_stamp(pid) != identity:
+                raise RuntimeError("Procesul lansatorului s-a închis înainte de activare.")
+            record = {"session": session.name, "pid": pid, "start": identity, "stamp": identity,
+                      "bundle": str(BUNDLE), "guest_bundle": str(GUEST_BUNDLE),
+                      "trace": str(session / "Lansare.log"), "status": "prepared"}
+            write_json(session / "Selector-sesiune.json", {"pid": pid, "stamp": identity, "token": token})
+            write_json(SESSIONS / "current_single.json", record)
+        print("READY", flush=True)
+        sys.stdout.close()
+        # The entry replaces itself with HAO by exec. NOTE_EXIT ignores that
+        # exec and delivers when the Finder-launched process actually exits.
+        while True:
+            if queue is not None:
+                try:
+                    if queue.control(None, 1, None):
+                        break
+                    continue
+                except InterruptedError:
+                    continue
+                except OSError:
+                    queue.close()
+                    queue = None
+            try:
+                if ps_stamp(pid) != identity:
+                    break
+            except (OSError, subprocess.SubprocessError):
+                pass
+            time.sleep(1)
+    finally:
+        if acquired and slot_token(fd) == token:
+            try:
+                os.unlink(SLOT, dir_fd=fd)
+            except FileNotFoundError:
+                pass
+        os.close(fd)
+        if queue is not None:
+            queue.close()
+
+
+def prepare(pid, session):
+    if pid != os.getppid():
+        raise RuntimeError("Procesul apelant nu este lansatorul Finder.")
+    stamp = ps_stamp(pid)
+    if not stamp:
+        raise RuntimeError("Procesul lansatorului nu a putut fi identificat.")
+    worker = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(Path(__file__).resolve()),
+                               "--watch", str(pid), str(BUNDLE), str(session), stamp],
+                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, start_new_session=True)
+    with worker.stdout as out:
+        readable, _, _ = select.select([out], [], [], 35)
+        if not readable or out.readline() != b"READY\n":
+            raise RuntimeError("Monitorizarea selectorului nu a fost activată. Vezi Lansare.log.")
+
+
+def main():
+    os.umask(0o077)
+    args = sys.argv[1:]
+    watcher = len(args) == 5 and args[0] == "--watch"
+    if not watcher and len(args) != 3:
+        raise RuntimeError("Parametri lipsă pentru pregătirea selectorului.")
+    if watcher:
+        args = args[1:]
+    pid, bundle, session = int(args[0]), Path(args[1]), Path(args[2])
+    validate(pid, bundle, session)
+    if watcher:
+        monitor(pid, session, args[3])
+    else:
+        prepare(pid, session)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+        sys.exit("Selector: " + str(exc))
+GG_C2_33=GATA

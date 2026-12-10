@@ -1,0 +1,89 @@
+diff --git a/pipeline/inputs/common/llvm_disasm b/pipeline/inputs/common/llvm_disasm
+deleted file mode 100644
+index b4872d6..0000000
+--- a/pipeline/inputs/common/llvm_disasm
++++ /dev/null
+@@ -1 +0,0 @@
+-767edd1c0de8a91193e1d9600070bdf21feff498e0afa66fdfd027ffdbc3f59b store/artifacts/llvm-disasm-universal-llvmorg-21.1.8-20261120/libhao-x86-disasm.dylib
+diff --git a/pipeline/inputs/common/shared_cache_generator b/pipeline/inputs/common/shared_cache_generator
+deleted file mode 100644
+index 8205cd7..0000000
+--- a/pipeline/inputs/common/shared_cache_generator
++++ /dev/null
+@@ -1 +0,0 @@
+-273ca03734e60d270548d33c665ec84c1fe1fe09e422ef579f19e7adab54ea21 store/artifacts/shared-cache-helpers-universal-20261120-v2/generator
+diff --git a/pipeline/inputs/common/shared_cache_objc_writer b/pipeline/inputs/common/shared_cache_objc_writer
+index 60b05bd..b622b3a 100644
+--- a/pipeline/inputs/common/shared_cache_objc_writer
++++ b/pipeline/inputs/common/shared_cache_objc_writer
+@@ -1 +1 @@
+-be8e3393e14ef033414d12fdad19d46c987328f1ae1a987dcf03eebda3ef6857 store/artifacts/shared-cache-helpers-universal-20261120-v2/objc-writer
++76a7453c520214349d2496564a26842098d0f00ed2818532142c5068fe4ee98f store/local-gg-host-tools/objc-writer
+diff --git a/pipeline/inputs/common/shared_cache_swift_conformance_writer b/pipeline/inputs/common/shared_cache_swift_conformance_writer
+index fbef790..f54f3c4 100644
+--- a/pipeline/inputs/common/shared_cache_swift_conformance_writer
++++ b/pipeline/inputs/common/shared_cache_swift_conformance_writer
+@@ -1 +1 @@
+-9eeffcbeb591b8bb4931d5c4954cfe7766c924c4cd665af6ff278ddc482ef18d store/artifacts/shared-cache-helpers-universal-20261120-v2/swift-conformance-writer
++2602f827f6528fa84e2ed5724876626e99b9d372bee6833c77dc394a0eed0fd9 store/local-gg-host-tools/swift-conformance-writer
+diff --git a/pipeline/inputs/common/shared_cache_swift_table_writer b/pipeline/inputs/common/shared_cache_swift_table_writer
+deleted file mode 100644
+index 76dd89e..0000000
+--- a/pipeline/inputs/common/shared_cache_swift_table_writer
++++ /dev/null
+@@ -1 +0,0 @@
+-70df93f6f9d63b0fe8197d769ac935fc40e841c728dbfb84239aa50e35102416 store/artifacts/shared-cache-helpers-universal-20261120-v2/swift-table-writer
+diff --git a/tools/shared-cache/src/dyld_rebuild/objc_emit.py b/tools/shared-cache/src/dyld_rebuild/objc_emit.py
+index ae7afc0..b29e871 100644
+--- a/tools/shared-cache/src/dyld_rebuild/objc_emit.py
++++ b/tools/shared-cache/src/dyld_rebuild/objc_emit.py
+@@ -374,6 +374,9 @@ def canonical_protocol_edits(recipe,inventory,layout,protocol_objects,protocol_n
+             if binding['target'] in aliases:
+                 recipe.pointer(row['address'],aliases[binding['target']],'canonical bound protocol object reference')
+     new_names=[name for name,address in protocol_objects.items() if address==new_protocol_address]
++    if not new_names:
++        require(not rows_by_name and not aliases, 'GG zero-protocol path requires no provider protocol definitions')
++        return {}
+     require(len(new_names)==1 and new_names[0] in rows_by_name,'new canonical protocol identity missing/ambiguous')
+     name=new_names[0];source=rows_by_name[name][0];address=source['address']
+     require(source['size']==96,'new canonical protocol requires explicit size extension')
+@@ -427,6 +430,9 @@ def category_edits(recipe,inventory,transfer,original,final_indexes,replaced):
+     new_owner={r['address']:r['image'] for r in inventory['classes']}
+     new_owner.update({r['metaclass']:r['image'] for r in inventory['classes']})
+     # Tahoe builds replaced 3 or 6 images; 26B131's fold-in replaces 9-10. Per-category checks follow below.
++    if not replaced:
++        require(not inventory['classes'] and not inventory['categories'] and not transfer['incoming'], 'GG addition-only category path must have no classes/categories/transfers')
++        return {'categories':[], 'groups':[], 'retired_outgoing':[], 'original_index_fields_edited':[], 'global_index_remap_owner':'objc_tables worker'}
+     require(0<len(replaced)<128,'replacement category-owner contract differs')
+     outgoing=original_outgoing_categories(original,replaced)
+     owners=class_owners(original,{r['target'] for r in outgoing})
+diff --git a/tools/shared-cache/src/dyld_rebuild/producer.py b/tools/shared-cache/src/dyld_rebuild/producer.py
+index fceb9eb..f44c6ec 100644
+--- a/tools/shared-cache/src/dyld_rebuild/producer.py
++++ b/tools/shared-cache/src/dyld_rebuild/producer.py
+@@ -196,6 +196,9 @@ def build(system, os_root, app, data, build_id, selection, work, output, program
+     patch = prepare_patch(prep['path'], meta['path'], structure['path'], work / 'patch',
+                           preparation_sha256=prep['sha256'], metadata_sha256=meta['sha256'],
+                           structural_sha256=structure['sha256'])
++    # GG: only now, after structural/metadata/patch admission, prepare missing host tools.
++    from .gg_local_host_tools import prepare as gg_prepare_host
++    gg_prepare_host(work)
+     global_ = prepare_global_objc(prep['path'], meta['path'], structure['path'], work / 'global',
+                                  preparation_sha256=prep['sha256'], metadata_sha256=meta['sha256'],
+                                  structural_sha256=structure['sha256'])['report']
+diff --git a/tools/shared-cache/src/dyld_rebuild/run_metadata.py b/tools/shared-cache/src/dyld_rebuild/run_metadata.py
+index 7f427a1..1f4bf2c 100644
+--- a/tools/shared-cache/src/dyld_rebuild/run_metadata.py
++++ b/tools/shared-cache/src/dyld_rebuild/run_metadata.py
+@@ -39,7 +39,10 @@ def allocate_metadata(plan, baseline, inventory, transfer, *, program_pool_size,
+         missing[group] = sorted(required-{r['name'] for r in source_tables[kind]['entries']})
+     # Existing checked emitter materializes one protocol object. Other scopes
+     # need a generalized emitter; the actual inventory settles this check.
+-    require(len(missing['protocols']) == 1, 'checked provider emitter requires exactly one new canonical protocol')
++    if not missing['protocols']:
++        require(not inventory['protocols'] and not inventory['classes'] and not inventory['categories'] and not plan['path_trie']['replacements'], 'GG addition-only provider must not define ObjC entities or replace images')
++    else:
++        require(len(missing['protocols']) == 1, 'checked provider emitter requires exactly one new canonical protocol')
+     images = plan['final_image_paths']; count = len(images)
+     prefix = align(plan.get('cache_header_size', 552)+3*(32+56)+count*64+sum(len(p.encode())+1 for p in images))
+     methods = sum(len(r['methods']) for r in inventory['method_lists'])

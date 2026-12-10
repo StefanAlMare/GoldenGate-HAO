@@ -1,0 +1,159 @@
+{
+ "registru_revizie": "R85",
+ "regula": "contabilizate = rețete aplicate fizic; excluse: probe, teste, markeri, cache-uri, componente Apple/OCLP/PSP, variante retrase",
+ "active": [
+  {
+   "id": "GG-C2-PATCH-002",
+   "titlu": "Decodorul varsniff citește salvările XMM va_start codificate VEX (cache dyld x86_64h)",
+   "strat": "NUCLEU HAO (punte variadică, gazdă)",
+   "stare": "APLICAT în ramura locală; în runtime-ul revizia 2, rulat pe P5Q în P8 (PASS); neinstalat, nepublicat",
+   "sursa": "hao-runtime e0422273 + core2/penryn-p1 @ 730f6a45543e467faf03cccf20c5dc51cf0d9c72 (peste e1bb0f6)",
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-003",
+   "titlu": "JIT Penryn: comparația semnată pe 64 de biți (pcmpgtq) din SSE2",
+   "strat": "NUCLEU HAO (JIT, profil Penryn)",
+   "stare": "APLICAT în ramura locală (revizia 2); CALIFICAT PE P5Q (P8, 09.12 00:05–00:12 ora locală, pass=52 fail=0, ZERO_TRACES_PASS); neinstalat, nepublicat",
+   "sursa": "hao-runtime e0422273 + core2/penryn-p1 @ 3491892 (peste 730f6a4 și e1bb0f6)",
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-004",
+   "titlu": "JIT Penryn: perechile X LDP/STP inline cu lock cmpxchg16b, cu recuperare pe pagini read-only",
+   "strat": "NUCLEU HAO (JIT, profil Penryn)",
+   "stare": "APLICAT în ramura locală (revizia 2); CALIFICAT PE P5Q (P8, 09.12 00:05–00:12 ora locală, pass=52 fail=0, ZERO_TRACES_PASS); neinstalat, nepublicat",
+   "sursa": "hao-runtime e0422273 + core2/penryn-p1 @ 3491892 (peste 730f6a4 și e1bb0f6)",
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-005",
+   "titlu": "libhao-ul Golden (Build E) pe profilul Penryn: seria R3 01-05 + 06 GENRES-BARE r1 + 07 STUB-BINDER-QUIET r1 peste revizia 2",
+   "strat": "NUCLEU HAO (Golden) pe profilul Penryn",
+   "stare": "APLICAT în ramura locală core2/golden-penryn-r1; CALIFICAT PE P5Q (P9, 09.12 01:00–01:06, pass=58 fail=0, ZERO_TRACES_PASS); neinstalat, nepublicat",
+   "sursa": "core2/golden-penryn-r1 @ 9518510 (peste 3491892); patch-urile neschimbate din GG-R3-UPSTREAM/R3-sursa și GG-AIRDROP-R1/GENRES-BARE-r1",
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-007",
+   "titlu": "Purtătorul WindowServer /usr/lib/dss_shim.dylib (MBP91 95be6e60 = R13 + un LC_LOAD_DYLIB spre libGGMetalABIIngress)",
+   "strat": "MODUL HARDWARE gfx-legacy-metal (GG-METAL-ABI-INGRESS), identic cu MBP91",
+   "stare": "APLICAT pe P5Q și CONFIRMAT (WindowServer pornește, ingress-ul rulează)",
+   "sursa": "GoldenGate-E-Login-ABI-R3R2-20261203-025648-60584/private-candidate/dss_shim.patched.dylib (95be6e60), original R13 13894225",
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-010",
+   "titlu": null,
+   "strat": null,
+   "stare": "APLICAT 09.12 18:51, efect după repornire",
+   "sursa": "MBP91 GG-FSKIT-F-R1 + GG-NTFS-GUARD-R3 (aceleași fișiere, fstab exclus)",
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-011",
+   "titlu": null,
+   "strat": null,
+   "stare": "APLICAT 09.12 17:55–18:14 (GG_C2_15=GATA)",
+   "sursa": null,
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-012",
+   "titlu": null,
+   "strat": null,
+   "stare": "--apply APLICAT 20:22 (7 programe, user); --apply-root de rulat; completare GG-C2-21 (handler-e lansator)",
+   "sursa": "MBP91 GG-XCODE-ICON-R1/GG-HAO-ARM64-LS-SLICE-R2.command (r2b)",
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-013",
+   "titlu": null,
+   "strat": null,
+   "stare": "APLICAT 09.12 18:4x, verificat automat",
+   "sursa": null,
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-014",
+   "titlu": null,
+   "strat": null,
+   "stare": "APLICAT 09.12 20:13, snapshot 95419F34 (autorizat de Alex prin rulare)",
+   "sursa": "MBP91 XCRUN-HAO R5 (rezultate identice octet cu octet)",
+   "artefacte": null
+  },
+  {
+   "id": "GG-C2-PATCH-016",
+   "titlu": null,
+   "strat": null,
+   "stare": "APLICAT 09.12 22:30 (GG-C2-24 r2 PASS, probă gg-jschost nativ x86_64); de confirmat de Alex pe OCC/Safari/Setări",
+   "sursa": null,
+   "artefacte": null
+  }
+ ],
+ "necontabilizate": [
+  {
+   "id": "GG-C2-PATCH-001",
+   "titlu": "Profil HAO Penryn (hao-x86_64-penryn-cx16-v1): interpretor, JIT gardat la nivelul emițătorului x86, citiri 16 B sigure pe memorie read-only, cache-uri AOT Penryn",
+   "stare": "P1 CALIFICAT PE P5Q (interpretor, 08.12 19:39); P2 CALIFICAT PE P5Q (JIT gardat, 20:02, pass=8); P3 CALIFICAT PE P5Q (garda în emițător + teste upstream SIMD, 20:20, pass=11); P4 CALIFICAT PE P5Q (concurență și frontiere ABI, 20:29, pass=12); neinstalat, nepublicat; C2-04 CALIFICAT PE P5Q (cache-uri AOT Penryn, P5, 08.12 20:51, pass=12); ObjC/Swift CALIFICAT PE P5Q (P6, 42/42 față de referința corectată, 08.12 21:32); runtime revizia 2 (3491892) CALIFICAT PE P5Q (P8, 42 de rulări ObjC/Swift prin JIT, interpretor și AOT, 09.12 00:12)"
+  },
+  {
+   "id": "GG-C2-PATCH-006",
+   "titlu": "Ingress WindowServer CORE2: planificatorul clasic al compilatorului Metal pe orice configurație de GPU (nu doar Intel+NVIDIA)",
+   "stare": "INSTALAT pe P5Q 09.12 13:47:42 și CONFIRMAT (Golden ajunge la login 13:55); payload-ul E0 încă cu c79544cf (de actualizat la imaginea E0 R2)"
+  },
+  {
+   "id": "GG-C2-PATCH-008",
+   "titlu": "Modurile directoarelor/fișierelor HAO aliniate la referința R4 MBP91 (dirs 755, dylib 755, date 644, root:wheel)",
+   "stare": "APLICAT pe P5Q și CONFIRMAT (fără errno=13)"
+  },
+  {
+   "id": "GG-C2-PATCH-009",
+   "titlu": null,
+   "stare": "ACTIV, CONFIRMAT de Alex 09.12 16:47"
+  },
+  {
+   "id": "GG-C2-PATCH-015",
+   "titlu": null,
+   "stare": "PREGĂTIT, cere autorizarea lui Alex"
+  },
+  {
+   "id": "GG-C2-PATCH-017",
+   "titlu": null,
+   "stare": "RETRAS 10.12 (GG-C2-25 --revert, rulat de Alex înainte de GG-C2-37); înlocuit de PATCH-020"
+  },
+  {
+   "id": "GG-C2-PATCH-018",
+   "titlu": "Cont de sistem macports în Golden (GG-C2-28)",
+   "stare": "APLICAT 10.12 (contul macports uid 502; selfupdate merge)"
+  },
+  {
+   "id": "GG-C2-PATCH-019",
+   "titlu": "Lansator Xcode: rețeta MBP91 (GG-C2-30)",
+   "stare": "CONFIRMAT 00:03 (Alex). APLICAT 23:34: interpretor 3.14 + dosar de lucru + proiecție v1-d82da… (GG-C2-30/32/34; revert: GG-C2-34 --revert, GG-C2-30 --revert)"
+  },
+  {
+   "id": "GG-C2-PATCH-020",
+   "titlu": "Garda arhivelor Metal în adaptorul din cache (Cryptex R6E a7708f62 + identitate r5e 208e1ed1), ca MBP91 ISS-024",
+   "stare": "APLICAT 10.12 01:27 (GG-C2-36 PASS: Cryptex a7708f62 os+clone, identitate 208e1ed1, bless rc=0; rezerva E0 în Tahoe ~/GG-E0/c2-36/os-E0.dmg). De confirmat în Golden (GG-C2-37)."
+  },
+  {
+   "id": "GG-C2-PATCH-021",
+   "titlu": "Șirurile jurnalului pentru cache-ul R6E (/private/var/db/uuidtext/dsc/65AAF8BC…)",
+   "stare": "APLICAT 02:08 (jurnalul se citește)"
+  },
+  {
+   "id": "GG-C2-PATCH-022",
+   "titlu": null,
+   "stare": "SUSPENDAT 10.12 02:45 înainte de rulare: răspunsul nil după 4 s contravine handover-ului GG-C2-METAL-PRECOMPILE-R1 (fără răspunsuri incomplete către monitorizare); nimic instalat"
+  }
+ ],
+ "probe_instalate_acum": [
+  {
+   "id": "GG-C2-PROBA-47",
+   "scop": "captura pipeline WebKit.GPU (PIPELINE-CAPTURA r1, libGGKeplerFramebuffer cd1de901, doar os_log ro.goldengate.pipeline)",
+   "revenire": "GG-C2-47 --revert (57b07924)",
+   "stare": "INSTALAT 03:12 (GG-C2-47 PASS: citit înapoi cd1de901, bless rc=0, din Tahoe); se citește cu GG-C2-48; după captură --revert sau înlocuire cu mecanismul final"
+  }
+ ]
+}

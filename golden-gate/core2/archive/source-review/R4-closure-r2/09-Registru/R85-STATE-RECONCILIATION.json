@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "registry": "R85",
+  "scope": "editorial reconciliation of reported state; not deployable",
+  "reported_issue_count": 54,
+  "historical_recipe_count": 22,
+  "raw_active_count": 11,
+  "raw_active_ids": [
+    "GG-C2-PATCH-002",
+    "GG-C2-PATCH-003",
+    "GG-C2-PATCH-004",
+    "GG-C2-PATCH-005",
+    "GG-C2-PATCH-007",
+    "GG-C2-PATCH-010",
+    "GG-C2-PATCH-011",
+    "GG-C2-PATCH-012",
+    "GG-C2-PATCH-013",
+    "GG-C2-PATCH-014",
+    "GG-C2-PATCH-016"
+  ],
+  "applied_or_embedded_reported_ids": [
+    "GG-C2-PATCH-001",
+    "GG-C2-PATCH-002",
+    "GG-C2-PATCH-003",
+    "GG-C2-PATCH-004",
+    "GG-C2-PATCH-005",
+    "GG-C2-PATCH-006",
+    "GG-C2-PATCH-007",
+    "GG-C2-PATCH-008",
+    "GG-C2-PATCH-009",
+    "GG-C2-PATCH-010",
+    "GG-C2-PATCH-011",
+    "GG-C2-PATCH-012",
+    "GG-C2-PATCH-013",
+    "GG-C2-PATCH-014",
+    "GG-C2-PATCH-016",
+    "GG-C2-PATCH-018",
+    "GG-C2-PATCH-019",
+    "GG-C2-PATCH-020",
+    "GG-C2-PATCH-021"
+  ],
+  "applied_ids_missing_from_raw_active": [
+    "GG-C2-PATCH-001",
+    "GG-C2-PATCH-006",
+    "GG-C2-PATCH-008",
+    "GG-C2-PATCH-009",
+    "GG-C2-PATCH-018",
+    "GG-C2-PATCH-019",
+    "GG-C2-PATCH-020",
+    "GG-C2-PATCH-021"
+  ],
+  "groups": [
+    {
+      "ids": [
+        "GG-C2-PATCH-001",
+        "GG-C2-PATCH-002",
+        "GG-C2-PATCH-003",
+        "GG-C2-PATCH-004",
+        "GG-C2-PATCH-005"
+      ],
+      "state": "integrated in one Penryn runtime, not five deployable components"
+    },
+    {
+      "ids": [
+        "GG-C2-PATCH-006",
+        "GG-C2-PATCH-007",
+        "GG-C2-PATCH-008"
+      ],
+      "state": "reported applied; 008 permission normalization, not counted as new code"
+    },
+    {
+      "ids": [
+        "GG-C2-PATCH-009"
+      ],
+      "state": "owner EFI only"
+    },
+    {
+      "ids": [
+        "GG-C2-PATCH-010",
+        "GG-C2-PATCH-011",
+        "GG-C2-PATCH-012",
+        "GG-C2-PATCH-013",
+        "GG-C2-PATCH-014",
+        "GG-C2-PATCH-018",
+        "GG-C2-PATCH-019",
+        "GG-C2-PATCH-020",
+        "GG-C2-PATCH-021"
+      ],
+      "state": "reported applied; per-feature evidence and source closure differ"
+    },
+    {
+      "ids": [
+        "GG-C2-PATCH-016"
+      ],
+      "state": "temporary workaround, native JSC issue open"
+    },
+    {
+      "ids": [
+        "GG-C2-PATCH-015"
+      ],
+      "state": "HOLD; not applied"
+    },
+    {
+      "ids": [
+        "GG-C2-PATCH-017"
+      ],
+      "state": "WITHDRAWN"
+    },
+    {
+      "ids": [
+        "GG-C2-PATCH-022"
+      ],
+      "state": "SUSPENDED; not applied"
+    }
+  ],
+  "probe": {
+    "r1": "GG-C2-47 installation receipt confirms cd1de901 and bless rc=0 at 03:12",
+    "r2": "registry reports 60dd2bdc prepared; exact installation/readback not supplied",
+    "pipeline": "PBGRAXb_Xgc reported by registry; no raw GG-C2-48 receipt in this batch",
+    "navigation": "owner reported slow navigation at 03:25; no completed precompile or cache reuse proof"
+  },
+  "inconsistencies": [
+    "raw active manifest has 11 rows but misses reported installed/embedded IDs listed above; counting is not deployment admission",
+    "raw registry/profile retain stale Tahoe, Golden-not-installed and pre-fix state; no overwrite of historical evidence",
+    "historical exclusion labels PATCH-013 withdrawn refer to older unrelated transparency intervention; current PATCH-013 is Preboot dyld symlink",
+    "LS-SLICE recipe state stale: root stage applied two, four SIP-protected remained untouched; two stage verdicts FAIL, later handler witness PASS",
+    "actual live probe r2 admission requires readback"
+  ],
+  "automatic_activation": false,
+  "deployable": false
+}

@@ -1,0 +1,42 @@
+### boot
+{ sec = 1796835563, usec = 95311 } Wed Dec  9 18:59:23 2026
+19:06  up 7 mins, 3 users, load averages: 122,52 206,66 108,44
+### dyld
+true: []
+### chei F-R1
+== /Library/Preferences/FeatureFlags/Domain/FSKit.plist
+{
+  "msdosUseFSKitModule" => {
+    "Enabled" => false
+  }
+}
+== /Library/Preferences/FeatureFlags/Domain/DiskArbitration.plist
+{
+  "FSKitModulesProbe" => {
+    "Enabled" => false
+  }
+}
+== /Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist
+{
+  "DAMountMethod" => "kext"
+}
+### kexturi fs încărcate
+### fskitd / DA
+  133 Ss     0,0 /usr/libexec/diskarbitrationd
+  196 Ss     0,0 /usr/libexec/fskitd
+  347 Ss     0,0 /Library/Application Support/GoldenGate/gg-ntfsd
+### EFI
+   Device Node:               /dev/disk0s1
+   Volume Name:               EFI
+   Mounted:                   No
+   Type (Bundle):             msdos
+### montări
+/dev/disk2s2s1 on / (apfs, local, read-only, journaled)
+devfs on /dev (devfs, local, nobrowse)
+/dev/disk2s3 on /System/Volumes/Preboot (apfs, local, journaled, nobrowse)
+/dev/disk2s5 on /System/Volumes/VM (apfs, local, noexec, journaled, noatime, nobrowse)
+/dev/disk2s6 on /System/Volumes/Update (apfs, local, journaled, nobrowse)
+/dev/disk2s1 on /System/Volumes/Data (apfs, local, journaled, nobrowse, root data)
+/dev/disk1s1 on /Volumes/P5Q - Data (apfs, local, journaled, nobrowse)
+/dev/disk1s4 on /Volumes/P5Q (apfs, sealed, local, read-only, journaled)
+map auto_home on /System/Volumes/Data/home (autofs, automounted, nobrowse)

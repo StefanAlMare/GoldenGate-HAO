@@ -1,0 +1,30 @@
+-- linii:     8357  BEGIN: 788  SUCCESS: 433  FAIL/err: 17
+-- pe părinte și tip (BEGIN):
+ 250 photolibraryd | MTLBuildFunctions - pipeline
+ 134 com | MTLBuildFunctions - pipeline
+  70 LoginItems | MTLBuildFunctions - pipeline
+  67 loginwindow | MTLSpecializeFunctionToArchive - function specialization
+  67 loginwindow | MTLBuildFunctions - pipeline
+  64 LoginItems | MTLSpecializeFunctionToArchive - function specialization
+  61 Safari | MTLBuildFunctions - pipeline
+  51 Safari | MTLSpecializeFunctionToArchive - function specialization
+  10 com | MTLSpecializeFunctionToArchive - function specialization
+   4 SecurityAgent | MTLBuildFunctions - pipeline
+   2 SecurityAgent | MTLSpecializeFunctionToArchive - function specialization
+-- terminate (SUCCESS/FAIL), cele mai lungi 15:
+ 919   Df MTLCompilerService [com.apple.xpc.transaction:all] Remaining transactions after SIGTERM: 1 (0 os_transaction + 1 xpc_transaction_begin)
+ 250   Df MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=photolibraryd_N) Build request: MTLBuildFunctions - pipeline
+ 134   Df MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=com_apple_WebKit_GPU_N) Build request: MTLBuildFunctions - pipeline
+  70   Df MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=LoginItems_N) Build request: MTLBuildFunctions - pipeline
+  69   Df MTLCompilerService (MTLCompiler) Compilation SUCCESS (ParentProcessName=LoginItems_N)<private> (TYPE=MTLBuildFunctions<private>): Time N.N ms
+  67   Df MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=loginwindow_N) Build request: MTLSpecializeFunctionToArchive - function specialization
+  67   Df MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=loginwindow_N) Build request: MTLBuildFunctions - pipeline
+  64   Df MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=LoginItems_N) Build request: MTLSpecializeFunctionToArchive - function specialization
+  61   Df MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=Safari_N) Build request: MTLBuildFunctions - pipeline
+  54   Df MTLCompilerService (MTLCompiler) Compilation SUCCESS (ParentProcessName=Safari_N)<private> (TYPE=MTLBuildFunctions<private>): Time N.N ms
+  54   Df MTLCompilerService (MTLCompiler) Compilation SUCCESS (ParentProcessName=loginwindow_N)<private> (TYPE=MTLBuildFunctions<private>): Time N.N ms
+  51   Df MTLCompilerService (MTLCompiler) Compilation BEGIN (ParentProcessName=Safari_N) Build request: MTLSpecializeFunctionToArchive - function specialization
+  48   Df MTLCompilerService (MTLCompiler) Compilation SUCCESS (ParentProcessName=LoginItems_N)<private> (TYPE=MTLSpecializeFunctionToArchive<private>): Time N.N ms
+  43   Df MTLCompilerService (MTLCompiler) Compilation SUCCESS (ParentProcessName=loginwindow_N)<private> (TYPE=MTLSpecializeFunctionToArchive<private>): Time N.N ms
+  38   Df MTLCompilerService (MTLCompiler) Compilation SUCCESS (ParentProcessName=Safari_N)<private> (TYPE=MTLSpecializeFunctionToArchive<private>): Time N.N ms
+  34   Df MTLCompilerService (MTLCompiler) Compilation SUCCESS (ParentProcessName=com_apple_WebKit_GPU_N)<private> (TYPE=MTLBuildFunctions<private>): Time N.N ms

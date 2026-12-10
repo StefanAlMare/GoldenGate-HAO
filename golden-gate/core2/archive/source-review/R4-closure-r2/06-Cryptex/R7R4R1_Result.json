@@ -1,0 +1,755 @@
+{
+  "id": "GG-E-R7R4R1-ASSEMBLY-RESUME",
+  "canonical_commit": "cc58e60bb7c520614f8c32760a31914258f4fbfa",
+  "contract": "GG-ARCH-2.3 + E0",
+  "status": "GG_E_R7R4R1_ISOLATED_CACHE_VERIFIED",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "log": "command-000.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit": 0,
+      "log": "command-001.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--",
+        "tools/shared-cache"
+      ],
+      "exit": 0,
+      "log": "command-002.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "--",
+        "tools/shared-cache"
+      ],
+      "exit": 0,
+      "log": "command-003.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer/store/local-gg-host-tools/objc-writer"
+      ],
+      "exit": 0,
+      "log": "command-004.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer/store/local-gg-host-tools/swift-conformance-writer"
+      ],
+      "exit": 0,
+      "log": "command-005.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/libLTO.dylib"
+      ],
+      "exit": 0,
+      "log": "command-006.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "/Users/OWNER/Desktop/Golden/GG-E-R7R2R3-NATIVE-BOUNDARY-20261203-182327-65517/libGGMetalABI.dylib"
+      ],
+      "exit": 0,
+      "log": "command-007.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "list",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-008.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "/"
+      ],
+      "exit": 0,
+      "log": "command-009.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk10"
+      ],
+      "exit": 0,
+      "log": "command-010.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk11s2"
+      ],
+      "exit": 0,
+      "log": "command-011.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "listSnapshots",
+        "disk11s2",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-012.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-013.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "attach",
+        "-readonly",
+        "-nobrowse",
+        "-plist",
+        "/Users/OWNER/Desktop/Golden/GoldenGate-BuildE-R0/R4-Foundation-20261202-163619-46466/cryptex-cache/in/b9ec002b5e7ead9aab4e8b0b/os.dmg"
+      ],
+      "exit": 0,
+      "log": "command-014.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-015.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "list",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-016.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "/"
+      ],
+      "exit": 0,
+      "log": "command-017.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk10"
+      ],
+      "exit": 0,
+      "log": "command-018.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "listSnapshots",
+        "disk11s2",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-019.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-020.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "detach",
+        "/dev/disk12"
+      ],
+      "exit": 0,
+      "log": "command-021.log"
+    }
+  ],
+  "warnings": [],
+  "target_writes": 0,
+  "Apple_binary_writes": 0,
+  "PSP_writes": 0,
+  "OCLP_writes": 0,
+  "EFI_writes": 0,
+  "snapshot_writes": 0,
+  "recompiled_adapter": false,
+  "recompiled_host_tools": false,
+  "production_eligible": false,
+  "history_preflight": {
+    "R7R4_receipt": "d922f05473482d8d8a7946e9c587483a76f3e25888cf6c28ba25253dee2ca6a3",
+    "R7R4_failure": "assemble-cache.py:77 slot_file_offset: unknown slot or empty metadata blob",
+    "R7R4_completed": "dyld toolchain, two host writers, structural family 3946 images, metadata, patch graph and global recipe; reused",
+    "upstream_assembly_blob": "32135a52712909b5e9cc1549c9eb800a970f0250",
+    "upstream_package_blob": "9bf921077289acabffa987a74df21d113705a964",
+    "scope": "omit only proven empty unused name pools in derived recipe; do not relax upstream assembler; no reconstruction of prior stages",
+    "historical_8_tests": "reused",
+    "R7R2R4": "43/43 imports, 24 patch sites, 2 RenderBox stub calls",
+    "GG-I07": "native cache identity changes require dependency reconciliation before activation"
+  },
+  "prior_receipt_sha256": "d922f05473482d8d8a7946e9c587483a76f3e25888cf6c28ba25253dee2ca6a3",
+  "reused_host_tools": {
+    "mode": "local missing host tools only",
+    "xcode": "Xcode 26.6\nBuild version 17F113",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+    "clang": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+    "dyld_commit": "fd8d0c4d52320ebf64db34f3cb280310d905c5ae",
+    "availability_commit": "149b1777f3e8c2133042d8e188f72e3adf6a7110",
+    "decoder": {
+      "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/libLTO.dylib",
+      "sha256": "218fd71e3461f8e74d29365f8da75e2556df6f7bd6afd60b7ff6cd7812c8b939"
+    },
+    "helpers": {
+      "objc-writer": {
+        "sha256": "76a7453c520214349d2496564a26842098d0f00ed2818532142c5068fe4ee98f",
+        "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer/store/local-gg-host-tools/objc-writer",
+        "origin": "locally compiled from exact upstream source; not a release pin",
+        "source_sha256": "0588855e8e44f623777486dc4cae121af4ddf6bc4193bb8055bb410ae790d0f7"
+      },
+      "swift-conformance-writer": {
+        "sha256": "2602f827f6528fa84e2ed5724876626e99b9d372bee6833c77dc394a0eed0fd9",
+        "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer/store/local-gg-host-tools/swift-conformance-writer",
+        "origin": "locally compiled from exact upstream source; not a release pin",
+        "source_sha256": "558e589ccd367a191dad305cad9b5b951a999411117f92078a635aa28852c9c7"
+      }
+    },
+    "not_built": [
+      "llvm_disasm",
+      "generator",
+      "swift-table-writer"
+    ],
+    "originals_unchanged": true
+  },
+  "reused_producer_delta": {
+    "run_metadata.py": {
+      "upstream_blob": "7f427a18f3fed831ba8ab34ca3ead120e9bf0fe0",
+      "before": "5915c105693ae08578672e949cbb9cb485467f1b177dc91dee973434ec22cc23",
+      "after": "db8703dc60b0e8aa39f04913f419955565d48b958541680591d50ce5d69afd1f",
+      "reason": "strict addition-only metadata or deferred host-tools preparation"
+    },
+    "objc_emit.py": {
+      "upstream_blob": "ae7afc0c1bcb9eda789260f33deeddee115dc354",
+      "before": "97bbb7387f7653bc0b4d7ad6dfa25c46988f66b22671d0317834f5b14914856c",
+      "after": "2dd8f554a559fe578e36dc2eb6977ed9d057d20a58b52469fe98cbcaf63e805f",
+      "reason": "strict addition-only metadata or deferred host-tools preparation"
+    },
+    "producer.py": {
+      "upstream_blob": "fceb9eba967c2de281cc63fce9f77aabb200220d",
+      "before": "15fb1ac01b47507939e81dcdc3a180c42d8242d9e1f50fb96f849178ddc08638",
+      "after": "bebb3fa0fdd25a2bc6ee415f56b9acd850f6a0202c5e6fc2e8f724edb7ce50d9",
+      "reason": "strict addition-only metadata or deferred host-tools preparation"
+    },
+    "gg_local_host_tools.py": {
+      "after": "0de73b3912d375d0e40eb8253d31f8fcd9fc5b9326fcbdf39871b220c0c9dc80",
+      "reason": "use original local host adapter builders only after metadata preflight"
+    }
+  },
+  "protected_before": {
+    "usr/lib/hao/libhao.dylib": "4a05c081f726630693ba7da9615043d2bf8f9d7c59d0de6ab97292c07cd6d620",
+    "usr/lib/hao/libhao_identity.dylib": "f476cd2a811a0a87f85cf0097118d58e31eb6630c85c919b40aa1029c774522b",
+    "usr/lib/hao/libGGMetalABIIngress.dylib": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7",
+    "usr/lib/dss_shim.dylib": "95be6e60f42873f4e666d6c75dbc1db02524efd17d6c6462ea0ec2f18f46c80d",
+    "usr/lib/dyld": "2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04",
+    "System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer": "2914fa4b03a5d35bf2790a4f479cbe07f8eaf9786796ff5ea2026ed9d9e1b932",
+    "System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib": "7414df0982cc32d0dd8451524f0363a624f803ec71cfd884807f0409665c199a",
+    "System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver": "da6b05f5ae9737524a5a91de90996b07cc6aad747489593fa17b04916c7ebda0",
+    "System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver": "ef7b365bd3e65e502b93b8bb87679bff38f60c46fd66f45c95c230b46008204d",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin": "bcb45dc429a7632a0496b4d9f6f2d8df20f170ff1481a0a67979a9ad266d123e",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib": "062ce12e7f293136882eb98a50e450057d5d138d7d72410f0c568f793382cb62"
+  },
+  "selected_snapshot_before": "4FFA8E76-B054-4654-873A-67DC31C7E305",
+  "target": {
+    "container": "disk11",
+    "system": "disk11s2",
+    "data": "disk11s1",
+    "part": "disk10s2",
+    "whole": "disk10"
+  },
+  "reused_stages": {
+    "preparation": {
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/prepare/preparation.json",
+      "size": 930429,
+      "sha256": "0794d55de0583cd89ed99326380423c15867cafaf76a5fc6b2ccc4224ffbc06a"
+    },
+    "structural": {
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/structural/family/build-report.json",
+      "size": 6951,
+      "sha256": "10ec52ad23d8f37770e898839caa7a30d670297bca1e9683f1289a699d97627f"
+    },
+    "metadata": {
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/metadata/metadata-preparation.json",
+      "size": 28726,
+      "sha256": "dd60954308f78e03f952820e14147565d4db57526f4daef44978defdb08d49a0"
+    },
+    "global": {
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/global/stage.json",
+      "size": 25516,
+      "sha256": "5c202dff4f0a3acf481ea5973087e81b31c2eb45247165d94d3be5a04e2aaaaf"
+    },
+    "patch": {
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/patch/patch/result.json",
+      "size": 12921,
+      "sha256": "6cbd2c9234080a708126d305b6e2589279e135872d2a7b3aff932aaebded2c82"
+    },
+    "lookup": {
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/patch/lookup/result.json",
+      "size": 7124,
+      "sha256": "17a3ae1c4d73d22f1ca291216462fa1aa5514a78e6458a527a43d6fa82c6fb84"
+    },
+    "global_recipe": {
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/global/recipe.json",
+      "size": 3567360,
+      "sha256": "f930044df02afb716e2822eadb5f2f02e4139c99608b13e873fc6fb01dc1cf12"
+    }
+  },
+  "omitted_empty_name_pools": [
+    {
+      "reservation": "class_names",
+      "address": 140705230192640,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/metadata/canonical-additions/classes.bin"
+    },
+    {
+      "reservation": "protocol_names",
+      "address": 140705230196736,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/metadata/canonical-additions/protocols.bin"
+    },
+    {
+      "reservation": "selector_names",
+      "address": 140705230188544,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work/build/metadata/canonical-additions/selectors.bin"
+    }
+  ],
+  "normalized_global_recipe": {
+    "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/global-recipe-normalized.json",
+    "size": 3566363,
+    "sha256": "4919d09288956d275584e57b253fac31e273d8d3e63d157f7b207f641c7e3157"
+  },
+  "assembled": {
+    "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/assembly/family/build-report.json",
+    "size": 9910,
+    "sha256": "950117b1177801315ef0ca7134cecfb49909079a6a47c11f763cd87aec4b91fd"
+  },
+  "conformance": {
+    "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/conformance/family/build-report.json",
+    "size": 14194,
+    "sha256": "43a30fc2f55cad339c42e87570f1374efd24f99b36a077156f79782bbdebbd0a"
+  },
+  "final_stage": {
+    "path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/final/build-report.json",
+    "size": 14740,
+    "sha256": "f472e257213c9918c3e01357a37a45b878deb1af58cdf770f9a411bfdab5c49f"
+  },
+  "swift_prespecialized_entries_preserved": 2762,
+  "family_path": "/Users/OWNER/Desktop/Golden/GG-E-R7R4R1-ASSEMBLY-RESUME-20261203-201331-67868/family",
+  "readback": {
+    "cache_uuid_before": "262fa161f25b34f2b18bc7ed4369d620",
+    "cache_uuid_after": "8b9def43660a3542b571a0fc6927bd84",
+    "images_before": 3945,
+    "images_after": 3946,
+    "adapter_uuid": "bac8cc00a717302dbe1280dcc1524b96",
+    "patch_slots": [
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ffa405dc638",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ffa405dc640",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ff840020a40",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ff840020a48",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ff940025208",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ffa40020be0",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ffb40021410",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ffc4001dcd8",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ffc4001dce0",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ffd4001e6c8",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ffd4001e6d0",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "location": "0x7ffe40017bf0",
+        "target": "0x7ff82804dc30",
+        "original": "0x7ff817611631"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ff840020a60",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ff840020a68",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ff940025210",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ff940025218",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ffa40020bf0",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ffa40020bf8",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ffb40021420",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ffc4001dd00",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ffc4001dd08",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ffd4001e6e8",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ffd4001e6f0",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "location": "0x7ffe40017c08",
+        "target": "0x7ff82804db50",
+        "original": "0x7ff817627824"
+      }
+    ],
+    "own_original_slots": [
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "slot": "0x7ff828050098",
+        "target": "0x7ff817627824"
+      },
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "slot": "0x7ff828050090",
+        "target": "0x7ff817611631"
+      }
+    ],
+    "renderbox_routes": [
+      {
+        "symbol": "_MTLCopyAllDevices",
+        "pc": "0x7ff81a11dda1",
+        "stub": "0x7ff81a287a82",
+        "slot": "0x7ff840020a40",
+        "target": "0x7ff82804dc30"
+      },
+      {
+        "symbol": "_MTLCreateSystemDefaultDevice",
+        "pc": "0x7ff81a11e0f7",
+        "stub": "0x7ff81a287a88",
+        "slot": "0x7ff840020a68",
+        "target": "0x7ff82804db50"
+      }
+    ],
+    "signatures": {
+      "dyld_shared_cache_x86_64": {
+        "identifier": "com.apple.dyld.cache.x86_64.development",
+        "code_limit": 914489344,
+        "signature_size": 7159808,
+        "text_size": 670777344,
+        "pages": 223264,
+        "cdhash": "5d2b9dff9a9388f8f595f6fa6f8151acf1c6040e"
+      },
+      "dyld_shared_cache_x86_64.01": {
+        "identifier": "com.apple.dyld.cache.x86_64.development",
+        "code_limit": 1008041984,
+        "signature_size": 7880704,
+        "text_size": 668876800,
+        "pages": 246104,
+        "cdhash": "3b4282d20ff8cb4f80d816422b4394b304e49aa5"
+      },
+      "dyld_shared_cache_x86_64.02": {
+        "identifier": "com.apple.dyld.cache.x86_64.development",
+        "code_limit": 987103232,
+        "signature_size": 7716864,
+        "text_size": 672448512,
+        "pages": 240992,
+        "cdhash": "158d992b6bc352a39955d658e09747ebfb44ef0f"
+      },
+      "dyld_shared_cache_x86_64.03": {
+        "identifier": "com.apple.dyld.cache.x86_64.development",
+        "code_limit": 940687360,
+        "signature_size": 7356416,
+        "text_size": 667779072,
+        "pages": 229660,
+        "cdhash": "11d32764134601e41e2053f00adc3de565c7ff1d"
+      },
+      "dyld_shared_cache_x86_64.04": {
+        "identifier": "com.apple.dyld.cache.x86_64.development",
+        "code_limit": 888455168,
+        "signature_size": 6946816,
+        "text_size": 672710656,
+        "pages": 216908,
+        "cdhash": "3c41d0655a4d19b244cec2fe2d34fc031f53cd76"
+      },
+      "dyld_shared_cache_x86_64.05": {
+        "identifier": "com.apple.dyld.cache.x86_64.development",
+        "code_limit": 1041858560,
+        "signature_size": 8142848,
+        "text_size": 672972800,
+        "pages": 254360,
+        "cdhash": "d63c392f47fef202f4bce2798b8097c3c6d288a4"
+      },
+      "dyld_shared_cache_x86_64.06": {
+        "identifier": "com.apple.dyld.cache.x86_64.development",
+        "code_limit": 1067778048,
+        "signature_size": 8355840,
+        "text_size": 580239360,
+        "pages": 260688,
+        "cdhash": "211cc13dc27a49bd6ac6a97657d338670e2caadb"
+      },
+      "dyld_shared_cache_x86_64.07": {
+        "identifier": "com.apple.dyld.cache.x86_64.development",
+        "code_limit": 688128,
+        "signature_size": 16384,
+        "text_size": 638976,
+        "pages": 168,
+        "cdhash": "20b66cdedd2140023c101e493fc40ba4a3bd8f0c"
+      },
+      "dyld_shared_cache_x86_64.08": {
+        "identifier": "com.apple.dyld.cache.x86_64.development",
+        "code_limit": 454926336,
+        "signature_size": 3555328,
+        "text_size": 593920,
+        "pages": 111066,
+        "cdhash": "9806d691c0737eab10b0b7cd045fdf1b3c0550d5"
+      }
+    },
+    "original_image_addresses_preserved": true,
+    "native_acceptance": false
+  },
+  "family_files": {
+    "build.json": {
+      "bytes": 13502,
+      "sha256": "a24598add7c507f48029f1a8f01ee5e443b43291a04067ef4fd92783798cf531"
+    },
+    "dyld_shared_cache_x86_64": {
+      "bytes": 921649152,
+      "sha256": "c426466ef536aa9746e0c767163c1ad2ffea5811acab0c401c1be323e29581bf"
+    },
+    "dyld_shared_cache_x86_64.01": {
+      "bytes": 1015922688,
+      "sha256": "6de7a4832bb570a279708e9cf28189572c7f7fd5e24f1b66d9460f2caa025a41"
+    },
+    "dyld_shared_cache_x86_64.02": {
+      "bytes": 994820096,
+      "sha256": "8eb982bb274d6ba908c249e9f7338bebb0c211a153b654ceb86e2fae0afe3df2"
+    },
+    "dyld_shared_cache_x86_64.03": {
+      "bytes": 948043776,
+      "sha256": "1663526719df22e714d474397bdcdb6a5a9d310db09028dadf7ea7e115bad83b"
+    },
+    "dyld_shared_cache_x86_64.04": {
+      "bytes": 895401984,
+      "sha256": "01253350b3cd99dee2725457d9f304786d5130355f79fe8b5a3ba5913993715d"
+    },
+    "dyld_shared_cache_x86_64.05": {
+      "bytes": 1050001408,
+      "sha256": "f6177f0292b27611581a0ce5673969d7b513b78f37ed2c9e8a40ae9336f418be"
+    },
+    "dyld_shared_cache_x86_64.06": {
+      "bytes": 1076133888,
+      "sha256": "556efd8a514acc27b91f962f9538324f3d232be03889285028004d6f8848a675"
+    },
+    "dyld_shared_cache_x86_64.07": {
+      "bytes": 704512,
+      "sha256": "e970efef136223f58e6d0c4b6f7bf85ff7dc76962c94ae1e683aedabe073d6d2"
+    },
+    "dyld_shared_cache_x86_64.08": {
+      "bytes": 458481664,
+      "sha256": "bc91de8d51b3ed5fbc250af19eb62aec34936cd38730549e086a8adc300766da"
+    },
+    "dyld_shared_cache_x86_64.atlas": {
+      "bytes": 2081959,
+      "sha256": "9c8bd04a30c6596e0fcd2e119d743729ac798b2ecc0d3fc7219333eea7b9fa07"
+    },
+    "dyld_shared_cache_x86_64.map": {
+      "bytes": 1266966,
+      "sha256": "7ae3034b4c31b7c574bbb77904906b56336a99ba8c3e126ba2b67a227cabbf77"
+    },
+    "optimizations.json": {
+      "bytes": 5146,
+      "sha256": "b5e2be05aab77b457b68ecd82044179c1bcd303d2d84b4c20db98cbdf079c93c"
+    },
+    "provider-provenance.json": {
+      "bytes": 375,
+      "sha256": "6954f38770be705a65e2597a6b7f2ad2c8077ec222a9c938bde52505aeec31ba"
+    },
+    "retired-roots.txt": {
+      "bytes": 32,
+      "sha256": "7f2376185a3df0986ae9a2f5dc350f369dc3241b7116e1bd2941ee02f338630f"
+    }
+  },
+  "space_after": 329669160960,
+  "protected_after": {
+    "usr/lib/hao/libhao.dylib": "4a05c081f726630693ba7da9615043d2bf8f9d7c59d0de6ab97292c07cd6d620",
+    "usr/lib/hao/libhao_identity.dylib": "f476cd2a811a0a87f85cf0097118d58e31eb6630c85c919b40aa1029c774522b",
+    "usr/lib/hao/libGGMetalABIIngress.dylib": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7",
+    "usr/lib/dss_shim.dylib": "95be6e60f42873f4e666d6c75dbc1db02524efd17d6c6462ea0ec2f18f46c80d",
+    "usr/lib/dyld": "2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04",
+    "System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer": "2914fa4b03a5d35bf2790a4f479cbe07f8eaf9786796ff5ea2026ed9d9e1b932",
+    "System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib": "7414df0982cc32d0dd8451524f0363a624f803ec71cfd884807f0409665c199a",
+    "System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver": "da6b05f5ae9737524a5a91de90996b07cc6aad747489593fa17b04916c7ebda0",
+    "System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver": "ef7b365bd3e65e502b93b8bb87679bff38f60c46fd66f45c95c230b46008204d",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin": "bcb45dc429a7632a0496b4d9f6f2d8df20f170ff1481a0a67979a9ad266d123e",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib": "062ce12e7f293136882eb98a50e450057d5d138d7d72410f0c568f793382cb62"
+  },
+  "selected_snapshot_after": "4FFA8E76-B054-4654-873A-67DC31C7E305",
+  "snapshot_catalog_preserved": true,
+  "next": "Preserve completed stages. If verified, reconcile GG-I07 native cache, IF, AOT, HAO disk copy, and plan explicit reversible Cryptex activation before hardware boot. No activation performed."
+}

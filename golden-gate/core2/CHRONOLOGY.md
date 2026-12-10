@@ -38,3 +38,15 @@ Times are Romanian local time (EET). Events and statuses follow Claude R3/R2 and
 | 2026-12-10 02:35 | R4 | Source intake, R78 registry; GG-C2-45 later suspended, not installed. |
 
 No independent reproduction PASS is assigned solely from the handover.
+
+## R85 — source recovery and Safari investigation
+
+| Date/time EET | Stage | Evidence / limit |
+|---|---|---|
+| 2026-12-10 02:45 | GG-C2-45 / PATCH-022 | Suspended before installation; no incomplete responses. |
+| 2026-12-10 03:10 | GG-C2-46 | Metal request receipt recovered; WebKit.GPU stall remains. |
+| 2026-12-10 03:12 | GG-C2-47 | Capture r1 cd1de901 installed, readback and bless rc=0; probe, not repair. |
+| 2026-12-10 03:25 | ISS-054 | Slow navigation reported by owner in R85; Xgc pipeline reported, r2 and GG-C2-50 unqualified. |
+| 2026-12-10 03:56 | SOURCE-CLOSURE R2 / R85 | Producers and receipts recovered; 54 issues/22 historical recipes; inconsistent active manifest, editorial reconciliation. |
+
+[R2 source and evidence dossier](archive/source-review/R4-closure-r2/README.md). No probe promoted to active repair; no complete reproduction claim.

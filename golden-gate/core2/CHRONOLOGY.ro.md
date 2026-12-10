@@ -38,3 +38,15 @@ Orele sunt locale, România (EET). Evenimentele și stările urmează R3/R2 Clau
 | 2026-12-10 02:35 | R4 | Predarea surselor, registru R78; GG-C2-45 suspendat ulterior, fără instalare. |
 
 Nicio bifă de reproducere independentă nu este acordată exclusiv pe baza predării.
+
+## R85 — recuperare surse și investigație Safari
+
+| Dată/oră EET | Etapă | Dovadă / limită |
+|---|---|---|
+| 2026-12-10 02:45 | GG-C2-45 / PATCH-022 | Suspendat înainte de instalare; nu se returnează răspuns incomplet. |
+| 2026-12-10 03:10 | GG-C2-46 | Bon cereri Metal recuperat; blocajul WebKit.GPU rămâne. |
+| 2026-12-10 03:12 | GG-C2-47 | Captura r1 cd1de901 instalată, readback și bless rc=0; probă, nu reparație. |
+| 2026-12-10 03:25 | ISS-054 | Navigare lentă raportată de proprietar în R85; pipeline Xgc raportat, r2 și GG-C2-50 necalificate. |
+| 2026-12-10 03:56 | SOURCE-CLOSURE R2 / R85 | Producători și bonuri recuperate, registru 54 probleme/22 rețete istorice; manifest activ inconsistent, reconciliere editorială. |
+
+[Dosar R2 cu fișiere și dovezi](archive/source-review/R4-closure-r2/README.ro.md). Nu promovăm o probă la patch activ și nu declarăm reproducerea integrală.

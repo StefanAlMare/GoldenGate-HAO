@@ -1,0 +1,44 @@
+== GG-HAO-ARM64-LS-SLICE r2 --apply-root  20261209-203105  țintă OWNER@<IP-LAN>
+-- parola contului din Golden (o dată; login-ul poate dura)
+== Mie  9 dec. 2026 20:31:06 EET  build=26B131  MacPro7,1  snapshot pornit=E872A308-C59A-44E0-B262-450194A205CF
+-- R1 aplicațiile doar-arm64 ale sistemului de pe Data (proprietar root): pregătite ca utilizator, nimic scris în ele
+surse: LaunchServices 437
+surse: Spotlight +496
+surse: locuri standard +0
+surse: procese +2
+inventar: de_tratat=0, fara_drept=6, protejat=0, alt_volum=3, alta_platforma=0, exclus=0 (pachete văzute: 929)
+   6 aplicații
+PASS  pregătit: /Library/Apple/System/Library/CoreServices/XProtect.app
+PASS  pregătit: /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileDeviceHelper.app
+PASS  pregătit: /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileSync.app
+PASS  pregătit: /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/MobileDeviceUpdater.app
+PASS  pregătit: /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+PASS  pregătit: /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+   plan: 6 fișiere
+REZULTAT PASS=6 FAIL=0 INFO=0
+GG_LSSLICE2_prep-root=PASS
+-- parola sudo din Golden, o dată:
+Password:
+FAIL  protejat de SIP (restricted), neatins: /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect
+FAIL  protejat de SIP (restricted), neatins: /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileDeviceHelper.app/Contents/MacOS/AppleMobileDeviceHelper
+FAIL  protejat de SIP (restricted), neatins: /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileSync.app/Contents/MacOS/AppleMobileSync
+FAIL  protejat de SIP (restricted), neatins: /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/MobileDeviceUpdater.app/Contents/MacOS/MobileDeviceUpdater
+PASS  felie x86_64 (root): /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+PASS  felie x86_64 (root): /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+ROOT_REZULTAT aplicate=2 probleme=4
+Shared connection to <IP-LAN> closed.
+   (sudo rc=1)
+== Mie  9 dec. 2026 20:32:51 EET  build=26B131  MacPro7,1  snapshot pornit=E872A308-C59A-44E0-B262-450194A205CF
+-- R3 LaunchServices, Dock/Finder și verificarea întregului sistem (utilizator + root)
+PASS  felie x86_64: /Library/Application Support/Script Editor/Templates/Cocoa-AppleScript Applet.app
+PASS  felie x86_64: /Library/Image Capture/Support/LegacyDeviceDiscoveryHelpers/AirScanLegacyDiscovery.app
+surse: LaunchServices 439
+surse: Spotlight +495
+surse: locuri standard +0
+surse: procese +2
+inventar: de_tratat=0, fara_drept=4, protejat=0, alt_volum=3, alta_platforma=0, exclus=0 (pachete văzute: 930)
+FAIL  4 aplicații încă doar-arm64: /Library/Apple/System/Library/CoreServices/XProtect.app;/Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileDeviceHelper.app;/Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/AppleMobileSync.app;/Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/MobileDeviceUpdater.app;
+INFO  3 aplicații doar-arm64 pe ALT volum (alt sistem), neatinse: /Volumes/P5Q/System/Applications/Image Playground.app;/Volumes/P5Q/System/Library/CoreServices/Medical Imaging Calibrator.app;/Volumes/P5Q/System/Library/CoreServices/Rosetta 2 Updater.app;
+REZULTAT PASS=2 FAIL=1 INFO=1
+GG_LSSLICE2_verify-root=FAIL
+raport: /Users/OWNER/Desktop/Golden/GG-CORE2/C2-06/E0/rapoarte/LSSLICE-C2-apply-root-20261209-203105/raport.txt

@@ -125,3 +125,7 @@ Claude trebuie să livreze `GG-C2-R4-SOURCE-CLOSURE-EXPORT.zip` cu manifest SHA-
 ## Recuperare incrementală — 10 decembrie 2026
 
 [Seria originală de șapte patch-uri Penryn și manifestele XCRUN](archive/source-review/R4-closure/README.ro.md) · [Inventar de intrare și cereri restante](archive/source-review/R4-closure/INTAKE.json). Cele zece fișiere recuperate selectate au SHA-256 verificat. Lanțul incremental Penryn este compatibil la nivel de identități Git ale celor 27 de fișiere cu seria cumulativă deja verificată. Folosește o singură serie. Trei unelte XCRUN sunt identice cu upstream 52774882. Nu reprezintă o recompilare independentă, acceptanță fizică nouă sau închidere integrală; rapoartele private, producerii și drepturile restante trebuie recuperate. Nicio rețetă nu este promovată pentru activare automată.
+
+## Recuperare R2 — registru R85, 10 decembrie 2026
+
+[Dosarul bilingv cu surse și bonuri](archive/source-review/R4-closure-r2/README.ro.md) · [Inventar per fișier și dispoziție](archive/source-review/R4-closure-r2/R2-INVENTORY.json) · [Reconcilierea manifestului activ](archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json). Recuperate generatoarele SimpleBCM/XCRUN/LS-SLICE, producerul R7R4 și bonuri selectate; corecții LS-SLICE 7+2, patru SIP neatinse; NTFS RW confirmat în bonul de după restart. Registrul are 54 probleme și 22 rețete istorice, nu 22 patch-uri active. Safari navigare rămâne deschisă; captura r1 este probă, nu reparație. Nu se declară reproducerea integrală sau activarea automată.
