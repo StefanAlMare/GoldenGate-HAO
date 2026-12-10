@@ -1,0 +1,297 @@
+From b611f45ee7df2d77168eea935c0c0ac8786b7dda Mon Sep 17 00:00:00 2001
+From: Golden Gate owner <redacted>
+Date: Tue, 8 Dec 2026 20:13:20 +0200
+Subject: [PATCH 3/7] CORE2: Penryn guard in the x86 encoder (systemic),
+ emission audit
+
+- x86_emit: in the Penryn build every encoded instruction records the optional
+  CPU feature it needs (xbuf.need): pcmpgtq/crc32/pcmpXstrX/popcnt (SSE4.2),
+  AES, PCLMUL, SHA, MOVBE, LZCNT, TZCNT, VEX vzeroupper (AVX)
+- jit: translate_insn sends any instruction whose code needs a feature the
+  host lacks to the helper (replaces the pcmpgtq marking and the CRC32 point
+  decline); emit_block and the init stubs count anything left unguarded
+  (hao_gg_c2_emit_unguarded, must stay 0)
+- stats: jit_declined, emit_unguarded
+Default (non-Penryn) build: machine code and data unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/hao/x86.h  |  4 +++
+ src/gg_c2_penryn.c |  7 +++---
+ src/jit.c          | 62 ++++++++++++++++++++++------------------------
+ src/x86_emit.c     | 48 ++++++++++++++++++++++++++++++++++-
+ 4 files changed, 85 insertions(+), 36 deletions(-)
+
+diff --git a/include/hao/x86.h b/include/hao/x86.h
+index a984702..a7e885f 100644
+--- a/include/hao/x86.h
++++ b/include/hao/x86.h
+@@ -62,6 +62,10 @@ typedef struct {
+     bool overflow;  /* the buffer ran out */
+     bool bad;       /* contract violation or displacement out of range (see top) */
+     bool count;     /* advance p over [start, end) as if emitting, write nothing */
++#ifdef HAO_PROFILE_PENRYN
++    uint64_t need;  /* GG-C2: the optional CPU features (hao/cpufeat.h HAO_CPU_*) the bytes emitted since xb_init
++                     * (or since the caller last cleared it) require; set by the encoder itself (x86_emit.c) */
++#endif
+ } xbuf;
+ 
+ void xb_init(xbuf *b, void *mem, size_t size);
+diff --git a/src/gg_c2_penryn.c b/src/gg_c2_penryn.c
+index 0ab07cd..f12bd4f 100644
+--- a/src/gg_c2_penryn.c
++++ b/src/gg_c2_penryn.c
+@@ -40,7 +40,7 @@ typedef unsigned __int128 u128;
+ extern u128 (*hao_gg_c2_ld128_slow)(const u128 *p);
+ 
+ unsigned long hao_gg_c2_ld128_faults;                 /* on_fault: cmpxchg16b on a page not writable */
+-extern unsigned long hao_gg_c2_jit_sse42_declined;     /* jit.c */
++extern unsigned long hao_gg_c2_jit_declined, hao_gg_c2_emit_unguarded;     /* jit.c */
+ static unsigned long admitted, unsafe_plain, nonro_faults;
+ 
+ #define RO_SLOTS 4096u
+@@ -116,10 +116,11 @@ static u128 gg_ld128(const u128 *p)
+ static void stats(void)
+ {
+     char b[256];
+-    int n = snprintf(b, sizeof b, "hao: gg-c2 ld128 faults=%lu ro_pages=%lu writable_max_faults=%lu unsafe_plain=%lu flushes=%lu jit_sse42_declined=%lu\n",
++    int n = snprintf(b, sizeof b, "hao: gg-c2 ld128 faults=%lu ro_pages=%lu writable_max_faults=%lu unsafe_plain=%lu flushes=%lu jit_declined=%lu emit_unguarded=%lu\n",
+                      __atomic_load_n(&hao_gg_c2_ld128_faults, __ATOMIC_RELAXED), __atomic_load_n(&admitted, __ATOMIC_RELAXED),
+                      __atomic_load_n(&nonro_faults, __ATOMIC_RELAXED), __atomic_load_n(&unsafe_plain, __ATOMIC_RELAXED),
+-                     __atomic_load_n(&flushes, __ATOMIC_RELAXED), __atomic_load_n(&hao_gg_c2_jit_sse42_declined, __ATOMIC_RELAXED));
++                     __atomic_load_n(&flushes, __ATOMIC_RELAXED), __atomic_load_n(&hao_gg_c2_jit_declined, __ATOMIC_RELAXED),
++                     __atomic_load_n(&hao_gg_c2_emit_unguarded, __ATOMIC_RELAXED));
+     if (n > 0) write(2, b, (size_t)n < sizeof b ? (size_t)n : sizeof b - 1);
+ }
+ 
+diff --git a/src/jit.c b/src/jit.c
+index 1607c4d..96ef201 100644
+--- a/src/jit.c
++++ b/src/jit.c
+@@ -794,12 +794,12 @@ typedef struct {
+      * host offset loc_rel, or -1 (memory only) */
+     int8_t *loc_map;
+     size_t loc_rel;
+-#ifdef HAO_PROFILE_PENRYN
+-    bool sse42_used;        /* GG-C2: the instruction being translated emitted pcmpgtq (translate_insn) */
+-#endif
+ } tctx;
+ #ifdef HAO_PROFILE_PENRYN
+-unsigned long hao_gg_c2_jit_sse42_declined;   /* GG-C2: translations sent to the helper for want of SSE4.2 (diagnostic) */
++unsigned long hao_gg_c2_jit_declined;     /* GG-C2: instructions sent to the helper because their code needed a CPU feature
++                                           * the host lacks (x86_emit.c records it in xbuf.need; diagnostic) */
++unsigned long hao_gg_c2_emit_unguarded;   /* GG-C2: blocks finished with such an instruction outside translate_insn:
++                                           * must stay 0 (diagnostic, HAO_GG_C2_STATS) */
+ #endif
+ #define ST(x) do { if (!t->dry) x++; } while (0)
+ 
+@@ -1848,12 +1848,6 @@ static bool t_dp2(tctx *t, uint32_t i)
+     if (opc >= 20 && opc <= 23 && (opc == 23) == (sf == 1)) {
+         /* CRC32CB/H/W/X: SSE4.2 crc32 (x86-64-v2, so no profile bit) is the
+          * same reflected Castagnoli update with no inversion. EFLAGS stay. */
+-#ifdef HAO_PROFILE_PENRYN
+-        if (!(t->cpu & HAO_CPU_SSE42)) {   /* GG-C2: no crc32 on Core 2; the helper computes it */
+-            if (!t->dry) __atomic_fetch_add(&hao_gg_c2_jit_sse42_declined, 1, __ATOMIC_RELAXED);
+-            return false;
+-        }
+-#endif
+         ldx(t, RAX, rn, 0, false);
+         ldx(t, RCX, rm, sf, false);
+         x_crc32(&t->b, 1 << (opc & 3), RAX, RCX);
+@@ -2865,14 +2859,10 @@ static const uint8_t pcmpeq[3] = {0x74, 0x75, 0x76}, pcmpgt[3] = {0x64, 0x65, 0x
+ 
+ /* The x86-64-v2 forms (SSSE3, SSE4.1, SSE4.2), which hao requires of the
+  * CPU (src/main.c refuses to start without them); never VEX. */
+-#ifdef HAO_PROFILE_PENRYN
+-/* GG-C2: pcmpgtq (66 0F 38 37) is SSE4.2. Every emission is marked; without
+- * HAO_CPU_SSE42 translate_insn discards the instruction's code and calls the
+- * helper instead, so no translation path can leak it (18 sites, one rule). */
+-#define P38(op, dst, src) do { if ((op) == 0x37) t->sse42_used = true; x_sse38_rr(&t->b, op, dst, src); } while (0)
+-#else
++/* GG-C2 (Penryn build): pcmpgtq and crc32 are SSE4.2; the encoder records what each
++ * emitted instruction needs (xbuf.need) and translate_insn sends an instruction whose
++ * code needs a feature the host lacks to the helper. */
+ #define P38(op, dst, src) x_sse38_rr(&t->b, op, dst, src)
+-#endif
+ /* ARM's AddRoundKey precedes SubBytes/ShiftRows. x86's last-round
+  * instructions put it afterwards, so XOR first and pass a zero round key.
+  * AESMC cancels InvSubBytes/InvShiftRows with AESENC's forward transforms,
+@@ -5327,19 +5317,17 @@ static int translate_insn(tctx *t, uint32_t i, uint64_t pc)
+     t->rc_pin = 0;
+ #ifdef HAO_PROFILE_PENRYN
+     /* GG-C2: what a translator may change before it returns, to discard an
+-     * instruction whose code used pcmpgtq on a host without SSE4.2 */
+-    const bool sse42_guard = !(t->cpu & HAO_CPU_SSE42);
++     * instruction whose code needs a CPU feature the host lacks (xbuf.need,
++     * recorded by the encoder for every instruction it emits) */
+     struct {
+         xbuf b; bool in_eflags, dirty, vfp_consts; int skip, nlinks;
+         int8_t rc_slot[32]; uint32_t rc_regs[RC_SLOTS], rc_used[RC_SLOTS], rc_tick, rc_pin;
+     } snap;
+-    if (sse42_guard) {
+-        snap.b = t->b; snap.in_eflags = t->in_eflags; snap.dirty = t->dirty; snap.vfp_consts = t->vfp_consts;
+-        snap.skip = t->skip; snap.nlinks = t->nlinks;
+-        memcpy(snap.rc_slot, t->rc_slot, sizeof snap.rc_slot); memcpy(snap.rc_regs, t->rc_regs, sizeof snap.rc_regs);
+-        memcpy(snap.rc_used, t->rc_used, sizeof snap.rc_used); snap.rc_tick = t->rc_tick; snap.rc_pin = t->rc_pin;
+-        t->sse42_used = false;
+-    }
++    snap.b = t->b; snap.in_eflags = t->in_eflags; snap.dirty = t->dirty; snap.vfp_consts = t->vfp_consts;
++    snap.skip = t->skip; snap.nlinks = t->nlinks;
++    memcpy(snap.rc_slot, t->rc_slot, sizeof snap.rc_slot); memcpy(snap.rc_regs, t->rc_regs, sizeof snap.rc_regs);
++    memcpy(snap.rc_used, t->rc_used, sizeof snap.rc_used); snap.rc_tick = t->rc_tick; snap.rc_pin = t->rc_pin;
++    t->b.need = 0;   /* this instruction's own needs; the block's are restored below */
+ #endif
+     if (!jit_disabled_native) switch (BITS(i, 28, 25)) {
+     case 0x8: case 0x9:
+@@ -5388,17 +5376,18 @@ static int translate_insn(tctx *t, uint32_t i, uint64_t pc)
+     default: break;
+     }
+ #ifdef HAO_PROFILE_PENRYN
+-    if (sse42_guard && t->sse42_used) {
+-        /* GG-C2: this host has no pcmpgtq; the instruction goes to the helper
+-         * (the interpreter), exactly as an untranslated one */
++    if (t->b.need & ~t->cpu) {
++        /* GG-C2: this host lacks an instruction the translation used; the
++         * instruction goes to the helper (the interpreter), exactly as an
++         * untranslated one */
+         t->b = snap.b; t->in_eflags = snap.in_eflags; t->dirty = snap.dirty; t->vfp_consts = snap.vfp_consts;
+         t->skip = snap.skip; t->nlinks = snap.nlinks;
+         memcpy(t->rc_slot, snap.rc_slot, sizeof snap.rc_slot); memcpy(t->rc_regs, snap.rc_regs, sizeof snap.rc_regs);
+         memcpy(t->rc_used, snap.rc_used, sizeof snap.rc_used); t->rc_tick = snap.rc_tick; t->rc_pin = snap.rc_pin;
+-        t->sse42_used = false;
+         ok = false;
+-        if (!t->dry) __atomic_fetch_add(&hao_gg_c2_jit_sse42_declined, 1, __ATOMIC_RELAXED);
+-    }
++        if (!t->dry) __atomic_fetch_add(&hao_gg_c2_jit_declined, 1, __ATOMIC_RELAXED);
++    } else
++        t->b.need |= snap.b.need;
+ #endif
+     t->rc_on = true;   /* control flow: straight-line up to its exits */
+     /* control flow is always native */
+@@ -5569,6 +5558,9 @@ static void emit_block(tctx *t, uint64_t pc, const uint32_t *insns, int n)
+         exit_direct(t, pc + 4u * (unsigned)n);
+     }
+     if (t->dry) return;
++#ifdef HAO_PROFILE_PENRYN
++    if (t->b.need & ~t->cpu) __atomic_fetch_add(&hao_gg_c2_emit_unguarded, 1, __ATOMIC_RELAXED);   /* GG-C2: must stay 0 */
++#endif
+     if (t->im) __atomic_fetch_add(&t->im->jit_blocks, 1, __ATOMIC_RELAXED);   /* AOT use records (aot_use.c) */
+     st_blocks++;
+     st_insns += (uint64_t)n;
+@@ -7863,6 +7855,9 @@ static void build_stubs(void)
+     x_jmp_m(&b, xm(RBX, CPU_OFF_RT_EXIT));
+     while (xb_len(&b) & 15) x_int3(&b);
+     if (b.overflow || b.bad) abort();
++#ifdef HAO_PROFILE_PENRYN
++    if (b.need & ~hao_cpu_host()) __atomic_fetch_add(&hao_gg_c2_emit_unguarded, 1, __ATOMIC_RELAXED);   /* GG-C2: the stubs */
++#endif
+     static uint8_t eh_probe[96] __attribute__((aligned(8))), eh_fused[256] __attribute__((aligned(8)));
+     static const cfa_row probe_rows[] = {{0, 64}};
+     stub_unwind_register(eh_probe, sizeof eh_probe, (uint64_t)(uintptr_t)probe_stub, probe_end - probe_at, probe_rows, 1);
+@@ -7973,6 +7968,9 @@ static void jit_init_once(void)
+         x_jmp_m(&b, xm(XRIP, 0));
+         xb_u64(&b, (uint64_t)(uintptr_t)hao_callback_entry);
+         if (b.overflow || b.bad || thunk_entry + 16 > cache + 4096) abort();
++#ifdef HAO_PROFILE_PENRYN
++        if (b.need & ~hao_cpu_host()) __atomic_fetch_add(&hao_gg_c2_emit_unguarded, 1, __ATOMIC_RELAXED);
++#endif
+     }
+     cache_ptr = cache + 4096;
+     thunk_area = thunk_ptr = thunk_gen = cache_ptr; cache_ptr += THUNK_AREA; thunk_end = cache_ptr;
+diff --git a/src/x86_emit.c b/src/x86_emit.c
+index df84a66..00fd140 100644
+--- a/src/x86_emit.c
++++ b/src/x86_emit.c
+@@ -1,6 +1,9 @@
+ /* hao — x86_64 machine-code emitter. See include/hao/x86.h. */
+ #include "hao/x86.h"
+ #include <string.h>
++#ifdef HAO_PROFILE_PENRYN
++#include "hao/cpufeat.h"
++#endif
+ 
+ void xb_init(xbuf *b, void *mem, size_t size)
+ {
+@@ -9,6 +12,9 @@ void xb_init(xbuf *b, void *mem, size_t size)
+     b->overflow = false;
+     b->bad = false;
+     b->count = false;
++#ifdef HAO_PROFILE_PENRYN
++    b->need = 0;
++#endif
+ }
+ void xb_init_count(xbuf *b, const void *at, size_t size)
+ {
+@@ -63,6 +69,38 @@ static void opcodes(xbuf *b, const uint8_t *op, int n)
+     for (int i = 0; i < n; i++) xb_u8(b, op[i]);
+ }
+ 
++#ifdef HAO_PROFILE_PENRYN
++/* GG-C2: every legacy-encoded instruction passes here (enc_rr, enc_rm); record the optional
++ * CPU feature it needs beyond the Penryn base (SSE4.1, SSSE3, CMPXCHG16B). One rule for every
++ * caller, so no translation path can emit an instruction the host lacks without it showing in
++ * b->need. VEX is emitted only by x_vzeroupper (below). */
++static void need_of(xbuf *b, int pfx, const uint8_t *op, int n)
++{
++    uint64_t f = 0;
++    if (n == 3 && op[0] == 0x0F && op[1] == 0x38) {
++        uint8_t o = op[2];
++        if (o == 0x37) f = HAO_CPU_SSE42;                                  /* pcmpgtq */
++        else if (o >= 0xDB && o <= 0xDF) f = HAO_CPU_AES;                  /* aesimc, aesenc(last), aesdec(last) */
++        else if (o >= 0xC8 && o <= 0xCD) f = HAO_CPU_SHA;                  /* sha1*, sha256* */
++        else if (o == 0xF0 || o == 0xF1) f = (pfx & 2 /* P_F2 */) ? HAO_CPU_SSE42 : HAO_CPU_MOVBE;   /* crc32 / movbe */
++    } else if (n == 3 && op[0] == 0x0F && op[1] == 0x3A) {
++        uint8_t o = op[2];
++        if (o == 0x44) f = HAO_CPU_PCLMUL;                                 /* pclmulqdq */
++        else if (o >= 0x60 && o <= 0x63) f = HAO_CPU_SSE42;                /* pcmp[ei]str[im] */
++        else if (o == 0xDF) f = HAO_CPU_AES;                               /* aeskeygenassist */
++        else if (o == 0xCC) f = HAO_CPU_SHA;                               /* sha1rnds4 */
++    } else if (n == 2 && op[0] == 0x0F && (pfx & 4 /* P_F3 */)) {
++        if (op[1] == 0xB8) f = HAO_CPU_SSE42;                              /* popcnt: Nehalem brings it with SSE4.2 */
++        else if (op[1] == 0xBD) f = HAO_CPU_LZCNT;                         /* lzcnt (bsr on Penryn: silently wrong) */
++        else if (op[1] == 0xBC) f = HAO_CPU_BMI1;                          /* tzcnt (bsf on Penryn) */
++    }
++    b->need |= f;
++}
++#define NEED(b, pfx, op, n) need_of(b, pfx, op, n)
++#else
++#define NEED(b, pfx, op, n) ((void)0)
++#endif
++
+ /* reg-direct form: ModRM mod=11. */
+ static void enc_rr(xbuf *b, int pfx, int w, int force, const uint8_t *op, int n, int reg, int rm)
+ {
+@@ -70,6 +108,7 @@ static void enc_rr(xbuf *b, int pfx, int w, int force, const uint8_t *op, int n,
+     prefixes(b, pfx);
+     rex(b, w, reg, 0, rm, force);
+     opcodes(b, op, n);
++    NEED(b, pfx, op, n);
+     xb_u8(b, (uint8_t)(0xC0 | (reg & 7) << 3 | (rm & 7)));
+ }
+ 
+@@ -83,6 +122,7 @@ static void enc_rm(xbuf *b, int pfx, int w, int force, const uint8_t *op, int n,
+     prefixes(b, pfx);
+     rex(b, w, reg, iidx, bidx, force);
+     opcodes(b, op, n);
++    NEED(b, pfx, op, n);
+     int sc = m.scale == 8 ? 3 : m.scale == 4 ? 2 : m.scale == 2 ? 1 : 0;
+     if (base == XRIP) {
+         xb_u8(b, (uint8_t)(0x00 | (reg & 7) << 3 | 5));
+@@ -400,7 +440,13 @@ size_t x_jrcxz8(xbuf *b)
+ void x_mfence(xbuf *b) { xb_u8(b, 0x0F); xb_u8(b, 0xAE); xb_u8(b, 0xF0); }
+ void x_stmxcsr(xbuf *b, xmem m) { enc_rm(b, P_NONE, 0, 0, OP2(0x0F, 0xAE), 3, m); }
+ void x_ldmxcsr(xbuf *b, xmem m) { enc_rm(b, P_NONE, 0, 0, OP2(0x0F, 0xAE), 2, m); }
+-void x_vzeroupper(xbuf *b) { xb_u8(b, 0xC5); xb_u8(b, 0xF8); xb_u8(b, 0x77); }
++void x_vzeroupper(xbuf *b)
++{
++    xb_u8(b, 0xC5); xb_u8(b, 0xF8); xb_u8(b, 0x77);
++#ifdef HAO_PROFILE_PENRYN
++    b->need |= HAO_CPU_AVX;
++#endif
++}
+ void x_xchg_mr(xbuf *b, int size, xmem m, int r)
+ {
+     if (!oksize(b, size)) return;
+-- 
+2.56.1
+

@@ -1,0 +1,182 @@
+From e1bb0f6e76d81a7d796fcd12c07440c45c2ed327 Mon Sep 17 00:00:00 2001
+From: Golden Gate owner <redacted>
+Date: Tue, 8 Dec 2026 20:40:51 +0200
+Subject: [PATCH 4/7] CORE2: C2-04 AOT caches for the Penryn profile
+
+- The P1 refusal of every v10 cache is withdrawn: a cache names the libhao
+  that generated it, and a Penryn build records sse42/atom16 in the header's
+  CPU profile, so a cache made where they exist is refused by name.
+- HAO_CPU_BASELINE is 0 in the Penryn build (every Core 2): --cpu=baseline
+  release caches use no optional feature, whatever the build machine.
+- hao --aot writes no cache whose bytes need a feature beyond its profile.
+- HAO_GG_C2_STATS is taken with the startup snapshot under the tier rules
+  (listed as a diagnostic switch), never with getenv; hao_opts_t unchanged.
+- xbuf has `need` in this profile: its initializers get other names, so
+  code compiled without HAO_PROFILE_PENRYN fails to link instead of
+  writing past the struct.
+
+The default (Ivy) build is unchanged section for section.
+Local lab branch, not published.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/hao/cpufeat.h |  6 ++++++
+ include/hao/x86.h     |  7 +++++++
+ src/aot_policy.c      | 17 +++++++++++------
+ src/gg_c2_penryn.c    |  6 ++++--
+ src/jit.c             | 11 +++++++++++
+ src/opts.c            |  8 ++++++++
+ 6 files changed, 47 insertions(+), 8 deletions(-)
+
+diff --git a/include/hao/cpufeat.h b/include/hao/cpufeat.h
+index 50ea9e2..1add98a 100644
+--- a/include/hao/cpufeat.h
++++ b/include/hao/cpufeat.h
+@@ -61,7 +61,13 @@
+ /* What every Intel Mac from 2012 on has: the Ivy Bridge set (MacBookPro9,2
+  * is the oldest machine a release supports). `hao --aot --cpu=baseline`
+  * generates for this, intersected with the host (it can only clear bits). */
++#ifdef HAO_PROFILE_PENRYN
++/* GG-C2: every Core 2 (Penryn, 45 nm) has none of the optional features: a
++ * Penryn release cache (`--cpu=baseline`, on any build machine) may use none. */
++#define HAO_CPU_BASELINE   0ull
++#else
+ #define HAO_CPU_BASELINE   (HAO_CPU_AES | HAO_CPU_PCLMUL | HAO_CPU_AVX | HAO_CPU_F16C | HAO_CPU_RDRAND)
++#endif
+ 
+ /* The bits the translator consults (jit.c). A profile is reduced to these
+  * before it is used or recorded, so a cache names only what its code can
+diff --git a/include/hao/x86.h b/include/hao/x86.h
+index a7e885f..fcdea6b 100644
+--- a/include/hao/x86.h
++++ b/include/hao/x86.h
+@@ -68,6 +68,13 @@ typedef struct {
+ #endif
+ } xbuf;
+ 
++#ifdef HAO_PROFILE_PENRYN
++/* GG-C2: xbuf has `need` in this profile. Code compiled without
++ * HAO_PROFILE_PENRYN would size xbuf without it and have the encoder write
++ * past it: give the initializers other names, so such code fails to link. */
++#define xb_init hao_gg_c2_xb_init
++#define xb_init_count hao_gg_c2_xb_init_count
++#endif
+ void xb_init(xbuf *b, void *mem, size_t size);
+ /* A buffer that only measures: every encoder and patch computes what it would
+  * write at `at` (RIP and branch displacements included) and writes nothing,
+diff --git a/src/aot_policy.c b/src/aot_policy.c
+index 5288811..4b3dbaa 100644
+--- a/src/aot_policy.c
++++ b/src/aot_policy.c
+@@ -95,11 +95,12 @@ int hao_aot_check(const void *buf, uint64_t size, const hao_aot_expect *x, hao_a
+     memcpy(&h, b, sizeof h);
+     if (memcmp(h.magic, HAO_AOT_MAGIC, 8) != 0) REJ("not a hao AOT v%u cache", HAO_AOT_VERSION);
+     if (h.version != HAO_AOT_VERSION) REJ("format version %u, expected %u", h.version, HAO_AOT_VERSION);
+-#ifdef HAO_PROFILE_PENRYN
+-    /* GG-C2: a v10 cache records only optional CPU bits; its code assumes the
+-     * x86-64-v2 baseline (CRC32, PCMPGTQ, movdqa atomicity). Never on Penryn. */
+-    REJ("format v%u caches assume the x86-64-v2 baseline; this hao runs the Penryn profile", h.version);
+-#endif
++/* GG-C2 (Penryn build, C2-04): no format change is needed. A cache names the
++ * libhao that generated it (gen, checked below), so a cache from an x86-64-v2
++ * build never loads here; and a Penryn build records HAO_CPU_SSE42 and
++ * HAO_CPU_ATOM16 in cpu_profile like any optional feature (HAO_CPU_JIT), so the
++ * subset rule below refuses, by name, a cache made where they exist. The P1
++ * refusal of every v10 cache is withdrawn. */
+     if (h.hdr_size != sizeof h) REJ("header size %u, expected %zu", h.hdr_size, sizeof h);
+     if (h.file_size != size) REJ("file is %llu bytes, header says %llu", (unsigned long long)size, (unsigned long long)h.file_size);
+     if (size > HAO_AOT_MAX_FILE) REJ("file larger than %llu MB", HAO_AOT_MAX_FILE >> 20);
+@@ -196,7 +197,11 @@ static const char *const engine_switches[] = {"HAO_NO_AOT", "HAO_NO_MAPPED_AOT",
+ /* Print to the process's own stderr, the console or the unified log. They bind
+  * nothing and turn nothing off (HAO_NX_STATS and HAO_AOT_USE add a thread that only prints). */
+ static const char *const diag_switches[] = {"HAO_VERBOSE", "HAO_CRASH_TRACE", "HAO_NX_STATS", "HAO_BRIDGE_STATS", "HAO_DIAG_TIME",
+-                                            "HAO_AOT_USE", "HAO_SWIFT_KEYS", "HAO_METADATA_COUNT", NULL};
++                                            "HAO_AOT_USE", "HAO_SWIFT_KEYS", "HAO_METADATA_COUNT",
++#ifdef HAO_PROFILE_PENRYN
++                                            "HAO_GG_C2_STATS",   /* GG-C2: prints the Penryn counters at exit */
++#endif
++                                            NULL};
+ /* For hao's own tests: they replace a kernel or CPUID answer or a resource
+  * limit with a chosen one, or make a diagnostic fatal. Read only by a build with
+  * HAO_TEST_SWITCHES defined, and there only in an OPEN process. */
+diff --git a/src/gg_c2_penryn.c b/src/gg_c2_penryn.c
+index f12bd4f..94b7bad 100644
+--- a/src/gg_c2_penryn.c
++++ b/src/gg_c2_penryn.c
+@@ -29,6 +29,7 @@
+  */
+ #ifdef HAO_PROFILE_PENRYN
+ #include "hao/runtime.h"
++#include "hao/opts.h"
+ #include <mach/mach.h>
+ #include <mach/mach_vm.h>
+ #include <stdint.h>
+@@ -115,6 +116,8 @@ static u128 gg_ld128(const u128 *p)
+ 
+ static void stats(void)
+ {
++    extern bool hao_gg_c2_stats_on;   /* opts.c: taken with the startup snapshot, never getenv */
++    if (!hao_gg_c2_stats_on) return;
+     char b[256];
+     int n = snprintf(b, sizeof b, "hao: gg-c2 ld128 faults=%lu ro_pages=%lu writable_max_faults=%lu unsafe_plain=%lu flushes=%lu jit_declined=%lu emit_unguarded=%lu\n",
+                      __atomic_load_n(&hao_gg_c2_ld128_faults, __ATOMIC_RELAXED), __atomic_load_n(&admitted, __ATOMIC_RELAXED),
+@@ -127,7 +130,6 @@ static void stats(void)
+ __attribute__((constructor)) static void gg_c2_penryn_init(void)
+ {
+     hao_gg_c2_ld128_slow = gg_ld128;
+-    const char *e = getenv("HAO_GG_C2_STATS");
+-    if (e && *e == '1') atexit(stats);
++    atexit(stats);
+ }
+ #endif
+diff --git a/src/jit.c b/src/jit.c
+index 96ef201..53ed4a1 100644
+--- a/src/jit.c
++++ b/src/jit.c
+@@ -7241,6 +7241,17 @@ static int aot_generate(hao_image *im, const uint8_t *gen, int dfd, const hao_ao
+                     (unsigned long long)pc);
+             goto out;
+         }
++#ifdef HAO_PROFILE_PENRYN
++        /* GG-C2: a cache never holds an instruction beyond the profile its
++         * header records (translate_insn already sends such guest
++         * instructions to the helper; this catches any emitter left over). */
++        if (t.b.need & ~t.cpu) {
++            char nm[160];
++            fprintf(stderr, "hao-aot: block at %#llx needs %s, outside the cache's CPU profile: no cache written\n", (unsigned long long)pc,
++                    hao_cpu_names(t.b.need & ~t.cpu, nm, sizeof nm));
++            goto out;
++        }
++#endif
+         uint64_t succ[3];
+         int ns;
+         block_successors(insns, n, pc, succ, &ns);
+diff --git a/src/opts.c b/src/opts.c
+index 7d84830..c048078 100644
+--- a/src/opts.c
++++ b/src/opts.c
+@@ -76,6 +76,9 @@ static const struct { const char *name; size_t off; int boot; } knobs[] = {
+     {"swift_value_report", offsetof(hao_opts_t, swift_value_report), BOOT_ANY},
+ };
+ #define NKNOBS (sizeof knobs / sizeof knobs[0])
++#ifdef HAO_PROFILE_PENRYN
++bool hao_gg_c2_stats_on;   /* HAO_GG_C2_STATS (gg_c2_penryn.c) */
++#endif
+ 
+ static bool boot_knob_allowed(int boot)
+ {
+@@ -193,6 +196,11 @@ void hao_opts_parse(hao_opts_t *o, char **envp, const char *flags, const char *b
+     if ((v = env_get(o, envp, "HAO_TRUST_LIST", tier))) snprintf(o->trust_list, sizeof o->trust_list, "%s", v);
+     if ((v = env_get(o, envp, "HAO_DIAG_DIR", tier))) snprintf(o->diag_dir, sizeof o->diag_dir, "%s", v);
+     if ((v = env_get(o, envp, "HAO_SWIFT_POP", tier))) snprintf(o->swift_pop, sizeof o->swift_pop, "%s", v);
++#ifdef HAO_PROFILE_PENRYN
++    /* GG-C2: taken with the process's snapshot, under the tier rules; kept
++     * out of hao_opts_t so its layout is the same in every profile */
++    if (o == &hao_opt) hao_gg_c2_stats_on = env_on(o, envp, "HAO_GG_C2_STATS", tier);
++#endif
+     o->ready = true;
+ }
+ 
+-- 
+2.56.1
+

@@ -32,3 +32,7 @@ Toate scripturile istorice rămân documente de cercetare: conțin selectori loc
 ## Predarea R4 — 10 decembrie 2026
 
 80/80 intrări interne SHA-256 verificate, 75 fișiere text arhivate, cinci artefacte compilate excluse. [Arhivă R4](archive/source-review/R4/README.ro.md) · [Inventar de integritate](archive/source-review/R4/PUBLICATION-INTEGRITY.json) · [Matricea afirmațiilor și cererilor exacte de recuperare](R4-CLAIM-EVIDENCE.json) · [Dosar R4](CHECKPOINT-20261210-R4.ro.md). Nu duplicăm sursele comune publicate; recuperăm intrările și bonurile exacte. Nicio activare automată.
+
+## Recuperare incrementală — 10 decembrie 2026
+
+[Seria originală de șapte patch-uri Penryn și manifestele XCRUN](archive/source-review/R4-closure/README.ro.md) · [Inventar de intrare și cereri restante](archive/source-review/R4-closure/INTAKE.json). Cele zece fișiere recuperate selectate au SHA-256 verificat. Lanțul incremental Penryn este compatibil la nivel de identități Git ale celor 27 de fișiere cu seria cumulativă deja verificată. Folosește o singură serie. Trei unelte XCRUN sunt identice cu upstream 52774882. Nu reprezintă o recompilare independentă, acceptanță fizică nouă sau închidere integrală; rapoartele private, producerii și drepturile restante trebuie recuperate. Nicio rețetă nu este promovată pentru activare automată.

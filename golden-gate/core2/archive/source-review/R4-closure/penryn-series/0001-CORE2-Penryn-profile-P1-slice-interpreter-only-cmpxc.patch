@@ -1,0 +1,147 @@
+From 8441c2db7d265aba87667574013ed438521a0b18 Mon Sep 17 00:00:00 2001
+From: "Claude (GG CORE2)" <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 19:29:30 +0200
+Subject: [PATCH 1/7] CORE2: Penryn profile P1 slice (interpreter-only,
+ cmpxchg16b 16-byte atomics, v10 AOT refused)
+
+Local lab branch, not published.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Makefile         |  8 ++++++++
+ src/a64_interp.c | 24 ++++++++++++++++++++++++
+ src/aot_policy.c |  5 +++++
+ src/main.c       | 18 ++++++++++++++++++
+ 4 files changed, 55 insertions(+)
+
+diff --git a/Makefile b/Makefile
+index e4b3e4b..f53fdd2 100644
+--- a/Makefile
++++ b/Makefile
+@@ -20,6 +20,11 @@ endif
+ # Rosetta, where the tests run, has no AVX), except vzeroupper where CPUID and XCR0 report AVX state
+ # (src/jit.c hao_vzeroupper); src/main.c refuses a CPU without the profile at startup.
+ ARCH      := -arch x86_64 -mmacosx-version-min=$(MACOS_MIN) -march=x86-64-v2
++# GG-C2 (CORE2): PROFILE=penryn builds the hao-x86_64-penryn-cx16-v1 profile
++# (Core 2 45 nm: SSE4.1 + CMPXCHG16B, no SSE4.2/POPCNT/AVX). Its own build directory.
++ifeq ($(PROFILE),penryn)
++ARCH      := -arch x86_64 -mmacosx-version-min=$(MACOS_MIN) -march=penryn
++endif
+ # Debug info names sources and objects relative to the checkout, and the debug
+ # map and libhaocore.a carry no file times (ZERO_AR_DATE), so the same commit
+ # gives the same bytes in any checkout, worktree or rebuild.
+@@ -27,6 +32,9 @@ export ZERO_AR_DATE := 1
+ REPRO     := -ffile-prefix-map=$(CURDIR)=.
+ # TEST_SWITCHES=1: a build that reads the test-only switches (HAO_LIBVAL_USER,
+ # HAO_SIGRETURN_USER, ...; src/aot_policy.c). Never the build that ships.
++ifeq ($(PROFILE),penryn)
++REPRO     += -DHAO_PROFILE_PENRYN
++endif
+ ifdef TEST_SWITCHES
+ REPRO     += -DHAO_TEST_SWITCHES
+ endif
+diff --git a/src/a64_interp.c b/src/a64_interp.c
+index e794a17..1844d6e 100644
+--- a/src/a64_interp.c
++++ b/src/a64_interp.c
+@@ -77,6 +77,29 @@ static inline void stm(uint64_t a, int size, uint64_t v)
+  * works on read-only pages and does not dirty copy-on-write or shared ones.
+  */
+ typedef long long v2di __attribute__((vector_size(16)));
++#ifdef HAO_PROFILE_PENRYN
++/* GG-C2 (CORE2) Penryn profile: no AVX, so no SDM 9.1.1 guarantee for movdqa.
++ * The 16-byte single-copy-atomic access is lock cmpxchg16b (CX16 is required).
++ * A load is a compare-and-swap of 0 with 0: it returns the current value
++ * atomically and writes only the value already there. It does write, so a
++ * read-only page faults: NOT handled in this first slice (LDXP on read-only
++ * memory is the case; documented risk, GG-C2-HAO-SOURCE-AUDIT section 4). */
++static inline u128 ld128_atomic(uint64_t a)
++{
++    u128 *p = (u128 *)(uintptr_t)hao_tbi(a);
++    return __sync_val_compare_and_swap(p, (u128)0, (u128)0);
++}
++static inline void st128_atomic(uint64_t a, u128 v)
++{
++    u128 *p = (u128 *)(uintptr_t)hao_tbi(a);
++    u128 old = *(volatile u128 *)p;   /* a torn first read only costs one retry */
++    for (;;) {
++        u128 seen = __sync_val_compare_and_swap(p, old, v);
++        if (seen == old) return;
++        old = seen;
++    }
++}
++#else
+ static inline u128 ld128_atomic(uint64_t a)
+ {
+     const volatile v2di *p = (const volatile v2di *)(uintptr_t)hao_tbi(a);
+@@ -93,6 +116,7 @@ static inline void st128_atomic(uint64_t a, u128 v)
+     memcpy(&x, &v, 16);
+     __asm__ volatile("movdqa %1, %0" : "=m"(*p) : "x"(x));
+ }
++#endif /* HAO_PROFILE_PENRYN */
+ 
+ static uint64_t awc(int sf, uint64_t x, uint64_t y, unsigned carry, unsigned *nzcv)
+ {
+diff --git a/src/aot_policy.c b/src/aot_policy.c
+index 7df1d95..5288811 100644
+--- a/src/aot_policy.c
++++ b/src/aot_policy.c
+@@ -95,6 +95,11 @@ int hao_aot_check(const void *buf, uint64_t size, const hao_aot_expect *x, hao_a
+     memcpy(&h, b, sizeof h);
+     if (memcmp(h.magic, HAO_AOT_MAGIC, 8) != 0) REJ("not a hao AOT v%u cache", HAO_AOT_VERSION);
+     if (h.version != HAO_AOT_VERSION) REJ("format version %u, expected %u", h.version, HAO_AOT_VERSION);
++#ifdef HAO_PROFILE_PENRYN
++    /* GG-C2: a v10 cache records only optional CPU bits; its code assumes the
++     * x86-64-v2 baseline (CRC32, PCMPGTQ, movdqa atomicity). Never on Penryn. */
++    REJ("format v%u caches assume the x86-64-v2 baseline; this hao runs the Penryn profile", h.version);
++#endif
+     if (h.hdr_size != sizeof h) REJ("header size %u, expected %zu", h.hdr_size, sizeof h);
+     if (h.file_size != size) REJ("file is %llu bytes, header says %llu", (unsigned long long)size, (unsigned long long)h.file_size);
+     if (size > HAO_AOT_MAX_FILE) REJ("file larger than %llu MB", HAO_AOT_MAX_FILE >> 20);
+diff --git a/src/main.c b/src/main.c
+index 8e4e72f..1c1338e 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -1253,6 +1253,14 @@ static const char *cpu_profile_missing(void)
+     if (!(c & bit_SSSE3)) return "SSSE3";
+     if (!(c & bit_CMPXCHG16B)) return "CMPXCHG16B";
+     if (!(c & bit_SSE41)) return "SSE4.1";
++#ifdef HAO_PROFILE_PENRYN
++    /* GG-C2 (CORE2) profile hao-x86_64-penryn-cx16-v1: this build is compiled for
++     * -march=penryn and its translated code avoids SSE4.2, POPCNT and the movdqa
++     * atomicity guarantee, so SSE4.1 and CMPXCHG16B are its whole requirement.
++     * A CPU that lacks them is still refused. */
++    if (!(d & bit_SSE2) || !(c & bit_SSSE3) || !(c & bit_CMPXCHG16B)) return "the Penryn profile";
++    return NULL;
++#endif
+     if (!(c & bit_SSE42)) return "SSE4.2";
+     if (!(c & bit_POPCNT)) return "POPCNT";
+     int translated = 0;
+@@ -1266,7 +1274,11 @@ static int run_guest(const char *path, int fd, hao_slice *mapped, const char *ma
+ {
+     const char *missing = cpu_profile_missing();
+     if (missing) {
++#ifdef HAO_PROFILE_PENRYN
++        fprintf(stderr, "hao: this CPU lacks %s; this hao build (Penryn profile) needs SSE4.1 and CMPXCHG16B\n", missing);
++#else
+         fprintf(stderr, "hao: this CPU lacks %s; hao needs an Intel CPU with AVX (Sandy Bridge or later)\n", missing);
++#endif
+         return 126;
+     }
+     hao_spawn_process_start();
+@@ -1284,6 +1296,12 @@ static int run_guest(const char *path, int fd, hao_slice *mapped, const char *ma
+         if (fd >= 0) close(fd);
+         return refuse(path, "%s", companion_error);
+     }
++#ifdef HAO_PROFILE_PENRYN
++    /* GG-C2 P1 slice: the JIT still emits CRC32, PCMPGTQ and movdqa pairs
++     * (GG-C2-HAO-SOURCE-AUDIT section 2.2); until they are profile-gated the
++     * Penryn build runs the interpreter only. */
++    hao_opt.interp = true;
++#endif
+     if (hao_opt.interp) hao_use_jit = 0;
+     hao_fork_init();
+ 
+-- 
+2.56.1
+

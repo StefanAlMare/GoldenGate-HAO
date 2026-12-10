@@ -1,0 +1,597 @@
+From 4cb46b3936ee4272125942b02e8abad3462562b4 Mon Sep 17 00:00:00 2001
+From: Golden Gate owner <redacted>
+Date: Tue, 8 Dec 2026 19:58:00 +0200
+Subject: [PATCH 2/7] CORE2: Penryn profile P2 slice (JIT gated by
+ SSE42/ATOM16, read-only-safe 16-byte reads)
+
+- cpufeat: HAO_CPU_SSE42 and HAO_CPU_ATOM16 (Penryn build only), consulted by the JIT
+- jit: CRC32C declined without SSE42; every pcmpgtq emission is marked and the
+  instruction is discarded and sent to the helper without SSE42; X-register
+  LDP/STP go to the helper without ATOM16
+- interpreter: movdqa with ATOM16, else lock cmpxchg16b; loads through a runtime
+  hook that recovers from the write fault on non-writable pages and remembers
+  pages that cannot become writable (flushed on guest VM changes)
+- core-only programs (oracle) check page writability before cmpxchg16b
+- the Penryn build no longer forces the interpreter
+Default (non-Penryn) build: machine code and data unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Makefile              |   3 +
+ include/hao/cpufeat.h |  14 +++++
+ include/hao/runtime.h |   8 +++
+ src/a64_interp.c      |  64 +++++++++++++++++---
+ src/bridge_x86_64.S   |  39 +++++++++++++
+ src/cpufeat.c         |  14 ++++-
+ src/gg_c2_penryn.c    | 132 ++++++++++++++++++++++++++++++++++++++++++
+ src/interpose.c       |   9 +++
+ src/jit.c             |  55 ++++++++++++++++++
+ src/main.c            |   6 --
+ src/runtime.c         |  10 ++++
+ src/syscall.c         |   5 ++
+ 12 files changed, 345 insertions(+), 14 deletions(-)
+ create mode 100644 src/gg_c2_penryn.c
+
+diff --git a/Makefile b/Makefile
+index f53fdd2..4f34517 100644
+--- a/Makefile
++++ b/Makefile
+@@ -74,6 +74,9 @@ RT += src/metacount.c src/leaf.c src/swmd_runtime.c src/swmd_admit.c src/swmd_re
+ RT += src/aot_mapped_vm.c src/ioreg.c src/ids.c src/aot_use.c src/hostcpu.c src/defs.c src/machthread.c src/apilayout.c
+ RT += src/swiftvalue/Recipe.c src/swiftvalue/Enum.c src/swiftvalue/Common.c src/swiftvalue/Aggregate.c
+ RT += src/swiftvalue/NativeLeaf.c src/swiftvalue/Tables.c src/swiftvalue/Facts.c
++ifeq ($(PROFILE),penryn)
++RT += src/gg_c2_penryn.c
++endif
+ RT_O := $(patsubst src/%.c,$(B)/%.o,$(RT)) $(B)/bridge_x86_64.o
+ 
+ # libhao.dylib holds the runtime; hao (CLI, kext launcher) and hao-stub (the
+diff --git a/include/hao/cpufeat.h b/include/hao/cpufeat.h
+index 31c8aae..50ea9e2 100644
+--- a/include/hao/cpufeat.h
++++ b/include/hao/cpufeat.h
+@@ -46,7 +46,17 @@
+ #define HAO_CPU_AVX512DQ   (1ull << 17)  /* leaf 7 EBX 17, with HAO_CPU_AVX512F's state */
+ #define HAO_CPU_AVX512BW   (1ull << 18)  /* leaf 7 EBX 30 */
+ #define HAO_CPU_AVX512VL   (1ull << 19)  /* leaf 7 EBX 31 */
++#ifdef HAO_PROFILE_PENRYN
++/* GG-C2 (CORE2) Penryn profile: two bits for what the default profile takes
++ * for granted (src/main.c requires SSE4.2 and AVX there). The translator
++ * consults them (below), so a Core 2 host declines what it cannot run. */
++#define HAO_CPU_SSE42      (1ull << 20)  /* SSE4.2 (leaf 1 ECX 20): crc32, pcmpgtq */
++#define HAO_CPU_ATOM16     (1ull << 21)  /* aligned 16-byte SSE accesses are single-copy atomic: the CPU
++                                          * enumerates AVX (leaf 1 ECX 28; Intel SDM vol. 3A 9.1.1) */
++#define HAO_CPU_ALL        ((1ull << 22) - 1)
++#else
+ #define HAO_CPU_ALL        ((1ull << 20) - 1)
++#endif
+ 
+ /* What every Intel Mac from 2012 on has: the Ivy Bridge set (MacBookPro9,2
+  * is the oldest machine a release supports). `hao --aot --cpu=baseline`
+@@ -57,7 +67,11 @@
+  * before it is used or recorded, so a cache names only what its code can
+  * contain, and a build that consults no new bit makes the same cache on
+  * every host that has these. */
++#ifdef HAO_PROFILE_PENRYN
++#define HAO_CPU_JIT        (HAO_CPU_AES | HAO_CPU_PCLMUL | HAO_CPU_SSE42 | HAO_CPU_ATOM16)
++#else
+ #define HAO_CPU_JIT        (HAO_CPU_AES | HAO_CPU_PCLMUL)
++#endif
+ 
+ /* The raw registers the word is computed from (for tests). */
+ typedef struct {
+diff --git a/include/hao/runtime.h b/include/hao/runtime.h
+index 8ce9a2c..0f40bf0 100644
+--- a/include/hao/runtime.h
++++ b/include/hao/runtime.h
+@@ -519,6 +519,14 @@ void hao_sig_resume(void *ctx, int path);
+  * label). Only where hao_probe_safe(t) holds. */
+ bool hao_probe_read8(uint64_t a, uint64_t *out);
+ extern char hao_probe_read8_load[], hao_probe_read8_fail[];
++#ifdef HAO_PROFILE_PENRYN
++/* GG-C2 (CORE2): bridge_x86_64.S, the 16-byte atomic read by cmpxchg16b; false when the page is not writable
++ * (on_fault resumes at the fail label). Only where hao_probe_safe(t) holds, outside the main stack window. */
++bool hao_gg_c2_ld128(void *a, void *out);
++extern char hao_gg_c2_ld128_cas[], hao_gg_c2_ld128_fail[];
++extern unsigned long hao_gg_c2_ld128_faults;
++void hao_gg_c2_ro_flush(void);   /* gg_c2_penryn.c: forget the remembered read-only pages (guest VM changes) */
++#endif
+ /* t may take a fault in hao_probe_read8: not inside a signal handler hao runs (tramp, hao_signal_forward)
+  * and SIGSEGV/SIGBUS not blocked, as far as libhao_identity's mask interposers tell */
+ bool hao_probe_safe(const hao_thread *t);
+diff --git a/src/a64_interp.c b/src/a64_interp.c
+index 1844d6e..25be1ca 100644
+--- a/src/a64_interp.c
++++ b/src/a64_interp.c
+@@ -78,19 +78,69 @@ static inline void stm(uint64_t a, int size, uint64_t v)
+  */
+ typedef long long v2di __attribute__((vector_size(16)));
+ #ifdef HAO_PROFILE_PENRYN
+-/* GG-C2 (CORE2) Penryn profile: no AVX, so no SDM 9.1.1 guarantee for movdqa.
+- * The 16-byte single-copy-atomic access is lock cmpxchg16b (CX16 is required).
+- * A load is a compare-and-swap of 0 with 0: it returns the current value
+- * atomically and writes only the value already there. It does write, so a
+- * read-only page faults: NOT handled in this first slice (LDXP on read-only
+- * memory is the case; documented risk, GG-C2-HAO-SOURCE-AUDIT section 4). */
++/* GG-C2 (CORE2) Penryn profile. With HAO_CPU_ATOM16 (the CPU enumerates AVX)
++ * the accesses are the default profile's movdqa. Without it (Core 2) the
++ * 16-byte single-copy-atomic access is lock cmpxchg16b (CX16 is required): a
++ * store is a compare-and-swap loop; a load is a compare-and-swap of 0 with 0,
++ * which returns the current value atomically and writes back only what is
++ * there. That write faults on a page the process may not write, so loads go
++ * through hao_gg_c2_ld128_slow, installed by the runtime (gg_c2_penryn.c):
++ * it recovers from that fault and reads such a page as two halves (no write
++ * through this mapping can race with it). Programs linking only the core
++ * (oracle and unit tests) have no hook and use cmpxchg16b directly. */
++#include "hao/cpufeat.h"
++#include <mach/mach.h>
++#include <mach/mach_vm.h>
++signed char hao_gg_c2_atom16 = -1;                     /* HAO_CPU_ATOM16, once the switches are read */
++u128 (*hao_gg_c2_ld128_slow)(const u128 *p);
++static inline bool gg_c2_atom16(void)
++{
++    signed char v = __atomic_load_n(&hao_gg_c2_atom16, __ATOMIC_RELAXED);
++    if (v < 0) { v = (hao_cpu_features() & HAO_CPU_ATOM16) != 0; __atomic_store_n(&hao_gg_c2_atom16, v, __ATOMIC_RELAXED); }
++    return v;
++}
++/* Without the runtime (core-only programs: the oracle and unit tests) there is
++ * no fault recovery: ask the kernel whether the page is writable first. Slow,
++ * correct, and only for those programs. */
++static u128 gg_c2_ld128_core(u128 *p)
++{
++    mach_vm_address_t ra = (mach_vm_address_t)(uintptr_t)p;
++    mach_vm_size_t rs = 0;
++    vm_region_basic_info_data_64_t info;
++    mach_msg_type_number_t cnt = VM_REGION_BASIC_INFO_COUNT_64;
++    mach_port_t obj = MACH_PORT_NULL;
++    if (mach_vm_region(mach_task_self(), &ra, &rs, VM_REGION_BASIC_INFO_64, (vm_region_info_t)&info, &cnt, &obj) == KERN_SUCCESS &&
++        ra <= (mach_vm_address_t)(uintptr_t)p && !(info.protection & VM_PROT_WRITE)) {
++        const volatile uint64_t *q = (const volatile uint64_t *)p;
++        uint64_t lo = q[0], hi = q[1];
++        return (u128)hi << 64 | lo;
++    }
++    return __sync_val_compare_and_swap(p, (u128)0, (u128)0);
++}
+ static inline u128 ld128_atomic(uint64_t a)
+ {
++    if (gg_c2_atom16()) {
++        const volatile v2di *q = (const volatile v2di *)(uintptr_t)hao_tbi(a);
++        v2di x;
++        __asm__ volatile("movdqa %1, %0" : "=x"(x) : "m"(*q));
++        u128 v;
++        memcpy(&v, &x, 16);
++        return v;
++    }
+     u128 *p = (u128 *)(uintptr_t)hao_tbi(a);
+-    return __sync_val_compare_and_swap(p, (u128)0, (u128)0);
++    u128 (*slow)(const u128 *) = hao_gg_c2_ld128_slow;
++    if (slow) return slow(p);
++    return gg_c2_ld128_core(p);
+ }
+ static inline void st128_atomic(uint64_t a, u128 v)
+ {
++    if (gg_c2_atom16()) {
++        volatile v2di *q = (volatile v2di *)(uintptr_t)hao_tbi(a);
++        v2di x;
++        memcpy(&x, &v, 16);
++        __asm__ volatile("movdqa %1, %0" : "=m"(*q) : "x"(x));
++        return;
++    }
+     u128 *p = (u128 *)(uintptr_t)hao_tbi(a);
+     u128 old = *(volatile u128 *)p;   /* a torn first read only costs one retry */
+     for (;;) {
+diff --git a/src/bridge_x86_64.S b/src/bridge_x86_64.S
+index 85af014..572f83e 100644
+--- a/src/bridge_x86_64.S
++++ b/src/bridge_x86_64.S
+@@ -774,6 +774,45 @@ _hao_probe_read8_fail:
+     xorl  %eax, %eax
+     retq
+ 
++#ifdef HAO_PROFILE_PENRYN
++/*
++ * GG-C2 (CORE2) Penryn profile. bool hao_gg_c2_ld128(void *a, void *out): the
++ * 16 aligned bytes at a into *out, read as one single-copy-atomic access by
++ * lock cmpxchg16b of 0 with 0 (it returns the current value and writes back
++ * only what is there). cmpxchg16b always writes, so a page this process may
++ * not write faults: on_fault (runtime.c) recognises a SIGSEGV/SIGBUS at
++ * exactly _hao_gg_c2_ld128_cas and resumes at _hao_gg_c2_ld128_fail with
++ * nothing else changed, and the caller reads the page some other way.
++ * Callers make sure the fault can be taken (hao_probe_safe, as for
++ * hao_probe_read8) and that a is not in the main thread's stack window.
++ */
++    .globl _hao_gg_c2_ld128
++    .private_extern _hao_gg_c2_ld128
++    .globl _hao_gg_c2_ld128_cas
++    .private_extern _hao_gg_c2_ld128_cas
++    .globl _hao_gg_c2_ld128_fail
++    .private_extern _hao_gg_c2_ld128_fail
++    .p2align 4
++_hao_gg_c2_ld128:
++    pushq %rbx
++    movq  %rsi, %r8
++    xorl  %eax, %eax
++    xorl  %edx, %edx
++    xorl  %ebx, %ebx
++    xorl  %ecx, %ecx
++_hao_gg_c2_ld128_cas:
++    lock cmpxchg16b (%rdi)
++    movq  %rax, (%r8)
++    movq  %rdx, 8(%r8)
++    popq  %rbx
++    movl  $1, %eax
++    retq
++_hao_gg_c2_ld128_fail:
++    popq  %rbx
++    xorl  %eax, %eax
++    retq
++#endif
++
+ 
+ /* Keep the architectural breakpoint and its return in one Mach-O atom. */
+ .text
+diff --git a/src/cpufeat.c b/src/cpufeat.c
+index cf526d9..3ae425b 100644
+--- a/src/cpufeat.c
++++ b/src/cpufeat.c
+@@ -30,6 +30,10 @@ uint64_t hao_cpu_decode(const hao_cpuid_regs *r)
+     if (b7 >> 29 & 1) f |= HAO_CPU_SHA;
+     if (c7 >> 8 & 1) f |= HAO_CPU_GFNI;
+     if (e1 >> 5 & 1) f |= HAO_CPU_LZCNT;
++#ifdef HAO_PROFILE_PENRYN
++    if (c >> 20 & 1) f |= HAO_CPU_SSE42;
++    if (c >> 28 & 1) f |= HAO_CPU_ATOM16;      /* the enumeration, not the OS state: SDM 9.1.1 */
++#endif
+     if (avx_state && (c >> 28 & 1)) {
+         f |= HAO_CPU_AVX;
+         if (c >> 29 & 1) f |= HAO_CPU_F16C;
+@@ -75,8 +79,16 @@ uint64_t hao_cpu_host(void)
+ 
+ static const char *const names[] = {"aes", "pclmul", "avx", "f16c", "rdrand", "fma", "movbe", "avx2", "bmi1", "bmi2",
+                                     "lzcnt", "adx", "sha", "gfni", "vaes", "vpclmulqdq", "avx512f", "avx512dq",
+-                                    "avx512bw", "avx512vl"};
++                                    "avx512bw", "avx512vl"
++#ifdef HAO_PROFILE_PENRYN
++                                    , "sse42", "atom16"
++#endif
++                                    };
++#ifdef HAO_PROFILE_PENRYN
++_Static_assert(sizeof names / sizeof *names == 22 && HAO_CPU_ALL == (1ull << 22) - 1, "one name per feature bit");
++#else
+ _Static_assert(sizeof names / sizeof *names == 20 && HAO_CPU_ALL == (1ull << 20) - 1, "one name per feature bit");
++#endif
+ 
+ const char *hao_cpu_names(uint64_t mask, char *out, size_t n)
+ {
+diff --git a/src/gg_c2_penryn.c b/src/gg_c2_penryn.c
+new file mode 100644
+index 0000000..0ab07cd
+--- /dev/null
++++ b/src/gg_c2_penryn.c
+@@ -0,0 +1,132 @@
++/*
++ * GG-C2 (CORE2) Penryn profile: the interpreter's 16-byte single-copy-atomic
++ * read on a CPU without HAO_CPU_ATOM16 (a64_interp.c ld128_atomic).
++ *
++ * FEAT_LSE2 makes an aligned LDP of two X registers (and LDXP) one atomic
++ * 16-byte access. Without AVX the only such x86 access is lock cmpxchg16b,
++ * which writes: on a page this process may not write it faults. The read
++ * therefore goes:
++ *   1. a page known never to be writable (the cache below): two 8-byte reads.
++ *      No store through this mapping can race with them.
++ *   2. the main thread's stack window: cmpxchg16b directly. That stack is
++ *      writable, and a protection fault there would be taken by xnu for a
++ *      stack overflow (signals.c, hao_probe_addr_ok), never reaching on_fault.
++ *   3. a thread that cannot take the fault (inside a handler hao runs, or
++ *      SIGSEGV/SIGBUS masked: hao_probe_safe): two 8-byte reads, counted.
++ *      Not atomic as a pair; such a context reading a 16-byte atomic that
++ *      another thread writes at that moment is the residual case.
++ *   4. otherwise hao_gg_c2_ld128 (bridge_x86_64.S): cmpxchg16b, and on its
++ *      fault (on_fault resumes at the fail label) two 8-byte reads. An
++ *      unreadable page faults again there, as the guest's load would. A page
++ *      that is readable and whose maximum protection excludes writing is
++ *      remembered, so the next read of it skips the fault.
++ * Residual case of 1: a remembered page unmapped and its address reused by
++ * a writable mapping that holds 16-byte atomics read concurrently. A
++ * remembered page is one whose maximum protection excludes writing: image
++ * text and the shared cache's read-only mappings, which stay mapped.
++ *
++ * HAO_GG_C2_STATS=1 prints the counts at exit (laboratory builds).
++ */
++#ifdef HAO_PROFILE_PENRYN
++#include "hao/runtime.h"
++#include <mach/mach.h>
++#include <mach/mach_vm.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <unistd.h>
++
++typedef unsigned __int128 u128;
++extern u128 (*hao_gg_c2_ld128_slow)(const u128 *p);
++
++unsigned long hao_gg_c2_ld128_faults;                 /* on_fault: cmpxchg16b on a page not writable */
++extern unsigned long hao_gg_c2_jit_sse42_declined;     /* jit.c */
++static unsigned long admitted, unsafe_plain, nonro_faults;
++
++#define RO_SLOTS 4096u
++static uint64_t ro_page[RO_SLOTS];                    /* page number + 1, or 0 */
++
++static unsigned long flushes;
++extern const void *_dyld_get_shared_cache_range(size_t *length);   /* dyld_priv.h */
++#include "hao/macho.h"
++
++void hao_gg_c2_ro_flush(void)
++{
++    for (unsigned k = 0; k < RO_SLOTS; k++) __atomic_store_n(&ro_page[k], 0, __ATOMIC_RELAXED);
++    __atomic_fetch_add(&flushes, 1, __ATOMIC_RELAXED);
++}
++
++static bool in_shared_cache(uint64_t a)
++{
++    size_t len = 0;
++    const void *base = _dyld_get_shared_cache_range(&len);
++    return base && a >= (uint64_t)(uintptr_t)base && a - (uint64_t)(uintptr_t)base < len;
++}
++
++static inline unsigned ro_slot(uint64_t pg) { return (unsigned)((pg ^ (pg >> 12) ^ (pg >> 24)) & (RO_SLOTS - 1)); }
++static inline bool ro_known(uint64_t pg) { return __atomic_load_n(&ro_page[ro_slot(pg)], __ATOMIC_RELAXED) == pg + 1; }
++
++static void ro_admit(const void *p)
++{
++    mach_vm_address_t ra = (mach_vm_address_t)(uintptr_t)p;
++    mach_vm_size_t rs = 0;
++    vm_region_basic_info_data_64_t info;
++    mach_msg_type_number_t cnt = VM_REGION_BASIC_INFO_COUNT_64;
++    mach_port_t obj = MACH_PORT_NULL;
++    if (mach_vm_region(mach_task_self(), &ra, &rs, VM_REGION_BASIC_INFO_64, (vm_region_info_t)&info, &cnt, &obj) != KERN_SUCCESS)
++        return;
++    if (obj != MACH_PORT_NULL) mach_port_deallocate(mach_task_self(), obj);
++    if (ra > (mach_vm_address_t)(uintptr_t)p) return;                       /* not mapped: the read below faults */
++    if (!(info.protection & VM_PROT_READ) || (info.protection & VM_PROT_WRITE)) return;
++    /* remembered: a mapping that can never be made writable, the native shared cache, or a guest image
++     * (hao maps it; the guest's own mmap/munmap/mprotect and Mach VM calls flush the set) */
++    uint64_t ua = (uint64_t)(uintptr_t)p;
++    if ((info.max_protection & VM_PROT_WRITE) && !in_shared_cache(ua) && !hao_image_for_addr(ua)) {
++        __atomic_fetch_add(&nonro_faults, 1, __ATOMIC_RELAXED);
++        return;
++    }
++    uint64_t pg = (uint64_t)(uintptr_t)p >> 12;
++    __atomic_store_n(&ro_page[ro_slot(pg)], pg + 1, __ATOMIC_RELAXED);
++    __atomic_fetch_add(&admitted, 1, __ATOMIC_RELAXED);
++}
++
++static inline u128 halves(const u128 *p)
++{
++    const volatile uint64_t *q = (const volatile uint64_t *)p;
++    uint64_t lo = q[0], hi = q[1];
++    return (u128)hi << 64 | lo;
++}
++
++static u128 gg_ld128(const u128 *p)
++{
++    uint64_t a = (uint64_t)(uintptr_t)p;
++    if (ro_known(a >> 12)) return halves(p);
++    if (hao_in_main_stack_window(a)) return __sync_val_compare_and_swap((u128 *)p, (u128)0, (u128)0);
++    hao_thread *t = hao_current_peek();
++    if (!t || !hao_probe_safe(t)) {
++        __atomic_fetch_add(&unsafe_plain, 1, __ATOMIC_RELAXED);
++        return halves(p);
++    }
++    u128 v;
++    if (hao_gg_c2_ld128((void *)(uintptr_t)p, &v)) return v;
++    ro_admit(p);
++    return halves(p);
++}
++
++static void stats(void)
++{
++    char b[256];
++    int n = snprintf(b, sizeof b, "hao: gg-c2 ld128 faults=%lu ro_pages=%lu writable_max_faults=%lu unsafe_plain=%lu flushes=%lu jit_sse42_declined=%lu\n",
++                     __atomic_load_n(&hao_gg_c2_ld128_faults, __ATOMIC_RELAXED), __atomic_load_n(&admitted, __ATOMIC_RELAXED),
++                     __atomic_load_n(&nonro_faults, __ATOMIC_RELAXED), __atomic_load_n(&unsafe_plain, __ATOMIC_RELAXED),
++                     __atomic_load_n(&flushes, __ATOMIC_RELAXED), __atomic_load_n(&hao_gg_c2_jit_sse42_declined, __ATOMIC_RELAXED));
++    if (n > 0) write(2, b, (size_t)n < sizeof b ? (size_t)n : sizeof b - 1);
++}
++
++__attribute__((constructor)) static void gg_c2_penryn_init(void)
++{
++    hao_gg_c2_ld128_slow = gg_ld128;
++    const char *e = getenv("HAO_GG_C2_STATS");
++    if (e && *e == '1') atexit(stats);
++}
++#endif
+diff --git a/src/interpose.c b/src/interpose.c
+index c1ea28f..53a8a1c 100644
+--- a/src/interpose.c
++++ b/src/interpose.c
+@@ -467,6 +467,9 @@ static void xr_cut(uint64_t lo, uint64_t hi)
+ void hao_guest_vm_note(uint64_t a, uint64_t n, bool exec)
+ {
+     if (!n || a + n < a) return;
++#ifdef HAO_PROFILE_PENRYN
++    hao_gg_c2_ro_flush();   /* GG-C2: the remembered read-only pages may have changed */
++#endif
+     uint64_t lo = a & ~(uint64_t)4095, hi = (a + n + 4095) & ~(uint64_t)4095;
+     hao_crit_enter();
+     pthread_mutex_lock(&xr_lock);
+@@ -607,6 +610,9 @@ static void trap_vm(hao_thread *t, uint64_t which)
+     }
+     if (!r) {
+         int e = errno;
++#ifdef HAO_PROFILE_PENRYN
++        hao_gg_c2_ro_flush();   /* GG-C2: the remembered read-only pages may have changed */
++#endif
+         /* mprotect without PROT_EXEC leaves a MAP_JIT region's code the guest's own all the same */
+         if (which == 2 || (prot & PROT_EXEC)) hao_guest_vm_note(a, n, which == 1);
+         errno = e;
+@@ -645,6 +651,9 @@ static void trap_mvm(hao_thread *t, uint64_t which)
+     case MVM_PROTECT:
+         if (self && hao_guest_vm_guarded(x[1], x[2], (int)x[4], false)) { kr = KERN_PROTECTION_FAILURE; break; }
+         kr = mach_vm_protect(task, x[1], x[2], (boolean_t)x[3], (vm_prot_t)x[4]);
++#ifdef HAO_PROFILE_PENRYN
++        if (self && kr == KERN_SUCCESS) hao_gg_c2_ro_flush();   /* GG-C2 */
++#endif
+         /* Raising the maximum alone does not make a page executable. As with
+          * mprotect, removing execute permission retains generated-code ownership. */
+         if (self && kr == KERN_SUCCESS && !(boolean_t)x[3] && (x[4] & VM_PROT_EXECUTE))
+diff --git a/src/jit.c b/src/jit.c
+index f68544d..1607c4d 100644
+--- a/src/jit.c
++++ b/src/jit.c
+@@ -794,7 +794,13 @@ typedef struct {
+      * host offset loc_rel, or -1 (memory only) */
+     int8_t *loc_map;
+     size_t loc_rel;
++#ifdef HAO_PROFILE_PENRYN
++    bool sse42_used;        /* GG-C2: the instruction being translated emitted pcmpgtq (translate_insn) */
++#endif
+ } tctx;
++#ifdef HAO_PROFILE_PENRYN
++unsigned long hao_gg_c2_jit_sse42_declined;   /* GG-C2: translations sent to the helper for want of SSE4.2 (diagnostic) */
++#endif
+ #define ST(x) do { if (!t->dry) x++; } while (0)
+ 
+ #define XR(n) xm(RBX, CPU_OFF_X(n))
+@@ -1842,6 +1848,12 @@ static bool t_dp2(tctx *t, uint32_t i)
+     if (opc >= 20 && opc <= 23 && (opc == 23) == (sf == 1)) {
+         /* CRC32CB/H/W/X: SSE4.2 crc32 (x86-64-v2, so no profile bit) is the
+          * same reflected Castagnoli update with no inversion. EFLAGS stay. */
++#ifdef HAO_PROFILE_PENRYN
++        if (!(t->cpu & HAO_CPU_SSE42)) {   /* GG-C2: no crc32 on Core 2; the helper computes it */
++            if (!t->dry) __atomic_fetch_add(&hao_gg_c2_jit_sse42_declined, 1, __ATOMIC_RELAXED);
++            return false;
++        }
++#endif
+         ldx(t, RAX, rn, 0, false);
+         ldx(t, RCX, rm, sf, false);
+         x_crc32(&t->b, 1 << (opc & 3), RAX, RCX);
+@@ -2164,6 +2176,13 @@ static bool t_ldst_pair(tctx *t, uint32_t i)
+     /* UNDEFINED on Apple silicon: the interpreter helper reports it */
+     if (L && rt == rt2) return false;
+     if (!V && (type == 1 || type == 3) && rn != 31 && (rn == rt || rn == rt2)) return false;
++#ifdef HAO_PROFILE_PENRYN
++    /* GG-C2: without ATOM16 movdqa is not a 16-byte single-copy-atomic access.
++     * This slice sends every X-register pair to the helper, whose interpreter
++     * uses lock cmpxchg16b (a64_interp.c ld128_atomic/st128_atomic). Correct
++     * first; inline cmpxchg16b emission is the next step (GG-C2-NEXT-ACTION). */
++    if (!V && bytes == 8 && !(t->cpu & HAO_CPU_ATOM16)) return false;
++#endif
+     int32_t off = (int32_t)sext(BITS(i, 21, 15), 7) * bytes;
+     int rb = rc_src(t, RAX, rn, true);
+     int32_t base = type == 1 ? 0 : off;
+@@ -2846,7 +2865,14 @@ static const uint8_t pcmpeq[3] = {0x74, 0x75, 0x76}, pcmpgt[3] = {0x64, 0x65, 0x
+ 
+ /* The x86-64-v2 forms (SSSE3, SSE4.1, SSE4.2), which hao requires of the
+  * CPU (src/main.c refuses to start without them); never VEX. */
++#ifdef HAO_PROFILE_PENRYN
++/* GG-C2: pcmpgtq (66 0F 38 37) is SSE4.2. Every emission is marked; without
++ * HAO_CPU_SSE42 translate_insn discards the instruction's code and calls the
++ * helper instead, so no translation path can leak it (18 sites, one rule). */
++#define P38(op, dst, src) do { if ((op) == 0x37) t->sse42_used = true; x_sse38_rr(&t->b, op, dst, src); } while (0)
++#else
+ #define P38(op, dst, src) x_sse38_rr(&t->b, op, dst, src)
++#endif
+ /* ARM's AddRoundKey precedes SubBytes/ShiftRows. x86's last-round
+  * instructions put it afterwards, so XOR first and pass a zero round key.
+  * AESMC cancels InvSubBytes/InvShiftRows with AESENC's forward transforms,
+@@ -5299,6 +5325,22 @@ static int translate_insn(tctx *t, uint32_t i, uint64_t pc)
+      * write hao_cpu.x directly. */
+     t->rc_on = false;
+     t->rc_pin = 0;
++#ifdef HAO_PROFILE_PENRYN
++    /* GG-C2: what a translator may change before it returns, to discard an
++     * instruction whose code used pcmpgtq on a host without SSE4.2 */
++    const bool sse42_guard = !(t->cpu & HAO_CPU_SSE42);
++    struct {
++        xbuf b; bool in_eflags, dirty, vfp_consts; int skip, nlinks;
++        int8_t rc_slot[32]; uint32_t rc_regs[RC_SLOTS], rc_used[RC_SLOTS], rc_tick, rc_pin;
++    } snap;
++    if (sse42_guard) {
++        snap.b = t->b; snap.in_eflags = t->in_eflags; snap.dirty = t->dirty; snap.vfp_consts = t->vfp_consts;
++        snap.skip = t->skip; snap.nlinks = t->nlinks;
++        memcpy(snap.rc_slot, t->rc_slot, sizeof snap.rc_slot); memcpy(snap.rc_regs, t->rc_regs, sizeof snap.rc_regs);
++        memcpy(snap.rc_used, t->rc_used, sizeof snap.rc_used); snap.rc_tick = t->rc_tick; snap.rc_pin = t->rc_pin;
++        t->sse42_used = false;
++    }
++#endif
+     if (!jit_disabled_native) switch (BITS(i, 28, 25)) {
+     case 0x8: case 0x9:
+         t->rc_on = true;
+@@ -5345,6 +5387,19 @@ static int translate_insn(tctx *t, uint32_t i, uint64_t pc)
+         break;
+     default: break;
+     }
++#ifdef HAO_PROFILE_PENRYN
++    if (sse42_guard && t->sse42_used) {
++        /* GG-C2: this host has no pcmpgtq; the instruction goes to the helper
++         * (the interpreter), exactly as an untranslated one */
++        t->b = snap.b; t->in_eflags = snap.in_eflags; t->dirty = snap.dirty; t->vfp_consts = snap.vfp_consts;
++        t->skip = snap.skip; t->nlinks = snap.nlinks;
++        memcpy(t->rc_slot, snap.rc_slot, sizeof snap.rc_slot); memcpy(t->rc_regs, snap.rc_regs, sizeof snap.rc_regs);
++        memcpy(t->rc_used, snap.rc_used, sizeof snap.rc_used); t->rc_tick = snap.rc_tick; t->rc_pin = snap.rc_pin;
++        t->sse42_used = false;
++        ok = false;
++        if (!t->dry) __atomic_fetch_add(&hao_gg_c2_jit_sse42_declined, 1, __ATOMIC_RELAXED);
++    }
++#endif
+     t->rc_on = true;   /* control flow: straight-line up to its exits */
+     /* control flow is always native */
+     if ((i & 0x7C000000) == 0x14000000) {                       /* B / BL */
+diff --git a/src/main.c b/src/main.c
+index 1c1338e..6c2ac17 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -1296,12 +1296,6 @@ static int run_guest(const char *path, int fd, hao_slice *mapped, const char *ma
+         if (fd >= 0) close(fd);
+         return refuse(path, "%s", companion_error);
+     }
+-#ifdef HAO_PROFILE_PENRYN
+-    /* GG-C2 P1 slice: the JIT still emits CRC32, PCMPGTQ and movdqa pairs
+-     * (GG-C2-HAO-SOURCE-AUDIT section 2.2); until they are profile-gated the
+-     * Penryn build runs the interpreter only. */
+-    hao_opt.interp = true;
+-#endif
+     if (hao_opt.interp) hao_use_jit = 0;
+     hao_fork_init();
+ 
+diff --git a/src/runtime.c b/src/runtime.c
+index e25bc6a..fbf47df 100644
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -3402,6 +3402,16 @@ void hao_on_fault(int sig, siginfo_t *si, void *ctx, uint64_t tok)
+         fault_resume(uc, fe, HAO_RESUME_PROBE);
+         return;
+     }
++#ifdef HAO_PROFILE_PENRYN
++    /* GG-C2: hao_gg_c2_ld128's cmpxchg16b on a page this process may not write (the interpreter's 16-byte
++     * atomic read on Core 2): resume at its fail label, the caller reads the page another way */
++    if (rip == (uint64_t)(uintptr_t)hao_gg_c2_ld128_cas && (sig == SIGSEGV || sig == SIGBUS)) {
++        __atomic_fetch_add(&hao_gg_c2_ld128_faults, 1, __ATOMIC_RELAXED);
++        uc->uc_mcontext->__ss.__rip = (uint64_t)(uintptr_t)hao_gg_c2_ld128_fail;
++        fault_resume(uc, fe, HAO_RESUME_PROBE);
++        return;
++    }
++#endif
+     /* the same fault, stale: another signal's frame was set up first (Rosetta delivers a pending SIGALRM
+      * before it), so the context stands at _sigtramp's entry. Let that handler run; the load faults again,
+      * cleanly, when it returns (as a stale NX fault, below) */
+diff --git a/src/syscall.c b/src/syscall.c
+index 40e2986..b61560e 100644
+--- a/src/syscall.c
++++ b/src/syscall.c
+@@ -154,6 +154,11 @@ void hao_guest_svc(hao_thread *t)
+     if (vm_addr && r == KERN_SUCCESS) memcpy(vm_addr, &vm_snap, sizeof vm_snap);   /* raw_vm_guarded's copy, back */
+     if (env) munmap(env, envlen);
+     /* executable pages the guest maps itself hold arm64 code (interpose.c, as for libc's mmap) */
++#ifdef HAO_PROFILE_PENRYN
++    if ((!err && (xnum >> 24) == 2 && (bsd == SYS_mmap || bsd == SYS_munmap || bsd == SYS_mprotect)) ||
++        (r == KERN_SUCCESS && (xnum >> 24) == 1 && (mach_port_t)args[0] == mach_task_self() && bsd >= 10 && bsd <= 15))
++        hao_gg_c2_ro_flush();   /* GG-C2: the remembered read-only pages may have changed */
++#endif
+     if (!err && (xnum >> 24) == 2) {
+         if (bsd == SYS_mmap) hao_guest_vm_note((uint64_t)r, args[1], (args[2] & PROT_EXEC) || (args[3] & MAP_JIT));
+         else if (bsd == SYS_munmap) hao_guest_vm_note(args[0], args[1], false);
+-- 
+2.56.1
+
