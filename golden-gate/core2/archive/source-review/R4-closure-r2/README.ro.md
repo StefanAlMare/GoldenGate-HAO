@@ -8,7 +8,7 @@ Batch 20261210T020140Z-dvd533eeec-10426cbf: șase fișiere identificate și cinc
 
 | Componentă | Fișiere |
 |---|---|
-| SimpleBCM | [GoldenGate-D-SimpleBCM-Native.py](01-SimpleBCM/GoldenGate-D-SimpleBCM-Native.py) · [GoldenGate-D-SimpleBCM-Resume.py](01-SimpleBCM/GoldenGate-D-SimpleBCM-Resume.py) · [GoldenGate-D-SimpleBCM-Release.py](01-SimpleBCM/GoldenGate-D-SimpleBCM-Release.py) · [GoldenGate-SimpleBCM-1.2.1-MBP91.py](01-SimpleBCM/GoldenGate-SimpleBCM-1.2.1-MBP91.py) · [GG-Receipt.json](01-SimpleBCM/GG-Receipt.json) · [DEPENDENTE.json](01-SimpleBCM/DEPENDENTE.json) |
+| Wi-Fi / SimpleBCM | Rezultat confirmat; implementarea nu se publică. |
 | XCRUN | [GG-XCRUN-Payload-R1.sh](02-XCRUN/GG-XCRUN-Payload-R1.sh) · [GG-XCRUN-Candidat-Build-R7.sh](02-XCRUN/GG-XCRUN-Candidat-Build-R7.sh) · [INVOCARE-hao-install.txt](02-XCRUN/INVOCARE-hao-install.txt) · [ISS-045_C2-06_E0_rapoarte_xcrun-20261209-201244.txt](08-Bonuri/ISS-045_C2-06_E0_rapoarte_xcrun-20261209-201244.txt) |
 | LS-SLICE | [GG-RECON-R29.command](03-LS-SLICE/GG-RECON-R29.command) · [GG-RECON-R30.command](03-LS-SLICE/GG-RECON-R30.command) · [build-out_build.log](03-LS-SLICE/build-out_build.log) · [ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-20261209-202224_raport.txt](08-Bonuri/ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-20261209-202224_raport.txt) · [ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-root-20261209-203105_raport.txt](08-Bonuri/ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-root-20261209-203105_raport.txt) · [ISS-044_C2-06_E0_rapoarte_lansator-20261209-204106.txt](08-Bonuri/ISS-044_C2-06_E0_rapoarte_lansator-20261209-204106.txt) |
 | NTFS / F-R1 | [F-R1-corp-rulat.sh](04-NTFS/F-R1-corp-rulat.sh) · [macFUSE-PROVENIENTA.json](04-NTFS/macFUSE-PROVENIENTA.json) · [ISS-041_ISS-049_C2-06_E0_rapoarte_dupa-36-20261210-013836.txt](08-Bonuri/ISS-041_ISS-049_C2-06_E0_rapoarte_dupa-36-20261210-013836.txt) |
@@ -19,7 +19,7 @@ Batch 20261210T020140Z-dvd533eeec-10426cbf: șase fișiere identificate și cinc
 | R85 | [GG-C2-PATCH-REGISTRY.json](09-Registru/GG-C2-PATCH-REGISTRY.json) · [GG-C2-HARDWARE-PROFILE.json](09-Registru/GG-C2-HARDWARE-PROFILE.json) · [GG-C2-ACTIVE-MANIFEST.json](09-Registru/GG-C2-ACTIVE-MANIFEST.json) · [R85-STATE-RECONCILIATION.json](09-Registru/R85-STATE-RECONCILIATION.json) |
 
 ## Reconciliere de stare
-- SimpleBCM: lanțul de producție GG și dependențele recuperate. Arborele upstream cu NOTICE „All rights reserved” și antetul Apple derivat nu se redistribuie. Bonul Wi-Fi de la 19:08 arată vechiul UUID 46B049BC, nu varianta 5544E0D3; recuperarea de la 19:42 este confirmare a proprietarului, bonul de după schimbare rămâne necesar.
+- SimpleBCM: rezultat funcțional confirmat, implementarea nepublicată. Identificarea istorică a fost înlocuită de R122.
 - LS-SLICE: șapte programe adaptate ca utilizator, două ca root; ambele campanii globale FAIL, patru SIP-protected neatinse. GG-C2-21 r2 PASS pentru cele trei asocieri de documente. Flag-ul x86-64-v2 din STUBSRC cere contractul ISA exact, nu presupunere de compatibilitate Penryn.
 - XCRUN: bon GG-C2-20 PASS, bless rc=0, 1/78/16 hard links; lansarea/compilarea ulterioară raportată separat. Generatorul este hao-embed în Payload-R1; hao-install.py aplică rezultatul. Xcode FirstLaunch rc=0; sursa originală GoldenGateStart încă lipsă.
 - F-R1: corpul rulat recuperat. NTFS read-write dovedit în bonul de după restart; FAT/exFAT/EFI nu sunt închise. Portfile ntfs-3g și dovada kextului macFUSE efectiv folosit rămân.
@@ -29,7 +29,7 @@ Batch 20261210T020140Z-dvd533eeec-10426cbf: șase fișiere identificate și cinc
 - Safari: captura r1 cd1de901 instalată la 03:12, bless rc=0; captura r2 60dd2bdc, pipeline PBGRAXb_Xgc și navigare lentă la 03:25 raportate în R85. Lipsesc bonul complet GG-C2-48, dovada instalării r2, sursele/bonul GG-C2-49/50 și dovada compilării și reutilizării. Nu declara remedierea navigării.
 
 ## Cereri rămase, fără probe redundante
-1. Bon Wi-Fi după 19:42 cu UUID kext 5544E0D3 și asociere/IP redactate; nu reutiliza bonul vechi.
+1. Wi-Fi: rezultatul este confirmat; nu se publică driverul sau configurația.
 2. Portfile ntfs-3g 2026.9.28_0, variante și hash-uri din registrul MacPorts (GG-C2-51 doar citire); macFUSE kext efectiv din EFI verificat de proprietar.
 3. GoldenGateStart: recuperare istoric C/D din conversații sau surse; reconstrucție distinctă dacă originalul nu poate fi găsit.
 4. Cele două scripturi resume R7R4R1/R7R5R1: separă bonul hex și fixture-urile gzip/base64 în documente text redactate cu amprente. Păstrează generatorul exact; nu repeta producerul.
@@ -38,3 +38,5 @@ Batch 20261210T020140Z-dvd533eeec-10426cbf: șase fișiere identificate și cinc
 7. GG-C2-48…50 și identitatea efectiv instalată; nu exporta bitcode Apple, doar dovada și metoda de derivare locală. Nu activa PATCH-022/015, nu dezactiva watchdog-ul și nu declara PASS fără randare și reutilizare demonstrată.
 
 Arhiva este istorică, cu copii redactate. Nu executa scripturi nemodificate pe disc. Niciun binar Apple ori compilat nu a fost redistribuit; nu este release, installer sau admitere pentru activare automată.
+
+**R122:** Acest dosar rămâne istoric; [starea curentă](../R6-R122/README.ro.md) înlocuiește concluziile depășite.

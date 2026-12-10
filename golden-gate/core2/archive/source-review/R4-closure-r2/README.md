@@ -8,7 +8,7 @@ Batch 20261210T020140Z-dvd533eeec-10426cbf: six files located; five text documen
 
 | Component | Files |
 |---|---|
-| SimpleBCM | [GoldenGate-D-SimpleBCM-Native.py](01-SimpleBCM/GoldenGate-D-SimpleBCM-Native.py) · [GoldenGate-D-SimpleBCM-Resume.py](01-SimpleBCM/GoldenGate-D-SimpleBCM-Resume.py) · [GoldenGate-D-SimpleBCM-Release.py](01-SimpleBCM/GoldenGate-D-SimpleBCM-Release.py) · [GoldenGate-SimpleBCM-1.2.1-MBP91.py](01-SimpleBCM/GoldenGate-SimpleBCM-1.2.1-MBP91.py) · [GG-Receipt.json](01-SimpleBCM/GG-Receipt.json) · [DEPENDENTE.json](01-SimpleBCM/DEPENDENTE.json) |
+| Wi-Fi / SimpleBCM | Outcome confirmed; implementation withheld. |
 | XCRUN | [GG-XCRUN-Payload-R1.sh](02-XCRUN/GG-XCRUN-Payload-R1.sh) · [GG-XCRUN-Candidat-Build-R7.sh](02-XCRUN/GG-XCRUN-Candidat-Build-R7.sh) · [INVOCARE-hao-install.txt](02-XCRUN/INVOCARE-hao-install.txt) · [ISS-045_C2-06_E0_rapoarte_xcrun-20261209-201244.txt](08-Bonuri/ISS-045_C2-06_E0_rapoarte_xcrun-20261209-201244.txt) |
 | LS-SLICE | [GG-RECON-R29.command](03-LS-SLICE/GG-RECON-R29.command) · [GG-RECON-R30.command](03-LS-SLICE/GG-RECON-R30.command) · [build-out_build.log](03-LS-SLICE/build-out_build.log) · [ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-20261209-202224_raport.txt](08-Bonuri/ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-20261209-202224_raport.txt) · [ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-root-20261209-203105_raport.txt](08-Bonuri/ISS-044_C2-06_E0_rapoarte_LSSLICE-C2-apply-root-20261209-203105_raport.txt) · [ISS-044_C2-06_E0_rapoarte_lansator-20261209-204106.txt](08-Bonuri/ISS-044_C2-06_E0_rapoarte_lansator-20261209-204106.txt) |
 | NTFS / F-R1 | [F-R1-corp-rulat.sh](04-NTFS/F-R1-corp-rulat.sh) · [macFUSE-PROVENIENTA.json](04-NTFS/macFUSE-PROVENIENTA.json) · [ISS-041_ISS-049_C2-06_E0_rapoarte_dupa-36-20261210-013836.txt](08-Bonuri/ISS-041_ISS-049_C2-06_E0_rapoarte_dupa-36-20261210-013836.txt) |
@@ -19,7 +19,7 @@ Batch 20261210T020140Z-dvd533eeec-10426cbf: six files located; five text documen
 | R85 | [GG-C2-PATCH-REGISTRY.json](09-Registru/GG-C2-PATCH-REGISTRY.json) · [GG-C2-HARDWARE-PROFILE.json](09-Registru/GG-C2-HARDWARE-PROFILE.json) · [GG-C2-ACTIVE-MANIFEST.json](09-Registru/GG-C2-ACTIVE-MANIFEST.json) · [R85-STATE-RECONCILIATION.json](09-Registru/R85-STATE-RECONCILIATION.json) |
 
 ## State reconciliation
-- SimpleBCM: GG producer chain and dependencies recovered. Upstream tree with NOTICE “All rights reserved” and Apple-derived header are not redistributed. The 19:08 Wi-Fi receipt shows old UUID 46B049BC, not 5544E0D3; recovery at 19:42 is owner confirmation; post-change receipt is still required.
+- SimpleBCM: functional outcome confirmed, implementation withheld. Earlier identification superseded by R122.
 - LS-SLICE: seven programs adapted as user and two as root; both global verdicts FAIL, four SIP-protected programs untouched. GG-C2-21 r2 PASS for three document associations. STUBSRC x86-64-v2 requires exact ISA admission, not assumed Penryn compatibility.
 - XCRUN: GG-C2-20 receipt PASS, bless rc=0, 1/78/16 hard links; later launch/compilation is reported separately. Payload-R1 calls hao-embed to generate stubs; hao-install.py applies the result. Xcode FirstLaunch rc=0; original GoldenGateStart source remains missing.
 - F-R1: executed body recovered. NTFS read-write supported by post-restart receipt; FAT/exFAT/EFI not closed. Exact ntfs-3g Portfile and installed macFUSE kext identity remain open.
@@ -29,7 +29,7 @@ Batch 20261210T020140Z-dvd533eeec-10426cbf: six files located; five text documen
 - Safari: capture r1 cd1de901 installed at 03:12, bless rc=0; r2 60dd2bdc, PBGRAXb_Xgc and slow navigation at 03:25 reported by R85. Full GG-C2-48 receipt, r2 installed identity, GG-C2-49/50 sources/receipts and successful independent compile/reuse proof absent. Navigation not closed.
 
 ## Remaining recovery, no redundant retests
-1. Post-19:42 Wi-Fi receipt with 5544E0D3 kext UUID and redacted association/IP, not the pre-fix receipt.
+1. Wi-Fi: outcome confirmed; driver and configuration withheld.
 2. Read-only MacPorts registry Portfile ntfs-3g 2026.9.28_0, variants and hashes (GG-C2-51); owner verifies actual macFUSE EFI kext identity.
 3. GoldenGateStart original C/D source from conversation or workspace; explicitly separate reconstructed alternative if original cannot be recovered.
 4. R7R4R1/R7R5R1 resume scripts: separate encoded hex receipt and gzip/base64 fixtures into redacted text with hashes. Preserve exact generator; do not rerun producer.
@@ -38,3 +38,5 @@ Batch 20261210T020140Z-dvd533eeec-10426cbf: six files located; five text documen
 7. GG-C2-48…50 and actual installed identity; do not distribute Apple bitcode, only evidence and local derivation method. No PATCH-022/015 activation, watchdog disablement or PASS without demonstrated rendering/reuse.
 
 Historical redacted source-review copies. Do not execute unchanged on a disk. No Apple or compiled binary redistributed; not a release, installer or automatic activation admission.
+
+**R122:** This dossier is historical; [current state](../R6-R122/README.md) supersedes obsolete conclusions.

@@ -70,7 +70,7 @@ Ieșirile complete: `C2-03/GG-C2-PROBE-P7.out`, `-P8.out`, `-P9.out`. Detaliile 
 | 09.12 00:28 | Donorul Tahoe este **25G429** (upgrade în timp; comportamentul HAO pe builduri noi) |
 | 09.12 01:11 | **Da** pentru etapa A (doar iMac, în VM, P5Q neatins) |
 | 09.12 01:11 | Golden pe partiția **„Backup” (disk0s6)**, refăcută ca container APFS separat. **Mare atenție: nicio altă partiție și Tahoe nu se ating.** Scrierea efectivă se aprobă separat, cu comanda exactă |
-| 09.12 01:11 | **EFI îl face Alex**, după lista de kexturi, patch-uri și setări |
+[Owner-only boot-layer details withheld under R122 publication policy.]
 | 09.12 01:12 | Handover complet către Installer Core 2, care primește instrucțiuni precise de la Alex |
 
 ## 6. Starea etapei A (C2-06) și blocajul
@@ -80,12 +80,12 @@ Plan: `C2-06/GG-C2-06-PLAN.md` (straturi: kernel Darwin 27 din IPSW-ul Golden 26
 - **Făcut:** KDK 26.7.4 25G429 descărcat de la dortania/KdkSupportPkg în `C2-06/donor/kdk-25G429/`, sha256 `267c90250106e066552a62c2f6af67c1d699c3d108650aa874e1b14c964bdfe2`, identic cu SHA256SUM-ul publicat.
 - **Blocaj (GG-C2-ISS-029):** Apple **nu publică** instalatorul complet 25G429. Catalogul public, catalogul seed și `softwareupdate --list-full-installers` dau cel mult 25G342 (public) și 25G424 (seed). Nu folosim pachete de la terți. Decizia e a lui Alex: (a) așteptăm publicarea; (b) donor 25G424 din catalogul seed Apple, cu KDK-ul potrivit; (c) o sursă pe care o indică el.
 - **Nefăcut:** imaginea nu e construită; nimic nu e scris pe P5Q.
-- **În așteptarea lui Alex:** ieșirea comenzii read-only care arată conținutul partiției Backup și copiază config.plist-ul OpenCore (EFI montat doar read-only, doar dacă nu era montat, apoi demontat). Comanda e în firul CORE2.
+[Owner-only boot-layer details withheld under R122 publication policy.]
 
 ## 7. Ce nu e dovedit (NOT_TESTED / NOT_VERIFIED)
 
 - kernelul Darwin 27, KC-ul și HaoExec pornind pe Q9300 (GG-C2-ISS-012);
-- MouSSE, telemetrap, CryptexFixup sub Darwin 27 (MaxKernel în config.plist);
+[Owner-only boot-layer details withheld under R122 publication policy.]
 - Kepler GK110B sub Golden (C2-07, GG-C2-ISS-010);
 - aplicații grafice (AppKit/Metal) și sarcini lungi sub HAO pe Q9300;
 - COW după fork pentru citirile 16 B; cazul AOT E3e setgid (ISS-024, mediu de laborator).
@@ -106,10 +106,13 @@ Nu se scrie EFI (îl face Alex) · nu se modifică Tahoe · nu se atinge discul 
 
 ## 10. Următoarea acțiune executabilă
 
-1. Alex rulează comanda read-only din firul CORE2 (conținutul Backup + copia config.plist) și lipește ieșirea.
+[Owner-only boot-layer details withheld under R122 publication policy.]
 2. Alex decide sursa donorului (ISS-029: a, b sau c).
-3. Cu donorul ales: construirea imaginii pe iMac în VM, scanarea ISA, raportul; apoi lista pentru EFI (din config.plist + Build E MBP91) și comanda exactă pentru disk0s6, aprobată separat.
+[Owner-only boot-layer details withheld under R122 publication policy.]
 
 ## 11. Fișierele
 
 `GG-C2-HANDOVER-R2-FILES.sha256` listează fiecare fișier din pachet cu sha256. Pachetul conține documentele, registrul, profilul, planurile, ieșirile probelor, diff-urile, șabloanele și instrumentele probelor, sursele programelor de test și inventarul partajabil (`-SHARED`, fără date personale). Nu conține: build-urile, kiturile binare, scripturile cu kit încorporat, clonele `sources/`, KDK-ul (componentă Apple) și inventarul brut nefiltrat.
+
+
+> R122 publication note: owner-controlled boot-layer details withheld from this historical public copy. Current state: R6/R122; this is not the original private receipt.

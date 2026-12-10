@@ -45,8 +45,8 @@ Probele P1–P9 au trecut pe P5Q (P9: 58/58). Detaliile sunt în R2, la secțiun
 | Asamblare | Build E R13 + Cryptex f6812d1a + HAO R4 cu libhao Penryn; System diferă de R13 doar în `usr/lib/hao` | `C2-06/E0/GG-C2-06-E0-ASAMBLARE.command`, `GG-E0-CORE2-MANIFEST.txt`, `payload.sha256`, `isa-scan-E0.tsv` |
 | Imagine | `GG-E0-CORE2.dmg` sha256 `af1eeea7…72ebb`; BootKC Darwin 27.2.0 | `kit/GG-E0-CORE2.dmg.sha256`, `kit/GG-E0-CORE2.system-files.sha256` |
 | Instalare | 09.12 03:28, doar pe disk0s6, identificat după UUID, nume, tip și mărime; celelalte partiții verificate identice după scriere | `kit/GG-C2-06-E0-INSTALL.sh` (`--check` / `--install TOKEN`) |
-| EFI | Kitul de kexturi și patch-uri pentru USER: IntelCommpage, HaoExec, NoAVX zlib, boot-args varianta A. **EFI-ul real e al lui USER.** | `GG-C2-06-EFI-E0-fragment.plist`, `GG-C2-06-EFI-LISTA.md`; zip-ul kitului are sha256 `e32dd3af…` |
-| Revenire la Tahoe | Se alege „P5Q” din meniul OpenCore; patch-urile Golden au MinKernel 27 | `GG-C2-06-E0-REVENIRE.md` |
+[Owner-only boot-layer details withheld under R122 publication policy.]
+[Owner-only boot-layer details withheld under R122 publication policy.]
 
 ### 2.3 Prima pornire: buclele rezolvate pe rând, fiecare confirmată de USER
 
@@ -55,7 +55,7 @@ Probele P1–P9 au trecut pe P5Q (P9: 58/58). Detaliile sunt în R2, la secțiun
 | ISS-034: login-ul nu se desenează | Procesele non-root nu pot încărca `/usr/lib/hao/libhao.dylib` (errno=13) | PATCH-008: modurile HAO aliniate la R4 (dirs 755, dylib 755, date 644); `kit/GG-C2-08-HAO-DIRS.sh` | CONFIRMAT 12:27 |
 | ISS-035: WindowServer cade | `-[_MTLFunctionInternal layouts]` în GeForceMTLDriver | PATCH-007: purtătorul `dss_shim` (MBP91 95be6e60) încarcă libGGMetalABIIngress; `kit/GG-C2-09-WS-CARRIER.sh` | CONFIRMAT 13:29 |
 | ISS-036: watchdog WindowServer | 40 s fără checkin cât compilează Metal NVIDIA | PATCH-006: planificatorul clasic ales înainte de detectarea GPU-urilor, pentru orice configurație; `kit/GG-C2-10-WS-SCHEDULER.sh`, surse în `ws-scheduler/c2` | CONFIRMAT 13:55: Golden ajunge la login |
-| ISS-033: USB 2 mort | Darwin 27 nu mai are pool-ul vm_lopage. Fără VT-d, EHCI (DMA pe 32 de biți) primește pagini peste 4 GB și dă Host System Error (USBSTS 0xf010/0xf014) | PATCH-009: OpenCore Kernel→Patch care trimite alocările ≤4 GB pe calea contiguă (max_pnum). Fragment r2 sha256 `3bd34410…`, validat cu ocvalidate | CONFIRMAT 16:47 |
+[Owner-only boot-layer details withheld under R122 publication policy.]
 
 ### 2.4 Scanare și diagnostic (doar citire)
 
@@ -95,12 +95,12 @@ Probele P1–P9 au trecut pe P5Q (P9: 58/58). Detaliile sunt în R2, la secțiun
 3. **ISS-038: discuri.**
    - ntfs-3g se instalează prin MacPorts.
    - Apoi se rulează `kit/GG-C2-12-FS-IMAC.sh`: F-R1 pentru FAT/exFAT, garda NTFS r3 și gg-ntfsd r3. fstab rămâne neatins. Are `--revert`.
-   - NTFS read-write mai cere kextul macFUSE în EFI-ul lui USER, după intrarea de pe MBP91 `GG-FSKIT-R2/MF/GG-OC-KernelAdd-macfuse.plist`.
+[Owner-only boot-layer details withheld under R122 publication policy.]
    - F-R1 ar trebui să permită și montarea EFI în Golden.
 4. **ISS-037: Wi-Fi.**
    - Dext-ul Apple AppleBCMWLAN ia placa (eșuează cu waitForAppleOLYHALDK 0xe00002c7, normal pentru 14e4:4xxx).
-   - Diagnosticul arată încărcată varianta SimpleBCM **upstream** (46B049BC).
-   - USER verifică în EFI că e varianta MBP91: SHA-256 al lui `Contents/MacOS/SimpleBCM` începe cu `1239cc0c`, UUID `5544E0D3`.
+Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.
+Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.
 5. **ISS-041: Safari.**
    - Calea căderii: RenderBox → `-[_MTLBinaryArchive initWithOptions:device:url:error:]` → `+[MTLLoader sliceIDForDevice:…]` → abort.
    - Garda de arhive din libhao_identity e încărcată în proces, dar nu prinde această cale pe 780 Ti.
@@ -115,7 +115,7 @@ Probele P1–P9 au trecut pe P5Q (P9: 58/58). Detaliile sunt în R2, la secțiun
 
 ## 5. Deciziile lui USER și regulile de lucru
 
-- **EFI-ul e al lui USER.** Claude dă fragmente și liste, nu scrie EFI-ul.
+[Owner-only boot-layer details withheld under R122 publication policy.]
 - Nu se modifică Tahoe, discul MBP91, OCLP sau PatcherSupportPkg.
 - Nu se falsifică CPUID și nu se elimină verificarea CPU.
 - Nu se publică nimic pe GitHub fără autorizare. Ramurile HAO Penryn sunt locale.
@@ -125,14 +125,14 @@ Probele P1–P9 au trecut pe P5Q (P9: 58/58). Detaliile sunt în R2, la secțiun
 - Pe țintă nu rămân urme (R-C2-01). Fiecare modificare are copie de rezervă și `--revert`.
 - Registrul și profilul se actualizează la fiecare intervenție. Probele nu sunt patch-uri.
 - Decizii din 09.12:
-  - Golden pe disk0s6, boot-args varianta A.
+[Owner-only boot-layer details withheld under R122 publication policy.]
   - 17:43: discurile se amână; întâi MacPorts și Xcode, apoi ntfs-3g.
   - 17:55: la activarea Xcode se aplică reparațiile de pictograme de pe MBP91.
 
 ## 6. Lecțiile MBP91 folosite în CORE2
 
 `LESSONS-FROM-MBP91.md` conține, între altele:
-- L-C2-E0-3: kexturile EFI per Darwin se iau din build-urile MBP91, nu din Tahoe.
+[Owner-only boot-layer details withheld under R122 publication policy.]
 - L-C2-E0-4: Darwin 27 presupune VT-d pentru DMA pe 32 de biți.
 
 Folosite efectiv în CORE2:
@@ -148,11 +148,14 @@ Folosite efectiv în CORE2:
 |---|---|
 | `/` | Acest handover, R1/R2, registru, profil, lecții, audit HAO, raport de fezabilitate |
 | `C2-00` … `C2-05` | Inventar, scanere ISA, probe P1–P9, diff-urile HAO Penryn (ca în R2) |
-| `C2-06` | Planul și lista EFI, scriptul de asamblare, manifestul și hash-urile E0, fragmentul EFI, revenirea, **kit/** (toate scripturile GG-C2-06…16 și fragmentul USB), sursele ws-scheduler (ref + c2) |
+[Owner-only boot-layer details withheld under R122 publication policy.]
 
 Nu sunt incluse:
 - imaginea (33 GB) și payload-ul binar;
-- kexturile EFI și config.plist-ul lui USER;
+[Owner-only boot-layer details withheld under R122 publication policy.]
 - binarele Apple.
 
 Ce intră în pachetul privat de dovezi: rapoartele brute de scanare, diagnostic, unelte și copiere, plus jurnalele.
+
+
+> R122 publication note: owner-controlled boot-layer details withheld from this historical public copy. Current state: R6/R122; this is not the original private receipt.

@@ -1,731 +1,732 @@
 {
- "id": "GG-C2-PATCH-REGISTRY",
- "label": "CORE2",
- "revizie": "R32",
- "data": "2026-12-09T18:20+02:00",
- "decizie": "GG-HARDWARE-PROFILES / GG-PATCH-REGISTRY (Alex, 06.12.2026), separat de MBP91 (Alex, 08.12.2026)",
- "profil": "GG-C2-HARDWARE-PROFILE.json (GG-PC-P5Q-Q9300-GTX780Ti R1)",
- "stare_fizica": {
-  "tinta": "REDACTED_HOST",
-  "os": "macOS Tahoe 26.7.4 (25G422), OCLP 3.0.0 / PSP 2.0.9",
-  "golden_instalat": false,
-  "modificari_pe_tinta": "niciuna din partea GG (doar citire); 5 rapoarte .ips lăsate de colectorul R1, șterse cu GG-C2-CLEANUP-R2 (deleted=5 remaining=0, PASS, 08.12 19:25)"
- },
- "fundatie": {
-  "hao_runtime": "lythka/hao-runtime@e0422273b6c78d35b065c903c2342cb3205b5286",
-  "hao_runtime_head": "d25585f7d4ad1215953fc0ee2fe9876c339e5944 (fără schimbări CPU față de e0422273)",
-  "hao_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
-  "hao_assets": "d2025cd5da2050cc73a6198ef7130ec4a413ec15",
-  "goldengate_hao": "StefanAlMare/GoldenGate-HAO@49ac0da431a0dd79bfed398d135d5d94f94e0a13 (golden-gate/mbp91-stage-1)",
-  "respins": "hao-runtime 980aaf25: nu există public (NOT_VERIFIED)"
- },
- "probleme": [
-  {
-   "id": "GG-C2-ISS-001",
-   "titlu": "Poarta CPU HAO refuză Penryn",
-   "cauza": "main.c cpu_profile_missing cere SSE4.2, POPCNT, AVX",
-   "stare": "ADRESAT de GG-C2-PATCH-001: pe P5Q runtime-ul v2 refuză corect (T1), profilul Penryn pornește (T2) — P5Q 08.12.2026 19:39:40 (17:39:40Z): SUMAR pass=7 fail=0, RESULT P1 PASS (rulat de Alex, ieșire lipită în fir: doar SUMAR/RESULT/end_utc; linia ZERO_TRACES nevăzută, se reverifică automat la începutul probei P2)",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-002",
-   "titlu": "JIT emite CRC32 (SSE4.2)",
-   "cauza": "jit.c:1847, CRC32CB/CH/CW/CX",
-   "stare": "CALIFICAT PE P5Q (P2, 08.12 20:02): CRC32C merge la interpretor pe Q9300 (T1 cere jit_sse42_declined>=1); P3 mută regula în emițător (sistemic)",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-003",
-   "titlu": "JIT emite PCMPGTQ (SSE4.2)",
-   "cauza": "18 locuri în 13 funcții (vcmpgt, SIMD .2D, FP16)",
-   "stare": "CALIFICAT PE P5Q (P2): PCMPGTQ niciodată emis pe Q9300; P3: regula în emițător acoperă orice cale; costul de performanță: GG-C2-ISS-019",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-004",
-   "titlu": "Atomicitate 16 B prin movdqa fără garanție pe Penryn",
-   "cauza": "a64_interp.c ld128/st128_atomic, jit.c pair128 și LDP pe SP",
-   "stare": "INTERPRETOR (P1) și JIT (P2) CALIFICATE PE P5Q: perechile X prin cmpxchg16b, atomic16 și oracolul upstream atomic16 PASS pe Q9300; emisia inline = GG-C2-ISS-016",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-005",
-   "titlu": "Cache-urile AOT nu înregistrează baza x86-64-v2",
-   "cauza": "aot.h cpu_profile ține doar biții opționali",
-   "stare": "Penryn: v10 refuzat explicit în GG-C2-PATCH-001; reparație sistemică: format v11 cu biți de bază (C2-04)",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-006",
-   "titlu": "libhao compilat cu -march=x86-64-v2",
-   "cauza": "Makefile ARCH",
-   "stare": "REZOLVAT ÎN PROBĂ: libhao -march=penryn rulează pe Q9300 (P1 PASS); scanner ISA 0 negardate",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-007",
-   "titlu": "Componentele native Build E (libhao_identity, GG-METAL-KEPLER) compilate v2",
-   "cauza": "build.log / Construire.command",
-   "stare": "REZOLVAT (C2-05, 09.12): inventarul a 3242 de binare x86_64 din Build E găsește componentele GG native curate pentru Penryn (adaptor, ingress, garda WS, identity r4, gg-win); singura neadaptată era libhao, adaptată prin GG-C2-PATCH-005 (P9 PASS)",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-008",
-   "titlu": "SDK macOS 27 nelegabil pe Intel (tbd fără x86_64)",
-   "cauza": "MacOSX27.2.sdk .tbd arm64e-only",
-   "stare": "OCOLIT: shim de laborator C2-01/shim (O_CLOFORK, _dyld_get_dlopen_image_header) cu SDK 26.5; nu pentru release",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-009",
-   "titlu": "Colectorul R1 a lăsat rapoarte .ips pe țintă",
-   "cauza": "copiii SIGILL ai sondei R1 au ajuns la ReportCrash; filtrul CLEANUP-R1 nu știa că .ips escapă \"/\" și maschează căi",
-   "stare": "REPARAT: CLEANUP-R2 PASS (5/5 șterse); sonda R2 fără rapoarte; regula R-C2-01",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-010",
-   "titlu": "Reutilizarea reparațiilor Kepler R4 pe GK110B",
-   "cauza": "R4 dovedit pe GK107 (GT 650M)",
-   "stare": "NOT_TESTED (C2-07, după fundație)",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-011",
-   "titlu": "Donor Golden 25G342 vs Tahoe P5Q 25G422",
-   "cauza": "rețetele cer requires.donor 25G342",
-   "stare": "DECIS de Alex 09.12 00:28: donorul este 25G429; vezi GG-C2-ISS-029 pentru sursa instalatorului",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-012",
-   "titlu": "Kernel Darwin 27 / KC / HaoExec pe Penryn",
-   "cauza": "fundație nativă",
-   "stare": "NOT_VERIFIED (HaoExec compilat -mkernel, bază x86-64); include: încărcarea MouSSE + telemetrap (plasa de siguranță SSE4.2/POPCNT pentru codul Apple x86_64) pe kernelul Golden, NOT_VERIFIED (EFI, Alex)",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-013",
-   "titlu": "LDXP pe pagină read-only sub cmpxchg16b",
-   "cauza": "cmpxchg16b scrie",
-   "stare": "REZOLVAT ÎN P2 (laborator): citirea cmpxchg16b pe pagină fără drept de scriere e recuperată în on_fault și citită în 2×8 B; ro16 și oracolul upstream PASS pe iMac cu căile Penryn; CALIFICAT PE P5Q (P2 T4 ro16, JIT și interpretor, 08.12 20:02)",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-014",
-   "titlu": "Defect latent P1: LDP/LDXP aliniat din memorie read-only cade sub cmpxchg16b",
-   "simptom": "SIGBUS la citirea unei perechi dintr-o tabelă constantă (__TEXT) în interpretorul P1",
-   "cauza": "cmpxchg16b scrie; P1 nu trata pagina read-only (testele P1 citeau doar memorie scriibilă)",
-   "stare": "REPRODUS pe iMac cu P1 (08.12 19:52, gg_c2_guest_ro16), REPARAT ÎN P2 (laborator); raportul de crash local șters; CALIFICAT PE P5Q (P2 T4 ro16, JIT și interpretor, 08.12 20:02)",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-015",
-   "titlu": "Riscuri reziduale ale citirii 16 B pe Penryn",
-   "cauza": "(a) context care nu poate lua faultul (handler hao, SIGSEGV/SIGBUS mascate): citire 2×8 B, numărată unsafe_plain; (b) pagină reținută ca read-only, demapată și refolosită scriibil de cod nativ (golirea acoperă doar schimbările VM ale ghestului); (c) cmpxchg16b murdărește paginile COW la citire",
-   "stare": "DOCUMENTAT; măsurat prin HAO_GG_C2_STATS; liniile de statistici ale P2 de pe P5Q nu au fost lipite (NOT_VERIFIED), P3 le afișează din nou",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-016",
-   "titlu": "Performanța JIT Penryn: perechile X (LDP/STP) prin helper",
-   "cauza": "P2 alege corectitudinea: fiecare LDP/STP de registre X merge la interpretor",
-   "stare": "REZOLVAT, CALIFICAT PE P5Q (P8 09.12 00:12): bench pe Q9300 fib(27)×3 90,7 -> 23,6 ms, copiere LDP/STP 239 -> 95 ms; 0 citiri rupte; 2 fault-uri read-only recuperate în cele 42 de programe",
-   "patch": "GG-C2-PATCH-004",
-   "reparatie": "Sistemică, în emițătorul JIT pentru toate LDP/STP de registre X (bază registru, bază SP, pre/post-index): pair128_cas emite lock cmpxchg16b direct în codul tradus. Store: buclă CAS. Load: CAS cu 0/0; dacă pagina nu se poate scrie, fault-ul e recuperat de hao_gg_c2_ldp_fault (on_fault) în două citiri simple, iar pagina intră în tabela de pagini read-only comună cu interpretorul (hao_gg_c2_ro_page). Unde fault-ul nu poate fi luat (handler de semnal rulat de HAO, SIGSEGV/SIGBUS blocate, probe_off), load-urile non-SP citesc două jumătăți, ca interpretorul. Adresă nealiniată: două accese simple (nu există atomicitate LSE2 de cerut)",
-   "dovezi": "iMac cu setul Penryn (build TEST_SWITCHES, HAO_CPU_FEATURES=0), ghestul bench cu 3 repetări: fib(27) 26 -> 9 ms (caracteristicile iMac-ului: 1,9), copiere LDP/STP 80 -> 32 ms (5,1); sarcina Swift 283 -> 215 ms; jit_declined=0; oracle atomic16: 0 citiri rupte în 238 M + 163 M load-uri (cursa SKIP: cititorul mai rapid decât scriitorul), 1 fault read-only recuperat în cod tradus; pair16 PASS (JIT, interpretor, features host și 0); ro16 PASS; cele 41 de programe P6 identice prin JIT, interpretor și AOT; profilul Ivy neschimbat (75 de obiecte, 0 diferențe de cod)"
-  },
-  {
-   "id": "GG-C2-ISS-017",
-   "titlu": "Garda Penryn era punctuală (P2): marcaj pe pcmpgtq + refuz CRC32 într-un singur translator",
-   "cauza": "o emisie nouă (upstream sau GG) de SSE4.2/AES/PCLMUL/AVX ar fi trecut neobservată; pe P5Q MouSSE ar fi emulat-o tăcut (~740 ns/instrucțiune), fără cădere",
-   "stare": "REZOLVAT SISTEMIC ÎN P3, CALIFICAT PE P5Q (08.12 20:20): T1/T4 cer emit_unguarded=0, T6 jit_vector 0 nepotriviri de rezultat pe Q9300",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-018",
-   "titlu": "Testul upstream tests/aot/cpu_profile.c afirmă că CRC32C nu merge niciodată la helper",
-   "cauza": "invariant valabil doar pentru gazde x86-64-v2; profilul Penryn îl schimbă intenționat",
-   "stare": "REZOLVAT (C2-04): varianta Penryn gg_c2_cpu_profile_lab.c PASS pe iMac și pe P5Q (P5 T7, 08.12 20:51)",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-019",
-   "titlu": "Performanță: lowering-urile care folosesc pcmpgtq merg integral la interpretor pe Penryn",
-   "cauza": "jit_vector cu setul Penryn: 56824 aserțiuni de rutare (conversii FCVTZS/SCVTF .2D, aritmetică half, coada de întregi cu CMGT .2D); rezultatele sunt corecte (0 nepotriviri), doar lente",
-   "stare": "REZOLVAT, CALIFICAT PE P5Q (P8): jit_vector pe Q9300 0 nepotriviri, rutări 1028 (înainte 56824), 89 s; CMGT .2D 2,8 -> 0,6 ms",
-   "patch": "GG-C2-PATCH-003",
-   "reparatie": "Sistemică: toate emisiile pcmpgtq ale JIT-ului trec prin vpcmpgtq, care fără SSE4.2 construiește comparația semnată pe 64 de biți din SSE2 (semnul lui select(d^s, s, s-d), psrad 31, pshufd 0xF5), cu un registru xmm împrumutat prin hao_cpu.gg_xtmp. Se aplică tuturor lowering-urilor care foloseau pcmpgtq (CMGT/CMGE/CMLT .2D, conversii, coada de întregi), nu doar CMGT. SSE4.1 nu are pcmpgtq, deci varianta SSE2 e cea corectă pentru Q9300",
-   "dovezi": "iMac cu setul Penryn: jit_vector 0 nepotriviri, aserțiuni de rutare 56824 -> 1028; pair16 secțiunea cmp (46225 de cazuri, semnătura 0xdf7553106c8ef1d1) PASS; CMGT .2D 1,4 -> 0,2 ms (bench, 3 repetări)"
-  },
-  {
-   "id": "GG-C2-ISS-020",
-   "titlu": "Un test upstream (tests/host/jitlock.c, verificarea sigs) oprește intenționat un proces copil cu SIGABRT",
-   "cauza": "refuzul moștenit al unui callback după fork trebuie să fie fatal; ReportCrash scrie un .ips chiar dacă testul trece (văzut pe iMac 08.12 20:23–20:26, rapoartele locale șterse)",
-   "stare": "TRATAT ÎN PROBA P4, CONFIRMAT PE P5Q (08.12 20:29: RESULT P4 PASS cere leftovers=0)",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-021",
-   "titlu": "Statisticile Penryn (HAO_GG_C2_STATS) citeau mediul cu getenv, în afara instantaneului de pornire",
-   "cauza": "găsit de suita upstream tests/aot/run.sh (J2) pe build-ul Penryn: regula HAO e că niciun switch nu se citește în afara instantaneului și a regulilor de tier",
-   "stare": "REPARAT SISTEMIC (C2-04, e1bb0f6): citit în opts.c odată cu instantaneul, listat ca switch de diagnostic; J2 PASS pe iMac; calificat pe P5Q odată cu P5 (20:51)",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-022",
-   "titlu": "Cod compilat fără HAO_PROFILE_PENRYN și legat de libhao Penryn ar dimensiona xbuf fără câmpul need",
-   "cauza": "scripturile upstream de test compilează unele programe fără define-ul profilului; encoderul ar scrie după structură (corupere tăcută)",
-   "stare": "REPARAT SISTEMIC (C2-04): inițializatorii xbuf au alt nume în profilul Penryn, deci un asemenea program nu se mai leagă; variantele de laborator cer explicit -DHAO_PROFILE_PENRYN; calificat pe P5Q odată cu P5 (20:51)",
-   "patch": "GG-C2-PATCH-001"
-  },
-  {
-   "id": "GG-C2-ISS-023",
-   "titlu": "Calea temporară a probelor nu era canonică (TMPDIR se termină cu „/”, deci „//”)",
-   "cauza": "regulile de încredere HAO refuză căile cu „//” sau prin symlink; testul de politică AOT a picat 2 verificări în autotestul P5",
-   "stare": "REPARAT ÎN PROBA P5, CONFIRMAT PE P5Q (P5 T6 policy PASS, 20:51)",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-024",
-   "titlu": "Suita upstream AOT, cazul E3e (program setgid): pică pe iMac în laborator",
-   "cauza": "„arch: … isn't executable” pe directorul de lucru; pică identic și pe build-ul Ivy, deci nu ține de profilul Penryn",
-   "stare": "NOT_VERIFIED (mediu de laborator); neinclus în P5",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-025",
-   "titlu": "Două cazuri upstream ObjC pică pe iMac și cu runtime-ul upstream Ivy (nu țin de Penryn)",
-   "cauza": "objcmeta cu biblioteca slabă lipsă (superclasă din ea): abort „Attempt to use unknown class”; blocks2 secțiunea 5: SIGSEGV în objc_opt_respondsToSelector (CoreFoundation _DescriptionWithStringProxyFunc). Identic pe build-ul Ivy e0422273 și pe Penryn, pe macOS 26.7.3 Intel; upstream le califică pe Apple silicon/Rosetta cu macOS 27",
-   "stare": "PARȚIAL REZOLVAT 08.12 21:45: blocks2 secțiunea 5 era tot GG-C2-ISS-026 (iMac x86_64h): cu 730f6a4 trece pe iMac (rc=0, ieșire completă), pe upstream Ivy tot SIGSEGV; rămâne objcmeta cu biblioteca slabă lipsă (abort „Attempt to use unknown class” și cu 730f6a4): NOT_VERIFIED, upstream, nu Penryn; excluse din P6",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-026",
-   "titlu": "P6 pe P5Q 41/42: objcmeta linia 137 diferită; eroarea era în referința de pe iMac, nu pe Core 2",
-   "cauza": "iMac-ul (i9-9900K) încarcă dyld_shared_cache_x86_64h (Haswell+). Acolo -[__NSCFString appendFormat:] (CoreFoundation+0x5e273, 25G342) salvează zona XMM a va_start cu vmovaps (VEX, c5 f8 29), iar decodorul varsniff din HAO upstream recunoștea doar movaps/movapd (0f 29). Metoda nu era tratată ca variadică, iar argumentele ghestului se pierdeau: [0 0.0 0] în loc de [b 2.5 3]. P5Q (Penryn) încarcă cache-ul x86_64 generic (non-AVX2, CryptexFixup), unde prologul e în forma clasică: P5Q a scris corect",
-   "reparatie": "Sistemică, în decodorul comun de prologuri variadice (src/varsniff.c: forma VEX c5/c4 a lui vmovaps/vmovapd, înainte și după testb %al), pentru toate funcțiile și metodele variadice native; commit local 730f6a4 (GG-C2-PATCH-002)",
-   "dovezi": "iMac: cu 730f6a4, objcmeta scrie exact linia de pe P5Q (JIT și interpretor, Ivy și Penryn). Referința regenerată integral (41 de programe): s-a schimbat doar objcmeta.ref.out, linia 137. Autotest P6 cu kitul corectat: 42/42, ZERO_TRACES_PASS",
-   "impact": "Doar gazdele care încarcă cache-ul x86_64h (Haswell și mai noi, aici iMac-ul de laborator). P5Q și MBP 9,1 (Ivy Bridge) încarcă cache-ul x86_64 generic, deci nu sunt afectate",
-   "stare": "REZOLVAT în laborator (referință corectată); P6 reevaluat PASS pe P5Q",
-   "patch": "GG-C2-PATCH-002"
-  },
-  {
-   "id": "GG-C2-ISS-027",
-   "titlu": "Performanță (opțional): perechile pe SP rămân cu lock cmpxchg16b",
-   "cauza": "Revizia 2 păstrează atomicitatea LSE2 strictă și pentru LDP/STP pe stivă; pe iMac (cuvânt Penryn) apelurile rămân ~4,5x față de calea cu ATOM16 (fib 9 vs 1,9 ms)",
-   "stare": "DESCHIS (performanță, nu corectitudine): relaxarea pe SP e o decizie de politică (stiva e a firului, dar poate fi citită de alt fir); de evaluat doar dacă aplicațiile reale o cer",
-   "patch": null
-  },
-  {
-   "id": "GG-C2-ISS-028",
-   "titlu": "C2-05: libhao-ul Golden (și variantele lui, ex. GENRES-BARE pentru AirDrop) e construit pe profilul Ivy",
-   "cauza": "Inventarul C2-05 (C2-05/GG-C2-05-INVENTAR.md): libhao-GENRES-BARE-r1 are SSE4.2 43/5 și POPCNT 3/3; restul componentelor GG native din Build E (adaptor, ingress, WS guard, identity r4, gg-win) sunt curate pentru Penryn",
-   "stare": "REZOLVAT, CALIFICAT PE P5Q (P9, 09.12 01:00–01:06, pass=58 fail=0, ZERO_TRACES_PASS)",
-   "patch": "GG-C2-PATCH-005"
-  },
-  {
-   "id": "GG-C2-ISS-029",
-   "titlu": "Instalatorul complet Tahoe 26.7.4 (25G429) nu e publicat de Apple",
-   "detalii": "09.12 01:20: catalogul Apple (public, 27 și seed) și softwareupdate --list-full-installers pe iMac oferă cel mult 25G342 (public) și 25G424 (seed); 25G429 lipsește. KDK-ul 25G429 e public (dortania/KdkSupportPkg, publicat 08.12) și descărcat: C2-06/donor/kdk-25G429, sha256 267c90250106e066552a62c2f6af67c1d699c3d108650aa874e1b14c964bdfe2 = SHA256SUM-ul publicat. Pachete de la terți (ex. betaprofiles) nu se folosesc.",
-   "stare": "DEPĂȘIT: directiva GG-C2-06-ASSEMBLY-R1 fixează donorul 25G342 (Build E); 25G429 rămâne doar Tahoe-ul de lucru al P5Q",
-   "strat": "FUNDAȚIE (donor)"
-  },
-  {
-   "id": "GG-C2-ISS-030",
-   "titlu": "Un singur EFI pornește Tahoe și Golden: boot-args Golden (amfi_get_out_of_my_way=1, amfi_force_policy=8, auxKCAtBoot=false) sunt globale",
-   "strat": "EFI (al lui Alex)",
-   "stare": "DECIS (varianta A, aleasă la cererea lui Alex 09.12): boot-args + amfi=0x80 amfi_force_policy=8 auxKCAtBoot=false, valorile Golden de pe MBP91; condiție: --check pe P5Q confirmă zero kexturi aux în Tahoe"
-  },
-  {
-   "id": "GG-C2-ISS-031",
-   "titlu": "Kextul AppleFSCompressionTypeZlib din Golden 26B131 (a837f207) conține instrucțiuni AVX (ymm)",
-   "strat": "kernel / EFI",
-   "stare": "TRATAT în EFI: NoAVXFSCompressionTypeZlib-AVXpel-Tahoe rămâne fără MaxKernel și pentru Golden; încărcarea sub Darwin 27.2.0 NOT_VERIFIED",
-   "dovada": "C2-06/E0/isa-scan-E0-kexts.tsv"
-  },
-  {
-   "id": "GG-C2-ISS-032",
-   "titlu": "Verificarea post-instalare a comparat EFI-ul în două formate (fișiere vs partiție), după ce asr l-a demontat",
-   "strat": "script instalare",
-   "stare": "REPARAT sistemic în GG-C2-06-E0-INSTALL.sh: EFI amprentat mereu pe fișiere, montat doar-citire temporar"
-  },
-  {
-   "id": "GG-C2-ISS-033",
-   "titlu": "Prima pornire Golden pe P5Q: buclă AppleUSBEHCI (USBSTS 0xf010/0xf014 = Host System Error, controller oprit) pe USBE@fa000000",
-   "strat": "USB ICH10 EHCI / IOUSBHostFamily 27.x",
-   "cauza_probabila": "Tahoe P5Q rulează stiva USB Monterey 12.6.2 a OCLP (Legacy USB 1.1: IOUSBHostFamily în /Library/Extensions + UHCI/OHCI); Golden are doar IOUSBHostFamily 1.2 nativ 27.x, fără UHCI, al cărui EHCI dă eroare DMA pe ICH10",
-   "stare": "REPARAT ȘI CONFIRMAT de Alex 09.12 16:47 (USB 2 merge cu PATCH-009 în EFI)",
-   "fapte_noi_09_12": "(1) Alex 13:58: în Golden nu merge nimic pe porturile USB 1/2 ale ICH10; tastatura și mausul merg doar pe placa FL1100 (XHCI). (2) IOUSBHostFamily, AppleUSBEHCI și AppleUSBEHCIPCI din Golden au exact UUID-urile celor încărcate în Tahoe pe P5Q (49D040EF, 29A411CB, 90F69379) și ale celor native de pe iMac 25G342: Tahoe folosește driverul EHCI nativ, nu copia OCLP 12.6.2 din /Library/Extensions (încărcată nu e). (3) Tastatura G213 și mausul SteelSeries sunt full-speed în spatele unui hub USB 2.0 (VIA) pe EHCI fd000000, deci pentru ele nu e nevoie de UHCI. (4) Pe MBP91 Golden EHCI funcționează (AppleUSBEHCIPCI=2, hub-uri, 22 porturi de hub; GG-E-Stare-Fizica-READONLY-20261204). Concluzie: driverul nu e cauza; diferența e de platformă (kernelul Golden pe ICH10/P45/BIOS legacy, sau intrările OpenCore filtrate după versiunea kernelului). Ipoteza „stiva USB legacy ca în Tahoe” cade.",
-   "cauza_09_12": "DOVEDITĂ prin diff binar: Darwin 27 a scos pool-ul de memorie joasă (vm_lopage_*, vm_page_grablo există în kernelul Tahoe, lipsesc din kernelul Golden 037E7B86). În IOKernelAllocateWithPhysicalRestrict, Tahoe pune KMA_LOMEM (orl $0x1000) pentru alocări necontigue cu maxPhys ≤ 4 GB; Golden face alocare obișnuită, fără limită. P5Q (P45, fără VT-d) dă EHCI-ului (DMA pe 32 de biți) pagini peste 4 GB → Host System Error (USBSTS 0xf010/0xf014, 74 linii în scan). MBP91 merge pentru că are VT-d (AppleVTD=1). FL1100 (64 de biți) merge.",
-   "reparatie_propusa": "PATCH-009 (EFI, Alex): Kernel→Patch kernel 27.2.0, Find mascat unic în kernel și în BootKC E0 (offset KC 0x8c135f): je → nop în ramura ≤4 GB; alocarea trece pe drumul kmem_alloc_contig cu max_pnum (folosit deja de Golden pentru limite >4 GB). Fragment: C2-06/E0/kit/GG-C2-12-USB-LOWDMA.fragment.plist. Sistemic: orice dispozitiv cu DMA pe 32 de biți fără VT-d, nu doar USB."
-  },
-  {
-   "id": "GG-C2-ISS-034",
-   "titlu": "Golden pe P5Q nu desenează login-ul: procesele non-root (iconservicesd, hidd, softwareupdated, nsurlsessiond, secinitd, appleh13camerad; probabil și WindowServer) mor la lansare: dyld 'Library not loaded: /usr/lib/hao/libhao.dylib (errno=13)'",
-   "cauza": "directoarele /usr/lib/hao, definitions și if au mod 700 în R13 (constructor) și au fost moștenite în E0; referința R4 de pe MBP91 are 755. Verificările E0 comparau conținutul (sha), nu și modurile directoarelor.",
-   "strat": "imagine E0 / System",
-   "stare": "REPARAT și confirmat: după 755 nu mai apar rapoarte errno=13 (pornirea 09.12 12:27)",
-   "dovezi": "rapoarte/loguri-golden.tgz: 77 rapoarte .ips, toate 'Library missing' errno=13"
-  },
-  {
-   "id": "GG-C2-ISS-035",
-   "titlu": "Golden pe P5Q: WindowServer cade la crearea dispozitivului Metal: -[_MTLFunctionInternal layouts] unrecognized selector în GeForceMTLDriver (CoreDisplay::CreateMetalDevice)",
-   "legatura_MBP91": "identic cu GG-ISS-042 (pipeline GeForce când adaptorul ABI nu e activ în proces); pe MBP91 WindowServer trece prin ingress-ul SLXServer + adaptorul libGGMetalABI, construite și admise pentru profilul MBP9,1 (HD4000 + GT650M)",
-   "cauza_de_fond": "Compoziția E0 = R13 + doar /usr/lib/hao și /usr/libexec/hao. Comparația completă a System MBP91 (meta-ref R3, 520.942 intrări) cu R13 (520.286, citit fără root) arată o singură diferență de fundație în afara /usr/lib/hao: /usr/lib/dss_shim.dylib = purtătorul WindowServer (R13 + un LC_LOAD_DYLIB spre libGGMetalABIIngress, 95be6e60, Login-ABI R3R2 03.12). Fără el ingress-ul nu se încarcă, adaptorul Metal (BAC8CC00, admis pentru Metal 48f171cd + GeForceMTLDriver 8eca20a6, aceleași pe P5Q) nu se pregătește, iar GeForceMTLDriver cade (ISS-042). Restul diferențelor: 95 shim-uri xcrun în /usr/bin (stratul XCRUN, nu fundație) și artefactul bless din CoreServices. Directoarele doar-root (Templates/Data, DefaultLocalDB, authserver/tools): NOT_VERIFIED.",
-   "stare": "REPARAT pe P5Q 09.12 13:25 (GG-C2-09-WS-CARRIER PASS). CONFIRMAT la pornirea de la 13:29 (03:29 ora Golden, PST): fără crash layouts; în jurnalul Golden ingress-ul rulează în WindowServer (GG_E_R4_NATIVE ingress=SLXServer, PREPARED before native graphics) și adaptorul e pregătit (GG_E_R4_ABI PREPARED, RENDER/COLOR_CONVERTED); Alex vede sigla și bara de progres",
-   "dovezi": "WindowServer-2026-12-09-022755.ips (+.000), loguri-golden.tgz 12:35; rapoarte/delta-System-MBP91R3-vs-R13.txt; loguri-golden.tgz 13:34 (jurnal Persist/Special decodat: markeri GG_E_R4_*)"
-  },
-  {
-   "id": "GG-C2-ISS-036",
-   "titlu": "Golden pe P5Q: WindowServer oprit de watchdog (40 s fără checkin pe firul principal) cât așteaptă compilatorul Metal NVIDIA; buclă sigla+bară / verbose, fără repornire",
-   "strat": "gfx-legacy-metal / planificatorul compilatorului Metal 27 (Metal 48F171CD) + GeForceAIRPlugin 3802",
-   "legatura_MBP91": "identic cu Build E MBP91 înainte de Scheduler-HAO (04.12 01:37/01:38: hang în MTLCompilerScheduler::buildRequest, modern, backend GeForce real). Reparația MBP91 = ingress-ul alege planificatorul clasic (MTL_COMPILER_SCHEDULER_VERSION=0, calea MTLLegacyXPCCompilerConnection folosită de Build D reușit), activ în R4 c79544cf",
-   "cauza_de_fond": "În c79544cf alegerea planificatorului clasic (select_native_scheduler) e apelată doar după discover_gpus(), care cere exact 1 GPU Intel + 1 NVIDIA (cache-ul per GPU al MBP91). P5Q are un singur GPU, deci ramura nu rulează: în jurnalul Golden lipsesc GG_E_GPU_CACHE și GG_E_MTL_SCHEDULER. WindowServer rămâne pe planificatorul modern: firul principal așteaptă (MTLCompilerConnectionQueue → turnstile MTLCompilerService) în spatele unei compilări GeForceAIRPlugin_real lungi; cadrele Metal din WindowServer sunt +0x1ba61f…+0x1bb7bc, lângă constructorul modern +0x1b96b4, niciunul în zona clasică +0x13caf0. Compilarea e pur CPU (cadrele kernel = întreruperea de eșantionare; GeForceAIRPlugin_real, libLLVM 3802 și MTLCompilerService au 0 POPCNT/SSE4.2/AVX, deci fără capcane MouSSE). Pe MBP91 aceeași compilare (PBGRAXb_Xgc) dura 46,9 s pe Ivy Bridge; pe Penryn mai mult; la fiecare watchdog instanța MTLCompilerService a WindowServer-ului moare odată cu el, deci cache-ul nu se umple niciodată.",
-   "dovezi": "WindowServer-2026-12-09-032947.ips, -033039.ips (OS_REASON_WATCHDOG); WindowServer_2026-12-09-032958 și -033048 .userspace_watchdog_timeout.spin (MTLCompilerService [321] 1468→3072 MB, [437] 65 MB, 100% CPU în 36EE0C92+0x2b1a9…0x2b2d8); GG-FACETIME-R1/provenienta-ingress/Scheduler-HAO-src/Candidate-receipt.json; GoldenGate-E-CacheGPU-20261204-0132.json",
-   "stare": "REPARAT și CONFIRMAT: după GG-C2-10 (13:47:42) Golden ajunge la login pe P5Q (Alex, 13:55: imagine, pare accelerată). Accelerarea Metal: NOT_VERIFIED până la scanul GG-C2-11"
-  },
-  {
-   "id": "GG-C2-ISS-037",
-   "titlu": "Golden pe P5Q: Wi-Fi nefuncțional (iconița cu bare tăiate); placa Fenvi BCM94360 14e4:43a0 în spatele punții 1E.0 → PLX PEX8112",
-   "strat": "Wi-Fi Broadcom / SimpleBCM (EFI, domeniul lui Alex)",
-   "fapte": "Tahoe P5Q: SimpleBCM 1.2.1 upstream (UUID 46B049BC) încărcat, BCM4360 conectat. SimpleBCM upstream 1.2.1/1.2.2 are profilul GoldenGate construit pe 26B123 (IOSkywalkFamily BAC5AA66, IO80211Family FCFF2E2C). Golden E 26B131 are familiile Tahoe ale donorului 25G342 (IOSkywalkFamily A6EDB8DB, IO80211Family 4C2B4969, IOPCIFamily 227771C6), aceleași ca pe MBP91. Construcția MBP91 ~/Desktop/SimpleBCM-1.2.1-MBP91-h1vcxmpe (sha 1239cc0c4ee57fec, UUID 5544E0D3) are profilul GoldenGate făcut din BootKC-ul real 26B131 plus Sonoma/Sequoia/Tahoe, iar lista de cipuri din Bridge.cpp include 0x43A0. Patch-ul OC IOPCIFamily (Sonoma, fără MaxKernel) găsește octeții și în IOPCIFamily-ul Golden (identic cu Tahoe). HAOWiFiBridge 0.1.2 e dezactivat pe MBP91 de Alex (fără efect practic).",
-   "cauza_probabila": "în FU e (probabil) SimpleBCM-ul upstream din Tahoe, al cărui profil Golden (26B123) nu se potrivește cu familiile din Golden E; NOT_VERIFIED până la scanul GG-C2-11 (kmutil showloaded + jurnalul kernelului)",
-   "reparatie_propusa": "în EFI (Alex): construcția MBP91 SimpleBCM 1.2.1-MBP91 (1239cc0c) în locul celei upstream; acoperă și Tahoe, deci o singură intrare. Variantă prudentă: păstrat SimpleBCM-ul actual cu MaxKernel 25.99.99 și adăugat cel MBP91 ca SimpleBCM-Golden.kext cu MinKernel 27.0.0. Fără construcție nouă, fără identitate nouă.",
-   "stare": "DESCHIS: nici varianta MBP91 a SimpleBCM nu pornește Wi-Fi-ul pe P5Q (Alex 16:47); diagnostic GG-C2-13",
-   "fapte_diag13": "17:25: kmutil arată tot SimpleBCM upstream 46B049BC (nu varianta MBP91 5544E0D3) → înlocuirea din EFI nu a ajuns în pornire. Dext-ul Apple AppleBCMWLAN (IOPCIMatch 0x400014e4&0xf000ffff) ia placa ARPT și cade (waitForAppleOLYHALDK 0xe00002c7), la fel ca pe orice placă 14e4:4xxx."
-  },
-  {
-   "id": "GG-C2-ISS-038",
-   "titlu": "E0 CORE2 nu conține rezolvările MBP91 pentru sistemele de fișiere: exFAT/FAT (F-R1), NTFS read-write (gg-ntfsd r3 + ntfs-3g + macFUSE), garda NTFS (ggntfs.fs)",
-   "strat": "Data (FSKit/DiskArbitration) + EFI (macFUSE, domeniul lui Alex)",
-   "fapte": "Verificat doar-citire în imaginea GG-E0-CORE2.dmg (Data): lipsesc FeatureFlags/Domain/FSKit.plist, FeatureFlags/Domain/DiskArbitration.plist, SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist (DAMountMethod=kext), /Library/LaunchDaemons/com.goldengate.ntfsd.plist, /Library/Filesystems/ggntfs.fs, /usr/local/gg-ntfs3g și /opt/local. Prezent doar fstab cu UUID-ul Windows P5Q 704F81E6 ro,noauto (limitarea veche GG-E-DEFER-NTFS-EXFAT-R1). Config-ul Golden CORE2 din kit nu are macFUSE. Pe MBP91: F-R1 aplicat 07.12 (verifica PASS 9), NTFS-GUARD-R3 instalat 08.12 21:10, gg-ntfsd confirmat de Alex 08.12 (ISS-040 MBP91).",
-   "reparatie_propusa": "o comandă sistemică GG-C2-12-FS (de pe iMac, după scan): aplică în Golden P5Q, doar pe Data, cele trei straturi MBP91 (F-R1, ntfs-3g + gg-ntfsd r3, ggntfs.fs) cu copie de rezervă și rollback; același conținut intră în payload-ul E0 R2. Condiție EFI (Alex): macFUSE 5.5.0 ca pe MBP91.",
-   "stare": "AMÂNAT de Alex 09.12 17:43 (întâi MacPorts/Xcode, apoi ntfs-3g prin MacPorts); GG-C2-12-FS-IMAC.sh pregătit, NEAPLICAT; NTFS read-write cere și kextul macFUSE în EFI (intrarea GG-FSKIT-R2/MF/GG-OC-KernelAdd-macfuse.plist)"
-  },
-  {
-   "id": "GG-C2-ISS-039",
-   "titlu": "JIT JavaScriptCore emite AVX pe Penryn (fără AVX) → SIGILL",
-   "fapte": "softwareupdated 05:32:33: EXC_BAD_INSTRUCTION în cod JIT apelat din JSC::RegExp::match; instrucțiunea c4 c1 f9 6e c3 (vmovq xmm0,r11, VEX). Crash-ul Safari în Settings probabil aceeași familie (raportul nu e în scan, NOT_VERIFIED). MBP91 (Ivy Bridge, cu AVX) nu vede problema.",
-   "stare": "DESCHIS; de studiat soluția sistemică fără falsificare CPUID"
-  },
-  {
-   "id": "GG-C2-ISS-040",
-   "titlu": "Golden pe P5Q lent: lucru de primă pornire + bucle de crash",
-   "fapte": "La 1 h 45 min după pornire: contactsd 14 min CPU, WindowServer 29 min, mds/mobileassetd/Spotlight indexează; Weather 8:43 CPU în 8 min; bucle: bluetoothd EXC_GUARD x22, corespotlightd x6, hybridsearchd x4, MTLCompilerService x4 (SIGSEGV în parseBitcodeFile), ReportCrashService 60% CPU; dyld 'open() failed due to 2' la fiecare proces lansat din shell-ul root.",
-   "stare": "DESCHIS; după USB",
-   "fapte_diag13": "La 24 min după pornire: load 108→23, cloudd 149%, findmylocateagent 115%, searchpartyuseragent 6:53 CPU, Weather ~50% + WindowServer 24%; memorie liberă 32 MB, wired 2,7 GB."
-  },
-  {
-   "id": "GG-C2-ISS-041",
-   "titlu": "Safari cade la deschiderea Configurărilor: MTLReportFailure în +[MTLLoader sliceIDForDevice:] la încărcarea unei arhive Metal (RenderBox CustomShader)",
-   "fapte": "Raport Safari 16:34:11 (Alex): -[_MTLBinaryArchive initWithOptions:device:url:error:] → loadFromURL → sliceIDForDevice → abort, pe GeForceMTLDriver 8eca20a6. Garda GG_E_R2_ARCHIVE din libhao_identity există, dar în scan apare doar în ~20 de procese (cele pornite prin hao); Safari, Vremea, Terminal sunt x86_64 native și nu o au. Pe MBP91 aceeași familie e încă deschisă (Preview/USDZ, R49b) și Safari a fost tratat prin cache-ul Cryptex cu adaptor (R6C/R6E, ISS-023).",
-   "stare": "DESCHIS; de stabilit cu firul MBP91 garda pentru toate procesele",
-   "corectie_diag13": "libhao_identity e încărcat și în Terminal, Weather și majoritatea proceselor (lsof). Markerul ADMISSION apare doar în ~20, deci garda nu se instalează sau nu respinge pe drumul RenderBox→initWithOptions pe GTX 780 Ti. De studiat; crash-ul de dinainte de repornire nu a intrat în GG-C2-13."
-  },
-  {
-   "id": "GG-C2-ISS-042",
-   "titlu": "Terminal se blochează la pornire (cursor rotativ)",
-   "stare": "DESCHIS; eșantion în GG-C2-13",
-   "fapte_diag13": "Terminal pid 1024 stare S, 0% CPU (blocat în așteptare, nu în buclă); sample nu se poate atașa la procesele prin hao (timeout și la Weather). Următorul pas: spindump."
-  },
-  {
-   "id": "GG-C2-ISS-043",
-   "titlu": "Golden pe P5Q fără unelte de dezvoltare (Xcode, CLT, MacPorts); necesare pentru ntfs-3g și lucrul local",
-   "stare": "REZOLVAT pentru copie 09.12 18:14 (GG_C2_15=GATA; chitanța /private/var/db/gg-c2-unelte/creat-20261209-175509.txt): Xcode-27.2, lansatorul, /opt/local (MacPorts: 14 porturi cerute văzute), CLT, /etc/paths.d/macports, xcode-select=CLT",
-   "dovezi": "C2-06/E0/rapoarte/unelte-golden-20261209-174736.tgz, unelte-copie-20261209-175044.txt"
-  },
-  {
-   "id": "GG-C2-ISS-044",
-   "titlu": "Aplicații doar-arm64 cu semnul interzis în Finder/LaunchServices (Xcode-27.2, unelte) pe P5Q",
-   "stare": "PREGĂTIT: GG-C2-16-LSSLICE-IMAC.sh (adaptarea LS-SLICE r2b MBP91, regula sistemică pentru toate aplicațiile); NOT_TESTED pe Q9300, se rulează după GG-C2-15"
-  },
-  {
-   "id": "GG-C2-ISS-045",
-   "titlu": "xcrun/clang din CLT nu pornesc în Golden pe P5Q: /usr/bin/xcrun (x86_64) nu poate încărca libxcrun.dylib (doar arm64,arm64e)",
-   "stare": "DESCHIS. Pe MBP91 rezolvat în HAO (XCRUN-HAO R5): intrarea tipizată xcrun_main în runtime.c + stub-uri HAO pe xcrun/ar/actool (trusted-cdhashes, stub-identities, snapshot nou). De verificat dacă libhao Penryn 9518510 conține xcrun_main și de adus stub-urile în imaginea E0 (volum de sistem ⇒ tranzacție cu snapshot, cerută separat)",
-   "dovezi": "C2-06/E0/rapoarte/unelte-copie-20261209-175044.txt"
-  }
- ],
- "retete": [
-  {
-   "id": "GG-C2-PATCH-001",
-   "titlu": "Profil HAO Penryn (hao-x86_64-penryn-cx16-v1): interpretor, JIT gardat la nivelul emițătorului x86, citiri 16 B sigure pe memorie read-only, cache-uri AOT Penryn",
-   "strat": "NUCLEU HAO (profil CPU)",
-   "stare": "P1 CALIFICAT PE P5Q (interpretor, 08.12 19:39); P2 CALIFICAT PE P5Q (JIT gardat, 20:02, pass=8); P3 CALIFICAT PE P5Q (garda în emițător + teste upstream SIMD, 20:20, pass=11); P4 CALIFICAT PE P5Q (concurență și frontiere ABI, 20:29, pass=12); neinstalat, nepublicat; C2-04 CALIFICAT PE P5Q (cache-uri AOT Penryn, P5, 08.12 20:51, pass=12); ObjC/Swift CALIFICAT PE P5Q (P6, 42/42 față de referința corectată, 08.12 21:32); runtime revizia 2 (3491892) CALIFICAT PE P5Q (P8, 42 de rulări ObjC/Swift prin JIT, interpretor și AOT, 09.12 00:12)",
-   "contabilizat": true,
-   "sursa": "hao-runtime e0422273 + ramura locală core2/penryn-p1 @ e1bb0f6e76d81a7d796fcd12c07440c45c2ed327 (P1 8441c2db, P2 4cb46b39, P3 b611f45e, C2-04 e1bb0f6e)",
-   "diff": "C2-03/patches/GG-C2-HAO-PROFILE-PENRYN-P5.diff (sha256 ad89767e08e1b5ebbe0f91bb26b46175d9ae9c663ce00393931879c13629c13e), cumulativ față de e0422273; anterioare: -P3.diff, -P2.diff",
-   "fisiere_sursa": [
-    "Makefile (PROFILE=penryn, +src/gg_c2_penryn.c)",
-    "include/hao/cpufeat.h, src/cpufeat.c (biți SSE42, ATOM16)",
-    "include/hao/x86.h, src/x86_emit.c (P3: xbuf.need — fiecare instrucțiune codificată își declară cerința de CPU: SSE4.2, AES, PCLMUL, SHA, MOVBE, LZCNT, TZCNT, AVX)",
-    "src/jit.c (P3: translate_insn trimite la helper orice instrucțiune al cărei cod cere ce gazda nu are; audit emit_unguarded în emit_block și în stub-urile de init; perechi X prin helper fără ATOM16)",
-    "src/a64_interp.c (movdqa cu ATOM16, altfel cmpxchg16b; hook pentru citiri; cale core-only)",
-    "src/gg_c2_penryn.c (citire cu recuperare la fault, cache de pagini read-only, statistici)",
-    "src/bridge_x86_64.S, src/runtime.c (hao_gg_c2_ld128 + fixup în on_fault)",
-    "src/interpose.c, src/syscall.c (golirea cache-ului la schimbări VM ale ghestului)",
-    "src/main.c (interpretorul nu mai e forțat)",
-    "src/aot_policy.c (C2-04: refuzul tuturor cache-urilor v10 din P1 retras; un cache numește libhao-ul generator, iar profilul CPU din antet include sse42/atom16, deci un cache făcut unde există e refuzat pe nume; HAO_GG_C2_STATS listat ca switch de diagnostic)",
-    "include/hao/cpufeat.h (C2-04: HAO_CPU_BASELINE = 0 în build-ul Penryn: --cpu=baseline nu folosește nimic opțional, oricare ar fi mașina de build)",
-    "src/jit.c (C2-04: hao --aot nu scrie un cache al cărui cod cere ceva peste profilul din antet)",
-    "src/opts.c, src/gg_c2_penryn.c (C2-04: HAO_GG_C2_STATS citit în instantaneul de pornire, după regulile de tier; fără getenv; hao_opts_t neschimbat)",
-    "include/hao/x86.h (C2-04: inițializatorii xbuf au alte nume în profilul Penryn: cod compilat fără HAO_PROFILE_PENRYN nu mai poate lega)"
-   ],
-   "artefacte": {
-    "libhao.dylib (C2-04, kit P5)": "a42c160e76083b3469cc90ea1072ead83d40431edc83462f3e7ca6f9bae2c8a9",
-    "hao (C2-04, kit P5)": "18bb3657bcb9fae89b82643ef88f7d555a4a7323bfcc4c23823e174307cd5c64",
-    "libhao.dylib (P3)": "536ff65c63a0a43bd781c268c43aff3598057f955c5b306141262ebee8f33364",
-    "libhao.dylib (P2, calificat P5Q)": "b9139086af3479ba3e9b4cbd257455c4ad2d803c8787ca93894fcf39ab67f270",
-    "libhao.dylib (P1, calificat P5Q)": "b0e8cd03a635be3bab938c16a3cd9acc850c52dcd42c13a65e1da73ea32b6447",
-    "hao": "0b55e2e478cf826b635e23061366ff3fd7d2e038aec21611fa0a1f70388021c0"
-   },
-   "requires": {
-    "cpu": [
-     "ssse3",
-     "sse4.1",
-     "cx16"
-    ],
-    "gpu": "any",
-    "os": [
-     "25G422 (probă sub Tahoe)"
-    ],
-    "firmware": "any"
-   },
-   "sistemic": "da: profil selectat la build, aceeași bază de cod; nu e patch per aplicație",
-   "risc_ivy_bridge": "zero, reverificat după P3 (08.12 20:10): buildul fără PROFILE are __text identic cu upstream e0422273 v2 pentru cele 4 binare și __cstring/__const/__data/__DATA_CONST identice",
-   "dovezi": [
-    "P5Q 08.12.2026 19:39:40 (17:39:40Z): SUMAR pass=7 fail=0, RESULT P1 PASS (rulat de Alex, ieșire lipită în fir: doar SUMAR/RESULT/end_utc; linia ZERO_TRACES nevăzută, se reverifică automat la începutul probei P2)"
-   ],
-   "rev": "P3",
-   "inlocuieste_punctual": "P3 înlocuiește marcajul pcmpgtq din macro-ul P38 și refuzul punctual CRC32 din t_dp2 (P2) cu regula unică din emițător (regula proiectului: reparații sistemice)"
-  },
-  {
-   "id": "GG-C2-PATCH-002",
-   "titlu": "Decodorul varsniff citește salvările XMM va_start codificate VEX (cache dyld x86_64h)",
-   "strat": "NUCLEU HAO (punte variadică, gazdă)",
-   "stare": "APLICAT în ramura locală; în runtime-ul revizia 2, rulat pe P5Q în P8 (PASS); neinstalat, nepublicat",
-   "contabilizat": true,
-   "sursa": "hao-runtime e0422273 + core2/penryn-p1 @ 730f6a45543e467faf03cccf20c5dc51cf0d9c72 (peste e1bb0f6)",
-   "diff": "C2-03/patches/GG-C2-HAO-VARSNIFF-VEX.diff (sha256 8b8488607ddda382b646ad280b1254e6b3e70cb8cad3ee613c9fedb48559c4a1)",
-   "fisiere_sursa": [
-    "src/varsniff.c (vex128_0f; bucla de salvare XMM după testb %al; mutările VEX dinainte)"
-   ],
-   "problema": "GG-C2-ISS-026"
-  },
-  {
-   "id": "GG-C2-PATCH-003",
-   "titlu": "JIT Penryn: comparația semnată pe 64 de biți (pcmpgtq) din SSE2",
-   "strat": "NUCLEU HAO (JIT, profil Penryn)",
-   "problema": "GG-C2-ISS-019",
-   "fisiere_sursa": [
-    "src/jit.c (vpcmpgtq; P38 0x37 rutat prin vpcmpgtq)",
-    "include/hao/cpu.h (hao_cpu.gg_xtmp la 0x420, doar profilul Penryn)"
-   ],
-   "sursa": "hao-runtime e0422273 + core2/penryn-p1 @ 3491892 (peste 730f6a4 și e1bb0f6)",
-   "diff": "C2-03/patches/GG-C2-HAO-RUNTIME-REV2.diff (sha256 9a737261418f5aca58219a4655b237dbe03cd03f26602c9afe6ae306f890190f), commit 3491892 față de 730f6a4",
-   "contabilizat": true,
-   "stare": "APLICAT în ramura locală (revizia 2); CALIFICAT PE P5Q (P8, 09.12 00:05–00:12 ora locală, pass=52 fail=0, ZERO_TRACES_PASS); neinstalat, nepublicat"
-  },
-  {
-   "id": "GG-C2-PATCH-004",
-   "titlu": "JIT Penryn: perechile X LDP/STP inline cu lock cmpxchg16b, cu recuperare pe pagini read-only",
-   "strat": "NUCLEU HAO (JIT, profil Penryn)",
-   "problema": "GG-C2-ISS-016",
-   "fisiere_sursa": [
-    "src/jit.c (pair128_cas, hao_gg_c2_ldp_fault, t_ldst_pair; semnătura de 14 octeți verificată integral în codul cache-ului sau în textul AOT)",
-    "include/hao/x86.h, src/x86_emit.c (x_lock_cmpxchg16b)",
-    "include/hao/cpu.h (gg_ro_pages la 0x418, doar Penryn), include/hao/runtime.h (tabela comună)",
-    "src/gg_c2_penryn.c (tabela de pagini read-only comună, jit_ldp_faults, ldp_sig_bad)",
-    "src/runtime.c (on_fault), src/signals.c (cuvântul probe_off oglindit în tabelă)",
-    "tests/oracle/atomic16.c (cazul Penryn: handlerul de test recuperează ca on_fault)"
-   ],
-   "sursa": "hao-runtime e0422273 + core2/penryn-p1 @ 3491892 (peste 730f6a4 și e1bb0f6)",
-   "diff": "C2-03/patches/GG-C2-HAO-RUNTIME-REV2.diff (sha256 9a737261418f5aca58219a4655b237dbe03cd03f26602c9afe6ae306f890190f), commit 3491892 față de 730f6a4",
-   "contabilizat": true,
-   "stare": "APLICAT în ramura locală (revizia 2); CALIFICAT PE P5Q (P8, 09.12 00:05–00:12 ora locală, pass=52 fail=0, ZERO_TRACES_PASS); neinstalat, nepublicat"
-  },
-  {
-   "id": "GG-C2-PATCH-005",
-   "titlu": "libhao-ul Golden (Build E) pe profilul Penryn: seria R3 01-05 + 06 GENRES-BARE r1 + 07 STUB-BINDER-QUIET r1 peste revizia 2",
-   "strat": "NUCLEU HAO (Golden) pe profilul Penryn",
-   "problema": "GG-C2-ISS-028",
-   "contabilizat": true,
-   "sursa": "core2/golden-penryn-r1 @ 9518510 (peste 3491892); patch-urile neschimbate din GG-R3-UPSTREAM/R3-sursa și GG-AIRDROP-R1/GENRES-BARE-r1",
-   "diff": "C2-05/GG-C2-HAO-GOLDEN-SERIES-PENRYN.diff (sha256 2ee5b624b91494a0632c67040074eec31f9abdd2e2faa7983d9834eafbf88098)",
-   "stare": "APLICAT în ramura locală core2/golden-penryn-r1; CALIFICAT PE P5Q (P9, 09.12 01:00–01:06, pass=58 fail=0, ZERO_TRACES_PASS); neinstalat, nepublicat"
-  },
-  {
-   "id": "GG-C2-PATCH-006",
-   "titlu": "Ingress WindowServer CORE2: planificatorul clasic al compilatorului Metal pe orice configurație de GPU (nu doar Intel+NVIDIA)",
-   "strat": "MODUL HARDWARE gfx-legacy-metal (GG-METAL-ABI-INGRESS), varianta CORE2",
-   "problema": "GG-C2-ISS-036",
-   "contabilizat": true,
-   "sursa": "C2-06/E0/ws-scheduler/c2 = sursele R4 neschimbate (gate4.c a4ab19ee, cache_namespace.c d371f8a7, ws_display_guard.c ee7715ee, ws_bufcoh.c c3db2bb4, BufCoherence.m f7029790 …) + o schimbare în cache_namespace.c: select_native_scheduler mutat imediat după verificarea profilului Metal, o singură încercare (scheduler_tried), înainte de discover_gpus; cache-ul per GPU rămâne condiționat de 2 GPU-uri. Rețeta de construire = GG-R4-K1f-bc (SDK MacOSX26.5, macOS 13.0, aceleași legături); referința ref/ refăcută identic = c79544cf",
-   "binar": "libGGMetalABIIngress.dylib 2eb6fbb87c1079005a9ed1ea65f1938431cac7311ac057efac5c4c8218072941 (81.968 B, UUID REDACTED_UUID); față de c79544cf: dependențe, exporturi, importuri și constructori (3) identici",
-   "sistemic": "da: alegerea planificatorului ține de calea compilatorului Metal legacy, nu de topologia GPU; se aplică la 1 sau 2 GPU-uri. Lecție pentru MBP91 (comportament neschimbat acolo, doar ordinea în același apel)",
-   "stare": "INSTALAT pe P5Q 09.12 13:47:42 și CONFIRMAT (Golden ajunge la login 13:55); payload-ul E0 încă cu c79544cf (de actualizat la imaginea E0 R2)"
-  },
-  {
-   "id": "GG-C2-PATCH-007",
-   "titlu": "Purtătorul WindowServer /usr/lib/dss_shim.dylib (MBP91 95be6e60 = R13 + un LC_LOAD_DYLIB spre libGGMetalABIIngress)",
-   "strat": "MODUL HARDWARE gfx-legacy-metal (GG-METAL-ABI-INGRESS), identic cu MBP91",
-   "problema": "GG-C2-ISS-035",
-   "contabilizat": true,
-   "sursa": "GoldenGate-E-Login-ABI-R3R2-20261203-025648-60584/private-candidate/dss_shim.patched.dylib (95be6e60), original R13 13894225",
-   "instalare": "kit/GG-C2-09-WS-CARRIER.sh (--revert), 09.12 13:25; inclus în payload-ul E0 (19 fișiere)",
-   "stare": "APLICAT pe P5Q și CONFIRMAT (WindowServer pornește, ingress-ul rulează)"
-  },
-  {
-   "id": "GG-C2-PATCH-008",
-   "titlu": "Modurile directoarelor/fișierelor HAO aliniate la referința R4 MBP91 (dirs 755, dylib 755, date 644, root:wheel)",
-   "strat": "compunere E0 (nu cod)",
-   "problema": "GG-C2-ISS-034",
-   "contabilizat": false,
-   "motiv_necontabilizat": "corecție de compunere la referința R4, fără cod nou; înregistrată pentru trasabilitate",
-   "instalare": "kit/GG-C2-08-HAO-DIRS.sh, 09.12 12:2x; impus și în asamblare și în post_verify-ul instalării",
-   "stare": "APLICAT pe P5Q și CONFIRMAT (fără errno=13)"
-  },
-  {
-   "id": "GG-C2-PATCH-009",
-   "problema": "GG-C2-ISS-033",
-   "componenta": "OpenCore Kernel→Patch (kernel 27.2.0) · EFI Alex",
-   "fisier": "C2-06/E0/kit/GG-C2-12-USB-LOWDMA.fragment.plist (3bd34410d45a9804, r2)",
-   "stare": "ACTIV, CONFIRMAT de Alex 09.12 16:47",
-   "contabilizat": true,
-   "corectie_r2": "r1 respins de OpenCore (Alex): Comment cu caracter non-ASCII; Replace cu biți în afara ReplaceMask. r2: Comment ASCII, Replace zero în afara celor 2 octeți. ocvalidate (OCLP 1.0.6) pe config-ul Golden + intrare: 0 erori Kernel (doar cele 15 de schemă, prezente și fără intrare)."
-  },
-  {
-   "id": "GG-C2-PATCH-010",
-   "problema": "GG-C2-ISS-038",
-   "componenta": "Data: chei FSKit/DiskArbitration (F-R1) + /Library/Filesystems/ggntfs.fs + gg-ntfsd r3 (LaunchDaemon com.goldengate.ntfsd)",
-   "fisier": "C2-06/E0/kit/GG-C2-12-FS-IMAC.sh",
-   "sursa": "MBP91 GG-FSKIT-F-R1 + GG-NTFS-GUARD-R3 (aceleași fișiere, fstab exclus)",
-   "stare": "PREGĂTIT, NOT_TESTED pe P5Q",
-   "contabilizat": true
-  },
-  {
-   "id": "GG-C2-PATCH-011",
-   "problema": "GG-C2-ISS-043",
-   "componenta": "Data: /Applications/Xcode-27.2.app, /Applications/Xcode.app (lansator GoldenGate), /opt/local, /Library/Developer/CommandLineTools, /etc/paths.d/macports, xcode-select",
-   "fisier": "C2-06/E0/kit/GG-C2-15-UNELTE-COPIE.sh (+ -IMAC)",
-   "revenire": "--revert după chitanța /private/var/db/gg-c2-unelte/creat-*.txt",
-   "stare": "APLICAT 09.12 17:55–18:14 (GG_C2_15=GATA)",
-   "contabilizat": true
-  },
-  {
-   "id": "GG-C2-PATCH-012",
-   "problema": "GG-C2-ISS-044",
-   "componenta": "felia x86_64 HAO în executabilele doar-arm64 de pe Data + lansatorul Xcode implicit",
-   "fisier": "C2-06/E0/kit/GG-C2-16-LSSLICE-IMAC.sh",
-   "sursa": "MBP91 GG-XCODE-ICON-R1/GG-HAO-ARM64-LS-SLICE-R2.command (r2b)",
-   "stare": "PREGĂTIT, NOT_TESTED",
-   "contabilizat": true
-  }
- ],
- "excluse_din_contabilizare": [
-  {
-   "ce": "C2-00 colector R1/R2, CLEANUP R1/R2, sonda CPU R1/R2",
-   "motiv": "instrumente de inventar și probă"
-  },
-  {
-   "ce": "C2-01 gg_c2_isa_scan.sh, build-uri de audit v2/core2, shim SDK 26",
-   "motiv": "instrumente de audit; shim doar laborator"
-  },
-  {
-   "ce": "C2-02 GG-C2-PROBE-P1.sh și programele ghest de test",
-   "motiv": "probă"
-  },
-  {
-   "ce": "MouSSE, telemetrap, CryptexFixup, OCLP 3.0.0, PSP 2.0.9, OpenCore REL-109",
-   "motiv": "componente OCLP/OC existente ale proprietarului"
-  },
-  {
-   "ce": "macOS Tahoe 25G422 original",
-   "motiv": "componentă Apple originală"
-  },
-  {
-   "ce": "C2-03 ghesturile pair16, bench, work, kitul și scriptul P8, gg_c2_probe_make.sh, build-urile de laborator rev2",
-   "motiv": "probă / test"
-  }
- ],
- "probe": [
-  {
-   "id": "GG-C2-PROBE-P1",
-   "fisier": "C2-02/GG-C2-PROBE-P1.sh",
-   "sha256": "c3c69ac26c164a14e50d4428ff045e720af75f69f880b8945446078632808f41",
-   "kit_sha256": "f3170fd28aa866367dedb04960a54dd1af66333c8fb197bba8f7169043427181",
-   "stare": "RULATĂ PE P5Q: P5Q 08.12.2026 19:39:40 (17:39:40Z): SUMAR pass=7 fail=0, RESULT P1 PASS (rulat de Alex, ieșire lipită în fir: doar SUMAR/RESULT/end_utc; linia ZERO_TRACES nevăzută, se reverifică automat la începutul probei P2)",
-   "contabilizat": false
-  },
-  {
-   "id": "GG-C2-PROBE-P2",
-   "fisier": "C2-03/GG-C2-PROBE-P2.sh",
-   "sha256": "65032d0f8688fabdc39841fbc4750910b714f9ed5d009fa2ebdaa7b08c14e816",
-   "kit_sha256": "a0d8c586481aa645c0cd2f615ccf842cad6e6f25af8422edf8f318598dac5dc6",
-   "stare": "RULATĂ PE P5Q de Alex 08.12 20:02:44 (18:02:44Z): SUMMARY pass=8 fail=0, RESULT P2 PASS; linia ZERO_TRACES nu a fost lipită (NOT_VERIFIED), P3 T0 verifică și curăță urmele P2",
-   "contabilizat": false
-  },
-  {
-   "id": "GG-C2-PROBE-P3",
-   "fisier": "C2-03/GG-C2-PROBE-P3.sh",
-   "sha256": "b7426b3c040f733d0eff80996809d78be7ef883d8025da64185a04b1fad24d7a",
-   "kit_sha256": "598615707740c35642c9608e40e3dc2e12b15eef65562b87abb636ec88aec774",
-   "teste": "T1 smoke JIT (jit_declined>=1, emit_unguarded=0), T2 smoke interpretor, T3 atomic16 ×2, T4 ro16 JIT+interp, T5 oracol upstream atomic16, T6 jit_vector upstream (1,25 M cazuri, 0 nepotriviri de rezultat), T7 helper_descriptor, T8 round16, T9 imm_cond",
-   "stare": "RULATĂ PE P5Q de Alex 08.12 20:20:05 (18:20:05Z): SUMMARY pass=11 fail=0, RESULT P3 PASS (RESULT cere și leftovers=0, deci zero urme verificat); iMac 10/11 (T1 intenționat)",
-   "contabilizat": false
-  },
-  {
-   "id": "GG-C2-PROBE-P4",
-   "fisier": "C2-03/GG-C2-PROBE-P4.sh",
-   "sha256": "7be6dca37616ab9e15ab44798f47c74e4ef482d93859afc41110e61c407b046b",
-   "kit_sha256": "4064e48c26003c11b5af32f2b5c7351e317f08ba4c4356442a3c7a3385f6e656",
-   "teste": "T1 smoke JIT (gardă), T2 fork.c 300 fork-uri cu lock-uri ținute, T3 gmap.c, T4 bridge.c, T5 jitlock.c sigs/closure-20000/closure-60000/full(8 MB), T6 stubfollow.c, T7 native_callback.c, x86args.c, abi test_layout.m",
-   "runtime": "același libhao ca P3 (536ff65c…)",
-   "stare": "RULATĂ PE P5Q de Alex 08.12 20:29:34 (18:29:34Z): SUMMARY pass=12 fail=0, RESULT P4 PASS (include zero urme, cu raportul intenționat al copilului sigs șters); iMac 11/12 (T1 intenționat)",
-   "contabilizat": false
-  },
-  {
-   "id": "GG-C2-PROBE-P5",
-   "fisier": "C2-03/GG-C2-PROBE-P5.sh",
-   "sha256": "60162fbd9ac44d1cd95f5b75471f76b112ed8c6244503db99d647f1d5ed527ea",
-   "kit_sha256": "02f7ce76f4aa2262194de9f72712a7f6b1978f2d5b8f63efd7b85f823bf7ef53",
-   "teste": "T1 hao --aot pe P5Q ×3 (profil 0, identic octet cu octet cu cache-ul --cpu=baseline făcut pe iMac); T2 rulare din cache ×3 (încărcat, răspuns corect, emit_unguarded=0); T3 --check; T4 cache-uri iMac cu sse42/atom16 refuzate pe nume; T5 cache-uri build Ivy refuzate; T6 policy.c varianta Penryn (443 verificări, 200000 antete mutate); T7 cpu_profile.c varianta Penryn; T8 jitlock.c aot (40 de copii, 4 fire, 3 rulări)",
-   "runtime": "core2/penryn-p1 @ e1bb0f6 (P1+P2+P3+C2-04)",
-   "stare": "RULATĂ PE P5Q de Alex 08.12 20:51:00 (18:51:00Z): SUMMARY pass=12 fail=0, RESULT P5 PASS (include zero urme); iMac: autotest Penryn 12/12, kit real 8/12 (intenționat)",
-   "contabilizat": false
-  },
-  {
-   "id": "GG-C2-PROBE-P6",
-   "fisier": "C2-03/GG-C2-PROBE-P6.sh",
-   "sha256": "3b6c849924c3eda50e84098cda37b83fa629f5b85a19c7de7e149fcca5e18598",
-   "kit_sha256": "daa836161f9ae20e79be20ea59951801680e1f443e30c2c67817df4aeeb7db39",
-   "teste": "T1 cache AOT pe P5Q pentru 29 de binare ghest (profil 0); T2–T4: 41 de programe ObjC/Swift din sursele upstream (key paths, dynamicCast -O/-Onone, metadate cu layout strings, Float16 65536 linii, async/await, task groups, actori, continuations, anulare, apelanți nativi async, metadate ObjC, protocoale între imagini, IMP-uri, blocuri, câmpuri de biți) în JIT, --interp și AOT, comparate cu ieșirea runtime-ului upstream Ivy de pe iMac (adrese mascate), emit_unguarded=0",
-   "runtime": "core2/penryn-p1 @ e1bb0f6 (același libhao ca P5, octet cu octet)",
-   "stare": "PASS PE P5Q (reevaluat): rulările lui Alex din 08.12 21:13 (P6) și 21:32 (P6D) au dat 41/42 față de referința veche; singura diferență, objcmeta linia 137, era o eroare a referinței de pe iMac (GG-C2-ISS-026), iar P5Q a scris corect. Față de referința corectată: 42/42, ZERO_TRACES_PASS. Fără re-rulare. Kitul a fost reconstruit cu referința corectată (runtime neschimbat: libhao a42c160e, hao 18bb3657); autotest iMac 42/42",
-   "contabilizat": false
-  },
-  {
-   "id": "GG-C2-PROBE-P6D",
-   "fisier": "C2-03/GG-C2-PROBE-P6D.sh",
-   "sha256": "7bfc1bc2e946b65b4700df3bdd81c295dcc2231ecf5d4a2b2d2d152355d5583d",
-   "kit_sha256": "daa836161f9ae20e79be20ea59951801680e1f443e30c2c67817df4aeeb7db39",
-   "teste": "aceleași ca P6; la un caz picat afișează codul de ieșire, diff-ul (primele 14 linii) și ultimele 25 de linii HAO din stderr",
-   "stare": "rulată de Alex pe P5Q 08.12 21:29–21:32 (kitul vechi): 41/42, ZERO_TRACES_PASS; a dus la GG-C2-ISS-026",
-   "contabilizat": false
-  },
-  {
-   "id": "GG-C2-PROBE-P7",
-   "fisier": "C2-03/GG-C2-PROBE-P7.sh",
-   "sha256": "f5bc1d343e23299831c95598fcf8aa662fbd3c86811988a2c126d48029a2e44b",
-   "kit_sha256": "a8ddbc7e9f64bedac58d424434ef07b1fc1f801dddea7f932c3f7a9de532e26e",
-   "teste": "T1: cele 42 de programe P6 (cu blocks2 secțiunea 5) sub JIT, cu lista dyld a imaginilor native încărcate de procesul HAO (hotarul); T2: recensământ x86 (gg_c2_isa_boundary, sha256 9c793c7da3b88917702381427dd2baa85786eb3ed35f4fe9402b6312bc82ae17) al hotarului și al întregului cache dyld încărcat de CPU: SSE4.2/POPCNT (MouSSE), LZCNT/TZCNT (BSR/BSF tăcut), AVX/BMI/AVX-512/AES/MOVBE/RDRAND/XSAVE (SIGILL), cu funcțiile numite pentru hotar; prezență statică; T3: fișierele HAO și ajutoarele native ale ghesturilor fără SSE4.2/POPCNT; T4: plasele de siguranță încărcate (informativ)",
-   "instrument": "C2-03/probe-src/gg_c2_isa_boundary.c: decodor de lungimi x86-64 (legacy, VEX, EVEX, XOP), function starts și data-in-code; validat pe iMac față de objdump pe 6 binare (granițe identice în afara datelor din cod, prefixelor lock și umpluturii cu zerouri; clase identice)",
-   "runtime": "același ca P5/P6 (libhao a42c160e, hao 18bb3657)",
-   "stare": "PASS PE P5Q 08.12 22:50–22:52 (pass=4 fail=0, ZERO_TRACES_PASS; macOS 26.7.4 25G429). Ieșirea completă: C2-03/GG-C2-PROBE-P7.out (sha256 a49545406abc7597e5af1f2e4796ecb7d7c6e7f94b340647f9d05cc3f2226d65)",
-   "contabilizat": false,
-   "rezultate": {
-    "T1": "42/42 programe identice (inclusiv blocks2-t5); procesul HAO încarcă 606 imagini native (598 de sistem, 8 din kit)",
-    "cache": "P5Q încarcă dyld_shared_cache x86_64 generic (non-AVX2, CryptexFixup 1.0.6). Întregul cache (3608 imagini, 2,76 GB cod): sse42 în 31 de funcții, popcnt în 583, lzcnt/tzcnt în 43272, AVX în 7351, AVX-512 în 1687, BMI în 376",
-    "hotar": "597 de imagini din cache: SSE4.2/POPCNT doar în 8 imagini, 83 de funcții (CoreGraphics 51, libvDSP 11, libate 10, libvMisc 4, InertiaCam, SiriTTS, libCoreStorage, APFS); clasele SIGILL în 45 de imagini, mai ales Accelerate (vImage, vDSP, BLAS, vMisc, BNNS), AppleJPEGXL, VideoToolbox, CoreGraphics, Metal, libsystem_m, libcorecrypto; lzcnt/tzcnt în 96 de imagini (3463 de funcții)",
-    "nucleu": "libobjc, libsystem_c/kernel/malloc/pthread, libdispatch, libxpc, libc++, CoreFoundation, Security, libcompression: zero SSE4.2/POPCNT/AVX/BMI. libsystem_platform: AVX numai în variantele $VARIANT$Haswell (dispecer prin commpage). libswiftCore și Foundation: numai F3 0F BC/BD, în funcții de tip trailing-zero (bitset, Set/Dictionary), fără niciun BMI în ele: codificarea rep bsf (BSF pe Penryn); împărțirea exactă lzcnt/tzcnt e NOT_VERIFIED",
-    "proprii": "hao, libhao*, ajutoarele ghesturilor: zero SSE4.2/POPCNT",
-    "plase": "MouSSE 0.95, telemetrap 0.22, CryptexFixup 1.0.6 încărcate"
-   }
-  },
-  {
-   "id": "GG-C2-PROBE-P8",
-   "fisier": "C2-03/GG-C2-PROBE-P8.sh",
-   "sha256": "9490fa9d1bc9bbf278b6705e393d6fb1d3dcdade523c4857869ad503f24e0d31",
-   "kit_sha256": "1b0ea79da4c24d08f3b1b4f96e51e9d2305c490ba45e8b1123a74be59520d37f",
-   "teste": "T1: cache-uri AOT pentru toți ghesturii (revizia 2); T2-T4: cele 42 de rulări P7 prin JIT, --interp și AOT față de referința Ivy, cu lista dyld a imaginilor native; T5: pair16 (JIT, interpretor) și ro16 pe CPU-ul real; T6: oracle atomic16, jit_vector, helper_descriptor legate de revizia 2; T7: timpi bench și o sarcină Swift sub runtime-ul P5-P7 și sub revizia 2; T8: recensământul P7 cu lzcnt (F3 0F BD) și tzcnt (F3 0F BC) separat; T9: fișierele HAO revizia 2 fără SSE4.2/POPCNT. Așteptat: pass=52 fail=0, ZERO_TRACES_PASS",
-   "instrument": "C2-03/probe-src/gg_c2_isa_boundary.c (coloanele lzcnt și tzcnt adăugate; lztz rămâne suma lor), kit: C2-03/tools/gg_c2_kit_p8.sh, script: C2-03/tools/gg_c2_probe_make.sh",
-   "runtime": "revizia 2, build release fără TEST_SWITCHES: C2-03/build-rev2 (libhao 8ec5ab373918d212)",
-   "autotest": "iMac 08.12 23:32-23:36: kitul cu build-ul TEST_SWITCHES al reviziei 2 și cuvântul Penryn (HAO_CPU_FEATURES=0, GG_C2_CLEAR=penryn): pass=52 fail=0, ZERO_TRACES_PASS, 3 min 56 s; kitul real cu caracteristicile iMac-ului: 50/52 (T1 și oracle-atomic cad pe iMac prin construcție: profil CPU nenul, niciun fault read-only de recuperat), ZERO_TRACES_PASS. Recensământul pe iMac (cache x86_64h, nu cel de pe P5Q): hotarul are lzcnt 480/161 în 13 imagini (libcompression, libBNNS, ImageIO, vImage, Network, libobjc 6/6, libsystem_m) și tzcnt 9625/3488; lztz din P7 = lzcnt + tzcnt exact",
-   "stare": "PASS PE P5Q 08.12 22:05–22:12Z (pass=52 fail=0, ZERO_TRACES_PASS; macOS 26.7.4 25G429). Ieșirea completă: C2-03/GG-C2-PROBE-P8.out (sha256 f067cee9d038a005d2149dfbe40fee636e0798ed5d28baf880d79a75c3099444)",
-   "contabilizat": false,
-   "rezultate": {
-    "T1-T4": "29/29 cache-uri AOT; 42/42 rulări identice prin JIT, interpretor și AOT; jit_declined=0, emit_unguarded=0, ldp_sig_bad=0; 2 fault-uri LDP read-only recuperate",
-    "T5": "pair16 PASS (JIT și interpretor; atomicitate pe registru și SP, writeback, pagini read-only, CMGT .2D 46225 cazuri); ro16 PASS (102 fault-uri recuperate, pagina mprotect nememorată, ca interpretorul)",
-    "T6": "oracle atomic16 OK (0 rupte, toate cursele stabilite, 1 fault read-only recuperat în cod tradus); jit_vector 0 nepotriviri, rutări 1028, 89 s; helper_descriptor PASS",
-    "T7": "Q9300, best of 2: bench fib 90,7 -> 23,6 ms (3,8x), copiere perechi 239,1 -> 94,6 ms (2,5x), CMGT .2D 2,8 -> 0,6 ms (4,7x); sarcina Swift 828 -> 648 ms (-22%)",
-    "T8": "cache generic x86_64. Întregul cache: lzcnt doar 115 instrucțiuni în 38 de funcții (JavaScriptCore, CloudKitDistributedSync, SpotlightIndex, Network), tzcnt 109838/43239. Hotarul: lzcnt 29/10, toate în Network, toate în variantele zstd *_bmi2 (alese de dispecer CPUID); tzcnt 9450/3454 (rep bsf generat de compilator, același rezultat pe BSF). lztz P7 = lzcnt + tzcnt exact",
-    "T9": "fișierele HAO revizia 2: zero SSE4.2/POPCNT/LZCNT"
-   }
-  },
-  {
-   "id": "GG-C2-PROBE-P9",
-   "fisier": "C2-03/GG-C2-PROBE-P9.sh",
-   "sha256": "21fa6786f1b40f20c0275d625a2b07922239e5cbb08bef412a97e5f76c64a04d",
-   "kit_sha256": "85498f90112e8420fb974989474e31a02de64ca70a56bc34b7fa185d5120ef2b",
-   "teste": "T1-T9 ca P8, cu libhao-ul Golden pe Penryn (build release C2-05/build-golden); T10: clientul GENRES față de oracolul nativ x86_64 (JIT all/d, interpretor, AOT) și 07 (linia dyld_stub_binder tăcută; importul lipsă tot raportat). Așteptat pass=58",
-   "autotest": "iMac 09.12 00:55-00:59, build TEST_SWITCHES + cuvântul Penryn: pass=58 fail=0, ZERO_TRACES_PASS",
-   "stare": "PASS PE P5Q 08.12 23:00–23:06Z (pass=58 fail=0, ZERO_TRACES_PASS; 25G429). Ieșirea: C2-03/GG-C2-PROBE-P9.out (sha256 8bc0a6fc9a546dbe25b15d9e51fe0400e7d272d89c6fa2d412c39e167e5f9b91)",
-   "contabilizat": false,
-   "rezultate": {
-    "T1-T9": "ca P8: 29/29 AOT, 42/42 rulări identice în JIT/interp/AOT, pair16/ro16 PASS, atomic16/jit_vector/helper_descriptor PASS, recensământ identic cu P8",
-    "T7": "Q9300: fib 77,2 -> 23,0 ms, perechi 216,5 -> 78,7 ms, CMGT .2D 2,7 -> 0,6 ms, Swift 765 -> 603 ms (Golden+Penryn față de runtime-ul P5-P7)",
-    "T10": "GENRES = oracolul nativ x86_64 (73 de linii) în JIT all/d, interpretor și AOT; linia dyld_stub_binder tăcută, importul lipsă _gg_absent_fn tot raportat"
-   }
-  }
- ],
- "decizie_donor": {
-  "data": "2026-12-09T00:28+02:00",
-  "autor": "Alex",
-  "decizie": "Donorul Core 2 este 25G429 (ce rulează acum P5Q), nu 25G342 din rețetele Golden MBP91. Scop: upgrade în timp și comportamentul HAO pe builduri noi.",
-  "consecinte": "Rețetele și fundația C2-05/C2-06 se fac pentru 25G429; fiecare deviație față de 25G342 se documentează. HAO revizia 2 rulează deja pe 25G429 (P7, P8 PASS). Autorizarea C2-06 nu e dată; se cere separat."
- },
- "decizii_alex": [
-  {
-   "data": "2026-12-09T00:28+02:00",
-   "decizie": "Donor 25G429"
-  },
-  {
-   "data": "2026-12-09T01:11+02:00",
-   "decizie": "Da pentru etapa A (doar iMac, VM); Golden pe partiția exFAT „Backup” (disk0s6, 246 GB), refăcută ca container APFS separat, cu mare atenție să nu se atingă celelalte partiții și Tahoe; scrierea efectivă se cere separat, cu comanda exactă"
-  },
-  {
-   "data": "2026-12-09T01:11+02:00",
-   "decizie": "EFI îl face Alex, după lista de kexturi, patch-uri și setări"
-  },
-  {
-   "data": "2026-12-09T01:12+02:00",
-   "decizie": "Handover complet CORE2 către ChatGPT (Installer Core 2), care va primi instrucțiuni precise de la Alex; căutarea „Hackintosh Core 2 online” e lăsată"
-  },
-  "09.12: config-ul Golden CORE2 îl face Claude, kexturile le primește Alex; boot-args: varianta A",
-  {
-   "data": "2026-12-09T17:43+02:00",
-   "decizie": "Discurile (GG-C2-12-FS) nu se aplică încă: întâi MacPorts și Xcode, apoi ntfs-3g prin MacPorts"
-  },
-  {
-   "data": "2026-12-09T17:55+02:00",
-   "decizie": "La activarea Xcode se aplică și reparațiile de imagine/pictograme deja făcute pe MBP91"
-  },
-  {
-   "data": "2026-12-09T18:13+02:00",
-   "decizie": "Handover R3 complet către ChatGPT (Installer Core 2)"
-  }
- ],
- "etapa_A": {
-  "stare": "PORNITĂ PARȚIAL 09.12 01:15: KDK 25G429 descărcat și verificat; instalatorul 25G429 indisponibil la Apple (GG-C2-ISS-029); imaginea neconstruită; P5Q neatins",
-  "plan": "C2-06/GG-C2-06-PLAN.md"
- },
- "etapa_E0": {
-  "directiva": "GG-C2-06-ASSEMBLY-R1",
-  "baza": "Build E R13 (26B131 + donor 25G342, constructor R13R3), Cryptex Build E f6812d1a ca în R4, stratul HAO R4 cu libhao Penryn 9518510 (feac00cb)",
-  "payload": "C2-06/E0/payload (payload.sha256)",
-  "asamblare": "C2-06/E0/GG-C2-06-E0-ASAMBLARE.command (sudo pe iMac, cu repetiția instalării pe disc sintetic)",
-  "instalare": "C2-06/E0/kit/GG-C2-06-E0-INSTALL.sh --check / --install TOKEN (doar partiția Backup, identificată după UUID 115C2952, nume, exFAT, mărime)",
-  "efi": "C2-06/E0/EFI-Golden-CORE2 (config.plist afea74e6, IntelCommpage 0.1.0 r44, HaoExec 0.3.0 legat de BootKC 867dfa5e); zip e32dd3af",
-  "verificari": {
-   "1_intrari": "PASS static (hash-uri Build E, kit EFI 7/7 OK)",
-   "2_imagine_KC_Preboot_snapshot": "PASS 09.12 02:41 (snapshot 0601FF00, 16 fișiere HAO, System diferit de R13 doar în usr/lib/hao, BootKC 867dfa5e Darwin 27.2.0, Cryptex f6812d1a)",
-   "3_ISA": "PASS (isa-scan-E0.tsv)",
-   "4_AOT": "PASS: fără cache-uri AOT (Ivy) în imagine; verificat și în script",
-   "5_destinatie": "INSTALAT pe P5Q 09.12 03:28: Backup (disk0s6) = container APFS disk8 (System disk8s2, Data, Preboot, Recovery), snapshot RootTo creat cu bless, 16 fișiere HAO OK, Darwin 27.2.0, Cryptex și boot.efi prezente; partițiile disk0s1-s5 și containerul Tahoe identice. FAIL-ul raportat a fost fals: EFI amprentat ca fișiere înainte (montat) și ca partiție după (demontat de asr); scriptul repară metoda (aceleași fișiere, montare doar-citire). Conținutul EFI: de confirmat cu lista de dinainte.",
-   "6_revenire": "C2-06/E0/GG-C2-06-E0-REVENIRE.md"
-  },
-  "stare": "INSTALAT pe P5Q; LOGIN atins 09.12 13:55 (ISS-034/035/036 reparate); USB ICH10 (ISS-033) în diagnostic; scan complet GG-C2-11 pregătit",
-  "imagine": "GG-E0-CORE2.dmg 21.771.806.223 B sha256 af1eeea795818a3a2e205c949c5afef93885dc87e281fbb2e1674b3514d72ebb"
- }
+  "id": "GG-C2-PATCH-REGISTRY",
+  "label": "CORE2",
+  "revizie": "R32",
+  "data": "2026-12-09T18:20+02:00",
+  "decizie": "GG-HARDWARE-PROFILES / GG-PATCH-REGISTRY (Alex, 06.12.2026), separat de MBP91 (Alex, 08.12.2026)",
+  "profil": "GG-C2-HARDWARE-PROFILE.json (GG-PC-P5Q-Q9300-GTX780Ti R1)",
+  "stare_fizica": {
+    "tinta": "REDACTED_HOST",
+    "os": "macOS Tahoe 26.7.4 (25G422), OCLP 3.0.0 / PSP 2.0.9",
+    "golden_instalat": false,
+    "modificari_pe_tinta": "niciuna din partea GG (doar citire); 5 rapoarte .ips lăsate de colectorul R1, șterse cu GG-C2-CLEANUP-R2 (deleted=5 remaining=0, PASS, 08.12 19:25)"
+  },
+  "fundatie": {
+    "hao_runtime": "lythka/hao-runtime@e0422273b6c78d35b065c903c2342cb3205b5286",
+    "hao_runtime_head": "d25585f7d4ad1215953fc0ee2fe9876c339e5944 (fără schimbări CPU față de e0422273)",
+    "hao_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+    "hao_assets": "d2025cd5da2050cc73a6198ef7130ec4a413ec15",
+    "goldengate_hao": "StefanAlMare/GoldenGate-HAO@49ac0da431a0dd79bfed398d135d5d94f94e0a13 (golden-gate/mbp91-stage-1)",
+    "respins": "hao-runtime 980aaf25: nu există public (NOT_VERIFIED)"
+  },
+  "probleme": [
+    {
+      "id": "GG-C2-ISS-001",
+      "titlu": "Poarta CPU HAO refuză Penryn",
+      "cauza": "main.c cpu_profile_missing cere SSE4.2, POPCNT, AVX",
+      "stare": "ADRESAT de GG-C2-PATCH-001: pe P5Q runtime-ul v2 refuză corect (T1), profilul Penryn pornește (T2) — P5Q 08.12.2026 19:39:40 (17:39:40Z): SUMAR pass=7 fail=0, RESULT P1 PASS (rulat de Alex, ieșire lipită în fir: doar SUMAR/RESULT/end_utc; linia ZERO_TRACES nevăzută, se reverifică automat la începutul probei P2)",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-002",
+      "titlu": "JIT emite CRC32 (SSE4.2)",
+      "cauza": "jit.c:1847, CRC32CB/CH/CW/CX",
+      "stare": "CALIFICAT PE P5Q (P2, 08.12 20:02): CRC32C merge la interpretor pe Q9300 (T1 cere jit_sse42_declined>=1); P3 mută regula în emițător (sistemic)",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-003",
+      "titlu": "JIT emite PCMPGTQ (SSE4.2)",
+      "cauza": "18 locuri în 13 funcții (vcmpgt, SIMD .2D, FP16)",
+      "stare": "CALIFICAT PE P5Q (P2): PCMPGTQ niciodată emis pe Q9300; P3: regula în emițător acoperă orice cale; costul de performanță: GG-C2-ISS-019",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-004",
+      "titlu": "Atomicitate 16 B prin movdqa fără garanție pe Penryn",
+      "cauza": "a64_interp.c ld128/st128_atomic, jit.c pair128 și LDP pe SP",
+      "stare": "INTERPRETOR (P1) și JIT (P2) CALIFICATE PE P5Q: perechile X prin cmpxchg16b, atomic16 și oracolul upstream atomic16 PASS pe Q9300; emisia inline = GG-C2-ISS-016",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-005",
+      "titlu": "Cache-urile AOT nu înregistrează baza x86-64-v2",
+      "cauza": "aot.h cpu_profile ține doar biții opționali",
+      "stare": "Penryn: v10 refuzat explicit în GG-C2-PATCH-001; reparație sistemică: format v11 cu biți de bază (C2-04)",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-006",
+      "titlu": "libhao compilat cu -march=x86-64-v2",
+      "cauza": "Makefile ARCH",
+      "stare": "REZOLVAT ÎN PROBĂ: libhao -march=penryn rulează pe Q9300 (P1 PASS); scanner ISA 0 negardate",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-007",
+      "titlu": "Componentele native Build E (libhao_identity, GG-METAL-KEPLER) compilate v2",
+      "cauza": "build.log / Construire.command",
+      "stare": "REZOLVAT (C2-05, 09.12): inventarul a 3242 de binare x86_64 din Build E găsește componentele GG native curate pentru Penryn (adaptor, ingress, garda WS, identity r4, gg-win); singura neadaptată era libhao, adaptată prin GG-C2-PATCH-005 (P9 PASS)",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-008",
+      "titlu": "SDK macOS 27 nelegabil pe Intel (tbd fără x86_64)",
+      "cauza": "MacOSX27.2.sdk .tbd arm64e-only",
+      "stare": "OCOLIT: shim de laborator C2-01/shim (O_CLOFORK, _dyld_get_dlopen_image_header) cu SDK 26.5; nu pentru release",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-009",
+      "titlu": "Colectorul R1 a lăsat rapoarte .ips pe țintă",
+      "cauza": "copiii SIGILL ai sondei R1 au ajuns la ReportCrash; filtrul CLEANUP-R1 nu știa că .ips escapă \"/\" și maschează căi",
+      "stare": "REPARAT: CLEANUP-R2 PASS (5/5 șterse); sonda R2 fără rapoarte; regula R-C2-01",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-010",
+      "titlu": "Reutilizarea reparațiilor Kepler R4 pe GK110B",
+      "cauza": "R4 dovedit pe GK107 (GT 650M)",
+      "stare": "NOT_TESTED (C2-07, după fundație)",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-011",
+      "titlu": "Donor Golden 25G342 vs Tahoe P5Q 25G422",
+      "cauza": "rețetele cer requires.donor 25G342",
+      "stare": "DECIS de Alex 09.12 00:28: donorul este 25G429; vezi GG-C2-ISS-029 pentru sursa instalatorului",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-012",
+      "titlu": "Kernel Darwin 27 / KC / HaoExec pe Penryn",
+      "cauza": "fundație nativă",
+      "stare": "NOT_VERIFIED (HaoExec compilat -mkernel, bază x86-64); include: încărcarea MouSSE + telemetrap (plasa de siguranță SSE4.2/POPCNT pentru codul Apple x86_64) pe kernelul Golden, NOT_VERIFIED (EFI, Alex)",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-013",
+      "titlu": "LDXP pe pagină read-only sub cmpxchg16b",
+      "cauza": "cmpxchg16b scrie",
+      "stare": "REZOLVAT ÎN P2 (laborator): citirea cmpxchg16b pe pagină fără drept de scriere e recuperată în on_fault și citită în 2×8 B; ro16 și oracolul upstream PASS pe iMac cu căile Penryn; CALIFICAT PE P5Q (P2 T4 ro16, JIT și interpretor, 08.12 20:02)",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-014",
+      "titlu": "Defect latent P1: LDP/LDXP aliniat din memorie read-only cade sub cmpxchg16b",
+      "simptom": "SIGBUS la citirea unei perechi dintr-o tabelă constantă (__TEXT) în interpretorul P1",
+      "cauza": "cmpxchg16b scrie; P1 nu trata pagina read-only (testele P1 citeau doar memorie scriibilă)",
+      "stare": "REPRODUS pe iMac cu P1 (08.12 19:52, gg_c2_guest_ro16), REPARAT ÎN P2 (laborator); raportul de crash local șters; CALIFICAT PE P5Q (P2 T4 ro16, JIT și interpretor, 08.12 20:02)",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-015",
+      "titlu": "Riscuri reziduale ale citirii 16 B pe Penryn",
+      "cauza": "(a) context care nu poate lua faultul (handler hao, SIGSEGV/SIGBUS mascate): citire 2×8 B, numărată unsafe_plain; (b) pagină reținută ca read-only, demapată și refolosită scriibil de cod nativ (golirea acoperă doar schimbările VM ale ghestului); (c) cmpxchg16b murdărește paginile COW la citire",
+      "stare": "DOCUMENTAT; măsurat prin HAO_GG_C2_STATS; liniile de statistici ale P2 de pe P5Q nu au fost lipite (NOT_VERIFIED), P3 le afișează din nou",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-016",
+      "titlu": "Performanța JIT Penryn: perechile X (LDP/STP) prin helper",
+      "cauza": "P2 alege corectitudinea: fiecare LDP/STP de registre X merge la interpretor",
+      "stare": "REZOLVAT, CALIFICAT PE P5Q (P8 09.12 00:12): bench pe Q9300 fib(27)×3 90,7 -> 23,6 ms, copiere LDP/STP 239 -> 95 ms; 0 citiri rupte; 2 fault-uri read-only recuperate în cele 42 de programe",
+      "patch": "GG-C2-PATCH-004",
+      "reparatie": "Sistemică, în emițătorul JIT pentru toate LDP/STP de registre X (bază registru, bază SP, pre/post-index): pair128_cas emite lock cmpxchg16b direct în codul tradus. Store: buclă CAS. Load: CAS cu 0/0; dacă pagina nu se poate scrie, fault-ul e recuperat de hao_gg_c2_ldp_fault (on_fault) în două citiri simple, iar pagina intră în tabela de pagini read-only comună cu interpretorul (hao_gg_c2_ro_page). Unde fault-ul nu poate fi luat (handler de semnal rulat de HAO, SIGSEGV/SIGBUS blocate, probe_off), load-urile non-SP citesc două jumătăți, ca interpretorul. Adresă nealiniată: două accese simple (nu există atomicitate LSE2 de cerut)",
+      "dovezi": "iMac cu setul Penryn (build TEST_SWITCHES, HAO_CPU_FEATURES=0), ghestul bench cu 3 repetări: fib(27) 26 -> 9 ms (caracteristicile iMac-ului: 1,9), copiere LDP/STP 80 -> 32 ms (5,1); sarcina Swift 283 -> 215 ms; jit_declined=0; oracle atomic16: 0 citiri rupte în 238 M + 163 M load-uri (cursa SKIP: cititorul mai rapid decât scriitorul), 1 fault read-only recuperat în cod tradus; pair16 PASS (JIT, interpretor, features host și 0); ro16 PASS; cele 41 de programe P6 identice prin JIT, interpretor și AOT; profilul Ivy neschimbat (75 de obiecte, 0 diferențe de cod)"
+    },
+    {
+      "id": "GG-C2-ISS-017",
+      "titlu": "Garda Penryn era punctuală (P2): marcaj pe pcmpgtq + refuz CRC32 într-un singur translator",
+      "cauza": "o emisie nouă (upstream sau GG) de SSE4.2/AES/PCLMUL/AVX ar fi trecut neobservată; pe P5Q MouSSE ar fi emulat-o tăcut (~740 ns/instrucțiune), fără cădere",
+      "stare": "REZOLVAT SISTEMIC ÎN P3, CALIFICAT PE P5Q (08.12 20:20): T1/T4 cer emit_unguarded=0, T6 jit_vector 0 nepotriviri de rezultat pe Q9300",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-018",
+      "titlu": "Testul upstream tests/aot/cpu_profile.c afirmă că CRC32C nu merge niciodată la helper",
+      "cauza": "invariant valabil doar pentru gazde x86-64-v2; profilul Penryn îl schimbă intenționat",
+      "stare": "REZOLVAT (C2-04): varianta Penryn gg_c2_cpu_profile_lab.c PASS pe iMac și pe P5Q (P5 T7, 08.12 20:51)",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-019",
+      "titlu": "Performanță: lowering-urile care folosesc pcmpgtq merg integral la interpretor pe Penryn",
+      "cauza": "jit_vector cu setul Penryn: 56824 aserțiuni de rutare (conversii FCVTZS/SCVTF .2D, aritmetică half, coada de întregi cu CMGT .2D); rezultatele sunt corecte (0 nepotriviri), doar lente",
+      "stare": "REZOLVAT, CALIFICAT PE P5Q (P8): jit_vector pe Q9300 0 nepotriviri, rutări 1028 (înainte 56824), 89 s; CMGT .2D 2,8 -> 0,6 ms",
+      "patch": "GG-C2-PATCH-003",
+      "reparatie": "Sistemică: toate emisiile pcmpgtq ale JIT-ului trec prin vpcmpgtq, care fără SSE4.2 construiește comparația semnată pe 64 de biți din SSE2 (semnul lui select(d^s, s, s-d), psrad 31, pshufd 0xF5), cu un registru xmm împrumutat prin hao_cpu.gg_xtmp. Se aplică tuturor lowering-urilor care foloseau pcmpgtq (CMGT/CMGE/CMLT .2D, conversii, coada de întregi), nu doar CMGT. SSE4.1 nu are pcmpgtq, deci varianta SSE2 e cea corectă pentru Q9300",
+      "dovezi": "iMac cu setul Penryn: jit_vector 0 nepotriviri, aserțiuni de rutare 56824 -> 1028; pair16 secțiunea cmp (46225 de cazuri, semnătura 0xdf7553106c8ef1d1) PASS; CMGT .2D 1,4 -> 0,2 ms (bench, 3 repetări)"
+    },
+    {
+      "id": "GG-C2-ISS-020",
+      "titlu": "Un test upstream (tests/host/jitlock.c, verificarea sigs) oprește intenționat un proces copil cu SIGABRT",
+      "cauza": "refuzul moștenit al unui callback după fork trebuie să fie fatal; ReportCrash scrie un .ips chiar dacă testul trece (văzut pe iMac 08.12 20:23–20:26, rapoartele locale șterse)",
+      "stare": "TRATAT ÎN PROBA P4, CONFIRMAT PE P5Q (08.12 20:29: RESULT P4 PASS cere leftovers=0)",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-021",
+      "titlu": "Statisticile Penryn (HAO_GG_C2_STATS) citeau mediul cu getenv, în afara instantaneului de pornire",
+      "cauza": "găsit de suita upstream tests/aot/run.sh (J2) pe build-ul Penryn: regula HAO e că niciun switch nu se citește în afara instantaneului și a regulilor de tier",
+      "stare": "REPARAT SISTEMIC (C2-04, e1bb0f6): citit în opts.c odată cu instantaneul, listat ca switch de diagnostic; J2 PASS pe iMac; calificat pe P5Q odată cu P5 (20:51)",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-022",
+      "titlu": "Cod compilat fără HAO_PROFILE_PENRYN și legat de libhao Penryn ar dimensiona xbuf fără câmpul need",
+      "cauza": "scripturile upstream de test compilează unele programe fără define-ul profilului; encoderul ar scrie după structură (corupere tăcută)",
+      "stare": "REPARAT SISTEMIC (C2-04): inițializatorii xbuf au alt nume în profilul Penryn, deci un asemenea program nu se mai leagă; variantele de laborator cer explicit -DHAO_PROFILE_PENRYN; calificat pe P5Q odată cu P5 (20:51)",
+      "patch": "GG-C2-PATCH-001"
+    },
+    {
+      "id": "GG-C2-ISS-023",
+      "titlu": "Calea temporară a probelor nu era canonică (TMPDIR se termină cu „/”, deci „//”)",
+      "cauza": "regulile de încredere HAO refuză căile cu „//” sau prin symlink; testul de politică AOT a picat 2 verificări în autotestul P5",
+      "stare": "REPARAT ÎN PROBA P5, CONFIRMAT PE P5Q (P5 T6 policy PASS, 20:51)",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-024",
+      "titlu": "Suita upstream AOT, cazul E3e (program setgid): pică pe iMac în laborator",
+      "cauza": "„arch: … isn't executable” pe directorul de lucru; pică identic și pe build-ul Ivy, deci nu ține de profilul Penryn",
+      "stare": "NOT_VERIFIED (mediu de laborator); neinclus în P5",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-025",
+      "titlu": "Două cazuri upstream ObjC pică pe iMac și cu runtime-ul upstream Ivy (nu țin de Penryn)",
+      "cauza": "objcmeta cu biblioteca slabă lipsă (superclasă din ea): abort „Attempt to use unknown class”; blocks2 secțiunea 5: SIGSEGV în objc_opt_respondsToSelector (CoreFoundation _DescriptionWithStringProxyFunc). Identic pe build-ul Ivy e0422273 și pe Penryn, pe macOS 26.7.3 Intel; upstream le califică pe Apple silicon/Rosetta cu macOS 27",
+      "stare": "PARȚIAL REZOLVAT 08.12 21:45: blocks2 secțiunea 5 era tot GG-C2-ISS-026 (iMac x86_64h): cu 730f6a4 trece pe iMac (rc=0, ieșire completă), pe upstream Ivy tot SIGSEGV; rămâne objcmeta cu biblioteca slabă lipsă (abort „Attempt to use unknown class” și cu 730f6a4): NOT_VERIFIED, upstream, nu Penryn; excluse din P6",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-026",
+      "titlu": "P6 pe P5Q 41/42: objcmeta linia 137 diferită; eroarea era în referința de pe iMac, nu pe Core 2",
+      "cauza": "iMac-ul (i9-9900K) încarcă dyld_shared_cache_x86_64h (Haswell+). Acolo -[__NSCFString appendFormat:] (CoreFoundation+0x5e273, 25G342) salvează zona XMM a va_start cu vmovaps (VEX, c5 f8 29), iar decodorul varsniff din HAO upstream recunoștea doar movaps/movapd (0f 29). Metoda nu era tratată ca variadică, iar argumentele ghestului se pierdeau: [0 0.0 0] în loc de [b 2.5 3]. P5Q (Penryn) încarcă cache-ul x86_64 generic (non-AVX2, CryptexFixup), unde prologul e în forma clasică: P5Q a scris corect",
+      "reparatie": "Sistemică, în decodorul comun de prologuri variadice (src/varsniff.c: forma VEX c5/c4 a lui vmovaps/vmovapd, înainte și după testb %al), pentru toate funcțiile și metodele variadice native; commit local 730f6a4 (GG-C2-PATCH-002)",
+      "dovezi": "iMac: cu 730f6a4, objcmeta scrie exact linia de pe P5Q (JIT și interpretor, Ivy și Penryn). Referința regenerată integral (41 de programe): s-a schimbat doar objcmeta.ref.out, linia 137. Autotest P6 cu kitul corectat: 42/42, ZERO_TRACES_PASS",
+      "impact": "Doar gazdele care încarcă cache-ul x86_64h (Haswell și mai noi, aici iMac-ul de laborator). P5Q și MBP 9,1 (Ivy Bridge) încarcă cache-ul x86_64 generic, deci nu sunt afectate",
+      "stare": "REZOLVAT în laborator (referință corectată); P6 reevaluat PASS pe P5Q",
+      "patch": "GG-C2-PATCH-002"
+    },
+    {
+      "id": "GG-C2-ISS-027",
+      "titlu": "Performanță (opțional): perechile pe SP rămân cu lock cmpxchg16b",
+      "cauza": "Revizia 2 păstrează atomicitatea LSE2 strictă și pentru LDP/STP pe stivă; pe iMac (cuvânt Penryn) apelurile rămân ~4,5x față de calea cu ATOM16 (fib 9 vs 1,9 ms)",
+      "stare": "DESCHIS (performanță, nu corectitudine): relaxarea pe SP e o decizie de politică (stiva e a firului, dar poate fi citită de alt fir); de evaluat doar dacă aplicațiile reale o cer",
+      "patch": null
+    },
+    {
+      "id": "GG-C2-ISS-028",
+      "titlu": "C2-05: libhao-ul Golden (și variantele lui, ex. GENRES-BARE pentru AirDrop) e construit pe profilul Ivy",
+      "cauza": "Inventarul C2-05 (C2-05/GG-C2-05-INVENTAR.md): libhao-GENRES-BARE-r1 are SSE4.2 43/5 și POPCNT 3/3; restul componentelor GG native din Build E (adaptor, ingress, WS guard, identity r4, gg-win) sunt curate pentru Penryn",
+      "stare": "REZOLVAT, CALIFICAT PE P5Q (P9, 09.12 01:00–01:06, pass=58 fail=0, ZERO_TRACES_PASS)",
+      "patch": "GG-C2-PATCH-005"
+    },
+    {
+      "id": "GG-C2-ISS-029",
+      "titlu": "Instalatorul complet Tahoe 26.7.4 (25G429) nu e publicat de Apple",
+      "detalii": "09.12 01:20: catalogul Apple (public, 27 și seed) și softwareupdate --list-full-installers pe iMac oferă cel mult 25G342 (public) și 25G424 (seed); 25G429 lipsește. KDK-ul 25G429 e public (dortania/KdkSupportPkg, publicat 08.12) și descărcat: C2-06/donor/kdk-25G429, sha256 267c90250106e066552a62c2f6af67c1d699c3d108650aa874e1b14c964bdfe2 = SHA256SUM-ul publicat. Pachete de la terți (ex. betaprofiles) nu se folosesc.",
+      "stare": "DEPĂȘIT: directiva GG-C2-06-ASSEMBLY-R1 fixează donorul 25G342 (Build E); 25G429 rămâne doar Tahoe-ul de lucru al P5Q",
+      "strat": "FUNDAȚIE (donor)"
+    },
+    {
+      "id": "GG-C2-ISS-030",
+      "titlu": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+      "strat": "EFI (al lui Alex)",
+      "stare": "[Owner-only boot-layer details withheld under R122 publication policy.]"
+    },
+    {
+      "id": "GG-C2-ISS-031",
+      "titlu": "Kextul AppleFSCompressionTypeZlib din Golden 26B131 (a837f207) conține instrucțiuni AVX (ymm)",
+      "strat": "kernel / EFI",
+      "stare": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+      "dovada": "C2-06/E0/isa-scan-E0-kexts.tsv"
+    },
+    {
+      "id": "GG-C2-ISS-032",
+      "titlu": "Verificarea post-instalare a comparat EFI-ul în două formate (fișiere vs partiție), după ce asr l-a demontat",
+      "strat": "script instalare",
+      "stare": "REPARAT sistemic în GG-C2-06-E0-INSTALL.sh: EFI amprentat mereu pe fișiere, montat doar-citire temporar"
+    },
+    {
+      "id": "GG-C2-ISS-033",
+      "titlu": "Prima pornire Golden pe P5Q: buclă AppleUSBEHCI (USBSTS 0xf010/0xf014 = Host System Error, controller oprit) pe USBE@fa000000",
+      "strat": "USB ICH10 EHCI / IOUSBHostFamily 27.x",
+      "cauza_probabila": "Tahoe P5Q rulează stiva USB Monterey 12.6.2 a OCLP (Legacy USB 1.1: IOUSBHostFamily în /Library/Extensions + UHCI/OHCI); Golden are doar IOUSBHostFamily 1.2 nativ 27.x, fără UHCI, al cărui EHCI dă eroare DMA pe ICH10",
+      "stare": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+      "fapte_noi_09_12": "(1) Alex 13:58: în Golden nu merge nimic pe porturile USB 1/2 ale ICH10; tastatura și mausul merg doar pe placa FL1100 (XHCI). (2) IOUSBHostFamily, AppleUSBEHCI și AppleUSBEHCIPCI din Golden au exact UUID-urile celor încărcate în Tahoe pe P5Q (49D040EF, 29A411CB, 90F69379) și ale celor native de pe iMac 25G342: Tahoe folosește driverul EHCI nativ, nu copia OCLP 12.6.2 din /Library/Extensions (încărcată nu e). (3) Tastatura G213 și mausul SteelSeries sunt full-speed în spatele unui hub USB 2.0 (VIA) pe EHCI fd000000, deci pentru ele nu e nevoie de UHCI. (4) Pe MBP91 Golden EHCI funcționează (AppleUSBEHCIPCI=2, hub-uri, 22 porturi de hub; GG-E-Stare-Fizica-READONLY-20261204). Concluzie: driverul nu e cauza; diferența e de platformă (kernelul Golden pe ICH10/P45/BIOS legacy, sau intrările OpenCore filtrate după versiunea kernelului). Ipoteza „stiva USB legacy ca în Tahoe” cade.",
+      "cauza_09_12": "DOVEDITĂ prin diff binar: Darwin 27 a scos pool-ul de memorie joasă (vm_lopage_*, vm_page_grablo există în kernelul Tahoe, lipsesc din kernelul Golden 037E7B86). În IOKernelAllocateWithPhysicalRestrict, Tahoe pune KMA_LOMEM (orl $0x1000) pentru alocări necontigue cu maxPhys ≤ 4 GB; Golden face alocare obișnuită, fără limită. P5Q (P45, fără VT-d) dă EHCI-ului (DMA pe 32 de biți) pagini peste 4 GB → Host System Error (USBSTS 0xf010/0xf014, 74 linii în scan). MBP91 merge pentru că are VT-d (AppleVTD=1). FL1100 (64 de biți) merge.",
+      "reparatie_propusa": "[Owner-only boot-layer details withheld under R122 publication policy.]"
+    },
+    {
+      "id": "GG-C2-ISS-034",
+      "titlu": "Golden pe P5Q nu desenează login-ul: procesele non-root (iconservicesd, hidd, softwareupdated, nsurlsessiond, secinitd, appleh13camerad; probabil și WindowServer) mor la lansare: dyld 'Library not loaded: /usr/lib/hao/libhao.dylib (errno=13)'",
+      "cauza": "directoarele /usr/lib/hao, definitions și if au mod 700 în R13 (constructor) și au fost moștenite în E0; referința R4 de pe MBP91 are 755. Verificările E0 comparau conținutul (sha), nu și modurile directoarelor.",
+      "strat": "imagine E0 / System",
+      "stare": "REPARAT și confirmat: după 755 nu mai apar rapoarte errno=13 (pornirea 09.12 12:27)",
+      "dovezi": "rapoarte/loguri-golden.tgz: 77 rapoarte .ips, toate 'Library missing' errno=13"
+    },
+    {
+      "id": "GG-C2-ISS-035",
+      "titlu": "Golden pe P5Q: WindowServer cade la crearea dispozitivului Metal: -[_MTLFunctionInternal layouts] unrecognized selector în GeForceMTLDriver (CoreDisplay::CreateMetalDevice)",
+      "legatura_MBP91": "identic cu GG-ISS-042 (pipeline GeForce când adaptorul ABI nu e activ în proces); pe MBP91 WindowServer trece prin ingress-ul SLXServer + adaptorul libGGMetalABI, construite și admise pentru profilul MBP9,1 (HD4000 + GT650M)",
+      "cauza_de_fond": "Compoziția E0 = R13 + doar /usr/lib/hao și /usr/libexec/hao. Comparația completă a System MBP91 (meta-ref R3, 520.942 intrări) cu R13 (520.286, citit fără root) arată o singură diferență de fundație în afara /usr/lib/hao: /usr/lib/dss_shim.dylib = purtătorul WindowServer (R13 + un LC_LOAD_DYLIB spre libGGMetalABIIngress, 95be6e60, Login-ABI R3R2 03.12). Fără el ingress-ul nu se încarcă, adaptorul Metal (BAC8CC00, admis pentru Metal 48f171cd + GeForceMTLDriver 8eca20a6, aceleași pe P5Q) nu se pregătește, iar GeForceMTLDriver cade (ISS-042). Restul diferențelor: 95 shim-uri xcrun în /usr/bin (stratul XCRUN, nu fundație) și artefactul bless din CoreServices. Directoarele doar-root (Templates/Data, DefaultLocalDB, authserver/tools): NOT_VERIFIED.",
+      "stare": "REPARAT pe P5Q 09.12 13:25 (GG-C2-09-WS-CARRIER PASS). CONFIRMAT la pornirea de la 13:29 (03:29 ora Golden, PST): fără crash layouts; în jurnalul Golden ingress-ul rulează în WindowServer (GG_E_R4_NATIVE ingress=SLXServer, PREPARED before native graphics) și adaptorul e pregătit (GG_E_R4_ABI PREPARED, RENDER/COLOR_CONVERTED); Alex vede sigla și bara de progres",
+      "dovezi": "WindowServer-2026-12-09-022755.ips (+.000), loguri-golden.tgz 12:35; rapoarte/delta-System-MBP91R3-vs-R13.txt; loguri-golden.tgz 13:34 (jurnal Persist/Special decodat: markeri GG_E_R4_*)"
+    },
+    {
+      "id": "GG-C2-ISS-036",
+      "titlu": "Golden pe P5Q: WindowServer oprit de watchdog (40 s fără checkin pe firul principal) cât așteaptă compilatorul Metal NVIDIA; buclă sigla+bară / verbose, fără repornire",
+      "strat": "gfx-legacy-metal / planificatorul compilatorului Metal 27 (Metal 48F171CD) + GeForceAIRPlugin 3802",
+      "legatura_MBP91": "identic cu Build E MBP91 înainte de Scheduler-HAO (04.12 01:37/01:38: hang în MTLCompilerScheduler::buildRequest, modern, backend GeForce real). Reparația MBP91 = ingress-ul alege planificatorul clasic (MTL_COMPILER_SCHEDULER_VERSION=0, calea MTLLegacyXPCCompilerConnection folosită de Build D reușit), activ în R4 c79544cf",
+      "cauza_de_fond": "În c79544cf alegerea planificatorului clasic (select_native_scheduler) e apelată doar după discover_gpus(), care cere exact 1 GPU Intel + 1 NVIDIA (cache-ul per GPU al MBP91). P5Q are un singur GPU, deci ramura nu rulează: în jurnalul Golden lipsesc GG_E_GPU_CACHE și GG_E_MTL_SCHEDULER. WindowServer rămâne pe planificatorul modern: firul principal așteaptă (MTLCompilerConnectionQueue → turnstile MTLCompilerService) în spatele unei compilări GeForceAIRPlugin_real lungi; cadrele Metal din WindowServer sunt +0x1ba61f…+0x1bb7bc, lângă constructorul modern +0x1b96b4, niciunul în zona clasică +0x13caf0. Compilarea e pur CPU (cadrele kernel = întreruperea de eșantionare; GeForceAIRPlugin_real, libLLVM 3802 și MTLCompilerService au 0 POPCNT/SSE4.2/AVX, deci fără capcane MouSSE). Pe MBP91 aceeași compilare (PBGRAXb_Xgc) dura 46,9 s pe Ivy Bridge; pe Penryn mai mult; la fiecare watchdog instanța MTLCompilerService a WindowServer-ului moare odată cu el, deci cache-ul nu se umple niciodată.",
+      "dovezi": "WindowServer-2026-12-09-032947.ips, -033039.ips (OS_REASON_WATCHDOG); WindowServer_2026-12-09-032958 și -033048 .userspace_watchdog_timeout.spin (MTLCompilerService [321] 1468→3072 MB, [437] 65 MB, 100% CPU în 36EE0C92+0x2b1a9…0x2b2d8); GG-FACETIME-R1/provenienta-ingress/Scheduler-HAO-src/Candidate-receipt.json; GoldenGate-E-CacheGPU-20261204-0132.json",
+      "stare": "REPARAT și CONFIRMAT: după GG-C2-10 (13:47:42) Golden ajunge la login pe P5Q (Alex, 13:55: imagine, pare accelerată). Accelerarea Metal: NOT_VERIFIED până la scanul GG-C2-11"
+    },
+    {
+      "id": "GG-C2-ISS-037",
+      "titlu": "Golden pe P5Q: Wi-Fi nefuncțional (iconița cu bare tăiate); placa Fenvi BCM94360 14e4:43a0 în spatele punții 1E.0 → PLX PEX8112",
+      "strat": "Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.",
+      "fapte": "Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.",
+      "cauza_probabila": "Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.",
+      "reparatie_propusa": "Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.",
+      "stare": "Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.",
+      "fapte_diag13": "Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld."
+    },
+    {
+      "id": "GG-C2-ISS-038",
+      "titlu": "E0 CORE2 nu conține rezolvările MBP91 pentru sistemele de fișiere: exFAT/FAT (F-R1), NTFS read-write (gg-ntfsd r3 + ntfs-3g + macFUSE), garda NTFS (ggntfs.fs)",
+      "strat": "Data (FSKit/DiskArbitration) + EFI (macFUSE, domeniul lui Alex)",
+      "fapte": "Verificat doar-citire în imaginea GG-E0-CORE2.dmg (Data): lipsesc FeatureFlags/Domain/FSKit.plist, FeatureFlags/Domain/DiskArbitration.plist, SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist (DAMountMethod=kext), /Library/LaunchDaemons/com.goldengate.ntfsd.plist, /Library/Filesystems/ggntfs.fs, /usr/local/gg-ntfs3g și /opt/local. Prezent doar fstab cu UUID-ul Windows P5Q 704F81E6 ro,noauto (limitarea veche GG-E-DEFER-NTFS-EXFAT-R1). Config-ul Golden CORE2 din kit nu are macFUSE. Pe MBP91: F-R1 aplicat 07.12 (verifica PASS 9), NTFS-GUARD-R3 instalat 08.12 21:10, gg-ntfsd confirmat de Alex 08.12 (ISS-040 MBP91).",
+      "reparatie_propusa": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+      "stare": "[Owner-only boot-layer details withheld under R122 publication policy.]"
+    },
+    {
+      "id": "GG-C2-ISS-039",
+      "titlu": "JIT JavaScriptCore emite AVX pe Penryn (fără AVX) → SIGILL",
+      "fapte": "softwareupdated 05:32:33: EXC_BAD_INSTRUCTION în cod JIT apelat din JSC::RegExp::match; instrucțiunea c4 c1 f9 6e c3 (vmovq xmm0,r11, VEX). Crash-ul Safari în Settings probabil aceeași familie (raportul nu e în scan, NOT_VERIFIED). MBP91 (Ivy Bridge, cu AVX) nu vede problema.",
+      "stare": "DESCHIS; de studiat soluția sistemică fără falsificare CPUID"
+    },
+    {
+      "id": "GG-C2-ISS-040",
+      "titlu": "Golden pe P5Q lent: lucru de primă pornire + bucle de crash",
+      "fapte": "La 1 h 45 min după pornire: contactsd 14 min CPU, WindowServer 29 min, mds/mobileassetd/Spotlight indexează; Weather 8:43 CPU în 8 min; bucle: bluetoothd EXC_GUARD x22, corespotlightd x6, hybridsearchd x4, MTLCompilerService x4 (SIGSEGV în parseBitcodeFile), ReportCrashService 60% CPU; dyld 'open() failed due to 2' la fiecare proces lansat din shell-ul root.",
+      "stare": "DESCHIS; după USB",
+      "fapte_diag13": "La 24 min după pornire: load 108→23, cloudd 149%, findmylocateagent 115%, searchpartyuseragent 6:53 CPU, Weather ~50% + WindowServer 24%; memorie liberă 32 MB, wired 2,7 GB."
+    },
+    {
+      "id": "GG-C2-ISS-041",
+      "titlu": "Safari cade la deschiderea Configurărilor: MTLReportFailure în +[MTLLoader sliceIDForDevice:] la încărcarea unei arhive Metal (RenderBox CustomShader)",
+      "fapte": "Raport Safari 16:34:11 (Alex): -[_MTLBinaryArchive initWithOptions:device:url:error:] → loadFromURL → sliceIDForDevice → abort, pe GeForceMTLDriver 8eca20a6. Garda GG_E_R2_ARCHIVE din libhao_identity există, dar în scan apare doar în ~20 de procese (cele pornite prin hao); Safari, Vremea, Terminal sunt x86_64 native și nu o au. Pe MBP91 aceeași familie e încă deschisă (Preview/USDZ, R49b) și Safari a fost tratat prin cache-ul Cryptex cu adaptor (R6C/R6E, ISS-023).",
+      "stare": "DESCHIS; de stabilit cu firul MBP91 garda pentru toate procesele",
+      "corectie_diag13": "libhao_identity e încărcat și în Terminal, Weather și majoritatea proceselor (lsof). Markerul ADMISSION apare doar în ~20, deci garda nu se instalează sau nu respinge pe drumul RenderBox→initWithOptions pe GTX 780 Ti. De studiat; crash-ul de dinainte de repornire nu a intrat în GG-C2-13."
+    },
+    {
+      "id": "GG-C2-ISS-042",
+      "titlu": "Terminal se blochează la pornire (cursor rotativ)",
+      "stare": "DESCHIS; eșantion în GG-C2-13",
+      "fapte_diag13": "Terminal pid 1024 stare S, 0% CPU (blocat în așteptare, nu în buclă); sample nu se poate atașa la procesele prin hao (timeout și la Weather). Următorul pas: spindump."
+    },
+    {
+      "id": "GG-C2-ISS-043",
+      "titlu": "Golden pe P5Q fără unelte de dezvoltare (Xcode, CLT, MacPorts); necesare pentru ntfs-3g și lucrul local",
+      "stare": "REZOLVAT pentru copie 09.12 18:14 (GG_C2_15=GATA; chitanța /private/var/db/gg-c2-unelte/creat-20261209-175509.txt): Xcode-27.2, lansatorul, /opt/local (MacPorts: 14 porturi cerute văzute), CLT, /etc/paths.d/macports, xcode-select=CLT",
+      "dovezi": "C2-06/E0/rapoarte/unelte-golden-20261209-174736.tgz, unelte-copie-20261209-175044.txt"
+    },
+    {
+      "id": "GG-C2-ISS-044",
+      "titlu": "Aplicații doar-arm64 cu semnul interzis în Finder/LaunchServices (Xcode-27.2, unelte) pe P5Q",
+      "stare": "PREGĂTIT: GG-C2-16-LSSLICE-IMAC.sh (adaptarea LS-SLICE r2b MBP91, regula sistemică pentru toate aplicațiile); NOT_TESTED pe Q9300, se rulează după GG-C2-15"
+    },
+    {
+      "id": "GG-C2-ISS-045",
+      "titlu": "xcrun/clang din CLT nu pornesc în Golden pe P5Q: /usr/bin/xcrun (x86_64) nu poate încărca libxcrun.dylib (doar arm64,arm64e)",
+      "stare": "DESCHIS. Pe MBP91 rezolvat în HAO (XCRUN-HAO R5): intrarea tipizată xcrun_main în runtime.c + stub-uri HAO pe xcrun/ar/actool (trusted-cdhashes, stub-identities, snapshot nou). De verificat dacă libhao Penryn 9518510 conține xcrun_main și de adus stub-urile în imaginea E0 (volum de sistem ⇒ tranzacție cu snapshot, cerută separat)",
+      "dovezi": "C2-06/E0/rapoarte/unelte-copie-20261209-175044.txt"
+    }
+  ],
+  "retete": [
+    {
+      "id": "GG-C2-PATCH-001",
+      "titlu": "Profil HAO Penryn (hao-x86_64-penryn-cx16-v1): interpretor, JIT gardat la nivelul emițătorului x86, citiri 16 B sigure pe memorie read-only, cache-uri AOT Penryn",
+      "strat": "NUCLEU HAO (profil CPU)",
+      "stare": "P1 CALIFICAT PE P5Q (interpretor, 08.12 19:39); P2 CALIFICAT PE P5Q (JIT gardat, 20:02, pass=8); P3 CALIFICAT PE P5Q (garda în emițător + teste upstream SIMD, 20:20, pass=11); P4 CALIFICAT PE P5Q (concurență și frontiere ABI, 20:29, pass=12); neinstalat, nepublicat; C2-04 CALIFICAT PE P5Q (cache-uri AOT Penryn, P5, 08.12 20:51, pass=12); ObjC/Swift CALIFICAT PE P5Q (P6, 42/42 față de referința corectată, 08.12 21:32); runtime revizia 2 (3491892) CALIFICAT PE P5Q (P8, 42 de rulări ObjC/Swift prin JIT, interpretor și AOT, 09.12 00:12)",
+      "contabilizat": true,
+      "sursa": "hao-runtime e0422273 + ramura locală core2/penryn-p1 @ e1bb0f6e76d81a7d796fcd12c07440c45c2ed327 (P1 8441c2db, P2 4cb46b39, P3 b611f45e, C2-04 e1bb0f6e)",
+      "diff": "C2-03/patches/GG-C2-HAO-PROFILE-PENRYN-P5.diff (sha256 ad89767e08e1b5ebbe0f91bb26b46175d9ae9c663ce00393931879c13629c13e), cumulativ față de e0422273; anterioare: -P3.diff, -P2.diff",
+      "fisiere_sursa": [
+        "Makefile (PROFILE=penryn, +src/gg_c2_penryn.c)",
+        "include/hao/cpufeat.h, src/cpufeat.c (biți SSE42, ATOM16)",
+        "include/hao/x86.h, src/x86_emit.c (P3: xbuf.need — fiecare instrucțiune codificată își declară cerința de CPU: SSE4.2, AES, PCLMUL, SHA, MOVBE, LZCNT, TZCNT, AVX)",
+        "src/jit.c (P3: translate_insn trimite la helper orice instrucțiune al cărei cod cere ce gazda nu are; audit emit_unguarded în emit_block și în stub-urile de init; perechi X prin helper fără ATOM16)",
+        "src/a64_interp.c (movdqa cu ATOM16, altfel cmpxchg16b; hook pentru citiri; cale core-only)",
+        "src/gg_c2_penryn.c (citire cu recuperare la fault, cache de pagini read-only, statistici)",
+        "src/bridge_x86_64.S, src/runtime.c (hao_gg_c2_ld128 + fixup în on_fault)",
+        "src/interpose.c, src/syscall.c (golirea cache-ului la schimbări VM ale ghestului)",
+        "src/main.c (interpretorul nu mai e forțat)",
+        "src/aot_policy.c (C2-04: refuzul tuturor cache-urilor v10 din P1 retras; un cache numește libhao-ul generator, iar profilul CPU din antet include sse42/atom16, deci un cache făcut unde există e refuzat pe nume; HAO_GG_C2_STATS listat ca switch de diagnostic)",
+        "include/hao/cpufeat.h (C2-04: HAO_CPU_BASELINE = 0 în build-ul Penryn: --cpu=baseline nu folosește nimic opțional, oricare ar fi mașina de build)",
+        "src/jit.c (C2-04: hao --aot nu scrie un cache al cărui cod cere ceva peste profilul din antet)",
+        "src/opts.c, src/gg_c2_penryn.c (C2-04: HAO_GG_C2_STATS citit în instantaneul de pornire, după regulile de tier; fără getenv; hao_opts_t neschimbat)",
+        "include/hao/x86.h (C2-04: inițializatorii xbuf au alte nume în profilul Penryn: cod compilat fără HAO_PROFILE_PENRYN nu mai poate lega)"
+      ],
+      "artefacte": {
+        "libhao.dylib (C2-04, kit P5)": "a42c160e76083b3469cc90ea1072ead83d40431edc83462f3e7ca6f9bae2c8a9",
+        "hao (C2-04, kit P5)": "18bb3657bcb9fae89b82643ef88f7d555a4a7323bfcc4c23823e174307cd5c64",
+        "libhao.dylib (P3)": "536ff65c63a0a43bd781c268c43aff3598057f955c5b306141262ebee8f33364",
+        "libhao.dylib (P2, calificat P5Q)": "b9139086af3479ba3e9b4cbd257455c4ad2d803c8787ca93894fcf39ab67f270",
+        "libhao.dylib (P1, calificat P5Q)": "b0e8cd03a635be3bab938c16a3cd9acc850c52dcd42c13a65e1da73ea32b6447",
+        "hao": "0b55e2e478cf826b635e23061366ff3fd7d2e038aec21611fa0a1f70388021c0"
+      },
+      "requires": {
+        "cpu": [
+          "ssse3",
+          "sse4.1",
+          "cx16"
+        ],
+        "gpu": "any",
+        "os": [
+          "25G422 (probă sub Tahoe)"
+        ],
+        "firmware": "any"
+      },
+      "sistemic": "da: profil selectat la build, aceeași bază de cod; nu e patch per aplicație",
+      "risc_ivy_bridge": "zero, reverificat după P3 (08.12 20:10): buildul fără PROFILE are __text identic cu upstream e0422273 v2 pentru cele 4 binare și __cstring/__const/__data/__DATA_CONST identice",
+      "dovezi": [
+        "P5Q 08.12.2026 19:39:40 (17:39:40Z): SUMAR pass=7 fail=0, RESULT P1 PASS (rulat de Alex, ieșire lipită în fir: doar SUMAR/RESULT/end_utc; linia ZERO_TRACES nevăzută, se reverifică automat la începutul probei P2)"
+      ],
+      "rev": "P3",
+      "inlocuieste_punctual": "P3 înlocuiește marcajul pcmpgtq din macro-ul P38 și refuzul punctual CRC32 din t_dp2 (P2) cu regula unică din emițător (regula proiectului: reparații sistemice)"
+    },
+    {
+      "id": "GG-C2-PATCH-002",
+      "titlu": "Decodorul varsniff citește salvările XMM va_start codificate VEX (cache dyld x86_64h)",
+      "strat": "NUCLEU HAO (punte variadică, gazdă)",
+      "stare": "APLICAT în ramura locală; în runtime-ul revizia 2, rulat pe P5Q în P8 (PASS); neinstalat, nepublicat",
+      "contabilizat": true,
+      "sursa": "hao-runtime e0422273 + core2/penryn-p1 @ 730f6a45543e467faf03cccf20c5dc51cf0d9c72 (peste e1bb0f6)",
+      "diff": "C2-03/patches/GG-C2-HAO-VARSNIFF-VEX.diff (sha256 8b8488607ddda382b646ad280b1254e6b3e70cb8cad3ee613c9fedb48559c4a1)",
+      "fisiere_sursa": [
+        "src/varsniff.c (vex128_0f; bucla de salvare XMM după testb %al; mutările VEX dinainte)"
+      ],
+      "problema": "GG-C2-ISS-026"
+    },
+    {
+      "id": "GG-C2-PATCH-003",
+      "titlu": "JIT Penryn: comparația semnată pe 64 de biți (pcmpgtq) din SSE2",
+      "strat": "NUCLEU HAO (JIT, profil Penryn)",
+      "problema": "GG-C2-ISS-019",
+      "fisiere_sursa": [
+        "src/jit.c (vpcmpgtq; P38 0x37 rutat prin vpcmpgtq)",
+        "include/hao/cpu.h (hao_cpu.gg_xtmp la 0x420, doar profilul Penryn)"
+      ],
+      "sursa": "hao-runtime e0422273 + core2/penryn-p1 @ 3491892 (peste 730f6a4 și e1bb0f6)",
+      "diff": "C2-03/patches/GG-C2-HAO-RUNTIME-REV2.diff (sha256 9a737261418f5aca58219a4655b237dbe03cd03f26602c9afe6ae306f890190f), commit 3491892 față de 730f6a4",
+      "contabilizat": true,
+      "stare": "APLICAT în ramura locală (revizia 2); CALIFICAT PE P5Q (P8, 09.12 00:05–00:12 ora locală, pass=52 fail=0, ZERO_TRACES_PASS); neinstalat, nepublicat"
+    },
+    {
+      "id": "GG-C2-PATCH-004",
+      "titlu": "JIT Penryn: perechile X LDP/STP inline cu lock cmpxchg16b, cu recuperare pe pagini read-only",
+      "strat": "NUCLEU HAO (JIT, profil Penryn)",
+      "problema": "GG-C2-ISS-016",
+      "fisiere_sursa": [
+        "src/jit.c (pair128_cas, hao_gg_c2_ldp_fault, t_ldst_pair; semnătura de 14 octeți verificată integral în codul cache-ului sau în textul AOT)",
+        "include/hao/x86.h, src/x86_emit.c (x_lock_cmpxchg16b)",
+        "include/hao/cpu.h (gg_ro_pages la 0x418, doar Penryn), include/hao/runtime.h (tabela comună)",
+        "src/gg_c2_penryn.c (tabela de pagini read-only comună, jit_ldp_faults, ldp_sig_bad)",
+        "src/runtime.c (on_fault), src/signals.c (cuvântul probe_off oglindit în tabelă)",
+        "tests/oracle/atomic16.c (cazul Penryn: handlerul de test recuperează ca on_fault)"
+      ],
+      "sursa": "hao-runtime e0422273 + core2/penryn-p1 @ 3491892 (peste 730f6a4 și e1bb0f6)",
+      "diff": "C2-03/patches/GG-C2-HAO-RUNTIME-REV2.diff (sha256 9a737261418f5aca58219a4655b237dbe03cd03f26602c9afe6ae306f890190f), commit 3491892 față de 730f6a4",
+      "contabilizat": true,
+      "stare": "APLICAT în ramura locală (revizia 2); CALIFICAT PE P5Q (P8, 09.12 00:05–00:12 ora locală, pass=52 fail=0, ZERO_TRACES_PASS); neinstalat, nepublicat"
+    },
+    {
+      "id": "GG-C2-PATCH-005",
+      "titlu": "libhao-ul Golden (Build E) pe profilul Penryn: seria R3 01-05 + 06 GENRES-BARE r1 + 07 STUB-BINDER-QUIET r1 peste revizia 2",
+      "strat": "NUCLEU HAO (Golden) pe profilul Penryn",
+      "problema": "GG-C2-ISS-028",
+      "contabilizat": true,
+      "sursa": "core2/golden-penryn-r1 @ 9518510 (peste 3491892); patch-urile neschimbate din GG-R3-UPSTREAM/R3-sursa și GG-AIRDROP-R1/GENRES-BARE-r1",
+      "diff": "C2-05/GG-C2-HAO-GOLDEN-SERIES-PENRYN.diff (sha256 2ee5b624b91494a0632c67040074eec31f9abdd2e2faa7983d9834eafbf88098)",
+      "stare": "APLICAT în ramura locală core2/golden-penryn-r1; CALIFICAT PE P5Q (P9, 09.12 01:00–01:06, pass=58 fail=0, ZERO_TRACES_PASS); neinstalat, nepublicat"
+    },
+    {
+      "id": "GG-C2-PATCH-006",
+      "titlu": "Ingress WindowServer CORE2: planificatorul clasic al compilatorului Metal pe orice configurație de GPU (nu doar Intel+NVIDIA)",
+      "strat": "MODUL HARDWARE gfx-legacy-metal (GG-METAL-ABI-INGRESS), varianta CORE2",
+      "problema": "GG-C2-ISS-036",
+      "contabilizat": true,
+      "sursa": "C2-06/E0/ws-scheduler/c2 = sursele R4 neschimbate (gate4.c a4ab19ee, cache_namespace.c d371f8a7, ws_display_guard.c ee7715ee, ws_bufcoh.c c3db2bb4, BufCoherence.m f7029790 …) + o schimbare în cache_namespace.c: select_native_scheduler mutat imediat după verificarea profilului Metal, o singură încercare (scheduler_tried), înainte de discover_gpus; cache-ul per GPU rămâne condiționat de 2 GPU-uri. Rețeta de construire = GG-R4-K1f-bc (SDK MacOSX26.5, macOS 13.0, aceleași legături); referința ref/ refăcută identic = c79544cf",
+      "binar": "libGGMetalABIIngress.dylib 2eb6fbb87c1079005a9ed1ea65f1938431cac7311ac057efac5c4c8218072941 (81.968 B, UUID REDACTED_UUID); față de c79544cf: dependențe, exporturi, importuri și constructori (3) identici",
+      "sistemic": "da: alegerea planificatorului ține de calea compilatorului Metal legacy, nu de topologia GPU; se aplică la 1 sau 2 GPU-uri. Lecție pentru MBP91 (comportament neschimbat acolo, doar ordinea în același apel)",
+      "stare": "INSTALAT pe P5Q 09.12 13:47:42 și CONFIRMAT (Golden ajunge la login 13:55); payload-ul E0 încă cu c79544cf (de actualizat la imaginea E0 R2)"
+    },
+    {
+      "id": "GG-C2-PATCH-007",
+      "titlu": "Purtătorul WindowServer /usr/lib/dss_shim.dylib (MBP91 95be6e60 = R13 + un LC_LOAD_DYLIB spre libGGMetalABIIngress)",
+      "strat": "MODUL HARDWARE gfx-legacy-metal (GG-METAL-ABI-INGRESS), identic cu MBP91",
+      "problema": "GG-C2-ISS-035",
+      "contabilizat": true,
+      "sursa": "GoldenGate-E-Login-ABI-R3R2-20261203-025648-60584/private-candidate/dss_shim.patched.dylib (95be6e60), original R13 13894225",
+      "instalare": "kit/GG-C2-09-WS-CARRIER.sh (--revert), 09.12 13:25; inclus în payload-ul E0 (19 fișiere)",
+      "stare": "APLICAT pe P5Q și CONFIRMAT (WindowServer pornește, ingress-ul rulează)"
+    },
+    {
+      "id": "GG-C2-PATCH-008",
+      "titlu": "Modurile directoarelor/fișierelor HAO aliniate la referința R4 MBP91 (dirs 755, dylib 755, date 644, root:wheel)",
+      "strat": "compunere E0 (nu cod)",
+      "problema": "GG-C2-ISS-034",
+      "contabilizat": false,
+      "motiv_necontabilizat": "corecție de compunere la referința R4, fără cod nou; înregistrată pentru trasabilitate",
+      "instalare": "kit/GG-C2-08-HAO-DIRS.sh, 09.12 12:2x; impus și în asamblare și în post_verify-ul instalării",
+      "stare": "APLICAT pe P5Q și CONFIRMAT (fără errno=13)"
+    },
+    {
+      "id": "GG-C2-PATCH-009",
+      "problema": "GG-C2-ISS-033",
+      "componenta": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+      "fisier": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+      "stare": "ACTIV, CONFIRMAT de Alex 09.12 16:47",
+      "contabilizat": true,
+      "corectie_r2": "r1 respins de OpenCore (Alex): Comment cu caracter non-ASCII; Replace cu biți în afara ReplaceMask. r2: Comment ASCII, Replace zero în afara celor 2 octeți. ocvalidate (OCLP 1.0.6) pe config-ul Golden + intrare: 0 erori Kernel (doar cele 15 de schemă, prezente și fără intrare)."
+    },
+    {
+      "id": "GG-C2-PATCH-010",
+      "problema": "GG-C2-ISS-038",
+      "componenta": "Data: chei FSKit/DiskArbitration (F-R1) + /Library/Filesystems/ggntfs.fs + gg-ntfsd r3 (LaunchDaemon com.goldengate.ntfsd)",
+      "fisier": "C2-06/E0/kit/GG-C2-12-FS-IMAC.sh",
+      "sursa": "MBP91 GG-FSKIT-F-R1 + GG-NTFS-GUARD-R3 (aceleași fișiere, fstab exclus)",
+      "stare": "PREGĂTIT, NOT_TESTED pe P5Q",
+      "contabilizat": true
+    },
+    {
+      "id": "GG-C2-PATCH-011",
+      "problema": "GG-C2-ISS-043",
+      "componenta": "Data: /Applications/Xcode-27.2.app, /Applications/Xcode.app (lansator GoldenGate), /opt/local, /Library/Developer/CommandLineTools, /etc/paths.d/macports, xcode-select",
+      "fisier": "C2-06/E0/kit/GG-C2-15-UNELTE-COPIE.sh (+ -IMAC)",
+      "revenire": "--revert după chitanța /private/var/db/gg-c2-unelte/creat-*.txt",
+      "stare": "APLICAT 09.12 17:55–18:14 (GG_C2_15=GATA)",
+      "contabilizat": true
+    },
+    {
+      "id": "GG-C2-PATCH-012",
+      "problema": "GG-C2-ISS-044",
+      "componenta": "felia x86_64 HAO în executabilele doar-arm64 de pe Data + lansatorul Xcode implicit",
+      "fisier": "C2-06/E0/kit/GG-C2-16-LSSLICE-IMAC.sh",
+      "sursa": "MBP91 GG-XCODE-ICON-R1/GG-HAO-ARM64-LS-SLICE-R2.command (r2b)",
+      "stare": "PREGĂTIT, NOT_TESTED",
+      "contabilizat": true
+    }
+  ],
+  "excluse_din_contabilizare": [
+    {
+      "ce": "C2-00 colector R1/R2, CLEANUP R1/R2, sonda CPU R1/R2",
+      "motiv": "instrumente de inventar și probă"
+    },
+    {
+      "ce": "C2-01 gg_c2_isa_scan.sh, build-uri de audit v2/core2, shim SDK 26",
+      "motiv": "instrumente de audit; shim doar laborator"
+    },
+    {
+      "ce": "C2-02 GG-C2-PROBE-P1.sh și programele ghest de test",
+      "motiv": "probă"
+    },
+    {
+      "ce": "MouSSE, telemetrap, CryptexFixup, OCLP 3.0.0, PSP 2.0.9, OpenCore REL-109",
+      "motiv": "componente OCLP/OC existente ale proprietarului"
+    },
+    {
+      "ce": "macOS Tahoe 25G422 original",
+      "motiv": "componentă Apple originală"
+    },
+    {
+      "ce": "C2-03 ghesturile pair16, bench, work, kitul și scriptul P8, gg_c2_probe_make.sh, build-urile de laborator rev2",
+      "motiv": "probă / test"
+    }
+  ],
+  "probe": [
+    {
+      "id": "GG-C2-PROBE-P1",
+      "fisier": "C2-02/GG-C2-PROBE-P1.sh",
+      "sha256": "c3c69ac26c164a14e50d4428ff045e720af75f69f880b8945446078632808f41",
+      "kit_sha256": "f3170fd28aa866367dedb04960a54dd1af66333c8fb197bba8f7169043427181",
+      "stare": "RULATĂ PE P5Q: P5Q 08.12.2026 19:39:40 (17:39:40Z): SUMAR pass=7 fail=0, RESULT P1 PASS (rulat de Alex, ieșire lipită în fir: doar SUMAR/RESULT/end_utc; linia ZERO_TRACES nevăzută, se reverifică automat la începutul probei P2)",
+      "contabilizat": false
+    },
+    {
+      "id": "GG-C2-PROBE-P2",
+      "fisier": "C2-03/GG-C2-PROBE-P2.sh",
+      "sha256": "65032d0f8688fabdc39841fbc4750910b714f9ed5d009fa2ebdaa7b08c14e816",
+      "kit_sha256": "a0d8c586481aa645c0cd2f615ccf842cad6e6f25af8422edf8f318598dac5dc6",
+      "stare": "RULATĂ PE P5Q de Alex 08.12 20:02:44 (18:02:44Z): SUMMARY pass=8 fail=0, RESULT P2 PASS; linia ZERO_TRACES nu a fost lipită (NOT_VERIFIED), P3 T0 verifică și curăță urmele P2",
+      "contabilizat": false
+    },
+    {
+      "id": "GG-C2-PROBE-P3",
+      "fisier": "C2-03/GG-C2-PROBE-P3.sh",
+      "sha256": "b7426b3c040f733d0eff80996809d78be7ef883d8025da64185a04b1fad24d7a",
+      "kit_sha256": "598615707740c35642c9608e40e3dc2e12b15eef65562b87abb636ec88aec774",
+      "teste": "T1 smoke JIT (jit_declined>=1, emit_unguarded=0), T2 smoke interpretor, T3 atomic16 ×2, T4 ro16 JIT+interp, T5 oracol upstream atomic16, T6 jit_vector upstream (1,25 M cazuri, 0 nepotriviri de rezultat), T7 helper_descriptor, T8 round16, T9 imm_cond",
+      "stare": "RULATĂ PE P5Q de Alex 08.12 20:20:05 (18:20:05Z): SUMMARY pass=11 fail=0, RESULT P3 PASS (RESULT cere și leftovers=0, deci zero urme verificat); iMac 10/11 (T1 intenționat)",
+      "contabilizat": false
+    },
+    {
+      "id": "GG-C2-PROBE-P4",
+      "fisier": "C2-03/GG-C2-PROBE-P4.sh",
+      "sha256": "7be6dca37616ab9e15ab44798f47c74e4ef482d93859afc41110e61c407b046b",
+      "kit_sha256": "4064e48c26003c11b5af32f2b5c7351e317f08ba4c4356442a3c7a3385f6e656",
+      "teste": "T1 smoke JIT (gardă), T2 fork.c 300 fork-uri cu lock-uri ținute, T3 gmap.c, T4 bridge.c, T5 jitlock.c sigs/closure-20000/closure-60000/full(8 MB), T6 stubfollow.c, T7 native_callback.c, x86args.c, abi test_layout.m",
+      "runtime": "același libhao ca P3 (536ff65c…)",
+      "stare": "RULATĂ PE P5Q de Alex 08.12 20:29:34 (18:29:34Z): SUMMARY pass=12 fail=0, RESULT P4 PASS (include zero urme, cu raportul intenționat al copilului sigs șters); iMac 11/12 (T1 intenționat)",
+      "contabilizat": false
+    },
+    {
+      "id": "GG-C2-PROBE-P5",
+      "fisier": "C2-03/GG-C2-PROBE-P5.sh",
+      "sha256": "60162fbd9ac44d1cd95f5b75471f76b112ed8c6244503db99d647f1d5ed527ea",
+      "kit_sha256": "02f7ce76f4aa2262194de9f72712a7f6b1978f2d5b8f63efd7b85f823bf7ef53",
+      "teste": "T1 hao --aot pe P5Q ×3 (profil 0, identic octet cu octet cu cache-ul --cpu=baseline făcut pe iMac); T2 rulare din cache ×3 (încărcat, răspuns corect, emit_unguarded=0); T3 --check; T4 cache-uri iMac cu sse42/atom16 refuzate pe nume; T5 cache-uri build Ivy refuzate; T6 policy.c varianta Penryn (443 verificări, 200000 antete mutate); T7 cpu_profile.c varianta Penryn; T8 jitlock.c aot (40 de copii, 4 fire, 3 rulări)",
+      "runtime": "core2/penryn-p1 @ e1bb0f6 (P1+P2+P3+C2-04)",
+      "stare": "RULATĂ PE P5Q de Alex 08.12 20:51:00 (18:51:00Z): SUMMARY pass=12 fail=0, RESULT P5 PASS (include zero urme); iMac: autotest Penryn 12/12, kit real 8/12 (intenționat)",
+      "contabilizat": false
+    },
+    {
+      "id": "GG-C2-PROBE-P6",
+      "fisier": "C2-03/GG-C2-PROBE-P6.sh",
+      "sha256": "3b6c849924c3eda50e84098cda37b83fa629f5b85a19c7de7e149fcca5e18598",
+      "kit_sha256": "daa836161f9ae20e79be20ea59951801680e1f443e30c2c67817df4aeeb7db39",
+      "teste": "T1 cache AOT pe P5Q pentru 29 de binare ghest (profil 0); T2–T4: 41 de programe ObjC/Swift din sursele upstream (key paths, dynamicCast -O/-Onone, metadate cu layout strings, Float16 65536 linii, async/await, task groups, actori, continuations, anulare, apelanți nativi async, metadate ObjC, protocoale între imagini, IMP-uri, blocuri, câmpuri de biți) în JIT, --interp și AOT, comparate cu ieșirea runtime-ului upstream Ivy de pe iMac (adrese mascate), emit_unguarded=0",
+      "runtime": "core2/penryn-p1 @ e1bb0f6 (același libhao ca P5, octet cu octet)",
+      "stare": "PASS PE P5Q (reevaluat): rulările lui Alex din 08.12 21:13 (P6) și 21:32 (P6D) au dat 41/42 față de referința veche; singura diferență, objcmeta linia 137, era o eroare a referinței de pe iMac (GG-C2-ISS-026), iar P5Q a scris corect. Față de referința corectată: 42/42, ZERO_TRACES_PASS. Fără re-rulare. Kitul a fost reconstruit cu referința corectată (runtime neschimbat: libhao a42c160e, hao 18bb3657); autotest iMac 42/42",
+      "contabilizat": false
+    },
+    {
+      "id": "GG-C2-PROBE-P6D",
+      "fisier": "C2-03/GG-C2-PROBE-P6D.sh",
+      "sha256": "7bfc1bc2e946b65b4700df3bdd81c295dcc2231ecf5d4a2b2d2d152355d5583d",
+      "kit_sha256": "daa836161f9ae20e79be20ea59951801680e1f443e30c2c67817df4aeeb7db39",
+      "teste": "aceleași ca P6; la un caz picat afișează codul de ieșire, diff-ul (primele 14 linii) și ultimele 25 de linii HAO din stderr",
+      "stare": "rulată de Alex pe P5Q 08.12 21:29–21:32 (kitul vechi): 41/42, ZERO_TRACES_PASS; a dus la GG-C2-ISS-026",
+      "contabilizat": false
+    },
+    {
+      "id": "GG-C2-PROBE-P7",
+      "fisier": "C2-03/GG-C2-PROBE-P7.sh",
+      "sha256": "f5bc1d343e23299831c95598fcf8aa662fbd3c86811988a2c126d48029a2e44b",
+      "kit_sha256": "a8ddbc7e9f64bedac58d424434ef07b1fc1f801dddea7f932c3f7a9de532e26e",
+      "teste": "T1: cele 42 de programe P6 (cu blocks2 secțiunea 5) sub JIT, cu lista dyld a imaginilor native încărcate de procesul HAO (hotarul); T2: recensământ x86 (gg_c2_isa_boundary, sha256 9c793c7da3b88917702381427dd2baa85786eb3ed35f4fe9402b6312bc82ae17) al hotarului și al întregului cache dyld încărcat de CPU: SSE4.2/POPCNT (MouSSE), LZCNT/TZCNT (BSR/BSF tăcut), AVX/BMI/AVX-512/AES/MOVBE/RDRAND/XSAVE (SIGILL), cu funcțiile numite pentru hotar; prezență statică; T3: fișierele HAO și ajutoarele native ale ghesturilor fără SSE4.2/POPCNT; T4: plasele de siguranță încărcate (informativ)",
+      "instrument": "C2-03/probe-src/gg_c2_isa_boundary.c: decodor de lungimi x86-64 (legacy, VEX, EVEX, XOP), function starts și data-in-code; validat pe iMac față de objdump pe 6 binare (granițe identice în afara datelor din cod, prefixelor lock și umpluturii cu zerouri; clase identice)",
+      "runtime": "același ca P5/P6 (libhao a42c160e, hao 18bb3657)",
+      "stare": "PASS PE P5Q 08.12 22:50–22:52 (pass=4 fail=0, ZERO_TRACES_PASS; macOS 26.7.4 25G429). Ieșirea completă: C2-03/GG-C2-PROBE-P7.out (sha256 a49545406abc7597e5af1f2e4796ecb7d7c6e7f94b340647f9d05cc3f2226d65)",
+      "contabilizat": false,
+      "rezultate": {
+        "T1": "42/42 programe identice (inclusiv blocks2-t5); procesul HAO încarcă 606 imagini native (598 de sistem, 8 din kit)",
+        "cache": "P5Q încarcă dyld_shared_cache x86_64 generic (non-AVX2, CryptexFixup 1.0.6). Întregul cache (3608 imagini, 2,76 GB cod): sse42 în 31 de funcții, popcnt în 583, lzcnt/tzcnt în 43272, AVX în 7351, AVX-512 în 1687, BMI în 376",
+        "hotar": "597 de imagini din cache: SSE4.2/POPCNT doar în 8 imagini, 83 de funcții (CoreGraphics 51, libvDSP 11, libate 10, libvMisc 4, InertiaCam, SiriTTS, libCoreStorage, APFS); clasele SIGILL în 45 de imagini, mai ales Accelerate (vImage, vDSP, BLAS, vMisc, BNNS), AppleJPEGXL, VideoToolbox, CoreGraphics, Metal, libsystem_m, libcorecrypto; lzcnt/tzcnt în 96 de imagini (3463 de funcții)",
+        "nucleu": "libobjc, libsystem_c/kernel/malloc/pthread, libdispatch, libxpc, libc++, CoreFoundation, Security, libcompression: zero SSE4.2/POPCNT/AVX/BMI. libsystem_platform: AVX numai în variantele $VARIANT$Haswell (dispecer prin commpage). libswiftCore și Foundation: numai F3 0F BC/BD, în funcții de tip trailing-zero (bitset, Set/Dictionary), fără niciun BMI în ele: codificarea rep bsf (BSF pe Penryn); împărțirea exactă lzcnt/tzcnt e NOT_VERIFIED",
+        "proprii": "hao, libhao*, ajutoarele ghesturilor: zero SSE4.2/POPCNT",
+        "plase": "MouSSE 0.95, telemetrap 0.22, CryptexFixup 1.0.6 încărcate"
+      }
+    },
+    {
+      "id": "GG-C2-PROBE-P8",
+      "fisier": "C2-03/GG-C2-PROBE-P8.sh",
+      "sha256": "9490fa9d1bc9bbf278b6705e393d6fb1d3dcdade523c4857869ad503f24e0d31",
+      "kit_sha256": "1b0ea79da4c24d08f3b1b4f96e51e9d2305c490ba45e8b1123a74be59520d37f",
+      "teste": "T1: cache-uri AOT pentru toți ghesturii (revizia 2); T2-T4: cele 42 de rulări P7 prin JIT, --interp și AOT față de referința Ivy, cu lista dyld a imaginilor native; T5: pair16 (JIT, interpretor) și ro16 pe CPU-ul real; T6: oracle atomic16, jit_vector, helper_descriptor legate de revizia 2; T7: timpi bench și o sarcină Swift sub runtime-ul P5-P7 și sub revizia 2; T8: recensământul P7 cu lzcnt (F3 0F BD) și tzcnt (F3 0F BC) separat; T9: fișierele HAO revizia 2 fără SSE4.2/POPCNT. Așteptat: pass=52 fail=0, ZERO_TRACES_PASS",
+      "instrument": "C2-03/probe-src/gg_c2_isa_boundary.c (coloanele lzcnt și tzcnt adăugate; lztz rămâne suma lor), kit: C2-03/tools/gg_c2_kit_p8.sh, script: C2-03/tools/gg_c2_probe_make.sh",
+      "runtime": "revizia 2, build release fără TEST_SWITCHES: C2-03/build-rev2 (libhao 8ec5ab373918d212)",
+      "autotest": "iMac 08.12 23:32-23:36: kitul cu build-ul TEST_SWITCHES al reviziei 2 și cuvântul Penryn (HAO_CPU_FEATURES=0, GG_C2_CLEAR=penryn): pass=52 fail=0, ZERO_TRACES_PASS, 3 min 56 s; kitul real cu caracteristicile iMac-ului: 50/52 (T1 și oracle-atomic cad pe iMac prin construcție: profil CPU nenul, niciun fault read-only de recuperat), ZERO_TRACES_PASS. Recensământul pe iMac (cache x86_64h, nu cel de pe P5Q): hotarul are lzcnt 480/161 în 13 imagini (libcompression, libBNNS, ImageIO, vImage, Network, libobjc 6/6, libsystem_m) și tzcnt 9625/3488; lztz din P7 = lzcnt + tzcnt exact",
+      "stare": "PASS PE P5Q 08.12 22:05–22:12Z (pass=52 fail=0, ZERO_TRACES_PASS; macOS 26.7.4 25G429). Ieșirea completă: C2-03/GG-C2-PROBE-P8.out (sha256 f067cee9d038a005d2149dfbe40fee636e0798ed5d28baf880d79a75c3099444)",
+      "contabilizat": false,
+      "rezultate": {
+        "T1-T4": "29/29 cache-uri AOT; 42/42 rulări identice prin JIT, interpretor și AOT; jit_declined=0, emit_unguarded=0, ldp_sig_bad=0; 2 fault-uri LDP read-only recuperate",
+        "T5": "pair16 PASS (JIT și interpretor; atomicitate pe registru și SP, writeback, pagini read-only, CMGT .2D 46225 cazuri); ro16 PASS (102 fault-uri recuperate, pagina mprotect nememorată, ca interpretorul)",
+        "T6": "oracle atomic16 OK (0 rupte, toate cursele stabilite, 1 fault read-only recuperat în cod tradus); jit_vector 0 nepotriviri, rutări 1028, 89 s; helper_descriptor PASS",
+        "T7": "Q9300, best of 2: bench fib 90,7 -> 23,6 ms (3,8x), copiere perechi 239,1 -> 94,6 ms (2,5x), CMGT .2D 2,8 -> 0,6 ms (4,7x); sarcina Swift 828 -> 648 ms (-22%)",
+        "T8": "cache generic x86_64. Întregul cache: lzcnt doar 115 instrucțiuni în 38 de funcții (JavaScriptCore, CloudKitDistributedSync, SpotlightIndex, Network), tzcnt 109838/43239. Hotarul: lzcnt 29/10, toate în Network, toate în variantele zstd *_bmi2 (alese de dispecer CPUID); tzcnt 9450/3454 (rep bsf generat de compilator, același rezultat pe BSF). lztz P7 = lzcnt + tzcnt exact",
+        "T9": "fișierele HAO revizia 2: zero SSE4.2/POPCNT/LZCNT"
+      }
+    },
+    {
+      "id": "GG-C2-PROBE-P9",
+      "fisier": "C2-03/GG-C2-PROBE-P9.sh",
+      "sha256": "21fa6786f1b40f20c0275d625a2b07922239e5cbb08bef412a97e5f76c64a04d",
+      "kit_sha256": "85498f90112e8420fb974989474e31a02de64ca70a56bc34b7fa185d5120ef2b",
+      "teste": "T1-T9 ca P8, cu libhao-ul Golden pe Penryn (build release C2-05/build-golden); T10: clientul GENRES față de oracolul nativ x86_64 (JIT all/d, interpretor, AOT) și 07 (linia dyld_stub_binder tăcută; importul lipsă tot raportat). Așteptat pass=58",
+      "autotest": "iMac 09.12 00:55-00:59, build TEST_SWITCHES + cuvântul Penryn: pass=58 fail=0, ZERO_TRACES_PASS",
+      "stare": "PASS PE P5Q 08.12 23:00–23:06Z (pass=58 fail=0, ZERO_TRACES_PASS; 25G429). Ieșirea: C2-03/GG-C2-PROBE-P9.out (sha256 8bc0a6fc9a546dbe25b15d9e51fe0400e7d272d89c6fa2d412c39e167e5f9b91)",
+      "contabilizat": false,
+      "rezultate": {
+        "T1-T9": "ca P8: 29/29 AOT, 42/42 rulări identice în JIT/interp/AOT, pair16/ro16 PASS, atomic16/jit_vector/helper_descriptor PASS, recensământ identic cu P8",
+        "T7": "Q9300: fib 77,2 -> 23,0 ms, perechi 216,5 -> 78,7 ms, CMGT .2D 2,7 -> 0,6 ms, Swift 765 -> 603 ms (Golden+Penryn față de runtime-ul P5-P7)",
+        "T10": "GENRES = oracolul nativ x86_64 (73 de linii) în JIT all/d, interpretor și AOT; linia dyld_stub_binder tăcută, importul lipsă _gg_absent_fn tot raportat"
+      }
+    }
+  ],
+  "decizie_donor": {
+    "data": "2026-12-09T00:28+02:00",
+    "autor": "Alex",
+    "decizie": "Donorul Core 2 este 25G429 (ce rulează acum P5Q), nu 25G342 din rețetele Golden MBP91. Scop: upgrade în timp și comportamentul HAO pe builduri noi.",
+    "consecinte": "Rețetele și fundația C2-05/C2-06 se fac pentru 25G429; fiecare deviație față de 25G342 se documentează. HAO revizia 2 rulează deja pe 25G429 (P7, P8 PASS). Autorizarea C2-06 nu e dată; se cere separat."
+  },
+  "decizii_alex": [
+    {
+      "data": "2026-12-09T00:28+02:00",
+      "decizie": "Donor 25G429"
+    },
+    {
+      "data": "2026-12-09T01:11+02:00",
+      "decizie": "Da pentru etapa A (doar iMac, VM); Golden pe partiția exFAT „Backup” (disk0s6, 246 GB), refăcută ca container APFS separat, cu mare atenție să nu se atingă celelalte partiții și Tahoe; scrierea efectivă se cere separat, cu comanda exactă"
+    },
+    {
+      "data": "2026-12-09T01:11+02:00",
+      "decizie": "[Owner-only boot-layer details withheld under R122 publication policy.]"
+    },
+    {
+      "data": "2026-12-09T01:12+02:00",
+      "decizie": "Handover complet CORE2 către ChatGPT (Installer Core 2), care va primi instrucțiuni precise de la Alex; căutarea „Hackintosh Core 2 online” e lăsată"
+    },
+    "[Owner-only boot-layer details withheld under R122 publication policy.]",
+    {
+      "data": "2026-12-09T17:43+02:00",
+      "decizie": "Discurile (GG-C2-12-FS) nu se aplică încă: întâi MacPorts și Xcode, apoi ntfs-3g prin MacPorts"
+    },
+    {
+      "data": "2026-12-09T17:55+02:00",
+      "decizie": "La activarea Xcode se aplică și reparațiile de imagine/pictograme deja făcute pe MBP91"
+    },
+    {
+      "data": "2026-12-09T18:13+02:00",
+      "decizie": "Handover R3 complet către ChatGPT (Installer Core 2)"
+    }
+  ],
+  "etapa_A": {
+    "stare": "PORNITĂ PARȚIAL 09.12 01:15: KDK 25G429 descărcat și verificat; instalatorul 25G429 indisponibil la Apple (GG-C2-ISS-029); imaginea neconstruită; P5Q neatins",
+    "plan": "C2-06/GG-C2-06-PLAN.md"
+  },
+  "etapa_E0": {
+    "directiva": "GG-C2-06-ASSEMBLY-R1",
+    "baza": "Build E R13 (26B131 + donor 25G342, constructor R13R3), Cryptex Build E f6812d1a ca în R4, stratul HAO R4 cu libhao Penryn 9518510 (feac00cb)",
+    "payload": "C2-06/E0/payload (payload.sha256)",
+    "asamblare": "C2-06/E0/GG-C2-06-E0-ASAMBLARE.command (sudo pe iMac, cu repetiția instalării pe disc sintetic)",
+    "instalare": "C2-06/E0/kit/GG-C2-06-E0-INSTALL.sh --check / --install TOKEN (doar partiția Backup, identificată după UUID 115C2952, nume, exFAT, mărime)",
+    "efi": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+    "verificari": {
+      "1_intrari": "PASS static (hash-uri Build E, kit EFI 7/7 OK)",
+      "2_imagine_KC_Preboot_snapshot": "PASS 09.12 02:41 (snapshot 0601FF00, 16 fișiere HAO, System diferit de R13 doar în usr/lib/hao, BootKC 867dfa5e Darwin 27.2.0, Cryptex f6812d1a)",
+      "3_ISA": "PASS (isa-scan-E0.tsv)",
+      "4_AOT": "PASS: fără cache-uri AOT (Ivy) în imagine; verificat și în script",
+      "5_destinatie": "INSTALAT pe P5Q 09.12 03:28: Backup (disk0s6) = container APFS disk8 (System disk8s2, Data, Preboot, Recovery), snapshot RootTo creat cu bless, 16 fișiere HAO OK, Darwin 27.2.0, Cryptex și boot.efi prezente; partițiile disk0s1-s5 și containerul Tahoe identice. FAIL-ul raportat a fost fals: EFI amprentat ca fișiere înainte (montat) și ca partiție după (demontat de asr); scriptul repară metoda (aceleași fișiere, montare doar-citire). Conținutul EFI: de confirmat cu lista de dinainte.",
+      "6_revenire": "C2-06/E0/GG-C2-06-E0-REVENIRE.md"
+    },
+    "stare": "INSTALAT pe P5Q; LOGIN atins 09.12 13:55 (ISS-034/035/036 reparate); USB ICH10 (ISS-033) în diagnostic; scan complet GG-C2-11 pregătit",
+    "imagine": "GG-E0-CORE2.dmg 21.771.806.223 B sha256 af1eeea795818a3a2e205c949c5afef93885dc87e281fbb2e1674b3514d72ebb"
+  },
+  "publication_policy": "R122: historical public copy with owner-controlled boot-layer details withheld; not the original private receipt."
 }

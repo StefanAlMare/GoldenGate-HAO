@@ -1,0 +1,494 @@
+{
+  "id": "GG-E-R7R4-LOCAL-CACHE-BUILD",
+  "contract": "GG-ARCH-2.3 + E0",
+  "canonical_commit": "cc58e60bb7c520614f8c32760a31914258f4fbfa",
+  "status": "GG_E_R7R4_HOLD",
+  "production_eligible": false,
+  "target_writes": 0,
+  "Apple_binary_writes": 0,
+  "PSP_writes": 0,
+  "OCLP_writes": 0,
+  "EFI_writes": 0,
+  "snapshot_writes": 0,
+  "recompiled_adapter": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "~/Desktop/Golden/GG-E-R7R2R3-NATIVE-BOUNDARY-20261203-182327-65517/libGGMetalABI.dylib"
+      ],
+      "exit": 0,
+      "log": "command-000.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "list",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-001.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "/"
+      ],
+      "exit": 0,
+      "log": "command-002.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk10"
+      ],
+      "exit": 0,
+      "log": "command-003.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk11s2"
+      ],
+      "exit": 0,
+      "log": "command-004.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk11s1"
+      ],
+      "exit": 0,
+      "log": "command-005.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "listSnapshots",
+        "disk11s2",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-006.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "~/Desktop/Golden/GG-E-R7R3-NATIVE-CACHE-20261203-185952-65856/producer",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "log": "command-007.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "~/Desktop/Golden/GG-E-R7R3-NATIVE-CACHE-20261203-185952-65856/producer",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit": 0,
+      "log": "command-008.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "~/Desktop/Golden/GG-E-R7R3-NATIVE-CACHE-20261203-185952-65856/producer",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "exit": 0,
+      "log": "command-009.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "clone",
+        "--local",
+        "--no-hardlinks",
+        "--no-checkout",
+        "~/Desktop/Golden/GG-E-R7R3-NATIVE-CACHE-20261203-185952-65856/producer",
+        "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer"
+      ],
+      "exit": 0,
+      "log": "command-010.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer",
+        "checkout",
+        "--detach",
+        "dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc"
+      ],
+      "exit": 0,
+      "log": "command-011.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit": 0,
+      "log": "command-012.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "exit": 0,
+      "log": "command-013.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-014.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "attach",
+        "-readonly",
+        "-nobrowse",
+        "-plist",
+        "~/Desktop/Golden/GoldenGate-BuildE-R0/R4-Foundation-20261202-163619-46466/cryptex-cache/in/b9ec002b5e7ead9aab4e8b0b/os.dmg"
+      ],
+      "exit": 0,
+      "log": "command-015.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-016.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-017.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "attach",
+        "-readonly",
+        "-nobrowse",
+        "-plist",
+        "~/Desktop/Golden/GoldenGate-BuildE-R0/R4-Foundation-20261202-163619-46466/cryptex-cache/in/b9ec002b5e7ead9aab4e8b0b/app.dmg"
+      ],
+      "exit": 0,
+      "log": "command-018.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-019.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "list",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-020.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "/"
+      ],
+      "exit": 0,
+      "log": "command-021.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "disk10"
+      ],
+      "exit": 0,
+      "log": "command-022.log"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "apfs",
+        "listSnapshots",
+        "disk11s2",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-023.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-024.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "detach",
+        "/dev/disk14"
+      ],
+      "exit": 0,
+      "log": "command-025.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "info",
+        "-plist"
+      ],
+      "exit": 0,
+      "log": "command-026.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/hdiutil",
+        "detach",
+        "/dev/disk12"
+      ],
+      "exit": 0,
+      "log": "command-027.log"
+    }
+  ],
+  "warnings": [],
+  "history_preflight": {
+    "R7R2R4_receipt_sha256": "f2629653066ec2a84d0050700e18140818db612e5c02c3660f8016370981c5cd",
+    "R7R1_receipt_sha256": "c8c174fb4838787094a31d58baf83715866ab2df74410a82fe507981f3fce227",
+    "Golden10_p54": "not_for_dyld_shared_cache input already fixed",
+    "Golden5_pp58_59": "no mixed linker eligibility repeat",
+    "Golden7_pp97_99": "private direct Metal probe not proof of natural native route; no IOAccelerator startup hook",
+    "Golden6_p102_GG_I07": "native cache identity must be reconciled, AOT selective; not live native cache regeneration",
+    "upstream_precedent": "dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc:patches/golden-gate-shared-cache-install/README.md",
+    "previous_8_tests": "reused, no rerun",
+    "R7R3R4_receipt_sha256": "c756a792bfe0bc1dc616ba863e21023a5ddf84a3c4e6631c22617169cb4ae241",
+    "R7R3R4": "8218 extra files, no candidates; no repeat of 463278-file inventory/342 archives/63 failed manifest lookups",
+    "Golden9_R4_R8": "assembled original native cache from existing Cryptex; no evidence of fold-in toolchain build",
+    "upstream_actual_contract": "run_metadata.py requires exactly one new protocol; objc_emit.py requires >=1 replacement; addition-only support is a private, narrowly scoped delta",
+    "R7R2R4": "43/43 imports, 24 patch sites, 2 RenderBox stub calls; input verification reused"
+  },
+  "activation_blockers": [
+    "New native cache UUID and GG-I07 runtime/IF/stub/AOT reconciliation",
+    "Existing HAO disk copy of libGGMetalABI would shadow cache provider; exact reversible HAO-only retirement and single-instance verification required",
+    "Installing a derived OS Cryptex/cache requires explicit architecture decision, full recovery plan and target verification",
+    "Physical SecurityAgent/login, Intel/NVIDIA, nongraphics and Kepler AIR remain unvalidated"
+  ],
+  "candidate": {
+    "path": "~/Desktop/Golden/GG-E-R7R2R3-NATIVE-BOUNDARY-20261203-182327-65517/libGGMetalABI.dylib",
+    "sha256": "529818a72faea3c3d2c7cf5716f0824a5b1a25e07bee3fb5eabf26d257ecdd48",
+    "cache_only": true,
+    "supersedes_candidate": "R7R2R4 input only; no active recipe changed"
+  },
+  "target": {
+    "container": "disk11",
+    "system": "disk11s2",
+    "data": "disk11s1",
+    "part": "disk10s2",
+    "whole": "disk10"
+  },
+  "protected_before": {
+    "usr/lib/hao/libhao.dylib": "4a05c081f726630693ba7da9615043d2bf8f9d7c59d0de6ab97292c07cd6d620",
+    "usr/lib/hao/libhao_identity.dylib": "f476cd2a811a0a87f85cf0097118d58e31eb6630c85c919b40aa1029c774522b",
+    "usr/lib/hao/libGGMetalABIIngress.dylib": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7",
+    "usr/lib/dss_shim.dylib": "95be6e60f42873f4e666d6c75dbc1db02524efd17d6c6462ea0ec2f18f46c80d",
+    "usr/lib/dyld": "2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04",
+    "System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer": "2914fa4b03a5d35bf2790a4f479cbe07f8eaf9786796ff5ea2026ed9d9e1b932",
+    "System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib": "7414df0982cc32d0dd8451524f0363a624f803ec71cfd884807f0409665c199a",
+    "System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver": "da6b05f5ae9737524a5a91de90996b07cc6aad747489593fa17b04916c7ebda0",
+    "System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver": "ef7b365bd3e65e502b93b8bb87679bff38f60c46fd66f45c95c230b46008204d",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin": "bcb45dc429a7632a0496b4d9f6f2d8df20f170ff1481a0a67979a9ad266d123e",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib": "062ce12e7f293136882eb98a50e450057d5d138d7d72410f0c568f793382cb62"
+  },
+  "selected_snapshot_before": "4FFA8E76-B054-4654-873A-67DC31C7E305",
+  "local_producer_delta": {
+    "run_metadata.py": {
+      "upstream_blob": "7f427a18f3fed831ba8ab34ca3ead120e9bf0fe0",
+      "before": "5915c105693ae08578672e949cbb9cb485467f1b177dc91dee973434ec22cc23",
+      "after": "db8703dc60b0e8aa39f04913f419955565d48b958541680591d50ce5d69afd1f",
+      "reason": "strict addition-only metadata or deferred host-tools preparation"
+    },
+    "objc_emit.py": {
+      "upstream_blob": "ae7afc0c1bcb9eda789260f33deeddee115dc354",
+      "before": "97bbb7387f7653bc0b4d7ad6dfa25c46988f66b22671d0317834f5b14914856c",
+      "after": "2dd8f554a559fe578e36dc2eb6977ed9d057d20a58b52469fe98cbcaf63e805f",
+      "reason": "strict addition-only metadata or deferred host-tools preparation"
+    },
+    "producer.py": {
+      "upstream_blob": "fceb9eba967c2de281cc63fce9f77aabb200220d",
+      "before": "15fb1ac01b47507939e81dcdc3a180c42d8242d9e1f50fb96f849178ddc08638",
+      "after": "bebb3fa0fdd25a2bc6ee415f56b9acd850f6a0202c5e6fc2e8f724edb7ce50d9",
+      "reason": "strict addition-only metadata or deferred host-tools preparation"
+    },
+    "gg_local_host_tools.py": {
+      "after": "0de73b3912d375d0e40eb8253d31f8fcd9fc5b9326fcbdf39871b220c0c9dc80",
+      "reason": "use original local host adapter builders only after metadata preflight"
+    }
+  },
+  "official_pins_preserved": "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/official-input-rows",
+  "upstream": {
+    "commit": "dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc",
+    "tree": "969591806e47ede04e3f6cac425eeb9540666d80",
+    "path": "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer",
+    "original_checkouts_unchanged": true
+  },
+  "addition_only_preflight": {
+    "class_protocol_category_definitions": [],
+    "interposes": 2,
+    "imports": 43,
+    "no_replacements": true,
+    "status": "PASS"
+  },
+  "host_preflight": {
+    "developer_dir": "/Applications/Xcode.app/Contents/Developer",
+    "xcode": "Xcode 26.6\nBuild version 17F113",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+    "decoder": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/libLTO.dylib",
+    "decoder_sha256": "218fd71e3461f8e74d29365f8da75e2556df6f7bd6afd60b7ff6cd7812c8b939",
+    "status": "PASS"
+  },
+  "cryptex_sources": {
+    "os.dmg": {
+      "path": "~/Desktop/Golden/GoldenGate-BuildE-R0/R4-Foundation-20261202-163619-46466/cryptex-cache/in/b9ec002b5e7ead9aab4e8b0b/os.dmg",
+      "sha256": "2f4acd996769c6d80f6bb0acce28056a5f78ae1149b1f54a267d347ed2345ab0",
+      "bytes": 14295236608
+    },
+    "app.dmg": {
+      "path": "~/Desktop/Golden/GoldenGate-BuildE-R0/R4-Foundation-20261202-163619-46466/cryptex-cache/in/b9ec002b5e7ead9aab4e8b0b/app.dmg",
+      "sha256": "c5a2fca9256f8104fc770fddbdf9c317c179936c1d1474e45a5f08e6b3660f22",
+      "bytes": 316669952
+    }
+  },
+  "builder": {
+    "argv": [
+      "/opt/local/bin/python3.14",
+      "-I",
+      "-B",
+      "-u",
+      "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer/tools/shared-cache/make",
+      "--system",
+      "/Volumes/GoldenGate-E-R6",
+      "--os",
+      "/Volumes/FizzB26B131.arm64eSystemCryptex",
+      "--app",
+      "/Volumes/AppCryptex",
+      "--data",
+      "/Volumes/GoldenGate-E-R6 - Data",
+      "--features",
+      "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/feature.json",
+      "--no-swift-catalog",
+      "--no-prebuilt-loaders",
+      "--work",
+      "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/work",
+      "--output",
+      "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/family",
+      "--keep-work",
+      "--developer-build"
+    ],
+    "mode": "isolated single provider; source Swift metadata retained; JIT loaders; no active writes",
+    "space_before": 340734619648,
+    "mode_extension": "local addition-only producer delta; build two missing host serializers only after admission",
+    "exit": 1
+  },
+  "failure": "Upstream builder refused: see build.log and retained stage logs",
+  "protected_after": {
+    "usr/lib/hao/libhao.dylib": "4a05c081f726630693ba7da9615043d2bf8f9d7c59d0de6ab97292c07cd6d620",
+    "usr/lib/hao/libhao_identity.dylib": "f476cd2a811a0a87f85cf0097118d58e31eb6630c85c919b40aa1029c774522b",
+    "usr/lib/hao/libGGMetalABIIngress.dylib": "97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7",
+    "usr/lib/dss_shim.dylib": "95be6e60f42873f4e666d6c75dbc1db02524efd17d6c6462ea0ec2f18f46c80d",
+    "usr/lib/dyld": "2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04",
+    "System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer": "2914fa4b03a5d35bf2790a4f479cbe07f8eaf9786796ff5ea2026ed9d9e1b932",
+    "System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib": "7414df0982cc32d0dd8451524f0363a624f803ec71cfd884807f0409665c199a",
+    "System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver": "da6b05f5ae9737524a5a91de90996b07cc6aad747489593fa17b04916c7ebda0",
+    "System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver": "ef7b365bd3e65e502b93b8bb87679bff38f60c46fd66f45c95c230b46008204d",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin": "bcb45dc429a7632a0496b4d9f6f2d8df20f170ff1481a0a67979a9ad266d123e",
+    "System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib": "062ce12e7f293136882eb98a50e450057d5d138d7d72410f0c568f793382cb62"
+  },
+  "selected_snapshot_after": "4FFA8E76-B054-4654-873A-67DC31C7E305",
+  "snapshot_catalog_preserved": true,
+  "next": "Review isolated cache readback and plan exact GG-I07 native-cache dependency reconciliation before any deployment. Do not boot or select a snapshot. All prior physical references preserved.",
+  "local_host_tools": {
+    "mode": "local missing host tools only",
+    "xcode": "Xcode 26.6\nBuild version 17F113",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+    "clang": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+    "dyld_commit": "fd8d0c4d52320ebf64db34f3cb280310d905c5ae",
+    "availability_commit": "149b1777f3e8c2133042d8e188f72e3adf6a7110",
+    "decoder": {
+      "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/libLTO.dylib",
+      "sha256": "218fd71e3461f8e74d29365f8da75e2556df6f7bd6afd60b7ff6cd7812c8b939"
+    },
+    "helpers": {
+      "objc-writer": {
+        "sha256": "76a7453c520214349d2496564a26842098d0f00ed2818532142c5068fe4ee98f",
+        "path": "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer/store/local-gg-host-tools/objc-writer",
+        "origin": "locally compiled from exact upstream source; not a release pin",
+        "source_sha256": "0588855e8e44f623777486dc4cae121af4ddf6bc4193bb8055bb410ae790d0f7"
+      },
+      "swift-conformance-writer": {
+        "sha256": "2602f827f6528fa84e2ed5724876626e99b9d372bee6833c77dc394a0eed0fd9",
+        "path": "~/Desktop/Golden/GG-E-R7R4-LOCAL-CACHE-BUILD-20261203-194509-66656/producer/store/local-gg-host-tools/swift-conformance-writer",
+        "origin": "locally compiled from exact upstream source; not a release pin",
+        "source_sha256": "558e589ccd367a191dad305cad9b5b951a999411117f92078a635aa28852c9c7"
+      }
+    },
+    "not_built": [
+      "llvm_disasm",
+      "generator",
+      "swift-table-writer"
+    ],
+    "originals_unchanged": true
+  }
+}
+

@@ -39,14 +39,15 @@
 
 P8: 52/52; P9: 58/58. Aceste teste au fost efectuate pe Q9300 fizic **sub Tahoe 25G429**, nu în desktopul Golden. Rezultatele selectate și hash-urile jurnalelor originale sunt în directorul dovezilor. P9 acoperă interpreter/JIT/AOT, Swift/Objective-C, atomice și frontiere native, cu confirmarea curățării probelor. Proprietarul a confirmat pornirea fizică Golden; handover-ul Claude R3 raportează desktop, login, accelerare grafică, USB 2 și Ethernet/SSH. Calificarea grafică integrală, sarcinile susținute, cold boot/recuperarea și instalarea reproductibilă rămân deschise. Arhiva privată de diagnostic Golden nu este inclusă în această predare.
 
-| Funcționează în domeniul raportat (R4) | Rămâne deschis |
-|---|---|
-| Boot, login, desktop, accelerare grafică raportată, USB 2, Ethernet/SSH | Calificare grafică integrală, pornire la rece și recuperare |
-| Wi-Fi, NTFS read-write raportate recuperate | FAT/exFAT/EFI, cameră USB |
-| xcrun/clang și lansatorul Xcode raportate recuperate; port/Python/pip/Git documentate | Calificare integrală Xcode, integrarea ARM64 restantă |
-| Crash Safari Configurări raportat eliminat | Navigare Safari, JIT JavaScriptCore nativ fără AVX (workaround), Terminal și performanță |
+| Funcționează în domeniul raportat (R122) | Rămâne de calificat |
+|:--|:--|
+| Boot, login, desktop, accelerare grafică raportată; USB 2, Ethernet/SSH | Calificare grafică integrală și recuperare |
+| Wi-Fi recuperat cu SimpleBCM; NTFS read-write demonstrat anterior | FAT/exFAT, cameră USB; confirmare RW după upgrade |
+| Safari navigare recuperată în R6, 96/96 pipeline-uri raportate; JIT reactivat | Bonuri brute R6, calificare DFG/FTL și reutilizare generală Metal |
+| CoreWiFi/CoreSpotlight restaurate în R6; C/C++/ObjC raportate funcționale pe trei tipuri de ieșire | Swift nativ Intel, integrarea ARM64 restantă, Find My și Vremea |
+| Registru R122: 24 rețete active/integrate din 29 istorice | C2-L1/R6G pregătite, neinstalate |
 
-**10 decembrie, R4:** [surse, dovezi și inventarul exact de recuperare](CHECKPOINT-20261210-R4.ro.md). Nicio rețetă nouă nu este admisă automat; confirmările executorului/proprietarului sunt distincte de reproducerea independentă.
+**10 decembrie — Core 2 R6/R6.1 (R122).** [Dosarul surselor și dovezilor](archive/source-review/R6-R122/README.ro.md) · [Matricea afirmație–fișiere](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Rezultatele fizice R6 sunt delimitate la domeniul raportat; bonurile brute sunt încă de recuperat. Nu publicăm EFI sau implementarea SimpleBCM.
 
 **Nu este pregătit pentru producție.** Registrul R3 original conține câmpuri istorice de stare rămase în urmă; profilul public și cronologia sunt o reconciliere editorială, nu manifest de instalare. Sursele și dovezile originale se păstrează distinct.
 
@@ -54,4 +55,4 @@ Credit: lythka (HAO original), StefanAlMare (proiect și validare fizică), Chat
 
 [Predarea R3 (istoric, română)](archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md) · [Verificarea surselor](SOURCE-STATUS.ro.md) · [Registru original R32](archive/source-review/R3/GG-C2-PATCH-REGISTRY.json) · [Inventar public](PUBLICATION-INTEGRITY.json).
 
-**Actualizare R85 — 10 decembrie:** [Sursele și bonurile recuperate](archive/source-review/R4-closure-r2/README.ro.md) detaliază rezultatele confirmate delimitat, inclusiv NTFS read-write după restart, XCRUN, FirstLaunch și LS-SLICE parțial (7+2 aplicații, 4 protejate neatinse). Safari navigare rămâne deschisă. Manifestul primit nu este instalabil; inventarul explică fiecare lacună.
+**R85 rămâne checkpoint istoric.** Starea sa Safari este înlocuită de R122.

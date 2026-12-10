@@ -128,3 +128,5 @@ This first edition is not exhaustive. No new external executable contribution ha
 ## Hardware source packages for the installer
 
 [18 modules and two platform source bundles](packages/README.md) · [Structured manifest](packages/PACKAGES.json). Source references are verified; automatic installation is not authorized.
+
+**CORE2 R122:** [updated sources and evidence](../core2/archive/source-review/R6-R122/README.md). Scoped Safari and JIT recovery; R6G not installed. EFI/SimpleBCM implementation withheld.

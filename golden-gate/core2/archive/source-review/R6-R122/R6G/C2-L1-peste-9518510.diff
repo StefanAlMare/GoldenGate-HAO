@@ -1,0 +1,2119 @@
+diff --git a/docs/ISSUES.md b/docs/ISSUES.md
+index 1e03dc9..d47cec5 100644
+--- a/docs/ISSUES.md
++++ b/docs/ISSUES.md
+@@ -8716,3 +8716,18 @@ chose between the sources, and the payload, install and release handling of
+ tests now cover the entry form only. No coverage change is claimed; records
+ that were shipped only as files must be built into the region.
+ 
++
++## `(any Error)??` nils: the Error box's inhabitants (GG-CORE-ERRBOX-XI r1)
++
++The walk planned no nil over an existential with a special representation,
++the Error box among them, so `(any Error)??` had no conversion rule: a
++native generic result of that type (AsyncThrowingStream<(any Error)?, any
++Error>.Iterator.next() at the end of the stream) reached guest code with
++the x86_64 outer nil 2, which arm64 code reads as a live error and retains
++(swift_errorRetain, objc_retain(0x2)): sharingd's AirDrop ASK fan-out on
++26B131. With ObjC interop `any Error` has Builtin.UnknownObject's witnesses
++($sBOWV), so its word has a class reference's inhabitants (XI0 0, XI k k on
++arm64 and 2k on x86_64); the leaf rule takes it on that exact table. A
++present box is not walked (an object word, as before). Test: the probe
++GG-ERRBOX-R1 (AsyncThrowingStream, AsyncStream, ThrowingTaskGroup and
++Dictionary results of `(any Error)?`, against the native x86_64 oracle).
+diff --git a/include/hao/runtime.h b/include/hao/runtime.h
+index 6cc3bdc..2a8046d 100644
+--- a/include/hao/runtime.h
++++ b/include/hao/runtime.h
+@@ -380,6 +380,10 @@ uint64_t hao_dsc_selector_base(void);
+  * range (counted in hao_dsc_sels_mapped), else x1. */
+ extern uint64_t hao_dsc_sel_lo, hao_dsc_sel_span, hao_dsc_sels_mapped;
+ uint64_t hao_dsc_sel_map(uint64_t x1);
++/* hao_dsc_sel_args: the same for x[0..7] of a native call or trap at pc, in place (counted in
++ * hao_dsc_sels_mapped_args); only a register holding the start of such a string. */
++extern uint64_t hao_dsc_sels_mapped_args;
++void hao_dsc_sel_args(uint64_t *x, uint64_t pc);
+ const char *hao_dsc_method_encoding(const char *path, const char *cls, bool meta, const char *selector, const char *symbol);
+ uint64_t hao_dsc_load_ptr(uint64_t a);
+ bool hao_dsc_foreign(uint64_t a);
+diff --git a/src/abi.c b/src/abi.c
+index 857bb90..50a7e0f 100644
+--- a/src/abi.c
++++ b/src/abi.c
+@@ -804,7 +804,10 @@ void hao_sig_msgsend_facts(const void *sig, bool *simple, unsigned *codeslots, b
+  * grows by giving each new bucket its small bucket's chain. */
+ static hsig *sig_node(const char *enc)
+ {
+-    if (!enc) return NULL;
++    /* GG-CORE-OBJC-IMP-EMPTY-TYPES: "" is no signature, as NULL is: the ObjC runtime never reads a method's
++     * types, and class_addMethod takes "" (CoreRE's _REArcObject -dealloc); parsed, it would be a malformed
++     * encoding and its IMP a refusing entry that ends the process at the first call */
++    if (!enc || !*enc) return NULL;
+     uint32_t hash = strhash(enc);
+     hsig *s = cached_sig(sig_bucket(hash), enc);
+     if (s) return s;
+diff --git a/src/bridge.c b/src/bridge.c
+index a158766..a505d0e 100644
+--- a/src/bridge.c
++++ b/src/bridge.c
+@@ -2152,7 +2152,9 @@ void hao_bridge_stats(void)
+                 (unsigned long long)__atomic_load_n(&hao_objc_records_full, __ATOMIC_RELAXED), hao_opt.no_objc_record ? " (off)" : "");
+     }
+     /* arm64e cache selector strings objc_msgSend mapped to native selectors (dsc.c hao_dsc_sel_map) */
+-    fprintf(f, "objc cache selectors mapped=%llu; ", (unsigned long long)__atomic_load_n(&hao_dsc_sels_mapped, __ATOMIC_RELAXED));
++    fprintf(f, "objc cache selectors mapped=%llu (native call arguments %llu); ",
++            (unsigned long long)__atomic_load_n(&hao_dsc_sels_mapped, __ATOMIC_RELAXED),
++            (unsigned long long)__atomic_load_n(&hao_dsc_sels_mapped_args, __ATOMIC_RELAXED));
+     fprintf(f, "host-code checks=%llu by image, %llu by the kernel; ", (unsigned long long)st_host_by_image,
+             (unsigned long long)st_host_by_kernel);
+     fprintf(f, "first-call binds=%llu (named %llu, typed %llu, to an interposer %llu, skipped in signal handlers %llu); "
+diff --git a/src/cxxstr.c b/src/cxxstr.c
+index dbbe7bc..2b220b3 100644
+--- a/src/cxxstr.c
++++ b/src/cxxstr.c
+@@ -25,6 +25,18 @@
+  * Native code that throws destroys the native strings on the way out
+  * (cleanup; this file is built with -fexceptions); the guest string is then
+  * left as it was.
++ *
++ * GG-CORE-CXXSTR-VEC r1 (role 'V'): a std::vector<std::string> by const
++ * reference or by value. libc++'s vector is {begin, end, end of storage} on
++ * both ABIs; only its elements differ. The call gets a native vector whose
++ * storage (native operator new) holds one native string per guest element,
++ * built with the same native members as a single string, and both are
++ * destroyed afterwards (also when the callee throws). The guest's vector is
++ * never written: by value, the caller owns the argument on both ABIs and the
++ * callee may only consume the native copy. Functions with a 'V' role are in
++ * cxxstr_vec_tab below (not in the generated table: its generator and the
++ * interface-unit checker, hao_cxxstr_enc_ok in hao/bridge.h, know only the
++ * roles '-', 'r', 'v', 'w'); each entry is read from the x86_64 code.
+  */
+ #include "hao/runtime.h"
+ #include "hao/gen_stamp.h"
+@@ -39,25 +51,59 @@ static const cxxstr_ent cxxstr_tab[] = {
+ #include "cxxstr_gen.inc"
+ };
+ 
+-void hao_cxxstr_names(hao_name_fn cb, void *ctx)
++/* GG-CORE-CXXSTR-VEC r1: the functions with a 'V' role. Sorted by name. */
++static const cxxstr_ent cxxstr_vec_tab[] = {
++    /* libusd_ms (macOS 27.2.1 26B131) +0x1748148: push rbp; mov rbp,rsp; add rdi,0x18; mov rax,[rsi];
++     * mov rdx,[rsi+8]; mov rsi,rax; pop rbp; jmp: a member function (rdi = this), rsi = the vector by
++     * const reference. Preview's USDZ path calls it (abort in hao_bridge_refused, GG-ISS-032). */
++    {"__ZN32pxrInternal__aapl__pxrReserved__26USDInitializeConfiguration21AppendUserPluginPathsERKNSt3__16vectorINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS6_IS8_EEEE",
++     ".-V", NULL},
++};
++
++/* hao_cxxstr_enc_ok plus 'V'; an entry here names at least one 'V' */
++static bool vec_enc_ok(const char *e)
+ {
+-    for (size_t k = 0; k < sizeof cxxstr_tab / sizeof *cxxstr_tab; k++) cb(cxxstr_tab[k].name, ctx);
++    if (!e || (e[0] != 'P' && e[0] != '.')) return false;
++    size_t n = 0, roles = 0, vec = 0;
++    for (const char *p = e + 1; *p; p++, n++) {
++        if (*p != '-' && *p != 'r' && *p != 'v' && *p != 'w' && *p != 'V') return false;
++        if (*p != '-') roles++;
++        if (*p == 'V') vec++;
++    }
++    return n >= 1 && n <= 6 && roles && vec;
+ }
+ 
+-int hao_cxxstr_lookup(const char *name, const char **enc, const char **why)
++static const cxxstr_ent *tab_find(const cxxstr_ent *t, size_t cnt, const char *name)
+ {
+-    size_t lo = 0, hi = sizeof cxxstr_tab / sizeof *cxxstr_tab;
++    size_t lo = 0, hi = cnt;
+     while (lo < hi) {
+         size_t mid = lo + (hi - lo) / 2;
+-        int r = strcmp(name, cxxstr_tab[mid].name);
+-        if (!r) {
+-            if (cxxstr_tab[mid].enc && hao_cxxstr_enc_ok(cxxstr_tab[mid].enc)) { *enc = cxxstr_tab[mid].enc; return 1; }
+-            *why = cxxstr_tab[mid].why;
+-            return -1;
+-        }
++        int r = strcmp(name, t[mid].name);
++        if (!r) return &t[mid];
+         if (r < 0) hi = mid; else lo = mid + 1;
+     }
+-    return 0;
++    return NULL;
++}
++
++void hao_cxxstr_names(hao_name_fn cb, void *ctx)
++{
++    for (size_t k = 0; k < sizeof cxxstr_tab / sizeof *cxxstr_tab; k++) cb(cxxstr_tab[k].name, ctx);
++    for (size_t k = 0; k < sizeof cxxstr_vec_tab / sizeof *cxxstr_vec_tab; k++) cb(cxxstr_vec_tab[k].name, ctx);
++}
++
++int hao_cxxstr_lookup(const char *name, const char **enc, const char **why)
++{
++    const cxxstr_ent *t = tab_find(cxxstr_tab, sizeof cxxstr_tab / sizeof *cxxstr_tab, name);
++    if (t) {
++        if (t->enc && hao_cxxstr_enc_ok(t->enc)) { *enc = t->enc; return 1; }
++        *why = t->why;
++        return -1;
++    }
++    t = tab_find(cxxstr_vec_tab, sizeof cxxstr_vec_tab / sizeof *cxxstr_vec_tab, name);
++    if (!t) return 0;
++    if (t->enc && vec_enc_ok(t->enc)) { *enc = t->enc; return 1; }
++    *why = t->why ? t->why : "cxxstr_vec_tab: malformed roles";
++    return -1;
+ }
+ 
+ typedef char *(*demangle_fn)(const char *, char *, size_t *, int *);
+@@ -205,12 +251,52 @@ static void g_assign(uint64_t *g, const char *p, size_t n)
+     g[2] = alloc | ARM_LONG;
+ }
+ 
+-typedef struct { nstr s[6]; uint8_t live[6]; } cxxstr_frame;
++typedef struct { nstr *begin, *end, *cap; } nvec;    /* an x86_64 libc++ std::vector<std::string> */
++
++#define VEC_MAX ((size_t)1 << 24)    /* elements: a guest vector larger than this is not a vector */
++
++typedef struct {
++    nstr s[6];
++    uint8_t live[6];
++    nvec v[6];
++    size_t vbuilt[6];                /* elements of v[k] already constructed */
++} cxxstr_frame;
+ 
+ static void frame_cleanup(cxxstr_frame *f)
+ {
+-    for (int k = 0; k < 6; k++)
++    for (int k = 0; k < 6; k++) {
+         if (f->live[k]) { f->live[k] = 0; n_dtor(&f->s[k]); }
++        if (f->v[k].begin) {
++            for (size_t i = f->vbuilt[k]; i > 0; i--) n_dtor(&f->v[k].begin[i - 1]);
++            f->vbuilt[k] = 0;
++            n_del(f->v[k].begin);
++            f->v[k].begin = f->v[k].end = f->v[k].cap = NULL;
++        }
++    }
++}
++
++/* native vector = the guest's (arm64) vector<string> at g, element by element */
++static void v_build(cxxstr_frame *f, int k, const uint64_t *g)
++{
++    uint64_t b = g[0], e = g[1];
++    if (e < b || (e - b) % 24 || (e - b) / 24 > VEC_MAX) {
++        HAO_LOG(0, "cxxstr: argument %d is not a std::vector<std::string> (begin %#llx end %#llx)\n", k,
++                (unsigned long long)b, (unsigned long long)e);
++        abort();
++    }
++    size_t n = (size_t)(e - b) / 24;
++    f->v[k].begin = f->v[k].end = f->v[k].cap = NULL;
++    f->vbuilt[k] = 0;
++    if (!n) return;
++    nstr *a = n_new(n * sizeof(nstr));
++    f->v[k].begin = a;
++    for (size_t i = 0; i < n; i++) {
++        size_t len;
++        const char *p = g_view((const uint64_t *)(uintptr_t)(b + 24 * i), &len);
++        n_init(&a[i], p, len);
++        f->vbuilt[k] = i + 1;
++    }
++    f->v[k].end = f->v[k].cap = a + n;
+ }
+ 
+ void hao_cxxstr_call(hao_cpu *c, uint64_t pc, const char *enc)
+@@ -218,12 +304,19 @@ void hao_cxxstr_call(hao_cpu *c, uint64_t pc, const char *enc)
+     resolve();
+     __attribute__((cleanup(frame_cleanup))) cxxstr_frame f;
+     memset(f.live, 0, sizeof f.live);
++    memset(f.v, 0, sizeof f.v);
++    memset(f.vbuilt, 0, sizeof f.vbuilt);
+     uint64_t g[6] = {0};
+     const char *roles = enc + 1;
+     int nr = (int)strlen(roles);
+     for (int k = 0; k < nr && k < 6; k++) {
+         if (roles[k] == '-') continue;
+         g[k] = c->x[k];
++        if (roles[k] == 'V') {
++            v_build(&f, k, (const uint64_t *)(uintptr_t)g[k]);
++            c->x[k] = (uint64_t)(uintptr_t)&f.v[k];
++            continue;
++        }
+         size_t n;
+         const char *p = g_view((const uint64_t *)(uintptr_t)g[k], &n);
+         n_init(&f.s[k], p, n);
+diff --git a/src/dsc.c b/src/dsc.c
+index 8e0c9e0..eefb2e5 100644
+--- a/src/dsc.c
++++ b/src/dsc.c
+@@ -384,6 +384,39 @@ uint64_t hao_dsc_sel_map(uint64_t x1)
+     return (uint64_t)(uintptr_t)sel_registerName(str);
+ }
+ 
++/* GG-CORE-OBJC-SEL-BOUNDARY r1: the same selector strings in the argument
++ * registers of every native call and trap, not only in objc_msgSend's x1.
++ * The native runtime knows a selector by its native address alone, so a
++ * string hao could not patch reaching class_addMethod, class_replaceMethod,
++ * class_getInstanceMethod, sel_isEqual, a native IMP's SEL argument, ...
++ * names a selector nothing else uses: CoreRE adds _REArcObject's -dealloc
++ * under such a `dealloc` (dsc: "not patched: a reader that is no selector
++ * load"), the native release then finds NSObject's -dealloc, which frees
++ * the object CoreRE built inside its C++ owner ("pointer being freed was
++ * not allocated", GG-ISS-032). Only a register holding the start of a
++ * string of the range (the byte before it a terminator) is mapped; stack
++ * arguments and selectors stored in memory keep their value. */
++uint64_t hao_dsc_sels_mapped_args;
++
++void hao_dsc_sel_args(uint64_t *x, uint64_t pc)
++{
++    for (int k = 0; k < 8; k++) {
++        uint64_t a = x[k], off = a - hao_dsc_sel_lo;
++        if (off >= hao_dsc_sel_span) continue;
++        const char *str = (const char *)(uintptr_t)a;
++        if (!str[0] || (off && str[-1])) continue;   /* not the start of a selector string */
++        uint64_t left = hao_dsc_sel_span - off, lim = left < 4096 ? left : 4096;
++        if (strnlen(str, lim) == lim) continue;
++        x[k] = (uint64_t)(uintptr_t)sel_registerName(str);
++        __atomic_fetch_add(&hao_dsc_sels_mapped_args, 1, __ATOMIC_RELAXED);
++        if (hao_opt.bridge_check) {
++            hao_diag_prefix(HAO_DIAG);
++            fprintf(HAO_DIAG, "dsc: x%d of the native call or trap %#llx: the arm64e cache's selector string %s at %#llx "
++                    "mapped to the native selector\n", k, (unsigned long long)pc, str, (unsigned long long)a);
++        }
++    }
++}
++
+ static bool dsc_open(void)
+ {
+     if (D.state) return D.state > 0;
+@@ -963,7 +996,8 @@ static uint32_t enc_ldr(unsigned xt, unsigned xn, uint64_t slot)
+  * ADRPs keep their old treatment (GOT slots bound, shared-GOT addresses,
+  * addresses of native-backed data), now at any distance. Selector ADDs left
+  * unpatched are counted and named (-v, HAO_BRIDGE_CHECK); objc_msgSend maps
+- * a selector string of the cache that still reaches it (hao_dsc_sel_*). */
++ * a selector string of the cache that still reaches it (hao_dsc_sel_*), and
++ * so does every native call or trap in x0-x7 (hao_dsc_sel_args). */
+ 
+ enum { CF_NEXT, CF_B, CF_BCOND, CF_BL, CF_BLR, CF_BR, CF_RET, CF_SVC, CF_STOP, CF_UNKNOWN };
+ enum { LS_NONE, LS_STORE, LS_LOAD };
+@@ -1071,10 +1105,22 @@ static void a64_decode(uint32_t i, a64op *o)
+         case 0: if (((i >> 10) & 63) == 0) { o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return; } break;   /* ADC, SBC */
+         case 2: o->rd = RB(Rn) | ((i >> 11) & 1 ? 0 : RB(Rm)); return;                                  /* CCMN, CCMP */
+         case 4: o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return;                                         /* CSEL, ... */
+-        case 6: if (!((i >> 30) & 1)) { o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return; } break;        /* 2-source */
++        case 6:
++            if (!((i >> 30) & 1)) { o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return; }                   /* 2-source */
++            {   /* 1-source. GG-CORE-DSC-A64-PAC-DECODE: the fixed opcode bits of PACIZA & co. lie where the
++                 * generic decode reads Ra and Rm, so `paciza x16` (an IMP signed for class_addMethod) read
++                 * x8 and x1 there and left CoreRE's `dealloc` (adrp x8; add x1, x8) unpatched (GG-ISS-032) */
++                unsigned o2 = (i >> 16) & 31, opc = (i >> 10) & 63;
++                if (o2 == 0 && opc <= 5) { o->rd = RB(Rn); o->wr = RB(Rd); return; }                     /* RBIT, REV16, REV32, REV, CLZ, CLS */
++                if (o2 == 1 && (i >> 31) && !((i >> 29) & 1)) {
++                    if (opc <= 7) { o->rd = RB(Rd) | RB(Rn); o->wr = RB(Rd); return; }                   /* PACIA..AUTDB Xd, Xn|SP */
++                    if (opc <= 17 && Rn == 31) { o->rd = o->wr = RB(Rd); return; }                       /* PACIZA..AUTDZB, XPACI, XPACD */
++                }
++            }
++            break;
+         default: break;
+         }
+-        goto unknown;   /* 1-source (PAC*, AUT*, XPAC* read Rd), RMIF, SETF */
++        goto unknown;   /* other 1-source, RMIF, SETF */
+     }
+     if ((op0 & 7) == 7) {   /* SIMD and FP: general registers only in conversions and copies */
+         unsigned b = (i >> 24) & 31;
+@@ -1768,7 +1814,8 @@ static void scan_code(hao_image *img, const selmap *sm)
+     D.n_selmulti += s.multi;
+     D.n_selleft += s.left;
+     if (s.left) {
+-        /* not silently wrong: objc_msgSend maps such a selector (hao_dsc_sel_map), nothing else does */
++        /* not silently wrong: objc_msgSend maps such a selector in x1 (hao_dsc_sel_map), every native call
++         * and trap in x0-x7 (hao_dsc_sel_args, GG-CORE-OBJC-SEL-BOUNDARY) */
+         hao_diag_prefix(HAO_DIAG);
+         fprintf(HAO_DIAG, "%s: %llu of %llu selectors built in code not patched (first: %s at %#llx, ADRP %#llx: %s)\n", img->path,
+                 (unsigned long long)s.left, (unsigned long long)s.sites, s.first_sel, (unsigned long long)s.first_at,
+@@ -1922,13 +1969,445 @@ out:
+     return !why[0];
+ }
+ 
++/* GG-CORE-GUEST-DLOPEN-PLACEMENT r2 (16): one cache image, whatever the spelling of its path. dyld finds an image of
++ * the shared cache by a path whose symbolic links it resolves on disk, where macOS keeps them although the binaries
++ * live only in the cache (.../X.framework/X -> Versions/Current/X, Versions/Current -> A), and code names images so:
++ * soft-linking opens /System/Library/Frameworks/X.framework/X. The cache's table names an image by its install name
++ * (.../Versions/A/X), so a lookup by the table alone missed such a path and its caller went to native dyld: Preview's
++ * SpatialPreviewServices, guest code, opened RealityKit's world that way, and native dyld loaded 17 native copies of
++ * images that ran as guest code already (RealityKit, RealityIO, USDKit, CoreRE...; R11 20:27, malloc's abort under
++ * -[MTKView draw] at 56 s). DSC_LINKS: PATH with its links resolved one component at a time, the last components
++ * possibly absent (lstat and readlink, as realpath without its final existence check; at most 32 links), read under
++ * the guest root as load_guest_file reads an OS path. Outside dsc_lock: file system calls. */
++static bool dsc_links(const char *path, char *out, size_t n)
++{
++    char rest[2048], tmp[2048], cur[1024] = "", lnk[1024], full[2048];
++    int hops = 0;
++    if (!path || path[0] != '/' || snprintf(rest, sizeof rest, "%s", path) >= (int)sizeof rest) return false;
++    const char *r = rest;
++    for (;;) {
++        while (*r == '/') r++;
++        if (!*r) break;
++        const char *e = strchr(r, '/');
++        size_t cl = e ? (size_t)(e - r) : strlen(r), ol = strlen(cur);
++        if (cl == 1 && r[0] == '.') { r += cl; continue; }
++        if (cl == 2 && r[0] == '.' && r[1] == '.') {
++            char *s = strrchr(cur, '/');
++            if (s) *s = 0;
++            r += cl;
++            continue;
++        }
++        if (ol + 1 + cl >= sizeof cur) return false;
++        cur[ol] = '/';
++        memcpy(cur + ol + 1, r, cl);
++        cur[ol + 1 + cl] = 0;
++        r += cl;
++        struct stat st;
++        if (snprintf(full, sizeof full, "%s%s", hao_opt.guest_root, cur) >= (int)sizeof full) return false;
++        if (lstat(full, &st) != 0 || !S_ISLNK(st.st_mode)) continue;
++        ssize_t ln = readlink(full, lnk, sizeof lnk - 1);
++        if (ln <= 0 || ++hops > 32) return false;
++        lnk[ln] = 0;
++        cur[lnk[0] == '/' ? 0 : ol] = 0;   /* the link's name goes; its text is read from its directory, or from / */
++        if (snprintf(tmp, sizeof tmp, "%s/%s", lnk, r) >= (int)sizeof tmp) return false;
++        memcpy(rest, tmp, strlen(tmp) + 1);
++        r = rest;
++    }
++    return cur[0] && snprintf(out, n, "%s", cur) < (int)n;
++}
++
++/* The framework forms dyld's links give an image when the links are absent (a cache read for another root):
++ * P/NAME.framework/NAME and P/NAME.framework/Versions/Current/R, read against the table as
++ * P/NAME.framework/Versions/V/NAME and .../Versions/V/R. One image only: two versions with two images are the
++ * links' choice, not a guess. dsc_lock held. */
++static int find_framework_form(const char *path)
++{
++    const char *f = NULL;
++    for (const char *s = strstr(path, ".framework/"); s; s = strstr(s + 1, ".framework/")) f = s;
++    if (!f) return -1;
++    const char *nm = f;
++    while (nm > path && nm[-1] != '/') nm--;
++    size_t nl = (size_t)(f - nm), pl = (size_t)(f - path) + 11;   /* P/NAME.framework/ */
++    const char *t = path + pl, *rp;
++    if (!strncmp(t, "Versions/Current/", 17)) rp = t + 17;
++    else if (nl && strlen(t) == nl && !strncmp(t, nm, nl)) rp = t;
++    else return -1;
++    if (!*rp) return -1;
++    int hit = -1;
++    for (uint32_t k = 0; k < D.nimages; k++) {
++        const char *p = D.images[k].path, *v = p + pl, *sl;
++        if (strncmp(p, path, pl) || strncmp(v, "Versions/", 9)) continue;
++        v += 9;
++        if (!(sl = strchr(v, '/')) || sl == v || strcmp(sl + 1, rp)) continue;
++        int j = (int)k;
++        while (j > 0 && D.images[j - 1].addr == D.images[k].addr) j--;
++        if (hit >= 0 && D.images[hit].addr != D.images[j].addr) return -1;
++        hit = j;
++    }
++    return hit;
++}
++
+ /* ------------------------------------------------------------ public */
+ 
++/* GG-CORE-GUEST-DLOPEN-PLACEMENT r2 (16): PATH's image in the arm64e cache in any spelling (the cache counterpart of
++ * the realpath load_guest_file gives a file on disk): the table (aliases included), then the path with its links
++ * resolved, then the framework forms. CANON (if not NULL) gets the image's own path, the table's first entry for
++ * its address: one image, one path, one guest copy. 1 found, 0 not an image of the arm64e cache (or no cache). */
++int hao_dsc_canonical(const char *path, char *canon, size_t n);
++int hao_dsc_canonical(const char *path, char *canon, size_t n)
++{
++    char res[1024] = "";
++    if (!path || path[0] != '/') return 0;
++    for (int pass = 0; pass < 2; pass++) {   /* the table first: an install name costs no file system call */
++        if (pass && (!dsc_links(path, res, sizeof res) || !strcmp(res, path))) res[0] = 0;
++        hao_crit_enter();
++        pthread_mutex_lock(&dsc_lock);
++        bool open = dsc_open();
++        int k = -1;
++        if (open && !pass) k = find_image(path);
++        if (open && pass && res[0]) k = find_image(res);
++        if (open && pass && k < 0 && res[0]) k = find_framework_form(res);
++        if (open && pass && k < 0) k = find_framework_form(path);
++        bool ok = k >= 0 && (!canon || snprintf(canon, n, "%s", D.images[k].path) < (int)n);
++        pthread_mutex_unlock(&dsc_lock);
++        hao_crit_leave();
++        if (ok) return 1;
++        if (!open) return 0;
++    }
++    return 0;
++}
++
+ bool hao_dsc_has(const char *path)
++{
++    return hao_dsc_canonical(path, NULL, 0) == 1;   /* 16 r2: any spelling of a cache image's path */
++}
++
++/* GG-CORE-USD-GUEST (10): OpenUSD as Apple ships it (/usr/lib/usd/) and the cache images built on it.
++ * r4: one copy of every image in a process. dyld loads a native image together with what the native
++ * x86_64 cache's load commands of that image name; so an image whose NATIVE copy would load a native
++ * copy of a member is a member too, else dyld brings native SceneKit, ModelIO and libusd_ms beside the
++ * guest ones (Preview, r4 and r5: 336 ObjC classes twice, then a garbled OpenUSD diagnostic and a NULL
++ * format at 21 s). The closure (USD_FULL) is the least fixed point from /usr/lib/usd/ over
++ *   - the arm64e cache's strong and re-exported dependencies (LC_LOAD_DYLIB, LC_REEXPORT_DYLIB), as r1-r3;
++ *   - the native cache's eager dependencies of the same image (LC_LOAD_DYLIB, LC_LOAD_WEAK_DYLIB,
++ *     LC_REEXPORT_DYLIB, LC_LOAD_UPWARD_DYLIB: every kind dyld loads with it), read in place from the
++ *     cache dyld mapped in this process (_dyld_get_shared_cache_range).
++ * An image of the native cache with no arm64e copy is a node too (native edges only): one in the closure
++ * cannot run as guest code, and HAO_VERBOSE names it. The arm64e-only closure of r1-r3 (USD_ARM) still
++ * decides whether a process needs the guest world at all (hao_dsc_usd_world: an arm64e-only client of
++ * OpenUSD). Decided once per image and closure (dsc_lock) by Tarjan's strongly connected components,
++ * iteratively: one visit per image, one look per dependency, cycles included (an image and its cycle are
++ * in the closure together). Paths are found through sorted indexes built once.
++ * Declared here and in runtime.c, not in a header (an edited header recompiles every object of libhao). */
++enum { USD_ARM, USD_FULL };
++typedef struct { const char *path; uint32_t idx; } usd_ix_ent;
++typedef struct { uint32_t node; const uint8_t *lc, *end, *nlc, *nend; } usd_frame;
++typedef struct { const char *path; const struct mach_header_64 *mh; uint32_t node; } usd_nat_ent;
++static usd_ix_ent *usd_ix;
++static uint32_t usd_nix, usd_nnodes;
++static usd_nat_ent *usd_nat;                       /* native cache entries (aliases too), sorted by path */
++static uint32_t usd_nnat, usd_nnat_only;
++static const struct mach_header_64 **usd_nat_mh;   /* per node: its native copy's header in this process, or NULL */
++static const char **usd_nat_only_path;             /* node D.nimages + k: a native-only image */
++static uint8_t *usd_reach[2];                      /* per node: 0 not visited, 1 visited (on the SCC stack), 2 in, 3 not */
++static uint8_t *usd_acc[2];                        /* a root, or an edge to a node in the closure, met so far */
++static uint32_t *usd_index, *usd_low, *usd_stk, usd_counter;
++static usd_frame *usd_frames;
++
++extern const void *_dyld_get_shared_cache_range(size_t *length);   /* libdyld (dyld_priv.h) */
++
++static int usd_ix_cmp(const void *a, const void *b) { return strcmp(((const usd_ix_ent *)a)->path, ((const usd_ix_ent *)b)->path); }
++static int usd_nat_cmp(const void *a, const void *b) { return strcmp(((const usd_nat_ent *)a)->path, ((const usd_nat_ent *)b)->path); }
++static int usd_nat_mh_cmp(const void *a, const void *b)
++{
++    const usd_nat_ent *x = *(const usd_nat_ent *const *)a, *y = *(const usd_nat_ent *const *)b;
++    if (x->mh != y->mh) return (uintptr_t)x->mh < (uintptr_t)y->mh ? -1 : 1;
++    return strcmp(x->path, y->path);
++}
++
++static int usd_path_cmp(const void *a, const void *b) { return strcmp(*(const char *const *)a, *(const char *const *)b); }
++
++static bool usd_root(const char *p) { return !strncmp(p, "/usr/lib/usd/", 13); }
++
++static int usd_find(const char *path)
++{
++    usd_ix_ent key = {path, 0};
++    const usd_ix_ent *e = bsearch(&key, usd_ix, usd_nix, sizeof *usd_ix, usd_ix_cmp);
++    return e ? (int)e->idx : -1;
++}
++
++static const usd_nat_ent *usd_nat_find(const char *path)
++{
++    usd_nat_ent key = {path, NULL, 0};
++    return usd_nnat ? bsearch(&key, usd_nat, usd_nnat, sizeof *usd_nat, usd_nat_cmp) : NULL;
++}
++
++/* the node of a dependency path: its arm64e cache image, else its native-only node, else -1 */
++static int usd_node(const char *path)
++{
++    int v = usd_find(path);
++    if (v >= 0) return v;
++    const usd_nat_ent *e = usd_nat_find(path);
++    return e ? (int)e->node : -1;
++}
++
++static const char *usd_node_path(uint32_t v)
++{
++    return v < D.nimages ? D.images[v].path : usd_nat_only_path[v - D.nimages];
++}
++
++/* The native cache's images as dyld mapped them here: every entry (aliases too) with its header, each
++ * header checked inside the cache range; the header region and the image list inside the first mapping. */
++static void usd_native_tables(void)
++{
++    size_t len = 0;
++    const uint8_t *base = _dyld_get_shared_cache_range(&len);
++    if (!base || len < 0x1000 || memcmp(base, "dyld_v1", 7) != 0) return;
++    uint32_t moff = u32(base + 0x10), mcount = u32(base + 0x14);
++    if (moff < 0x20 || moff > 0x1000 || !mcount || mcount > 64) return;
++    uint64_t first = u64(base + moff), first_size = u64(base + moff + 8);
++    if (first_size > len) first_size = len;
++    uint64_t slide = (uint64_t)(uintptr_t)base - first;
++    uint32_t io = moff >= 0x1c8 ? u32(base + 0x1c0) : 0, ic = moff >= 0x1c8 ? u32(base + 0x1c4) : 0;
++    if (!ic) { io = u32(base + 0x18); ic = u32(base + 0x1c); }
++    if (!ic || ic > 200000 || io < 0x20 || (uint64_t)io + 32ull * ic > first_size) return;
++    usd_nat = hao_alloc_check(calloc(ic, sizeof *usd_nat), "shared cache tables");
++    for (uint32_t k = 0; k < ic; k++) {
++        const uint8_t *e = base + io + 32ull * k;
++        uint64_t a = u64(e) + slide, po = u32(e + 24);
++        if (po >= first_size || !memchr(base + po, 0, (size_t)(first_size - po < 4096 ? first_size - po : 4096))) continue;
++        uint64_t lo = (uint64_t)(uintptr_t)base;
++        if (a < lo || a - lo > len - sizeof(struct mach_header_64)) continue;
++        const struct mach_header_64 *mh = (const void *)(uintptr_t)a;
++        if (mh->magic != MH_MAGIC_64 || mh->sizeofcmds > 0x100000 || a - lo + sizeof *mh + mh->sizeofcmds > len) continue;
++        usd_nat[usd_nnat++] = (usd_nat_ent){(const char *)base + po, mh, UINT32_MAX};
++    }
++    /* one node per native image (header): its arm64e image under any of its paths, else a native-only node */
++    usd_nat_ent **byh = hao_alloc_check(calloc(usd_nnat ? usd_nnat : 1, sizeof *byh), "shared cache tables");
++    for (uint32_t k = 0; k < usd_nnat; k++) byh[k] = &usd_nat[k];
++    qsort(byh, usd_nnat, sizeof *byh, usd_nat_mh_cmp);
++    usd_nat_only_path = hao_alloc_check(calloc(usd_nnat ? usd_nnat : 1, sizeof *usd_nat_only_path), "shared cache tables");
++    for (uint32_t k = 0, j; k < usd_nnat; k = j) {
++        int arm = -1;
++        for (j = k; j < usd_nnat && byh[j]->mh == byh[k]->mh; j++) if (arm < 0) arm = usd_find(byh[j]->path);
++        uint32_t node = arm >= 0 ? (uint32_t)arm : D.nimages + usd_nnat_only;
++        if (arm < 0) usd_nat_only_path[usd_nnat_only++] = byh[k]->path;
++        for (uint32_t i = k; i < j; i++) byh[i]->node = node;
++    }
++    free(byh);
++    qsort(usd_nat, usd_nnat, sizeof *usd_nat, usd_nat_cmp);
++}
++
++/* the frame's next dependency: a root (*root) or another node (*dep); false when none is left. The arm64e
++ * load commands first (strong, re-exported), then in USD_FULL the native copy's (every eager kind). */
++static bool usd_next_dep(usd_frame *f, int *dep, bool *root)
++{
++    for (int pass = 0; pass < 2; pass++) {
++        const uint8_t **cur = pass ? &f->nlc : &f->lc, *end = pass ? f->nend : f->end;
++        while (*cur && *cur + sizeof(struct load_command) <= end) {
++            const struct load_command *lc = (const void *)*cur;
++            if (lc->cmdsize < sizeof *lc || lc->cmdsize > (size_t)(end - *cur)) break;
++            *cur += lc->cmdsize;
++            bool kind = pass ? (lc->cmd == LC_LOAD_DYLIB || lc->cmd == LC_LOAD_WEAK_DYLIB || lc->cmd == LC_REEXPORT_DYLIB ||
++                                lc->cmd == LC_LOAD_UPWARD_DYLIB)
++                             : (lc->cmd == LC_LOAD_DYLIB || lc->cmd == LC_REEXPORT_DYLIB);
++            if (!kind || lc->cmdsize < sizeof(struct dylib_command)) continue;
++            uint32_t off = ((const struct dylib_command *)lc)->dylib.name.offset;
++            if (off < sizeof(struct dylib_command) || off >= lc->cmdsize || !memchr((const char *)lc + off, 0, lc->cmdsize - off)) continue;
++            const char *p = (const char *)lc + off;
++            *root = usd_root(p);
++            *dep = *root ? -1 : usd_node(p);
++            if (*root || *dep >= 0) return true;
++        }
++        *cur = NULL;
++    }
++    return false;
++}
++
++static void usd_visit(int mode, uint32_t v, uint32_t *nf, uint32_t *ns)
++{
++    usd_index[v] = usd_low[v] = ++usd_counter;
++    usd_reach[mode][v] = 1;
++    usd_acc[mode][v] = usd_root(usd_node_path(v));
++    usd_stk[(*ns)++] = v;
++    usd_frame *f = &usd_frames[(*nf)++];
++    const struct mach_header_64 *mh = !usd_acc[mode][v] && v < D.nimages ? image_header(v) : NULL;
++    const struct mach_header_64 *nh = !usd_acc[mode][v] && mode == USD_FULL ? usd_nat_mh[v] : NULL;
++    *f = (usd_frame){v, mh ? (const uint8_t *)(mh + 1) : NULL, mh ? (const uint8_t *)(mh + 1) + mh->sizeofcmds : NULL,
++                     nh ? (const uint8_t *)(nh + 1) : NULL, nh ? (const uint8_t *)(nh + 1) + nh->sizeofcmds : NULL};
++}
++
++static bool usd_reaches(int mode, uint32_t s)
++{
++    uint8_t *reach = usd_reach[mode], *acc = usd_acc[mode];
++    if (reach[s] >= 2) return reach[s] == 2;
++    uint32_t nf = 0, ns = 0;
++    usd_visit(mode, s, &nf, &ns);
++    while (nf) {
++        usd_frame *f = &usd_frames[nf - 1];
++        uint32_t v = f->node;
++        int w;
++        bool root;
++        if (usd_next_dep(f, &w, &root)) {
++            if (root) acc[v] = 1;
++            else if (reach[w] == 0) usd_visit(mode, (uint32_t)w, &nf, &ns);
++            else if (reach[w] == 1) { if (usd_index[w] < usd_low[v]) usd_low[v] = usd_index[w]; }   /* on the stack: same component */
++            else if (reach[w] == 2) acc[v] = 1;
++            continue;
++        }
++        nf--;
++        if (usd_low[v] == usd_index[v]) {   /* v roots a component: it is in the closure if any member met one */
++            uint32_t k = ns;
++            uint8_t in = 0;
++            do { k--; in |= acc[usd_stk[k]]; } while (usd_stk[k] != v);
++            for (uint32_t j = k; j < ns; j++) reach[usd_stk[j]] = in ? 2 : 3;
++            ns = k;
++        }
++        if (nf) {
++            uint32_t u = usd_frames[nf - 1].node;
++            if (usd_low[v] < usd_low[u]) usd_low[u] = usd_low[v];
++            if (reach[v] == 2 || (reach[v] == 1 && acc[v])) acc[u] = 1;
++        }
++    }
++    return reach[s] == 2;
++}
++
++/* the closures' tables and path indexes, built once (dsc_lock held, the cache open) */
++static bool usd_tables(void)
++{
++    if (usd_ix) return true;
++    usd_ix = hao_alloc_check(calloc(D.nimages, sizeof *usd_ix), "shared cache tables");
++    for (uint32_t k = 0; k < D.nimages; k++) {
++        uint32_t j = k;   /* alias entries share the address of the real image (find_image) */
++        while (j > 0 && D.images[j - 1].addr == D.images[k].addr) j--;
++        usd_ix[usd_nix++] = (usd_ix_ent){D.images[k].path, j};
++    }
++    qsort(usd_ix, usd_nix, sizeof *usd_ix, usd_ix_cmp);
++    usd_native_tables();
++    usd_nnodes = D.nimages + usd_nnat_only;
++    usd_nat_mh = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_nat_mh), "shared cache tables");
++    for (uint32_t k = 0; k < usd_nnat; k++) if (!usd_nat_mh[usd_nat[k].node]) usd_nat_mh[usd_nat[k].node] = usd_nat[k].mh;
++    for (int m = 0; m < 2; m++) {
++        usd_reach[m] = hao_alloc_check(calloc(usd_nnodes, 1), "shared cache tables");
++        usd_acc[m] = hao_alloc_check(calloc(usd_nnodes, 1), "shared cache tables");
++    }
++    usd_index = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_index), "shared cache tables");
++    usd_low = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_low), "shared cache tables");
++    usd_stk = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_stk), "shared cache tables");
++    usd_frames = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_frames), "shared cache tables");
++    if (hao_verbose) {   /* the whole closure, once: what GG-CORE-USD-GUEST can move to guest code */
++        uint32_t n = 0, narm = 0, nonly = 0;
++        for (uint32_t k = 0; k < usd_nnodes; k++) {
++            if (k < D.nimages && k && D.images[k - 1].addr == D.images[k].addr) continue;
++            if (!usd_reaches(USD_FULL, k)) continue;
++            n++;
++            bool arm = k < D.nimages && usd_reaches(USD_ARM, k);
++            narm += arm;
++            nonly += k >= D.nimages;
++            fprintf(stderr, "hao: dsc: USD closure: %s%s\n", usd_node_path(k),
++                    k >= D.nimages ? " (native-only: its native copy loads OpenUSD's natively, and it cannot run as guest code)"
++                                   : arm ? "" : " (through its native copy's load commands)");
++        }
++        fprintf(stderr, "hao: dsc: USD closure: %u images reach /usr/lib/usd/ (%u through the arm64e cache's load commands, "
++                        "%u more through the native cache's, %u of them native-only; native cache: %u entries)\n",
++                n, narm, n - narm - nonly, nonly, usd_nnat);
++    }
++    return true;
++}
++
++/* 1: path is an arm64e cache image in the OpenUSD closure (USD_FULL); 0: a cache image outside it; -1: not one */
++int hao_dsc_usd_closure(const char *path);
++int hao_dsc_usd_closure(const char *path)
++{
++    hao_crit_enter();
++    pthread_mutex_lock(&dsc_lock);
++    int r = -1;
++    if (!dsc_open() || !D.nimages || !usd_tables()) goto out;
++    int idx = usd_find(path);
++    if (idx >= 0) r = usd_reaches(USD_FULL, (uint32_t)idx) ? 1 : 0;
++out:
++    pthread_mutex_unlock(&dsc_lock);
++    hao_crit_leave();
++    return r;
++}
++
++/* GG-CORE-USD-GUEST r4: every path (aliases too, of both caches) of every closure member, sorted (strcmp),
++ * for runtime.c's watch of native loads, which must not take dsc_lock inside dyld's callback. The array is
++ * the caller's; the strings live as long as the process. -1: no arm64e cache. */
++int hao_dsc_usd_members(const char ***out);
++int hao_dsc_usd_members(const char ***out)
++{
++    hao_crit_enter();
++    pthread_mutex_lock(&dsc_lock);
++    int n = -1;
++    *out = NULL;
++    if (!dsc_open() || !D.nimages || !usd_tables()) goto out;
++    const char **a = hao_alloc_check(calloc(usd_nix + usd_nnat + 1, sizeof *a), "shared cache tables");
++    n = 0;
++    for (uint32_t k = 0; k < usd_nix; k++) if (usd_reaches(USD_FULL, usd_ix[k].idx)) a[n++] = usd_ix[k].path;
++    for (uint32_t k = 0; k < usd_nnat; k++) if (usd_reaches(USD_FULL, usd_nat[k].node)) a[n++] = usd_nat[k].path;
++    qsort(a, (size_t)n, sizeof *a, usd_path_cmp);
++    *out = a;
++out:
++    pthread_mutex_unlock(&dsc_lock);
++    hao_crit_leave();
++    return n;
++}
++
++/* GG-CORE-USD-GUEST r3 (10): whether a process needs OpenUSD as guest code at all. From ROOTS (its guest
++ * main image's dependencies, the lazily loaded ones included) through the cache images that would run
++ * as guest code there (GUEST_ONLY: no native copy; every dependency kind, since any of them may load),
++ * the process reaches a member of the arm64e closure (USD_ARM): an arm64e-only client of OpenUSD, whose
++ * strings and type_info only a guest OpenUSD reads right. Only then does the closure run as guest code in it; a
++ * process that reaches none keeps every native copy (Safari, Notes, Mail: the closure lists their
++ * frameworks, they use no arm64e-only USD client). 1 yes (*WHY: the member met first, breadth first),
++ * 0 no, -1 no arm64e cache. One visit per image. */
++int hao_dsc_usd_world(const char *const *roots, int nroots, bool (*guest_only)(const char *path), const char **why);
++int hao_dsc_usd_world(const char *const *roots, int nroots, bool (*guest_only)(const char *path), const char **why)
+ {
+     hao_crit_enter();
+     pthread_mutex_lock(&dsc_lock);
+-    bool r = dsc_open() && find_image(path) >= 0;
++    int r = -1;
++    uint32_t *queue = NULL;
++    uint8_t *seen = NULL;
++    if (!dsc_open() || !D.nimages || !usd_tables()) goto out;
++    queue = hao_alloc_check(calloc(D.nimages, sizeof *queue), "shared cache tables");
++    seen = hao_alloc_check(calloc(D.nimages, 1), "shared cache tables");
++    uint32_t head = 0, tail = 0;
++    r = 0;
++    for (int k = 0; k < nroots; k++) {
++        int v = roots[k] ? usd_find(roots[k]) : -1;
++        if (v < 0 || seen[v]) continue;
++        seen[v] = 1;
++        if (guest_only(D.images[v].path)) queue[tail++] = (uint32_t)v;
++    }
++    while (head < tail) {
++        uint32_t u = queue[head++];
++        if (usd_reaches(USD_ARM, u)) {
++            r = 1;
++            if (why) *why = D.images[u].path;
++            break;
++        }
++        const struct mach_header_64 *mh = image_header(u);
++        if (!mh) continue;
++        const uint8_t *lc = (const uint8_t *)(mh + 1), *end = lc + mh->sizeofcmds;
++        while (lc + sizeof(struct load_command) <= end) {
++            const struct load_command *c = (const void *)lc;
++            if (c->cmdsize < sizeof *c || c->cmdsize > (size_t)(end - lc)) break;
++            lc += c->cmdsize;
++            if ((c->cmd != LC_LOAD_DYLIB && c->cmd != LC_LOAD_WEAK_DYLIB && c->cmd != LC_REEXPORT_DYLIB &&
++                 c->cmd != LC_LOAD_UPWARD_DYLIB && c->cmd != LC_LAZY_LOAD_DYLIB) || c->cmdsize < sizeof(struct dylib_command)) continue;
++            uint32_t off = ((const struct dylib_command *)c)->dylib.name.offset;
++            if (off < sizeof(struct dylib_command) || off >= c->cmdsize || !memchr((const char *)c + off, 0, c->cmdsize - off)) continue;
++            int v = usd_find((const char *)c + off);
++            if (v < 0 || seen[v]) continue;
++            seen[v] = 1;
++            if (guest_only(D.images[v].path)) queue[tail++] = (uint32_t)v;
++        }
++    }
++out:
++    free(queue);
++    free(seen);
+     pthread_mutex_unlock(&dsc_lock);
+     hao_crit_leave();
+     return r;
+@@ -1961,6 +2440,12 @@ hao_image *hao_dsc_load(const char *path, hao_mapped_fn mapped, void *ctx, char
+     img->slide = (uint64_t)D.slide;
+     uint32_t fs_off = 0, fs_size = 0;
+     const char *bad = NULL;
++    /* GG-CORE-DSC-TLV-TEMPLATE (15): the thread-local template, read as macho.c reads it for an image on
++     * disk (one range, REGULAR then ZEROFILL, in one segment). Without it every guest thread of a cache
++     * image got a 1-byte block from trap_tlv_get and pointers past its end: libusd_ms read its
++     * TfScopeDescription stack (descriptor offset 0x28) from heap garbage and faulted at 0xd8. */
++    uint64_t tlv_lo = UINT64_MAX, tlv_hi = 0, tlv_reg_hi = 0;
++    const struct segment_command_64 *tlv_sg = NULL;
+     FOR_EACH_CMD(mh, lc) {
+         switch (lc->cmd) {
+         case LC_SEGMENT_64: {
+@@ -2008,6 +2493,14 @@ hao_image *hao_dsc_load(const char *path, hao_mapped_fn mapped, void *ctx, char
+                 if (type == S_MOD_INIT_FUNC_POINTERS) { img->init_ptrs = sa; img->init_ptrs_count = sec[s].size / 8; }
+                 else if (type == 0x16) { img->init_offs = sa; img->init_offs_count = sec[s].size / 4; }
+                 else if (type == S_THREAD_LOCAL_VARIABLES) { img->tlv_desc = sa; img->tlv_desc_count = sec[s].size / 24; }
++                else if (type == S_THREAD_LOCAL_REGULAR || type == S_THREAD_LOCAL_ZEROFILL) {
++                    /* copied as one range: it must not span segments (the segment is in the mappings, above) */
++                    if (tlv_sg && tlv_sg != sg) { bad = "a thread-local template that spans segments"; break; }
++                    tlv_sg = sg;
++                    if (sa < tlv_lo) tlv_lo = sa;
++                    if (sa + sec[s].size > tlv_hi) tlv_hi = sa + sec[s].size;
++                    if (type == S_THREAD_LOCAL_REGULAR && sa + sec[s].size > tlv_reg_hi) tlv_reg_hi = sa + sec[s].size;
++                }
+             }
+             break;
+         }
+@@ -2031,6 +2524,11 @@ hao_image *hao_dsc_load(const char *path, hao_mapped_fn mapped, void *ctx, char
+         default: break;
+         }
+     }
++    if (tlv_sg) {
++        img->tlv_init_start = tlv_lo;
++        img->tlv_total_size = tlv_hi - tlv_lo;
++        img->tlv_init_size = tlv_reg_hi > tlv_lo ? tlv_reg_hi - tlv_lo : 0;
++    }
+     img->exports_trie = exports_trie(mh, &img->exports_trie_size);
+     if (!img->exports_trie) img->exports_trie_size = 0;
+     if (!bad && !img->vmsize) bad = "no __TEXT segment";
+@@ -2555,3 +3053,21 @@ void hao_dsc_writable(uint64_t a, uint64_t n)
+     uint64_t t = a - (uint64_t)D.slide;
+     if (D.state > 0 && t >= D.start && t - D.start < D.size && n <= D.size - (t - D.start)) make_writable(t, n);
+ }
++
++/* GG-CORE-CXX-TYPEINFO (09): a field of a guest cache image that hao rewrites after hao_dsc_bind: made
++ * writable, stored, and listed as fixed (no later walk of the slide info decodes it again). Declared here
++ * and in runtime.c, not in hao/runtime.h (an edited header recompiles every object of libhao). */
++void hao_dsc_store_ptr(uint64_t a, uint64_t v);
++void hao_dsc_store_ptr(uint64_t a, uint64_t v)
++{
++    hao_crit_enter();
++    pthread_mutex_lock(&dsc_lock);
++    uint64_t t = a - (uint64_t)D.slide;
++    if (D.state > 0 && t >= D.start && t - D.start < D.size && 8 <= D.size - (t - D.start)) {
++        make_writable(t, 8);
++        memcpy(at(t), &v, 8);
++        fixed_add(t);
++    }
++    pthread_mutex_unlock(&dsc_lock);
++    hao_crit_leave();
++}
+diff --git a/src/interpose.c b/src/interpose.c
+index dea8852..621a5d0 100644
+--- a/src/interpose.c
++++ b/src/interpose.c
+@@ -996,6 +996,130 @@ static void trap_dyld_index(hao_thread *t, uint64_t kind)
+         t->cpu.x[0] = guest ? guest->slide : (uint64_t)_dyld_get_image_vmaddr_slide(index);
+ }
+ 
++/*
++ * GG-CORE-DYLD-IMAGE-NOTIFY r1. dyld calls an image-load callback for every
++ * image already loaded when it is registered and for every image loaded later,
++ * before that image's initializers run. Guest images are not dyld's: a guest
++ * callback reached native dyld as a thunk and heard of native images only,
++ * while the image-index queries above already list guest images. Libraries
++ * that find their own records in each loaded image through these callbacks
++ * never saw themselves: OpenUSD on Darwin runs every ARCH_CONSTRUCTOR (the
++ * __DATA,pxrctor entries: Arch_InitConfig, the Tf type, enum and registry
++ * functions) from its _dyld_register_func_for_add_image callback, so a guest
++ * libusd_ms ran uninitialized ("(TfDiagnosticType)2013339312:  [libArch]",
++ * libArch being ArchGetProgramNameForErrors' default; GG-ISS-032 r5). Now a
++ * guest callback also gets every guest image once: those initialized already
++ * when it registers, and each later one when hao initializes it, after its
++ * classes are registered and before its +load methods and initializers, as
++ * dyld orders map_images, the callbacks and the initializers. Native images
++ * still come from native dyld, as before. Guest images are never unloaded
++ * (hao_unload_image serves failed loads and tools only), so the remove-image
++ * callbacks keep going to native dyld alone. In every process.
++ */
++enum { DN_ADD, DN_LOADS, DN_BULK, DN_KINDS };
++static const char *const dn_native_names[DN_KINDS] = {"_dyld_register_func_for_add_image", "_dyld_register_for_image_loads",
++                                                      "_dyld_register_for_bulk_image_loads"};
++typedef struct { uint64_t fn; int kind; } dn_callback;
++static dn_callback *dn_cbs;
++static size_t dn_ncbs, dn_capcbs;
++static hao_image **dn_imgs;   /* guest images announced, in initialization order */
++static size_t dn_nimgs, dn_capimgs;
++static pthread_mutex_t dn_lock = PTHREAD_MUTEX_INITIALIZER;
++static uint64_t st_dn_registered, st_dn_delivered;
++
++static void dn_deliver(hao_thread *t, const dn_callback *cb, hao_image *const *ims, size_t n)
++{
++    if (!n) return;
++    if (cb->kind == DN_BULK) {
++        const struct mach_header **mhs = malloc(n * sizeof *mhs);
++        const char **paths = malloc(n * sizeof *paths);
++        if (!mhs || !paths) {
++            free(mhs);
++            free(paths);
++            HAO_LOG(0, "dyld image callback %#llx: out of memory for %zu guest images\n", (unsigned long long)cb->fn, n);
++            return;
++        }
++        for (size_t k = 0; k < n; k++) {
++            mhs[k] = (const struct mach_header *)(uintptr_t)ims[k]->base;
++            paths[k] = image_path(ims[k]);
++        }
++        uint64_t a[3] = {(uint64_t)n, (uint64_t)(uintptr_t)mhs, (uint64_t)(uintptr_t)paths};
++        hao_call_guest(t, cb->fn, a, 3);
++        free(mhs);
++        free(paths);
++    } else {
++        for (size_t k = 0; k < n; k++) {
++            /* add_image: (header, slide); image_loads: (header, path, unloadable: false, guest images stay) */
++            uint64_t a[3] = {ims[k]->base, cb->kind == DN_ADD ? ims[k]->slide : (uint64_t)(uintptr_t)image_path(ims[k]), 0};
++            hao_call_guest(t, cb->fn, a, cb->kind == DN_ADD ? 2 : 3);
++        }
++    }
++    __atomic_fetch_add(&st_dn_delivered, n, __ATOMIC_RELAXED);
++}
++
++static void trap_dyld_notify(hao_thread *t, uint64_t kind)
++{
++    uint64_t a = t->cpu.x[0], guest = hao_thunk_target(a);
++    if (!guest && hao_is_guest_function(a)) guest = a;
++    /* native images, now and later: native dyld calls the callback's thunk, as before */
++    static void *native[DN_KINDS];
++    void *fn = __atomic_load_n(&native[kind], __ATOMIC_ACQUIRE);
++    if (!fn) {
++        fn = dlsym(RTLD_DEFAULT, dn_native_names[kind]);
++        __atomic_store_n(&native[kind], fn, __ATOMIC_RELEASE);
++    }
++    hao_thunk_native_args(t);
++    t->native_calls++;
++    if (fn) ((void (*)(void *))fn)((void *)(uintptr_t)t->cpu.x[0]);
++    if (!guest) return;   /* a native function: native images only, as natively for a native registrant */
++    /* guest images: those announced already, here; later ones from hao_dyld_guest_image_added */
++    dn_callback cb = {guest, (int)kind};
++    hao_image **snap = NULL;
++    size_t n = 0;
++    pthread_mutex_lock(&dn_lock);
++    if (dn_ncbs == dn_capcbs) {
++        dn_capcbs = dn_capcbs ? 2 * dn_capcbs : 16;
++        dn_cbs = hao_alloc_check(realloc(dn_cbs, dn_capcbs * sizeof *dn_cbs), "dyld image callbacks");
++    }
++    dn_cbs[dn_ncbs++] = cb;
++    if (dn_nimgs) {
++        snap = hao_alloc_check(malloc(dn_nimgs * sizeof *snap), "dyld image callback replay");
++        for (size_t k = 0; k < dn_nimgs; k++)
++            if (!__atomic_load_n(&dn_imgs[k]->released, __ATOMIC_ACQUIRE)) snap[n++] = dn_imgs[k];
++    }
++    pthread_mutex_unlock(&dn_lock);
++    __atomic_fetch_add(&st_dn_registered, 1, __ATOMIC_RELAXED);
++    HAO_LOG(1, "dyld image callback %#llx (%s): %zu guest images now, later ones as they initialize\n",
++            (unsigned long long)guest, dn_native_names[kind] + 1, n);
++    dn_deliver(t, &cb, snap, n);
++    free(snap);
++}
++
++/* main.c hao_guest_image_init: img's classes are registered, its +load and initializers come next */
++void hao_dyld_guest_image_added(hao_image *img)
++{
++    dn_callback *snap = NULL;
++    size_t n = 0;
++    pthread_mutex_lock(&dn_lock);
++    for (size_t k = dn_nimgs; k-- > 0;)
++        if (dn_imgs[k] == img) { pthread_mutex_unlock(&dn_lock); return; }   /* announced once */
++    if (dn_nimgs == dn_capimgs) {
++        dn_capimgs = dn_capimgs ? 2 * dn_capimgs : 256;
++        dn_imgs = hao_alloc_check(realloc(dn_imgs, dn_capimgs * sizeof *dn_imgs), "guest images announced to dyld callbacks");
++    }
++    dn_imgs[dn_nimgs++] = img;
++    if (dn_ncbs) {
++        snap = hao_alloc_check(malloc(dn_ncbs * sizeof *snap), "dyld image callbacks");
++        memcpy(snap, dn_cbs, dn_ncbs * sizeof *snap);
++        n = dn_ncbs;
++    }
++    pthread_mutex_unlock(&dn_lock);
++    if (!n) return;
++    hao_thread *t = hao_current();
++    for (size_t k = 0; k < n; k++) dn_deliver(t, &snap[k], &img, 1);
++    free(snap);
++}
++
+ static void trap_dyld_main(hao_thread *t, uint64_t kind)
+ {
+     uint64_t *x = t->cpu.x;
+@@ -1150,6 +1274,38 @@ void hao_tlv_setup(hao_image *img)
+     if (e) { HAO_LOG(0, "%s: thread-local variables: pthread_key_create: %s\n", img->path, strerror(e)); abort(); }
+     uint64_t thunk = hao_trap_address("tlv_get_addr", trap_tlv_get, (uint64_t)(uintptr_t)img);
+     tlv_desc *d = (tlv_desc *)(uintptr_t)img->tlv_desc;
++    /* GG-CORE-DSC-TLV-TEMPLATE (15): every descriptor must name a variable inside the template, for every
++     * image (on disk or in the shared cache). Two layouts, both read before the thunk and key are written:
++     *  - classic: {thunk, key 0, offset of the variable in the template} (libusd_ms in 26B131);
++     *  - optimized by the shared cache builder (85 images in 26B131: CoreUSDEdit, AppKit, libc++abi ...;
++     *    thunk __tlv_bootstrap+8): key = variable offset << 32 | the pthread key the builder assigned
++     *    (0x7d-0xd1), offset = template size << 32 | int32 distance from the offset field to the initial
++     *    content, 0 when the template has none (only __thread_bss).
++     * An optimized descriptor becomes classic once its size and distance name the template read from the
++     * sections (HAO keeps its own key per image); anything else stops the process, since a pointer
++     * outside the thread's block reads and writes the heap (libusd_ms faulted at 0xd8 reading its
++     * TfScopeDescription stack from a 1-byte block). Checked once here, so trap_tlv_get stays as it is. */
++    uint64_t optimized = 0;
++    for (uint64_t k = 0; k < img->tlv_desc_count; k++) {
++        uint64_t off = d[k].offset;
++        if (off < img->tlv_total_size) continue;   /* classic, or optimized and already read */
++        uint32_t rel = (uint32_t)off;
++        uint64_t at = (uint64_t)(uintptr_t)&d[k].offset + (uint64_t)(int64_t)(int32_t)rel;
++        uint64_t var = d[k].key >> 32;
++        bool init_ok = rel ? at == img->tlv_init_start : img->tlv_init_size == 0;
++        if (img->tlv_total_size && off >> 32 == img->tlv_total_size && init_ok && var < img->tlv_total_size) {
++            d[k].offset = var;
++            optimized++;
++            continue;
++        }
++        HAO_LOG(0, "%s: thread-local descriptor %llu {key %#llx, offset %#llx} names nothing in the template "
++                "(%#llx bytes at %#llx)\n", img->path, (unsigned long long)k, (unsigned long long)d[k].key,
++                (unsigned long long)off, (unsigned long long)img->tlv_total_size, (unsigned long long)img->tlv_init_start);
++        abort();
++    }
++    HAO_LOG(1, "%s: thread-local variables: %llu descriptors (%llu cache-optimized), template %#llx bytes, %#llx initialized\n",
++            img->path, (unsigned long long)img->tlv_desc_count, (unsigned long long)optimized,
++            (unsigned long long)img->tlv_total_size, (unsigned long long)img->tlv_init_size);
+     for (uint64_t k = 0; k < img->tlv_desc_count; k++) { d[k].thunk = thunk; d[k].key = key; }
+ }
+ 
+@@ -1223,6 +1379,10 @@ static const struct { const char *name; hao_trap_fn fn; uint64_t arg; } fixed[]
+     {"_dyld_image_path_containing_address", trap_dyld_main, DY_PATH_AT},
+     {"_dyld_image_header_containing_address", trap_dyld_main, DY_HEADER_AT},
+     {"_dyld_get_image_versions", trap_dyld_versions, 0},   /* GG-XCRUN-R1-versions */
++    /* GG-CORE-DYLD-IMAGE-NOTIFY r1: guest image-load callbacks hear of guest images too */
++    {"__dyld_register_func_for_add_image", trap_dyld_notify, DN_ADD},
++    {"__dyld_register_for_image_loads", trap_dyld_notify, DN_LOADS},
++    {"__dyld_register_for_bulk_image_loads", trap_dyld_notify, DN_BULK},
+     {"_getsectbyname", trap_macho_main, MO_SECTBYNAME}, {"_getsegbyname", trap_macho_main, MO_SEGBYNAME},
+     {"_getsectdata", trap_macho_main, MO_SECTDATA}, {"_get_end", trap_macho_main, MO_END},
+     {"_get_etext", trap_macho_main, MO_ETEXT}, {"_get_edata", trap_macho_main, MO_EDATA},
+diff --git a/src/macho.c b/src/macho.c
+index c5324d8..7c96ab5 100644
+--- a/src/macho.c
++++ b/src/macho.c
+@@ -950,6 +950,12 @@ static int apply_plan(hao_image *img, fixup_plan *plan, hao_resolver resolve, ch
+     return 0;
+ }
+ 
++/* GG-CORE-CXX-TYPEINFO (09): called once per image whose fixups are all written, before its segments get
++ * their final protection and before any of its code runs (runtime.c: one name per non-unique C++ type);
++ * unit-only loaders leave it unset. Defined before its use and not in hao/macho.h (an edited header
++ * recompiles every object of libhao); runtime.c declares it extern. */
++void (*hao_image_bound_hook)(hao_image *);
++
+ /* A stack-owned plan can outlive its current resolver call when native
+  * dyld enters a constructor. The original load retains the immutable
+  * import names and segment table until every nested call returns. */
+@@ -973,6 +979,10 @@ bool hao_resume_image_binding(hao_image *img, hao_required_edges_fn check, char
+         else snprintf(why, n, "required framework load rolled back");
+         goto reject;
+     }
++    if (!plan->map_only) {   /* GG-CORE-CXX-TYPEINFO (09): every fixup is written, the segments are still writable */
++        void (*bound)(hao_image *) = __atomic_load_n(&hao_image_bound_hook, __ATOMIC_ACQUIRE);
++        if (bound) bound(img);
++    }
+     for (int k = 0; k < plan->segment_count; k++) {
+         const seginfo *sg = &plan->segments[k];
+         if (sg->pagezero || !sg->vmsize) continue;
+diff --git a/src/main.c b/src/main.c
+index 78a719e..e35a89c 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -97,6 +97,7 @@ static int g_argc; static char **g_argv, **g_envp; static const char *g_apple[2]
+ static struct { uint64_t mh, argc, argv, envp, progname; } g_progvars;
+ extern bool hao_ids_prepare(hao_image *img);
+ extern void hao_objc_image_ready(const struct mach_header *);
++extern void hao_dyld_guest_image_added(hao_image *img);   /* interpose.c, GG-CORE-DYLD-IMAGE-NOTIFY */
+ void hao_guest_image_init(hao_image *img)
+ {
+     bool prepared = hao_ids_prepare(img);
+@@ -115,6 +116,8 @@ void hao_guest_image_init(hao_image *img)
+         hao_fnslots_image(img);
+     }
+     hao_objc_image_ready((const struct mach_header *)(uintptr_t)img->base);
++    /* GG-CORE-DYLD-IMAGE-NOTIFY r1: the guest's dyld image-load callbacks, after the classes and before +load, as dyld */
++    hao_dyld_guest_image_added(img);
+     hao_objc_run_loads(img);
+     /* HAO_DIAG_TIME: "registered NAME" covers the steps above and the previous image's initializers */
+     char what[160];
+diff --git a/src/objc.c b/src/objc.c
+index 12aa44d..3ef6501 100644
+--- a/src/objc.c
++++ b/src/objc.c
+@@ -30,6 +30,16 @@ extern Class objc_readClassPair(Class cls, const struct objc_image_info *info);
+ 
+ typedef struct { uint32_t entsize_flags, count; } method_list_t;
+ typedef struct { uint64_t isa, superclass, cache, vtable, data; } class_t;
++/* GG-CORE-OBJC-DATA-MASK r1: a class's `data` word, as the x86_64 runtime
++ * (objc4 class_data_bits_t) reads it: the class_ro_t, or once the runtime
++ * has realized the class its class_rw_t, between the three flag bits below
++ * and the high bits it keeps for itself. On macOS 27 a realized class has
++ * bit 63 set (0x80007f919fa04330 for a VisionKitCore class, GG-ISS-032 r6):
++ * `& ~7` left it in and the read of the flags faulted on a non-canonical
++ * address. Every read of a live class's data word goes through
++ * class_data(), in every process. */
++#define FAST_DATA_MASK 0x00007ffffffffff8ull
++static inline uint64_t class_data(uint64_t word) { return word & FAST_DATA_MASK; }
+ typedef struct {
+     uint32_t flags, instanceStart, instanceSize, reserved;
+     uint64_t ivarLayout, name, baseMethods, baseProtocols, ivars, weakIvarLayout, baseProperties;
+@@ -346,7 +356,7 @@ void hao_objc_prepare_generic_class(uint64_t metadata)
+     class_t *classes[2] = {cls, (class_t *)(uintptr_t)cls->isa};
+     for (unsigned k = 0; k < 2; k++) {
+         if (!classes[k]) continue;
+-        class_ro_t *ro = (class_ro_t *)(uintptr_t)(classes[k]->data & ~7ull);
++        class_ro_t *ro = (class_ro_t *)(uintptr_t)class_data(classes[k]->data);
+         if (!ro || (ro->flags & (1u << 31)) || !hao_image_for_addr(ro->baseMethods)) continue;
+         if (ro->baseMethods & 1) continue;
+         const method_list_t *old = (const method_list_t *)(uintptr_t)ro->baseMethods;
+@@ -470,7 +480,7 @@ static Protocol *dsc_protocol(uint64_t p)
+ static uint64_t dsc_class(uint64_t c)
+ {
+     if (!c || !hao_dsc_foreign(c)) return c;
+-    uint64_t ro = hao_dsc_load_ptr(c + offsetof(class_t, data)) & ~7ull;
++    uint64_t ro = class_data(hao_dsc_load_ptr(c + offsetof(class_t, data)));
+     const char *name = ro ? (const char *)(uintptr_t)hao_dsc_load_ptr(ro + offsetof(class_ro_t, name)) : NULL;
+     Class k = name && hao_dsc_foreign((uint64_t)(uintptr_t)name) ? objc_getClass(name) : Nil;
+     HAO_LOG(1, "objc: cache class %#llx (%s) -> %p\n", (unsigned long long)c, name ? name : "?", (void *)k);
+@@ -594,7 +604,7 @@ typedef struct { pending_class *v; size_t n, cap; } pending_list;   /* per image
+ static void prepare_class(hao_image *img, class_t *cls, pending_list *pl, int depth)
+ {
+     if (depth > 64 || !set_add(&seen_classes, (uint64_t)(uintptr_t)cls)) return;
+-    class_ro_t *ro = (class_ro_t *)(uintptr_t)(cls->data & ~7ull);
++    class_ro_t *ro = (class_ro_t *)(uintptr_t)class_data(cls->data);
+     if (ro && (ro->flags & RO_REALIZED)) goto add;   /* the runtime's own already: only named */
+     if (img->dsc) dsc_set(&cls->superclass, dsc_class(cls->superclass));
+     class_t *super = (class_t *)(uintptr_t)cls->superclass;
+@@ -604,7 +614,7 @@ static void prepare_class(hao_image *img, class_t *cls, pending_list *pl, int de
+         dsc_set(&meta->isa, dsc_class(meta->isa));
+         dsc_set(&meta->superclass, dsc_class(meta->superclass));
+     }
+-    class_ro_t *mro = meta ? (class_ro_t *)(uintptr_t)(meta->data & ~7ull) : NULL;
++    class_ro_t *mro = meta ? (class_ro_t *)(uintptr_t)class_data(meta->data) : NULL;
+     const char *why = class_unusable(cls, ro, meta, mro);
+     if (why) { ignore_class(cls, ro, why); return; }
+     if (img->dsc) {
+@@ -654,7 +664,7 @@ static void register_class(class_t *cls, class_ro_t *ro, const struct objc_image
+     /* a superclass the runtime refused while this class was pending */
+     if (cls->superclass && class_ignored(cls->superclass)) { ignore_class(cls, ro, "superclass not registered"); return; }
+     /* realized meanwhile by guest code (see pending_class): only name it */
+-    bool realized = !ro || (*(const uint32_t *)(uintptr_t)(cls->data & 0x00007ffffffffff8ull) & RO_REALIZED) != 0;
++    bool realized = !ro || (*(const uint32_t *)(uintptr_t)class_data(cls->data) & RO_REALIZED) != 0;
+     Class c;
+     if (realized) {
+         HAO_LOG(2, "objc class %s was realized by guest code first\n", class_getName((Class)cls));
+@@ -771,12 +781,11 @@ static uint64_t st_deferred, st_attached_late, st_late_classes;
+  * class_realized (written under pend_lock) */
+ static class_set late_classes = CLASS_SET_INIT;
+ 
+-#define FAST_DATA_MASK 0x00007ffffffffff8ull
+ #define FAST_IS_SWIFT_STABLE 2u
+ static bool is_stub_class(uint64_t c) { uint64_t isa = ((const class_t *)(uintptr_t)c)->isa; return isa >= 1 && isa < 16; }
+ static bool data_realized(uint64_t c)
+ {
+-    uint64_t d = ((const class_t *)(uintptr_t)c)->data & FAST_DATA_MASK;
++    uint64_t d = class_data(((const class_t *)(uintptr_t)c)->data);
+     return d && (*(const uint32_t *)(uintptr_t)d & RO_REALIZED);
+ }
+ /* A resilient Swift class can have native-heap metadata even though its
+@@ -930,7 +939,7 @@ static void call_load(Class cls, uint64_t imp)
+ static bool ready_class_methods(hao_image *img, const class_t *cls)
+ {
+     if (!cls || !is_guest_data(img, (uintptr_t)cls)) return false;
+-    const class_ro_t *ro = (const void *)(uintptr_t)(cls->data & FAST_DATA_MASK);
++    const class_ro_t *ro = (const void *)(uintptr_t)class_data(cls->data);
+     return ro && is_guest_data(img, (uintptr_t)ro) &&
+            !(ro->flags & (RO_REALIZED | RO_HAS_SWIFT_INITIALIZER)) &&
+            !(ro->baseMethods & 1);
+@@ -999,12 +1008,33 @@ static void prepare_typed_methods(class_ro_t *ro)
+     ro->baseMethods = (uintptr_t)typed;
+ }
+ 
+-static void read_image(hao_image *img, bool early)
++/*
++ * GG-CORE-OBJC-BATCH-PREPARE r1. objc4's map_images reads every class of
++ * every image dyld maps in one batch before any of them is realized or any
++ * initializer runs, so a class is never realized before it was read. hao
++ * prepared and registered the classes image by image, in initializer order:
++ * within a dependency cycle (QuickLookUI <-> VisionKitCore in Preview, r6) an
++ * image's registration made the native runtime realize a superclass in an
++ * image not read yet, from its unprepared class_ro_t (cache-relative method
++ * lists the runtime cannot read), and that image's own read then found a
++ * runtime class_rw_t in its place. Now hao_run_initializers prepares every
++ * image of the batch first (prepare_image: steps 1-3 below, which run no
++ * guest code and register nothing); read_image then registers what was
++ * prepared, as before. An image read outside a batch (the plain early path,
++ * or one never offered) is prepared and registered in one go, as before.
++ * Every image is prepared once: `touched` holds the images whose step 1 ran
++ * (keyed by the image itself: a listed image is never freed, macho.c).
++ */
++typedef struct { hao_image *img; pending_list pl; } prepared_image;
++static prepared_image *prepared_v;
++static size_t prepared_n, prepared_cap;
++static class_set touched_images = CLASS_SET_INIT;   /* keys: hao_image pointers */
++static pthread_mutex_t prepared_lock = PTHREAD_MUTEX_INITIALIZER;
++
++/* steps 1-3 of read_image: selectors, protocols, class references, classes (superclass first) */
++static void prepare_image(hao_image *img, pending_list *pl)
+ {
+     uint64_t n, a;
+-    const struct objc_image_info *info = (const void *)(uintptr_t)hao_image_section(img, NULL, "__objc_imageinfo", &n);
+-    if (!info) return;
+-
+     /* 1. selectors */
+     a = hao_image_section(img, NULL, "__objc_selrefs", &n);
+     for (uint64_t k = 0; k < n / 8; k++) {
+@@ -1033,17 +1063,74 @@ static void read_image(hao_image *img, bool early)
+     }
+     /* 3. classes (superclass first) */
+     a = hao_image_section(img, NULL, "__objc_classlist", &n);
+-    pending_list pl = {NULL, 0, 0};
+-    for (uint64_t k = 0; k < n / 8; k++) prepare_class(img, *(class_t **)(uintptr_t)(a + 8 * k), &pl, 0);
++    for (uint64_t k = 0; k < n / 8; k++) prepare_class(img, *(class_t **)(uintptr_t)(a + 8 * k), pl, 0);
+     /* Prepare every still-unrealized class before registration can publish it
+      * or run a Swift metadata initializer. Installing these entries afterwards
+      * invokes libobjc's global owner search/cache flush once per method. Classes
+      * already realized retain bind_guest_imps' public-API repair below. */
+-    for (size_t k = 0; k < pl.n; k++) {
+-        if (!pl.v[k].ro) continue;
+-        prepare_typed_methods(pl.v[k].ro);
+-        class_t *meta = (void *)(uintptr_t)pl.v[k].cls->isa;
+-        if (meta) prepare_typed_methods((void *)(uintptr_t)(meta->data & FAST_DATA_MASK));
++    for (size_t k = 0; k < pl->n; k++) {
++        if (!pl->v[k].ro) continue;
++        prepare_typed_methods(pl->v[k].ro);
++        class_t *meta = (void *)(uintptr_t)pl->v[k].cls->isa;
++        if (meta) prepare_typed_methods((void *)(uintptr_t)class_data(meta->data));
++    }
++}
++
++/* true, with the image's prepared classes, when the batch prepared it */
++static bool take_prepared(hao_image *img, pending_list *pl)
++{
++    bool found = false;
++    pthread_mutex_lock(&prepared_lock);
++    for (size_t k = 0; k < prepared_n; k++) {
++        if (prepared_v[k].img != img) continue;
++        *pl = prepared_v[k].pl;
++        prepared_v[k] = prepared_v[--prepared_n];
++        found = true;
++        break;
++    }
++    pthread_mutex_unlock(&prepared_lock);
++    return found;
++}
++
++/* claims img for preparation: false when it was prepared or read already */
++static bool claim_image(hao_image *img)
++{
++    pthread_mutex_lock(&prepared_lock);
++    bool fresh = set_add(&touched_images, (uint64_t)(uintptr_t)img);
++    pthread_mutex_unlock(&prepared_lock);
++    return fresh;
++}
++
++/* the batch step (runtime.c hao_run_initializers): prepare img now, register it at its initialization */
++void hao_objc_prepare_image(hao_image *img)
++{
++    uint64_t n;
++    if (img->objc_prepared_early || !hao_image_section(img, NULL, "__objc_imageinfo", &n) || !claim_image(img)) return;
++    pending_list pl = {NULL, 0, 0};
++    prepare_image(img, &pl);
++    pthread_mutex_lock(&prepared_lock);
++    if (prepared_n == prepared_cap) {
++        prepared_cap = prepared_cap ? 2 * prepared_cap : 64;
++        prepared_v = hao_alloc_check(realloc(prepared_v, prepared_cap * sizeof *prepared_v), "ObjC prepared images");
++    }
++    prepared_v[prepared_n++] = (prepared_image){img, pl};
++    pthread_mutex_unlock(&prepared_lock);
++    HAO_LOG(2, "objc: %s: %zu classes prepared with its batch\n", img->path, pl.n);
++}
++
++static void read_image(hao_image *img, bool early)
++{
++    uint64_t n, a;
++    const struct objc_image_info *info = (const void *)(uintptr_t)hao_image_section(img, NULL, "__objc_imageinfo", &n);
++    if (!info) return;
++    pending_list pl = {NULL, 0, 0};
++    if (take_prepared(img, &pl)) {
++        if (img->dsc) catl_build(img);   /* the image's own category lists, for its categories below */
++    } else if (claim_image(img)) {
++        prepare_image(img, &pl);
++    } else {
++        HAO_LOG(1, "objc: %s was read already\n", img->path);
++        return;
+     }
+     if (early) {
+         hao_fnslots_image(img);
+@@ -2110,7 +2197,15 @@ static void trap_set_imp(hao_thread *t, uint64_t kind)
+         Class cls = (Class)(uintptr_t)c->x[0];
+         SEL sel = (SEL)(uintptr_t)c->x[1];
+         const char *types = (const char *)(uintptr_t)c->x[3];
+-        IMP imp = (IMP)(uintptr_t)guest_imp_entry(c->x[2], types);
++        /* GG-CORE-OBJC-IMP-EMPTY-TYPES: an IMP added or set without types (NULL or "") has the signature its
++         * selector already has in the class (inherited, or the method replaced), else the plain register
++         * bridge (abi.c sig_node); the runtime keeps the types as given */
++        const char *sigt = types;
++        if (!sigt || !*sigt) {
++            Method had = cls && sel ? class_getInstanceMethod(cls, sel) : NULL;
++            sigt = had ? method_getTypeEncoding(had) : NULL;
++        }
++        IMP imp = (IMP)(uintptr_t)guest_imp_entry(c->x[2], sigt);
+         if (kind == IMP_ADD) c->x[0] = class_addMethod(cls, sel, imp, types);
+         else {
+             /* the old IMP: the method's type, recorded now, since no method holds it any more */
+diff --git a/src/runtime.c b/src/runtime.c
+index c224a2a..e8cf54f 100644
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -25,6 +25,7 @@
+ #include "hao/native_bundle.h"
+ #include "hao/dlsym_once.h"
+ #include <dlfcn.h>
++#include <execinfo.h>
+ #include <fcntl.h>
+ #include <objc/runtime.h>
+ #include <errno.h>
+@@ -74,7 +75,7 @@ int hao_use_jit = 1;
+  * guest code that runs in later destructors (guest keys, the ObjC
+  * autorelease-pool drain, TLV and C++ thread_local destructors) finds this
+  * thread's state instead of mapping a fresh guest stack in every pass. */
+-static pthread_key_t thread_key, crit_key, mapped_dependency_key;
++static pthread_key_t thread_key, crit_key, mapped_dependency_key, usd_cause_key;
+ static pthread_once_t thread_once = PTHREAD_ONCE_INIT;
+ uint64_t hao_threads_live, hao_threads_freed;
+ 
+@@ -151,6 +152,7 @@ static void thread_key_init(void)
+     pthread_key_create(&thread_key, thread_key_dtor);
+     pthread_key_create(&crit_key, NULL);
+     pthread_key_create(&mapped_dependency_key, NULL);
++    pthread_key_create(&usd_cause_key, NULL);   /* GG-CORE-USD-GUEST r4: which native load is under way (usd_watch) */
+     prev_hook = pthread_introspection_hook_install(thread_hook);
+     pthread_atfork(NULL, NULL, threads_child);
+ }
+@@ -988,6 +990,13 @@ static void native_step(void *arg)
+         t->step_ring[k].lr = c->x[30];
+         t->step_ring[k].x0 = c->x[0];
+     }
++    {   /* GG-CORE-OBJC-SEL-BOUNDARY: an arm64e cache selector string in x0-x7 becomes the native selector
++         * (dsc.c hao_dsc_sel_args), for traps (class_addMethod, ...) and native functions alike */
++        uint64_t lo = hao_dsc_sel_lo, span = hao_dsc_sel_span;
++        if (__builtin_expect((c->x[0] - lo < span) | (c->x[1] - lo < span) | (c->x[2] - lo < span) | (c->x[3] - lo < span) |
++                             (c->x[4] - lo < span) | (c->x[5] - lo < span) | (c->x[6] - lo < span) | (c->x[7] - lo < span), 0))
++            hao_dsc_sel_args(c->x, pc);
++    }
+     if (seg->nc_hit && pc == seg->nc_target) p = seg->nc_plan;   /* run_loop's cache probe: not a trap, the settled plan */
+     else {
+         if (hao_is_trap(pc)) { run_trap(t, pc); return; }
+@@ -4408,8 +4417,204 @@ static void note_load_err(const char *path, const char *err)
+     snprintf(last_load_err, sizeof last_load_err, "%s", err);
+ }
+ 
++/* GG-CORE-CXX-TYPEINFO (09): declared here, not in the headers (an edited header recompiles every object
++ * of libhao): the hook src/macho.c calls once an image's fixups are written, and dsc.c's field store. */
++extern void (*hao_image_bound_hook)(hao_image *);
++void hao_dsc_store_ptr(uint64_t a, uint64_t v);
++unsigned hao_type_names_canon(hao_image *img, void (*store)(uint64_t a, uint64_t v));
++
++/*
++ * GG-CORE-CXX-TYPEINFO (Build E, patch 09): one identity per non-unique C++
++ * type name, for every guest image (cache or file, every process).
++ *
++ * A std::type_info is {vtable pointer, __type_name}. Apple arm64 marks the
++ * name of a type_info the compiler could not make unique (a hidden or
++ * internal type, a template instance an image keeps to itself) with bit 63
++ * of __type_name and compares two such names by strcmp (libc++ <typeinfo>,
++ * _LIBCPP_TYPEINFO_COMPARISON_IMPLEMENTATION 3). x86_64 libc++ and the native
++ * libc++abi every guest image binds to read __type_name as a plain pointer
++ * and compare by it (implementation 1): native code that reads the name of a
++ * guest type faults on the bit (libusd_ms TfType::GetCanonicalTypeName, strlen
++ * on 0x8000000283353db0: SIGSEGV when Preview opens a USDZ, GG-ISS-032), and
++ * native __dynamic_cast, catch matching (unwind.c can_catch calls native
++ * libc++abi), type_info::operator== and hash_code see two guest images' copies
++ * of one type as two types where arm64 sees one.
++ *
++ * At binding, before any code of the image runs, each type_info of the image
++ * (a word that is one of native libc++abi's type_info vtables + 16, followed
++ * by a name whose top byte is exactly the non-unique bit, the name a string
++ * of the same image) gets the one name pointer this process keeps for that
++ * mangled name: bit 63 clear, one pointer for every guest image that has the
++ * type. What strcmp made equal on arm64 is then equal by pointer for both
++ * ABIs, and the name reads as a string for both. Names without the bit
++ * (unique, exported types) are left as they are (hao_dsc_share_type_names
++ * keeps guest libc++'s). The kept names are copies hao never frees, so an
++ * image that goes away leaves the other images' names valid.
++ * GG_TYPECANON_DISABLE=1 (read once) leaves every name as the image has it.
++ */
++static const char *const tn_vtable_names[] = {
++    "_ZTVN10__cxxabiv117__class_type_infoE", "_ZTVN10__cxxabiv120__si_class_type_infoE",
++    "_ZTVN10__cxxabiv121__vmi_class_type_infoE", "_ZTVN10__cxxabiv119__pointer_type_infoE",
++    "_ZTVN10__cxxabiv129__pointer_to_member_type_infoE", "_ZTVN10__cxxabiv123__fundamental_type_infoE",
++    "_ZTVN10__cxxabiv116__enum_type_infoE", "_ZTVN10__cxxabiv117__array_type_infoE",
++    "_ZTVN10__cxxabiv120__function_type_infoE",
++};
++#define TN_NVT (sizeof tn_vtable_names / sizeof *tn_vtable_names)
++static uint64_t tn_vt[TN_NVT], tn_vt_lo, tn_vt_hi;
++static unsigned tn_nvt;
++static int tn_state;   /* 0 not decided, 1 on, -1 off */
++static pthread_mutex_t tn_lock = PTHREAD_MUTEX_INITIALIZER;
++typedef struct { uint64_t h; const char *s; } tn_ent;
++static tn_ent *tn_tab;
++static size_t tn_cap, tn_n;
++static uint64_t tn_names_total, tn_fields_total;
++
++static uint64_t tn_hash(const char *s)
++{
++    uint64_t h = 1469598103934665603ull;
++    for (; *s; s++) { h ^= (uint8_t)*s; h *= 1099511628211ull; }
++    return h ? h : 1;
++}
++
++/* under tn_lock: the kept copy of s (NULL when out of memory); *fresh when made now */
++static const char *tn_intern(const char *s, bool *fresh)
++{
++    *fresh = false;
++    if (2 * (tn_n + 1) > tn_cap) {
++        size_t oc = tn_cap, nc = oc ? 2 * oc : 1024;
++        tn_ent *nt = calloc(nc, sizeof *nt);
++        if (!nt) return NULL;
++        for (size_t k = 0; k < oc; k++) {
++            if (!tn_tab[k].s) continue;
++            size_t j = tn_tab[k].h & (nc - 1);
++            while (nt[j].s) j = (j + 1) & (nc - 1);
++            nt[j] = tn_tab[k];
++        }
++        free(tn_tab);
++        tn_tab = nt;
++        tn_cap = nc;
++    }
++    uint64_t h = tn_hash(s);
++    size_t k = h & (tn_cap - 1);
++    while (tn_tab[k].s) {
++        if (tn_tab[k].h == h && !strcmp(tn_tab[k].s, s)) return tn_tab[k].s;
++        k = (k + 1) & (tn_cap - 1);
++    }
++    char *c = strdup(s);
++    if (!c) return NULL;
++    tn_tab[k] = (tn_ent){h, c};
++    tn_n++;
++    *fresh = true;
++    return c;
++}
++
++static bool tn_ready(void)
++{
++    int st = __atomic_load_n(&tn_state, __ATOMIC_ACQUIRE);
++    if (st) return st > 0;
++    pthread_mutex_lock(&tn_lock);
++    if (!tn_state) {
++        const char *off = getenv("GG_TYPECANON_DISABLE");
++        bool disabled = off && *off && strcmp(off, "0");
++        unsigned n = 0;
++        if (!disabled)
++            for (size_t k = 0; k < TN_NVT; k++) {
++                void *v = dlsym(RTLD_DEFAULT, tn_vtable_names[k]);
++                if (!v) continue;
++                uint64_t a = (uint64_t)(uintptr_t)v + 16;   /* the address point a type_info's vtable pointer holds */
++                tn_vt[n++] = a;
++                if (n == 1 || a < tn_vt_lo) tn_vt_lo = a;
++                if (n == 1 || a > tn_vt_hi) tn_vt_hi = a;
++            }
++        tn_nvt = n;
++        static bool said;
++        if ((hao_verbose || disabled) && (n || disabled || !said))
++            fprintf(stderr, "hao: type names: %s\n", disabled ? "GG_TYPECANON_DISABLE: names left as the images have them" :
++                                                    n ? "one name per non-unique C++ type (GG-CORE-CXX-TYPEINFO)" :
++                                                        "native libc++abi not loaded yet: names left as they are for now");
++        said = true;
++        /* off for good only when switched off; libc++abi not loaded yet (no native C++ so far) is looked up again */
++        __atomic_store_n(&tn_state, disabled ? -1 : n ? 1 : 0, __ATOMIC_RELEASE);
++    }
++    pthread_mutex_unlock(&tn_lock);
++    return __atomic_load_n(&tn_state, __ATOMIC_ACQUIRE) > 0;
++}
++
++/* the end of the section of img that holds a (a section with contents), 0 if none */
++static uint64_t tn_section_end(const hao_image *img, uint64_t a)
++{
++    for (int k = 0; k < img->nsects; k++) {
++        uint32_t type = img->sects[k].flags & SECTION_TYPE;
++        if (type == S_ZEROFILL || type == S_GB_ZEROFILL || type == S_THREAD_LOCAL_ZEROFILL) continue;
++        if (a >= img->sects[k].addr && a - img->sects[k].addr < img->sects[k].size) return img->sects[k].addr + img->sects[k].size;
++    }
++    return 0;
++}
++
++unsigned hao_type_names_canon(hao_image *img, void (*store)(uint64_t a, uint64_t v))
++{
++    if (!img || !store || !tn_ready()) return 0;
++    unsigned fields = 0, fresh = 0, odd = 0;
++    for (int k = 0; k < img->nsects; k++) {
++        const char *seg = img->sects[k].seg, *sect = img->sects[k].sect;
++        if (strncmp(seg, "__DATA", 6) && strncmp(seg, "__AUTH", 6)) continue;
++        if (strncmp(sect, "__const", 16) && strncmp(sect, "__data", 16)) continue;
++        if ((img->sects[k].flags & SECTION_TYPE) != S_REGULAR || img->sects[k].size < 16) continue;
++        uint64_t lo = (img->sects[k].addr + 7) & ~7ull, hi = img->sects[k].addr + img->sects[k].size;
++        for (uint64_t a = lo; a + 16 <= hi; a += 8) {
++            uint64_t vp;
++            memcpy(&vp, (const void *)(uintptr_t)a, 8);
++            if (vp < tn_vt_lo || vp > tn_vt_hi) continue;
++            bool ti = false;
++            for (unsigned j = 0; j < tn_nvt && !ti; j++) ti = vp == tn_vt[j];
++            if (!ti) continue;
++            uint64_t nm;
++            memcpy(&nm, (const void *)(uintptr_t)(a + 8), 8);
++            if ((nm >> 56) != 0x80) continue;   /* a unique name (or no type_info): left as it is */
++            uint64_t p = nm & ((1ull << 56) - 1), end = tn_section_end(img, p);
++            const char *s = (const char *)(uintptr_t)p;
++            if (!end || !memchr(s, 0, (size_t)(end - p)) || !*s) { odd++; continue; }
++            bool made = false;
++            pthread_mutex_lock(&tn_lock);
++            const char *c = tn_intern(s, &made);
++            pthread_mutex_unlock(&tn_lock);
++            if (!c) { odd++; continue; }
++            store(a + 8, (uint64_t)(uintptr_t)c);
++            fields++;
++            fresh += made;
++            a += 8;   /* the name field is no vtable pointer */
++        }
++    }
++    if (fields || odd) {
++        __atomic_fetch_add(&tn_fields_total, fields, __ATOMIC_RELAXED);
++        __atomic_fetch_add(&tn_names_total, fresh, __ATOMIC_RELAXED);
++    }
++    if (odd) {   /* not silently wrong: say which image keeps names native code cannot read */
++        hao_diag_prefix(HAO_DIAG);
++        fprintf(HAO_DIAG, "%s: %u type_info names with the non-unique bit left as they are (no string of this image)\n", img->path, odd);
++    }
++    if (hao_verbose && (fields || odd))
++        fprintf(stderr, "hao: type names: %s: %u non-unique names made one per type (%u new; process: %llu names, %llu fields)\n",
++                img->path, fields, fresh, (unsigned long long)__atomic_load_n(&tn_names_total, __ATOMIC_RELAXED),
++                (unsigned long long)__atomic_load_n(&tn_fields_total, __ATOMIC_RELAXED));
++    return fields;
++}
++
++static void tn_store_plain(uint64_t a, uint64_t v) { memcpy((void *)(uintptr_t)a, &v, 8); }
++static void tn_file_image_bound(hao_image *img) { (void)hao_type_names_canon(img, tn_store_plain); }
++__attribute__((constructor)) static void tn_hook_ctor(void)
++{
++    __atomic_store_n(&hao_image_bound_hook, tn_file_image_bound, __ATOMIC_RELEASE);
++}
++
++int hao_dsc_canonical(const char *path, char *canon, size_t n);   /* dsc.c (not in a header: see hao_dsc_store_ptr) */
++
+ static hao_image *load_cache_image(hao_image *loader, const char *path)
+ {
++    /* GG-CORE-GUEST-DLOPEN-PLACEMENT r2 (16): a cache image is listed and mapped under its own path, whatever the
++     * spelling it was asked by (an alias, a link, a framework's short form): one guest copy per image */
++    char canon[1024];
++    if (hao_dsc_canonical(path, canon, sizeof canon)) path = canon;
+     if (glib_known(path)) return glib_find(path);
+     intptr_t slot = glib_slot(path, loader);
+     char err[512];
+@@ -4425,6 +4630,7 @@ static hao_image *load_cache_image(hao_image *loader, const char *path)
+     /* dependencies first, so that pointers into arm64e-only ones stay guest */
+     for (int d = 0; d < im->ndeps; d++) (void)dep_handle(im, d + 1);
+     hao_dsc_bind(im, dsc_bind_native);
++    (void)hao_type_names_canon(im, hao_dsc_store_ptr);   /* GG-CORE-CXX-TYPEINFO (09) */
+     return im;
+ }
+ 
+@@ -4667,6 +4873,160 @@ static bool native_library_loaded(const char *path)
+     return true;
+ }
+ 
++/*
++ * GG-CORE-USD-GUEST (10). OpenUSD (/usr/lib/usd/, libusd_ms) keeps std::string inside its object
++ * model (a TfToken's rep, SdfAssetPath, VtValue, VtDictionary) and its clients read those strings with
++ * inline code compiled into them (TfToken::GetText, GetString): a native libusd_ms hands guest code
++ * x86_64-layout strings that guest code reads in the arm64 layout, and its interface takes and returns
++ * std::string, std::function and containers of them (GG-ISS-032: one Preview run binds 206 such
++ * imports, all REFUSED). No call bridge converts data a client reads without a call. So OpenUSD and
++ * every arm64e cache image built on it (hao_dsc_usd_closure: strong or re-exported dependencies that
++ * reach /usr/lib/usd/) run as guest code for guest code, as libc++ does: one C++ ABI inside, the
++ * boundary at the C, ObjC and Swift interfaces the bridge carries. Not when the image's native copy
++ * is loaded already (one copy of its state; HAO_VERBOSE says so once per image), nor without guest
++ * libc++ (HAO_NATIVE_LIBCXX), nor (r3) in a process that reaches no arm64e-only client of OpenUSD
++ * (usd_world): the closure lists 400 images (Safari's, Notes', Mail's frameworks among them), and a
++ * process that needs none of them as guest code keeps them native. r4: the closure also follows the
++ * native cache's load commands (dsc.c): an image whose native copy would load a native member runs as
++ * guest code too, so dyld never brings a second, native copy of SceneKit, ModelIO or libusd_ms beside
++ * the guest one (Preview r4/r5: 336 ObjC classes twice). Under HAO_VERBOSE, usd_watch names any native
++ * copy of a member that loads all the same (native code's own dlopen, or a native-only image), with
++ * the native load hao had under way and the native stack. GG_USD_GUEST_DISABLE=1 keeps the native
++ * copies everywhere.
++ */
++int hao_dsc_usd_closure(const char *path);   /* dsc.c (not in a header: see hao_dsc_store_ptr) */
++int hao_dsc_usd_world(const char *const *roots, int nroots, bool (*guest_only)(const char *path), const char **why);
++int hao_dsc_usd_members(const char ***out);
++
++/* GG-CORE-USD-GUEST r4: the watch of native copies of closure members (HAO_VERBOSE only). The member
++ * paths are published once, when the world turns on; dyld's add-image callback then looks a new native
++ * image up without a lock (it runs under dyld's lock and must not wait for dsc_lock). */
++typedef struct { const char *cand, *loader; } usd_cause;
++static const char **usd_watch_paths;
++static size_t usd_watch_n;
++
++static int usd_watch_cmp(const void *a, const void *b) { return strcmp(*(const char *const *)a, *(const char *const *)b); }
++
++static bool usd_watch_member(const char *path)
++{
++    const char **paths = __atomic_load_n(&usd_watch_paths, __ATOMIC_ACQUIRE);
++    return paths && path && bsearch(&path, paths, usd_watch_n, sizeof *paths, usd_watch_cmp);
++}
++
++static void usd_watch_add_image(const struct mach_header *mh, intptr_t slide)
++{
++    (void)slide;
++    Dl_info d;
++    if (!__atomic_load_n(&usd_watch_paths, __ATOMIC_ACQUIRE) || !dladdr(mh, &d) || !usd_watch_member(d.dli_fname)) return;
++    const usd_cause *c = pthread_getspecific(usd_cause_key);
++    fprintf(stderr, "hao: USD world: NATIVE copy of %s loaded after the decision%s%s%s%s\n", d.dli_fname,
++            c ? "; hao was loading " : " (not through hao's loader: native code's own dlopen?)", c ? c->cand : "",
++            c && c->loader ? " natively for " : "", c && c->loader ? c->loader : "");
++    void *bt[24];
++    int n = backtrace(bt, 24);
++    for (int k = 1; k < n && k < 22; k++) {
++        Dl_info f;
++        if (!dladdr(bt[k], &f) || !f.dli_fname) { fprintf(stderr, "hao: USD world:   #%d %p\n", k, bt[k]); continue; }
++        const char *b = strrchr(f.dli_fname, '/') ? strrchr(f.dli_fname, '/') + 1 : f.dli_fname;
++        fprintf(stderr, "hao: USD world:   #%d %s`%s+%#lx\n", k, b, f.dli_sname ? f.dli_sname : "?",
++                (unsigned long)((const char *)bt[k] - (const char *)(f.dli_saddr ? f.dli_saddr : f.dli_fbase)));
++    }
++}
++
++__attribute__((constructor)) static void usd_watch_ctor(void)
++{
++    const char *v = getenv("HAO_VERBOSE");
++    if (v && *v && strcmp(v, "0")) _dyld_register_func_for_add_image(usd_watch_add_image);
++}
++
++/* the world is on: publish the members, and name the native copies loaded already (they stay native) */
++static void usd_watch_publish(void)
++{
++    const char **paths = NULL;
++    int n = hao_dsc_usd_members(&paths);
++    if (n < 0 || !paths) return;
++    usd_watch_n = (size_t)n;
++    __atomic_store_n(&usd_watch_paths, paths, __ATOMIC_RELEASE);
++    fprintf(stderr, "hao: USD world: watching %d member paths for native copies\n", n);
++    for (uint32_t k = 0, c = _dyld_image_count(); k < c; k++) {
++        const char *p = _dyld_get_image_name(k);
++        if (usd_watch_member(p)) fprintf(stderr, "hao: USD world: native copy of %s was loaded before the decision (it stays native)\n", p);
++    }
++}
++
++/* GG-CORE-USD-GUEST r3: an image that would run as guest code here (no native copy in the cache, no file) */
++static bool usd_world_guest_only(const char *path)
++{
++    return !_dyld_shared_cache_contains_path(path) && access(path, F_OK) != 0;
++}
++
++/* GG-CORE-USD-GUEST r3: the closure runs as guest code only in a process whose guest main image reaches an
++ * arm64e-only client of OpenUSD (hao_dsc_usd_world: Preview, which lazily links CoreUSDEdit); every other
++ * process keeps its native copies, as before 10. Decided once, from the main image's dependencies and its
++ * lazily loaded libraries (LC_LAZY_LOAD_DYLIB_INFO), before any of them loads (the main image is
++ * published before its binding). A native main executable never decides: its native frameworks load
++ * natively before any guest code, so a guest copy there would be a second one. */
++static bool usd_world(void)
++{
++    static int state = -1;   /* -1 not decided, 0 off, 1 on */
++    int s = __atomic_load_n(&state, __ATOMIC_ACQUIRE);
++    if (s >= 0) return s == 1;
++    const hao_image *m = hao_main_image;
++    if (!m) return false;
++    const char *roots[HAO_MAX_DEPS + HAO_MAX_LAZY];
++    int n = 0;
++    for (int k = 0; k < m->ndeps && n < HAO_MAX_DEPS; k++) if (m->deps[k]) roots[n++] = m->deps[k];
++    for (int k = 0; k < m->nlazy; k++) {   /* the blob's first word: the library path's offset in it */
++        const uint8_t *b = m->lazy_info[k];
++        uint32_t size = m->lazy_info_size[k], off;
++        if (!b || size < 24) continue;
++        memcpy(&off, b, 4);
++        if (off < size && memchr(b + off, 0, size - off)) roots[n++] = (const char *)b + off;
++    }
++    const char *why = NULL;
++    int r = hao_dsc_usd_world(roots, n, usd_world_guest_only, &why);
++    s = r == 1;
++    __atomic_store_n(&state, s, __ATOMIC_RELEASE);
++    if (hao_verbose) {
++        if (r == 1) fprintf(stderr, "hao: USD world: on (%s reaches %s, an arm64e-only client of OpenUSD)\n", m->path, why);
++        if (r == 1) usd_watch_publish();
++        else fprintf(stderr, "hao: USD world: off (%s reaches no arm64e-only client of OpenUSD%s)\n", m->path,
++                     r < 0 ? "; no arm64e cache" : "");
++    }
++    return s == 1;
++}
++
++static hao_image *guest_usd_closure(hao_image *loader, const char *cand, bool os)
++{
++    static int off = -1;
++    if (off < 0) { const char *e = getenv("GG_USD_GUEST_DISABLE"); off = e && *e && strcmp(e, "0"); }
++    /* guest OpenUSD needs guest libc++ (its strings are inline arm64 code) */
++    if (off || !os || cand[0] != '/' || !strcmp(cand, LIBCXX) || hao_opt.native_libcxx || libcxx_state < 0) return NULL;
++    if (hao_dsc_usd_closure(cand) != 1 || !usd_world()) return NULL;
++    if (glib_known(cand)) return glib_find(cand);
++    if (access(cand, F_OK) == 0) return NULL;   /* a file on disk: guest_cxx_library's rule */
++    void *h = runtime_dlopen(cand, RTLD_LAZY | RTLD_NOLOAD);
++    if (h) {
++        dlclose(h);
++        static pthread_mutex_t said_lock = PTHREAD_MUTEX_INITIALIZER;
++        static char *said[64];   /* the paths said already (a closure holds a few dozen images) */
++        bool fresh = true;
++        if (!hao_verbose) return NULL;
++        hao_crit_enter();
++        pthread_mutex_lock(&said_lock);
++        unsigned k = 0;
++        for (; k < 64 && said[k]; k++) if (!strcmp(said[k], cand)) { fresh = false; break; }
++        if (fresh && k < 64) said[k] = strdup(cand);
++        pthread_mutex_unlock(&said_lock);
++        hao_crit_leave();
++        if (fresh) fprintf(stderr, "hao: USD closure: %s stays native: its native copy is loaded already\n", cand);
++        return NULL;
++    }
++    hao_image *g = load_cache_image(loader, cand);
++    if (g && hao_verbose) fprintf(stderr, "hao: USD closure: %s runs as guest code at %#llx\n", cand, (unsigned long long)g->base);
++    return g;
++}
++
+ /*
+  * A library guest code calls with C++ names (an import named __Z...) whose
+  * file also has an arm64 slice runs as guest code too: its interface has the
+@@ -4958,7 +5318,8 @@ static bool try_candidate(const char *cand, bool os, void *c)
+         if (x->guest) return true;
+         goto failed;   /* never bypass guest signature/library validation with a native fallback */
+     }
+-    hao_image *gl = guest_libcxx(x->loader, cand, os);
++    hao_image *gl = guest_usd_closure(x->loader, cand, os);   /* GG-CORE-USD-GUEST (10) */
++    if (!gl) gl = guest_libcxx(x->loader, cand, os);
+     if (!gl && x->cxx) gl = guest_cxx_library(x->loader, cand, os);
+     if (gl) { x->guest = gl; return true; }
+     native_load_scope scope = {.previous=native_load, .owner=x->loader, .ordinal=x->ordinal, .fd=-1};
+@@ -4975,8 +5336,12 @@ static bool try_candidate(const char *cand, bool os, void *c)
+         pthread_once(&observer_once, observe_native_mappings);
+         pthread_setspecific(mapped_dependency_key, &scope);
+     }
++    usd_cause cause = {cand, x->loader ? x->loader->path : NULL};   /* GG-CORE-USD-GUEST r4: usd_watch */
++    void *prior_cause = pthread_getspecific(usd_cause_key);
++    pthread_setspecific(usd_cause_key, &cause);
+     void *h = (!hao_app_domain_root[0] || _dyld_shared_cache_contains_path(cand)) ?
+               runtime_dlopen(cand, RTLD_LAZY | RTLD_GLOBAL) : NULL;
++    pthread_setspecific(usd_cause_key, prior_cause);
+     pthread_setspecific(mapped_dependency_key, prior);
+     if (scope.prepared_owner) scope.owner->native_ctor_pending = false;
+     native_load = scope.previous;
+@@ -5491,6 +5856,58 @@ static bool guest_lookup(hao_image *im, const char *name, uint64_t *addr, int de
+     return false;
+ }
+ 
++/* GG-CORE-GUEST-DLSYM-DEPENDENTS r1 (Golden Gate, GG-ISS-032). dlsym on a handle dlopen returned without
++ * RTLD_FIRST searches, as dyld does, the image and then the libraries it depends on: depth first in
++ * load-command order, each library once, never through an upward link. guest_lookup alone stops at the
++ * image and its re-exports. Apple's OpenUSD asks the handle of a plug-in library for
++ * USDLib_PostPluginLoadCallback this way (PlugPlugin::_Load): _USDKit_RealityKit (hdRealityKit) does not
++ * export it, its dependency USDKit does; a miss leaves the renderer plug-in's types unregistered.
++ * Two passes over the same graph: the guest images first (the world the guest image was placed in, so a
++ * guest dependency's definition is never shadowed by a native copy of the same library), then the native
++ * dependencies through dyld's own dlsym on their handles, which covers each native library's dependents. */
++#define GG_DLSYM_SEEN 2048
++struct dlsym_walk { const void *seen[GG_DLSYM_SEEN]; int n; };
++static bool dlsym_walk_mark(struct dlsym_walk *w, const void *p)
++{
++    for (int k = 0; k < w->n; k++)
++        if (w->seen[k] == p) return false;
++    if (w->n < GG_DLSYM_SEEN) w->seen[w->n++] = p;
++    return true;
++}
++static bool dlsym_dependents(hao_image *im, const char *name, uint64_t *addr, struct dlsym_walk *w, bool native, int depth)
++{
++    if (!im || depth > 64) return false;
++    for (int k = 0; k < im->ndeps; k++) {
++        if (im->dep_upward[k]) continue;
++        void *h = dep_handle(im, k + 1);
++        if (missing_dependency(h) || h == RTLD_DEFAULT) continue;
++        if (h == GUEST_DEP) {
++            hao_image *d = im->dep_image[k];
++            if (!d || !dlsym_walk_mark(w, d)) continue;
++            if (!native && guest_lookup(d, name, addr, 0)) return true;
++            if (dlsym_dependents(d, name, addr, w, native, depth + 1)) return true;
++        } else if (native && dlsym_walk_mark(w, h) && dep_lookup(im, k + 1, name, addr, 0))
++            return true;
++    }
++    return false;
++}
++static bool guest_dlsym_handle(hao_image *im, const char *name, uint64_t *addr)
++{
++    if (guest_lookup(im, name, addr, 0)) return true;
++    struct dlsym_walk *w = calloc(1, sizeof *w);
++    if (!w) return false;
++    bool found = false;
++    for (int pass = 0; pass < 2 && !found; pass++) {
++        w->n = 0;
++        dlsym_walk_mark(w, im);
++        found = dlsym_dependents(im, name, addr, w, pass == 1, 0);
++        if (found && hao_verbose)
++            fprintf(stderr, "hao: dlsym %s in %s: found in a %s dependency (dyld order)\n", name, im->path, pass ? "native" : "guest");
++    }
++    free(w);
++    return found;
++}
++
+ /* GG-CORE-UNRESOLVED-DATA r1 (Golden Gate, GG-ISS-027). One rule for every binding
+  * path: two-level, flat and weak-definition imports (hao_resolve_import) and
+  * LC_LAZY_LOAD_DYLIB_INFO libraries (lazy_bind). A symbol whose address the guest
+@@ -5586,6 +6003,7 @@ out:
+ /* ---------------------------------------------------- initializers */
+ 
+ extern void hao_guest_image_init(hao_image *);
++extern void hao_objc_prepare_image(hao_image *);   /* objc.c, GG-CORE-OBJC-BATCH-PREPARE */
+ 
+ /* Native library initializers can reopen a guest bundle while an outer
+  * guest image is still binding. Initialize independent completed images, but
+@@ -5667,6 +6085,16 @@ bool hao_run_initializers(void)
+             !im->companion_rollback && !im->released)
+             register_framework_bundle(im, im->path);
+     }
++    /* GG-CORE-OBJC-BATCH-PREPARE r1: objc4's map_images order. Every class
++     * of the batch is prepared before any image registers its classes or runs
++     * code, so an image whose registration realizes a superclass in another
++     * image of a dependency cycle finds that class prepared (objc.c). */
++    for (size_t k = 0; k < n; k++) {
++        hao_image *im = ims[k];
++        if (!im->init_state && im->dependencies_checked && !im->companion_init_pending &&
++            !im->companion_rollback && !im->released)
++            hao_objc_prepare_image(im);
++    }
+     for (size_t k = 0; k < n; k++) init_tree(ims[k], 0);
+     free(ims);
+     if (hao_main_image && hao_main_image->init_state == 2) launched = true;
+@@ -5737,6 +6165,118 @@ static bool app_bundle_request(const char *path, const void *ra)
+     return realpath(path, real) && !strncmp(hao_guest_image_path, real, prefix) &&
+            !strstr(real + prefix, ".app/Contents/");
+ }
++/* A guest dlopen handle for a loaded guest image (the load lock held; it stays held): one handle per image and
++ * RTLD_FIRST, the image's initializers run before it is returned. */
++static struct bundle_handle *bundle_handle_open(hao_image *im, int flags, char *why, size_t n)
++{
++    struct bundle_handle *h;
++    for (h = bundle_handles; h && (h->image != im || h->first != !!(flags & RTLD_FIRST)); h = h->next) {}
++    if (!h) {
++        h = calloc(1, sizeof *h);
++        if (!h) { snprintf(why, n, "guest bundle handle allocation failed"); return NULL; }
++        h->image = im; h->first = !!(flags & RTLD_FIRST); h->next = bundle_handles; bundle_handles = h;
++    }
++    h->global |= !(flags & RTLD_LOCAL);
++    h->refs++;
++    if (!hao_run_initializers()) {
++        h->refs--;
++        snprintf(why, n, "native dependency changed during initializer discovery");
++        return NULL;
++    }
++    if (im->companion_rollback || im->released) {
++        h->refs--;
++        snprintf(why, n, "guest library's required dependency closure refused");
++        return NULL;
++    }
++    return h;
++}
++
++/*
++ * GG-CORE-GUEST-DLOPEN-PLACEMENT (Build E, patch 16): an arm64e shared cache image that guest code dlopens is
++ * placed as the binder places the same path for a load command (try_candidate), not by native dyld:
++ *   - a guest image already resident under that path is the one returned (one copy of its state for guest code);
++ *   - in the OpenUSD world (10), a member of the closure runs as guest code (guest_usd_closure: not when its native
++ *     copy is loaded already, which then stays the one, as for a load command);
++ *   - an image with no native copy and no file (arm64e only) is loaded from the arm64e cache (load_guest_file's rule).
++ * Before 16 every such path went to native dyld: a closure member gave guest code the NATIVE copy (a second
++ * OpenUSD, x86_64 strings read by guest code: GG-ISS-032, R9 19:03), and an arm64e-only image failed with "no such
++ * file" even when it was loaded as guest code already (GG-ISS-055): CoreUSDEdit's OfClassFactory::add_module opens
++ * its 55 modules (.../CoreUSDEdit.framework/Versions/A/module/NAME.dylib, arm64e cache only) with dlopen, so no
++ * Of class was registered and Preview faulted at 0 in AppObject::initialize_previz_physical_lights (R10 19:32).
++ * Only guest callers; any other path, and RTLD_NOLOAD of an image not resident as guest code, go on as before.
++ * r2: the image is found by its cache record, not by the spelling of the path (hao_dsc_canonical: aliases, links,
++ * a framework's short form), so .../RealityKit.framework/RealityKit returns the guest copy of
++ * .../RealityKit.framework/Versions/A/RealityKit. r1 compared paths letter by letter and sent such a path to native
++ * dyld without a word: Preview's SpatialPreviewServices then loaded 17 native copies of images resident as guest
++ * code (R11 20:27; malloc's abort under -[MTKView draw] at 56 s). Under HAO_VERBOSE every cache path guest code
++ * dlopens and this rule leaves to native dyld is named, with the reason, so no such path goes unseen again.
++ * Called with no lock held. 0 with why[] empty: not this rule's path.
++ */
++/* why a cache image guest code dlopens goes to native dyld (HAO_VERBOSE only; the load lock held) */
++static const char *guest_cache_native_reason(const char *cp)
++{
++    const char *e = getenv("GG_USD_GUEST_DISABLE");
++    if (e && *e && strcmp(e, "0")) return "GG_USD_GUEST_DISABLE";
++    if (!strcmp(cp, LIBCXX) || hao_opt.native_libcxx || libcxx_state < 0) return "libc++ is native in this process";
++    int c = hao_dsc_usd_closure(cp);
++    if (c != 1) return c == 0 ? "outside the OpenUSD closure, and a native copy exists" : "no arm64e cache";
++    if (!usd_world()) return "the OpenUSD world is off in this process";
++    if (access(cp, F_OK) == 0) return "a file on disk";
++    void *h = runtime_dlopen(cp, RTLD_LAZY | RTLD_NOLOAD);
++    if (h) { dlclose(h); return "its native copy is loaded already"; }
++    return "its guest load failed (the \"guest dylib not loaded\" line above)";
++}
++
++static void *guest_cache_open(hao_image *caller, const char *path, int flags, char *why, size_t n)
++{
++    char canon[1024];
++    if (!caller || !path || path[0] != '/') return NULL;
++    if (!hao_dsc_canonical(path, canon, sizeof canon)) {
++        if (hao_verbose && (!strncmp(path, "/System/", 8) || !strncmp(path, "/usr/lib/", 9)))
++            fprintf(stderr, "hao: guest dlopen %s: native dyld (no image of the arm64e cache by that path)\n", path);
++        return NULL;
++    }
++    const char *cp = canon;   /* the image's own path: every decision below is the image's */
++    bool alias = strcmp(cp, path) != 0;
++    lock_loads();
++    load_operation op;
++    begin_load_operation(&op);
++    hao_image *im = NULL;
++    const char *how = NULL, *native = NULL;
++    if (glib_known(cp)) {
++        im = glib_find(cp);   /* NULL while it is still binding (a cycle): native dyld, as before */
++        how = "resident guest image";
++        if (!im) native = "its guest copy is still binding (a cycle)";
++    } else if (flags & RTLD_NOLOAD) {
++        native = "RTLD_NOLOAD of an image not resident as guest code";
++    } else {
++        im = guest_usd_closure(caller, cp, true);
++        if (im) how = "OpenUSD closure member";
++        else if (!_dyld_shared_cache_contains_path(cp) && !_dyld_shared_cache_contains_path(path) &&
++                 access(cp, F_OK) != 0 && access(path, F_OK) != 0) {
++            last_load_err[0] = 0;
++            im = load_cache_image(caller, cp);
++            how = "arm64e-only cache image";
++            if (!im) snprintf(why, n, "%s", last_load_err[0] ? last_load_err : "arm64e cache image not loaded");
++        } else if (hao_verbose)
++            native = guest_cache_native_reason(cp);
++    }
++    struct bundle_handle *h = im ? bundle_handle_open(im, flags, why, n) : NULL;
++    if (!end_load_operation(&op, why, n)) {
++        if (h) h->refs--;
++        h = NULL;
++    }
++    unlock_loads();
++    if (hao_verbose && (h || why[0] || native)) {
++        char as[1100] = "";
++        if (alias) snprintf(as, sizeof as, " (alias of %s)", cp);
++        if (h) fprintf(stderr, "hao: guest dlopen %s%s: %s\n", path, as, how);
++        else if (why[0]) fprintf(stderr, "hao: guest dlopen %s%s: refused: %s\n", path, as, why);
++        else fprintf(stderr, "hao: guest dlopen %s%s: native dyld (%s)\n", path, as, native);
++    }
++    return h;
++}
++
+ /* Choose a guest-owned app image before asking dyld to load a native slice.
+  * After a native refusal only ARM-only images are eligible for fallback. */
+ static void *native_bundle_open2(const char *path, int flags, const void *ra, char *why, size_t n)
+@@ -5763,6 +6303,10 @@ static void *native_bundle_open2(const char *path, int flags, const void *ra, ch
+         unlock_loads();
+         return h;
+     }
++    if (caller && path && path[0] == '/') {   /* GG-CORE-GUEST-DLOPEN-PLACEMENT (16) */
++        void *g = guest_cache_open(caller, path, flags, why, n);
++        if (g || why[0]) return g;
++    }
+     if (hao_app_domain_root[0] && path && !_dyld_shared_cache_contains_path(path)) {
+         char candidate[PATH_MAX];
+         if (!strchr(path, '/')) {
+@@ -5830,27 +6374,7 @@ static void *bundle_open_impl(const char *path, int flags, bool dylib, bool app,
+         snprintf(why, n, "%s", flags & RTLD_NOLOAD ? "guest library not loaded" : last_load_err);
+         unlock_loads(); return NULL;
+     }
+-    struct bundle_handle *h;
+-    for (h = bundle_handles; h && (h->image != im || h->first != !!(flags & RTLD_FIRST)); h = h->next) {}
+-    if (!h) {
+-        h = calloc(1, sizeof *h);
+-        if (!h) { snprintf(why, n, "guest bundle handle allocation failed"); unlock_loads(); return NULL; }
+-        h->image = im; h->first = !!(flags & RTLD_FIRST); h->next = bundle_handles; bundle_handles = h;
+-    }
+-    h->global |= !(flags & RTLD_LOCAL);
+-    h->refs++;
+-    if (!hao_run_initializers()) {
+-        h->refs--;
+-        snprintf(why, n, "native dependency changed during initializer discovery");
+-        unlock_loads();
+-        return NULL;
+-    }
+-    if (im->companion_rollback || im->released) {
+-        h->refs--;
+-        snprintf(why, n, "guest library's required dependency closure refused");
+-        unlock_loads();
+-        return NULL;
+-    }
++    struct bundle_handle *h = bundle_handle_open(im, flags, why, n);
+     unlock_loads();
+     return h;
+ }
+@@ -5898,7 +6422,7 @@ static int bundle_sym(void *handle, const char *name, bool guest_caller, void **
+     if ((!h || (!h->image->companion_rollback && !h->image->companion_init_pending)) && name && snprintf(symbol, sizeof symbol, "_%s", name) < (int)sizeof symbol) {
+         if (h) {
+             if (h->first) found = hao_image_export_info(h->image, symbol, &address, NULL, NULL) == HAO_EXPORT_ADDR;
+-            else found = guest_lookup(h->image, symbol, &address, 0);
++            else found = guest_dlsym_handle(h->image, symbol, &address);
+         } else {
+             for (h = bundle_handles; h && !found; h = h->next)
+                 if (h->global && !h->image->companion_rollback && !h->image->companion_init_pending) found = guest_lookup(h->image, symbol, &address, 0);
+diff --git a/src/swiftvalue/Recipe.c b/src/swiftvalue/Recipe.c
+index f90a154..7fe714b 100644
+--- a/src/swiftvalue/Recipe.c
++++ b/src/swiftvalue/Recipe.c
+@@ -336,8 +336,9 @@ static int selected_leaf(reflection *r, const void *type, uintptr_t kind, empty_
+      * object word, then the tables. That metadata or object word carries the
+      * extra inhabitants: 0 first, then 1 on arm64 and 2 on x86_64, measured
+      * for `(any P)??`, `(any Q: AnyObject)??` and `AnyObject??` in native
+-     * programs of both. The Error box (special protocol 1) and any other
+-     * special representation stay out. */
++     * programs of both. The Error box (special protocol 1) has a class
++     * reference's word (GG-CORE-ERRBOX-XI r1, below); any other special
++     * representation stays out. */
+     /* A Swift class reference (MetadataKind::Class, its value witness table
+      * Builtin.NativeObject's, or Builtin.UnknownObject's for a class with ObjC
+      * ancestry such as NSKeyValueObservation): the same inhabitants, measured
+@@ -375,6 +376,24 @@ static int selected_leaf(reflection *r, const void *type, uintptr_t kind, empty_
+     }
+     if (kind == 0x303) {
+         uint32_t flags; memcpy(&flags, (const char *)type + 8, 4);
++        /* GG-CORE-ERRBOX-XI r1: the Error box (special protocol Error, 1).
++         * With ObjC interop the runtime gives `any Error` the witnesses of
++         * Builtin.UnknownObject ($sBOWV; Metadata.cpp
++         * getExistentialValueWitnesses, SpecialProtocol::Error): one object
++         * word whose inhabitants are a class reference's, XI0 0, XI k k on
++         * arm64 and 2k on x86_64 (as `C??` above). Taken only on that exact
++         * table, so every path that plans an Optional's nil (native generic
++         * results, witnesses, published values) converts `(any Error)??`:
++         * AsyncThrowingStream<(any Error)?, any Error>.Iterator.next() ended
++         * sharingd's AirDrop ASK fan-out with the native outer nil 2, read
++         * as a live error (swift_errorRetain -> objc_retain(0x2)). A present
++         * box stays as before (an object word; not walked). */
++        if ((flags & 0x3f000000u) == 0x01000000u) {
++            if (!v || !r->unknown_box || v != r->unknown_box || v->size != 8 || v->stride != 8 ||
++                (v->flags & 255) != 7 || v->extra < 2) return 0;
++            *out = (empty_plan){8, 0, 0};
++            return 1;
++        }
+         uint64_t tables = flags & 0xffffff, offset = (flags & 0x80000000u) ? 24 : 0;
+         if ((flags & 0x3f000000u) || (offset && (flags & 0x40000000u)) || tables > 64 ||
+             v->size != 8 * ((offset ? 4 : 1) + tables) || v->stride != v->size ||
+@@ -846,13 +865,19 @@ static int arm_xi(reflection *r, const void *type, unsigned depth, uint32_t *out
+     return 1;
+ }
+ 
++/* GG-CORE-SWIFT-LAYOUT-STATE (11): the children arm_struct_xi walks, at the layout state (below). */
++#ifdef HAO_SWIFT_VALUE_RUNTIME
++static void *layout_field_fn(void);
++#else
++#define layout_field_fn reflect_field_fn
++#endif
+ int arm_struct_xi(const void *const *fields, const uint8_t *tags, size_t n, uint32_t *out)
+ {
+     reflection r = {
+         HAO_DLSYM("swift_getMetadataKind"),
+         reflect_count_fn(),
+         reflect_offset_fn(),
+-        reflect_field_fn(),
++        layout_field_fn(),
+         HAO_DLSYM("$sSaMn"), HAO_DLSYM("$sSqMn"), HAO_DLSYM("$sSSN"), NULL, 0,
+     };
+     if (!r.kind || !r.count || !r.field || !r.optional || n > 4096) return 0;
+@@ -1835,6 +1860,68 @@ void *reflect_field_fn(void)
+            HAO_DLSYM("swift_reflectionMirror_recursiveChildMetadata") ? (void *)reflect_field : NULL;
+ }
+ 
++/* GG-CORE-SWIFT-LAYOUT-STATE (11). The questions HAO asks while a guest struct is being laid out
++ * (hao_swift_struct_layout_done: the extra inhabitant count arm64 code gives it, arm_struct_xi) run
++ * inside that struct's metadata completion function, on the thread that holds the struct's metadata
++ * initialization, and often inside the completion of the type that holds the struct inline. The
++ * runtime's reflection (getFieldAt) asks every child it names for the Complete state, blocking: a
++ * frozen native field such as Dictionary<String, C>, where C is a class whose initialization is
++ * in progress further up this same thread (C holds the struct, the struct holds the dictionary), has
++ * a child Dictionary<String, C>._Variant whose completeness waits on C, so the thread waits on itself
++ * (GG-ISS-032, Preview 09.12 14:38: SIGILL _os_unfair_lock_recursive_abort, SingletonMetadataCacheEntry
++ * awaitSatisfyingState <- getFieldAt <- reflect_entry <- arm_struct_xi). Compiler-generated completion
++ * functions never ask more than they need: the layout of their fields (MetadataState::LayoutComplete),
++ * without blocking. These questions are layout questions too, so they are asked the same way: a struct
++ * child is its field record's type name resolved at the layout state
++ * (swift_getTypeByMangledNameInContextInMetadataState2, 0x3f; a layout in progress further up this
++ * thread holds this struct inline, so no child of it can need that layout), a tuple child is read from
++ * the tuple metadata, a child known already (reflect_fields: a type complete before) is taken from
++ * there, and nothing found is "not known" (the count keeps its live value), never a blocking Complete
++ * request. The metadata pointer of a type does not depend on its state, so every answer is the one
++ * reflection gives once the types are complete. */
++static uint32_t lf_u32(const void *p) { uint32_t v; memcpy(&v, p, 4); return v; }
++static uint16_t lf_u16(const void *p) { uint16_t v; memcpy(&v, p, 2); return v; }
++static const char *lf_rel(const void *p) { int32_t v; memcpy(&v, p, 4); return v ? (const char *)p + v : NULL; }
++typedef const void *SWIFT state_resolve_fn(size_t, const char *, size_t, const void *, const void *const *);
++static const void *SWIFT layout_field(const void *type, intptr_t i, field_info *info)
++{
++    *info = (field_info){NULL, NULL, false, false};
++    if (!type || i < 0) return NULL;
++    const void *const *m = type;
++    uintptr_t kind = (uintptr_t)m[0];
++    if (kind == 0x301) {   /* tuple metadata: kind, element count, labels, then {type, offset} per element */
++        if ((uintptr_t)i >= (uintptr_t)m[1]) return NULL;
++        return m[3 + 2 * (size_t)i];
++    }
++    if (kind != 0x200) return NULL;
++    uint64_t key[2] = {(uint64_t)(uintptr_t)type, (uint64_t)i};
++    const uint64_t *e = hao_gmap_get(&reflect_fields, key);
++    if (e) return (const void *)(uintptr_t)e[2];
++    const char *desc = m[1];
++    if (!desc || (lf_u32(desc) & 0x1f) != 0x11) return NULL;   /* a struct context descriptor */
++    const char *fields = lf_rel(desc + 16);
++    /* the field records the reflection count names (StructImpl: the descriptor's NumFields) */
++    if (!fields || lf_u16(fields + 10) < 12 || lf_u32(fields + 12) != lf_u32(desc + 20) ||
++        (uint64_t)i >= lf_u32(fields + 12)) return NULL;
++    const char *record = fields + 16 + (size_t)i * lf_u16(fields + 10);
++    const char *name = lf_rel(record + 4);
++    if (!name) return NULL;
++    size_t n = 0;
++    while (n < 4096 && name[n]) {   /* symbolic references: 0x01-0x17 a 4-byte offset, 0x18-0x1f a pointer */
++        unsigned c = (unsigned char)name[n++];
++        if (c >= 1 && c <= 0x17) n += 4;
++        else if (c >= 0x18 && c <= 0x1f) n += sizeof(void *);
++    }
++    if (n >= 4096) return NULL;
++    state_resolve_fn *resolve = HAO_DLSYM("swift_getTypeByMangledNameInContextInMetadataState2");
++    if (!resolve) return NULL;
++    return resolve(0x3f, name, n, desc, (lf_u32(desc) & 0x80) ? m + 2 : NULL);   /* generic: its arguments */
++}
++static void *layout_field_fn(void)
++{
++    return HAO_DLSYM("swift_getTypeByMangledNameInContextInMetadataState2") ? (void *)layout_field : NULL;
++}
++
+ /* A CONVERT row (Facts.h): an enum whose empty cases' encodings differ by
+  * architecture, every case listed with each architecture's image and mask
+  * (the bits its injection defines: the same over zeros and over ones). A

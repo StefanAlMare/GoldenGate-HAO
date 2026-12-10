@@ -17,12 +17,12 @@
   "rows": [
     {
       "id": "ISS-037",
-      "recipe": "Owner EFI / SimpleBCM",
-      "state": "OWNER_CONFIRMED_IN_R4",
-      "en": "Wi-Fi on BCM94360 reported recovered",
-      "ro": "Wi-Fi BCM94360 raportat recuperat",
-      "need_en": "Exact SimpleBCM 5544E0D3 source checkout/revision, original upstream revision, local diff (or entire original added source), build command/SDK/flags, license and full SHA-256 of binary starting 1239cc0c; non-private Kernel/Add fragment (dependencies/order/kernel interval, never full EFI); existing GG-C2-18 `verifica-golden-*` report including `2-wifi.txt` and recorded 19:42 connection confirmation.",
-      "need_ro": "Sursa exactă SimpleBCM 5544E0D3: revizia upstream, diff-ul local sau sursele originale adăugate, comanda de build/SDK/flags, licența și SHA-256 complet al binarului cu prefix 1239cc0c; fragment Kernel/Add fără date private (dependențe, ordine, interval kernel, nu EFI complet); raportul GG-C2-18 `verifica-golden-*`, inclusiv `2-wifi.txt`, și confirmarea existentă a conectării de la 19:42.",
+      "recipe": "SimpleBCM — outcome only",
+      "state": "OWNER_CONFIRMED_IMPLEMENTATION_WITHHELD",
+      "en": "Wi-Fi recovered with SimpleBCM adapted for Golden Gate; implementation and configuration withheld. Historical driver identification was superseded by R122.",
+      "ro": "Wi-Fi recuperat cu SimpleBCM adaptat pentru Golden Gate; implementarea și configurația nu se publică.",
+      "need_en": "No driver publication requested.",
+      "need_ro": "Nu se solicită publicarea driverului.",
       "r4_files": [
         "golden-gate/core2/archive/source-review/R4/C2-06/E0/kit/GG-C2-18-VERIFICA.sh",
         "golden-gate/core2/archive/source-review/R4/C2-06/E0/kit/GG-C2-18-VERIFICA-IMAC.sh"
@@ -30,19 +30,11 @@
       "existing_sources": [
         "golden-gate/core2/archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md"
       ],
-      "reproduction": "SOURCE_AND_PHYSICAL_RECEIPT_RECONCILIATION_REQUIRED",
+      "reproduction": "WITHHELD_BY_OWNER_PUBLICATION_POLICY",
       "public_pass": false,
-      "r2_evidence": [
-        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GoldenGate-D-SimpleBCM-Native.py",
-        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GoldenGate-D-SimpleBCM-Resume.py",
-        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GoldenGate-D-SimpleBCM-Release.py",
-        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GoldenGate-SimpleBCM-1.2.1-MBP91.py",
-        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/DEPENDENTE.json",
-        "golden-gate/core2/archive/source-review/R4-closure-r2/01-SimpleBCM/GG-Receipt.json",
-        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-037_C2-06_E0_rapoarte_verifica-golden-20261209-190811_verifica-20261209T170612Z_2-wifi.txt"
-      ],
-      "r2_review": "Producer chain recovered; old Wi-Fi witness predates successful kext change. Owner confirmation only for post-change state.",
-      "r2_remaining_ro": "Bonul de conectare de după 19:42, UUID 5544E0D3, asociere/IP redactate. Nu folosi bonul de la 19:08 drept dovadă a reparației."
+      "r2_evidence": [],
+      "r2_review": "R122 supersedes the earlier driver identification; private evidence withheld.",
+      "r2_remaining_ro": "Nicio publicare a implementării."
     },
     {
       "id": "ISS-038",
@@ -50,8 +42,8 @@
       "state": "OWNER_CONFIRMED_NTFS_RW_ONLY",
       "en": "NTFS read-write reported on Windows volume; FAT/exFAT/EFI separately unqualified",
       "ro": "NTFS read-write raportat pe volumul Windows; FAT/exFAT/EFI necalificate distinct",
-      "need_en": "Exact hashes of the F-R1 and NTFS-GUARD-R3 five input files used by GG-C2-17 (reuse matching published sources), emitted fr1.sh/c2fs.sh or generation receipt, GG-C2-17 `REPARA-*` and `repara-golden-*` receipts and `chitanta-*.txt`, GG-C2-18 `1-fs-dyld.txt`, owner NTFS read-write evidence at 21:51; macFUSE 5.5.0 official provenance and approved non-private Kernel/Add fragment; ntfs-3g 2026.9.28_0 Portfile, variants, patch/source checksums and build receipt. FAT/exFAT/EFI and rollback receipts only if already observed.",
-      "need_ro": "SHA-256 exacte ale celor cinci intrări F-R1 și NTFS-GUARD-R3 folosite de GG-C2-17 (reutilizăm sursele publice dacă identice), fr1.sh/c2fs.sh generate sau bonul generării; rapoartele `REPARA-*`, `repara-golden-*`, `chitanta-*.txt`, GG-C2-18 `1-fs-dyld.txt`, dovada existentă NTFS read-write de la 21:51; proveniența macFUSE 5.5.0 și fragment Kernel/Add fără date private; Portfile ntfs-3g 2026.9.28_0, variante, patch-uri/hash-uri sursă și bon build. Dovezi FAT/exFAT/EFI și rollback doar dacă există.",
+      "need_en": "F-R1/NTFS-GUARD-R3 sources and scoped receipt; owner-controlled boot layer withheld. Active ntfs-3g Portfile recovered in R6.1.",
+      "need_ro": "Surse și bon F-R1/NTFS-GUARD-R3; stratul de pornire nu se publică. Portfile activ recuperat în R6.1.",
       "r4_files": [
         "golden-gate/core2/archive/source-review/R4/C2-06/E0/kit/GG-C2-17-REPARA-IMAC.sh",
         "golden-gate/core2/archive/source-review/R4/C2-06/E0/kit/GG-C2-18-VERIFICA.sh"
@@ -73,7 +65,7 @@
         "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-038_C2-06_E0_rapoarte_verifica-golden-20261209-190811_verifica-20261209T170612Z_1-fs-dyld.txt"
       ],
       "r2_review": "Post-restart NTFS RW receipt read; F-R1 applied, FAT/exFAT/EFI not independently closed.",
-      "r2_remaining_ro": "Portfile ntfs-3g 2026.9.28_0, variante și hash-uri din registru, identitatea macFUSE kext efectiv din EFI; martori FAT/exFAT/EFI numai dacă există."
+      "r2_remaining_ro": "Portfile recuperat R6.1; confirmare RW după upgrade rămâne distinctă."
     },
     {
       "id": "ISS-044",
@@ -373,5 +365,6 @@
   ],
   "r2_inventory": "golden-gate/core2/archive/source-review/R4-closure-r2/R2-INVENTORY.json",
   "r2_registry": "R85",
-  "r2_state_reconciliation": "golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json"
+  "r2_state_reconciliation": "golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json",
+  "superseded_by": "golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
 }

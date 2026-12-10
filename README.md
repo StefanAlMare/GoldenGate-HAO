@@ -73,12 +73,13 @@ Each stage preserves its obstacles, repairs and failures in chronological contex
 
 | Working in the reported scope | Still to qualify |
 |:--|:--|
-| Boot, login, desktop, graphics acceleration reported; USB 2, Ethernet/SSH | Full graphics and recovery qualification |
-| R4 reports Wi-Fi and NTFS read-write recovered | FAT/exFAT/EFI, USB camera |
-| R4 reports xcrun/clang and Xcode launcher recovered; MacPorts command output archived | Complete toolchain qualification, remaining ARM64 app integration |
-| R4 reports Safari Settings crash removed | Safari navigation, native non-AVX JavaScriptCore JIT (workaround applied), Terminal status and performance |
+| Boot, login, desktop, reported graphics acceleration; USB 2, Ethernet/SSH | Full graphics and recovery qualification |
+| Wi-Fi recovered with SimpleBCM; earlier NTFS read-write witness | FAT/exFAT, USB camera; post-upgrade RW witness |
+| Safari navigation recovered in R6, 96/96 pipelines reported; JIT re-enabled | Raw R6 receipts, actual DFG/FTL tier execution and generalized Metal reuse |
+| CoreWiFi/CoreSpotlight restored in R6; C/C++/ObjC reported working for three output types | Native Intel Swift toolchain, remaining ARM64 integration, Find My and Weather |
+| R122: 24 active/integrated recipes out of 29 historical recipes | C2-L1/R6G prepared, not installed |
 
-**10 December — Core 2 R4 source intake.** See the [claim-to-source and evidence dossier](golden-gate/core2/CHECKPOINT-20261210-R4.md) for precise file references and recovery requests. Reported functional progress is not independent reproducibility acceptance.
+**10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](golden-gate/core2/archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). R6 physical results remain scoped to reported observations; full raw receipts remain to be recovered. No EFI or SimpleBCM implementation is distributed.
 
 Experimental system. No general installer or full binary reproduction claim. [Hardware profile, chronology, sources and evidence](golden-gate/core2/README.md) · [Penryn source verification](golden-gate/core2/SOURCE-STATUS.md).
 
@@ -159,5 +160,5 @@ AI-assisted development is subject to the applicable service terms: [OpenAI Euro
 ---
 <div align="center">
 <strong>Golden Gate — built on HAO, developed to evolve.</strong><br/>
-<sub>Independent experimental research. Not affiliated with Apple. No proprietary Apple software, macOS images or personal EFI are distributed.</sub>
+<sub>Independent experimental research. Not affiliated with Apple. No proprietary Apple software, macOS images, EFI configurations or SimpleBCM implementation are distributed.</sub>
 </div>

@@ -25,7 +25,7 @@ Am extras arhiva upstream deja verificată a runtime-ului e0422273 din exportul 
 
 Toate cele 36 de intrări de modificare au preimaginile și postimaginile Git conforme. P1–P3 sunt checkpointuri cumulative istorice, nu patch-uri suplimentare de aplicat peste P5. [Bonul independent](SOURCE-PATCH-VERIFICATION.txt) și [manifestul arborelui reconstruit](CORE2-PENRYN-SOURCE.manifest) permit verificarea sursei. Nu deținem graful Git local sau manifestul complet de referință; nu declarăm reproducerea exactă a commitului local sau a binarului instalat.
 
-[Sursele schedulerului](archive/source-review/R3/C2-06/E0/ws-scheduler/) și [diferența verificată](archive/source-review/CORE2-WINDOWSERVER-SCHEDULER-DELTA.diff) sunt pentru studiu. [Fragmentul USB low-DMA](archive/source-review/R3/C2-06/E0/kit/GG-C2-12-USB-LOWDMA.fragment.plist) este specific Darwin 27.2.0; nu este EFI-ul utilizatorului și nu este autorizat pentru activare automată. Integrarea carrierului implică o modificare a load command; nu distribuim binarul Apple și nu extrapolăm aprobările proprietarului. Originalele, notificările MIT și licențele terțe sunt respectate.
+[Sursele schedulerului](archive/source-review/R3/C2-06/E0/ws-scheduler/) și [diferența verificată](archive/source-review/CORE2-WINDOWSERVER-SCHEDULER-DELTA.diff) sunt pentru studiu. Fragmentul de pornire (nepublicat) este specific Darwin 27.2.0; nu este EFI-ul utilizatorului și nu este autorizat pentru activare automată. Integrarea carrierului implică o modificare a load command; nu distribuim binarul Apple și nu extrapolăm aprobările proprietarului. Originalele, notificările MIT și licențele terțe sunt respectate.
 
 Toate scripturile istorice rămân documente de cercetare: conțin selectori locali și valori anonimizate, unele pot scrie pe disc. Nu le executa neschimbate. Calificarea unui installer general și reproducerea completă a E0 rămân deschise.
 
@@ -40,3 +40,7 @@ Toate scripturile istorice rămân documente de cercetare: conțin selectori loc
 ## Recuperare R2 — registru R85, 10 decembrie 2026
 
 [Dosarul bilingv cu surse și bonuri](archive/source-review/R4-closure-r2/README.ro.md) · [Inventar per fișier și dispoziție](archive/source-review/R4-closure-r2/R2-INVENTORY.json) · [Reconcilierea manifestului activ](archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json). Recuperate generatoarele SimpleBCM/XCRUN/LS-SLICE, producerul R7R4 și bonuri selectate; corecții LS-SLICE 7+2, patru SIP neatinse; NTFS RW confirmat în bonul de după restart. Registrul are 54 probleme și 22 rețete istorice, nu 22 patch-uri active. Safari navigare rămâne deschisă; captura r1 este probă, nu reparație. Nu se declară reproducerea integrală sau activarea automată.
+
+## R122 — recuperare R6/R6.1
+
+[Surse, dovezi și restanțe](archive/source-review/R6-R122/README.ro.md) · [Matrice](archive/source-review/R6-R122/CLAIM-EVIDENCE.json) · [Integritate](archive/source-review/R6-R122/PUBLICATION-INTEGRITY.json). 95/95 + 7/7 intrări verificate. Rezultatele R6 sunt raportate, nu reproduce integral. Configurațiile EFI și implementarea SimpleBCM sunt retrase din distribuția publică actuală la decizia proprietarului. Referințele istorice sunt supuse acestei politici.

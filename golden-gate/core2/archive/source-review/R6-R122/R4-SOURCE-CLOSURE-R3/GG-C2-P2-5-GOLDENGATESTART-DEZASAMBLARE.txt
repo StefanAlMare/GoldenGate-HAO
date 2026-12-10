@@ -1,0 +1,540 @@
+-- dezasamblare __text:
+/Applications/Xcode.app/Contents/MacOS/GoldenGateStart:
+(__TEXT,__text) section
+_main:
+0000000100000470	pushq	%rbp
+0000000100000471	movq	%rsp, %rbp
+0000000100000474	pushq	%r15
+0000000100000476	pushq	%r14
+0000000100000478	pushq	%r13
+000000010000047a	pushq	%r12
+000000010000047c	pushq	%rbx
+000000010000047d	pushq	%rax
+000000010000047e	movl	$0x1848, %eax                   ## imm = 0x1848
+0000000100000483	callq	0x100000dc8                     ## symbol stub for: ____chkstk_darwin
+0000000100000488	subq	%rax, %rsp
+000000010000048b	popq	%rax
+000000010000048c	movq	%rsi, %r14
+000000010000048f	movl	%edi, %r12d
+0000000100000492	movq	0x1b87(%rip), %rax              ## literal pool symbol address: ___stack_chk_guard
+0000000100000499	movq	(%rax), %rax
+000000010000049c	movq	%rax, -0x30(%rbp)
+00000001000004a0	movl	$0x400, -0x1450(%rbp)           ## imm = 0x400
+00000001000004aa	leaq	-0x450(%rbp), %rdi
+00000001000004b1	leaq	-0x1450(%rbp), %rsi
+00000001000004b8	callq	0x100000dc2                     ## symbol stub for: __NSGetExecutablePath
+00000001000004bd	testl	%eax, %eax
+00000001000004bf	jne	0x1000007d9
+00000001000004c5	leaq	-0x450(%rbp), %rdi
+00000001000004cc	leaq	-0x850(%rbp), %rsi
+00000001000004d3	callq	0x100000e58                     ## symbol stub for: _stat$INODE64
+00000001000004d8	testl	%eax, %eax
+00000001000004da	jne	0x1000007d9
+00000001000004e0	leaq	0xc39(%rip), %rdi               ## literal pool for: "/Applications/Xcode.app/Contents/MacOS/GoldenGateStart"
+00000001000004e7	leaq	-0xc50(%rbp), %rsi
+00000001000004ee	callq	0x100000e58                     ## symbol stub for: _stat$INODE64
+00000001000004f3	testl	%eax, %eax
+00000001000004f5	jne	0x1000007d9
+00000001000004fb	movl	-0x850(%rbp), %eax
+0000000100000501	cmpl	-0xc50(%rbp), %eax
+0000000100000507	jne	0x1000007d9
+000000010000050d	movq	-0x848(%rbp), %rax
+0000000100000514	cmpq	-0xc48(%rbp), %rax
+000000010000051b	jne	0x1000007d9
+0000000100000521	callq	0x100000e2e                     ## symbol stub for: _getuid
+0000000100000526	testl	%eax, %eax
+0000000100000528	je	0x1000007de
+000000010000052e	callq	0x100000e2e                     ## symbol stub for: _getuid
+0000000100000533	movl	%eax, %ebx
+0000000100000535	callq	0x100000e1c                     ## symbol stub for: _geteuid
+000000010000053a	cmpl	%eax, %ebx
+000000010000053c	jne	0x1000007de
+0000000100000542	leaq	0xc31(%rip), %rdi               ## literal pool for: "/dev/console"
+0000000100000549	leaq	-0x1050(%rbp), %rsi
+0000000100000550	callq	0x100000e58                     ## symbol stub for: _stat$INODE64
+0000000100000555	testl	%eax, %eax
+0000000100000557	jne	0x1000007de
+000000010000055d	movl	-0x1040(%rbp), %ebx
+0000000100000563	callq	0x100000e2e                     ## symbol stub for: _getuid
+0000000100000568	cmpl	%eax, %ebx
+000000010000056a	jne	0x1000007de
+0000000100000570	movl	$0x3f, %edi
+0000000100000575	callq	0x100000e5e                     ## symbol stub for: _umask
+000000010000057a	movl	%eax, %r15d
+000000010000057d	callq	0x100000e2e                     ## symbol stub for: _getuid
+0000000100000582	movl	%eax, %edi
+0000000100000584	callq	0x100000e28                     ## symbol stub for: _getpwuid
+0000000100000589	testq	%rax, %rax
+000000010000058c	je	0x1000007e3
+0000000100000592	movq	%rax, %rbx
+0000000100000595	movq	0x30(%rax), %rcx
+0000000100000599	testq	%rcx, %rcx
+000000010000059c	je	0x1000007e3
+00000001000005a2	cmpb	$0x2f, (%rcx)
+00000001000005a5	jne	0x1000007e3
+00000001000005ab	movw	%r15w, -0x1852(%rbp)
+00000001000005b3	movq	%r12, %r15
+00000001000005b6	leaq	0xc0a(%rip), %rdx               ## literal pool for: "%s/%s"
+00000001000005bd	leaq	0x8b7(%rip), %r8                ## literal pool for: "Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app/Contents/MacOS/hao"
+00000001000005c4	leaq	-0x850(%rbp), %r12
+00000001000005cb	movl	$0x400, %esi                    ## imm = 0x400
+00000001000005d0	movq	%r12, %rdi
+00000001000005d3	xorl	%eax, %eax
+00000001000005d5	callq	0x100000e52                     ## symbol stub for: _snprintf
+00000001000005da	cmpl	$0x400, %eax                    ## imm = 0x400
+00000001000005df	jae	0x1000007ed
+00000001000005e5	movq	0x30(%rbx), %rcx
+00000001000005e9	leaq	0xbd7(%rip), %rdx               ## literal pool for: "%s/%s"
+00000001000005f0	leaq	0x8f0(%rip), %r8                ## literal pool for: "Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app/Contents/MacOS/Xcode"
+00000001000005f7	leaq	-0xc50(%rbp), %r13
+00000001000005fe	movl	$0x400, %esi                    ## imm = 0x400
+0000000100000603	movq	%r13, %rdi
+0000000100000606	xorl	%eax, %eax
+0000000100000608	callq	0x100000e52                     ## symbol stub for: _snprintf
+000000010000060d	cmpl	$0x400, %eax                    ## imm = 0x400
+0000000100000612	jae	0x1000007f2
+0000000100000618	movq	0x30(%rbx), %rcx
+000000010000061c	leaq	0xba4(%rip), %rdx               ## literal pool for: "%s/%s"
+0000000100000623	leaq	0x92b(%rip), %r8                ## literal pool for: "Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app/Contents/Developer"
+000000010000062a	leaq	-0x1050(%rbp), %rdi
+0000000100000631	movl	$0x400, %esi                    ## imm = 0x400
+0000000100000636	xorl	%eax, %eax
+0000000100000638	callq	0x100000e52                     ## symbol stub for: _snprintf
+000000010000063d	cmpl	$0x400, %eax                    ## imm = 0x400
+0000000100000642	jae	0x1000007f7
+0000000100000648	movq	0x30(%rbx), %rcx
+000000010000064c	leaq	0xb74(%rip), %rdx               ## literal pool for: "%s/%s"
+0000000100000653	leaq	0xb7e(%rip), %r8                ## literal pool for: "Library/Application Support/GoldenGate/Xcode-Locations/Sessions/Single-XXXXXXXX"
+000000010000065a	leaq	-0x1450(%rbp), %rdi
+0000000100000661	movl	$0x400, %esi                    ## imm = 0x400
+0000000100000666	xorl	%eax, %eax
+0000000100000668	callq	0x100000e52                     ## symbol stub for: _snprintf
+000000010000066d	cmpl	$0x400, %eax                    ## imm = 0x400
+0000000100000672	jae	0x1000007fc
+0000000100000678	leaq	-0x1450(%rbp), %rdi
+000000010000067f	callq	0x100000e3a                     ## symbol stub for: _mkdtemp
+0000000100000684	testq	%rax, %rax
+0000000100000687	je	0x100000801
+000000010000068d	leaq	0xb33(%rip), %rdx               ## literal pool for: "%s/%s"
+0000000100000694	leaq	0xb9b(%rip), %r8                ## literal pool for: "Lansare.log"
+000000010000069b	leaq	-0x450(%rbp), %rdi
+00000001000006a2	leaq	-0x1450(%rbp), %rcx
+00000001000006a9	movl	$0x400, %esi                    ## imm = 0x400
+00000001000006ae	xorl	%eax, %eax
+00000001000006b0	callq	0x100000e52                     ## symbol stub for: _snprintf
+00000001000006b5	cmpl	$0x400, %eax                    ## imm = 0x400
+00000001000006ba	jae	0x100000806
+00000001000006c0	leaq	-0x450(%rbp), %rdi
+00000001000006c7	movl	$0xb01, %esi                    ## imm = 0xB01
+00000001000006cc	movl	$0x180, %edx                    ## imm = 0x180
+00000001000006d1	xorl	%eax, %eax
+00000001000006d3	callq	0x100000e40                     ## symbol stub for: _open
+00000001000006d8	testl	%eax, %eax
+00000001000006da	js	0x10000080b
+00000001000006e0	movl	%eax, %ebx
+00000001000006e2	movl	%eax, %edi
+00000001000006e4	movl	$0x1, %esi
+00000001000006e9	callq	0x100000df2                     ## symbol stub for: _dup2
+00000001000006ee	testl	%eax, %eax
+00000001000006f0	js	0x1000007e8
+00000001000006f6	movl	%ebx, %edi
+00000001000006f8	movl	$0x2, %esi
+00000001000006fd	callq	0x100000df2                     ## symbol stub for: _dup2
+0000000100000702	testl	%eax, %eax
+0000000100000704	js	0x1000007e8
+000000010000070a	cmpl	$0x3, %ebx
+000000010000070d	jb	0x100000716
+000000010000070f	movl	%ebx, %edi
+0000000100000711	callq	0x100000de6                     ## symbol stub for: _close
+0000000100000716	leaq	0xaaa(%rip), %rdx               ## literal pool for: "%s/%s"
+000000010000071d	leaq	0xb3c(%rip), %r8                ## literal pool for: "Selector.log"
+0000000100000724	leaq	-0x1850(%rbp), %rdi
+000000010000072b	leaq	-0x1450(%rbp), %rcx
+0000000100000732	movl	$0x400, %esi                    ## imm = 0x400
+0000000100000737	xorl	%eax, %eax
+0000000100000739	callq	0x100000e52                     ## symbol stub for: _snprintf
+000000010000073e	cmpl	$0x400, %eax                    ## imm = 0x400
+0000000100000743	jae	0x100000810
+0000000100000749	leaq	-0x1850(%rbp), %rdi
+0000000100000750	movl	$0xb01, %esi                    ## imm = 0xB01
+0000000100000755	movl	$0x180, %edx                    ## imm = 0x180
+000000010000075a	xorl	%eax, %eax
+000000010000075c	callq	0x100000e40                     ## symbol stub for: _open
+0000000100000761	testl	%eax, %eax
+0000000100000763	js	0x100000815
+0000000100000769	movl	%eax, %edi
+000000010000076b	callq	0x100000de6                     ## symbol stub for: _close
+0000000100000770	leaq	-0x450(%rbp), %rsi
+0000000100000777	movl	$0x400, %edx                    ## imm = 0x400
+000000010000077c	movl	$0x10001, %edi                  ## imm = 0x10001
+0000000100000781	callq	0x100000dec                     ## symbol stub for: _confstr
+0000000100000786	addq	$-0x401, %rax                   ## imm = 0xFBFF
+000000010000078c	cmpq	$-0x401, %rax                   ## imm = 0xFBFF
+0000000100000792	ja	0x10000081a
+0000000100000798	movq	0x1889(%rip), %rax              ## literal pool symbol address: ___stderrp
+000000010000079f	movq	(%rax), %rsi
+00000001000007a2	leaq	0x818(%rip), %rdi               ## literal pool for: "Directorul temporar Darwin nu a putut fi determinat.\n"
+00000001000007a9	callq	0x100000e16                     ## symbol stub for: _fputs
+00000001000007ae	movq	0x186b(%rip), %rax              ## literal pool symbol address: ___stack_chk_guard
+00000001000007b5	movq	(%rax), %rax
+00000001000007b8	cmpq	-0x30(%rbp), %rax
+00000001000007bc	jne	0x10000091b
+00000001000007c2	movl	$0x1, %eax
+00000001000007c7	addq	$0x1848, %rsp                   ## imm = 0x1848
+00000001000007ce	popq	%rbx
+00000001000007cf	popq	%r12
+00000001000007d1	popq	%r13
+00000001000007d3	popq	%r14
+00000001000007d5	popq	%r15
+00000001000007d7	popq	%rbp
+00000001000007d8	retq
+00000001000007d9	callq	_main.cold.1
+00000001000007de	callq	_main.cold.19
+00000001000007e3	callq	_main.cold.18
+00000001000007e8	callq	_main.cold.10
+00000001000007ed	callq	_main.cold.17
+00000001000007f2	callq	_main.cold.16
+00000001000007f7	callq	_main.cold.15
+00000001000007fc	callq	_main.cold.14
+0000000100000801	callq	_main.cold.13
+0000000100000806	callq	_main.cold.12
+000000010000080b	callq	_main.cold.11
+0000000100000810	callq	_main.cold.9
+0000000100000815	callq	_main.cold.8
+000000010000081a	leaq	0x7d6(%rip), %rdi               ## literal pool for: "HAO_EXEC"
+0000000100000821	callq	0x100000e64                     ## symbol stub for: _unsetenv
+0000000100000826	testl	%eax, %eax
+0000000100000828	jne	0x100000920
+000000010000082e	leaq	0x7cb(%rip), %rdi               ## literal pool for: "TOOLCHAINS"
+0000000100000835	callq	0x100000e64                     ## symbol stub for: _unsetenv
+000000010000083a	testl	%eax, %eax
+000000010000083c	jne	0x100000920
+0000000100000842	leaq	0x7c2(%rip), %rdi               ## literal pool for: "SDKROOT"
+0000000100000849	callq	0x100000e64                     ## symbol stub for: _unsetenv
+000000010000084e	testl	%eax, %eax
+0000000100000850	jne	0x100000920
+0000000100000856	leaq	0x7b6(%rip), %rdi               ## literal pool for: "TMPDIR"
+000000010000085d	leaq	-0x450(%rbp), %rsi
+0000000100000864	movl	$0x1, %edx
+0000000100000869	callq	0x100000e4c                     ## symbol stub for: _setenv
+000000010000086e	testl	%eax, %eax
+0000000100000870	jne	0x100000920
+0000000100000876	leaq	0x79d(%rip), %rdi               ## literal pool for: "DEVELOPER_DIR"
+000000010000087d	leaq	-0x1050(%rbp), %rsi
+0000000100000884	movl	$0x1, %edx
+0000000100000889	callq	0x100000e4c                     ## symbol stub for: _setenv
+000000010000088e	testl	%eax, %eax
+0000000100000890	jne	0x100000920
+0000000100000896	leaq	0x78b(%rip), %rdi               ## literal pool for: "XCODE_DEVELOPER_DIR_PATH"
+000000010000089d	leaq	-0x1050(%rbp), %rsi
+00000001000008a4	movl	$0x1, %edx
+00000001000008a9	callq	0x100000e4c                     ## symbol stub for: _setenv
+00000001000008ae	testl	%eax, %eax
+00000001000008b0	jne	0x100000920
+00000001000008b2	leaq	0x788(%rip), %rdi               ## literal pool for: "IDEXcodeSelectHelperLogLevel"
+00000001000008b9	leaq	0x79e(%rip), %rbx               ## literal pool for: "3"
+00000001000008c0	movq	%rbx, %rsi
+00000001000008c3	movl	$0x1, %edx
+00000001000008c8	callq	0x100000e4c                     ## symbol stub for: _setenv
+00000001000008cd	testl	%eax, %eax
+00000001000008cf	jne	0x100000920
+00000001000008d1	leaq	0x788(%rip), %rdi               ## literal pool for: "IDEXcodeSelectHelperLogToFile"
+00000001000008d8	leaq	-0x1850(%rbp), %rsi
+00000001000008df	movl	$0x1, %edx
+00000001000008e4	callq	0x100000e4c                     ## symbol stub for: _setenv
+00000001000008e9	testl	%eax, %eax
+00000001000008eb	jne	0x100000920
+00000001000008ed	movslq	%r15d, %rdi
+00000001000008f0	addq	$0x8, %rdi
+00000001000008f4	movl	$0x8, %eax
+00000001000008f9	movq	%rax, -0x1870(%rbp)
+0000000100000900	movl	$0x8, %esi
+0000000100000905	callq	0x100000de0                     ## symbol stub for: _calloc
+000000010000090a	movq	%rax, -0x1860(%rbp)
+0000000100000911	testq	%rax, %rax
+0000000100000914	jne	0x100000925
+0000000100000916	callq	_main.cold.7
+000000010000091b	callq	0x100000dd4                     ## symbol stub for: ___stack_chk_fail
+0000000100000920	callq	_main.cold.2
+0000000100000925	movq	-0x1860(%rbp), %rcx
+000000010000092c	movq	%r12, (%rcx)
+000000010000092f	leaq	0x76a(%rip), %rax               ## literal pool for: "-v"
+0000000100000936	movq	%rax, 0x8(%rcx)
+000000010000093a	leaq	0x762(%rip), %rax               ## literal pool for: "--"
+0000000100000941	movq	%rax, 0x10(%rcx)
+0000000100000945	movq	%r13, 0x18(%rcx)
+0000000100000949	leaq	0x756(%rip), %rax               ## literal pool for: "-IDEXcodeSelectHelperLogLevel"
+0000000100000950	movq	%rax, 0x20(%rcx)
+0000000100000954	movq	%rbx, 0x28(%rcx)
+0000000100000958	leaq	0x765(%rip), %rax               ## literal pool for: "-IDEXcodeSelectHelperLogToFile"
+000000010000095f	movq	%rax, 0x30(%rcx)
+0000000100000963	leaq	-0x1850(%rbp), %rax
+000000010000096a	movq	%rax, 0x38(%rcx)
+000000010000096e	cmpl	$0x2, %r15d
+0000000100000972	jl	0x10000099e
+0000000100000974	movq	-0x1860(%rbp), %rdi
+000000010000097b	addq	$0x40, %rdi
+000000010000097f	addq	$0x8, %r14
+0000000100000983	leal	-0x1(%r15), %edx
+0000000100000987	shlq	$0x3, %rdx
+000000010000098b	movq	%r14, %rsi
+000000010000098e	callq	0x100000e34                     ## symbol stub for: _memcpy
+0000000100000993	addl	$0x7, %r15d
+0000000100000997	movq	%r15, -0x1870(%rbp)
+000000010000099e	movq	-0x1860(%rbp), %rax
+00000001000009a5	movq	-0x1870(%rbp), %rcx
+00000001000009ac	movq	$0x0, (%rax,%rcx,8)
+00000001000009b4	callq	0x100000e22                     ## symbol stub for: _getpid
+00000001000009b9	movslq	%eax, %rcx
+00000001000009bc	leaq	0x8bd(%rip), %rdx               ## literal pool for: "%ld"
+00000001000009c3	leaq	-0x50(%rbp), %rdi
+00000001000009c7	movl	$0x20, %esi
+00000001000009cc	xorl	%eax, %eax
+00000001000009ce	callq	0x100000e52                     ## symbol stub for: _snprintf
+00000001000009d3	callq	0x100000e0a                     ## symbol stub for: _fork
+00000001000009d8	testl	%eax, %eax
+00000001000009da	jns	0x1000009e1
+00000001000009dc	callq	_main.cold.6
+00000001000009e1	jne	0x1000009f3
+00000001000009e3	leaq	-0x50(%rbp), %rdi
+00000001000009e7	leaq	-0x1450(%rbp), %rsi
+00000001000009ee	callq	_main.cold.5
+00000001000009f3	movl	%eax, %ebx
+00000001000009f5	leaq	-0x1864(%rbp), %r14
+00000001000009fc	movl	%ebx, %edi
+00000001000009fe	movq	%r14, %rsi
+0000000100000a01	xorl	%edx, %edx
+0000000100000a03	callq	0x100000e6a                     ## symbol stub for: _waitpid
+0000000100000a08	testl	%eax, %eax
+0000000100000a0a	jns	0x100000a1b
+0000000100000a0c	callq	0x100000dce                     ## symbol stub for: ___error
+0000000100000a11	cmpl	$0x4, (%rax)
+0000000100000a14	je	0x1000009fc
+0000000100000a16	callq	_main.cold.4
+0000000100000a1b	movl	-0x1864(%rbp), %edi
+0000000100000a21	testl	$0xff7f, %edi                   ## imm = 0xFF7F
+0000000100000a27	jne	0x100000a88
+0000000100000a29	movzwl	-0x1852(%rbp), %edi
+0000000100000a30	callq	0x100000e5e                     ## symbol stub for: _umask
+0000000100000a35	movq	0x15ec(%rip), %rax              ## literal pool symbol address: ___stderrp
+0000000100000a3c	movq	(%rax), %rbx
+0000000100000a3f	callq	0x100000e22                     ## symbol stub for: _getpid
+0000000100000a44	movslq	%eax, %rdx
+0000000100000a47	leaq	0x695(%rip), %rsi               ## literal pool for: "Pornire prin Finder, PID %ld, Xcode 27.2: %s\n"
+0000000100000a4e	leaq	-0xc50(%rbp), %rcx
+0000000100000a55	movq	%rbx, %rdi
+0000000100000a58	xorl	%eax, %eax
+0000000100000a5a	callq	0x100000e10                     ## symbol stub for: _fprintf
+0000000100000a5f	leaq	-0x850(%rbp), %rdi
+0000000100000a66	movq	-0x1860(%rbp), %rsi
+0000000100000a6d	callq	0x100000dfe                     ## symbol stub for: _execv
+0000000100000a72	leaq	0x698(%rip), %rdi               ## literal pool for: "Xcode HAO exec"
+0000000100000a79	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000a7e	movl	$0x1, %edi
+0000000100000a83	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000a88	callq	_main.cold.3
+0000000100000a8d	nopl	(%rax)
+_main.cold.1:
+0000000100000a90	pushq	%rbp
+0000000100000a91	movq	%rsp, %rbp
+0000000100000a94	movq	0x158d(%rip), %rax              ## literal pool symbol address: ___stderrp
+0000000100000a9b	movq	(%rax), %rsi
+0000000100000a9e	leaq	0x6b2(%rip), %rdi               ## literal pool for: "Deschide /Applications/Xcode.app.\n"
+0000000100000aa5	callq	0x100000e16                     ## symbol stub for: _fputs
+0000000100000aaa	pushq	$0x1
+0000000100000aac	popq	%rdi
+0000000100000aad	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000ab2	nopw	%cs:(%rax,%rax)
+_main.cold.2:
+0000000100000ac0	pushq	%rbp
+0000000100000ac1	movq	%rsp, %rbp
+0000000100000ac4	leaq	0x5b3(%rip), %rdi               ## literal pool for: "Xcode environment"
+0000000100000acb	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000ad0	pushq	$0x1
+0000000100000ad2	popq	%rdi
+0000000100000ad3	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000ad8	nopl	(%rax,%rax)
+_main.cold.3:
+0000000100000ae0	pushq	%rbp
+0000000100000ae1	movq	%rsp, %rbp
+0000000100000ae4	movl	%edi, %edx
+0000000100000ae6	movq	0x153b(%rip), %rax              ## literal pool symbol address: ___stderrp
+0000000100000aed	movq	(%rax), %rdi
+0000000100000af0	leaq	0x851(%rip), %rsi               ## literal pool for: "Preg\304\203tirea sesiunii a e\310\231uat (wait status %d).\n"
+0000000100000af7	xorl	%eax, %eax
+0000000100000af9	callq	0x100000e10                     ## symbol stub for: _fprintf
+0000000100000afe	pushq	$0x1
+0000000100000b00	popq	%rdi
+0000000100000b01	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000b06	nopw	%cs:(%rax,%rax)
+_main.cold.4:
+0000000100000b10	pushq	%rbp
+0000000100000b11	movq	%rsp, %rbp
+0000000100000b14	leaq	0x81a(%rip), %rdi               ## literal pool for: "Xcode prepare wait"
+0000000100000b1b	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000b20	pushq	$0x1
+0000000100000b22	popq	%rdi
+0000000100000b23	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000b28	nopl	(%rax,%rax)
+_main.cold.5:
+0000000100000b30	pushq	%rbp
+0000000100000b31	movq	%rsp, %rbp
+0000000100000b34	subq	$0x20, %rsp
+0000000100000b38	movq	%rsi, 0x10(%rsp)
+0000000100000b3d	leaq	0x7c6(%rip), %rax               ## literal pool for: "/Applications/Xcode.app"
+0000000100000b44	movq	%rax, 0x8(%rsp)
+0000000100000b49	movq	%rdi, (%rsp)
+0000000100000b4d	andq	$0x0, 0x18(%rsp)
+0000000100000b53	leaq	0x73d(%rip), %rdi               ## literal pool for: "/opt/local/bin/python3.14"
+0000000100000b5a	leaq	0x75f(%rip), %rdx               ## literal pool for: "-I"
+0000000100000b61	leaq	0x75b(%rip), %rcx               ## literal pool for: "-B"
+0000000100000b68	leaq	0x757(%rip), %r8                ## literal pool for: "-S"
+0000000100000b6f	leaq	0x753(%rip), %r9                ## literal pool for: "/Applications/Xcode.app/Contents/Resources/GoldenGate/prepare.py"
+0000000100000b76	movq	%rdi, %rsi
+0000000100000b79	xorl	%eax, %eax
+0000000100000b7b	callq	0x100000df8                     ## symbol stub for: _execl
+0000000100000b80	leaq	0x79b(%rip), %rdi               ## literal pool for: "Xcode prepare exec"
+0000000100000b87	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000b8c	pushq	$0x7f
+0000000100000b8e	popq	%rdi
+0000000100000b8f	callq	0x100000dda                     ## symbol stub for: __exit
+0000000100000b94	nopw	%cs:(%rax,%rax)
+_main.cold.6:
+0000000100000ba0	pushq	%rbp
+0000000100000ba1	movq	%rsp, %rbp
+0000000100000ba4	leaq	0x6d9(%rip), %rdi               ## literal pool for: "Xcode prepare fork"
+0000000100000bab	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000bb0	pushq	$0x1
+0000000100000bb2	popq	%rdi
+0000000100000bb3	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000bb8	nopl	(%rax,%rax)
+_main.cold.7:
+0000000100000bc0	pushq	%rbp
+0000000100000bc1	movq	%rsp, %rbp
+0000000100000bc4	leaq	0x4c5(%rip), %rdi               ## literal pool for: "Xcode arguments"
+0000000100000bcb	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000bd0	pushq	$0x1
+0000000100000bd2	popq	%rdi
+0000000100000bd3	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000bd8	nopl	(%rax,%rax)
+_main.cold.8:
+0000000100000be0	pushq	%rbp
+0000000100000be1	movq	%rsp, %rbp
+0000000100000be4	leaq	0x682(%rip), %rdi               ## literal pool for: "Xcode selector log"
+0000000100000beb	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000bf0	pushq	$0x1
+0000000100000bf2	popq	%rdi
+0000000100000bf3	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000bf8	nopl	(%rax,%rax)
+_main.cold.9:
+0000000100000c00	pushq	%rbp
+0000000100000c01	movq	%rsp, %rbp
+0000000100000c04	callq	0x100000dce                     ## symbol stub for: ___error
+0000000100000c09	movl	$0x3f, (%rax)
+0000000100000c0f	leaq	0x5b7(%rip), %rdi               ## literal pool for: "Xcode path"
+0000000100000c16	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000c1b	pushq	$0x1
+0000000100000c1d	popq	%rdi
+0000000100000c1e	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000c23	nopw	%cs:(%rax,%rax)
+_main.cold.10:
+0000000100000c30	pushq	%rbp
+0000000100000c31	movq	%rsp, %rbp
+0000000100000c34	leaq	0x618(%rip), %rdi               ## literal pool for: "Xcode output"
+0000000100000c3b	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000c40	pushq	$0x1
+0000000100000c42	popq	%rdi
+0000000100000c43	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000c48	nopl	(%rax,%rax)
+_main.cold.11:
+0000000100000c50	pushq	%rbp
+0000000100000c51	movq	%rsp, %rbp
+0000000100000c54	leaq	0x5e7(%rip), %rdi               ## literal pool for: "Xcode launch log"
+0000000100000c5b	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000c60	pushq	$0x1
+0000000100000c62	popq	%rdi
+0000000100000c63	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000c68	nopl	(%rax,%rax)
+_main.cold.12:
+0000000100000c70	pushq	%rbp
+0000000100000c71	movq	%rsp, %rbp
+0000000100000c74	callq	0x100000dce                     ## symbol stub for: ___error
+0000000100000c79	movl	$0x3f, (%rax)
+0000000100000c7f	leaq	0x547(%rip), %rdi               ## literal pool for: "Xcode path"
+0000000100000c86	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000c8b	pushq	$0x1
+0000000100000c8d	popq	%rdi
+0000000100000c8e	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000c93	nopw	%cs:(%rax,%rax)
+_main.cold.13:
+0000000100000ca0	pushq	%rbp
+0000000100000ca1	movq	%rsp, %rbp
+0000000100000ca4	leaq	0x57d(%rip), %rdi               ## literal pool for: "Xcode session"
+0000000100000cab	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000cb0	pushq	$0x1
+0000000100000cb2	popq	%rdi
+0000000100000cb3	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000cb8	nopl	(%rax,%rax)
+_main.cold.14:
+0000000100000cc0	pushq	%rbp
+0000000100000cc1	movq	%rsp, %rbp
+0000000100000cc4	callq	0x100000dce                     ## symbol stub for: ___error
+0000000100000cc9	movl	$0x3f, (%rax)
+0000000100000ccf	leaq	0x4f7(%rip), %rdi               ## literal pool for: "Xcode path"
+0000000100000cd6	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000cdb	pushq	$0x1
+0000000100000cdd	popq	%rdi
+0000000100000cde	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000ce3	nopw	%cs:(%rax,%rax)
+_main.cold.15:
+0000000100000cf0	pushq	%rbp
+0000000100000cf1	movq	%rsp, %rbp
+0000000100000cf4	callq	0x100000dce                     ## symbol stub for: ___error
+0000000100000cf9	movl	$0x3f, (%rax)
+0000000100000cff	leaq	0x4c7(%rip), %rdi               ## literal pool for: "Xcode path"
+0000000100000d06	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000d0b	pushq	$0x1
+0000000100000d0d	popq	%rdi
+0000000100000d0e	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000d13	nopw	%cs:(%rax,%rax)
+_main.cold.16:
+0000000100000d20	pushq	%rbp
+0000000100000d21	movq	%rsp, %rbp
+0000000100000d24	callq	0x100000dce                     ## symbol stub for: ___error
+0000000100000d29	movl	$0x3f, (%rax)
+0000000100000d2f	leaq	0x497(%rip), %rdi               ## literal pool for: "Xcode path"
+0000000100000d36	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000d3b	pushq	$0x1
+0000000100000d3d	popq	%rdi
+0000000100000d3e	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000d43	nopw	%cs:(%rax,%rax)
+_main.cold.17:
+0000000100000d50	pushq	%rbp
+0000000100000d51	movq	%rsp, %rbp
+0000000100000d54	callq	0x100000dce                     ## symbol stub for: ___error
+0000000100000d59	movl	$0x3f, (%rax)
+0000000100000d5f	leaq	0x467(%rip), %rdi               ## literal pool for: "Xcode path"
+0000000100000d66	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000d6b	pushq	$0x1
+0000000100000d6d	popq	%rdi
+0000000100000d6e	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000d73	nopw	%cs:(%rax,%rax)
+_main.cold.18:
+0000000100000d80	pushq	%rbp
+0000000100000d81	movq	%rsp, %rbp
+0000000100000d84	leaq	0xe5(%rip), %rdi                ## literal pool for: "Xcode home"
+0000000100000d8b	callq	0x100000e46                     ## symbol stub for: _perror
+0000000100000d90	pushq	$0x1
+0000000100000d92	popq	%rdi
+0000000100000d93	callq	0x100000e04                     ## symbol stub for: _exit
+0000000100000d98	nopl	(%rax,%rax)
+_main.cold.19:
+0000000100000da0	pushq	%rbp
+0000000100000da1	movq	%rsp, %rbp
+0000000100000da4	movq	0x127d(%rip), %rax              ## literal pool symbol address: ___stderrp
+0000000100000dab	movq	(%rax), %rsi
+0000000100000dae	leaq	0x3d2(%rip), %rdi               ## literal pool for: "Deschide aplica\310\233ia din sesiunea utilizatorului de pe MacBook.\n"
+0000000100000db5	callq	0x100000e16                     ## symbol stub for: _fputs
+0000000100000dba	pushq	$0x1
+0000000100000dbc	popq	%rdi
+0000000100000dbd	callq	0x100000e04                     ## symbol stub for: _exit

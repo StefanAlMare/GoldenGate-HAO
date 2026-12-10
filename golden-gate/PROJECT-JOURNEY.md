@@ -142,7 +142,7 @@ Cached Metal provider removes icon regression; removing WithObserver interpositi
 
 [Core 2 dossier](core2/README.md) · [Chronology](core2/CHRONOLOGY.md) · [Penryn sources](core2/SOURCE-STATUS.md).
 
-**10 December — R4, reported progress:** Wi-Fi, NTFS read-write, development tools and Safari Settings. Safari navigation remains under investigation. [Sources and exact evidence requests](core2/CHECKPOINT-20261210-R4.md).
+**10 December — R122:** Safari navigation recovered through Metal precompilation (96/96 reported), JIT re-enabled, CoreWiFi/CoreSpotlight restored. C2-L1/R6G prepared, not installed. [Sources and evidence](core2/archive/source-review/R6-R122/README.md).
 
 ## Photo gallery
 

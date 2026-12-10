@@ -13,3 +13,5 @@ R4 reports recovered Wi-Fi, NTFS read-write, xcrun/clang and Xcode launcher, and
 **One drive. One OpenCore. Multiple operating systems.** Golden Gate was installed exclusively on the former Backup partition in its own APFS container, beside existing macOS Tahoe on the same physical drive. The R3 installation checks report that the other partitions were retained; the owner confirms the shared OpenCore boot environment. This is not a full-disk restore. A separate volume group inside an existing shared APFS container is still a distinct, unqualified installer target.
 
 [Physical desktop screenshot](../../core2/evidence/README.md) · [Installation layout](../../core2/INSTALLATION-LAYOUT.md).
+
+**R122 status:** Wi-Fi recovered with SimpleBCM, implementation withheld; Safari and JIT recovered in the reported scope. Camera USB, Weather/Metal compiler, Find My, native Intel Swift toolchain, remaining ARM64 apps, full filesystem/recovery acceptance and reproducible fresh install remain open. R6G/C2-L1 prepared, not installed. Raw R6 receipts remain to be recovered; no independent rerun. [Dossier](../../core2/archive/source-review/R6-R122/README.md).

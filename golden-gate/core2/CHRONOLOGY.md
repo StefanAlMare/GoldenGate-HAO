@@ -50,3 +50,19 @@ No independent reproduction PASS is assigned solely from the handover.
 | 2026-12-10 03:56 | SOURCE-CLOSURE R2 / R85 | Producers and receipts recovered; 54 issues/22 historical recipes; inconsistent active manifest, editorial reconciliation. |
 
 [R2 source and evidence dossier](archive/source-review/R4-closure-r2/README.md). No probe promoted to active repair; no complete reproduction claim.
+
+## R6/R6.1 — R122, 10 December
+
+| EET time | Stage | Reported result / limit |
+|---|---|---|
+| 09:51–11:04 | GG-C2-53/54 | Genuine Xgc precompile/reuse; 29/29 then 96/96 pipelines reported. |
+| 11:26 | PATCH-023 | PCQ agent reported installed. |
+| 12:20–12:37 | PATCH-024/025/026 | r3 adapter and CoreWiFi/CoreSpotlight layers reported working. |
+| 12:33 | PATCH-027 | Temporary hybridsearchd configuration, not structural repair. |
+| 13:47 | PATCH-028 | R6F/JSC-AVX; JIT enabled, PATCH-016 withdrawn, 2/2 tests reported. |
+| 14:40 | PATCH-029 | C2-L1 built, not installed. |
+| 15:24 | GG-C2-68 | C/C++/ObjC reported working; Swift slow, probe stopped. |
+| 15:39 | GG-C2-51 | Active NTFS Portfile and GoldenGateStart documentary receipt recovered. |
+| R122 | Register | 54 issues, 29 historical recipes, 24 active/integrated, 26 probes. |
+
+[R122 dossier](archive/source-review/R6-R122/README.md). Raw R6 receipts not yet available. No automatic qualification.

@@ -128,3 +128,5 @@ Prima ediție nu este exhaustivă. Nicio contribuție executabilă externă nou�
 ## Pachete hardware pentru installer
 
 [18 module și două profile sursă](packages/README.ro.md) · [Manifest structurat](packages/PACKAGES.json). Referințele sunt verificate, dar nu autorizează instalarea automată.
+
+**CORE2 R122:** [surse și dovezi actualizate](../core2/archive/source-review/R6-R122/README.ro.md). Safari și JIT recuperate delimitat; R6G neinstalat. Fără publicare EFI/SimpleBCM.

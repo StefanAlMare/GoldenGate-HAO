@@ -50,3 +50,19 @@ Nicio bifă de reproducere independentă nu este acordată exclusiv pe baza pred
 | 2026-12-10 03:56 | SOURCE-CLOSURE R2 / R85 | Producători și bonuri recuperate, registru 54 probleme/22 rețete istorice; manifest activ inconsistent, reconciliere editorială. |
 
 [Dosar R2 cu fișiere și dovezi](archive/source-review/R4-closure-r2/README.ro.md). Nu promovăm o probă la patch activ și nu declarăm reproducerea integrală.
+
+## R6/R6.1 — R122, 10 decembrie
+
+| Ora EET | Etapă | Rezultat raportat / limită |
+|---|---|---|
+| 09:51–11:04 | GG-C2-53/54 | Precompilare Xgc reală și reutilizare; 29/29 apoi 96/96 pipeline-uri raportate. |
+| 11:26 | PATCH-023 | Agent PCQ instalat, raportat. |
+| 12:20–12:37 | PATCH-024/025/026 | Adaptor r3 și straturi CoreWiFi/CoreSpotlight, raportate funcționale. |
+| 12:33 | PATCH-027 | Configurare temporară hybridsearchd, nu reparație structurală. |
+| 13:47 | PATCH-028 | R6F/JSC-AVX; JIT reactivat, PATCH-016 retras, 2/2 teste raportate. |
+| 14:40 | PATCH-029 | C2-L1 construit, neinstalat. |
+| 15:24 | GG-C2-68 | C/C++/ObjC raportate funcționale; Swift lent, probă oprită. |
+| 15:39 | GG-C2-51 | Portfile NTFS activ și GoldenGateStart recuperate documentar. |
+| R122 | Registru | 54 probleme, 29 rețete istorice, 24 active/integrate, 26 probe. |
+
+[Dosar R122](archive/source-review/R6-R122/README.ro.md). Bonurile brute R6 nu sunt încă disponibile. Nicio calificare automată.

@@ -13,3 +13,5 @@ R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și lansatorului 
 **Un disc. Un OpenCore. Mai multe sisteme de operare.** Golden Gate a fost instalat exclusiv pe fosta partiție Backup, în containerul APFS propriu, lângă macOS Tahoe existent pe același disc fizic. Verificările R3 raportează conservarea celorlalte partiții; proprietarul confirmă mediul de pornire OpenCore comun. Nu este o restaurare a întregului disc. Un grup de volume separat într-un container APFS existent rămâne o destinație distinctă, necalificată încă.
 
 [Captură fizică](../../core2/evidence/README.ro.md) · [Topologie](../../core2/INSTALLATION-LAYOUT.ro.md).
+
+**Stare R122:** Wi-Fi recuperat cu SimpleBCM, implementare nepublicată; Safari și JIT recuperate în domeniul raportat. Camera USB, Vremea/compilatorul Metal, Find My, toolchain Swift nativ Intel, aplicațiile ARM64 restante, acceptanța filesystem/recuperare și instalarea reproductibilă rămân deschise. R6G/C2-L1 pregătite, neinstalate. Bonurile brute R6 rămân de recuperat; fără retest independent. [Dosar](../../core2/archive/source-review/R6-R122/README.ro.md).

@@ -21,13 +21,13 @@ Colecțiile de kernel (KC) se refac în jurul kernelului Darwin 27, cu `kmutil` 
 | Componente GG native | Build E | aceleași | curate pentru Penryn (inventarul C2-05) |
 | Suprapunere OCLP | MacBookPro9,1 (HD4000 + GT 650M Kepler) | profil nou P5Q: GTX 780 Ti Kepler GK110B, fără HD4000/GMUX | de scris |
 | Automount | NTFS și exFAT `ro,noauto` (lecția Setup Assistant) | NTFS Win, Windows Recovery, Linux, exFAT: `ro,noauto` după UUID | de scris |
-| MouSSE, telemetrap, CryptexFixup | în EFI | în EFI-ul lui Alex | trebuie să se încarce și sub Darwin 27 (MaxKernel) |
+[Owner-only boot-layer details withheld under R122 publication policy.]
 | CPUID | nefalsificat | nefalsificat | cerință P7/P8 |
 
 ## Etape
 **A. Laborator, pe iMac (nu atinge P5Q).** Descărcarea instalatorului 25G429 și a KDK-ului 25G429. Rândurile `inputs/25G429` și profilul P5Q. Construirea imaginii în VM. Scanarea ISA a tuturor binarelor x86_64 din imagine (poarta sistemică: nimic SSE4.2/POPCNT/AVX negardat). Raport.
 
-**B. EFI (rămâne la Alex).** Am nevoie de o copie a config.plist-ului OpenCore de pe P5Q (o dă Alex; nu montez EFI). Verific doar dacă patch-urile de kernel și kexturile injectate (MouSSE, telemetrap, CryptexFixup, Kepler) au MaxKernel care acoperă Darwin 27. Ce trebuie schimbat i-l spun; editează el.
+[Owner-only boot-layer details withheld under R122 publication policy.]
 
 **C. Scrierea pe disc (confirmare separată, cu comanda exactă).** Propunere: partiția `disk0s6` exFAT „Backup” (246 GB, ~14 MB folosiți) refăcută ca un container APFS separat. Containerul Tahoe `disk1`, NTFS, Linux și EFI rămân neatinse. Alternativă: un SSD extern pe USB, ca pe MBP91.
 
@@ -40,3 +40,6 @@ Intrarea Tahoe în meniul OpenCore rămâne. Dacă Golden nu pornește, se alege
 - că kernelul Darwin 27 pornește pe Q9300;
 - că Kepler GK110B are accelerare sub Darwin 27 (C2-07);
 - aplicațiile grafice sub HAO.
+
+
+> R122 publication note: owner-controlled boot-layer details withheld from this historical public copy. Current state: R6/R122; this is not the original private receipt.

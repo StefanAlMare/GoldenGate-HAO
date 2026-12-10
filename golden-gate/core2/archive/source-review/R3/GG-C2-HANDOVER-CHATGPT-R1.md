@@ -69,7 +69,7 @@ De la: Claude (implementare) · 08.12.2026, ~19:40 (ora României) · eticheta *
 - **Kernelul Darwin 27, KC-ul Golden și HaoExec pe Penryn**: NOT_VERIFIED.
 - **Modulele Kepler Build E pe GK110B**: NOT_TESTED. Sunt dovedite doar pe GK107, în dual-GPU.
 - **Componentele GG native recompilate pentru Penryn**: nefăcute (GG-C2-ISS-007).
-- **Date de inventar necolectate:** revizia plăcii, versiunea BIOS, `config.plist` OpenCore (EFI al proprietarului, necitit), tipul de firmware și legătura PCIe sub sarcină.
+[Owner-only boot-layer details withheld under R122 publication policy.]
 - **Sursa publică a commitului 980aaf25**: inexistentă, deci nu poate fi fundație.
 
 ## 5. Diferențele Penryn față de HAO
@@ -158,3 +158,6 @@ ssh USER@REDACTED_HOST 'bash -s' < /Users/REDACTED/Desktop/Golden/GG-CORE2/C2-02
 ## Livrabile (în `GG-CORE2/`)
 
 `GG-C2-HARDWARE-INVENTORY.md`, `GG-C2-HARDWARE-PROFILE.json`, `GG-C2-CPU-COMPATIBILITY.md`, `GG-C2-HAO-SOURCE-AUDIT.md`, `GG-C2-FEASIBILITY-REPORT.md`, `GG-C2-PATCH-REGISTRY.json`, `GG-C2-NEXT-ACTION.md`, `LESSONS-FROM-MBP91.md`, `README.md` (cu regula R-C2-01), plus `C2-02/patches/GG-C2-HAO-PROFILE-PENRYN-P1.diff`.
+
+
+> R122 publication note: owner-controlled boot-layer details withheld from this historical public copy. Current state: R6/R122; this is not the original private receipt.

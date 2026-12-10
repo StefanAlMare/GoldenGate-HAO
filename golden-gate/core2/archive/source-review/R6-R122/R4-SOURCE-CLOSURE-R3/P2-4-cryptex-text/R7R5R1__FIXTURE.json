@@ -1,0 +1,103 @@
+{
+ "raw": {
+  "system-entities": [
+   {
+    "dev-entry": "/dev/disk14",
+    "potentially-mountable": false
+   }
+  ]
+ },
+ "mounted": {
+  "system-entities": [
+   {
+    "dev-entry": "/dev/disk14",
+    "potentially-mountable": false
+   },
+   {
+    "content-hint": "41504653-0000-11AA-AA11-00306543ECAC",
+    "dev-entry": "/dev/disk15s1",
+    "mount-point": "/private/fixture/mounted",
+    "potentially-mountable": true,
+    "unmapped-content-hint": "41504653-0000-11AA-AA11-00306543ECAC",
+    "volume-kind": "apfs"
+   },
+   {
+    "content-hint": "EF57347C-0000-11AA-AA11-00306543ECAC",
+    "dev-entry": "/dev/disk15",
+    "potentially-mountable": false,
+    "unmapped-content-hint": "EF57347C-0000-11AA-AA11-00306543ECAC"
+   }
+  ]
+ },
+ "live": {
+  "autodiskmount": true,
+  "blockcount": 65415168,
+  "blocksize": 512,
+  "diskimages2": false,
+  "hdid-pid": 68707,
+  "icon-path": "/System/Library/PrivateFrameworks/DiskImages.framework/Resources/CDiskImage.icns",
+  "image-encrypted": false,
+  "image-path": "/private/fixture/os.dmg",
+  "image-type": "citire/scriere",
+  "owner-uid": 0,
+  "removable": true,
+  "system-entities": [
+   {
+    "content-hint": "",
+    "dev-entry": "/dev/disk14"
+   },
+   {
+    "content-hint": "EF57347C-0000-11AA-AA11-00306543ECAC",
+    "dev-entry": "/dev/disk15"
+   },
+   {
+    "content-hint": "41504653-0000-11AA-AA11-00306543ECAC",
+    "dev-entry": "/dev/disk15s1",
+    "mount-point": "/private/fixture/mounted"
+   }
+  ],
+  "writeable": true
+ },
+ "apfs": {
+  "Containers": [
+   {
+    "APFSContainerUUID": "DA6014C4-314B-4476-AB99-14EF82C596DD",
+    "CapacityCeiling": 33492566016,
+    "CapacityFree": 33414070272,
+    "ContainerReference": "disk15",
+    "DesignatedPhysicalStore": "disk14",
+    "PhysicalStores": [
+     {
+      "DeviceIdentifier": "disk14",
+      "Size": 33492566016
+     }
+    ],
+    "Volumes": [
+     {
+      "APFSVolumeUUID": "83D23334-8BCC-41A3-BD0C-3E1AB8D4E220",
+      "CapacityInUse": 28672,
+      "CapacityQuota": 0,
+      "CapacityReserve": 0,
+      "CryptoMigrationOn": false,
+      "DeviceIdentifier": "disk15s1",
+      "Encryption": false,
+      "FileVault": false,
+      "Locked": false,
+      "Name": "FizzB26B131.arm64eSystemCryptex",
+      "Roles": []
+     }
+    ]
+   }
+  ]
+ },
+ "rawinfo": {
+  "DeviceIdentifier": "disk14",
+  "DeviceNode": "/dev/disk14",
+  "VirtualOrPhysical": "Virtual",
+  "BusProtocol": "Disk Image",
+  "WholeDisk": true,
+  "Internal": false,
+  "Size": 33492566016,
+  "Writable": true
+ }
+}

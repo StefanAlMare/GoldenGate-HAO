@@ -25,7 +25,7 @@ The already verified upstream e0422273 runtime archive from the R3 export was ex
 
 All 36 changed-file preimages and postimages match the Git blob prefixes in the patches. P1–P3 are historical cumulative checkpoints, not additional patches to apply over P5. The [independent receipt](SOURCE-PATCH-VERIFICATION.txt) and [reconstructed source manifest](CORE2-PENRYN-SOURCE.manifest) permit source inspection. The original local Git object graph and authoritative full-tree manifest were not supplied; exact local commit or binary reproduction is not claimed.
 
-[WindowServer scheduler sources](archive/source-review/R3/C2-06/E0/ws-scheduler/) and [verified delta](archive/source-review/CORE2-WINDOWSERVER-SCHEDULER-DELTA.diff) are for study. The [USB low-DMA fragment](archive/source-review/R3/C2-06/E0/kit/GG-C2-12-USB-LOWDMA.fragment.plist) is Darwin 27.2.0-specific, not the owner's EFI and not an automatic activation recipe. The carrier integration involves a load-command adaptation; no Apple carrier binary is redistributed and the specific owner approval is not generalized. Original MIT notices and third-party rights are preserved.
+[WindowServer scheduler sources](archive/source-review/R3/C2-06/E0/ws-scheduler/) and [verified delta](archive/source-review/CORE2-WINDOWSERVER-SCHEDULER-DELTA.diff) are for study. The The startup-layer fragment (withheld) is Darwin 27.2.0-specific, not the owner's EFI and not an automatic activation recipe. The carrier integration involves a load-command adaptation; no Apple carrier binary is redistributed and the specific owner approval is not generalized. Original MIT notices and third-party rights are preserved.
 
 Historical scripts are research records: some contain local selectors, privacy placeholders and disk-writing operations. Do not execute unchanged. General installer qualification and full E0 reproducibility remain open.
 
@@ -40,3 +40,7 @@ Historical scripts are research records: some contain local selectors, privacy p
 ## R2 recovery — registry R85, 10 December 2026
 
 [Source and receipt dossier](archive/source-review/R4-closure-r2/README.md) · [Per-file disposition inventory](archive/source-review/R4-closure-r2/R2-INVENTORY.json) · [Active-manifest reconciliation](archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json). SimpleBCM/XCRUN/LS-SLICE generators, R7R4 producer and selected receipts recovered. LS-SLICE 7+2 adaptations, four SIP-protected apps untouched; NTFS RW post-restart receipt. Registry has 54 issues and 22 historical recipes, not 22 active patches. Safari navigation remains open; capture r1 is a probe, not a repair. No complete reproduction or automatic activation claim.
+
+## R122 — R6/R6.1 recovery
+
+[Sources, evidence and remaining inputs](archive/source-review/R6-R122/README.md) · [Matrix](archive/source-review/R6-R122/CLAIM-EVIDENCE.json) · [Integrity](archive/source-review/R6-R122/PUBLICATION-INTEGRITY.json). 95/95 + 7/7 entries checked. R6 reported results are not a full reproduction. EFI configurations and SimpleBCM implementation are withheld from the current public distribution at the owner's instruction. Historical references are subject to this policy.

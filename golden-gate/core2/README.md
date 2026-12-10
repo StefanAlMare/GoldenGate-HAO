@@ -39,14 +39,15 @@
 
 P8: 52/52; P9: 58/58. These tests were performed on the physical Q9300 **under Tahoe 25G429**, not on the Golden desktop. Selected results and their original log hashes are in the evidence directory. P9 includes interpreter/JIT/AOT, Swift/Objective-C, atomics and native boundary checks, plus cleanup confirmation. The owner confirmed physical Golden boot; Claude R3 reports desktop, login, graphics acceleration, USB 2 and Ethernet/SSH. Full graphics acceptance, sustained workloads, cold-boot/recovery and reproducible fresh install remain unqualified. The separate private Golden diagnostic archive is not included in this publication transfer.
 
-| Working in the reported scope (R4) | Still open |
-|---|---|
-| Boot, login, desktop, reported graphics acceleration, USB 2, Ethernet/SSH | Full graphics, cold boot and recovery qualification |
-| Wi-Fi, NTFS read-write reported recovered | FAT/exFAT/EFI, USB camera |
-| xcrun/clang and Xcode launcher reported recovered; port/Python/pip/Git documented | Full Xcode qualification, remaining ARM64 integration |
-| Safari Settings crash reported removed | Safari navigation, native non-AVX JavaScriptCore JIT (workaround), Terminal and performance |
+| Working in the reported scope (R122) | Still to qualify |
+|:--|:--|
+| Boot, login, desktop, reported graphics acceleration; USB 2, Ethernet/SSH | Full graphics and recovery qualification |
+| Wi-Fi recovered with SimpleBCM; earlier NTFS read-write witness | FAT/exFAT, USB camera; post-upgrade RW witness |
+| Safari navigation recovered in R6, 96/96 pipelines reported; JIT re-enabled | Raw R6 receipts, actual DFG/FTL tier execution and generalized Metal reuse |
+| CoreWiFi/CoreSpotlight restored in R6; C/C++/ObjC reported working for three output types | Native Intel Swift toolchain, remaining ARM64 integration, Find My and Weather |
+| R122: 24 active/integrated recipes out of 29 historical recipes | C2-L1/R6G prepared, not installed |
 
-**10 December, R4:** [sources, evidence and exact recovery inventory](CHECKPOINT-20261210-R4.md). No new recipe is admitted to automatic activation; executor/owner confirmations are distinct from independent reproduction.
+**10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). R6 physical results remain scoped to reported observations; full raw receipts remain to be recovered. No EFI or SimpleBCM implementation is distributed.
 
 **Not production-ready.** The original R3 registry contains stale historical top-level fields; [PROFILE.json](PROFILE.json) and the chronology are a reconciled editorial snapshot, not an installer manifest. Original evidence and source identity must be kept separately.
 
@@ -54,4 +55,4 @@ Credits: lythka (original HAO), StefanAlMare (project and physical validation), 
 
 [Original R3 handover (Romanian historical record)](archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md) · [Source verification](SOURCE-STATUS.md) · [Original R32 register](archive/source-review/R3/GG-C2-PATCH-REGISTRY.json) · [Publication inventory](PUBLICATION-INTEGRITY.json).
 
-**R85 update — 10 December:** [Recovered sources and receipts](archive/source-review/R4-closure-r2/README.md) detail scoped results including post-restart NTFS read-write, XCRUN, FirstLaunch and partial LS-SLICE (7+2 apps, four protected apps untouched). Safari navigation remains open. Received manifest is not installable; the inventory identifies each remaining gap.
+**R85 remains a historical checkpoint.** Its Safari status is superseded by R122.

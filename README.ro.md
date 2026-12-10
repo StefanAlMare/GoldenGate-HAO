@@ -74,11 +74,12 @@ Fiecare etapă păstrează problemele, reparațiile și rezultatele negative în
 | Funcționează în domeniul raportat | Rămâne de calificat |
 |:--|:--|
 | Boot, login, desktop, accelerare grafică raportată; USB 2, Ethernet/SSH | Calificare grafică integrală și recuperare |
-| R4 raportează Wi-Fi și NTFS read-write recuperate | FAT/exFAT/EFI, cameră USB |
-| R4 raportează xcrun/clang și lansator Xcode recuperate; ieșiri MacPorts arhivate | Calificare toolchain integrală, integrarea ARM64 restantă |
-| R4 raportează eliminarea crash-ului Safari Configurări | Navigare Safari, JIT JavaScriptCore nativ fără AVX (workaround aplicat), stare Terminal și performanță |
+| Wi-Fi recuperat cu SimpleBCM; NTFS read-write demonstrat anterior | FAT/exFAT, cameră USB; confirmare RW după upgrade |
+| Safari navigare recuperată în R6, 96/96 pipeline-uri raportate; JIT reactivat | Bonuri brute R6, calificare DFG/FTL și reutilizare generală Metal |
+| CoreWiFi/CoreSpotlight restaurate în R6; C/C++/ObjC raportate funcționale pe trei tipuri de ieșire | Swift nativ Intel, integrarea ARM64 restantă, Find My și Vremea |
+| Registru R122: 24 rețete active/integrate din 29 istorice | C2-L1/R6G pregătite, neinstalate |
 
-**10 decembrie — predarea surselor Core 2 R4.** [Dosarul afirmațiilor, surselor și dovezilor](golden-gate/core2/CHECKPOINT-20261210-R4.ro.md) include referințele exacte și cererile de recuperare. Progresul funcțional raportat nu este acceptanță independentă a reproductibilității.
+**10 decembrie — Core 2 R6/R6.1 (R122).** [Dosarul surselor și dovezilor](golden-gate/core2/archive/source-review/R6-R122/README.ro.md) · [Matricea afirmație–fișiere](golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Rezultatele fizice R6 sunt delimitate la domeniul raportat; bonurile brute sunt încă de recuperat. Nu publicăm EFI sau implementarea SimpleBCM.
 
 Sistem experimental. Nu declarăm un installer general sau reproducerea integrală a tuturor binarelor. [Profil, cronologie, surse și dovezi](golden-gate/core2/README.ro.md) · [Verificarea surselor Penryn](golden-gate/core2/SOURCE-STATUS.ro.md).
 
@@ -159,5 +160,5 @@ Dezvoltarea asistată de AI respectă condițiile serviciilor aplicabile: [Condi
 ---
 <div align="center">
 <strong>Golden Gate — construit pe HAO, pentru a evolua.</strong><br/>
-<sub>Cercetare independentă experimentală. Fără afiliere Apple. Nu distribuim software Apple proprietar, imagini macOS sau EFI personal.</sub>
+<sub>Cercetare independentă experimentală. Fără afiliere Apple. Nu distribuim software Apple proprietar, imagini macOS, configurații EFI sau implementarea SimpleBCM.</sub>
 </div>

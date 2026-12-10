@@ -1,0 +1,146 @@
+{
+  "checkpoint": "R122",
+  "date": "2026-12-10",
+  "source_closure_complete": false,
+  "deployable": false,
+  "automatic_activation": false,
+  "policy": "No project EFI, OpenCore configuration, customized boot-driver payload or SimpleBCM implementation published; only scoped outcomes.",
+  "rows": [
+    {
+      "id": "CPU-PENRYN",
+      "en": "Penryn runtime on Q9300: P9 58/58 under Tahoe, physical Golden boot",
+      "ro": "Runtime Penryn pe Q9300: P9 58/58 sub Tahoe, pornire fizică Golden",
+      "state": "PREVIOUS_PHYSICAL_EVIDENCE",
+      "sources": [
+        "golden-gate/core2/archive/source-review/R4-closure/README.md",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/07-P2-P9/P9-VERDICT-EXCERPT.txt",
+        "golden-gate/core2/evidence/SCREENSHOT-20261209-185259.json"
+      ],
+      "remaining": "Full Golden, cold boot and recovery qualification remain open."
+    },
+    {
+      "id": "WIFI",
+      "en": "Wi-Fi recovered with SimpleBCM adapted for Golden Gate",
+      "ro": "Wi-Fi recuperat cu SimpleBCM adaptat pentru Golden Gate",
+      "state": "OWNER_CONFIRMED_IMPLEMENTATION_WITHHELD",
+      "sources": [],
+      "remaining": "Owner has excluded driver sources, configuration, build artifacts and private receipts from publication. Result only; no public reproduction claim."
+    },
+    {
+      "id": "NTFS",
+      "en": "NTFS read-write witnessed earlier; active ntfs-3g Portfile recovered",
+      "ro": "NTFS read-write demonstrat anterior; Portfile-ul versiunii ntfs-3g active recuperat",
+      "state": "RECEIPT_AND_PORTFILE_VERIFIED",
+      "sources": [
+        "golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-P2-2-NTFS-BON.md",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/04-NTFS/F-R1-corp-rulat.sh",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/08-Bonuri/ISS-041_ISS-049_C2-06_E0_rapoarte_dupa-36-20261210-013836.txt",
+        "golden-gate/build-e/r6e-source/export/data/ntfs-guard-r3/gg-ntfsd.c"
+      ],
+      "remaining": "RW witness is for the earlier version. Current 2026.11.30_0 registry and Portfile hash checked; post-upgrade RW not separately witnessed."
+    },
+    {
+      "id": "SAFARI-PCQ",
+      "en": "Safari navigation recovered by genuine Metal precompilation and cache reuse; 96/96 pipelines reported",
+      "ro": "Navigare Safari recuperată prin precompilare Metal reală și reutilizare; 96/96 pipeline-uri raportate",
+      "state": "OWNER_CONFIRMED_SCOPED_RAW_RECEIPTS_PENDING",
+      "sources": [
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/pcq/gg_pcq.m",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/pcq/gg-pcq-agent.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/pcq/ro.goldengate.pcq.plist",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/pcq/MANIFEST.sha256",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/pipeline-captura/src/Encoder.m",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/pipeline-captura/build.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/precompile/gg_xgc.m",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/precompile/air2metallib.py",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-53-PRECOMPILARE-IMAC.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-54-PASS-IMAC.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-55-PCQ.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-56-R3.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/evidence/R6-RECEIPT-INDEX-EXCERPT.txt",
+        "golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-REPRODUCTIBILITATE-R6.md"
+      ],
+      "remaining": "Recover redacted GG-C2-53/54/55/56 raw logs and build receipts. Exact common input manifest for K1f-bc/K1e/K1f-tg/K1c; captured Apple AIR remains local, hash-only. gg_pcq/gg_xgc code identity reported; exact link flags missing. No global performance claim."
+    },
+    {
+      "id": "COREWIFI-CORESPOTLIGHT",
+      "en": "CoreWiFi and CoreSpotlight compatibility layers restored; zero relevant crashes reported in the observed boot window",
+      "ro": "Straturi CoreWiFi și CoreSpotlight restaurate; zero căderi relevante raportate în fereastra observată",
+      "state": "EXECUTOR_REPORTED_RAW_RECEIPTS_PENDING",
+      "sources": [
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/compat63/gg_macho.c",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/compat63/MANIFEST.sha256",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-63-COMPAT.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-65-VERIFICA-IMAC.sh",
+        "patches/golden-gate-userspace/src/corewifi/corewifi_compat.m",
+        "patches/golden-gate-userspace/src/corewifi/CoreWiFiTahoe.tbd",
+        "patches/golden-gate-corespotlight-compat/build/patch",
+        "patches/golden-gate-corespotlight-compat/src/corespotlight_compat.m",
+        "golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-REPRODUCTIBILITATE-R6.md"
+      ],
+      "remaining": "GG-C2-63/65 redacted physical and byte-identical rebuild receipts; validate exact upstream revisions. hybridsearchd is a temporary configuration, not a structural repair."
+    },
+    {
+      "id": "JSC",
+      "en": "Penryn JSC-AVX repair reported; JIT re-enabled, previous workaround withdrawn",
+      "ro": "Reparație JSC-AVX Penryn raportată; JIT reactivat, workaround retras",
+      "state": "EXECUTOR_REPORTED_RAW_RECEIPTS_PENDING",
+      "sources": [
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/jscavx/gg_jscavx.c",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/jscavx/sursa/gen.py",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/jscavx/sursa/patch.json",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/jscavx/sursa/patch_ios.json",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-66-JSCAVX.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-67-JIT-IMAC.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/R6F/GG-C2-R6F-Construire.command",
+        "golden-gate/core2/archive/source-review/R6-R122/R6F/pack.json",
+        "golden-gate/core2/archive/source-review/R6-R122/R6F/r6f.sha",
+        "golden-gate/build-e/r6e-source/export/tools/r5b/gg_r5b_pack.py"
+      ],
+      "remaining": "GG-C2-66/67 and reconstruction receipts; 2/2 program tests with JIT options enabled are not direct proof of execution of every DFG/FTL tier. Transaction robustness remains open."
+    },
+    {
+      "id": "XCODE-TOOLCHAIN",
+      "en": "C/C++17/Objective-C compilation and execution reported for x86_64, arm64 and universal output; Swift incomplete",
+      "ro": "Compilare și execuție C/C++17/Objective-C raportate pentru x86_64, arm64 și universal; Swift incomplet",
+      "state": "PARTIAL_REPORTED_SOURCE_GAPS",
+      "sources": [
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-68-COMPILARE-IMAC.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit/GG-C2-68-OPRIRE-IMAC.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-P2-5-GOLDENGATESTART.md",
+        "golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-P2-5-GOLDENGATESTART-DEZASAMBLARE.txt",
+        "golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-P2-5-GOLDENGATESTART-SIRURI.txt",
+        "golden-gate/core2/archive/source-review/R4-closure-r2/05-Xcode/GoldenGate-D-Xcode-Launcher-R7.py"
+      ],
+      "remaining": "GG-C2-68 actual matrices/src and nonempty output, native compatible Intel compiler qualification; original GoldenGateStart source unavailable, separately reconstructed source and equivalence needed."
+    },
+    {
+      "id": "C2-L1",
+      "en": "C2-L1 built; 14 patches over Penryn, prepared only",
+      "ro": "C2-L1 construit; 14 patch-uri peste Penryn, numai pregătit",
+      "state": "PREPARED_NOT_INSTALLED",
+      "sources": [
+        "golden-gate/core2/archive/source-review/R6-R122/R6G/C2-L1-peste-9518510.diff",
+        "golden-gate/core2/archive/source-review/R6-R122/R6G/C2-L1-serie.txt",
+        "golden-gate/core2/archive/source-review/R6-R122/R6G/build-c2l1.sha256",
+        "golden-gate/core2/archive/source-review/R6-R122/R6G/kit/GG-C2-69-L1-CALIFICARE-IMAC.sh",
+        "golden-gate/core2/archive/source-review/R6-R122/R6G/GG-C2-R6G-STUDIU.md",
+        "golden-gate/core2/archive/source-review/R3/C2-01/shim/gg_c2_sdk26_shim.h"
+      ],
+      "remaining": "Exact tree/build/ISA receipts, GG-C2-69 private physical qualification. Do not mark installed. R6G camera, Weather, Find My remain open."
+    },
+    {
+      "id": "CLOSURE-R122",
+      "en": "R122 explicit state reconciliation; 24 active of 29 historical recipes",
+      "ro": "R122 reconciliere prin stări explicite; 24 active din 29 rețete istorice",
+      "state": "REGISTRY_ACTIVE_ID_SET_VERIFIED",
+      "sources": [
+        "golden-gate/core2/archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
+        "golden-gate/core2/archive/source-review/R6-R122/PUBLICATION-INTEGRITY.json",
+        "golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/active_manifest.py",
+        "golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/P2-4-cryptex-text/INDEX.txt"
+      ],
+      "remaining": "Private original registry is not redistributed; the original generator is archived for review, not runnable against the public projection. LS-SLICE stub ISA receipt from R5 absent. Full reproducibility remains open."
+    }
+  ]
+}

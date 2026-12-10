@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "platform": "GG-PC-P5Q-Q9300-GTX780Ti",
-  "checkpoint": "2026-12-10T03:56:55+02:00",
-  "source": "archive/source-review/R4-closure-r2/RECEIVED-REPORT.ro.md",
-  "historical_registry": "archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json",
+  "checkpoint": "2026-12-10",
+  "source": "archive/source-review/R6-R122/README.md",
+  "historical_registry": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
   "raw_registry_counts": {
     "issues": 54,
-    "historical_recipes": 22,
-    "raw_active_manifest_rows": 11,
-    "reported_applied_or_embedded_ids": 19,
-    "note": "19 historical IDs, not independent deployable modules; 8 omitted from raw active manifest; reconcile historical status"
+    "historical_recipes": 29,
+    "active_or_embedded_recipe_ids": 24,
+    "probes": 26,
+    "note": "R122 explicit state set verified, not deployable module count"
   },
   "automatic_activation": false,
   "deployable": false,
-  "scope": "R85 source-recovery checkpoint; selected receipts read; not an installation manifest or independent reproduction",
+  "scope": "R122 public editorial state; R6 source audit, reported physical results and separate remaining receipts",
   "issues": [
     {
       "id": "GG-C2-ISS-001",
@@ -57,38 +57,39 @@
     },
     {
       "id": "GG-C2-ISS-037",
-      "status": "OWNER_CONFIRMED_POST_CHANGE_RECEIPT_PENDING",
+      "status": "OWNER_CONFIRMED_SIMPLEBCM_IMPLEMENTATION_WITHHELD",
       "title": {
         "en": "Wi-Fi via SimpleBCM",
         "ro": "Wi-Fi prin SimpleBCM"
       },
-      "evidence": "R4-CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-038",
-      "status": "NTFS_RW_POST_RESTART_RECEIPT_FAT_EXFAT_EFI_OPEN",
+      "status": "EARLIER_NTFS_RW_RECEIPT_CURRENT_PORTFILE_VERIFIED",
       "title": {
         "en": "NTFS read-write reported; other filesystem qualification open",
         "ro": "NTFS read-write raportat; celelalte filesystem necalificate"
       },
-      "evidence": "R4-CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-039",
-      "status": "WORKAROUND_RECEIPT_PASS_NATIVE_JIT_OPEN",
+      "status": "R6F_JIT_REENABLED_REPORTED_TIER_PROOF_OPEN",
       "title": {
-        "en": "JSC JIT disabled as workaround; native non-AVX JIT open",
-        "ro": "JIT JSC dezactivat ca workaround; JIT nativ non-AVX deschis"
+        "en": "JSC JIT re-enabled; actual tier execution qualification open",
+        "ro": "JIT JSC reactivat; calificarea nivelurilor de execuție rămâne deschisă"
       },
-      "evidence": "R4-CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-040",
-      "status": "OPEN",
+      "status": "PARTIAL_COREWIFI_CORESPOTLIGHT_REPORTED_FIND_MY_OPEN",
       "title": {
         "en": "Performance and indexing",
         "ro": "Performanță și indexare"
-      }
+      },
+      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-041",
@@ -119,12 +120,12 @@
     },
     {
       "id": "GG-C2-ISS-045",
-      "status": "XCRUN_INSTALL_RECEIPT_PASS_COMPILER_REPORTED",
+      "status": "C_CPP_OBJC_REPORTED_SWIFT_TOOLCHAIN_OPEN",
       "title": {
         "en": "xcrun and clang reported working",
         "ro": "xcrun și clang raportate funcționale"
       },
-      "evidence": "R4-CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-046",
@@ -191,21 +192,21 @@
     },
     {
       "id": "GG-C2-ISS-053",
-      "status": "PROJECTION_FIRSTLAUNCH_RECEIPTS_PASS_ORIGINAL_LAUNCHER_SOURCE_OPEN",
+      "status": "LAUNCHER_CONTRACT_AND_DISASSEMBLY_RECOVERED_ORIGINAL_SOURCE_OPEN",
       "title": {
         "en": "Xcode launcher reported working",
         "ro": "Lansator Xcode raportat funcțional"
       },
-      "evidence": "R4-CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-054",
-      "status": "OPEN_XGC_REPORTED_CAPTURE_R1_INSTALLED_NO_REUSE_PROOF",
+      "status": "SCOPED_OWNER_CONFIRMED_REPORTED_96_OF_96_RAW_RECEIPTS_PENDING",
       "title": {
-        "en": "Safari navigation GPUProcess termination loop",
-        "ro": "Navigare Safari, buclă terminare GPUProcess"
+        "en": "Safari navigation recovered in reported scope via genuine precompile/reuse",
+        "ro": "Navigare Safari recuperată delimitat prin precompilare/reutilizare reală"
       },
-      "evidence": "R4-CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
     }
   ],
   "recipe_states": {
@@ -220,13 +221,20 @@
     "013": "dyld symlink applied as reported",
     "014": "XCRUN stubs applied as reported; Apple-file exception",
     "015": "HOLD not installed",
-    "016": "temporary JSC no-JIT workaround",
+    "016": "withdrawn; superseded by R6F JSC-AVX",
     "017": "withdrawn",
     "018": "MacPorts account repair reported",
     "019": "Xcode launcher reported",
     "020": "transaction receipt PASS; navigation open",
     "021": "unified-log strings reported applied",
-    "022": "suspended GG-C2-45; not installed"
+    "022": "suspended GG-C2-45; not installed",
+    "023": "PCQ active as reported",
+    "024": "Kepler r3 active as reported",
+    "025": "CoreWiFi compat active as reported",
+    "026": "CoreSpotlight compat active as reported",
+    "027": "temporary configuration, not structural repair",
+    "028": "JSC-AVX active as reported; actual tier proof open",
+    "029": "C2-L1 prepared, not installed"
   },
   "supplemental_owner_evidence": {
     "captured": "2026-12-09T18:52:59+02:00",
@@ -244,12 +252,7 @@
     },
     "screenshot": "evidence/SCREENSHOT-20261209-185259.json"
   },
-  "claim_evidence": "R4-CLAIM-EVIDENCE.json",
+  "claim_evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json",
   "recovery_requests": "CHECKPOINT-20261210-R4.md",
-  "active_manifest_review": "archive/source-review/R4-closure-r2/09-Registru/R85-STATE-RECONCILIATION.json",
-  "active_probe": {
-    "id": "GG-C2-PROBA-47",
-    "status": "R1 install receipt PASS; r2 reported prepared; actual r2 readback not supplied",
-    "artifact": "cd1de901"
-  }
+  "active_manifest_review": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json"
 }

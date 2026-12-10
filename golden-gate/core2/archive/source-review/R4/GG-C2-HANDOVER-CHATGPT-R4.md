@@ -15,11 +15,11 @@ Rapoartele brute sunt separat, în `GG-C2-HANDOVER-R4-DOVEZI-PRIVATE.zip`. Conț
 
 | Problemă | Ce s-a făcut | Rețetă / script | Stare |
 |---|---|---|---|
-| ISS-037 Wi-Fi | SimpleBCM MBP91 5544E0D3 pus de USER în EFI | (EFI USER) | CONFIRMAT 09.12 19:42 |
+Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.
 | ISS-045 xcrun/clang | Stub-uri HAO pe xcrun, ar, actool (MBP91 XCRUN-HAO R5); snapshot 95419F34 | PATCH-014, `GG-C2-20-XCRUN*` | CONFIRMAT 20:22 |
 | ISS-044 aplicații doar-arm64 | Felia x86_64 HAO (LS-SLICE r2b) pe Data; lansatorul revendică tipurile Xcode | PATCH-012, `GG-C2-16`, `GG-C2-21` | --apply PASS 20:22; 4 binare cu flag SIP rămân pentru GG-C2-22 |
 | ISS-046 mesajul dyld „open() failed due to 2” | Legătura Rosetta→OS dyld în Preboot | PATCH-013, `GG-C2-17-EXTRA` | CONFIRMAT după repornire |
-| ISS-038 discuri | F-R1, garda NTFS r3, gg-ntfsd r3; ntfs-3g din MacPorts; macfuse.kext în EFI (USER) | PATCH-010, `GG-C2-12`, `GG-C2-17` | CONFIRMAT: Win montat read-write (USER, 10.12) |
+[Owner-only boot-layer details withheld under R122 publication policy.]
 | ISS-039 JIT JSC emite AVX | `JSC_useJIT=false` și `JSC_useRegExpJIT=false` în domeniile gui/sistem, fără CPUID fals | PATCH-016, `GG-C2-24*` | APLICAT 22:30 |
 | ISS-047 Open Core Configurator blocat | Efect al PATCH-016 + cache-ul de shadere după prima compilare | — | CONFIRMAT de USER 22:35 |
 | ISS-051 întârziere la clic în meniu | Cauza: AppleMonitorCenter (aplicație terță, event tap) | fără patch | CONFIRMAT de USER |
@@ -68,7 +68,7 @@ Photo Booth vede camera, dar imaginea e neagră. `com.apple.cmio.registerassista
 
 ## 4. Reguli în vigoare
 
-- EFI-ul e al lui USER. Nu se modifică Tahoe, discul MBP91, OCLP sau PatcherSupportPkg. Nu se falsifică CPUID.
+[Owner-only boot-layer details withheld under R122 publication policy.]
 - Fără intervenții în Reducere transparență și Reducere mișcare (decizia lui USER).
 - Comenzile se dau una câte una, numerotate, din Terminal pe iMac (`*-IMAC.sh`). Fără probe inutile.
 - Pe țintă nu rămân urme (R-C2-01). Fiecare modificare are copie de rezervă și `--revert`.
@@ -88,3 +88,6 @@ Nu sunt incluse:
 - EFI-ul lui USER.
 
 Ce e în pachetul privat de dovezi: rapoartele brute din `C2-06/E0/rapoarte/` începând de la R3.
+
+
+> R122 publication note: owner-controlled boot-layer details withheld from this historical public copy. Current state: R6/R122; this is not the original private receipt.

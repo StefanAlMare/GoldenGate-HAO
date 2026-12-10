@@ -102,8 +102,8 @@
     "boot": "OpenCore REL-109 (2026-11-08) from disk0s1 EFI on ICH10 SATA; firmware type NOT_VERIFIED (legacy BIOS board)",
     "smbios": "MacPro7,1 (Mac-27AD2F918AE68F61), manufacturer Acidanthera",
     "memory": "8 GB DDR2 (4 x 2 GB, reported 1003 MHz); banks 4-11 are 1 MB SMBIOS placeholders",
-    "boot_args": "-v keepsyms=1 debug=0x100 -nomt_core -lilubetaall alcid=7 shda-lang=ro ipc_control_port_options=0",
-    "csr_active_config": "0x00000803",
+    "boot_args": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+    "csr_active_config": "[Owner-only boot-layer details withheld under R122 publication policy.]",
     "sip": "custom (kext signing, fs protections off)",
     "authenticated_root": "disabled"
   },
@@ -183,7 +183,7 @@
       "WhateverGreen 1.7.2",
       "AppleALC 1.9.9",
       "SimpleHDA 1.0.2",
-      "SimpleBCM 1.2.1",
+      "Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.",
       "RestrictEvents 1.1.7",
       "FeatureUnlock 1.1.9",
       "BlueToolFixup 2.7.2",
@@ -222,7 +222,7 @@
   "not_collected": [
     "board revision",
     "BIOS version/date",
-    "OpenCore config.plist (EFI owner-only)",
+    "[Owner-only boot-layer details withheld under R122 publication policy.]",
     "firmware type confirmation (legacy vs UEFI)",
     "PCIe link at load"
   ],
@@ -241,9 +241,9 @@
     "smbios": "MacPro7,1",
     "state": {
       "login": "MERGE (din 13:55)",
-      "usb2": "MERGE cu PATCH-009 (OC Kernel→Patch LOWDMA, fără VT-d pe P45)",
+      "usb2": "[Owner-only boot-layer details withheld under R122 publication policy.]",
       "ethernet": "MERGE (SSH <IP-LAN>)",
-      "wifi": "NU (BCM94360 14e4:43a0 după PLX; AppleBCMWLAN dext ia placa; SimpleBCM în EFI de verificat)",
+      "wifi": "Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.",
       "fs_fat_exfat_ntfs": "NU (fix pregătit, amânat)",
       "terminal": "se blochează la pornire",
       "safari": "cade la Configurări (arhivă Metal)",
@@ -251,8 +251,8 @@
       "performanta": "lent (indexare primă pornire, cloudd/findmy, 8 GB)"
     },
     "usb_external": "SSD 128 GB USB APFS (macOS / macOS - Data) cu Xcode 27.2 + MacPorts, sursă pentru GG-C2-15",
-    "ntfs": "MERGE 09.12 21:51: Win disk0s3 read-write prin ntfs-3g (MacPorts) + macFUSE 5.5.0 (kext în EFI) + gg-ntfsd r3",
-    "wifi": "MERGE 09.12 19:42: Fenvi BCM94360 prin SimpleBCM build MBP91 5544E0D3",
+    "ntfs": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+    "wifi": "Wi-Fi via SimpleBCM adapted for Golden Gate; historical implementation details withheld.",
     "compilare": "MERGE 09.12 20:22: xcrun/clang prin stub HAO (PATCH-014), Xcode lansator OK",
     "xcode_lansator": "MERGE, confirmat de Alex 10.12 00:03 (lansator + acord + pachete + Locations)",
     "cryptex": "R6E a7708f62 (os+clone), libhao_identity r5e 208e1ed1 (PATCH-020, 10.12 01:27)",
@@ -260,5 +260,6 @@
     "jurnal": "șiruri dsc 65AAF8BC… instalate (PATCH-021)"
   },
   "dma_note": "P45/ICH10R fără VT-d: Darwin 27 nu mai are vm_lopage; alocările ≤4 GB pentru EHCI cer PATCH-009",
-  "usb": "ICH10 EHCI/UHCI merge în Golden cu PATCH-009 (OC Kernel→Patch LOWDMA, confirmat 09.12 16:47); FL1100 XHCI funcționează."
+  "usb": "[Owner-only boot-layer details withheld under R122 publication policy.]",
+  "publication_policy": "R122: historical public copy with owner-controlled boot-layer details withheld; not the original private receipt."
 }
