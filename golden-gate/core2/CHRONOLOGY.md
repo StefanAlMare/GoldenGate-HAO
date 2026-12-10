@@ -66,3 +66,15 @@ No independent reproduction PASS is assigned solely from the handover.
 | R122 | Register | 54 issues, 29 historical recipes, 24 active/integrated, 26 probes. |
 
 [R122 dossier](archive/source-review/R6-R122/README.md). Raw R6 receipts not yet available. No automatic qualification.
+
+## R6.2 / R7 and later R163 — 10 December
+
+| Time (EET) | Record | Scope |
+|---|---|---|
+| 15:36–15:43 | GG-C2-69 | C2-L1 18 PASS / 0 FAIL / 1 INFO; recovered receipt. |
+| 16:44 | GG-C2-70 r2 | R6G / C2-L1 / r5g installation PASS reported. |
+| 17:02 | GG-C2-71 | 14/0 reported; Weather and Photo Booth alive for 60 s, camera image unverified. |
+| 22:14 | GG-C2-84 | R163 records owner-reported Swift Command Line Tool build 29.7 s after login; raw log pending. |
+| 23:08 onward | R163 | Preview abort attributed outside libhao; Kepler placement heap limit. R6H/C2-L3 and R6H-S4 candidates not installed in available evidence. |
+
+[Recovered dossier](archive/source-review/R6.2-R7-recovery/README.md) · [R163 public projection](archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). 57 issues, 30 historical recipe IDs, 23 active/integrated, 48 probes in R163; not a compatibility percentage. R122 remains historical. No universal installer or physical rollback qualification.

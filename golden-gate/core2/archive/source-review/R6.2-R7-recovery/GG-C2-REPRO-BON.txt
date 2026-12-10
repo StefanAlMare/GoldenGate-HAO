@@ -1,0 +1,40 @@
+# GG-C2-REPRO-BON · 2026-12-10 15:55:43 · iMac 26.7.3 · Apple clang version 21.0.0 (clang-2100.1.1.101) · SDK 26.5
+## 1. libGGKeplerFramebuffer (PATCH-024 r3; cap2; cap1) · build.sh (rețeta K1f-bc), copie în director temporar
+sursa src/Encoder.m fa2e76e522c7653f5954b6dda5520a9900a086de6d0ba7c3500e4ff9f792f1eb
+  martor: baza refăcută: d971300d7185b7b5 (E0 = 57b07924b3696b8d)
+libGGKeplerFramebuffer-pcq3  livrat f407c800c81a7081049e0de9133d93d0b01786a47400ef973716d4676436bf63
+                             refăcut f407c800c81a7081049e0de9133d93d0b01786a47400ef973716d4676436bf63  => IDENTIC (octet)
+sursa src/Encoder.cap2.m 6f9e43cf9abca4f86de533c04db6e4839bcc9c11ed2515223078ddbff642b08c
+  martor: baza refăcută: d971300d7185b7b5 (E0 = 57b07924b3696b8d)
+libGGKeplerFramebuffer-cap2  livrat 60dd2bdccf3ff4255c1df0820ba36fe92da36716be58d57dbcf4ba3eff008f68
+                             refăcut 60dd2bdccf3ff4255c1df0820ba36fe92da36716be58d57dbcf4ba3eff008f68  => IDENTIC (octet)
+sursa src/Encoder.cap1.m 34c692b66643fc003ed9742d7e2a000afc069002ee0b10a1eb895031b411e8a0
+  martor: baza refăcută: d971300d7185b7b5 (E0 = 57b07924b3696b8d)
+libGGKeplerFramebuffer-cap1  livrat cd1de90115abef77c7556cd310caff9683e67e69b30122d67f52f1a556fe3189
+                             refăcut cd1de90115abef77c7556cd310caff9683e67e69b30122d67f52f1a556fe3189  => IDENTIC (octet)
+## 2. corewifi_compat.dylib (PATCH-025) · hao-patcher 6bd75aa
+sursa corewifi_compat.m f42c6de8d9c445ea1121cbd8ac8ef3e59064065b4ed31d0694d035b93bbacc21 · CoreWiFiTahoe.tbd 5d7c7ee70323349e27e6e076dd0af4a63ed050c177378b4765a2f3b75e2c5a56
+corewifi_compat.dylib        livrat 9ba1cc660485d9470f41a61fb613564e5f4b005e815c819018c492501e1270bb
+                             refăcut 9ba1cc660485d9470f41a61fb613564e5f4b005e815c819018c492501e1270bb  => IDENTIC (octet)
+## 3. corespotlight_compat.dylib (PATCH-026) · golden-gate-corespotlight-compat
+corespotlight_compat.dylib   livrat d95d380dcbcfc9c8c4ef5676433a216fbaf99ac71d3c4d6875b68e4ddff20bfa
+                             refăcut d95d380dcbcfc9c8c4ef5676433a216fbaf99ac71d3c4d6875b68e4ddff20bfa  => IDENTIC (octet)
+## 4. unelte C: gg_macho, gg_jscavx (clang -mmacosx-version-min=12.0 -O2 + codesign ad-hoc, nume de ieșire identic)
+sursa compat63/gg_macho.c e5d612dfd5e36e99f32b036581105e70093ed9491d67e9e4f9420cda18463396
+gg_macho                     livrat 60b8052bbe50c14a86e8e1c002dbd8687ff690a66ddd0a5aacc6028a436a28fe
+                             refăcut 60b8052bbe50c14a86e8e1c002dbd8687ff690a66ddd0a5aacc6028a436a28fe  => IDENTIC (octet)
+sursa jscavx/gg_jscavx.c 66a65c945eb83e2053887357cf26996e9ee419fe1d3a68b5682b31e5d1c6f8cd
+gg_jscavx                    livrat c2cc28f93572e2719d0ca47f08bb38f53924cec3b5a727bf050f404c281660fe
+                             refăcut c2cc28f93572e2719d0ca47f08bb38f53924cec3b5a727bf050f404c281660fe  => IDENTIC (octet)
+## 5. unelte ObjC: gg_pcq, gg_xgc (flag-urile exacte de legare nu au fost notate: comparat __text)
+sursa pcq/gg_pcq.m 547c6cc347e1618bfa3202d3b22e606c13442cfc09be2119d59a9d067ae2b1c5
+gg_pcq (__text)              livrat 8fe53ea462b77435
+                             refăcut 8fe53ea462b77435  => IDENTIC (__text)
+gg_pcq (fișier)             livrat f1718a495b794437e5fce344afa74eebe32ca29b489ffe2d17f4c6a6c72e8504
+                             refăcut 115996676d682e05daf53486887e9233ed4f010dedcacc3f520ffbde9f0c1a8d  => DIFERIT
+sursa precompile/gg_xgc.m 78f082d051c378b5b5155626d7ed381919b8329219603b45da287666fb7fa479
+gg_xgc (__text)              livrat 934a10b6a4159bb7
+                             refăcut 934a10b6a4159bb7  => IDENTIC (__text)
+gg_xgc (fișier)             livrat b230750b4f3fa6e829c2d2353e98e86f4d33149088ce0da290a43dba6c6f87a6
+                             refăcut 91bb8d43653444f2b2ca8972343790439d952a854d4d60a94f94044aad17c907  => DIFERIT
+## 6. libhao C2-L1 (PATCH-029): vezi GG-C2-L1-MANIFEST.txt (arbore, comenzi, ISA)

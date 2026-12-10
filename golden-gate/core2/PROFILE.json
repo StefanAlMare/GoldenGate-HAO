@@ -2,7 +2,7 @@
   "id": "GG-PC-P5Q-Q9300-GTX780Ti",
   "as_of": "2026-12-10",
   "status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
-  "source": "R6/R6.1 source intake, R122 public editorial state; owner and executor reported results; raw R6 receipts pending",
+  "source": "R7 reported R6G installed; R163 later scoped register evidence; archive/source-review/R6.2-R7-recovery/README.md",
   "board": "ASUS P5Q / P45 / ICH10R",
   "vt_d": false,
   "cpu": {
@@ -39,19 +39,20 @@
     "terminal": "R3_HANG_R4_NOT_CLOSED",
     "safari_settings": "OWNER_CONFIRMED_IN_R4_RECEIPTS_PENDING",
     "jsc_native_jit": "R6F_JIT_REENABLED_REPORTED_2_OF_2_TIER_PROOF_OPEN",
-    "toolchain": "C_CPP_OBJC_THREE_OUTPUT_TYPES_REPORTED_SWIFT_NATIVE_TOOLCHAIN_OPEN",
+    "toolchain": "R163_REPORTED_SWIFT_XCODE_BUILD_LOGIN_PERSISTENCE_RAW_MATRIX_OPEN",
     "filesystems": "NTFS_RW_EARLIER_RECEIPT_CURRENT_2026_11_30_PORTFILE_VERIFIED_POST_UPGRADE_RW_OPEN",
     "arm64_only_apps": "PARTIAL_7_USER_2_ROOT_4_SIP_UNTOUCHED_HANDLER_PASS",
     "performance": "OPEN",
-    "safari_navigation": "SCOPED_OWNER_CONFIRMED_REPORTED_96_OF_96_RAW_RECEIPTS_PENDING",
-    "cryptex": "R6F_REPORTED_INSTALLED",
-    "identity": "r5e_REPORTED_APPLIED",
-    "log_strings": "R6E_REPORTED_APPLIED",
-    "probe": "NO_ACTIVE_PROBE_REPORTED_R122",
+    "safari_navigation": "SCOPED_R6_2_RECEIPTS_RECOVERED_ONE_GPU_UNRESPONSIVE_TITLE_READ_OPEN",
+    "cryptex": "R6G_REPORTED_INSTALLED_GG_C2_71_14_0_REPORTED",
+    "identity": "r5g_REPORTED_APPLIED",
+    "log_strings": "R6G_REPORTED_WORKING",
+    "probe": "NO_ACTIVE_PROBE_REPORTED_R163",
     "corewifi_compat": "R6_REPORTED_ACTIVE",
     "corespotlight_compat": "R6_REPORTED_ACTIVE",
-    "candidate_c2l1": "PREPARED_NOT_INSTALLED",
-    "candidate_r6g": "PLANNED_NOT_INSTALLED"
+    "candidate_c2l1": "QUALIFIED_PRIVATE_18_0_1_REPORTED_INSTALLED_R6G",
+    "candidate_r6g": "REPORTED_INSTALLED_SCOPED_VERIFICATION",
+    "candidate_r6h": "BUILT_C2_L3_ATTRIBUTED_NOT_INSTALLED"
   },
   "runtime_tests": {
     "os": "Tahoe 25G429",
@@ -65,8 +66,8 @@
     },
     "not_full_golden_acceptance": true
   },
-  "registry_revision": "R122",
-  "hardware_profile_revision": "R6",
+  "registry_revision": "R163",
+  "hardware_profile_revision": "R6.3 reported R7; later private registry does not establish a newer physical profile",
   "automatic_activation": false,
   "deployable": false,
   "source_closure_complete": false,
@@ -106,6 +107,11 @@
     "public_state": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
     "claim_evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json",
     "integrity": "archive/source-review/R6-R122/PUBLICATION-INTEGRITY.json",
+    "automatic_activation": false
+  },
+  "r7_r163_source_review": {
+    "checkpoint": "2026-12-10",
+    "reference": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json",
     "automatic_activation": false
   }
 }

@@ -79,11 +79,13 @@ Historical R6E overview (9 December); the current S3/K1g delta is above.
 |:--|:--|
 | Boot, login, desktop, reported graphics acceleration; USB 2, Ethernet/SSH | Full graphics and recovery qualification |
 | Wi-Fi recovered with SimpleBCM; earlier NTFS read-write witness | FAT/exFAT, USB camera; post-upgrade RW witness |
-| Safari navigation recovered in R6, 96/96 pipelines reported; JIT re-enabled | Raw R6 receipts, actual DFG/FTL tier execution and generalized Metal reuse |
-| CoreWiFi/CoreSpotlight restored in R6; C/C++/ObjC reported working for three output types | Native Intel Swift toolchain, remaining ARM64 integration, Find My and Weather |
-| R122: 24 active/integrated recipes out of 29 historical recipes | C2-L1/R6G prepared, not installed |
+| Scoped Safari navigation recovery; R6.2 receipts recovered; JIT re-enabled | One GPU-unresponsive event; DFG/FTL proof and general Metal reuse |
+| CoreWiFi/CoreSpotlight restored; Swift Xcode build after login reported in R163 | Raw toolchain receipts; SwiftPM xcodebuild, remaining ARM64 and Find My |
+| R6G/C2-L1 reported installed; R163: 23 active/integrated IDs of 30 historical | R6H/C2-L3 candidate; camera, AirDrop, dynamic Weather and recovery |
 
-**10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](golden-gate/core2/archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). R6 physical results remain scoped to reported observations; full raw receipts remain to be recovered. No EFI or SimpleBCM implementation is distributed.
+**10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](golden-gate/core2/archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Historical checkpoint, supplemented by R6.2 recovery and R7/R163. No EFI or SimpleBCM implementation is distributed.
+
+**10 December — R7 / R163:** R6G is reported installed and verified on Core 2. C2-L1 private qualification 18/0/1 is documented; R6G 14/0 is reported. The later R163 register records Swift Xcode build success after login; raw build and R6G receipts remain to be recovered. Camera image, AirDrop, Find My, dynamic Weather, DFG/FTL and recovery remain unqualified. R6H/C2-L3 is a candidate, not an installed release. [Recovered dossier](golden-gate/core2/archive/source-review/R6.2-R7-recovery/README.md).
 
 Experimental system. No general installer or full binary reproduction claim. [Hardware profile, chronology, sources and evidence](golden-gate/core2/README.md) · [Penryn source verification](golden-gate/core2/SOURCE-STATUS.md). · [Build Core 2](golden-gate/core2/BUILD.md).
 

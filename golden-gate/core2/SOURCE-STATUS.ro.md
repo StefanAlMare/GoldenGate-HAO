@@ -47,3 +47,7 @@ Toate scripturile istorice rămân documente de cercetare: conțin selectori loc
 ## R122 — recuperare R6/R6.1
 
 [Surse, dovezi și restanțe](archive/source-review/R6-R122/README.ro.md) · [Matrice](archive/source-review/R6-R122/CLAIM-EVIDENCE.json) · [Integritate](archive/source-review/R6-R122/PUBLICATION-INTEGRITY.json). 95/95 + 7/7 intrări verificate. Rezultatele R6 sunt raportate, nu reproduce integral. Configurațiile EFI și implementarea SimpleBCM sunt retrase din distribuția publică actuală la decizia proprietarului. Referințele istorice sunt supuse acestei politici.
+
+## Recuperare R6.2 / R7, registrul ulterior R163
+
+[Dovezi și contracte recuperate](archive/source-review/R6.2-R7-recovery/README.ro.md) · [Stare delimitată R163](archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). Bonurile R6.2 și contractul C2-L1 de construire/ISA sunt recuperate. GG-C2-69: 18/0/1; R7 raportează R6G instalat și verificare 14/0. Flag-urile exacte PCQ/Xgc, bonurile brute GG-C2-70/71, matricea Swift Build ulterioară și rollback fizic rămân deschise. Nicio probă fizică nouă. Scripturile istorice nu constituie admitere instalare.

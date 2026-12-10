@@ -141,6 +141,8 @@ Providerul Metal în cache elimină regresia icoanelor; corecția interpunerii W
 
 **10 decembrie — R122:** Wi-Fi recuperat; NTFS read-write demonstrat anterior. Navigare Safari recuperată prin precompilare Metal (96/96 raportate), JIT reactivat, CoreWiFi/CoreSpotlight recuperate; C/C++/Objective-C raportate funcționale pentru x86_64, arm64 și universal. Swift, dovada DFG/FTL, camera, Vremea, Find My, Terminal, NTFS după update și recuperarea integrală rămân deschise. C2-L1/R6G pregătite, neinstalate; bonuri brute R6 restante. [Surse și dovezi](core2/archive/source-review/R6-R122/README.ro.md).
 
+**10 decembrie — R7 / R163:** R6G este raportat instalat și verificat pe Core 2. Calificarea privată C2-L1 18/0/1 este documentată; verificarea R6G 14/0 este raportată. Registrul ulterior R163 consemnează compilare Swift în Xcode după login; bonurile brute de compilare și R6G rămân de recuperat. Imaginea camerei, AirDrop, Find My, fundalul dinamic Vremea, DFG/FTL și recuperarea rămân necalificate. R6H/C2-L3 este candidat, nu release instalat. [Dovezi recuperate](core2/archive/source-review/R6.2-R7-recovery/README.ro.md).
+
 ## Galerie foto
 
 Capturi reale de pe MacBook Pro-ul de test, din etape anterioare de dezvoltare, nu ilustrații ale unor funcții viitoare.

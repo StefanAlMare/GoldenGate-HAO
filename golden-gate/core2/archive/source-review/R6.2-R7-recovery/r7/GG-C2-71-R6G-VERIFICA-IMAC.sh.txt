@@ -1,0 +1,45 @@
+#!/bin/bash
+# GG-C2-71 · CORE2 · R6G (PATCH-029/030) · rulat pe iMac, cu P5Q pornit în GOLDEN după GG-C2-70. Fără sudo, ~4 min, doar citire.
+# Verifică: runtime-ul și cache-ul pornit (UUID R6G), intervențiile R6 păstrate, jurnalul lizibil, căderile de la pornire pe procese
+# (Find My separat pe căderi ABI / jetsam / memorie), apoi Vremea și Photo Booth pornite 60 s fiecare în fundal și închise. Zero urme.
+set -u; T=<OWNER>@<TARGET>; K=$(cd "$(dirname "$0")" && pwd); R=$(cd "$K/.." && pwd)/rapoarte; st=$(date +%Y%m%d-%H%M%S); mkdir -p "$R"
+CP=$(mktemp -u /tmp/gg-c2-ssh.XXXXXX); O=(-o ConnectTimeout=60 -o ControlMaster=auto -o ControlPath="$CP" -o ControlPersist=10m -o ServerAliveInterval=30 -o UpdateHostKeys=no -o UserKnownHostsFile=$HOME/.ssh/known_hosts_gg_golden_p5q)
+fin(){ ssh "${O[@]}" -O exit $T >/dev/null 2>&1; rm -f "$CP"; }; trap fin EXIT
+echo "[$(date +%T)] conectare la Golden (parola contului)"
+ssh "${O[@]}" $T 'bash -s' <<'G' 2>&1 | grep --line-buffered -v '^dyld' | tee "$R/verifica71-$st.txt"
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+to(){ perl -e '$t=shift; $p=fork; if(!$p){setpgrp(0,0); exec @ARGV} $SIG{ALRM}=sub{kill -9,$p; exit 124}; alarm $t; waitpid $p,0; exit($?>>8)' "$@"; }
+P=0; F=0; ok(){ echo "  PASS  $*"; P=$((P+1)); }; ko(){ echo "  FAIL  $*"; F=$((F+1)); }; inf(){ echo "  INFO  $*"; }
+[[ $(sw_vers -buildVersion) == 26B131 ]] || { echo 'OPRIT: P5Q nu e în Golden.'; echo 'GG_C2_71=FAIL'; exit 1; }
+bt=$(sysctl -n kern.boottime | sed -n -E 's/^\{ sec = ([0-9]+),.*/\1/p'); (( ${bt:-0} > 1700000000 && $bt <= $(date +%s) )) || { echo "OPRIT: ora pornirii necitită ($(sysctl -n kern.boottime))"; exit 1; }; r=$(mktemp); touch -t "$(date -r $bt +%Y%m%d%H%M.%S)" "$r"; trap 'rm -f "$r" "$r.a"' EXIT
+echo "=== 1. pornire și componente · pornit la $(date -r $bt '+%H:%M'), acum $(date '+%H:%M'); $(sysctl -n vm.loadavg)"
+(( bt > $(date -j -f '%Y-%m-%d %H:%M' '2026-12-10 16:44' +%s) )) && ok "pornit după instalarea R6G" || ko "nu a repornit după GG-C2-70 (16:44)"
+h(){ shasum -a 256 "$1" 2>/dev/null | cut -c1-16; }
+for x in "/usr/lib/hao/libhao_identity.dylib dccce48dbcfa9f47 identitate r5g" "/usr/lib/hao/libhao.dylib a0ce749be6d66d57 libhao C2-L1" \
+         "/usr/lib/hao/libGGKeplerFramebuffer.dylib f407c800c81a7081 Kepler r3 (PATCH-024)" \
+         "/System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi 9ba1cc660485d947 CoreWiFi compat (PATCH-025)" \
+         "/usr/lib/corespotlight_compat.dylib d95d380dcbcfc9c8 CoreSpotlight compat (PATCH-026)"; do set -- $x; f=$1 w=$2; shift 2
+  [[ $(h "$f") == "$w" ]] && ok "$* $w" || ko "$* = $(h "$f"), aștept $w"; done
+if launchctl list 2>/dev/null | grep -q 'goldengate.pcq'; then ok "agentul PCQ (PATCH-023) încărcat"; else inf "agentul PCQ nu apare în launchctl list"; fi
+u=""; for d in /System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld /System/Cryptexes/OS/System/Library/dyld; do [[ -f $d/dyld_shared_cache_x86_64 ]] && { u=$(xxd -s 0x58 -l 16 -p "$d/dyld_shared_cache_x86_64" | tr a-f A-F); break; }; done
+[[ $u == CFA34DA51DCD3FE7963B0AD4547B5430 ]] && ok "cache-ul pornit e R6G (UUID $u)" || ko "UUID cache = ${u:-necitit}, aștept CFA34DA5… (R6G)"
+[[ -f /private/var/db/uuidtext/dsc/CFA34DA51DCD3FE7963B0AD4547B5430 ]] && ok "șirurile jurnalului pentru R6G instalate" || inf "fișierul uuidtext R6G lipsește (doar jurnal)"
+c=$(to 60 log show --last 3m --style compact 2>/dev/null | grep -c '<compose failure>'); (( c == 0 )) && ok "jurnalul ultimelor 3 min se decodează (0 <compose failure>)" || inf "$c mesaje <compose failure> în ultimele 3 min"
+echo "=== 2. căderi și terminări de la pornire"
+L=$(find ~/Library/Logs/DiagnosticReports /Library/Logs/DiagnosticReports -maxdepth 1 -name '*.ips' -newer "$r" 2>/dev/null)
+printf '%s\n' "$L" | grep . | sed -E 's|.*/||; s/-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+(\.[0-9]+)?\.ips$//' | sort | uniq -c | sort -rn | sed 's/^/   /' | head -25
+[[ -z $(printf '%s' "$L" | grep .) ]] && echo "   niciun raport de la pornire"
+for p in searchpartyd findmylocateagent; do a=$(printf '%s\n' "$L" | grep -c "/$p-"); j=0; for f in $(printf '%s\n' "$L" | grep '/JetsamEvent-'); do grep -q "\"$p\"" "$f" && j=$((j+1)); done
+  m=$(to 60 log show --last $(( ($(date +%s)-bt)/60+1 ))m --style compact --predicate "eventMessage CONTAINS \"$p\" AND (eventMessage CONTAINS \"memorystatus\" OR eventMessage CONTAINS \"jetsam\")" 2>/dev/null | grep -c "$p")
+  echo "   Find My · $p: căderi (rapoarte .ips, ABI) $a · în rapoarte jetsam $j · mesaje memorystatus/jetsam $m · rulează acum: $(pgrep -x $p >/dev/null && echo da || echo nu)"; done
+echo "   memorie: $(memory_pressure -Q 2>/dev/null | tail -1)"
+echo "=== 3. Vremea și Photo Booth (60 s fiecare, în fundal, apoi închise)"
+for a in "com.apple.weather Weather" "com.apple.PhotoBooth Photo Booth"; do id=${a%% *}; n=${a#* }; touch "$r.a"
+  open -g -b "$id" 2>/dev/null || { inf "$n nu pornește (sesiunea grafică nu e deschisă?)"; continue; }; sleep 60
+  pid=$(pgrep -x "$n" | head -1); cr=$(find ~/Library/Logs/DiagnosticReports /Library/Logs/DiagnosticReports -maxdepth 1 -name '*.ips' -newer "$r.a" 2>/dev/null | sed -E 's|.*/||' | tr '\n' ' ')
+  [[ -n $pid ]] && ok "$n în viață la 60 s (pid $pid)" || ko "$n nu mai rulează la 60 s"
+  [[ -z $cr ]] && ok "$n: niciun raport de cădere nou (MTLCompilerService, aplicație, helperi)" || ko "$n: rapoarte noi: $cr"
+  to 15 osascript -e "tell application id \"$id\" to quit" >/dev/null 2>&1; sleep 3; done
+echo "=== rezultat: PASS=$P FAIL=$F"; (( F == 0 )) && echo GG_C2_71=PASS || echo GG_C2_71=FAIL
+G
+echo "raport: $R/verifica71-$st.txt"; echo GG_C2_71_IMAC=GATA

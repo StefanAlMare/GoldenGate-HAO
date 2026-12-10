@@ -71,3 +71,5 @@ Keep catalog entries separate from accepted packages. Do not declare support or 
 ## S3 / K1g — A1
 
 S3/K1g A1 (10 Dec, 17:55): S3 accepted 23/0/2; K1g installed, not accepted. Seven manifests independently verified; original R1 payload still pending. [Checkpoint](build-e/CHECKPOINT-20261210-S3-K1g.md) · [Intake audit](build-e/s3-k1g-source/INTAKE-AUDIT.json).
+
+[Recovered Core 2 R6.2/R7 evidence and R163 projection](core2/archive/source-review/R6.2-R7-recovery/README.md) · [Shared source intake](source-closure/recovery-20261210/INTAKE.json).

@@ -1,0 +1,31 @@
+#!/bin/bash
+# GG-C2-70-R6G-IMAC r2 · CORE2 · rulat pe iMac, cu P5Q pornit în TAHOE. Trimite în Tahoe (~/GG-E0/c2-70) Cryptex-ul R6G (14,8 GB), identitățile r5e/r5g,
+# libhao feac00cb/C2-L1 și șirurile jurnalului, apoi rulează GG-C2-70-R6G.sh cu sudo. Argument opțional: --revert. Parola Tahoe o dată, parola sudo o dată.
+set -u
+MODE=""; T=<OWNER>@<TARGET>; for a in "$@"; do case $a in --revert) MODE=--revert;; *@*) T=$a;; esac; done
+K=$(cd "$(dirname "$0")" && pwd); C2=$(cd "$K/../.." && pwd); R=$C2/R6G/rapoarte; mkdir -p "$R"
+CP=$(mktemp -u /tmp/gg-c2-ssh.XXXXXX)
+O=(-o ConnectTimeout=90 -o ConnectionAttempts=3 -o ControlMaster=auto -o ControlPath="$CP" -o ControlPersist=60m -o ServerAliveInterval=30)
+fin(){ ssh "${O[@]}" -O exit "$T" >/dev/null 2>&1; rm -f "$CP"; }; trap fin EXIT
+no(){ echo "OPRIT: $*"; echo 'GG_C2_70_IMAC=FAIL'; exit 1; }
+G=$(cd "$C2/R6G/ultima" 2>/dev/null && pwd -P); [[ -n $G && -f $G/os.dmg && -f $G/os.dmg.sha256 ]] || no 'rulează întâi GG-C2-R6G-Construire (nu găsesc R6G).'
+grep -q '"verdict": "PASS"' "$G/pack.json" 2>/dev/null || no 'construcția R6G nu are citirea înapoi PASS (pack.json).'
+[[ $(shasum -a 256 "$G/os.dmg" | cut -d' ' -f1) == "$(cat "$G/os.dmg.sha256")" ]] || no 'os.dmg R6G diferă de construcție.'
+D=$(cd "$G/dsc" && ls | grep -E '^[0-9A-F]{32}$' | head -1)
+L=$(mktemp -d /tmp/gg-c2-70.XXXXXX); trap 'fin; rm -rf "${L:?}"' EXIT
+cp "$C2/C2-06/E0/kit/cryptex-r6e/libhao_identity-r5e.dylib" "$L/"; cp "$C2/../GG-ETAPA2/build/libhao_identity-r5g.dylib" "$L/"
+cp "$C2/C2-06/E0/payload/usr/lib/hao/libhao.dylib" "$L/libhao-feac00cb.dylib"; cp "$C2/R6G/build-c2l1/libhao.dylib" "$L/libhao-c2l1.dylib"
+cp "$G/os.dmg.sha256" "$L/os-r6g.dmg.sha256"; cp "$G/pack.json" "$L/pack-r6g.json"; [[ -n $D ]] && cp "$G/dsc/$D" "$L/"
+echo "[$(date +%T)] conectare la $T (parola contului din Tahoe)"
+v=$(ssh "${O[@]}" "$T" 'sw_vers -buildVersion && mkdir -p GG-E0/c2-70') || no 'nu mă pot conecta (Tahoe pornit? Remote Login?).'
+[[ $v == 26B131 ]] && no 'P5Q e pornit în Golden; repornește în Tahoe.'
+echo "[$(date +%T)] Tahoe build $v"
+scp -q "${O[@]}" "$K/GG-C2-70-R6G.sh" "$L"/* "$T:GG-E0/c2-70/" || no 'copierea.'
+if [[ -z $MODE ]]; then S=$(stat -L -f %z "$G/os.dmg"); RS=$(ssh "${O[@]}" "$T" 'stat -f %z GG-E0/c2-70/os-r6g.dmg 2>/dev/null')
+  if [[ $RS != "$S" ]]; then echo "[$(date +%T)] trimit Cryptex-ul R6G (14,8 GB; 3-25 min)"
+    scp "${O[@]}" "$G/os.dmg" "$T:GG-E0/c2-70/os-r6g.dmg.part" && ssh "${O[@]}" "$T" 'mv GG-E0/c2-70/os-r6g.dmg.part GG-E0/c2-70/os-r6g.dmg' || no 'transferul.'
+  else echo "[$(date +%T)] R6G e deja în Tahoe"; fi; fi
+echo "[$(date +%T)] rulează în Tahoe (parola sudo; ~10-15 minute)"
+st=$(date +%Y%m%d-%H%M%S)
+ssh "${O[@]}" -t "$T" "sudo /bin/bash ~/GG-E0/c2-70/GG-C2-70-R6G.sh $MODE" 2>&1 | tee "$R/r6g70-$st.txt"
+echo "raport: $R/r6g70-$st.txt"; echo 'GG_C2_70_IMAC=GATA'

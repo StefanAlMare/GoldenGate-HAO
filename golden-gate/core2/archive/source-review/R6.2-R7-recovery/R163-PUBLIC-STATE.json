@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "source": "Recovered R6.2 archive, GG-C2-69 receipt, R7 handover, private R163 registry",
+  "raw_registry": {
+    "revision": "R163",
+    "sha256": "750d8374bb2a1ad0dc0d28c25ec62fe8e0667c36c232a1501cdad987c844ee45",
+    "issues": 57,
+    "historical_recipes": 30,
+    "active_or_embedded_recipe_ids": 23,
+    "probes": 48,
+    "recipe_states": {
+      "ACTIV": 19,
+      "ACTIV_IN_RUNTIME": 4,
+      "RETRAS": 5,
+      "HOLD": 1,
+      "SUSPENDAT": 1
+    },
+    "limit": "Private register contains stale top-level pre-install physical fields; counts extracted from actual arrays and explicit recipe state codes; not compatibility or deployable recipe counts."
+  },
+  "physical_checkpoint": {
+    "reported_installed": "R6G / C2-L1 / r5g",
+    "r6g_apply": "GG-C2-70 r2 PASS reported",
+    "r6g_verify": "GG-C2-71 14/0 reported; raw receipt missing",
+    "c2l1_qualification": {
+      "pass": 18,
+      "fail": 0,
+      "info": 1,
+      "source": "r7/l1-20261210-153605.txt",
+      "scope": "Private runtime under pre-R6G Golden R6F on Q9300, not general acceptance"
+    },
+    "rollback": "R6F/r5e/feac00cb path in recovered GG-C2-70 scripts; physical rollback not witnessed"
+  },
+  "later_reported_results": [
+    {
+      "id": "GG-C2-PROBA-84",
+      "state": "OWNER_CONFIRMATION_RECORDED_BY_EXECUTOR",
+      "detail": "Swift Command Line Tool, Xcode 27.2, after logout/login, Build Succeeded 29.7 s, 0 warnings; raw build output still needed."
+    },
+    {
+      "id": "GG-C2-PROBA-82",
+      "state": "REPORTED_PASS_11_0",
+      "detail": "Real Xcode relocated, single launcher in Applications; visual Dock confirmation open."
+    },
+    {
+      "id": "GG-C2-PROBA-87",
+      "state": "REPORTED_ATTRIBUTION",
+      "detail": "Preview abort reproduced with L1/L3/L1 on R6G; Metal placement heap limit, no new hardware emulation authorized."
+    }
+  ],
+  "candidates": [
+    {
+      "name": "R6H / C2-L3",
+      "state": "BUILT_OR_QUALIFIED_IN_REPORTED_SCOPE_NOT_INSTALLED",
+      "limit": "Camera image, Find My, AirDrop and dynamic Weather not accepted; R6H-S4 family pending MBP S4 acceptance. L3 17 PASS/1 FAIL/1 INFO; subsequent attribution excludes libhao as cause of Preview abort."
+    }
+  ],
+  "remaining": [
+    "Exact lowerer source-to-binary proof",
+    "R6G GG-C2-70/71 raw apply/boot receipts",
+    "Physical rollback",
+    "Swift Build build/link receipt and raw matrix; SwiftPM xcodebuild package remains open",
+    "Native-only ARM64 launch via open",
+    "Actual JSC DFG/FTL tier proof",
+    "Camera image and camera ABI candidate, Find My, AirDrop, Terminal, dynamic Weather, filesystem/recovery qualifications",
+    "PCQ/Xgc exact link flags"
+  ],
+  "automatic_activation": false,
+  "deployable": false
+}

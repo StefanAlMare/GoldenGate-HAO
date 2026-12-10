@@ -42,15 +42,17 @@
 
 P8: 52/52; P9: 58/58. These tests were performed on the physical Q9300 **under Tahoe 25G429**, not on the Golden desktop. Selected results and their original log hashes are in the evidence directory. P9 includes interpreter/JIT/AOT, Swift/Objective-C, atomics and native boundary checks, plus cleanup confirmation. The owner confirmed physical Golden boot; Claude R3 reports desktop, login, graphics acceleration, USB 2 and Ethernet/SSH. Full graphics acceptance, sustained workloads, cold-boot/recovery and reproducible fresh install remain unqualified. The separate private Golden diagnostic archive is not included in this publication transfer.
 
-| Working in the reported scope (R122) | Still to qualify |
+| Working in the reported scope (R7/R163) | Still to qualify |
 |:--|:--|
 | Boot, login, desktop, reported graphics acceleration; USB 2, Ethernet/SSH | Full graphics and recovery qualification |
 | Wi-Fi recovered with SimpleBCM; earlier NTFS read-write witness | FAT/exFAT, USB camera; post-upgrade RW witness |
-| Safari navigation recovered in R6, 96/96 pipelines reported; JIT re-enabled | Raw R6 receipts, actual DFG/FTL tier execution and generalized Metal reuse |
-| CoreWiFi/CoreSpotlight restored in R6; C/C++/ObjC reported working for three output types | Native Intel Swift toolchain, remaining ARM64 integration, Find My and Weather |
-| R122: 24 active/integrated recipes out of 29 historical recipes | C2-L1/R6G prepared, not installed |
+| Scoped Safari navigation recovery; R6.2 receipts recovered; JIT re-enabled | One GPU-unresponsive event; DFG/FTL proof and general Metal reuse |
+| CoreWiFi/CoreSpotlight restored; Swift Xcode build after login reported in R163 | Raw toolchain receipts; SwiftPM xcodebuild, remaining ARM64 and Find My |
+| R6G/C2-L1 reported installed; R163: 23 active/integrated IDs of 30 historical | R6H/C2-L3 candidate; camera, AirDrop, dynamic Weather and recovery |
 
-**10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). R6 physical results remain scoped to reported observations; full raw receipts remain to be recovered. No EFI or SimpleBCM implementation is distributed.
+**10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Historical checkpoint, supplemented by R6.2 recovery and R7/R163. No EFI or SimpleBCM implementation is distributed.
+
+**10 December — R7 / R163:** R6G is reported installed and verified on Core 2. C2-L1 private qualification 18/0/1 is documented; R6G 14/0 is reported. The later R163 register records Swift Xcode build success after login; raw build and R6G receipts remain to be recovered. Camera image, AirDrop, Find My, dynamic Weather, DFG/FTL and recovery remain unqualified. R6H/C2-L3 is a candidate, not an installed release. [Recovered dossier](archive/source-review/R6.2-R7-recovery/README.md).
 
 **Not production-ready.** The original R3 registry contains stale historical top-level fields; [PROFILE.json](PROFILE.json) and the chronology are a reconciled editorial snapshot, not an installer manifest. Original evidence and source identity must be kept separately.
 

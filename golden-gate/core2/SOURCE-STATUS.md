@@ -47,3 +47,7 @@ Historical scripts are research records: some contain local selectors, privacy p
 ## R122 — R6/R6.1 recovery
 
 [Sources, evidence and remaining inputs](archive/source-review/R6-R122/README.md) · [Matrix](archive/source-review/R6-R122/CLAIM-EVIDENCE.json) · [Integrity](archive/source-review/R6-R122/PUBLICATION-INTEGRITY.json). 95/95 + 7/7 entries checked. R6 reported results are not a full reproduction. EFI configurations and SimpleBCM implementation are withheld from the current public distribution at the owner's instruction. Historical references are subject to this policy.
+
+## R6.2 / R7 recovery, later R163 register
+
+[Recovered evidence and build contracts](archive/source-review/R6.2-R7-recovery/README.md) · [R163 scoped state](archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). R6.2 receipts and C2-L1 build/ISA contract are recovered. GG-C2-69: 18/0/1; R6G installed and 14/0 verification reported in R7. Exact PCQ/Xgc linking flags and raw GG-C2-70/71, later Swift Build matrix and physical rollback remain open. No new physical test was run. Historical scripts are not deployment admission.

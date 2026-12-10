@@ -1,0 +1,102 @@
+#!/bin/bash
+# GG-C2-70 r2 · CORE2 · PATCH-029 + PATCH-030 · rulat din TAHOE pe P5Q cu sudo (prin GG-C2-70-R6G-IMAC.sh). O singură tranzacție R6G, scrisă nou
+# (nu reutilizează GG-C2-66; reia verificarea rootto + citirea read-only a snapshotului din GG-C2-20/56 și scrierea Cryptex dovedită în GG-C2-36/66):
+#   (1) System Golden usr/lib/hao: libhao_identity r5e 208e1ed1 -> r5g dccce48d (admite adaptoarele 41549E3B și F68F36C2) și libhao feac00cb ->
+#       C2-L1 a0ce749b (GG-C2-69 PASS 18/0). Fișierele: temporar + rename atomic. Snapshot nou bless, verificat montat read-only.
+#   (2) Preboot <grup>/cryptex1/current/os.dmg + os.clone.dmg: R6F d7d3973f -> R6G (S3 + JSC-AVX; construcție cu citire înapoi PASS).
+#   (3) Data Golden /private/var/db/uuidtext/dsc/<UUID R6G>: șirurile jurnalului (ca GG-C2-40); dacă Data nu se montează, se sare.
+# Etapa 0 (fără nicio scriere): identifică dinamic containerul și grupul System/Data/Preboot, verifică toate artefactele (ambele imagini Cryptex,
+# identitățile, cele două libhao) și starea instalată (os.dmg, os.clone.dmg, fișierele vii și din snapshotul de pornire). Orice stare necunoscută: nu scrie.
+# Întreruperi: jurnalul ~/GG-E0/c2-70/tranzactie.txt marchează scrierea Cryptex; la reluare, o pereche os.dmg/os.clone.dmg parțială se rescrie din sursa
+# verificată. System: decizia de bless se ia după conținutul snapshotului de pornire, nu după fișierele vii, deci reluarea reface snapshotul lipsă.
+# Ordine: install System -> Cryptex -> uuidtext; --revert Cryptex -> System (r5g admite ambele adaptoare, deci orice stare intermediară pornește).
+# --revert restaurează exclusiv R6F / r5e / feac00cb. Nu atinge Tahoe (în afara ~/GG-E0), EFI, OCLP, PSP, Wi-Fi.
+set -u; export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+[[ $EUID == 0 ]] || { echo 'rulează cu sudo'; exit 1; }
+U=${SUDO_USER:-<OWNER>}; H=$(eval echo "~$U"); K=$H/GG-E0/c2-70; LOG=$H/GG-E0/c2-70-$(date +%Y%m%d-%H%M%S).txt; J=$K/tranzactie.txt
+log(){ echo "[$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }; die(){ log "OPRIT: $*"; log 'GG_C2_70=FAIL'; exit 1; }
+sha(){ [[ -f $1 ]] && shasum -a 256 "$1" | awk '{print $1}' || echo lipsa; }
+vinfo(){ diskutil info "$1" | awk -F': *' -v k="$2" '$1~k{print $2; exit}'; }
+rootto(){ local p; p=$(mktemp); diskutil apfs listSnapshots -plist "$1" > "$p" 2>/dev/null
+  plutil -p "$p" | awk '/"RootTo"/{r=$3} /"SnapshotName"/{n=$3; gsub(/"/,"",n); if(r=="true") print n; r=""}'; rm -f "$p"; }
+R6F=d7d3973f93abb6f750800b777f138be20b76e6531471417dde59de48cf00bae2; R6G=$(cat "$K/os-r6g.dmg.sha256" 2>/dev/null)
+I5E=208e1ed10266d05fd17e75d762f9b4679ce268df5db756148a6b05f115d11021; I5G=dccce48dbcfa9f47131fe855e9527d53a3d6d067320b0a86f90074d950cc2290
+LOLD=feac00cb365166d7df10378d19ddd826558553d983fd27012d330dba42b34ad2; LNEW=a0ce749be6d66d57b613dff50c1994d5ecfc7f2804df8cfc399c0563f5070959
+REV=0; [[ ${1:-} == --revert ]] && REV=1
+MNT=(); trap 'for x in "${MNT[@]}"; do umount "$x" 2>/dev/null; rmdir "$x" 2>/dev/null; done' EXIT
+mnt(){ local v=$1 d; shift; d=$(mktemp -d /private/var/tmp/gg-c2-70.XXXXXX); mount_apfs "$@" "$d" 2>/dev/null || { rmdir "$d"; return 1; }; MNT+=("$d"); printf -v "$v" %s "$d"; }
+umnt(){ umount "$1" 2>/dev/null; rmdir "$1" 2>/dev/null; }
+
+log "=== 0. verificări (nicio scriere)"
+[[ ${#R6G} == 64 ]] || die 'lipsește os-r6g.dmg.sha256.'
+grep -q '"verdict": "PASS"' "$K/pack-r6g.json" 2>/dev/null || die 'raportul de împachetare R6G (citire înapoi) nu e PASS.'
+for f in libhao_identity-r5e.dylib:$I5E libhao_identity-r5g.dylib:$I5G libhao-feac00cb.dylib:$LOLD libhao-c2l1.dylib:$LNEW; do
+  [[ $(sha "$K/${f%%:*}") == "${f#*:}" ]] || die "artefactul ${f%%:*} lipsește sau are alt SHA."; done; log 'componente HAO: r5e, r5g, feac00cb, C2-L1 ✓'
+boot=$(vinfo / 'APFS Physical Store'); [[ $boot != disk0s6 ]] || die 'Golden e pornit: rulează din Tahoe.'
+SYS=""; for v in $(diskutil apfs list | awk '/APFS Volume Disk/{if(match($0,/disk[0-9]+s[0-9]+/)) print substr($0,RSTART,RLENGTH)}'); do
+  [[ $(vinfo "$v" 'Volume Name') == GoldenGate-E-R6 && $(vinfo "$v" 'APFS Volume Group') != "" ]] && { [[ -z $SYS ]] || die 'mai multe volume System GoldenGate-E-R6.'; SYS=$v; }; done
+[[ -n $SYS ]] || die 'nu găsesc System Golden.'; C=${SYS%s*}; GROUP=$(vinfo "$SYS" 'APFS Volume Group')
+store=$(diskutil apfs list "$C" | awk '/APFS Physical Store Disk/{print $NF; exit}'); [[ $store == disk0s6 ]] || die "Golden nu e pe disk0s6 ($store)."
+role(){ diskutil apfs list "$C" | awk -v r="($1)" '/APFS Volume Disk \(Role\)/ && index($0,r){if(match($0,/disk[0-9]+s[0-9]+/)) print substr($0,RSTART,RLENGTH)}'; }
+PB=$(role Preboot | head -1); DT=""; for v in $(role Data); do [[ $(vinfo "$v" 'APFS Volume Group') == "$GROUP" ]] && DT=$v; done
+[[ -n $PB ]] || die 'nu găsesc Preboot în containerul Golden.'
+log "container $C pe $store; grup $GROUP: System=$SYS Data=${DT:-negăsit} Preboot=$PB"
+free=$(diskutil apfs list "$C" | awk '/Capacity Not Allocated/{if(match($0,/[0-9]+ B/)) print substr($0,RSTART,RLENGTH-2); exit}'); (( free > 3000000000 )) || die 'sub 3 GB liberi în containerul Golden.'
+if (( REV )); then CSRC=$H/GG-E0/c2-66/os-r6f.dmg; CW=$R6F; IW=$I5E; LW=$LOLD; ISRC=$K/libhao_identity-r5e.dylib; LSRC=$K/libhao-feac00cb.dylib
+else CSRC=$K/os-r6g.dmg; CW=$R6G; IW=$I5G; LW=$LNEW; ISRC=$K/libhao_identity-r5g.dylib; LSRC=$K/libhao-c2l1.dylib; fi
+log "verific imaginea R6G (14,8 GB, ~1 min)"; [[ $(sha "$K/os-r6g.dmg") == "$R6G" ]] || die 'os-r6g.dmg lipsește sau are alt SHA decât construcția.'
+log "verific imaginea R6F de întoarcere (~1 min)"; [[ $(sha "$H/GG-E0/c2-66/os-r6f.dmg") == "$R6F" ]] || die 'copia R6F pentru întoarcere (~/GG-E0/c2-66/os-r6f.dmg) lipsește sau diferă.'
+mnt pm -o rdonly,nobrowse "/dev/$PB" || die 'nu pot monta Preboot Golden read-only.'; cx=$pm/$GROUP/cryptex1/current
+[[ -d $cx ]] || die "Preboot nu are $GROUP/cryptex1/current (grup greșit)."
+log "verific perechea instalată (~2 min)"; HO=$(sha "$cx/os.dmg"); HC=$(sha "$cx/os.clone.dmg"); umnt "$pm"
+log "os.dmg ${HO:0:16}  os.clone.dmg ${HC:0:16}"
+known(){ [[ $1 == "$R6F" || $1 == "$R6G" ]]; }
+if ! known "$HO" || { ! known "$HC" && [[ $HC != lipsa ]]; }; then
+  [[ -f $J ]] && grep -q '^cryptex-start' "$J" && log "pereche parțială după o întrerupere ($(head -1 "$J")): se rescrie din sursa verificată" || die 'perechea Cryptex instalată e necunoscută și nu există jurnal de tranzacție: nu scriu.'; fi
+[[ -z $(vinfo "$SYS" 'Mount Point') ]] || diskutil unmount "$SYS" >/dev/null 2>&1
+mnt sm -o rdonly,nobrowse "/dev/$SYS" || die 'nu pot monta System Golden read-only.'
+LI=$(sha "$sm/usr/lib/hao/libhao_identity.dylib"); LL=$(sha "$sm/usr/lib/hao/libhao.dylib")
+umnt "$sm"; diskutil mount readOnly -mountOptions nobrowse "$SYS" >/dev/null 2>&1; OLDS=$(rootto "$SYS"); diskutil unmount "$SYS" >/dev/null 2>&1; [[ -n $OLDS ]] || die 'nu găsesc snapshotul de pornire al System Golden (listSnapshots cere volumul montat; vezi GG-C2-63).'
+mnt ss -o rdonly,nobrowse -s "$OLDS" "/dev/$SYS" || die "nu pot monta snapshotul de pornire $OLDS."
+SI=$(sha "$ss/usr/lib/hao/libhao_identity.dylib"); SL=$(sha "$ss/usr/lib/hao/libhao.dylib"); umnt "$ss"
+log "System viu: identitate ${LI:0:16} libhao ${LL:0:16} · snapshot de pornire $OLDS: identitate ${SI:0:16} libhao ${SL:0:16}"
+for x in "$LI" "$SI"; do [[ $x == "$I5E" || $x == "$I5G" ]] || die "identitate necunoscută ${x:0:16}: nu scriu."; done
+for x in "$LL" "$SL"; do [[ $x == "$LOLD" || $x == "$LNEW" ]] || die "libhao necunoscut ${x:0:16}: nu scriu."; done
+log 'etapa 0 PASS: toate sursele și stările sunt cunoscute'
+
+cryptex(){ local pm cx st ho hc
+  mnt pm -o nobrowse "/dev/$PB" || die 'nu pot monta Preboot Golden cu scriere.'; cx=$pm/$GROUP/cryptex1/current
+  ho=$(sha "$cx/os.dmg"); hc=$(sha "$cx/os.clone.dmg")
+  if [[ $ho == "$CW" && $hc == "$CW" ]]; then log "Cryptex e deja ${CW:0:16}"; umnt "$pm"; rm -f "$J"; return; fi
+  echo "cryptex-start $CW $(date +%FT%T)" > "$J"; sync
+  st=$(stat -f '%u:%g %Lp' "$cx/os.dmg"); log "atribute os.dmg: $st flags=$(stat -f %Sf "$cx/os.dmg")"
+  if [[ $ho != "$CW" ]]; then log "scriu os.dmg (în loc, ~3-6 min)"; cat "$CSRC" > "$cx/os.dmg" || die 'scrierea os.dmg (reluarea o reface din jurnal).'; fi
+  rm -f "$cx/os.clone.dmg"; cp -c "$cx/os.dmg" "$cx/os.clone.dmg" || die 'clona os.clone.dmg (reluarea o reface din jurnal).'
+  chown "${st% *}" "$cx/os.dmg" "$cx/os.clone.dmg"; chmod "${st#* }" "$cx/os.dmg" "$cx/os.clone.dmg"; sync
+  [[ $(sha "$cx/os.dmg") == "$CW" && $(sha "$cx/os.clone.dmg") == "$CW" ]] || die 'verificarea perechii (reluarea o reface din jurnal).'
+  umnt "$pm"; rm -f "$J"; sync; log "Cryptex: os.dmg = os.clone.dmg = ${CW:0:16} ✓"; }
+
+system(){ local m t h st n src want NEWS s ok
+  if [[ $SI == "$IW" && $SL == "$LW" && $LI == "$IW" && $LL == "$LW" ]]; then log 'System (viu și snapshot de pornire) e deja în starea cerută'; return; fi
+  [[ -z $(vinfo "$SYS" 'Mount Point') ]] || diskutil unmount "$SYS" >/dev/null 2>&1
+  mnt m -o nobrowse "/dev/$SYS" || die 'nu pot monta System Golden cu scriere.'; rm -f "$m"/usr/lib/hao/*.gg70
+  for p in "libhao_identity.dylib:$ISRC:$IW" "libhao.dylib:$LSRC:$LW"; do IFS=: read -r n src want <<< "$p"; t=$m/usr/lib/hao/$n
+    h=$(sha "$t"); st=$(stat -f '%u:%g %Lp' "$t")
+    if [[ $h != "$want" ]]; then cp "$src" "$t.gg70" && chown "${st% *}" "$t.gg70" && chmod "${st#* }" "$t.gg70" && [[ $(sha "$t.gg70") == "$want" ]] && mv -f "$t.gg70" "$t" || { rm -f "$t.gg70"; die "scrierea $n (System neschimbat la pornire; reluare sigură)."; }
+      log "$n scris ${want:0:16} ($st) ✓"; fi
+    [[ $(sha "$t") == "$want" ]] || die "citirea înapoi $n."; done
+  sync; bless --folder "$m/System/Library/CoreServices" --bootefi --create-snapshot >> "$LOG" 2>&1; local brc=$?; log "bless rc=$brc"; umnt "$m"
+  (( brc == 0 )) || die 'bless a eșuat: snapshotul de pornire e cel vechi (reluare sigură).'
+  diskutil mount readOnly -mountOptions nobrowse "$SYS" >/dev/null 2>&1; NEWS=$(rootto "$SYS"); diskutil unmount "$SYS" >/dev/null 2>&1
+  log "snapshot de pornire nou: ${NEWS:-niciunul}"; [[ -n $NEWS && $NEWS != "$OLDS" ]] || die 'snapshotul de pornire nu s-a schimbat.'
+  mnt s -o rdonly,nobrowse -s "$NEWS" "/dev/$SYS" || die 'nu pot monta snapshotul nou read-only.'
+  [[ $(sha "$s/usr/lib/hao/libhao_identity.dylib") == "$IW" && $(sha "$s/usr/lib/hao/libhao.dylib") == "$LW" ]]; ok=$?; umnt "$s"
+  (( ok == 0 )) || die 'în snapshotul nou bibliotecile nu sunt cele cerute.'; log "în snapshotul nou $NEWS: identitate ${IW:0:16}, libhao ${LW:0:16} ✓"; }
+
+uuidtext(){ local F dm own=0; F=$(cd "$K" && ls | grep -E '^[0-9A-F]{32}$' | head -1); [[ -n $F && -n $DT ]] || { log 'uuidtext: sărit (fișier sau Data lipsă)'; return; }
+  dm=$(vinfo "$DT" 'Mount Point'); if [[ -z $dm ]]; then mnt dm -o nobrowse "/dev/$DT" || { log 'uuidtext: Data nu se montează din Tahoe, sărit (doar jurnal)'; return; }; own=1; fi
+  if [[ -d $dm/private/var/db ]]; then mkdir -p "$dm/private/var/db/uuidtext/dsc" && install -o root -g wheel -m 0644 "$K/$F" "$dm/private/var/db/uuidtext/dsc/$F" && log "uuidtext dsc/$F ✓"; else log 'uuidtext: Data fără private/var/db, sărit'; fi
+  (( own )) && umnt "$dm"; }
+
+if (( REV )); then log "=== revenire: Cryptex R6F, apoi System r5e + feac00cb"; cryptex; system; log 'GG_C2_70=REVERT (repornește în Golden)'
+else log "=== instalare: System r5g + C2-L1, apoi Cryptex R6G, apoi uuidtext"; system; cryptex; uuidtext; log 'GG_C2_70=PASS (repornește în Golden)'; fi

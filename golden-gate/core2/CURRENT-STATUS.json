@@ -2,18 +2,19 @@
   "schema": 1,
   "platform": "GG-PC-P5Q-Q9300-GTX780Ti",
   "checkpoint": "2026-12-10",
-  "source": "archive/source-review/R6-R122/README.md",
+  "source": "archive/source-review/R6.2-R7-recovery/README.md",
   "historical_registry": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
   "raw_registry_counts": {
-    "issues": 54,
-    "historical_recipes": 29,
-    "active_or_embedded_recipe_ids": 24,
-    "probes": 26,
-    "note": "R122 explicit state set verified, not deployable module count"
+    "revision": "R163",
+    "issues": 57,
+    "historical_recipes": 30,
+    "active_or_embedded_recipe_ids": 23,
+    "probes": 48,
+    "note": "Private register contains stale top-level pre-install physical fields; counts extracted from actual arrays and explicit recipe state codes; not compatibility or deployable recipe counts."
   },
   "automatic_activation": false,
   "deployable": false,
-  "scope": "R122 public editorial state; R6 source audit, reported physical results and separate remaining receipts",
+  "scope": "R7 reported installed R6G, R163 later scoped editorial projection; raw apply and qualification receipts remain open.",
   "issues": [
     {
       "id": "GG-C2-ISS-001",
@@ -75,21 +76,21 @@
     },
     {
       "id": "GG-C2-ISS-039",
-      "status": "R6F_JIT_REENABLED_REPORTED_TIER_PROOF_OPEN",
+      "status": "R6F_JIT_REENABLED_RECEIPT_RECOVERED_DFG_FTL_OPEN",
       "title": {
         "en": "JSC JIT re-enabled; actual tier execution qualification open",
         "ro": "JIT JSC reactivat; calificarea nivelurilor de execuție rămâne deschisă"
       },
-      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6.2-R7-recovery/bonuri/GG-C2-67-jit-134658-PASS.txt"
     },
     {
       "id": "GG-C2-ISS-040",
-      "status": "PARTIAL_COREWIFI_CORESPOTLIGHT_REPORTED_FIND_MY_OPEN",
+      "status": "PARTIAL_R6_RECEIPTS_RECOVERED_FIND_MY_OPEN",
       "title": {
         "en": "Performance and indexing",
         "ro": "Performanță și indexare"
       },
-      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6.2-R7-recovery/README.md"
     },
     {
       "id": "GG-C2-ISS-041",
@@ -120,12 +121,12 @@
     },
     {
       "id": "GG-C2-ISS-045",
-      "status": "C_CPP_OBJC_REPORTED_SWIFT_TOOLCHAIN_OPEN",
+      "status": "REPORTED_NATIVE_SWIFT_XCODE_BUILD_RAW_MATRIX_OPEN",
       "title": {
         "en": "xcrun and clang reported working",
         "ro": "xcrun și clang raportate funcționale"
       },
-      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json"
     },
     {
       "id": "GG-C2-ISS-046",
@@ -147,12 +148,12 @@
     },
     {
       "id": "GG-C2-ISS-048",
-      "status": "OPEN",
+      "status": "CAMERA_IMAGE_OPEN_R6H_CANDIDATE",
       "title": {
         "en": "USB camera black image",
         "ro": "Cameră USB imagine neagră"
       },
-      "evidence": "R4-CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json"
     },
     {
       "id": "GG-C2-ISS-049",
@@ -165,12 +166,12 @@
     },
     {
       "id": "GG-C2-ISS-050",
-      "status": "OPEN",
+      "status": "R6G_60S_CRASH_FREE_REPORTED_LONG_OBSERVATION_OPEN",
       "title": {
         "en": "MTLCompilerService / photolibraryd crash",
         "ro": "Crash MTLCompilerService / photolibraryd"
       },
-      "evidence": "R4-CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6.2-R7-recovery/README.md"
     },
     {
       "id": "GG-C2-ISS-051",
@@ -201,16 +202,42 @@
     },
     {
       "id": "GG-C2-ISS-054",
-      "status": "SCOPED_OWNER_CONFIRMED_REPORTED_96_OF_96_RAW_RECEIPTS_PENDING",
+      "status": "SCOPED_NAVIGATION_RECOVERED_RECEIPTS_REVIEWED_1_GPU_UNRESPONSIVE",
       "title": {
         "en": "Safari navigation recovered in reported scope via genuine precompile/reuse",
         "ro": "Navigare Safari recuperată delimitat prin precompilare/reutilizare reală"
       },
-      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R6.2-R7-recovery/bonuri/GG-C2-54-pass-110445.txt"
+    },
+    {
+      "id": "GG-C2-ISS-055",
+      "status": "REPORTED_PASS_11_0_DOCK_VISUAL_OPEN",
+      "title": {
+        "en": "Real Xcode relocation",
+        "ro": "Mutare Xcode real"
+      },
+      "evidence": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json"
+    },
+    {
+      "id": "GG-C2-ISS-056",
+      "status": "OPEN_C2L3_CANDIDATE",
+      "title": {
+        "en": "AirDrop pairing / device identity",
+        "ro": "AirDrop asociere / identitate dispozitiv"
+      },
+      "evidence": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json"
+    },
+    {
+      "id": "GG-C2-ISS-057",
+      "status": "REPORTED_ATTRIBUTED_KEPLER_LIMIT_NO_EMULATION",
+      "title": {
+        "en": "Preview USDZ Metal placement heap limit",
+        "ro": "Limită heap Metal Placement în Preview USDZ"
+      },
+      "evidence": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json"
     }
   ],
   "recipe_states": {
-    "001-005": "Penryn runtime qualified under Tahoe, incorporated into Golden E0 as reported",
     "006": "owner-reported physical login recovery",
     "007": "reported applied carrier adaptation",
     "008": "reported applied HAO permissions",
@@ -225,8 +252,8 @@
     "017": "withdrawn",
     "018": "MacPorts account repair reported",
     "019": "Xcode launcher reported",
-    "020": "transaction receipt PASS; navigation open",
-    "021": "unified-log strings reported applied",
+    "020": "withdrawn, replaced by PATCH-030 (reported R6G)",
+    "021": "withdrawn, replaced by PATCH-030 (reported R6G)",
     "022": "suspended GG-C2-45; not installed",
     "023": "PCQ active as reported",
     "024": "Kepler r3 active as reported",
@@ -234,7 +261,10 @@
     "026": "CoreSpotlight compat active as reported",
     "027": "temporary configuration, not structural repair",
     "028": "JSC-AVX active as reported; actual tier proof open",
-    "029": "C2-L1 prepared, not installed"
+    "029": "C2-L1 qualified 18/0/1 in private R6F test; installed in R6G as reported",
+    "001-004": "Penryn runtime qualified under Tahoe, incorporated into Golden E0 as reported",
+    "005": "withdrawn, replaced by PATCH-029 (reported R6G)",
+    "030": "R6G r5g/C2-L1/Cryptex reported installed, GG-C2-71 14/0 reported; raw logs pending"
   },
   "supplemental_owner_evidence": {
     "captured": "2026-12-09T18:52:59+02:00",
@@ -254,5 +284,6 @@
   },
   "claim_evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json",
   "recovery_requests": "CHECKPOINT-20261210-R4.md",
-  "active_manifest_review": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json"
+  "active_manifest_review": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
+  "latest_registry": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json"
 }

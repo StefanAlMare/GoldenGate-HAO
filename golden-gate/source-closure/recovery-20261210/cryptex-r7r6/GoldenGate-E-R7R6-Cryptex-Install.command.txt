@@ -1,0 +1,218 @@
+#!/bin/bash
+# GG-ARCH-2.3 — R7R6 Cryptex install only; no rebuild, no System/EFI changes.
+set -euo pipefail
+umask 077
+case "${1:-}" in
+  --self-test) PY="$(command -v python3)"; RUN=("$PY");;
+  --install|--rollback) PY=/opt/local/bin/python3.14; [[ -x "$PY" ]] || PY=/opt/local/bin/python3; [[ -x "$PY" ]] || exit 69; [[ "$(/usr/bin/id -u)" != 0 ]] || exit 64; RUN=(/usr/bin/sudo "$PY");;
+  *) echo 'Usage: --install | --rollback | --self-test'; exit 64;;
+esac
+[[ $# == 1 ]] || exit 64
+exec "${RUN[@]}" -I -B -u - "$1" <<'GG_PY'
+import ctypes, datetime, errno, fcntl, hashlib, json, os, plistlib, pwd, re, shutil, stat, subprocess, sys, tarfile, tempfile, traceback
+from pathlib import Path
+C = json.loads('{"private_candidate":{"path":"<OWNER_HOME>/Desktop/Golden/GG-E-R7R5R1-CRYPTEX-RESUME-20261203-205531-68907/cryptex-stage/os.dmg","bytes":14772338688,"sha256":"f6812d1ad16a4a63049612b2c26477094423f49323caa391f1fbff427bb53e81","cache_uuid":"8b9def43660a3542b571a0fc6927bd84","sealed":true,"activated":false},"current_cryptex":{"os.dmg":{"sha256":"2f4acd996769c6d80f6bb0acce28056a5f78ae1149b1f54a267d347ed2345ab0","bytes":14295236608,"mode":"0o644","uid":0,"gid":0,"flags":0},"os.clone.dmg":{"sha256":"2f4acd996769c6d80f6bb0acce28056a5f78ae1149b1f54a267d347ed2345ab0","bytes":14295236608,"mode":"0o644","uid":0,"gid":0,"flags":0},"app.dmg":{"sha256":"c5a2fca9256f8104fc770fddbdf9c317c179936c1d1474e45a5f08e6b3660f22","bytes":316669952,"mode":"0o644","uid":0,"gid":0,"flags":0}},"protected_before":{"usr/lib/hao/libhao.dylib":"4a05c081f726630693ba7da9615043d2bf8f9d7c59d0de6ab97292c07cd6d620","usr/lib/hao/libhao_identity.dylib":"f476cd2a811a0a87f85cf0097118d58e31eb6630c85c919b40aa1029c774522b","usr/lib/hao/libGGMetalABIIngress.dylib":"97fe0a540ffe7b5dc5f7b0d41377d287cbf98ff72ff00405bf8be5a21d0a4ef7","usr/lib/dss_shim.dylib":"95be6e60f42873f4e666d6c75dbc1db02524efd17d6c6462ea0ec2f18f46c80d","usr/lib/dyld":"2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04","System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer":"2914fa4b03a5d35bf2790a4f479cbe07f8eaf9786796ff5ea2026ed9d9e1b932","System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib":"7414df0982cc32d0dd8451524f0363a624f803ec71cfd884807f0409665c199a","System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver":"da6b05f5ae9737524a5a91de90996b07cc6aad747489593fa17b04916c7ebda0","System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver":"ef7b365bd3e65e502b93b8bb87679bff38f60c46fd66f45c95c230b46008204d","System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin":"bcb45dc429a7632a0496b4d9f6f2d8df20f170ff1481a0a67979a9ad266d123e","System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib":"062ce12e7f293136882eb98a50e450057d5d138d7d72410f0c568f793382cb62"},"snapshot_before":"<TRANSACTION-UUID-1>","upstream_catalog_gate_rc":1,"native_differential":{"images":3945,"added_provider":"/usr/lib/hao/libGGMetalABI.dylib","export_checks":3945,"semantic_trie_comparisons":0,"instruction_sections":7734,"instruction_bytes":3624757644,"differences":[],"pass":true},"hao_dependency_reconcile":{"runtime_generation":"e0c4aab9796034fd96975554745659ae","interface_units":[],"definitions":[],"changed_bindings":[],"aot_inventory":{"headers":140,"matching_generation":140,"other_generation":0,"unknown":0},"aot_policy":"Reuse only after original HAO guest/CPU/format/trust checks; no cache relabel, no host execution of target guest","binding_identity_pass":true},"receipt_sha256":"73a3b1a95e3342fd52cee9bf1a99a916c09cdf2e6eb8d2c4b3e72db2825b9fd7","original_image":"GoldenGate-BuildE-R0/R4-Foundation-20261202-163619-46466/cryptex-cache/in/b9ec002b5e7ead9aab4e8b0b/os.dmg","candidate_relative":"GG-E-R7R5R1-CRYPTEX-RESUME-20261203-205531-68907/cryptex-stage/os.dmg","adapter_backup":"GoldenGate-E-R7-Native-Stage-20261203-170648-64640/private-baseline/libGGMetalABI.dylib.R4R1","adapter_sha":"8f06ef9369b238192449d36856c21776c725338ab4a9f2123877dd6b09fbd2b7","preboot_uuid":"<TRANSACTION-UUID-2>","system_uuid":"<TRANSACTION-UUID-3>","data_uuid":"<TRANSACTION-UUID-4>","part_uuid":"<TRANSACTION-UUID-5>","container_uuid":"<TRANSACTION-UUID-6>"}')
+
+D='/usr/sbin/diskutil'
+NAMES=('os.dmg','os.clone.dmg')
+OLD=C['current_cryptex']['os.dmg']; NEW=C['private_candidate']; APP=C['current_cryptex']['app.dmg']
+RESERVE=1<<30
+
+def need(ok,msg):
+    if not ok: raise RuntimeError(msg)
+
+def say(*a):print('GG',*a,flush=True)
+
+def uid(v):return str(v.get('APFSVolumeUUID',v.get('VolumeUUID',''))).upper()
+
+def device(v):
+    s=str(v);need(re.fullmatch(r'disk\d+(s\d+)?',s) is not None,'Invalid device');return s
+
+def discover(ap,host):
+    found=[]
+    for c in ap.get('Containers',[]):
+        vs=c.get('Volumes',[]);ss=[v for v in vs if uid(v)==C['system_uuid'] and 'System' in v.get('Roles',[])];dd=[v for v in vs if uid(v)==C['data_uuid'] and 'Data' in v.get('Roles',[])];pp=[v for v in vs if uid(v)==C['preboot_uuid'] and 'Preboot' in v.get('Roles',[])];ps=c.get('PhysicalStores',[])
+        if len(ss)==len(dd)==len(pp)==len(ps)==1 and str(ps[0].get('DiskUUID','')).upper()==C['part_uuid']:
+            part=device(ps[0]['DeviceIdentifier']);m=re.fullmatch(r'(disk\d+)s\d+',part);need(m,'Invalid physical store')
+            need(str(c.get('APFSContainerUUID','')).upper()==C['container_uuid'],'Container UUID differs')
+            found.append(dict(container=device(c['ContainerReference']),system=device(ss[0]['DeviceIdentifier']),data=device(dd[0]['DeviceIdentifier']),preboot=device(pp[0]['DeviceIdentifier']),whole=m[1],part=part))
+    need(len(found)==1,'Connect original Build E USB; disconnect duplicate images')
+    for k in ('system_uuid','data_uuid','preboot_uuid'):
+        need(sum(uid(v)==C[k] for c in ap.get('Containers',[]) for v in c.get('Volumes',[]))==1,'Duplicated transaction volume: '+k)
+    t=found[0];need(host.get('APFSContainerReference') and host['APFSContainerReference']!=t['container'],'Refusing iMac host');return t
+
+def key(s):return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_uid,s.st_gid,stat.S_IMODE(s.st_mode),getattr(s,'st_flags',0))
+
+def safe(root,rel,existing=True):
+    q=Path(rel);need(not q.is_absolute() and '..' not in q.parts,'Unsafe relative path');p=root/q
+    need(p.resolve().is_relative_to(root.resolve()) and not p.is_symlink(),'Escaped path: '+str(p))
+    if existing:need(p.is_file(),'Missing: '+str(p))
+    return p
+
+def digest(p):
+    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+    with os.fdopen(fd,'rb') as f:
+        s=os.fstat(f.fileno());need(stat.S_ISREG(s.st_mode),'Not a file: '+str(p));h=hashlib.file_digest(f,'sha256').hexdigest();need(key(s)==key(os.fstat(f.fileno()))==key(p.lstat()),'File changed: '+str(p));return h
+
+def verify(p,spec,metadata=False):
+    s=p.lstat();need(stat.S_ISREG(s.st_mode) and s.st_size==spec['bytes'],'Size/type differs: '+str(p));need(digest(p)==spec['sha256'],'SHA256 differs: '+str(p))
+    if metadata:need(s.st_uid==0 and s.st_gid==0 and stat.S_IMODE(s.st_mode)==0o644 and getattr(s,'st_flags',0)==0,'Cryptex metadata differs: '+str(p))
+    return key(s)
+
+def syncdir(p):
+    fd=os.open(p,os.O_RDONLY);os.fsync(fd);os.close(fd)
+
+def write_json(p,d):
+    q=p.with_suffix('.new')
+    with q.open('w') as f:json.dump(d,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+    os.replace(q,p);syncdir(p.parent)
+
+def free(p):
+    s=os.statvfs(p);return s.f_bavail*s.f_frsize
+
+def clone(src,dst):
+    # clonefile is atomic and refuses rather than silently falling back to a second 14 GB copy.
+    lib=ctypes.CDLL(None,use_errno=True);fn=lib.clonefile;fn.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_uint32];fn.restype=ctypes.c_int
+    need(not dst.exists() and not dst.is_symlink(),'Clone destination exists')
+    if fn(os.fsencode(src),os.fsencode(dst),1)!=0:
+        e=ctypes.get_errno();raise OSError(e,os.strerror(e),str(dst))
+    s=dst.lstat();need(stat.S_ISREG(s.st_mode) and s.st_size==src.stat().st_size and s.st_dev==src.stat().st_dev and s.st_ino!=src.stat().st_ino,'Clone geometry differs');os.chown(dst,0,0);os.chmod(dst,0o644)
+    with dst.open('rb') as f:os.fsync(f.fileno())
+    syncdir(dst.parent)
+
+def copy_verified(source,dst,spec):
+    # Copy once, hash the bytes in transit, then independently read back the destination.
+    need(not dst.exists() and not dst.is_symlink(),'Staging path occupied')
+    fd=os.open(source,os.O_RDONLY|os.O_NOFOLLOW);h=hashlib.sha256();n=0;last=0
+    with os.fdopen(fd,'rb') as src, dst.open('xb') as out:
+        initial=os.fstat(src.fileno());need(initial.st_size==spec['bytes'],'Source size drift')
+        while True:
+            b=src.read(16<<20)
+            if not b:break
+            out.write(b);h.update(b);n+=len(b)
+            if n-last>=1<<30:say('Copiat %.2f / %.2f GB'%(n/1e9,spec['bytes']/1e9));last=n
+        need(n==spec['bytes'] and h.hexdigest()==spec['sha256'],'Source bytes differ during copy');need(key(initial)==key(os.fstat(src.fileno()))==key(source.lstat()),'Source changed during copy');out.flush();os.fsync(out.fileno())
+    os.chown(dst,0,0);os.chmod(dst,0o644);say('Verific copia de pe USB');verify(dst,spec,True);syncdir(dst.parent)
+
+def snapshot_set(doc):
+    rows=doc.get('Snapshots',[]);ids=[str(x.get('SnapshotUUID','')).upper() for x in rows];sel=[ids[i] for i,x in enumerate(rows) if x.get('RootTo') is True];need(len(sel)==1 and len(ids)==len(set(ids)) and all(ids),'Ambiguous snapshot');return sel[0],sorted(ids)
+
+class Run:
+    def __init__(self,out,rec):self.out=out;self.rec=rec;self.target=None;self.mounts=[];self.seq=0
+    def cmd(self,*a):
+        args=list(map(str,a));q=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180);name=f'cmd-{self.seq:03d}.log';self.seq+=1;(self.out/name).write_bytes(q.stdout+b'\n'+q.stderr);self.rec['commands'].append(dict(argv=args,rc=q.returncode,log=name));need(q.returncode==0,'Command failed: '+str(args)+' '+q.stderr.decode(errors='replace')[-400:]);return q.stdout
+    def pl(self,*a):return plistlib.loads(self.cmd(*a))
+    def info(self,d):return self.pl(D,'info','-plist',d)
+    def identify(self):
+        t=discover(self.pl(D,'apfs','list','-plist'),self.info('/'));w=self.info(t['whole']);need(w.get('Internal') is False and w.get('VirtualOrPhysical')=='Physical' and w.get('BusProtocol')=='USB','Refusing nonphysical/non-USB target')
+        if self.target:need(t==self.target,'Target changed')
+        self.target=t;return t
+    def mount(self,dev,u,rw=False):
+        v=self.info(dev);need(uid(v)==u,'Wrong volume UUID');mp=v.get('MountPoint')
+        if mp and rw and bool(os.statvfs(mp).f_flag & os.ST_RDONLY):self.cmd(D,'unmount',dev);mp=None
+        if not mp:
+            args=[D,'mount']+([] if rw else ['readOnly'])+['-mountOptions','nobrowse',dev];self.cmd(*args);v=self.info(dev);mp=v.get('MountPoint');need(mp,'Mount failed');self.mounts.append((dev,u,mp))
+        p=Path(mp);need(uid(v)==u and os.path.ismount(p),'Unexpected mount');need(not rw or not os.statvfs(p).f_flag & os.ST_RDONLY,'Preboot mounted read-only');return p
+    def check_pb(self,pb):
+        self.identify();v=self.info(self.target['preboot']);need(uid(v)==C['preboot_uuid'] and v.get('MountPoint')==str(pb) and os.path.ismount(pb) and not os.statvfs(pb).f_flag & os.ST_RDONLY,'Preboot mount drift')
+    def cleanup(self):
+        for dev,u,mp in reversed(self.mounts):
+            try:
+                v=self.info(dev);need(uid(v)==u and v.get('MountPoint')==mp,'Mount drift; not unmounting');self.cmd(D,'unmount',dev)
+            except Exception as e:self.rec['warnings'].append(str(e))
+
+# Install only the explicitly authorized Preboot pair. The current snapshot is not
+# modified. Do not confuse copy verification with HAO/provider/physical boot acceptance.
+def main(mode):
+    need(sys.platform=='darwin' and os.geteuid()==0,'Run from iMac via command')
+    uid0=int(os.environ.get('SUDO_UID','0'));need(uid0>0,'Run as normal user');acct=pwd.getpwuid(uid0);home=Path(acct.pw_dir);golden=home/'Desktop/Golden';need(golden.is_dir() and not golden.is_symlink(),'Golden workspace absent')
+    work=golden/'GG-E-R7R6-Cryptex-Install';work.mkdir(mode=0o700,exist_ok=True);st=work.lstat();need(stat.S_ISDIR(st.st_mode) and st.st_uid==0 and stat.S_IMODE(st.st_mode)==0o700,'Unsafe transaction directory')
+    lock=os.open(work/'lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    jp=work/'Journal.json';out=work/(datetime.datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+str(os.getpid()));out.mkdir(mode=0o700)
+    rec=dict(status='GG_E_R7R6_HOLD',mode=mode,receipt_sha256=C['receipt_sha256'],commands=[],warnings=[],cache_rebuilt=False,system_writes=0,EFI_writes=0,PSP_writes=0,OCLP_writes=0,physical_boot_validated=False,upstream_catalog_gate_rc=C['upstream_catalog_gate_rc'],boot_ready=False)
+    run=Run(out,rec);pb=cur=None;started=False;oldsrc=None;state=None
+    def mark(phase):
+        state['phase']=phase;write_json(jp,state);rec['phase']=phase
+    def restore():
+        nonlocal cur,pb
+        run.check_pb(pb);need(state and state['receipt_sha256']==C['receipt_sha256'],'No matching rollback journal')
+        # Remove only the two transaction paths and our one fixed private staging path;
+        # unknown non-transaction data is never removed.
+        for n in NAMES:
+            q=safe(cur,n,False)
+            if q.exists():
+                s=q.lstat();need(stat.S_ISREG(s.st_mode) and s.st_size in (OLD['bytes'],NEW['bytes']),'Unexpected rollback file: '+str(q));h=digest(q);need(h in (OLD['sha256'],NEW['sha256']),'Unrecognized rollback file: '+str(q));q.unlink()
+        tmp=safe(cur,'.gg-e-r7r6-os.new',False)
+        if tmp.exists():need(tmp.lstat().st_uid==0 and stat.S_ISREG(tmp.lstat().st_mode),'Unexpected staging file');tmp.unlink()
+        syncdir(cur);need(free(pb)>=OLD['bytes'],'Insufficient space to restore old image');mark('rolling-back');copy_verified(oldsrc,tmp,OLD);os.replace(tmp,cur/NAMES[0]);syncdir(cur);clone(cur/NAMES[0],cur/NAMES[1]);verify(cur/NAMES[1],OLD,True);mark('rolled-back');rec['rollback']='old pair restored and verified'
+    try:
+        t=run.identify();rec['target']=t;before=snapshot_set(run.pl(D,'apfs','listSnapshots',t['system'],'-plist'));need(before[0]==C['snapshot_before'],'Selected snapshot differs from R7R1; refusing this transaction');rec['snapshot_before']=before[0]
+        system=run.mount(t['system'],C['system_uuid']);need(plistlib.loads(safe(system,'System/Library/CoreServices/SystemVersion.plist').read_bytes())['ProductBuildVersion']=='26B131','Wrong OS build')
+        for rel,h in C['protected_before'].items():need(digest(safe(system,rel))==h,'Protected bytes changed: '+rel)
+        need(digest(safe(system,'usr/lib/hao/libGGMetalABI.dylib'))==C['adapter_sha'],'Disk HAO adapter no longer R7R1')
+        oldsrc=safe(golden,C['original_image']);candidate=safe(golden,C['candidate_relative']);say('Verific preimaginea originala disponibila pe iMac');verify(oldsrc,OLD);need(oldsrc.stat().st_dev!=system.stat().st_dev,'Rollback must be on host')
+        pb=run.mount(t['preboot'],C['preboot_uuid'],True);run.check_pb(pb);cur=pb/C['data_uuid']/'cryptex1/current';need(cur.is_dir() and cur.resolve().is_relative_to(pb.resolve()) and not cur.is_symlink(),'Wrong Preboot group');need(oldsrc.stat().st_dev!=pb.stat().st_dev,'Rollback not on host')
+        app=safe(cur,'app.dmg');appkey=verify(app,APP,True);rec['free_before']=free(pb)
+        if jp.exists():
+            need(not jp.is_symlink(),'Unsafe journal');state=json.loads(jp.read_text());need(state.get('receipt_sha256')==C['receipt_sha256'],'Journal belongs to another transaction');need(state.get('old_source')==str(oldsrc),'Original source differs')
+        if mode=='--rollback':
+            need(state is not None,'No installation journal');restore();rec['status']='GG_E_R7R6_ROLLBACK_VERIFIED';return 0
+        need(state is None,'Transaction exists; use --rollback if recovery is needed; do not overwrite or re-run blindly')
+        say('Verific imaginea sigilata R7R5R1');verify(candidate,NEW)
+        say('Verific perechea veche de pe USB');oldkeys={n:verify(safe(cur,n),C['current_cryptex'][n],True) for n in NAMES}
+        tmp=safe(cur,'.gg-e-r7r6-os.new',False);need(not tmp.exists(),'Previous staging file exists')
+        # Validate the clone mechanism on this actual APFS volume before releasing old extents.
+        test1=safe(cur,'.gg-e-r7r6-clone-test-src',False);test2=safe(cur,'.gg-e-r7r6-clone-test-dst',False)
+        need(not test1.exists() and not test2.exists(),'Clone probe path occupied')
+        try:
+            with test1.open('xb') as f:f.write(b'GG APFS clone probe\n');f.flush();os.fsync(f.fileno())
+            clone(test1,test2);need(test2.read_bytes()==test1.read_bytes(),'APFS clone probe differs')
+        finally:
+            for q in (test2,test1):
+                if q.exists() and q.is_file() and not q.is_symlink():q.unlink()
+            syncdir(cur)
+        need(free(pb)+sum((cur/n).stat().st_size for n in NAMES)>=NEW['bytes']+RESERVE,'Insufficient theoretical reclaim; no changes')
+        run.check_pb(pb);need(snapshot_set(run.pl(D,'apfs','listSnapshots',t['system'],'-plist'))==before,'Snapshot changed');need(all(key((cur/n).lstat())==oldkeys[n] for n in NAMES),'Old pair changed');need(key(app.lstat())==appkey,'App Cryptex changed')
+        state=dict(receipt_sha256=C['receipt_sha256'],old_source=str(oldsrc),old_sha256=OLD['sha256'],candidate_sha256=NEW['sha256'],phase='prepared',snapshot=before[0]);mark('prepared');started=True
+        # First free only the clone, preserving the original as long as space permits.
+        say('Eliberez doar perechea OS veche; rollback verificat pe iMac');(cur/NAMES[1]).unlink();syncdir(cur);mark('old-clone-removed')
+        if free(pb)<NEW['bytes']+RESERVE:
+            need(key((cur/NAMES[0]).lstat())==oldkeys[NAMES[0]],'Original changed');(cur/NAMES[0]).unlink();syncdir(cur);mark('old-pair-removed')
+        need(free(pb)>=NEW['bytes']+RESERVE,'Space still insufficient after release; restoring old pair')
+        say('Instalez Cryptexul deja construit, fara reconstructie');mark('copying');copy_verified(candidate,tmp,NEW);run.check_pb(pb);os.replace(tmp,cur/NAMES[0]);syncdir(cur);mark('new-main-installed')
+        clone(cur/NAMES[0],cur/NAMES[1]);say('Verific copia clonata');verify(cur/NAMES[1],NEW,True);mark('pair-installed')
+        need(key(app.lstat())==appkey,'App Cryptex changed');need(snapshot_set(run.pl(D,'apfs','listSnapshots',t['system'],'-plist'))==before,'Snapshot changed');run.check_pb(pb)
+        rec['installed_pair']={n:dict(bytes=(cur/n).stat().st_size,sha256=NEW['sha256']) for n in NAMES};rec['free_after']=free(pb);rec['status']='GG_E_R7R6_CRYPTEX_INSTALLED_PROVENANCE_HOLD';rec['remaining_gate']='Strict upstream provenance remains HOLD; same install-name disk provider still present; do not boot as-is.';mark('installed-hold');return 0
+    except (Exception,KeyboardInterrupt) as e:
+        rec['failure']=str(e) or type(e).__name__;say('HOLD',rec['failure']);(out/'failure.log').write_text(traceback.format_exc())
+        if started:
+            try:restore();rec['status']='GG_E_R7R6_FAILURE_ROLLBACK_VERIFIED'
+            except Exception as x:rec['warnings'].append('Rollback incomplete: '+str(x));say('ROLLBACK INCOMPLET: foloseste --rollback. NU BOOTA.')
+        return 2
+    finally:
+        run.cleanup();write_json(out/'Result.json',rec);dest=home/'Desktop'/('GG-E-R7R6-'+out.name+'.tar.gz')
+        with tarfile.open(dest,'x:gz') as f:
+            for p in sorted(out.iterdir()):
+                if p.is_file() and not p.is_symlink():f.add(p,arcname=p.name,recursive=False)
+        os.chown(dest,uid0,acct.pw_gid);say(rec['status']);say('Raport:',dest);say('NU BOOTA: verificarea stricta HAO si providerul unic nu sunt finalizate.');os.close(lock)
+
+def selftest():
+    # Real byte-copy/hash/metadata-independent tests, APFS target tests from fixtures.
+    t=dict(Containers=[dict(APFSContainerUUID=C['container_uuid'],ContainerReference='disk11',PhysicalStores=[dict(DiskUUID=C['part_uuid'],DeviceIdentifier='disk10s2')],Volumes=[dict(APFSVolumeUUID=C[k],Roles=[role],DeviceIdentifier=d) for k,role,d in [('system_uuid','System','disk11s2'),('data_uuid','Data','disk11s1'),('preboot_uuid','Preboot','disk11s3')]])])
+    assert discover(t,{'APFSContainerReference':'disk3'})['preboot']=='disk11s3'
+    for host in ({},{'APFSContainerReference':'disk11'}):
+        try:discover(t,host);raise AssertionError('unsafe host accepted')
+        except RuntimeError:pass
+    assert snapshot_set({'Snapshots':[{'SnapshotUUID':'a','RootTo':True},{'SnapshotUUID':'b'}]})==('A',['A','B'])
+    with tempfile.TemporaryDirectory() as d:
+        p=Path(d)/'source';p.write_bytes(b'old');spec={'bytes':3,'sha256':hashlib.sha256(b'old').hexdigest()};verify(p,spec)
+        try:verify(p,{'bytes':3,'sha256':'0'*64});raise AssertionError('bad hash accepted')
+        except RuntimeError:pass
+        try:safe(Path(d),'../source');raise AssertionError('escaped path accepted')
+        except RuntimeError:pass
+        j=Path(d)/'Journal.json';write_json(j,{'phase':'prepared'});assert json.loads(j.read_text())['phase']=='prepared'
+    print('PASS: target identity, host refusal, snapshot selection, byte identity, path confinement and durable journal. APFS clone/copy/install require actual macOS.')
+    return 0
+
+if __name__=='__main__':sys.exit(selftest() if sys.argv[1]=='--self-test' else main(sys.argv[1]))
+GG_PY

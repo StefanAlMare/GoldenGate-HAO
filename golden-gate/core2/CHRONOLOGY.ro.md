@@ -66,3 +66,15 @@ Nicio bifă de reproducere independentă nu este acordată exclusiv pe baza pred
 | R122 | Registru | 54 probleme, 29 rețete istorice, 24 active/integrate, 26 probe. |
 
 [Dosar R122](archive/source-review/R6-R122/README.ro.md). Bonurile brute R6 nu sunt încă disponibile. Nicio calificare automată.
+
+## R6.2 / R7 și registrul ulterior R163 — 10 decembrie
+
+| Ora (EET) | Înregistrare | Domeniu |
+|---|---|---|
+| 15:36–15:43 | GG-C2-69 | C2-L1 18 PASS / 0 FAIL / 1 INFO; bon recuperat. |
+| 16:44 | GG-C2-70 r2 | Instalare R6G / C2-L1 / r5g raportată PASS. |
+| 17:02 | GG-C2-71 | 14/0 raportate; Vremea și Photo Booth 60 s în viață, imagine cameră neverificată. |
+| 22:14 | GG-C2-84 | R163 consemnează compilarea Swift Command Line Tool în 29,7 s după login, raportată de proprietar; log brut restant. |
+| După 23:08 | R163 | Abort Preview atribuit în afara libhao; limită heap Placement Kepler. R6H/C2-L3 și R6H-S4 candidați neinstalați conform dovezilor disponibile. |
+
+[Dosar recuperat](archive/source-review/R6.2-R7-recovery/README.ro.md) · [Proiecție publică R163](archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). 57 probleme, 30 ID-uri rețete istorice, 23 active/integrate, 48 probe în R163; nu procent compatibilitate. R122 rămâne istoric. Installer universal și rollback fizic necalificate.

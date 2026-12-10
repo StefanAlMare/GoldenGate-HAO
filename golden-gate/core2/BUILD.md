@@ -39,7 +39,7 @@ SHIM="$ROOT/golden-gate/core2/archive/source-review/R3/C2-01/shim/gg_c2_sdk26_sh
 ```
 Contract: [series and SHA-256](archive/source-review/R4-closure/README.md) · [Penryn Makefile and P7/P8/P9 witnesses](archive/source-review/R4-closure-r2/07-P2-P9/) · [SDK shim](archive/source-review/R3/C2-01/shim/gg_c2_sdk26_shim.h). Historical SDK: 26.5 for C2-L1. Outputs are in `build/`; run the Core 2 ISA scan on every x86_64 output before qualification. Do not infer compatibility from `-march` alone.
 
-## 2. C2-L1 (R6G, uninstalled candidate)
+## 2. C2-L1 (R6G; historical build and reported installation)
 
 From a clean verified Penryn tree, copy into a new directory and apply the published delta. Never use MBP L1 libhao.
 
@@ -54,7 +54,7 @@ cp -R "$HOME/GG-build-Penryn" "$HOME/GG-build-C2-L1" &&
   git apply "$CAND"
 )
 ```
-Repeat the step 1 make command with `OUT="$HOME/GG-build-C2-L1"` and a new build directory if previous products exist. [R6G contract](archive/source-review/R6-R122/R6G/GG-C2-R6G-STUDIU.md) · [Build hashes](archive/source-review/R6-R122/R6G/build-c2l1.sha256). C2-L1 was built according to the report, but is not installed at R122.
+Repeat the step 1 make command with `OUT="$HOME/GG-build-C2-L1"` and a new build directory if previous products exist. [R6G contract](archive/source-review/R6-R122/R6G/GG-C2-R6G-STUDIU.md) · [Build hashes](archive/source-review/R6-R122/R6G/build-c2l1.sha256). At R122 C2-L1 was uninstalled. [Recovered exact build contract](archive/source-review/R6.2-R7-recovery/GG-C2-L1-MANIFEST.txt) specifies iMac CLT 26.6.0.0.1781586589, SDK 26.5, Penryn profile and all target; [GG-C2-69](archive/source-review/R6.2-R7-recovery/r7/l1-20261210-153605.txt) documents 18/0/1. R7 reports installation under R6G and 14/0 verification. Full source replay and raw transaction receipts remain open; do not install the historical script.
 
 ## 3. Individual R6 components
 

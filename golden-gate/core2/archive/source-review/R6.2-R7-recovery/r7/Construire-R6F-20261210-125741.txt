@@ -1,0 +1,39 @@
+[12:57:41] === 1. intrări
+[12:57:41]   familie R6E verificată PASS, neschimbată; unelte OK; liber 117 GB
+[12:57:41]   parola de administrator (o singură dată, pentru împachetare):
+[12:57:41] === 2. familia R6F = clonă R6E + etapa JSC-AVX
+[12:58:08]   JavaScriptCore macOS (dyld_shared_cache_x86_64.01 @0x347f636): original
+[12:58:08]   JavaScriptCore iOSSupport (dyld_shared_cache_x86_64.03 @0x20ac6c81): original
+[12:58:08]      hash pagină 13439 actualizat
+[12:58:08]   JavaScriptCore macOS: reparat ✓
+[12:58:08]      hash pagină 133830 actualizat
+[12:58:08]   JavaScriptCore iOSSupport: reparat ✓
+[12:58:34]   fișiere schimbate față de R6E: dyld_shared_cache_x86_64.01 dyld_shared_cache_x86_64.03 
+[12:58:36]   .01: 111 octeți diferiți (cod ≤95 + hash-ul paginii ≤32)
+[12:58:38]   .03: 63 octeți diferiți (cod ≤95 + hash-ul paginii ≤32)
+[12:58:38] === 3. os.dmg nou, sigilat (împachetarea HAO GG-R5B; root; ~12 min)
+[12:58:38]     [     0 s] montez baza (os.dmg Apple) doar-citire; verific că familia a fost construită din cache-ul ei
+[12:59:09]     [    31 s] imagine brută nouă (33.5 GB logic), APFS ca baza
+[12:59:09]   "disk15" ejected.
+[12:59:09]     [    31 s] copiez Cryptex-ul de bază (ditto, păstrează proprietari și atribute)
+[13:00:11]     [    93 s] înlocuiesc familia x86_64 cu cea construită
+[13:03:00]   "disk15" ejected.
+[13:03:01]   "disk13" ejected.
+[13:03:01]     [   263 s] compactez imaginea la cât ocupă (ca fold/R7R5R1)
+[13:03:01]   "disk15" ejected.
+[13:05:15]   "disk15" ejected.
+[13:05:17]   "disk13" ejected.
+[13:05:17]     [   399 s] sigilez (apfs_prepare_cryptex)
+[13:09:32]   "disk13" ejected.
+[13:09:32]     [   654 s] citire înapoi: imaginea nouă față de bază și de familia construită
+[13:11:54]   "disk17" ejected.
+[13:11:54]   "disk13" ejected.
+[13:11:54]     [   796 s] SHA-256 os.dmg
+[13:12:21]   GG_R5B_PACK=PASS os.dmg=d7d3973f93abb6f750800b777f138be20b76e6531471417dde59de48cf00bae2 bytes=14772338688
+[13:13:14]   os.dmg R6F: <OWNER_HOME>/Desktop/Golden/GG-CORE2/R6F/run-r6f-20261210-125741/os.dmg  14772338688 B  sha256 d7d3973f93abb6f750800b777f138be20b76e6531471417dde59de48cf00bae2
+[13:13:15]   JavaScriptCore macOS (dyld_shared_cache_x86_64.01 @0x347f636): reparat
+[13:13:15]   JavaScriptCore iOSSupport (dyld_shared_cache_x86_64.03 @0x20ac6c81): reparat
+[13:13:15]   semnături OK
+[13:13:15] durata: 15 min
+[13:13:15] GG_C2_R6F_CONSTRUIRE=PASS os.dmg=d7d3973f93abb6f750800b777f138be20b76e6531471417dde59de48cf00bae2
+[13:13:15] Raport: <OWNER_HOME>/Desktop/Golden/GG-CORE2/R6F/rapoarte/Construire-R6F-20261210-125741.txt

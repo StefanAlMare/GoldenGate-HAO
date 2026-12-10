@@ -1,0 +1,26 @@
+#!/bin/bash
+# GG-C2-REPRO-BON · CORE2 · bonul reconstruirilor declarate identice în GG-C2-REPRODUCTIBILITATE-R6.md. Rulează doar pe iMac, într-un director
+# temporar; nu scrie în kit și nu atinge ținta. Pentru fiecare componentă: sursa (sha256), comanda, sha256 reconstruit vs sha256 livrat.
+set -u; export LC_ALL=C
+G="$HOME/Desktop/Golden"; K="$G/GG-CORE2/C2-06/E0/kit"; HP="$G/hao-patcher/patches"; W=$(mktemp -d <TMPDIR>/repro.XXXX); trap 'rm -rf "${W:?}"' EXIT
+s(){ shasum -a 256 "$1" | cut -d' ' -f1; }; tx(){ otool -t "$1" | tail -n +2 | shasum -a 256 | cut -c1-16; }
+row(){ local n=$1 want=$2 got=$3 mode=${4:-octet}; r=DIFERIT; [[ $want == "$got" ]] && r="IDENTIC ($mode)"; printf '%-28s livrat %s\n%-28s refăcut %s  => %s\n' "$n" "$want" "" "$got" "$r"; }
+echo "# GG-C2-REPRO-BON · $(date '+%F %T') · iMac $(sw_vers -productVersion) · $(xcrun clang --version | head -1) · SDK $(xcrun --show-sdk-version)"
+echo "## 1. libGGKeplerFramebuffer (PATCH-024 r3; cap2; cap1) · build.sh (rețeta K1f-bc), copie în director temporar"
+for v in pcq3:Encoder.m cap2:Encoder.cap2.m cap1:Encoder.cap1.m; do d=$W/pc-${v%%:*}; mkdir -p "$d/src"; cp "$K/pipeline-captura/build.sh" "$d/"; cp "$K/pipeline-captura/src/${v#*:}" "$d/src/Encoder.m"
+  echo "sursa src/${v#*:} $(s "$d/src/Encoder.m")"; bash "$d/build.sh" > "$d/out.txt" 2>&1; grep -E 'baza refăcută' "$d/out.txt" | sed 's/^/  martor: /'
+  row "libGGKeplerFramebuffer-${v%%:*}" "$(s "$K/pipeline-captura/libGGKeplerFramebuffer-${v%%:*}.dylib")" "$(s "$d/build/libGGKeplerFramebuffer.dylib" 2>/dev/null)"; done
+echo "## 2. corewifi_compat.dylib (PATCH-025) · hao-patcher $(cd "$HP/.." && git rev-parse --short HEAD)"
+cw=$HP/golden-gate-userspace/src/corewifi; echo "sursa corewifi_compat.m $(s "$cw/corewifi_compat.m") · CoreWiFiTahoe.tbd $(s "$cw/CoreWiFiTahoe.tbd")"
+( cd "$cw" && xcrun clang -arch x86_64 -mmacosx-version-min=26.0 -O2 -Wall -Wextra -Werror -fobjc-arc -dynamiclib -fvisibility=hidden -Wl,-not_for_dyld_shared_cache -install_name /System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi -compatibility_version 1.0.0 -current_version 1006.2.0 -Wl,-reexport_library,CoreWiFiTahoe.tbd -framework Foundation corewifi_compat.m -o "$W/corewifi_compat.dylib" ) && codesign -f -s - "$W/corewifi_compat.dylib" 2>/dev/null
+row corewifi_compat.dylib "$(s "$K/compat63/corewifi_compat.dylib")" "$(s "$W/corewifi_compat.dylib")"
+echo "## 3. corespotlight_compat.dylib (PATCH-026) · golden-gate-corespotlight-compat"
+( cd "$HP/golden-gate-corespotlight-compat" && python3 build/patch build --output "$W/csc" > "$W/csc.log" 2>&1 ); f=$(find "$W/csc" -name corespotlight_compat.dylib | head -1)
+row corespotlight_compat.dylib "$(s "$K/compat63/corespotlight_compat.dylib")" "$(s "$f" 2>/dev/null)"
+echo "## 4. unelte C: gg_macho, gg_jscavx (clang -mmacosx-version-min=12.0 -O2 + codesign ad-hoc, nume de ieșire identic)"
+for t in compat63/gg_macho jscavx/gg_jscavx; do n=${t#*/}; mkdir -p "$W/$n.d"; echo "sursa $t.c $(s "$K/$t.c")"; ( cd "$W/$n.d" && cp "$K/$t.c" . && xcrun clang -mmacosx-version-min=12.0 -O2 "$n.c" -o "$n" && codesign -f -s - "$n" 2>/dev/null )
+  row "$n" "$(s "$K/$t")" "$(s "$W/$n.d/$n")"; done
+echo "## 5. unelte ObjC: gg_pcq, gg_xgc (flag-urile exacte de legare nu au fost notate: comparat __text)"
+for t in pcq/gg_pcq precompile/gg_xgc; do n=${t#*/}; mkdir -p "$W/$n.d"; echo "sursa $t.m $(s "$K/$t.m")"; ( cd "$W/$n.d" && cp "$K/$t.m" . && xcrun clang -mmacosx-version-min=12.0 -O2 -fobjc-arc -framework Foundation -framework Metal "$n.m" -o "$n" )
+  row "$n (__text)" "$(tx "$K/$t")" "$(tx "$W/$n.d/$n")" "__text"; row "$n (fișier)" "$(s "$K/$t")" "$(s "$W/$n.d/$n")"; done
+echo "## 6. libhao C2-L1 (PATCH-029): vezi GG-C2-L1-MANIFEST.txt (arbore, comenzi, ISA)"

@@ -42,15 +42,17 @@
 
 P8: 52/52; P9: 58/58. Aceste teste au fost efectuate pe Q9300 fizic **sub Tahoe 25G429**, nu în desktopul Golden. Rezultatele selectate și hash-urile jurnalelor originale sunt în directorul dovezilor. P9 acoperă interpreter/JIT/AOT, Swift/Objective-C, atomice și frontiere native, cu confirmarea curățării probelor. Proprietarul a confirmat pornirea fizică Golden; handover-ul Claude R3 raportează desktop, login, accelerare grafică, USB 2 și Ethernet/SSH. Calificarea grafică integrală, sarcinile susținute, cold boot/recuperarea și instalarea reproductibilă rămân deschise. Arhiva privată de diagnostic Golden nu este inclusă în această predare.
 
-| Funcționează în domeniul raportat (R122) | Rămâne de calificat |
+| Funcționează în domeniul raportat (R7/R163) | Rămâne de calificat |
 |:--|:--|
 | Boot, login, desktop, accelerare grafică raportată; USB 2, Ethernet/SSH | Calificare grafică integrală și recuperare |
 | Wi-Fi recuperat cu SimpleBCM; NTFS read-write demonstrat anterior | FAT/exFAT, cameră USB; confirmare RW după upgrade |
-| Safari navigare recuperată în R6, 96/96 pipeline-uri raportate; JIT reactivat | Bonuri brute R6, calificare DFG/FTL și reutilizare generală Metal |
-| CoreWiFi/CoreSpotlight restaurate în R6; C/C++/ObjC raportate funcționale pe trei tipuri de ieșire | Swift nativ Intel, integrarea ARM64 restantă, Find My și Vremea |
-| Registru R122: 24 rețete active/integrate din 29 istorice | C2-L1/R6G pregătite, neinstalate |
+| Safari navigare recuperată delimitat; bonuri R6.2 recuperate; JIT reactivat | Un eveniment GPU-unresponsive; DFG/FTL și reutilizare generală Metal |
+| CoreWiFi/CoreSpotlight restaurate; compilare Swift în Xcode după login raportată în R163 | Bonuri toolchain; SwiftPM xcodebuild, integrare ARM64, Find My |
+| R6G/C2-L1 raportate instalate; R163: 23 ID-uri active/integrate din 30 istorice | R6H/C2-L3 candidat; camera, AirDrop, Vremea dinamică și recuperare |
 
-**10 decembrie — Core 2 R6/R6.1 (R122).** [Dosarul surselor și dovezilor](archive/source-review/R6-R122/README.ro.md) · [Matricea afirmație–fișiere](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Rezultatele fizice R6 sunt delimitate la domeniul raportat; bonurile brute sunt încă de recuperat. Nu publicăm EFI sau implementarea SimpleBCM.
+**10 decembrie — Core 2 R6/R6.1 (R122).** [Dosarul surselor și dovezilor](archive/source-review/R6-R122/README.ro.md) · [Matricea afirmație–fișiere](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Checkpoint istoric, completat de recuperarea R6.2 și de R7/R163. Nu publicăm EFI sau implementarea SimpleBCM.
+
+**10 decembrie — R7 / R163:** R6G este raportat instalat și verificat pe Core 2. Calificarea privată C2-L1 18/0/1 este documentată; verificarea R6G 14/0 este raportată. Registrul ulterior R163 consemnează compilare Swift în Xcode după login; bonurile brute de compilare și R6G rămân de recuperat. Imaginea camerei, AirDrop, Find My, fundalul dinamic Vremea, DFG/FTL și recuperarea rămân necalificate. R6H/C2-L3 este candidat, nu release instalat. [Dosarul recuperat](archive/source-review/R6.2-R7-recovery/README.ro.md).
 
 **Nu este pregătit pentru producție.** Registrul R3 original conține câmpuri istorice de stare rămase în urmă; profilul public și cronologia sunt o reconciliere editorială, nu manifest de instalare. Sursele și dovezile originale se păstrează distinct.
 
