@@ -8,7 +8,7 @@
 
 Versiuni mai noi de macOS pe calculatoare Intel, cu un obiectiv clar: un sistem care să poată evolua în continuare.
 
-**Etapa actuală: Build E / S3 · K1g în acceptanță · macOS 27.2.1 · Dezvoltare experimentală**
+**Etapa actuală: Build E / S3 · K1g neacceptat · macOS 27.2.1 · Dezvoltare experimentală**
 
 [**ENGLISH**](PROJECT-JOURNEY.md) &nbsp; | &nbsp; **ROMÂNĂ**
 
@@ -45,7 +45,7 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 
 ![S3 / K1g](images/project/milestone-20261210-mbp91-ro.svg)
 
-**10 decembrie 2026 — S3 acceptat delimitat; K1g instalat, acceptanță restantă.** S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indicatorul verde al camerei recuperate; zero căderi compilator Metal, WindowServer sau WallpaperAgent în fereastra observată. Finder Rețea a reapărut fără patch dedicat. K1g este instalat, fără acceptanță fizică. USDZ rămâne blocat de limita hardware Placement heap GT 650M; AirDrop, verificările punctuale de autentificare/servicii și recuperarea coerentă rămân deschise. [Checkpoint](build-e/CHECKPOINT-20261210-S3-K1g.ro.md).
+**10 decembrie 2026 — S3 acceptat delimitat; K1g instalat, neacceptat.** S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indicatorul verde al camerei recuperate; zero căderi compilator Metal, WindowServer sau WallpaperAgent în fereastra observată. Finder Rețea a reapărut fără patch dedicat. K1g instalat, neacceptat: fundalul dinamic Vremea lipsește la 17:15; blocaj raportat în metadatele compilatorului GeForce. Șapte manifeste A1 verificate; sursele R1 încă de integrat. USDZ rămâne blocat de limita hardware Placement heap GT 650M; AirDrop, verificările punctuale de autentificare/servicii și recuperarea coerentă rămân deschise. [Checkpoint](build-e/CHECKPOINT-20261210-S3-K1g.ro.md).
 
 <!-- GG:LATEST:END -->
 

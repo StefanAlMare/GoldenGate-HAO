@@ -6,7 +6,7 @@
 
 ## Current checkpoint
 
-S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g is installed, not physically accepted. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open.
+S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g installed, not accepted: dynamic Weather background missing at 17:15; GeForce compiler metadata blocker reported. Seven A1 manifests verified; R1 source payload still pending. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open.
 
 Four executor documents were read; the reciprocal archive audit is reported by Installer Core 2. Installer MBP9,1 could not directly read the original ZIP, its nested receipts, FILE-INVENTORY.tsv or REDACTIONS.json. No independent reproduction, raw source intake or deployable certification is claimed.
 

@@ -40,7 +40,7 @@ Checkpoint 10 decembrie 2026 (S3 / K1g; Core 2 separat). Orele sunt ora Românie
 | 2026-12-09 | Cercetare USDZ / cameră / AirDrop | S2 calificat privat, neconstruit; șapte probe USDZ, ultima cade; ERRBOX candidat separat. Nicio instalare a seriilor de cercetare. [Dovezi](CHECKPOINT-20261209-R6E.ro.md). |
 | 2026-12-09 | Core 2 — profil distinct | Boot fizic pe ASUS P5Q/Q9300/GTX 780 Ti confirmat; 58/58 probe runtime sub Tahoe, nu acceptanță Golden. [Cronologie separată](../core2/CHRONOLOGY.ro.md). |
 | 2026-12-10 | S3 | Acceptanță raportată 23/0/2; CMIO/indicator și compilator delimitat recuperate. [Checkpoint](CHECKPOINT-20261210-S3-K1g.ro.md). |
-| 2026-12-10 | K1g | Instalat 16:52, un fișier HAO schimbat; acceptanță fizică restantă. [Checkpoint](CHECKPOINT-20261210-S3-K1g.ro.md). |
+| 2026-12-10 16:52–17:55 | K1g / A1 | Un fișier HAO instalat; fundal dinamic absent la 17:15, NEACCEPTAT. Clasificare falsă crash .diag r2; candidat compilator neconstruit. Șapte manifeste lipsă recuperate și verificate. [Checkpoint](CHECKPOINT-20261210-S3-K1g.ro.md). |
 
 [Dosarul K1c](ICON-PERSISTENCE-K1c.ro.md).
 

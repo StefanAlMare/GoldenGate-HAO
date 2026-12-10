@@ -40,7 +40,7 @@ Checkpoint 10 December 2026 (S3 / K1g; Core 2 separate). Times are Romanian loca
 | 2026-12-09 | USDZ / camera / AirDrop research | S2 privately qualified, unbuilt; seven USDZ probes, latest fails; ERRBOX separate candidate. No research-series deployment. [Evidence](CHECKPOINT-20261209-R6E.md). |
 | 2026-12-09 | Core 2 — separate profile | Owner-confirmed physical boot on ASUS P5Q/Q9300/GTX 780 Ti; 58/58 runtime checks under Tahoe, not Golden acceptance. [Separate chronology](../core2/CHRONOLOGY.md). |
 | 2026-12-10 | S3 | 23/0/2 reported acceptance; CMIO/indicator and scoped compiler recovery. [Checkpoint](CHECKPOINT-20261210-S3-K1g.md). |
-| 2026-12-10 | K1g | Installed 16:52, one HAO file changed; physical acceptance pending. [Checkpoint](CHECKPOINT-20261210-S3-K1g.md). |
+| 2026-12-10 16:52–17:55 | K1g / A1 | One HAO file installed; dynamic background absent at 17:15, NOT ACCEPTED. r2 .diag false crash classification; compiler candidate not built. Seven missing manifests recovered and verified. [Checkpoint](CHECKPOINT-20261210-S3-K1g.md). |
 
 [K1c technical dossier](ICON-PERSISTENCE-K1c.md).
 

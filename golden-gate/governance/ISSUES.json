@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checkpoint": "2026-12-10T16:52:00+02:00",
+  "checkpoint": "2026-12-10T17:55:00+02:00",
   "build": "26B131",
-  "reference": "Build E / S3 CC484768; K1g 46BA8228 pending",
+  "reference": "Build E / S3 CC484768 accepted in reported scope; K1g 46BA8228 not accepted",
   "hardware": "MacBookPro9,1",
   "evidence_level": "Executor-reported physical scope; original R1 source and receipts not directly ingested",
   "next_issue": "GG-ISSUE-49",
@@ -14,17 +14,17 @@
   },
   "counts": {
     "main": 48,
-    "sub": 37,
-    "closed": 14,
+    "sub": 39,
+    "closed": 13,
     "closedSub": 18,
-    "total": 85,
+    "total": 87,
     "closed_without_patch": 2,
     "by_status": {
-      "RESOLVED_SCOPED": 32,
-      "PARTIAL": 28,
-      "APPLIED_UNVERIFIED": 5,
+      "RESOLVED_SCOPED": 31,
+      "PARTIAL": 29,
+      "APPLIED_UNVERIFIED": 6,
       "HISTORICAL_PASS": 4,
-      "OPEN": 8,
+      "OPEN": 9,
       "CLOSED_NO_PATCH": 2,
       "IN_PROGRESS": 3,
       "PLANNED": 3
@@ -983,12 +983,12 @@
         "ro": "Animația și harta mare Vremea"
       },
       "first_documented": "2026-11-25",
-      "status": "RESOLVED_SCOPED",
+      "status": "PARTIAL",
       "scope": {
-        "en": "R5B owner accepted Weather map and two layer-change cycles; R6E large-map opening/closing confirmed. Compiler crash separate.",
-        "ro": "Harta Vremea și două cicluri de schimbare a stratului acceptate R5B; harta mare R6E confirmată. Crash compilator separat."
+        "en": "R5B map/layer acceptance retained historically; dynamic background absent at 17:15 on K1g. K1g not accepted; compiler-path blocker separately mapped (27B).",
+        "ro": "Acceptanța hărții/straturilor R5B păstrată istoric; fundal dinamic absent la 17:15 pe K1g. K1g neacceptat; blocaj compilator mapat separat (27B)."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 17:55 EET — A1 acceptance report, checked as received; no independent hardware test",
       "dependencies": [
         "GG-ISSUE-14",
         "GG-ISSUE-20"
@@ -998,14 +998,14 @@
         "GG-ISS-033"
       ],
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "previous_scope": {
-        "en": "Animated background, overview and ordinary large-map operation retained; NVIDIA flicker resolved. Layer switching remains a distinct open defect (27A).",
-        "ro": "Fundalul animat, mini-harta și utilizarea obișnuită a hărții mari păstrate; pâlpâirea NVIDIA rezolvată. Schimbarea stratului rămâne defect separat (27A)."
+        "en": "R5B owner accepted Weather map and two layer-change cycles; R6E large-map opening/closing confirmed. Compiler crash separate.",
+        "ro": "Harta Vremea și două cicluri de schimbare a stratului acceptate R5B; harta mare R6E confirmată. Crash compilator separat."
       },
-      "previous_status": "PARTIAL"
+      "previous_status": "RESOLVED_SCOPED"
     },
     {
       "id": "GG-ISSUE-27A",
@@ -1017,10 +1017,10 @@
       "first_documented": "2026-12-07",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "R5B accepted map layers; K1f-ds4 bit-identical rebuild reported, manifests pending; K1g pending.",
-        "ro": "Straturi acceptate R5B; reproducere K1f-ds4 identică raportată, manifeste restante; K1g în acceptanță."
+        "en": "Earlier R5B map-layer acceptance retained. K1f-ds4 bit-identical rebuild reported; A1 build manifests verified, source payload intake pending. K1g not accepted for dynamic background.",
+        "ro": "Acceptanța istorică R5B a straturilor păstrată. K1f-ds4 reprodus identic raportat; manifeste build A1 verificate, surse de integrat. K1g neacceptat pentru fundal dinamic."
       },
-      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
+      "evidence": "10 December 2026 17:55 EET — A1 acceptance report, checked as received; no independent hardware test",
       "dependencies": [
         "GG-ISSUE-27",
         "GG-ISSUE-28",
@@ -1034,8 +1034,8 @@
         "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "previous_scope": {
-        "en": "Layer changes accepted R5B with DSGUARD r3/CPUGUARD; exact framebuffer source recovery remains.",
-        "ro": "Straturi acceptate R5B cu DSGUARD r3/CPUGUARD; sursa exactă framebuffer de recuperat."
+        "en": "R5B accepted map layers; K1f-ds4 bit-identical rebuild reported, manifests pending; K1g pending.",
+        "ro": "Straturi acceptate R5B; reproducere K1f-ds4 identică raportată, manifeste restante; K1g în acceptanță."
       },
       "previous_status": "RESOLVED_SCOPED"
     },
@@ -1913,10 +1913,10 @@
       },
       "first_documented": "2026-12-09",
       "scope": {
-        "en": "No MTLCompilerService crash in S3 observed acceptance window; K1g acceptance pending.",
-        "ro": "Zero căderi MTLCompilerService în fereastra S3 observată; acceptanță K1g restantă."
+        "en": "No MTLCompilerService crash in reported S3 acceptance; K1g Dupa r2 crash classification was a false-positive .diag. The AIR metadata rejection is distinct (27B).",
+        "ro": "Zero căderi MTLCompilerService la acceptanța S3 raportată; clasificarea crash K1g Dupa r2 a fost fals pozitiv .diag. Refuzul metadatei AIR este distinct (27B)."
       },
-      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
+      "evidence": "10 December 2026 17:55 EET — A1 acceptance report, checked as received; no independent hardware test",
       "evidence_links": [
         "../build-e/CHECKPOINT-20261210-S3-K1g.md",
         "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
@@ -1928,10 +1928,10 @@
         "GG-ISSUE-15",
         "GG-ISSUE-27"
       ],
-      "previous_status": "OPEN",
+      "previous_status": "RESOLVED_SCOPED",
       "previous_scope": {
-        "en": "MTLCompilerService crashes during Weather shader compilation; distinct from accepted map functionality.",
-        "ro": "MTLCompilerService se închide la compilarea shaderelor Vremea; distinct de harta acceptată."
+        "en": "No MTLCompilerService crash in S3 observed acceptance window; K1g acceptance pending.",
+        "ro": "Zero căderi MTLCompilerService în fereastra S3 observată; acceptanță K1g restantă."
       }
     },
     {
@@ -2092,6 +2092,58 @@
         "GG-ISSUE-20",
         "GG-ISSUE-22"
       ]
+    },
+    {
+      "id": "GG-ISSUE-27B",
+      "priority": "P3",
+      "title": {
+        "en": "Weather dynamic background — AIR amplification metadata",
+        "ro": "Fundal dinamic Vremea — metadată AIR amplification"
+      },
+      "first_documented": "2026-12-10",
+      "status": "OPEN",
+      "scope": {
+        "en": "Owner observation 17:15: no dynamic background. Executor reports GeForce compiler rejection of air.amplification_id; compiler-path candidate not built. TEXVIEW 6/0 and ramp OK as reported, not acceptance.",
+        "ro": "Observație proprietar 17:15: fundal dinamic absent. Executantul raportează refuzul air.amplification_id în compilatorul GeForce; candidat pe traseul compilatorului neconstruit. TEXVIEW 6/0 și rampă OK raportate, nu acceptanță."
+      },
+      "dependencies": [
+        "GG-ISSUE-27",
+        "GG-ISSUE-15"
+      ],
+      "local_work_ids": [
+        "GG-ISS-060"
+      ],
+      "evidence": "10 December 2026 17:55 EET — A1 acceptance report, checked as received; no independent hardware test",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+      ]
+    },
+    {
+      "id": "GG-ISSUE-28A",
+      "priority": "P3",
+      "title": {
+        "en": "Weather precipitation preview — K1g",
+        "ro": "Miniatura precipitațiilor Vremea — K1g"
+      },
+      "first_documented": "2026-12-10",
+      "status": "APPLIED_UNVERIFIED",
+      "scope": {
+        "en": "ASTC r2 installed in K1g; no feature-specific physical acceptance supplied in A1. Historical overview-map acceptance is distinct.",
+        "ro": "ASTC r2 instalat în K1g; A1 nu furnizează acceptanță fizică specifică. Acceptanța istorică a mini-hărții generale este distinctă."
+      },
+      "dependencies": [
+        "GG-ISSUE-28",
+        "GG-ISSUE-14"
+      ],
+      "local_work_ids": [
+        "GG-ISS-061"
+      ],
+      "evidence": "10 December 2026 17:55 EET — A1 acceptance report, checked as received; no independent hardware test",
+      "evidence_links": [
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+      ]
     }
   ],
   "local_checkpoint": {
@@ -2111,9 +2163,9 @@
         "fail": 0,
         "not_verified": 2
       },
-      "k1g": "PENDING"
+      "k1g": "NOT_ACCEPTED"
     },
-    "scope_note": "Reported local inventory; raw archive reconciliation pending. K1g local ISS-060/061 pending canonical mapping."
+    "scope_note": "Local report 62 issues / 62 recipes / 48 counted active. A1 manifests verified, R1 raw source payload pending; local ISS-060/061 mapped to canonical 27B/28A. No new local count asserted."
   },
   "previous_local_checkpoint": {
     "source": "../build-e/r6e-source/INSTALLED-STATE.json",
