@@ -30,7 +30,7 @@ Aceste pachete **de surse și manifest** organizează codul și dovezile deja pu
 | Module codec audio | [JSON](audio/codecs/PACKAGE.json) | Codec/layout și provider original exact obligatorii; fără AppleHDA copiat sau selectare automată SimpleHDA. |
 | Montare FAT32/exFAT nativă | [JSON](storage/fat-exfat/PACKAGE.json) | Rețetă MIT upstream completă și teste. Dovezi MBP delimitate; aplicare Core 2 netestată. Nu rula scriptul istoric pe disc. |
 | NTFS prin macFUSE și NTFS-3G | [JSON](storage/ntfs-macfuse/PACKAGE.json) | BOOTCAMP RW raportat pe MBP; NTFS read-write demonstrat pe Core 2 înaintea actualizării portului, Portfile activ recuperat. Martor RW după update restant. Configurația de pornire nepublicată; fără RW nesigur. |
-| Integrarea uneltelor de dezvoltare Intel | [JSON](toolchain/native-intel/PACKAGE.json) | MBP Command+B PASS istoric, Xcode actual deschis la R6E. Core 2 xcrun/clang și C/C++/Objective-C raportate funcționale pentru x86_64, arm64 și universal; Swift nativ Intel și sursele/bonurile exacte restante. |
+| Integrarea uneltelor de dezvoltare Intel | [JSON](toolchain/native-intel/PACKAGE.json) | MBP Command+B PASS istoric, Xcode actual deschis la R6E. Core 2: R163 consemnează compilare Swift în Xcode după login; sursele și bonurile exacte, SwiftPM xcodebuild și integrarea completă rămân deschise. |
 | Familii grafice AMD — referințe de cercetare | [JSON](graphics/amd-reference/PACKAGE.json) | Rezultatele Radeon/GCN externe sunt distincte; fără admitere locală sau import executabil. Adaugă modul GPU separat după calificare independentă. |
 | Intel Iris Xe — referință de cercetare | [JSON](graphics/iris-xe-reference/PACKAGE.json) | Doar cercetare externă; fără calificare locală sau import driver. |
 

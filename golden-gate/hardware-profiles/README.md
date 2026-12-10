@@ -46,7 +46,7 @@ Repository LICENSE.txt contains Dortania four-clause BSD terms. Separate rights 
 
 **StefanAlMare / Golden Gate** · `PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL` · 26B131
 
-Core 2 Penryn without native AVX/SSE4.2/POPCNT; 8 GB DDR2; Kepler GK110B. Shared Penryn HAO profile, 58/58 runtime checks under Tahoe, owner-confirmed Golden boot. Desktop, acceleration, USB 2 and Ethernet/SSH reported. R4 reports Wi-Fi, NTFS read-write, xcrun/clang and Safari Settings recovered. R122 adds scoped Safari navigation, JIT re-enabled, CoreWiFi/CoreSpotlight and reported C/C++/Objective-C compilation. Full qualification and raw R6 receipts remain open. [R122 dossier](../core2/archive/source-review/R6-R122/README.md).
+Core 2 Penryn without native AVX/SSE4.2/POPCNT; 8 GB DDR2; Kepler GK110B. Shared Penryn HAO profile, 58/58 runtime checks under Tahoe, owner-confirmed Golden boot. Desktop, acceleration, USB 2 and Ethernet/SSH reported. R4 reports Wi-Fi, NTFS read-write, xcrun/clang and Safari Settings recovered. R122 adds scoped Safari navigation, JIT re-enabled, CoreWiFi/CoreSpotlight and reported C/C++/Objective-C compilation. Full qualification remains open; R6.2 receipts recovered. [R122 dossier](../core2/archive/source-review/R6-R122/README.md).
 
 [Core 2 dossier](../core2/README.md) · [Sources](../core2/SOURCE-STATUS.md) · [JSON](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.json).
 
@@ -129,4 +129,4 @@ This first edition is not exhaustive. No new external executable contribution ha
 
 [18 modules and two platform source bundles](packages/README.md) · [Structured manifest](packages/PACKAGES.json). Source references are verified; automatic installation is not authorized.
 
-**CORE2 R122:** [updated sources and evidence](../core2/archive/source-review/R6-R122/README.md). Scoped Safari and JIT recovery; R6G not installed. EFI/SimpleBCM implementation withheld.
+**CORE2 R7/R163:** [Recovered evidence](../core2/archive/source-review/R6.2-R7-recovery/README.md). R7 reports R6G/C2-L1 installed and verification 14/0; C2-L1 qualification 18/0/1 is documented. R163 records scoped Swift Xcode build after login. R6H/C2-L3 remains a candidate; camera, AirDrop, Find My, dynamic Weather, DFG/FTL, raw transaction/toolchain receipts and recovery remain open. EFI/SimpleBCM implementation withheld.

@@ -46,7 +46,7 @@ LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii no
 
 **StefanAlMare / Golden Gate** · `PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL` · 26B131
 
-Core 2 Penryn fără AVX/SSE4.2/POPCNT native; 8 GB DDR2; Kepler GK110B. Profilul HAO comun Penryn, 58/58 probe sub Tahoe, boot Golden confirmat de proprietar. Desktop, accelerare, USB 2 și Ethernet/SSH raportate. R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și Safari Configurări. R122 adaugă navigarea Safari delimitată, JIT reactivat, CoreWiFi/CoreSpotlight și compilarea C/C++/Objective-C raportată. Calificarea integrală și bonurile brute R6 rămân restante. [Dosar R122](../core2/archive/source-review/R6-R122/README.ro.md).
+Core 2 Penryn fără AVX/SSE4.2/POPCNT native; 8 GB DDR2; Kepler GK110B. Profilul HAO comun Penryn, 58/58 probe sub Tahoe, boot Golden confirmat de proprietar. Desktop, accelerare, USB 2 și Ethernet/SSH raportate. R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și Safari Configurări. R122 adaugă navigarea Safari delimitată, JIT reactivat, CoreWiFi/CoreSpotlight și compilarea C/C++/Objective-C raportată. Calificarea integrală rămâne deschisă; bonuri R6.2 recuperate. [Dosar R122](../core2/archive/source-review/R6-R122/README.ro.md).
 
 [Dosar Core 2](../core2/README.ro.md) · [Surse](../core2/SOURCE-STATUS.ro.md) · [JSON](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.json).
 
@@ -129,4 +129,4 @@ Prima ediție nu este exhaustivă. Nicio contribuție executabilă externă nou�
 
 [18 module și două profile sursă](packages/README.ro.md) · [Manifest structurat](packages/PACKAGES.json). Referințele sunt verificate, dar nu autorizează instalarea automată.
 
-**CORE2 R122:** [surse și dovezi actualizate](../core2/archive/source-review/R6-R122/README.ro.md). Safari și JIT recuperate delimitat; R6G neinstalat. Fără publicare EFI/SimpleBCM.
+**CORE2 R7/R163:** [Dovezi recuperate](../core2/archive/source-review/R6.2-R7-recovery/README.ro.md). R7 raportează R6G/C2-L1 instalate și verificarea 14/0; calificarea C2-L1 18/0/1 este documentată. R163 consemnează compilare Swift în Xcode după login. R6H/C2-L3 rămâne candidat; camera, AirDrop, Find My, Vremea dinamică, DFG/FTL, bonurile brute tranzacție/toolchain și recuperarea rămân deschise. Fără publicare EFI/SimpleBCM.
