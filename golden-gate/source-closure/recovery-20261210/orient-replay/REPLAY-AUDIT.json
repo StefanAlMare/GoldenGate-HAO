@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "basis": "d70e8a83ae84b22e9d83c177354c824aeb0ebb3f",
+  "scope": "Independent execution of published pure Python mkunit.py on Linux scratch directory; exact regeneration from recovered predecessor and candidate record additions decoded from the archived script. No macOS or physical test.",
+  "inputs": {
+    "generator": {
+      "path": "golden-gate/build-e/s3-k1g-source/sources/orient-r2/sursa/mkunit.py",
+      "git_blob": "2413b50ae4d82a1ea942b6b23c1eda14db9a0aba",
+      "local_blob_verified": true
+    },
+    "predecessor": {
+      "path": "golden-gate/build-e/r4-source/source/definitions/26B131-3.haodefs.predecesor",
+      "git_blob": "2c0c73d8343dcb6c7ec4f63be7d7a1e089dec94b",
+      "sha256": "9560842e132c516cab270c17540f289b64e0e36984241c1db9dda0942468b9a7",
+      "body_sha256_verified": true,
+      "local_blob_verified": true
+    },
+    "candidate_reference": {
+      "path": "golden-gate/build-e/s3-k1g-source/sources/orient-r2/GG-ORIENT-R2.command",
+      "git_blob": "1a22e87ea04109bed7df4d98c96bb730346ada8c",
+      "method": "Read literal min.b64/fam.b64 without executing wrapper, decode and subtract unchanged 8 baseline records; added records all class 2; 1 and 42 additions. Family payload exactly matches published R4 ifunit."
+    },
+    "manifest": {
+      "path": "golden-gate/build-e/s3-k1g-source/evidence/orient-r2/payload-r4/SHA256SUMS.txt",
+      "git_blob": "60976b7d535f07c0c3f875376c62f26940a3bfb4"
+    },
+    "baseline_unit_sha256": "29112cb6cd9c4868ccdde63c952aa9273832e1a7852e974fc105e7b9075f6d62"
+  },
+  "verification": {
+    "generator_invocation": "python mkunit.py base.unit <min|fam>-add.txt <min|fam>.unit",
+    "baseline_roundtrip": true,
+    "baseline_records": 8,
+    "both_candidate_unit_digests_match": true,
+    "both_complete_definition_digests_match": true,
+    "family_published_git_blob_match": true,
+    "only_one_ifunit_body_line_changed_each": true,
+    "results": [
+      {
+        "name": "min",
+        "records": 9,
+        "unit_bytes": 484,
+        "unit_sha256": "fb4c956eda92a045ffa9df15d9a1ae25a471b971270039338d4206b8eda64963",
+        "definition_bytes": 1565,
+        "definition_sha256": "3a27b91c2854c2c012ca50f711086ce0c4394d5fcebc2a30c8ce798d3207139c",
+        "definition_git_blob": "87b37c88d20a85a577b84a2ce1e7cce8c424674c",
+        "additions_file": "min-add.txt",
+        "additions_sha256": "aa3781b31169d343fea3137ae3c756840741b637200a30a2b734432b9fdc8048"
+      },
+      {
+        "name": "fam",
+        "records": 50,
+        "unit_bytes": 2752,
+        "unit_sha256": "d6a9d814686cdf456564c0803e4076bf87a513ece061e0c1c1170a4747fcc953",
+        "definition_bytes": 4589,
+        "definition_sha256": "577094c7008fdd429da77a6952b00655cb2acfcb1cbed6c0f14077163e101e36",
+        "definition_git_blob": "d44c025c8777d14ac14edb1e1d751e4c7df2dc65",
+        "additions_file": "fam-add.txt",
+        "additions_sha256": "df1e3419a776cbb071ec2d32eda1aedf0e7c20c4e31a54bb9870c2c46f078335"
+      }
+    ]
+  },
+  "result": "BIT_IDENTICAL_HISTORICAL_ORIENT_MIN_AND_FAMILY_GENERATION_VERIFIED",
+  "limit": "Additions were recovered from existing published candidates, not independently inferred from Apple ABI. Original ABI selection rationale and physical 17/0 receipt remain distinct; no fresh installed readback, runtime qualification or deployment admission.",
+  "automatic_activation": false,
+  "deployable": false
+}

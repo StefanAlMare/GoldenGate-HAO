@@ -37,9 +37,9 @@
       "id": "SRC-02",
       "name": "Interface orientation definitions",
       "owner": "GOLDEN_GATE",
-      "status": "ORIENT_GENERATOR_SOURCE_PUBLISHED_REPLAY_PENDING",
+      "status": "HISTORICAL_MIN_FAMILY_BIT_IDENTICAL_SOURCE_REPLAY_VERIFIED_PHYSICAL_SCOPE_UNCHANGED",
       "published": "../build-e/r4-source/source/definitions/26B131-4.haodefs",
-      "recovery": "ORIENT-R2 and mkunit.py published; A1 manifests verified. Recover only missing predecessor/selected family and independently regenerate installed definitions.",
+      "recovery": "Historical predecessor and both min/fam definitions independently regenerated bit-identical with exact published generator; no recollection or replay request for these materials. ABI selection provenance and original physical receipt/readback are separate remaining evidence.",
       "audit_a1": {
         "status": "BUILD_CHECKSUM_MANIFESTS_VERIFIED; EXACT_SOURCE_PAYLOAD_INTAKE_PENDING",
         "reference": "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
@@ -53,6 +53,17 @@
           "../build-e/s3-k1g-source/sources/orient-r2/GG-ORIENT-R2.command",
           "../build-e/s3-k1g-source/sources/orient-r2/sursa/mkunit.py"
         ]
+      },
+      "independent_source_replay": {
+        "evidence": "recovery-20261210/orient-replay/REPLAY-AUDIT.json",
+        "helper": "recovery-20261210/orient-replay/replay_orient.py",
+        "baseline_records": 8,
+        "min_records": 9,
+        "family_records": 50,
+        "matching_unit_digests": 2,
+        "matching_definition_digests": 2,
+        "family_matches_published_git_blob": true,
+        "scope": "Source replay only; additions recovered from published candidates; no new physical qualification."
       }
     },
     {

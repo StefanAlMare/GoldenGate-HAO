@@ -14,7 +14,7 @@ The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recover
 | ID | Material | Current scope |
 |---|---|---|
 | SRC-01 | Exact Metal framebuffer lowerer | 68/68 historical candidate contents represented; exact installed binary located. Original source-to-binary contract open. |
-| SRC-02 | Orientation definitions | ORIENT-R2 and mkunit.py published; A1 manifests verified. Exact independent regeneration open. |
+| SRC-02 | Orientation definitions | Independent historical min/fam regeneration bit-identical: 2/2 unit and 2/2 definition digests, family matches published R4. ABI selection and physical receipts separate. |
 | SRC-03 | NTFS daemon and integration | R3 source, compiler/link flags and launchd template published. Installed readback, MacPorts dependency and historical pre-R3 lineage open. |
 | SRC-04 | Native Intel Swift Build | Historical MBP receipt identifies upstream commit and seven resolved dependencies; Core2 tracked tree 1,310/1,310. Current installed lineage, actual lock/build contracts and raw receipts open. |
 | SRC-05 | Metal ABI and Cryptex | Common producer, R7R6 constructor/HOLD receipt and S3/S4 sources recovered; exact common inputs/linking and coherent rollback open. |
@@ -106,3 +106,13 @@ The recovered local commit [2d847030](https://github.com/swiftlang/swift-build/c
 ## 11 December — existing contract reconciliation
 
 [MBP91 Swift Build and NTFS R3 audit](recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json). Historical MBP native Swift Build receipt identifies the same upstream revision as Core2 and seven resolved dependencies; the Core2 inventory's observed swift-system checkout differs, so do not equate the platform locks. NTFS R3 constructor already contains the authored flags, frameworks, ad hoc signing and launchd template. Installed readback and remaining build inputs are open. No new physical result or installation.
+
+## 11 December — ORIENT source replay (SRC-02)
+
+[Independent audit](recovery-20261210/orient-replay/REPLAY-AUDIT.json) · [Replay helper](recovery-20261210/orient-replay/replay_orient.py). Exact original generator and predecessor Git blobs checked; 8 baseline records round-trip, 9 min and 50 fam records regenerated. Both unit and full-definition SHA-256 values match the historical manifest; family is the exact published R4 blob. Only one body line changed in each result. The recovered addition lists are decoded from published candidates, not a new inference of the Apple ABI. From repository root:
+
+```sh
+python3 golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py
+```
+
+Source-only reproduction; no target changes or new physical qualification.

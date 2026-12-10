@@ -73,3 +73,5 @@ Separă catalogul de pachetele acceptate. Nu declara suport sau import executabi
 S3/K1g A1 (10 dec., 17:55): S3 acceptat 23/0/2; K1g instalat, neacceptat. Șapte manifeste verificate independent; sursele R1 originale încă de integrat. [Checkpoint](build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Audit predare](build-e/s3-k1g-source/INTAKE-AUDIT.json).
 
 [Dovezi recuperate Core 2 R6.2/R7 și proiecție R163](core2/archive/source-review/R6.2-R7-recovery/README.ro.md) · [Predare surse comune](source-closure/recovery-20261210/INTAKE.json).
+
+**11 decembrie — contracte și reproducere sursă:** [Inventar curent, 11 categorii](source-closure/README.ro.md) · [Audit Swift Build MBP91/NTFS R3](source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json) · [Audit arbore upstream Swift Build Core2](source-closure/recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json) · [Reproducere ORIENT bit-identică](source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json).

@@ -14,7 +14,7 @@
 | ID | Material | Stadiu |
 |---|---|---|
 | SRC-01 | Lowerer Metal exact | 68/68 conținuturi candidate istorice reprezentate; binarul instalat localizat. Contractul original sursă–binar deschis. |
-| SRC-02 | Definiții de orientare | ORIENT-R2 și mkunit.py publicate; manifeste A1 verificate. Regenerarea exactă independentă restantă. |
+| SRC-02 | Definiții de orientare | Regenerare istorică independentă min/fam bit-identică: 2/2 digesturi unități și 2/2 definiții, familia concordă cu R4 publicat. Selecția ABI și bonurile fizice distincte. |
 | SRC-03 | Daemon NTFS și integrare | Sursa R3, flag-urile de compilare/linkare și șablonul launchd publicate. Readback instalat, dependența MacPorts și proveniența pre-R3 deschise. |
 | SRC-04 | Swift Build nativ Intel | Bonul istoric MBP identifică revizia upstream și șapte dependențe rezolvate; arbore Core2 1.310/1.310. Proveniența instalării curente, lock/compilare și bonuri brute restante. |
 | SRC-05 | Metal ABI și Cryptex | Producer comun, constructor/bon HOLD R7R6 și surse S3/S4 recuperate; intrări comune/linkare și rollback coerent deschise. |
@@ -106,3 +106,13 @@ Commitul local recuperat [2d847030](https://github.com/swiftlang/swift-build/com
 ## 11 decembrie — reconcilierea contractelor existente
 
 [Audit Swift Build MBP91 și NTFS R3](recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json). Bonul istoric MBP Swift Build nativ identifică aceeași revizie upstream ca Core2 și șapte dependențe rezolvate; checkout-ul swift-system observat în inventarul Core2 diferă, deci nu se confundă lock-urile platformelor. Constructorul NTFS R3 conține flag-urile, framework-urile, semnarea ad hoc și șablonul launchd. Readback-ul instalat și intrările restante rămân deschise. Fără rezultat fizic nou sau instalare.
+
+## 11 decembrie — reproducere sursă ORIENT (SRC-02)
+
+[Audit independent](recovery-20261210/orient-replay/REPLAY-AUDIT.json) · [Utilitar reproducere](recovery-20261210/orient-replay/replay_orient.py). Obiectele Git originale generator/predecesor verificate; 8 înregistrări de bază reproduse, 9 min și 50 fam regenerate. Ambele SHA-256 unitate și definiție completă concordă cu manifestul istoric; familia este exact obiectul Git R4 publicat. Un singur rând din corp modificat la fiecare. Listele recuperate provin din candidații publicați, nu dintr-o nouă inferență ABI Apple. Din rădăcina repository-ului:
+
+```sh
+python3 golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py
+```
+
+Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizică nouă.

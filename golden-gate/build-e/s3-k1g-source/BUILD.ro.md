@@ -60,3 +60,13 @@ Rezultat: `libGGKeplerFramebuffer.dylib` și SHA-256 în fiecare director. Refer
 ## 4. Cryptex și snapshot
 
 Vezi [contractele S2/S3](build-contracts/etapa2/), [rețetele istorice](install-recipes/) și [producătorul comun R7R4/R7R5](../../core2/archive/source-review/R4-closure-r2/06-Cryptex/). Construirea unui cache necesită intrări Apple locale exacte, toolchain, identitatea HAO și contractele de rollback. Nu este un kit autonom. [Matrice afirmații/dovezi](CLAIM-EVIDENCE.json) · [Inventar complet R1](R1-ARCHIVE-RECONCILIATION.tsv). Nicio imagine macOS nu este distribuită; nu se rulează automat scripturile tranzacționale.
+
+## Definiții ORIENT / RTL (SRC-02)
+
+Reproducerea independentă a datelor istorice min/fam este verificată. Din rădăcina repository-ului:
+
+```sh
+python3 golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py
+```
+
+[Audit și intrări exacte](../../source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json). Reproduce datele istorice în spațiu temporar, nu runtime-ul instalat sau selecția ABI Apple; nu executa wrapper-ul SSH arhivat pentru reproducere.

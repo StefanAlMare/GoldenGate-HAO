@@ -60,3 +60,13 @@ Result: `libGGKeplerFramebuffer.dylib` and SHA-256 in each directory. Reported r
 ## 4. Cryptex and snapshot
 
 See the [S2/S3 contracts](build-contracts/etapa2/), [historical recipes](install-recipes/) and [shared R7R4/R7R5 producer](../../core2/archive/source-review/R4-closure-r2/06-Cryptex/). Cache construction requires exact local Apple inputs, toolchain, HAO identity and recovery contracts. It is not a standalone kit. [Claim/evidence matrix](CLAIM-EVIDENCE.json) · [Complete R1 inventory](R1-ARCHIVE-RECONCILIATION.tsv). No macOS image is distributed; do not automatically execute transaction scripts.
+
+## ORIENT / RTL definitions (SRC-02)
+
+Independent historical min/fam data replay is now verified. Run from repository root:
+
+```sh
+python3 golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py
+```
+
+[Audit and exact inputs](../../source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json). This replays historical data in scratch space, not current installed runtime or Apple ABI selection; do not execute the archived SSH wrapper for reproduction.
