@@ -61,7 +61,7 @@ This inventory does not authorize EFI writes, installation, Cryptex replacement,
 
 [Core 2 sources](../core2/SOURCE-STATUS.md): four verified Penryn deltas, 36 verified pre/post entries and source-tree manifest. No full binary or local Git object graph reproduction claim. Private raw Golden evidence is not redistributed. The JSON inventory remains complete=false.
 
-## 10 December addendum — Core 2 R122
+## 10 December addendum — Core 2 R122 (historical; see Recovery R1 below)
 
 [R122 dossier](../core2/archive/source-review/R6-R122/README.md) · [Claim/source/evidence matrix](../core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Verified source intake includes PCQ/Xgc, Kepler r3, CoreWiFi/CoreSpotlight and JSC-AVX; physical results are scoped, not full reproducibility. The exact missing common-input and link contracts, physical receipts, LS-SLICE ISA receipt, GG-C2-68 matrix sources and C2-L1 build/fixtures, and original GoldenGateStart source remain open. Do not request material already recovered under R85/R122. EFI and SimpleBCM implementation withheld. SOURCE-CLOSURE.json remains incomplete; the permanent handover reconciliation rule in [AGENTS.md](../../AGENTS.md) applies across platforms.
 
@@ -87,10 +87,12 @@ R1 ZIP member access is now established. The exact ordered R3→L1→L2 source s
 
 ## 10 December — centralized local recovery
 
-The iMac recovery inventory locates the exact historical framebuffer binary and candidate source archive (SRC-01), R7R6 constructor/receipt, original IF archive, RT4.3 Snapshot wrappers and Core 2 R6.2 archive and C2-L1 source tree. Locations are not yet source-to-binary proof. [Historical Xcode Locations source](historical-toolchain/GoldenGate-Xcode-Locations.command.txt) and [provenance](historical-toolchain/PROVENANCE.json) are now available as a privacy-redacted, non-deployable historical reference. Swift Build exact source, lowerer lineage, generator and physical qualification gaps remain open. No new physical results are claimed; Core 2 R122 remains the documented checkpoint. The private local inventory is not redistributed.
+The iMac recovery inventory locates the exact historical framebuffer binary and candidate source archive (SRC-01), R7R6 constructor/receipt, original IF archive, RT4.3 Snapshot wrappers and Core 2 R6.2 archive and C2-L1 source tree. Locations are not yet source-to-binary proof. [Historical Xcode Locations source](historical-toolchain/GoldenGate-Xcode-Locations.command.txt) and [provenance](historical-toolchain/PROVENANCE.json) are now available as a privacy-redacted, non-deployable historical reference. Swift Build exact source, lowerer lineage, generator and physical qualification gaps remain open. No new physical results were claimed at this historical intake checkpoint; the later R7/R163 projection is recorded below. The private local inventory is not redistributed.
 
 ## Recovery R1 — recovered files, 10 December
 
 [Reviewed intake](recovery-20261210/INTAKE.json) · [Framebuffer archive manifest](recovery-20261210/framebuffer-candidate/ARCHIVE-MANIFEST.json) · [R7R6 constructor and HOLD receipt](recovery-20261210/cryptex-r7r6/Result-PROJECTION.json) · [IF audit](recovery-20261210/IF-ARCHIVE-AUDIT.json) · [Core 2 R6.2/R7 evidence](../core2/archive/source-review/R6.2-R7-recovery/README.md). 19/19 selected file identities and 17/17 R6.2 checksums verified. 68 distinct historical framebuffer files: 63 already present, five additional candidates published; exact lowerer build still open. IF local archive matches all 1,899 previously published digests; upstream generation remains open. R7R6 is historical HOLD, not boot admission. R7 reports R6G installed; R163 contains later scoped results, not full physical qualification. No EFI or restricted Apple payload is distributed.
 
 [Framebuffer source crosswalk and reconstruction procedure](recovery-20261210/framebuffer-candidate/README.md): all 68 archived distinct contents have matching Git blobs; exact installed lowerer provenance still open.
+
+**Current Core 2 source-closure reference:** [R163 projection](../core2/archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). The LS-SLICE ISA and C2-L1 qualification receipts have been recovered; do not request them again. Raw GG-C2-70/71 apply/verification, GG-C2-68 and Swift/Xcode build receipts, exact PCQ/Xgc link flags, original GoldenGateStart source, C2-L1 build inputs and physical rollback remain open. Source closure remains incomplete.

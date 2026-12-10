@@ -10,7 +10,7 @@ MBP9,1 and common register: 87 entries, 31 scoped closures, 2 closed without pat
 
 Reported local inventory: 62 issues, 62 recipes, 48 counted active. S3 23/0/2; K1g installed, not accepted. Local ISS-060/061 mapped to GG-ISSUE-27B/28A. A1 manifests verified; R1 source payload pending.
 
-**Core 2 — R122, 10 December:** [separate checkpoint](../core2/README.md) · [structured status](../core2/CURRENT-STATUS.json) · [claim/evidence dossier](../core2/archive/source-review/R6-R122/README.md): 54 reported issues, 29 historical recipes, 24 active/integrated recipe IDs and 26 probes. Not added to MBP9,1 counts or a compatibility percentage; raw R6 receipts remain open.
+**Core 2 — R7/R163, 10 December:** [separate checkpoint](../core2/README.md) · [structured status](../core2/CURRENT-STATUS.json) · [R163 public projection](../core2/archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json) · [historical R122 evidence](../core2/archive/source-review/R6-R122/README.md): 57 reported issues, 30 historical recipes, 23 active/integrated recipe IDs and 48 probes. R6G/C2-L1/r5g reported installed; raw GG-C2-70/71, toolchain and physical rollback receipts remain open. Not added to MBP9,1 counts or a compatibility percentage.
 
 ## P0
 
