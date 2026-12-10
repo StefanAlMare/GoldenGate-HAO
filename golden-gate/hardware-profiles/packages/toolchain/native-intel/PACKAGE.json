@@ -63,8 +63,8 @@
     }
   ],
   "scope": {
-    "en": "MBP Command+B owner-confirmed after Xcode relocation on Data; SwiftPM xcodebuild open. Core 2 R163 records Swift Xcode build after login; exact tracked Swift Build source verified against upstream (1310/1310). Actual build/link contract, raw receipts and full integration open.",
-    "ro": "MBP Command+B confirmat de proprietar după mutarea Xcode pe Data; SwiftPM xcodebuild deschis. Core 2 R163 consemnează compilare Swift în Xcode după login; sursa urmărită Swift Build exactă verificată față de upstream (1310/1310). Contractul real de compilare/linkare, bonurile brute și integrarea completă restante."
+    "en": "MBP Command+B owner-confirmed after Data relocation; historical native Swift Build receipt identifies pinned upstream commit and seven dependency revisions. Core2 tracked source matches official upstream (1310/1310), same commit; observed swift-system checkout differs. Actual platform locks, build/link contract, raw receipts and SwiftPM xcodebuild remain open.",
+    "ro": "MBP Command+B confirmat după mutarea pe Data; bonul istoric Swift Build nativ identifică revizia upstream fixată și șapte dependențe. Sursa urmărită Core2 concordă cu upstream (1310/1310), același commit; checkout swift-system observat diferit. Lock-urile reale per platformă, compilarea/linkarea, bonurile brute și SwiftPM xcodebuild deschise."
   },
   "upstream_source": {
     "platform": "GG-PC-P5Q-Q9300-GTX780Ti",
@@ -79,5 +79,12 @@
   "automatic_activation": false,
   "deployable": false,
   "admission": "SOURCE_REVIEW_ONLY",
-  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation.",
+  "historical_mbp91_source": {
+    "commit": "2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
+    "tag": "swift-6.4.2-RELEASE",
+    "evidence": "golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json",
+    "reported_dependencies": 7,
+    "source_to_binary_reproduction": false
+  }
 }

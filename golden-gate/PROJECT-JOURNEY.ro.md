@@ -143,6 +143,8 @@ Providerul Metal în cache elimină regresia icoanelor; corecția interpunerii W
 
 **10 decembrie — R7 / R163:** R6G este raportat instalat și verificat pe Core 2. Calificarea privată C2-L1 18/0/1 este documentată; verificarea R6G 14/0 este raportată. Registrul ulterior R163 consemnează compilare Swift în Xcode după login; bonurile brute de compilare și R6G rămân de recuperat. Imaginea camerei, AirDrop, Find My, fundalul dinamic Vremea, DFG/FTL și recuperarea rămân necalificate. R6H/C2-L3 este candidat, nu release instalat. [Dovezi recuperate](core2/archive/source-review/R6.2-R7-recovery/README.ro.md).
 
+**11 decembrie — reproductibilitatea surselor:** sursa urmărită Swift Build Core2 verificată 1.310/1.310 față de upstream; bonul istoric MBP de compilare nativă identifică același commit și șapte dependențe rezolvate. Contractul de compilare/linkare și șablonul launchd NTFS R3 recuperate din sursa publicată. ORIENT min/fam regenerate bit-identic. [Audit toolchain/NTFS](source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json) · [Audit ORIENT](source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json). Proveniența exactă a binarelor instalate și bonurile fizice restante rămân deschise.
+
 ## Galerie foto
 
 Capturi reale de pe MacBook Pro-ul de test, din etape anterioare de dezvoltare, nu ilustrații ale unor funcții viitoare.

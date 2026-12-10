@@ -153,6 +153,8 @@ Cached Metal provider removes icon regression; removing WithObserver interpositi
 
 **10 December — R7 / R163:** R6G is reported installed and verified on Core 2. C2-L1 private qualification 18/0/1 is documented; R6G 14/0 is reported. The later R163 register records Swift Xcode build success after login; raw build and R6G receipts remain to be recovered. Camera image, AirDrop, Find My, dynamic Weather, DFG/FTL and recovery remain unqualified. R6H/C2-L3 is a candidate, not an installed release. [Recovered evidence](core2/archive/source-review/R6.2-R7-recovery/README.md).
 
+**11 December — source reproducibility:** Swift Build Core2 tracked source verified 1,310/1,310 against upstream; historical MBP native build receipt identifies the same commit and seven resolved dependencies. NTFS R3 build/link and launchd template recovered from published source. ORIENT min/fam regenerated bit-identically. [Toolchain/NTFS audit](source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json) · [ORIENT audit](source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json). Exact installed binary lineage and remaining physical receipts stay open.
+
 ## Photo gallery
 
 These are real screenshots from the test MacBook Pro during earlier stages of development, not illustrations of future functionality.
