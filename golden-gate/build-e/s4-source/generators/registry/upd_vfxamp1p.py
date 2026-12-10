@@ -1,0 +1,4 @@
+p='profile.py'; s=open(p,encoding='utf-8').read()
+k='{"modul":"gfx-legacy-metal"'; i=s.index(k); j=s.index('"note":"',i)+len('"note":"')
+n=('LIMITĂ DE COMPILATOR MĂSURATĂ 10.12 17:25 (GG-ISS-060): backendul GPU vechi (GeForceAIRPlugin_real, drumul OCLP libMTLRestore → MTLCompiler 32023 → plugin) refuză metadatele AIR noi „air.amplification_id” (amplificarea vârfurilor) cu „Unhandled metadata type” ⇒ efectele VFX ale Vremii (particle_quad_vert, custom_mesh_vert, fundalul WeatherVNDefaultBackground) nu se compilează. Cu număr de amplificare 1 valoarea e mereu 0 ⇒ reparabil sistemic prin rescrierea bitcode-ului înainte de plugin, pentru orice GPU vechi (candidat GG-LEGACY-METAL-AIR-AMPLIFICATION, neconstruit). Intel HD 4000: de verificat cu GG-VFX-Date r1. ')
+s=s[:j]+n+s[j:]; open(p,'w',encoding='utf-8').write(s)
