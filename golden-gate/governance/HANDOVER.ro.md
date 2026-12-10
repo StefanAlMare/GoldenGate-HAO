@@ -90,13 +90,15 @@ Continuă către următoarea acțiune executabilă. Nu transforma documentarea s
 
 ## Reconcilierea obligatorie a publicării — fiecare handover Claude (10 decembrie 2026)
 
+**Execuție centralizată — decizia proprietarului, 10 decembrie 2026.** Current Golden coordonează și execută în mod unic reconcilierea și publicarea repository-ului pentru ambele platforme. Installer MBP9,1 și Installer Core2 rămân responsabili de managementul tehnic și dezvoltarea cu Claude pe platforma proprie și transmit către Current Golden fiecare handover incremental, delta surselor și a dovezilor, fără să dubleze independent publicarea. Current Golden menține un singur inventar comun source-closure, coordonează dependențele comune, auditează HEAD-ul canonic real și publică atomic delta bilingvă scrisă, vizuală și tehnică. Obligația de reconciliere după fiecare handover Claude rămâne neschimbată; se schimbă numai responsabilitatea operațională de publicare. Proprietarul păstrează deciziile strategice, validarea fizică și toate limitele de autorizare. Această atribuire nu autorizează implementarea, scrierile EFI sau publicarea materialelor restricționate.
+
 | Câmp | Completează |
 |:--|:--|
 | Delta fizică actuală | Platformă, checkpoint anterior/nou; confirmare proprietar vs raport executant; remedieri, regresii, restante și candidați neinstalați |
 | Preflight GitHub | HEAD canonic și rânduri afirmație/sursă/dovadă afectate; fișiere existente reutilizate, lipsuri exacte și restricții de publicare |
 | Publicare tehnică | Surse, generator, compilare/integrare, dependențe, teste, rollback, linkuri registru și source-closure; limite delimitate |
 | Reconciliere vizuală și scrisă | Prima pagină bilingvă, listele realizărilor, parcursul, cronologia, registrele, profilurile/modulele și SVG-urile afectate verificate față de aceeași stare fizică |
-| Coordonare între instalatori | Responsabil fișiere comune, fără cereri duplicate, delta reciprocă și următoarea acțiune |
+| Coordonare între instalatori | Installer transmite delta tehnică; Current Golden execută publicarea comună, gestionează sursele comune, evită cererile duplicate și confirmă commitul; următoarea acțiune |
 | Bon publicare | Commit anterior/nou sau motiv lipsă schimbări/blocaj; căi modificate; paritate bilingvă, referințe/numărători, concordanță text–grafică; verificarea obiectelor Git ale bannerelor originale |
 
 Aplică regula permanentă din 10 decembrie din [Arhitectură](ARCHITECTURE.ro.md). Starea publicării și calificarea fizică sunt distincte.
