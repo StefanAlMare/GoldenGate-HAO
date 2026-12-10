@@ -4,6 +4,9 @@
 
 # GOLDEN GATE — HAO
 
+[Cum construiești sursele](BUILD-GUIDE.ro.md) — instrucțiuni, intrări, ieșiri, verificare și limite.
+
+
 ### Un viitor nou pentru Mac-urile Intel
 
 Versiuni mai noi de macOS pe calculatoare Intel, cu un obiectiv clar: un sistem care să poată evolua în continuare.

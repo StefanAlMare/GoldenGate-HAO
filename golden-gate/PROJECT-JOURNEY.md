@@ -4,6 +4,9 @@
 
 # GOLDEN GATE — HAO
 
+[How to build the sources](BUILD-GUIDE.md) — instructions, inputs, outputs, verification and limits.
+
+
 ### A new future for Intel Macs
 
 Bringing newer macOS software to Intel computers, with a clear goal: a system that can continue to evolve.

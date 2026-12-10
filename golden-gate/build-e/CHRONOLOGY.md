@@ -1,5 +1,8 @@
 # Build E — development and evidence chronology
 
+[How to build the sources](../BUILD-GUIDE.md) — this stage is a historical reference; a complete build kit is not demonstrated.
+
+
 **English** · [Română](CHRONOLOGY.ro.md) · [Build E](README.md) · [Register](../governance/ISSUES.md)
 
 Checkpoint 10 December 2026 (S3 / K1g; Core 2 separate). Times are Romanian local time when specified; approximate dates are not converted into invented timestamps. Failed attempts and historical results are retained; Reviewed receipts and sources are in the R6E dossier; private raw evidence remains excluded.

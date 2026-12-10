@@ -1,5 +1,8 @@
 # Build E — the update-oriented compatibility baseline
 
+[How to build the sources](../BUILD-GUIDE.md) — instructions, inputs, outputs, verification and limits.
+
+
 **10 December 2026 · MBP9,1 · 26B131 · S3 CC484768 / K1g 46BA8228**
 
 [Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Home](../../README.md)

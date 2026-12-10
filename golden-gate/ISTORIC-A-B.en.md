@@ -1,5 +1,8 @@
 # Golden Gate on MacBookPro9,1 — history of variants A and B
 
+[How to build the sources](BUILD-GUIDE.md) — this stage is a historical reference; a complete build kit is not demonstrated.
+
+
 [Română — original record](ISTORIC-A-B.md) · [Project homepage](../README.md) · [Current checkpoint](build-e/CHECKPOINT-20261208-R4.md)
 
 **Continuation:** [Build C technical chronology, 20–23 November 2026](build-c/CHRONOLOGY.md), including CLT, HAO, APFS, Xcode, Clang and MacPorts. This dossier records only the historical A/B stages.

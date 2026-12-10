@@ -1,5 +1,8 @@
 # Golden Gate — Build C | Updated 25 November 2026
 
+[How to build the sources](BUILD.md) — instructions, inputs, outputs, verification and limits.
+
+
 [**English**](README.md) · [**Română**](README.ro.md) · [Project home](../../README.md)
 
 ## A working development toolchain on a 2012 Intel Mac

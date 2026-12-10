@@ -1,5 +1,8 @@
 # Golden B · Registrul intervențiilor și al probelor
 
+[Cum construiești sursele](BUILD-GUIDE.ro.md) — această etapă este o referință istorică; kitul complet nu este demonstrat.
+
+
 [English](REGISTRU-TEHNIC-B.en.md)
 
 **MacBookPro9,1 · Golden Gate 27.2.1 (26B131) · 19–20 noiembrie 2026.** [Istoricul A și B](ISTORIC-A-B.md) descrie construcția, SSD-ul și cele trei porniri. Aici sunt identificate fișierele instalate pe B, experimentele retrase și dovezile pentru fiecare decizie. SHA-256 din coloanele „raport” identifică raportul text original. Observațiile pe ecran sunt atribuite separat.

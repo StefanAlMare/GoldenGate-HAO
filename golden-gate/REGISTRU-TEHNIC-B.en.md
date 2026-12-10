@@ -1,5 +1,8 @@
 # Golden B — intervention and evidence ledger
 
+[How to build the sources](BUILD-GUIDE.md) — this stage is a historical reference; a complete build kit is not demonstrated.
+
+
 [Română — original record](REGISTRU-TEHNIC-B.md) · [A/B history](ISTORIC-A-B.en.md) · [Current checkpoint](build-e/CHECKPOINT-20261208-R4.md)
 
 **MacBookPro9,1 · Golden Gate 27.2.1 (26B131) · 19–20 November 2026.** The A/B history records construction, SSD and three boots. This ledger identifies installed B files, withdrawn experiments and evidence for decisions. Report SHA-256 values identify the original text records, not independent downloads. Screen observations are separately attributed.

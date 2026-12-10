@@ -1,5 +1,8 @@
 # Golden Gate pe MacBookPro9,1 — istoricul variantelor A și B
 
+[Cum construiești sursele](BUILD-GUIDE.ro.md) — această etapă este o referință istorică; kitul complet nu este demonstrat.
+
+
 [English](ISTORIC-A-B.en.md)
 
 > **Continuare:** [Build C — cronologia tehnică 20–23 noiembrie 2026](build-c/CHRONOLOGY.ro.md), inclusiv CLT, HAO, APFS, Xcode, Clang și MacPorts. Acest dosar păstrează numai etapele istorice A/B.

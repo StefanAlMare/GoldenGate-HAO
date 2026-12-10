@@ -1,5 +1,8 @@
 # Build E — referința orientată către actualizări
 
+[Cum construiești sursele](../BUILD-GUIDE.ro.md) — instrucțiuni, intrări, ieșiri, verificare și limite.
+
+
 **10 decembrie 2026 · MBP9,1 · 26B131 · S3 CC484768 / K1g 46BA8228**
 
 [English](README.md) · [Cronologie](CHRONOLOGY.ro.md) · [Registru](../governance/ISSUES.ro.md) · [Acasă](../../README.ro.md)

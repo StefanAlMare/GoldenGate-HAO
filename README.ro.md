@@ -4,7 +4,7 @@
 
 **Un proiect independent de compatibilitate bazat pe hardware, construit peste [HAO al lui lythka](https://github.com/lythka/hao-patcher).**
 
-[English](README.md) · [Surse și dovezi](golden-gate/build-e/r6e-source/README.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Installer universal](golden-gate/installer/README.ro.md)
+[English](README.md) · [Surse și dovezi](golden-gate/build-e/r6e-source/README.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Installer universal](golden-gate/installer/README.ro.md) · [Cum construiești sursele](golden-gate/BUILD-GUIDE.ro.md)
 
 **macOS 27.2.1 · Dezvoltare pe Intel fizic · 10 decembrie 2026**
 
@@ -40,7 +40,7 @@ S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indica
 
 [Checkpoint fizic](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse și lacune](golden-gate/build-e/s3-k1g-source/README.ro.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md)
 
-A1: șapte manifeste checksum omise recuperate și verificate; integrarea integrală a surselor R1 rămâne deschisă.
+R1: 1.161/1.161 SHA-256 verificate, reconciliere completă a membrilor arhivei; sursele eligibile continuă să fie integrate. [Inventar R1](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Cum compilezi S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.ro.md) · [S4 candidat: surse și compilare](golden-gate/build-e/s4-source/BUILD.ro.md).
 <!-- GG:LATEST:END -->
 
 ## 01 — Hardware Apple original
@@ -85,7 +85,7 @@ Prezentare istorică R6E (9 decembrie); delta actuală S3/K1g este mai sus.
 
 **10 decembrie — Core 2 R6/R6.1 (R122).** [Dosarul surselor și dovezilor](golden-gate/core2/archive/source-review/R6-R122/README.ro.md) · [Matricea afirmație–fișiere](golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Rezultatele fizice R6 sunt delimitate la domeniul raportat; bonurile brute sunt încă de recuperat. Nu publicăm EFI sau implementarea SimpleBCM.
 
-Sistem experimental. Nu declarăm un installer general sau reproducerea integrală a tuturor binarelor. [Profil, cronologie, surse și dovezi](golden-gate/core2/README.ro.md) · [Verificarea surselor Penryn](golden-gate/core2/SOURCE-STATUS.ro.md).
+Sistem experimental. Nu declarăm un installer general sau reproducerea integrală a tuturor binarelor. [Profil, cronologie, surse și dovezi](golden-gate/core2/README.ro.md) · [Verificarea surselor Penryn](golden-gate/core2/SOURCE-STATUS.ro.md). · [Cum compilezi Core 2](golden-gate/core2/BUILD.ro.md).
 
 ## Un HAO. Multe calculatoare Intel.
 

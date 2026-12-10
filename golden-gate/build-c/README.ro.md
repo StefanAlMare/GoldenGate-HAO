@@ -1,5 +1,8 @@
 # Golden Gate — Build C | Actualizat 25 noiembrie 2026
 
+[Cum construiești sursele](BUILD.ro.md) — instrucțiuni, intrări, ieșiri, verificare și limite.
+
+
 [**Română**](README.ro.md) · [**English**](README.md) · [Pagina principală](../../README.ro.md)
 
 ## Mediu de dezvoltare funcțional pe un Mac Intel din 2012

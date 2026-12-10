@@ -4,7 +4,7 @@
 
 **An independent, hardware-driven compatibility project built on [lythka’s HAO](https://github.com/lythka/hao-patcher).**
 
-[Română](README.ro.md) · [Source code & evidence](golden-gate/build-e/r6e-source/README.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md) · [Universal installer](golden-gate/installer/README.md)
+[Română](README.ro.md) · [Source code & evidence](golden-gate/build-e/r6e-source/README.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md) · [Universal installer](golden-gate/installer/README.md) · [How to build the sources](golden-gate/BUILD-GUIDE.md)
 
 **macOS 27.2.1 · Physical Intel development · 10 December 2026**
 
@@ -40,7 +40,7 @@ S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and th
 
 [Physical checkpoint](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake and gaps](golden-gate/build-e/s3-k1g-source/README.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.md)
 
-A1: seven omitted checksum manifests recovered and verified; full R1 source intake remains open.
+R1: 1,161/1,161 SHA-256 verified, complete archive-member reconciliation; eligible source intake remains in progress. [R1 inventory](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Build S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.md) · [S4 candidate: source and build](golden-gate/build-e/s4-source/BUILD.md).
 <!-- GG:LATEST:END -->
 
 ## 01 — Genuine Apple hardware
@@ -85,7 +85,7 @@ Historical R6E overview (9 December); the current S3/K1g delta is above.
 
 **10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](golden-gate/core2/archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). R6 physical results remain scoped to reported observations; full raw receipts remain to be recovered. No EFI or SimpleBCM implementation is distributed.
 
-Experimental system. No general installer or full binary reproduction claim. [Hardware profile, chronology, sources and evidence](golden-gate/core2/README.md) · [Penryn source verification](golden-gate/core2/SOURCE-STATUS.md).
+Experimental system. No general installer or full binary reproduction claim. [Hardware profile, chronology, sources and evidence](golden-gate/core2/README.md) · [Penryn source verification](golden-gate/core2/SOURCE-STATUS.md). · [Build Core 2](golden-gate/core2/BUILD.md).
 
 ## One HAO. Many Intel computers.
 

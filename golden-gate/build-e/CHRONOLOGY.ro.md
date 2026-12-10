@@ -1,5 +1,8 @@
 # Build E — cronologia dezvoltării și a dovezilor
 
+[Cum construiești sursele](../BUILD-GUIDE.ro.md) — această etapă este o referință istorică; kitul complet nu este demonstrat.
+
+
 [English](CHRONOLOGY.md) · **Română** · [Build E](README.ro.md) · [Registru](../governance/ISSUES.ro.md)
 
 Checkpoint 10 decembrie 2026 (S3 / K1g; Core 2 separat). Orele sunt ora României când sunt precizate; datele aproximative nu sunt transformate în timestampuri inventate. Păstrăm încercările eșuate și rezultatele istorice; Bonurile și sursele publicabile sunt în dosarele R6E; dovezile brute private rămân excluse.
