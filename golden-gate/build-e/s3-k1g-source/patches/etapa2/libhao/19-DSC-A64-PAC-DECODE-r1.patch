@@ -1,0 +1,40 @@
+GG-CORE-DSC-A64-PAC-DECODE r1 (Build E, patch 19, 10.12.2026): decodorul de instrucțiuni al analizei selectorilor din cache-ul arm64e
+(dsc.c a64_decode) citește exact clasa „data processing, 1 source”: PACIA..AUTDB Xd, Xn citesc Xd și Xn, PACIZA..AUTDZB, XPACI și XPACD
+doar Xd, RBIT/REV*/CLZ/CLS citesc Rn. GG-ISS-032.
+De ce: clasa mergea pe ramura conservatoare, care citește câmpurile Rd, Rn, Ra și Rm; la PACIZA biții ficși ai opcode-ului stau exact
+în Ra (01000 = x8) și Rm (00001 = x1). În cod arm64e un IMP sau un pointer de funcție dat ca argument se semnează cu paciza, deci orice
+ADRP de selector ținut în x8..x15 sau x1 peste un paciza devenea „a reader that is no selector load” și selectorul rămânea nepatch-uit.
+Cazul dovedit (octeții arm64e din Jurnal-S2 r2): CoreRE 0x281c0ef7c adrp x8 / 0x281c0ef80 add x1, x8, #0xb50 („dealloc”) /
+0x281c0ef94 paciza x16 (IMP-ul -[_REArcObject dealloc] 0x280a2cddc) / bl class_addMethod → metoda intra sub un selector străin,
+release-ul nativ alegea -dealloc-ul NSObject → free pe un pointer interior (Preview R14 T și Z). Preview avea 306 astfel de locuri.
+Sistemic: aceeași analiză pentru toate imaginile cache-ului arm64e, în toate procesele; nimic altceva nu se schimbă (test al
+decodorului: paciza x16 citea x1, x8, x16 → acum doar x16; pacia x16, x17 → x16, x17; rbit x1, x2 → citește x2, scrie x1).
+Se aplică pe L1 (R3 c8fca352 + 06..17, 6db41e1f) + 18, cu patch -p1 --fuzz=0. Doar src/dsc.c.
+
+--- a/src/dsc.c	2026-12-09 22:37:36.896688955 +0000
++++ b/src/dsc.c	2026-12-09 22:42:38.843355715 +0000
+@@ -1071,10 +1071,22 @@
+         case 0: if (((i >> 10) & 63) == 0) { o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return; } break;   /* ADC, SBC */
+         case 2: o->rd = RB(Rn) | ((i >> 11) & 1 ? 0 : RB(Rm)); return;                                  /* CCMN, CCMP */
+         case 4: o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return;                                         /* CSEL, ... */
+-        case 6: if (!((i >> 30) & 1)) { o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return; } break;        /* 2-source */
++        case 6:
++            if (!((i >> 30) & 1)) { o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return; }                   /* 2-source */
++            {   /* 1-source. GG-CORE-DSC-A64-PAC-DECODE: the fixed opcode bits of PACIZA & co. lie where the
++                 * generic decode reads Ra and Rm, so `paciza x16` (an IMP signed for class_addMethod) read
++                 * x8 and x1 there and left CoreRE's `dealloc` (adrp x8; add x1, x8) unpatched (GG-ISS-032) */
++                unsigned o2 = (i >> 16) & 31, opc = (i >> 10) & 63;
++                if (o2 == 0 && opc <= 5) { o->rd = RB(Rn); o->wr = RB(Rd); return; }                     /* RBIT, REV16, REV32, REV, CLZ, CLS */
++                if (o2 == 1 && (i >> 31) && !((i >> 29) & 1)) {
++                    if (opc <= 7) { o->rd = RB(Rd) | RB(Rn); o->wr = RB(Rd); return; }                   /* PACIA..AUTDB Xd, Xn|SP */
++                    if (opc <= 17 && Rn == 31) { o->rd = o->wr = RB(Rd); return; }                       /* PACIZA..AUTDZB, XPACI, XPACD */
++                }
++            }
++            break;
+         default: break;
+         }
+-        goto unknown;   /* 1-source (PAC*, AUT*, XPAC* read Rd), RMIF, SETF */
++        goto unknown;   /* other 1-source, RMIF, SETF */
+     }
+     if ((op0 & 7) == 7) {   /* SIMD and FP: general registers only in conversions and copies */
+         unsigned b = (i >> 24) & 31;

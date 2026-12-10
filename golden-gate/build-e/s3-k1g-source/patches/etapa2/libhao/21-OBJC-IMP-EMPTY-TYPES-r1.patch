@@ -1,0 +1,44 @@
+GG-CORE-OBJC-IMP-EMPTY-TYPES r1 (Build E, patch 21, 10.12.2026): o codificare de tipuri goală ("") înseamnă „fără semnătură”, ca NULL,
+peste tot unde HAO o parsează (abi.c sig_node), iar class_addMethod / class_replaceMethod cu tipuri NULL sau "" iau pentru IMP-ul
+oaspete semnătura pe care selectorul o are deja în clasă (moștenită sau a metodei înlocuite), altfel puntea de registre. GG-ISS-032.
+De ce: CoreRE adaugă -[_REArcObject dealloc] cu tipurile "" (citite în CoreRE x86_64 din cache-ul S2: objc_allocateClassPair(NSObject,
+"_REArcObject", 0); class_addMethod(cls, @selector(dealloc), IMP, ""); objc_registerClassPair). Runtime-ul ObjC nu citește niciodată
+tipurile, dar HAO parsa "" ca o codificare trunchiată → nemarshalabilă → intrare care refuză și oprește procesul la primul apel
+(„bridge: REFUSED callback into guest”). După 19/20 acesta ar fi fost următorul punct de cădere al Preview.
+Sistemic: orice "" (metode, blocuri, IMP-uri notate), pentru toate procesele; o codificare negoală malformată rămâne refuzată.
+Runtime-ul păstrează tipurile exact cum le-a dat codul oaspete.
+Se aplică pe L1 (R3 c8fca352 + 06..17, 6db41e1f) + 18 + 19 + 20, cu patch -p1 --fuzz=0. src/abi.c, src/objc.c.
+
+--- a/src/abi.c	2026-12-07 06:00:55.000000000 +0000
++++ b/src/abi.c	2026-12-09 22:42:38.891369562 +0000
+@@ -804,7 +804,10 @@
+  * grows by giving each new bucket its small bucket's chain. */
+ static hsig *sig_node(const char *enc)
+ {
+-    if (!enc) return NULL;
++    /* GG-CORE-OBJC-IMP-EMPTY-TYPES: "" is no signature, as NULL is: the ObjC runtime never reads a method's
++     * types, and class_addMethod takes "" (CoreRE's _REArcObject -dealloc); parsed, it would be a malformed
++     * encoding and its IMP a refusing entry that ends the process at the first call */
++    if (!enc || !*enc) return NULL;
+     uint32_t hash = strhash(enc);
+     hsig *s = cached_sig(sig_bucket(hash), enc);
+     if (s) return s;
+--- a/src/objc.c	2026-12-09 22:37:36.890781537 +0000
++++ b/src/objc.c	2026-12-09 22:42:38.893289362 +0000
+@@ -2197,7 +2197,15 @@
+         Class cls = (Class)(uintptr_t)c->x[0];
+         SEL sel = (SEL)(uintptr_t)c->x[1];
+         const char *types = (const char *)(uintptr_t)c->x[3];
+-        IMP imp = (IMP)(uintptr_t)guest_imp_entry(c->x[2], types);
++        /* GG-CORE-OBJC-IMP-EMPTY-TYPES: an IMP added or set without types (NULL or "") has the signature its
++         * selector already has in the class (inherited, or the method replaced), else the plain register
++         * bridge (abi.c sig_node); the runtime keeps the types as given */
++        const char *sigt = types;
++        if (!sigt || !*sigt) {
++            Method had = cls && sel ? class_getInstanceMethod(cls, sel) : NULL;
++            sigt = had ? method_getTypeEncoding(had) : NULL;
++        }
++        IMP imp = (IMP)(uintptr_t)guest_imp_entry(c->x[2], sigt);
+         if (kind == IMP_ADD) c->x[0] = class_addMethod(cls, sel, imp, types);
+         else {
+             /* the old IMP: the method's type, recorded now, since no method holds it any more */

@@ -1,0 +1,81 @@
+GG-CORE-GUEST-DLSYM-DEPENDENTS r1 (Build E, patch 18, 09.12.2026): dlsym pe un handle întors de dlopen fără RTLD_FIRST caută, ca dyld,
+în imagine și apoi în bibliotecile de care depinde: în adâncime, în ordinea comenzilor de încărcare, fiecare bibliotecă o dată, niciodată
+printr-o legătură upward. GG-ISS-032. Înainte, HAO căuta numai în imagine și în re-exporturile ei (guest_lookup).
+De ce: OpenUSD-ul Apple (PlugPlugin::_Load) cere handle-ului bibliotecii unui plug-in simbolul USDLib_PostPluginLoadCallback. Pentru
+hdRealityKit biblioteca e _USDKit_RealityKit, care nu îl exportă; îl exportă dependența ei USDKit (R13 Fapte 21:14, #539 în ordinea
+dyld). Fără el tipurile plug-in-ului nu se înregistrează → „No renderer plugins found!” → indexul de randare nul → SIGSEGV 0x10 (R12).
+Sistemic: orice dlsym(handle, nume) al codului oaspete, pentru orice imagine, nu doar pentru USD. Două treceri pe același graf: întâi
+imaginile oaspete (o copie nativă a unei biblioteci nu umbrește lumea oaspete), apoi dependențele native prin dlsym-ul lui dyld pe
+handle-ul lor (care acoperă și dependențele acelei biblioteci native). RTLD_FIRST rămâne doar imaginea.
+Se aplică pe S2fT (R3+06..14+T) + 15 r2 + 16 r2, cu patch -p1 --fuzz=0. Doar src/runtime.c (cac316da → 42665bc4).
+
+--- a/src/runtime.c	2026-12-09 19:20:48.440425982 +0000
++++ b/src/runtime.c	2026-12-09 19:20:48.442250351 +0000
+@@ -5846,6 +5846,58 @@
+     return false;
+ }
+ 
++/* GG-CORE-GUEST-DLSYM-DEPENDENTS r1 (Golden Gate, GG-ISS-032). dlsym on a handle dlopen returned without
++ * RTLD_FIRST searches, as dyld does, the image and then the libraries it depends on: depth first in
++ * load-command order, each library once, never through an upward link. guest_lookup alone stops at the
++ * image and its re-exports. Apple's OpenUSD asks the handle of a plug-in library for
++ * USDLib_PostPluginLoadCallback this way (PlugPlugin::_Load): _USDKit_RealityKit (hdRealityKit) does not
++ * export it, its dependency USDKit does; a miss leaves the renderer plug-in's types unregistered.
++ * Two passes over the same graph: the guest images first (the world the guest image was placed in, so a
++ * guest dependency's definition is never shadowed by a native copy of the same library), then the native
++ * dependencies through dyld's own dlsym on their handles, which covers each native library's dependents. */
++#define GG_DLSYM_SEEN 2048
++struct dlsym_walk { const void *seen[GG_DLSYM_SEEN]; int n; };
++static bool dlsym_walk_mark(struct dlsym_walk *w, const void *p)
++{
++    for (int k = 0; k < w->n; k++)
++        if (w->seen[k] == p) return false;
++    if (w->n < GG_DLSYM_SEEN) w->seen[w->n++] = p;
++    return true;
++}
++static bool dlsym_dependents(hao_image *im, const char *name, uint64_t *addr, struct dlsym_walk *w, bool native, int depth)
++{
++    if (!im || depth > 64) return false;
++    for (int k = 0; k < im->ndeps; k++) {
++        if (im->dep_upward[k]) continue;
++        void *h = dep_handle(im, k + 1);
++        if (missing_dependency(h) || h == RTLD_DEFAULT) continue;
++        if (h == GUEST_DEP) {
++            hao_image *d = im->dep_image[k];
++            if (!d || !dlsym_walk_mark(w, d)) continue;
++            if (!native && guest_lookup(d, name, addr, 0)) return true;
++            if (dlsym_dependents(d, name, addr, w, native, depth + 1)) return true;
++        } else if (native && dlsym_walk_mark(w, h) && dep_lookup(im, k + 1, name, addr, 0))
++            return true;
++    }
++    return false;
++}
++static bool guest_dlsym_handle(hao_image *im, const char *name, uint64_t *addr)
++{
++    if (guest_lookup(im, name, addr, 0)) return true;
++    struct dlsym_walk *w = calloc(1, sizeof *w);
++    if (!w) return false;
++    bool found = false;
++    for (int pass = 0; pass < 2 && !found; pass++) {
++        w->n = 0;
++        dlsym_walk_mark(w, im);
++        found = dlsym_dependents(im, name, addr, w, pass == 1, 0);
++        if (found && hao_verbose)
++            fprintf(stderr, "hao: dlsym %s in %s: found in a %s dependency (dyld order)\n", name, im->path, pass ? "native" : "guest");
++    }
++    free(w);
++    return found;
++}
++
+ /* GG-CORE-UNRESOLVED-DATA r1 (Golden Gate, GG-ISS-027). One rule for every binding
+  * path: two-level, flat and weak-definition imports (hao_resolve_import) and
+  * LC_LAZY_LOAD_DYLIB_INFO libraries (lazy_bind). A symbol whose address the guest
+@@ -6360,7 +6412,7 @@
+     if ((!h || (!h->image->companion_rollback && !h->image->companion_init_pending)) && name && snprintf(symbol, sizeof symbol, "_%s", name) < (int)sizeof symbol) {
+         if (h) {
+             if (h->first) found = hao_image_export_info(h->image, symbol, &address, NULL, NULL) == HAO_EXPORT_ADDR;
+-            else found = guest_lookup(h->image, symbol, &address, 0);
++            else found = guest_dlsym_handle(h->image, symbol, &address);
+         } else {
+             for (h = bundle_handles; h && !found; h = h->next)
+                 if (h->global && !h->image->companion_rollback && !h->image->companion_init_pending) found = guest_lookup(h->image, symbol, &address, 0);

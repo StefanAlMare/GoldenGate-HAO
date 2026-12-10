@@ -1,0 +1,99 @@
+GG-CORE-DSC-TLV-TEMPLATE r1 (patch 15, Build E, 09.12.2026) — independent de 08–14 (se aplică și pe R3+06, și pe S2f).
+Reparație SISTEMICĂ a contractului de încărcare pentru variabilele thread_local, pentru toate procesele traduse și
+toate imaginile oaspete (din cache-ul arm64e și de pe disc):
+ 1. dsc.c (hao_dsc_load): șablonul TLV al unei imagini din cache (S_THREAD_LOCAL_REGULAR + ZEROFILL) se citește ca în
+    macho.c pentru imaginile de pe disc (un singur interval, un singur segment). Înainte nu se citea deloc:
+    trap_tlv_get dădea fiecărui fir un bloc de 1 octet și pointeri dincolo de el. GG-ISS-032 / R8: libusd_ms citea
+    stiva TfScopeDescription (descriptorul 0x2e43386c8, offset 0x28) din gunoi de heap = 0xd8 și cădea la +0x1223ae8.
+ 2. interpose.c (hao_tlv_setup): descriptorii se verifică o dată, înainte de scrierea thunk-ului și a cheii:
+    - clasic {thunk, cheie 0, offset în șablon} (libusd_ms în 26B131);
+    - „packed”, de la linkerele arm64e noi (CoreUSDEdit în 26B131, thunk __tlv_bootstrap+8): cheie = offsetul
+      variabilei << 32 | mărimea zero-fill, offset = mărimea șablonului << 32 | distanța int32 de la câmpul offset
+      la șablon. Se traduce în forma clasică numai dacă distanța și mărimea numesc exact șablonul citit din secțiuni.
+    Orice alt descriptor oprește procesul cu mesaj (nu se mai dă oaspetelui un pointer în afara blocului firului).
+    Verificat pe octeții reali (container, r8): libusd_ms 30/30 clasic, CoreUSDEdit 16/16 packed (OfExpression::Binding
+    is_enabled = ldrb la offsetul 0 = octetul __thread_data inițializat cu 1), controalele negative opresc.
+trap_tlv_get rămâne neschimbat (fără cost pe drumul cald). Cu HAO_VERBOSE: „<imagine>: thread-local variables: N descriptors (P packed), template …”. Fișiere: src/dsc.c, src/interpose.c. patch -p1.
+
+diff -ruN a/src/dsc.c b/src/dsc.c
+--- a/src/dsc.c
++++ b/src/dsc.c
+@@ -2292,6 +2292,12 @@
+     img->slide = (uint64_t)D.slide;
+     uint32_t fs_off = 0, fs_size = 0;
+     const char *bad = NULL;
++    /* GG-CORE-DSC-TLV-TEMPLATE (15): the thread-local template, read as macho.c reads it for an image on
++     * disk (one range, REGULAR then ZEROFILL, in one segment). Without it every guest thread of a cache
++     * image got a 1-byte block from trap_tlv_get and pointers past its end: libusd_ms read its
++     * TfScopeDescription stack (descriptor offset 0x28) from heap garbage and faulted at 0xd8. */
++    uint64_t tlv_lo = UINT64_MAX, tlv_hi = 0, tlv_reg_hi = 0;
++    const struct segment_command_64 *tlv_sg = NULL;
+     FOR_EACH_CMD(mh, lc) {
+         switch (lc->cmd) {
+         case LC_SEGMENT_64: {
+@@ -2339,6 +2345,14 @@
+                 if (type == S_MOD_INIT_FUNC_POINTERS) { img->init_ptrs = sa; img->init_ptrs_count = sec[s].size / 8; }
+                 else if (type == 0x16) { img->init_offs = sa; img->init_offs_count = sec[s].size / 4; }
+                 else if (type == S_THREAD_LOCAL_VARIABLES) { img->tlv_desc = sa; img->tlv_desc_count = sec[s].size / 24; }
++                else if (type == S_THREAD_LOCAL_REGULAR || type == S_THREAD_LOCAL_ZEROFILL) {
++                    /* copied as one range: it must not span segments (the segment is in the mappings, above) */
++                    if (tlv_sg && tlv_sg != sg) { bad = "a thread-local template that spans segments"; break; }
++                    tlv_sg = sg;
++                    if (sa < tlv_lo) tlv_lo = sa;
++                    if (sa + sec[s].size > tlv_hi) tlv_hi = sa + sec[s].size;
++                    if (type == S_THREAD_LOCAL_REGULAR && sa + sec[s].size > tlv_reg_hi) tlv_reg_hi = sa + sec[s].size;
++                }
+             }
+             break;
+         }
+@@ -2362,6 +2376,11 @@
+         default: break;
+         }
+     }
++    if (tlv_sg) {
++        img->tlv_init_start = tlv_lo;
++        img->tlv_total_size = tlv_hi - tlv_lo;
++        img->tlv_init_size = tlv_reg_hi > tlv_lo ? tlv_reg_hi - tlv_lo : 0;
++    }
+     img->exports_trie = exports_trie(mh, &img->exports_trie_size);
+     if (!img->exports_trie) img->exports_trie_size = 0;
+     if (!bad && !img->vmsize) bad = "no __TEXT segment";
+diff -ruN a/src/interpose.c b/src/interpose.c
+--- a/src/interpose.c
++++ b/src/interpose.c
+@@ -1265,6 +1265,35 @@
+     if (e) { HAO_LOG(0, "%s: thread-local variables: pthread_key_create: %s\n", img->path, strerror(e)); abort(); }
+     uint64_t thunk = hao_trap_address("tlv_get_addr", trap_tlv_get, (uint64_t)(uintptr_t)img);
+     tlv_desc *d = (tlv_desc *)(uintptr_t)img->tlv_desc;
++    /* GG-CORE-DSC-TLV-TEMPLATE (15): every descriptor must name a variable inside the template, for every
++     * image (on disk or in the shared cache). Two layouts, both read before the thunk and key are written:
++     *  - classic: {thunk, key 0, offset of the variable in the template} (libusd_ms in 26B131);
++     *  - packed, from newer arm64e linkers (CoreUSDEdit in 26B131, thunk __tlv_bootstrap+8):
++     *    key = variable offset << 32 | zero-fill size, offset = template size << 32 | int32 distance
++     *    from the offset field to the template.
++     * A packed descriptor becomes classic once its distance and size name the template read from the
++     * sections; anything else stops the process, since a pointer outside the thread's block reads and
++     * writes the heap (libusd_ms faulted at 0xd8 reading its TfScopeDescription stack from a 1-byte
++     * block). Checked once here, so trap_tlv_get stays as it is. */
++    uint64_t packed = 0;
++    for (uint64_t k = 0; k < img->tlv_desc_count; k++) {
++        uint64_t off = d[k].offset;
++        if (off < img->tlv_total_size) continue;   /* classic, or packed and already read */
++        uint64_t at = (uint64_t)(uintptr_t)&d[k].offset + (uint64_t)(int64_t)(int32_t)(uint32_t)off;
++        uint64_t var = d[k].key >> 32;
++        if (img->tlv_total_size && off >> 32 == img->tlv_total_size && at == img->tlv_init_start && var < img->tlv_total_size) {
++            d[k].offset = var;
++            packed++;
++            continue;
++        }
++        HAO_LOG(0, "%s: thread-local descriptor %llu {key %#llx, offset %#llx} names nothing in the template "
++                "(%#llx bytes at %#llx)\n", img->path, (unsigned long long)k, (unsigned long long)d[k].key,
++                (unsigned long long)off, (unsigned long long)img->tlv_total_size, (unsigned long long)img->tlv_init_start);
++        abort();
++    }
++    HAO_LOG(1, "%s: thread-local variables: %llu descriptors (%llu packed), template %#llx bytes, %#llx initialized\n",
++            img->path, (unsigned long long)img->tlv_desc_count, (unsigned long long)packed,
++            (unsigned long long)img->tlv_total_size, (unsigned long long)img->tlv_init_size);
+     for (uint64_t k = 0; k < img->tlv_desc_count; k++) { d[k].thunk = thunk; d[k].key = key; }
+ }
+ 

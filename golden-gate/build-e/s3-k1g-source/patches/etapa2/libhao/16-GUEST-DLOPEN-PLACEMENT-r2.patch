@@ -1,0 +1,311 @@
+GG-CORE-GUEST-DLOPEN-PLACEMENT r2 (Build E, patch 16, 09.12.2026): dlopen-ul codului oaspete plasează o imagine din cache-ul arm64e
+ca legătorul (imaginea oaspete rezidentă, membrul închiderii USD în lumea USD, imaginea doar arm64e). GG-ISS-055, GG-ISS-032.
+r2 (înlocuiește r1): imaginea se găsește după înregistrarea ei din cache, nu după felul în care e scrisă calea (hao_dsc_canonical:
+alias din tabel, legături simbolice rezolvate pe disc, formele scurte ale unui framework). Același lucru pentru tot încărcătorul:
+load_cache_image (orice drum: comenzi de încărcare, fișier lipsă, închiderea USD, dlopen) și hao_dsc_has. Sub HAO_VERBOSE, orice cale
+din cache pe care o lasă la dyld nativ e scrisă în jurnal, cu motivul. R11 (20:27): SpatialPreviewServices a deschis RealityKit pe o
+cale scrisă altfel, r1 a trimis-o tăcut la dyld nativ → 17 copii native ale unor imagini deja oaspete → abort în malloc la 56 s.
+Se aplică pe S2fT (R3+06..14+T) + 15 r2, cu patch -p1, în locul lui r1. src/runtime.c și src/dsc.c.
+
+--- a/src/dsc.c	2026-12-09 18:44:01.562531602 +0000
++++ b/src/dsc.c	2026-12-09 18:44:01.564214248 +0000
+@@ -1922,16 +1922,117 @@
+     return !why[0];
+ }
+ 
++/* GG-CORE-GUEST-DLOPEN-PLACEMENT r2 (16): one cache image, whatever the spelling of its path. dyld finds an image of
++ * the shared cache by a path whose symbolic links it resolves on disk, where macOS keeps them although the binaries
++ * live only in the cache (.../X.framework/X -> Versions/Current/X, Versions/Current -> A), and code names images so:
++ * soft-linking opens /System/Library/Frameworks/X.framework/X. The cache's table names an image by its install name
++ * (.../Versions/A/X), so a lookup by the table alone missed such a path and its caller went to native dyld: Preview's
++ * SpatialPreviewServices, guest code, opened RealityKit's world that way, and native dyld loaded 17 native copies of
++ * images that ran as guest code already (RealityKit, RealityIO, USDKit, CoreRE...; R11 20:27, malloc's abort under
++ * -[MTKView draw] at 56 s). DSC_LINKS: PATH with its links resolved one component at a time, the last components
++ * possibly absent (lstat and readlink, as realpath without its final existence check; at most 32 links), read under
++ * the guest root as load_guest_file reads an OS path. Outside dsc_lock: file system calls. */
++static bool dsc_links(const char *path, char *out, size_t n)
++{
++    char rest[2048], tmp[2048], cur[1024] = "", lnk[1024], full[2048];
++    int hops = 0;
++    if (!path || path[0] != '/' || snprintf(rest, sizeof rest, "%s", path) >= (int)sizeof rest) return false;
++    const char *r = rest;
++    for (;;) {
++        while (*r == '/') r++;
++        if (!*r) break;
++        const char *e = strchr(r, '/');
++        size_t cl = e ? (size_t)(e - r) : strlen(r), ol = strlen(cur);
++        if (cl == 1 && r[0] == '.') { r += cl; continue; }
++        if (cl == 2 && r[0] == '.' && r[1] == '.') {
++            char *s = strrchr(cur, '/');
++            if (s) *s = 0;
++            r += cl;
++            continue;
++        }
++        if (ol + 1 + cl >= sizeof cur) return false;
++        cur[ol] = '/';
++        memcpy(cur + ol + 1, r, cl);
++        cur[ol + 1 + cl] = 0;
++        r += cl;
++        struct stat st;
++        if (snprintf(full, sizeof full, "%s%s", hao_opt.guest_root, cur) >= (int)sizeof full) return false;
++        if (lstat(full, &st) != 0 || !S_ISLNK(st.st_mode)) continue;
++        ssize_t ln = readlink(full, lnk, sizeof lnk - 1);
++        if (ln <= 0 || ++hops > 32) return false;
++        lnk[ln] = 0;
++        cur[lnk[0] == '/' ? 0 : ol] = 0;   /* the link's name goes; its text is read from its directory, or from / */
++        if (snprintf(tmp, sizeof tmp, "%s/%s", lnk, r) >= (int)sizeof tmp) return false;
++        memcpy(rest, tmp, strlen(tmp) + 1);
++        r = rest;
++    }
++    return cur[0] && snprintf(out, n, "%s", cur) < (int)n;
++}
++
++/* The framework forms dyld's links give an image when the links are absent (a cache read for another root):
++ * P/NAME.framework/NAME and P/NAME.framework/Versions/Current/R, read against the table as
++ * P/NAME.framework/Versions/V/NAME and .../Versions/V/R. One image only: two versions with two images are the
++ * links' choice, not a guess. dsc_lock held. */
++static int find_framework_form(const char *path)
++{
++    const char *f = NULL;
++    for (const char *s = strstr(path, ".framework/"); s; s = strstr(s + 1, ".framework/")) f = s;
++    if (!f) return -1;
++    const char *nm = f;
++    while (nm > path && nm[-1] != '/') nm--;
++    size_t nl = (size_t)(f - nm), pl = (size_t)(f - path) + 11;   /* P/NAME.framework/ */
++    const char *t = path + pl, *rp;
++    if (!strncmp(t, "Versions/Current/", 17)) rp = t + 17;
++    else if (nl && strlen(t) == nl && !strncmp(t, nm, nl)) rp = t;
++    else return -1;
++    if (!*rp) return -1;
++    int hit = -1;
++    for (uint32_t k = 0; k < D.nimages; k++) {
++        const char *p = D.images[k].path, *v = p + pl, *sl;
++        if (strncmp(p, path, pl) || strncmp(v, "Versions/", 9)) continue;
++        v += 9;
++        if (!(sl = strchr(v, '/')) || sl == v || strcmp(sl + 1, rp)) continue;
++        int j = (int)k;
++        while (j > 0 && D.images[j - 1].addr == D.images[k].addr) j--;
++        if (hit >= 0 && D.images[hit].addr != D.images[j].addr) return -1;
++        hit = j;
++    }
++    return hit;
++}
++
+ /* ------------------------------------------------------------ public */
+ 
++/* GG-CORE-GUEST-DLOPEN-PLACEMENT r2 (16): PATH's image in the arm64e cache in any spelling (the cache counterpart of
++ * the realpath load_guest_file gives a file on disk): the table (aliases included), then the path with its links
++ * resolved, then the framework forms. CANON (if not NULL) gets the image's own path, the table's first entry for
++ * its address: one image, one path, one guest copy. 1 found, 0 not an image of the arm64e cache (or no cache). */
++int hao_dsc_canonical(const char *path, char *canon, size_t n);
++int hao_dsc_canonical(const char *path, char *canon, size_t n)
++{
++    char res[1024] = "";
++    if (!path || path[0] != '/') return 0;
++    for (int pass = 0; pass < 2; pass++) {   /* the table first: an install name costs no file system call */
++        if (pass && (!dsc_links(path, res, sizeof res) || !strcmp(res, path))) res[0] = 0;
++        hao_crit_enter();
++        pthread_mutex_lock(&dsc_lock);
++        bool open = dsc_open();
++        int k = -1;
++        if (open && !pass) k = find_image(path);
++        if (open && pass && res[0]) k = find_image(res);
++        if (open && pass && k < 0 && res[0]) k = find_framework_form(res);
++        if (open && pass && k < 0) k = find_framework_form(path);
++        bool ok = k >= 0 && (!canon || snprintf(canon, n, "%s", D.images[k].path) < (int)n);
++        pthread_mutex_unlock(&dsc_lock);
++        hao_crit_leave();
++        if (ok) return 1;
++        if (!open) return 0;
++    }
++    return 0;
++}
++
+ bool hao_dsc_has(const char *path)
+ {
+-    hao_crit_enter();
+-    pthread_mutex_lock(&dsc_lock);
+-    bool r = dsc_open() && find_image(path) >= 0;
+-    pthread_mutex_unlock(&dsc_lock);
+-    hao_crit_leave();
+-    return r;
++    return hao_dsc_canonical(path, NULL, 0) == 1;   /* 16 r2: any spelling of a cache image's path */
+ }
+ 
+ /* GG-CORE-USD-GUEST (10): OpenUSD as Apple ships it (/usr/lib/usd/) and the cache images built on it.
+--- a/src/runtime.c	2026-12-09 18:44:01.562357458 +0000
++++ b/src/runtime.c	2026-12-09 18:44:01.564071952 +0000
+@@ -4597,8 +4597,14 @@
+     __atomic_store_n(&hao_image_bound_hook, tn_file_image_bound, __ATOMIC_RELEASE);
+ }
+ 
++int hao_dsc_canonical(const char *path, char *canon, size_t n);   /* dsc.c (not in a header: see hao_dsc_store_ptr) */
++
+ static hao_image *load_cache_image(hao_image *loader, const char *path)
+ {
++    /* GG-CORE-GUEST-DLOPEN-PLACEMENT r2 (16): a cache image is listed and mapped under its own path, whatever the
++     * spelling it was asked by (an alias, a link, a framework's short form): one guest copy per image */
++    char canon[1024];
++    if (hao_dsc_canonical(path, canon, sizeof canon)) path = canon;
+     if (glib_known(path)) return glib_find(path);
+     intptr_t slot = glib_slot(path, loader);
+     char err[512];
+@@ -6097,6 +6103,118 @@
+     return realpath(path, real) && !strncmp(hao_guest_image_path, real, prefix) &&
+            !strstr(real + prefix, ".app/Contents/");
+ }
++/* A guest dlopen handle for a loaded guest image (the load lock held; it stays held): one handle per image and
++ * RTLD_FIRST, the image's initializers run before it is returned. */
++static struct bundle_handle *bundle_handle_open(hao_image *im, int flags, char *why, size_t n)
++{
++    struct bundle_handle *h;
++    for (h = bundle_handles; h && (h->image != im || h->first != !!(flags & RTLD_FIRST)); h = h->next) {}
++    if (!h) {
++        h = calloc(1, sizeof *h);
++        if (!h) { snprintf(why, n, "guest bundle handle allocation failed"); return NULL; }
++        h->image = im; h->first = !!(flags & RTLD_FIRST); h->next = bundle_handles; bundle_handles = h;
++    }
++    h->global |= !(flags & RTLD_LOCAL);
++    h->refs++;
++    if (!hao_run_initializers()) {
++        h->refs--;
++        snprintf(why, n, "native dependency changed during initializer discovery");
++        return NULL;
++    }
++    if (im->companion_rollback || im->released) {
++        h->refs--;
++        snprintf(why, n, "guest library's required dependency closure refused");
++        return NULL;
++    }
++    return h;
++}
++
++/*
++ * GG-CORE-GUEST-DLOPEN-PLACEMENT (Build E, patch 16): an arm64e shared cache image that guest code dlopens is
++ * placed as the binder places the same path for a load command (try_candidate), not by native dyld:
++ *   - a guest image already resident under that path is the one returned (one copy of its state for guest code);
++ *   - in the OpenUSD world (10), a member of the closure runs as guest code (guest_usd_closure: not when its native
++ *     copy is loaded already, which then stays the one, as for a load command);
++ *   - an image with no native copy and no file (arm64e only) is loaded from the arm64e cache (load_guest_file's rule).
++ * Before 16 every such path went to native dyld: a closure member gave guest code the NATIVE copy (a second
++ * OpenUSD, x86_64 strings read by guest code: GG-ISS-032, R9 19:03), and an arm64e-only image failed with "no such
++ * file" even when it was loaded as guest code already (GG-ISS-055): CoreUSDEdit's OfClassFactory::add_module opens
++ * its 55 modules (.../CoreUSDEdit.framework/Versions/A/module/NAME.dylib, arm64e cache only) with dlopen, so no
++ * Of class was registered and Preview faulted at 0 in AppObject::initialize_previz_physical_lights (R10 19:32).
++ * Only guest callers; any other path, and RTLD_NOLOAD of an image not resident as guest code, go on as before.
++ * r2: the image is found by its cache record, not by the spelling of the path (hao_dsc_canonical: aliases, links,
++ * a framework's short form), so .../RealityKit.framework/RealityKit returns the guest copy of
++ * .../RealityKit.framework/Versions/A/RealityKit. r1 compared paths letter by letter and sent such a path to native
++ * dyld without a word: Preview's SpatialPreviewServices then loaded 17 native copies of images resident as guest
++ * code (R11 20:27; malloc's abort under -[MTKView draw] at 56 s). Under HAO_VERBOSE every cache path guest code
++ * dlopens and this rule leaves to native dyld is named, with the reason, so no such path goes unseen again.
++ * Called with no lock held. 0 with why[] empty: not this rule's path.
++ */
++/* why a cache image guest code dlopens goes to native dyld (HAO_VERBOSE only; the load lock held) */
++static const char *guest_cache_native_reason(const char *cp)
++{
++    const char *e = getenv("GG_USD_GUEST_DISABLE");
++    if (e && *e && strcmp(e, "0")) return "GG_USD_GUEST_DISABLE";
++    if (!strcmp(cp, LIBCXX) || hao_opt.native_libcxx || libcxx_state < 0) return "libc++ is native in this process";
++    int c = hao_dsc_usd_closure(cp);
++    if (c != 1) return c == 0 ? "outside the OpenUSD closure, and a native copy exists" : "no arm64e cache";
++    if (!usd_world()) return "the OpenUSD world is off in this process";
++    if (access(cp, F_OK) == 0) return "a file on disk";
++    void *h = runtime_dlopen(cp, RTLD_LAZY | RTLD_NOLOAD);
++    if (h) { dlclose(h); return "its native copy is loaded already"; }
++    return "its guest load failed (the \"guest dylib not loaded\" line above)";
++}
++
++static void *guest_cache_open(hao_image *caller, const char *path, int flags, char *why, size_t n)
++{
++    char canon[1024];
++    if (!caller || !path || path[0] != '/') return NULL;
++    if (!hao_dsc_canonical(path, canon, sizeof canon)) {
++        if (hao_verbose && (!strncmp(path, "/System/", 8) || !strncmp(path, "/usr/lib/", 9)))
++            fprintf(stderr, "hao: guest dlopen %s: native dyld (no image of the arm64e cache by that path)\n", path);
++        return NULL;
++    }
++    const char *cp = canon;   /* the image's own path: every decision below is the image's */
++    bool alias = strcmp(cp, path) != 0;
++    lock_loads();
++    load_operation op;
++    begin_load_operation(&op);
++    hao_image *im = NULL;
++    const char *how = NULL, *native = NULL;
++    if (glib_known(cp)) {
++        im = glib_find(cp);   /* NULL while it is still binding (a cycle): native dyld, as before */
++        how = "resident guest image";
++        if (!im) native = "its guest copy is still binding (a cycle)";
++    } else if (flags & RTLD_NOLOAD) {
++        native = "RTLD_NOLOAD of an image not resident as guest code";
++    } else {
++        im = guest_usd_closure(caller, cp, true);
++        if (im) how = "OpenUSD closure member";
++        else if (!_dyld_shared_cache_contains_path(cp) && !_dyld_shared_cache_contains_path(path) &&
++                 access(cp, F_OK) != 0 && access(path, F_OK) != 0) {
++            last_load_err[0] = 0;
++            im = load_cache_image(caller, cp);
++            how = "arm64e-only cache image";
++            if (!im) snprintf(why, n, "%s", last_load_err[0] ? last_load_err : "arm64e cache image not loaded");
++        } else if (hao_verbose)
++            native = guest_cache_native_reason(cp);
++    }
++    struct bundle_handle *h = im ? bundle_handle_open(im, flags, why, n) : NULL;
++    if (!end_load_operation(&op, why, n)) {
++        if (h) h->refs--;
++        h = NULL;
++    }
++    unlock_loads();
++    if (hao_verbose && (h || why[0] || native)) {
++        char as[1100] = "";
++        if (alias) snprintf(as, sizeof as, " (alias of %s)", cp);
++        if (h) fprintf(stderr, "hao: guest dlopen %s%s: %s\n", path, as, how);
++        else if (why[0]) fprintf(stderr, "hao: guest dlopen %s%s: refused: %s\n", path, as, why);
++        else fprintf(stderr, "hao: guest dlopen %s%s: native dyld (%s)\n", path, as, native);
++    }
++    return h;
++}
++
+ /* Choose a guest-owned app image before asking dyld to load a native slice.
+  * After a native refusal only ARM-only images are eligible for fallback. */
+ static void *native_bundle_open2(const char *path, int flags, const void *ra, char *why, size_t n)
+@@ -6123,6 +6241,10 @@
+         unlock_loads();
+         return h;
+     }
++    if (caller && path && path[0] == '/') {   /* GG-CORE-GUEST-DLOPEN-PLACEMENT (16) */
++        void *g = guest_cache_open(caller, path, flags, why, n);
++        if (g || why[0]) return g;
++    }
+     if (hao_app_domain_root[0] && path && !_dyld_shared_cache_contains_path(path)) {
+         char candidate[PATH_MAX];
+         if (!strchr(path, '/')) {
+@@ -6190,27 +6312,7 @@
+         snprintf(why, n, "%s", flags & RTLD_NOLOAD ? "guest library not loaded" : last_load_err);
+         unlock_loads(); return NULL;
+     }
+-    struct bundle_handle *h;
+-    for (h = bundle_handles; h && (h->image != im || h->first != !!(flags & RTLD_FIRST)); h = h->next) {}
+-    if (!h) {
+-        h = calloc(1, sizeof *h);
+-        if (!h) { snprintf(why, n, "guest bundle handle allocation failed"); unlock_loads(); return NULL; }
+-        h->image = im; h->first = !!(flags & RTLD_FIRST); h->next = bundle_handles; bundle_handles = h;
+-    }
+-    h->global |= !(flags & RTLD_LOCAL);
+-    h->refs++;
+-    if (!hao_run_initializers()) {
+-        h->refs--;
+-        snprintf(why, n, "native dependency changed during initializer discovery");
+-        unlock_loads();
+-        return NULL;
+-    }
+-    if (im->companion_rollback || im->released) {
+-        h->refs--;
+-        snprintf(why, n, "guest library's required dependency closure refused");
+-        unlock_loads();
+-        return NULL;
+-    }
++    struct bundle_handle *h = bundle_handle_open(im, flags, why, n);
+     unlock_loads();
+     return h;
+ }
