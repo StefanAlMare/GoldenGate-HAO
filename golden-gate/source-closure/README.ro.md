@@ -61,3 +61,7 @@ Inventarul nu autorizează scrieri EFI, instalare, înlocuire Cryptex sau modifi
 ## Completare 10 decembrie — Core 2 R122
 
 [Dosar R122](../core2/archive/source-review/R6-R122/README.ro.md) · [Matrice afirmație/sursă/dovadă](../core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Intrările sursă verificate includ PCQ/Xgc, Kepler r3, CoreWiFi/CoreSpotlight și JSC-AVX; rezultatele fizice sunt delimitate, nu reproducere integrală. Manifestul exact al intrărilor comune și contractele de linkare, bonurile fizice, bonul ISA LS-SLICE, sursele matricei GG-C2-68 și compilarea/fixture C2-L1, precum și sursa originală GoldenGateStart rămân restante. Nu solicita materiale recuperate deja în R85/R122. EFI și implementarea SimpleBCM nepublicate. SOURCE-CLOSURE.json rămâne incomplet; regula permanentă de reconciliere a handover-ului din [AGENTS.ro.md](../../AGENTS.ro.md) se aplică tuturor platformelor.
+
+## Completare 10 decembrie — MBP9,1 S3/K1g
+
+Recuperări raportate de executant; ZIP R1 nu a putut fi deschis direct. Șapte manifeste fără corespondent de cale Git exactă; digesturi SHA-256 așteptate inaccesibile. Corectarea inventarului și redactărilor originale restantă. [Audit predare](../build-e/s3-k1g-source/README.ro.md).

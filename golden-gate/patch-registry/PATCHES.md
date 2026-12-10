@@ -57,3 +57,7 @@
 | Objective-C batch preparation (`GG-PATCH-USD-OBJC-BATCH-PREPARE-001`) | Research | GG-ISSUE-47 | [Source](../build-e/r6e-source/README.md) |
 
 Revision details, limits and evidence remain in JSON. USDZ/AirDrop/S2 candidates are not physically accepted repairs. Core 2 has its own register and scoped recipe applicability.
+
+## 10 December — reported S3/K1g delta
+
+Local register 62 recipes / 48 counted active; L1 06–21 and K1g installed as reported. Canonical family table above remains R6E until exact source/inventory reconciliation; no automatic activation. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.md).

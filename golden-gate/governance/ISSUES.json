@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checkpoint": "2026-12-09T16:52:00+02:00",
+  "checkpoint": "2026-12-10T16:52:00+02:00",
   "build": "26B131",
-  "reference": "Build E / 46C43500 + Cryptex R6E",
+  "reference": "Build E / S3 CC484768; K1g 46BA8228 pending",
   "hardware": "MacBookPro9,1",
-  "evidence_level": "Executor physical receipts and owner observations; source archive verified offline; no independent hardware rerun",
+  "evidence_level": "Executor-reported physical scope; original R1 source and receipts not directly ingested",
   "next_issue": "GG-ISSUE-49",
   "status_policy": {
     "resolved": "Scope-specific current physical or owner-confirmed visual evidence only; reopen stable ID on regression.",
@@ -16,17 +16,17 @@
     "main": 48,
     "sub": 37,
     "closed": 14,
-    "closedSub": 15,
+    "closedSub": 18,
     "total": 85,
     "closed_without_patch": 2,
     "by_status": {
-      "RESOLVED_SCOPED": 29,
-      "PARTIAL": 26,
-      "APPLIED_UNVERIFIED": 3,
-      "IN_PROGRESS": 7,
+      "RESOLVED_SCOPED": 32,
+      "PARTIAL": 28,
+      "APPLIED_UNVERIFIED": 5,
       "HISTORICAL_PASS": 4,
-      "OPEN": 11,
+      "OPEN": 8,
       "CLOSED_NO_PATCH": 2,
+      "IN_PROGRESS": 3,
       "PLANNED": 3
     }
   },
@@ -85,21 +85,21 @@
       "first_documented": "2026-12-03",
       "status": "APPLIED_UNVERIFIED",
       "scope": {
-        "en": "Native Kepler admission installed; authentication dialog and SecurityAgent Metal compilation not verified.",
-        "ro": "Admitere Kepler nativă instalată; autentificare și compilare Metal SecurityAgent neverificate."
+        "en": "No SecurityAgent crash in S3 window; specific authentication-dialog verification pending.",
+        "ro": "Zero căderi SecurityAgent în fereastra S3; verificarea dialogului de autentificare restantă."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "dependencies": [
         "GG-ISSUE-01"
       ],
       "previous_scope": {
-        "en": "K1c handover reports 16 Metal compilation errors in SecurityAgent without HAO admission. Diagnose this separately; preserve authentication semantics.",
-        "ro": "Handoverul K1c raportează 16 erori de compilare Metal în SecurityAgent, fără admitere HAO. Diagnostic separat, cu păstrarea semanticii autentificării."
+        "en": "Native Kepler admission installed; authentication dialog and SecurityAgent Metal compilation not verified.",
+        "ro": "Admitere Kepler nativă instalată; autentificare și compilare Metal SecurityAgent neverificate."
       },
-      "previous_status": "OPEN",
+      "previous_status": "APPLIED_UNVERIFIED",
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "local_work_ids": [
         "GG-ISS-023"
@@ -115,10 +115,10 @@
       "first_documented": "2026-12-03",
       "status": "PARTIAL",
       "scope": {
-        "en": "Wallpaper/camera regression removed; independent CMIO and compiler/service failures remain.",
-        "ro": "Regresia fundal/cameră eliminată; erorile independente CMIO și compilare/servicii rămân."
+        "en": "No WindowServer crash in S3 observed window; broader stability and recovery not established.",
+        "ro": "Zero căderi WindowServer în fereastra observată S3; stabilitatea extinsă și recuperarea nedemonstrate."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "dependencies": [
         "GG-ISSUE-01",
         "GG-ISSUE-14",
@@ -126,12 +126,12 @@
         "GG-ISSUE-45"
       ],
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "previous_scope": {
-        "en": "No WindowServer crash in the reported R4 observations; NVIDIA flicker resolved in its tested scope. Independent camera-service failure and broader stress testing remain.",
-        "ro": "Niciun crash WindowServer în observațiile R4 raportate; pâlpâirea NVIDIA rezolvată în domeniul testat. Rămân eroarea independentă a camerei și testarea extinsă."
+        "en": "Wallpaper/camera regression removed; independent CMIO and compiler/service failures remain.",
+        "ro": "Regresia fundal/cameră eliminată; erorile independente CMIO și compilare/servicii rămân."
       },
       "previous_status": "PARTIAL"
     },
@@ -180,20 +180,20 @@
       "first_documented": "2026-12-02",
       "status": "PARTIAL",
       "scope": {
-        "en": "Runtime source tree verified offline; complete installed binary provenance and AOT inventory after runtime change remain open.",
-        "ro": "Arbore runtime verificat offline; proveniență binară completă și inventar AOT după schimbarea runtime-ului restante."
+        "en": "L1 runtime installed as reported; original R1 archive and exact ordered source lineage not independently audited.",
+        "ro": "Runtime L1 instalat conform raportului; arhiva R1 și filiația exactă ordonată a surselor neauditate independent."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "dependencies": [
         "GG-ISSUE-42"
       ],
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "previous_scope": {
-        "en": "R4 targeted delta and two physical boots documented; source export and retained runtime/cache evidence available. Full reproducibility and recovery remain open.",
-        "ro": "Delta R4 și două porniri fizice documentate; exportul surselor și dovezile runtime/cache păstrate sunt disponibile. Reproductibilitatea integrală și recuperarea rămân deschise."
+        "en": "Runtime source tree verified offline; complete installed binary provenance and AOT inventory after runtime change remain open.",
+        "ro": "Arbore runtime verificat offline; proveniență binară completă și inventar AOT după schimbarea runtime-ului restante."
       },
       "previous_status": "PARTIAL"
     },
@@ -248,12 +248,12 @@
         "ro": "Crash independent al serviciului camerei"
       },
       "first_documented": "2026-12-07",
-      "status": "IN_PROGRESS",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Camera detection recovered; CMIO still crashes. S2 GL r4 privately qualified, not built or installed.",
-        "ro": "Detectare cameră recuperată; CMIO încă se închide. S2 GL r4 calificat privat, neconstruit și neinstalat."
+        "en": "CMIO recovered within S3 physical acceptance window; K1g retest pending.",
+        "ro": "CMIO recuperat în fereastra acceptanței fizice S3; reverificare K1g restantă."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "dependencies": [
         "GG-ISSUE-45",
         "GG-ISSUE-03"
@@ -262,14 +262,14 @@
         "GG-ISS-028"
       ],
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "previous_scope": {
-        "en": "Independent CMIO service crash remains an accepted limitation for this milestone; camera preview and WindowServer reset are separate.",
-        "ro": "Crash-ul independent CMIO rămâne limitare acceptată pentru acest milestone; previzualizarea camerei și resetarea WindowServer sunt distincte."
+        "en": "Camera detection recovered; CMIO still crashes. S2 GL r4 privately qualified, not built or installed.",
+        "ro": "Detectare cameră recuperată; CMIO încă se închide. S2 GL r4 calificat privat, neconstruit și neinstalat."
       },
-      "previous_status": "OPEN"
+      "previous_status": "IN_PROGRESS"
     },
     {
       "id": "GG-ISSUE-07",
@@ -782,12 +782,12 @@
         "ro": "Crash distinct sharingd Swift error/ownership"
       },
       "first_documented": "2026-12-07",
-      "status": "IN_PROGRESS",
+      "status": "APPLIED_UNVERIFIED",
       "scope": {
-        "en": "GENRES-BARE installed but insufficient; sharingd objc_retain(0x2) persists. ERRBOX-XI separate candidate.",
-        "ro": "GENRES-BARE instalat dar insuficient; sharingd objc_retain(0x2) persistă. ERRBOX-XI candidat separat."
+        "en": "L1 related fix reported; exact branch identity and feature verification pending.",
+        "ro": "Corecție asociată L1 raportată; identitatea exactă a ramurii și verificarea funcțională restante."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "dependencies": [
         "GG-ISSUE-46",
         "GG-ISSUE-20"
@@ -797,12 +797,12 @@
         "GG-ISS-039"
       ],
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "previous_scope": {
-        "en": "Distinct sharingd failure investigated at Swift generic native-result ABI boundary; GENRES-BARE research not installed.",
-        "ro": "Eroarea distinctă sharingd investigată la frontiera ABI a rezultatelor generice Swift native; cercetarea GENRES-BARE neinstalată."
+        "en": "GENRES-BARE installed but insufficient; sharingd objc_retain(0x2) persists. ERRBOX-XI separate candidate.",
+        "ro": "GENRES-BARE instalat dar insuficient; sharingd objc_retain(0x2) persistă. ERRBOX-XI candidat separat."
       },
       "previous_status": "IN_PROGRESS"
     },
@@ -1017,10 +1017,10 @@
       "first_documented": "2026-12-07",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Layer changes accepted R5B with DSGUARD r3/CPUGUARD; exact framebuffer source recovery remains.",
-        "ro": "Straturi acceptate R5B cu DSGUARD r3/CPUGUARD; sursa exactă framebuffer de recuperat."
+        "en": "R5B accepted map layers; K1f-ds4 bit-identical rebuild reported, manifests pending; K1g pending.",
+        "ro": "Straturi acceptate R5B; reproducere K1f-ds4 identică raportată, manifeste restante; K1g în acceptanță."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "dependencies": [
         "GG-ISSUE-27",
         "GG-ISSUE-28",
@@ -1030,14 +1030,14 @@
         "GG-ISS-033"
       ],
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "previous_scope": {
-        "en": "Still crashes physically in R4; TEXGUARD removes the first cause, private DSGUARD candidate addresses the depth/stencil mismatch. Not installed or physically accepted.",
-        "ro": "Încă provoacă un crash fizic în R4; TEXGUARD elimină prima cauză, candidatul privat DSGUARD abordează incompatibilitatea depth/stencil. Neinstalat și neacceptat fizic."
+        "en": "Layer changes accepted R5B with DSGUARD r3/CPUGUARD; exact framebuffer source recovery remains.",
+        "ro": "Straturi acceptate R5B cu DSGUARD r3/CPUGUARD; sursa exactă framebuffer de recuperat."
       },
-      "previous_status": "IN_PROGRESS"
+      "previous_status": "RESOLVED_SCOPED"
     },
     {
       "id": "GG-ISSUE-28",
@@ -1343,12 +1343,12 @@
         "ro": "Diagnostic legare leneșă clasică Python"
       },
       "first_documented": "2026-12-07",
-      "status": "IN_PROGRESS",
+      "status": "APPLIED_UNVERIFIED",
       "scope": {
-        "en": "Patch 07 STUB-BINDER-QUIET remains an uninstalled candidate.",
-        "ro": "Patch-ul 07 STUB-BINDER-QUIET rămâne candidat neinstalat."
+        "en": "L1 patch 07 reported installed; Python specific verification remains open.",
+        "ro": "Patch 07 L1 raportat instalat; verificare Python specifică restantă."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "dependencies": [
         "GG-ISSUE-35B",
         "GG-ISSUE-20"
@@ -1357,13 +1357,13 @@
         "GG-ISS-030"
       ],
       "previous_scope": {
-        "en": "Five unresolved dyld_stub_binder messages persist; no functional failure established. Verify affected module behavior and original diagnostic contract.",
-        "ro": "Persistă cinci mesaje dyld_stub_binder nerezolvat; eșec funcțional nedemonstrat. Verifică modulele afectate și contractul diagnostic."
+        "en": "Patch 07 STUB-BINDER-QUIET remains an uninstalled candidate.",
+        "ro": "Patch-ul 07 STUB-BINDER-QUIET rămâne candidat neinstalat."
       },
-      "previous_status": "OPEN",
+      "previous_status": "IN_PROGRESS",
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ]
     },
     {
@@ -1638,10 +1638,10 @@
       "first_documented": "2026-12-07",
       "status": "IN_PROGRESS",
       "scope": {
-        "en": "USDZ Preview reproducibly crashes; seven research probes, candidate 08–14 uninstalled. Guest libusd_ms fault at 0xd8; notification patch not exercised.",
-        "ro": "Preview USDZ se închide reproductibil; șapte probe, seria 08–14 neinstalată. Eroare guest libusd_ms la 0xd8; notificarea neexersată."
+        "en": "L1 HAO deallocation defect reported repaired; USDZ still stops at GT 650M Placement-heap hardware limitation.",
+        "ro": "Defect HAO dealloc raportat remediat în L1; USDZ rămâne oprit la limita hardware Placement heap GT 650M."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "dependencies": [
         "GG-ISSUE-22B",
         "GG-ISSUE-20"
@@ -1650,13 +1650,13 @@
         "GG-ISS-032"
       ],
       "previous_scope": {
-        "en": "Optional CoreUSDEdit framework missing; observed import census, no demonstrated Preview functional crash. Exercise PDF/images and optional USDZ path before adding a patch.",
-        "ro": "Framework opțional CoreUSDEdit absent; recensământ importuri observat, fără crash funcțional Preview demonstrat. Testează PDF/imagini și ruta USDZ opțională înaintea patch-ului."
+        "en": "USDZ Preview reproducibly crashes; seven research probes, candidate 08–14 uninstalled. Guest libusd_ms fault at 0xd8; notification patch not exercised.",
+        "ro": "Preview USDZ se închide reproductibil; șapte probe, seria 08–14 neinstalată. Eroare guest libusd_ms la 0xd8; notificarea neexersată."
       },
-      "previous_status": "OPEN",
+      "previous_status": "IN_PROGRESS",
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ]
     },
     {
@@ -1669,23 +1669,23 @@
       "first_documented": "2026-12-08",
       "status": "APPLIED_UNVERIFIED",
       "scope": {
-        "en": "Two native export redirects retained; WithObserver removed from redirect and GOT interposition. Internal GeForce pipeline acceptance open.",
-        "ro": "Două redirecționări native păstrate; WithObserver eliminat din redirecționare și GOT. Acceptanța pipeline GeForce restantă."
+        "en": "S3 adapter installed as reported; internal GeForce acceptance pending.",
+        "ro": "Adaptor S3 instalat conform raportului; acceptanța internă GeForce restantă."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "dependencies": [
         "GG-ISSUE-16B",
         "GG-ISSUE-17"
       ],
       "previous_scope": {
-        "en": "Driver-internal layouts crash observed on a route without the adapter active; TEXGUARD excluded as cause in private probe.",
-        "ro": "Crash layouts intern al driverului observat pe un traseu fără adaptor activ; TEXGUARD exclus drept cauză în proba privată."
+        "en": "Two native export redirects retained; WithObserver removed from redirect and GOT interposition. Internal GeForce pipeline acceptance open.",
+        "ro": "Două redirecționări native păstrate; WithObserver eliminat din redirecționare și GOT. Acceptanța pipeline GeForce restantă."
       },
-      "previous_status": "OPEN",
+      "previous_status": "APPLIED_UNVERIFIED",
       "local_work_ids": [
         "GG-ISS-042"
       ]
@@ -1797,24 +1797,24 @@
         "ro": "Indicator cameră după crash-ul serviciului"
       },
       "first_documented": "2026-12-08",
-      "status": "IN_PROGRESS",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Green indicator after CMIO crash remains; camera lifecycle candidate uninstalled.",
-        "ro": "Indicator verde după crash CMIO; candidatul pentru ciclul camerei neinstalat."
+        "en": "Green camera indicator recovered in S3 reported scope.",
+        "ro": "Indicatorul verde al camerei recuperat în domeniul raportat S3."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "dependencies": [
         "GG-ISSUE-45A"
       ],
       "previous_scope": {
-        "en": "Owner-accepted limitation: green indicator may persist after CMIO failure; clears after restart.",
-        "ro": "Limitare acceptată de proprietar: indicatorul verde poate persista după eroarea CMIO; dispare după restart."
+        "en": "Green indicator after CMIO crash remains; camera lifecycle candidate uninstalled.",
+        "ro": "Indicator verde după crash CMIO; candidatul pentru ciclul camerei neinstalat."
       },
-      "previous_status": "OPEN",
+      "previous_status": "IN_PROGRESS",
       "local_work_ids": [
         "GG-ISS-043"
       ]
@@ -1851,23 +1851,23 @@
       "first_documented": "2026-12-08",
       "status": "IN_PROGRESS",
       "scope": {
-        "en": "AirDrop transfer still fails; no end-to-end pass.",
-        "ro": "Transferul AirDrop încă eșuează; fără PASS integral."
+        "en": "AirDrop both directions not yet accepted.",
+        "ro": "AirDrop în ambele sensuri neacceptat încă."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "dependencies": [
         "GG-ISSUE-46A",
         "GG-ISSUE-20"
       ],
       "previous_scope": {
-        "en": "Transfer fails after recipient ASK; sharingd objc_retain(0x2) investigated. No installed fix or successful end-to-end transfer reported.",
-        "ro": "Transferul eșuează după ASK al destinatarului; sharingd objc_retain(0x2) investigat. Nicio reparație instalată sau transfer integral reușit raportat."
+        "en": "AirDrop transfer still fails; no end-to-end pass.",
+        "ro": "Transferul AirDrop încă eșuează; fără PASS integral."
       },
-      "previous_status": "OPEN",
+      "previous_status": "IN_PROGRESS",
       "local_work_ids": [
         "GG-ISS-039"
       ]
@@ -1875,20 +1875,20 @@
     {
       "id": "GG-ISSUE-08A",
       "priority": "P1",
-      "status": "OPEN",
+      "status": "PARTIAL",
       "title": {
         "en": "Finder Network sidebar entry",
         "ro": "Intrarea Rețea din bara laterală Finder"
       },
       "first_documented": "2026-12-09",
       "scope": {
-        "en": "Bonjour and Go → Network work; sidebar item missing. NetworkBrowser hypothesis withdrawn.",
-        "ro": "Bonjour și Go → Rețea funcționează; intrarea lipsește. Ipoteza NetworkBrowser retrasă."
+        "en": "Network sidebar reappeared after S2 without dedicated patch; persistence and cause not proven.",
+        "ro": "Intrarea Rețea a reapărut după S2 fără patch dedicat; persistența și cauza nedemonstrate."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "local_work_ids": [
         "GG-ISS-054"
@@ -1896,25 +1896,30 @@
       "dependencies": [
         "GG-ISSUE-08",
         "GG-ISSUE-20"
-      ]
+      ],
+      "previous_status": "OPEN",
+      "previous_scope": {
+        "en": "Bonjour and Go → Network work; sidebar item missing. NetworkBrowser hypothesis withdrawn.",
+        "ro": "Bonjour și Go → Rețea funcționează; intrarea lipsește. Ipoteza NetworkBrowser retrasă."
+      }
     },
     {
       "id": "GG-ISSUE-15A",
       "priority": "P2A",
-      "status": "OPEN",
+      "status": "RESOLVED_SCOPED",
       "title": {
         "en": "Metal compiler-service crash",
         "ro": "Crash serviciu compilare Metal"
       },
       "first_documented": "2026-12-09",
       "scope": {
-        "en": "MTLCompilerService crashes during Weather shader compilation; distinct from accepted map functionality.",
-        "ro": "MTLCompilerService se închide la compilarea shaderelor Vremea; distinct de harta acceptată."
+        "en": "No MTLCompilerService crash in S3 observed acceptance window; K1g acceptance pending.",
+        "ro": "Zero căderi MTLCompilerService în fereastra S3 observată; acceptanță K1g restantă."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "local_work_ids": [
         "GG-ISS-052"
@@ -1922,7 +1927,12 @@
       "dependencies": [
         "GG-ISSUE-15",
         "GG-ISSUE-27"
-      ]
+      ],
+      "previous_status": "OPEN",
+      "previous_scope": {
+        "en": "MTLCompilerService crashes during Weather shader compilation; distinct from accepted map functionality.",
+        "ro": "MTLCompilerService se închide la compilarea shaderelor Vremea; distinct de harta acceptată."
+      }
     },
     {
       "id": "GG-ISSUE-16D",
@@ -1978,20 +1988,20 @@
     {
       "id": "GG-ISSUE-22D",
       "priority": "P2B",
-      "status": "OPEN",
+      "status": "PARTIAL",
       "title": {
         "en": "WallpaperAgent and findmylocateagent guest failures",
         "ro": "Erori guest WallpaperAgent și findmylocateagent"
       },
       "first_documented": "2026-12-09",
       "scope": {
-        "en": "Guest Swift Concurrency failures remain, separate from wallpaper/camera recovery.",
-        "ro": "Erorile guest Swift Concurrency rămân, distincte de recuperarea fundalului/camerei."
+        "en": "WallpaperAgent zero crashes in S3 window; Find My and broader service checks open.",
+        "ro": "Zero căderi WallpaperAgent în fereastra S3; Find My și verificări extinse deschise."
       },
-      "evidence": "9 December 2026 — R6E executor receipts, owner observations and source audit",
+      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
       "evidence_links": [
-        "../build-e/CHECKPOINT-20261209-R6E.md",
-        "../build-e/r6e-source/EVIDENCE.md"
+        "../build-e/CHECKPOINT-20261210-S3-K1g.md",
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
       ],
       "local_work_ids": [
         "GG-ISS-053"
@@ -1999,7 +2009,12 @@
       "dependencies": [
         "GG-ISSUE-20",
         "GG-ISSUE-22"
-      ]
+      ],
+      "previous_status": "OPEN",
+      "previous_scope": {
+        "en": "Guest Swift Concurrency failures remain, separate from wallpaper/camera recovery.",
+        "ro": "Erorile guest Swift Concurrency rămân, distincte de recuperarea fundalului/camerei."
+      }
     },
     {
       "id": "GG-ISSUE-36C",
@@ -2080,6 +2095,27 @@
     }
   ],
   "local_checkpoint": {
+    "source": "../build-e/s3-k1g-source/REPORTED-STATE.json",
+    "reported_issues": {
+      "total": 62
+    },
+    "reported_recipes": {
+      "total": 62
+    },
+    "reported_active_interventions": {
+      "total": 48
+    },
+    "acceptance": {
+      "s3": {
+        "pass": 23,
+        "fail": 0,
+        "not_verified": 2
+      },
+      "k1g": "PENDING"
+    },
+    "scope_note": "Reported local inventory; raw archive reconciliation pending. K1g local ISS-060/061 pending canonical mapping."
+  },
+  "previous_local_checkpoint": {
     "source": "../build-e/r6e-source/INSTALLED-STATE.json",
     "reported_issues": {
       "total": 55
@@ -2101,31 +2137,6 @@
       }
     },
     "scope_note": "Three genuine failures and three instrument criteria in R6E acceptance; local counts differ from canonical families; AOT count after runtime change not reconciled."
-  },
-  "previous_local_checkpoint": {
-    "source": "GG-E-Handover-ChatGPT-20261208-R4-instalat.md / reviewed publication checkpoint",
-    "reported_issues": {
-      "total": 45
-    },
-    "reported_active_interventions": {
-      "total": 19
-    },
-    "acceptance": {
-      "first": {
-        "pass": 60,
-        "fail": 3,
-        "info": 7,
-        "not_verified": 5
-      },
-      "second": {
-        "pass": 36,
-        "fail": 0,
-        "info": 1,
-        "not_verified": 4
-      },
-      "aot_v10_retained": 958
-    },
-    "scope_note": "Executor tally is not equivalent to canonical entries or public logical recipe families; first acceptance includes Weather layer crash and two instrument-related failures. Second boot is not a full matrix retest."
   },
   "platform_registers": {
     "core2": {

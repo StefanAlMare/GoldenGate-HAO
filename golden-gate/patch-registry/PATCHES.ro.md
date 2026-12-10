@@ -57,3 +57,7 @@
 | Pregătire colectivă Objective-C (`GG-PATCH-USD-OBJC-BATCH-PREPARE-001`) | Cercetare | GG-ISSUE-47 | [Sursă](../build-e/r6e-source/README.ro.md) |
 
 Detaliile reviziilor, limitele și dovezile rămân în JSON. Candidații USDZ/AirDrop/S2 nu sunt reparații fizic acceptate. Core 2 are registru propriu și rețete cu aplicabilitate distinctă.
+
+## 10 decembrie — delta raportată S3/K1g
+
+Registru local 62 rețete / 48 active contabilizate; L1 06–21 și K1g instalate conform raportului. Tabelul canonic de mai sus rămâne R6E până la reconcilierea exactă a surselor/inventarului; fără activare automată. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.ro.md).
