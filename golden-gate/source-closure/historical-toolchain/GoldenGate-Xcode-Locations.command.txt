@@ -1,0 +1,231 @@
+#!/bin/sh
+set -eu
+umask 077
+
+# The MacBook runs the GUI worker in the console user's Terminal, including
+# when this file is downloaded on the iMac and forwarded over SSH.
+if [ "${1-}" = "--macbook" ]; then
+    exec /usr/bin/ssh -T -o ConnectTimeout=8 -o ClearAllForwardings=yes <owner>@<target-ip> '
+        set -eu
+        umask 077
+        test "$(/usr/bin/sw_vers -buildVersion)" = 26B131
+        test "$(/usr/sbin/sysctl -n hw.model)" = MacBookPro9,1
+        test "$(/usr/bin/id -u)" = "$(/usr/bin/stat -f %u /dev/console)"
+        folder=$(/usr/bin/mktemp -d)
+        worker="$folder/GoldenGate-Xcode-Locations.command"
+        /bin/cat > "$worker"
+        /bin/chmod 700 "$worker"
+        /usr/bin/open -b com.apple.Terminal "$worker"
+        echo "Comandă transmisă la Terminal pe MacBook."
+    ' < "$0"
+fi
+if [ "${1-}" = "--desktop" ]; then
+    shift
+elif [ "$#" = 0 ] && [ -n "${SSH_CONNECTION-}" ]; then
+    folder=$(/usr/bin/mktemp -d)
+    /bin/cp "$0" "$folder/worker.sh"
+    cat > "$folder/GoldenGate-Xcode-GUI.command" <<'GUI'
+#!/bin/sh
+exec /bin/sh "$(/usr/bin/dirname "$0")/worker.sh" --desktop
+GUI
+    /bin/chmod 700 "$folder/GoldenGate-Xcode-GUI.command"
+    exec /usr/bin/open -b com.apple.Terminal "$folder/GoldenGate-Xcode-GUI.command"
+fi
+if [ "$#" != 0 ]; then
+    echo "Pe iMac, pornește cu --macbook. Pe Golden Gate C, pornește fără argumente." >&2
+    exit 2
+fi
+if [ "$(/usr/bin/sw_vers -buildVersion)" != 26B131 ]; then
+    echo "Pe iMac, folosește argumentul --macbook pentru a deschide Xcode pe Golden Gate C." >&2
+    exit 1
+fi
+
+exec /usr/local/lib/hao/python/bin/python3.12 -I -B -S - <<'PY'
+import fcntl
+import hashlib
+import os
+from pathlib import Path
+import plistlib
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+
+SOURCE = Path("/Applications/Xcode-27.2.app/Contents")
+HAO = Path("/usr/libexec/hao")
+BASE = Path.home() / "Library/Application Support/GoldenGate/Xcode-Locations"
+GROUP = "<historical-apfs-group>"
+
+
+def output(*args, env=None):
+    return subprocess.check_output(args, env=env, text=True, timeout=25).strip()
+
+
+def identity():
+    if (os.getuid() == 0 or os.getuid() != os.geteuid()
+            or os.getuid() != os.stat("/dev/console").st_uid
+            or output("/usr/sbin/sysctl", "-n", "hw.model") != "MacBookPro9,1"):
+        raise RuntimeError("Pornește comanda ca utilizatorul conectat la desktopul MacBookPro9,1.")
+    root = subprocess.check_output(["/usr/sbin/diskutil", "info", "-plist", "/"], timeout=25)
+    if plistlib.loads(root).get("APFSVolumeGroupID", "").upper() != GROUP:
+        raise RuntimeError("Volumul de pornire nu este Golden Gate C.")
+    info = plistlib.loads((SOURCE / "Info.plist").read_bytes())
+    version = plistlib.loads((SOURCE / "version.plist").read_bytes())
+    if (info.get("CFBundleIdentifier"), info.get("CFBundleExecutable"),
+            info.get("CFBundleShortVersionString"), version.get("ProductBuildVersion")) != (
+            "com.apple.dt.Xcode", "Xcode", "27.2", "27B52"):
+        raise RuntimeError("Copia din /Applications nu este Xcode 27.2 (27B52).")
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def link_children(source, dest, skip=()):
+    for item in source.iterdir():
+        if item.name not in skip:
+            (dest / item.name).symlink_to(item)
+
+
+def prepare_view(source, hao, base):
+    # Real directories keep the GUI's bundlePath and xcode-select's printed
+    # path under the same prefix. A symlink for the entire Contents does not.
+    guest = source / "MacOS/Xcode"
+    hashes = [digest(path) for path in (guest, hao, source / "Info.plist", source / "version.plist")]
+    signature = hashlib.sha256("\n".join(hashes).encode()).hexdigest()[:20]
+    deployment = base / ("v1-" + signature)
+    view = deployment / "Xcode.app/Contents"
+    if not deployment.exists():
+        stage = Path(tempfile.mkdtemp(prefix=".pregatire-", dir=base))
+        try:
+            contents = stage / "Xcode.app/Contents"
+            macos = contents / "MacOS"
+            developer = contents / "Developer"
+            macos.mkdir(parents=True)
+            developer.mkdir()
+            link_children(source, contents, {"Developer", "MacOS", "_CodeSignature"})
+            link_children(source / "Developer", developer)
+            link_children(source / "MacOS", macos, {"Xcode", "hao", "Contents"})
+            # A few Xcode components also look for Contents next to the
+            # running host executable. Keep that lookup on the Apple bundle.
+            (macos / "Contents").symlink_to(source)
+            for original, name in ((guest, "Xcode"), (hao, "hao")):
+                copied = macos / name
+                shutil.copyfile(original, copied)
+                copied.chmod(0o700)
+            stage.rename(deployment)
+        finally:
+            if stage.exists():
+                shutil.rmtree(stage)
+    if ([digest(view / "MacOS" / name) for name in ("Xcode", "hao")] != hashes[:2]
+            or any(not (view / name).samefile(source / name) for name in
+                   ("Info.plist", "version.plist", "Developer/usr/bin/xcodebuild"))
+            or (view / "Developer").is_symlink()):
+        raise RuntimeError("Copia de lansare nu corespunde sursei Apple sau executabilului HAO.")
+    return view
+
+
+def selection_env(view, scratch, logs):
+    # In 27B52 the stock IDEKit helper falls back to mainBundle.bundleURL
+    # if its discovery project cannot be created. Reserve only this name
+    # inside this process's freshly created, otherwise writable temp folder.
+    slot = scratch / "LSHelper.xcodeproj"
+    slot.symlink_to("selector-rezervat-inexistent")
+    env = os.environ.copy()
+    for key in ("SDKROOT", "TOOLCHAINS", "HAO_EXEC"):
+        env.pop(key, None)
+    env.update(DEVELOPER_DIR=str(view / "Developer"), XCODE_DEVELOPER_DIR_PATH=str(view / "Developer"),
+               TMPDIR=str(scratch) + "/", IDEXcodeSelectHelperLogLevel="3",
+               IDEXcodeSelectHelperLogToFile=str(logs / "Selector.log"),
+               DVTAssertionsLogLevel="3", DVTAssertionsLogToFile=str(logs / "Asertiuni.log"))
+    return env
+
+
+def running_xcode():
+    rows = output("/bin/ps", "-U", str(os.getuid()), "-ww", "-o", "pid=,args=").splitlines()
+    for row in rows:
+        parts = row.strip().split(None, 1)
+        if len(parts) != 2:
+            continue
+        pid, args = parts
+        if str(SOURCE / "MacOS/Xcode") not in args and not (
+                str(BASE) in args and "/Xcode.app/Contents/MacOS/" in args):
+            continue
+        try:
+            name = Path(output("/bin/ps", "-p", pid, "-o", "comm=")).name
+        except subprocess.CalledProcessError:
+            continue
+        if name in {"hao", "Xcode"}:
+            return pid
+    return None
+
+
+def observe_selector(child, log, app, note):
+    marker = "_refreshSelectedXcodeAsyncronously]_block_invoke_3 : "
+    deadline = time.monotonic() + 720
+    with log.open("r", encoding="utf-8", errors="replace") as stream:
+        pending = ""
+        while time.monotonic() < deadline:
+            pending += stream.read()
+            while "\n" in pending:
+                line, pending = pending.split("\n", 1)
+                if marker in line and line.partition(marker)[2].strip() == str(app):
+                    note("Selectorul intern al Xcode a confirmat copia 27.2 (27B52): " + str(app))
+                    return
+                if "_determineSelectedXcode failed" in line:
+                    note(line.strip())
+            if child.poll() is not None:
+                raise RuntimeError(f"Xcode s-a închis (cod {child.returncode}). Raport: {log.parent}")
+            time.sleep(2)
+    note("Xcode este deschis. Selecția nu a fost confirmată în intervalul de observație. Raport: " + str(log.parent))
+
+
+def launch():
+    identity()
+    BASE.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with (BASE / "launch.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("Comanda este deja în curs pe MacBook.") from None
+        pid = running_xcode()
+        if pid:
+            raise RuntimeError(f"Xcode este deja deschis (PID {pid}). Închide-l cu ⌘Q înaintea lansării.")
+        view = prepare_view(SOURCE, HAO, BASE)
+        logdir = Path(tempfile.mkdtemp(prefix="GoldenGate-Xcode-Locations-", dir=Path.home() / "Desktop"))
+        scratch = Path(tempfile.mkdtemp(prefix="gg-xcode-locations-"))
+        env = selection_env(view, scratch, logdir)
+        clean = {k: v for k, v in os.environ.items() if k not in ("DEVELOPER_DIR", "XCODE_DEVELOPER_DIR_PATH")}
+        with (logdir / "Rezultat.txt").open("w", encoding="utf-8") as report:
+            def note(msg):
+                print(msg, flush=True)
+                print(msg, file=report, flush=True)
+            note("Raport: " + str(logdir))
+            note("Selecția globală: " + output("/usr/bin/xcode-select", "-print-path", env=clean))
+            selected = output("/usr/bin/xcode-select", "-print-path", env=env)
+            note("Selecția pentru Xcode: " + selected)
+            if os.path.normpath(selected) != str(view / "Developer"):
+                raise RuntimeError("xcode-select nu a returnat calea copiei de lansare. Verifică Rezultat.txt.")
+            selector_log = logdir / "Selector.log"
+            selector_log.touch(mode=0o600, exist_ok=False)
+            # Use the NSArgumentDomain of this invocation. This also enables
+            # the aspect on versions where environment-only logging is silent.
+            args = [str(view / "MacOS/hao"), "-v", "--", str(view / "MacOS/Xcode"),
+                    "-IDEXcodeSelectHelperLogLevel", "3", "-IDEXcodeSelectHelperLogToFile", str(selector_log)]
+            with (logdir / "Lansare.log").open("wb") as trace:
+                child = subprocess.Popen(args,
+                                         env=env, stdin=subprocess.DEVNULL, stdout=trace,
+                                         stderr=subprocess.STDOUT, start_new_session=True)
+            note(f"Xcode 27.2 (27B52) pornit, PID {child.pid}. Așteaptă fereastra și deschide Settings → Locations.")
+            observe_selector(child, selector_log, view.parent, note)
+
+
+if __name__ == "__main__":
+    try:
+        launch()
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError, plistlib.InvalidFileException) as error:
+        sys.exit("Oprit: " + str(error))
+PY

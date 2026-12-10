@@ -16,7 +16,15 @@
         "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b"
       },
       "published": "../build-e/r3-source/export/R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer/",
-      "recovery": "Original step10 builder, historical D/29 November source archives, local HAO checkouts; source tree, build.json, toolchain and input identities. Do not replay old Apple-file edits."
+      "recovery": "Original step10 builder, historical D/29 November source archives, local HAO checkouts; source tree, build.json, toolchain and input identities. Do not replay old Apple-file edits.",
+      "local_inventory_20261210": {
+        "status": "EXACT_BINARY_LOCATED_SOURCE_ARCHIVE_LOCATED_PROVENANCE_OPEN",
+        "binary_sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
+        "source_archive": "GoldenGate-Framebuffer-Surse.zip",
+        "archive_sha256": "37dbdb76ccf6ecd2c20f64be3d74d4cd75d7f24af93f7f35739feb33f45ec61f",
+        "archive_members": 204,
+        "limit": "Inventory only; archive contents not yet reviewed or connected to exact binary."
+      }
     },
     {
       "id": "SRC-02",
@@ -56,7 +64,13 @@
       "status": "LOCAL_REVISION_AND_DELTA_OPEN",
       "reported_reference": "78bee270",
       "published": "../build-e/r3-source/export/R3-active/07-toolchain-data/",
-      "recovery": "Read-only git remote/HEAD, local diff including untracked project-owned sources, exact source tree, package/dependency lock, build receipt from GoldenGateToolchain. The short reference is not a verified upstream Git commit."
+      "recovery": "Read-only git remote/HEAD, local diff including untracked project-owned sources, exact source tree, package/dependency lock, build receipt from GoldenGateToolchain. The short reference is not a verified upstream Git commit.",
+      "historical_locations_recovery": {
+        "status": "REDACTED_HISTORICAL_SOURCE_RECOVERED",
+        "source": "historical-toolchain/GoldenGate-Xcode-Locations.command.txt",
+        "provenance": "historical-toolchain/PROVENANCE.json",
+        "limit": "Not current runtime integration or native Swift Build source closure."
+      }
     },
     {
       "id": "SRC-05",
@@ -76,6 +90,10 @@
           "../build-e/s3-k1g-source/INTAKE-R1-03.json",
           "../build-e/s4-source/INTAKE-R2-01.json"
         ]
+      },
+      "local_inventory_20261210": {
+        "status": "R7R6_CONSTRUCTOR_AND_REPORT_LOCATED",
+        "limit": "Not yet audited; no Cryptex deployment or rollback claim."
       }
     },
     {
@@ -114,6 +132,10 @@
         "references": [
           "../build-e/s3-k1g-source/sources/offlinekit-i07/"
         ]
+      },
+      "local_inventory_20261210": {
+        "status": "RT43_SNAPSHOT_WRAPPERS_LOCATED",
+        "limit": "Embedded payload review remains open."
       }
     },
     {
@@ -132,6 +154,13 @@
           "../build-e/s3-k1g-source/evidence/registry/if-497f126-units.sha256",
           "../build-e/r3-source/export/R3-active/02-swift-if/weatherkit/"
         ]
+      },
+      "local_inventory_20261210": {
+        "status": "IF_ARCHIVE_LOCATED",
+        "archive": "hao-if-497f126.tar.gz",
+        "archive_sha256": "756160d6b10155d1621ce385b17f64137fed11e5bee9b6484384abff8df61fe0",
+        "existing_integration_script": "../build-e/r3-source/export/R3-active/02-swift-if/weatherkit/GoldenGate-D-WeatherKit.py",
+        "limit": "Integration script validates embedded existing unit; original generator and independent regeneration remain open."
       }
     },
     {
@@ -186,7 +215,14 @@
       "incremental_recovery": "../core2/archive/source-review/R4-closure/INTAKE.json",
       "r2_recovery": "../core2/archive/source-review/R4-closure-r2/R2-INVENTORY.json",
       "r122_recovery": "../core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json",
-      "publication_status": "R122 physical claims reconciled with bilingual public text and platform visual journey; technical gaps remain open, no deployable closure."
+      "publication_status": "R122 physical claims reconciled with bilingual public text and platform visual journey; technical gaps remain open, no deployable closure.",
+      "local_inventory_20261210": {
+        "status": "R6_2_ARCHIVE_AND_C2L1_TREE_LOCATED",
+        "archive": "GG-C2-HANDOVER-R6.2.zip",
+        "archive_sha256": "d6e904c3d53381c150c20c4eefd8d48449bc215781d02455ab67e826cab988f9",
+        "local_c2l1_head": "d816081b91ece4d6b82dfb3ee7ebaffc780c35ed",
+        "limit": "Local inventory metadata only; R124 registry and receipts still need content audit; no physical promotion beyond R122."
+      }
     }
   ],
   "external_dependencies": [
