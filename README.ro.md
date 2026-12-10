@@ -34,11 +34,13 @@ Am inițiat Golden Gate pentru a oferi calculatoarelor Intel un viitor dincolo d
 <!-- GG:LATEST:START -->
 ## Realizarea MacBookPro9,1 — 10 decembrie 2026
 
-<img src="golden-gate/images/project/milestone-20261210-mbp91-ro.svg" width="100%" alt="S3 23/0/2; K1g în acceptanță" />
+<img src="golden-gate/images/project/milestone-20261210-mbp91-ro.svg" width="100%" alt="S3 23/0/2; K1g neacceptat" />
 
-S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indicatorul verde al camerei recuperate; zero căderi compilator Metal, WindowServer sau WallpaperAgent în fereastra observată. Finder Rețea a reapărut fără patch dedicat. K1g este instalat, fără acceptanță fizică. USDZ rămâne blocat de limita hardware Placement heap GT 650M; AirDrop, verificările punctuale de autentificare/servicii și recuperarea coerentă rămân deschise.
+S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indicatorul verde al camerei recuperate; zero căderi compilator Metal, WindowServer sau WallpaperAgent în fereastra observată. Finder Rețea a reapărut fără patch dedicat. K1g este instalat, dar neacceptat: fundalul dinamic Vremea lipsește (17:15); blocaj raportat în metadatele compilatorului GeForce. USDZ rămâne blocat de limita hardware Placement heap GT 650M; AirDrop, verificările punctuale de autentificare/servicii și recuperarea coerentă rămân deschise.
 
 [Checkpoint fizic](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse și lacune](golden-gate/build-e/s3-k1g-source/README.ro.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md)
+
+A1: șapte manifeste checksum omise recuperate și verificate; integrarea integrală a surselor R1 rămâne deschisă.
 <!-- GG:LATEST:END -->
 
 ## 01 — Hardware Apple original

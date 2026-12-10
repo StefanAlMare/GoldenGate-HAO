@@ -19,3 +19,19 @@ Solicită exclusiv manifestele originale fără corespondent identic, cu inventa
 Recuperate conform raportului, neintegrate încă: SRC-02 generator ORIENT-R2, SRC-06 delta r5f/r5g, SRC-07 OfflineKit RT4.3, SRC-08 1.899 fișiere IF din release, SRC-10 reproducerea K1f-ds4. Deschise: SRC-01 proveniență exactă lowerer 50d01dad; SRC-04 arbore local/bonuri Swift Build 78bee270; generator IF, versiune NTFS instalată/launchd, SkyLight link-only, jurnal R7R6 și seria L1 exactă.
 
 [R7R4/R7R5](../../core2/archive/source-review/R4-closure-r2/06-Cryptex/) — material comun deja recuperat; nu se solicită din nou. Core 2 menține propriul C2-L1 Penryn. Nu publicăm binare Apple, jurnale private, EFI sau implementarea SimpleBCM.
+
+## A1 — 17:55 EET, înlocuiește solicitarea manifestelor lipsă
+
+Toate cele șapte manifeste sunt acum disponibile și verificate față de checksum-ul A1 și inventarul corectat. Omisiunea și solicitarea anterioară de mai sus sunt istorice. A1 are 12 membri, 11/11 SHA-256 PASS, 1.860 intrări inventar și 514/514 redactări conforme. Niciun blob livrat nu exista la HEAD 1742ce22. Cele șapte manifeste conțin 29 rânduri checksum, toate reprezentate în inventar; nu este verificarea octeților surselor referite.
+
+- [evidence/orient-r2/payload-r4/SHA256SUMS.txt](evidence/orient-r2/payload-r4/SHA256SUMS.txt)
+- [evidence/r4-k1f-bc-tg/K1f-bc/build/SHA256SUMS.txt](evidence/r4-k1f-bc-tg/K1f-bc/build/SHA256SUMS.txt)
+- [evidence/r4-k1f-bc-tg/K1f-tg/build/SHA256SUMS.txt](evidence/r4-k1f-bc-tg/K1f-tg/build/SHA256SUMS.txt)
+- [evidence/vreme-r2-dsguard/DSGUARD/K1f-ds/build/SHA256SUMS.txt](evidence/vreme-r2-dsguard/DSGUARD/K1f-ds/build/SHA256SUMS.txt)
+- [evidence/vreme-r2-dsguard/DSGUARD/K1f-ds3/build/SHA256SUMS.txt](evidence/vreme-r2-dsguard/DSGUARD/K1f-ds3/build/SHA256SUMS.txt)
+- [evidence/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/build/SHA256SUMS.txt](evidence/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/build/SHA256SUMS.txt)
+- [evidence/vreme-r4-k1g/K1g/build/SHA256SUMS.txt](evidence/vreme-r4-k1g/K1g/build/SHA256SUMS.txt)
+
+**17:55 EET — actualizare A1.** S3 rămâne acceptat în domeniul original 23/0/2. K1g este instalat, dar **neacceptat**: proprietarul a observat lipsa fundalului dinamic Vremea la 17:15. Dupa r1 este invalid (ora bootului); r2 a clasificat fals un raport `.diag` CPU-resource drept crash. TEXVIEW raportat: șase vederi create, zero refuzate; rampa OK. Executantul atribuie blocajul metadatei `air.amplification_id` refuzate de compilatorul GeForce vechi (GG-ISS-060 local). Candidatul pe traseul compilatorului GG-LEGACY-METAL-AIR-AMPLIFICATION este neconstruit. Miniatura precipitațiilor rămâne neverificată. Observații raportate, nu test fizic independent.
+
+Metadatele integrale corectate rămân în arhiva A1 primită; auditul public înregistrează digesturile și delta exactă a celor șapte rânduri. Integrarea arhivei integrale R1 rămâne deschisă.

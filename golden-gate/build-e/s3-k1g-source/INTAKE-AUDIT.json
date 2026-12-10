@@ -2,7 +2,7 @@
   "schema": 1,
   "audited_git_head": "8dd64e894636dc602d2e4bfcad0c3387b94f2c36",
   "archive": "GG-MBP91-SOURCE-CLOSURE-R1.zip",
-  "status": "REPORTED_STATE_ONLY; RAW_ARCHIVE_NOT_DIRECTLY_AUDITED",
+  "status": "A1_SEVEN_MANIFESTS_VERIFIED; R1_SOURCE_ARCHIVE_INTAKE_PENDING",
   "documents_read": [
     "HANDOVER.md",
     "CLAIM-EVIDENCE.json",
@@ -18,60 +18,140 @@
   },
   "missing_manifests": [
     {
-      "path": "evidence/vreme-r4-k1g/K1g/build/SHA256SUMS.txt",
-      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
-      "exact_git_path_match": false,
-      "expected_sha256": null,
-      "identity_under_other_name": "NOT_VERIFIED"
-    },
-    {
-      "path": "evidence/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/build/SHA256SUMS.txt",
-      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
-      "exact_git_path_match": false,
-      "expected_sha256": null,
-      "identity_under_other_name": "NOT_VERIFIED"
-    },
-    {
-      "path": "evidence/vreme-r2-dsguard/DSGUARD/K1f-ds3/build/SHA256SUMS.txt",
-      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
-      "exact_git_path_match": false,
-      "expected_sha256": null,
-      "identity_under_other_name": "NOT_VERIFIED"
-    },
-    {
-      "path": "evidence/vreme-r2-dsguard/DSGUARD/K1f-ds/build/SHA256SUMS.txt",
-      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
-      "exact_git_path_match": false,
-      "expected_sha256": null,
-      "identity_under_other_name": "NOT_VERIFIED"
-    },
-    {
-      "path": "evidence/r4-k1f-bc-tg/K1f-tg/build/SHA256SUMS.txt",
-      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
-      "exact_git_path_match": false,
-      "expected_sha256": null,
-      "identity_under_other_name": "NOT_VERIFIED"
+      "path": "evidence/orient-r2/payload-r4/SHA256SUMS.txt",
+      "origin_path": "GG-ORIENT-R2/payload-r4/SHA256SUMS.txt",
+      "previous_status": "EXPORTED_BUT_ABSENT_FROM_R1_ZIP",
+      "status": "RECOVERED_A1_VERIFIED",
+      "inventory_status": "exported",
+      "sha256_original": "28791c9698a882bc409c371b18d7406434272bf103b310b9f6e1b87c21b0d7b4",
+      "sha256_public": "28791c9698a882bc409c371b18d7406434272bf103b310b9f6e1b87c21b0d7b4",
+      "public_bytes": 268,
+      "git_blob": "60976b7d535f07c0c3f875376c62f26940a3bfb4",
+      "delivered_in": "GG-MBP91-SOURCE-CLOSURE-R1-AUDIT-A1.zip",
+      "public_path": "evidence/orient-r2/payload-r4/SHA256SUMS.txt"
     },
     {
       "path": "evidence/r4-k1f-bc-tg/K1f-bc/build/SHA256SUMS.txt",
-      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
-      "exact_git_path_match": false,
-      "expected_sha256": null,
-      "identity_under_other_name": "NOT_VERIFIED"
+      "origin_path": "GG-R4/K1f-bc/build/SHA256SUMS.txt",
+      "previous_status": "EXPORTED_BUT_ABSENT_FROM_R1_ZIP",
+      "status": "RECOVERED_A1_VERIFIED",
+      "inventory_status": "exported-redacted",
+      "sha256_original": "764b6dcc52e178e745db4565fae7f29c8d8c5439ee6c42ae839223382f26ddf9",
+      "sha256_public": "d729e0a6f7c4f1d12e6e4643e09ec4ee7fd5e77b2684ad7a7c451d9744a50d28",
+      "public_bytes": 1081,
+      "git_blob": "5e69836f422c7991a377167932feb9668f9456db",
+      "delivered_in": "GG-MBP91-SOURCE-CLOSURE-R1-AUDIT-A1.zip",
+      "public_path": "evidence/r4-k1f-bc-tg/K1f-bc/build/SHA256SUMS.txt",
+      "redaction": {
+        "home": 1,
+        "original_bytes": 1083,
+        "original_bytes_not_independently_available": true
+      }
     },
     {
-      "path": "evidence/orient-r2/payload-r4/SHA256SUMS.txt",
-      "status": "REPORTED_EXPORTED_BUT_ABSENT_FROM_ZIP",
-      "exact_git_path_match": false,
-      "expected_sha256": null,
-      "identity_under_other_name": "NOT_VERIFIED"
+      "path": "evidence/r4-k1f-bc-tg/K1f-tg/build/SHA256SUMS.txt",
+      "origin_path": "GG-R4/K1f-tg/build/SHA256SUMS.txt",
+      "previous_status": "EXPORTED_BUT_ABSENT_FROM_R1_ZIP",
+      "status": "RECOVERED_A1_VERIFIED",
+      "inventory_status": "exported",
+      "sha256_original": "9dec5340e4db50e00e466aca38a43ce20082b12865d9b8fe6e1d4f54422f6c22",
+      "sha256_public": "9dec5340e4db50e00e466aca38a43ce20082b12865d9b8fe6e1d4f54422f6c22",
+      "public_bytes": 440,
+      "git_blob": "cf3f867c46d98454880a1fa5a80ff5a6d391eb2f",
+      "delivered_in": "GG-MBP91-SOURCE-CLOSURE-R1-AUDIT-A1.zip",
+      "public_path": "evidence/r4-k1f-bc-tg/K1f-tg/build/SHA256SUMS.txt"
+    },
+    {
+      "path": "evidence/vreme-r2-dsguard/DSGUARD/K1f-ds/build/SHA256SUMS.txt",
+      "origin_path": "GG-VREME-R2/DSGUARD/K1f-ds/build/SHA256SUMS.txt",
+      "previous_status": "EXPORTED_BUT_ABSENT_FROM_R1_ZIP",
+      "status": "RECOVERED_A1_VERIFIED",
+      "inventory_status": "exported",
+      "sha256_original": "65dd9df7888920689eb8ba670f1061e5934a89fd7805f33887902819cea0c997",
+      "sha256_public": "65dd9df7888920689eb8ba670f1061e5934a89fd7805f33887902819cea0c997",
+      "public_bytes": 449,
+      "git_blob": "987c55a3a110f5d9e62f566ea33984331dab1710",
+      "delivered_in": "GG-MBP91-SOURCE-CLOSURE-R1-AUDIT-A1.zip",
+      "public_path": "evidence/vreme-r2-dsguard/DSGUARD/K1f-ds/build/SHA256SUMS.txt"
+    },
+    {
+      "path": "evidence/vreme-r2-dsguard/DSGUARD/K1f-ds3/build/SHA256SUMS.txt",
+      "origin_path": "GG-VREME-R2/DSGUARD/K1f-ds3/build/SHA256SUMS.txt",
+      "previous_status": "EXPORTED_BUT_ABSENT_FROM_R1_ZIP",
+      "status": "RECOVERED_A1_VERIFIED",
+      "inventory_status": "exported",
+      "sha256_original": "4f737b33dde409dff446549a0262537a23ad2aa13e97ffa169ecdb30ce8b39ab",
+      "sha256_public": "4f737b33dde409dff446549a0262537a23ad2aa13e97ffa169ecdb30ce8b39ab",
+      "public_bytes": 449,
+      "git_blob": "015182a1acff2d572e5d45101f15f3b0ab2a9261",
+      "delivered_in": "GG-MBP91-SOURCE-CLOSURE-R1-AUDIT-A1.zip",
+      "public_path": "evidence/vreme-r2-dsguard/DSGUARD/K1f-ds3/build/SHA256SUMS.txt"
+    },
+    {
+      "path": "evidence/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/build/SHA256SUMS.txt",
+      "origin_path": "GG-VREME-R3/CPUGUARD/K1f-ds4/build/SHA256SUMS.txt",
+      "previous_status": "EXPORTED_BUT_ABSENT_FROM_R1_ZIP",
+      "status": "RECOVERED_A1_VERIFIED",
+      "inventory_status": "exported",
+      "sha256_original": "39f7c069a73eae6795e167807c7a95744bf9e3877605606aca77f7b964f78f30",
+      "sha256_public": "39f7c069a73eae6795e167807c7a95744bf9e3877605606aca77f7b964f78f30",
+      "public_bytes": 526,
+      "git_blob": "b59067839f63ba2c136b32691190e4a43aaa22b5",
+      "delivered_in": "GG-MBP91-SOURCE-CLOSURE-R1-AUDIT-A1.zip",
+      "public_path": "evidence/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/build/SHA256SUMS.txt"
+    },
+    {
+      "path": "evidence/vreme-r4-k1g/K1g/build/SHA256SUMS.txt",
+      "origin_path": "GG-VREME-R4/K1g/build/SHA256SUMS.txt",
+      "previous_status": "EXPORTED_BUT_ABSENT_FROM_R1_ZIP",
+      "status": "RECOVERED_A1_VERIFIED",
+      "inventory_status": "exported",
+      "sha256_original": "478a2acd944e11d6a2fce7f64c5851636573cc5b22074c4c19828c2747e1db63",
+      "sha256_public": "478a2acd944e11d6a2fce7f64c5851636573cc5b22074c4c19828c2747e1db63",
+      "public_bytes": 597,
+      "git_blob": "8e1dd86718c3826904778f5ea7d9b0ffb4dd2896",
+      "delivered_in": "GG-MBP91-SOURCE-CLOSURE-R1-AUDIT-A1.zip",
+      "public_path": "evidence/vreme-r4-k1g/K1g/build/SHA256SUMS.txt"
     }
   ],
-  "inventory_redactions_correction": "PENDING_ORIGINAL_BYTES; no fabricated digest or entry",
+  "inventory_redactions_correction": "A1_CORRECTED_METADATA_CONSISTENCY_VERIFIED; R1_BYTES_NOT_INDEPENDENTLY_INGESTED",
   "shared_reference": "../../core2/archive/source-review/R4-closure-r2/06-Cryptex/",
   "shared_open": [
     "SkyLight link-only",
     "R7R6 journal"
   ],
-  "next": "Read original inventory, verify expected SHA-256 against Git; request only original unmatched manifests; correct inventory and redactions. No rebuild or repeated tests."
+  "next": "No further request for seven manifests. Ingest original R1 source archive and original evidence; close remaining source and build gaps without duplicate Core 2 requests.",
+  "audit_a1": {
+    "archive": "GG-MBP91-SOURCE-CLOSURE-R1-AUDIT-A1.zip",
+    "archive_sha256": "70f01f07ad5f7017d2d38ae6b3b00139c8ce0ae3a19eefd34052e581d4b4f44c",
+    "archive_bytes": 171925,
+    "members": 12,
+    "checksum_entries": 11,
+    "checksum_pass": 11,
+    "zip_crc_pass": true,
+    "inventory_rows": 1860,
+    "inventory_status_counts": {
+      "exported": 609,
+      "exported-redacted": 501,
+      "already-published": 405,
+      "excluded": 140,
+      "binary-not-exported": 122,
+      "authored": 42,
+      "omitted-size": 28,
+      "authored-redacted": 13
+    },
+    "unique_expected_export_paths": 1165,
+    "redaction_rows_matching_inventory": 514,
+    "redaction_rows": 514,
+    "nested_file_hash_references_matching_inventory": 29,
+    "nested_file_hash_references_total": 29,
+    "corrected_inventory_sha256": "d539a27d2ddfc043eaa437f63371f0b2793dd95560d1db61ee9c94202680e851",
+    "corrected_redactions_sha256": "d99a62512fbe6d725dfb08710b28074bbaf87f97cc47009262c143ceee13b296",
+    "executor_audit_report_sha256": "572d49333995c24fd01af926c2fa77c6c12092ac091a0ff05f3ae4fbd2c7e9d4",
+    "acceptance_report_sha256": "c9038ecb2568c49fc6c2e3dab779dab70b132ab335368f32214f3b6aee94a62a",
+    "cause_reported": "finalize.py excluded every SHA256SUMS.txt instead of only the root manifest",
+    "git_dedup_head": "1742ce22b21aa3fbba9c92ef0bf08369bbda3d87",
+    "delivered_git_blob_matches_before_publication": 0,
+    "scope": "Original full R1 ZIP not independently available. A1 full corrected inventory/redactions independently inspected; digest and summary published here, original full metadata retained in A1. The source payload/binaries referred to by nested manifests have not been independently rebuilt or verified."
+  }
 }

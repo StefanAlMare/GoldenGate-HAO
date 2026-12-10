@@ -34,11 +34,13 @@ I started Golden Gate to give Intel computers a future beyond their original mac
 <!-- GG:LATEST:START -->
 ## MacBookPro9,1 milestone — 10 December 2026
 
-<img src="golden-gate/images/project/milestone-20261210-mbp91-en.svg" width="100%" alt="S3 23/0/2; K1g pending" />
+<img src="golden-gate/images/project/milestone-20261210-mbp91-en.svg" width="100%" alt="S3 23/0/2; K1g not accepted" />
 
-S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g is installed, not physically accepted. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open.
+S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g is installed but not accepted: missing dynamic Weather background (17:15); reported legacy GeForce compiler metadata blocker. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open.
 
 [Physical checkpoint](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake and gaps](golden-gate/build-e/s3-k1g-source/README.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.md)
+
+A1: seven omitted checksum manifests recovered and verified; full R1 source intake remains open.
 <!-- GG:LATEST:END -->
 
 ## 01 — Genuine Apple hardware

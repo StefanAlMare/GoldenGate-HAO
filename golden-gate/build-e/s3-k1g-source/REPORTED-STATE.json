@@ -3,7 +3,7 @@
   "hardware": "MacBookPro9,1",
   "build": "26B131",
   "checkpoint": "2026-12-10",
-  "evidence_level": "EXECUTOR_REPORTED; FOUR_SEPARATE_DOCUMENTS_READ; RAW_ZIP_INTAKE_PENDING",
+  "evidence_level": "EXECUTOR_REPORTED; A1 INTAKE VERIFIED; R1 RAW SOURCE ARCHIVE PENDING",
   "s3": {
     "snapshot": "CC484768",
     "runtime_sha256": "fbafeff519f3d2ef6b3f75645bdc040cfd09e90d48cfe76d37760953f739d603",
@@ -14,15 +14,25 @@
       "fail": 0,
       "not_verified": 2,
       "time_local": "14:07"
-    }
+    },
+    "acceptance_scope": "S3 only; excludes K1g and Weather dynamic background"
   },
   "k1g": {
     "snapshot": "46BA8228",
     "framebuffer_sha256": "275d24e9d99f77f0fd3aa8840146db85dc21ff23552c3d2c9a49d3607c538278",
     "installed_local": "16:52",
     "changed_hao_files": 1,
-    "physical_acceptance": "PENDING",
-    "s3_runtime_identity_cryptex_retained": true
+    "physical_acceptance": "NOT_ACCEPTED",
+    "s3_runtime_identity_cryptex_retained": true,
+    "owner_observation_local": "17:15 — dynamic Weather background missing",
+    "probe_r1": "INVALID: wrong boot time",
+    "probe_r2": "False-positive .diag cpu_resource classification; no proof of crash",
+    "reported_working": "GG_TEXVIEW 6 views created, 0 refused; ramp OK",
+    "blocking_issue": "GG-ISS-060 — GeForce compiler refuses AIR metadata air.amplification_id; executor attribution, not an independently proven K1g defect",
+    "candidate": "GG-LEGACY-METAL-AIR-AMPLIFICATION, NOT_BUILT",
+    "precipitation_preview": "NOT_VERIFIED",
+    "rollback_reference": "S3 CC484768 / matched Cryptex",
+    "acceptance_basis": "ACCEPTANCE-S3-K1G.json in verified A1"
   },
   "local_reported_inventory": {
     "issues": 62,
@@ -30,5 +40,6 @@
     "counted_active": 48
   },
   "deployable": false,
-  "automatic_activation": false
+  "automatic_activation": false,
+  "as_of": "2026-12-10T17:55:00+02:00"
 }

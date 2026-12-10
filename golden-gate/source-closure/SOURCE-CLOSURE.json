@@ -24,7 +24,11 @@
       "owner": "GOLDEN_GATE",
       "status": "GENERATED_OUTPUT_PUBLISHED_GENERATOR_MISSING",
       "published": "../build-e/r4-source/source/definitions/26B131-4.haodefs",
-      "recovery": "GG-ORIENT-R2, RTL-R1/R2: exact generator, selected family, original input, complete 17/0 receipt and source comparison."
+      "recovery": "GG-ORIENT-R2, RTL-R1/R2: exact generator, selected family, original input, complete 17/0 receipt and source comparison.",
+      "audit_a1": {
+        "status": "BUILD_CHECKSUM_MANIFESTS_VERIFIED; EXACT_SOURCE_PAYLOAD_INTAKE_PENDING",
+        "reference": "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+      }
     },
     {
       "id": "SRC-03",
@@ -93,7 +97,11 @@
       "owner": "GOLDEN_GATE",
       "status": "EXACT_ACTIVE_SOURCE_GAP",
       "recovery": "Recover complete active framebuffer tree, DSGUARD r3 and CPUGUARD r1 with compile receipt and output a2a23150.",
-      "published": "../build-e/r6e-source/README.md"
+      "published": "../build-e/r6e-source/README.md",
+      "audit_a1": {
+        "status": "BUILD_CHECKSUM_MANIFESTS_VERIFIED; EXACT_SOURCE_PAYLOAD_INTAKE_PENDING",
+        "reference": "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+      }
     },
     {
       "id": "SRC-11",
@@ -330,7 +338,7 @@
     },
     "mbp91_s3_k1g": {
       "source": "../build-e/s3-k1g-source/README.md",
-      "state": "REPORTED_STATE_PUBLISHED_ARCHIVE_INTAKE_PENDING",
+      "state": "A1_SEVEN_MANIFESTS_VERIFIED_R1_SOURCE_INTAKE_PENDING",
       "audit": "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
       "physical_checkpoint": "../build-e/CHECKPOINT-20261210-S3-K1g.md",
       "reported_recoveries": [
@@ -340,7 +348,9 @@
         "SRC-08",
         "SRC-10"
       ],
-      "closure_complete": false
+      "closure_complete": false,
+      "a1_audit": "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
+      "k1g_acceptance": "NOT_ACCEPTED_2026-12-10T17:55+02:00"
     }
   }
 }
