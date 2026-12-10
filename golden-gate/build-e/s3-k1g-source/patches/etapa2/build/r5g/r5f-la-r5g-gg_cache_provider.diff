@@ -1,0 +1,19 @@
+--- /Users/gg/Desktop/Golden/GG-ETAPA2/build/r5f/gg_cache_provider.h	2026-12-09 13:18:50
++++ /Users/gg/Desktop/Golden/GG-ETAPA2/build/r5g/gg_cache_provider.h	2026-12-10 12:02:24
+@@ -21,6 +21,7 @@
+     static const unsigned char expected_g5_glpin[16]={0xec,0xa7,0xa4,0xa4,0xce,0xf7,0x39,0x69,0x87,0x75,0x50,0x6b,0x73,0x75,0xd0,0xce}; /* r5d: G5 + GLPIN r2, aceeași gardă de arhivă */
+     static const unsigned char expected_r6c[16]={0x41,0x54,0x9e,0x3b,0x08,0x27,0x3d,0xef,0x97,0xd0,0xd3,0x4d,0xd7,0xca,0x1f,0x39}; /* r5e: R6C = G5 + GLPIN r2 + NATIVE-EXPORTS + KEPLER-NATIVE-ADMIT */
+     static const unsigned char expected_s2[16]={0x17,0xb4,0xa9,0xe9,0xcf,0x23,0x3f,0x07,0xa5,0x48,0xc5,0xb6,0x75,0x6b,0x91,0x46}; /* r5f: S2 = R6C + GLPIN r4 (GG-LEGACY-GL-TSD-GUARD r4, doar trie) */
++    static const unsigned char expected_s3[16]={0xf6,0x8f,0x36,0xc2,0xac,0xb3,0x36,0x58,0xaf,0xa3,0xa0,0x1b,0x65,0x2a,0x2b,0xda}; /* r5g: S3 = S2 + GG-METAL-COMPILER-GUARD r1 + GG-METAL-ABI-DIAG-QUIET r1 */
+     const struct mach_header_64 *h=p;
+     if (!h || h->magic!=MH_MAGIC_64 || h->cputype!=CPU_TYPE_X86_64 || h->sizeofcmds>1u<<20 || h->ncmds>h->sizeofcmds/8) return false;
+     const unsigned char *q=(const unsigned char *)(h+1), *end=q+h->sizeofcmds;
+@@ -32,7 +33,7 @@
+             if (lc->cmdsize!=sizeof(struct uuid_command)) return false;
+             const uint8_t *u=((const struct uuid_command*)lc)->uuid;
+             if (!memcmp(u,expected,16)) {atomic_store(&gg_cache_variant,1);return true;}
+-            if (!memcmp(u,expected_g5,16) || !memcmp(u,expected_g5_glpin,16) || !memcmp(u,expected_r6c,16) || !memcmp(u,expected_s2,16)) {atomic_store(&gg_cache_variant,2);return true;}
++            if (!memcmp(u,expected_g5,16) || !memcmp(u,expected_g5_glpin,16) || !memcmp(u,expected_r6c,16) || !memcmp(u,expected_s2,16) || !memcmp(u,expected_s3,16)) {atomic_store(&gg_cache_variant,2);return true;}
+             return false;
+         }
+         q+=lc->cmdsize;
