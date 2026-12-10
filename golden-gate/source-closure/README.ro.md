@@ -13,14 +13,14 @@
 
 | ID | Material | Stadiu |
 |---|---|---|
-| SRC-01 | Lowerer Metal exact | 68/68 conținuturi candidate istorice reprezentate; binarul instalat localizat. Contractul original sursă–binar deschis. |
+| SRC-01 | Lowerer Metal exact | 68/68 conținuturi candidate istorice reprezentate; metadate step10 recuperate pentru alt binar 898cab41. Proveniența exactă 50d01dad instalat deschisă. |
 | SRC-02 | Definiții de orientare | Regenerare istorică independentă min/fam bit-identică: 2/2 digesturi unități și 2/2 definiții, familia concordă cu R4 publicat. Selecția ABI și bonurile fizice distincte. |
-| SRC-03 | Daemon NTFS și integrare | Sursa R3, flag-urile de compilare/linkare și șablonul launchd publicate. Readback instalat, dependența MacPorts și proveniența pre-R3 deschise. |
-| SRC-04 | Swift Build nativ Intel | Bonul istoric MBP identifică revizia upstream și șapte dependențe rezolvate; arbore Core2 1.310/1.310. Proveniența instalării curente, lock/compilare și bonuri brute restante. |
-| SRC-05 | Metal ABI și Cryptex | Producer comun, constructor/bon HOLD R7R6 și surse S3/S4 recuperate; intrări comune/linkare și rollback coerent deschise. |
+| SRC-03 | Daemon NTFS și integrare | Sursa R3 și șablonul compilare/launchd extras publicate. Readback efectiv și identitatea dependenței MacPorts MBP restante. |
+| SRC-04 | Swift Build nativ Intel | Bon istoric MBP și șapte dependențe reconciliate; arbore Core2 1.310/1.310. Proveniența curentă 78bee270, contractele locale build/lock și bonurile Build C specificate rămân deschise. |
+| SRC-05 | Metal ABI și Cryptex | Producer comun, Login ABI R4, generare/linkare SkyLight link-only recuperate; 20/28 jurnale R7R6 analizate, HOLD neschimbat. Intrări comune restante și rollback coerent deschise. |
 | SRC-06 | Identitatea HAO | Surse ordonate r5e–r5h publicate; r5g bit-identic raportat de executant. Reconstruire independentă restantă. |
-| SRC-07 | Motor comun actualizare / OfflineKit | Surse constitutive RT4.3 publicate, wrapper-e localizate; audit payload încorporat și calificare installer/update deschise. |
-| SRC-08 | Set IF și generator | Arhivă locală verificată față de toate cele 1.899 digesturi; octeți release oficial și generator original restante. Scriptul de restaurare WeatherKit deja publicat. |
+| SRC-07 | Motor comun actualizare / OfflineKit | Reproducere exclusiv sursă RT4–RT4.4 5/5, o bază și patru delte; Snapshot reținute pentru confidențialitate, contract OfflineKit separat și calificări installer/update restante. |
+| SRC-08 | Set IF și generator | Arhiva locală 1.899 digesturi verificate; script restaurare WeatherKit deja public. Proveniența release-ului oficial și generatorul original deschise. |
 | SRC-09 | Reproducere sursă R3/L1/L2 | 22 patch-uri ordonate și 10 părți arhivă upstream publicate. Replay independent și build binar deschise. |
 | SRC-10 | Framebuffer K1f-ds4 / K1g | Surse principale, contract build și șapte manifeste A1 publicate. Intrări istorice și replay independent restante; K1g neacceptat. |
 | SRC-11 | Core 2 Penryn și construire platformă | Surse și dovezi delimitate R6.2/C2-L1 recuperate; R163 curent. Bonuri brute 70/71, matrice Swift/Xcode, linkare exactă și rollback restante. |
@@ -116,3 +116,7 @@ python3 golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient
 ```
 
 Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizică nouă.
+
+## 11 decembrie — predare surse GitHub MBP91 R1
+
+[Predare verificată](recovery-20261211-mbp91-r1/README.ro.md) · [Corespondențe 120 materiale](recovery-20261211-mbp91-r1/INTAKE.json) · [Reproducere surse RT4](recovery-20261211-mbp91-r1/installer-rt4/REPLAY.json). Arhivă și 122/122 checksum-uri verificate; 120/120 materiale clasificate, 100 reprezentate public, 20 jurnale brute de disc păstrate privat. Cele 68 de conținuturi framebuffer existau deja. Materiale noi: șabloane NTFS compilare/launchd, linkare Login ABI R4 și stub SkyLight link-only, metadate istorice step10 și RT4–RT4.4 reconstruite 5/5. Fără calificare fizică nouă sau dovadă sursă–binar instalat.

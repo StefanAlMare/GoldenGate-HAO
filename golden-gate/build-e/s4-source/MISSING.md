@@ -1,5 +1,11 @@
 # MBP91 · Ce lipsește (stare 10.12.2026 20:45, față de R1)
 
+> **Actualizare 11.12.2026 — R1 GitHub:** [predarea reconciliată](../../source-closure/recovery-20261211-mbp91-r1/README.ro.md) și [registrul central curent](../../source-closure/SOURCE-CLOSURE.json) înlocuiesc lista istorică de recuperare de mai jos. Nu se solicită din nou surse deja recuperate. SRC-02 min/fam reprodus independent bit-identic. SRC-03 șablonul launchd și contractul de compilare extrase; readback-ul efectiv și porturile MBP rămân deschise. SRC-05 procedura SkyLight link-only și linkarea istorică recuperate; 20/28 jurnale R7R6 analizate privat, HOLD păstrat. SRC-07 RT4–RT4.4 reconstruite 5/5, Snapshot confidențiale; SRC-08 arhiva IF verificată și scriptul WeatherKit deja publicat. Restanțele reale: lowerer 50d01dad (contractul sursă–binar), toolchain 78bee270 și bonurile Build C specificate, contractul intrărilor comune și rollback, OfflineKit separat și generatorul IF. Nu confundăm fișiere lipsă cu teste încă neexecutate. Datele fizice din checkpointul original nu sunt actualizate artificial.
+
+---
+
+**Istoric la predarea originală (10.12.2026):**
+
 Lipsurile SRC-01, 02, 03, 04, 05, 06, 08 din R1 (`MISSING.md` R1) sunt **neschimbate**: nicio inspecție nouă nu s-a făcut. Nou de la R1:
 
 ## S4-01 · Cache-ul S4, os.dmg și fișierul uuidtext

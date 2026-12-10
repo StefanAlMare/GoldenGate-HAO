@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "scope": "Exact source-only reconstruction of received sanitized historical RT4 wrappers; never execute the result on a disk",
+  "archive": "GG-MBP91-GITHUB-SURSE-R1.zip",
+  "archive_sha256": "d1af5bad0e5da831dbd96b60c310587a5c4d3ab47bb278eb57a976e4033e2fc5",
+  "variants": [
+    {
+      "version": "RT4",
+      "sha256": "b007abb36307395ad92866b737a814c5e0dadd9ac13864e7ecdc9acdb4fd8b17",
+      "git_blob": "00a2fca50be09565cb5f01f17e00c02c65d1f288",
+      "bytes": 214752,
+      "representation": "RT4.command.txt",
+      "representation_sha256": "b007abb36307395ad92866b737a814c5e0dadd9ac13864e7ecdc9acdb4fd8b17",
+      "representation_git_blob": "00a2fca50be09565cb5f01f17e00c02c65d1f288",
+      "independent_delta_replay_verified": true
+    },
+    {
+      "version": "RT4.1",
+      "sha256": "22cdd0a5565de4f99548768b1398fc6ee70ea085ebfa217f3210e9fe57654973",
+      "git_blob": "68cc5967e7c9a41e3ad26f91f406f9e1494e1358",
+      "bytes": 249837,
+      "representation": "RT4-to-RT4.1.patch",
+      "representation_sha256": "cdb3a7102cd5996b5282b09da6e29701096e7eff08fee0f70ff0e4a0dbebf067",
+      "representation_git_blob": "12b997f24bf7b2765b80b5d8ee802032e8d634b5",
+      "independent_delta_replay_verified": true
+    },
+    {
+      "version": "RT4.2",
+      "sha256": "34cf153a9181c2c0f843b1c3fcd56f26b3a5a5d3a1c8c8b37419d6aa805f5faa",
+      "git_blob": "7d9f626aae5b87efe6956d017714a3e7580ff283",
+      "bytes": 321301,
+      "representation": "RT4.1-to-RT4.2.patch",
+      "representation_sha256": "0d4824cae20b4b2496533c76e07d5e10746fa4e72bff7a01ddf4039e71a6ee11",
+      "representation_git_blob": "20d0a1e95771674c96dd5b4f4fcd618095bc5081",
+      "independent_delta_replay_verified": true
+    },
+    {
+      "version": "RT4.3",
+      "sha256": "dd40ab63bf4e3396edccf0902dfa52e2f772f9f63b3fceeee33550947115b0a7",
+      "git_blob": "d89efce9d12a1503d4d6c39e48fdc4630608a53f",
+      "bytes": 364854,
+      "representation": "RT4.2-to-RT4.3.patch",
+      "representation_sha256": "5bd1f9356325f7184897cff6220bdf9c577f46a4dd732a442459a63026c51638",
+      "representation_git_blob": "9352b86db5b0df89931c6d6a05b0c42840109662",
+      "independent_delta_replay_verified": true
+    },
+    {
+      "version": "RT4.4",
+      "sha256": "7c43b9d218231379e3df982a3f903e2315772e23be37f508c9f4c643671ed58d",
+      "git_blob": "7af4efd98c237f92cfe2ea26facb9f834345f53a",
+      "bytes": 406171,
+      "representation": "RT4.3-to-RT4.4.patch",
+      "representation_sha256": "b72722ce0d909bff86834f8c381edf9b5c415fe4b24e85d47e157f731c927098",
+      "representation_git_blob": "7fedff0105bb08e21c3f21e54cd35cc706db279c",
+      "independent_delta_replay_verified": true
+    }
+  ],
+  "validation": "All four forward deltas applied with GNU patch --fuzz=0 in a scratch directory and exact output compared to received bytes; no macOS build/install/OTA/recovery qualification."
+}

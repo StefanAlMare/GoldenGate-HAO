@@ -1,0 +1,343 @@
+--- previous.command
++++ next.command
+@@ -2,9 +2,9 @@
+ set -euo pipefail
+ umask 077
+ if [[ $(/usr/bin/uname -s) != Darwin || $(/usr/bin/id -u) == 0 ]]; then echo "Rulează pe iMac ca utilizator normal (fără sudo)."; exit 64; fi
+-TMP=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/gg-i07-rt4.XXXXXXXX")
++TMP=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/gg-i07-rt41.XXXXXXXX")
+ if [[ ! -x /opt/local/bin/python3 ]]; then echo "Python MacPorts lipsește. Nu modificăm instalarea."; exit 69; fi
+-cat > "$TMP/runner.py" <<'GG_RT4_PYTHON'
++cat > "$TMP/runner.py" <<'GG_RT41_PYTHON'
+ #!/usr/bin/env python3
+ # GG-I07 RT4: local development transaction, no System/Data activation.
+ import argparse, concurrent.futures, difflib, hashlib, json, os, re, shlex, shutil, signal, stat, struct, subprocess as sp, sys, tarfile, tempfile, time, traceback, types
+@@ -38,7 +38,7 @@
+     if not ok: raise RuntimeError(msg)
+ sha=R.sha; write=R.write; data_record=R.single_record
+ 
+-def progress(*a):print('GG_RT4',*a,flush=True)
++def progress(*a):print('GG_RT41',*a,flush=True)
+ 
+ def command(folder,label,args,*,timeout=60,ok=True,env=None,cwd=None):
+     """Existing GG-I07 command contract with process-group timeout and log cap."""
+@@ -538,9 +538,268 @@
+     except Exception as e:r={'status':'lane-incomplete','error':str(e),'traceback':traceback.format_exc()}
+     write(d/'Result.json',r);progress('LANE_END',name,r['status']);return r
+ 
++RT4={'archive': 'GoldenGate-GG-I07-RT4-20261201-210820-13318.tar.gz', 'archive_sha256': '45fc59e0a878047adfc506fb0d4740ae745250dedde5edf10914a828740c43e4', 'work': '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb', 'revision': '5277488223fffc73a5a88ccdbd0d2121ad4150a2', 'build': '26B131', 'normal_sha256': 'f732f7c82bd91cfea2e37ef81a377208230152f130e4fcaf33e318641b26dd2b', 'baseline_sha256': 'a9cf47fb4223b2d5b1f84ed9771b60db06de32dacbef5d9d6fea2a2a1af86789', 'objects': {'abi.o': 'ac152e355e7a2a398580985c81a2aa2a9c32ff61e3182d3c1ea65b2302fb0565', 'aot_use.o': '59318996cc0130c3da74936620e5c452375678a6d17f2b29577c1c485cfb8370', 'apilayout.o': '4b4340881a17131b7621f0bdd7f8caff7afa1dbbe22ded9de50d0899103db59c', 'async_contract.o': '5379ee0658d3815553d0738c51e58080e855d900f9c79bc3a6ccdd60840aad10', 'blocks.o': 'b6c3e847143c98030b3e325e55625a1af6f5749947cadefd92e9f6ee259c7dd4', 'bridge.o': 'caba2904e9ac7746dfdfcacd3820ae03c131a56fd24403d70b596491d2c56614', 'bridge_x86_64.o': '6187ec5fbbff3f65073cf6d3672845e0ee491e7b1d891ac9599890dd4cf29a08', 'callbacks.o': 'b76ae381169bfe466a78c768f2eaf9a750b797eb9e7f5ccd7121c0f532e9488a', 'code.o': '84d2ceafc54c02ca3ba274d256a8b490768ad7c292fbe1d0633f39e4ecb52a1c', 'commpage.o': 'c17db968a41d6db1769c1ed526e3cf818e91fd4ca7f618c4ca4e06aae011de16', 'companions.o': '1d8ebe23a62aef65db6233c9e1e197b6d04774d0902a8a6bb921b79b982f11f3', 'cxxstr.o': '127743546933b65245e3c7a804b48f05309c61e8446486e64c1ba4a3f3e5fd21', 'defs.o': '795ad4424a2b55756cb2e4d0406abaceabbefbe5433ab95fe8468b42e764483d', 'dsc.o': '7fdd383e81a13ce8f2d38fee2d9689b4157095775f0157cd53cb0ef569473136', 'ffi_bridge.o': '9ff24adac8360b5cd841f4da5847cc6a39f42649d555cf9ad4186bdf0050eed0', 'fnslots.o': 'c0997f228f27a76c6ac7693a840cf483110e357bdffc4e35d770fdca10fbfdc5', 'gss.o': 'd71d6d0db838987b92de5a733f3789d190981886bd9e1d01dfb2505364233d90', 'guest_sig.o': '8dbd820651002318655ea9d19d002cfd92a79c0b8488f0cd29176392d5241084', 'hostcpu.o': 'a45c43482d6df1cd5f0d294a6765fec2619a4e2808b634f167ab1b2d63336fdb', 'idlist.o': '64ceb0a0eafba03cce2626286c06d56fd2a711679d597410b2b1733c5be55b43', 'ids.o': '0c44686e95f48e0b24cbd19d793012af5a4dc4f8912374d365e52d59e18862a3', 'interpose.o': '1e01adbbf276ee8b5010b63564f9b5652cfb9d2ff7c4a4e3d6e9384e84a355b7', 'ioreg.o': 'eaadbb46624b3e27323c629161817c2812ca529dbafa9f7799fe4c9bccfb1b4a', 'jit.o': '0f59d06ac7149b7bb4622249cba858461f01d567ec17296469d15a398d7fc452', 'libhaocore.a': '17b2e3b28c809ba0ca060471ad127c80e0da61a482f90dce3f395a2fb44b7031', 'libm.o': '560214f0226eaa6f8a97b73405f53421dbac4b4a1a8dbc947b3b82cd6b6149c3', 'libval.o': '06922e0a6088739c1ee867e69e6ef68e9f4bdf15ce156934a05f99a3045c8b78', 'macho.o': '4f7bc1790cb6d782d4dde655d9ab20c3da5dc6a4d1cd9bdabaf073f88a1defb5', 'machthread.o': 'aca05e8eb8baa5bf71b262214f041d1ac7bbee5c79a02873dfa20d4487bccfad', 'main.o': '384ab5e791f14a13bb8404da04c4bd65e7b06e485ebebc3193a5f5e54fc6b66e', 'objc.o': '877c493ce0bb37c55de9ada7157b98a468109b0f9e745bb67aa297ebf7b2723e', 'regvar.o': 'b3a0cad0def524feb15638544f3daed37a48c3b10adba290c2cd9030c20a4f9b', 'runtime.o': '210129a34b275f9ccefb793e58aba850b682d1ed35eba818450fcc09bcb1e170', 'signals.o': '5eae03e22273c0e3cc8d20de1900b93768d9b745cfeb25532ce5a355ffb6530e', 'spawn_pref.o': '8379a8e35ea52d9faf7495c7b52d09a0051534bb7b3b19ac9c851917f8cae3fb', 'swift.o': '58052f3396d9f1365f17d5044176a37ac517e7111664dc1aadf280faa68613ff', 'swiftcall.o': '52193310f79fba113ab1b3142c9aba9a61ccc7a8be0e9058c094aeedc42dcb82', 'swiftcc.o': 'e7dc12a4c2948afc390155f0584a8c5f9a8043fe3d077348a14d09b1af65e4be', 'swiftmeta.o': '9a9f81754fa566a7d3f2c411786d98301e4f8062072af82aed25d21b32e31ff2', 'swiftobjects.o': 'ccc23d994af667941b3cdb2f244f731288d9b20485e538bec0aaad4f131ba4fd', 'swiftresult.o': '91fcdb1a42583fe687a6ee6ad209a220e70029fbdf1d734ad6d5df68a1693e5f', 'swiftschema.o': '241f38fc29f48cb8fa4fac3520387327ec963630b385557c7d2221528b52a21d', 'swiftvalue.o': '2719fc7a1f441042d9a95b728380ed5b4b0de3561ede300d7b381134d8e522e3', 'swiftvalue/Aggregate.o': 'cee421427b3b3aee9216a69d5dcda3ac7a67b69553be289663c2025105590bef', 'swiftvalue/Common.o': '7ed3d810c7dc3c4fdc93bb0f205c224eb9aff3a32278ae1dabd2705cf7c2d863', 'swiftvalue/Enum.o': 'fcd18443aa6f13fcf535349a3653aca41d92bb7d0e8eb9f8aeb9b4166eb82fcd', 'swiftvalue/Facts.o': 'c8acc55ed9007295557960a15611ee39c30f323362ea4c6a3d4dd4da8dd7501e', 'swiftvalue/NativeLeaf.o': '4ada85fedbb9e0ddd8491e9e3bfb1e21c5eb1383aff9b3155eec15f9b5ac6103', 'swiftvalue/Recipe.o': '3d8268088a2ed55b8730128feb171f77fec2f9c594135de9cc8943e39dcd76a0', 'swiftvalue/Tables.o': 'fb55b0106ce3628a3963c73940a7044cb047f65caedb54425a155cc426b139b7', 'syscall.o': 'e9ce0be5bb941cdbe0cb8df3c05eadde3d5ac764e13a0353035c90c710484a9a', 'thunks.o': '8b99e910dc08a6ca4908d17da6fa718f6f12f598ff47a0b0ebe93bd1d96304f2', 'trust.o': 'c00491fe9bf7d0213270092911b293a26ff3d6ddac09b8df0d276e3aa354dd45', 'unwind.o': '71b22e989b59fc180bd64d54f549eb681cf1cca3138325db778136fec4687f78', 'vafmt.o': '215ac67af9791c72a09b3cd4919f66e5ba732adf525e00cfd65e6c894081615b', 'valist_builder.o': 'b4cd08e3f8ddda351bb32a483037d1d5285d08c8c6a2d027538390410d313038', 'varsniff.o': 'fab0a24215a4cff318b7bf98e7ae549a8c646e9cf0f1a062a01c438ecde66ad1', 'vecsig.o': '5b76b2861e9a4645f895842816a5d5894609abf2c3c005c59386cae45ce4d98d'}, 'recompiled': {'runtime.o': {'base_sha256': '857e31c349e9767e694d7e62fd28300673b83379b3cefa22d5704dd061205998', 'changed_sha256': '23f41b87b660facb7e4007a1de51d7ead5c41347888da53a480ba361359de8c0', 'object_sha256': '4059b88b994d0277acb3d45acb454309d7976510157bf2f0dbf6772e84fbe03f', 'path': '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/with-r10-normal/runtime.o'}, 'swiftvalue.o': {'base_sha256': 'faa33c056ddc39e6d6c4adfdb8323a1cf8adca3e4fb62e5408eacbb581e55c96', 'changed_sha256': '3bffe20c2c673861d95d287c8e69ccb20c172c6f7004b686f7405bcd9e613570', 'object_sha256': '97716bad2faa182ce967e15121d95133bad8ad2c7b6c440257b186400ee640b9', 'path': '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/with-r10-normal/swiftvalue.o'}}, 'overlay': {'path': '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/libhao_swift_compat.dylib', 'sha256': '633f8284c55cd275405a830ac57d9550cebf6b9524dbca5bbc6b043ea6ce5780', 'status': 'reused-verified-unchanged'}, 'toolchain': {'clang': '/Library/Developer/CommandLineTools/usr/bin/clang', 'developer': '/Library/Developer/CommandLineTools', 'libxcrun': '/Library/Developer/CommandLineTools/usr/lib/libxcrun.dylib', 'sdk': '/Library/Developer/CommandLineTools/SDKs/MacOSX27.2.sdk'}, 'xcrun': {'encoding': 'v^ci^^c^c', 'provider': '/Library/Developer/CommandLineTools/usr/lib/libxcrun.dylib', 'scope': 'private development candidate; changed ABI requires actual targeted validation before offline installation', 'sha256': 'a820d7e878cdccc93dfebf387ef70a7095dac024cec38798f7badd220e611b14', 'signature': 'void(const char *, int, char **, const char *)', 'slices': [{'cdhash': '8e919d0467d1aba67f554b6ed0c83c855a04f85e', 'hash_type': 2, 'offset': 14248, 'previous_abi_evidence_reused': False, 'slice_sha256': 'f30b9a6bc88b04bbc9ab02c3a5d8ce17ed9eb397a850a3ac4c37dbc7ff0f9db2', 'subtype': 0, 'uuid': '08512049b5f43c1b86c0e05579a76a30'}, {'cdhash': '4218d143ec3de02d87217bd131be853c0ef1b2f1', 'hash_type': 2, 'offset': 14780, 'previous_abi_evidence_reused': True, 'slice_sha256': '9af8ad35500158b50f3e97a80cee8ecd4e5e2241919a906fb12568d3bda44356', 'subtype': 2147483650, 'uuid': '0ce6e3395ba63a638154923c7b1c2f43'}]}, 'minimum': '27.0', 'cache': {'dir': '/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld', 'uuid': '262FA161F25B34F2B18BC7ED4369D620'}, 'defs': {'activation_authorized': False, 'approved_payload': None, 'data_only_recipe': {'action': 'preserve', 'activation_authorized': False, 'build': '26B131', 'candidate': None, 'component': 'definitions', 'current_highest': 0, 'delta': None, 'format_support': [1], 'inventory': [], 'plan_sha256': 'd7194b730e67b04ab9367b12841ebf26656284ec9714e7e34e9978a7458dd1cd', 'recipe': 'gg-i07-runtime-reconcile-v1', 'required': ['independent artifact provenance', 'upstream --defs-check', 'target build and runtime format', 'strict root ownership and path/ACL validation', 'actual per-image ABI/layout checks', 'new-process health check', 'restore prior selection on rollback'], 'runtime_rebuild': False, 'runtime_sha256': 'a9cf47fb4223b2d5b1f84ed9771b60db06de32dacbef5d9d6fea2a2a1af86789', 'scope': 'data'}, 'existing': [], 'formats': [1], 'libhao_sha256': 'a9cf47fb4223b2d5b1f84ed9771b60db06de32dacbef5d9d6fea2a2a1af86789', 'parser_pass': True, 'parser_tests': {'accept': {'expected': 0, 'pass': True, 'rc': 0}, 'bad-digest': {'expected': 1, 'pass': True, 'rc': 1}, 'bad-format': {'expected': 1, 'pass': True, 'rc': 1}, 'bad-row': {'expected': 1, 'pass': True, 'rc': 1}, 'production-owner-rule': {'expected': 1, 'pass': True, 'rc': 1}, 'wrong-build': {'expected': 1, 'pass': True, 'rc': 1}}, 'system_writes': 0, 'test_fixture_rehearsal': {'physical_activation': False, 'preserved': {}, 'runtime_rebuild': False, 'status': 'isolated-definition-rehearsal-pass', 'writes': [1, 0, 1, 0]}}, 'weather_event': '2026-12-01 20:36:58.490 Metal validateWithDevice (private error text; no matching recent IPS in RT4)', 'graphics_crashes': ['5aa14c86b5ba44255391c5622bc230a956c493c05ec83d87eb95c68202496749'], 'validated': {'diagnostic_SWIFT_pass': 18, 'AOT_main_loaded': 6, 'ARC_pass': 2, 'CLT_base_pass': True, 'defs_parser_tests': 6, 'export_ABI': {'added': ['_hao_apilayout_interpose', '_hao_apilayout_interpose_names', '_hao_defs_check_main', '_hao_defs_cpy', '_hao_defs_dup', '_hao_defs_fork_child', '_hao_defs_ifunit', '_hao_defs_init', '_hao_defs_is', '_hao_defs_next', '_hao_defs_source', '_hao_defs_u64', '_hao_defs_uuid', '_hao_ld_value_sizes', '_hao_ld_value_to_guest', '_hao_ld_value_to_native', '_hao_machexc_fork_child', '_hao_machexc_raise', '_hao_machexc_thread_exit', '_hao_machthread_interpose', '_hao_machthread_interpose_names', '_hao_objc_enum_defs_parse', '_hao_sig_sent', '_hao_sv_common_c_record', '_hao_sv_guest_runtime_laid', '_hao_sv_plain_aggregate_memo', '_hao_sv_plain_aggregate_remember', '_hao_sv_single_payload_enum', '_hao_sv_walk_facts_epoch', '_hao_swiftcall_defs_parse', '_hao_thread_register', '_hao_thread_registry_fork_child', '_hao_thread_unregister', '_hao_vecmeth_enc', '_hao_vecmeth_selfcheck', '_hao_walk_defs_parse'], 'old_count': 791, 'removed': []}, 'normal_failure': 'first JIT direct outer-nil SIGSEGV; no ingress events', 'variant_CLT_packaging_error': 'embed-private-xcrun rc=1: hao-embed: /Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/with-r10/front/stub.o missing: --stub /Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/with-r10/hao-stub is not in a complete build directory (run make)\n', 'ASTC_R8_pixels': 10240, 'AIR_staged': 32, 'AIR_structural': 64}}
++
++# RT4.1 resumes the exact transaction proved in RT4. No checkout/build of the old runtime.
++# The receipts below are transaction evidence, not system or hardware eligibility pins.
++ENTRY = '$s7SwiftUI13NSHostingViewC04rootD0ACyxGx_tcfc'
++BRIDGE_BLOB = '2bf676e5b6c81574ce1ee029fe8c2de57f928a4b'
++
++def git_blob(raw):
++    return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
++
++def patch_bridge(s):
++    # The upstream plan intentionally shares UNKNOWN plans and keeps names only for diagnostics.
++    # Retain exactly one named boundary, without changing its class, kind, flags or code identity.
++    marker='static bool better(const hao_plan *p, const hao_plan *old)\n{'
++    helper='''/* GG RT4.1: R10 needs an exact ABI boundary identity, not diagnostic names. */
++static bool gg_r41_owned_entry(const char *name)
++{
++    static const char exact[] = "$s7SwiftUI13NSHostingViewC04rootD0ACyxGx_tcfc";
++    return name && !strcmp(name[0] == '_' ? name+1 : name, exact);
++}
++
++'''
++    s=R.insert_once(s,marker,helper+marker)
++    old='    bool share = tmp->cls == HAO_BR_UNKNOWN && (!tmp->kind || tmp->kind == HAO_KIND_SITEPACK) && !hao_bridge_counting &&'
++    s=R.insert_once(s,old,'    bool gg_keep_name = gg_r41_owned_entry(name);\n    bool share = !gg_keep_name && tmp->cls == HAO_BR_UNKNOWN && (!tmp->kind || tmp->kind == HAO_KIND_SITEPACK) && !hao_bridge_counting &&')
++    old='        if (hao_bridge_counting || p->cls == HAO_BR_REFUSED || (p->swift_enum & HAO_SWIFT_ENUM_PENDING)) p->name = arena_str(name);'
++    s=R.insert_once(s,old,'        if (gg_keep_name || hao_bridge_counting || p->cls == HAO_BR_REFUSED || (p->swift_enum & HAO_SWIFT_ENUM_PENDING)) p->name = arena_str(name);')
++    # Preserve a previously established exact name even if a different plan wins normal upgrade
++    # precedence. Never replace a typed/refused plan by an unknown plan for the sake of its name.
++    old='        if (keep == old) return old;\n        p = keep;'
++    new='''        const char *gg_name = gg_r41_owned_entry(p->name) ? p->name :
++                              gg_r41_owned_entry(old->name) ? old->name : NULL;
++        if (gg_name && !gg_r41_owned_entry(keep->name)) {
++            hao_plan *named = arena_alloc(sizeof *named);
++            if (named) { *named = *keep; named->name = gg_name; keep = named; }
++        }
++        if (keep == old) return old;
++        p = keep;'''
++    s=R.insert_once(s,old,new)
++    return s
++
++def locate_rt4(rd):
++    seen=[]
++    for root in R.local_dirs('GG-I07-RT4-', [RT4['work']]):
++        rt=root/'runtime';src=rt/'source';base=src/'build';normal=rt/'with-r10-normal'
++        rec={'root':str(root)}
++        try:
++            need(R.owned_file(base/'libhao.dylib') and sha(base/'libhao.dylib')==RT4['baseline_sha256'],'not the recorded baseline artifact')
++            need(R.owned_file(normal/'libhao.dylib') and sha(normal/'libhao.dylib')==RT4['normal_sha256'],'not the recorded normal artifact')
++            need((src/'src/bridge.c').is_file() and git_blob((src/'src/bridge.c').read_bytes())==BRIDGE_BLOB,'bridge.c differs from verified upstream blob')
++            # Object receipts were recorded before RT4's link. Verify the actual objects we will use.
++            rels=[str(P(s).relative_to('src').with_suffix('.o')) for s in source_list(src,'RT')]+['bridge_x86_64.o','libhaocore.a']
++            need(set(rels)==set(RT4['objects']),'Makefile object set changed; reconcile only this candidate')
++            for n in rels:
++                p=base/n;need(R.owned_file(p) and sha(p)==RT4['objects'][n],'RT4 baseline object missing/changed: '+n)
++            for n,ev in RT4['recompiled'].items():
++                p=normal/n;need(R.owned_file(p) and sha(p)==ev['object_sha256'],'RT4 normal object missing/changed: '+n)
++                q=normal/(P(n).stem+'.c');need(R.owned_file(q) and sha(q)==ev['changed_sha256'],'RT4 normal source changed: '+str(q))
++            for name in ('hao','libhao_identity.dylib','libhao_swift_compat.dylib'):
++                p=base/name;q=normal/name;need(R.owned_file(p) and R.owned_file(q) and sha(p)==sha(q),'RT4 companion mismatch: '+name)
++            need(sha(normal/'libhao_swift_compat.dylib')==RT4['overlay']['sha256'],'overlay provenance differs')
++            stub=base/'front/stub.o';need(R.owned_file(stub),'existing front/stub.o missing')
++            hdr=stub.read_bytes()[:32];need(len(hdr)==32 and hdr[:4]==b'\xcf\xfa\xed\xfe' and struct.unpack_from('<I',hdr,4)[0]==0x1000007 and struct.unpack_from('<I',hdr,12)[0]==1,'front/stub.o not x86_64 MH_OBJECT')
++            rec.update(status='verified prior transaction',objects=len(rels),stub_sha256=sha(stub));seen.append(rec);write(rd/'Prior-candidate.json',{'selected':rec,'observations':seen})
++            return root,src,base,normal,rels
++        except (OSError,ValueError,RuntimeError,struct.error) as ex:rec.update(status='reconcile',error=str(ex));seen.append(rec)
++    write(rd/'Prior-candidate.json',{'selected':None,'observations':seen});raise RuntimeError('No matching RT4 transaction found; preserve all other lanes; recover artifacts rather than restart build')
++
++def make_r41(w,rd,root,src,base,normal,rels,tc,minimum):
++    v=w/'candidate';v.mkdir();(v/'front').mkdir();rd.mkdir(parents=True,exist_ok=True)
++    # Reuse the already linked launcher and companion libraries. Exact source/objects of runtime and swiftvalue stay unchanged.
++    for n in ('hao','libhao_identity.dylib','libhao_swift_compat.dylib'):
++        command(rd,'source-signature-'+n,['/usr/bin/codesign','--verify','--strict',normal/n]);shutil.copy2(normal/n,v/n);need(sha(normal/n)==sha(v/n),'copy mismatch '+n)
++    stub=base/'front/stub.o';shutil.copy2(stub,v/'front/stub.o');need(sha(stub)==sha(v/'front/stub.o'),'stub copy mismatch')
++    # Build exactly one C translation unit with the prior verified SDK and native compiler.
++    wrapper=w/'clang';wrapper.write_text('#!/bin/sh\nexec '+shlex.quote(tc['clang'])+' -isysroot '+shlex.quote(tc['sdk'])+' "$@"\n');wrapper.chmod(0o700)
++    env={**ENV,'SDKROOT':tc['sdk'],'DEVELOPER_DIR':tc['developer'],'PATH':str(P(tc['clang']).parent)+':'+ENV['PATH'],'CLANG_MODULE_CACHE_PATH':str(w/'modules'),'ZERO_AR_DATE':'1'}
++    s=(src/'src/bridge.c').read_text();p=patch_bridge(s);dst=v/'bridge.c';dst.write_text(p)
++    (rd/'bridge.c.diff').write_text(''.join(difflib.unified_diff(s.splitlines(True),p.splitlines(True),fromfile='upstream/bridge.c',tofile='RT4.1/bridge.c')))
++    arch=['-arch','x86_64','-mmacosx-version-min='+minimum,'-march=x86-64-v2'];warn=['-Wall','-Wextra','-Wno-unused-parameter','-Wno-missing-field-initializers']
++    flags=arch+['-std=gnu11','-O2','-g','-ffp-contract=off']+warn+['-Iinclude','-Isrc','-mcx16','-ffile-prefix-map='+str(src)+'=.']
++    command(rd,'compile-bridge',[wrapper,*flags,'-c',dst,'-o',v/'bridge.o'],env=env,cwd=src,timeout=300)
++    inputs=[v/n if n=='bridge.o' else normal/n if n in RT4['recompiled'] else base/n for n in rels]
++    command(rd,'link',[wrapper,*arch,'-dynamiclib','-install_name','@rpath/libhao.dylib','-Wl,-oso_prefix,'+str(src)+'/','-o',v/'libhao.dylib',*inputs,'-lobjc','-lffi'],env=env,cwd=src,timeout=180)
++    I.verify_no_tlv(v/'libhao.dylib');command(rd,'sign-core',['/usr/bin/codesign','--force','--sign','-',v/'libhao.dylib']);command(rd,'verify-core',['/usr/bin/codesign','--verify','--strict',v/'libhao.dylib'])
++    # hao-embed uses the actual front/stub.o in the same directory; relink only, no recompilation.
++    command(rd,'link-private-stub',[wrapper,*arch,'-o',v/'hao-stub',v/'front/stub.o','-L'+str(v),'-lhao','-lhao_identity','-Wl,-rpath,'+str(v),'-Wl,-no_adhoc_codesign'],env=env,cwd=src,timeout=180)
++    sig=I.native_macho(v/'hao-stub');need(sig['rpaths']==[str(v)] and '@rpath/libhao.dylib' in sig['deps'],'private stub rpath/dependency mismatch')
++    for n in ('hao','libhao.dylib','libhao_identity.dylib','libhao_swift_compat.dylib'):command(rd,'verify-'+n,['/usr/bin/codesign','--verify','--strict',v/n])
++    before={n:sha(base/n) for n in rels};need(before==RT4['objects'],'RT4 baseline objects changed during link')
++    artifacts={n:sha(v/n) for n in ('hao','libhao.dylib','libhao_identity.dylib','libhao_swift_compat.dylib','hao-stub','front/stub.o','bridge.o')}
++    rec={'path':str(v),'revision':RT4['revision'],'bridge_source_git_blob':BRIDGE_BLOB,'bridge_source_sha256':sha(dst),'artifacts':artifacts,'link_inputs':{str(p):sha(p) for p in inputs},'recompiled':['bridge.c'],'reused':list(RT4['recompiled']),'baseline_unchanged':True,'normal_runtime_not_debug_gated':True}
++    write(rd/'Candidate.manifest.json',rec);return v,env,rec
++
++def normal_env(cache,mode):
++    # Real normal-mode bridge plan: do not enable HAO_BRIDGE_CHECK or HAO_BRIDGE_STATS.
++    e={**ENV,'DYLD_PRINT_LIBRARIES':'1','HAO_AOT_USE':'1','HAO_SWIFT_VALUE_REPORT':'1','HAO_CACHE':str(cache)}
++    if mode!='aot':e['HAO_NO_AOT']='1'
++    return e
++
++def run_normal(rd,b,guest,cache,mode,route,c):
++    env=normal_env(cache,mode)
++    rc,s=command(rd,mode+'-'+route+'-'+str(c),[b/'hao',*(['--interp'] if mode=='interp' else []),guest,'callback',route,str(c)],env=env,ok=False,timeout=120)
++    row=assess(rc,s,b,guest,route,c,mode,True)
++    row['bridge_check_enabled']=False;row['bridge_stats_enabled']=False
++    # For inner nil and a valid reference, a successful conversion must not rewrite a live value.
++    if c!=0 and row['changed_words']!=0:row['certified_probe_pass']=False;row['unexpected_conversion']=True
++    return row
++
++def runtime_resume(w,rd,ident,meta,inp):
++    out={'status':'RT4.1-private-incomplete','revision':RT4['revision'],'compiler_rebuilt':False,'system_installed':False,'prior_RT4':RT4['validated'],'rows':{},'control_center_pass':False,'defs_prior_reused':True,'R10_normal_mode_validated':False}
++    try:
++        root,src,base,normal,rels=locate_rt4(rd)
++        git=next((str(p) for p in (P('/opt/local/bin/git'),P('/usr/bin/git')) if p.is_file()),None);need(git,'Git unavailable for exact source identity')
++        rc,s=command(rd,'source-head',[git,'-c','core.hooksPath=/dev/null','rev-parse','HEAD'],cwd=src,ok=False);head=data_record(s,r'[0-9a-f]{40}','source HEAD');need(rc==0 and head==RT4['revision'],'Different source transaction; reconcile actual artifact')
++        tc=I.find_toolchain(rd);write(rd/'Toolchain.json',tc)
++        need(tc==RT4['toolchain'],'Builder toolchain changed since object compilation; reconcile this ABI input, not a historical hardware pin')
++        # Only the ownership evidence for the fixture depends on the specific SDK/build.
++        fixture=R.find_r6_fixture(rd);need(fixture,'Previously verified R6 fixture unavailable')
++        sil=fixture/'guest.sil';ownership=R10_OWNERSHIP['existing_guest_sil'];need(R.owned_file(sil) and sha(sil)==ownership['sha256'] and ident['build']==RT4['build'] and any('@in ' in x and 'NSHostingView' in x for x in ownership['signature_lines']),'Actual ownership contract needs reconciliation for this fixture/build')
++        active=R.active_cache_uuid();cs=I.cache_dirs();match=[c for c in cs if c['uuid'].lower()==active];cache=match[0] if match else (cs[0] if cs else None)
++        write(rd/'Live-cache.json',{'actual':active,'candidates':cs,'selected':cache,'verified':bool(match),'prior_cache':RT4['cache']})
++        # Actual provider must still match the typed ABI proof, not an arbitrary historical UUID.
++        provider_matches=bool(tc.get('libxcrun')) and sha(tc['libxcrun'])==RT4['xcrun']['sha256']
++        out['xcrun_provider_matches_receipt']=provider_matches
++        minimum=RT4['minimum'];v,env,rec=make_r41(w,rd/'candidate-build',root,src,base,normal,rels,tc,minimum);out['candidate']=rec;write(rd/'Progress.json',out)
++        guest=fixture/'svfacts-arm64';nc=w/'aot';nc.mkdir();nrd=rd/'normal';nrd.mkdir()
++        cases=[('direct',0),('temporary',0),('direct',1),('direct',2),('temporary',1),('temporary',2)]
++        # Existing RT4 proofs are reused. Only changed bridge mode gets new execution.
++        # Independent CLT and definitions verification are not blocked by SwiftUI failures.
++        def clt():
++            cdir=w/'clt';cdir.mkdir();
++            if not match:return {'status':'active-cache-not-resolved; private Swift tests continue'}
++            if not provider_matches:return {'status':'provider-changed; reconcile typed contract; private Swift tests continue'}
++            try:check_clt(rd/'clt',cdir,src,v,env,tc,cache,True);return {'status':'PASS','stub_recovered':True,'compiler_rebuilt':False}
++            except Exception as e:return {'status':'FAIL','error':str(e)}
++        def defs():
++            d=rd/'defs';d.mkdir();rc,s=command(d,'formats',[v/'hao','--defs-formats'],env=normal_env(nc,'jit'),ok=False)
++            formats=[int(l.strip()) for l in s.splitlines() if re.fullmatch(r'\d+',l.strip())]
++            # The parser and table implementation are byte-for-byte unchanged. Reuse 6/6 proof; one smoke on new link.
++            prev=root/'runtime/defs'/f"{ident['build']}-1.haodefs"
++            # The prior fixture's exact content is independently defined in RT4; regenerate only its tiny parser smoke if absent.
++            expected=defs_payload(w/'parser-smoke.haodefs',ident['build'],1,b'# GG-I07 parser fixture, never activate\nobjc-enum _MKUILabel textAlignment 0 1\n',1)
++            if prev.is_file():need(sha(prev)==sha(expected),'RT4 parser fixture differs')
++            rr,ss=command(d,'accept',[v/'hao','--defs-check','--no-owner-check',expected],ok=False,env=normal_env(nc,'jit'))
++            return {'status':'PASS' if rc==rr==0 and formats==RT4['defs']['formats'] and 'accepted:' in ss else 'FAIL','formats':formats,'smoke_rc':rr,'prior_parser_pass':RT4['defs']['parser_pass'],'pass':rc==rr==0 and formats==RT4['defs']['formats'] and 'accepted:' in ss,'active_definition_writes':0}
++        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
++            cf=pool.submit(clt);df=pool.submit(defs)
++            try:
++                # First discriminate the exact former failure, not a new full diagnostic matrix.
++                for route,c in cases:
++                    k='jit-'+route+'-'+str(c);row=run_normal(nrd,v,guest,nc,'jit',route,c);out['rows'][k]=row;write(rd/'Progress.json',out)
++                    if not row['certified_probe_pass']:break
++                if len(out['rows'])==6 and all(x['certified_probe_pass'] for x in out['rows'].values()):
++                    # No debug-mode repetition; check ARC only against the normal candidate.
++                    out['arc']=arc_check(nrd,v,nc,True,diagnostic=False)
++                    if out['arc']['status']=='arc-balanced-live-reference':
++                        for mode in ('interp','aot'):
++                            if mode=='aot':
++                                prior=root/'runtime/selected-aot';out['AOT']=aot_prepare(nrd,v,guest,nc,prior,label='normal-aot')
++                                if out['AOT']['status']!='validated':break
++                            k=mode+'-direct-0';row=run_normal(nrd,v,guest,nc,mode,'direct',0);out['rows'][k]=row
++                            if not row['certified_probe_pass']:break
++                out['R10_normal_mode_validated']=len(out['rows'])==8 and all(x['certified_probe_pass'] for x in out['rows'].values()) and out.get('arc',{}).get('status')=='arc-balanced-live-reference'
++                if out['R10_normal_mode_validated']:
++                    out['nested_SDK27_2']=nested_check(w,rd/'nested',v,True,diagnostic=False)
++            finally:
++                for k,f in [('CLT',cf),('definitions',df)]:
++                    try:out[k]=f.result()
++                    except Exception as e:out[k]={'status':'FAIL','error':str(e)}
++        # Verify exports from the actual newly linked candidate, compared to the last verified core.
++        rc,old=command(rd,'old-exports',['/usr/bin/nm','-arch','x86_64','-gjU',base/'libhao.dylib'],ok=False);rc2,new=command(rd,'new-exports',['/usr/bin/nm','-arch','x86_64','-gjU',v/'libhao.dylib'],ok=False)
++        sym=lambda x:{l.strip() for l in x.splitlines() if re.fullmatch(r'_[^\s]+',l.strip())};oldset=sym(old);newset=sym(new);out['exports']={'removed':sorted(oldset-newset),'added':sorted(newset-oldset),'pass':rc==rc2==0 and bool(oldset) and oldset<=newset}
++        acceptance={'focused':out['R10_normal_mode_validated'],'arc':out.get('arc',{}).get('status')=='arc-balanced-live-reference','nested':out.get('nested_SDK27_2',{}).get('pass',False),'CLT':out['CLT']['status']=='PASS','defs':out['definitions'].get('pass',False),'exports':out['exports']['pass'],'ControlCenter':False,'R10_normal_mode_validated':out['R10_normal_mode_validated']}
++        out['acceptance']=acceptance
++        if all(acceptance[k] for k in ('focused','arc','CLT','defs','exports')) and cache:
++            # Same common GG-I07 engine: isolated staging/rollback rehearsal only.
++            try:
++                # Private wrapper used for the previous transaction is verified before reuse by the planner.
++                priorwrap=src.parent/'toolchain/clang';need(R.owned_file(priorwrap) and priorwrap.read_text()==('#!/bin/sh\nexec '+shlex.quote(tc['clang'])+' -isysroot '+shlex.quote(tc['sdk'])+' "$@"\n'),'prior compiler wrapper differs')
++                overlay=dict(RT4['overlay']);overlay['path']=str(v/'libhao_swift_compat.dylib')
++                # Rebase the definitions plan to the actual new runtime hash; no fabricated definitions.
++                defs=dict(RT4['defs']);defs['data_only_recipe']=E.definitions_plan(ident['build'],defs['formats'],defs['existing'],sha(v/'libhao.dylib'));defs['parser_pass']=True
++                out['transaction']=create_runtime_plan(w,rd/'transaction',src,git,ident,v,env,minimum,cache,bool(match),RT4['revision'],True,acceptance,defs,overlay)
++            except Exception as e:out['transaction']={'status':'private-plan-incomplete','error':str(e),'traceback':traceback.format_exc()}
++        out['status']='RT4.1-normal-private-pass' if all(acceptance[k] for k in ('focused','arc','CLT','defs','exports')) else 'RT4.1-private-partial'
++        out['next']='If normal PASS, address nested/ControlCenter on this runtime and physical update/recovery; otherwise inspect first failing named boundary. Do not reinstall diagnostic build.'
++    except Exception as e:out.update(error=str(e),traceback=traceback.format_exc())
++    return out
++
++def air_scan(path,report):
++    # Search existing disassembly for stores of a 32-byte digest at header offset 0x38,
++    # with adjacent known framing fields. Rank, not certify; no input is submitted to the driver.
++    from collections import deque
++    rows=deque(maxlen=65);hits=[];seen=set();count=0
++    instr=re.compile(r'^\s*([0-9a-fA-F]{8,16})\s+([a-z][a-z0-9.]*)\s*(.*?)\s*$')
++    dest=re.compile(r'(?:^|,\s*)(0x[0-9a-f]+|[0-9]+)\(%(r(?:ax|bx|cx|dx|si|di|8|9|10|11|12|13|14|15))\)\s*(?:#.*)?$',re.I)
++    for line in P(path).open(errors='replace'):
++        m=instr.match(line);count+=1
++        if not m:continue
++        mm=dest.search(m[3]);off=int(mm[1],0) if mm else None;reg=mm[2] if mm else None
++        st=bool(mm and m[2].startswith(('mov','vmov','stos','xchg')) and not m[2].startswith('movs'))
++        rows.append((m[1],m[2],m[3],off,reg,st))
++        if not st or off not in (0x38,0x40,0x48,0x50,0x60,0x64,0x68):continue
++        nearby=[r for r in rows if r[4]==reg and r[5]];oset={r[3] for r in nearby}
++        digest=(0x38 in oset and (0x48 in oset or {0x40,0x50}<=oset));framing=len(oset&{0x60,0x64,0x68,0x94,0xa0,0xa4,0xc4,0xc8})
++        if not digest or not framing:continue
++        key=(reg,next(r[0] for r in nearby if r[3]==0x38))
++        if key in seen:continue
++        seen.add(key);hits.append({'pc':m[1],'base_register':reg,'offsets':[hex(x) for x in sorted(oset)],'framing_matches':framing,'context':[' '.join(r[:3]) for r in rows]})
++        if len(hits)>=400:break
++    hits.sort(key=lambda x:x['framing_matches'],reverse=True);write(report,{'scan_lines':count,'candidates':len(hits),'ranked':hits[:35],'certified':False})
++    return hits
++
++def air_resume(w,rd,inp):
++    out={'prior_32_staged_preserved':True,'prior_64_checks_preserved':True,'driver_submission':False,'digest_certified':False}
++    try:
++        for root in R.local_dirs('GG-I07-RT4-', [RT4['work']]):
++            q=root/'air/metal-disassembly.txt'
++            if R.owned_file(q) and 0<q.stat().st_size<80_000_001:
++                out['existing_disassembly']=str(q);out['disassembly_sha256']=sha(q);hits=air_scan(q,rd/'Serialization-candidates.json');out.update(status='serialization-offset-candidates-ranked',count=len(hits),top=[{k:v for k,v in x.items() if k!='context'} for x in hits[:10]],next='Verify actual caller/serialization buffer and compare digest against original requests before backend submission.');return out
++        out.update(status='prior-disassembly-not-found',next='Recover the previous RT4 disassembly; do not repeat AIR conversion.')
++    except Exception as e:out.update(status='air-continuation-incomplete',error=str(e))
++    return out
++
++def graphics_resume(w,rd,ident):
++    # Preserve the physical R8 evidence, and separate the latest user-reported crash from old IPS files.
++    out={'status':'graphics-evidence-preserved','prior_R8_pixels':10240,'prior_R8_maxdiff':1,'synthetic_repeated':False,'Weather_pass':False,'ControlCenter_pass':False,'latest_prior_event':RT4['weather_event'],'new_crashes':[]}
++    adapter=P('/usr/lib/hao/libHAOASTC.dylib')
++    try:
++        if adapter.is_file():
++            out['installed_adapter_sha256']=sha(adapter)
++            rc,s=command(rd,'adapter-symbols',['/usr/bin/nm','-arch','x86_64','-gjU',adapter],ok=False,timeout=60)
++            out['dynamic_registration_exports']=[l for l in s.splitlines() if 'gg_agb_hook' in l]
++        # Only collect subsequent crash reports and relevant events. Do not change or inject into active apps.
++        known=set(RT4['graphics_crashes'])
++        for root in (P.home()/'Library/Logs/DiagnosticReports',P('/Library/Logs/DiagnosticReports')):
++            if not root.is_dir():continue
++            for p in sorted(root.glob('*.ips'),key=lambda f:f.stat().st_mtime,reverse=True):
++                if not re.match(r'^(Weather|ControlCenter)([-_.]|$)',p.name,re.I) or p.stat().st_size>12_000_000 or time.time()-p.stat().st_mtime>7200:continue
++                if sha(p) in known or len(out['new_crashes'])>=8:continue
++                try:
++                    raw=p.read_text(errors='replace').lstrip();x,at=json.JSONDecoder().raw_decode(raw);d=json.loads(raw[at:].strip()) if raw[at:].strip() else x
++                    th=d.get('threads',[]);i=d.get('faultingThread');t=th[i] if isinstance(i,int) and 0<=i<len(th) else next((a for a in th if a.get('triggered')),{});im=d.get('usedImages',[])
++                    frames=[]
++                    for f in t.get('frames',[])[:60]:
++                        j=f.get('imageIndex');g=im[j] if isinstance(j,int) and 0<=j<len(im) else {};frames.append({'symbol':f.get('symbol'),'imageOffset':f.get('imageOffset'),'image':P(g.get('path',g.get('name','unknown'))).name})
++                    out['new_crashes'].append({'file':p.name,'sha256':sha(p),'captureTime':d.get('captureTime'),'exception':d.get('exception'),'frames':frames})
++                except (ValueError,OSError,TypeError):continue
++        pred='(process == "Weather" OR process == "ControlCenter") AND (eventMessage CONTAINS[c] "ASTC" OR eventMessage CONTAINS[c] "validateWithDevice" OR eventMessage CONTAINS[c] "swift_retain" OR eventMessage CONTAINS[c] "swift_setAtWritableKeyPath" OR eventMessage CONTAINS[c] "MTLCompiler")'
++        out['logs']=R.collect_filtered(rd,'post-RT4-relevant-log',['/usr/bin/log','show','--last','30m','--style','compact','--predicate',pred],re.compile(r'ASTC|validateWithDevice|swift_retain|swift_setAtWritableKeyPath|MTLCompiler',re.I),45,160)
++        # Concrete deployment recipe input for the adapter: supported hooks are discovered, not static PCI ID.
++        recipe={'state':'private hardware evidence, no system activation','adapter_sha256':out.get('installed_adapter_sha256'),'hooks':out.get('dynamic_registration_exports',[]),'selection':'per device and blit encoder class; verify IMP owner and selector signature; register exactly once per class; preserve original IMP','prior_validation':{'pixels':10240,'max_channel_diff':1,'scope':'nonuniform LDR 8x8; both GPUs, shared/private'},'acceptance':'capture actual WeatherMaps descriptor and validate live map-return, background, flicker; no GPU/driver assertion suppression','current_installed_only':True,'system_writes':0}
++        write(rd/'ASTC-integration-input.json',recipe)
++        out['next']='Use a private WeatherMaps descriptor trace for the actual failing descriptor; preserve original driver and tested adapter; live Weather is not yet fixed.'
++    except Exception as e:out.update(error=str(e))
++    return out
++
++
+ def target(inp):
+     inp=R.check_private_dir(inp);meta=json.loads((inp/'Meta.json').read_text());need(re.fullmatch(r'[0-9a-f]{40}',meta['revision']),'Bad revision')
+-    base=P.home()/'Developer';base=base if base.is_dir() else P.home();w=P(tempfile.mkdtemp(prefix='GG-I07-RT4-',dir=base));rd=w/'report';rd.mkdir();r={'contract':CONTRACT,'contract_commit':CONTRACT_COMMIT,'work':str(w),'lanes':{},'status':'incomplete','system_writes':0,'psp_writes':0,'efi_writes':0,'snapshot_deletions':0,'prior_R10':R10_RESULT}
++    base=P.home()/'Developer';base=base if base.is_dir() else P.home();w=P(tempfile.mkdtemp(prefix='GG-I07-RT41-',dir=base));rd=w/'report';rd.mkdir();r={'contract':CONTRACT,'contract_commit':CONTRACT_COMMIT,'work':str(w),'lanes':{},'status':'incomplete','system_writes':0,'psp_writes':0,'efi_writes':0,'snapshot_deletions':0,'prior_R10':R10_RESULT}
+     before={}
+     try:
+         before=R.protected();need('/usr/libexec/hao' in before and '/usr/lib/hao/libhao.dylib' in before,'Not running Golden Gate')
+@@ -550,7 +809,7 @@
+         r['build']=ident['build'];r['model']=ident['model'];r['revision']=meta['revision']
+         # independent lanes: no synthetic GPU rerun; no need to wait for Swift to collect graphics/AIR evidence.
+         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+-            jobs={'runtime':pool.submit(lane,w,rd,'runtime',lambda q,d:runtime_lane(q,d,ident,meta,inp)), 'graphics':pool.submit(lane,w,rd,'graphics',lambda q,d:graphics_lane(q,d,ident)), 'air':pool.submit(lane,w,rd,'air',lambda q,d:air_lane(q,d,inp))}
++            jobs={'runtime':pool.submit(lane,w,rd,'runtime',lambda q,d:runtime_resume(q,d,ident,meta,inp)), 'graphics':pool.submit(lane,w,rd,'graphics',lambda q,d:graphics_resume(q,d,ident)), 'air':pool.submit(lane,w,rd,'air',lambda q,d:air_resume(q,d,inp))}
+             for k,f in jobs.items():r['lanes'][k]=f.result();write(rd/'Progress.json',r)
+         r['status']='development-results-ready'
+     except Exception as e:r.update(status='target-incomplete',error=str(e),traceback=traceback.format_exc())
+@@ -567,19 +826,13 @@
+         ssh=['/usr/bin/ssh','-S',sock,args.ssh]
+         def query(cmd):return sp.check_output(ssh+[cmd],text=True,timeout=60)
+         build=data_record(query('/usr/bin/sw_vers -buildVersion'),r'\d+[A-Za-z]\d+[a-z]?','build')
+-        remote=data_record(query('/usr/bin/mktemp -d /private/tmp/gg-i07-rt4.XXXXXXXX'),r'/private/tmp/gg-i07-rt4\.[A-Za-z0-9]+','remote directory');r['remote']=remote
++        remote=data_record(query('/usr/bin/mktemp -d /private/tmp/gg-i07-rt41.XXXXXXXX'),r'/private/tmp/gg-i07-rt41\.[A-Za-z0-9]+','remote directory');r['remote']=remote
+         meta={'revision':args.revision,'build':build,'defs_sha256':args.defs_sha256};write(w/'Meta.json',meta)
+         def send(src,leaf):
+             dest=remote+'/'+leaf
+             with P(src).open('rb') as f:sp.run(ssh+[f'umask 077; /bin/cat > {shlex.quote(dest)}; /bin/chmod 600 {shlex.quote(dest)}'],stdin=f,check=True,timeout=120)
+             got=query('/usr/bin/shasum -a 256 '+shlex.quote(dest));need(any(l.split()[0]==sha(src) for l in got.splitlines() if l.split()),'SSH transfer mismatch '+leaf)
+         send(P(__file__),'runner.py');send(w/'Meta.json','Meta.json')
+-        if args.defs_file:
+-            f=P(args.defs_file).expanduser().resolve(strict=True);need(sha(f)==args.defs_sha256,'Definition artifact does not match supplied SHA256');send(f,'approved.haodefs')
+-        tool=R.find_cache_tool()
+-        if tool:
+-            query('umask 077; /bin/mkdir '+shlex.quote(remote+'/cache-tool'))
+-            for n in R.CACHE_TOOL_BLOBS:send(tool/n,'cache-tool/'+n)
+         r['remote_exit']=sp.run(ssh+['/opt/local/bin/python3 -I -B '+shlex.quote(remote+'/runner.py')+' --target-dir '+shlex.quote(remote)],check=False).returncode
+         arc=w/'remote.tar.gz'
+         with arc.open('wb') as f:sp.run(ssh+['/bin/cat '+shlex.quote(remote+'/report.tar.gz')],stdout=f,check=True,timeout=180)
+@@ -588,16 +841,16 @@
+     except Exception as e:r.update(status='continuation-partial',error=str(e),traceback=traceback.format_exc())
+     finally:
+         if connected:sp.run(['/usr/bin/ssh','-S',sock,'-O','exit',args.ssh],check=False,stdout=sp.DEVNULL,stderr=sp.DEVNULL)
+-        write(rd/'R10-receipt.json',R10_RESULT);write(rd/'Result.json',r);dest=P.home()/'Desktop'/('GoldenGate-GG-I07-RT4-'+time.strftime('%Y%m%d-%H%M%S')+'-'+str(os.getpid())+'.tar.gz');R.pack(rd,dest);progress('Raport pe iMac:',dest);sp.run(['/usr/bin/open','-R',dest],check=False)
++        write(rd/'RT4-receipt.json',RT4);write(rd/'Result.json',r);dest=P.home()/'Desktop'/('GoldenGate-GG-I07-RT4.1-'+time.strftime('%Y%m%d-%H%M%S')+'-'+str(os.getpid())+'.tar.gz');R.pack(rd,dest);progress('Raport pe iMac:',dest);sp.run(['/usr/bin/open','-R',dest],check=False)
+     return 0 if r['status']=='development-results-ready' else 1
+ 
+ def main():
+     p=argparse.ArgumentParser();p.add_argument('--ssh');p.add_argument('--revision',default=DEFAULT_REVISION);p.add_argument('--host-dir');p.add_argument('--target-dir');p.add_argument('--defs-file');p.add_argument('--defs-sha256');a=p.parse_args()
+     need(sys.platform=='darwin' and os.getuid()!=0,'Run as normal macOS user');os.umask(0o077)
+     if a.target_dir:return target(P(a.target_dir))
+-    need(a.ssh and re.fullmatch(r'[A-Za-z0-9._-]+@[A-Za-z0-9._-]+',a.ssh) and not a.ssh.startswith('-') and a.host_dir,'Invalid SSH destination');need(re.fullmatch(r'[0-9a-f]{40}',a.revision),'Invalid revision');need(bool(a.defs_file)==bool(a.defs_sha256) and (not a.defs_sha256 or re.fullmatch(r'[0-9a-f]{64}',a.defs_sha256)),'Definitions pack requires independent SHA256')
++    need(a.ssh and re.fullmatch(r'[A-Za-z0-9._-]+@[A-Za-z0-9._-]+',a.ssh) and not a.ssh.startswith('-') and a.host_dir,'Invalid SSH destination');need(a.revision==RT4['revision'] and not a.defs_file and not a.defs_sha256,'RT4.1 resumes the verified RT4 transaction; select a new reconcile for a different revision or definitions payload')
+     return host(P(a.host_dir),a)
+ if __name__=='__main__':sys.exit(main())
+ 
+-GG_RT4_PYTHON
++GG_RT41_PYTHON
+ exec /opt/local/bin/python3 -I -B "$TMP/runner.py" --host-dir "$TMP" "$@"

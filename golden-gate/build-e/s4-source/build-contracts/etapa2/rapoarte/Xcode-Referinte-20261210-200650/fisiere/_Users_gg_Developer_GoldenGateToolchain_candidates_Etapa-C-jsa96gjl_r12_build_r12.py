@@ -164,7 +164,7 @@ def stage(parent=None):
     build = subprocess.check_output(['/usr/bin/sw_vers','-buildVersion'],text=True,timeout=10).strip()
     require((model,build)==('MacBookPro9,1','26B131'),'Expected MacBookPro9,1 with Golden Gate C')
     disk = plistlib.loads(subprocess.check_output(['/usr/sbin/diskutil','info','-plist','/'],timeout=12))
-    require(str(disk.get('APFSVolumeGroupID','')).upper()=='75CEB988-777A-4960-A3D8-C9F5B11B8E78',
+    require(str(disk.get('APFSVolumeGroupID','')).upper()=='75CEB988-0000-0000-0000-000000000000',
             'Booted volume group does not match the verified Golden Gate C group')
     require(sha(Path('/usr/lib/hao/libhao.dylib'))=='59e5fdf95a166a5b30dbc6250eb3842400c3d24818d858fe69a16878c9021fcc',
             'Unexpected HAO runtime on booted volume')

@@ -1,0 +1,7 @@
+#!/bin/bash
+# PRODUS din GG-NTFS-GUARD-R3.command: comanda de compilare. Ruleaza in folderul cu sursele; B = folder de iesire.
+B="${B:-.}"
+CF=(-O2 -Wall -arch x86_64 -mmacosx-version-min=12.0)
+xcrun clang "${CF[@]}" -framework DiskArbitration -framework CoreFoundation -o "$B/gg-ntfsd" "$B/gg-ntfsd.c" \
+&& xcrun clang "${CF[@]}" -o "$B/ggntfs.util" "$B/ggntfs_util.c" || { echo "COMPILARE EȘUATĂ"; exit 1; }
+codesign -s - -f "$B/gg-ntfsd" "$B/ggntfs.util" || exit 1

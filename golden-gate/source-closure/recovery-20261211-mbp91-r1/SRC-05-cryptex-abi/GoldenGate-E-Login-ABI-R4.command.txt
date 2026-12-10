@@ -1,0 +1,482 @@
+#!/bin/bash
+# Golden Gate — R4. Only two existing HAO graphics libraries; no change to dss, PSP, original drivers or EFI.
+set -euo pipefail
+umask 077
+PY=/opt/local/bin/python3
+[ -x "$PY" ] || PY=/usr/bin/python3
+[ -x "$PY" ] || { echo 'GG HOLD: Python unavailable'; exit 2; }
+TMP=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/gg-e-login-r4.XXXXXX")
+trap '/bin/rm -rf "$TMP"' EXIT
+cat > "$TMP/r4.py" <<'GG_R4_PY'
+import argparse, datetime as dt, hashlib, json, os, plistlib, re, stat, struct, subprocess as sp, sys, tarfile, tempfile, traceback, unittest
+from pathlib import Path, PurePosixPath
+
+CLEAN_ENV={k:v for k,v in os.environ.items() if not k.startswith(('DYLD_','HAO_','SWIFT_','LD_')) and k not in ('SDKROOT','DEVELOPER_DIR','MACOSX_DEPLOYMENT_TARGET','CFLAGS','LDFLAGS','CC','PYTHONHOME','PYTHONPATH')}
+CLEAN_ENV['PATH']='/opt/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
+D='/usr/sbin/diskutil'
+SYS='588E99C8-0000-0000-0000-000000000000'
+DATA='6EE3990C-0000-0000-0000-000000000000'
+CONTAINER='A70D587D-0000-0000-0000-000000000000'
+OLD_GPT='057911CE-0000-0000-0000-000000000000'
+SNAP='99646782-0000-0000-0000-000000000000'
+CONTRACT='GG-ARCH-2.3 + E0'
+ABI='usr/lib/hao/libGGMetalABI.dylib'
+GATE='usr/lib/hao/libGGMetalABIIngress.dylib'
+DSS='usr/lib/dss_shim.dylib'
+WS='System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer'
+SKY='/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight'
+
+EXPECT={'usr/lib/dyld': '2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04', 'usr/lib/dss_shim.dylib': '95be6e60f42873f4e666d6c75dbc1db02524efd17d6c6462ea0ec2f18f46c80d', 'System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer': '2914fa4b03a5d35bf2790a4f479cbe07f8eaf9786796ff5ea2026ed9d9e1b932', 'System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib': '7414df0982cc32d0dd8451524f0363a624f803ec71cfd884807f0409665c199a', 'System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver': 'da6b05f5ae9737524a5a91de90996b07cc6aad747489593fa17b04916c7ebda0', 'System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver': 'ef7b365bd3e65e502b93b8bb87679bff38f60c46fd66f45c95c230b46008204d', 'usr/lib/hao/libhao.dylib': '4a05c081f726630693ba7da9615043d2bf8f9d7c59d0de6ab97292c07cd6d620'}
+OLD_LIBS={'usr/lib/hao/libGGMetalABI.dylib': 'e9653c08ca039ed1ae3b06dcdbabe0a63ed8a4b1233cf072ecd99419bb20ace7', 'usr/lib/hao/libGGMetalABIIngress.dylib': '0530f56b7a53d86e91234b7f26d61f02c42fe65860013975ee3545fa4f4ea7fc'}
+CONVERTER_SHA='e064828689ac7bad0288a6be2d59bd5101a0223e26f25e8b4494c9a615786bb0'
+PROFILE_SHA='1d1efc099df0476f18bb06519fd071a3d6670276abc1a68465752f3673726717'
+SOURCES={'profile.h': '#ifndef GG_ABI_PROFILE_H\n#define GG_ABI_PROFILE_H\n#include <stddef.h>\n#include <stdint.h>\n#define GG_NEW_SIZE 736u\n#define GG_OLD_SIZE 616u\n#define GG_PREFIX 160u\n#define GG_RESUME 176u\n#define GG_GAP 16u\n#define GG_NEW_FLAGS 224u\n#define GG_OLD_FLAGS 208u\n#define GG_NEW_VERTEX_FUNCTION 256u\n#define GG_NEW_FRAGMENT_FUNCTION 264u\n#define GG_NEW_VERTEX_DESCRIPTOR 272u\n#define GG_OLD_VERTEX_DESCRIPTOR 256u\n#define GG_COLOR_SIZE 8u\n#define GG_RENDER_ENCODING "{MTLRenderPipelineDescriptorPrivate=\\"attachments\\"@\\"MTLRenderPipelineColorAttachmentDescriptorArrayInternal\\"\\"rtBlendDescHash\\"[8Q]\\"depthAttachmentPixelFormat\\"Q\\"stencilAttachmentPixelFormat\\"Q\\"tessellationPartitionMode\\"Q\\"maxTessellationFactor\\"Q\\"tessellationFactorScaleEnabled\\"c\\"tessellationFactorFormat\\"Q\\"tessellationControlPointIndexType\\"Q\\"tessellationFactorStepFunction\\"Q\\"tessellationOutputWindingOrder\\"Q\\"postVertexDumpBufferIndex\\"Q\\"supportIndirectCommandBuffers\\"c\\"shaderValidation\\"q\\"shaderValidationState\\"q\\"textureWriteRoundingMode\\"q\\"\\"(?=\\"sampleCount\\"Q\\"rasterSampleCount\\"Q)\\"sampleMask\\"Q\\"\\"(?=\\"sampleCoverageHash\\"I\\"sampleCoverage\\"f)\\"paddingToRemove\\"Q\\"colorSampleCount\\"Q\\"\\"(?=\\"miscHash\\"[2I]\\"\\"{?=\\"alphaToCoverageEnabled\\"b2\\"alphaToOneEnabled\\"b2\\"rasterizationEnabled\\"b1\\"inputPrimitiveTopology\\"b2\\"private1\\"b1\\"depthStencilWriteDisabled\\"b1\\"openGLMode\\"b1\\"sampleCoverageInvert\\"b1\\"private5\\"b1\\"vertexAmplificationMode\\"b1\\"twoSideEnabled\\"b1\\"pointSizeOutputVS\\"b1\\"pointCoordLowerLeft\\"b1\\"pointSmoothEnabled\\"b1\\"clipDistanceEnableMask\\"b8\\"alphaTestFunc\\"b3\\"alphaTestEnabled\\"b1\\"logicOp\\"b4\\"logicOpEnabled\\"b1\\"forceResourceIndex\\"b1\\"forceSoftwareVertexFetch\\"b1\\"objectThreadgroupSizeIsMultipleOfThreadExecutionWidth\\"b1\\"meshThreadgroupSizeIsMultipleOfThreadExecutionWidth\\"b1\\"internalPipeline\\"b1\\"private9\\"b6})\\"vertexDepthCompareClampMask\\"I\\"fragmentDepthCompareClampMask\\"I\\"resourceIndex\\"Q\\"label\\"@\\"NSString\\"\\"vertexFunction\\"@\\"<MTLFunction>\\"\\"fragmentFunction\\"@\\"<MTLFunction>\\"\\"vertexDescriptor\\"@\\"MTLVertexDescriptorInternal\\"\\"objectFunction\\"@\\"<MTLFunction>\\"\\"meshFunction\\"@\\"<MTLFunction>\\"\\"objectThreadsPerThreadgroup_DO_NOT_USE_WILL_BE_REMOVED\\"{?=\\"width\\"Q\\"height\\"Q\\"depth\\"Q}\\"meshThreadsPerThreadgroup_DO_NOT_USE_WILL_BE_REMOVED\\"{?=\\"width\\"Q\\"height\\"Q\\"depth\\"Q}\\"maxPipelineChildren\\"{?=\\"width\\"Q\\"height\\"Q\\"depth\\"Q}\\"pipelineMemoryLength\\"Q\\"objectBuffers\\"@\\"MTLPipelineBufferDescriptorArrayInternal\\"\\"meshBuffers\\"@\\"MTLPipelineBufferDescriptorArrayInternal\\"\\"maxTotalThreadsPerObjectThreadgroup\\"Q\\"maxTotalThreadsPerMeshThreadgroup\\"Q\\"vertexBuffers\\"@\\"MTLPipelineBufferDescriptorArrayInternal\\"\\"fragmentBuffers\\"@\\"MTLPipelineBufferDescriptorArrayInternal\\"\\"driverCompilerOptions\\"@\\"NSDictionary\\"\\"gpuCompilerSPIOptions\\"@\\"NSDictionary\\"\\"pipelineLibrary\\"@\\"<MTLPipelineLibrary>\\"\\"pad0\\"^v\\"pad1\\"^v\\"pluginData\\"@\\"NSDictionary\\"\\"needsCustomBorderColorSamplers\\"c\\"maxVertexAmplificationCount\\"I\\"binaryArchives\\"@\\"NSArray\\"\\"compilerTimeoutInSeconds\\"Q\\"vertexLinkedFunctions\\"@\\"MTLLinkedFunctions\\"\\"fragmentLinkedFunctions\\"@\\"MTLLinkedFunctions\\"\\"objectLinkedFunctions\\"@\\"MTLLinkedFunctions\\"\\"meshLinkedFunctions\\"@\\"MTLLinkedFunctions\\"\\"vertexPreloadedLibraries\\"@\\"NSArray\\"\\"fragmentPreloadedLibraries\\"@\\"NSArray\\"\\"objectPreloadedLibraries\\"@\\"NSArray\\"\\"meshPreloadedLibraries\\"@\\"NSArray\\"\\"maxVertexStackCallDepth\\"Q\\"maxFragmentStackCallDepth\\"Q\\"supportAddingVertexBinaryFunctions\\"c\\"supportAddingFragmentBinaryFunctions\\"c\\"maxMeshStackCallDepth\\"Q\\"maxObjectStackCallDepth\\"Q\\"supportAddingMeshBinaryFunctions\\"c\\"supportAddingObjectBinaryFunctions\\"c\\"profileControl\\"@\\"MTLProfileControl\\"\\"explicitVisibilityGroupID\\"I\\"maxAccelerationStructureTraversalDepth\\"Q\\"requiredThreadsPerObjectThreadgroup\\"{?=\\"width\\"Q\\"height\\"Q\\"depth\\"Q}\\"requiredThreadsPerMeshThreadgroup\\"{?=\\"width\\"Q\\"height\\"Q\\"depth\\"Q}\\"name\\"@\\"NSString\\"\\"colorAttachmentMappingState\\"q\\"fragmentGlobalConstantsTag\\"Q\\"vertexGlobalConstantsTag\\"Q\\"meshGlobalConstantsTag\\"Q\\"objectGlobalConstantsTag\\"Q\\"tileGlobalConstantsTag\\"Q}"\n#define GG_COLOR_ENCODING "{MTLRenderPipelineAttachmentDescriptorPrivate=\\"\\"(?=\\"\\"{?=\\"blendingEnabled\\"b2\\"rgbBlendOperation\\"b3\\"alphaBlendOperation\\"b3\\"sourceRGBBlendFactor\\"b5\\"sourceAlphaBlendFactor\\"b5\\"destinationRGBBlendFactor\\"b5\\"destinationAlphaBlendFactor\\"b5\\"writeMask\\"b5\\"logicOpEnabled\\"b1\\"logicOp\\"b4\\"pixelFormat\\"b22}\\"\\"{?=\\"bits\\"Q})}"\n#define GG_C_BLENDINGENABLED_BIT 0u\n#define GG_C_BLENDINGENABLED_WIDTH 2u\n#define GG_C_RGBBLENDOPERATION_BIT 2u\n#define GG_C_RGBBLENDOPERATION_WIDTH 3u\n#define GG_C_ALPHABLENDOPERATION_BIT 5u\n#define GG_C_ALPHABLENDOPERATION_WIDTH 3u\n#define GG_C_SOURCERGBBLENDFACTOR_BIT 8u\n#define GG_C_SOURCERGBBLENDFACTOR_WIDTH 5u\n#define GG_C_SOURCEALPHABLENDFACTOR_BIT 13u\n#define GG_C_SOURCEALPHABLENDFACTOR_WIDTH 5u\n#define GG_C_DESTINATIONRGBBLENDFACTOR_BIT 18u\n#define GG_C_DESTINATIONRGBBLENDFACTOR_WIDTH 5u\n#define GG_C_DESTINATIONALPHABLENDFACTOR_BIT 23u\n#define GG_C_DESTINATIONALPHABLENDFACTOR_WIDTH 5u\n#define GG_C_WRITEMASK_BIT 32u\n#define GG_C_WRITEMASK_WIDTH 5u\n#define GG_C_LOGICOPENABLED_BIT 37u\n#define GG_C_LOGICOPENABLED_WIDTH 1u\n#define GG_C_LOGICOP_BIT 38u\n#define GG_C_LOGICOP_WIDTH 4u\n#define GG_C_PIXELFORMAT_BIT 42u\n#define GG_C_PIXELFORMAT_WIDTH 22u\n#endif\n', 'convert.h': '#ifndef GG_ABI_CONVERT_H\n#define GG_ABI_CONVERT_H\n#include "profile.h"\n#include <stdbool.h>\n#include <string.h>\nstatic inline uint64_t gg_get64(const void *p){uint64_t x;memcpy(&x,p,8);return x;}\nstatic inline void gg_put64(void *p,uint64_t x){memcpy(p,&x,8);}\n// Exact historical field relocation for the measured profile. All unrelated\n// callers retain the native object. No invented selectors or OS spoof.\nstatic inline bool gg_render_convert(void *dst,size_t nd,const void *src,size_t ns){\n if(!dst||!src||nd!=GG_OLD_SIZE||ns!=GG_NEW_SIZE||dst==src)return false;\n const unsigned char *s=src;unsigned char *d=dst;\n memcpy(d,s,GG_PREFIX);\n memcpy(d+GG_PREFIX,s+GG_RESUME,GG_OLD_SIZE-GG_PREFIX);\n uint64_t flags=gg_get64(s+GG_NEW_FLAGS);\n uint64_t legacy=((flags>>4)<<2)|((flags&12)?2u:0u)|((flags&3)?1u:0u);\n gg_put64(d+GG_OLD_FLAGS,legacy);return true;\n}\nstatic inline uint64_t gg_bits(uint64_t a,unsigned bit,unsigned width){return (a>>bit)&((UINT64_C(1)<<width)-1);}\n#define GG_GET(x,n) gg_bits(x, GG_C_##n##_BIT,GG_C_##n##_WIDTH)\n// Color mapping reproduces the observed historical packed descriptor only for\n// admitted values. An enabled logic operation / extended write mask is refused,\n// not silently dropped or replaced with a fake object.\nstatic inline bool gg_color_convert(void *dst,size_t nd,const void *src,size_t ns,bool blend){\n if(!dst||!src||nd!=8||ns!=GG_COLOR_SIZE||dst==src)return false;\n uint64_t a=gg_get64(src), mask=GG_GET(a,WRITEMASK);\n if(GG_GET(a,LOGICOPENABLED)||mask>15)return false;\n uint64_t v=(blend?1u:0u)|\n (GG_GET(a,RGBBLENDOPERATION)<<1)|(GG_GET(a,ALPHABLENDOPERATION)<<4)|\n (GG_GET(a,SOURCERGBBLENDFACTOR)<<7)|(GG_GET(a,SOURCEALPHABLENDFACTOR)<<12)|\n (GG_GET(a,DESTINATIONRGBBLENDFACTOR)<<17)|(GG_GET(a,DESTINATIONALPHABLENDFACTOR)<<22)|\n (mask<<27)|(GG_GET(a,PIXELFORMAT)<<36);\n gg_put64(dst,v);return true;\n}\n#endif\n', 'adapter.m': '// Golden Gate: independent HAO-owned ABI adapter, private candidate.\n// R4: this library remains inert until its HAO ingress calls prepare. No OS spoof.\n// Activate only via a verified graphics-demand ingress, before a GPU client.\n#include <stddef.h>\n#include <stdint.h>\n#import <objc/runtime.h>\n#import <objc/message.h>\n#include <dlfcn.h>\n#include <mach-o/loader.h>\n#include <mach/machine.h>\n#include <pthread.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include "convert.h"\n#include "diag.h"\n#include <stdatomic.h>\n#include <inttypes.h>\n#define PUB __attribute__((visibility("default")))\nstatic const unsigned char metal_uuid[16]={0x48,0xf1,0x71,0xcd,0xfa,0xce,0x36,0xbc,0xb4,0x93,0x35,0xd0,0x97,0x29,0x95,0x2e};\nstatic const unsigned char intel_uuid[16]={0xd5,0xce,0x00,0x08,0xca,0xe6,0x34,0xe9,0x90,0xe3,0x7f,0x28,0xf9,0x89,0xa2,0xcb};\nstatic const unsigned char nvidia_uuid[16]={0x8e,0xca,0x20,0xa6,0xe8,0xbc,0x35,0x89,0xa3,0x28,0xdc,0x87,0xb4,0x62,0xf4,0xbc};\nstatic const char *metal_path="/System/Library/Frameworks/Metal.framework/Versions/A/Metal";\nstatic const char *intel_path="/System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver";\nstatic const char *nvidia_path="/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver";\nstatic pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;\nstatic IMP render_orig,color_orig;static ptrdiff_t render_off,color_off;static int ready;static char render_key,color_key;\nstatic void report(const char *s){gg_diag("GG_E_R4_ABI %s",s);}\nstatic bool uuid_at(const struct mach_header_64 *h,const unsigned char *want){\n if(!h||h->magic!=MH_MAGIC_64||h->cputype!=CPU_TYPE_X86_64||h->ncmds>4096||h->sizeofcmds>1048576)return false;\n const unsigned char *p=(const void *)(h+1),*end=p+h->sizeofcmds;\n for(uint32_t i=0;i<h->ncmds;i++){if((size_t)(end-p)<8)return false;const struct load_command *lc=(const void*)p;if(lc->cmdsize<8||lc->cmdsize>(size_t)(end-p))return false;if(lc->cmd==LC_UUID&&lc->cmdsize>=sizeof(struct uuid_command))return !memcmp(((const struct uuid_command*)lc)->uuid,want,16);p+=lc->cmdsize;}return false;\n}\nstatic const char *basename_of(const char *s){const char *q=s?strrchr(s,\'/\'):NULL;return q?q+1:(s?s:"");}\nstatic bool owner(const void *p,const char *path,const unsigned char *uuid){\n Dl_info d={0};return p&&dladdr(p,&d)&&d.dli_fname&&!strcmp(basename_of(d.dli_fname),basename_of(path))&&uuid_at(d.dli_fbase,uuid);\n}\nstatic void caller_report(const char *stage,const void *ra){\n Dl_info d={0};if(dladdr(ra,&d)&&d.dli_fname&&d.dli_fbase)\n  gg_diag("GG_E_R4_ABI %s caller=%s offset=0x%" PRIxPTR,stage,basename_of(d.dli_fname),(uintptr_t)ra-(uintptr_t)d.dli_fbase);\n else gg_diag("GG_E_R4_ABI %s caller=unknown",stage);\n}\nstatic bool legacy(const void *p){return owner(p,intel_path,intel_uuid)||owner(p,nvidia_path,nvidia_uuid);}\nstatic bool pointer_method(Method m,const char *tag){\n if(!m||method_getNumberOfArguments(m)!=2)return false;char *r=method_copyReturnType(m),*a=method_copyArgumentType(m,0),*b=method_copyArgumentType(m,1);\n bool ok=r&&a&&b&&!strcmp(a,"@")&&!strcmp(b,":")&&(!strcmp(r,"^v")||(!strncmp(r,"^{",2)&&!strncmp(r+2,tag,strlen(tag))&&(r[2+strlen(tag)]==\'=\'||r[2+strlen(tag)]==\'}\')));free(r);free(a);free(b);return ok;\n}\nstatic bool actual_layout(const char *cls,const char *encoding,const char *tag,size_t size,Method *m,ptrdiff_t *offset){\n Class c=objc_lookUpClass(cls);if(!c){gg_diag("GG_E_R4_ABI PROFILE_WAIT class=%s",cls);return false;}\n Ivar v=class_getInstanceVariable(c,"_private");\n if(!v||!ivar_getTypeEncoding(v)){gg_diag("GG_E_R4_ABI PROFILE_REFUSED no ivar class=%s",cls);return false;}\n if(strcmp(ivar_getTypeEncoding(v),encoding)){gg_diag("GG_E_R4_ABI PROFILE_REFUSED encoding class=%s",cls);return false;}\n ptrdiff_t o=ivar_getOffset(v);size_t instance=class_getInstanceSize(c);\n if(o<0||(size_t)o>instance||instance-(size_t)o!=size){gg_diag("GG_E_R4_ABI PROFILE_REFUSED size class=%s offset=%td size=%zu expected=%zu",cls,o,instance,size);return false;}\n Method mm=class_getInstanceMethod(c,sel_registerName("_descriptorPrivate"));\n if(!pointer_method(mm,tag)){gg_diag("GG_E_R4_ABI PROFILE_REFUSED method encoding class=%s",cls);return false;}\n if(!owner((void*)method_getImplementation(mm),metal_path,metal_uuid)){caller_report("PROFILE_REFUSED IMP owner",(void*)method_getImplementation(mm));return false;}\n unsigned n=0;Method *list=class_copyMethodList(c,&n);bool own=false;for(unsigned i=0;i<n;i++)if(list[i]==mm)own=true;free(list);\n if(!own){gg_diag("GG_E_R4_ABI PROFILE_REFUSED inherited class=%s",cls);return false;}\n *m=mm;*offset=o;gg_diag("GG_E_R4_ABI PROFILE_OK class=%s offset=%td size=%zu",cls,o,size);return true;\n}\nstatic void *storage(id obj,const void *key,size_t size){\n id d=objc_getAssociatedObject(obj,key);\n if(!d){\n  Class cls=objc_lookUpClass("NSMutableData");if(!cls)return NULL;\n  id a=((id(*)(id,SEL))objc_msgSend)((id)cls,sel_registerName("alloc"));if(!a)return NULL;\n  d=((id(*)(id,SEL,size_t))objc_msgSend)(a,sel_registerName("initWithLength:"),size);if(!d)return NULL;\n  objc_setAssociatedObject(obj,key,d,OBJC_ASSOCIATION_RETAIN_NONATOMIC);\n  ((void(*)(id,SEL))objc_msgSend)(d,sel_registerName("release"));\n  d=objc_getAssociatedObject(obj,key);\n }\n if(!d||((size_t(*)(id,SEL))objc_msgSend)(d,sel_registerName("length"))!=size)return NULL;\n return ((void *(*)(id,SEL))objc_msgSend)(d,sel_registerName("mutableBytes"));\n}\nstatic _Atomic unsigned other_render,legacy_render,other_color,legacy_color;\nstatic void *render_hook(id self,SEL cmd){\n const void *ra=__builtin_return_address(0);\n void *p=((void *(*)(id,SEL))render_orig)(self,cmd);\n if(!legacy(ra)){if(atomic_fetch_add(&other_render,1)<3)caller_report("RENDER_NATIVE_UNCHANGED",ra);return p;}\n unsigned n=atomic_fetch_add(&legacy_render,1);if(n<8)caller_report("RENDER_LEGACY_ENTER",ra);\n if(!p||p!=(unsigned char*)self+render_off){report("REFUSED unexpected render private pointer");return p;}\n // Verify the live object that the old driver will read; never invent layouts.\n // Do not dereference a raw pointer as an ObjC object. Obtain the actual getter result first.\n SEL vdsel=sel_registerName("vertexDescriptor");Method vdmethod=class_getInstanceMethod(object_getClass(self),vdsel);\n char *type=vdmethod?method_copyReturnType(vdmethod):NULL;\n bool good=vdmethod&&method_getNumberOfArguments(vdmethod)==2&&type&&type[0]==\'@\'&&owner((void*)method_getImplementation(vdmethod),metal_path,metal_uuid);free(type);\n if(!good){report("REFUSED vertexDescriptor getter contract");return p;}\n id vd=((id(*)(id,SEL))objc_msgSend)(self,vdsel);\n uintptr_t actual=(uintptr_t)gg_get64((const unsigned char*)p+GG_NEW_VERTEX_DESCRIPTOR);\n if(actual!=(uintptr_t)vd){report("REFUSED actual vertexDescriptor does not match native field");return p;}\n if(vd&&!class_getInstanceMethod(object_getClass(vd),sel_registerName("layouts"))){report("REFUSED native vertexDescriptor lacks layouts");return p;}\n pthread_mutex_lock(&lock);\n if(!ready){pthread_mutex_unlock(&lock);report("REFUSED incomplete adapter activation");return p;}\n void *out=storage(self,&render_key,GG_OLD_SIZE);bool ok=out&&gg_render_convert(out,GG_OLD_SIZE,p,GG_NEW_SIZE)&&gg_get64((unsigned char*)out+GG_OLD_VERTEX_DESCRIPTOR)==actual;\n pthread_mutex_unlock(&lock);\n if(!ok){report("REFUSED render conversion or receiver validation");return p;}\n if(n<8)gg_diag("GG_E_R4_ABI RENDER_CONVERTED receiver=%s native=0x110 legacy=0x100",vd?class_getName(object_getClass(vd)):"nil");\n return out;\n}\nstatic void *color_hook(id self,SEL cmd){const void *ra=__builtin_return_address(0);void *p=((void *(*)(id,SEL))color_orig)(self,cmd);if(!legacy(ra)){if(atomic_fetch_add(&other_color,1)<2)caller_report("COLOR_NATIVE_UNCHANGED",ra);return p;}unsigned n=atomic_fetch_add(&legacy_color,1);if(n<4)caller_report("COLOR_LEGACY_ENTER",ra);if(!p||p!=(unsigned char*)self+color_off){report("REFUSED unexpected color private pointer");return p;}\n bool b=((BOOL(*)(id,SEL))objc_msgSend)(self,sel_registerName("isBlendingEnabled"))!=0;\n uint64_t converted=0;if(!gg_color_convert(&converted,8,p,GG_COLOR_SIZE,b)){report("REFUSED unsupported color field value");return p;}\n pthread_mutex_lock(&lock);void *out=ready?storage(self,&color_key,8):NULL;if(out)memcpy(out,&converted,8);pthread_mutex_unlock(&lock);if(out&&n<4)report("COLOR_CONVERTED");return out?out:p;\n}\nPUB int gg_metal_abi_status(void){pthread_mutex_lock(&lock);int r=ready;pthread_mutex_unlock(&lock);return r;}\nPUB int gg_metal_abi_prepare(void){\n pthread_mutex_lock(&lock);if(ready){pthread_mutex_unlock(&lock);return 1;}\n Method a=NULL,b=NULL;ptrdiff_t ao=0,bo=0;bool render_ok=actual_layout("MTLRenderPipelineDescriptorInternal",GG_RENDER_ENCODING,"MTLRenderPipelineDescriptorPrivate",GG_NEW_SIZE,&a,&ao);\n bool color_ok=actual_layout("MTLRenderPipelineColorAttachmentDescriptorInternal",GG_COLOR_ENCODING,"MTLRenderPipelineAttachmentDescriptorPrivate",GG_COLOR_SIZE,&b,&bo);\n bool ok=render_ok&&color_ok;\n if(ok){Class c=objc_lookUpClass("MTLRenderPipelineColorAttachmentDescriptorInternal");Method m=class_getInstanceMethod(c,sel_registerName("isBlendingEnabled"));char *t=m?method_copyReturnType(m):NULL;ok=m&&method_getNumberOfArguments(m)==2&&t&&(!strcmp(t,"c")||!strcmp(t,"B"))&&owner((void*)method_getImplementation(m),metal_path,metal_uuid);free(t);}\n if(!ok){pthread_mutex_unlock(&lock);gg_diag("GG_E_R4_ABI REFUSED pair admission render=%d color=%d",(int)render_ok,(int)color_ok);return 0;}\n render_orig=method_getImplementation(a);color_orig=method_getImplementation(b);render_off=ao;color_off=bo;\n IMP olda=method_setImplementation(a,(IMP)render_hook);if(olda!=render_orig){method_setImplementation(a,olda);pthread_mutex_unlock(&lock);report("REFUSED concurrent render hook");return 0;}\n IMP oldb=method_setImplementation(b,(IMP)color_hook);if(oldb!=color_orig){method_setImplementation(b,oldb);method_setImplementation(a,render_orig);pthread_mutex_unlock(&lock);report("REFUSED concurrent color hook");return 0;}\n ready=1;pthread_mutex_unlock(&lock);report("PREPARED exact descriptor ABI; legacy callers only");return 1;\n}\n', 'gate4.c': '\n#include <dlfcn.h>\n#include <mach-o/dyld.h>\n#include <mach-o/loader.h>\n#include <mach/machine.h>\n#include <os/log.h>\n#include <pthread.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n#include "gg_ws_profile.h"\n#include "diag.h"\n#include "retry.h"\nextern int gg_metal_abi_prepare(void);\nextern int gg_metal_abi_status(void);\nstatic pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;\nstatic unsigned attempts;\nstatic void marker(const char *s){gg_diag("GG_E_R4_NATIVE %s",s);}\nstatic int match_main(void){\n    const struct mach_header_64 *h=(const void*)_dyld_get_image_header(0);\n    const char *path=_dyld_get_image_name(0);\n    if(!h||!path||strcmp(path,GG_WS_PATH)||h->magic!=MH_MAGIC_64||\n       h->cputype!=CPU_TYPE_X86_64||h->ncmds>4096||h->sizeofcmds>1048576)return 0;\n    const unsigned char *p=(const void*)(h+1),*end=p+h->sizeofcmds;\n    for(uint32_t i=0;i<h->ncmds;i++){\n        if((size_t)(end-p)<8)return 0;\n        const struct load_command *lc=(const void*)p;\n        if(lc->cmdsize<8||lc->cmdsize>(size_t)(end-p))return 0;\n        if(lc->cmd==LC_UUID&&lc->cmdsize>=sizeof(struct uuid_command))\n            return !memcmp(((const struct uuid_command*)lc)->uuid,gg_ws_uuid,16);\n        p+=lc->cmdsize;\n    }\n    return 0;\n}\n// Explicit Metal and Foundation dependencies are required in the linked image.\n// Constructor follows dependency initialization. R3 SLXServer ingress remains a bounded retry.\nstatic void prepare(const char *route){\n    gg_diag("GG_E_R4_NATIVE ingress=%s",route);\n    if(!match_main()){marker("REFUSED main identity mismatch");return;}\n    if(pthread_mutex_trylock(&lock)!=0){marker("DEFER reentrant prepare");return;}\n    enum gg_retry_action action=gg_retry_next(gg_metal_abi_status(),&attempts);\n    if(action==GG_READY){marker("ALREADY_PREPARED");pthread_mutex_unlock(&lock);return;}\n    if(action==GG_EXHAUSTED){marker("REFUSED retry bound");pthread_mutex_unlock(&lock);return;}\n    if(gg_metal_abi_prepare()&&gg_metal_abi_status()==1)marker("PREPARED before native graphics");\n    else marker("REFUSED profile not admitted; original calls retained");\n    pthread_mutex_unlock(&lock);\n}\n__attribute__((constructor)) static void gg_initial_ingress(void){prepare("dependency-constructor");}\n__attribute__((visibility("hidden"))) void gg_native_prepare(void){prepare("SLXServer");}\n\nextern void SLXServer(void);\nextern void gg_slx_trampoline(void);\n__attribute__((used,section("__DATA,__interpose")))\nstatic const struct { const void *replacement; const void *original; } gg_interpose[]={\n    {(const void *)gg_slx_trampoline,(const void *)SLXServer}\n};\n', 'diag.h': '#ifndef GG_R4_DIAG_H\n#define GG_R4_DIAG_H\n#include <stdint.h>\n#include <stdio.h>\n#include <stdarg.h>\n#include <os/log.h>\n#include <pthread.h>\n// Standard v5 crash-info format, see Crashpad\'s crashreporterclient.proctype.\n// This is annotation only, not a crash handler. No signal interception or file writes.\nstatic char gg_diag_buffer[3072];\nstatic pthread_mutex_t gg_diag_lock=PTHREAD_MUTEX_INITIALIZER;\nstatic struct { uint64_t version; const char *message; uint64_t signature,backtrace;\n    const char *message2; uint64_t thread,dialog_mode,abort_cause; }\n    gg_crash_info __attribute__((used,section("__DATA,__crash_info"))) = {5,gg_diag_buffer,0,0,0,0,0,0};\nstatic size_t gg_diag_used;\nstatic unsigned gg_diag_count;\nstatic void gg_diag(const char *fmt,...) {\n    char line[384]; va_list ap;va_start(ap,fmt);vsnprintf(line,sizeof line,fmt,ap);va_end(ap);\n    pthread_mutex_lock(&gg_diag_lock);\n    if(gg_diag_count<48){\n        gg_diag_count++;\n        if(gg_diag_used<sizeof gg_diag_buffer-1){\n            size_t avail=sizeof gg_diag_buffer-gg_diag_used;\n            int n=snprintf(gg_diag_buffer+gg_diag_used,avail,"%s\\n",line);\n            if(n>0)gg_diag_used+=(size_t)n<avail?(size_t)n:avail-1;\n        }\n        os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_DEFAULT,"%{public}s",line);\n        fprintf(stderr,"%s\\n",line);\n    }\n    pthread_mutex_unlock(&gg_diag_lock);\n}\n#endif\n', 'retry.h': '#ifndef GG_R4_RETRY_H\n#define GG_R4_RETRY_H\n// Caller serializes access; success never consumes another attempt.\nenum gg_retry_action { GG_READY, GG_TRY, GG_EXHAUSTED };\nstatic inline enum gg_retry_action gg_retry_next(int ready,unsigned *attempts){\n    if(ready==1)return GG_READY;\n    if(*attempts>=2)return GG_EXHAUSTED;\n    ++*attempts;return GG_TRY;\n}\n#endif\n', 'test-retry.c': '#include "retry.h"\n#include <assert.h>\n#include <stdio.h>\nint main(void){\n unsigned n=0;\n assert(gg_retry_next(0,&n)==GG_TRY&&n==1);\n assert(gg_retry_next(0,&n)==GG_TRY&&n==2);\n assert(gg_retry_next(0,&n)==GG_EXHAUSTED&&n==2);\n assert(gg_retry_next(1,&n)==GG_READY&&n==2);\n n=0;assert(gg_retry_next(1,&n)==GG_READY&&n==0);\n n=1;assert(gg_retry_next(1,&n)==GG_READY&&n==1);\n puts("GG R4 retry gate 6/6 PASS");return 0;\n}\n', 'trampoline.s': '\n.section __TEXT,__text,regular,pure_instructions\n.globl _gg_slx_trampoline\n.private_extern _gg_slx_trampoline\n.p2align 4\n_gg_slx_trampoline:\n    pushq %rax\n    pushq %rdi\n    pushq %rsi\n    pushq %rdx\n    pushq %rcx\n    pushq %r8\n    pushq %r9\n    pushq %r10\n    pushq %r11\n    subq $128, %rsp\n    movdqu %xmm0, 0(%rsp)\n    movdqu %xmm1, 16(%rsp)\n    movdqu %xmm2, 32(%rsp)\n    movdqu %xmm3, 48(%rsp)\n    movdqu %xmm4, 64(%rsp)\n    movdqu %xmm5, 80(%rsp)\n    movdqu %xmm6, 96(%rsp)\n    movdqu %xmm7, 112(%rsp)\n    callq _gg_native_prepare\n    movdqu 0(%rsp), %xmm0\n    movdqu 16(%rsp), %xmm1\n    movdqu 32(%rsp), %xmm2\n    movdqu 48(%rsp), %xmm3\n    movdqu 64(%rsp), %xmm4\n    movdqu 80(%rsp), %xmm5\n    movdqu 96(%rsp), %xmm6\n    movdqu 112(%rsp), %xmm7\n    addq $128, %rsp\n    popq %r11\n    popq %r10\n    popq %r9\n    popq %r8\n    popq %rcx\n    popq %rdx\n    popq %rsi\n    popq %rdi\n    popq %rax\n    jmpq *_SLXServer@GOTPCREL(%rip)\n', 'skylight_stub.c': 'void SLXServer(void){}\n'}
+
+def need(ok,message):
+    if not ok: raise RuntimeError(message)
+
+def say(*a): print('GG',*a,flush=True)
+
+def uuid(row): return str(row.get('APFSVolumeUUID') or row.get('VolumeUUID') or '').upper()
+
+def dev(s):
+    s=str(s).removeprefix('/dev/');need(re.fullmatch(r'disk\d+(s\d+)*',s),'Identificator invalid: '+s);return s
+
+def sha(p):
+    h=hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for b in iter(lambda:f.read(4<<20),b''): h.update(b)
+    return h.hexdigest()
+
+def dump(p,x):
+    p.write_text(json.dumps(x,indent=2,ensure_ascii=False,default=str)+'\n')
+
+def safe(root,rel):
+    q=PurePosixPath(rel);need(not q.is_absolute() and q.parts and '..' not in q.parts,'Cale nesigura: '+str(rel))
+    p=root; ds=root.stat().st_dev
+    for part in q.parts:
+        p=p/part;s=p.lstat()
+        need(not stat.S_ISLNK(s.st_mode) and s.st_dev==ds,'Link / alt volum: '+str(rel))
+    return p
+
+def readonly(p): return bool(os.statvfs(p).f_flag & getattr(os,'ST_RDONLY',1))
+
+# Python's os.listxattr/os.getxattr are not exposed by Darwin CPython.
+# Apple's xattr(1) supports -s (no symlink following), -p, and -x (hex).
+# Keep all bytes, including NULs and zero-length attributes. Any error is fatal.
+def darwin_xattrs(run,p):
+    names=run('/usr/bin/xattr','-s',p).decode('utf-8','strict').splitlines()
+    need(len(names)==len(set(names)),'Duplicate xattr names')
+    values={}
+    for name in sorted(names):
+        need(name and not name.startswith('-') and not re.search(r'[\x00-\x20\x7f]',name),'Unsupported xattr name: '+repr(name))
+        raw=run('/usr/bin/xattr','-p','-s','-x',name,p).decode('ascii','strict')
+        try: values[name]=bytes.fromhex(raw).hex()
+        except ValueError as exc:raise RuntimeError('Invalid hex xattr value: '+name) from exc
+    return values
+
+def darwin_acl(run,p):
+    # ls first line includes name/timestamps. Compare ACL entries only.
+    raw=run('/bin/ls','-lde',p).decode('utf-8','strict')
+    return [line.strip() for line in raw.splitlines()[1:] if re.match(r'^\s*\d+:\s',line)]
+
+
+def info_meta(p,with_hash=False):
+    st=p.lstat()
+    typ='dir' if stat.S_ISDIR(st.st_mode) else 'file' if stat.S_ISREG(st.st_mode) else 'other'
+    need(typ!='other','Tip neasteptat: '+str(p))
+    out={'type':typ,'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid,'flags':getattr(st,'st_flags',0)}
+    if typ=='file':
+        out.update(nlink=st.st_nlink,bytes=st.st_size)
+        if with_hash:out['sha256']=sha(p)
+    return out
+
+def select(apfs,info,host):
+    # Match the APFS contents and external physical parent, not the historic BSD name.
+    candidates=[]
+    for c in apfs.get('Containers',[]):
+        if str(c.get('APFSContainerUUID','')).upper()!=CONTAINER:continue
+        vs=c.get('Volumes',[]); s=[v for v in vs if uuid(v)==SYS and 'System' in v.get('Roles',[])]; d=[v for v in vs if uuid(v)==DATA and 'Data' in v.get('Roles',[])]
+        if len(s)!=1 or len(d)!=1:continue
+        stores=c.get('PhysicalStores',[])
+        if len(stores)!=1:continue
+        part=dev(stores[0]['DeviceIdentifier']);m=re.fullmatch(r'(disk\d+)s\d+',part)
+        if not m:continue
+        whole=m.group(1); w=info(whole); cref=dev(c['ContainerReference'])
+        if w.get('WholeDisk') is not True or w.get('Internal') is not False or w.get('VirtualOrPhysical')!='Physical':continue
+        if cref==host.get('APFSContainerReference') or whole==host.get('ParentWholeDisk'):continue
+        sd,dd=dev(s[0]['DeviceIdentifier']),dev(d[0]['DeviceIdentifier'])
+        need(all(re.fullmatch(re.escape(cref)+r's\d+',v) for v in (sd,dd)),'Rol APFS in afara containerului')
+        candidates.append({'container':cref,'container_uuid':CONTAINER,'whole':whole,'part':part,'gpt_uuid':stores[0].get('DiskUUID'),'system':sd,'data':dd,'whole_info':w,'volumes':vs})
+    need(len(candidates)==1,'Build E extern fizic neidentificat unic: '+str(len(candidates)))
+    return candidates[0]
+
+
+# Only thin, x86_64 Mach-O files are admitted for the surgical HAO dependency edit.
+LOADS={0xc,0x80000018,0x8000001f,0x20,0x80000023}
+def inspect_macho(b):
+    need(len(b)>=32 and b[:4]==b'\xcf\xfa\xed\xfe','Mach-O64 thin required')
+    _,cpu,sub,ft,n,sz,flags,res=struct.unpack_from('<8I',b)
+    need(cpu==0x1000007 and 0<n<4096 and 32+sz<=len(b),'Mach-O header invalid')
+    end=32+sz;p=32;deps=[];sections={};first=len(b);uid=None;cmds=[]
+    for i in range(n):
+        need(p+8<=end,'LC truncated')
+        cmd,s=struct.unpack_from('<II',b,p)
+        need(s>=8 and s%8==0 and p+s<=end,'LC malformed')
+        q=b[p:p+s];cmds.append((cmd,q))
+        if cmd in LOADS or cmd==0xd:
+            need(s>=24,'Dylib LC truncated')
+            no=struct.unpack_from('<I',q,8)[0];need(24<=no<s and b'\0' in q[no:],'Dylib name malformed')
+            path=q[no:].split(b'\0',1)[0].decode('utf-8')
+            if cmd in LOADS:deps.append(path)
+        if cmd==0x1b:
+            need(s==24 and uid is None,'LC_UUID invalid');uid=q[8:24].hex()
+        if cmd==0x19:
+            need(s>=72,'segment truncated');sn=q[8:24].split(b'\0',1)[0].decode('ascii')
+            va,vs,fo,fs,mp,ip,ns,fl=struct.unpack_from('<4Q4I',q,24)
+            need(ns<65536 and 72+80*ns<=s,'section list invalid')
+            for j in range(ns):
+                z=q[72+80*j:72+80*(j+1)];sec=z[:16].split(b'\0',1)[0].decode('ascii')
+                seg=z[16:32].split(b'\0',1)[0].decode('ascii')
+                addr,size,off,al,ro,rn,flags,r1,r2,r3=struct.unpack_from('<QQ8I',z,32)
+                if size and (flags&255) not in (1,0xc,0x12):
+                    need(off>=end and off+size<=len(b),'section overlaps header or EOF: '+seg+','+sec)
+                    first=min(first,off);sections[(seg,sec)]=hashlib.sha256(b[off:off+size]).hexdigest()
+        p+=s
+    need(p==end and uid,'load commands not exhausted or no UUID')
+    return {'uuid':uid,'filetype':ft,'ncmds':n,'sizeofcmds':sz,'header_end':end,'first_section':first,'deps':deps,'sections':sections,'commands':cmds}
+def add_dependency(b,path):
+    x=inspect_macho(b);need(x['filetype']==6,'Not a dylib')
+    need(path not in x['deps'],'Dependency already exists')
+    raw=path.encode()+b'\0';n=(24+len(raw)+7)&~7
+    q=struct.pack('<6I',0xc,n,24,0,0,0)+raw+b'\0'*(n-24-len(raw))
+    end=x['header_end']
+    need(end+n<=x['first_section'] and b[end:end+n]==b'\0'*n,'No verified zero header padding for HAO dependency')
+    out=bytearray(b);struct.pack_into('<II',out,16,x['ncmds']+1,x['sizeofcmds']+n);out[end:end+n]=q
+    y=inspect_macho(out)
+    need(y['deps']==x['deps']+[path] and y['sections']==x['sections'] and y['uuid']==x['uuid'],'Unexpected Mach-O delta')
+    need(y['commands'][:-1]==x['commands'],'Original load commands changed')
+    return bytes(out)
+def sections_equal(a,b):
+    # codesign may rewrite the signature and LINKEDIT bookkeeping, not mapped sections.
+    return a['sections']==b['sections'] and a['uuid']==b['uuid']
+
+
+def x86_slice(b):
+    if b[:4]==b'\xcf\xfa\xed\xfe':return b
+    kinds={b'\xca\xfe\xba\xbe':('>',20,False),b'\xbe\xba\xfe\xca':('<',20,False),
+           b'\xca\xfe\xba\xbf':('>',32,True),b'\xbf\xba\xfe\xca':('<',32,True)}
+    need(b[:4] in kinds and len(b)>=8,'WindowServer Mach-O format unknown')
+    endian,es,fat64=kinds[b[:4]];n=struct.unpack_from(endian+'I',b,4)[0]
+    need(0<n<=64 and 8+n*es<=len(b),'Fat header malformed')
+    rows=[]
+    for i in range(n):
+        cpu,sub,off,sz,*rest=struct.unpack_from(endian+('IIQQII' if fat64 else 'IIIII'),b,8+i*es)
+        if cpu==0x1000007:
+            need(off>=8+n*es and sz>=32 and off+sz<=len(b),'x86 slice out of range')
+            rows.append(b[off:off+sz])
+    need(len(rows)==1,'x86_64 slice not unique')
+    return rows[0]
+
+class Job:
+    def save(self):dump(self.out/'Result.json',self.report)
+    def cmd(self,*args,timeout=90,verbose=False):
+        a=list(map(str,args));row={'argv':a};self.report['commands'].append(row)
+        if verbose:say('$',' '.join(a))
+        try:p=sp.run(a,stdout=sp.PIPE,stderr=sp.PIPE,timeout=timeout,env=CLEAN_ENV)
+        except sp.TimeoutExpired:
+            row['timeout']=True;self.save();raise RuntimeError('Timeout: '+' '.join(a))
+        row['exit']=p.returncode
+        row['log']='command-%03d.log'%(len(self.report['commands'])-1)
+        (self.out/row['log']).write_bytes(p.stdout+b'\n--- stderr ---\n'+p.stderr)
+        if p.returncode:
+            self.save();raise RuntimeError('Comanda esuata: '+' '.join(a)+' : '+p.stderr.decode('utf-8','replace')[-3000:])
+        if verbose and p.stdout:print(p.stdout.decode('utf-8','replace').rstrip(),flush=True)
+        return p.stdout
+    def pl(self,*a):return plistlib.loads(self.cmd(*a))
+    def info(self,d):return self.pl(D,'info','-plist',d)
+    def identify(self):
+        ap=self.pl(D,'apfs','list','-plist');host=self.info('/')
+        t=select(ap,self.info,host)
+        need(str(t.get('gpt_uuid','')).upper()==OLD_GPT,'GPT nu coincide cu bonul fizic E')
+        need(t['whole_info'].get('BusProtocol')=='USB','Tinta nu este USB fizic')
+        # Refuse duplicate APFS identities, including mounted copies of E0/R8.
+        for u in (SYS,DATA):
+            need(sum(uuid(v)==u for c in ap.get('Containers',[]) for v in c.get('Volumes',[]))==1,'Copie APFS duplicata; ejectati celelalte imagini E')
+        hostc=host.get('APFSContainerReference')
+        need(hostc and hostc!=t['container'],'Containerul iMac nu este separat demonstrabil')
+        for c in ap.get('Containers',[]):
+            if c.get('ContainerReference')==hostc:
+                need(all(not s.get('DeviceIdentifier','').startswith(t['whole']+'s') for s in c.get('PhysicalStores',[])),'Tinta sustine sistemul iMac')
+        if self.target:
+            need(all(t[k]==self.target[k] for k in ('whole','part','system','data','container','gpt_uuid')),'Identitate fizica schimbata')
+        else:
+            self.target=t;self.report['target']={k:t[k] for k in ('whole','part','system','data','container','gpt_uuid')}
+        return t
+    def mountrow(self,p):
+        suffix=' on '+str(p)+' ('
+        rows=[l for l in self.cmd('/sbin/mount').decode('utf-8','replace').splitlines() if suffix in l and l.endswith(')')]
+        need(len(rows)==1,'Mount neidentificat unic: '+str(p))
+        src,opt=rows[0].split(suffix,1);opts={x.strip() for x in opt[:-1].split(',')}
+        need('apfs' in opts,'Mount non-APFS: '+str(p));return src,opts
+    def verify_parent(self,writable=None):
+        d=self.target['system'];v=self.info(d);p=self.root
+        need(p is not None and os.path.ismount(p) and Path(v.get('MountPoint','')).resolve()==p.resolve(),'Mount System schimbat')
+        need(dev(v.get('DeviceIdentifier'))==d and uuid(v)==SYS and v.get('APFSContainerReference')==self.target['container'],'Volum System diferit')
+        need(str(v.get('APFSVolumeGroupID',DATA)).upper()==DATA,'Grup System diferit')
+        source,opts=self.mountrow(p)
+        need(source=='/dev/'+d,'Nu este volumul System mutabil: '+source)
+        if writable is not None:need(readonly(p)==(not writable),'Mod mount neasteptat')
+        need('noowners' not in opts and v.get('GlobalPermissionsEnabled',True) is not False,'Ownership neactiv pe System')
+        return v
+    def parent_mount(self):
+        d=self.target['system'];i=self.info(d);m=i.get('MountPoint')
+        if m and os.path.ismount(m):
+            self.root=Path(m)
+            src,_=self.mountrow(self.root)
+            need(src=='/dev/'+d,'System montat ca snapshot; nu modific mountul: '+src)
+        else:
+            p=Path(tempfile.mkdtemp(prefix='GG-E-Access-System-',dir='/private/tmp'))
+            self.cmd(D,'mount','readOnly','-mountOptions','nobrowse','-mountPoint',p,d,verbose=True)
+            self.root=p;self.mounts.append(('parent',p))
+        v=self.info(d);_,opts=self.mountrow(self.root)
+        if 'noowners' in opts or v.get('GlobalPermissionsEnabled') is False:
+            # Scoped to this identified external System volume. Restore host preference at end.
+            self.identify();self.cmd(D,'enableOwnership',d,verbose=True)
+            self.ownership_changed=True;self.report['host_ownership_temporarily_enabled']=True
+        self.verify_parent()
+        need(plistlib.loads(safe(self.root,'System/Library/CoreServices/SystemVersion.plist').read_bytes())['ProductBuildVersion']=='26B131','Build diferit')
+    def snapshots(self):
+        self.verify_parent()
+        z=self.pl(D,'apfs','listSnapshots',self.target['system'],'-plist')
+        rows=z.get('Snapshots',[])
+        need(all(x.get('SnapshotUUID') for x in rows),'Snapshot fara UUID')
+        sel=[x for x in rows if x.get('RootTo') is True]
+        need(len(sel)==1,'RootTo ambiguu')
+        return rows,sel[0]
+    def open_snapshot(self,row):
+        n=row.get('SnapshotName','');need(re.fullmatch(r'com\.apple\.bless\.[A-Fa-f0-9-]+',n),'Nume snapshot neasteptat')
+        self.identify()
+        p=Path(tempfile.mkdtemp(prefix='GG-E-Access-Snapshot-',dir='/private/tmp'))
+        try:
+            self.cmd('/sbin/mount_apfs','-o','rdonly,nobrowse','-s',n,'/dev/'+self.target['system'],p,verbose=True)
+            self.mounts.append(('snapshot',p))
+            src,opts=self.mountrow(p)
+            need(os.path.ismount(p) and readonly(p) and 'noowners' not in opts,'Snapshot nu este RO cu ownership')
+            need(src==n+'@/dev/'+self.target['system'],'Identitatea snapshotului nu este demonstrata: '+src)
+            return p
+        except BaseException:
+            if not os.path.ismount(p):p.rmdir()
+            raise
+    def close_snapshot(self,p):
+        if os.path.ismount(p):self.cmd('/sbin/umount',p,verbose=True)
+        p.rmdir();self.mounts.remove(('snapshot',p))
+    def cleanup(self):
+        for kind,p in reversed(self.mounts[:]):
+            try:
+                if kind=='snapshot':
+                    if os.path.ismount(p):self.cmd('/sbin/umount',p,verbose=True)
+                else:
+                    if self.ownership_changed and os.path.ismount(p):
+                        self.cmd(D,'disableOwnership',self.target['system']);self.ownership_changed=False
+                    if os.path.ismount(p):self.cmd(D,'unmount',self.target['system'],verbose=True)
+                if p.exists() and not os.path.ismount(p):p.rmdir()
+            except Exception as e:self.report['warnings'].append('Cleanup '+kind+': '+str(e))
+        if self.ownership_changed:
+            try:self.identify();self.cmd(D,'disableOwnership',self.target['system']);self.ownership_changed=False
+            except Exception as e:self.report['warnings'].append('Ownership cleanup: '+str(e))
+        if self.upgraded and self.root and os.path.ismount(self.root):
+            try:self.identify();self.cmd(D,'unmount',self.target['system'],verbose=True)
+            except Exception as e:self.report['warnings'].append('Unmount external System: '+str(e))
+
+    def __init__(self,out,desktop):
+        self.out=out;self.desktop=desktop;self.mounts=[];self.target=None;self.root=None
+        self.upgraded=False;self.ownership_changed=False;self.bless_started=False
+        self.touched=[];self.preimages={};self.candidates={}
+        self.src=out/'source';self.build=out/'private-candidate'
+        self.src.mkdir(mode=0o700);self.build.mkdir(mode=0o700)
+        self.report={'contract':CONTRACT,'id':'GG-E-LOGIN-ABI-R4','status':'GG_E_LOGIN_ABI_R4_HOLD',
+            'scope':'Replace only the two R3R2 HAO graphics libraries. Same dss route and converter.',
+            'production_eligible':False,'physical_boot_validated':False,'original_snapshot':SNAP,
+            'commands':[],'warnings':[],'changes':[],'PSP_writes':0,'OCLP_writes':0,
+            'Apple_binary_writes':0,'EFI_writes':0,'WiFi_writes':0,'Data_writes':0,
+            'prior_R2_R2R1_R3R2':'Reused converter/profile, crash dataflow, and existing dss carrier.',
+            'known_limit':'Host build and checks are not a physical GPU test; live admission, conversion and display remain required.'}
+    def capture_preimage(self):
+        self.identify();self.parent_mount();rows,selected=self.snapshots()
+        need(selected['SnapshotUUID'].upper()==SNAP,'Selected E snapshot differs from verified R3R2')
+        need({SNAP,'CA42DFF8-0000-0000-0000-000000000000','453BD976-0000-0000-0000-000000000000'}<={r['SnapshotUUID'].upper() for r in rows},'Earlier protected snapshots missing')
+        self.report['snapshots_before']=rows
+        self.verify_protected(self.root)
+        snap=self.open_snapshot(selected)
+        try:
+            self.verify_protected(snap)
+            for rel,expected in OLD_LIBS.items():
+                p=safe(self.root,rel);q=safe(snap,rel)
+                meta=info_meta(p,True);need(meta==info_meta(q,True),'Mutable parent differs from snapshot: '+rel)
+                need(meta['type']=='file' and meta['sha256']==expected and meta['uid']==0 and meta['gid']==0 and meta['mode']==0o755 and meta['flags']==0 and meta['nlink']==1,'R3R2 HAO preimage differs: '+rel)
+                x=darwin_xattrs(self.cmd,p);acl=darwin_acl(self.cmd,p)
+                need(x==darwin_xattrs(self.cmd,q) and acl==darwin_acl(self.cmd,q),'Metadata mismatch: '+rel)
+                # R3R2 installed new regular files without ACL or extended attributes.
+                # Refuse instead of deleting unexpected metadata.
+                need(not x and not acl,'Unexpected HAO metadata; no write: '+rel)
+                copy=self.build/(PurePosixPath(rel).name+'.R3R2-preimage')
+                copy.write_bytes(q.read_bytes());need(sha(copy)==expected,'Host backup differs: '+rel)
+                self.preimages[rel]={'copy':copy,'stat':p.stat(),'meta':meta,'xattrs':x,'acl':acl}
+            # Keep dss_shim byte-identical; validate the existing dependency only.
+            di=inspect_macho(safe(snap,DSS).read_bytes());need(di['deps'].count('/'+GATE)==1,'R3R2 dss carrier changed')
+            need(any(sec=='__interpose' for seg,sec in di['sections']),'DisplayState interposer missing')
+            self.ws_info=inspect_macho(x86_slice(safe(snap,WS).read_bytes()))
+            need(self.ws_info['uuid']=='53b401f5055f3030a00b1ce91da4a19c' and '/'+DSS in self.ws_info['deps'],'WindowServer identity/dependency differs')
+            for rel in (ABI,GATE):
+                self.cmd('/usr/bin/codesign','--verify','--strict',safe(snap,rel))
+            self.report['preimages']={k:{'path':str(v['copy']),'metadata':v['meta'],'xattrs':v['xattrs'],'acl':v['acl']} for k,v in self.preimages.items()}
+            self.report['conservation_preflight']='PASS: R3R2 selected; existing HAO access modes, dyld, dss, WindowServer, PSP and GPU binaries pinned.'
+        finally:self.close_snapshot(snap)
+        self.save();say('R3R2 preimages PASS; dss, PSP, HAO base and GPU drivers preserved')
+    def verify_protected(self,root):
+        for rel,h in EXPECT.items():
+            need(sha(safe(root,rel))==h,'Protected component differs: '+rel)
+        for rel in ('usr/lib/hao','usr/lib/hao/definitions'):
+            m=info_meta(safe(root,rel));need(m['type']=='dir' and m['uid']==0 and m['gid']==0 and m['mode']==0o755,'HAO access repair not preserved: '+rel)
+    def build_route(self):
+        for n,s in SOURCES.items():(self.src/n).write_text(s,encoding='utf-8')
+        need(sha(self.src/'convert.h')==CONVERTER_SHA and sha(self.src/'profile.h')==PROFILE_SHA,'R2 converter/profile modified')
+        uid=self.ws_info['uuid'];u=','.join('0x'+uid[i:i+2] for i in range(0,32,2))
+        (self.src/'gg_ws_profile.h').write_text('#define GG_WS_PATH "/'+WS+'"\nstatic const unsigned char gg_ws_uuid[16]={'+u+'};\n')
+        clang=self.cmd('/usr/bin/xcrun','--find','clang').decode().strip()
+        sdk=self.cmd('/usr/bin/xcrun','--sdk','macosx','--show-sdk-path').decode().strip()
+        need(Path(clang).is_file() and Path(sdk).is_dir(),'Toolchain unavailable')
+        flags=[clang,'-arch','x86_64','-isysroot',sdk,'-mmacosx-version-min=13.0','-O2','-Wall','-Wextra','-Werror']
+        def dylib(name,install,*files,options=()):
+            target=self.build/name
+            self.cmd(*flags,'-dynamiclib','-install_name',install,*files,*options,'-o',target)
+            self.cmd('/usr/bin/codesign','--force','--sign','-',target)
+            self.cmd('/usr/bin/codesign','--verify','--strict',target)
+            return target
+        # No rerun of R2's eight conversion tests. New bounded retry gate only.
+        test=self.build/'test-retry';self.cmd(*flags,self.src/'test-retry.c','-o',test)
+        need(b'retry gate 6/6 PASS' in self.cmd(test),'New retry gate test failed')
+        self.abi=dylib('libGGMetalABI.dylib','/'+ABI,self.src/'adapter.m',options=('-lobjc',))
+        # Reuse R3R2's exact link-only stub; never install the stub.
+        sky=dylib('SkyLight.link-only.dylib',SKY,self.src/'skylight_stub.c')
+        self.gate=dylib('libGGMetalABIIngress.dylib','/'+GATE,self.src/'gate4.c',self.src/'trampoline.s',sky,self.abi,
+            options=('-Wl,-not_for_dyld_shared_cache','-Wl,-needed_framework,Metal','-Wl,-needed_framework,Foundation'))
+        ai=inspect_macho(self.abi.read_bytes());gi=inspect_macho(self.gate.read_bytes())
+        need(ai['filetype']==6 and gi['filetype']==6,'Wrong candidate types')
+        need(not any('/Metal.framework/' in x or '/Foundation.framework/' in x for x in ai['deps']),'Converter library unexpectedly eager')
+        need(gi['deps'].count('/'+ABI)==1 and SKY in gi['deps'] and any('/Metal.framework/' in x for x in gi['deps']) and any('/Foundation.framework/' in x for x in gi['deps']),'Ingress missing required dependencies')
+        need(any(sec=='__interpose' for seg,sec in gi['sections']),'R3 retry route missing')
+        need(any(sec in ('__mod_init_func','__init_offsets') for seg,sec in gi['sections']),'Constructor entry missing')
+        need(all(any(sec=='__crash_info' for seg,sec in z['sections']) for z in (ai,gi)),'Crash annotation missing')
+        self.candidates={ABI:self.abi,GATE:self.gate}
+        for rel,z in ((ABI,ai),(GATE,gi)):
+            # A candidate must keep its own established install name, not a local staging path.
+            ids=[q[24:].split(b'\0',1)[0].decode('utf-8') for c,q in z['commands'] if c==0xd and struct.unpack_from('<I',q,8)[0]==24]
+            need(ids==['/'+rel],'Candidate install name differs: '+rel)
+        self.report['source_hashes']={x.name:sha(x) for x in self.src.iterdir() if x.is_file()}
+        self.report['new_tests']='Retry gate 6/6; unchanged converter and profile hashes; native clang/link/sign/dependency/constructor/annotation checks PASS.'
+        self.report['candidates']={rel:{'path':str(p),'sha256':sha(p),'bytes':p.stat().st_size} for rel,p in self.candidates.items()}
+        self.report['status']='GG_E_LOGIN_ABI_R4_PRIVATE_READY';self.save()
+        say('R4 native candidates ready; converter unchanged, dss unchanged')
+    def verify_library(self,root,rel,wanted):
+        p=safe(root,rel);m=info_meta(p,True);old=self.preimages[rel]['meta']
+        need(m['sha256']==wanted and all(m[k]==old[k] for k in ('uid','gid','mode','flags','nlink','type')),'Library readback/metadata differs: '+rel)
+        need(darwin_xattrs(self.cmd,p)==self.preimages[rel]['xattrs'] and darwin_acl(self.cmd,p)==self.preimages[rel]['acl'],'Extended metadata differs: '+rel)
+        return m
+    def replace_one(self,rel,src,restore=False):
+        need(rel in OLD_LIBS,'Write outside the R3R2 HAO library pair refused')
+        self.identify();self.verify_parent(writable=True)
+        p=safe(self.root,rel);st=p.lstat();old=self.preimages[rel]['stat']
+        need((st.st_dev,st.st_ino)==(old.st_dev,old.st_ino) and st.st_nlink==1,'HAO library inode changed: '+rel)
+        if not restore:self.verify_library(self.root,rel,OLD_LIBS[rel])
+        fd=os.open(p,os.O_WRONLY|os.O_NOFOLLOW)
+        try:
+            fst=os.fstat(fd);need((fst.st_dev,fst.st_ino)==(st.st_dev,st.st_ino),'Opened inode differs: '+rel)
+            if not restore:
+                self.touched.append(rel);self.save()
+            data=src.read_bytes();view=memoryview(data);off=0
+            while view:
+                n=os.pwrite(fd,view,off);need(n>0,'short library write: '+rel);off+=n;view=view[n:]
+            os.ftruncate(fd,len(data));os.fsync(fd)
+        finally:os.close(fd)
+        self.verify_library(self.root,rel,sha(src))
+        if restore:os.utime(p,ns=(old.st_atime_ns,old.st_mtime_ns),follow_symlinks=False)
+    def verify_trial(self,root):
+        self.verify_protected(root)
+        for rel,src in self.candidates.items():
+            self.verify_library(root,rel,sha(src));self.cmd('/usr/bin/codesign','--verify','--strict',safe(root,rel))
+    def apply_trial(self):
+        need(self.report['status']=='GG_E_LOGIN_ABI_R4_PRIVATE_READY','Candidate not ready')
+        self.identify();self.verify_parent();old,selected=self.snapshots()
+        need(selected['SnapshotUUID'].upper()==SNAP,'Snapshot changed after preflight')
+        if readonly(self.root):self.cmd('/sbin/mount','-uw',self.root,verbose=True);self.upgraded=True
+        self.identify();self.verify_parent(writable=True);self.verify_protected(self.root)
+        for rel in OLD_LIBS:self.verify_library(self.root,rel,OLD_LIBS[rel])
+        self.report['intervention']={'layer':'HAO-only','operation':'Replace R3R2 ingress and adapter in-place. No second converter. Existing dss bytes and load commands unchanged.','previous_snapshot':SNAP,'active':False,'rollback':'Exact preimages retained; automatic restoration before bless, no automatic changes after bless.'};self.save()
+        for rel in (ABI,GATE):
+            row={'path':rel,'state':'pending','before':self.preimages[rel]['meta'],'sha256':sha(self.candidates[rel])}
+            self.report['changes'].append(row);self.save()
+            self.replace_one(rel,self.candidates[rel]);row['after']=info_meta(safe(self.root,rel),True);row['state']='applied';self.save()
+        self.verify_trial(self.root);self.save()
+        self.identify();self.verify_parent(writable=True)
+        self.cmd(D,'apfs','updatePreboot',self.target['system'],timeout=300,verbose=True)
+        self.identify();self.verify_parent(writable=True)
+        self.bless_started=True;self.save()
+        self.cmd('/usr/sbin/bless','--folder',self.root/'System/Library/CoreServices','--bootefi','--create-snapshot',timeout=300,verbose=True)
+        rows,new=self.snapshots();newid=new['SnapshotUUID'].upper()
+        self.report['snapshots_after']=rows;self.report['selected_snapshot']=newid;self.save()
+        need(newid!=SNAP and {x['SnapshotUUID'].upper() for x in old}<={x['SnapshotUUID'].upper() for x in rows},'Old/new snapshot verification failed')
+        s=self.open_snapshot(new)
+        try:self.verify_trial(s)
+        finally:self.close_snapshot(s)
+        self.report['intervention']['active']=True
+        self.report['status']='GG_E_LOGIN_ABI_R4_TRIAL_SNAPSHOT_READY';self.save()
+        say('R4 snapshot:',newid,'; all previous snapshots retained')
+    def undo_pending(self):
+        if self.bless_started:
+            self.report['warnings'].append('Bless attempted: preserve snapshots, inspect selection; no automatic rollback');return
+        for rel in reversed(self.touched):self.replace_one(rel,self.preimages[rel]['copy'],restore=True)
+        if self.touched:
+            self.verify_protected(self.root)
+            for rel in OLD_LIBS:self.verify_library(self.root,rel,OLD_LIBS[rel])
+            self.report['rollback_before_bless']='PASS: both R3R2 preimages and existing metadata restored';self.save()
+
+
+def main():
+    a=argparse.ArgumentParser()
+    a.add_argument('--desktop',type=Path,required=True)
+    a.add_argument('--apply',action='store_true')
+    v=a.parse_args()
+    need(sys.platform=='darwin' and os.geteuid()==0,'Requires macOS, local sudo')
+    need(v.desktop.is_dir(),'Desktop unavailable')
+    root=v.desktop/'Golden';need(root.is_dir() and not root.is_symlink(),'Golden workspace absent or symlinked')
+    stamp=dt.datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+str(os.getpid())
+    out=root/('GoldenGate-E-Login-ABI-R4-'+stamp);out.mkdir(mode=0o700)
+    job=Job(out,v.desktop);rc=0
+    try:
+        job.capture_preimage();job.build_route()
+        if v.apply:job.apply_trial()
+    except BaseException as e:
+        rc=1;job.report['status']='GG_E_LOGIN_ABI_R4_HOLD';job.report['error']=str(e)
+        (out/'Error.log').write_text(traceback.format_exc());say('HOLD:',e)
+        try:job.undo_pending()
+        except BaseException as e2:job.report['warnings'].append('Rollback: '+str(e2))
+    finally:
+        job.cleanup();job.save()
+        arc=v.desktop/(out.name+'.tar.gz')
+        with tarfile.open(arc,'x:gz') as f:
+            for p in sorted(out.iterdir()):
+                if p.is_file() and not p.is_symlink():f.add(p,arcname=p.name)
+            for p in sorted(job.src.iterdir()):
+                if p.is_file() and not p.is_symlink():f.add(p,arcname='source/'+p.name)
+        uid=int(os.environ.get('SUDO_UID',v.desktop.stat().st_uid));gid=int(os.environ.get('SUDO_GID',v.desktop.stat().st_gid))
+        # Change only ownership of private host output, never mounted volumes.
+        for p in [out,arc,*out.rglob('*')]:
+            if not p.is_symlink():os.chown(p,uid,gid)
+        say(job.report['status']);say('Raport:',arc)
+    return rc
+
+if __name__=='__main__':sys.exit(main())
+GG_R4_PY
+/usr/bin/sudo "$PY" -I -B -u "$TMP/r4.py" --desktop "$HOME/Desktop" "$@"

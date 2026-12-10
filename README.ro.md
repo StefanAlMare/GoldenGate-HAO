@@ -45,6 +45,8 @@ R1: 1.161/1.161 SHA-256 verificate; toți cei 1.162 membri clasificați (296 rep
 **11 decembrie — reproductibilitatea surselor:** sursa urmărită Swift Build Core2 verificată 1.310/1.310 față de upstream oficial; bonul istoric MBP de compilare nativă identifică același commit și șapte dependențe rezolvate. Contractul de compilare/linkare și șablonul launchd NTFS R3 localizate în sursele existente. Binarele instalate exacte și închiderea integrală a surselor rămân deschise. [Dovezi și lacune restante](golden-gate/source-closure/README.ro.md) · [Audit contracte](golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json).
 
 **11 decembrie — reproducere sursă ORIENT:** ambele definiții istorice min/fam regenerate independent bit-identic (2/2 unități și 2/2 definiții integrale); familia concordă exact cu R4 publicat. [Audit](golden-gate/source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json) · [Utilitar exclusiv reproducere sursă](golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py). Fără acceptanță fizică nouă.
+
+**11 decembrie — predare surse MBP9,1 R1:** 122/122 checksum-uri, 120/120 materiale reconciliate, 100 reprezentări publice și 20 jurnale brute păstrate privat. Reconstituire surse istorice RT4–RT4.4 verificată 5/5; contracte Login ABI și SkyLight link-only, șabloane NTFS recuperate. [Predare și lacune restante](golden-gate/source-closure/recovery-20261211-mbp91-r1/README.ro.md) · [Registru central](golden-gate/source-closure/README.ro.md). Fără acceptanță fizică nouă sau release installer.
 <!-- GG:LATEST:END -->
 
 ## 01 — Hardware Apple original

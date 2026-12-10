@@ -75,3 +75,5 @@ S3/K1g A1 (10 Dec, 17:55): S3 accepted 23/0/2; K1g installed, not accepted. Seve
 [Recovered Core 2 R6.2/R7 evidence and R163 projection](core2/archive/source-review/R6.2-R7-recovery/README.md) · [Shared source intake](source-closure/recovery-20261210/INTAKE.json).
 
 **11 December — source contracts and replay:** [Current 11-category inventory](source-closure/README.md) · [MBP91 Swift Build/NTFS R3 audit](source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json) · [Core2 Swift Build upstream tree audit](source-closure/recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json) · [ORIENT bit-identical replay](source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json).
+
+**11 December — MBP91 source intake R1:** [Reviewed sources and provenance](source-closure/recovery-20261211-mbp91-r1/README.md) · [Exact 120-row disposition](source-closure/recovery-20261211-mbp91-r1/INTAKE.json) · [Source-only RT4–RT4.4 replay](source-closure/recovery-20261211-mbp91-r1/installer-rt4/REPLAY.json).

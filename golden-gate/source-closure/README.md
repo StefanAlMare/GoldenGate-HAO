@@ -13,14 +13,14 @@ The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recover
 
 | ID | Material | Current scope |
 |---|---|---|
-| SRC-01 | Exact Metal framebuffer lowerer | 68/68 historical candidate contents represented; exact installed binary located. Original source-to-binary contract open. |
+| SRC-01 | Exact Metal framebuffer lowerer | 68/68 historical candidate contents represented; step10 metadata recovered for different 898cab41 binary. Exact installed 50d01dad lineage open. |
 | SRC-02 | Orientation definitions | Independent historical min/fam regeneration bit-identical: 2/2 unit and 2/2 definition digests, family matches published R4. ABI selection and physical receipts separate. |
-| SRC-03 | NTFS daemon and integration | R3 source, compiler/link flags and launchd template published. Installed readback, MacPorts dependency and historical pre-R3 lineage open. |
-| SRC-04 | Native Intel Swift Build | Historical MBP receipt identifies upstream commit and seven resolved dependencies; Core2 tracked tree 1,310/1,310. Current installed lineage, actual lock/build contracts and raw receipts open. |
-| SRC-05 | Metal ABI and Cryptex | Common producer, R7R6 constructor/HOLD receipt and S3/S4 sources recovered; exact common inputs/linking and coherent rollback open. |
+| SRC-03 | NTFS daemon and integration | R3 source and extracted compile/launchd template published. Actual installed readback and MBP MacPorts dependency identity open. |
+| SRC-04 | Native Intel Swift Build | Historical MBP receipt and seven dependencies reconciled; Core2 tracked tree 1,310/1,310. Current 78bee270 lineage, full local build/lock contracts and specified Build C receipts remain open. |
+| SRC-05 | Metal ABI and Cryptex | Common producer, Login ABI R4 and SkyLight link-only generation/linking recovered; R7R6 20/28 raw logs reviewed, HOLD unchanged. Exact remaining common inputs and coherent rollback open. |
 | SRC-06 | Retained HAO identity | r5e–r5h ordered sources published; executor-reported r5g bit-identical. Independent build replay open. |
-| SRC-07 | Common update engine / OfflineKit | RT4.3 constituent sources published and wrappers located; embedded payload review and installer/update qualifications open. |
-| SRC-08 | IF data set and generator | Local archive verified against all 1,899 unit digests; official release bytes and original generator open. WeatherKit restoration script already published. |
+| SRC-07 | Common update engine / OfflineKit | RT4–RT4.4 source-only replay verified 5/5 from one base and four deltas; Snapshot embedded privacy hold and separate OfflineKit contract, installer/update qualifications open. |
+| SRC-08 | IF data set and generator | Local archive 1,899 unit digests verified; WeatherKit restoration script already public. Official release origin and original generator open. |
 | SRC-09 | R3/L1/L2 runtime source replay | 22 ordered patches and 10 upstream archive parts published. Independent replay and binary build open. |
 | SRC-10 | K1f-ds4 / K1g framebuffer | Main sources, build contract and seven A1 manifests published. Historical inputs and independent replay open; K1g not accepted. |
 | SRC-11 | Core 2 Penryn and platform build | R6.2/C2-L1 sources and scoped evidence recovered; R163 current. Raw 70/71, Swift/Xcode matrix, exact linking and rollback open. |
@@ -116,3 +116,7 @@ python3 golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient
 ```
 
 Source-only reproduction; no target changes or new physical qualification.
+
+## 11 December — MBP91 GitHub source intake R1
+
+[Verified intake](recovery-20261211-mbp91-r1/README.md) · [120-row material crosswalk](recovery-20261211-mbp91-r1/INTAKE.json) · [RT4 source replay](recovery-20261211-mbp91-r1/installer-rt4/REPLAY.json). Archive and 122/122 checksums verified; 120/120 material rows classified, 100 represented publicly and 20 raw disk logs retained privately. The 68 framebuffer source contents were already present. New material includes extracted NTFS compile/launchd templates, Login ABI R4 linking and SkyLight link-only stub, historical step10 metadata and RT4–RT4.4 reconstructed 5/5. No new physical qualification or source-to-installed-binary proof.

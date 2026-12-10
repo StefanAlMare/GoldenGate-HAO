@@ -1,0 +1,341 @@
+--- previous.command
++++ next.command
+@@ -2,9 +2,9 @@
+ set -euo pipefail
+ umask 077
+ if [[ $(/usr/bin/uname -s) != Darwin || $(/usr/bin/id -u) == 0 ]]; then echo "Rulează pe iMac ca utilizator normal (fără sudo)."; exit 64; fi
+-TMP=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/gg-i07-rt43.XXXXXXXX")
++TMP=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/gg-i07-rt44.XXXXXXXX")
+ if [[ ! -x /opt/local/bin/python3 ]]; then echo "Python MacPorts lipsește. Nu modificăm instalarea."; exit 69; fi
+-cat > "$TMP/runner.py" <<'GG_RT43_PYTHON'
++cat > "$TMP/runner.py" <<'GG_RT44_PYTHON'
+ #!/usr/bin/env python3
+ # GG-I07 RT4: local development transaction, no System/Data activation.
+ import argparse, concurrent.futures, difflib, hashlib, json, os, re, shlex, shutil, signal, stat, struct, subprocess as sp, sys, tarfile, tempfile, time, traceback, types
+@@ -38,7 +38,7 @@
+     if not ok: raise RuntimeError(msg)
+ sha=R.sha; write=R.write; data_record=R.single_record
+ 
+-def progress(*a):print('GG_RT43',*a,flush=True)
++def progress(*a):print('GG_RT44',*a,flush=True)
+ 
+ def command(folder,label,args,*,timeout=60,ok=True,env=None,cwd=None):
+     """Existing GG-I07 command contract with process-group timeout and log cap."""
+@@ -1392,6 +1392,254 @@
+     return out
+ 
+ 
++RECEIPT43={'archive': 'GoldenGate-GG-I07-RT4.3-20261201-214728-14534.tar.gz', 'archive_sha256': '3a8c875d29afc3735f6d6318459f75452f8ac79b6ffdb07820d026d1b8fc640c', 'work': '/Users/gg-user/Developer/GG-I07-RT43-t3e05e0c', 'build': '26B131', 'candidate': {'artifacts': {'bridge.o': 'e15acecc99890dc6bc06c2f5051776d51028f65b7ccf44987593667930ca4762', 'front/stub.o': '1ae57d994c77c469d2c84a1d0012f35677b7e7b567aceb17b31555ad6ca4161e', 'hao': '93d3afd7539374727beebb199a8cf736a3581460a5d8655522f2460a832cee4b', 'hao-stub': 'c35402d8856be5d1e50bcd579532865b9bc2e21fecd73bd9568c99ea57abd7a5', 'libhao.dylib': 'de543f7daf4bb2c0b9715533b102aa7a8d99d4aafd85adc9119e36a25cc2dfe3', 'libhao_identity.dylib': 'e1ba1b183734c5aa660a3eabca24aeca859a3fa2ee91b0b65875045eb8457e9b', 'libhao_swift_compat.dylib': '633f8284c55cd275405a830ac57d9550cebf6b9524dbca5bbc6b043ea6ce5780', 'runtime.o': '67412a09fb6267b5f65f85da834c9059d75949772f33d74a5acef85cecebfad3', 'swiftvalue.o': '97716bad2faa182ce967e15121d95133bad8ad2c7b6c440257b186400ee640b9'}, 'baseline_unchanged': True, 'front_stub_sha256': '1ae57d994c77c469d2c84a1d0012f35677b7e7b567aceb17b31555ad6ca4161e', 'layout_changed': False, 'link_inputs': {'/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/abi.o': 'ac152e355e7a2a398580985c81a2aa2a9c32ff61e3182d3c1ea65b2302fb0565', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/aot_use.o': '59318996cc0130c3da74936620e5c452375678a6d17f2b29577c1c485cfb8370', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/apilayout.o': '4b4340881a17131b7621f0bdd7f8caff7afa1dbbe22ded9de50d0899103db59c', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/async_contract.o': '5379ee0658d3815553d0738c51e58080e855d900f9c79bc3a6ccdd60840aad10', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/blocks.o': 'b6c3e847143c98030b3e325e55625a1af6f5749947cadefd92e9f6ee259c7dd4', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/bridge_x86_64.o': '6187ec5fbbff3f65073cf6d3672845e0ee491e7b1d891ac9599890dd4cf29a08', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/callbacks.o': 'b76ae381169bfe466a78c768f2eaf9a750b797eb9e7f5ccd7121c0f532e9488a', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/code.o': '84d2ceafc54c02ca3ba274d256a8b490768ad7c292fbe1d0633f39e4ecb52a1c', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/commpage.o': 'c17db968a41d6db1769c1ed526e3cf818e91fd4ca7f618c4ca4e06aae011de16', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/companions.o': '1d8ebe23a62aef65db6233c9e1e197b6d04774d0902a8a6bb921b79b982f11f3', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/cxxstr.o': '127743546933b65245e3c7a804b48f05309c61e8446486e64c1ba4a3f3e5fd21', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/defs.o': '795ad4424a2b55756cb2e4d0406abaceabbefbe5433ab95fe8468b42e764483d', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/dsc.o': '7fdd383e81a13ce8f2d38fee2d9689b4157095775f0157cd53cb0ef569473136', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/ffi_bridge.o': '9ff24adac8360b5cd841f4da5847cc6a39f42649d555cf9ad4186bdf0050eed0', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/fnslots.o': 'c0997f228f27a76c6ac7693a840cf483110e357bdffc4e35d770fdca10fbfdc5', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/gss.o': 'd71d6d0db838987b92de5a733f3789d190981886bd9e1d01dfb2505364233d90', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/guest_sig.o': '8dbd820651002318655ea9d19d002cfd92a79c0b8488f0cd29176392d5241084', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/hostcpu.o': 'a45c43482d6df1cd5f0d294a6765fec2619a4e2808b634f167ab1b2d63336fdb', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/idlist.o': '64ceb0a0eafba03cce2626286c06d56fd2a711679d597410b2b1733c5be55b43', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/ids.o': '0c44686e95f48e0b24cbd19d793012af5a4dc4f8912374d365e52d59e18862a3', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/interpose.o': '1e01adbbf276ee8b5010b63564f9b5652cfb9d2ff7c4a4e3d6e9384e84a355b7', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/ioreg.o': 'eaadbb46624b3e27323c629161817c2812ca529dbafa9f7799fe4c9bccfb1b4a', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/jit.o': '0f59d06ac7149b7bb4622249cba858461f01d567ec17296469d15a398d7fc452', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/libhaocore.a': '17b2e3b28c809ba0ca060471ad127c80e0da61a482f90dce3f395a2fb44b7031', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/libm.o': '560214f0226eaa6f8a97b73405f53421dbac4b4a1a8dbc947b3b82cd6b6149c3', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/libval.o': '06922e0a6088739c1ee867e69e6ef68e9f4bdf15ce156934a05f99a3045c8b78', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/macho.o': '4f7bc1790cb6d782d4dde655d9ab20c3da5dc6a4d1cd9bdabaf073f88a1defb5', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/machthread.o': 'aca05e8eb8baa5bf71b262214f041d1ac7bbee5c79a02873dfa20d4487bccfad', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/main.o': '384ab5e791f14a13bb8404da04c4bd65e7b06e485ebebc3193a5f5e54fc6b66e', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/objc.o': '877c493ce0bb37c55de9ada7157b98a468109b0f9e745bb67aa297ebf7b2723e', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/regvar.o': 'b3a0cad0def524feb15638544f3daed37a48c3b10adba290c2cd9030c20a4f9b', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/signals.o': '5eae03e22273c0e3cc8d20de1900b93768d9b745cfeb25532ce5a355ffb6530e', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/spawn_pref.o': '8379a8e35ea52d9faf7495c7b52d09a0051534bb7b3b19ac9c851917f8cae3fb', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swift.o': '58052f3396d9f1365f17d5044176a37ac517e7111664dc1aadf280faa68613ff', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftcall.o': '52193310f79fba113ab1b3142c9aba9a61ccc7a8be0e9058c094aeedc42dcb82', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftcc.o': 'e7dc12a4c2948afc390155f0584a8c5f9a8043fe3d077348a14d09b1af65e4be', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftmeta.o': '9a9f81754fa566a7d3f2c411786d98301e4f8062072af82aed25d21b32e31ff2', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftobjects.o': 'ccc23d994af667941b3cdb2f244f731288d9b20485e538bec0aaad4f131ba4fd', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftresult.o': '91fcdb1a42583fe687a6ee6ad209a220e70029fbdf1d734ad6d5df68a1693e5f', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftschema.o': '241f38fc29f48cb8fa4fac3520387327ec963630b385557c7d2221528b52a21d', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftvalue/Aggregate.o': 'cee421427b3b3aee9216a69d5dcda3ac7a67b69553be289663c2025105590bef', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftvalue/Common.o': '7ed3d810c7dc3c4fdc93bb0f205c224eb9aff3a32278ae1dabd2705cf7c2d863', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftvalue/Enum.o': 'fcd18443aa6f13fcf535349a3653aca41d92bb7d0e8eb9f8aeb9b4166eb82fcd', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftvalue/Facts.o': 'c8acc55ed9007295557960a15611ee39c30f323362ea4c6a3d4dd4da8dd7501e', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftvalue/NativeLeaf.o': '4ada85fedbb9e0ddd8491e9e3bfb1e21c5eb1383aff9b3155eec15f9b5ac6103', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftvalue/Recipe.o': '3d8268088a2ed55b8730128feb171f77fec2f9c594135de9cc8943e39dcd76a0', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/swiftvalue/Tables.o': 'fb55b0106ce3628a3963c73940a7044cb047f65caedb54425a155cc426b139b7', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/syscall.o': 'e9ce0be5bb941cdbe0cb8df3c05eadde3d5ac764e13a0353035c90c710484a9a', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/thunks.o': '8b99e910dc08a6ca4908d17da6fa718f6f12f598ff47a0b0ebe93bd1d96304f2', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/trust.o': 'c00491fe9bf7d0213270092911b293a26ff3d6ddac09b8df0d276e3aa354dd45', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/unwind.o': '71b22e989b59fc180bd64d54f549eb681cf1cca3138325db778136fec4687f78', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/vafmt.o': '215ac67af9791c72a09b3cd4919f66e5ba732adf525e00cfd65e6c894081615b', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/valist_builder.o': 'b4cd08e3f8ddda351bb32a483037d1d5285d08c8c6a2d027538390410d313038', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/varsniff.o': 'fab0a24215a4cff318b7bf98e7ae549a8c646e9cf0f1a062a01c438ecde66ad1', '/Users/gg-user/Developer/GG-I07-RT4-m_16vccb/runtime/source/build/vecsig.o': '5b76b2861e9a4645f895842816a5d5894609abf2c3c005c59386cae45ce4d98d', '/Users/gg-user/Developer/GG-I07-RT43-t3e05e0c/runtime/candidate/bridge.o': 'e15acecc99890dc6bc06c2f5051776d51028f65b7ccf44987593667930ca4762', '/Users/gg-user/Developer/GG-I07-RT43-t3e05e0c/runtime/candidate/runtime.o': '67412a09fb6267b5f65f85da834c9059d75949772f33d74a5acef85cecebfad3', '/Users/gg-user/Developer/GG-I07-RT43-t3e05e0c/runtime/candidate/swiftvalue.o': '97716bad2faa182ce967e15121d95133bad8ad2c7b6c440257b186400ee640b9'}, 'path': '/Users/gg-user/Developer/GG-I07-RT43-t3e05e0c/runtime/candidate', 'private_header_sha256': 'd3a01b037aa49d5ad1d1eec57f6b5adbe5688d83595d68601afd427442508b58', 'recompiled': {'bridge.c': {'after': 'ab1e44010a2e5ba0a09efb3a852886a08ed0a10f435ad8d646488fa516840c75', 'before': '1643e1cc72ff57b8a6bebe3c0651a9c6f91a16a25003da04188b5203e19fab24', 'object': 'e15acecc99890dc6bc06c2f5051776d51028f65b7ccf44987593667930ca4762'}, 'runtime.c': {'after': '5090157c6ac3f86915b9be1667464e80ce60ed91fced76751a8db46243403d76', 'before': '23f41b87b660facb7e4007a1de51d7ead5c41347888da53a480ba361359de8c0', 'object': '67412a09fb6267b5f65f85da834c9059d75949772f33d74a5acef85cecebfad3'}}, 'reused_swiftvalue_sha256': '97716bad2faa182ce967e15121d95133bad8ad2c7b6c440257b186400ee640b9', 'revision': '5277488223fffc73a5a88ccdbd0d2121ad4150a2', 'semantic_field': 'hao_plan.swiftfn bit 1'}, 'acceptance': {'CLT': True, 'ControlCenter': False, 'R10_normal_mode_validated': True, 'arc': True, 'defs': True, 'exports': True, 'focused': True, 'nested': False}, 'installed_manifest': {'abi': {'aot_format': 8, 'cpu_profile': 'hao-x86_64-avx-cx16-v1', 'definitions_formats': [], 'interface_format': 2, 'native_cache': '262fa161f25b34f2b18bc7ed4369d620'}, 'artifacts': {'usr/lib/hao/libhao.dylib': {'deps': ['/usr/lib/libobjc.A.dylib', '/usr/lib/libffi.dylib', '/usr/lib/libSystem.B.dylib'], 'ids': ['@rpath/libhao.dylib'], 'rpaths': [], 'sha256': '662715b6f1a454d63f3e6e6d5665d032788dfdbd9818b501966ed4d1e2f1e88f', 'type': 6, 'uuid': '7a92655725c134f9bc06eabace5a51e8'}, 'usr/lib/hao/libhao_identity.dylib': {'deps': ['/usr/lib/libobjc.A.dylib', '/usr/lib/libSystem.B.dylib'], 'ids': ['@rpath/libhao_identity.dylib'], 'rpaths': [], 'sha256': 'e1ba1b183734c5aa660a3eabca24aeca859a3fa2ee91b0b65875045eb8457e9b', 'type': 6, 'uuid': '70d02cfe8ccf384a85bb85e207c4293e'}, 'usr/lib/hao/libhao_swift_compat.dylib': {'deps': ['/usr/lib/libSystem.B.dylib', '/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate', '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation', '/usr/lib/swift/libswiftAccelerate.dylib', '/usr/lib/swift/libswiftCore.dylib', '/usr/lib/swift/libswiftCoreFoundation.dylib', '/usr/lib/swift/libswiftDispatch.dylib', '/usr/lib/swift/libswiftIOKit.dylib', '/usr/lib/swift/libswiftMetal.dylib', '/usr/lib/swift/libswiftObjectiveC.dylib', '/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib', '/usr/lib/swift/libswiftXPC.dylib', '/usr/lib/swift/libswift_Builtin_float.dylib', '/usr/lib/swift/libswiftos.dylib', '/usr/lib/swift/libswiftsimd.dylib'], 'ids': ['@rpath/libhao_swift_compat.dylib'], 'rpaths': [], 'sha256': '633f8284c55cd275405a830ac57d9550cebf6b9524dbca5bbc6b043ea6ce5780', 'type': 6, 'uuid': '0d5ee5964122330db2eb73af6cb881bb'}, 'usr/libexec/hao': {'deps': ['@rpath/libhao.dylib', '@rpath/libhao_identity.dylib', '/usr/lib/libSystem.B.dylib'], 'ids': [], 'rpaths': ['@executable_path', '/usr/lib/hao'], 'sha256': 'd838eee06c923edbd3324c2569c726928dd29b0d128573a4ceaa3154b1ca5dbb', 'type': 2, 'uuid': 'ade596f3f6003606b82327ef0464069a'}}, 'build': '26B131', 'provenance': {'source': 'owner-provided applied transaction RT2-CLT', 'transaction_verified': True}, 'recipe': 'gg-i07-runtime-reconcile-v1', 'revision': '3c5826934ab00b204ca90de5a1fdbf27ddb0636a', 'schema': 1}, 'candidate_manifest': {'abi': {'aot_format': 8, 'cpu_profile': 'hao-x86_64-avx-cx16-v1', 'definitions_formats': [1], 'interface_format': 2, 'native_cache': '262fa161f25b34f2b18bc7ed4369d620'}, 'artifacts': {'usr/lib/hao/libhao.dylib': {'deps': ['/usr/lib/libobjc.A.dylib', '/usr/lib/libffi.dylib', '/usr/lib/libSystem.B.dylib'], 'ids': ['@rpath/libhao.dylib'], 'rpaths': [], 'sha256': 'de543f7daf4bb2c0b9715533b102aa7a8d99d4aafd85adc9119e36a25cc2dfe3', 'type': 6, 'uuid': '7024900289c7374d85f82767d340a4c8'}, 'usr/lib/hao/libhao_identity.dylib': {'deps': ['/usr/lib/libobjc.A.dylib', '/usr/lib/libSystem.B.dylib'], 'ids': ['@rpath/libhao_identity.dylib'], 'rpaths': [], 'sha256': 'e1ba1b183734c5aa660a3eabca24aeca859a3fa2ee91b0b65875045eb8457e9b', 'type': 6, 'uuid': '70d02cfe8ccf384a85bb85e207c4293e'}, 'usr/lib/hao/libhao_swift_compat.dylib': {'deps': ['/usr/lib/libSystem.B.dylib', '/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate', '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation', '/usr/lib/swift/libswiftAccelerate.dylib', '/usr/lib/swift/libswiftCore.dylib', '/usr/lib/swift/libswiftCoreFoundation.dylib', '/usr/lib/swift/libswiftDispatch.dylib', '/usr/lib/swift/libswiftIOKit.dylib', '/usr/lib/swift/libswiftMetal.dylib', '/usr/lib/swift/libswiftObjectiveC.dylib', '/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib', '/usr/lib/swift/libswiftXPC.dylib', '/usr/lib/swift/libswift_Builtin_float.dylib', '/usr/lib/swift/libswiftos.dylib', '/usr/lib/swift/libswiftsimd.dylib'], 'ids': ['@rpath/libhao_swift_compat.dylib'], 'rpaths': [], 'sha256': '633f8284c55cd275405a830ac57d9550cebf6b9524dbca5bbc6b043ea6ce5780', 'type': 6, 'uuid': '0d5ee5964122330db2eb73af6cb881bb'}, 'usr/libexec/hao': {'deps': ['@rpath/libhao.dylib', '@rpath/libhao_identity.dylib', '/usr/lib/libSystem.B.dylib'], 'ids': [], 'rpaths': ['@executable_path', '/usr/lib/hao'], 'sha256': 'd838eee06c923edbd3324c2569c726928dd29b0d128573a4ceaa3154b1ca5dbb', 'type': 2, 'uuid': 'ade596f3f6003606b82327ef0464069a'}}, 'build': '26B131', 'provenance': {'definitions_component': {'format': [1], 'parser_pass': True}, 'git_commit': '5277488223fffc73a5a88ccdbd0d2121ad4150a2', 'local_recipe': 'CLT + R10 semantic-plan RT4.3', 'source': 'https://github.com/lythka/hao-runtime.git', 'target_tests': {'CLT': True, 'ControlCenter': False, 'R10_normal_mode_validated': True, 'arc': True, 'defs': True, 'exports': True, 'focused': True, 'nested': False}}, 'recipe': 'gg-i07-runtime-reconcile-v1', 'revision': '5277488223fffc73a5a88ccdbd0d2121ad4150a2', 'schema': 1}, 'definitions_recipe': {'action': 'preserve', 'activation_authorized': False, 'build': '26B131', 'candidate': None, 'component': 'definitions', 'current_highest': 0, 'delta': None, 'format_support': [1], 'inventory': [], 'plan_sha256': 'f1c70500956794f72769112b14fe42b62152b6c82e9f5e45c9579eb0b8c208be', 'recipe': 'gg-i07-runtime-reconcile-v1', 'required': ['independent artifact provenance', 'upstream --defs-check', 'target build and runtime format', 'strict root ownership and path/ACL validation', 'actual per-image ABI/layout checks', 'new-process health check', 'restore prior selection on rollback'], 'runtime_rebuild': False, 'runtime_sha256': 'de543f7daf4bb2c0b9715533b102aa7a8d99d4aafd85adc9119e36a25cc2dfe3', 'scope': 'data'}, 'graphics': {'ControlCenter_pass': False, 'Weather_pass': False, 'installed_adapter_sha256': '6880668c6dbe53005a6152d0511c5f443e9eac78ce30b1e57cace4dc6720360f', 'live': [{'name': 'ControlCenter', 'pid': 2348}], 'new_crashes': [], 'next': 'Existing RT4.2 observer verified; use --weather-trace with Weather closed for private map-return reproduction; no synthetic ASTC repetition. Control Center remains open.', 'prior_R8_maxdiff': 1, 'prior_R8_pixels': 10240, 'private_launch_requested': False, 'recent_logs': {'diagnostic': [], 'matches': 15, 'rc': 0, 'saved': 15, 'seconds': 13.02}, 'status': 'descriptor-trace-prepared', 'synthetic_repeated': False, 'system_writes': 0, 'trace': {'changes_validation': False, 'dylib_sha256': '08c780323c7f268fc3cdc43413584777771fccc1dade1b2adf2515d92f147122', 'path': '/Users/gg-user/Developer/GG-I07-RT42-wcqkq9m9/graphics/libGGWeatherDescriptorTrace.dylib', 'reused': True, 'source_sha256': '342d73e21d6774b275e911ebb91ff84fb2e6c5eadd7a4ab93354438ccda4e8ad'}}, 'sha_final': [{'actual_binding_rows': ['        __CACHE_GOT     __got            0x7FF84005EA38           bind  libSystem/_CC_SHA256_Final'], 'address': '0x7ff8178b9d72', 'bytes': 'ff25c04c7a28ff25c24c7a28ff25c44c', 'callers': ['pipeline-hash-caller'], 'count': 1, 'rip_indirect_slot': '0x7ff84005ea38', 'sites': ['0x7ff817778960']}]}
++STRIPPED44={'work': '/Users/gg-user/Developer/GG-Swift-ABI-R4-kfq3for8', 'compiled': {'arm64': {'cpu': 16777228, 'sha256': 'b39477dd83242bb771fd9d0da5021e87faf8f08bab1966975b97f713056573f2', 'uuid': 'f397e788bece32b19da43dfd0343879b'}, 'x86_64': {'cpu': 16777223, 'sha256': 'be7f54d2b03b18f62ea8c6323fa5683f7c15b814c74f7e12af474aa35c503df9', 'uuid': 'da977c49df333e4dbd276a8cca1a7fbc'}}, 'steps': ['GG_BODY_STEP 0 0 12800 1300', 'GG_BODY_STEP 1 1 12800 1300', 'GG_BODY_STEP 2 3 12800 2400', 'GG_BODY_STEP 3 2 12800 1300', 'GG_BODY_STEP 4 6 12800 1300', 'GG_BODY_STEP 5 7 12800 4000', 'GG_BODY_STEP 6 5 12800 2900', 'GG_BODY_STEP 7 4 12800 1300', 'GG_BODY_STEP 8 12 12800 1300', 'GG_BODY_STEP 9 13 12800 2900', 'GG_BODY_STEP 10 15 12800 4000', 'GG_BODY_STEP 11 14 12800 1300', 'GG_BODY_STEP 12 10 12800 1300', 'GG_BODY_STEP 13 11 12800 2400', 'GG_BODY_STEP 14 9 12800 1300', 'GG_BODY_STEP 15 8 12800 1300', 'GG_BODY_STEP 16 8 12800 1300', 'GG_BODY_STEP 17 9 12800 1300', 'GG_BODY_STEP 18 11 12800 2400', 'GG_BODY_STEP 19 10 12800 1300', 'GG_BODY_STEP 20 14 12800 1300', 'GG_BODY_STEP 21 15 12800 4000', 'GG_BODY_STEP 22 13 12800 2900', 'GG_BODY_STEP 23 12 12800 1300', 'GG_BODY_STEP 24 4 12800 1300', 'GG_BODY_STEP 25 5 12800 2900', 'GG_BODY_STEP 26 7 12800 4000', 'GG_BODY_STEP 27 6 12800 1300', 'GG_BODY_STEP 28 2 12800 1300', 'GG_BODY_STEP 29 3 12800 2400', 'GG_BODY_STEP 30 1 12800 1300', 'GG_BODY_STEP 31 0 12800 1300', 'GG_BODY_STEP 32 7 12800 4000', 'GG_BODY_STEP 33 0 12800 1300', 'GG_BODY_STEP 34 15 12800 4000', 'GG_BODY_STEP 35 8 12800 1300', 'GG_BODY_STEP 36 0 12800 1300'], 'done': 'GG_BODY_COMPLETE 37', 'type': ['SwiftUI.VStack<SwiftUI.TupleContent<Pack{SwiftUI.ModifiedContent<SwiftUI.Color, SwiftUI._FrameLayout>, Swift.Optional<SwiftUI.TupleContent<Pack{Swift.Optional<SwiftUI.ModifiedContent<SwiftUI.Spacer, SwiftUI._FrameLayout>>, Swift.Optional<SwiftUI.ModifiedContent<SwiftUI.Text, SwiftUI._EnvironmentKeyWritingModifier<Swift.Bool>>>}>>}>>']}
++# RT4.4: keep RT4.3 as the validated ingress candidate. The egress branch is
++# private and independent; no production writes and no compiler rebuild.
++VSTACK_SYMBOL='$s7SwiftUI6VStackV9alignment7spacing7contentACyxGAA19HorizontalAlignmentV_12CoreGraphics7CGFloatVSgxyXEtcfC'
++EGRESS_HEADER = OWNED_HEADER.replace('GG_SWIFT_OWNED_INGRESS = 2u','GG_SWIFT_OWNED_INGRESS = 2u, GG_SWIFT_VSTACK_EGRESS = 4u').replace('static inline uint8_t gg_owned_mark', '''#define GG_VSTACK_INIT "'''+VSTACK_SYMBOL+'''"
++static inline bool gg_egress_entry(const char *n) {
++    return n && strcmp(n[0]=='_' ? n+1 : n, GG_VSTACK_INIT)==0;
++}
++static inline uint8_t gg_owned_mark''').replace('    return gg_owned_entry(name) ?', '    if (gg_egress_entry(name)) return (uint8_t)(bits | GG_SWIFT_FUNCTION | GG_SWIFT_VSTACK_EGRESS);\n    return gg_owned_entry(name) ?').replace('#endif','static inline bool gg_special_plan(uint8_t bits) { return (bits & 6u)!=0; }\n#endif')
++EGRESS_RUNTIME=r'''
++/* Exact known indirect return, x5 Content, x6 View witness, x8 output.
++ * Metadata is constructed from the live descriptor, never a historic offset
++ * or address. Only TupleContent is in this private experimental scope. */
++extern bool gg_rt44_result_value(const void *,void *);
++typedef struct {const void *type;void *out;} gg_rt44_scope;
++static const void *gg_rt44_symbol(const char *a,const char *b) {
++    const void *p=dlsym(RTLD_DEFAULT,a);return p?p:dlsym(RTLD_DEFAULT,b);
++}
++static gg_rt44_scope gg_rt44_prepare(hao_cpu *c,uint64_t pc,const hao_plan *p,bool genres_on) {
++    gg_rt44_scope s={0};
++    if (!p || !(p->swiftfn&GG_SWIFT_VSTACK_EGRESS)) return s;
++    if (hao_current()->sig_nest || (uint64_t)(uintptr_t)dlsym(RTLD_DEFAULT,GG_VSTACK_INIT)!=pc || genres_on || p->swiftcall || (p->flags & (HAO_PLAN_VIEWSELF | HAO_PLAN_SWIFTASYNC | HAO_PLAN_ASYNCARG)) || (p->kind && p->kind!=HAO_KIND_SITEPACK) || hao_opt.no_swift_values) {
++        fprintf(HAO_DIAG,"GG_RT44_REFUSED conflicting result bridge\n");abort();
++    }
++    hao_thread *t=hao_current();hao_cpu saved=*c;
++    hao_crit_enter();
++    uint64_t kind=0,desc=0;
++    const void *tuple=gg_rt44_symbol("$s7SwiftUI12TupleContentVMn","$s7SwiftUICore12TupleContentVMn");
++    const void *stack=gg_rt44_symbol("$s7SwiftUI6VStackVMn","$s7SwiftUICore6VStackVMn");
++    const void *view=gg_rt44_symbol("$s7SwiftUI4ViewMp","$s7SwiftUICore4ViewMp");
++    uint64_t md=saved.x[5],wt=saved.x[6],cd=0,proto=0,td=0;int32_t f[4]={0};
++    uint32_t d[7];uint16_t h[4];uint8_t param=0;
++    typedef struct {const void *metadata;uintptr_t state;} response;
++    typedef response __attribute__((swiftcall)) generic_fn(uintptr_t,const void *const *,const void *);
++    generic_fn *get=(generic_fn *)dlsym(RTLD_DEFAULT,"swift_getGenericMetadata");
++    bool ok=tuple&&stack&&view&&get&&!(md&7)&&!(wt&7)&&gg_r10_read(md,&kind,8)&&kind==0x200&&gg_r10_read(md+8,&desc,8);
++    if (!ok || desc!=(uint64_t)(uintptr_t)tuple) {
++        fprintf(HAO_DIAG,"GG_RT44_SKIP not verified TupleContent metadata=%#llx desc=%#llx\n",(unsigned long long)md,(unsigned long long)desc);
++        t->cpu=saved;hao_crit_leave();return s;
++    }
++    uint64_t dp=(uint64_t)(uintptr_t)stack;
++    ok=gg_r10_read(wt,&cd,8)&&cd&&gg_r10_read(cd,f,sizeof f)&&f[0]&&f[1]&&
++        gg_r10_read(dp,d,sizeof d)&&(d[0]&31)==17&&(d[0]&0x80)&&
++        gg_r10_read(dp+sizeof d+8,h,sizeof h)&&gg_r10_read(dp+sizeof d+8+sizeof h,&param,1)&&
++        h[0]==1&&h[1]==1&&h[2]==2&&h[3]==0&&param==0x80;
++    if (ok) {
++        proto=cd+(int64_t)(f[0]&~1);td=cd+4+(int64_t)f[1];
++        if(f[0]&1)ok=gg_r10_read(proto,&proto,8);
++        unsigned tr=((uint32_t)f[3]>>3)&7;
++        if(tr==1)ok=ok&&gg_r10_read(td,&td,8);else if(tr!=0)ok=false;
++        ok=ok&&proto==(uint64_t)(uintptr_t)view&&td==desc;
++    }
++    if(ok) {
++        const void *keys[2]={(const void *)(uintptr_t)md,(const void *)(uintptr_t)wt};
++        response q=get(0,keys,stack);uint64_t check[4]={0};
++        ok=q.metadata&&q.state==0&&gg_r10_read((uint64_t)(uintptr_t)q.metadata,check,sizeof check)&&
++            check[0]==0x200&&check[1]==dp&&check[2]==md&&check[3]==wt&&saved.x[8]>=4096;
++        if(ok){s.type=q.metadata;s.out=(void *)(uintptr_t)saved.x[8];}
++    }
++    t->cpu=saved;hao_crit_leave();
++    if(!ok){fprintf(HAO_DIAG,"GG_RT44_REFUSED metadata/witness contract md=%#llx wt=%#llx\n",(unsigned long long)md,(unsigned long long)wt);abort();}
++    fprintf(HAO_DIAG,"GG_RT44_RESULT_BEGIN metadata=%p buffer=%p\n",s.type,s.out);
++    return s;
++}
++static void gg_rt44_finish(hao_cpu *c,gg_rt44_scope s) {
++    if (!s.type)return;
++    hao_thread *t=hao_current();hao_cpu saved=*c;
++    hao_crit_enter();bool ok=gg_rt44_result_value(s.type,s.out);t->cpu=saved;hao_crit_leave();
++    if(!ok){fprintf(HAO_DIAG,"GG_RT44_REFUSED UNPROVEN result publication\n");abort();}
++}
++'''
++EGRESS_VALUE=r'''
++/* A fresh indirect result of the exact native VStack initializer. Reuse the
++ * structural witness policy. Mixed encodings can exist after guest callbacks;
++ * no blanket native-source hint, no partial patches and no ARC operations. */
++bool gg_rt44_result_value(const void *type,void *value) {
++    if(!type||!value||hao_opt.no_swift_values)return false;
++    const witnesses *v=vwt(type);
++    if(!v||!v->size||v->size>4096||v->stride<v->size||v->stride>8192||
++       (v->flags&0x00800000)||(v->flags&0x00100000)||(v->flags&0xff)>15||
++       ((uintptr_t)value&(v->flags&0xff))||!gg_r10_range((uint64_t)(uintptr_t)value,v->size,VM_PROT_READ|VM_PROT_WRITE))return false;
++    hao_swift_witness_setup();witness_patches w;const void *unresolved=type;unsigned passes=0;
++    w.count=collect_value_patches(type,value,w.p,64,&unresolved,1,guest_layout,&passes);
++    if(w.count<0||(passes&(HAO_SV_KNOWN_WRONG|HAO_SV_UNCONVERTIBLE))||!gg_r10_patches_valid(value,v->size,w.p,w.count)) {
++        type_name u=name_of(unresolved?unresolved:type);
++        fprintf(HAO_DIAG,"GG_RT44_UNPROVEN count=%d passes=%u type=%.*s\n",w.count,passes,(int)u.length,u.text);return false;
++    }
++    for(int i=0;i<w.count;++i)if(w.p[i].bits!=w.p[i].arm_bits&&w.p[i].bits!=w.p[i].receiver_bits)return false;
++    unsigned changed=0;hao_thread *t=hao_current();
++    if(!t)return false;
++    for(int i=0;i<w.count;++i){
++        if(w.p[i].bits==w.p[i].arm_bits)continue;
++        char *at=(char *)value+w.p[i].offset;
++        guest_bits_note(t,value,at,w.p[i].bits,w.p[i].arm_bits);
++        memcpy(at,&w.p[i].arm_bits,8);++changed;
++        fprintf(HAO_DIAG,"GG_RT44_PATCH offset=%llu native=%#llx guest=%#llx\n",(unsigned long long)w.p[i].offset,(unsigned long long)w.p[i].bits,(unsigned long long)w.p[i].arm_bits);
++    }
++    fprintf(HAO_DIAG,"GG_RT44_VERDICT %s size=%llu patches=%d changed=%u\n",changed?"CONVERT":"SAME",(unsigned long long)v->size,w.count,changed);return true;
++}
++'''
++def patch44_bridge(s):
++    need(s.count('gg_owned_plan(')==5,'Unexpected RT4.3 bridge semantics')
++    s=s.replace('gg_owned_plan(', 'gg_special_plan(')
++    return R.insert_once(s,'if (gg_special_plan(tmp->swiftfn) && (!r || !gg_special_plan(r->swiftfn))) abort();','if (gg_special_plan(tmp->swiftfn) && (!r || (r->swiftfn & tmp->swiftfn & 6u)!=(tmp->swiftfn & 6u))) abort();')
++
++def patch44_runtime(s):
++    s=R.insert_once(s,'static inline void native_call(hao_cpu *c, uint64_t pc, const hao_plan *p)\n{',EGRESS_RUNTIME+'\nstatic inline void native_call(hao_cpu *c, uint64_t pc, const hao_plan *p)\n{')
++    return R.insert_once(s,'    if (kind != HAO_KIND_SITEPACK || !native_call_stackpack(c, pc, p)) hao_native_invoke(pc, c, 16);','    gg_rt44_scope gg_scope = gg_rt44_prepare(c,pc,p,genres_on);\n    if (kind != HAO_KIND_SITEPACK || !native_call_stackpack(c, pc, p)) hao_native_invoke(pc, c, 16);\n    gg_rt44_finish(c,gg_scope);')
++
++def patch44_value(s):
++    need('static int guest_layout(' in s and 'static void guest_bits_note(' in s and 'static bool gg_r10_range(' in s,'Verified Swift value helper missing')
++    return R.insert_once(s,'bool hao_swift_native_result_to_guest(const void *type, void *value)\n{',EGRESS_VALUE+'\nbool hao_swift_native_result_to_guest(const void *type, void *value)\n{')
++
++def find_receipt43(rd):
++    c=RECEIPT43['candidate'];hints=[RECEIPT43['work']];obs=[]
++    for d in R.local_dirs('GG-I07-RT43-',hints):
++        b=d/'runtime/candidate'
++        try:
++            for n,h in c['artifacts'].items():need(R.owned_file(b/n) and sha(b/n)==h,'Changed candidate '+n)
++            for n,h in c['recompiled'].items():need(R.owned_file(b/n) and sha(b/n)==h['after'],'Changed candidate source '+n)
++            need(R.owned_file(b/'gg-owned-ingress.h') and sha(b/'gg-owned-ingress.h')==c['private_header_sha256'],'Changed candidate header')
++            write(rd/'Prior-candidate.json',{'selected':str(b),'receipt':RECEIPT43['archive_sha256'],'prior_validation':RECEIPT43['acceptance']});return d,b
++        except Exception as e:obs.append({'path':str(b),'error':str(e)})
++    write(rd/'Prior-candidate.json',{'observations':obs});raise RuntimeError('Recover verified RT4.3 artifacts; no new build attempted')
++
++def build44(w,rd,old,src,base,normal,rels,tc):
++    v=w/'candidate-egress';v.mkdir();(v/'front').mkdir();rd.mkdir(parents=True,exist_ok=True)
++    (v/'gg-owned-ingress.h').write_text(EGRESS_HEADER)
++    for n in ('hao','libhao_identity.dylib','libhao_swift_compat.dylib','front/stub.o'):shutil.copy2(old/n,v/n);need(sha(v/n)==sha(old/n),'Copy mismatch '+n)
++    wrapper=src.parent/'toolchain/clang';need(R.owned_file(wrapper) and wrapper.read_text()==('#!/bin/sh\nexec '+shlex.quote(tc['clang'])+' -isysroot '+shlex.quote(tc['sdk'])+' "$@"\n'),'Verify toolchain wrapper')
++    env={**ENV,'SDKROOT':tc['sdk'],'DEVELOPER_DIR':tc['developer'],'PATH':str(P(tc['clang']).parent)+':'+ENV['PATH'],'CLANG_MODULE_CACHE_PATH':str(w/'modules'),'ZERO_AR_DATE':'1'}
++    arch=['-arch','x86_64','-mmacosx-version-min='+RT4['minimum'],'-march=x86-64-v2'];flags=arch+['-std=gnu11','-O2','-g','-ffp-contract=off','-Wall','-Wextra','-Wno-unused-parameter','-Wno-missing-field-initializers','-Iinclude','-Isrc','-mcx16','-ffile-prefix-map='+str(src)+'=.']
++    edits={}
++    for n,p,f in [('bridge.c',old/'bridge.c',patch44_bridge),('runtime.c',old/'runtime.c',patch44_runtime),('swiftvalue.c',normal/'swiftvalue.c',patch44_value)]:
++        before=p.read_text();after=f(before);q=v/n;q.write_text(after);o=v/(P(n).stem+'.o')
++        (rd/(n+'.diff')).write_text(''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile='verified/'+n,tofile='RT4.4/'+n)))
++        command(rd,'compile-'+P(n).stem,[wrapper,*flags,'-c',q,'-o',o],env=env,cwd=src,timeout=300);edits[n]={'before':sha(p),'after':sha(q),'object':sha(o)}
++    inputs=[v/n if n in ('runtime.o','bridge.o','swiftvalue.o') else base/n for n in rels]
++    command(rd,'link-egress',[wrapper,*arch,'-dynamiclib','-install_name','@rpath/libhao.dylib','-Wl,-oso_prefix,'+str(src)+'/','-o',v/'libhao.dylib',*inputs,'-lobjc','-lffi'],env=env,cwd=src,timeout=180)
++    I.verify_no_tlv(v/'libhao.dylib');command(rd,'sign-egress',['/usr/bin/codesign','--force','--sign','-',v/'libhao.dylib']);command(rd,'verify-egress',['/usr/bin/codesign','--verify','--strict',v/'libhao.dylib'])
++    rec={'path':str(v),'revision':DEFAULT_REVISION,'recompiled':edits,'sha256':sha(v/'libhao.dylib'),'layout_changed':False,'previous':RECEIPT43['candidate']['artifacts']['libhao.dylib'],'private_only':True,'artifacts':{n:sha(v/n) for n in ('hao','libhao.dylib','libhao_identity.dylib','libhao_swift_compat.dylib','front/stub.o','bridge.o','runtime.o','swiftvalue.o')}};write(rd/'Candidate.manifest.json',rec);return v,rec
++
++def stripped_fixture(rd):
++    for d in R.local_dirs('GG-Swift-ABI-R4-',[STRIPPED44['work']]):
++        try:
++            bins={a:d/'body'/('body-'+a) for a in ('arm64','x86_64')}
++            for a,p in bins.items():need(R.owned_file(p) and sha(p)==STRIPPED44['compiled'][a]['sha256'],'Different fixture '+a);command(rd,'signature-'+a,['/usr/bin/codesign','--verify','--strict',p])
++            return bins
++        except Exception:continue
++    raise RuntimeError('Recover exact R4 no-fixedSize fixture; do not rebuild Swift')
++
++def nested44(w,rd,v,guest,reference,modes):
++    rd.mkdir(parents=True,exist_ok=True);cache=w/('aot-'+rd.name);cache.mkdir(mode=0o700);out={};write(rd/'Native-reference.json',reference)
++    for mode in modes:
++        if mode=='aot':
++            out['aot_preparation']=aot_prepare(rd,v,guest,cache,label='egress-aot')
++            if out['aot_preparation']['status']!='validated':break
++        env=clean_normal(cache,mode,mode=='aot');env['HAO_SWIFT_VALUE_REPORT']='1';env['HAO_SWIFT_KEYS']='1'
++        rc,s=command(rd,mode,[v/'hao',*(['-v'] if mode=='aot' else []),*(['--interp'] if mode=='interp' else []),guest],env=env,ok=False,timeout=150)
++        got=[l for l in s.splitlines() if l.startswith('GG_BODY_STEP ')];done='GG_BODY_COMPLETE 37' in s.splitlines();_,main=R.use_records(s,guest,R.file_uuid(guest)['uuid']);aot=any(x['state']=='aot' for x in main)
++        obs=any(str(v/'libhao.dylib') in l for l in s.splitlines() if 'dyld' in l.lower());events=[l for l in s.splitlines() if l.startswith('GG_RT44_')];changed=any('GG_RT44_VERDICT CONVERT' in l for l in events)
++        passed=rc==0 and got==reference['steps'] and done and obs and any('GG_RT44_VERDICT' in l for l in events) and not any('REFUSED' in l or 'UNPROVEN' in l for l in events) and (mode!='aot' or aot)
++        out[mode]={'rc':rc,'steps':len(got),'semantic_match':got==reference['steps'],'candidate_observed':obs,'main_aot_loaded':aot,'events':events[-100:],'conversion_observed':changed,'pass':passed,'fault':[l for l in s.splitlines() if 'host fault' in l or 'SIGSEGV' in l or 'GG_RT44_REFUSED' in l][-10:]};write(rd/'Progress.json',out)
++        if not passed:break
++    return {'pass':all(out.get(m,{}).get('pass') for m in modes),'rows':out,'compiler_rebuilt':False}
++
++def runtime_resume(w,rd,ident,meta,inp):
++    out={'status':'RT4.4-egress-private-incomplete','system_installed':False,'compiler_rebuilt':False,'prior_RT43':RECEIPT43['acceptance'],'prior_ingress_parity':36,'prior_arc':12}
++    try:
++        _,old=find_receipt43(rd/'verified-RT43');_,src,base,normal,rels=locate_rt4(rd/'source-reconcile');tc=I.find_toolchain(rd)
++        need(tc==RT4['toolchain'] and sha(tc['libxcrun'])==RT4['xcrun']['sha256'],'Reconcile changed toolchain provider only');need(ident['build']==RECEIPT43['build'],'Revalidate actual Swift ABI on changed build')
++        bins=stripped_fixture(rd/'fixture');v,rec=build44(w,rd/'candidate-build',old,src,base,normal,rels,tc);out['candidate']=rec;write(rd/'Progress.json',out)
++        out['stripped']=nested44(w,rd/'stripped',v,bins['arm64'],STRIPPED44,('jit','interp','aot'))
++        if out['stripped']['rows'].get('jit',{}).get('pass'):
++            original=nested_fixture(rd/'original-fixture')
++            if original:out['fixedSize']=nested44(w,rd/'fixedSize',v,original['arm64'],NESTED_RECEIPT,('jit',))
++        # New semantic branch can influence bridge publication, so only two targeted ingress/ARC controls.
++        fixture=R.find_r6_fixture(rd/'regression');arc=locate_arc(rd/'regression-arc');cache=w/'control-cache';cache.mkdir()
++        if fixture:out['ingress_control']=pair43(rd/'control',v,fixture/'svfacts-arm64',cache,'jit','direct',0,False)
++        if arc:out['arc_control']=pair43(rd/'control-arc',v,arc['arm64'],cache,'jit','direct',2,False,True)
++        out['status']='RT4.4-egress-private-pass' if out['stripped']['pass'] and out.get('fixedSize',{}).get('pass') and out.get('ingress_control',{}).get('certified_probe_pass') and out.get('arc_control',{}).get('certified_probe_pass') else 'RT4.4-egress-private-partial'
++        out['next']='Preserve RT4.3. If UNPROVEN, inspect exact type/layout; if fixedSize alone fails, resolve its own indirect return. No production promotion.'
++    except Exception as e:out.update(error=str(e),traceback=traceback.format_exc())
++    return out
++
++def snapshot_inventory44(rd,system,s,sv):
++    import plistlib
++    attempts=[];expected=str(s.get('APFSSnapshotUUID','')).replace('-','').lower()
++    for dev in dict.fromkeys((str(system),s.get('DeviceIdentifier'),sv.get('DeviceIdentifier'))):
++        if not dev:continue
++        rc,txt=command(rd,'snapshot-'+str(len(attempts)),['/usr/sbin/diskutil','apfs','listSnapshots',dev,'-plist'],timeout=45,ok=False)
++        a={'target':dev,'rc':rc};attempts.append(a)
++        if rc:continue
++        st=txt.find('<?xml');en=txt.rfind('</plist>')
++        try:
++            obj=plistlib.loads(txt[st:en+8].encode() if st>=0 and en>=st else txt.encode());rows=obj.get('Snapshots')
++            ids={str(row.get(k,'')).replace('-','').lower() for row in rows for k in ('SnapshotUUID','APFSSnapshotUUID','UUID')} if isinstance(rows,list) else set()
++            a['count']=len(rows) if isinstance(rows,list) else None;a['matches_mounted']=bool(expected and expected in ids)
++            if a['matches_mounted']:
++                write(rd/'Snapshot-discovery.json',{'status':'verified','attempts':attempts,'mounted':expected});return obj
++        except Exception as e:a['error']=str(e)
++    write(rd/'Snapshot-discovery.json',{'status':'inventory-unavailable-private-rehearsal-only','attempts':attempts,'mounted':expected});return None
++
++def transaction44(w,rd,ident):
++    out={'status':'private-rehearsal-incomplete','physical_activation':False,'physical_recovery':False,'system_writes':0}
++    try:
++        root,b=find_receipt43(rd/'prior');old=RECEIPT43['installed_manifest'];new=RECEIPT43['candidate_manifest'];stage=root/'runtime/production-layout'
++        E.validate_manifest(old);E.validate_manifest(new)
++        oldfiles={k:P('/'+k) if P('/'+k).is_file() else None for k in E.PATHS};newfiles={k:stage/P(k).name if new['artifacts'][k] else None for k in E.PATHS}
++        for k,m in new['artifacts'].items():
++            if m:
++                p=newfiles[k];need(R.owned_file(p) and sha(p)==m['sha256'],'Staged artifact changed '+k);command(rd,'signature-'+p.name,['/usr/bin/codesign','--verify','--strict',p])
++        need(sha(newfiles['usr/lib/hao/libhao.dylib'])==sha(b/'libhao.dylib'),'Staged core differs from validated RT4.3')
++        active=R.active_cache_uuid();cs=I.cache_dirs();selected=[x for x in cs if x['uuid'].lower()==active];need(len(selected)==1,'Active native cache unresolved');cache=selected[0]
++        anchor="snaps=plistlib.loads(command('/usr/sbin/diskutil','apfs','listSnapshots',sv['DeviceIdentifier'],'-plist'))"
++        source=R.insert_once(ENGINE_SOURCE,anchor,'snaps=private_snapshot_inventory(system,s,sv)');E2=load_module('gg_i07_private_snapshot44',source);E2.private_snapshot_inventory=lambda system,s,sv:snapshot_inventory44(rd,system,s,sv)
++        target=E2.discover('/','/System/Volumes/Data',P(cache['dir'])/'dyld_shared_cache_x86_64');target['hardware']={k:ident[k] for k in ('model','cpu','features')};target['snapshot_inventory_verified']=target['snapshots'] is not None
++        plan=E2.plan(target,old,new,'update',None);plan['private_acceptance']=RECEIPT43['acceptance'];plan['production_eligible']=False;plan['snapshot_inventory_verified']=target['snapshot_inventory_verified'];plan['definitions']=RECEIPT43['definitions_recipe'];write(rd/'Plan.json',plan)
++        proof=E2.rehearsal(plan,oldfiles,newfiles,w);write(rd/'Rehearsal.json',proof);out.update(status='RT4.3-isolated-byte-rehearsal-pass',snapshot_inventory_verified=target['snapshot_inventory_verified'],mounted_snapshot=target['mounted_snapshot'],delta=plan['delta'],rehearsal=proof,next='Physical recovery, Control Center and nested SwiftUI remain separate. No activation authorized.')
++    except Exception as e:out.update(error=str(e),traceback=traceback.format_exc())
++    return out
++
++# Focused follow-up of actual SHA256 pipeline hash producer, not an offset scan.
++def air44(w,rd,inp):
++    out={'status':'pipeline-digest-consumer-open','digest_certified':False,'driver_submission':False,'prior_32_staged_preserved':True,'prior_64_checks_preserved':True}
++    try:
++        d=P(RECEIPT41['air']['existing_disassembly']);need(R.owned_file(d) and sha(d)==RECEIPT42['air']['disassembly_sha256'],'Actual image/disassembly changed; reconcile AIR separately');need(R.active_cache_uuid()==RECEIPT42['cache'],'Actual cache changed; extract current image for AIR')
++        a,b,_=RECEIPT42['air']['pipeline_ranges'][0];target=int(a);from collections import deque
++        history=deque(maxlen=32);pending=[];rows=[]
++        for line in d.open(errors='replace'):
++            m=re.match(r'^([0-9a-fA-F]{8,16})\s+(.+)',line.strip())
++            if not m:continue
++            pc=int(m[1],16);text=line.rstrip()
++            for r in list(pending):
++                r['after'].append(text)
++                if len(r['after'])>=48:pending.remove(r)
++            q=re.search(r'\bcallq?\s+0x([0-9a-fA-F]+)\b',m[2])
++            if q and int(q[1],16)==target:
++                r={'call_site':hex(pc),'before':list(history),'call':text,'after':[]};rows.append(r);pending.append(r)
++                if len(rows)>=256:break
++            history.append(text)
++        write(rd/'Pipeline-hash-callers.json',{'producer':hex(target),'callers':rows,'SHA256_Final':RECEIPT43['sha_final'],'prior_wire_digest_count':32,'digest_certified':False})
++        out.update(status='pipeline-hash-consumer-dataflow' if rows else 'pipeline-hash-indirect-call-unresolved',direct_callers=len(rows),next='Trace the actual output buffer through these callers to the serialized request before comparing a computed digest. No digest match claimed.')
++    except Exception as e:out.update(error=str(e),traceback=traceback.format_exc())
++    return out
++
++
+ def graphics_resume(w,rd,ident,meta=None):
+     # Independently build a private descriptor observer. Never alter installed
+     # adapter or attach to launchd-managed Control Center. Do not repeat R8.
+@@ -1412,7 +1660,7 @@
+             out['next']='Existing RT4.2 observer verified; use --weather-trace with Weather closed for private map-return reproduction; no synthetic ASTC repetition. Control Center remains open.';return out
+         need(P('/dev/console').stat().st_uid==os.getuid(),'SSH session is not the active authorized console user; no GUI launch')
+         need(not any(x['name']=='Weather' for x in observed),'Weather already running; do not terminate or duplicate existing process. Close Weather and run --weather-trace --graphics-only to use observer')
+-        _,b=find_receipt41(rd/'candidate');app=P('/System/Applications/Weather.app/Contents/MacOS/Weather');need(app.is_file(),'Weather executable not found')
++        _,b=find_receipt43(rd/'candidate');app=P('/System/Applications/Weather.app/Contents/MacOS/Weather');need(app.is_file(),'Weather executable not found')
+         rc,s=command(rd,'weather-architectures',['/usr/bin/lipo','-archs',app],ok=False);need(rc==0 and any(x in s.split() for x in ('arm64','arm64e')),'No guest ARM slice available for private CLI launch')
+         duration=max(25,min(180,int(meta.get('weather_seconds',90))));env=clean_normal(w,'jit');env.update(DYLD_INSERT_LIBRARIES=str(dylib))
+         # Direct user-owned process under launchctl's console bootstrap; no installed files.
+@@ -1432,9 +1680,10 @@
+     except Exception as e:out.update(status='graphics-continuation-partial',error=str(e),traceback=traceback.format_exc())
+     return out
+ 
++
+ def target(inp):
+     inp=R.check_private_dir(inp);meta=json.loads((inp/'Meta.json').read_text());need(re.fullmatch(r'[0-9a-f]{40}',meta['revision']),'Bad revision')
+-    base=P.home()/'Developer';base=base if base.is_dir() else P.home();w=P(tempfile.mkdtemp(prefix='GG-I07-RT43-',dir=base));rd=w/'report';rd.mkdir();r={'contract':CONTRACT,'contract_commit':CONTRACT_COMMIT,'work':str(w),'lanes':{},'status':'incomplete','system_writes':0,'psp_writes':0,'efi_writes':0,'snapshot_deletions':0,'prior_R10':R10_RESULT}
++    base=P.home()/'Developer';base=base if base.is_dir() else P.home();w=P(tempfile.mkdtemp(prefix='GG-I07-RT44-',dir=base));rd=w/'report';rd.mkdir();r={'contract':CONTRACT,'contract_commit':CONTRACT_COMMIT,'work':str(w),'lanes':{},'status':'incomplete','system_writes':0,'psp_writes':0,'efi_writes':0,'snapshot_deletions':0,'prior_R10':R10_RESULT}
+     before={}
+     try:
+         before=R.protected();need('/usr/libexec/hao' in before and '/usr/lib/hao/libhao.dylib' in before,'Not running Golden Gate')
+@@ -1443,10 +1692,10 @@
+         need(ident['build']==meta['build'],'Target build changed during transport')
+         r['build']=ident['build'];r['model']=ident['model'];r['revision']=meta['revision']
+         # independent lanes: no synthetic GPU rerun; no need to wait for Swift to collect graphics/AIR evidence.
+-        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
++        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+             jobs={'graphics':pool.submit(lane,w,rd,'graphics',lambda q,d:graphics_resume(q,d,ident,meta))}
+             if not meta.get('graphics_only'):
+-                jobs.update(runtime=pool.submit(lane,w,rd,'runtime',lambda q,d:runtime_resume(q,d,ident,meta,inp)),air=pool.submit(lane,w,rd,'air',lambda q,d:air43(q,d,inp)))
++                jobs.update(runtime=pool.submit(lane,w,rd,'runtime',lambda q,d:runtime_resume(q,d,ident,meta,inp)),air=pool.submit(lane,w,rd,'air',lambda q,d:air44(q,d,inp)),transaction=pool.submit(lane,w,rd,'transaction',lambda q,d:transaction44(q,d,ident)))
+             for k,f in jobs.items():r['lanes'][k]=f.result();write(rd/'Progress.json',r)
+         r['status']='development-results-ready'
+     except Exception as e:r.update(status='target-incomplete',error=str(e),traceback=traceback.format_exc())
+@@ -1463,7 +1712,7 @@
+         ssh=['/usr/bin/ssh','-S',sock,args.ssh]
+         def query(cmd):return sp.check_output(ssh+[cmd],text=True,timeout=60)
+         build=data_record(query('/usr/bin/sw_vers -buildVersion'),r'\d+[A-Za-z]\d+[a-z]?','build')
+-        remote=data_record(query('/usr/bin/mktemp -d /private/tmp/gg-i07-rt43.XXXXXXXX'),r'/private/tmp/gg-i07-rt43\.[A-Za-z0-9]+','remote directory');r['remote']=remote
++        remote=data_record(query('/usr/bin/mktemp -d /private/tmp/gg-i07-rt44.XXXXXXXX'),r'/private/tmp/gg-i07-rt44\.[A-Za-z0-9]+','remote directory');r['remote']=remote
+         meta={'revision':args.revision,'build':build,'defs_sha256':args.defs_sha256,'weather_trace':args.weather_trace,'weather_seconds':args.weather_seconds,'graphics_only':args.graphics_only};write(w/'Meta.json',meta)
+         def send(src,leaf):
+             dest=remote+'/'+leaf
+@@ -1480,16 +1729,16 @@
+     except Exception as e:r.update(status='continuation-partial',error=str(e),traceback=traceback.format_exc())
+     finally:
+         if connected:sp.run(['/usr/bin/ssh','-S',sock,'-O','exit',args.ssh],check=False,stdout=sp.DEVNULL,stderr=sp.DEVNULL)
+-        write(rd/'RT4.2-receipt.json',RECEIPT42);write(rd/'Result.json',r);dest=P.home()/'Desktop'/('GoldenGate-GG-I07-RT4.3-'+time.strftime('%Y%m%d-%H%M%S')+'-'+str(os.getpid())+'.tar.gz');R.pack(rd,dest);progress('Raport pe iMac:',dest);sp.run(['/usr/bin/open','-R',dest],check=False)
++        write(rd/'RT4.3-receipt.json',RECEIPT43);write(rd/'Result.json',r);dest=P.home()/'Desktop'/('GoldenGate-GG-I07-RT4.4-'+time.strftime('%Y%m%d-%H%M%S')+'-'+str(os.getpid())+'.tar.gz');R.pack(rd,dest);progress('Raport pe iMac:',dest);sp.run(['/usr/bin/open','-R',dest],check=False)
+     return 0 if r['status']=='development-results-ready' else 1
+ 
+ def main():
+     p=argparse.ArgumentParser();p.add_argument('--ssh');p.add_argument('--revision',default=DEFAULT_REVISION);p.add_argument('--host-dir');p.add_argument('--target-dir');p.add_argument('--defs-file');p.add_argument('--defs-sha256');p.add_argument('--weather-trace',action='store_true');p.add_argument('--weather-seconds',type=int,default=90);p.add_argument('--graphics-only',action='store_true');a=p.parse_args()
+     need(sys.platform=='darwin' and os.getuid()!=0,'Run as normal macOS user');os.umask(0o077)
+     if a.target_dir:return target(P(a.target_dir))
+-    need(a.ssh and re.fullmatch(r'[A-Za-z0-9._-]+@[A-Za-z0-9._-]+',a.ssh) and not a.ssh.startswith('-') and a.host_dir,'Invalid SSH destination');need(a.revision==RT4['revision'] and not a.defs_file and not a.defs_sha256,'RT4.3 resumes the verified RT4.2 transaction; use independent reconcile for a different revision or definitions payload')
++    need(a.ssh and re.fullmatch(r'[A-Za-z0-9._-]+@[A-Za-z0-9._-]+',a.ssh) and not a.ssh.startswith('-') and a.host_dir,'Invalid SSH destination');need(a.revision==RT4['revision'] and not a.defs_file and not a.defs_sha256,'RT4.4 resumes the verified RT4.3 transaction; use independent reconcile for a different revision or definitions payload')
+     return host(P(a.host_dir),a)
+ 
+ if __name__=='__main__':sys.exit(main())
+-GG_RT43_PYTHON
++GG_RT44_PYTHON
+ exec /opt/local/bin/python3 -I -B "$TMP/runner.py" --host-dir "$TMP" "$@"

@@ -45,6 +45,8 @@ R1: 1,161/1,161 SHA-256 verified; all 1,162 members classified (296 represented 
 **11 December — source reproducibility:** Swift Build Core2 tracked source verified 1,310/1,310 against official upstream; historical MBP native build receipt identifies the same commit and seven resolved dependencies. NTFS R3 build/link and launchd template located in existing sources. Exact installed binaries and full source closure remain open. [Evidence and remaining gaps](golden-gate/source-closure/README.md) · [Contract audit](golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json).
 
 **11 December — ORIENT source replay:** both historical min/fam definitions independently regenerated bit-identical (2/2 units and 2/2 complete definitions); family matches published R4 exactly. [Audit](golden-gate/source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json) · [Source-only replay tool](golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py). No new physical acceptance.
+
+**11 December — MBP9,1 source intake R1:** 122/122 checksums, 120/120 material rows reconciled, 100 public representations and 20 private raw disk logs. RT4–RT4.4 historical source reconstruction verified 5/5; Login ABI and SkyLight link-only generation/linking and NTFS templates recovered. [Intake and remaining gaps](golden-gate/source-closure/recovery-20261211-mbp91-r1/README.md) · [Central register](golden-gate/source-closure/README.md). No new physical acceptance or installer release.
 <!-- GG:LATEST:END -->
 
 ## 01 — Genuine Apple hardware
