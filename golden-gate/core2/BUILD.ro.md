@@ -46,7 +46,8 @@ Pe un arbore Penryn curat și verificat, copiază într-un director nou și apli
 ```sh
 ROOT="$(pwd -P)"
 CAND="$ROOT/golden-gate/core2/archive/source-review/R6-R122/R6G/C2-L1-peste-9518510.diff"
-cp -R "$HOME/GG-build-Penryn" "$HOME/GG-build-C2-L1"
+test ! -e "$HOME/GG-build-C2-L1" &&
+cp -R "$HOME/GG-build-Penryn" "$HOME/GG-build-C2-L1" &&
 (
   cd "$HOME/GG-build-C2-L1" &&
   git apply --check "$CAND" &&
@@ -58,13 +59,16 @@ Repetă comanda make din pasul 1 cu `OUT="$HOME/GG-build-C2-L1"` și un nume de 
 ## 3. Componente individuale R6
 
 ```sh
-ROOT="$(pwd -P)"
-KIT="$ROOT/golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit"
-OUT="$(mktemp -d "$HOME/gg-core2-tools.XXXXXX")"
-xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 "$KIT/compat63/gg_macho.c" -o "$OUT/gg_macho" &&
-xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 "$KIT/jscavx/gg_jscavx.c" -o "$OUT/gg_jscavx" &&
-xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 -fobjc-arc -framework Foundation -framework Metal "$KIT/pcq/gg_pcq.m" -o "$OUT/gg_pcq" &&
-xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 -fobjc-arc -framework Foundation -framework Metal "$KIT/precompile/gg_xgc.m" -o "$OUT/gg_xgc" &&
-shasum -a 256 "$OUT/"*
+(
+  set -e
+  ROOT="$(pwd -P)"
+  KIT="$ROOT/golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit"
+  OUT="$(mktemp -d "$HOME/gg-core2-tools.XXXXXX")"
+  xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 "$KIT/compat63/gg_macho.c" -o "$OUT/gg_macho" &&
+  xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 "$KIT/jscavx/gg_jscavx.c" -o "$OUT/gg_jscavx" &&
+  xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 -fobjc-arc -framework Foundation -framework Metal "$KIT/pcq/gg_pcq.m" -o "$OUT/gg_pcq" &&
+  xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 -fobjc-arc -framework Foundation -framework Metal "$KIT/precompile/gg_xgc.m" -o "$OUT/gg_xgc" &&
+  shasum -a 256 "$OUT/"*
+)
 ```
 Rezultate: patru unelte în director nou. Comenzile sunt referințe de compilare, nu permisiune de executare pe fișiere Apple. Pentru `gg_pcq` și `gg_xgc` raportul confirmă doar identitatea secțiunii __text, nu fișiere identice; lipsesc flag-urile exacte originale. Pentru framebuffer Core 2 r3, CoreWiFi, CoreSpotlight, Cryptex R6F și JSC, urmează [tabelul exact de construcție și reproducere R6](archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-REPRODUCTIBILITATE-R6.md) și [matricea afirmațiilor](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Constructorul framebuffer comun folosește intrări Kepler, dar nu confundă binarul Core 2 cu K1g MBP. Datele Apple și SimpleBCM restricționat nu sunt distribuite; GoldenGateStart original și unele bonuri/flag-uri rămân lacune. Comenzile de mai sus nu au fost executate independent pe macOS în timpul publicării.

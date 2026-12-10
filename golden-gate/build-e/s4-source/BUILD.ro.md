@@ -24,42 +24,48 @@ Rezultat `libhao.dylib`, referință raportată `86be8804af2bc151658ebcb2e12f537
 Copiem fișierele comune S3 și suprapunem numai [cele trei surse S4](sources/etapa2/adapter-s4/); contractul [GG-S4-Privat](sources/etapa2/GG-S4-Privat.command) verifică aceste diferențe. 
 
 ```sh
-ROOT="$(pwd -P)"
-OUT="$(mktemp -d "$HOME/gg-S4-adapter.XXXXXX")"
-S3="$ROOT/golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3"
-S2="$ROOT/golden-gate/build-e/r6e-source/export/adapter/S2-calificat"
-SDK="$(xcrun --sdk macosx --show-sdk-path)"
-cp "$S3/"* "$OUT/"
-cp "$S2/native_demand.c" "$OUT/"
-cp "$ROOT/golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/"* "$OUT/"
 (
-  cd "$OUT" &&
-  xcrun clang -arch x86_64 -isysroot "$SDK" -mmacosx-version-min=13.0 \
-    -O2 -Wall -Wextra -Werror -DGG_ARCHIVE_GATE_NONEMPTY=1 \
-    -dynamiclib -install_name /usr/lib/hao/libGGMetalABI.dylib \
-    adapter.m native_demand.c -lobjc -framework Metal \
-    -Wl,-not_for_dyld_shared_cache -o libGGMetalABI.dylib &&
-  codesign -f -s - libGGMetalABI.dylib &&
-  codesign --verify --strict libGGMetalABI.dylib &&
-  shasum -a 256 libGGMetalABI.dylib
+  set -e
+  ROOT="$(pwd -P)"
+  OUT="$(mktemp -d "$HOME/gg-S4-adapter.XXXXXX")"
+  S3="$ROOT/golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3"
+  S2="$ROOT/golden-gate/build-e/r6e-source/export/adapter/S2-calificat"
+  SDK="$(xcrun --sdk macosx --show-sdk-path)"
+  cp "$S3/"* "$OUT/"
+  cp "$S2/native_demand.c" "$OUT/"
+  cp "$ROOT/golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/"* "$OUT/"
+  (
+    cd "$OUT" &&
+    xcrun clang -arch x86_64 -isysroot "$SDK" -mmacosx-version-min=13.0 \
+      -O2 -Wall -Wextra -Werror -DGG_ARCHIVE_GATE_NONEMPTY=1 \
+      -dynamiclib -install_name /usr/lib/hao/libGGMetalABI.dylib \
+      adapter.m native_demand.c -lobjc -framework Metal \
+      -Wl,-not_for_dyld_shared_cache -o libGGMetalABI.dylib &&
+    codesign -f -s - libGGMetalABI.dylib &&
+    codesign --verify --strict libGGMetalABI.dylib &&
+    shasum -a 256 libGGMetalABI.dylib
+  )
+  printf 'Output: %s\n' "$OUT"
 )
-printf 'Output: %s\n' "$OUT"
 ```
 Rezultat: adaptor candidat. Compară `nm -gU`, `otool -L`, semnătura și hash-ul cu referința S3 și bonul privat S4. Nu confunda compilarea cu calificarea AIR.
 
 ## 3. OBJC-GAP (bibliotecă separată)
 
 ```sh
-ROOT="$(pwd -P)"
-OUT="$(mktemp -d "$HOME/gg-objc-gap.XXXXXX")"
-xcrun clang -arch x86_64 -isysroot "$(xcrun --sdk macosx --show-sdk-path)" \
-  -mmacosx-version-min=13.0 -O2 -Wall -Werror -dynamiclib \
-  -install_name /usr/lib/hao/libGGX86ObjCGap.dylib \
-  -framework CoreSpotlight -lobjc \
-  "$ROOT/golden-gate/build-e/s4-source/sources/etapa2/objcgap-r1/gg_x86_objc_gap.c" \
-  -o "$OUT/libGGX86ObjCGap.dylib" &&
-codesign -f -s - "$OUT/libGGX86ObjCGap.dylib" &&
-shasum -a 256 "$OUT/libGGX86ObjCGap.dylib"
+(
+  set -e
+  ROOT="$(pwd -P)"
+  OUT="$(mktemp -d "$HOME/gg-objc-gap.XXXXXX")"
+  xcrun clang -arch x86_64 -isysroot "$(xcrun --sdk macosx --show-sdk-path)" \
+    -mmacosx-version-min=13.0 -O2 -Wall -Werror -dynamiclib \
+    -install_name /usr/lib/hao/libGGX86ObjCGap.dylib \
+    -framework CoreSpotlight -lobjc \
+    "$ROOT/golden-gate/build-e/s4-source/sources/etapa2/objcgap-r1/gg_x86_objc_gap.c" \
+    -o "$OUT/libGGX86ObjCGap.dylib" &&
+  codesign -f -s - "$OUT/libGGX86ObjCGap.dylib" &&
+  shasum -a 256 "$OUT/libGGX86ObjCGap.dylib"
+)
 ```
 ## 4. Identitate și integrare
 

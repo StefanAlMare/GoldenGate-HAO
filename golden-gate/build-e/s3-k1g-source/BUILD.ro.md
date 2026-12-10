@@ -24,25 +24,28 @@ Ieșire: `build/libhao.dylib`; referință raportată `fbafeff519f3d2ef6b3f75645
 Sursa S3 păstrează `native_demand.c` din S2. Folosește [S3](sources/etapa2/adapter-s3/) și [S2](../r6e-source/export/adapter/S2-calificat/), cu contractul [GG-S3-Adaptor](sources/etapa2/GG-S3-Adaptor.command). Comenzile de referință de mai jos compilează într-un folder nou, fără SSH, sudo sau instalare.
 
 ```sh
-ROOT="$(pwd -P)"
-OUT="$(mktemp -d "$HOME/gg-S3-adapter.XXXXXX")"
-S3="$ROOT/golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3"
-S2="$ROOT/golden-gate/build-e/r6e-source/export/adapter/S2-calificat"
-SDK="$(xcrun --sdk macosx --show-sdk-path)"
-cp "$S3/"* "$OUT/"
-cp "$S2/native_demand.c" "$OUT/"
 (
-  cd "$OUT" &&
-  xcrun clang -arch x86_64 -isysroot "$SDK" -mmacosx-version-min=13.0 \
-    -O2 -Wall -Wextra -Werror -DGG_ARCHIVE_GATE_NONEMPTY=1 \
-    -dynamiclib -install_name /usr/lib/hao/libGGMetalABI.dylib \
-    adapter.m native_demand.c -lobjc -framework Metal \
-    -Wl,-not_for_dyld_shared_cache -o libGGMetalABI.dylib &&
-  codesign -f -s - libGGMetalABI.dylib &&
-  codesign --verify --strict libGGMetalABI.dylib &&
-  shasum -a 256 libGGMetalABI.dylib
+  set -e
+  ROOT="$(pwd -P)"
+  OUT="$(mktemp -d "$HOME/gg-S3-adapter.XXXXXX")"
+  S3="$ROOT/golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3"
+  S2="$ROOT/golden-gate/build-e/r6e-source/export/adapter/S2-calificat"
+  SDK="$(xcrun --sdk macosx --show-sdk-path)"
+  cp "$S3/"* "$OUT/"
+  cp "$S2/native_demand.c" "$OUT/"
+  (
+    cd "$OUT" &&
+    xcrun clang -arch x86_64 -isysroot "$SDK" -mmacosx-version-min=13.0 \
+      -O2 -Wall -Wextra -Werror -DGG_ARCHIVE_GATE_NONEMPTY=1 \
+      -dynamiclib -install_name /usr/lib/hao/libGGMetalABI.dylib \
+      adapter.m native_demand.c -lobjc -framework Metal \
+      -Wl,-not_for_dyld_shared_cache -o libGGMetalABI.dylib &&
+    codesign -f -s - libGGMetalABI.dylib &&
+    codesign --verify --strict libGGMetalABI.dylib &&
+    shasum -a 256 libGGMetalABI.dylib
+  )
+  printf 'Output: %s\n' "$OUT"
 )
-printf 'Output: %s\n' "$OUT"
 ```
 Rezultat: `libGGMetalABI.dylib`; prefixul raportat pentru adaptorul S3 instalat este `d76e4be4` (SDK-ul și semnarea trebuie reconciliate). Nu îl încărca în cache după compilare.
 

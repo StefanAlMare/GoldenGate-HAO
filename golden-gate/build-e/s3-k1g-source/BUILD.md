@@ -24,25 +24,28 @@ Output: `build/libhao.dylib`; reported reference `fbafeff519f3d2ef6b3f75645bdc04
 S3 retains `native_demand.c` from S2. Use [S3](sources/etapa2/adapter-s3/) and [S2](../r6e-source/export/adapter/S2-calificat/), with the [GG-S3-Adaptor contract](sources/etapa2/GG-S3-Adaptor.command). The reference commands below compile in a new folder, without SSH, sudo or installation.
 
 ```sh
-ROOT="$(pwd -P)"
-OUT="$(mktemp -d "$HOME/gg-S3-adapter.XXXXXX")"
-S3="$ROOT/golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3"
-S2="$ROOT/golden-gate/build-e/r6e-source/export/adapter/S2-calificat"
-SDK="$(xcrun --sdk macosx --show-sdk-path)"
-cp "$S3/"* "$OUT/"
-cp "$S2/native_demand.c" "$OUT/"
 (
-  cd "$OUT" &&
-  xcrun clang -arch x86_64 -isysroot "$SDK" -mmacosx-version-min=13.0 \
-    -O2 -Wall -Wextra -Werror -DGG_ARCHIVE_GATE_NONEMPTY=1 \
-    -dynamiclib -install_name /usr/lib/hao/libGGMetalABI.dylib \
-    adapter.m native_demand.c -lobjc -framework Metal \
-    -Wl,-not_for_dyld_shared_cache -o libGGMetalABI.dylib &&
-  codesign -f -s - libGGMetalABI.dylib &&
-  codesign --verify --strict libGGMetalABI.dylib &&
-  shasum -a 256 libGGMetalABI.dylib
+  set -e
+  ROOT="$(pwd -P)"
+  OUT="$(mktemp -d "$HOME/gg-S3-adapter.XXXXXX")"
+  S3="$ROOT/golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3"
+  S2="$ROOT/golden-gate/build-e/r6e-source/export/adapter/S2-calificat"
+  SDK="$(xcrun --sdk macosx --show-sdk-path)"
+  cp "$S3/"* "$OUT/"
+  cp "$S2/native_demand.c" "$OUT/"
+  (
+    cd "$OUT" &&
+    xcrun clang -arch x86_64 -isysroot "$SDK" -mmacosx-version-min=13.0 \
+      -O2 -Wall -Wextra -Werror -DGG_ARCHIVE_GATE_NONEMPTY=1 \
+      -dynamiclib -install_name /usr/lib/hao/libGGMetalABI.dylib \
+      adapter.m native_demand.c -lobjc -framework Metal \
+      -Wl,-not_for_dyld_shared_cache -o libGGMetalABI.dylib &&
+    codesign -f -s - libGGMetalABI.dylib &&
+    codesign --verify --strict libGGMetalABI.dylib &&
+    shasum -a 256 libGGMetalABI.dylib
+  )
+  printf 'Output: %s\n' "$OUT"
 )
-printf 'Output: %s\n' "$OUT"
 ```
 Result: `libGGMetalABI.dylib`; reported installed S3 adapter prefix is `d76e4be4` (reconcile SDK and signing). Do not load it into the cache after compilation.
 

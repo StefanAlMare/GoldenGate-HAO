@@ -46,7 +46,8 @@ From a clean verified Penryn tree, copy into a new directory and apply the publi
 ```sh
 ROOT="$(pwd -P)"
 CAND="$ROOT/golden-gate/core2/archive/source-review/R6-R122/R6G/C2-L1-peste-9518510.diff"
-cp -R "$HOME/GG-build-Penryn" "$HOME/GG-build-C2-L1"
+test ! -e "$HOME/GG-build-C2-L1" &&
+cp -R "$HOME/GG-build-Penryn" "$HOME/GG-build-C2-L1" &&
 (
   cd "$HOME/GG-build-C2-L1" &&
   git apply --check "$CAND" &&
@@ -58,13 +59,16 @@ Repeat the step 1 make command with `OUT="$HOME/GG-build-C2-L1"` and a new build
 ## 3. Individual R6 components
 
 ```sh
-ROOT="$(pwd -P)"
-KIT="$ROOT/golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit"
-OUT="$(mktemp -d "$HOME/gg-core2-tools.XXXXXX")"
-xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 "$KIT/compat63/gg_macho.c" -o "$OUT/gg_macho" &&
-xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 "$KIT/jscavx/gg_jscavx.c" -o "$OUT/gg_jscavx" &&
-xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 -fobjc-arc -framework Foundation -framework Metal "$KIT/pcq/gg_pcq.m" -o "$OUT/gg_pcq" &&
-xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 -fobjc-arc -framework Foundation -framework Metal "$KIT/precompile/gg_xgc.m" -o "$OUT/gg_xgc" &&
-shasum -a 256 "$OUT/"*
+(
+  set -e
+  ROOT="$(pwd -P)"
+  KIT="$ROOT/golden-gate/core2/archive/source-review/R6-R122/C2-06/E0/kit"
+  OUT="$(mktemp -d "$HOME/gg-core2-tools.XXXXXX")"
+  xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 "$KIT/compat63/gg_macho.c" -o "$OUT/gg_macho" &&
+  xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 "$KIT/jscavx/gg_jscavx.c" -o "$OUT/gg_jscavx" &&
+  xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 -fobjc-arc -framework Foundation -framework Metal "$KIT/pcq/gg_pcq.m" -o "$OUT/gg_pcq" &&
+  xcrun clang -arch x86_64 -mmacosx-version-min=12.0 -O2 -fobjc-arc -framework Foundation -framework Metal "$KIT/precompile/gg_xgc.m" -o "$OUT/gg_xgc" &&
+  shasum -a 256 "$OUT/"*
+)
 ```
 Results: four tools in a new directory. Commands are compilation references, not permission to run them against Apple files. For `gg_pcq` and `gg_xgc` the report confirms only __text identity, not byte-identical files; exact original link flags remain missing. For Core 2 framebuffer r3, CoreWiFi, CoreSpotlight, Cryptex R6F and JSC, follow the [exact R6 build and reproducibility table](archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-REPRODUCTIBILITATE-R6.md) and [claim matrix](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). The shared framebuffer inputs are Kepler sources, but the Core 2 binary is not MBP K1g. Apple inputs and restricted SimpleBCM are not distributed; the original GoldenGateStart and some receipts/flags remain gaps. The commands above were not independently executed on macOS during publication.
