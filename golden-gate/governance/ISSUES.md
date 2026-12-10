@@ -10,7 +10,7 @@ MBP9,1 and common register: 85 entries, 29 scoped closures, 2 closed without pat
 
 Local inventory: 55 issues, 24 counted interventions. R6E: 46 PASS / 6 FAIL / 6 NOT_VERIFIED, including three genuine functional failures.
 
-**Core 2:** [separate checkpoint](../core2/README.md) · [structured status](../core2/CURRENT-STATUS.json), 45 reported issues and 12 recipes, not added to MBP9,1.
+**Core 2 — R122, 10 December:** [separate checkpoint](../core2/README.md) · [structured status](../core2/CURRENT-STATUS.json) · [claim/evidence dossier](../core2/archive/source-review/R6-R122/README.md): 54 reported issues, 29 historical recipes, 24 active/integrated recipe IDs and 26 probes. Not added to MBP9,1 counts or a compatibility percentage; raw R6 receipts remain open.
 
 ## P0
 

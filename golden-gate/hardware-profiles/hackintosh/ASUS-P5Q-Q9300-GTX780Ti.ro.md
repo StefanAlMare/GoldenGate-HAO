@@ -6,7 +6,7 @@
 
 Desktop Golden, login, accelerare grafică, USB 2 și Ethernet/SSH raportate. Profil Penryn HAO autentic; arbore patch-uri verificat offline. 58/58 probe runtime sub Tahoe, nu acceptanță Golden integrală.
 
-R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și lansatorului Xcode, precum și eliminarea crash-ului Safari Configurări. Navigarea Safari, JIT JavaScriptCore nativ fără AVX (workaround aplicat), camera, performanța, integrarea ARM64 restantă și acceptanța integrală filesystem/toolchain rămân deschise. Terminal nu este închis în R4. Consultă cererile exacte de surse și bonuri. [Checkpoint și inventar R4](../../core2/CHECKPOINT-20261210-R4.ro.md).
+R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și lansatorului Xcode, precum și eliminarea crash-ului Safari Configurări. La R4, navigarea Safari și JIT JavaScriptCore nativ fără AVX rămâneau deschise (workaround aplicat); camera, performanța, integrarea ARM64 și acceptanța integrală filesystem/toolchain erau de asemenea restante. Vezi R122 mai jos pentru rezultatele delimitate ulterioare. Terminal nu este închis în R4. Consultă cererile exacte de surse și bonuri. [Checkpoint și inventar R4](../../core2/CHECKPOINT-20261210-R4.ro.md).
 
 [Dosarul Core 2](../../core2/README.ro.md) · [Cronologie](../../core2/CHRONOLOGY.ro.md) · [Surse](../../core2/SOURCE-STATUS.ro.md) · [JSON](ASUS-P5Q-Q9300-GTX780Ti.json).
 
@@ -14,4 +14,4 @@ R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și lansatorului 
 
 [Captură fizică](../../core2/evidence/README.ro.md) · [Topologie](../../core2/INSTALLATION-LAYOUT.ro.md).
 
-**Stare R122:** Wi-Fi recuperat cu SimpleBCM, implementare nepublicată; Safari și JIT recuperate în domeniul raportat. Camera USB, Vremea/compilatorul Metal, Find My, toolchain Swift nativ Intel, aplicațiile ARM64 restante, acceptanța filesystem/recuperare și instalarea reproductibilă rămân deschise. R6G/C2-L1 pregătite, neinstalate. Bonurile brute R6 rămân de recuperat; fără retest independent. [Dosar](../../core2/archive/source-review/R6-R122/README.ro.md).
+**Stare R122:** Wi-Fi recuperat cu SimpleBCM, implementare nepublicată; Safari și JIT recuperate în domeniul raportat; CoreWiFi/CoreSpotlight restaurate, C/C++/Objective-C raportate funcționale pe trei tipuri de ieșire. Dovada nivelurilor JIT și scrierea NTFS după update rămân deschise. Camera USB, Vremea/compilatorul Metal, Find My, toolchain Swift nativ Intel, aplicațiile ARM64 restante, acceptanța filesystem/recuperare și instalarea reproductibilă rămân deschise. R6G/C2-L1 pregătite, neinstalate. Bonurile brute R6 rămân de recuperat; fără retest independent. [Dosar](../../core2/archive/source-review/R6-R122/README.ro.md).

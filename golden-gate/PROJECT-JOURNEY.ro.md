@@ -132,7 +132,7 @@ Providerul Metal în cache elimină regresia icoanelor; corecția interpunerii W
 
 [Dosar Core 2](core2/README.ro.md) · [Cronologie](core2/CHRONOLOGY.ro.md) · [Surse Penryn](core2/SOURCE-STATUS.ro.md).
 
-**10 decembrie — R122:** navigare Safari recuperată prin precompilare Metal (96/96 raportate), JIT reactivat, CoreWiFi/CoreSpotlight recuperate. C2-L1/R6G pregătite, neinstalate. [Surse și dovezi](core2/archive/source-review/R6-R122/README.ro.md).
+**10 decembrie — R122:** Wi-Fi recuperat; NTFS read-write demonstrat anterior. Navigare Safari recuperată prin precompilare Metal (96/96 raportate), JIT reactivat, CoreWiFi/CoreSpotlight recuperate; C/C++/Objective-C raportate funcționale pentru x86_64, arm64 și universal. Swift, dovada DFG/FTL, camera, Vremea, Find My, Terminal, NTFS după update și recuperarea integrală rămân deschise. C2-L1/R6G pregătite, neinstalate; bonuri brute R6 restante. [Surse și dovezi](core2/archive/source-review/R6-R122/README.ro.md).
 
 ## Galerie foto
 

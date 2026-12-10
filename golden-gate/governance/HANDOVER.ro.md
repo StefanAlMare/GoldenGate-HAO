@@ -87,3 +87,16 @@ Aceasta întărește obligația existentă GG-ARCH-2.2 de raport plus acțiune; 
 | Publicare | Delta cronologiei și registrului bilingv; fără stări nesusținute, loguri private sau payload-uri Apple |
 
 Continuă către următoarea acțiune executabilă. Nu transforma documentarea sau auditul integral în întreruperea unei intervenții active sigure.
+
+## Reconcilierea obligatorie a publicării — fiecare handover Claude (10 decembrie 2026)
+
+| Câmp | Completează |
+|:--|:--|
+| Delta fizică actuală | Platformă, checkpoint anterior/nou; confirmare proprietar vs raport executant; remedieri, regresii, restante și candidați neinstalați |
+| Preflight GitHub | HEAD canonic și rânduri afirmație/sursă/dovadă afectate; fișiere existente reutilizate, lipsuri exacte și restricții de publicare |
+| Publicare tehnică | Surse, generator, compilare/integrare, dependențe, teste, rollback, linkuri registru și source-closure; limite delimitate |
+| Reconciliere vizuală și scrisă | Prima pagină bilingvă, listele realizărilor, parcursul, cronologia, registrele, profilurile/modulele și SVG-urile afectate verificate față de aceeași stare fizică |
+| Coordonare între instalatori | Responsabil fișiere comune, fără cereri duplicate, delta reciprocă și următoarea acțiune |
+| Bon publicare | Commit anterior/nou sau motiv lipsă schimbări/blocaj; căi modificate; paritate bilingvă, referințe/numărători, concordanță text–grafică; verificarea obiectelor Git ale bannerelor originale |
+
+Aplică regula permanentă din 10 decembrie din [Arhitectură](ARCHITECTURE.ro.md). Starea publicării și calificarea fizică sunt distincte.

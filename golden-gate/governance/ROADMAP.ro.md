@@ -79,3 +79,5 @@ MBP9,1: păstrează R6E; continuă USDZ, camera S2, AirDrop, Finder și servicii
 Core 2: boot fizic confirmat, profil Penryn comun; calificarea perifericelor, JIT nativ, aplicațiilor, performanței și toolchain continuă separat. [Dosar](../core2/README.ro.md). Nu închide automat GG-I06/GG-I10 sau installerul universal; recuperarea și actualizarea rămân criterii independente.
 
 **Completare Core 2:** destinație dedicată la nivel de partiție demonstrată fizic; Tahoe pe același disc păstrat și OpenCore comun confirmat de proprietar. Nu echivalează cu calificarea destinației într-un container APFS existent sau cu release USB. [Topologie și dovezi](../core2/INSTALLATION-LAYOUT.ro.md).
+
+**10 decembrie — Core 2 R122:** Wi-Fi și NTFS read-write demonstrat anterior, navigare Safari/precompilare Metal delimitate, JIT reactivat, CoreWiFi/CoreSpotlight și rezultate C/C++/Objective-C raportate. Bonuri brute, dovada nivelurilor JIT, Swift, periferice, recuperare integrală și instalare reproductibilă restante; C2-L1/R6G neinstalate. [Dovezi](../core2/archive/source-review/R6-R122/README.ro.md). Checkpointul nu închide niciun criteriu installer/update.

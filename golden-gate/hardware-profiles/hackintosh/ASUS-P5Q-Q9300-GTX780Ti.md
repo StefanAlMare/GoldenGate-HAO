@@ -6,7 +6,7 @@
 
 Reported Golden desktop, login, graphics acceleration, USB 2, Ethernet/SSH. Authentic Penryn HAO profile; source patch tree verified offline. 58/58 runtime checks under Tahoe, not full Golden acceptance.
 
-R4 reports recovered Wi-Fi, NTFS read-write, xcrun/clang and Xcode launcher, and removal of the Safari Settings crash. Safari navigation, native non-AVX JavaScriptCore JIT (workaround applied), camera, performance, remaining ARM64 integration and full filesystem/toolchain acceptance remain open. Terminal status is not closed in R4. See the exact source and receipt recovery requests. [R4 checkpoint and recovery inventory](../../core2/CHECKPOINT-20261210-R4.md).
+R4 reports recovered Wi-Fi, NTFS read-write, xcrun/clang and Xcode launcher, and removal of the Safari Settings crash. At R4, Safari navigation and native non-AVX JavaScriptCore JIT remained open (workaround applied); camera, performance, remaining ARM64 integration and full filesystem/toolchain acceptance were also open. See R122 below for superseding scoped results. Terminal status is not closed in R4. See the exact source and receipt recovery requests. [R4 checkpoint and recovery inventory](../../core2/CHECKPOINT-20261210-R4.md).
 
 [Core 2 dossier](../../core2/README.md) · [Chronology](../../core2/CHRONOLOGY.md) · [Sources](../../core2/SOURCE-STATUS.md) · [JSON](ASUS-P5Q-Q9300-GTX780Ti.json).
 
@@ -14,4 +14,4 @@ R4 reports recovered Wi-Fi, NTFS read-write, xcrun/clang and Xcode launcher, and
 
 [Physical desktop screenshot](../../core2/evidence/README.md) · [Installation layout](../../core2/INSTALLATION-LAYOUT.md).
 
-**R122 status:** Wi-Fi recovered with SimpleBCM, implementation withheld; Safari and JIT recovered in the reported scope. Camera USB, Weather/Metal compiler, Find My, native Intel Swift toolchain, remaining ARM64 apps, full filesystem/recovery acceptance and reproducible fresh install remain open. R6G/C2-L1 prepared, not installed. Raw R6 receipts remain to be recovered; no independent rerun. [Dossier](../../core2/archive/source-review/R6-R122/README.md).
+**R122 status:** Wi-Fi recovered with SimpleBCM, implementation withheld; Safari navigation and JIT recovered in the reported scope; CoreWiFi/CoreSpotlight restored, C/C++/Objective-C reported working for three output types. Actual JIT tier proof and post-update NTFS write remain open. Camera USB, Weather/Metal compiler, Find My, native Intel Swift toolchain, remaining ARM64 apps, full filesystem/recovery acceptance and reproducible fresh install remain open. R6G/C2-L1 prepared, not installed. Raw R6 receipts remain to be recovered; no independent rerun. [Dossier](../../core2/archive/source-review/R6-R122/README.md).

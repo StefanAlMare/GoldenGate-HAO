@@ -46,7 +46,7 @@ LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii no
 
 **StefanAlMare / Golden Gate** · `PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL` · 26B131
 
-Core 2 Penryn fără AVX/SSE4.2/POPCNT native; 8 GB DDR2; Kepler GK110B. Profilul HAO comun Penryn, 58/58 probe sub Tahoe, boot Golden confirmat de proprietar. Desktop, accelerare, USB 2 și Ethernet/SSH raportate. R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și Safari Configurări; navigarea și acceptanța completă rămân deschise. [Dosar R4](../core2/CHECKPOINT-20261210-R4.ro.md).
+Core 2 Penryn fără AVX/SSE4.2/POPCNT native; 8 GB DDR2; Kepler GK110B. Profilul HAO comun Penryn, 58/58 probe sub Tahoe, boot Golden confirmat de proprietar. Desktop, accelerare, USB 2 și Ethernet/SSH raportate. R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și Safari Configurări. R122 adaugă navigarea Safari delimitată, JIT reactivat, CoreWiFi/CoreSpotlight și compilarea C/C++/Objective-C raportată. Calificarea integrală și bonurile brute R6 rămân restante. [Dosar R122](../core2/archive/source-review/R6-R122/README.ro.md).
 
 [Dosar Core 2](../core2/README.ro.md) · [Surse](../core2/SOURCE-STATUS.ro.md) · [JSON](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.json).
 

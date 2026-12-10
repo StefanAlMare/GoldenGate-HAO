@@ -79,3 +79,5 @@ MBP9,1: retain R6E; continue USDZ, S2 camera, AirDrop, Finder and remaining serv
 Core 2: physical boot confirmed, common Penryn profile; peripheral, native JIT, application, performance and toolchain qualification continue separately. [Dossier](../core2/README.md). GG-I06/GG-I10 and universal installer gates are not automatically closed; recovery and updates remain independent.
 
 **Core 2 addendum:** a dedicated partition destination demonstrated physically; retained Tahoe on the same disk and shared OpenCore owner-confirmed. This does not qualify a target within an existing APFS container or release the universal USB installer. [Layout and evidence](../core2/INSTALLATION-LAYOUT.md).
+
+**10 December — Core 2 R122:** Wi-Fi and earlier NTFS read-write, scoped Safari navigation/Metal precompilation, JIT re-enabled, CoreWiFi/CoreSpotlight and C/C++/Objective-C results reported. Raw receipts, native JIT tier proof, Swift, peripherals, full recovery and reproducible installation remain open; C2-L1/R6G uninstalled. [Evidence](../core2/archive/source-review/R6-R122/README.md). No installer/update gate is closed by this checkpoint.

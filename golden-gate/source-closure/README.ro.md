@@ -57,3 +57,7 @@ Inventarul nu autorizează scrieri EFI, instalare, înlocuire Cryptex sau modifi
 [Surse R6E](../build-e/r6e-source/README.ro.md): întreaga predare text publicabilă, seria runtime reconstruită offline, adaptor/cache, NTFS r3 și candidații separați. Sursa completă K1f-ds4, generatorul definițiilor, r5f, producerul R7R4 și toolchain-ul exact rămân de recuperat.
 
 [Surse Core 2](../core2/SOURCE-STATUS.ro.md): patru delte Penryn verificate, 36 intrări pre/post verificate, manifest arbore sursă. Nu demonstrăm reproducerea integrală a binarelor sau a grafului Git local. Dovezile Golden brute private nu sunt redistribuite. Inventarul JSON rămâne complete=false.
+
+## Completare 10 decembrie — Core 2 R122
+
+[Dosar R122](../core2/archive/source-review/R6-R122/README.ro.md) · [Matrice afirmație/sursă/dovadă](../core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Intrările sursă verificate includ PCQ/Xgc, Kepler r3, CoreWiFi/CoreSpotlight și JSC-AVX; rezultatele fizice sunt delimitate, nu reproducere integrală. Manifestul exact al intrărilor comune și contractele de linkare, bonurile fizice, bonul ISA LS-SLICE, sursele matricei GG-C2-68 și compilarea/fixture C2-L1, precum și sursa originală GoldenGateStart rămân restante. Nu solicita materiale recuperate deja în R85/R122. EFI și implementarea SimpleBCM nepublicate. SOURCE-CLOSURE.json rămâne incomplet; regula permanentă de reconciliere a handover-ului din [AGENTS.ro.md](../../AGENTS.ro.md) se aplică tuturor platformelor.

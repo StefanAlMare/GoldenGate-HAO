@@ -57,3 +57,7 @@ This inventory does not authorize EFI writes, installation, Cryptex replacement,
 [R6E sources](../build-e/r6e-source/README.md): complete supplied publishable text handover, runtime tree reconstructed offline, adapter/cache tools, NTFS r3 and separate candidates. Full K1f-ds4 source, definition generator, r5f delta, R7R4 producer and exact toolchain remain to recover.
 
 [Core 2 sources](../core2/SOURCE-STATUS.md): four verified Penryn deltas, 36 verified pre/post entries and source-tree manifest. No full binary or local Git object graph reproduction claim. Private raw Golden evidence is not redistributed. The JSON inventory remains complete=false.
+
+## 10 December addendum — Core 2 R122
+
+[R122 dossier](../core2/archive/source-review/R6-R122/README.md) · [Claim/source/evidence matrix](../core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Verified source intake includes PCQ/Xgc, Kepler r3, CoreWiFi/CoreSpotlight and JSC-AVX; physical results are scoped, not full reproducibility. The exact missing common-input and link contracts, physical receipts, LS-SLICE ISA receipt, GG-C2-68 matrix sources and C2-L1 build/fixtures, and original GoldenGateStart source remain open. Do not request material already recovered under R85/R122. EFI and SimpleBCM implementation withheld. SOURCE-CLOSURE.json remains incomplete; the permanent handover reconciliation rule in [AGENTS.md](../../AGENTS.md) applies across platforms.

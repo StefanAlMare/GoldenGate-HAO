@@ -6,7 +6,7 @@
 
 [Română](README.ro.md) · [Source code & evidence](golden-gate/build-e/r6e-source/README.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md) · [Universal installer](golden-gate/installer/README.md)
 
-**macOS 27.2.1 · Physical Intel development · 9 December 2026**
+**macOS 27.2.1 · Physical Intel development · 10 December 2026**
 
 </div>
 
@@ -32,7 +32,7 @@
 I started Golden Gate to give Intel computers a future beyond their original macOS support — not simply to make them boot, but to make them useful, reliable and capable of evolving. Our ambition is one hardware-aware HAO compatibility architecture for genuine Apple Macs and Intel Hackintosh systems.
 
 <!-- GG:LATEST:START -->
-## The latest milestone — 9 December 2026
+## MacBookPro9,1 milestone — 9 December 2026
 
 <img src="golden-gate/images/project/milestone-20261209-en.svg" width="100%" alt="Safari, Weather, desktop, Spotlight, camera detection and Xcode icons" />
 
@@ -69,7 +69,7 @@ Each stage preserves its obstacles, repairs and failures in chronological contex
 
 **ASUS P5Q · Core 2 Quad Q9300 · 8 GB DDR2 · GTX 780 Ti (Kepler).** The second physical platform journey, with an authentic non-AVX CPU profile, not a copy of the MacBook's qualification.
 
-<img src="golden-gate/images/project/core2-journey-en.svg" width="100%" alt="Core 2 journey: runtime, qualification, login and desktop" />
+<img src="golden-gate/images/project/core2-journey-en.svg" width="100%" alt="Core 2 journey through 10 December: runtime, desktop, Wi-Fi, Safari, Metal, JIT and development tools" />
 
 | Working in the reported scope | Still to qualify |
 |:--|:--|

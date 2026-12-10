@@ -10,7 +10,7 @@ Registrul MBP9,1 și probleme comune: 85 intrări, 29 închideri delimitate, 2 f
 
 Inventar local: 55 probleme și 24 intervenții contabilizate. R6E: 46 PASS / 6 FAIL / 6 NOT_VERIFIED, inclusiv trei eșecuri funcționale reale.
 
-**Core 2:** [checkpoint separat](../core2/README.ro.md) · [stare structurată](../core2/CURRENT-STATUS.json), 45 probleme și 12 rețete raportate, neadunate la MBP9,1.
+**Core 2 — R122, 10 decembrie:** [checkpoint separat](../core2/README.ro.md) · [stare structurată](../core2/CURRENT-STATUS.json) · [dosar afirmații/dovezi](../core2/archive/source-review/R6-R122/README.ro.md): 54 probleme raportate, 29 rețete istorice, 24 ID-uri active/integrate și 26 probe. Neadunate la MBP9,1, nu procent de compatibilitate; bonuri brute R6 restante.
 
 ## P0
 

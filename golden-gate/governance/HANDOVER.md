@@ -87,3 +87,16 @@ Before designing, changing, compiling, testing, delivering or applying **any rep
 | Publication | Bilingual chronology and register delta; no unsupported status, private raw logs or Apple payloads |
 
 Keep working toward the next executable action. Do not use documentation or a full audit to interrupt a safe, active intervention.
+
+## Mandatory publication reconciliation — every Claude handover (10 December 2026)
+
+| Field | Fill in |
+|:--|:--|
+| Current physical delta | Platform, prior/new checkpoint; owner-confirmed vs executor-reported; repaired, regressed, pending and uninstalled candidates |
+| GitHub preflight | Canonical HEAD and affected claim/source/evidence rows; existing files reused, exact missing files and publication restrictions |
+| Technical publication | Source, generator, build/integration, dependencies, tests, rollback, registry and source-closure links; scoped limits |
+| Visual and written reconciliation | Bilingual homepage, achievement lists, journey, chronology, registers, profiles/modules and affected SVGs checked against the same physical state |
+| Cross-installer coordination | Owner of common paths, no duplicate requests, reciprocal delta and next action |
+| Publication receipt | Previous/new commit or no-change/blocked reason; changed paths; bilingual parity, references/counts, text/graphic consistency; original hero blob checks |
+
+Follow the permanent 10 December rule in [Architecture](ARCHITECTURE.md). Publication status and physical qualification are separate.

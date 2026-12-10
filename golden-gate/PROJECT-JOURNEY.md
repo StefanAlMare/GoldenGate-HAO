@@ -142,7 +142,7 @@ Cached Metal provider removes icon regression; removing WithObserver interpositi
 
 [Core 2 dossier](core2/README.md) · [Chronology](core2/CHRONOLOGY.md) · [Penryn sources](core2/SOURCE-STATUS.md).
 
-**10 December — R122:** Safari navigation recovered through Metal precompilation (96/96 reported), JIT re-enabled, CoreWiFi/CoreSpotlight restored. C2-L1/R6G prepared, not installed. [Sources and evidence](core2/archive/source-review/R6-R122/README.md).
+**10 December — R122:** Wi-Fi recovered; earlier NTFS read-write witnessed. Safari navigation recovered through Metal precompilation (96/96 reported), JIT re-enabled, CoreWiFi/CoreSpotlight restored; C/C++/Objective-C reported working for x86_64, arm64 and universal output. Swift, DFG/FTL tier proof, camera, Weather, Find My, Terminal, post-update NTFS and complete recovery remain open. C2-L1/R6G prepared, not installed; raw R6 receipts pending. [Sources and evidence](core2/archive/source-review/R6-R122/README.md).
 
 ## Photo gallery
 

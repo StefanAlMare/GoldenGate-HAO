@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "engine": "GG-I01/GG-I07",
   "status": "SOURCE_BUNDLES_NOT_INSTALLABLE",
   "automatic_activation": false,
@@ -77,7 +77,7 @@
       "id": "platform/p45-ich10-ehci",
       "path": "platform/p45-ich10-ehci/PACKAGE.json",
       "category": "platform",
-      "source_state": "EXACT_BUILD_SCOPED_REFERENCE",
+      "source_state": "OWNER_WITHHELD_OUTCOME_ONLY",
       "profiles": [
         "GG-PC-P5Q-Q9300-GTX780Ti"
       ]
@@ -95,7 +95,7 @@
       "id": "network/broadcom-wifi",
       "path": "network/broadcom-wifi/PACKAGE.json",
       "category": "wifi",
-      "source_state": "DEPENDENCY_REFERENCE",
+      "source_state": "OWNER_WITHHELD_OUTCOME_ONLY",
       "profiles": [
         "GG-APPLE-MBP91",
         "GG-PC-P5Q-Q9300-GTX780Ti"
@@ -197,10 +197,11 @@
   "checks": {
     "module_count": 18,
     "platform_count": 2,
-    "source_references": 67,
+    "source_references": 66,
     "duplicate_module_ids": 0,
     "dependency_cycles": 0,
     "missing_profile_dependencies": 0,
-    "all_source_refs_present": true
+    "all_source_refs_present": true,
+    "reference_check_note": "All 66 source-reference paths exist in the reconciled tree; 18 descriptors and both platform dependency graphs checked. Git SHA fields remain historical provenance, not a claim of independent rebuild or revalidation of every historical blob."
   }
 }

@@ -6,7 +6,7 @@
 
 [English](README.md) · [Surse și dovezi](golden-gate/build-e/r6e-source/README.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Installer universal](golden-gate/installer/README.ro.md)
 
-**macOS 27.2.1 · Dezvoltare pe Intel fizic · 9 decembrie 2026**
+**macOS 27.2.1 · Dezvoltare pe Intel fizic · 10 decembrie 2026**
 
 </div>
 
@@ -32,7 +32,7 @@
 Am inițiat Golden Gate pentru a oferi calculatoarelor Intel un viitor dincolo de suportul lor macOS original — nu doar să pornească, ci să fie utile, fiabile și capabile să evolueze. Obiectivul nostru este o arhitectură HAO comună, adaptată hardware, pentru Mac-uri Apple originale și sisteme Hackintosh Intel.
 
 <!-- GG:LATEST:START -->
-## Ultima realizare — 9 decembrie 2026
+## Realizarea MacBookPro9,1 — 9 decembrie 2026
 
 <img src="golden-gate/images/project/milestone-20261209-ro.svg" width="100%" alt="Safari, Vremea, desktop, Spotlight, cameră și icoane Xcode" />
 
@@ -69,7 +69,7 @@ Fiecare etapă păstrează problemele, reparațiile și rezultatele negative în
 
 **ASUS P5Q · Core 2 Quad Q9300 · 8 GB DDR2 · GTX 780 Ti (Kepler).** A doua traiectorie fizică a proiectului, cu un profil CPU autentic fără AVX, nu o copie a calificării MacBook-ului.
 
-<img src="golden-gate/images/project/core2-journey-ro.svg" width="100%" alt="Evoluția Core 2: runtime, calificare, login și desktop" />
+<img src="golden-gate/images/project/core2-journey-ro.svg" width="100%" alt="Evoluția Core 2 până la 10 decembrie: runtime, desktop, Wi-Fi, Safari, Metal, JIT și unelte" />
 
 | Funcționează în domeniul raportat | Rămâne de calificat |
 |:--|:--|
