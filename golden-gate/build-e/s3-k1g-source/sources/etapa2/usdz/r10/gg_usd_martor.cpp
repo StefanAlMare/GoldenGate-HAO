@@ -1,0 +1,195 @@
+// GG-USDZ-R10 martor OpenUSD minimal r2 (09.12.2026, GG-ISS-032, mandatul GG-USDZ-INITIALIZATION-R8 §6).
+// r2: OpenUSD se leagă prin comenzile de încărcare, ca în Preview (r1 folosea dlopen/dlsym: sub HAO, dlopen-ul unui
+// cod oaspete a dat copia NATIVĂ x86_64 a libusd_ms, iar CoreUSDEdit „no such file”, deci R9 nu a atins OpenUSD oaspete).
+// Fără Preview, fără interfață, fără Metal. Același cod, două felii: arm64 (cod oaspete sub hao-r, OpenUSD din
+// cache-ul arm64e) și x86_64 (nativ, oracolul: libusd_ms nativ). Un test pe rulare (argv[1]):
+//   tlv-packed  CoreUSDEdit (descriptori TLV optimizați de cache): OfExpression::Binding::set_enabled/is_enabled,
+//               pe firul principal și pe un fir nou (valoarea inițială din șablon = 1). Doar oaspete (CoreUSDEdit
+//               e doar arm64e; legat slab: în felia nativă simbolurile sunt NULL, rezultat NA).
+//   tlv-classic libusd_ms (descriptori clasici): TfScopeDescription pe firul principal și pe un fir nou, stiva
+//               fiecărui fir citită cu TfGetThisThreadScopeDescriptionStack; firul iese (destructorii thread_local).
+//   init        contractul Apple: usd_initialize(USDInitializeConfiguration) de 2 ori, apoi TfType::FindByName
+//               pentru „UsdGeomMesh” și pentru un nume inexistent; GG_MARTOR_HOLD=<s> ține procesul viu la final.
+// Fiecare linie de rezultat începe cu „GG_M ”; ultima: „GG_M END <test> <PASS|FAIL|NA>”.
+// Nu se eliberează nimic alocat de bibliotecă (vectorul întors rămâne alocat: alocatorul e al bibliotecii).
+// Același fișier dă și bibliotecile-ciot pentru legare (doar numele de instalare contează; la rulare nu se încarcă):
+//   -DGG_CIOT_USD  ciotul /usr/lib/usd/libusd_ms.dylib    -DGG_CIOT_CUE  ciotul CoreUSDEdit
+#include <stddef.h>
+
+#define PXR "__ZN32pxrInternal__aapl__pxrReserved__"
+#define S_SC_CTOR  PXR "18TfScopeDescriptionC1EPKcRKNS_13TfCallContextE"
+#define S_SC_DTOR  PXR "18TfScopeDescriptionD1Ev"
+#define S_ST_THIS  PXR "36TfGetThisThreadScopeDescriptionStackEv"
+#define S_CFG_CTOR PXR "26USDInitializeConfigurationC1Ev"
+#define S_CFG_DTOR PXR "26USDInitializeConfigurationD1Ev"
+#define S_USD_INIT PXR "14usd_initializeERKNS_26USDInitializeConfigurationE"
+#define S_FIND     PXR "6TfType10FindByNameERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE"
+#define S_TNAME    "__ZNK32pxrInternal__aapl__pxrReserved__6TfType11GetTypeNameEv"
+#define S_ROOT     PXR "6TfType7GetRootEv"
+#define S_SET_EN   "__ZN12OfExpression7Binding11set_enabledEb"
+#define S_IS_EN    "__ZN12OfExpression7Binding10is_enabledEv"
+
+#if defined(GG_CIOT_USD) || defined(GG_CIOT_CUE)
+#define CIOT(id, s) extern "C" void id(void) __asm__(s); extern "C" void id(void) {}
+#ifdef GG_CIOT_USD
+CIOT(c0, S_SC_CTOR) CIOT(c1, S_SC_DTOR) CIOT(c2, S_ST_THIS) CIOT(c3, S_CFG_CTOR) CIOT(c4, S_CFG_DTOR)
+CIOT(c5, S_USD_INIT) CIOT(c6, S_FIND) CIOT(c7, S_TNAME) CIOT(c8, S_ROOT)
+#else
+CIOT(c9, S_SET_EN) CIOT(c10, S_IS_EN)
+#endif
+#else
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <string>
+#include <unistd.h>
+
+struct CallCtx { const char *file, *function; size_t line; const char *pretty; bool hidden; };   // TfCallContext, 0x28 B
+struct Vec { std::string *b, *e, *c; };   // std::vector<std::string> întors (indirect: x8 / rdi)
+
+// aceleași tipuri ca în r1 (verificate de oracolul nativ în R9: N-tlv-classic și N-init PASS)
+extern "C" {
+void gg_sc_ctor(void *self, const char *desc, const CallCtx *ctx) __asm__(S_SC_CTOR);
+void gg_sc_dtor(void *self) __asm__(S_SC_DTOR);
+Vec gg_st_this(void) __asm__(S_ST_THIS);
+void gg_cfg_ctor(void *self) __asm__(S_CFG_CTOR);
+void gg_cfg_dtor(void *self) __asm__(S_CFG_DTOR);
+void gg_usd_init(const void *cfg) __asm__(S_USD_INIT);
+void *gg_find(const std::string *name) __asm__(S_FIND);
+const std::string *gg_tname(void *const *self) __asm__(S_TNAME);
+void *gg_root(void) __asm__(S_ROOT);
+void gg_set_en(bool) __asm__(S_SET_EN) __attribute__((weak_import));
+bool gg_is_en(void) __asm__(S_IS_EN) __attribute__((weak_import));
+}
+
+static void legat(const char *n, const void *p) { printf("GG_M legat %s %p\n", n, p); }
+
+/* ---- tlv-packed */
+static void *fir_packed(void *r)
+{
+    int *o = (int *)r;
+    o[0] = gg_is_en();           /* fir nou: valoarea din șablon */
+    gg_set_en(false);
+    o[1] = gg_is_en();
+    return NULL;
+}
+static int t_packed(void)
+{
+    legat("OfExpression::Binding::set_enabled", (const void *)&gg_set_en);
+    legat("OfExpression::Binding::is_enabled", (const void *)&gg_is_en);
+    if (!&gg_set_en || !&gg_is_en) { printf("GG_M NA CoreUSDEdit nu există aici (simbolurile legate slab sunt NULL)\n"); return 2; }
+    int a0 = gg_is_en();
+    gg_set_en(false);
+    int a1 = gg_is_en();
+    int o[2] = {-1, -1};
+    pthread_t t;
+    pthread_create(&t, NULL, fir_packed, o);
+    pthread_join(t, NULL);
+    int a2 = gg_is_en();
+    gg_set_en(true);
+    int a3 = gg_is_en();
+    printf("GG_M packed principal: inițial=%d după set(false)=%d | fir nou: inițial=%d după set(false)=%d | principal după fir=%d după set(true)=%d\n",
+           a0, a1, o[0], o[1], a2, a3);
+    /* firul nou trebuie să vadă valoarea din șablon (1), nu pe a firului principal; firul principal nu vede
+     * scrierea firului nou. a0 doar se afișează: inițializatorii CoreUSDEdit pot fi scris deja pe firul principal. */
+    return !(a1 == 0 && o[0] == 1 && o[1] == 0 && a2 == 0 && a3 == 1);
+}
+
+/* ---- tlv-classic */
+static const CallCtx CTX = {"gg_usd_martor.cpp", "martor", 1, "martor()", false};
+static int last_is(const Vec &v, const char *want)
+{
+    size_t n = (size_t)(v.e - v.b);
+    return n && !strcmp(v.b[n - 1].c_str(), want);
+}
+static void *fir_classic(void *r)
+{
+    long *o = (long *)r;
+    Vec v0 = gg_st_this();
+    o[0] = (long)(v0.e - v0.b);
+    alignas(16) unsigned char obj[256];
+    memset(obj, 0, sizeof obj);
+    gg_sc_ctor(obj, "gg-martor-fir", &CTX);
+    Vec v1 = gg_st_this();
+    o[1] = (long)(v1.e - v1.b);
+    o[2] = last_is(v1, "gg-martor-fir");
+    gg_sc_dtor(obj);
+    Vec v2 = gg_st_this();
+    o[3] = (long)(v2.e - v2.b);
+    return NULL;   /* iese firul: blocul TLV și destructorii thread_local */
+}
+static int t_classic(void)
+{
+    legat("TfScopeDescription::TfScopeDescription", (const void *)&gg_sc_ctor);
+    legat("TfGetThisThreadScopeDescriptionStack", (const void *)&gg_st_this);
+    Vec m0 = gg_st_this();
+    long n0 = (long)(m0.e - m0.b);
+    alignas(16) unsigned char obj[256];
+    memset(obj, 0, sizeof obj);
+    gg_sc_ctor(obj, "gg-martor-principal", &CTX);
+    Vec m1 = gg_st_this();
+    long n1 = (long)(m1.e - m1.b);
+    int l1 = last_is(m1, "gg-martor-principal");
+    long o[4] = {-1, -1, -1, -1};
+    pthread_t t;
+    pthread_create(&t, NULL, fir_classic, o);
+    pthread_join(t, NULL);
+    printf("GG_M classic fir: înainte=%ld cu descriere=%ld ultima-corectă=%ld după=%ld (firul a ieșit)\n", o[0], o[1], o[2], o[3]);
+    Vec m2 = gg_st_this();
+    long n2 = (long)(m2.e - m2.b);
+    int l2 = last_is(m2, "gg-martor-principal");
+    gg_sc_dtor(obj);
+    Vec m3 = gg_st_this();
+    long n3 = (long)(m3.e - m3.b);
+    printf("GG_M classic principal: înainte=%ld cu descriere=%ld ultima-corectă=%d după fir=%ld ultima-corectă=%d după distrugere=%ld\n",
+           n0, n1, l1, n2, l2, n3);
+    return !(n1 == n0 + 1 && l1 && o[0] == 0 && o[1] == 1 && o[2] == 1 && o[3] == 0 && n2 == n1 && l2 && n3 == n0);
+}
+
+/* ---- init */
+static int t_init(void)
+{
+    legat("usd_initialize", (const void *)&gg_usd_init);
+    legat("TfType::FindByName", (const void *)&gg_find);
+    alignas(16) unsigned char cfg[256];
+    memset(cfg, 0, sizeof cfg);
+    gg_cfg_ctor(cfg);
+    printf("GG_M init usd_initialize 1 ...\n"); fflush(stdout);
+    gg_usd_init(cfg);
+    printf("GG_M init usd_initialize 1 întors\n"); fflush(stdout);
+    gg_usd_init(cfg);
+    printf("GG_M init usd_initialize 2 întors\n"); fflush(stdout);
+    gg_cfg_dtor(cfg);
+    std::string a("UsdGeomMesh"), b("GgNuExista");   /* scurte: fără alocare (SSO) */
+    void *ta = gg_find(&a), *tb = gg_find(&b);
+    const std::string *na = gg_tname(&ta), *nb = gg_tname(&tb);
+    void *tr = gg_root();
+    const std::string *nr = gg_tname(&tr);
+    printf("GG_M init FindByName UsdGeomMesh -> %p „%s” | GgNuExista -> %p „%s” | rădăcina „%s” | același tip: %s\n",
+           ta, na->c_str(), tb, nb->c_str(), nr->c_str(), ta == tb ? "da" : "nu");
+    int ok = 1;   /* întoarcerea e criteriul aici; semantica = egalitatea liniei cu oracolul nativ (comanda) */
+    const char *hold = getenv("GG_MARTOR_HOLD");
+    if (hold && atoi(hold) > 0) { printf("GG_M HOLD pid %d %s s\n", getpid(), hold); fflush(stdout); sleep((unsigned)atoi(hold)); }
+    return !ok;
+}
+
+int main(int argc, char **argv)
+{
+    setvbuf(stdout, NULL, _IOLBF, 0);
+    const char *t = argc > 1 ? argv[1] : "";
+#if defined(__aarch64__)
+    printf("GG_M felie arm64 (oaspete) test %s pid %d\n", t, getpid());
+#else
+    printf("GG_M felie x86_64 (nativ) test %s pid %d\n", t, getpid());
+#endif
+    int r = 1;
+    if (!strcmp(t, "tlv-packed")) r = t_packed();
+    else if (!strcmp(t, "tlv-classic")) r = t_classic();
+    else if (!strcmp(t, "init")) r = t_init();
+    else printf("GG_M test necunoscut %s\n", t);
+    printf("GG_M END %s %s\n", t, r == 0 ? "PASS" : r == 2 ? "NA" : "FAIL");
+    return r == 0 ? 0 : r == 2 ? 2 : 1;
+}
+#endif

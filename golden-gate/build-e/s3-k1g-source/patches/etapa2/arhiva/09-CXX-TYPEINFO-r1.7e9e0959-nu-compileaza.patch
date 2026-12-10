@@ -1,0 +1,266 @@
+GG-CORE-CXX-TYPEINFO r1 (patch 09, Build E, 09.12.2026) — HAO R3 full + 06 + 07 + 08.
+Reparație SISTEMICĂ pentru GG-ISS-032 (Preview cade la deschiderea unui .usdz): un singur nume pe tip C++
+ne-unic, pentru TOATE imaginile oaspete (din cache-ul arm64e și de pe disc), în toate procesele.
+Cauza: arm64 marchează numele type_info ne-unice cu bitul 63 (comparate prin strcmp); x86_64 libc++/libc++abi
+nativ citesc __type_name ca pointer simplu: libusd_ms TfType::GetCanonicalTypeName face strlen pe
+0x8000000283353db0 -> SIGSEGV. La legare, înainte să ruleze vreun cod al imaginii, fiecare type_info cu bitul
+63 primește pointerul unic al procesului pentru acel nume (bitul 63 șters, același pointer în toate imaginile).
+Comutator de izolare: GG_TYPECANON_DISABLE=1. Fișiere: src/dsc.c, src/macho.c, src/runtime.c (antetele rămân
+neschimbate: un antet schimbat recompilează tot libhao, ~55 min pe MacBook). patch -p1 după 06, 07, 08.
+
+--- a/src/dsc.c	2026-12-07 06:00:55.000000000 +0000
++++ b/src/dsc.c	2026-12-09 11:53:34.396234019 +0000
+@@ -2555,3 +2555,21 @@
+     uint64_t t = a - (uint64_t)D.slide;
+     if (D.state > 0 && t >= D.start && t - D.start < D.size && n <= D.size - (t - D.start)) make_writable(t, n);
+ }
++
++/* GG-CORE-CXX-TYPEINFO (09): a field of a guest cache image that hao rewrites after hao_dsc_bind: made
++ * writable, stored, and listed as fixed (no later walk of the slide info decodes it again). Declared here
++ * and in runtime.c, not in hao/runtime.h (an edited header recompiles every object of libhao). */
++void hao_dsc_store_ptr(uint64_t a, uint64_t v);
++void hao_dsc_store_ptr(uint64_t a, uint64_t v)
++{
++    hao_crit_enter();
++    pthread_mutex_lock(&dsc_lock);
++    uint64_t t = a - (uint64_t)D.slide;
++    if (D.state > 0 && t >= D.start && t - D.start < D.size && 8 <= D.size - (t - D.start)) {
++        make_writable(t, 8);
++        memcpy(at(t), &v, 8);
++        fixed_add(t);
++    }
++    pthread_mutex_unlock(&dsc_lock);
++    hao_crit_leave();
++}
+--- a/src/macho.c	2026-12-07 06:00:55.000000000 +0000
++++ b/src/macho.c	2026-12-09 11:53:34.395802548 +0000
+@@ -973,6 +973,10 @@
+         else snprintf(why, n, "required framework load rolled back");
+         goto reject;
+     }
++    if (!plan->map_only) {   /* GG-CORE-CXX-TYPEINFO (09): every fixup is written, the segments are still writable */
++        void (*bound)(hao_image *) = __atomic_load_n(&hao_image_bound_hook, __ATOMIC_ACQUIRE);
++        if (bound) bound(img);
++    }
+     for (int k = 0; k < plan->segment_count; k++) {
+         const seginfo *sg = &plan->segments[k];
+         if (sg->pagezero || !sg->vmsize) continue;
+@@ -1267,6 +1271,11 @@
+ 
+ int hao_slice_test_path;
+ void (*hao_companion_dependency_gate)(hao_image *);
++/* GG-CORE-CXX-TYPEINFO (09): called once per image whose fixups are all written, before its segments get
++ * their final protection and before any of its code runs (runtime.c: one name per non-unique C++ type);
++ * unit-only loaders leave it unset. Declared where it is used, not in hao/macho.h (an edited header
++ * recompiles every object of libhao). */
++void (*hao_image_bound_hook)(hao_image *);
+ void (*hao_companion_rollback_gate)(hao_image *);
+ bool (*hao_companion_slice_gate)(hao_image *, hao_slice *, char *, size_t);
+ 
+--- a/src/runtime.c	2026-12-09 11:50:53.231776021 +0000
++++ b/src/runtime.c	2026-12-09 11:53:34.399611331 +0000
+@@ -4391,6 +4391,196 @@
+     snprintf(last_load_err, sizeof last_load_err, "%s", err);
+ }
+ 
++/* GG-CORE-CXX-TYPEINFO (09): declared here, not in the headers (an edited header recompiles every object
++ * of libhao): the hook src/macho.c calls once an image's fixups are written, and dsc.c's field store. */
++extern void (*hao_image_bound_hook)(hao_image *);
++void hao_dsc_store_ptr(uint64_t a, uint64_t v);
++unsigned hao_type_names_canon(hao_image *img, void (*store)(uint64_t a, uint64_t v));
++
++/*
++ * GG-CORE-CXX-TYPEINFO (Build E, patch 09): one identity per non-unique C++
++ * type name, for every guest image (cache or file, every process).
++ *
++ * A std::type_info is {vtable pointer, __type_name}. Apple arm64 marks the
++ * name of a type_info the compiler could not make unique (a hidden or
++ * internal type, a template instance an image keeps to itself) with bit 63
++ * of __type_name and compares two such names by strcmp (libc++ <typeinfo>,
++ * _LIBCPP_TYPEINFO_COMPARISON_IMPLEMENTATION 3). x86_64 libc++ and the native
++ * libc++abi every guest image binds to read __type_name as a plain pointer
++ * and compare by it (implementation 1): native code that reads the name of a
++ * guest type faults on the bit (libusd_ms TfType::GetCanonicalTypeName, strlen
++ * on 0x8000000283353db0: SIGSEGV when Preview opens a USDZ, GG-ISS-032), and
++ * native __dynamic_cast, catch matching (unwind.c can_catch calls native
++ * libc++abi), type_info::operator== and hash_code see two guest images' copies
++ * of one type as two types where arm64 sees one.
++ *
++ * At binding, before any code of the image runs, each type_info of the image
++ * (a word that is one of native libc++abi's type_info vtables + 16, followed
++ * by a name whose top byte is exactly the non-unique bit, the name a string
++ * of the same image) gets the one name pointer this process keeps for that
++ * mangled name: bit 63 clear, one pointer for every guest image that has the
++ * type. What strcmp made equal on arm64 is then equal by pointer for both
++ * ABIs, and the name reads as a string for both. Names without the bit
++ * (unique, exported types) are left as they are (hao_dsc_share_type_names
++ * keeps guest libc++'s). The kept names are copies hao never frees, so an
++ * image that goes away leaves the other images' names valid.
++ * GG_TYPECANON_DISABLE=1 (read once) leaves every name as the image has it.
++ */
++static const char *const tn_vtable_names[] = {
++    "_ZTVN10__cxxabiv117__class_type_infoE", "_ZTVN10__cxxabiv120__si_class_type_infoE",
++    "_ZTVN10__cxxabiv121__vmi_class_type_infoE", "_ZTVN10__cxxabiv119__pointer_type_infoE",
++    "_ZTVN10__cxxabiv129__pointer_to_member_type_infoE", "_ZTVN10__cxxabiv123__fundamental_type_infoE",
++    "_ZTVN10__cxxabiv116__enum_type_infoE", "_ZTVN10__cxxabiv117__array_type_infoE",
++    "_ZTVN10__cxxabiv120__function_type_infoE",
++};
++#define TN_NVT (sizeof tn_vtable_names / sizeof *tn_vtable_names)
++static uint64_t tn_vt[TN_NVT], tn_vt_lo, tn_vt_hi;
++static unsigned tn_nvt;
++static int tn_state;   /* 0 not decided, 1 on, -1 off */
++static pthread_mutex_t tn_lock = PTHREAD_MUTEX_INITIALIZER;
++typedef struct { uint64_t h; const char *s; } tn_ent;
++static tn_ent *tn_tab;
++static size_t tn_cap, tn_n;
++static uint64_t tn_names_total, tn_fields_total;
++
++static uint64_t tn_hash(const char *s)
++{
++    uint64_t h = 1469598103934665603ull;
++    for (; *s; s++) { h ^= (uint8_t)*s; h *= 1099511628211ull; }
++    return h ? h : 1;
++}
++
++/* under tn_lock: the kept copy of s (NULL when out of memory); *fresh when made now */
++static const char *tn_intern(const char *s, bool *fresh)
++{
++    *fresh = false;
++    if (2 * (tn_n + 1) > tn_cap) {
++        size_t oc = tn_cap, nc = oc ? 2 * oc : 1024;
++        tn_ent *nt = calloc(nc, sizeof *nt);
++        if (!nt) return NULL;
++        for (size_t k = 0; k < oc; k++) {
++            if (!tn_tab[k].s) continue;
++            size_t j = tn_tab[k].h & (nc - 1);
++            while (nt[j].s) j = (j + 1) & (nc - 1);
++            nt[j] = tn_tab[k];
++        }
++        free(tn_tab);
++        tn_tab = nt;
++        tn_cap = nc;
++    }
++    uint64_t h = tn_hash(s);
++    size_t k = h & (tn_cap - 1);
++    while (tn_tab[k].s) {
++        if (tn_tab[k].h == h && !strcmp(tn_tab[k].s, s)) return tn_tab[k].s;
++        k = (k + 1) & (tn_cap - 1);
++    }
++    char *c = strdup(s);
++    if (!c) return NULL;
++    tn_tab[k] = (tn_ent){h, c};
++    tn_n++;
++    *fresh = true;
++    return c;
++}
++
++static bool tn_ready(void)
++{
++    int st = __atomic_load_n(&tn_state, __ATOMIC_ACQUIRE);
++    if (st) return st > 0;
++    pthread_mutex_lock(&tn_lock);
++    if (!tn_state) {
++        const char *off = getenv("GG_TYPECANON_DISABLE");
++        bool disabled = off && *off && strcmp(off, "0");
++        unsigned n = 0;
++        if (!disabled)
++            for (size_t k = 0; k < TN_NVT; k++) {
++                void *v = dlsym(RTLD_DEFAULT, tn_vtable_names[k]);
++                if (!v) continue;
++                uint64_t a = (uint64_t)(uintptr_t)v + 16;   /* the address point a type_info's vtable pointer holds */
++                tn_vt[n++] = a;
++                if (n == 1 || a < tn_vt_lo) tn_vt_lo = a;
++                if (n == 1 || a > tn_vt_hi) tn_vt_hi = a;
++            }
++        tn_nvt = n;
++        static bool said;
++        if ((hao_verbose || disabled) && (n || disabled || !said))
++            fprintf(stderr, "hao: type names: %s\n", disabled ? "GG_TYPECANON_DISABLE: names left as the images have them" :
++                                                    n ? "one name per non-unique C++ type (GG-CORE-CXX-TYPEINFO)" :
++                                                        "native libc++abi not loaded yet: names left as they are for now");
++        said = true;
++        /* off for good only when switched off; libc++abi not loaded yet (no native C++ so far) is looked up again */
++        __atomic_store_n(&tn_state, disabled ? -1 : n ? 1 : 0, __ATOMIC_RELEASE);
++    }
++    pthread_mutex_unlock(&tn_lock);
++    return __atomic_load_n(&tn_state, __ATOMIC_ACQUIRE) > 0;
++}
++
++/* the end of the section of img that holds a (a section with contents), 0 if none */
++static uint64_t tn_section_end(const hao_image *img, uint64_t a)
++{
++    for (int k = 0; k < img->nsects; k++) {
++        uint32_t type = img->sects[k].flags & SECTION_TYPE;
++        if (type == S_ZEROFILL || type == S_GB_ZEROFILL || type == S_THREAD_LOCAL_ZEROFILL) continue;
++        if (a >= img->sects[k].addr && a - img->sects[k].addr < img->sects[k].size) return img->sects[k].addr + img->sects[k].size;
++    }
++    return 0;
++}
++
++unsigned hao_type_names_canon(hao_image *img, void (*store)(uint64_t a, uint64_t v))
++{
++    if (!img || !store || !tn_ready()) return 0;
++    unsigned fields = 0, fresh = 0, odd = 0;
++    for (int k = 0; k < img->nsects; k++) {
++        const char *seg = img->sects[k].seg, *sect = img->sects[k].sect;
++        if (strncmp(seg, "__DATA", 6) && strncmp(seg, "__AUTH", 6)) continue;
++        if (strncmp(sect, "__const", 16) && strncmp(sect, "__data", 16)) continue;
++        if ((img->sects[k].flags & SECTION_TYPE) != S_REGULAR || img->sects[k].size < 16) continue;
++        uint64_t lo = (img->sects[k].addr + 7) & ~7ull, hi = img->sects[k].addr + img->sects[k].size;
++        for (uint64_t a = lo; a + 16 <= hi; a += 8) {
++            uint64_t vp;
++            memcpy(&vp, (const void *)(uintptr_t)a, 8);
++            if (vp < tn_vt_lo || vp > tn_vt_hi) continue;
++            bool ti = false;
++            for (unsigned j = 0; j < tn_nvt && !ti; j++) ti = vp == tn_vt[j];
++            if (!ti) continue;
++            uint64_t nm;
++            memcpy(&nm, (const void *)(uintptr_t)(a + 8), 8);
++            if ((nm >> 56) != 0x80) continue;   /* a unique name (or no type_info): left as it is */
++            uint64_t p = nm & ((1ull << 56) - 1), end = tn_section_end(img, p);
++            const char *s = (const char *)(uintptr_t)p;
++            if (!end || !memchr(s, 0, (size_t)(end - p)) || !*s) { odd++; continue; }
++            bool made = false;
++            pthread_mutex_lock(&tn_lock);
++            const char *c = tn_intern(s, &made);
++            pthread_mutex_unlock(&tn_lock);
++            if (!c) { odd++; continue; }
++            store(a + 8, (uint64_t)(uintptr_t)c);
++            fields++;
++            fresh += made;
++            a += 8;   /* the name field is no vtable pointer */
++        }
++    }
++    if (fields || odd) {
++        __atomic_fetch_add(&tn_fields_total, fields, __ATOMIC_RELAXED);
++        __atomic_fetch_add(&tn_names_total, fresh, __ATOMIC_RELAXED);
++    }
++    if (odd) {   /* not silently wrong: say which image keeps names native code cannot read */
++        hao_diag_prefix(HAO_DIAG);
++        fprintf(HAO_DIAG, "%s: %u type_info names with the non-unique bit left as they are (no string of this image)\n", img->path, odd);
++    }
++    if (hao_verbose && (fields || odd))
++        fprintf(stderr, "hao: type names: %s: %u non-unique names made one per type (%u new; process: %llu names, %llu fields)\n",
++                img->path, fields, fresh, (unsigned long long)__atomic_load_n(&tn_names_total, __ATOMIC_RELAXED),
++                (unsigned long long)__atomic_load_n(&tn_fields_total, __ATOMIC_RELAXED));
++    return fields;
++}
++
++static void tn_store_plain(uint64_t a, uint64_t v) { memcpy((void *)(uintptr_t)a, &v, 8); }
++static void tn_file_image_bound(hao_image *img) { (void)hao_type_names_canon(img, tn_store_plain); }
++__attribute__((constructor)) static void tn_hook_ctor(void)
++{
++    __atomic_store_n(&hao_image_bound_hook, tn_file_image_bound, __ATOMIC_RELEASE);
++}
++
+ static hao_image *load_cache_image(hao_image *loader, const char *path)
+ {
+     if (glib_known(path)) return glib_find(path);
+@@ -4408,6 +4598,7 @@
+     /* dependencies first, so that pointers into arm64e-only ones stay guest */
+     for (int d = 0; d < im->ndeps; d++) (void)dep_handle(im, d + 1);
+     hao_dsc_bind(im, dsc_bind_native);
++    (void)hao_type_names_canon(im, hao_dsc_store_ptr);   /* GG-CORE-CXX-TYPEINFO (09) */
+     return im;
+ }
+ 

@@ -1,0 +1,124 @@
+--- a/include/hao/runtime.h
++++ b/include/hao/runtime.h
+@@ -64,7 +64,7 @@
+ #define HAO_JIT_JC_VICTIMS 64
+ #define HAO_JIT_JC_WORDS (3 * HAO_JIT_JC_SLOTS + HAO_JIT_JC_VICTIMS)
+ #define HAO_NCACHE_SLOTS 256    /* a power of two */
+-#define HAO_STEP_RING 16        /* a power of two */
++#define HAO_STEP_RING 512       /* a power of two (T-STEP-SEL probe: 512, with x1, x2 and the result) */
+ #define HAO_SWIFT_MADE_RING 64  /* a power of two */
+ typedef struct hao_thread {
+     hao_cpu cpu;               /* must be first (16-byte aligned) */
+@@ -140,7 +140,7 @@
+     uint32_t ncache_wseq;
+     /* runtime.c native_step: the last HAO_STEP_RING native calls and traps of this thread (target, lr,
+      * x0), a ring the abort report prints (how guest code reached the failing call) */
+-    struct { uint64_t pc, lr, x0; } step_ring[HAO_STEP_RING];
++    struct { uint64_t pc, lr, x0, x1, x2, ret; uint32_t seq, done; } step_ring[HAO_STEP_RING];
+     uint32_t step_n;
+     bool tsan_ignoring;        /* hao_tsan_ignore: this thread's AnnotateIgnoreSync state */
+     unsigned tsan_frames;      /* hao_tsan_native_call: guest call sites pushed with __tsan_func_entry */
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -977,6 +977,13 @@
+ /* One native call or trap of segment `arg`. Runs inside a NATIVE guard
+  * (hao_eh_guard), so an exception unwinding out of it meets the guest's
+  * catch handlers and cleanups (unwind.c). */
++/* T-STEP-SEL (probe only): the step's result, when the call returned and its ring entry is still its own */
++static inline void step_done(hao_thread *t, uint32_t sk)
++{
++    uint32_t k = sk & (HAO_STEP_RING - 1);
++    if (t->step_ring[k].seq == sk + 1) { t->step_ring[k].ret = t->cpu.x[0]; t->step_ring[k].done = 1; }
++}
++
+ static void native_step(void *arg)
+ {
+     hao_seg *seg = arg;
+@@ -984,21 +991,27 @@
+     hao_cpu *c = &t->cpu;
+     uint64_t pc = c->pc;
+     const hao_plan *p;
++    uint32_t sk = t->step_n++;
+     {   /* abort_nesting prints these; single stores, no lock */
+-        uint32_t k = t->step_n++ & (HAO_STEP_RING - 1);
++        uint32_t k = sk & (HAO_STEP_RING - 1);
+         t->step_ring[k].pc = pc;
+         t->step_ring[k].lr = c->x[30];
+         t->step_ring[k].x0 = c->x[0];
++        t->step_ring[k].x1 = c->x[1];
++        t->step_ring[k].x2 = c->x[2];
++        t->step_ring[k].done = 0;
++        t->step_ring[k].seq = sk + 1;
+     }
+     if (seg->nc_hit && pc == seg->nc_target) p = seg->nc_plan;   /* run_loop's cache probe: not a trap, the settled plan */
+     else {
+-        if (hao_is_trap(pc)) { run_trap(t, pc); return; }
++        if (hao_is_trap(pc)) { run_trap(t, pc); step_done(t, sk); return; }
+         p = hao_bridge_plan_for_call(t, pc);
+         if (seg->nc_key && hao_bridge_plan_settled(p)) ncache_put(t, seg->nc_gen, seg->nc_key, pc, seg->nc_x1, p);
+     }
+     /* a method IMP called with another selector, a block invoke by another block: this call's own type */
+     if (p && ((p->src == HAO_BRS_OBJCIMP && c->x[1] != p->sel) || p->src == HAO_BRS_BLOCKSIG)) native_step_rechecked(seg, pc, p);
+     else native_step_with(seg, pc, p);
++    step_done(t, sk);
+ }
+ 
+ /* native_step once the call's plan is known. */
+@@ -3764,6 +3777,23 @@
+     }
+ }
+ 
++/* T-STEP-SEL (probe only): a message send's selector name for the abort report, copied without faulting */
++static bool step_sel(uint64_t sel, char *out, size_t n)
++{
++    mach_vm_size_t got = 0, got2 = 0;
++    if (sel < 0x1000 || n < 2) return false;
++    size_t first = 4096 - (size_t)(sel & 4095);
++    if (first > n - 1) first = n - 1;
++    if (mach_vm_read_overwrite(mach_task_self(), sel, first, (mach_vm_address_t)(uintptr_t)out, &got) != KERN_SUCCESS || got != first) return false;
++    size_t len = first;
++    if (!memchr(out, 0, first) && first < n - 1 &&
++        mach_vm_read_overwrite(mach_task_self(), sel + first, n - 1 - first, (mach_vm_address_t)(uintptr_t)(out + first), &got2) == KERN_SUCCESS)
++        len += (size_t)got2;
++    out[len] = 0;
++    for (const char *q = out; *q; q++) if ((unsigned char)*q < 0x20 || (unsigned char)*q > 0x7e) return false;
++    return out[0] != 0;
++}
++
+ /* For an abort report: what the guest was doing on this thread, read without
+  * locks or allocation. x0 and x1, with x1's bytes when they read as a C
+  * string: at a trap's return address they are an objc_msgSend's receiver and
+@@ -3808,18 +3838,28 @@
+                (unsigned long long)((clock_gettime_nsec_np(CLOCK_UPTIME_RAW) - fork_at) / 1000));
+         dl_flush(l);
+     }
+-    /* the thread's last native calls and traps, oldest first: how the guest got here */
++    /* the thread's last native calls and traps, oldest first: how the guest got here
++     * (T-STEP-SEL probe: x1, x2, a message send's selector, the result when the call returned) */
+     uint32_t n = t->step_n, k0 = n > HAO_STEP_RING ? n - HAO_STEP_RING : 0;
+     for (uint32_t k = k0; k < n; k++) {
+-        uint64_t pc = t->step_ring[k & (HAO_STEP_RING - 1)].pc, lr = t->step_ring[k & (HAO_STEP_RING - 1)].lr;
++        __typeof__(&t->step_ring[0]) e = &t->step_ring[k & (HAO_STEP_RING - 1)];
++        uint64_t pc = e->pc, lr = e->lr;
+         dl_prefix(l);
+-        dl_add(l, "  step %d: x0=%#llx call", (int)(k - n), (unsigned long long)t->step_ring[k & (HAO_STEP_RING - 1)].x0);
++        dl_add(l, "  step %d: x0=%#llx x1=%#llx x2=%#llx call", (int)(k - n), (unsigned long long)e->x0,
++               (unsigned long long)e->x1, (unsigned long long)e->x2);
+         Dl_info d = {0};
+-        if (hao_is_trap(pc)) dl_add(l, " trap %s", traps[(pc - (uint64_t)(uintptr_t)trap_base) / 16].name ? traps[(pc - (uint64_t)(uintptr_t)trap_base) / 16].name : "?");
+-        else if (dladdr((void *)(uintptr_t)pc, &d) && d.dli_sname) dl_add(l, " %s", d.dli_sname);
++        const char *nm = NULL;
++        if (hao_is_trap(pc)) { nm = traps[(pc - (uint64_t)(uintptr_t)trap_base) / 16].name; dl_add(l, " trap %s", nm ? nm : "?"); }
++        else if (dladdr((void *)(uintptr_t)pc, &d) && d.dli_sname) { nm = d.dli_sname; dl_add(l, " %s", nm); }
+         else dl_add(l, " %#llx", (unsigned long long)pc);
++        char sb[96];
++        if (nm && strstr(nm, "objc_msgSend") && step_sel(e->x1, sb, sizeof sb)) dl_add(l, " [%s]", sb);
+         dl_add(l, " lr=%#llx", (unsigned long long)lr);
+         dl_guest_addr(l, lr);
++        if (e->seq == k + 1) {
++            if (e->done) dl_add(l, " => %#llx", (unsigned long long)e->ret);
++            else dl_add(l, " => (no return)");
++        }
+         dl_add(l, "\n");
+         dl_flush(l);
+     }
