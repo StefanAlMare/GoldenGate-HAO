@@ -48,3 +48,5 @@ The earlier archive-access blocker above is historical. Reader now permits direc
 ## Subsequent R1 reconciliation
 
 The complete archive was checked: 1,161/1,161 SHA-256 entries, 1,162 members including its manifest. The inventory distinguishes published exact files, content aliases, review holds and source not yet integrated. This is not complete source closure or physical qualification. [Inventory](R1-ARCHIVE-RECONCILIATION.tsv) · [Local verifier](../reproduction/verify_public_intake.py).
+
+**Reconciliation update:** 105 existing exact paths + 127 newly published exact members in the reconciliation inventory + 64 aliases = 296 represented members; 866 held for evidence, metadata, historical material and privacy/rights review. No member remains marked PENDING_SOURCE_REVIEW; the last 77 yielded 75 exact files, one alias and one EFI hold. This does not close technical gaps or physical qualification.

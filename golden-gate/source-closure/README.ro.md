@@ -82,3 +82,5 @@ Accesul la membrii ZIP R1 este acum disponibil. Seria sursă ordonată R3→L1�
 ## Reconciliere R1 — arhiva integrală
 
 1.161/1.161 SHA-256 verificați. Inventarul celor 1.162 membri separă materialul publicat exact, aliasurile de conținut și materialul rămas pentru revizuire. Închiderea completă a surselor rămâne deschisă; imaginile Apple, materialul restricționat și datele private nu se publică. [Inventar R1](../build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Verificator local](../build-e/reproduction/verify_public_intake.py).
+
+**Actualizare reconciliere:** 105 căi exacte existente + 127 membri publicați exact în inventarul de reconciliere + 64 aliasuri = 296 membri reprezentați; 866 membri reținuți pentru revizuirea dovezilor, metadatelor, materialelor istorice și limitelor de confidențialitate/drepturi. Nicio intrare nu mai este marcată PENDING_SOURCE_REVIEW; lotul final de 77 a dat 75 fișiere exacte, un alias și un hold EFI. Aceasta nu închide lacunele tehnice sau calificarea fizică.

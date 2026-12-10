@@ -48,3 +48,5 @@ Blocajul anterior de acces la arhivă este istoric. Reader permite acum inspecț
 ## Reconciliere ulterioară R1
 
 Arhiva integrală a fost verificată: 1.161/1.161 SHA-256, 1.162 membri incluzând manifestul. Inventarul distinge fișierele exacte publicate, aliasurile de conținut, materialele păstrate pentru revizuire și sursele încă neintegrate. Nu este închiderea integrală a surselor sau calificarea fizică. [Inventar](R1-ARCHIVE-RECONCILIATION.tsv) · [Verificator local](../reproduction/verify_public_intake.py).
+
+**Actualizare reconciliere:** 105 căi exacte existente + 127 membri publicați exact în inventarul de reconciliere + 64 aliasuri = 296 membri reprezentați; 866 membri reținuți pentru revizuirea dovezilor, metadatelor, materialelor istorice și limitelor de confidențialitate/drepturi. Nicio intrare nu mai este marcată PENDING_SOURCE_REVIEW; lotul final de 77 a dat 75 fișiere exacte, un alias și un hold EFI. Aceasta nu închide lacunele tehnice sau calificarea fizică.

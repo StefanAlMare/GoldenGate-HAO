@@ -40,7 +40,7 @@ S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indica
 
 [Checkpoint fizic](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse și lacune](golden-gate/build-e/s3-k1g-source/README.ro.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md)
 
-R1: 1.161/1.161 SHA-256 verificate, reconciliere completă a membrilor arhivei; sursele eligibile continuă să fie integrate. [Inventar R1](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Cum compilezi S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.ro.md) · [S4 candidat: surse și compilare](golden-gate/build-e/s4-source/BUILD.ro.md).
+R1: 1.161/1.161 SHA-256 verificate; toți cei 1.162 membri clasificați (296 reprezentați prin fișiere exacte sau aliasuri, 866 păstrați pentru revizuire). Completarea integrală a surselor rămâne deschisă. [Inventar R1](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Cum compilezi S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.ro.md) · [S4 candidat: surse și compilare](golden-gate/build-e/s4-source/BUILD.ro.md).
 <!-- GG:LATEST:END -->
 
 ## 01 — Hardware Apple original

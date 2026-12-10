@@ -40,7 +40,7 @@ S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and th
 
 [Physical checkpoint](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake and gaps](golden-gate/build-e/s3-k1g-source/README.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.md)
 
-R1: 1,161/1,161 SHA-256 verified, complete archive-member reconciliation; eligible source intake remains in progress. [R1 inventory](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Build S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.md) · [S4 candidate: source and build](golden-gate/build-e/s4-source/BUILD.md).
+R1: 1,161/1,161 SHA-256 verified; all 1,162 members classified (296 represented by exact files or aliases, 866 retained for review). Full source closure remains open. [R1 inventory](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Build S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.md) · [S4 candidate: source and build](golden-gate/build-e/s4-source/BUILD.md).
 <!-- GG:LATEST:END -->
 
 ## 01 — Genuine Apple hardware

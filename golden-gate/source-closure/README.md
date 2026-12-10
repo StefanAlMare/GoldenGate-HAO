@@ -82,3 +82,5 @@ R1 ZIP member access is now established. The exact ordered R3→L1→L2 source s
 ## R1 reconciliation — complete archive
 
 1,161/1,161 SHA-256 entries verified. The 1,162-member inventory separates exact published material, content aliases and remaining review items. Complete source closure remains open; Apple images, restricted material and private data are not published. [R1 inventory](../build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Local verifier](../build-e/reproduction/verify_public_intake.py).
+
+**Reconciliation update:** 105 existing exact paths + 127 newly published exact members in the reconciliation inventory + 64 aliases = 296 represented members; 866 held for evidence, metadata, historical material and privacy/rights review. No member remains marked PENDING_SOURCE_REVIEW; the last 77 yielded 75 exact files, one alias and one EFI hold. This does not close technical gaps or physical qualification.
