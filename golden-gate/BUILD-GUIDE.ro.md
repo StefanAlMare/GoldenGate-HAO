@@ -1,0 +1,47 @@
+# Golden Gate — cum construiești sursele, pas cu pas
+
+[English](BUILD-GUIDE.md) · [Acasă](../README.ro.md)
+
+Acesta este ghidul de intrare pentru oricine dorește să înțeleagă și să compileze componentele proiectului, inclusiv fără experiență anterioară cu HAO. Compilarea produce fișiere într-un director nou; nu instalează macOS, nu modifică EFI și nu demonstrează funcționarea pe hardware. Etapele istorice rămân documentate chiar dacă nu au un kit complet.
+
+## 1. Pregătește calculatorul
+
+Folosește un Mac gazdă de dezvoltare, cu Xcode sau Command Line Tools și SDK-ul macOS obținut legal de la Apple, Git, Python 3.12+ și GNU patch (comanda `gpatch` pe macOS, disponibilă prin MacPorts ca gpatch). Nu schimba toolchain-ul de pe sistemul Golden Gate țintă. Deschide Terminal. Comenzile pornesc dintr-un director în care ai drept de scriere.
+
+```sh
+git clone --branch golden-gate/mbp91-stage-1 https://github.com/StefanAlMare/GoldenGate-HAO.git
+cd GoldenGate-HAO
+ROOT="$(pwd -P)"
+xcrun --find clang
+xcrun --sdk macosx --show-sdk-path
+python3 --version
+gpatch --version
+```
+Dacă lipsește o unealtă, oprește-te și instaleaz-o pe gazda de dezvoltare. Pentru reproduceri istorice, ghidul fiecărei etape indică SDK-ul și contractul original; nu presupune că ultima versiune Xcode produce aceiași octeți.
+
+## 2. Alege etapa
+
+| Etapa | Ce poți construi / verifica | Ghid |
+|---|---|---|
+| A/B | Istoric boot, desktop și stabilizare; nu există încă un build complet reproductibil din surse | [A](ISTORIC-A-B.md) · [B](REGISTRU-TEHNIC-B.md) |
+| C | Patch sursă livepatch / compresie, matricea toolchain; fără imagine C redistribuită | [Build C](build-c/BUILD.ro.md) |
+| D | Referință de regresie; surse parțiale recuperate în E, nu un installer D | [Cronologie](build-e/CHRONOLOGY.ro.md) · [Lacune](source-closure/README.ro.md) |
+| E/R3 | Reconstituire sursă HAO, 5 patch-uri, compilare izolată | [R3](build-e/r3-source/BUILD.ro.md) |
+| E/R4 | Framebuffer și ingress; ingress necesită intrări locale autorizate | [R4](build-e/r4-source/BUILD.ro.md) |
+| E/R6E | Sursă R3 + 06, constructor cache istoric | [R6E](build-e/r6e-source/BUILD.ro.md) |
+| E/S3, K1g | L1, adaptor și Kepler; S3 acceptat delimitat, K1g neacceptat | [S3/K1g](build-e/s3-k1g-source/BUILD.ro.md) |
+| E/S4 | L2 și adaptor candidat; neinstalat | [S4](build-e/s4-source/BUILD.ro.md) |
+| Core 2 | Penryn P1–P9, R6/R6.1, candidat C2-L1/R6G | [Core 2](core2/BUILD.ro.md) |
+| Installer / Update | Contracte și prototipuri; fără installer universal sau OTA calificat | [Installer](installer/README.ro.md) · [Arhitectură](governance/ARCHITECTURE.ro.md) |
+
+## 3. Verifică sursele, apoi compilează
+
+În checkout, rulează verificatorul de mai jos pentru materialele publice R1 și aliasurile R2. Un alias este un fișier identic păstrat sub altă cale pentru a evita duplicarea. Verificarea SHA-256 nu este o probă funcțională.
+
+```sh
+python3 golden-gate/build-e/reproduction/verify_public_intake.py
+```
+Apoi urmează exclusiv ghidul etapei alese. Dacă un pas eșuează, nu continua cu instalarea. Salvează comanda, ieșirea completă, SHA-256, arhitectura și versiunile clang/SDK. `file` identifică tipul fișierului; `shasum -a 256` îi identifică octeții. Un hash diferit poate proveni din toolchain sau semnare; nu dovedește echivalență.
+
+**Regulă permanentă de publicare:** fiecare etapă trebuie să lege afirmația de sursă, ordinea de construire, intrările, rezultat și verificarea disponibilă. Separăm codul recuperat, compilarea raportată, testul izolat și acceptanța fizică. Materialele Apple, EFI, SimpleBCM restricționat și datele private nu se redistribuie. Consultă [registrul de completare a surselor](source-closure/README.ro.md). Nu rula scripturi istorice direct pe un disc funcțional.
+

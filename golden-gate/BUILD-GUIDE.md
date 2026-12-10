@@ -1,0 +1,47 @@
+# Golden Gate — build the sources, step by step
+
+[Română](BUILD-GUIDE.ro.md) · [Home](../README.md)
+
+This is the entry guide for anyone who wants to understand and compile project components, including newcomers to HAO. Compilation creates files in a new directory; it does not install macOS, modify EFI or prove physical compatibility. Historical stages stay documented even when no complete build kit exists.
+
+## 1. Prepare a development computer
+
+Use a macOS development host with Xcode or Command Line Tools, a legitimate Apple SDK, Git, Python 3.12+ and GNU patch (on macOS, `gpatch`, available as the MacPorts gpatch port). Do not change the toolchain on the Golden Gate target. Open Terminal. Start in a directory you can write to.
+
+```sh
+git clone --branch golden-gate/mbp91-stage-1 https://github.com/StefanAlMare/GoldenGate-HAO.git
+cd GoldenGate-HAO
+ROOT="$(pwd -P)"
+xcrun --find clang
+xcrun --sdk macosx --show-sdk-path
+python3 --version
+gpatch --version
+```
+If a tool is missing, stop and install it on the development host. For historical rebuilds, each stage guide identifies the original SDK and contract; do not assume the latest Xcode produces the same bytes.
+
+## 2. Choose a stage
+
+| Stage | What can be built / checked | Guide |
+|---|---|---|
+| A/B | Historical boot, desktop and stabilization; no fully reproducible source build | [A](ISTORIC-A-B.en.md) · [B](REGISTRU-TEHNIC-B.en.md) |
+| C | Source-only livepatch/compression patch, toolchain matrix; no redistributed C image | [Build C](build-c/BUILD.md) |
+| D | Regression reference; partial sources recovered in E, not a D installer | [Chronology](build-e/CHRONOLOGY.md) · [Gaps](source-closure/README.md) |
+| E/R3 | HAO source replay, 5 patches, isolated compilation | [R3](build-e/r3-source/BUILD.md) |
+| E/R4 | Framebuffer and ingress; ingress needs authorized local inputs | [R4](build-e/r4-source/BUILD.md) |
+| E/R6E | R3 + 06 source, historical cache construction | [R6E](build-e/r6e-source/BUILD.md) |
+| E/S3, K1g | L1, adapter and Kepler; scoped S3 acceptance, K1g not accepted | [S3/K1g](build-e/s3-k1g-source/BUILD.md) |
+| E/S4 | L2 and candidate adapter; not installed | [S4](build-e/s4-source/BUILD.md) |
+| Core 2 | Penryn P1–P9, R6/R6.1, candidate C2-L1/R6G | [Core 2](core2/BUILD.md) |
+| Installer / Update | Contracts and prototypes; no qualified universal installer or OTA | [Installer](installer/README.md) · [Architecture](governance/ARCHITECTURE.md) |
+
+## 3. Verify sources, then compile
+
+From the checkout, run the verifier below for public R1 material and R2 aliases. An alias is a byte-identical file stored at another path to avoid duplication. SHA-256 verification is not a functional test.
+
+```sh
+python3 golden-gate/build-e/reproduction/verify_public_intake.py
+```
+Then follow only the guide for the selected stage. If a step fails, do not proceed to installation. Save the command, complete output, SHA-256, architecture and clang/SDK versions. `file` identifies the file type; `shasum -a 256` identifies its bytes. A different hash may result from the toolchain or signing; it does not establish equivalence.
+
+**Standing publication rule:** every milestone must connect its claim to source, build order, inputs, output and available verification. Recovered code, reported compilation, isolated test and physical acceptance are distinct. Apple payloads, EFI, restricted SimpleBCM material and private data are not redistributed. See the [source closure register](source-closure/README.md). Never run historical scripts directly against a working disk.
+
