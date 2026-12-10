@@ -1,5 +1,8 @@
 # Source closure — code, provenance and reproducibility
 
+[Step-by-step build](../BUILD-GUIDE.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](README.ro.md) · [R4 source export](../build-e/r4-source/README.md) · [Technical index](../TECHNICAL-INDEX.md)
 
 **Objective:** every project-owned repair has its exact source, build contract and evidence. Third-party source is preserved or pinned to an immutable upstream revision, with the original license and attribution. An installed binary, a candidate source tree and a reproducible build are different evidence levels.
@@ -75,3 +78,7 @@ The earlier seven-manifest omission is closed: 11/11 A1 checksums, 7/7 manifests
 R1 ZIP member access is now established. The exact ordered R3→L1→L2 source sequence is published (22 patches). The source replay helper has not yet been executed end-to-end. R1 root manifest audit: 90 direct paths, 22 digest references, 1,049 unreconciled entries (812 evidence entries). R2 accounting: 139 exact published files, 21 alias paths, 31 private holds and the original root checksum list retained with the archive. This is coverage accounting, not complete source or binary reproduction. Historical lowerer, Swift Build, IF generator, installed NTFS, SkyLight link-only and R7R6 remain open. No Core 2 changes.
 
 [Runtime replay](../build-e/reproduction/RUNTIME-REPLAY.json) · [R2](../build-e/s4-source/README.md).
+
+## R1 reconciliation — complete archive
+
+1,161/1,161 SHA-256 entries verified. The 1,162-member inventory separates exact published material, content aliases and remaining review items. Complete source closure remains open; Apple images, restricted material and private data are not published. [R1 inventory](../build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Local verifier](../build-e/reproduction/verify_public_intake.py).

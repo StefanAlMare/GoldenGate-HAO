@@ -1,5 +1,8 @@
 # Universal Intel installer — project direction
 
+[Step-by-step build](../BUILD-GUIDE.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](README.ro.md) · [Home](../../README.md) · [Architecture](../governance/ARCHITECTURE.md) · [Roadmap](../governance/ROADMAP.md)
 
 The objective is a **single hardware-driven installer, update and repair lifecycle** for genuine Intel Macs and Intel Hackintosh systems, using HAO for software compatibility and original OpenCore/OCLP components where appropriate. This is a research and development project, not a released installer. The first physical reference is [MacBookPro9,1](../hardware-profiles/apple/MacBookPro9,1.md).

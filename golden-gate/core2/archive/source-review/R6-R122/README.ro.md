@@ -1,5 +1,8 @@
 # CORE2 — R6 / R6.1 / R122
 
+[Construire pas cu pas](../../../BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](README.md) · [Inventarul de integritate](PUBLICATION-INTEGRITY.json) · [Registrul public](R122-PUBLIC-STATE.json) · [Matrice completă afirmație–sursă–dovadă](CLAIM-EVIDENCE.json)
 
 **10 decembrie 2026.** R6 și R6.1: 95/95 și 7/7 intrări SHA-256 verificate, inclusiv arhivele exterioare. R122 are 54 probleme, 29 rețete istorice, 24 active/integrate și 26 probe. Numărul nu reprezintă module instalabile. Sursele de mai jos sunt copii istorice de audit; căile personale au fost redactate unde a fost necesar. Originalele și hash-urile sunt inventariate. Nu s-au rulat scripturile operaționale, nu s-a reconstruit independent sistemul și nu s-a modificat calculatorul.

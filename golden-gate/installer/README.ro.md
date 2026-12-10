@@ -1,5 +1,8 @@
 # Installer universal Intel — direcția proiectului
 
+[Construire pas cu pas](../BUILD-GUIDE.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](README.md) · [Acasă](../../README.ro.md) · [Arhitectură](../governance/ARCHITECTURE.ro.md) · [Foaie de parcurs](../governance/ROADMAP.ro.md)
 
 Obiectivul este **un singur ciclu de instalare, actualizare și reparare bazat pe hardware** pentru Mac-uri Intel originale și Hackintosh Intel, cu HAO pentru compatibilitate software și componente originale OpenCore/OCLP unde sunt necesare. Este un proiect de cercetare și dezvoltare, nu installer lansat. Primul profil fizic de referință este [MacBookPro9,1](../hardware-profiles/apple/MacBookPro9,1.ro.md).

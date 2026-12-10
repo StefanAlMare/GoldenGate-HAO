@@ -1,5 +1,8 @@
 # Completarea surselor — cod, proveniență și reproducibilitate
 
+[Construire pas cu pas](../BUILD-GUIDE.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 [English](README.md) · [Exportul R4](../build-e/r4-source/README.ro.md) · [Index tehnic](../TECHNICAL-INDEX.ro.md)
 
 **Obiectiv:** fiecare reparație proprie are sursa exactă, contractul de compilare și dovezile. Sursele terțe se conservă sau se fixează la o revizie upstream imuabilă, cu licența originală și atribuirea autorului. Un binar instalat, un arbore candidat și o compilare reproductibilă reprezintă niveluri de dovadă diferite.
@@ -75,3 +78,7 @@ Omisiunea celor șapte manifeste este închisă: 11/11 checksum A1, 7/7 manifest
 Accesul la membrii ZIP R1 este acum disponibil. Seria sursă ordonată R3→L1→L2 (22 patch-uri) este publicată. Utilitarul de reproducere sursă nu a fost rulat încă integral. Audit manifest rădăcină R1: 90 căi directe, 22 referințe digest, 1.049 intrări nereconciliate (812 dovezi). R2: 139 fișiere publicate exact, 21 căi alias, 31 materiale păstrate privat și lista checksum rădăcină conservată în arhivă. Este inventar de acoperire, nu reproducere completă a surselor sau binarelor. Lowerer, Swift Build, generator IF, NTFS instalat, SkyLight link-only și R7R6 rămân deschise. Fără modificări Core 2.
 
 [Reproducere runtime](../build-e/reproduction/RUNTIME-REPLAY.json) · [R2](../build-e/s4-source/README.ro.md).
+
+## Reconciliere R1 — arhiva integrală
+
+1.161/1.161 SHA-256 verificați. Inventarul celor 1.162 membri separă materialul publicat exact, aliasurile de conținut și materialul rămas pentru revizuire. Închiderea completă a surselor rămâne deschisă; imaginile Apple, materialul restricționat și datele private nu se publică. [Inventar R1](../build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Verificator local](../build-e/reproduction/verify_public_intake.py).

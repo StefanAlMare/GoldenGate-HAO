@@ -1,5 +1,8 @@
 # Source review staging — DO NOT EXECUTE OR BULK PUBLISH
 
+[Step-by-step build](../../BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 This tree is a privacy-filtered transfer of R3 source, scripts, fragments, historical documents and registry/profile for Installer MBP9,1. It is not a public release or a working installer. See SOURCE-PROVENANCE.tsv for original and exported hashes, and EXCLUDED.tsv for withheld material.
 
 Review priority:

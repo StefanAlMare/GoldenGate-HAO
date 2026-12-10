@@ -1,5 +1,8 @@
 # CORE2 — R6 / R6.1 / R122
 
+[Step-by-step build](../../../BUILD.md) — sources, requirements, commands, outputs and limits.
+
+
 [Română](README.ro.md) · [Integrity inventory](PUBLICATION-INTEGRITY.json) · [Public state register](R122-PUBLIC-STATE.json) · [Full claim/source/evidence matrix](CLAIM-EVIDENCE.json)
 
 **10 December 2026.** R6 and R6.1: 95/95 and 7/7 SHA-256 entries checked, including the outer archive digests. R122 records 54 issues, 29 historical recipes, 24 active/integrated recipes and 26 probes. These are not deployable module counts. Sources below are historical review copies, with personal paths redacted where necessary. Original and public hashes are recorded. No operational scripts were executed, no independent system rebuild performed, and no changes were made to hardware.

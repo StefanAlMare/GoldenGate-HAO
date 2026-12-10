@@ -1,5 +1,8 @@
 # Golden Gate · CORE2 · handover R3 (09.12.2026)
 
+[Construire pas cu pas](../../../BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+
+
 Golden Gate (macOS 26B131, Darwin 27.2.0, Build E) pe un PC Core 2: ASUS P5Q, Intel Core 2 Quad Q9300 (Penryn, fără SSE4.2/POPCNT/AVX), GTX 780 Ti.
 Programele ARM rulează prin HAO, cu un profil Penryn în motorul comun (fără falsificare CPUID).
 
