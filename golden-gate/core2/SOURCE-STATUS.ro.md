@@ -28,3 +28,7 @@ Toate cele 36 de intrări de modificare au preimaginile și postimaginile Git co
 [Sursele schedulerului](archive/source-review/R3/C2-06/E0/ws-scheduler/) și [diferența verificată](archive/source-review/CORE2-WINDOWSERVER-SCHEDULER-DELTA.diff) sunt pentru studiu. [Fragmentul USB low-DMA](archive/source-review/R3/C2-06/E0/kit/GG-C2-12-USB-LOWDMA.fragment.plist) este specific Darwin 27.2.0; nu este EFI-ul utilizatorului și nu este autorizat pentru activare automată. Integrarea carrierului implică o modificare a load command; nu distribuim binarul Apple și nu extrapolăm aprobările proprietarului. Originalele, notificările MIT și licențele terțe sunt respectate.
 
 Toate scripturile istorice rămân documente de cercetare: conțin selectori locali și valori anonimizate, unele pot scrie pe disc. Nu le executa neschimbate. Calificarea unui installer general și reproducerea completă a E0 rămân deschise.
+
+## Predarea R4 — 10 decembrie 2026
+
+80/80 intrări interne SHA-256 verificate, 75 fișiere text arhivate, cinci artefacte compilate excluse. [Arhivă R4](archive/source-review/R4/README.ro.md) · [Inventar de integritate](archive/source-review/R4/PUBLICATION-INTEGRITY.json) · [Matricea afirmațiilor și cererilor exacte de recuperare](R4-CLAIM-EVIDENCE.json) · [Dosar R4](CHECKPOINT-20261210-R4.ro.md). Nu duplicăm sursele comune publicate; recuperăm intrările și bonurile exacte. Nicio activare automată.

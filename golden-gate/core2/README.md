@@ -39,14 +39,14 @@
 
 P8: 52/52; P9: 58/58. These tests were performed on the physical Q9300 **under Tahoe 25G429**, not on the Golden desktop. Selected results and their original log hashes are in the evidence directory. P9 includes interpreter/JIT/AOT, Swift/Objective-C, atomics and native boundary checks, plus cleanup confirmation. The owner confirmed physical Golden boot; Claude R3 reports desktop, login, graphics acceleration, USB 2 and Ethernet/SSH. Full graphics acceptance, sustained workloads, cold-boot/recovery and reproducible fresh install remain unqualified. The separate private Golden diagnostic archive is not included in this publication transfer.
 
-| Working at R3 checkpoint | Still open |
+| Working in the reported scope (R4) | Still open |
 |---|---|
-| Boot to desktop and login | Wi-Fi |
-| Graphics acceleration reported | Safari Settings crash, Terminal hang |
-| USB 2 recovery, USB 3, Ethernet/SSH | JavaScriptCore JIT SIGILL on AVX |
-| Most apps reported to launch | FAT/exFAT/NTFS, arm64-only app compatibility |
-| Xcode/CLT/MacPorts copied; `port` runs | `xcrun`/`clang` execution, full Xcode qualification |
-| Existing systems retained (installer checks reported) | Performance, full rollback qualification |
+| Boot, login, desktop, reported graphics acceleration, USB 2, Ethernet/SSH | Full graphics, cold boot and recovery qualification |
+| Wi-Fi, NTFS read-write reported recovered | FAT/exFAT/EFI, USB camera |
+| xcrun/clang and Xcode launcher reported recovered; port/Python/pip/Git documented | Full Xcode qualification, remaining ARM64 integration |
+| Safari Settings crash reported removed | Safari navigation, native non-AVX JavaScriptCore JIT (workaround), Terminal and performance |
+
+**10 December, R4:** [sources, evidence and exact recovery inventory](CHECKPOINT-20261210-R4.md). No new recipe is admitted to automatic activation; executor/owner confirmations are distinct from independent reproduction.
 
 **Not production-ready.** The original R3 registry contains stale historical top-level fields; [PROFILE.json](PROFILE.json) and the chronology are a reconciled editorial snapshot, not an installer manifest. Original evidence and source identity must be kept separately.
 

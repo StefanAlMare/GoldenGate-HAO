@@ -142,6 +142,8 @@ Cached Metal provider removes icon regression; removing WithObserver interpositi
 
 [Core 2 dossier](core2/README.md) · [Chronology](core2/CHRONOLOGY.md) · [Penryn sources](core2/SOURCE-STATUS.md).
 
+**10 December — R4, reported progress:** Wi-Fi, NTFS read-write, development tools and Safari Settings. Safari navigation remains under investigation. [Sources and exact evidence requests](core2/CHECKPOINT-20261210-R4.md).
+
 ## Photo gallery
 
 These are real screenshots from the test MacBook Pro during earlier stages of development, not illustrations of future functionality.

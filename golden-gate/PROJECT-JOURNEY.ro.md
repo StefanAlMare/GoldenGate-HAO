@@ -132,6 +132,8 @@ Providerul Metal în cache elimină regresia icoanelor; corecția interpunerii W
 
 [Dosar Core 2](core2/README.ro.md) · [Cronologie](core2/CHRONOLOGY.ro.md) · [Surse Penryn](core2/SOURCE-STATUS.ro.md).
 
+**10 decembrie — R4, progres raportat:** Wi-Fi, NTFS read-write, unelte de dezvoltare și Safari Configurări. Navigarea Safari rămâne în lucru. [Surse și cereri exacte de dovezi](core2/CHECKPOINT-20261210-R4.ro.md).
+
 ## Galerie foto
 
 Capturi reale de pe MacBook Pro-ul de test, din etape anterioare de dezvoltare, nu ilustrații ale unor funcții viitoare.

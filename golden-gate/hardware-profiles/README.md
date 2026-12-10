@@ -46,7 +46,7 @@ Repository LICENSE.txt contains Dortania four-clause BSD terms. Separate rights 
 
 **StefanAlMare / Golden Gate** · `PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL` · 26B131
 
-Core 2 Penryn without native AVX/SSE4.2/POPCNT; 8 GB DDR2; Kepler GK110B. Shared Penryn HAO profile, 58/58 runtime checks under Tahoe, owner-confirmed Golden boot. Desktop, acceleration, USB 2 and Ethernet/SSH reported. Wi-Fi, Safari, Terminal, JavaScriptCore, storage, toolchain and performance remain unqualified.
+Core 2 Penryn without native AVX/SSE4.2/POPCNT; 8 GB DDR2; Kepler GK110B. Shared Penryn HAO profile, 58/58 runtime checks under Tahoe, owner-confirmed Golden boot. Desktop, acceleration, USB 2 and Ethernet/SSH reported. R4 reports Wi-Fi, NTFS read-write, xcrun/clang and Safari Settings recovered; navigation and full acceptance remain open. [R4 dossier](../core2/CHECKPOINT-20261210-R4.md).
 
 [Core 2 dossier](../core2/README.md) · [Sources](../core2/SOURCE-STATUS.md) · [JSON](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.json).
 

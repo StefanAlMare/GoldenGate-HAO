@@ -73,9 +73,12 @@ Fiecare etapă păstrează problemele, reparațiile și rezultatele negative în
 
 | Funcționează în domeniul raportat | Rămâne de calificat |
 |:--|:--|
-| Boot, login, desktop și accelerare grafică raportată | Wi-Fi, Safari Configurări, Terminal |
-| USB 2 recuperat, Ethernet și SSH | JIT JavaScriptCore nativ fără AVX, performanță |
-| Xcode/CLT/MacPorts copiate; `port` funcționează | xcrun/clang, icoane aplicații ARM64, FAT/exFAT/NTFS |
+| Boot, login, desktop, accelerare grafică raportată; USB 2, Ethernet/SSH | Calificare grafică integrală și recuperare |
+| R4 raportează Wi-Fi și NTFS read-write recuperate | FAT/exFAT/EFI, cameră USB |
+| R4 raportează xcrun/clang și lansator Xcode recuperate; ieșiri MacPorts arhivate | Calificare toolchain integrală, integrarea ARM64 restantă |
+| R4 raportează eliminarea crash-ului Safari Configurări | Navigare Safari, JIT JavaScriptCore nativ fără AVX (workaround aplicat), stare Terminal și performanță |
+
+**10 decembrie — predarea surselor Core 2 R4.** [Dosarul afirmațiilor, surselor și dovezilor](golden-gate/core2/CHECKPOINT-20261210-R4.ro.md) include referințele exacte și cererile de recuperare. Progresul funcțional raportat nu este acceptanță independentă a reproductibilității.
 
 Sistem experimental. Nu declarăm un installer general sau reproducerea integrală a tuturor binarelor. [Profil, cronologie, surse și dovezi](golden-gate/core2/README.ro.md) · [Verificarea surselor Penryn](golden-gate/core2/SOURCE-STATUS.ro.md).
 

@@ -1,16 +1,19 @@
 {
   "schema": 1,
   "platform": "GG-PC-P5Q-Q9300-GTX780Ti",
-  "checkpoint": "2026-12-09T18:25:00+02:00",
-  "source": "archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md",
-  "historical_registry": "archive/source-review/R3/GG-C2-PATCH-REGISTRY.json",
+  "checkpoint": "2026-12-10T02:35:00+02:00",
+  "source": "archive/source-review/R4/GG-C2-HANDOVER-CHATGPT-R4.md",
+  "historical_registry": "archive/source-review/R4/GG-C2-PATCH-REGISTRY.json",
   "raw_registry_counts": {
-    "issues": 45,
-    "recipes": 12
+    "problem_list_entries": 55,
+    "issue_ids": 54,
+    "recipe_list_entries": 20,
+    "recipe_ids": 21,
+    "classification_note": "PATCH-018 is in the problem list; includes withdrawn/pending recipes, not 21 accepted active fixes"
   },
   "automatic_activation": false,
   "deployable": false,
-  "scope": "selected current state; historical registry retained; no MBP91 ID merging",
+  "scope": "Selected R4 reported state; R3 accepted scope retained; exact source and receipt recovery tracked separately; no MBP91 ID merging",
   "issues": [
     {
       "id": "GG-C2-ISS-001",
@@ -54,27 +57,30 @@
     },
     {
       "id": "GG-C2-ISS-037",
-      "status": "OPEN",
+      "status": "OWNER_CONFIRMED_IN_R4_RECEIPTS_PENDING",
       "title": {
-        "en": "Wi-Fi",
-        "ro": "Wi-Fi"
-      }
+        "en": "Wi-Fi via SimpleBCM",
+        "ro": "Wi-Fi prin SimpleBCM"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-038",
-      "status": "DEFERRED",
+      "status": "NTFS_RW_REPORTED_FAT_EXFAT_EFI_OPEN",
       "title": {
-        "en": "FAT/exFAT/NTFS",
-        "ro": "FAT/exFAT/NTFS"
-      }
+        "en": "NTFS read-write reported; other filesystem qualification open",
+        "ro": "NTFS read-write raportat; celelalte filesystem necalificate"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-039",
-      "status": "OPEN",
+      "status": "WORKAROUND_APPLIED_NATIVE_JIT_OPEN",
       "title": {
-        "en": "Native JavaScriptCore JIT emits AVX",
-        "ro": "JIT JavaScriptCore nativ emite AVX"
-      }
+        "en": "JSC JIT disabled as workaround; native non-AVX JIT open",
+        "ro": "JIT JSC dezactivat ca workaround; JIT nativ non-AVX deschis"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-040",
@@ -86,35 +92,120 @@
     },
     {
       "id": "GG-C2-ISS-041",
-      "status": "OPEN",
+      "status": "OWNER_CONFIRMED_IN_R4_RECEIPTS_PENDING",
       "title": {
-        "en": "Safari Settings crash",
-        "ro": "Crash Configurări Safari"
-      }
+        "en": "Safari Settings crash reported removed",
+        "ro": "Crash Safari Configurări raportat eliminat"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-042",
-      "status": "OPEN",
+      "status": "R3_OPEN_R4_NOT_CLOSED",
       "title": {
-        "en": "Terminal hang",
-        "ro": "Terminal blocat"
-      }
+        "en": "Terminal hang: no R4 closure",
+        "ro": "Terminal blocat: fără închidere R4"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-044",
-      "status": "OPEN",
+      "status": "PARTIAL_APPLIED_REPORTED_SIP4_HOLD",
       "title": {
-        "en": "ARM64-only app icons / LaunchServices",
-        "ro": "Icoane aplicații doar ARM64 / LaunchServices"
-      }
+        "en": "ARM64 app Data stage reported applied; SIP4 not applied",
+        "ro": "Etapa ARM64 pe Data raportată aplicată; SIP4 neaplicat"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
     },
     {
       "id": "GG-C2-ISS-045",
+      "status": "OWNER_CONFIRMED_IN_R4_RECEIPTS_PENDING",
+      "title": {
+        "en": "xcrun and clang reported working",
+        "ro": "xcrun și clang raportate funcționale"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
+    },
+    {
+      "id": "GG-C2-ISS-046",
+      "status": "REPORTED_CONFIRMED_AFTER_REBOOT",
+      "title": {
+        "en": "dyld ENOENT message reported removed",
+        "ro": "Mesaj dyld ENOENT raportat eliminat"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
+    },
+    {
+      "id": "GG-C2-ISS-047",
+      "status": "OWNER_CONFIRMED_IN_R4_WORKAROUND",
+      "title": {
+        "en": "OCC reported recovered with JSC workaround and cache",
+        "ro": "OCC raportat recuperat cu workaround JSC și cache"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
+    },
+    {
+      "id": "GG-C2-ISS-048",
       "status": "OPEN",
       "title": {
-        "en": "xcrun and clang fail after toolchain copy; port runs",
-        "ro": "xcrun și clang eșuează după copiere; port funcționează"
-      }
+        "en": "USB camera black image",
+        "ro": "Cameră USB imagine neagră"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
+    },
+    {
+      "id": "GG-C2-ISS-049",
+      "status": "REPORTED_REMOVED_RECEIPTS_PENDING",
+      "title": {
+        "en": "Login Items archive crash reported removed",
+        "ro": "Crash Elemente de conectare raportat eliminat"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
+    },
+    {
+      "id": "GG-C2-ISS-050",
+      "status": "OPEN",
+      "title": {
+        "en": "MTLCompilerService / photolibraryd crash",
+        "ro": "Crash MTLCompilerService / photolibraryd"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
+    },
+    {
+      "id": "GG-C2-ISS-051",
+      "status": "OWNER_CONFIRMED_IN_R4_NO_PATCH",
+      "title": {
+        "en": "Menu delay attributed to third-party app",
+        "ro": "Întârziere meniu atribuită aplicației terțe"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
+    },
+    {
+      "id": "GG-C2-ISS-052",
+      "status": "REPORTED_REPAIRED_RECEIPTS_PENDING",
+      "title": {
+        "en": "MacPorts service account repair",
+        "ro": "Reparare cont serviciu MacPorts"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
+    },
+    {
+      "id": "GG-C2-ISS-053",
+      "status": "OWNER_CONFIRMED_LAUNCH_ONLY",
+      "title": {
+        "en": "Xcode launcher reported working",
+        "ro": "Lansator Xcode raportat funcțional"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
+    },
+    {
+      "id": "GG-C2-ISS-054",
+      "status": "OPEN",
+      "title": {
+        "en": "Safari navigation GPUProcess termination loop",
+        "ro": "Navigare Safari, buclă terminare GPUProcess"
+      },
+      "evidence": "R4-CLAIM-EVIDENCE.json"
     }
   ],
   "recipe_states": {
@@ -123,9 +214,18 @@
     "007": "reported applied carrier adaptation",
     "008": "reported applied HAO permissions",
     "009": "owner-confirmed USB 2 after EFI change",
-    "010": "prepared / NOT_TESTED",
-    "011": "copied toolchain; port runs; xcrun/clang remain open",
-    "012": "prepared / NOT_TESTED"
+    "010": "NTFS read-write reported; remaining filesystem acceptance open",
+    "011": "toolchain copied; preserved",
+    "012": "Data stage applied as reported; partial",
+    "013": "dyld symlink applied as reported",
+    "014": "XCRUN stubs applied as reported; Apple-file exception",
+    "015": "HOLD not installed",
+    "016": "temporary JSC no-JIT workaround",
+    "017": "withdrawn",
+    "018": "MacPorts account repair reported",
+    "019": "Xcode launcher reported",
+    "020": "Cryptex R6E / r5e reported applied; Safari navigation open",
+    "021": "unified-log strings reported applied"
   },
   "supplemental_owner_evidence": {
     "captured": "2026-12-09T18:52:59+02:00",
@@ -142,5 +242,7 @@
       "recorded": "2026-12-09"
     },
     "screenshot": "evidence/SCREENSHOT-20261209-185259.json"
-  }
+  },
+  "claim_evidence": "R4-CLAIM-EVIDENCE.json",
+  "recovery_requests": "CHECKPOINT-20261210-R4.md"
 }

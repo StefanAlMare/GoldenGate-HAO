@@ -19,3 +19,22 @@ Orele sunt locale, România (EET). Evenimentele și stările urmează R3/R2 Clau
 | 2026-12-09 18:52:59 | Captură fizică | Prima imagine autentică pe Q9300/GTX 780 Ti, macOS 27.2.1 (26B131); numele gazdei mascat. [Dovadă](evidence/README.ro.md). |
 
 **Confirmare ulterioară a proprietarului:** instalare doar pe partiția dedicată, Tahoe păstrat pe același disc fizic, pornire din același OpenCore. [Topologie](INSTALLATION-LAYOUT.ro.md).
+
+## R4 — stabilizare, evenimente raportate
+
+[Predarea R4, surse și cereri exacte de bonuri](CHECKPOINT-20261210-R4.ro.md). Orele sunt EET.
+
+| Dată/oră | Etapă | Rezultat raportat |
+|---|---|---|
+| 2026-12-09 19:42 | ISS-037 | Wi-Fi prin SimpleBCM MBP91, EFI aplicat de proprietar. |
+| 2026-12-09 20:22 | PATCH-012/014 | xcrun/clang și LS-SLICE pe Data; SIP4 rămâne neaplicat. |
+| 2026-12-09 21:51 | PATCH-010/013 | NTFS read-write confirmat în handover; mesaj dyld eliminat după restart. |
+| 2026-12-09 22:30–22:35 | PATCH-016 | Workaround JSC fără JIT; OCC raportat recuperat. |
+| 2026-12-09, seara | ISS-051 / PATCH-018 | Întârziere meniu atribuită aplicației terțe; cont MacPorts reparat, raportat. |
+| 2026-12-10 00:03 | PATCH-019 | Lansator Xcode confirmat în handover. |
+| 2026-12-10 01:27 | PATCH-020 | Cryptex R6E/identitate r5e; crash Safari Configurări raportat eliminat; PATCH-017 retras. |
+| 2026-12-10 02:08 | PATCH-021 | Jurnal unificat lizibil după generarea șirurilor cache. |
+| 2026-12-10 02:12–02:29 | ISS-054 | Blocaj pipeline Metal, buclă GPUProcess; PT_ATTACH eșuat. Navigarea rămâne deschisă. |
+| 2026-12-10 02:35 | R4 | Predarea surselor, registru R78; GG-C2-45 suspendat ulterior, fără instalare. |
+
+Nicio bifă de reproducere independentă nu este acordată exclusiv pe baza predării.

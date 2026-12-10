@@ -28,3 +28,7 @@ All 36 changed-file preimages and postimages match the Git blob prefixes in the 
 [WindowServer scheduler sources](archive/source-review/R3/C2-06/E0/ws-scheduler/) and [verified delta](archive/source-review/CORE2-WINDOWSERVER-SCHEDULER-DELTA.diff) are for study. The [USB low-DMA fragment](archive/source-review/R3/C2-06/E0/kit/GG-C2-12-USB-LOWDMA.fragment.plist) is Darwin 27.2.0-specific, not the owner's EFI and not an automatic activation recipe. The carrier integration involves a load-command adaptation; no Apple carrier binary is redistributed and the specific owner approval is not generalized. Original MIT notices and third-party rights are preserved.
 
 Historical scripts are research records: some contain local selectors, privacy placeholders and disk-writing operations. Do not execute unchanged. General installer qualification and full E0 reproducibility remain open.
+
+## R4 intake — 10 December 2026
+
+80/80 internal SHA-256 entries verified, 75 text files archived, five compiled artifacts excluded. [R4 archive](archive/source-review/R4/README.md) · [Integrity inventory](archive/source-review/R4/PUBLICATION-INTEGRITY.json) · [Claim/evidence and exact recovery matrix](R4-CLAIM-EVIDENCE.json) · [R4 dossier](CHECKPOINT-20261210-R4.md). Reuse published common sources; recover exact inputs and receipts instead of duplicating them. No automatic activation.

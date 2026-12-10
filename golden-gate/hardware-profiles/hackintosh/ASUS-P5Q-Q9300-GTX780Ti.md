@@ -6,7 +6,7 @@
 
 Reported Golden desktop, login, graphics acceleration, USB 2, Ethernet/SSH. Authentic Penryn HAO profile; source patch tree verified offline. 58/58 runtime checks under Tahoe, not full Golden acceptance.
 
-Wi-Fi, Terminal, Safari Settings, JavaScriptCore non-AVX JIT, performance, filesystems, ARM-only apps and xcrun/clang remain open. Full Golden diagnostic archive private; no independent hardware rerun. Build-specific EFI and native carrier exception recorded.
+R4 reports recovered Wi-Fi, NTFS read-write, xcrun/clang and Xcode launcher, and removal of the Safari Settings crash. Safari navigation, native non-AVX JavaScriptCore JIT (workaround applied), camera, performance, remaining ARM64 integration and full filesystem/toolchain acceptance remain open. Terminal status is not closed in R4. See the exact source and receipt recovery requests. [R4 checkpoint and recovery inventory](../../core2/CHECKPOINT-20261210-R4.md).
 
 [Core 2 dossier](../../core2/README.md) · [Chronology](../../core2/CHRONOLOGY.md) · [Sources](../../core2/SOURCE-STATUS.md) · [JSON](ASUS-P5Q-Q9300-GTX780Ti.json).
 

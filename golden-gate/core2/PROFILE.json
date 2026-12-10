@@ -1,8 +1,8 @@
 {
   "id": "GG-PC-P5Q-Q9300-GTX780Ti",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
-  "source": "R3 handover and owner confirmation",
+  "source": "R3 physical boot and owner evidence; R4 handover and source intake, receipt recovery pending",
   "board": "ASUS P5Q / P45 / ICH10R",
   "vt_d": false,
   "cpu": {
@@ -35,14 +35,18 @@
     "graphics": "ACCELERATION_REPORTED_FULL_ACCEPTANCE_OPEN",
     "usb2": "OWNER_CONFIRMED_PATCH_009",
     "ethernet": "REPORTED_WORKING",
-    "wifi": "OPEN",
-    "terminal": "OPEN",
-    "safari_settings": "OPEN",
-    "jsc_native_jit": "OPEN_SIGILL_AVX",
-    "toolchain": "COPIED_PORT_RUNS_XCRUN_CLANG_OPEN",
-    "filesystems": "OPEN",
-    "arm64_only_apps": "OPEN",
-    "performance": "OPEN"
+    "wifi": "OWNER_CONFIRMED_IN_R4_SOURCE_RECEIPTS_PENDING",
+    "terminal": "R3_HANG_R4_NOT_CLOSED",
+    "safari_settings": "OWNER_CONFIRMED_IN_R4_RECEIPTS_PENDING",
+    "jsc_native_jit": "WORKAROUND_JIT_DISABLED_NATIVE_FIX_OPEN",
+    "toolchain": "XCRUN_CLANG_XCODE_LAUNCH_REPORTED_FULL_QUALIFICATION_OPEN",
+    "filesystems": "NTFS_RW_OWNER_CONFIRMED_IN_R4_FAT_EXFAT_EFI_OPEN",
+    "arm64_only_apps": "PARTIAL_DATA_APPLIED_SIP4_HOLD",
+    "performance": "OPEN",
+    "safari_navigation": "OPEN_ISS_054_GPU_PROCESS_LOOP",
+    "cryptex": "R6E_REPORTED_APPLIED",
+    "identity": "r5e_REPORTED_APPLIED",
+    "log_strings": "R6E_REPORTED_APPLIED"
   },
   "runtime_tests": {
     "os": "Tahoe 25G429",
@@ -56,12 +60,12 @@
     },
     "not_full_golden_acceptance": true
   },
-  "registry_revision": "R32",
-  "hardware_profile_revision": "R3",
+  "registry_revision": "R78",
+  "hardware_profile_revision": "R4",
   "automatic_activation": false,
   "deployable": false,
   "source_closure_complete": false,
-  "note": "Editorial reconciliation; not an installation manifest. Some historical R32/R3 top-level fields are stale.",
+  "note": "Editorial reconciliation, not an installer manifest. Prior R3 physical evidence preserved; R4 reported progress requires exact source and physical receipt reconciliation.",
   "installation_layout": {
     "destination": "Dedicated former Backup partition; separate APFS container on an existing physical drive",
     "not_whole_disk": true,
@@ -77,5 +81,12 @@
   "visual_evidence": {
     "captured": "2026-12-09T18:52:59+02:00",
     "record": "evidence/SCREENSHOT-20261209-185259.json"
+  },
+  "r4_source_review": {
+    "checkpoint": "2026-12-10T02:35:00+02:00",
+    "handover": "archive/source-review/R4/GG-C2-HANDOVER-CHATGPT-R4.md",
+    "claim_evidence": "R4-CLAIM-EVIDENCE.json",
+    "recovery_requests": "CHECKPOINT-20261210-R4.md",
+    "automatic_activation": false
   }
 }

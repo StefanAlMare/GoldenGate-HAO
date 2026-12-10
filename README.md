@@ -73,9 +73,12 @@ Each stage preserves its obstacles, repairs and failures in chronological contex
 
 | Working in the reported scope | Still to qualify |
 |:--|:--|
-| Boot, login, desktop and reported graphics acceleration | Wi-Fi, Safari Settings, Terminal |
-| USB 2 recovered, Ethernet and SSH | Native non-AVX JavaScriptCore JIT, performance |
-| Xcode/CLT/MacPorts copied; `port` runs | xcrun/clang, ARM64-only app icons, FAT/exFAT/NTFS |
+| Boot, login, desktop, graphics acceleration reported; USB 2, Ethernet/SSH | Full graphics and recovery qualification |
+| R4 reports Wi-Fi and NTFS read-write recovered | FAT/exFAT/EFI, USB camera |
+| R4 reports xcrun/clang and Xcode launcher recovered; MacPorts command output archived | Complete toolchain qualification, remaining ARM64 app integration |
+| R4 reports Safari Settings crash removed | Safari navigation, native non-AVX JavaScriptCore JIT (workaround applied), Terminal status and performance |
+
+**10 December — Core 2 R4 source intake.** See the [claim-to-source and evidence dossier](golden-gate/core2/CHECKPOINT-20261210-R4.md) for precise file references and recovery requests. Reported functional progress is not independent reproducibility acceptance.
 
 Experimental system. No general installer or full binary reproduction claim. [Hardware profile, chronology, sources and evidence](golden-gate/core2/README.md) · [Penryn source verification](golden-gate/core2/SOURCE-STATUS.md).
 

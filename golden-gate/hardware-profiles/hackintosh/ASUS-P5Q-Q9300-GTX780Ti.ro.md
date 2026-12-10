@@ -6,7 +6,7 @@
 
 Desktop Golden, login, accelerare grafică, USB 2 și Ethernet/SSH raportate. Profil Penryn HAO autentic; arbore patch-uri verificat offline. 58/58 probe runtime sub Tahoe, nu acceptanță Golden integrală.
 
-Wi-Fi, Terminal, Safari Configurări, JIT JavaScriptCore non-AVX, performanță, filesystem, aplicații doar ARM și xcrun/clang rămân deschise. Arhivă diagnostic Golden privată; fără retest hardware independent. EFI specific buildului și excepția purtătorului nativ documentate.
+R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și lansatorului Xcode, precum și eliminarea crash-ului Safari Configurări. Navigarea Safari, JIT JavaScriptCore nativ fără AVX (workaround aplicat), camera, performanța, integrarea ARM64 restantă și acceptanța integrală filesystem/toolchain rămân deschise. Terminal nu este închis în R4. Consultă cererile exacte de surse și bonuri. [Checkpoint și inventar R4](../../core2/CHECKPOINT-20261210-R4.ro.md).
 
 [Dosarul Core 2](../../core2/README.ro.md) · [Cronologie](../../core2/CHRONOLOGY.ro.md) · [Surse](../../core2/SOURCE-STATUS.ro.md) · [JSON](ASUS-P5Q-Q9300-GTX780Ti.json).
 

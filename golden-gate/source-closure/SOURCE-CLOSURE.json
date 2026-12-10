@@ -100,8 +100,10 @@
       "name": "Core 2 Penryn and platform build closure",
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
       "status": "PATCH_LINEAGE_VERIFIED_BINARY_AND_PHYSICAL_RECEIPTS_OPEN",
-      "recovery": "Retain exact four Penryn deltas and source manifest, reconcile active E0 plus post-install repairs, producer/EFI provenance, authorized local inputs and complete recovery. Private Golden logs not public.",
-      "published": "../core2/SOURCE-STATUS.md"
+      "recovery": "Retain exact four Penryn deltas and source manifest, reconcile active E0 plus post-install repairs, producer/EFI provenance, authorized local inputs and complete recovery. Private Golden logs not public. R4 source intake archived; recover exact per-claim generator/build inputs and existing physical receipts listed in R4-CLAIM-EVIDENCE.json. Do not equate reported repair with deployable reproduction.",
+      "published": "../core2/SOURCE-STATUS.md",
+      "current_source": "../core2/CHECKPOINT-20261210-R4.md",
+      "recovery_requests": "../core2/R4-CLAIM-EVIDENCE.json"
     }
   ],
   "external_dependencies": [
@@ -314,7 +316,10 @@
     },
     "core2": {
       "source": "../core2/SOURCE-STATUS.md",
-      "state": "PENRYN_SOURCE_DELTAS_VERIFIED_FULL_BINARY_CLOSURE_OPEN"
+      "state": "PENRYN_SOURCE_DELTAS_VERIFIED_FULL_BINARY_CLOSURE_OPEN",
+      "r4_checkpoint": "2026-12-10",
+      "r4_review": "../core2/CHECKPOINT-20261210-R4.md",
+      "r4_evidence_matrix": "../core2/R4-CLAIM-EVIDENCE.json"
     }
   }
 }

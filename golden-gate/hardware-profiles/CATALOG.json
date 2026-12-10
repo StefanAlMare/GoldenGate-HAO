@@ -241,7 +241,7 @@
           "NVIDIA GTX 780 Ti / Kepler GK110B"
         ],
         "display_topology": "Single discrete GPU",
-        "wifi": "BCM94360; open",
+        "wifi": "BCM94360; owner-confirmed in R4, exact source and receipts pending",
         "usb": "ICH10 EHCI and FL1100"
       },
       "evidence_status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
@@ -253,14 +253,16 @@
         "../../core2/SOURCE-STATUS.md",
         "../../core2/evidence/README.md",
         "../../core2/evidence/SCREENSHOT-20261209-185259.json",
-        "../../core2/INSTALLATION-LAYOUT.md"
+        "../../core2/INSTALLATION-LAYOUT.md",
+        "../../core2/CHECKPOINT-20261210-R4.md",
+        "../../core2/R4-CLAIM-EVIDENCE.json"
       ],
       "build": "26B131 / macOS 27.2.1 / Darwin 27.2.0",
-      "tested": "2026-12-09 — owner-confirmed physical boot and USB 2; 58/58 runtime checks under Tahoe",
-      "evidence_en": "Reported Golden desktop, login, graphics acceleration, USB 2, Ethernet/SSH. Authentic Penryn HAO profile; source patch tree verified offline. 58/58 runtime checks under Tahoe, not full Golden acceptance. Authentic screenshot supplied by owner, 18:52:59; dedicated partition on existing drive and shared OpenCore confirmed by owner.",
-      "evidence_ro": "Desktop Golden, login, accelerare grafică, USB 2 și Ethernet/SSH raportate. Profil Penryn HAO autentic; arbore patch-uri verificat offline. 58/58 probe runtime sub Tahoe, nu acceptanță Golden integrală. Captură autentică furnizată de proprietar la 18:52:59; partiție dedicată pe discul existent și OpenCore comun confirmate de proprietar.",
-      "limits_en": "Wi-Fi, Terminal, Safari Settings, JavaScriptCore non-AVX JIT, performance, filesystems, ARM-only apps and xcrun/clang remain open. Full Golden diagnostic archive private; no independent hardware rerun. Build-specific EFI and native carrier exception recorded.",
-      "limits_ro": "Wi-Fi, Terminal, Safari Configurări, JIT JavaScriptCore non-AVX, performanță, filesystem, aplicații doar ARM și xcrun/clang rămân deschise. Arhivă diagnostic Golden privată; fără retest hardware independent. EFI specific buildului și excepția purtătorului nativ documentate.",
+      "tested": "2026-12-09 — owner-confirmed physical boot and USB 2; 58/58 runtime checks under Tahoe; R4 reported stabilization 2026-12-10, separate receipt recovery",
+      "evidence_en": "Reported Golden desktop, login, graphics acceleration, USB 2, Ethernet/SSH. Authentic Penryn HAO profile; source patch tree verified offline. 58/58 runtime checks under Tahoe, not full Golden acceptance. Authentic screenshot supplied by owner, 18:52:59; dedicated partition on existing drive and shared OpenCore confirmed by owner. R4 reports Wi-Fi, NTFS read-write, xcrun/clang, Xcode launcher and Safari Settings recovered; see linked claim/evidence dossier.",
+      "evidence_ro": "Desktop Golden, login, accelerare grafică, USB 2 și Ethernet/SSH raportate. Profil Penryn HAO autentic; arbore patch-uri verificat offline. 58/58 probe runtime sub Tahoe, nu acceptanță Golden integrală. Captură autentică furnizată de proprietar la 18:52:59; partiție dedicată pe discul existent și OpenCore comun confirmate de proprietar. R4 raportează Wi-Fi, NTFS read-write, xcrun/clang, lansator Xcode și Safari Configurări recuperate; consultă dosarul surse/dovezi.",
+      "limits_en": "R4 reports recovered Wi-Fi, NTFS read-write, xcrun/clang and Xcode launcher, and removal of the Safari Settings crash. Safari navigation, native non-AVX JavaScriptCore JIT (workaround applied), camera, performance, remaining ARM64 integration and full filesystem/toolchain acceptance remain open. Terminal status is not closed in R4. See the exact source and receipt recovery requests. No independent hardware rerun; build-specific EFI and native carrier exception retained.",
+      "limits_ro": "R4 raportează recuperarea Wi-Fi, NTFS read-write, xcrun/clang și lansatorului Xcode, precum și eliminarea crash-ului Safari Configurări. Navigarea Safari, JIT JavaScriptCore nativ fără AVX (workaround aplicat), camera, performanța, integrarea ARM64 restantă și acceptanța integrală filesystem/toolchain rămân deschise. Terminal nu este închis în R4. Consultă cererile exacte de surse și bonuri. Fără retest hardware independent; EFI specific buildului și excepția purtătorului nativ păstrate.",
       "rights_en": "Retain HAO MIT and third-party notices; private EFI and Apple binaries excluded.",
       "rights_ro": "Licența MIT HAO și notificările terțe păstrate; EFI privat și binare Apple excluse.",
       "deployable": false,

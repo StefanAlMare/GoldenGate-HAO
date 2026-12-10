@@ -39,14 +39,14 @@
 
 P8: 52/52; P9: 58/58. Aceste teste au fost efectuate pe Q9300 fizic **sub Tahoe 25G429**, nu în desktopul Golden. Rezultatele selectate și hash-urile jurnalelor originale sunt în directorul dovezilor. P9 acoperă interpreter/JIT/AOT, Swift/Objective-C, atomice și frontiere native, cu confirmarea curățării probelor. Proprietarul a confirmat pornirea fizică Golden; handover-ul Claude R3 raportează desktop, login, accelerare grafică, USB 2 și Ethernet/SSH. Calificarea grafică integrală, sarcinile susținute, cold boot/recuperarea și instalarea reproductibilă rămân deschise. Arhiva privată de diagnostic Golden nu este inclusă în această predare.
 
-| Funcționează la checkpointul R3 | Rămâne deschis |
+| Funcționează în domeniul raportat (R4) | Rămâne deschis |
 |---|---|
-| Boot la desktop, login | Wi-Fi |
-| Accelerare grafică raportată | Crash Safari Configurări, blocaj Terminal |
-| USB 2 recuperat, USB 3, Ethernet/SSH | SIGILL AVX în JavaScriptCore JIT |
-| Majoritatea aplicațiilor pornesc, raportat | FAT/exFAT/NTFS, aplicații doar ARM64 |
-| Xcode/CLT/MacPorts copiate; `port` rulează | `xcrun`/`clang`, calificarea Xcode |
-| Sistemele existente conservate (verificări de instalare raportate) | Performanță, calificarea recuperării integrale |
+| Boot, login, desktop, accelerare grafică raportată, USB 2, Ethernet/SSH | Calificare grafică integrală, pornire la rece și recuperare |
+| Wi-Fi, NTFS read-write raportate recuperate | FAT/exFAT/EFI, cameră USB |
+| xcrun/clang și lansatorul Xcode raportate recuperate; port/Python/pip/Git documentate | Calificare integrală Xcode, integrarea ARM64 restantă |
+| Crash Safari Configurări raportat eliminat | Navigare Safari, JIT JavaScriptCore nativ fără AVX (workaround), Terminal și performanță |
+
+**10 decembrie, R4:** [surse, dovezi și inventarul exact de recuperare](CHECKPOINT-20261210-R4.ro.md). Nicio rețetă nouă nu este admisă automat; confirmările executorului/proprietarului sunt distincte de reproducerea independentă.
 
 **Nu este pregătit pentru producție.** Registrul R3 original conține câmpuri istorice de stare rămase în urmă; profilul public și cronologia sunt o reconciliere editorială, nu manifest de instalare. Sursele și dovezile originale se păstrează distinct.
 

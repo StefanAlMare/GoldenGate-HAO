@@ -19,3 +19,22 @@ Times are Romanian local time (EET). Events and statuses follow Claude R3/R2 and
 | 2026-12-09 18:52:59 | Physical capture | First authentic Q9300/GTX 780 Ti desktop image, macOS 27.2.1 (26B131); hostname masked. [Evidence](evidence/README.md). |
 
 **Additional owner confirmation:** partition-only installation, existing Tahoe on the same physical disk retained, both using the same OpenCore boot environment. [Layout](INSTALLATION-LAYOUT.md).
+
+## R4 — stabilization, reported events
+
+[R4 handover, sources and exact receipt requests](CHECKPOINT-20261210-R4.md). Times are EET.
+
+| Date/time | Stage | Reported result |
+|---|---|---|
+| 2026-12-09 19:42 | ISS-037 | Wi-Fi via MBP91 SimpleBCM, owner-applied EFI. |
+| 2026-12-09 20:22 | PATCH-012/014 | xcrun/clang and LS-SLICE on Data; SIP4 remains unapplied. |
+| 2026-12-09 21:51 | PATCH-010/013 | NTFS read-write confirmed in handover; dyld message removed after restart. |
+| 2026-12-09 22:30–22:35 | PATCH-016 | JSC no-JIT workaround; OCC reported recovered. |
+| 2026-12-09, evening | ISS-051 / PATCH-018 | Menu delay attributed to third-party app; MacPorts account reported repaired. |
+| 2026-12-10 00:03 | PATCH-019 | Xcode launcher confirmed in handover. |
+| 2026-12-10 01:27 | PATCH-020 | Cryptex R6E/r5e identity; Safari Settings crash reported removed; PATCH-017 withdrawn. |
+| 2026-12-10 02:08 | PATCH-021 | Unified log readable after cache string generation. |
+| 2026-12-10 02:12–02:29 | ISS-054 | Metal pipeline wait, GPUProcess loop; PT_ATTACH failed. Navigation remains open. |
+| 2026-12-10 02:35 | R4 | Source intake, R78 registry; GG-C2-45 later suspended, not installed. |
+
+No independent reproduction PASS is assigned solely from the handover.
