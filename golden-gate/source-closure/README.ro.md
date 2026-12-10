@@ -13,15 +13,17 @@
 
 | ID | Material | Stadiu |
 |---|---|---|
-| SRC-01 | Compilarea exactă a lowererului Metal | Candidatul istoric upstream este publicat; proveniența exactă a binarului instalat rămâne deschisă. |
-| SRC-02 | Generatorul definițiilor de orientare | Definițiile înainte/după sunt publicate; generatorul și bonul privat complet rămân de recuperat. |
-| SRC-03 | Sursa daemonului NTFS instalat | Sursa candidat corectată este publicată; recuperează daemonul original instalat, compilarea și configurația launchd. |
-| SRC-04 | Swift Build nativ Intel | Sursa urmărită exactă Core 2 verificată față de upstream oficial (1.310/1.310); revizia locală MBP, contractul real de compilare/linkare, dependențele și bonurile brute rămân deschise. |
-| SRC-05 | Provider Metal ABI și constructor Cryptex | Recuperează producerul original, asamblarea cache-ului, tranzacția și recuperarea Cryptex. |
-| SRC-06 | Identitatea HAO păstrată | Sursa originală este deja publicată; reproducerea exactă a identității raportată de executor. Conservă arborele și bonul. |
-| SRC-07 | Motorul comun de actualizare / OfflineKit | Recuperează pachetele istorice de surse și teste; nu sunt dependență a deltei R4 instalate. |
-| SRC-08 | Setul IF complet și generatorul | Unitățile selectate publicate; arhiva completă exactă și proveniența generatorului rămân deschise. |
-| SRC-09 | Cercetare neinstalată | Conservă separat sursele candidate, fără a implica admiterea în R4. |
+| SRC-01 | Lowerer Metal exact | 68/68 conținuturi candidate istorice reprezentate; binarul instalat localizat. Contractul original sursă–binar deschis. |
+| SRC-02 | Definiții de orientare | ORIENT-R2 și mkunit.py publicate; manifeste A1 verificate. Regenerarea exactă independentă restantă. |
+| SRC-03 | Daemon NTFS și integrare | Sursa R3, flag-urile de compilare/linkare și șablonul launchd publicate. Readback instalat, dependența MacPorts și proveniența pre-R3 deschise. |
+| SRC-04 | Swift Build nativ Intel | Bonul istoric MBP identifică revizia upstream și șapte dependențe rezolvate; arbore Core2 1.310/1.310. Proveniența instalării curente, lock/compilare și bonuri brute restante. |
+| SRC-05 | Metal ABI și Cryptex | Producer comun, constructor/bon HOLD R7R6 și surse S3/S4 recuperate; intrări comune/linkare și rollback coerent deschise. |
+| SRC-06 | Identitatea HAO | Surse ordonate r5e–r5h publicate; r5g bit-identic raportat de executant. Reconstruire independentă restantă. |
+| SRC-07 | Motor comun actualizare / OfflineKit | Surse constitutive RT4.3 publicate, wrapper-e localizate; audit payload încorporat și calificare installer/update deschise. |
+| SRC-08 | Set IF și generator | Arhivă locală verificată față de toate cele 1.899 digesturi; octeți release oficial și generator original restante. Scriptul de restaurare WeatherKit deja publicat. |
+| SRC-09 | Reproducere sursă R3/L1/L2 | 22 patch-uri ordonate și 10 părți arhivă upstream publicate. Replay independent și build binar deschise. |
+| SRC-10 | Framebuffer K1f-ds4 / K1g | Surse principale, contract build și șapte manifeste A1 publicate. Intrări istorice și replay independent restante; K1g neacceptat. |
+| SRC-11 | Core 2 Penryn și construire platformă | Surse și dovezi delimitate R6.2/C2-L1 recuperate; R163 curent. Bonuri brute 70/71, matrice Swift/Xcode, linkare exactă și rollback restante. |
 
 ### Proveniență recuperată
 
@@ -38,7 +40,7 @@ Cele 21 de fișiere publicate ale lowererului candidat au fost comparate cu [re�
 | Datele IF HAO | [Release oficial](https://github.com/lythka/hao-runtime/releases/tag/v0.0.1-beta.1) și digestul activului publicat fixate; digestul arhivei IF locale consemnat separat. Octeții activului și generatorul rămân de recuperat. |
 | macFUSE 5.5.0 | [Revizia sursă exactă](https://github.com/macfuse/macfuse/tree/60ce6003f470896a0dfb6bf6649360d8484d2a65), reviziile submodulelor și digestul release-ului oficial fixate. Extensia kernel este closed-source conform upstream; folosim dependența oficială, nu o pretinsă reproducere din surse. |
 | NTFS-3G | [Sursa de referință 2022.10.3](https://github.com/tuxera/ntfs-3g/tree/78414d93613532fd82f3a82aba5d4a1c32898781). Candidat de compilare consemnat separat, nu confirmarea versiunii portului MacPorts instalat. |
-| Swift Build | [Sursa upstream](https://github.com/swiftlang/swift-build); revizia locală instalată și modificările rămân de recuperat. |
+| Swift Build | [Upstream istoric fixat](https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09); bonul MBP și arborele urmărit Core2 concordă. Proveniența instalată curentă și contractele specifice platformei rămân deschise. |
 | SDK Apple / donatori macOS | Numai intrări locale autorizate. Fără redistribuirea software-ului proprietar, imaginilor donatoare sau EFI personal. |
 
 Rețeta FAT/exFAT completă este copiată identic octet cu octet, cu [notificarea MIT originală](vendor/hao-fat-exfat/LICENSE). Cele trei fișiere corespund exportului R4 publicat anterior. Testele originale de sursă pot fi rulate într-un checkout de dezvoltare:
@@ -100,3 +102,7 @@ Inventarul iMac localizează binarul istoric framebuffer exact și arhiva sursă
 ## 11 decembrie — SRC-04 identitatea sursei upstream Core 2
 
 Commitul local recuperat [2d847030](https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09) și arborele `bb993399bfcc4034a8e12d397c883143df244fa2` concordă cu upstream oficial Swift Build. Toate cele 1.310 căi urmărite, moduri, tipuri de obiect și SHA-uri concordă, zero diferențe. [Audit independent](recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json) · [Ghid de construire](../core2/BUILD.ro.md). Păstrează licența upstream Apache 2.0 cu Runtime Library Exception; fără duplicare de surse. Contractul de compilare/linkare, dependențele, bonurile brute, revizia MBP și calificarea fizică rămân deschise.
+
+## 11 decembrie — reconcilierea contractelor existente
+
+[Audit Swift Build MBP91 și NTFS R3](recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json). Bonul istoric MBP Swift Build nativ identifică aceeași revizie upstream ca Core2 și șapte dependențe rezolvate; checkout-ul swift-system observat în inventarul Core2 diferă, deci nu se confundă lock-urile platformelor. Constructorul NTFS R3 conține flag-urile, framework-urile, semnarea ad hoc și șablonul launchd. Readback-ul instalat și intrările restante rămân deschise. Fără rezultat fizic nou sau instalare.

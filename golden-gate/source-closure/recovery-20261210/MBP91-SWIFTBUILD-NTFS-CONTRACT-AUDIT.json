@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "basis": "bb46fa65e36a7654094fecfb7458bd746515f9e9",
+  "scope": "Reconciliation of already published MBP91 historical Swift Build and NTFS R3 build inputs; no new macOS build or deployment",
+  "swift_build": {
+    "upstream": "https://github.com/swiftlang/swift-build",
+    "historical_mbp91_tag": "swift-6.4.2-RELEASE",
+    "historical_mbp91_commit": "2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
+    "core2_tracked_source_same_commit": true,
+    "core2_tree_audit": "golden-gate/source-closure/recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json",
+    "receipt_refs": [
+      {
+        "path": "golden-gate/build-e/s4-source/evidence/etapa2/rapoarte/Xcode-Referinte-20261210-200650/fisiere/_Users_gg_Developer_GoldenGateToolchain_Proba-SwiftBuild-Intel-4f0vg0uo_Din-surse_SwiftBuild-Surse-r9d7hkub_Compilare.json",
+        "git_blob": "bd219ac4f38a4a48ea38a57568396142e68aa1c0"
+      },
+      {
+        "path": "golden-gate/build-e/s4-source/evidence/etapa2/rapoarte/Xcode-Referinte-20261210-200650/fisiere/_Users_gg_Developer_GoldenGateToolchain_Proba-SwiftBuild-Intel-np8oldve_Din-surse_SwiftBuild-Surse-7ok_tlfo_Compilare.json",
+        "git_blob": "9cde649e82f1c3630c0d366bb10a1a2b2188761f"
+      },
+      {
+        "path": "golden-gate/build-e/s4-source/evidence/etapa2/rapoarte/Xcode-Referinte-20261210-200650/fisiere/_Users_gg_Developer_GoldenGateToolchain_Proba-SwiftBuild-Intel-4f0vg0uo_Din-surse_SwiftBuild-Surse-r9d7hkub_Proba-1_Hello.log",
+        "git_blob": "b65101670dd1159f64dd359c5009252b71369a38"
+      }
+    ],
+    "reported_native_host_compiler": "Swift.org 6.4.2 Intel x86_64",
+    "reported_successful_sdk": "CommandLineTools MacOSX.sdk",
+    "reported_output": "SWBBuildServiceBundle, debug x86_64-apple-macosx; Hello x86_64 true",
+    "first_attempt": "Xcode SDK Hello attempt failed Operation not permitted",
+    "earlier_attempt": "Apple CLT/Xcode ARM compiler via HAO unresolved Float16 import; not native",
+    "mbp91_reported_resolved_dependencies": [
+      {
+        "name": "swift-argument-parser",
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
+      },
+      {
+        "name": "swift-driver",
+        "branch": "release/6.4.x",
+        "revision": "174567a5681a9a949bcd52f821deb8fa65105434"
+      },
+      {
+        "name": "swift-llbuild",
+        "branch": "release/6.4.x",
+        "revision": "ab6421207b9e4971c94e97c5832a3d8a4cae9092"
+      },
+      {
+        "name": "swift-system",
+        "revision": "640e5755b5826f4437eaeedd366fd776737db62c",
+        "version": "1.9.0"
+      },
+      {
+        "name": "swift-toolchain-sqlite",
+        "revision": "d9b11cb79071d5ab992ff47dfd2e8d6e19418d97",
+        "version": "1.0.13"
+      },
+      {
+        "name": "swift-tools-protocols",
+        "branch": "release/6.4.x",
+        "revision": "4345e69c5572ec3d1f737fba90bca024b32da5cf"
+      },
+      {
+        "name": "swift-tools-support-core",
+        "branch": "release/6.4.x",
+        "revision": "0496a15648b286a259356c534f3f26a57bbf48a5"
+      }
+    ],
+    "core2_inventory_metadata": {
+      "observed_checkouts": [
+        {
+          "name": "swift-argument-parser",
+          "observed_checkout_head": "6a52f3251125d74daf04fcbd5e6f08a75d074382"
+        },
+        {
+          "name": "swift-driver",
+          "observed_checkout_head": "174567a5681a9a949bcd52f821deb8fa65105434"
+        },
+        {
+          "name": "swift-llbuild",
+          "observed_checkout_head": "ab6421207b9e4971c94e97c5832a3d8a4cae9092"
+        },
+        {
+          "name": "swift-system",
+          "observed_checkout_head": "97add3185a407c9c2a8b5a09578c49bda2706dba"
+        },
+        {
+          "name": "swift-toolchain-sqlite",
+          "observed_checkout_head": "d9b11cb79071d5ab992ff47dfd2e8d6e19418d97"
+        },
+        {
+          "name": "swift-tools-protocols",
+          "observed_checkout_head": "4345e69c5572ec3d1f737fba90bca024b32da5cf"
+        },
+        {
+          "name": "swift-tools-support-core",
+          "observed_checkout_head": "0496a15648b286a259356c534f3f26a57bbf48a5"
+        }
+      ],
+      "scope": "Historical private scan observed Git HEADs only, not a verified actual build lock or dependency tree; no local paths distributed.",
+      "difference": "swift-system observed checkout differs from MBP91 receipt; do not use MBP dependency set as Core2 lock."
+    },
+    "unresolved": [
+      "Exact current installed MBP toolchain lineage / meaning of 78bee270; no claim it equals 2d847030",
+      "Original Package.resolved bytes, complete successful compiler/link command, local source edits and generated inputs, output identity",
+      "Core2 actual dependency lock, compiler/SDK, build/link commands, raw receipts and SwiftPM xcodebuild qualification"
+    ]
+  },
+  "ntfs_r3": {
+    "source_script": "golden-gate/build-e/r6e-source/export/data/ntfs-guard-r3/GG-NTFS-GUARD-R3.command",
+    "git_blob": "3e9f3bcfc4d9f10b82ebef2944729af73466d380",
+    "compiler": "xcrun clang",
+    "common_flags": [
+      "-O2",
+      "-Wall",
+      "-arch",
+      "x86_64",
+      "-mmacosx-version-min=12.0"
+    ],
+    "daemon_frameworks": [
+      "DiskArbitration",
+      "CoreFoundation"
+    ],
+    "daemon_source": "gg-ntfsd.c",
+    "header": "ggntfs_core.h",
+    "probe_source": "ggntfs_util.c",
+    "signing": "ad hoc codesign -s - -f",
+    "launchd_template": {
+      "present_in_script": true,
+      "keys": [
+        "Label",
+        "ProgramArguments",
+        "RunAtLoad",
+        "KeepAlive",
+        "ThrottleInterval=10",
+        "AbandonProcessGroup",
+        "StandardErrorPath"
+      ]
+    },
+    "unresolved": [
+      "Exact installed binary/launchd readback and original successful compile receipt; separate historical 7 December pre-R3 daemon lineage",
+      "Exact MBP MacPorts ntfs-3g version, revision, variants and dependency checksum; Core2 post-update read-write qualification"
+    ]
+  },
+  "automatic_activation": false,
+  "deployable": false,
+  "independent_binary_reproduction": false
+}

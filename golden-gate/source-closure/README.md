@@ -13,15 +13,17 @@ The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recover
 
 | ID | Material | Current scope |
 |---|---|---|
-| SRC-01 | Exact Metal framebuffer lowerer build | Historical upstream candidate is published; exact installed build provenance remains open. |
-| SRC-02 | Orientation definitions generator | Exact before/after definitions published; generator and complete original private qualification need recovery. |
-| SRC-03 | Installed NTFS daemon source | Corrected candidate source published; recover original installed daemon, build and launchd contract. |
-| SRC-04 | Native Intel Swift Build | Core 2 exact tracked source verified against official upstream (1,310/1,310); MBP local revision, actual build/link contract, dependencies and raw receipts remain open. |
-| SRC-05 | Metal ABI provider and Cryptex builder | Recover original producer, cache assembly and Cryptex transaction/recovery sources. |
-| SRC-06 | Retained HAO identity | Original source already published; exact identity reproduction reported by executor. Preserve build tree and receipt. |
-| SRC-07 | Common update engine / OfflineKit | Recover historical source/test bundles; not required for the currently installed R4 delta. |
-| SRC-08 | Full IF data set and generator | Selected units published; exact full archive and generator provenance remain open. |
-| SRC-09 | Uninstalled research | Preserve candidate source separately, without implying R4 admission. |
+| SRC-01 | Exact Metal framebuffer lowerer | 68/68 historical candidate contents represented; exact installed binary located. Original source-to-binary contract open. |
+| SRC-02 | Orientation definitions | ORIENT-R2 and mkunit.py published; A1 manifests verified. Exact independent regeneration open. |
+| SRC-03 | NTFS daemon and integration | R3 source, compiler/link flags and launchd template published. Installed readback, MacPorts dependency and historical pre-R3 lineage open. |
+| SRC-04 | Native Intel Swift Build | Historical MBP receipt identifies upstream commit and seven resolved dependencies; Core2 tracked tree 1,310/1,310. Current installed lineage, actual lock/build contracts and raw receipts open. |
+| SRC-05 | Metal ABI and Cryptex | Common producer, R7R6 constructor/HOLD receipt and S3/S4 sources recovered; exact common inputs/linking and coherent rollback open. |
+| SRC-06 | Retained HAO identity | r5e–r5h ordered sources published; executor-reported r5g bit-identical. Independent build replay open. |
+| SRC-07 | Common update engine / OfflineKit | RT4.3 constituent sources published and wrappers located; embedded payload review and installer/update qualifications open. |
+| SRC-08 | IF data set and generator | Local archive verified against all 1,899 unit digests; official release bytes and original generator open. WeatherKit restoration script already published. |
+| SRC-09 | R3/L1/L2 runtime source replay | 22 ordered patches and 10 upstream archive parts published. Independent replay and binary build open. |
+| SRC-10 | K1f-ds4 / K1g framebuffer | Main sources, build contract and seven A1 manifests published. Historical inputs and independent replay open; K1g not accepted. |
+| SRC-11 | Core 2 Penryn and platform build | R6.2/C2-L1 sources and scoped evidence recovered; R163 current. Raw 70/71, Swift/Xcode matrix, exact linking and rollback open. |
 
 ### Recovered provenance
 
@@ -38,7 +40,7 @@ The lowerer candidate's 21 published files were compared to [lythka's initial fr
 | HAO interface data | [Official release](https://github.com/lythka/hao-runtime/releases/tag/v0.0.1-beta.1) and published asset digest pinned; full locally recorded IF archive digest listed separately. Asset bytes and generator still need recovery. |
 | macFUSE 5.5.0 | [Exact upstream source revision](https://github.com/macfuse/macfuse/tree/60ce6003f470896a0dfb6bf6649360d8484d2a65), submodule revisions and official release digest pinned. The kernel extension is closed source according to upstream; use the official dependency, not an alleged source rebuild. |
 | NTFS-3G | [Original 2022.10.3 reference source](https://github.com/tuxera/ntfs-3g/tree/78414d93613532fd82f3a82aba5d4a1c32898781). This is the separately recorded build candidate, not confirmation of the installed MacPorts port version. |
-| Swift Build | [Upstream source](https://github.com/swiftlang/swift-build); installed local source revision and modifications still need recovery. |
+| Swift Build | [Pinned historical upstream](https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09); MBP receipt and Core2 tracked tree agree. Current installed lineage and platform-specific build contracts remain open. |
 | Apple SDK / macOS donors | Authorized local inputs only. No redistribution of proprietary software, donor images or personal EFI. |
 
 The full FAT/exFAT recipe is copied byte-for-byte, with its original [MIT notice](vendor/hao-fat-exfat/LICENSE). The three seed files match the earlier published R4 export. Run its original source tests in a development checkout:
@@ -100,3 +102,7 @@ The iMac recovery inventory locates the exact historical framebuffer binary and 
 ## 11 December — SRC-04 Core 2 upstream source identity
 
 The recovered local commit [2d847030](https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09) and tree `bb993399bfcc4034a8e12d397c883143df244fa2` match official Swift Build upstream. All 1,310 tracked paths, modes, object types and SHAs match, zero differences. [Independent audit](recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json) · [Build guide](../core2/BUILD.md). Retain the upstream Apache 2.0 licence with Runtime Library Exception; no duplicate source import. Build/link contract, dependency resolution, raw receipts, MBP revision and physical qualification remain open.
+
+## 11 December — existing contract reconciliation
+
+[MBP91 Swift Build and NTFS R3 audit](recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json). Historical MBP native Swift Build receipt identifies the same upstream revision as Core2 and seven resolved dependencies; the Core2 inventory's observed swift-system checkout differs, so do not equate the platform locks. NTFS R3 constructor already contains the authored flags, frameworks, ad hoc signing and launchd template. Installed readback and remaining build inputs are open. No new physical result or installation.

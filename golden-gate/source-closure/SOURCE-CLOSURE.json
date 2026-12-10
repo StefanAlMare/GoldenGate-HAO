@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseline": "04b554e06f17bc91f19fe080d27734b45ff1dfc0",
-  "scope": "R4 source closure; research and external dependencies are not deployment admission",
+  "scope": "Shared MBP9,1/Core2 source closure; research and external dependencies are not deployment admission",
   "complete": false,
   "automatic_activation": false,
   "local_recovery": [
@@ -16,7 +16,7 @@
         "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b"
       },
       "published": "../build-e/r3-source/export/R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer/",
-      "recovery": "Original step10 builder, historical D/29 November source archives, local HAO checkouts; source tree, build.json, toolchain and input identities. Do not replay old Apple-file edits.",
+      "recovery": "Exact installed binary already located; all 68 historical candidate contents represented. Recover only source-to-installed-binary chain: original command, source delta, compiler/SDK, inputs and linking. Do not recollect archive or replay old Apple-file edits.",
       "local_inventory_20261210": {
         "status": "EXACT_BINARY_LOCATED_68_DISTINCT_CANDIDATE_FILES_RECONCILED_PROVENANCE_OPEN",
         "binary_sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
@@ -39,7 +39,7 @@
       "owner": "GOLDEN_GATE",
       "status": "ORIENT_GENERATOR_SOURCE_PUBLISHED_REPLAY_PENDING",
       "published": "../build-e/r4-source/source/definitions/26B131-4.haodefs",
-      "recovery": "GG-ORIENT-R2, RTL-R1/R2: exact generator, selected family, original input, complete 17/0 receipt and source comparison.",
+      "recovery": "ORIENT-R2 and mkunit.py published; A1 manifests verified. Recover only missing predecessor/selected family and independently regenerate installed definitions.",
       "audit_a1": {
         "status": "BUILD_CHECKSUM_MANIFESTS_VERIFIED; EXACT_SOURCE_PAYLOAD_INTAKE_PENDING",
         "reference": "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
@@ -59,19 +59,20 @@
       "id": "SRC-03",
       "name": "Installed NTFS daemon and integration",
       "owner": "GOLDEN_GATE",
-      "status": "R6E_GUARD_R3_SOURCE_EXPORTED_HISTORICAL_GAP_REMAINS",
+      "status": "R3_SOURCE_COMPILE_FLAGS_LAUNCHD_TEMPLATE_PUBLISHED_INSTALLED_READBACK_OPEN",
       "published": "../build-e/r4-source/source/storage/ntfs/gg-ntfsd.c",
-      "recovery": "Recover source of daemon actually installed 7 December, 22:47, its launchd plist, original compile receipt and binary digest. Published R2 logging-race correction is not the installed source.",
-      "current_source": "../build-e/r6e-source/export/data/ntfs-guard-r3/gg-ntfsd.c"
+      "recovery": "R3 daemon/source and constructor already published; compiler flags, framework linking and launchd template extracted. Recover only exact successful build/readback receipts, installed MacPorts version/revision/variants and historical pre-R3 lineage if necessary.",
+      "current_source": "../build-e/r6e-source/export/data/ntfs-guard-r3/gg-ntfsd.c",
+      "contract_audit": "recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json"
     },
     {
       "id": "SRC-04",
       "name": "Swift Build native Intel toolchain",
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
-      "status": "LOCAL_REVISION_AND_DELTA_OPEN",
+      "status": "HISTORICAL_MBP91_AND_CORE2_UPSTREAM_REVISION_IDENTIFIED_CURRENT_BUILD_CONTRACT_OPEN",
       "reported_reference": "78bee270",
       "published": "../build-e/r3-source/export/R3-active/07-toolchain-data/",
-      "recovery": "Read-only git remote/HEAD, local diff including untracked project-owned sources, exact source tree, package/dependency lock, build receipt from GoldenGateToolchain. The short reference is not a verified upstream Git commit.",
+      "recovery": "Historical MBP91 build receipts already published: upstream commit 2d847030 and seven resolved dependencies; Core2 exact tracked tree verified independently at same commit. Recover only current MBP lineage (78bee270 unresolved), local changes, original lock bytes, successful build/link contract and output identity, Core2 separate dependency lock and raw receipts.",
       "historical_locations_recovery": {
         "status": "REDACTED_HISTORICAL_SOURCE_RECOVERED",
         "source": "historical-toolchain/GoldenGate-Xcode-Locations.command.txt",
@@ -87,7 +88,51 @@
         "tracked_entries_verified": 1310,
         "tracked_mismatches": 0,
         "evidence": "recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.json",
-        "limit": "Exact tracked source is available from official upstream; no source duplication required. Separate from MBP Swift Build historical source. Actual compiler/SDK, build/link commands, dependency resolution, raw build matrix and binary reproduction remain open."
+        "limit": "Exact tracked source available from official upstream; same upstream revision as historical MBP build receipt, but actual dependency lock may differ. Compiler/SDK, linking, raw build matrix and binary reproduction open."
+      },
+      "mbp91_historical_swift": {
+        "status": "REPORTED_NATIVE_BUILD_UPSTREAM_AND_SEVEN_DEPENDENCIES_IDENTIFIED",
+        "commit": "2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
+        "tag": "swift-6.4.2-RELEASE",
+        "reported_resolved_dependencies": [
+          {
+            "name": "swift-argument-parser",
+            "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+            "version": "1.8.2"
+          },
+          {
+            "name": "swift-driver",
+            "branch": "release/6.4.x",
+            "revision": "174567a5681a9a949bcd52f821deb8fa65105434"
+          },
+          {
+            "name": "swift-llbuild",
+            "branch": "release/6.4.x",
+            "revision": "ab6421207b9e4971c94e97c5832a3d8a4cae9092"
+          },
+          {
+            "name": "swift-system",
+            "revision": "640e5755b5826f4437eaeedd366fd776737db62c",
+            "version": "1.9.0"
+          },
+          {
+            "name": "swift-toolchain-sqlite",
+            "revision": "d9b11cb79071d5ab992ff47dfd2e8d6e19418d97",
+            "version": "1.0.13"
+          },
+          {
+            "name": "swift-tools-protocols",
+            "branch": "release/6.4.x",
+            "revision": "4345e69c5572ec3d1f737fba90bca024b32da5cf"
+          },
+          {
+            "name": "swift-tools-support-core",
+            "branch": "release/6.4.x",
+            "revision": "0496a15648b286a259356c534f3f26a57bbf48a5"
+          }
+        ],
+        "evidence": "recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json",
+        "limit": "Historical successful native host build reported; current installed local artifact lineage and exact commands remain open."
       }
     },
     {
@@ -96,13 +141,13 @@
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
       "status": "COMMON_PRODUCER_AND_S3_S4_SOURCE_RECOVERED_INTEGRATION_GAPS_OPEN",
       "published": "../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/",
-      "recovery": "Original R7R4 producer and assembly, R7R5/R7R5R1 Cryptex preparation and R7R6 journal/recovery; source patches, provider link contract, SkyLight link-only generation procedure. Keep Apple images and link-only binaries private.",
+      "recovery": "R7R4/R7R5/R7R5R1 common producer and R7R6 constructor/scoped HOLD receipt already recovered; S3/S4 sources published. Remaining exact common input/link contracts, SkyLight link-only generation, coherent transaction/rollback qualification. Keep Apple images and link-only binaries private.",
       "current_source": "../build-e/r6e-source/README.md",
       "previous_status": "R6E_ADAPTER_AND_CACHE_TOOLS_EXPORTED_PRODUCER_GAP_REMAINS",
       "incremental_mbp91_recovery": {
         "as_of": "2026-12-10",
         "basis": "3e80ad927fd23696add7b16a7e763a2246326fae",
-        "note": "Use existing R7R4/R7R5 producer material from Core 2; S3 adapter/cache sources and S4 candidate constructor published. Exact common inputs, SkyLight link-only, R7R6 and executed S4 transaction remain open.",
+        "note": "Historical intake: common producer and S3/S4 sources published. R7R6 constructor/HOLD receipt subsequently recovered. Exact common inputs, SkyLight link-only, full transaction/rollback evidence and executed S4 remain open.",
         "references": [
           "../core2/archive/source-review/R4-closure-r2/06-Cryptex/",
           "../build-e/s3-k1g-source/INTAKE-R1-03.json",
@@ -126,7 +171,7 @@
       "published": "../build-e/r3-source/export/R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c",
       "sha256": "b71492d75d6e997697e966a85fba473e91ebdc60a8cf579a23cf6bc7d00de323",
       "evidence": "../build-e/r4-source/evidence/research/Proba-R5ID-20261208-021643.txt",
-      "recovery": "Preserve original build tree and exact command/receipt for 0c8c395f; executor reproduced the installed identity, no independent rebuild by publication agent.",
+      "recovery": "Published r5e through r5h delta chain; executor reports bit-identical r5g rebuild. Independent source/build replay remains; reuse published base headers and receipts.",
       "current_source": "../build-e/r6e-source/export/adapter/identitate-r5e/",
       "previous_status": "R6E_IDENTITY_R5E_MATERIAL_EXPORTED_R5F_DELTA_OPEN",
       "incremental_mbp91_recovery": {
@@ -145,7 +190,7 @@
       "name": "HAO common update and recovery engine",
       "owner": "GOLDEN_GATE",
       "status": "RT43_CONSTITUENT_SOURCE_PUBLISHED_EMBEDDED_PACKAGE_REVIEW_OPEN",
-      "recovery": "GG-I07 RT4.x, OfflineKit, source/test trees and receipts. Not an R4 runtime dependency; keep experimental scripts separate from deployment.",
+      "recovery": "RT4.3 constituent source published; original snapshot wrappers located. Inspect embedded payloads before redistribution. Recover only missing test/transaction contract; universal installer and OTA unqualified.",
       "previous_status": "HISTORICAL_IMPLEMENTATION_RECOVERY",
       "incremental_mbp91_recovery": {
         "as_of": "2026-12-10",
@@ -164,9 +209,9 @@
       "id": "SRC-08",
       "name": "Original HAO IF selection and full generated data set",
       "owner": "UPSTREAM_DATA_LOCAL_SELECTION",
-      "status": "IF_RELEASE_UNIT_DIGESTS_PUBLISHED_GENERATOR_OPEN",
+      "status": "EXACT_LOCAL_IF_ARCHIVE_1899_DIGESTS_VERIFIED_UPSTREAM_GENERATOR_OPEN",
       "published": "../build-e/r3-source/export/R3-active/02-swift-if/",
-      "recovery": "Recover exact hao-if-497f126.tar.gz and generation provenance; selected installed units already published. Do not infer the generator is in the public runtime release.",
+      "recovery": "Exact local IF archive and all 1899 digests verified. WeatherKit integration script already published; it validates and restores a previous unit, not an original generator. Remaining original generator and upstream release asset provenance; no recollection of verified archive.",
       "previous_status": "LOCAL_ARCHIVE_AND_GENERATOR_PROVENANCE_OPEN",
       "incremental_mbp91_recovery": {
         "as_of": "2026-12-10",
@@ -188,10 +233,10 @@
     },
     {
       "id": "SRC-09",
-      "name": "R5 candidate source preservation",
+      "name": "Ordered runtime R3/L1/L2 source replay and research preservation",
       "owner": "GOLDEN_GATE",
       "status": "R3_L1_L2_ORDERED_SOURCE_REPLAY_CONTRACT_PUBLISHED",
-      "recovery": "Keep DSGUARD, G5/r5, and GENRES-BARE research sources and receipts separate. Publish as clearly labelled candidate material only following source/rights review; no physical success claim.",
+      "recovery": "All 22 ordered patches and 10 archive parts published. Independently replay source checkpoints without installing; obtain exact compiler/SDK contract for binary reproduction. Keep uninstalled research separate.",
       "current_source": "../build-e/r6e-source/RESEARCH.md",
       "previous_status": "R6E_RESEARCH_ARCHIVE_PUBLISHED_NOT_INSTALLED",
       "incremental_mbp91_recovery": {
@@ -209,7 +254,7 @@
       "name": "R6E active K1f-ds4 framebuffer",
       "owner": "GOLDEN_GATE",
       "status": "K1F_DS4_K1G_MAIN_SOURCES_AND_BUILD_CONTRACT_PUBLISHED",
-      "recovery": "Recover complete active framebuffer tree, DSGUARD r3 and CPUGUARD r1 with compile receipt and output a2a23150.",
+      "recovery": "K1f-ds4/K1g main sources, build contract and seven A1 manifests published; do not reopen A1. Remaining historical dependencies and independent source/build replay; K1g not physically accepted.",
       "published": "../build-e/r6e-source/README.md",
       "audit_a1": {
         "status": "BUILD_CHECKSUM_MANIFESTS_VERIFIED; EXACT_SOURCE_PAYLOAD_INTAKE_PENDING",
@@ -231,7 +276,7 @@
       "name": "Core 2 Penryn and platform build closure",
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
       "status": "PATCH_LINEAGE_VERIFIED_BINARY_AND_PHYSICAL_RECEIPTS_OPEN",
-      "recovery": "Retain exact four Penryn deltas and source manifest, reconcile active E0 plus post-install repairs, producer/EFI provenance, authorized local inputs and complete recovery. Private Golden logs not public. R4 source intake archived; recover exact per-claim generator/build inputs and existing physical receipts listed in R4-CLAIM-EVIDENCE.json. Do not equate reported repair with deployable reproduction. Incremental seven-patch series recovered with matching SHA-256 and Git index-chain comparison; XCRUN payload manifests recovered. Exact build and redacted physical receipts remain open. R85 source-recovery export: producer scripts and selected receipts recovered; see per-file disposition and remaining concrete requests. Raw active manifest inconsistent, no deployment admission. R122 R6/R6.1 source intake and explicit state set verified; exact build and physical receipts remain open. Owner withholds EFI/SimpleBCM implementation.",
+      "recovery": "R6.2/C2-L1 contract and ISA witness recovered; R7/R163 current. Recover only raw GG-C2-70/71, actual GG-C2-68 and Swift/Xcode build/link receipts, PCQ/Xgc exact link flags, original GoldenGateStart source, C2-L1 remaining build inputs and physical rollback evidence. EFI/SimpleBCM implementation withheld.",
       "published": "../core2/SOURCE-STATUS.md",
       "current_source": "../core2/archive/source-review/R6.2-R7-recovery/README.md",
       "historical_r122_source": "../core2/archive/source-review/R6-R122/README.md",
@@ -279,10 +324,11 @@
         "name": "hao-if-497f126.tar.gz",
         "sha256": "756160d6b10155d1621ce385b17f64137fed11e5bee9b6484384abff8df61fe0",
         "size": 844733,
-        "reported_units": 1902
+        "reported_units": 1902,
+        "verified_units": 1899
       },
-      "status": "RELEASE_METADATA_VERIFIED_BYTES_NOT_RETRIEVED",
-      "note": "The payload label is not a currently resolvable public commit. The release asset is not proven identical to the separate IF archive, and generator availability is unconfirmed."
+      "status": "RELEASE_METADATA_VERIFIED_LOCAL_IF_ARCHIVE_VERIFIED_UPSTREAM_ASSET_BYTES_OPEN",
+      "note": "Local separate IF archive verified against 1899 unit digests; official release asset bytes and original generator remain unverified. Reported 1902 count is historical, not measured archive unit count."
     },
     {
       "id": "HAO-FAT-EXFAT",
@@ -366,8 +412,10 @@
       "id": "SWIFT-BUILD",
       "kind": "source_dependency",
       "repository": "https://github.com/swiftlang/swift-build",
-      "status": "REFERENCE_ONLY_EXACT_LOCAL_COMMIT_UNRESOLVED",
-      "note": "Do not substitute latest upstream HEAD for the reported short local reference 78bee270. Recover local Git metadata and changes first."
+      "status": "HISTORICAL_MBP91_AND_CORE2_UPSTREAM_PIN_VERIFIED_CURRENT_INSTALLATION_BUILD_OPEN",
+      "note": "Historical MBP receipt and Core2 tracked tree identify same upstream commit; do not infer 78bee270 or current installed binary is this commit. Platform dependency locks and compilation evidence remain separate.",
+      "commit": "2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
+      "evidence": "recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json"
     },
     {
       "id": "APPLE-SDK-AND-DONORS",
@@ -455,7 +503,7 @@
       }
     }
   ],
-  "current_checkpoint": "2026-12-10",
+  "current_checkpoint": "2026-12-11",
   "publication_addenda": {
     "r6e": {
       "source": "../build-e/r6e-source/README.md",
@@ -493,7 +541,7 @@
         "existing_digest_references": 22,
         "not_reconciled": 1049,
         "unreconciled_evidence": 812,
-        "scope": "Path and existing publication-manifest audit, not a byte audit of every direct match"
+        "scope": "Historical initial path audit; superseded by mbp91_archive_reconciliation (1161 verified, all 1162 classified)."
       },
       "reproduction": "../build-e/reproduction/RUNTIME-REPLAY.json"
     },
@@ -538,6 +586,7 @@
     "date": "2026-12-10",
     "intake": "recovery-20261210/INTAKE.json",
     "core2": "../core2/archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json",
-    "complete": false
+    "complete": false,
+    "latest_contract_audit": "recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json"
   }
 }

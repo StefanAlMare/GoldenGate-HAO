@@ -41,6 +41,8 @@ S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and th
 [Physical checkpoint](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake and gaps](golden-gate/build-e/s3-k1g-source/README.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.md)
 
 R1: 1,161/1,161 SHA-256 verified; all 1,162 members classified (296 represented by exact files or aliases, 866 retained for review). Full source closure remains open. [R1 inventory](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Build S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.md) · [S4 candidate: source and build](golden-gate/build-e/s4-source/BUILD.md).
+
+**11 December — source reproducibility:** Swift Build Core2 tracked source verified 1,310/1,310 against official upstream; historical MBP native build receipt identifies the same commit and seven resolved dependencies. NTFS R3 build/link and launchd template located in existing sources. Exact installed binaries and full source closure remain open. [Evidence and remaining gaps](golden-gate/source-closure/README.md) · [Contract audit](golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json).
 <!-- GG:LATEST:END -->
 
 ## 01 — Genuine Apple hardware

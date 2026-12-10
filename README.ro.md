@@ -41,6 +41,8 @@ S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indica
 [Checkpoint fizic](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse și lacune](golden-gate/build-e/s3-k1g-source/README.ro.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md)
 
 R1: 1.161/1.161 SHA-256 verificate; toți cei 1.162 membri clasificați (296 reprezentați prin fișiere exacte sau aliasuri, 866 păstrați pentru revizuire). Completarea integrală a surselor rămâne deschisă. [Inventar R1](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Cum compilezi S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.ro.md) · [S4 candidat: surse și compilare](golden-gate/build-e/s4-source/BUILD.ro.md).
+
+**11 decembrie — reproductibilitatea surselor:** sursa urmărită Swift Build Core2 verificată 1.310/1.310 față de upstream oficial; bonul istoric MBP de compilare nativă identifică același commit și șapte dependențe rezolvate. Contractul de compilare/linkare și șablonul launchd NTFS R3 localizate în sursele existente. Binarele instalate exacte și închiderea integrală a surselor rămân deschise. [Dovezi și lacune restante](golden-gate/source-closure/README.ro.md) · [Audit contracte](golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json).
 <!-- GG:LATEST:END -->
 
 ## 01 — Hardware Apple original
