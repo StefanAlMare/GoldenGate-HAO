@@ -69,3 +69,9 @@ Executor-reported recoveries only; the R1 ZIP could not be opened directly. Seve
 ## A1 update — seven manifests recovered (10 December, 17:55 EET)
 
 The earlier seven-manifest omission is closed: 11/11 A1 checksums, 7/7 manifests, 1,860 inventory rows and 514/514 redaction rows reconciled. The nested manifests are published with exact delivered Git-blob identities. This does not close SRC-02/SRC-10 or the full R1 source intake. The full corrected metadata remains in the received A1 archive. [A1 audit](../build-e/s3-k1g-source/INTAKE-AUDIT.json).
+
+## 10 December — R1/R2 source recovery update
+
+R1 ZIP member access is now established. The exact ordered R3→L1→L2 source sequence is published (22 patches). The source replay helper has not yet been executed end-to-end. R1 root manifest audit: 90 direct paths, 22 digest references, 1,049 unreconciled entries (812 evidence entries). R2 accounting: 139 exact published files, 21 alias paths, 31 private holds and the original root checksum list retained with the archive. This is coverage accounting, not complete source or binary reproduction. Historical lowerer, Swift Build, IF generator, installed NTFS, SkyLight link-only and R7R6 remain open. No Core 2 changes.
+
+[Runtime replay](../build-e/reproduction/RUNTIME-REPLAY.json) · [R2](../build-e/s4-source/README.md).

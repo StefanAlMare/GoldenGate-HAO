@@ -35,3 +35,9 @@ All seven manifests are now available and verified against A1 checksum and corre
 **17:55 EET — A1 update.** S3 remains accepted in its original 23/0/2 scope. K1g is installed but **not accepted**: the owner observed missing dynamic Weather background at 17:15. Dupa r1 is invalid (boot time); r2 misclassified a `.diag` CPU-resource report as a crash. Reported TEXVIEW: six created, zero refused; ramp OK. The executor attributes the blocker to `air.amplification_id` rejected by the legacy GeForce compiler (local GG-ISS-060). Compiler-path candidate GG-LEGACY-METAL-AIR-AMPLIFICATION is not built. Precipitation preview remains unverified. These are reported observations, not an independent hardware test.
 
 Full corrected metadata stays in the received A1 archive; this public audit records its digests and the exact seven-row delta. Full R1 source archive intake remains open.
+
+## R1 source intake — subsequent verified recovery
+
+The earlier archive-access blocker above is historical. Reader now permits direct ZIP member inspection; seven intake manifests record 90 recovered files and their verified source hashes. The 22-patch runtime sequence and a source replay helper are published. The remaining archive entries are not yet fully reconciled; do not delete unique originals.
+
+[Ordered runtime source](../reproduction/RUNTIME-REPLAY.json) · [R2](../s4-source/README.md).

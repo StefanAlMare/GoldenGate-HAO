@@ -35,3 +35,9 @@ Toate cele șapte manifeste sunt acum disponibile și verificate față de check
 **17:55 EET — actualizare A1.** S3 rămâne acceptat în domeniul original 23/0/2. K1g este instalat, dar **neacceptat**: proprietarul a observat lipsa fundalului dinamic Vremea la 17:15. Dupa r1 este invalid (ora bootului); r2 a clasificat fals un raport `.diag` CPU-resource drept crash. TEXVIEW raportat: șase vederi create, zero refuzate; rampa OK. Executantul atribuie blocajul metadatei `air.amplification_id` refuzate de compilatorul GeForce vechi (GG-ISS-060 local). Candidatul pe traseul compilatorului GG-LEGACY-METAL-AIR-AMPLIFICATION este neconstruit. Miniatura precipitațiilor rămâne neverificată. Observații raportate, nu test fizic independent.
 
 Metadatele integrale corectate rămân în arhiva A1 primită; auditul public înregistrează digesturile și delta exactă a celor șapte rânduri. Integrarea arhivei integrale R1 rămâne deschisă.
+
+## Integrare R1 — recuperare verificată ulterioară
+
+Blocajul anterior de acces la arhivă este istoric. Reader permite acum inspecția directă a membrilor ZIP; șapte manifeste de integrare consemnează 90 de fișiere recuperate și hashurile verificate. Seria runtime de 22 patch-uri și utilitarul de reproducere sursă sunt publicate. Restul intrărilor arhivei nu este complet reconciliat; nu șterge originalele unice.
+
+[Seria runtime ordonată](../reproduction/RUNTIME-REPLAY.json) · [R2](../s4-source/README.ro.md).

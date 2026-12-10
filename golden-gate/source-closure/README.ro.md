@@ -69,3 +69,9 @@ Recuperări raportate de executant; ZIP R1 nu a putut fi deschis direct. Șapte 
 ## Actualizare A1 — șapte manifeste recuperate (10 decembrie, 17:55 EET)
 
 Omisiunea celor șapte manifeste este închisă: 11/11 checksum A1, 7/7 manifeste, 1.860 intrări inventar și 514/514 redactări reconciliate. Manifestele sunt publicate cu identitățile Git exacte ale octeților livrați. Nu închide SRC-02/SRC-10 sau integrarea completă a surselor R1. Metadatele integrale corectate rămân în arhiva A1 primită. [Audit A1](../build-e/s3-k1g-source/INTAKE-AUDIT.json).
+
+## 10 decembrie — actualizare recuperare surse R1/R2
+
+Accesul la membrii ZIP R1 este acum disponibil. Seria sursă ordonată R3→L1→L2 (22 patch-uri) este publicată. Utilitarul de reproducere sursă nu a fost rulat încă integral. Audit manifest rădăcină R1: 90 căi directe, 22 referințe digest, 1.049 intrări nereconciliate (812 dovezi). R2: 139 fișiere publicate exact, 21 căi alias, 31 materiale păstrate privat și lista checksum rădăcină conservată în arhivă. Este inventar de acoperire, nu reproducere completă a surselor sau binarelor. Lowerer, Swift Build, generator IF, NTFS instalat, SkyLight link-only și R7R6 rămân deschise. Fără modificări Core 2.
+
+[Reproducere runtime](../build-e/reproduction/RUNTIME-REPLAY.json) · [R2](../build-e/s4-source/README.ro.md).

@@ -22,12 +22,22 @@
       "id": "SRC-02",
       "name": "Interface orientation definitions",
       "owner": "GOLDEN_GATE",
-      "status": "GENERATED_OUTPUT_PUBLISHED_GENERATOR_MISSING",
+      "status": "ORIENT_GENERATOR_SOURCE_PUBLISHED_REPLAY_PENDING",
       "published": "../build-e/r4-source/source/definitions/26B131-4.haodefs",
       "recovery": "GG-ORIENT-R2, RTL-R1/R2: exact generator, selected family, original input, complete 17/0 receipt and source comparison.",
       "audit_a1": {
         "status": "BUILD_CHECKSUM_MANIFESTS_VERIFIED; EXACT_SOURCE_PAYLOAD_INTAKE_PENDING",
         "reference": "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+      },
+      "previous_status": "GENERATED_OUTPUT_PUBLISHED_GENERATOR_MISSING",
+      "incremental_mbp91_recovery": {
+        "as_of": "2026-12-10",
+        "basis": "3e80ad927fd23696add7b16a7e763a2246326fae",
+        "note": "ORIENT-R2 and mkunit.py now published; A1 manifest verified. Exact independent regeneration of installed definitions remains to qualify.",
+        "references": [
+          "../build-e/s3-k1g-source/sources/orient-r2/GG-ORIENT-R2.command",
+          "../build-e/s3-k1g-source/sources/orient-r2/sursa/mkunit.py"
+        ]
       }
     },
     {
@@ -52,55 +62,116 @@
       "id": "SRC-05",
       "name": "Cached Metal ABI provider and Cryptex constructor",
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
-      "status": "R6E_ADAPTER_AND_CACHE_TOOLS_EXPORTED_PRODUCER_GAP_REMAINS",
+      "status": "COMMON_PRODUCER_AND_S3_S4_SOURCE_RECOVERED_INTEGRATION_GAPS_OPEN",
       "published": "../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/",
       "recovery": "Original R7R4 producer and assembly, R7R5/R7R5R1 Cryptex preparation and R7R6 journal/recovery; source patches, provider link contract, SkyLight link-only generation procedure. Keep Apple images and link-only binaries private.",
-      "current_source": "../build-e/r6e-source/README.md"
+      "current_source": "../build-e/r6e-source/README.md",
+      "previous_status": "R6E_ADAPTER_AND_CACHE_TOOLS_EXPORTED_PRODUCER_GAP_REMAINS",
+      "incremental_mbp91_recovery": {
+        "as_of": "2026-12-10",
+        "basis": "3e80ad927fd23696add7b16a7e763a2246326fae",
+        "note": "Use existing R7R4/R7R5 producer material from Core 2; S3 adapter/cache sources and S4 candidate constructor published. Exact common inputs, SkyLight link-only, R7R6 and executed S4 transaction remain open.",
+        "references": [
+          "../core2/archive/source-review/R4-closure-r2/06-Cryptex/",
+          "../build-e/s3-k1g-source/INTAKE-R1-03.json",
+          "../build-e/s4-source/INTAKE-R2-01.json"
+        ]
+      }
     },
     {
       "id": "SRC-06",
       "name": "Retained HAO identity",
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
-      "status": "R6E_IDENTITY_R5E_MATERIAL_EXPORTED_R5F_DELTA_OPEN",
+      "status": "R5F_R5G_R5H_DELTA_SOURCE_PUBLISHED_BINARY_REPLAY_PENDING",
       "published": "../build-e/r3-source/export/R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c",
       "sha256": "b71492d75d6e997697e966a85fba473e91ebdc60a8cf579a23cf6bc7d00de323",
       "evidence": "../build-e/r4-source/evidence/research/Proba-R5ID-20261208-021643.txt",
       "recovery": "Preserve original build tree and exact command/receipt for 0c8c395f; executor reproduced the installed identity, no independent rebuild by publication agent.",
-      "current_source": "../build-e/r6e-source/export/adapter/identitate-r5e/"
+      "current_source": "../build-e/r6e-source/export/adapter/identitate-r5e/",
+      "previous_status": "R6E_IDENTITY_R5E_MATERIAL_EXPORTED_R5F_DELTA_OPEN",
+      "incremental_mbp91_recovery": {
+        "as_of": "2026-12-10",
+        "basis": "3e80ad927fd23696add7b16a7e763a2246326fae",
+        "note": "Provider headers and exact r5e→r5f→r5g→r5h diffs published; r5g bit-identical rebuild executor-reported. Independent full base identity recipe replay remains open.",
+        "references": [
+          "../build-e/s3-k1g-source/patches/etapa2/build/r5f/",
+          "../build-e/s3-k1g-source/patches/etapa2/build/r5g/",
+          "../build-e/s4-source/patches/etapa2/build/r5h/"
+        ]
+      }
     },
     {
       "id": "SRC-07",
       "name": "HAO common update and recovery engine",
       "owner": "GOLDEN_GATE",
-      "status": "HISTORICAL_IMPLEMENTATION_RECOVERY",
-      "recovery": "GG-I07 RT4.x, OfflineKit, source/test trees and receipts. Not an R4 runtime dependency; keep experimental scripts separate from deployment."
+      "status": "RT43_CONSTITUENT_SOURCE_PUBLISHED_EMBEDDED_PACKAGE_REVIEW_OPEN",
+      "recovery": "GG-I07 RT4.x, OfflineKit, source/test trees and receipts. Not an R4 runtime dependency; keep experimental scripts separate from deployment.",
+      "previous_status": "HISTORICAL_IMPLEMENTATION_RECOVERY",
+      "incremental_mbp91_recovery": {
+        "as_of": "2026-12-10",
+        "basis": "3e80ad927fd23696add7b16a7e763a2246326fae",
+        "note": "i07.py and target.py published. Original RT4.3 wrapper and encoded snapshot receipts need additional privacy/provenance review before public export. Universal installer/update gates remain open.",
+        "references": [
+          "../build-e/s3-k1g-source/sources/offlinekit-i07/"
+        ]
+      }
     },
     {
       "id": "SRC-08",
       "name": "Original HAO IF selection and full generated data set",
       "owner": "UPSTREAM_DATA_LOCAL_SELECTION",
-      "status": "LOCAL_ARCHIVE_AND_GENERATOR_PROVENANCE_OPEN",
+      "status": "IF_RELEASE_UNIT_DIGESTS_PUBLISHED_GENERATOR_OPEN",
       "published": "../build-e/r3-source/export/R3-active/02-swift-if/",
-      "recovery": "Recover exact hao-if-497f126.tar.gz and generation provenance; selected installed units already published. Do not infer the generator is in the public runtime release."
+      "recovery": "Recover exact hao-if-497f126.tar.gz and generation provenance; selected installed units already published. Do not infer the generator is in the public runtime release.",
+      "previous_status": "LOCAL_ARCHIVE_AND_GENERATOR_PROVENANCE_OPEN",
+      "incremental_mbp91_recovery": {
+        "as_of": "2026-12-10",
+        "basis": "3e80ad927fd23696add7b16a7e763a2246326fae",
+        "note": "Release-unit checksum inventory published; original upstream generator and full exact archive provenance remain open. Reuse existing WeatherKit payload and historical installer; do not request them again.",
+        "references": [
+          "../build-e/s3-k1g-source/evidence/registry/if-497f126-units.sha256",
+          "../build-e/r3-source/export/R3-active/02-swift-if/weatherkit/"
+        ]
+      }
     },
     {
       "id": "SRC-09",
       "name": "R5 candidate source preservation",
       "owner": "GOLDEN_GATE",
-      "status": "R6E_RESEARCH_ARCHIVE_PUBLISHED_NOT_INSTALLED",
+      "status": "R3_L1_L2_ORDERED_SOURCE_REPLAY_CONTRACT_PUBLISHED",
       "recovery": "Keep DSGUARD, G5/r5, and GENRES-BARE research sources and receipts separate. Publish as clearly labelled candidate material only following source/rights review; no physical success claim.",
-      "current_source": "../build-e/r6e-source/RESEARCH.md"
+      "current_source": "../build-e/r6e-source/RESEARCH.md",
+      "previous_status": "R6E_RESEARCH_ARCHIVE_PUBLISHED_NOT_INSTALLED",
+      "incremental_mbp91_recovery": {
+        "as_of": "2026-12-10",
+        "basis": "3e80ad927fd23696add7b16a7e763a2246326fae",
+        "note": "All 22 ordered patch paths and archive part references present; source replay helper authored, not yet run end-to-end. L1 installed; L2 candidate at R2. Exact clang/SDK and independent binary reproduction open.",
+        "references": [
+          "../build-e/reproduction/RUNTIME-REPLAY.json",
+          "../build-e/reproduction/replay_runtime.py"
+        ]
+      }
     },
     {
       "id": "SRC-10",
       "name": "R6E active K1f-ds4 framebuffer",
       "owner": "GOLDEN_GATE",
-      "status": "EXACT_ACTIVE_SOURCE_GAP",
+      "status": "K1F_DS4_K1G_MAIN_SOURCES_AND_BUILD_CONTRACT_PUBLISHED",
       "recovery": "Recover complete active framebuffer tree, DSGUARD r3 and CPUGUARD r1 with compile receipt and output a2a23150.",
       "published": "../build-e/r6e-source/README.md",
       "audit_a1": {
         "status": "BUILD_CHECKSUM_MANIFESTS_VERIFIED; EXACT_SOURCE_PAYLOAD_INTAKE_PENDING",
         "reference": "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+      },
+      "previous_status": "EXACT_ACTIVE_SOURCE_GAP",
+      "incremental_mbp91_recovery": {
+        "as_of": "2026-12-10",
+        "basis": "3e80ad927fd23696add7b16a7e763a2246326fae",
+        "note": "Main recovered CPUGUARD/DSGUARD and K1g sources, build contract and A1 manifests published. Executor reports exact K1f-ds4 rebuild; remaining historical dependencies and independent full replay not yet verified. K1g physically not accepted.",
+        "references": [
+          "../build-e/s3-k1g-source/build-contracts/K1F-DS4-K1G-KEPLER-BUILD.md",
+          "../build-e/s3-k1g-source/INTAKE-R1-02.json"
+        ]
       }
     },
     {
@@ -338,7 +409,7 @@
     },
     "mbp91_s3_k1g": {
       "source": "../build-e/s3-k1g-source/README.md",
-      "state": "A1_SEVEN_MANIFESTS_VERIFIED_R1_SOURCE_INTAKE_PENDING",
+      "state": "R1_PARTIALLY_INGESTED_A1_VERIFIED_ORDERED_RUNTIME_CONTRACT_PUBLISHED",
       "audit": "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
       "physical_checkpoint": "../build-e/CHECKPOINT-20261210-S3-K1g.md",
       "reported_recoveries": [
@@ -350,7 +421,29 @@
       ],
       "closure_complete": false,
       "a1_audit": "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
-      "k1g_acceptance": "NOT_ACCEPTED_2026-12-10T17:55+02:00"
+      "k1g_acceptance": "NOT_ACCEPTED_2026-12-10T17:55+02:00",
+      "archive_access": "Read-only ZIP member access on Reader established",
+      "coverage": {
+        "root_manifest_entries": 1161,
+        "direct_path_matches": 90,
+        "existing_digest_references": 22,
+        "not_reconciled": 1049,
+        "unreconciled_evidence": 812,
+        "scope": "Path and existing publication-manifest audit, not a byte audit of every direct match"
+      },
+      "reproduction": "../build-e/reproduction/RUNTIME-REPLAY.json"
+    },
+    "mbp91_r2": {
+      "source": "../build-e/s4-source/README.md",
+      "state": "R2_ARCHIVE_MEMBERS_ACCOUNTED_BY_PUBLICATION_OR_REFERENCE_OR_PRIVATE_HOLD",
+      "archive_members": 192,
+      "exact_files": 139,
+      "alias_paths": 21,
+      "private_hold": 31,
+      "root_manifest": 1,
+      "closure_complete": false,
+      "aliases": "../build-e/reproduction/R2-ALIASES.json",
+      "physical": "K1g installed, not accepted; Xcode Data relocation owner-confirmed; S4/L2 candidates only at 20:45"
     }
   }
 }
