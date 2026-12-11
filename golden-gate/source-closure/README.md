@@ -140,3 +140,5 @@ Source-only reproduction; no target changes or new physical qualification.
 [Content audit and source links](recovery-20261211-tahoe-files/README.md). Twenty existing files matched (11 exact, 9 privacy-only); eight Step 16 source/text records recovered with a scratch-build guide. Historical macFUSE and First Launch evidence added. Nested archives/workspace and installed readback remain open.
 
 **11 December — Stage A steps 2–4:** [55-member verified crosswalk and source verification guide](../etape-a/steps-2-4-recovered/README.md). Ten exact final integration sources linked to the historical commit, two intermediate targets and the original Step 4 constructor recovered. Independent build remains open.
+
+**11 December — Stage A steps 14–15:** [Collector source and evidence](../etape-a/steps-14-15-recovered/README.md). Original Step 14 collector recovered with target identity redaction. Step 15 receipts and manifest matched; script and launchd template still missing, no captured observation or physical repair claim.

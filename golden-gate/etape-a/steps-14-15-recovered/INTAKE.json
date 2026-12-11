@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "base_commit": "9f7c113d9e9acb88f8bf54bf58ed08845dfad246",
+  "archive": "Fisiere.zip",
+  "source_members": [
+    {
+      "archive_member": "Fisiere/HAO-mbp91-step14-logs-20261118-231513-gstsysk1/collector.py",
+      "bytes": 34346,
+      "sha256": "16e6db5fc28c3699765ee28ae91f932c8630bbaad66ac537b505c843cb3aa0d0",
+      "crc32": "e185b1f7",
+      "disposition": "HISTORICAL_SOURCE_REDACTED"
+    },
+    {
+      "archive_member": "Fisiere/HAO-mbp91-step14-logs-20261118-231513-gstsysk1/report.json",
+      "bytes": 291649,
+      "sha256": "3d642fdb6a61cb319945c7c6b6f8741509c7406ede945abd40c6877196474221",
+      "crc32": "029bb7db",
+      "disposition": "PRIVATE_ORIGINAL_PUBLIC_PROJECTION"
+    },
+    {
+      "archive_member": "Fisiere/HAO-mbp91-step15-install-20261118-233509-4zaocq01/report.json",
+      "bytes": 8021,
+      "sha256": "6798ca4907849966f7a72d3bf2e6691397934b0cfdd98fa1f632c9673bb053ba",
+      "crc32": "31ed3fee",
+      "disposition": "PRIVATE_ORIGINAL_PUBLIC_PROJECTION"
+    },
+    {
+      "archive_member": "Fisiere/HAO-mbp91-step15-collect-20261118-235010-2g4qs_yn/report.json",
+      "bytes": 13161,
+      "sha256": "3af1c538896a2d8d8615e42a96edd7d5a6e632b7e27b8202642df6e7fec260b1",
+      "crc32": "c9f0aa0b",
+      "disposition": "PRIVATE_ORIGINAL_PUBLIC_PROJECTION"
+    },
+    {
+      "archive_member": "Fisiere/HAO-mbp91-step15-install-20261118-233509-4zaocq01/observer-installation.json",
+      "bytes": 4668,
+      "sha256": "c4f3e487bde81ae6185073bf53d43149a4d8e36625e3207aa8c97208cb0a3eaa",
+      "crc32": "4baea805",
+      "disposition": "PRIVATE_ORIGINAL_PUBLIC_PROJECTION"
+    },
+    {
+      "archive_member": "Fisiere/HAO-mbp91-step15-collect-20261118-235010-2g4qs_yn/observer-installation.json",
+      "bytes": 4668,
+      "sha256": "c4f3e487bde81ae6185073bf53d43149a4d8e36625e3207aa8c97208cb0a3eaa",
+      "crc32": "4baea805",
+      "disposition": "PRIVATE_ORIGINAL_PUBLIC_PROJECTION"
+    },
+    {
+      "archive_member": "Fisiere/HAO-mbp91-step14-logs-20261118-231513-gstsysk1/CITESTE-MA.txt",
+      "bytes": 3278,
+      "sha256": "83bca0aa96fda0d49b24563e376cd1ec82b626fe1c7c3c5028063886825e1162",
+      "crc32": "eba3c3e0",
+      "disposition": "PRIVATE_ORIGINAL_SUMMARIZED"
+    }
+  ],
+  "collector": {
+    "path": "collector.py.txt",
+    "public_sha256": "41bc249a0b2e27a2a8f3ec85ce8cd9cd5e743e28e897ed6f9f81f88f11ba8ead",
+    "redactions": [
+      "CONTAINER_UUID",
+      "DATA_UUID",
+      "SYSTEM_UUID",
+      "PARTITION_UUID"
+    ],
+    "activation": false,
+    "compile_test_executed": false
+  },
+  "step14": {
+    "schema": "HAO-mbp91-offline-boot-diagnostic-v1",
+    "script_version": "1.0",
+    "collection_complete": true,
+    "root_cause_determined": false,
+    "finished_at": "2026-11-18T23:15:23.962750+02:00",
+    "files": 630,
+    "commands": 20,
+    "errors": 0,
+    "missing": 2,
+    "unified_collection": {
+      "found": 587,
+      "copied": 587,
+      "tracev3": 5,
+      "decode_returncode": 65
+    },
+    "root_cause": "UNDETERMINED"
+  },
+  "step15": {
+    "install": {
+      "schema": "HAO-mbp91-live-observer-v1",
+      "script_version": "1.0",
+      "collection_complete": false,
+      "root_cause_determined": false,
+      "step_complete": true,
+      "action": "install",
+      "finished_at": "2026-11-18T23:35:13.813653+02:00"
+    },
+    "collect": {
+      "schema": "HAO-mbp91-live-observer-v1",
+      "script_version": "1.0",
+      "collection_complete": false,
+      "root_cause_determined": false,
+      "step_complete": true,
+      "action": "collect",
+      "captures_bytes": 0,
+      "boot_observations_started": 0,
+      "boot_observations_finished": 0,
+      "finished_at": "2026-11-18T23:50:15.082450+02:00"
+    },
+    "observer_manifests_identical": true,
+    "manifest_files": [
+      {
+        "name": "observer.sh",
+        "sha256": "09988f09f837e93cd01a7e46e27f074a8afd2a933e6d0112c83846ac9bab07e7",
+        "kind": "HISTORICAL_LOCAL_SOURCE_NOT_RECOVERED"
+      },
+      {
+        "name": "org.goldengate.hao-boot-observer.plist",
+        "sha256": "950caf250c316d4be26303bdda1444f2a40a249f817ca499b23ecfdf33639646",
+        "kind": "HISTORICAL_LOCAL_SOURCE_NOT_RECOVERED"
+      },
+      {
+        "name": "sh",
+        "sha256": "96f6e18df426c4b2797052d874ee966acbefd84836696cd4e3a18cd5bcb9e767",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "ps",
+        "sha256": "d06a2b6cc1d421f671696779ec5cc882693d344bc62697cece0580bc72950f0f",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "pgrep",
+        "sha256": "c1c8a0060b8bb7fe740d5c378aa30c90600533f86b49802a6175c8eb257de1e5",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "sample",
+        "sha256": "fd6b67ed20e1a2f6f9478621c0268eeb78bf3291ad48b044d97bec3d29922bb4",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "launchctl",
+        "sha256": "b286ce2f930d2e3ce03c127fa3601a0083cab8b75bc19f4c137a1129022fe6cb",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "sleep",
+        "sha256": "704c14251b593631e708734dbea052b98d88c7a09a02262b2538b52ed3342030",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "date",
+        "sha256": "ff78166ba9a3351914c88c268511f3c795e828a82e22eba2c8a509dbed990ce7",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "mkdir",
+        "sha256": "94e111b7a2e04e5db3331f8b023c81d7e2abb394632d41f05eaac1ee8b964616",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "sysctl",
+        "sha256": "f02a9ba93a8e967e7b4120f53c7e592def7db447d4773d22dc3c29fbd7b589c6",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "sw_vers",
+        "sha256": "e2e987c286edf784e6d98a59c9dc5f7464070be70bac0ed76b155dadca6efc0c",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "ifconfig",
+        "sha256": "403353b60062013230076021dec584a23b6f08c9d9a4b9cb228a5fe05ee97287",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "ioreg",
+        "sha256": "aceb0b3ee100aca017fee80b1277bd5b603bc7c3554128cbd9469992adf66217",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "vmmap",
+        "sha256": "1a1a8b7a085ec40d19a596df3ea26904c85d9ecb2507714c429a8a2113c5d1af",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      },
+      {
+        "name": "lsof",
+        "sha256": "a485234b25e84bbc14a6aaa7f10edcc42db356484fef9d3b4589e4dc24be4ab3",
+        "kind": "APPLE_NATIVE_TOOL_NOT_REDISTRIBUTED"
+      }
+    ],
+    "source_script_recovered": false,
+    "launchd_template_recovered": false
+  },
+  "status": "HISTORICAL_EVIDENCE_AND_COLLECTOR_SOURCE; STEP15_IMPLEMENTATION_OPEN",
+  "physical_qualification_changed": false
+}

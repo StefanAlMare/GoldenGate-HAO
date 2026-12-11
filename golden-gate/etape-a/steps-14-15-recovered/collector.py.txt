@@ -1,0 +1,670 @@
+#!/usr/bin/env python3
+"""Collect the failed Golden Gate boot from its offline APFS volumes.
+
+Run in the working Tahoe installation, with the Golden Gate disk attached:
+    python3.14 -I ~/Downloads/HAO-mbp91-step14-logs.py
+
+Python standard library only. This program reads the identified Golden volumes,
+mounts missing volumes read-only, and writes a diagnostic folder/ZIP on Desktop.
+It never executes binaries from Golden Gate and never repairs or boots a volume.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import plistlib
+import pwd
+import re
+import shutil
+import signal
+import stat
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+import zipfile
+
+VERSION = "1.0"
+MIB = 1024 * 1024
+CONTAINER_UUID = "00000000-0000-0000-0000-000000000001"
+DATA_UUID = "00000000-0000-0000-0000-000000000002"
+SYSTEM_UUID = "00000000-0000-0000-0000-000000000003"
+PARTITION_UUID = "00000000-0000-0000-0000-000000000004"
+EXPECTED_BUILD = "26B131"
+RAW_LIMIT = 1024 * MIB
+RAW_ZIP_LIMIT = 160 * MIB
+PROCESSES = (
+    "kernel", "launchd", "xpcproxy", "WindowServer", "loginwindow",
+    "Setup Assistant", "SetupAssistant", "logd", "ReportCrash",
+    "kernelmanagerd", "kernelmanager_helper", "cryptexd", "runningboardd",
+    "configd", "networkd", "networkserviceproxy", "nesessionmanager",
+    "airportd", "wifid", "mDNSResponder", "IPConfiguration", "bootpd",
+    "diskarbitrationd", "opendirectoryd", "securityd", "notifyd",
+)
+KEYWORDS = (
+    "HaoExec", "IntelCommpage", "libhao", "hao", "NVDA", "GeForce",
+    "AppleMuxControl", "IOGraphics", "IOAccelerator", "HD4000", "Capri",
+    "SkyLight", "Metal", "GPU", "dyld", "async", "thunk",
+    "symbol not found", "Library not loaded", "address table",
+    "target entry differs", "IOKit", "AuxKC", "AppleBCM", "IO80211",
+    "Skywalk", "AirPort", "DHCP", "Ethernet", "firmware",
+)
+PREDICATE = " OR ".join(
+    ['process == "' + p + '"' for p in PROCESSES]
+    + ['eventMessage CONTAINS[c] "' + p + '"' for p in KEYWORDS]
+    + ['messageType == error', 'messageType == fault']
+)
+
+
+def say(message):
+    print(message, flush=True)
+
+
+def json_write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, default=str) + "\n")
+
+
+def uuid_value(row):
+    return str(row.get("APFSVolumeUUID", row.get("VolumeUUID", ""))).upper()
+
+
+def device(value):
+    value = str(value).removeprefix("/dev/")
+    if not re.fullmatch(r"disk\d+(?:s\d+)*", value):
+        raise RuntimeError("Identificator diskutil invalid: " + repr(value))
+    return value
+
+
+def identify_volumes(apfs):
+    """Pure selection: UUIDs, role, and single physical store must all agree."""
+    matches = []
+    for row in apfs.get("Containers", []):
+        volumes = row.get("Volumes", [])
+        if (str(row.get("APFSContainerUUID", "")).upper() == CONTAINER_UUID
+                or any(uuid_value(v) in (DATA_UUID, SYSTEM_UUID) for v in volumes)):
+            matches.append(row)
+    if len(matches) != 1:
+        raise RuntimeError("Containerul Golden Gate nu este identificat unic (%d potriviri). "
+                           "Conecteaza discul extern cu imaginea pasului 13." % len(matches))
+    row = matches[0]
+    if str(row.get("APFSContainerUUID", "")).upper() != CONTAINER_UUID:
+        raise RuntimeError("UUID-ul containerului nu corespunde imaginii Golden Gate.")
+    stores = row.get("PhysicalStores", [])
+    if len(stores) != 1:
+        raise RuntimeError("Containerul Golden Gate nu are un singur Physical Store.")
+    result = {"container": device(row["ContainerReference"]),
+              "container_uuid": CONTAINER_UUID,
+              "physical_store": device(stores[0]["DeviceIdentifier"]), "volumes": {}}
+    for role, expected in (("System", SYSTEM_UUID), ("Data", DATA_UUID)):
+        found = [v for v in row.get("Volumes", []) if uuid_value(v) == expected]
+        if len(found) != 1 or role not in found[0].get("Roles", []):
+            raise RuntimeError("Volumul Golden Gate %s nu corespunde UUID-ului si rolului." % role)
+        vol = found[0]
+        dev = device(vol["DeviceIdentifier"])
+        if not re.fullmatch(re.escape(result["container"]) + r"s\d+", dev):
+            raise RuntimeError("Volum in afara containerului Golden Gate.")
+        result["volumes"][role] = {"device": dev, "uuid": expected, "name": vol.get("Name")}
+    return result
+
+
+def safe_path(root, relative):
+    """Never follow source symlinks or cross into a host filesystem."""
+    rel = PurePosixPath(relative)
+    if rel.is_absolute() or ".." in rel.parts:
+        raise ValueError("Cale relativa invalida")
+    root = Path(root)
+    base_dev = root.stat().st_dev
+    p = root
+    for part in rel.parts:
+        p = p / part
+        s = p.lstat()
+        if stat.S_ISLNK(s.st_mode):
+            raise ValueError("Legatura simbolica omisa: " + str(relative))
+        if s.st_dev != base_dev:
+            raise ValueError("Alt sistem de fisiere omis: " + str(relative))
+    return p
+
+
+class Collector:
+    def __init__(self, out):
+        self.out = out
+        self.mounts_created = []
+        self.report = {"schema": "HAO-mbp91-offline-boot-diagnostic-v1",
+                       "script_version": VERSION, "started_at": dt.datetime.now().astimezone().isoformat(),
+                       "boot_attempt": "Golden Gate first boot; stalled progress bar; no ping reported",
+                       "commands": [], "files": [], "missing": [], "warnings": [],
+                       "errors": [], "collection_complete": False,
+                       "root_cause_determined": False}
+        self.last_progress = time.monotonic()
+
+    def pulse(self, message):
+        if time.monotonic() - self.last_progress > 12:
+            say("    " + message)
+            self.last_progress = time.monotonic()
+
+    def warning(self, message):
+        self.report["warnings"].append(str(message))
+
+    def capture(self, args, *, save=None, timeout=30, required=True):
+        start = time.monotonic()
+        row = {"argv": [str(x) for x in args]}
+        self.report["commands"].append(row)
+        try:
+            r = subprocess.run(row["argv"], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               timeout=timeout, check=False)
+            row.update(returncode=r.returncode, elapsed_s=round(time.monotonic()-start, 2),
+                       stderr=r.stderr.decode("utf-8", "replace")[-5000:])
+            if save:
+                dest = self.out / save
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(r.stdout)
+                if r.stderr:
+                    dest.with_name(dest.name + ".stderr.txt").write_bytes(r.stderr)
+            if r.returncode and required:
+                raise RuntimeError("Comanda a esuat: %s\n%s" %
+                                   (" ".join(row["argv"]), row["stderr"]))
+            return r.stdout
+        except subprocess.TimeoutExpired as e:
+            row.update(timeout=True, elapsed_s=round(time.monotonic()-start, 2))
+            if required:
+                raise RuntimeError("Timp depasit: " + " ".join(row["argv"])) from e
+            self.warning("Timp depasit: " + " ".join(row["argv"]))
+            return b""
+
+    def plist(self, args, *, save=None, required=True):
+        data = self.capture(args, save=save, required=required)
+        if not data and not required:
+            return {}
+        try:
+            return plistlib.loads(data)
+        except Exception as e:
+            if required:
+                raise RuntimeError("Raspuns plist invalid: " + " ".join(args)) from e
+            self.warning("Raspuns plist indisponibil: " + " ".join(args))
+            return {}
+
+    def info(self, dev, *, save=None):
+        return self.plist(["/usr/sbin/diskutil", "info", "-plist", str(dev)], save=save)
+
+    def mount(self, dev, label, expected_uuid=None):
+        info = self.info(dev)
+        if expected_uuid and uuid_value(info) != expected_uuid:
+            raise RuntimeError("UUID schimbat inainte de citire: " + dev)
+        existing = info.get("MountPoint") if info.get("Mounted", bool(info.get("MountPoint"))) else None
+        if existing and Path(existing).is_dir():
+            p = Path(existing)
+            self.report.setdefault("mounted_volumes", {})[label] = {
+                "device": dev, "path": str(p), "existing_mount": True,
+                "read_only": info.get("ReadOnlyVolume")}
+            return p
+        base = self.out / "_mounts" / label
+        base.mkdir(parents=True, exist_ok=False)
+        self.capture(["/usr/sbin/diskutil", "mount", "readOnly", "-mountOptions", "nobrowse",
+                      "-mountPoint", str(base), dev], timeout=45)
+        self.mounts_created.append((dev, base))
+        after = self.info(dev)
+        if expected_uuid and uuid_value(after) != expected_uuid:
+            raise RuntimeError("UUID schimbat dupa montare: " + dev)
+        if after.get("MountPoint") != str(base):
+            raise RuntimeError("Punct de montare neasteptat: " + dev)
+        self.report.setdefault("mounted_volumes", {})[label] = {
+            "device": dev, "path": str(base), "existing_mount": False,
+            "read_only_requested": True, "read_only": after.get("ReadOnlyVolume")}
+        return base
+
+    def unmount_created(self):
+        for dev, path in reversed(self.mounts_created):
+            try:
+                self.capture(["/usr/sbin/diskutil", "unmount", dev], timeout=35)
+                path.rmdir()
+            except Exception as e:
+                self.warning("Demontare " + dev + ": " + str(e))
+        self.mounts_created.clear()
+
+    def inventory(self, root, relative, *, max_depth=8, max_files=20000):
+        rows = []
+        try:
+            origin = safe_path(root, relative)
+        except FileNotFoundError:
+            self.report["missing"].append(str(Path(root) / relative))
+            return rows
+        except (OSError, ValueError) as e:
+            self.warning(str(e)); return rows
+        pending = [(origin, 0)]
+        while pending:
+            path, depth = pending.pop()
+            try:
+                s = path.lstat()
+                rel = path.relative_to(root).as_posix()
+                if stat.S_ISLNK(s.st_mode) or s.st_dev != Path(root).stat().st_dev:
+                    continue
+                if stat.S_ISREG(s.st_mode):
+                    rows.append({"relative": rel, "size": s.st_size, "mtime": s.st_mtime,
+                                 "mode": oct(stat.S_IMODE(s.st_mode))})
+                    if len(rows) >= max_files:
+                        self.warning("Limita inventar: " + relative); break
+                elif stat.S_ISDIR(s.st_mode) and depth < max_depth:
+                    with os.scandir(path) as entries:
+                        pending.extend((Path(e.path), depth+1) for e in entries)
+            except OSError as e:
+                self.warning(str(e))
+            self.pulse("Inventar jurnale: " + relative)
+        return sorted(rows, key=lambda x: x["mtime"], reverse=True)
+
+    def copy(self, root, relative, target, *, limit=16*MIB, tail=False):
+        rec = {"source_root": str(root), "source_relative": relative,
+               "destination": str(Path(target).relative_to(self.out))}
+        try:
+            source = safe_path(root, relative)
+            fd = os.open(source, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+            with os.fdopen(fd, "rb") as f:
+                s = os.fstat(f.fileno())
+                if not stat.S_ISREG(s.st_mode):
+                    raise ValueError("Fisier neregulat")
+                rec.update(size=s.st_size, mtime=s.st_mtime)
+                if s.st_size > limit and not tail:
+                    rec["status"] = "omitted_size_limit"
+                    self.report["files"].append(rec); return False
+                offset = max(0, s.st_size-limit) if tail else 0
+                rec["source_offset"] = offset
+                f.seek(offset)
+                target = Path(target)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                digest = hashlib.sha256()
+                remaining = min(s.st_size, limit)
+                with target.open("xb") as out:
+                    while remaining:
+                        b = f.read(min(MIB, remaining))
+                        if not b:
+                            raise OSError("Citire incompleta")
+                        out.write(b); digest.update(b); remaining -= len(b)
+                        self.pulse("Copiez jurnalele Golden Gate.")
+                os.utime(target, (s.st_mtime, s.st_mtime))
+                rec.update(status="tail" if offset else "copied", sha256=digest.hexdigest(),
+                           bytes_copied=min(s.st_size, limit))
+                if s.st_mtime_ns != os.fstat(f.fileno()).st_mtime_ns:
+                    rec["changed_during_read"] = True
+                self.report["files"].append(rec)
+                return True
+        except FileNotFoundError:
+            rec["status"] = "missing"
+        except (OSError, ValueError) as e:
+            rec.update(status="read_error", error=str(e)); self.warning(str(e))
+        self.report["files"].append(rec)
+        return False
+
+    def copy_tree(self, root, relative, label, *, budget=32*MIB, count=100, per_file=8*MIB):
+        rows = self.inventory(root, relative)
+        json_write(self.out / "inventories" / (label + ".json"), rows)
+        copied = used = 0
+        for row in rows:
+            if copied >= count or row["size"] > min(budget-used, per_file):
+                continue
+            if self.copy(root, row["relative"], self.out/"files"/label/row["relative"], limit=per_file):
+                used += row["size"]; copied += 1
+        if copied < len(rows):
+            self.warning("%s: %d/%d fisiere copiate; limitele sunt in inventar." % (label, copied, len(rows)))
+
+
+def check_target(c):
+    apfs = c.plist(["/usr/sbin/diskutil", "apfs", "list", "-plist"], save="metadata/apfs-list.plist")
+    selected = identify_volumes(apfs)
+    store = c.info(selected["physical_store"], save="metadata/physical-store.plist")
+    if str(store.get("DiskUUID", "")).upper() != PARTITION_UUID:
+        raise RuntimeError("Partitia fizica nu corespunde imaginii pasului 13.")
+    whole = device(store.get("ParentWholeDisk", store.get("PartOfWhole", "")))
+    info = c.info(whole, save="metadata/external-disk.plist")
+    if info.get("WholeDisk") is not True or info.get("Internal") is not False:
+        raise RuntimeError("Discul Golden Gate nu este identificat drept disc extern intreg.")
+    if info.get("Virtual") is True or info.get("VirtualOrPhysical") == "Virtual":
+        raise RuntimeError("Destinatia este o imagine montata, nu discul extern.")
+    host = c.info("/", save="host-tahoe/root-volume.plist")
+    if (uuid_value(host) in (DATA_UUID, SYSTEM_UUID)
+            or host.get("APFSContainerReference") == selected["container"]
+            or str(host.get("APFSVolumeGroupID", "")).upper() == DATA_UUID):
+        raise RuntimeError("Ruleaza colectorul din Tahoe, cu Golden Gate atasat ca volum offline.")
+    selected["whole_disk"] = whole
+    c.report["target"] = selected
+    roots = {}
+    for label, row in selected["volumes"].items():
+        roots[label] = c.mount(row["device"], label, row["uuid"])
+        c.info(row["device"], save="metadata/" + label.lower() + "-volume.plist")
+    p = safe_path(roots["System"], "System/Library/CoreServices/SystemVersion.plist")
+    version = plistlib.loads(p.read_bytes())
+    c.report["golden_system_version"] = version
+    if version.get("ProductBuildVersion") != EXPECTED_BUILD:
+        raise RuntimeError("Build Golden Gate neasteptat: " + str(version.get("ProductBuildVersion")))
+    say("    Golden Gate %s: System=%s; Data=%s; disc=%s." %
+        (EXPECTED_BUILD, selected["volumes"]["System"]["device"],
+         selected["volumes"]["Data"]["device"], whole))
+    return roots, selected
+
+
+def collect_files(c, roots, target):
+    data, system = roots["Data"], roots["System"]
+    for rel, label in (
+        ("private/var/log/hao", "golden-hao"),
+        ("Library/Logs/DiagnosticReports", "golden-crashes"),
+        ("Library/Logs/CrashReporter", "golden-crashreporter"),
+        ("private/var/root/Library/Logs/DiagnosticReports", "golden-root-crashes"),
+        ("private/var/db/PanicReporter", "golden-panic"),
+    ):
+        c.copy_tree(data, rel, label)
+    for row in c.inventory(data, "private/var/log", max_depth=1, max_files=500):
+        name = PurePosixPath(row["relative"]).name.lower()
+        if any(word in name for word in ("system.log", "boot.log", "windowserver", "loginwindow", "hao", "panic", "install.log")):
+            is_archive = name.endswith((".gz", ".bz2", ".xz"))
+            c.copy(data, row["relative"], c.out/"files/golden-varlog"/name,
+                   limit=8*MIB, tail=not is_archive)
+    try:
+        users = safe_path(data, "Users")
+        for user in sorted(users.iterdir())[:20]:
+            if user.is_symlink() or not user.is_dir() or user.name in ("Shared", ".localized"):
+                continue
+            c.copy_tree(data, "Users/" + user.name + "/Library/Logs/DiagnosticReports",
+                        "golden-user-" + user.name, budget=12*MIB, count=30, per_file=4*MIB)
+    except (OSError, ValueError) as e:
+        c.warning("Rapoarte per utilizator: " + str(e))
+    static = [
+        "System/Library/CoreServices/SystemVersion.plist",
+        "usr/lib/hao/install.json", "usr/lib/hao/async-contract.json",
+        "usr/lib/hao/aot-list", "usr/lib/hao/stub-identities", "usr/lib/hao/trusted-cdhashes",
+        "System/Library/LaunchDaemons/hao.aot.plist",
+        "System/Library/LaunchDaemons/com.apple.WindowServer.plist",
+        "System/Library/LaunchDaemons/com.apple.loginwindow.plist",
+        "System/Library/LaunchDaemons/com.apple.logd.plist",
+        "System/Library/LaunchDaemons/com.apple.configd.plist",
+        "System/Library/LaunchDaemons/com.apple.networkd.plist",
+        "System/Library/LaunchDaemons/com.apple.airportd.plist",
+        "System/Library/LaunchDaemons/com.apple.kernelmanagerd.plist",
+    ]
+    for rel in static:
+        c.copy(system, rel, c.out/"files/golden-system"/rel, limit=16*MIB)
+    for rel in ("Library/Preferences/SystemConfiguration/NetworkInterfaces.plist",
+                "Library/Preferences/SystemConfiguration/preferences.plist",
+                "private/var/db/.AppleSetupDone"):
+        c.copy(data, rel, c.out/"files/golden-data"/rel, limit=4*MIB)
+    for rel in ("usr/lib/hao", "System/Library/KernelCollections"):
+        rows = c.inventory(system, rel, max_depth=5, max_files=15000)
+        json_write(c.out/"inventories"/(rel.replace("/", "_")+".json"), rows)
+    # Only headers/stat: no executable is launched from the experimental system.
+    binaries = ["sbin/launchd", "usr/libexec/xpcproxy", "usr/libexec/hao", "usr/lib/dyld",
+                "usr/lib/hao/libhao.dylib", "usr/lib/hao/libhao_identity.dylib",
+                "usr/lib/hao/libhao_async_contract.dylib",
+                "System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer",
+                "System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+                "System/Library/CoreServices/Setup Assistant.app/Contents/MacOS/Setup Assistant",
+                "usr/sbin/configd", "usr/libexec/configd", "usr/libexec/networkd", "usr/libexec/logd"]
+    details = []
+    for rel in binaries:
+        row = {"path": rel}
+        try:
+            p = safe_path(system, rel)
+            s = p.stat()
+            with p.open("rb") as f:
+                head = f.read(4096)
+            row.update(size=s.st_size, mode=oct(stat.S_IMODE(s.st_mode)),
+                       header_hex=head[:64].hex(), first4096_sha256=hashlib.sha256(head).hexdigest())
+            if head[:4] in (b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe") and len(head) >= 16:
+                row["cpu_type"] = hex(struct.unpack_from("<I", head, 4)[0])
+                row["file_type"] = struct.unpack_from("<I", head, 12)[0]
+        except (OSError, ValueError) as e:
+            row["observation"] = str(e)
+        details.append(row)
+    json_write(c.out/"metadata/golden-program-headers.json", details)
+    c.capture(["/usr/sbin/diskutil", "apfs", "listSnapshots", target["volumes"]["System"]["device"], "-plist"],
+              save="metadata/golden-system-snapshots.plist", required=False)
+    # Obtain the actual external EFI config, including the user's -v change.
+    disk_list = c.plist(["/usr/sbin/diskutil", "list", "-plist", target["whole_disk"]],
+                        save="metadata/external-disk-list.plist")
+    parts = [p for disk in disk_list.get("AllDisksAndPartitions", [])
+             if disk.get("DeviceIdentifier") == target["whole_disk"]
+             for p in disk.get("Partitions", []) if p.get("Content") == "EFI"]
+    if len(parts) == 1:
+        try:
+            efi = c.mount(device(parts[0]["DeviceIdentifier"]), "EFI")
+            c.copy(efi, "EFI/OC/config.plist", c.out/"files/external-efi/config.plist", limit=8*MIB)
+            for row in c.inventory(efi, ".", max_depth=1, max_files=100):
+                if PurePosixPath(row["relative"]).name.lower().startswith("opencore-"):
+                    c.copy(efi, row["relative"], c.out/"files/external-efi"/row["relative"], limit=4*MIB, tail=True)
+        except Exception as e:
+            c.warning("EFI diagnostic: " + str(e))
+    else:
+        c.warning("Partitia EFI externa nu a fost identificata unic pentru citire.")
+
+
+def collect_unified(c, data):
+    archive = c.out / "Golden-firstboot.logarchive"
+    archive.mkdir()
+    rows = []
+    for rel, kind in (("private/var/db/uuidtext", "uuidtext"), ("private/var/db/diagnostics", "diagnostics")):
+        for row in c.inventory(data, rel, max_depth=5, max_files=50000):
+            row = dict(row, tree=kind, archive_relative=str(PurePosixPath(row["relative"]).relative_to(rel)))
+            rows.append(row)
+    # Preserve string catalogs and timesync before newest complete trace files.
+    def priority(row):
+        is_trace = row["archive_relative"].endswith(".tracev3")
+        return (2 if is_trace else (0 if row["archive_relative"].startswith("timesync/") else 1), -row["mtime"])
+    used = copied = traces = 0
+    for row in sorted(rows, key=priority):
+        dest = archive / row["archive_relative"]
+        if row["size"] > RAW_LIMIT-used:
+            row["collection_status"] = "omitted_budget"; continue
+        if dest.exists():
+            row["collection_status"] = "name_collision"
+            c.warning("Coliziune de nume in arhiva: " + row["archive_relative"]); continue
+        if c.copy(data, row["relative"], dest, limit=row["size"]):
+            copied += 1; used += row["size"]
+            traces += int(row["archive_relative"].endswith(".tracev3"))
+            row["collection_status"] = "copied"
+        else:
+            row["collection_status"] = "read_error"
+    c.report["unified_store"] = {"source": "external Golden Data volume",
+        "files_found": len(rows), "files_copied": copied, "trace_files_copied": traces,
+        "bytes_found": sum(r["size"] for r in rows), "bytes_copied": used,
+        "collection_complete": copied == len(rows), "raw_budget_bytes": RAW_LIMIT,
+        "archive": str(archive)}
+    json_write(c.out/"inventories/unified-source-files.json", rows)
+    if copied < len(rows):
+        c.warning("Arhiva unified este partiala; omisiunile sunt in unified-source-files.json.")
+    say("    Unified log: %d fisiere trace, %.1f MiB copiate." % (traces, used/MIB))
+    return archive, traces
+
+
+def decode_unified(c, archive, trace_count):
+    if not trace_count:
+        c.warning("Nu exista fisiere tracev3 in copia colectata; verificam celelalte jurnale.")
+        c.report["unified_decode"] = {"attempted": False, "reason": "no_trace_files"}
+        return
+    folder = c.out/"decoded"
+    folder.mkdir()
+    args = ["/usr/bin/log", "show", "--archive", str(archive), "--style", "syslog",
+            "--info", "--debug", "--predicate", PREDICATE]
+    row = {"argv": args, "source": "copied external Golden logarchive", "attempted": True,
+           "timeout_seconds": 120, "output_limit_bytes": 32*MIB}
+    c.report["commands"].append(row)
+    c.report["unified_decode"] = row
+    out, err = folder/"golden-boot-services.log", folder/"log-show.stderr.txt"
+    start = time.monotonic()
+    with out.open("wb") as f, err.open("wb") as e:
+        proc = subprocess.Popen(args, stdout=f, stderr=e, start_new_session=True)
+        try:
+            while proc.poll() is None:
+                if time.monotonic()-start > 120 or out.stat().st_size+err.stat().st_size > 32*MIB:
+                    row["stopped_by_limit"] = True
+                    os.killpg(proc.pid, signal.SIGTERM)
+                    try: proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(proc.pid, signal.SIGKILL); proc.wait()
+                    break
+                c.pulse("Decodific jurnalele de pornire, grafica si retea din Golden Gate.")
+                time.sleep(0.2)
+        except BaseException:
+            if proc.poll() is None:
+                os.killpg(proc.pid, signal.SIGKILL); proc.wait()
+            raise
+    row.update(returncode=proc.returncode, elapsed_s=round(time.monotonic()-start, 2),
+               output_bytes=out.stat().st_size, stderr_bytes=err.stat().st_size)
+    if proc.returncode or row.get("stopped_by_limit"):
+        c.warning("Decodificarea unified nu este completa; fisierele brute colectate sunt pastrate.")
+    network = re.compile(r"configd|networkd|airportd|wifid|mDNSResponder|DHCP|Ethernet|IO80211|Skywalk|AppleBCM|AirPort", re.I)
+    critical = re.compile(r"HaoExec|IntelCommpage|libhao|WindowServer|loginwindow|Setup.?Assistant|kernelmanager|dyld|panic|fault|crash|failed|failure|couldn.t|missing|denied|thunk|async|IOKit|AuxKC", re.I)
+    with out.open("r", errors="replace") as src, (folder/"network.log").open("w") as n, (folder/"critical.log").open("w") as k:
+        nb = kb = 0
+        for line in src:
+            if nb < 8*MIB and network.search(line): n.write(line); nb += len(line.encode())
+            if kb < 12*MIB and critical.search(line): k.write(line); kb += len(line.encode())
+
+
+def collect_host_context(c):
+    # Host observations are deliberately labelled; they are not the failed boot.
+    c.capture(["/usr/bin/sw_vers"], save="host-tahoe/sw_vers.txt", required=False)
+    c.capture(["/usr/sbin/sysctl", "hw.model", "machdep.cpu.brand_string", "kern.boottime"],
+              save="host-tahoe/model-and-boot.txt", required=False)
+    c.capture(["/usr/sbin/system_profiler", "SPDisplaysDataType", "-json"],
+              save="host-tahoe/working-displays.json", timeout=35, required=False)
+    c.capture(["/sbin/ifconfig", "-a"], save="host-tahoe/working-network.txt", required=False)
+    nvram = c.plist(["/usr/sbin/nvram", "-xp"], required=False)
+    wanted = {k:v for k,v in nvram.items() if k in ("boot-args", "csr-active-config", "panic-info",
+              "aapl,panic-info", "boot-log", "opencore-version") or k.endswith(":panic-info")}
+    (c.out/"host-tahoe/selected-nvram.plist").write_bytes(plistlib.dumps(wanted))
+    # A subsequent Tahoe boot can import a previous kernel panic from NVRAM.
+    host_data = Path("/System/Volumes/Data")
+    if not host_data.is_dir():
+        host_data = Path("/")
+    rows = c.inventory(host_data, "Library/Logs/DiagnosticReports", max_depth=2, max_files=5000)
+    picked = [r for r in rows if r["mtime"] > time.time()-86400 and
+              ("panic" in PurePosixPath(r["relative"]).name.lower()
+               or PurePosixPath(r["relative"]).name.lower().startswith("kernel"))]
+    for row in picked[:8]:
+        c.copy(host_data, row["relative"], c.out/"host-tahoe/recent-panic-reports"/PurePosixPath(row["relative"]).name, limit=8*MIB)
+
+
+def summarize(c):
+    raw = c.report.get("unified_store", {})
+    dec = c.report.get("unified_decode", {})
+    lines = ["HAO / MacBookPro9,1 - prima pornire Golden Gate", "",
+             "Colectie din System/Data identificate dupa UUID-urile imaginii pasului 13.",
+             "Simptom raportat: bara oprita ~2/3; cursor vazut temporar; Caps Lock raspunde; fara ping.",
+             "Cauza blocajului: NEDETERMINATA. Acesta este un pachet de probe, nu o reparatie.",
+             "Componentele ABI externe Hao erau incomplete in manifestul imaginii construite.",
+             "",
+             "Fisierele host-tahoe apartin sistemului de lucru curent; nu sunt jurnalul bootului Golden.",
+             "Fisierele files/golden-* si Golden-firstboot.logarchive provin din discul Golden Gate.",
+             "Lipsa unui fisier/jurnal nu demonstreaza ca un driver sau proces nu a pornit.",
+             "",
+             "Fisiere unified gasite/copiate: %s / %s" % (raw.get("files_found", 0), raw.get("files_copied", 0)),
+             "Tracev3 copiate: %s" % raw.get("trace_files_copied", 0),
+             "Decodificare: %s" % json.dumps(dec, ensure_ascii=False),
+             "", "Erori: " + str(len(c.report["errors"])),
+             *c.report["errors"], "", "Observatii: " + str(len(c.report["warnings"])),
+             *c.report["warnings"]]
+    (c.out/"CITESTE-MA.txt").write_text("\n".join(lines)+"\n")
+
+
+def create_zip(c):
+    raw_bytes = c.report.get("unified_store", {}).get("bytes_copied", 0)
+    decode = c.report.get("unified_decode", {})
+    decode_incomplete = (not decode.get("attempted") or decode.get("returncode") != 0
+                         or decode.get("stopped_by_limit") or not decode.get("output_bytes"))
+    include_raw = raw_bytes <= RAW_ZIP_LIMIT or decode_incomplete
+    c.report["raw_logs_in_main_zip"] = include_raw
+    c.report["raw_local_path"] = str(c.out/"Golden-firstboot.logarchive")
+    if not include_raw:
+        c.warning("Arhiva unified depaseste 160 MiB; copia bruta ramane in folderul de diagnostic. ZIP-ul include jurnalele decodificate si inventarul.")
+    c.report["finished_at"] = dt.datetime.now().astimezone().isoformat()
+    summarize(c)
+    json_write(c.out/"report.json", c.report)
+    dest = c.out.with_suffix(".zip")
+    with zipfile.ZipFile(dest, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for current, dirs, names in os.walk(c.out, followlinks=False):
+            current = Path(current)
+            dirs[:] = [d for d in dirs if d != "_mounts" and not (current/d).is_symlink()
+                       and (include_raw or d != "Golden-firstboot.logarchive")]
+            for name in names:
+                p = current/name
+                if p.is_symlink() or not p.is_file(): continue
+                z.write(p, p.relative_to(c.out.parent))
+                c.pulse("Pregatesc arhiva de diagnostic.")
+    return dest
+
+
+def hand_back(out, archive, uid, gid):
+    # Never traverse _mounts: a failed unmount must not lead to chown on Golden.
+    for current, dirs, files in os.walk(out, followlinks=False):
+        current = Path(current)
+        dirs[:] = [d for d in dirs if d != "_mounts" and not (current/d).is_symlink()]
+        os.chown(current, uid, gid, follow_symlinks=False)
+        for name in files:
+            p = current/name
+            if not p.is_symlink(): os.chown(p, uid, gid, follow_symlinks=False)
+    if archive and archive.exists(): os.chown(archive, uid, gid)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if sys.platform != "darwin":
+        say("Acest colector se ruleaza pe MacBook din Tahoe, cu discul Golden Gate conectat.")
+        return 2
+    if os.geteuid() != 0:
+        if args.worker:
+            say("Executia privilegiata nu a reusit."); return 2
+        say("Solicit acces administrator pentru citirea jurnalelor protejate. Introdu parola in Terminal.")
+        os.execv("/usr/bin/sudo", ["sudo", "--", sys.executable, "-I", str(Path(__file__).resolve()), "--worker"])
+    uid = int(os.environ.get("SUDO_UID", "0"))
+    if uid <= 0:
+        say("Porneste comanda din contul tau normal; scriptul solicita singur sudo."); return 2
+    user = pwd.getpwuid(uid)
+    gid = user.pw_gid
+    desktop = Path(user.pw_dir)/"Desktop"
+    if not desktop.is_dir():
+        raise RuntimeError("Desktop indisponibil: " + str(desktop))
+    os.umask(0o077)
+    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    out = Path(tempfile.mkdtemp(prefix="HAO-mbp91-step14-logs-"+stamp+"-", dir=desktop))
+    c = Collector(out)
+    archive = None
+    try:
+        c.copy(Path(__file__).parent, Path(__file__).name, out/"collector.py", limit=2*MIB)
+        say("1/5 Identific System si Data Golden Gate dupa UUID, pe discul extern.")
+        roots, target = check_target(c)
+        say("2/5 Extrag rapoartele de crash, Hao, configuratia si starea serviciilor.")
+        collect_files(c, roots, target)
+        collect_host_context(c)
+        say("3/5 Copiez jurnalele unified si tabelele lor de decodificare.")
+        raw, traces = collect_unified(c, roots["Data"])
+        say("4/5 Extrag evenimentele de pornire, grafica si retea din copia Golden Gate.")
+        decode_unified(c, raw, traces)
+        c.report["collection_complete"] = True
+    except KeyboardInterrupt:
+        c.report["errors"].append("Colectare intrerupta de utilizator; se pastreaza probele obtinute.")
+    except Exception as e:
+        c.report["errors"].append(str(e))
+        (out/"collector-error.txt").write_text(traceback.format_exc())
+        say("    Observatie: " + str(e))
+    finally:
+        c.unmount_created()
+        say("5/5 Salvez raportul si arhiva pentru analiza.")
+        try:
+            archive = create_zip(c)
+        finally:
+            hand_back(out, archive, uid, gid)
+    say("")
+    say("Colectare incheiata: " + ("DA" if c.report["collection_complete"] else "PARTIALA; vezi raportul"))
+    say("Cauza blocajului: urmeaza analiza jurnalelor.")
+    say("Arhiva de trimis: " + str(archive))
+    say("Folder cu probele locale: " + str(out))
+    return 0 if c.report["collection_complete"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

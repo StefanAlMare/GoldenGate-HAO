@@ -26,3 +26,5 @@ Initial construction used HAO `6bd75aab112d1078acd8e75180eb510672461365` and mac
 Archived files are documentary. Copies of sources that identified physical drives use test UUIDs and identifiers. Step 13 write target is marked `diskNECONFIGURAT`. The two hashes differ where local values were replaced. Apple inputs, full logs, disk images and captures remain in the private source archive.
 
 **11 December source reconciliation:** [Steps 2–4 crosswalk, recovered intermediate sources, original Step 4 constructor and reproducibility guide](steps-2-4-recovered/README.md). [Step 16 observer source and scratch-build guide](probe-16-19/step16-recovered/README.md). Historical only; no new boot or deployment acceptance.
+
+[Steps 14–15 collector source and first-boot diagnostic receipts](steps-14-15-recovered/README.md): Step 14 collected logs, root cause remained undetermined; Step 15 installation reported, no observation captured. Historical source and evidence only.

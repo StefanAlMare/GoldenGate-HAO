@@ -26,3 +26,5 @@ Construcția inițială a folosit HAO `6bd75aab112d1078acd8e75180eb510672461365`
 Fișierele arhivate au rol documentar. În sursele care identificau unitățile fizice, copiile folosesc UUID-uri și identificatori de test. La etapa 13 destinația fizică a scrierii este marcată `diskNECONFIGURAT`. Cele două amprente diferă acolo unde s-au înlocuit valori locale. Intrările Apple, jurnalele integrale, imaginile de disc și capturile rămân în arhiva privată de origine.
 
 **11 decembrie — reconciliere surse:** [Corespondențe Step 2–4, surse intermediare recuperate, constructor Step 4 original și ghid de reproducere](steps-2-4-recovered/README.ro.md). [Sursa observatorului Step 16 și ghid de compilare izolată](probe-16-19/step16-recovered/README.ro.md). Doar istoric; fără acceptanță nouă de boot sau instalare.
+
+[Etapele 14–15, sursa colectorului și bonurile de diagnostic al primei porniri](steps-14-15-recovered/README.ro.md): Step 14 a colectat logurile, cauza nedeterminată; Step 15 a raportat instalarea, fără observații capturate. Doar sursă și dovezi istorice.
