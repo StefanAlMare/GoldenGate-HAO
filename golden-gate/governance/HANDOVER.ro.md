@@ -102,3 +102,7 @@ Continuă către următoarea acțiune executabilă. Nu transforma documentarea s
 | Bon publicare | Commit anterior/nou sau motiv lipsă schimbări/blocaj; căi modificate; paritate bilingvă, referințe/numărători, concordanță text–grafică; verificarea obiectelor Git ale bannerelor originale |
 
 Aplică regula permanentă din 10 decembrie din [Arhitectură](ARCHITECTURE.ro.md). Starea publicării și calificarea fizică sunt distincte.
+
+## Delta funcțională obligatorie la fiecare handover Installer (11 decembrie 2026)
+
+Completează acest handover existent, fără ritual suplimentar. Pentru fiecare rețetă/purtător activ schimbat: revizia efectivă veche/nouă și readback instalat, sursa/delta ordonată și dependențele sau derivarea legală, compilator/SDK/comandă/rezultat, dovezi funcționale/de regresie delimitate și limite, integrare și revenire. Referă dovezile PASS neschimbate; listează separat candidații retrași/înlocuiți și schimbările instalate necalificate. Current Golden reconciliază imediat [ACTIVE-BASELINES](../source-closure/ACTIVE-BASELINES.json), SOURCE-CLOSURE și instrucțiunile publice de construire/utilizare afectate, verificând commitul. Avansează referința acceptată doar după calificare. Nu recolta originale istorice decât dacă sunt necesare unui producător activ.

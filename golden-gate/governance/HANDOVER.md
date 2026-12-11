@@ -102,3 +102,7 @@ Keep working toward the next executable action. Do not use documentation or a fu
 | Publication receipt | Previous/new commit or no-change/blocked reason; changed paths; bilingual parity, references/counts, text/graphic consistency; original hero blob checks |
 
 Follow the permanent 10 December rule in [Architecture](ARCHITECTURE.md). Publication status and physical qualification are separate.
+
+## Required functional delta with every Installer handover (11 December 2026)
+
+Extend this existing handover, not a second reporting ritual. For each changed active recipe/carrier include actual old/new revision and installed readback, exact ordered source/delta and dependencies or lawful derivation, compiler/SDK/build command/result, scoped functional/regression evidence and limits, integration and rollback. Reference passing unchanged evidence; list withdrawn/superseded candidates and any unqualified installed changes separately. Current Golden immediately reconciles [ACTIVE-BASELINES](../source-closure/ACTIVE-BASELINES.json), SOURCE-CLOSURE and affected public build/use instructions and verifies the commit. Advance the accepted reference only after qualification. Do not recollect historical originals unless required by an active producer.
