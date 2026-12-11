@@ -1,0 +1,1 @@
+../../../../../s3-k1g-source/sources/etapa2/adapter-s3/gl_tsd_pin.h

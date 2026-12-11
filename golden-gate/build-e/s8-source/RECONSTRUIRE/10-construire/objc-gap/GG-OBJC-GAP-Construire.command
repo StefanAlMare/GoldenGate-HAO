@@ -1,0 +1,1 @@
+../../../../r6e-source/export/scripts/spotlight/GG-OBJC-GAP-Construire.command

@@ -2,6 +2,8 @@
 
 [Step-by-step build](../BUILD-GUIDE.md) — sources, requirements, commands, outputs and limits.
 
+[MBP9,1 S8 source and artifacts](../build-e/s8-source/STATUS.md). The seven recorded S8 binaries and independent L6 source-tree replay are available. Cryptex producer inputs, independent macOS binary rebuilds and recovery qualification remain open.
+
 
 [Română](README.ro.md) · [R4 source export](../build-e/r4-source/README.md) · [Technical index](../TECHNICAL-INDEX.md)
 

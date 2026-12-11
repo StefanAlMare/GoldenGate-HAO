@@ -2,6 +2,8 @@
 
 [Română](ISSUES.ro.md) · [JSON](ISSUES.json) · [Patch registry](../patch-registry/PATCHES.md) · [R6E](../build-e/CHECKPOINT-20261209-R6E.md)
 
+[MBP9,1 S8 intake](../build-e/s8-source/STATUS.md) records 72 issues in the platform register. Finder GG-ISS-070 and the Find My and modelmanagerd jetsam investigation remain open.
+
 **10 December 2026 · MBP9,1 · 26B131 · S3 / K1g**
 
 MBP9,1 and common register: 87 entries, 31 scoped closures, 2 closed without patch. Not a compatibility percentage.

@@ -1,0 +1,397 @@
+{
+  "scope": "Historical comparison available at intake, not complete §5b closure",
+  "as_of": "2026-12-11",
+  "pre_06_recipe_plan_reported_sha256": "1b8277289091f3a3b5cb2a65a08269e509715ea645128755b297796c2f38a7cd",
+  "recipe_plan_rows": [
+    {
+      "nr": 1,
+      "record": {
+        "nr": 1,
+        "reteta": "darwin27-kernel",
+        "etapa": "oclp-hook",
+        "scop": "KERNEL, SYSTEM, PREBOOT",
+        "dispozitie_R5": "CANDIDATE_KC_REGENERATE",
+        "reconciliere_90FEAB55": "FUNDAȚIE E0 — aplicat la asamblare (R8–R13); E pornește. Nu e patch activ GG; artefact regenerabil la update."
+      }
+    },
+    {
+      "nr": 2,
+      "record": {
+        "nr": 2,
+        "reteta": "golden-gate-userspace",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM, CRYPTEX, PREBOOT",
+        "dispozitie_R5": "CANDIDATE_CRYPTEX_REGENERATE",
+        "reconciliere_90FEAB55": "FUNDAȚIE E0 — Cryptex OS/App regenerat (R8). Verificat neschimbat la fiecare tranzacție."
+      }
+    },
+    {
+      "nr": 3,
+      "record": {
+        "nr": 3,
+        "reteta": "golden-gate-wifi-compat",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "OMIT_OCLP_WIRELESS_WRAPPERS",
+        "reconciliere_90FEAB55": "OMIS. Wi-Fi a mers prin HAOWiFiBridge (kext, EFI) — dezactivat de Alex. Modul wifi-bcm4331: fără rețetă activă."
+      }
+    },
+    {
+      "nr": 4,
+      "record": {
+        "nr": 4,
+        "reteta": "golden-gate-model-gates-mbp92",
+        "etapa": "oclp-hook",
+        "scop": "CRYPTEX",
+        "dispozitie_R5": "OMIT_WRONG_TARGET",
+        "reconciliere_90FEAB55": "OMIS (alt model, MBP9,2)."
+      }
+    },
+    {
+      "nr": 5,
+      "record": {
+        "nr": 5,
+        "reteta": "hao-runtime",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM, CRYPTEX",
+        "dispozitie_R5": "CANDIDATE_NEW_PAYLOAD",
+        "reconciliere_90FEAB55": "ACTIV ca bază → astăzi GG-CORE-HAO-RUNTIME-BASE f3abab48 + rețetele GG-CORE-*."
+      }
+    },
+    {
+      "nr": 6,
+      "record": {
+        "nr": 6,
+        "reteta": "golden-gate-dyld-internal",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_LOADER_POLICY_REVIEW",
+        "reconciliere_90FEAB55": "NEAPLICAT (HOLD). Nu se activează: slăbește politica loaderului."
+      }
+    },
+    {
+      "nr": 7,
+      "record": {
+        "nr": 7,
+        "reteta": "golden-gate-launchd-warm",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "CANDIDATE_SOURCE_PRECHECK",
+        "reconciliere_90FEAB55": "NEDOVEDIT pe țintă. De verificat dacă joburile modificate există în 90FEAB55."
+      }
+    },
+    {
+      "nr": 8,
+      "record": {
+        "nr": 8,
+        "reteta": "golden-gate-av1-encoder-x86",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "CANDIDATE_SOURCE_PRECHECK",
+        "reconciliere_90FEAB55": "NEDOVEDIT. Relevant pentru profil (Ivy Bridge fără AVX2) — modul cpu-ivybridge."
+      }
+    },
+    {
+      "nr": 9,
+      "record": {
+        "nr": 9,
+        "reteta": "golden-gate-metal-libraries",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_PSP_COLLISION (2)",
+        "reconciliere_90FEAB55": "NEAPLICAT. 10 metallib + iCBE din C diferă pe E (P4). Direcția: rută HAO, fără drivere PSP."
+      }
+    },
+    {
+      "nr": 10,
+      "record": {
+        "nr": 10,
+        "reteta": "golden-gate-hello",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_METAL_FRONTEND_BASE",
+        "reconciliere_90FEAB55": "NEAPLICAT."
+      }
+    },
+    {
+      "nr": 11,
+      "record": {
+        "nr": 11,
+        "reteta": "golden-gate-windowserver-filter",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_GRAPHICS_DEPENDENCY_REVIEW",
+        "reconciliere_90FEAB55": "NEAPLICAT."
+      }
+    },
+    {
+      "nr": 12,
+      "record": {
+        "nr": 12,
+        "reteta": "golden-gate-corespotlight-compat",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "CANDIDATE_SOURCE_PRECHECK",
+        "reconciliere_90FEAB55": "NEAPLICAT pe țintă (08.12: corespotlightd/managedcorespotlightd cad exact pe defectul pe care îl repară, GG-ISS-046 A). Forma rețetei (LC_LOAD_DYLIB în binarele Apple + resemnare ad hoc) NU se aplică: atinge binare Apple. Funcția trece în GG-HAO-X86-OBJC-GAP (strat HAO, sistemic)."
+      }
+    },
+    {
+      "nr": 13,
+      "record": {
+        "nr": 13,
+        "reteta": "metalold-selectors",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_PSP_COLLISION (1)",
+        "reconciliere_90FEAB55": "NEAPLICAT. Funcția (ColorRamps) reimplementată fără driver: GG-LEGACY-METAL-WEATHER (K1d/K1e)."
+      }
+    },
+    {
+      "nr": 14,
+      "record": {
+        "nr": 14,
+        "reteta": "golden-gate-metal-framebuffer",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_PSP_COLLISION (1)",
+        "reconciliere_90FEAB55": "NEAPLICAT pe driver. Echivalent HAO probabil: libmetal-framebuffer + K1c în /usr/lib/hao (IPOTEZĂ de corespondență)."
+      }
+    },
+    {
+      "nr": 15,
+      "record": {
+        "nr": 15,
+        "reteta": "golden-gate-metal-argbuf",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_PSP_COLLISION (4)",
+        "reconciliere_90FEAB55": "NEAPLICAT (libargbuf lipsește pe E, P4)."
+      }
+    },
+    {
+      "nr": 16,
+      "record": {
+        "nr": 16,
+        "reteta": "golden-gate-hd4000-planes",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_PSP_COLLISION (1)",
+        "reconciliere_90FEAB55": "NEAPLICAT. Modul gpu-intel-hd4000: fără rețetă activă proprie."
+      }
+    },
+    {
+      "nr": 17,
+      "record": {
+        "nr": 17,
+        "reteta": "metal-compiler-compat",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_PSP_COLLISION (1)",
+        "reconciliere_90FEAB55": "NEAPLICAT. Legat istoric de GG-ISS-023 (SecurityAgent, erori compilare Metal); GG-SECAGENT-R1 (08.12): cauza probabilă e armarea Kepler absentă în procesul nativ, nu compilatorul ⇒ #17 NU e necesar pentru ISS-023."
+      }
+    },
+    {
+      "nr": 18,
+      "record": {
+        "nr": 18,
+        "reteta": "golden-gate-live-text-shared",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "HOLD_GRAPHICS_DEPENDENCY_REVIEW",
+        "reconciliere_90FEAB55": "NEAPLICAT."
+      }
+    },
+    {
+      "nr": 19,
+      "record": {
+        "nr": 19,
+        "reteta": "golden-gate-native-identities",
+        "etapa": "oclp-hook",
+        "scop": "SYSTEM",
+        "dispozitie_R5": "CANDIDATE_REGENERATE",
+        "reconciliere_90FEAB55": "FUNDAȚIE E0 — stub-uri/identități regenerate (962, 0 diferențe la R2). Artefact generat, nu patch."
+      }
+    },
+    {
+      "nr": 20,
+      "record": {
+        "nr": 20,
+        "reteta": "opencore-mbp92",
+        "etapa": "post",
+        "scop": "EFI",
+        "dispozitie_R5": "OMIT_WRONG_TARGET",
+        "reconciliere_90FEAB55": "OMIS."
+      }
+    },
+    {
+      "nr": 21,
+      "record": {
+        "nr": 21,
+        "reteta": "hao-opencore",
+        "etapa": "post",
+        "scop": "EFI, KC_BINDING",
+        "dispozitie_R5": "HOLD_EFI_OWNER",
+        "reconciliere_90FEAB55": "DOMENIUL PROPRIETARULUI (EFI). Nu se contabilizează."
+      }
+    },
+    {
+      "nr": 22,
+      "record": {
+        "nr": 22,
+        "reteta": "golden-gate-live-text-service",
+        "etapa": "post",
+        "scop": "EFI",
+        "dispozitie_R5": "HOLD_EFI_OWNER",
+        "reconciliere_90FEAB55": "DOMENIUL PROPRIETARULUI (EFI)."
+      }
+    },
+    {
+      "nr": 23,
+      "record": {
+        "nr": 23,
+        "reteta": "golden-gate-user-seed",
+        "etapa": "post",
+        "scop": "DATA",
+        "dispozitie_R5": "OMIT_OPTIONAL_SEEDS",
+        "reconciliere_90FEAB55": "OMIS (cache/seed)."
+      }
+    },
+    {
+      "nr": 24,
+      "record": {
+        "nr": 24,
+        "reteta": "golden-gate-user-template",
+        "etapa": "post",
+        "scop": "DATA",
+        "dispozitie_R5": "OMIT_OPTIONAL_SEEDS",
+        "reconciliere_90FEAB55": "OMIS."
+      }
+    },
+    {
+      "nr": 25,
+      "record": {
+        "nr": 25,
+        "reteta": "golden-gate-font-registry",
+        "etapa": "post",
+        "scop": "DATA",
+        "dispozitie_R5": "OMIT_OPTIONAL_SEEDS",
+        "reconciliere_90FEAB55": "OMIS (cache)."
+      }
+    },
+    {
+      "nr": 26,
+      "record": {
+        "nr": 26,
+        "reteta": "golden-gate-shader-caches",
+        "etapa": "post",
+        "scop": "DATA",
+        "dispozitie_R5": "OMIT_OPTIONAL_SEEDS",
+        "reconciliere_90FEAB55": "OMIS (cache)."
+      }
+    },
+    {
+      "nr": 27,
+      "record": {
+        "nr": 27,
+        "reteta": "golden-gate-icon-caches",
+        "etapa": "post",
+        "scop": "DATA",
+        "dispozitie_R5": "OMIT_OPTIONAL_SEEDS",
+        "reconciliere_90FEAB55": "OMIS (cache)."
+      }
+    },
+    {
+      "nr": 28,
+      "record": {
+        "nr": 28,
+        "reteta": "golden-gate-update-policy",
+        "etapa": "post",
+        "scop": "DATA",
+        "dispozitie_R5": "HOLD_DATA_POLICY_REVIEW",
+        "reconciliere_90FEAB55": "NEAPLICAT."
+      }
+    },
+    {
+      "nr": 29,
+      "record": {
+        "nr": 29,
+        "reteta": "golden-gate-deep-sleep-off",
+        "etapa": "post",
+        "scop": "DATA",
+        "dispozitie_R5": "HOLD_DATA_POLICY_REVIEW",
+        "reconciliere_90FEAB55": "NEAPLICAT (de reevaluat în modulul power/SMC)."
+      }
+    },
+    {
+      "nr": 30,
+      "record": {
+        "nr": 30,
+        "reteta": "golden-gate-unsupported-daemons",
+        "etapa": "post",
+        "scop": "DATA",
+        "dispozitie_R5": "CANDIDATE_DATA_PRECHECK",
+        "reconciliere_90FEAB55": "NEDOVEDIT pe țintă."
+      }
+    },
+    {
+      "nr": 31,
+      "record": {
+        "nr": 31,
+        "reteta": "hao-command",
+        "etapa": "post",
+        "scop": "DATA",
+        "dispozitie_R5": "CANDIDATE_SOURCE_PRECHECK",
+        "reconciliere_90FEAB55": "NEDOVEDIT pe țintă (CLI HAO pe Data)."
+      }
+    }
+  ],
+  "covered": [
+    "K1/K1c IconServices/graphics lineage; K1h",
+    "HAO definitions v4; prior v2/v3 preserved as history",
+    "HAO runtime and toolchain base; existing recipe lineage"
+  ],
+  "active_uncounted": [
+    {
+      "id": "GG-DATA-NTFS-DA-GUARD",
+      "rev": "r3",
+      "evidence": "gg-ntfs-guard-r3 in S7 inventory reconciled to S8; installed 8 December, not pre-06 proof",
+      "counted": false
+    },
+    {
+      "id": "FAT/exFAT",
+      "rev": "r1",
+      "evidence": "gg-fskit-f-r1 receipt in measured inventory; standalone pre-06 applicability not proved",
+      "counted": false
+    }
+  ],
+  "withdrawn_or_superseded": [
+    "Earlier K1/K1b and g2/archive generations superseded",
+    "definitions v2/v3 superseded by v4",
+    "IF full-set and three-unit boot-loop attempts withdrawn",
+    "IconServices cache reset is not a permanent patch",
+    "Omitted/held recipes are not active"
+  ],
+  "unproved": [
+    {
+      "nr": 7,
+      "name": "golden-gate-launchd-warm"
+    },
+    {
+      "nr": 8,
+      "name": "golden-gate-av1-encoder-x86"
+    },
+    {
+      "nr": 30,
+      "name": "golden-gate-unsupported-daemons"
+    },
+    {
+      "nr": 31,
+      "name": "hao-command"
+    }
+  ],
+  "original_historical_inputs_missing": [
+    "Original Recipe-plan and complete dated 4–8 December handovers not independently retrieved; R8 transcription used",
+    "No final active count inferred"
+  ],
+  "reported_s8_count": 51
+}

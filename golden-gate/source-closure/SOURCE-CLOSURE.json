@@ -700,6 +700,25 @@
       "closure_complete": false,
       "aliases": "../build-e/reproduction/R2-ALIASES.json",
       "physical": "K1g installed, not accepted; Xcode Data relocation owner-confirmed; S4/L2 candidates only at 20:45"
+    },
+    "mbp91_r8_s8": {
+      "date": "2026-12-11",
+      "status": "PARTIAL_SOURCE_CLOSURE_READBACK_AND_ARTIFACTS_RECORDED",
+      "checkpoint": "golden-gate/build-e/s8-source/CURRENT-STATE.json",
+      "source_contract": "golden-gate/build-e/s8-source/RECONSTRUIRE/CONTRACTE.md",
+      "source_aliases": "golden-gate/build-e/s8-source/SOURCE-ALIASES.json",
+      "intake": "golden-gate/build-e/s8-source/PUBLICATION-INTAKE.json",
+      "artifacts": "golden-gate/build-e/s8-source/artifacts/INDEX.json",
+      "source_replay": {
+        "method": "git apply, using the same ordered pinned patches and tree digests as the shipped GNU-patch script",
+        "sha256": "9c35a9bb3520c504ac06931129d3ae6e724fabd81de85a1f6f96686155ad5ff3"
+      },
+      "independent_binary_build": false,
+      "unresolved": [
+        "Complete Cryptex producer and permitted local inputs",
+        "Independent rebuild of current macOS binaries and complete current rollback qualification",
+        "Historical audit before 2026-12-06 remains partial"
+      ]
     }
   },
   "mbp91_archive_reconciliation": {
@@ -855,9 +874,10 @@
     "priority": "Current active source and qualification closure; historical-only gaps nonblocking unless required by active producer",
     "mbp91_recorded_counted_recipes": 49,
     "core2_recorded_active_or_embedded_ids": 23,
-    "latest_mbp91_installed_delta_open": true,
+    "latest_mbp91_installed_delta_open": false,
     "core2_current_per_id_map_open": true,
     "complete": false,
-    "automatic_activation": false
+    "automatic_activation": false,
+    "mbp91_r8_s8_checkpoint": "golden-gate/build-e/s8-source/CURRENT-STATE.json"
   }
 }

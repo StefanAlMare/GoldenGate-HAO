@@ -1,0 +1,1 @@
+../../../../../s4-source/sources/etapa2/adapter-s4/compiler_guard.h

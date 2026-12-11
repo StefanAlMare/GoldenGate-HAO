@@ -1,0 +1,531 @@
+{
+  "schema": "GG-S8-CLAIM-EVIDENCE-1",
+  "scope": "Canonical R8 register projection, not independent per-patch qualification",
+  "hardware": {
+    "kind": "Apple Genuine",
+    "model": "MacBookPro9,1",
+    "board": "Mac-4B7AC7E43945597E",
+    "gpu": [
+      "8086:0166",
+      "10de:0fd5"
+    ],
+    "cpu": "Ivy Bridge",
+    "hackintosh": "not qualified by this checkpoint"
+  },
+  "versions": {
+    "macOS": "27.2.1 (26B131)",
+    "hao": "e0422273b6c78d35b065c903c2342cb3205b5286",
+    "patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+    "oclp": "b36abba",
+    "psp": "2.0.9",
+    "toolchain": "host Xcode 26.6 (17F113) SDK 26.5; target CLT SDK 27 reported"
+  },
+  "registry": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json",
+  "build_contract": "golden-gate/build-e/s8-source/RECONSTRUIRE/CONTRACTE.md",
+  "artifact_manifest": "golden-gate/build-e/s8-source/RECONSTRUIRE/MANIFEST-ACTIV.md",
+  "rollback": "golden-gate/build-e/s8-source/RECONSTRUIRE/ROLLBACK.md",
+  "records": [
+    {
+      "id": "GG-CORE-XCRUN-MAIN",
+      "rev": "r1",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "R3 01",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-DYLD-IMAGE-VERSIONS",
+      "rev": "r2",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "R3 01",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-ROUTED-DYLD",
+      "rev": "r2",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308 + identitatea r5h",
+      "counted": true,
+      "note": "R3 02",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-AGGSPI-ORDER",
+      "rev": "r1",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "R3 03",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-UNRESOLVED-DATA",
+      "rev": "r1",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "R3 04",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-SPAWN-ARMPREF",
+      "rev": "r1",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "R3 05",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-WS-CA-DISPLAY-GUARD",
+      "rev": "r2",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "ingress c79544cf",
+      "counted": true,
+      "note": "r2",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "rev": "G5-adapter-r1",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "adaptor S4 6fb542f6 (Cryptex 7cf929cb)",
+      "counted": true,
+      "note": "garda efectivă",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-IF-SWIFTUI-CC",
+      "rev": "r1",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "if/ 8 unități",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-IF-WEATHERKIT-STACKPACK",
+      "rev": "r1",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "if/ 1 unitate",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-UI-RTL-NARROWRET",
+      "rev": "r1",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "Data 26B131-4 577094c7",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-GENRES-BARE",
+      "rev": "r1",
+      "reported_class": "INSTALAT, REDUNDANT (de scos în S9)",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "patch 06; L7 = L6 fără 06 pregătit (GG-L7-Construire, oracolul GENRES decide)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-ERRBOX-XI",
+      "rev": "r1",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "17",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-I01-HAO-DEFINITIONS",
+      "rev": "r4 (R4)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "Data 26B131-4 577094c7",
+      "counted": true,
+      "note": "r4",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "rev": "r3",
+      "reported_class": "INSTALAT, REDUNDANT (de scos în S9)",
+      "carrier": "identitatea r5h 3e5e48fd",
+      "counted": true,
+      "note": "copia de rezervă din identitate: 0 armări în S8 (43 linii GG_E_R2_ARCHIVE, toate din adaptor)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-METAL-ABI-INGRESS",
+      "rev": "Scheduler-HAO (R4 + Cache-GPU + planificator clasic)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "ingress c79544cf",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-WEATHER",
+      "rev": "r2 (K1e)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "K1h d879e3c6",
+      "counted": true,
+      "note": "K1e",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-TEXGUARD",
+      "rev": "r1 (K1f-tg)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "K1h d879e3c6",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-GL-TSD-PIN",
+      "rev": "r5 PREGĂTIT 09.12 22:52 (S3: intrarea gărzii prin trie-ul libSystem.B; r4 din S2 INSTALAT dar INERT: libsystem_pthread vine de pe disc) || r4 CALIFICAT 09.12 13:24 (r3 retras 09.12: rescrierea r2 nu poate scrie din cache; r2 instalat în R6C/R6E, inert din cache; r1 și r1b retrase)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "adaptor S4 6fb542f6",
+      "counted": true,
+      "note": "r5",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-DSGUARD",
+      "rev": "r3 (K1f-ds3 710d3a9b, calificat privat); r2 = K1f-ds 0873c870 (înlocuit)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "K1h d879e3c6",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-CPUGUARD",
+      "rev": "r1 (K1f-ds4 a2a23150, calificat automat)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "K1h d879e3c6",
+      "counted": true,
+      "note": "r2",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-HAO-X86-OBJC-GAP",
+      "rev": "r0 (d8c87c04, UUID FF10E822)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libGGX86ObjCGap e047a436 + symptomsd 6acdb231 + legătura libGGGap",
+      "counted": true,
+      "note": "modificarea symptomsd: vezi §symptomsd (aprobare prin GO-ul S4, nu separată)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-BUFCOH",
+      "rev": "r1 (K1f-bc + ingress R4)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "K1h d879e3c6 + ingress c79544cf",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-KEPLER-ACTIVATION",
+      "rev": "r1 (K1)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "identitatea r5h + K1h d879e3c6",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-GFX-FB-LOWERER",
+      "rev": "r1 (lowerer D)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "lowerer 50d01dad",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-TOOLCHAIN-DATA",
+      "rev": "r2",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "Data",
+      "counted": true,
+      "note": "r2; ⌘B confirmat de Alex 10.12 20:32 (GG-S4-Lista-Unica-R2 rândul 37)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-HAO-ARM64-LS-SLICE",
+      "rev": "r2 cfe8ce60 ACTIV (aplicat 09.12 02:39, confirmat vizual de Alex ~02:47); r2b d6d62be4 + gg_root_install.sh 03abb5c7 = stratul root ACTIV (aplicat 09.12 03:00, 4 aplicații, verify-root PASS); ISTORIC: r1c b35a7811 ACTIV (aplicat cu r1b 34958906 la 08.12 19:54; r1 85cf765a refuzat 19:47 pe căile cu spații, rollback complet); r2 cfe8ce60 + gg_lsinv e7fcb58b dat 09.12 (toate pachetele văzute de macOS, Xcode-27.2 și proiecția lansatorului incluse; NEAPLICAT încă)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "Data",
+      "counted": true,
+      "note": "r1c + r2 + r2b root",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-METAL-ABI-NATIVE-EXPORTS",
+      "rev": "r1 (08.12 18:20); în R6D fără WithObserver",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "adaptor S4 6fb542f6",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-KEPLER-NATIVE-ADMIT",
+      "rev": "r1 (08.12, în adaptorul R6C)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "adaptor S4 6fb542f6",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-STUB-BINDER-QUIET",
+      "rev": "r1 (patch 07, 08.12 seara)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "07",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-CXXSTR-VEC",
+      "rev": "r1 (09.12 03:25: libhao 08 = doar src/cxxstr.c; patch GG-ETAPA2/libhao/08-CXXSTR-VEC-r1.patch 14ca3a53)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "08, ramura USDZ (decizie de retragere DESCHISĂ)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-CXX-TYPEINFO",
+      "rev": "r1 (09.12 13:58: libhao 09 = src/dsc.c, src/macho.c, src/runtime.c; antetele neschimbate; patch GG-ETAPA2/libhao/09-CXX-TYPEINFO-r1.patch d5cf2fdd; prima variantă 7e9e0959 nu compila, arhivată)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "09, ramura USDZ",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-SWIFT-LAYOUT-STATE",
+      "rev": "r1 (09.12 15:10: libhao 11 = src/swiftvalue/Recipe.c; antetele neschimbate; patch GG-ETAPA2/libhao/11-SWIFT-LAYOUT-STATE-r1.patch 56a6c236)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "11, ramura USDZ",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-USD-GUEST",
+      "rev": "r4 (09.12 15:45: libhao 10 = src/dsc.c, src/runtime.c; antetele neschimbate; patch GG-ETAPA2/libhao/10-USD-GUEST-r4.patch 1e4488cd; r3 c5edd76c arhivat: GG-ETAPA2/arhiva/10-USD-GUEST-r3.c5edd76c-doua-copii-native-si-oaspete.patch; r2 2e4945f3 arhivat: GG-ETAPA2/arhiva/10-USD-GUEST-r2.2e4945f3-inchiderea-in-orice-proces.patch; r1 46f06a53 arhivat: GG-ETAPA2/arhiva/10-USD-GUEST-r1.46f06a53-blocheaza-incarcarea.patch)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "10, ramura USDZ",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-OBJC-DATA-MASK",
+      "rev": "r1 (09.12 16:30: libhao 12 = src/objc.c; antetele neschimbate; patch GG-ETAPA2/libhao/12-OBJC-DATA-MASK-r1.patch cedcc836)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "12, ramura USDZ (corecție ObjC sistemică)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-DYLD-IMAGE-NOTIFY",
+      "rev": "r1 (09.12 16:30: libhao 13 = src/interpose.c, src/main.c; antetele neschimbate; patch GG-ETAPA2/libhao/13-DYLD-IMAGE-NOTIFY-r1.patch 4a451966)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "13, ramura USDZ",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-OBJC-BATCH-PREPARE",
+      "rev": "r1 (09.12 16:30: libhao 14 = src/objc.c, src/runtime.c; antetele neschimbate; patch GG-ETAPA2/libhao/14-OBJC-BATCH-PREPARE-r1.patch 063f1b6f)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "14, ramura USDZ (ObjC sistemic)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-DSC-TLV-TEMPLATE",
+      "rev": "r2 (09.12 19:05: libhao 15 = src/dsc.c, src/interpose.c; antetele neschimbate; patch GG-ETAPA2/libhao/15-DSC-TLV-TEMPLATE-r2.patch f24f92db; r1 4fc65608 retras)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "15 r2, ramura USDZ (TLV sistemic)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-GUEST-DLOPEN-PLACEMENT",
+      "rev": "r2 (09.12 20:55: libhao 16 = src/dsc.c + src/runtime.c; patch GG-ETAPA2/libhao/16-GUEST-DLOPEN-PLACEMENT-r2.patch 1d8d7acc, înlocuiește r1 dea1c193; pe S2fT+15: dsc.c c70d9469, runtime.c cac316da)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "16 r2, ramura USDZ (dlopen sistemic)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-GUEST-DLSYM-DEPENDENTS",
+      "rev": "r1 (09.12 21:21: libhao 18 = src/runtime.c; patch GG-ETAPA2/libhao/18-GUEST-DLSYM-DEPENDENTS-r1.patch e491740a; pe S2fT+15 r2+16 r2: runtime.c cac316da → 42665bc4)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "18, ramura USDZ (dlsym sistemic)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-DSC-A64-PAC-DECODE",
+      "rev": "r1 (10.12 00:43: libhao 19 = src/dsc.c a64_decode; patch GG-ETAPA2/libhao/19-DSC-A64-PAC-DECODE-r1.patch 62c550ec; pe L1+18 e333f4da)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "19, ramura USDZ (PAC sistemic)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-OBJC-SEL-BOUNDARY",
+      "rev": "r1 (10.12 00:43: libhao 20 = src/dsc.c, src/runtime.c, src/runtime.h, src/bridge.c; patch GG-ETAPA2/libhao/20-OBJC-SEL-BOUNDARY-r1.patch 01768c08; după 19)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "20, ramura USDZ",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-CORE-OBJC-IMP-EMPTY-TYPES",
+      "rev": "r1 (10.12 00:43: libhao 21 = src/objc.c, src/abi.c; patch GG-ETAPA2/libhao/21-OBJC-IMP-EMPTY-TYPES-r1.patch f8466977; după 20; arbore c3c11435)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "21, ramura USDZ",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-METAL-COMPILER-GUARD",
+      "rev": "r1 (10.12 01:30: adapter-s3/compiler_guard.h caa8cdbd, inclus din adapter.m 23a8c287)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "adaptor S4 6fb542f6",
+      "counted": true,
+      "note": "r1c",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LIVE-LIBSYSTEM",
+      "rev": "r2 (10.12 12:10: live_libsystem.h ff858fff + pthread_getspecific/setspecific; r1 b8729e77; inclus din compiler_guard.h 00c7457a (garda r1c), gl_tsd_pin.h 4e82d23e, demand.h 6dfa35c6)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "adaptor S4 6fb542f6",
+      "counted": true,
+      "note": "r2",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-METAL-ABI-DIAG-QUIET",
+      "rev": "r1 (10.12 01:30: adapter-s3/diag.h 508f1f46)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "adaptor S4 6fb542f6",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-TEXVIEW",
+      "rev": "r1 (10.12 15:40: GG-VREME-R4/K1g/WeatherRamp.m 9bd04032; în K1g = K1f-ds4 a2a23150 + K1g-a + K1g-b + 1 rând KeplerHAO.m 5a062c14)",
+      "reported_class": "INSTALAT, FOLOSIT (S9 doar cu proba Vremii)",
+      "carrier": "K1h d879e3c6",
+      "counted": true,
+      "note": "S8: 12 vederi generice făcute în Weather, 0 refuzate; scoaterea doar dacă hărțile rămân corecte fără el",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-ASTC",
+      "rev": "r2 (10.12 15:40: GG-VREME-R4/K1g/WeatherASTC.m 83a279db, peste K1e d9f2ae0f)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "K1h d879e3c6",
+      "counted": true,
+      "note": "r3",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-HAO-PLANWORD-GUARD",
+      "rev": "r1 (10.12 19:55: GG-ETAPA2/libhao/22-HAO-PLANWORD-GUARD-r1.patch 99ebb7c5; arbore c3c11435 + 22 = 63830ec8)",
+      "reported_class": "RETRAS",
+      "carrier": "nu mai e pe disc din S8",
+      "counted": false,
+      "note": "22/23; NU se reintroduce",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-HAO-STACKWORDS",
+      "rev": "r5 (11.12 10:00: GG-ETAPA2/libhao/24-HAO-STACKWORDS-r5.patch 0397f8ab; arbore L3 c8f7a2a5 + 24 r5 = 7f2886fa); r1 cf22ad1f, r2 e8cf2b02, r3 0d3c8839 și r4 ce93e43b retrase",
+      "reported_class": "RETRAS",
+      "carrier": "nu mai e pe disc din S8",
+      "counted": false,
+      "note": "patch 24 r5, înlocuit de STACKWORDS-L1 (26) în L6; rămâne recuperabil în S6/S7",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-HAO-STACKWORDS-L1",
+      "rev": "r1 (11.12 16:45: GG-ETAPA2/libhao/26-HAO-STACKWORDS-L1-r1.patch 59b5d58f; arbore L1 c3c11435 + 26 = 9c35a9bb)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "libhao L6 1758a308",
+      "counted": true,
+      "note": "26; acceptat în S8 (AirDrop iMac→MacBook SHA identic, 0 căderi sharingd)",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-HAO-LOWLIMIT-LAZY",
+      "rev": "r1 (11.12 12:30: GG-ETAPA2/libhao/25-HAO-LOWLIMIT-LAZY-r1.patch 062c4520; arbore L4 7f2886fa + 25 = 90ded1c4)",
+      "reported_class": "RETRAS",
+      "carrier": "nu mai e pe disc din S8 (era în S7, libhao 2b148d7e)",
+      "counted": false,
+      "note": "25; nu a reparat ISS-053; NU se reintroduce",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-LEGACY-METAL-AIR-AMPLIFICATION",
+      "rev": "r1 (10.12: GG-ETAPA2/adapter-s4/air_amplification.h 6f8f7015, inclus prin compiler_guard.h cef6f092 / adapter.m 411a914a; pagina = 4096)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "adaptor S4 6fb542f6",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    },
+    {
+      "id": "GG-XCODE-REAL-LOCATION",
+      "rev": "r1 (10.12 20:20: GG-ETAPA2/xcode-real/GG-Xcode-Mutare.command a3b2eb80)",
+      "reported_class": "INSTALAT + ACCEPTAT FIZIC",
+      "carrier": "Data",
+      "counted": true,
+      "note": "",
+      "source_build_evidence": "See matching ID in canonical registry, artifact and build contracts; individual source closure not yet attested."
+    }
+  ],
+  "additional_uncounted": [
+    {
+      "id": "GG-DATA-NTFS-DA-GUARD",
+      "rev": "r3",
+      "evidence": "gg-ntfs-guard-r3 in S7 inventory reconciled to S8; installed 8 December, not pre-06 proof",
+      "counted": false
+    },
+    {
+      "id": "FAT/exFAT",
+      "rev": "r1",
+      "evidence": "gg-fskit-f-r1 receipt in measured inventory; standalone pre-06 applicability not proved",
+      "counted": false
+    }
+  ],
+  "automatic_activation": false,
+  "independent_binary_rebuild": false
+}

@@ -31,14 +31,16 @@
         "../../build-e/r6e-source/README.md",
         "../../build-e/s3-k1g-source/README.md",
         "../../build-e/s4-source/CURRENT-STATE.json",
-        "../../source-closure/ACTIVE-BASELINES.json"
+        "../../source-closure/ACTIVE-BASELINES.json",
+        "../../build-e/s8-source/CURRENT-STATE.json",
+        "../../build-e/s8-source/MBP91/registry-current/GG-HW-PROFILE-APPLE-MacBookPro9,1-R1.json"
       ],
       "build": "26B131 / macOS 27.2.1",
-      "tested": "2026-12-10 17:55 EET — S3 scoped executor-reported acceptance; K1g installed, NOT_ACCEPTED",
-      "evidence_en": "S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camera indicator and Metal compiler recovered in observed window; Finder Network reappeared without patch. K1g installed but not accepted: dynamic Weather background missing at 17:15, reported AIR metadata rejection in legacy GeForce compiler. At the later 11 December owner observation, Weather is reported functional (dynamic background, mini-map, full map, dynamic precipitation); AirDrop TX works, RX open. Exact installed source delta pending.",
-      "evidence_ro": "S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicator verde și compilator Metal recuperate în fereastra observată; Finder Rețea reapărut fără patch. K1g instalat, dar neacceptat: fundal dinamic Vremea absent la 17:15, refuz raportat al metadatei AIR în compilatorul GeForce vechi. La observația ulterioară a proprietarului din 11 decembrie, Vremea este raportată funcțională (fundal dinamic, mini-hartă, hartă mare, precipitații dinamice); AirDrop TX funcțional, RX deschis. Delta exactă instalată restantă.",
-      "limits_en": "USDZ Placement-heap hardware limit; AirDrop RX, specific authentication/service checks, SwiftPM xcodebuild rc74 and coherent recovery remain open. Source intake exists; complete current source/build/installed readback and independent qualification remain open. No deployable certification.",
-      "limits_ro": "Limită hardware Placement heap USDZ; AirDrop RX, verificări punctuale autentificare/servicii, SwiftPM xcodebuild rc74 și recuperare coerentă deschise. Predarea surselor există; completarea surselor/buildului/readback-ului curent și calificarea independentă rămân deschise. Fără certificare instalabilă.",
+      "tested": "2026-12-11 — S8 recorded physical scope, 43 PASS / 1 FAIL / 0 NOT_VERIFIED",
+      "evidence_en": "S8 77A5E856: Weather passed; AirDrop RX passed with equal file SHA-256. AirDrop TX last passed in S6. Finder GG-ISS-070 is the single logged S8 failure.",
+      "evidence_ro": "S8 77A5E856: Vremea a trecut proba; recepția AirDrop a trecut cu SHA-256 identic. Transmiterea AirDrop a trecut ultima probă în S6. Finder GG-ISS-070 este singurul eșec consemnat în S8.",
+      "limits_en": "Finder GG-ISS-070, Find My and modelmanagerd jetsam, repeat AirDrop TX, SwiftPM xcodebuild rc74 and coherent recovery remain open. No deployable certification.",
+      "limits_ro": "Rămân deschise Finder GG-ISS-070, opririle jetsam Find My și modelmanagerd, repetarea transmiterii AirDrop, SwiftPM xcodebuild rc74 și recuperarea coerentă. Fără certificare instalabilă.",
       "rights_en": "Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.",
       "rights_ro": "Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.",
       "recipe_registry": "../../patch-registry/PATCHES.json",
@@ -83,8 +85,14 @@
         "as_of": "2026-12-10T20:45:00+02:00",
         "source": "../../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json"
       },
-      "latest_checkpoint": "../../build-e/CHECKPOINT-20261210-S3-K1g.md",
-      "current_functional_baseline": "../../source-closure/ACTIVE-BASELINES.json"
+      "latest_checkpoint": "../../build-e/s8-source/STATUS.md",
+      "current_functional_baseline": "../../source-closure/ACTIVE-BASELINES.json",
+      "previous_checkpoint": {
+        "status": "2026-12-10 17:55 EET — S3 scoped executor-reported acceptance; K1g installed, NOT_ACCEPTED",
+        "en": "S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camera indicator and Metal compiler recovered in observed window; Finder Network reappeared without patch. K1g installed but not accepted: dynamic Weather background missing at 17:15, reported AIR metadata rejection in legacy GeForce compiler. At the later 11 December owner observation, Weather is reported functional (dynamic background, mini-map, full map, dynamic precipitation); AirDrop TX works, RX open. Exact installed source delta pending.",
+        "ro": "S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicator verde și compilator Metal recuperate în fereastra observată; Finder Rețea reapărut fără patch. K1g instalat, dar neacceptat: fundal dinamic Vremea absent la 17:15, refuz raportat al metadatei AIR în compilatorul GeForce vechi. La observația ulterioară a proprietarului din 11 decembrie, Vremea este raportată funcțională (fundal dinamic, mini-hartă, hartă mare, precipitații dinamice); AirDrop TX funcțional, RX deschis. Delta exactă instalată restantă.",
+        "checkpoint": "../../build-e/CHECKPOINT-20261210-S3-K1g.md"
+      }
     },
     {
       "id": "GG-APPLE-MBP92",

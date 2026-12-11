@@ -2,6 +2,8 @@
 
 [Construire pas cu pas](../BUILD-GUIDE.ro.md) — surse, cerințe, comenzi, rezultate și limite.
 
+[Sursele și artefactele MBP9,1 S8](../build-e/s8-source/STATUS.ro.md). Sunt disponibile cele șapte binare consemnate în S8 și verificarea independentă a arborelui sursă L6. Intrările producătorului Cryptex, recompilarea independentă a binarelor macOS și calificarea revenirii rămân deschise.
+
 
 [English](README.md) · [Exportul R4](../build-e/r4-source/README.ro.md) · [Index tehnic](../TECHNICAL-INDEX.ro.md)
 

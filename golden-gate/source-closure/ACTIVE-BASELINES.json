@@ -20,9 +20,12 @@
         "latest_readback": false
       },
       "later_observation": {
-        "weather": "Owner confirms complete Weather functionality",
-        "airdrop": "Sending works; receiving open",
-        "exact_post_observation_snapshot_runtime_recipe_delta": "NOT_RECEIVED"
+        "reference": "golden-gate/build-e/s8-source/CURRENT-STATE.json",
+        "weather": "Complete Weather functionality confirmed in S8",
+        "airdrop": "RX confirmed in S8; TX last confirmed in S6",
+        "exact_post_observation_snapshot_runtime_recipe_delta": "S8_READBACK_RECEIVED",
+        "registry": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json",
+        "manifest": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-MANIFEST-MBP91-R1.json"
       },
       "counted_recipe_records": [
         {
@@ -736,8 +739,8 @@
         "S4/L2/r5h/OBJC-GAP r1"
       ],
       "open": [
-        "Latest installed System/Data/Cryptex/Preboot and accepted source delta after Weather; changed recipe IDs/revisions and current rollback.",
-        "Current source/build qualification gaps; AirDrop receive and SwiftPM xcodebuild rc74."
+        "Finder GG-ISS-070; Find My and modelmanagerd jetsam; repeat AirDrop TX on S8 or successor.",
+        "Filesystem registry reconciliation and independent source/build and recovery qualification; SwiftPM xcodebuild rc74."
       ],
       "functional_release_ready": false
     },

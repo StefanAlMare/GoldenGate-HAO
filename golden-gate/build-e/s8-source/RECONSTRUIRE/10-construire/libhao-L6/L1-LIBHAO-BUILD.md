@@ -1,0 +1,1 @@
+../../../../s3-k1g-source/build-contracts/L1-LIBHAO-BUILD.md

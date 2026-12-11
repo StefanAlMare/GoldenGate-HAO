@@ -2,6 +2,8 @@
 
 [English](ISSUES.md) · [JSON](ISSUES.json) · [Patch-uri](../patch-registry/PATCHES.ro.md) · [R6E](../build-e/CHECKPOINT-20261209-R6E.ro.md)
 
+[Checkpointul MBP9,1 S8](../build-e/s8-source/STATUS.ro.md) consemnează 72 de probleme în registrul platformei. Finder GG-ISS-070 și investigația opririlor jetsam Find My și modelmanagerd rămân deschise.
+
 **10 decembrie 2026 · MBP9,1 · 26B131 · S3 / K1g**
 
 Registrul MBP9,1 și probleme comune: 87 intrări, 31 închideri delimitate, 2 fără patch. Nu procent de compatibilitate.

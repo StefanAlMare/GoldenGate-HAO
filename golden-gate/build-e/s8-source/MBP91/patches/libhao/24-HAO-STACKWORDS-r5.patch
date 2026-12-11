@@ -1,0 +1,462 @@
+GG-HAO-STACKWORDS r5 (Golden Gate, Build E S6, GG-ISS-056; libhao L4 = L3 c8f7a2a5 + this patch; replaces r1-r4, never installed)
+Root cause of the sharingd crash on AirDrop receive (iMac -> MacBook): a guest call of a native Swift function whose
+stack arguments are plain 8-byte words (not packed) got the word copy of hao_native_call, which passes only the first
+16 guest stack words. SFAirDropReceive.AskRequest.init takes 32 (Strings, CGImageRef?, Sets, Data?): its last 16
+arguments were read from hao's own native frame (padding, the saved r15 = the initializer's own address, saved
+registers, the return address, native_step's locals with the shared plan unknown_import_sitepack). Those became the
+object words GG-HAO-PLANWORD-GUARD r1/r2 found inside guest values, and S5's crash: objc_retain of Sharing+0x1e4b90
+(the initializer's code) from swift_cvw_initWithCopy, 0.5 s after r2 had replaced the plan word in the same AskRequest.
+Upstream (lythka/hao-runtime d25585f) still copies 16 words there (swiftcc.c sitepack_scan "packed ? n : 0").
+Systemic: every guest -> native word copy of a Swift function now passes every word the call site stores and the
+callee's code reads (up to HAO_SITEPACK_MAX = 64), only where the site stores past 16 words (the callee's code is
+read only then): an UNKNOWN Swift function by its call site (swiftcc.c sitepack_scan: the plain word layout, kept as
+a flag bit, no layout slot; a tail call by its caller's call site), a typed native Swift function by its first
+saying call site, kept once per plan (runtime.c native_words; hao_plan.stackwords in the padding before sel).
+Async functions keep their own area, C/ObjC calls and shared static plans keep 16 (no change). The thunk rewriting
+of guest functions among stack arguments keeps its old extent.
+r2/r3 (after GG-L4-Construire r1: optimized code passed, -Onone failed as on L3): the call site's stores are read by one
+walk (sitepack_stores) for the layout and for the word count, and it also takes stores through an exact copy of sp
+(LLVM GlobalISel at -O0: `mov x9, sp; str x8, [x9, #off]`), which left -O0 stack arguments unseen, packed ones too
+(a pre-existing gap, also upstream); the walk ends at the frame record store (prologue saves are no arguments).
+Over all 206540 calls of sharingd the stores read differ from r1 only by those prologue saves (9840 calls) and by 5
+calls with stores through a copy of sp; no layout decision changes. r3 (after GG-L4-Construire r2: only the -O0 call of 20
+Strings failed): the frame record is STP x29, x30 only; -O0 code also stores x30 as an argument register when it
+runs out of others (`str x30, [x9, #0x60]`), which ended the r2 walk there. r4 (after GG-L4-Construire r3: the same -O0 call failed): -O0 code also spills the copy of sp to a stack slot and
+reloads it before the stores (`mov x1, sp; str x1, [sp, #0x508]; ... ldr x9, [sp, #0x508]; str x8, [x9, #0x50]`); the walk
+now carries a pending store through such a reload and spill. Checked with Swift 6.2.4 -Onone (Apple arm64 ABI): the
+4 fixture calls (40 Int, 20 String, the packed mix, the AskRequest-like init) read exactly; sharingd as r2.
+r5 (after GG-L4-Construire r4: the same -O0 call failed): in the -Onone binary compiled on the iMac the function that makes
+the call has variable-sized stack objects (unspecialized generics), so LLVM addresses its slots from the base pointer
+x19 and spills the copy of sp there (`mov x3, sp; str x3, [x19, #0x3f8]; ... ldr x9, [x19, #0x3f8]; str x8,
+[x9, #0x60]`); Embedded Swift (the r4 check) specializes every generic and has no such frames. The walk now reads
+slots from all three LLVM frame bases (sp, x29, x19) and drops a pending slot when x29 or x19 is redefined between.
+Checked on the iMac's own binaries (bin-20261211-043401): s-arm64-Onone, the 20-String call now reads 32 words
+(r4: 2), the only change among its 343 calls, the 4 fixture calls exact (32, 32, 36 packed, 27); s-arm64-O unchanged;
+every call of sharingd unchanged; clang -O0 with a variable-sized frame reproduces and passes the same pattern.
+One unified-log line "GG_HAO_STACKWORDS r5" per
+widened call site (first 64 per process).
+
+diff -ruN a/include/hao/bridge.h b/include/hao/bridge.h
+--- a/include/hao/bridge.h
++++ b/include/hao/bridge.h
+@@ -160,6 +160,9 @@
+                                        * (runtime.c hao_native_from_code) */
+     uint8_t swiftfn;                  /* 1: bound under a Swift mangled name (a guest function passed to it is a
+                                        * Swift function value); kept by every later plan of the address */
++    uint8_t stackwords;               /* GG-HAO-STACKWORDS r5: the guest stack words a word copy passes to this
++                                       * native Swift function (runtime.c native_words): 16, or up to 64 when its
++                                       * code reads more slots; 0 until its first call (in the padding before sel) */
+     uint64_t sel;                     /* HAO_BRS_OBJCIMP: the selector the method was found by */
+     uint64_t bsig;                    /* HAO_BRS_BLOCKSIG: the typing block's signature string when it lies in
+                                        * the shared cache (never freed), else 0 (hao_bridge_block_recheck) */
+diff -ruN a/include/hao/runtime.h b/include/hao/runtime.h
+--- a/include/hao/runtime.h
++++ b/include/hao/runtime.h
+@@ -229,6 +229,15 @@
+ {
+     return v - (uint64_t)(uintptr_t)hao_pw_static_lo < hao_pw_static_len;
+ }
++/* GG-HAO-STACKWORDS r5 (Build E S6, GG-ISS-056): the guest stack words a native call copies when nothing says
++ * how many (hao_native_call's fast path). A native function reading more slots got hao's own native frame for
++ * the rest: sharingd's SFAirDropReceive.AskRequest.init takes 32 stack words (Strings, CGImageRef?, Sets, Data?,
++ * all 8-byte, none packed), so its last 16 arguments were the padding, hao_native_call's saved registers (r15 =
++ * the initializer's own address), its return address and native_step's locals (the shared plan
++ * unknown_import_sitepack): the object words GG-HAO-PLANWORD-GUARD r1/r2 found inside guest values, and
++ * objc_retain of the initializer's code (S5, 11.12 02:10:22). swiftcc.c (the call site's layout) and runtime.c
++ * native_words (a typed Swift plan) now pass every word the callee reads, up to HAO_SITEPACK_MAX. */
++#define HAO_NATIVE_WORDS 16
+ static inline __attribute__((always_inline)) void hao_native_invoke(uint64_t fn, hao_cpu *cpu, uint64_t nstack)
+ {
+     if (__builtin_expect(__atomic_load_n(&hao_tsan_sync_end, __ATOMIC_RELAXED) != NULL, 0)) hao_tsan_native_call(fn, cpu, nstack);
+@@ -772,13 +781,19 @@
+  * (swiftcc.c; plan kind HAO_KIND_SITEPACK): the layout the guest call site
+  * returning to c->x[30] stored for its call of native, as hao_ifunit_stackpack
+  * gives one (at most HAO_SITEPACK_MAX entries, offsets past 255), or 0 when the
+- * word copy is right or unproven. */
++ * word copy is right or unproven. GG-HAO-STACKWORDS r5: also the plain word
++ * layout (offset 8k, width 8) of more than HAO_NATIVE_WORDS words, where the
++ * word copy would stop short of what the call site stores or the callee reads. */
+ #define HAO_SITEPACK_MAX 64
+ int hao_swift_sitepack(const hao_cpu *c, uint64_t native, uint16_t *off, uint8_t *width);
+ uint64_t hao_swift_float16_description(const char *name, void *constructor);
+ void *hao_swift_float16_array(void);
+ void hao_swift_note_dispatch_thunk(const char *gname, uint64_t native);
+ int hao_swift_callee_stack_slots(uint64_t native);   /* SysV stack arguments past x6, x7 its code reads; -1 not shown */
++/* GG-HAO-STACKWORDS r5: the guest stack words the word copy of this call (c: its registers, lr the guest call site)
++ * of a typed native Swift function passes: HAO_NATIVE_WORDS, or every word the call site stores and the callee reads
++ * when that is more (at most HAO_SITEPACK_MAX); -1 when this call does not say (a tail call) */
++int hao_swift_stack_words(const hao_cpu *c, uint64_t native);
+ /* interpose.c: a page the guest mapped or made executable itself (POSIX
+  * or Mach VM calls): arm64 code generated at run time, which hao does not run */
+ bool hao_guest_exec_mapped(uint64_t a);
+diff -ruN a/src/runtime.c b/src/runtime.c
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -743,6 +743,11 @@
+     if (kind == HAO_KIND_SITEPACK) n = hao_swift_sitepack(c, pc, off, w);
+     else if (kind == HAO_IF_KIND_STACKPACK && (n = hao_ifunit_stackpack(p->enc, o, w)) > 0)
+         for (int k = 0; k < n; k++) off[k] = o[k];
++    /* GG-HAO-STACKWORDS r5: the plain word layout hao_swift_sitepack gives past HAO_NATIVE_WORDS words is a word
++     * copy, whose words are rewritten as before (the slots the callee reads) */
++    bool plain = n > 0;
++    for (int k = 0; plain && k < n; k++) plain = off[k] == 8u * (unsigned)k && w[k] == 8;
++    if (plain) n = 0;
+     if (n > 0) {
+         for (int k = 0; k < n; k++) if (w[k] != 8) off[k] = 1;   /* 1: not a word, skipped */
+     } else {
+@@ -753,6 +758,25 @@
+     if (n > 0) hao_thunk_native_stack_swift(t, off, n, mask);
+ }
+ 
++/* GG-HAO-STACKWORDS r5 (hao/runtime.h HAO_NATIVE_WORDS): the guest stack words the word copy of a call of a typed
++ * native Swift function passes, found at its first call from a call site that says (swiftcc.c
++ * hao_swift_stack_words) and kept in its plan (an UNKNOWN one's call site gives them: hao_swift_sitepack). Not for
++ * an async function (its swifttailcc callee pops its own area) nor a shared static plan (nothing kept there). */
++__attribute__((noinline)) static uint64_t native_words_settle(const hao_cpu *c, uint64_t pc, const hao_plan *p)
++{
++    int n = hao_swift_stack_words(c, pc);
++    if (n < HAO_NATIVE_WORDS || n > HAO_SITEPACK_MAX) return HAO_NATIVE_WORDS;   /* not said by this call: asked again */
++    if (!hao_pw_static((uint64_t)(uintptr_t)p)) __atomic_store_n(&((hao_plan *)p)->stackwords, (uint8_t)n, __ATOMIC_RELAXED);
++    return (uint64_t)n;
++}
++static inline uint64_t native_words(const hao_cpu *c, uint64_t pc, const hao_plan *p)
++{
++    if (!p || !p->swiftfn || p->kind == HAO_KIND_SITEPACK || (p->flags & HAO_PLAN_SWIFTASYNC) ||
++        hao_pw_static((uint64_t)(uintptr_t)p)) return HAO_NATIVE_WORDS;
++    uint8_t w = __atomic_load_n(&p->stackwords, __ATOMIC_RELAXED);
++    return __builtin_expect(w != 0, 1) ? w : native_words_settle(c, pc, p);
++}
++
+ static inline void native_call(hao_cpu *c, uint64_t pc, const hao_plan *p)
+ {
+     char kind = p ? p->kind : 0;
+@@ -801,7 +825,7 @@
+     void *lent = p && (p->flags & HAO_PLAN_VIEWSELF) ? hao_swift_viewself_call(c, p->native) : NULL;
+     uint64_t self = c->x[20];
+     if (lent) c->x[20] = (uint64_t)(uintptr_t)lent;
+-    if (kind != HAO_KIND_SITEPACK || !native_call_stackpack(c, pc, p)) hao_native_invoke(pc, c, 16);
++    if (kind != HAO_KIND_SITEPACK || !native_call_stackpack(c, pc, p)) hao_native_invoke(pc, c, native_words(c, pc, p));
+     if (lent) { c->x[20] = self; free(lent); }
+     if (mapped) hao_swiftcall_after(c, mapped, pc);
+     if (genres_on) hao_swift_genres_result(c, &genres);
+diff -ruN a/src/swiftcc.c b/src/swiftcc.c
+--- a/src/swiftcc.c
++++ b/src/swiftcc.c
+@@ -46,6 +46,7 @@
+ #include <stddef.h>
+ #include "hao/x86args.h"
+ #include <dlfcn.h>
++#include <os/log.h>   /* GG-HAO-STACKWORDS */
+ #include <objc/runtime.h>
+ #include <mach-o/loader.h>
+ #include <pthread.h>
+@@ -3112,18 +3113,64 @@
+     return false;
+ }
+ 
+-/* The layout the stores of the call sequence ending at CALL give its stack arguments, as described
+- * above, or 0 (word copy); *why says why a packed-looking site was refused. */
+-static int sitepack_scan(uint64_t call, uint64_t native, uint16_t off[HAO_SITEPACK_MAX], uint8_t width[HAO_SITEPACK_MAX],
+-                         const char **why)
++/* GG-HAO-STACKWORDS r5: the stores of the call sequence ending at CALL to its stack-argument area, walked back from
++ * the call as described above (the same window and stops), in ST (at most CAP pieces: offset from the sp at the call,
++ * width, FP/SIMD, source register, instructions before the call), the window's instructions in WIN[1..*NWIN] when WIN
++ * is given; *END: how far (bytes from sp, below 8 * HAO_SITEPACK_MAX) they reach; *BAD: a store the area cannot be
++ * read from (stores overlapping, or a store to [sp, register]). The store nearest the call is the argument.
++ * Stores through an exact copy of sp count as stores to sp: unoptimized code (LLVM GlobalISel, -O0) places stack
++ * arguments as `mov x9, sp; str x8, [x9, #off]`, which left every such argument past the word copy unseen (and a
++ * packed layout too). Walking back, a store through another register (not x29, x30) waits for that register's
++ * definition: an ADD/SUB of an immediate or a register copy carries it to the source register; sp places it when
++ * the carried amount is 0 (a register sp + n with n != 0 addresses a local, as optimized code builds them, and stays
++ * unseen as before); a 64-bit load of it from a stack slot carries it to the slot, and the nearest 64-bit store to
++ * that slot carries it to the stored register (-O0 code spills the copy of sp when it runs out of registers:
++ * `mov x1, sp; str x1, [sp, #0x508]; ... ldr x9, [sp, #0x508]; str x8, [x9, #0x50]`). A stack slot is addressed from
++ * any of the three frame bases LLVM uses: sp, the frame pointer x29, or the base pointer x19 of a frame with
++ * variable-sized objects (unoptimized Swift code with unspecialized generics: `mov x3, sp; str x3, [x19, #0x3f8];
++ * ... ldr x9, [x19, #0x3f8]; str x8, [x9, #0x60]`); a definition of x29 or x19 between the reload and the store
++ * means another slot, and drops it. Anything else drops it. The frame record store (STP x29, x30) is the function's prologue:
++ * the walk ends before it. (A lone x29 or x30 among the data is no such mark: -O0 code stores x30 as an argument
++ * register, `str x30, [x9, #0x60]`, when it runs out of others.) */
++typedef struct { int16_t off; uint8_t w, fp, src, k; } sitepack_store;
++static void sitepack_place(sitepack_store *st, int *ns, int cap, uint32_t i, int bytes, int64_t imm, int k, int *end, bool *bad)
++{
++    bool pair = (i & 0x38000000) == 0x28000000, fp = (i >> 26) & 1;
++    int w = pair ? bytes / 2 : bytes;
++    /* a 16-byte SIMD store is two 8-byte words of data (taken below only where the callee reads them so) */
++    int pieces = (pair ? 2 : 1) * (fp && w == 16 ? 2 : 1);
++    if (fp && w == 16) w = 8;
++    for (int p = 0; p < pieces; p++) {
++        int64_t at = imm + p * w;                                          /* from the sp at the call */
++        if (at < 0 || at >= 8 * HAO_SITEPACK_MAX) continue;                /* below sp, or no argument we place */
++        if (at + w > *end) *end = (int)(at + w);
++        int hit = -1;
++        bool over = false;
++        for (int j = 0; j < *ns && hit < 0 && !over; j++) {
++            if (st[j].off == at && st[j].w == w) hit = j;
++            else if (at < st[j].off + st[j].w && st[j].off < at + w) over = true;   /* overlapping */
++        }
++        if (over) { *bad = true; continue; }
++        if (hit < 0) {
++            if (*ns >= cap) { *bad = true; continue; }
++            hit = (*ns)++;
++            st[hit].off = (int16_t)at, st[hit].w = (uint8_t)w, st[hit].k = 0xff;
++        }
++        if (k < st[hit].k) {                                               /* the store nearest the call */
++            st[hit].fp = fp, st[hit].k = (uint8_t)k;
++            st[hit].src = (uint8_t)(pair && 2 * p >= pieces ? (i >> 10) & 31 : i & 31);
++        }
++    }
++}
++static int sitepack_stores(uint64_t call, sitepack_store *st, int cap, uint32_t *win, int *nwin, int *end, bool *bad)
+ {
+-    *why = NULL;
++    *end = 0, *bad = false;
++    if (nwin) *nwin = 0;
+     hao_image *im = hao_image_for_code(call);
+     if (!im) return 0;
+     ins o;
+-    struct { int16_t off; uint8_t w, fp, src, k; } st[2 * SITEPACK_WINDOW];
+-    uint32_t win[SITEPACK_WINDOW + 1];
+-    int ns = 0, nwin = 0;
++    int ns = 0, np = 0;
++    struct { uint32_t i; int64_t imm, alias, slot; uint8_t reg, k, bytes, regoff, inslot; } pend[SITEPACK_WINDOW];
+     for (int k = 1; k <= SITEPACK_WINDOW; k++) {
+         uint64_t a = call - 4 * (uint64_t)k;
+         if (hao_image_for_code(a) != im) break;
+@@ -3134,33 +3181,77 @@
+         bool alloc = o.mem && !o.load && o.base == 31 && o.wb_reg == 31 && o.wb < 0 && !((i >> 26) & 1) &&
+                      !(o.rd & (bit(29) | bit(30))) && !hao_is_guest_function(a);   /* not a frame push */
+         if (o.flow != F_NEXT || o.dst == 31 || (o.wb_reg == 31 && !alloc)) break;
+-        win[nwin = k] = i;
+-        if (o.mem && !o.load && o.base == 31) {
+-            bool pair = (i & 0x38000000) == 0x28000000, fp = (i >> 26) & 1;
+-            int w = pair ? o.bytes / 2 : o.bytes;
+-            /* a 16-byte SIMD store is two 8-byte words of data (taken below only where the callee reads them so) */
+-            int pieces = (pair ? 2 : 1) * (fp && w == 16 ? 2 : 1);
+-            if (fp && w == 16) w = 8;
+-            for (int p = 0; p < pieces; p++) {
+-                int64_t at = o.imm - (alloc ? o.wb : 0) + p * w;   /* from the sp at the call */
+-                if (at < 0 || at >= 8 * HAO_SITEPACK_MAX) continue;     /* below sp, or no argument we place */
+-                bool seen = false;
+-                for (int j = 0; j < ns && !seen; j++) {
+-                    if (st[j].off == at && st[j].w == w) seen = true;  /* the later store is the argument */
+-                    else if (at < st[j].off + st[j].w && st[j].off < at + w) return 0;   /* overlapping */
++        if (o.mem && !o.load && (i & 0x3C000000) == 0x28000000 && (i & 31) == 29 && ((i >> 10) & 31) == 30) break;   /* the frame record */
++        if (win) win[*nwin = k] = i;
++        /* a single 64-bit general-register load or store at [sp, x29 or x19, #s], no writeback: a stack slot's
++         * spill or reload (x19 is the base pointer of frames with variable-sized objects) */
++        bool word = o.mem && o.wb_reg < 0 && o.bytes == 8 && (i & 0x3C000000) == 0x38000000 && (o.base == 31 || o.base == 29 || o.base == 19);
++        if (np && o.mem && !o.load) {                                      /* stack slots pending stores go through */
++            for (int q = 0; q < np;) {
++                if (!pend[q].inslot || pend[q].reg != o.base ||
++                    !(pend[q].slot < o.imm + o.bytes && o.imm < pend[q].slot + 8)) { q++; continue; }
++                if (word && o.imm == pend[q].slot && (i & 31) != 31) { pend[q].reg = (uint8_t)(i & 31), pend[q].inslot = 0; q++; continue; }
++                pend[q] = pend[--np];                                      /* the slot written otherwise: dropped */
++            }
++        }
++        if (np && o.wr) {                                                  /* registers pending stores go through */
++            bool carry = o.dst >= 0 && o.dst < 31 && o.src >= 0 && o.wr == bit(o.dst) && !o.mem;
++            bool reload = word && o.load && o.wr == bit(i & 31);
++            for (int q = 0; q < np;) {
++                if (pend[q].inslot) {                                      /* the slot's base register redefined: */
++                    if (pend[q].reg != 31 && (o.wr & bit(pend[q].reg))) pend[q] = pend[--np];   /* another slot */
++                    else q++;
++                    continue;
+                 }
+-                if (!seen) {
+-                    st[ns].off = (int16_t)at, st[ns].w = (uint8_t)w, st[ns].fp = fp, st[ns].k = (uint8_t)k;
+-                    st[ns].src = (uint8_t)(pair && 2 * p >= pieces ? (i >> 10) & 31 : i & 31);
+-                    ns++;
++                if (!(o.wr & bit(pend[q].reg))) { q++; continue; }
++                if (reload) { pend[q].reg = (uint8_t)o.base, pend[q].slot = o.imm, pend[q].inslot = 1; q++; continue; }
++                if (carry) {
++                    pend[q].alias += o.add;
++                    if (o.src != 31) { pend[q].reg = (uint8_t)o.src; q++; continue; }
++                    if (pend[q].alias == 0) {                              /* sp + n, n != 0: a local, left unseen */
++                        if (pend[q].regoff) *bad = true;                   /* a store to [copy of sp, register] */
++                        else sitepack_place(st, &ns, cap, pend[q].i, pend[q].bytes, pend[q].imm, pend[q].k, end, bad);
++                    }
+                 }
++                pend[q] = pend[--np];                                      /* placed, or its base unknown: dropped */
+             }
+-        } else if ((i & 0x3B200C00) == 0x38200800 && ((i >> 5) & 31) == 31 && !((i >> 22) & 1))
+-            return 0;                                                  /* a store to [sp, register] */
++        }
++        if (o.mem && !o.load) {
++            if (o.base == 31) sitepack_place(st, &ns, cap, i, o.bytes, o.imm - (alloc ? o.wb : 0), k, end, bad);
++            else if (o.wb_reg < 0 && o.base < 29 && np < SITEPACK_WINDOW) {
++                pend[np].i = i, pend[np].imm = o.imm, pend[np].alias = 0, pend[np].slot = 0, pend[np].reg = (uint8_t)o.base;
++                pend[np].k = (uint8_t)k, pend[np].bytes = (uint8_t)o.bytes, pend[np].regoff = 0, pend[np].inslot = 0;
++                np++;
++            }
++        } else if ((i & 0x3B200C00) == 0x38200800 && !((i >> 22) & 1)) {   /* a store to [base, register] */
++            unsigned b = (i >> 5) & 31;
++            if (b == 31) *bad = true;
++            else if (b < 29 && np < SITEPACK_WINDOW) {
++                pend[np].i = i, pend[np].imm = 0, pend[np].alias = 0, pend[np].slot = 0, pend[np].reg = (uint8_t)b;
++                pend[np].k = (uint8_t)k, pend[np].bytes = 0, pend[np].regoff = 1, pend[np].inslot = 0;
++                np++;
++            }
++        }
+         if (alloc || hao_is_guest_function(a)) break;
+     }
++    return ns;
++}
++
++/* The layout the stores of the call sequence ending at CALL give its stack arguments, as described
++ * above, or 0 (word copy); *why says why a packed-looking site was refused; *site_end: how far the
++ * site stores (GG-HAO-STACKWORDS r5). */
++static int sitepack_layout(uint64_t call, uint64_t native, uint16_t off[HAO_SITEPACK_MAX], uint8_t width[HAO_SITEPACK_MAX],
++                           const char **why, int *site_end)
++{
++    *why = NULL;
++    sitepack_store st[2 * SITEPACK_WINDOW];
++    uint32_t win[SITEPACK_WINDOW + 1];
++    int nwin = 0;
++    bool bad;
++    int ns = sitepack_stores(call, st, 2 * SITEPACK_WINDOW, win, &nwin, site_end, &bad);
++    if (bad) return 0;
+     for (int x = 1; x < ns; x++)                                       /* by offset */
+-        for (int y = x; y > 0 && st[y - 1].off > st[y].off; y--) { __typeof__(st[0]) t = st[y]; st[y] = st[y - 1]; st[y - 1] = t; }
++        for (int y = x; y > 0 && st[y - 1].off > st[y].off; y--) { sitepack_store t = st[y]; st[y] = st[y - 1]; st[y - 1] = t; }
+     /* every general-register store at a multiple of 8: no layout of them is packed, unless one of them
+      * holds several arguments (split below); until a split is tried such a site keeps the word copy
+      * without a refusal */
+@@ -3228,6 +3319,54 @@
+     return packed ? n : 0;
+ }
+ 
++/* GG-HAO-STACKWORDS r5 (hao/runtime.h HAO_NATIVE_WORDS). Where the call site's layout is not packed (or a packed
++ * one was refused) the word copy stays, but of every word the site stores and the callee reads, not only the first
++ * HAO_NATIVE_WORDS: past those the callee read hao's own native frame. The plain layout (offset 8k, width 8) of
++ * that many words goes the way of a packed one (native_call_stackpack). CALLED: the instruction before lr calls
++ * NATIVE; when it does not (a guest function tail-called it), the stores of the site that called that guest
++ * function bound the area. 0 when no store reaches past HAO_NATIVE_WORDS words: as before, and the callee's code is
++ * not read for it (one read per function, only where a site passes more). */
++static unsigned stackwords_lines;
++static void stackwords_note(uint64_t call, uint64_t native, bool called, int need, int site, int callee, int capped, const char *why)
++{
++    if (__atomic_fetch_add(&stackwords_lines, 1, __ATOMIC_RELAXED) >= 64) return;   /* the first sightings per process */
++    hao_image *im = hao_image_for_code(call);
++    const char *ip = im ? strrchr(im->path, '/') : NULL;
++    ip = ip ? ip + 1 : im ? im->path : "?";
++    Dl_info d = {0};
++    const char *sn = dladdr((const void *)(uintptr_t)untag(native), &d) && d.dli_sname ? d.dli_sname : "?";
++    os_log(OS_LOG_DEFAULT, "GG_HAO_STACKWORDS r5 site=%{public}s+%#llx native=%{public}.200s words=%d site_words=%d callee_slots=%d%{public}s%{public}s%{public}s",
++           ip, (unsigned long long)(im ? call - im->base : call), sn, need, site, callee, called ? "" : " (tail call)",
++           capped ? " CAPPED" : "", why ? " (packed refused)" : "");
++}
++static int site_store_end(uint64_t call);
++static int sitepack_scan(uint64_t call, uint64_t native, bool called, uint16_t off[HAO_SITEPACK_MAX],
++                         uint8_t width[HAO_SITEPACK_MAX], const char **why)
++{
++    int end = 0;
++    *why = NULL;
++    if (called) {
++        int n = sitepack_layout(call, native, off, width, why, &end);
++        if (n > 0) return n;
++    } else end = site_store_end(call);   /* a tail call: its arguments lie in the area its caller's call site stored */
++    int site = (end + 7) / 8;
++    if (site <= HAO_NATIVE_WORDS) return 0;   /* no argument past the word copy: as before, the callee's code not read */
++    hao_x86_stackuse u;
++    int callee = callee_stackuse(native, &u) && u.nslots > 2 ? u.nslots - 2 : 0;
++    int need = site > callee ? site : callee, capped = need > HAO_SITEPACK_MAX;
++    if (capped) need = HAO_SITEPACK_MAX;
++    if (need <= HAO_NATIVE_WORDS) return 0;
++    for (int j = 0; j < need; j++) { off[j] = (uint16_t)(8 * j); width[j] = 8; }
++    stackwords_note(call, native, called, need, site, callee, capped, *why);
++    return need;
++}
++/* Whether the N entries of a layout are the plain words a word copy passes (GG-HAO-STACKWORDS r5) */
++static bool sitepack_plain(const uint16_t *off, const uint8_t *width, int n)
++{
++    for (int j = 0; j < n; j++) if (off[j] != 8u * (unsigned)j || width[j] != 8) return false;
++    return n > 0;
++}
++
+ /* How many SysV stack slots past x6 and x7 the native function NATIVE reads (its code shows them), or -1 */
+ int hao_swift_callee_stack_slots(uint64_t native)
+ {
+@@ -3236,6 +3375,46 @@
+     return u.nslots > 2 ? u.nslots - 2 : 0;
+ }
+ 
++/* GG-HAO-STACKWORDS r5: how far (bytes from sp) the stores of the call sequence ending at CALL reach (sitepack_stores:
++ * the same window and stops, stores through a copy of sp included), with no look at the callee */
++static int site_store_end(uint64_t call)
++{
++    sitepack_store st[2 * SITEPACK_WINDOW];
++    int end;
++    bool bad;
++    sitepack_stores(call, st, 2 * SITEPACK_WINDOW, NULL, NULL, &end, &bad);
++    return end;
++}
++
++/* GG-HAO-STACKWORDS r5: the words a word copy of this call of the typed native Swift function NATIVE passes
++ * (runtime.c native_words, kept per plan): HAO_NATIVE_WORDS when the guest call site (the instruction before lr,
++ * a call of NATIVE) stores no argument past them, else every word it stores and the callee's code reads (at most
++ * HAO_SITEPACK_MAX); -1 when this call does not say (not made by such a site: a tail call), to be asked again.
++ * The callee's code is read only for a site that stores past HAO_NATIVE_WORDS words. */
++int hao_swift_stack_words(const hao_cpu *c, uint64_t native)
++{
++    uint64_t lr = c->x[30];
++    if (!lr || (lr & 3) || !native) return -1;
++    int reg = sitepack_call(lr - 4, native);
++    if (reg < 0 || (reg != SITEPACK_DIRECT && untag(c->x[reg]) != untag(native))) return -1;
++    int site = (site_store_end(lr - 4) + 7) / 8;
++    if (site <= HAO_NATIVE_WORDS) return HAO_NATIVE_WORDS;
++    hao_x86_stackuse u;
++    int callee = callee_stackuse(native, &u) && u.nslots > 2 ? u.nslots - 2 : 0;
++    int need = site > callee ? site : callee, capped = need > HAO_SITEPACK_MAX;
++    if (capped) need = HAO_SITEPACK_MAX;
++    if (__atomic_fetch_add(&stackwords_lines, 1, __ATOMIC_RELAXED) < 64) {
++        hao_image *im = hao_image_for_code(lr - 4);
++        const char *ip = im ? strrchr(im->path, '/') : NULL;
++        ip = ip ? ip + 1 : im ? im->path : "?";
++        Dl_info d = {0};
++        const char *sn = dladdr((const void *)(uintptr_t)untag(native), &d) && d.dli_sname ? d.dli_sname : "?";
++        os_log(OS_LOG_DEFAULT, "GG_HAO_STACKWORDS r5 site=%{public}s+%#llx native=%{public}.200s words=%d site_words=%d callee_slots=%d (typed plan)%{public}s",
++               ip, (unsigned long long)(im ? lr - 4 - im->base : lr - 4), sn, need, site, callee, capped ? " CAPPED" : "");
++    }
++    return need;
++}
++
+ int hao_swift_sitepack(const hao_cpu *c, uint64_t native, uint16_t *off, uint8_t *width)
+ {
+     uint64_t lr = c->x[30], key[2] = {lr, native};
+@@ -3247,15 +3426,16 @@
+     const char *why = NULL;
+     if (e) {
+         uint64_t v = e[2];
+-        unsigned li = (unsigned)(v >> 16);
++        unsigned li = (unsigned)((v >> 16) & 0xffff);
+         n = (int)(v & 0xff);
+         reg = (int)((v >> 8) & 0xff);
+-        if (n && li) for (int j = 0; j < n; j++) { o[j] = sitepack_layouts[li - 1].off[j]; w[j] = sitepack_layouts[li - 1].w[j]; }
+-        else if (n) n = sitepack_scan(lr - 4, native, o, w, &why);   /* the layout table was full: read the site again */
++        if (n && (v >> 63)) for (int j = 0; j < n; j++) { o[j] = (uint16_t)(8 * j); w[j] = 8; }   /* plain words (GG-HAO-STACKWORDS r5) */
++        else if (n && li) for (int j = 0; j < n; j++) { o[j] = sitepack_layouts[li - 1].off[j]; w[j] = sitepack_layouts[li - 1].w[j]; }
++        else if (n) n = sitepack_scan(lr - 4, native, true, o, w, &why);   /* the layout table was full: read the site again */
+     } else {
+         reg = sitepack_call(lr - 4, native);
+         bool called = reg >= 0;
+-        n = reg < 0 ? 0 : sitepack_scan(lr - 4, native, o, w, &why);
++        n = sitepack_scan(lr - 4, native, called, o, w, &why);   /* GG-HAO-STACKWORDS r5: also a tail call's callee slots */
+         if (reg < 0) reg = SITEPACK_DIRECT;
+         if (hao_verbose && !hao_opt.bridge_check) {
+             /* guarded processes (no HAO_BRIDGE_CHECK): the decision once per site, with what the callee shows */
+@@ -3282,11 +3462,12 @@
+         uint64_t *s = hao_gmap_claim(&sitepacks, key, &fresh);
+         if (s && fresh) {
+             unsigned li = 0;
+-            if (n && sitepack_nlayouts < SITEPACK_LAYOUTS) {
++            bool plain = sitepack_plain(o, w, n);   /* GG-HAO-STACKWORDS r5: kept as a flag, no layout slot */
++            if (n && !plain && sitepack_nlayouts < SITEPACK_LAYOUTS) {
+                 li = ++sitepack_nlayouts;
+                 for (int j = 0; j < n; j++) { sitepack_layouts[li - 1].off[j] = o[j]; sitepack_layouts[li - 1].w[j] = w[j]; }
+             }
+-            s[2] = (uint64_t)n | (uint64_t)reg << 8 | (uint64_t)li << 16;
++            s[2] = (uint64_t)n | (uint64_t)reg << 8 | (uint64_t)li << 16 | (uint64_t)(n && plain) << 63;
+             hao_gmap_publish(&sitepacks, s, key);
+         }
+         pthread_mutex_unlock(&sitepack_lock);
