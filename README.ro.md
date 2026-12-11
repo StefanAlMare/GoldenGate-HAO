@@ -4,11 +4,22 @@
 
 **Un proiect independent de compatibilitate bazat pe hardware, construit peste [HAO al lui lythka](https://github.com/lythka/hao-patcher).**
 
-[English](README.md) · [Surse și dovezi](golden-gate/build-e/r6e-source/README.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Installer universal](golden-gate/installer/README.ro.md) · [Cum construiești sursele](golden-gate/BUILD-GUIDE.ro.md)
+[English](README.md) · [Surse și dovezi](golden-gate/TECHNICAL-INDEX.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Installer universal](golden-gate/installer/README.ro.md) · [Cum construiești sursele](golden-gate/BUILD-GUIDE.ro.md)
 
-**macOS 27.2.1 · Dezvoltare pe Intel fizic · 10 decembrie 2026**
+**macOS 27.2.1 · Dezvoltare pe Intel fizic · 11 decembrie 2026**
 
 </div>
+
+## Progres recent · 11 decembrie 2026
+
+| Platformă | Progres | Ce urmează |
+| :-- | :-- | :-- |
+| **MacBookPro9,1** · Apple original | **S8:** Vremea trece probele pentru fundal animat, hărți și precipitații. Recepția AirDrop a trecut cu sume de control identice. **S9:** instalarea a trecut verificările de tranzacție. | Publicarea probelor S9 după pornire pentru Finder și AirDrop în ambele sensuri. Rezolvarea opririlor Find My și modelmanagerd provocate de limita de memorie și calificarea recuperării complete. |
+| **Core 2 Quad Q9300** · Hackintosh | Golden Gate pornește pe ASUS P5Q cu GTX 780 Ti. Golden Gate și Tahoe pornesc prin același OpenCore din containere APFS distincte. Au fost recuperate bonurile originale de test și compilare Core 2 R4. | Calificarea camerei, AirDrop, vremii dinamice, graficii și recuperării. Compilarea SwiftPM prin Xcode încă se oprește cu codul 74. |
+
+[Surse și dovezi MacBook Pro](golden-gate/build-e/s8-source/00-INDEX.md) · [Surse și dovezi Core 2](golden-gate/core2/README.ro.md) · [Cum compilezi](golden-gate/BUILD-GUIDE.ro.md)
+
+**Installer și actualizări.** Am testat o actualizare punctuală a runtime-ului HAO. Actualizarea online nativă a macOS și recuperarea integrală System/Data/Preboot rămân de calificat fizic. [Starea installerului și criteriile de acceptanță](golden-gate/installer/README.ro.md)
 
 <!-- GG:FEATURED:CORE2:START -->
 ## Golden Gate ajunge pe Core 2 — prima pornire fizică
@@ -32,7 +43,10 @@
 Am inițiat Golden Gate pentru a oferi calculatoarelor Intel un viitor dincolo de suportul lor macOS original — nu doar să pornească, ci să fie utile, fiabile și capabile să evolueze. Obiectivul nostru este o arhitectură HAO comună, adaptată hardware, pentru Mac-uri Apple originale și sisteme Hackintosh Intel.
 
 <!-- GG:LATEST:START -->
-## Realizarea MacBookPro9,1 — 10 decembrie 2026
+## Arhivă · MacBook Pro și recuperarea surselor
+
+<details>
+<summary>Rezultatele anterioare și recuperarea surselor</summary>
 
 <img src="golden-gate/images/project/milestone-20261210-mbp91-ro.svg" width="100%" alt="S3 23/0/2; K1g neacceptat" />
 
@@ -53,6 +67,7 @@ R1: 1.161/1.161 SHA-256 verificate; toți cei 1.162 membri clasificați (296 rep
 **11 decembrie — delta surse MBP91:** 142/142 checksum-uri, 140/140 rânduri manifest; 120 materiale anterioare neschimbate, 20 suplimentare auditate. Cinci surse lowerer verificate față de payload-ul istoric; reconstruire binară exactă raportată de Claude, bon brut și build macOS independent restante. Swift Build 78bee270 este prefix digest binar, nu revizie Git. Sursele istorice migrare toolchain/LD recuperate. [Audit și limite](golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/README.ro.md).
 
 **11 decembrie — bonuri originale Core 2 R4 recuperate:** [Audit surse și bonuri](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.ro.md) · [Inventar](golden-gate/core2/archive/source-review/R4-recovery-20261211/INTAKE.json). GG-C2-70 PASS; GG-C2-71 14/0; serie exactă ordonată 14 patch-uri C2-L1 și log compilare; flag-uri originale PCQ/Xgc; lock Swift Build original și log build reușit. GG-C2-81 final 3/0 pentru AppKit (SwiftPM xcodebuild rc74 deschis); mutare Xcode 11/0. Numărătorile R163 neschimbate. GG-C2-68 fără rezultate; rollback fizic neexecutat. Fără calificare fizică nouă.
+</details>
 <!-- GG:LATEST:END -->
 
 ## 01 — Hardware Apple original
@@ -69,9 +84,9 @@ Fiecare etapă păstrează problemele, reparațiile și rezultatele negative în
 
 [Build A](golden-gate/ISTORIC-A-B.md) · [Build B](golden-gate/REGISTRU-TEHNIC-B.md) · [Build C](golden-gate/build-c/README.ro.md) · [Build D](golden-gate/build-e/CHRONOLOGY.ro.md) · [Build E](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Istoricul complet](golden-gate/PROJECT-JOURNEY.ro.md)
 
-## Unde suntem astăzi
+## Starea R6E · 9 decembrie
 
-Prezentare istorică R6E (9 decembrie); checkpointul tehnic datat S3/K1g și observația ulterioară a proprietarului sunt mai sus.
+Situația istorică a validării pe MacBook Pro.
 
 <img src="golden-gate/images/project/status-working-ro.svg" width="100%" alt="Funcționalități fizice demonstrate" />
 
@@ -121,7 +136,7 @@ Obiectivul este un installer USB care asamblează direct o instalație curată, 
 
 | Document | Conținut |
 |:--|:--|
-| [Surse R6E](golden-gate/build-e/r6e-source/README.ro.md) | Arhivă de surse, referințe de compilare, teste și integritate |
+| [Surse și dovezi MacBook Pro S8](golden-gate/build-e/s8-source/00-INDEX.md) | Arhivă de surse, referințe de compilare, teste și integritate |
 | [Completarea surselor](golden-gate/source-closure/README.ro.md) | Inventarul recuperării și lipsurile exacte de dependențe |
 | [Bazele funcționale actuale](golden-gate/source-closure/ACTIVE-BASELINES.ro.md) | Stare instalată/acceptată per platformă și lacune de construire/calificare |
 | [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) | Profile individuale și compatibilitate bazată pe dovezi |

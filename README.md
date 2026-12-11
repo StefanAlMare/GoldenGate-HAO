@@ -4,11 +4,22 @@
 
 **An independent, hardware-driven compatibility project built on [lythka’s HAO](https://github.com/lythka/hao-patcher).**
 
-[Română](README.ro.md) · [Source code & evidence](golden-gate/build-e/r6e-source/README.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md) · [Universal installer](golden-gate/installer/README.md) · [How to build the sources](golden-gate/BUILD-GUIDE.md)
+[Română](README.ro.md) · [Source code & evidence](golden-gate/TECHNICAL-INDEX.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md) · [Universal installer](golden-gate/installer/README.md) · [How to build the sources](golden-gate/BUILD-GUIDE.md)
 
-**macOS 27.2.1 · Physical Intel development · 10 December 2026**
+**macOS 27.2.1 · Physical Intel development · 11 December 2026**
 
 </div>
+
+## Latest progress · 11 December 2026
+
+| Platform | Progress | Next steps |
+| :-- | :-- | :-- |
+| **MacBookPro9,1** · Genuine Apple | **S8:** Weather passes with animated background, maps and precipitation. AirDrop reception passed with matching checksums. **S9:** installation transaction checks passed. | Publish the S9 post-boot evidence for Finder and two-way AirDrop. Resolve the Find My and modelmanagerd memory terminations and qualify full recovery. |
+| **Core 2 Quad Q9300** · Hackintosh | Golden Gate starts on an ASUS P5Q with a GTX 780 Ti. Golden Gate and Tahoe boot through the same OpenCore from separate APFS containers. The original Core 2 R4 test and build records have been recovered. | Qualify camera, AirDrop, dynamic Weather, graphics and recovery. The SwiftPM Xcode build still returns code 74. |
+
+[MacBook Pro source and evidence](golden-gate/build-e/s8-source/00-INDEX.md) · [Core 2 source and evidence](golden-gate/core2/README.md) · [How to build](golden-gate/BUILD-GUIDE.md)
+
+**Installer and updates.** A scoped HAO runtime update has been tested. Native online macOS updates and full System/Data/Preboot recovery still need physical qualification. [Installer status and acceptance criteria](golden-gate/installer/README.md)
 
 <!-- GG:FEATURED:CORE2:START -->
 ## Golden Gate reaches Core 2 — first physical boot
@@ -32,7 +43,10 @@
 I started Golden Gate to give Intel computers a future beyond their original macOS support — not simply to make them boot, but to make them useful, reliable and capable of evolving. Our ambition is one hardware-aware HAO compatibility architecture for genuine Apple Macs and Intel Hackintosh systems.
 
 <!-- GG:LATEST:START -->
-## MacBookPro9,1 milestone — 10 December 2026
+## Archive · MacBook Pro and source recovery
+
+<details>
+<summary>Earlier results and source recovery</summary>
 
 <img src="golden-gate/images/project/milestone-20261210-mbp91-en.svg" width="100%" alt="S3 23/0/2; K1g not accepted" />
 
@@ -53,6 +67,7 @@ R1: 1,161/1,161 SHA-256 verified; all 1,162 members classified (296 represented 
 **11 December — MBP91 source delta:** 142/142 checksums, 140/140 manifest rows; 120 prior materials unchanged, 20 additional reviewed. Five lowerer source files verified against historical embedded payload; exact binary rebuild reported by Claude, raw receipt and independent macOS rebuild remain open. Swift Build 78bee270 is a binary digest prefix, not a Git revision. Historical toolchain migration/LD sources recovered. [Audit and limits](golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/README.md).
 
 **11 December — Core 2 R4 recovered original receipts:** [Source and receipt audit](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.md) · [Inventory](golden-gate/core2/archive/source-review/R4-recovery-20261211/INTAKE.json). GG-C2-70 PASS; GG-C2-71 14/0; C2-L1 exact ordered 14-patch series and build log; PCQ/Xgc original link flags; Swift Build original lock and successful build log. GG-C2-81 final 3/0 AppKit scope (SwiftPM xcodebuild rc74 still open); Xcode relocation 11/0. R163 counts unchanged. GG-C2-68 produced no results; physical rollback not executed. No new physical qualification.
+</details>
 <!-- GG:LATEST:END -->
 
 ## 01 — Genuine Apple hardware
@@ -69,9 +84,9 @@ Each stage preserves its obstacles, repairs and failures in chronological contex
 
 [Build A](golden-gate/ISTORIC-A-B.en.md) · [Build B](golden-gate/REGISTRU-TEHNIC-B.en.md) · [Build C](golden-gate/build-c/README.md) · [Build D](golden-gate/build-e/CHRONOLOGY.md) · [Build E](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Full project journey](golden-gate/PROJECT-JOURNEY.md)
 
-## Where we stand today
+## R6E status · 9 December
 
-Historical R6E overview (9 December); the dated S3/K1g technical checkpoint and later owner observation are above.
+Historical view of the MacBook Pro validation.
 
 <img src="golden-gate/images/project/status-working-en.svg" width="100%" alt="Demonstrated physical working features" />
 
@@ -121,7 +136,7 @@ The goal is a bootable USB installer that assembles a clean system directly, inc
 
 | Start here | What you will find |
 |:--|:--|
-| [Latest sources and evidence](golden-gate/build-e/r6e-source/README.md) | Reviewed source archive, build references, tests and integrity |
+| [MacBook Pro S8 sources and evidence](golden-gate/build-e/s8-source/00-INDEX.md) | Reviewed source archive, build references, tests and integrity |
 | [Source completeness](golden-gate/source-closure/README.md) | Recovery inventory and exact dependency gaps |
 | [Current functional baselines](golden-gate/source-closure/ACTIVE-BASELINES.md) | Platform-specific installed/accepted state and build/qualification gaps |
 | [Hardware catalog](golden-gate/hardware-profiles/README.md) | Individual profiles and evidence-based compatibility |
