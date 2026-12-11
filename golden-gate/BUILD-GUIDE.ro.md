@@ -31,7 +31,7 @@ Dacă lipsește o unealtă, oprește-te și instaleaz-o pe gazda de dezvoltare. 
 | E/R6E | Sursă R3 + 06, constructor cache istoric | [R6E](build-e/r6e-source/BUILD.ro.md) |
 | E/S3, K1g | L1, adaptor și Kepler; S3 acceptat delimitat, K1g neacceptat | [S3/K1g](build-e/s3-k1g-source/BUILD.ro.md) |
 | E/S4 | L2 și adaptor candidat; neinstalat | [S4](build-e/s4-source/BUILD.ro.md) |
-| Core 2 | Penryn P1–P9, R6/R6.1, candidat C2-L1/R6G | [Core 2](core2/BUILD.ro.md) |
+| Core 2 | Penryn P1–P9, R6/R6.1, R6G/C2-L1 raportat instalat; R6H candidat | [Core 2](core2/BUILD.ro.md) |
 | Installer / Update | Contracte și prototipuri; fără installer universal sau OTA calificat | [Installer](installer/README.ro.md) · [Arhitectură](governance/ARCHITECTURE.ro.md) |
 
 ## 3. Verifică sursele, apoi compilează
@@ -45,3 +45,4 @@ Apoi urmează exclusiv ghidul etapei alese. Dacă un pas eșuează, nu continua 
 
 **Regulă permanentă de publicare:** fiecare etapă trebuie să lege afirmația de sursă, ordinea de construire, intrările, rezultat și verificarea disponibilă. Separăm codul recuperat, compilarea raportată, testul izolat și acceptanța fizică. Materialele Apple, EFI, SimpleBCM restricționat și datele private nu se redistribuie. Consultă [registrul de completare a surselor](source-closure/README.ro.md). Nu rula scripturi istorice direct pe un disc funcțional.
 
+**Baza funcțională actuală:** Pornește de la [ACTIVE-BASELINES](source-closure/ACTIVE-BASELINES.ro.md). Verifică domeniul acceptat, delta efectiv instalată și pragurile deschise de sursă/compilare/recuperare înainte de instrucțiunile componentelor. Lacunele doar istorice nu blochează dacă nu sunt necesare producătorului activ.

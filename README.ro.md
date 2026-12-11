@@ -121,6 +121,7 @@ Obiectivul este un installer USB care asamblează direct o instalație curată, 
 |:--|:--|
 | [Surse R6E](golden-gate/build-e/r6e-source/README.ro.md) | Arhivă de surse, referințe de compilare, teste și integritate |
 | [Completarea surselor](golden-gate/source-closure/README.ro.md) | Inventarul recuperării și lipsurile exacte de dependențe |
+| [Bazele funcționale actuale](golden-gate/source-closure/ACTIVE-BASELINES.ro.md) | Stare instalată/acceptată per platformă și lacune de construire/calificare |
 | [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) | Profile individuale și compatibilitate bazată pe dovezi |
 | [Index tehnic](golden-gate/TECHNICAL-INDEX.ro.md) | Cronologie, familii patch-uri și probleme |
 | [Galerie](golden-gate/GALLERY.ro.md) | Capturi fizice istorice autentice |

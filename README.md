@@ -121,6 +121,7 @@ The goal is a bootable USB installer that assembles a clean system directly, inc
 |:--|:--|
 | [Latest sources and evidence](golden-gate/build-e/r6e-source/README.md) | Reviewed source archive, build references, tests and integrity |
 | [Source completeness](golden-gate/source-closure/README.md) | Recovery inventory and exact dependency gaps |
+| [Current functional baselines](golden-gate/source-closure/ACTIVE-BASELINES.md) | Platform-specific installed/accepted state and build/qualification gaps |
 | [Hardware catalog](golden-gate/hardware-profiles/README.md) | Individual profiles and evidence-based compatibility |
 | [Engineering records](golden-gate/TECHNICAL-INDEX.md) | Chronology, patch families and issues |
 | [Real hardware gallery](golden-gate/GALLERY.md) | Authentic earlier physical screenshots |

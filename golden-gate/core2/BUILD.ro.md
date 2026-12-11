@@ -54,7 +54,7 @@ cp -R "$HOME/GG-build-Penryn" "$HOME/GG-build-C2-L1" &&
   git apply "$CAND"
 )
 ```
-Repetă comanda make din pasul 1 cu `OUT="$HOME/GG-build-C2-L1"` și un nume de build nou dacă există produse anterioare. [Contractul R6G](archive/source-review/R6-R122/R6G/GG-C2-R6G-STUDIU.md) · [Hash-uri construite](archive/source-review/R6-R122/R6G/build-c2l1.sha256). La R122 C2-L1 era neinstalat. [Contractul exact recuperat](archive/source-review/R6.2-R7-recovery/GG-C2-L1-MANIFEST.txt) precizează iMac CLT 26.6.0.0.1781586589, SDK 26.5, profil Penryn și ținta all; [GG-C2-69](archive/source-review/R6.2-R7-recovery/r7/l1-20261210-153605.txt) documentează 18/0/1. R7 raportează instalarea R6G și verificarea 14/0. Reproducerea integrală și bonurile brute tranzacție rămân deschise; nu instala scriptul istoric.
+Repetă comanda make din pasul 1 cu `OUT="$HOME/GG-build-C2-L1"` și un nume de build nou dacă există produse anterioare. [Contractul R6G](archive/source-review/R6-R122/R6G/GG-C2-R6G-STUDIU.md) · [Hash-uri construite](archive/source-review/R6-R122/R6G/build-c2l1.sha256). La R122 C2-L1 era neinstalat. [Contractul exact recuperat](archive/source-review/R6.2-R7-recovery/GG-C2-L1-MANIFEST.txt) precizează iMac CLT 26.6.0.0.1781586589, SDK 26.5, profil Penryn și ținta all; [GG-C2-69](archive/source-review/R6.2-R7-recovery/r7/l1-20261210-153605.txt) documentează 18/0/1. R7 raportează instalarea R6G și verificarea 14/0. Bonurile originale aplicare/verificare au fost recuperate la 11 decembrie; reproducerea integrală independentă și rollback-ul fizic rămân deschise. Nu instala scriptul istoric.
 
 ## 3. Componente individuale R6
 

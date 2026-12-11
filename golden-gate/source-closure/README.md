@@ -146,3 +146,7 @@ Source-only reproduction; no target changes or new physical qualification.
 **11 December — original HAO checkout:** [Git index and candidate source crosswalk](../etape-a/steps-2-4-recovered/CHECKOUT-AUDIT.json). All 2,104 index entries match the original HAO tree; ten inspected delta files match the existing historical integration commit. Initial detection profile recovered, not an installed profile. Equal-size worktree edits not fully excluded.
 
 **11 December — Step 3 hardware artifact build contract:** [original receipt-derived input/output contract](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json). Ten exact source SHA-256 checks and original receipt digest match; 404 output entries recorded. Build-only helper and independent verification instructions supplied, not executed on macOS.
+
+## Current functional closure — owner decision, 11 December
+
+[Active baselines and source groups](ACTIVE-BASELINES.md) · [Machine-readable index](ACTIVE-BASELINES.json). Prioritize active source reconstruction and qualification. Historical gaps remain recorded but are nonblocking unless needed for active reproduction. Latest installed MBP delta and current Core2 carrier mapping remain open. No automatic activation or complete release claim.

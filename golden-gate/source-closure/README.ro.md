@@ -146,3 +146,7 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 **11 decembrie — checkout HAO original:** [Audit index Git și surse candidate](../etape-a/steps-2-4-recovered/CHECKOUT-AUDIT.json). Toate cele 2.104 intrări index concordă cu arborele HAO original; zece fișiere delta inspectate concordă cu integrarea istorică existentă. Profilul detectării inițiale recuperat, nu profil instalat. Modificările de aceeași dimensiune nu sunt integral excluse.
 
 **11 decembrie — contract construire artefact hardware Step 3:** [contract intrări/ieșiri din bonul original](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json). Zece surse verificate exact SHA-256 și digestul bonului original concordant; 404 intrări de ieșire consemnate. Utilitar și instrucțiuni construire/verificare fără instalare, nerulate pe macOS.
+
+## Completarea funcțională curentă — decizia proprietarului, 11 decembrie
+
+[Baze active și familii de surse](ACTIVE-BASELINES.ro.md) · [Index prelucrabil automat](ACTIVE-BASELINES.json). Prioritate reconstrucției/calificării surselor active. Lacunele istorice rămân consemnate, dar nu blochează dacă nu sunt necesare reproducerii active. Delta instalată MBP și maparea curentă Core2 rămân deschise. Fără activare automată sau afirmație de release complet.

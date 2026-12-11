@@ -54,7 +54,7 @@ cp -R "$HOME/GG-build-Penryn" "$HOME/GG-build-C2-L1" &&
   git apply "$CAND"
 )
 ```
-Repeat the step 1 make command with `OUT="$HOME/GG-build-C2-L1"` and a new build directory if previous products exist. [R6G contract](archive/source-review/R6-R122/R6G/GG-C2-R6G-STUDIU.md) · [Build hashes](archive/source-review/R6-R122/R6G/build-c2l1.sha256). At R122 C2-L1 was uninstalled. [Recovered exact build contract](archive/source-review/R6.2-R7-recovery/GG-C2-L1-MANIFEST.txt) specifies iMac CLT 26.6.0.0.1781586589, SDK 26.5, Penryn profile and all target; [GG-C2-69](archive/source-review/R6.2-R7-recovery/r7/l1-20261210-153605.txt) documents 18/0/1. R7 reports installation under R6G and 14/0 verification. Full source replay and raw transaction receipts remain open; do not install the historical script.
+Repeat the step 1 make command with `OUT="$HOME/GG-build-C2-L1"` and a new build directory if previous products exist. [R6G contract](archive/source-review/R6-R122/R6G/GG-C2-R6G-STUDIU.md) · [Build hashes](archive/source-review/R6-R122/R6G/build-c2l1.sha256). At R122 C2-L1 was uninstalled. [Recovered exact build contract](archive/source-review/R6.2-R7-recovery/GG-C2-L1-MANIFEST.txt) specifies iMac CLT 26.6.0.0.1781586589, SDK 26.5, Penryn profile and all target; [GG-C2-69](archive/source-review/R6.2-R7-recovery/r7/l1-20261210-153605.txt) documents 18/0/1. R7 reports installation under R6G and 14/0 verification. The original apply/verification receipts were recovered on 11 December; independent full source replay and physical rollback remain open. Do not install the historical script.
 
 ## 3. Individual R6 components
 
