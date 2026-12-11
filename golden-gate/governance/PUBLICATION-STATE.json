@@ -2,7 +2,7 @@
   "schema": 1,
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
-  "policy_status": "STAGED_FOR_CURRENT_GOLDEN_ACTIVATION",
+  "policy_status": "ACTIVE",
   "observed_default_head_at_preparation": "f8689bf2bff15e87a022cb9ff85b677018ea073e",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
@@ -36,15 +36,22 @@
       ],
       "previous_work": {
         "reported_prepared_tree_additions": 72,
-        "tree_sha": null,
-        "candidate_commit": null,
-        "note": "Prior Current Golden reports prepared unpublished source tree; retrieve exact reference if available; do not infer publication or redo verified recovery."
+        "tree_sha": "cc47b066eaf5453635ee048455b7d9f50e1f43c4",
+        "candidate_commit": "f6ac0ab2eac7c485dd0aa7c0161a7961b7c13862",
+        "note": "Exact tree recovered from prior Current Golden handover and matched against its base: 72 additions, no modifications or deletions. The anchor commit is for reconciliation."
       },
       "physical_checkpoint_reference": "S8/L6; R8 plus supplement; no baseline promotion in governance change",
       "receipt": null,
       "independent_audit": null,
-      "next_action": "Recover and preserve prepared tree; reconcile onto actual HEAD with owner-approved governance, publish eligible technical delta; protected presentation only with approved exact grant."
+      "next_action": "Verify the recovered source tree for redistribution and privacy; reconcile the supplement and existing technical registers before default-branch publication."
     }
   ],
-  "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs."
+  "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
+  "policy_activation": {
+    "base_commit": "f8689bf2bff15e87a022cb9ff85b677018ea073e",
+    "commit": "9aec47fab8b88933d86f8361fc4ae673ccdccc69",
+    "tree": "9ad290392c8a0142988609649d470b9cb7176dd0",
+    "integration": "FAST_FORWARD",
+    "independent_audit": "PENDING"
+  }
 }
