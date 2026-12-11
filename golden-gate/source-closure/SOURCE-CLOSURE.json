@@ -303,7 +303,7 @@
       "owner": "UPSTREAM_DATA_LOCAL_SELECTION",
       "status": "EXACT_LOCAL_IF_ARCHIVE_1899_DIGESTS_VERIFIED_UPSTREAM_GENERATOR_OPEN",
       "published": "../build-e/r3-source/export/R3-active/02-swift-if/",
-      "recovery": "Exact local IF archive and all 1899 digests already verified. Received WeatherKit historical script is already represented (binary UUID masked in new copy); it validates/restores a previous unit, not an original generator. Remaining original generator and upstream release asset provenance only. No recollection of verified archive or script.",
+      "recovery": "Exact local IF archive and all 1899 digests already verified. WeatherKit restoration script already represented. Official hao_ifunit.py writer/checker exists at pinned runtime e0422273 and checked main HEAD with identical Git blob; no need to recollect writer. Only original release-specific records TSV generation/selection and original input provenance remain open; official asset bytes still independently unverified. No new generator claim.",
       "previous_status": "LOCAL_ARCHIVE_AND_GENERATOR_PROVENANCE_OPEN",
       "incremental_mbp91_recovery": {
         "as_of": "2026-12-10",
@@ -333,6 +333,13 @@
         "verifier": "recovery-20261211-mbp91-r1-delta/if/verify_official_if.py",
         "status": "REVIEWED_VERIFIER_NOT_RUN_ON_OFFICIAL_RELEASE",
         "limit": "Original extraction helper not accepted as written. Revised verifier checks official archive digest and complete exact 1899-file set without extraction. Original generator and independent release verification remain open."
+      },
+      "upstream_writer_reference": {
+        "path": "tools/hao_ifunit.py",
+        "git_blob": "c79a961735bbbd4c9feeeee7e839d5224eda6640",
+        "commit": "e0422273b6c78d35b065c903c2342cb3205b5286",
+        "reference": "recovery-20261210/IF-WRITER-UPSTREAM-REFERENCE.json",
+        "scope": "Reference writer and checker with write/dump/check/uuid/match modes; writes IF units from externally supplied records TSV and a Mach-O UUID. It is not evidence that the original 1899 release record-set generation/selection procedure or its inputs were recovered."
       }
     },
     {
@@ -464,7 +471,8 @@
       },
       "status": "RELEASE_METADATA_VERIFIED_LOCAL_IF_ARCHIVE_VERIFIED_UPSTREAM_ASSET_BYTES_OPEN",
       "note": "Local separate IF archive verified against 1899 unit digests; official release asset bytes and original generator remain unverified. Reported 1902 count is historical, not measured archive unit count. Reviewed exact-set verifier now published; not yet run on the official asset bytes.",
-      "verifier": "recovery-20261211-mbp91-r1-delta/if/verify_official_if.py"
+      "verifier": "recovery-20261211-mbp91-r1-delta/if/verify_official_if.py",
+      "writer_reference": "recovery-20261210/IF-WRITER-UPSTREAM-REFERENCE.json"
     },
     {
       "id": "HAO-FAT-EXFAT",
