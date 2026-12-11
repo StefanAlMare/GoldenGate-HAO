@@ -19,7 +19,7 @@
       "platform": "MBP9,1",
       "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
       "core2_forward": false,
-      "status": "QUEUED",
+      "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
       "inputs": [
         {
           "name": "GG-HANDOVER-CHATGPT-R8-MBP91.zip",
@@ -38,12 +38,25 @@
         "reported_prepared_tree_additions": 72,
         "tree_sha": "cc47b066eaf5453635ee048455b7d9f50e1f43c4",
         "candidate_commit": "f6ac0ab2eac7c485dd0aa7c0161a7961b7c13862",
-        "note": "Exact tree recovered from prior Current Golden handover and matched against its base: 72 additions, no modifications or deletions. The anchor commit is for reconciliation."
+        "note": "Exact tree recovered from prior Current Golden handover and matched against its base: 72 additions, no modifications or deletions. The anchor commit is for reconciliation.",
+        "recovery_ref": "refs/heads/recovery/gg-mbp91-r8-prepared-72",
+        "recovery_scope": "Local named branch and verified Git bundle; archive-only recovery snapshot."
       },
       "physical_checkpoint_reference": "S8/L6; R8 plus supplement; no baseline promotion in governance change",
-      "receipt": null,
-      "independent_audit": null,
-      "next_action": "Verify the recovered source tree for redistribution and privacy; reconcile the supplement and existing technical registers before default-branch publication."
+      "receipt": "receipts/GG-MBP91-R8-S8.json",
+      "independent_audit": {
+        "status": "PENDING",
+        "reviewer": "CHIEF_ARCHITECT"
+      },
+      "next_action": "Chief Architect independently audit published technical scope and prepare the factual EN/RO homepage delta for exact owner approval. Continue source-closure and filesystem-registry reconciliation in the existing registers.",
+      "base_commit": "f4c4ff8b01827cda12d2bcb5551f4febdd19d90c",
+      "candidate_commit": "897cd557da99336335b1313e23e30eb697c30030",
+      "candidate_tree": "daf3a7284a6ae9958e025e22df2770addff43aff",
+      "result_default_head": "897cd557da99336335b1313e23e30eb697c30030",
+      "technical_commits": [
+        "e64344a5ec91f2bdc91f3f963c3e38fd40432df4",
+        "897cd557da99336335b1313e23e30eb697c30030"
+      ]
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
@@ -52,6 +65,8 @@
     "commit": "9aec47fab8b88933d86f8361fc4ae673ccdccc69",
     "tree": "9ad290392c8a0142988609649d470b9cb7176dd0",
     "integration": "FAST_FORWARD",
-    "independent_audit": "PENDING"
+    "independent_audit": "PENDING",
+    "receipt": "receipts/GG-PUB-1.0.json",
+    "recorded_commit": "f4c4ff8b01827cda12d2bcb5551f4febdd19d90c"
   }
 }
