@@ -134,3 +134,7 @@ Source-only reproduction; no target changes or new physical qualification.
 ## 11 December — ICON-R4 historical deltas
 
 [Recovery and replay guide](recovery-20261211-icon-r4/README.md) · [Audit](recovery-20261211-icon-r4/AUDIT.json). Two exact deltas retained; composer independently reproduced bit-identical. Transaction needs its historical preimage; the current R3 source is not equivalent. Historical archive only, no deployment or new physical qualification.
+
+## 11 December — Tahoe historical archive intake
+
+[Content audit and source links](recovery-20261211-tahoe-files/README.md). Twenty existing files matched (11 exact, 9 privacy-only); eight Step 16 source/text records recovered with a scratch-build guide. Historical macFUSE and First Launch evidence added. Nested archives/workspace and installed readback remain open.

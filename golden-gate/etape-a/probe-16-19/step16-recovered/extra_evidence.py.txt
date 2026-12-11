@@ -1,0 +1,188 @@
+"""Read bounded diagnostic evidence from an already identified Golden Data volume."""
+
+import contextlib
+import json
+import os
+import re
+import stat
+from collections import Counter
+from pathlib import PurePosixPath
+
+MIB = 1024 * 1024
+DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+CRASH = re.compile(r"^(?:com\.apple\.)?(?:Setup.?Assistant|WindowServer|loginwindow|mbsystemadministration)", re.I)
+TRACE_DIRS = ("Persist", "Special", "HighVolume", "Signpost")
+
+
+@contextlib.contextmanager
+def _open(root, path, directory=False):
+    """Open every component relative to an fd, rejecting symlinks and other mounts."""
+    fd = os.dup(root)
+    device = os.fstat(root).st_dev
+    try:
+        parts = path.parts
+        for index, part in enumerate(parts):
+            if part in ("", ".", "..", "/") or "/" in part or "\\" in part or ":" in part:
+                raise ValueError("Componente de cale nepermise")
+            flags = DIR_FLAGS if directory or index < len(parts) - 1 else FILE_FLAGS
+            child = os.open(part, flags, dir_fd=fd)
+            os.close(fd)
+            fd = child
+            if os.fstat(fd).st_dev != device:
+                raise ValueError("Alt volum")
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def _list(root, base, depth, max_entries, stats):
+    """Return (relative path under base, stat) for regular files only."""
+    rows = []
+    remaining = max_entries
+    base = PurePosixPath(base)
+    device = os.fstat(root).st_dev
+
+    def visit(rel, level):
+        nonlocal remaining
+        try:
+            with _open(root, base / rel, directory=True) as folder, os.scandir(folder) as entries:
+                for entry in entries:
+                    if remaining <= 0:
+                        stats["entry_limit"] += 1
+                        return
+                    remaining -= 1
+                    if "\\" in entry.name or ":" in entry.name:
+                        continue
+                    try:
+                        info = entry.stat(follow_symlinks=False)
+                    except OSError:
+                        stats["unreadable"] += 1
+                        continue
+                    if info.st_dev != device:
+                        continue
+                    name = rel / entry.name
+                    if stat.S_ISREG(info.st_mode):
+                        rows.append((name, info))
+                    elif level and stat.S_ISDIR(info.st_mode):
+                        visit(name, level - 1)
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError):
+            stats["unreadable"] += 1
+
+    visit(PurePosixPath(), depth)
+    rows.sort(key=lambda row: (-row[1].st_mtime_ns, str(row[0])))
+    return rows
+
+
+def _copy(zf, root, base, row, dest, budget, max_size, tail, stats):
+    rel, info = row
+    size = info.st_size
+    if not tail and size > max_size:
+        stats["too_large"] += 1
+        return None
+    count = min(size, max_size)
+    if count > budget:
+        stats["over_budget"] += 1
+        return None
+    try:
+        with _open(root, PurePosixPath(base) / rel) as fd:
+            actual = os.fstat(fd)
+            if not stat.S_ISREG(actual.st_mode) or (actual.st_ino, actual.st_size, actual.st_mtime_ns) != (
+                    info.st_ino, size, info.st_mtime_ns):
+                stats["changed"] += 1
+                return None
+            with os.fdopen(os.dup(fd), "rb") as source:
+                if count < size:
+                    source.seek(-count, os.SEEK_END)
+                    dest += ".tail"
+                data = source.read(count)
+            if len(data) != count:
+                stats["changed"] += 1
+                return None
+    except (OSError, ValueError):
+        stats["unreadable"] += 1
+        return None
+    zf.writestr(dest, data)
+    return len(data)
+
+
+def add_evidence(zipfile_obj, data_root) -> list[str]:
+    """Write optional offline logs to the given ZIP and return observation notes."""
+    stats = Counter()
+    totals = Counter()
+    notes = []
+    diag = "private/var/db/diagnostics"
+    uuid = "private/var/db/uuidtext"
+    bootdiag = "private/var/log/hao-bootdiag"
+    hao = "private/var/log/hao"
+    crashes = ("Library/Logs/DiagnosticReports", "Library/Logs/CrashReporter",
+               "private/var/root/Library/Logs/DiagnosticReports",
+               "Users/_mbsetupuser/Library/Logs/DiagnosticReports")
+    archive = "Golden-firstboot.logarchive/"
+    try:
+        root = os.open(os.fspath(data_root), DIR_FLAGS)
+    except OSError as exc:
+        return ["Nu s-a putut deschide volumul Data pentru dovezi suplimentare: " + str(exc)]
+
+    def take(base, rows, folder, label, budget, per_file, max_files, tail=False):
+        count = used = 0
+        for rel, info in rows:
+            if count >= max_files:
+                stats["file_limit"] += 1
+                break
+            n = _copy(zipfile_obj, root, base, (rel, info), folder + str(rel),
+                      budget - used, per_file, tail, stats)
+            if n is not None:
+                count += 1
+                used += n
+        totals[label] += count
+        totals[label + "_bytes"] += used
+        return used
+
+    try:
+        rows = _list(root, bootdiag, 2, 4000, stats)
+        rows = [row for row in rows if row[0].name in (
+            "launchd-stdout.log", "launchd-stderr.log", "observer-events.log", "events.log",
+            "STARTED.txt", "DONE.txt") or row[0].name.startswith("preflight-")]
+        take(bootdiag, rows, "offline/step15/", "step15", 2 * MIB, 256 * 1024, 80, tail=True)
+        rows = _list(root, hao, 2, 4000, stats)
+        take(hao, rows, "offline/hao/", "hao", 4 * MIB, 256 * 1024, 40, tail=True)
+        for base in crashes:
+            rows = [row for row in _list(root, base, 2, 5000, stats)
+                    if CRASH.match(row[0].name) and row[0].suffix.lower() in (".ips", ".crash", ".hang", ".spin", ".diag")]
+            take(base, rows, "offline/" + base + "/", "crash", 12 * MIB - totals["crash_bytes"],
+                 6 * MIB, 16 - totals["crash"])
+
+        # Keep the newest complete trace in each log stream before older files compete for space.
+        streams = []
+        for dirname in TRACE_DIRS:
+            rows = _list(root, diag + "/" + dirname, 0, 12000, stats)
+            streams.append([(PurePosixPath(dirname) / rel, info) for rel, info in rows
+                            if rel.suffix == ".tracev3"])
+        first = [stream[0] for stream in streams if stream]
+        rest = sorted((row for stream in streams for row in stream[1:]), key=lambda row: -row[1].st_mtime_ns)
+        take(diag, first + rest, archive, "trace", 64 * MIB, 64 * MIB, 64)
+        if totals["trace"]:
+            rows = _list(root, diag + "/timesync", 0, 10000, stats)
+            take(diag + "/timesync", rows, archive + "timesync/", "timesync", 4 * MIB, 4 * MIB, 1024)
+            rows = _list(root, uuid, 2, 40000, stats)
+            rows = [row for row in rows if len(row[0].parts) == 2 and (
+                row[0].parts[0] == "dsc" or re.fullmatch("[0-9a-fA-F]{2}", row[0].parts[0]))]
+            # Shared cache string tables can serve many events.
+            rows.sort(key=lambda row: (row[0].parts[0] != "dsc", -row[1].st_mtime_ns))
+            take(uuid, rows, archive, "catalog", 96 * MIB, 96 * MIB, 12000)
+        notes.append("Dovezi offline: %d fisiere pasul 15, %d Hao, %d incidente GUI, %d tracev3, "
+                     "%d timesync si %d cataloage UUID." % tuple(
+                         totals[k] for k in ("step15", "hao", "crash", "trace", "timesync", "catalog")))
+        if totals["trace"]:
+            notes.append("Fisierele trace au fost selectate dupa data modificarii si pot contine mai multe porniri. "
+                         "Corelarea evenimentelor se face prin UUID-ul sesiunii.")
+        if stats:
+            notes.append("Limite sau erori la citire: " + json.dumps(dict(stats), sort_keys=True))
+        zipfile_obj.writestr("offline/inventory.json", json.dumps(
+            {"counts": dict(totals), "skipped": dict(stats), "notes": notes}, indent=2))
+        return notes
+    finally:
+        os.close(root)

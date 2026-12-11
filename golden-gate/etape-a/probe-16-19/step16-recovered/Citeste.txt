@@ -1,0 +1,9 @@
+Golden Gate 26B131 — MacBookPro9,1
+
+1. Pornește în Tahoe cu SSD-ul extern conectat. Deschide GoldenGate.command și introdu parola de administrator în Terminal. Așteaptă mesajul „Observator instalat și verificat”. Pachetul recunoaște SSD-ul după UUID-urile înregistrate la pasul 13.
+2. Pornește Golden Gate de pe SSD și lasă MacBook-ul cinci minute după ce bara ajunge la aproximativ 60%.
+3. Revino în Tahoe, păstrează SSD-ul conectat și deschide din nou GoldenGate.command. Fișierul GoldenGate-9_1-capturi-….zip apare pe Desktop. Poate conține nume de procese și fragmente de log ale calculatorului tău.
+
+Observatorul rulează înainte de autentificare și scrie pe Data extern. Înregistrează starea GPU/GMUX și încearcă două runde de capturi ale proceselor asociate configurării inițiale. Prima rundă începe la circa un minut, a doua la circa trei minute de la detectarea loginwindow. Dacă EFI-ul extern mai conține nv_disable=1 ca argument separat, instalarea salvează configurația originală și elimină acest argument pentru pornirea de referință.
+
+Pentru revenire, deschide Retrage.command din Tahoe. Retrage observatorul și restaurează configurația EFI dacă pachetul o modificase și încă se poate verifica. Păstrează jurnalele pe SSD.

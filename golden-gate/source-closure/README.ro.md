@@ -134,3 +134,7 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 ## 11 decembrie — delte istorice ICON-R4
 
 [Recuperare și ghid de reproducere](recovery-20261211-icon-r4/README.ro.md) · [Audit](recovery-20261211-icon-r4/AUDIT.json). Două delte exacte conservate; composer reprodus independent bit-identic. Transaction necesită preimaginea istorică; sursa R3 actuală nu este echivalentă. Doar arhivă istorică, fără instalare sau calificare fizică nouă.
+
+## 11 decembrie — predare arhivă istorică Tahoe
+
+[Audit de conținut și legături către surse](recovery-20261211-tahoe-files/README.ro.md). Douăzeci de fișiere existente concordă (11 exacte, 9 doar anonimizate); opt surse/texte pas 16 recuperate cu ghid de compilare temporară. Dovezi macFUSE și First Launch istorice adăugate. Arhivele imbricate/workspace și readback instalat rămân deschise.
