@@ -100,7 +100,7 @@
       "difference": "swift-system observed checkout differs from MBP91 receipt; do not use MBP dependency set as Core2 lock."
     },
     "unresolved": [
-      "Exact current installed MBP toolchain lineage / meaning of 78bee270; no claim it equals 2d847030",
+      "Exact installed MBP toolchain build/local source inputs remain open; binary SHA-256 prefix 78bee270 identified.",
       "Original Package.resolved bytes, complete successful compiler/link command, local source edits and generated inputs, output identity",
       "Core2 actual dependency lock, compiler/SDK, build/link commands, raw receipts and SwiftPM xcodebuild qualification"
     ]
@@ -143,5 +143,12 @@
   },
   "automatic_activation": false,
   "deployable": false,
-  "independent_binary_reproduction": false
+  "independent_binary_reproduction": false,
+  "superseding_reference_correction": {
+    "date": "2026-12-11",
+    "meaning": "78bee2709c159cd0 is SHA-256 prefix of a 67117056-byte x86_64 SWBBuildServiceBundle (not Git commit)",
+    "historical_receipt": "../build-e/r4-source/evidence/Xcode-SWBENV-Offline-R1-aplicare-20261208-002639.txt",
+    "evidence": "recovery-20261211-mbp91-r1-delta/INTAKE.json",
+    "scope": "Previous upstream 422 retained as historical lookup; no exact installed binary build claim."
+  }
 }

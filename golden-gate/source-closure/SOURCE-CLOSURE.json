@@ -9,14 +9,14 @@
       "id": "SRC-01",
       "name": "Metal framebuffer lowerer",
       "owner": "MIXED_UPSTREAM_AND_LOCAL_LINEAGE",
-      "status": "EXACT_INSTALLED_BINARY_LOCATED_HISTORICAL_CANDIDATES_AND_STEP10_CONTRACT_VERIFIED_LINEAGE_OPEN",
+      "status": "EXACT_HISTORICAL_SOURCE_LITERALS_VERIFIED_REBUILD_REPORTED_RECEIPT_AND_INDEPENDENT_MACOS_BUILD_OPEN",
       "artifact": {
         "name": "libmetal-framebuffer.dylib",
         "size": 326752,
         "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b"
       },
       "published": "../build-e/r3-source/export/R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer/",
-      "recovery": "68/68 historical candidate contents already public. The received step10 metadata identifies its own distinct output 898cab41, not installed 50d01dad. Only exact source-to-installed-binary chain remains: historical build inputs/delta, original command, SDK/compiler, link and output receipt; otherwise a separately labelled equivalent candidate. Do not recollect 68 files.",
+      "recovery": "Five source files recovered from historical Build D installer literal ZIP, independently matched 5/5 byte-for-byte; encoder.m and frontend.h already public. The new build contract and export list are reconstructed and sender reports exact 50d01dad output. No successful rebuild receipt or raw nm transcript is supplied; independent macOS build remains open. Do not recollect lowerer sources or historical candidate archives. Use reviewed scratch-only build helper with exact toolchain, digest, size and export guards; no deployment.",
       "local_inventory_20261210": {
         "status": "EXACT_BINARY_LOCATED_68_DISTINCT_CANDIDATE_FILES_RECONCILED_PROVENANCE_OPEN",
         "binary_sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
@@ -38,6 +38,20 @@
         "historical_candidate_blobs_verified": 68,
         "installed_lineage_closed": false,
         "receipt": "recovery-20261211-mbp91-r1/INTAKE.json"
+      },
+      "exact_source_recovery": {
+        "audit": "recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json",
+        "source_literals_matched": 5,
+        "exact_existing_blobs": 2,
+        "source_files_added": 3,
+        "build_contract": "recovery-20261211-mbp91-r1-delta/lowerer/build-as-received.sh.txt",
+        "verification_helper": "recovery-20261211-mbp91-r1-delta/lowerer/rebuild_lowerer.py",
+        "reported_binary_sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
+        "reported_binary_bytes": 326752,
+        "sender_rebuild_reported_exact": true,
+        "raw_successful_build_receipt_received": false,
+        "independent_binary_rebuild": false,
+        "donor_fixtures_withheld": true
       }
     },
     {
@@ -93,10 +107,10 @@
       "id": "SRC-04",
       "name": "Swift Build native Intel toolchain",
       "owner": "MIXED_UPSTREAM_AND_LOCAL",
-      "status": "HISTORICAL_MBP91_AND_CORE2_UPSTREAM_REVISION_IDENTIFIED_CURRENT_BUILD_CONTRACT_OPEN",
+      "status": "UPSTREAM_PIN_AND_NATIVE_SERVICE_HASH_IDENTIFIED_HISTORICAL_TOOLCHAIN_SOURCES_RECOVERED_BUILD_RECEIPTS_OPEN",
       "reported_reference": "78bee270",
       "published": "../build-e/r3-source/export/R3-active/07-toolchain-data/",
-      "recovery": "Historical MBP receipt and seven dependencies already public, same upstream commit as Core2 verified tracked tree. R1 Build C script and Swift logs reconciled with previous R2 files. Need current installed 78bee270 tree/local changes and actual build/lock/receipt; GoldenGateToolchain/toolchain-de; GoldenGate-C-Clang.HcenV1/Raport.jsonl; GoldenGate-Xcode-Arhitecturi-b2n9s5h0/Dovezi.zip; GoldenGate-C-LD-verify-20261122-041834-f7bb5acb.txt (indexed in Library, raw file not verified). Core2 platform build/lock receipts remain separate.",
+      "recovery": "Historical MBP and Core2 upstream revision 2d847030 identified; 78bee270 is the native service binary digest prefix, not a commit. C-to-D v2/v3, D-to-E, toolchain-de preflights, C-LD relaunch/correction and embedded source families recovered. 21 November scoped LD correction log received, not final 22 November verification. Need only original Package.resolved bytes, actual installed local modifications/generated inputs, successful build/link command and full output digest/receipt if available; GoldenGate-C-LD-verify-20261122-041834-f7bb5acb.txt, GoldenGate-C-Clang.HcenV1/Raport.jsonl and GoldenGate-Xcode-Arhitecturi-b2n9s5h0/Dovezi.zip. Core2 actual lock/build/physical receipts remain separate.",
       "historical_locations_recovery": {
         "status": "REDACTED_HISTORICAL_SOURCE_RECOVERED",
         "source": "historical-toolchain/GoldenGate-Xcode-Locations.command.txt",
@@ -163,6 +177,24 @@
         "existing_historical_evidence_reconciled": true,
         "build_c_public_representation_privacy_corrected": true,
         "limit": "The historical APFS volume-group guard is redacted in the current published Build C script; original R2 receipt kept, old Git history not rewritten. No new build."
+      },
+      "reported_reference_kind": "SWBBuildServiceBundle SHA-256 prefix, not Git commit",
+      "reported_reference_evidence": "../build-e/r4-source/evidence/Xcode-SWBENV-Offline-R1-aplicare-20261208-002639.txt",
+      "installed_service_observed": {
+        "sha256_prefix": "78bee2709c159cd0",
+        "bytes": 67117056,
+        "architecture": "x86_64",
+        "evidence": "../build-e/r4-source/evidence/Xcode-SWBENV-Offline-R1-aplicare-20261208-002639.txt",
+        "source_tree": "historical receipt pins upstream 2d847030; exact installed local delta/build reproduction not independently established"
+      },
+      "mbp91_r1_delta": {
+        "receipt": "recovery-20261211-mbp91-r1-delta/INTAKE.json",
+        "historical_migration_wrappers_recovered": 7,
+        "shared_proof_sources_extracted": 9,
+        "shared_ld_source_entries": 8,
+        "ld_receipt_projection": "recovery-20261211-mbp91-r1-delta/toolchain/LD-20261121-RECEIPT-PROJECTION.json",
+        "swift_clone_helper": "Derived and redundant; comments are not an enforced dependency lock.",
+        "physical_qualification_unchanged": true
       }
     },
     {
@@ -203,6 +235,12 @@
         "historical_logged_commands": 28,
         "boot_ready": false,
         "physical_rollback_verified": false
+      },
+      "mbp91_r1_delta": {
+        "receipt": "recovery-20261211-mbp91-r1-delta/INTAKE.json",
+        "partial_contract": "recovery-20261211-mbp91-r1-delta/cryptex/CONTRACT-CRYPTEX-as-received.md",
+        "status": "DERIVED_PARTIAL_NOT_EXECUTED",
+        "limit": "Existing R7R6 command sequence and ingress/SkyLight contract summarized; no additional successful transaction or unified rollback."
       }
     },
     {
@@ -284,6 +322,13 @@
         "receipt": "recovery-20261211-mbp91-r1/INTAKE.json",
         "weatherkit_source_already_public": true,
         "original_generator_recovered": false
+      },
+      "mbp91_r1_delta": {
+        "receipt": "recovery-20261211-mbp91-r1-delta/INTAKE.json",
+        "if_manifest_duplicate_exact": true,
+        "verifier": "recovery-20261211-mbp91-r1-delta/if/verify_official_if.py",
+        "status": "REVIEWED_VERIFIER_NOT_RUN_ON_OFFICIAL_RELEASE",
+        "limit": "Original extraction helper not accepted as written. Revised verifier checks official archive digest and complete exact 1899-file set without extraction. Original generator and independent release verification remain open."
       }
     },
     {
@@ -383,7 +428,8 @@
         "verified_units": 1899
       },
       "status": "RELEASE_METADATA_VERIFIED_LOCAL_IF_ARCHIVE_VERIFIED_UPSTREAM_ASSET_BYTES_OPEN",
-      "note": "Local separate IF archive verified against 1899 unit digests; official release asset bytes and original generator remain unverified. Reported 1902 count is historical, not measured archive unit count."
+      "note": "Local separate IF archive verified against 1899 unit digests; official release asset bytes and original generator remain unverified. Reported 1902 count is historical, not measured archive unit count. Reviewed exact-set verifier now published; not yet run on the official asset bytes.",
+      "verifier": "recovery-20261211-mbp91-r1-delta/if/verify_official_if.py"
     },
     {
       "id": "HAO-FAT-EXFAT",
@@ -468,7 +514,7 @@
       "kind": "source_dependency",
       "repository": "https://github.com/swiftlang/swift-build",
       "status": "HISTORICAL_MBP91_AND_CORE2_UPSTREAM_PIN_VERIFIED_CURRENT_INSTALLATION_BUILD_OPEN",
-      "note": "Historical MBP receipt and Core2 tracked tree identify same upstream commit; do not infer 78bee270 or current installed binary is this commit. Platform dependency locks and compilation evidence remain separate.",
+      "note": "Historical MBP receipt and Core2 tracked tree identify same upstream commit 2d847030. Existing MBP physical receipt identifies 78bee2709c159cd0 as SHA-256 prefix of 67,117,056-byte native executable, not a source commit. Platform-specific actual dependency locks and compilation evidence remain separate.",
       "commit": "2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
       "evidence": "recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json"
     },
@@ -656,5 +702,17 @@
     "rt4_source_versions_verified": 5,
     "inventory": "recovery-20261211-mbp91-r1/INTAKE.json",
     "scope": "All materials classified; no full source closure, installed-binary reproduction or physical qualification claim."
+  },
+  "mbp91_r1_20261211_delta": {
+    "archive": "GG-MBP91-GITHUB-SURSE-R1-20261210T235319-7b55.zip",
+    "sha256": "5f9fad26ea90398758be5c3f94d74e13434bdb2781ad86f0f808d5a37f03dd4a",
+    "archive_files": 143,
+    "checksum_entries_verified": 142,
+    "manifest_rows_verified": 140,
+    "prior_materials_unchanged": 120,
+    "additional_materials": 20,
+    "inventory": "recovery-20261211-mbp91-r1-delta/INTAKE.json",
+    "lowerer_literal_sources_verified": 5,
+    "scope": "Source provenance and historical contracts, no new physical acceptance or independently reproduced lowerer binary."
   }
 }

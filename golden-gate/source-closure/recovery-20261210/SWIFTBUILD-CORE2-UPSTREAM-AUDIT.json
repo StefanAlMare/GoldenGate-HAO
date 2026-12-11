@@ -35,9 +35,16 @@
   "remaining": [
     "Actual local build/link command and SDK/compiler; dependency resolution and locally generated/untracked build inputs where applicable",
     "Raw GG-C2-68 and Swift/Xcode build receipts; physical rollback and SwiftPM xcodebuild qualification",
-    "MBP9,1 reference 78bee270 remains unresolved; upstream commit endpoint returned 422 No commit found for SHA: 78bee270; do not infer a local or upstream commit identity"
+    "MBP native service exact full binary digest, actual build/link receipt and local source inputs remain open; the earlier short identifier was not a Git commit."
   ],
   "automatic_activation": false,
   "deployable": false,
-  "source_to_binary_reproduction": false
+  "source_to_binary_reproduction": false,
+  "superseding_reference_correction": {
+    "date": "2026-12-11",
+    "meaning": "78bee2709c159cd0 is SHA-256 prefix of a 67117056-byte x86_64 SWBBuildServiceBundle (not Git commit)",
+    "historical_receipt": "../build-e/r4-source/evidence/Xcode-SWBENV-Offline-R1-aplicare-20261208-002639.txt",
+    "evidence": "recovery-20261211-mbp91-r1-delta/INTAKE.json",
+    "scope": "Previous upstream 422 retained as historical lookup; no exact installed binary build claim."
+  }
 }

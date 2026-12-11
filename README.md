@@ -47,6 +47,8 @@ R1: 1,161/1,161 SHA-256 verified; all 1,162 members classified (296 represented 
 **11 December — ORIENT source replay:** both historical min/fam definitions independently regenerated bit-identical (2/2 units and 2/2 complete definitions); family matches published R4 exactly. [Audit](golden-gate/source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json) · [Source-only replay tool](golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py). No new physical acceptance.
 
 **11 December — MBP9,1 source intake R1:** 122/122 checksums, 120/120 material rows reconciled, 100 public representations and 20 private raw disk logs. RT4–RT4.4 historical source reconstruction verified 5/5; Login ABI and SkyLight link-only generation/linking and NTFS templates recovered. [Intake and remaining gaps](golden-gate/source-closure/recovery-20261211-mbp91-r1/README.md) · [Central register](golden-gate/source-closure/README.md). No new physical acceptance or installer release.
+
+**11 December — MBP91 source delta:** 142/142 checksums, 140/140 manifest rows; 120 prior materials unchanged, 20 additional reviewed. Five lowerer source files verified against historical embedded payload; exact binary rebuild reported by Claude, raw receipt and independent macOS rebuild remain open. Swift Build 78bee270 is a binary digest prefix, not a Git revision. Historical toolchain migration/LD sources recovered. [Audit and limits](golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/README.md).
 <!-- GG:LATEST:END -->
 
 ## 01 — Genuine Apple hardware

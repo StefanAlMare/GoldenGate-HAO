@@ -1,0 +1,453 @@
+#!/usr/bin/env python3
+"""GG-I01 toolchain migration: adapt C->D v2's staged tar/SSH transaction to D->E.
+D is read-only to this program. Only allowlisted developer data is activated.
+Old System/HAO files, when readable, are archived as inactive reference only.
+Swift/IDE/CLT execution is not an admission condition for the copy.
+"""
+import argparse, base64, hashlib, json, os, pathlib, plistlib, pwd, grp, re, shlex
+import shutil, sqlite3, stat, subprocess as sp, sys, tempfile, time
+from contextlib import closing
+P=pathlib.Path
+SOURCE_DEFAULT='78030DEB-0000-0000-0000-000000000000'
+TARGET_DEFAULT='6EE3990C-0000-0000-0000-000000000000'
+HOST_DEFAULT='gg-user@<lan-ip>'
+DATA=P('/System/Volumes/Data')
+BUILD='26B131'
+FLAGS=['--acls','--xattrs','--fflags','--mac-metadata']
+REQUIRED={'python314','py314-pip','git','curl','wget','rsync','jq','htop','tree','coreutils','xz','zstd','7zip','smartmontools','iperf3'}
+REF_EXTRA=['usr/lib/hao/stub-identities','usr/lib/hao/trusted-cdhashes','usr/lib/hao/toolchain-translation.json','usr/lib/hao/libhao.dylib','usr/libexec/hao']
+REG='opt/local/var/macports/registry/registry.db'
+
+def need(ok,msg):
+    if not ok: raise RuntimeError(msg)
+
+def out(*args,timeout=60): return sp.check_output(list(map(str,args)),timeout=timeout)
+def disk(*args): return plistlib.loads(out('/usr/sbin/diskutil',*args))
+def group(info): return str(info.get('APFSVolumeGroupID','')).upper()
+def lexists(p): return os.path.lexists(p)
+def sha(p):
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+    return h.hexdigest()
+def note(s): print(s,file=sys.stderr,flush=True)
+def contained(root,rel,final_link=False):
+    p=P(rel); need(not p.is_absolute() and p.parts and all(x not in ('..','.') for x in p.parts),'Cale invalida: '+str(rel))
+    q=root
+    for i,part in enumerate(p.parts):
+        q=q/part
+        if lexists(q) and not(final_link and i==len(p.parts)-1): need(not q.is_symlink(),'Parinte simbolic: '+str(q))
+    return q
+
+def inroot(root,rel):
+    # Same volume-rooted symlink resolution as C->D v2; never follow into iMac.
+    todo=list(P(rel).parts); done=[]; seen=0
+    while todo:
+        part=todo.pop(0)
+        if part in ('','.','/'): continue
+        if part=='..': need(bool(done),'Symlink in afara volumului'); done.pop(); continue
+        q=root.joinpath(*done,part)
+        if q.is_symlink():
+            seen+=1; need(seen<=40,'Bucla symlink'); link=P(os.readlink(q))
+            if link.is_absolute(): done=[]
+            todo=list(link.parts)+todo
+        else: done.append(part)
+    return root.joinpath(*done)
+
+def pathstat(root,rel):
+    # Historical v2 metadata witness, plus critical file hashes below.
+    start=contained(root,rel,True); dev=root.stat().st_dev
+    h=hashlib.sha256(); count=0; size=0
+    def visit(p):
+        nonlocal count,size
+        s=p.lstat(); need(s.st_dev==dev,'Montare imbricata: '+str(p)); mode=s.st_mode
+        need(stat.S_ISREG(mode) or stat.S_ISDIR(mode) or stat.S_ISLNK(mode),'Tip special neacceptat: '+str(p))
+        row=[p.relative_to(root).as_posix(),stat.S_IFMT(mode),stat.S_IMODE(mode),s.st_uid,s.st_gid]
+        if stat.S_ISREG(mode): row.append(s.st_size); size+=s.st_size
+        if stat.S_ISLNK(mode): row.append(os.readlink(p))
+        h.update(json.dumps(row,ensure_ascii=True,separators=(',',':')).encode()+b'\n'); count+=1
+        if stat.S_ISDIR(mode):
+            for child in sorted(p.iterdir(),key=lambda x:os.fsencode(x.name)): visit(child)
+    visit(start); return {'entries':count,'bytes':size,'metadata':h.hexdigest()}
+
+def macports_version_compare(a,b):
+    # Reuse v2's VERSION collation on a private copy, not the live registry.
+    a,b=a.encode('utf-8'),b.encode('utf-8')
+    if a==b:return 0
+    def digit(c):return 48<=c<=57
+    def alpha(c):return 65<=c<=90 or 97<=c<=122
+    def alnum(c):return digit(c) or alpha(c)
+    i=j=0
+    while i<len(a) and j<len(b):
+        while i<len(a) and not alnum(a[i]):i+=1
+        while j<len(b) and not alnum(b[j]):j+=1
+        if i==len(a) or j==len(b):break
+        da,db=digit(a[i]),digit(b[j])
+        if da!=db:return 1 if da else -1
+        x,y=i,j; pred=digit if da else alpha
+        while x<len(a) and pred(a[x]):x+=1
+        while y<len(b) and pred(b[y]):y+=1
+        va,vb=a[i:x],b[j:y]
+        if da:
+            va,vb=va.lstrip(b'0'),vb.lstrip(b'0')
+            if len(va)!=len(vb):return (len(va)>len(vb))-(len(va)<len(vb))
+        n=min(len(va),len(vb))
+        if va[:n]!=vb[:n]:return (va[:n]>vb[:n])-(va[:n]<vb[:n])
+        i,j=x,y
+    return (i<len(a))-(j<len(b))
+
+def registry(root):
+    p=contained(root,REG); need(p.is_file(),'Registrul MacPorts lipseste.')
+    with tempfile.TemporaryDirectory(prefix='gg-registry-') as td:
+        dest=P(td)/'registry.db'
+        for suffix in ('','-wal'):
+            f=P(str(p)+suffix)
+            if f.is_file():shutil.copyfile(f,P(str(dest)+suffix))
+        with closing(sqlite3.connect(dest)) as db:
+            db.create_collation('VERSION',macports_version_compare); db.execute('PRAGMA query_only=ON')
+            need(db.execute('PRAGMA quick_check').fetchall()==[('ok',)],'Registrul MacPorts inconsistent.')
+            cols={r[1] for r in db.execute('PRAGMA table_info(ports)')}; need({'id','name','version','revision','variants','state'}<=cols,'Schema ports necunoscuta.')
+            rows=db.execute("SELECT name,version,revision,variants FROM ports WHERE state='installed' ORDER BY name COLLATE BINARY,version COLLATE BINARY,revision,variants COLLATE BINARY").fetchall()
+            need(bool(rows),'Registrul nu are porturi active.')
+            cols={r[1] for r in db.execute('PRAGMA table_info(files)')}; need({'id','path','actual_path','active'}<=cols,'Schema files necunoscuta.')
+            files=db.execute("SELECT DISTINCT CASE WHEN f.actual_path IS NULL OR f.actual_path='' THEN f.path ELSE f.actual_path END FROM files f JOIN ports p ON f.id=p.id WHERE p.state='installed' AND f.active=1").fetchall()
+    return [list(r) for r in rows],sorted({r[0] for r in files if r[0]})
+
+def base_paths(user):
+    return ['opt/local','Applications/Xcode-27.2.app','Applications/Xcode.app','Library/Developer/CommandLineTools',f'Users/{user}/Developer/GoldenGateToolchain',f'Users/{user}/Library/Application Support/GoldenGate/Xcode-Locations']
+
+def allowed(rel,user):
+    if not isinstance(rel,str) or P(rel).is_absolute() or '..' in P(rel).parts or '\n' in rel or '\r' in rel:return False
+    if any(rel==b or rel.startswith(b+'/') for b in base_paths(user)):return True
+    if rel=='Applications/MacPorts' or rel.startswith('Applications/MacPorts/'):return True
+    if rel.startswith('Library/Frameworks/') or rel.startswith('Library/LaunchDaemons/') or rel.startswith('Library/LaunchAgents/'):return True
+    if rel=='Library/Preferences/com.apple.dt.Xcode.plist':return True
+    if rel.startswith(f'Users/{user}/Library/Application Support/GoldenGate/Xcode') or (rel.startswith(f'Users/{user}/Library/LaunchAgents/') and 'goldengate' in P(rel).name.lower() and 'xcode' in P(rel).name.lower()):return True
+    return False
+
+def source_account(root,user):
+    base=root/'private/var/db/dslocal/nodes/Default'
+    def read(rel):return plistlib.loads((base/rel).read_bytes())
+    u=read('users/macports.plist'); g=read('groups/macports.plist'); owner=read('users/'+user+'.plist')
+    uid=int(u['uid'][0]);gid=int(u['gid'][0]);need(uid>0 and gid>0 and int(g['gid'][0])==gid,'Cont MacPorts invalid.')
+    own={'uid':int(owner['uid'][0]),'gid':int(owner['gid'][0])}
+    need((root/'Users'/user).stat().st_uid==own['uid'],'Ownership sursa D neactiv sau diferit.')
+    return {'uid':uid,'gid':gid},own
+
+def select_volume(vg,role,optional=False):
+    found=[]
+    for c in disk('apfs','list','-plist').get('Containers',[]):
+        for row in c.get('Volumes',[]):
+            if role not in row.get('Roles',[]):continue
+            info=disk('info','-plist',row['DeviceIdentifier'])
+            if group(info)==vg and info.get('Internal') is False:found.append(info)
+    if not found and optional:return None
+    need(len(found)==1,f'{role} din grupul D nu a fost identificat unic; conecteaza SSD-ul D la iMac.')
+    info=found[0]
+    if not info.get('MountPoint'):
+        sp.run(['/usr/sbin/diskutil','mount','readOnly',info['DeviceIdentifier']],check=True,timeout=60,stdout=sys.stderr)
+        info=disk('info','-plist',info['DeviceIdentifier'])
+    root=P(info['MountPoint']); need(root.parent==P('/Volumes') and root.is_dir() and not root.is_symlink(),'Montare sursa neasteptata.')
+    need(group(disk('info','-plist',root))==vg,'Grup sursa schimbat.')
+    return root,info
+
+def system_manifest(root,user):
+    base=root/f'Users/{user}/Developer/GoldenGateToolchain/candidates'; found={}; candidate=None
+    for p in sorted(base.glob('*/system-staging/*/stage/manifest.json'),key=lambda p:p.stat().st_mtime):
+        try:
+            j=json.loads(p.read_text()); files=j.get('files',{})
+            if isinstance(files,dict) and len(files)>=80:
+                rows={k.lstrip('/'):v['sha256'] for k,v in files.items() if isinstance(v,dict) and re.fullmatch(r'[0-9a-fA-F]{64}',str(v.get('sha256',''))) and (k.lstrip('/').startswith('usr/bin/') or k.lstrip('/').startswith('usr/lib/hao/')) and '..' not in P(k).parts}
+                if rows:found=rows;candidate=str(p.relative_to(root))
+        except (OSError,ValueError,TypeError,KeyError):continue
+    return found,candidate
+
+def reference_inventory(sgroup,root,user):
+    expected,candidate=system_manifest(root,user)
+    # Actual D's mounted System is useful evidence but need not be the last blessed snapshot.
+    # Preserve it separately, never trust/activate it in E.
+    result={'candidate_manifest':candidate,'historical_paths':sorted(expected),'source':None,'paths':[], 'trees':{},'sha256':{},'missing':[], 'snapshot_uuid':None,'status':'DATA_CANDIDATES_ONLY'}
+    try:
+        pair=select_volume(sgroup,'System',optional=True)
+        if not pair:return result
+        sysroot,info=pair; result['source']=str(sysroot);result['snapshot_uuid']=info.get('APFSSnapshotUUID');result['status']='MOUNTED_D_SYSTEM_REFERENCE'
+        try:result['build']=plistlib.loads((sysroot/'System/Library/CoreServices/SystemVersion.plist').read_bytes()).get('ProductBuildVersion')
+        except Exception:result['build']='unknown'
+        if result['build']!=BUILD:result['status']='SYSTEM_BUILD_UNCONFIRMED';return result
+        for rel in sorted(set(expected)|set(REF_EXTRA)):
+            try:
+                p=contained(sysroot,rel,True)
+                if not lexists(p):result['missing'].append(rel);continue
+                if p.is_dir() and not p.is_symlink():
+                    # No bulk /usr or runtime directories through historical manifest.
+                    result['missing'].append(rel);continue
+                result['trees'][rel]=pathstat(sysroot,rel)
+                if p.is_file() and not p.is_symlink():result['sha256'][rel]=sha(p)
+                result['paths'].append(rel)
+            except (OSError,RuntimeError):result['missing'].append(rel)
+        return result
+    except (OSError,RuntimeError,sp.SubprocessError) as e:
+        result['status']='DATA_CANDIDATES_ONLY'; result['warning']=str(e);result['source']=None;result['paths']=[];result['trees']={};result['sha256']={}
+        return result
+
+def source(sgroup,tgroup,user):
+    need(os.geteuid()==0,'Inventarul sursei necesita sudo.')
+    need(group(disk('info','-plist','/')) not in (sgroup,tgroup),'Porneste scriptul pe iMac, nu pe D/E.')
+    root,_=select_volume(sgroup,'Data'); note('GG_SOURCE_D '+str(root))
+    base=base_paths(user)
+    for rel in base:need(lexists(contained(root,rel,True)),'Lipseste din D: '+rel)
+    info=plistlib.loads((root/'Applications/Xcode-27.2.app/Contents/Info.plist').read_bytes());version=plistlib.loads((root/'Applications/Xcode-27.2.app/Contents/version.plist').read_bytes())
+    need(info.get('CFBundleShortVersionString')=='27.2' and version.get('ProductBuildVersion')=='27B52','Sursa Xcode nu este 27.2 (27B52).')
+    rows,files=registry(root); account,owner=source_account(root,user);extra=[];unhandled=[]
+    for rel in ['Applications/MacPorts','Library/Preferences/com.apple.dt.Xcode.plist','Library/LaunchAgents/org.freedesktop.dbus-session.plist','Library/LaunchDaemons/org.freedesktop.dbus-system.plist','Library/LaunchDaemons/org.macports.rsyncd.plist','Library/LaunchDaemons/org.macports.smartd.plist']:
+        if lexists(contained(root,rel,True)):extra.append(rel)
+    for f in files:
+        if not isinstance(f,str) or not f.startswith('/'):unhandled.append(str(f));continue
+        rel=f.lstrip('/')
+        if any(rel==b or rel.startswith(b+'/') for b in base):continue
+        if allowed(rel,user) and lexists(contained(root,rel,True)):extra.append(rel)
+        else:unhandled.append(f)
+    for rel in ('Library/LaunchDaemons','Library/LaunchAgents',f'Users/{user}/Library/LaunchAgents'):
+        folder=root/rel
+        if folder.is_dir() and not folder.is_symlink():
+            for p in folder.glob('*.plist'):
+                if p.name.startswith('org.macports.') and p.is_symlink() and os.readlink(p).startswith('/opt/local/'):extra.append(str(p.relative_to(root)))
+                elif 'goldengate' in p.name.lower() and 'xcode' in p.name.lower() and allowed(str(p.relative_to(root)),user):extra.append(str(p.relative_to(root)))
+    p=root/f'Users/{user}/Library/Application Support/GoldenGate'
+    if p.is_dir():
+        for x in p.iterdir():
+            if x.name.lower().startswith('xcode') and not x.is_symlink():extra.append(str(x.relative_to(root)))
+    paths=[]
+    for rel in sorted(set(base+extra),key=lambda x:(x.count('/'),x)):
+        if not any(rel==p or rel.startswith(p+'/') for p in paths):paths.append(rel)
+    need(all(allowed(r,user) for r in paths),'Cale neautorizata.')
+    m={'schema':1,'source':str(root),'source_group':sgroup,'target_group':tgroup,'user':user,'account':account,'owner':owner,'ports':rows,'paths':paths,'outside_unhandled':unhandled,'trees':{},'critical':{}}
+    note(f'GG_SOURCE_PORTS active={len(rows)} historic=173 missing_basic={sorted(REQUIRED-{r[0] for r in rows})}')
+    for rel in paths:note('Inventar '+rel);m['trees'][rel]=pathstat(root,rel)
+    critical=[REG,'opt/local/bin/port','opt/local/bin/python3.14','Applications/Xcode-27.2.app/Contents/Info.plist','Applications/Xcode-27.2.app/Contents/Developer/usr/bin/xcodebuild','Library/Developer/CommandLineTools/usr/bin/clang','Library/Developer/CommandLineTools/usr/bin/ld']
+    critical += ['Library/Developer/CommandLineTools/usr/bin/'+s for s in ('clang.cfg','clang++.cfg','clang-cpp.cfg')]
+    # Preserve every service build in the transferred tree, without requiring any one Swift Build to work.
+    for rel in critical:
+        p=inroot(root,rel)
+        if p.is_file():m['critical'][rel]=sha(p)
+        else:note('GG_SOURCE_CRITICAL_ABSENT '+rel)
+    m['system_reference']=reference_inventory(sgroup,root,user)
+    note('GG_D_SYSTEM_REFERENCE '+json.dumps({k:m['system_reference'][k] for k in ('status','candidate_manifest','snapshot_uuid','missing')})+' files='+str(len(m['system_reference']['paths'])))
+    return m
+
+def target(tgroup,user):
+    info=disk('info','-plist','/'); di=disk('info','-plist',DATA)
+    need(group(info)==tgroup and group(di)==tgroup and info.get('APFSSnapshot') is True and info.get('Internal') is False,'Tinta nu este Build E extern pornit.')
+    need(out('/usr/bin/sw_vers','-buildVersion').decode().strip()==BUILD and out('/usr/sbin/sysctl','-n','hw.model').decode().strip()=='MacBookPro9,1','Build/model diferit.')
+    u=pwd.getpwnam(user);need(P(u.pw_dir)==P('/Users')/user,'Home destinatie neasteptat.')
+    return info,u
+
+def busy():
+    lines=out('/bin/ps','-axo','pid=,comm=').decode(errors='replace').splitlines()
+    bad=[l.strip() for l in lines if any(k in l for k in ('/opt/local/','/Applications/Xcode','/Library/Developer/CommandLineTools/','/SWBBuildServiceBundle'))]
+    # Only the actual toolchain consumers; do not kill them or restart services.
+    need(not bad,'Inchide procesele care folosesc toolchain-ul E: '+str(bad[:10]))
+
+def account_check(m,create=False):
+    uid,gid=m['uid'],m['gid']
+    try:g=grp.getgrnam('macports')
+    except KeyError:g=None
+    try:u=pwd.getpwnam('macports')
+    except KeyError:u=None
+    if g:need(g.gr_gid==gid,'Grup macports existent cu GID diferit.')
+    else:
+        try:other=grp.getgrgid(gid)
+        except KeyError:other=None
+        need(other is None,'GID MacPorts ocupat.')
+    if u:need(u.pw_uid==uid and u.pw_gid==gid,'Cont macports existent cu UID/GID diferit.')
+    else:
+        try:other=pwd.getpwuid(uid)
+        except KeyError:other=None
+        need(other is None,'UID MacPorts ocupat.')
+    if create:
+        def ds(*args):sp.run(['/usr/bin/dscl','.',*map(str,args)],check=True,timeout=30)
+        if not g:ds('-create','/Groups/macports','PrimaryGroupID',gid);ds('-create','/Groups/macports','RealName','MacPorts')
+        if not u:
+            for k,v in [('UniqueID',uid),('PrimaryGroupID',gid),('RealName','MacPorts'),('UserShell','/usr/bin/false'),('NFSHomeDirectory','/opt/local/var/macports/home'),('Password','*'),('IsHidden','1')]:ds('-create','/Users/macports',k,v)
+        print('GG_MACPORTS_ACCOUNT_READY',flush=True)
+
+def makeparents(path,root,user):
+    missing=[];p=path
+    while not p.exists():missing.append(p);p=p.parent
+    need(p.is_dir() and not p.is_symlink() and (p==root or root in p.parents),'Parinte invalid: '+str(p))
+    u=pwd.getpwnam(user)
+    for q in reversed(missing):
+        q.mkdir(mode=0o755)
+        if root/'Users'/user in q.parents:os.chown(q,u.pw_uid,u.pw_gid)
+
+def validate_manifest(m,tgroup,user):
+    need(m['schema']==1 and m['target_group']==tgroup and m['user']==user,'Manifest nepotrivit.')
+    paths=m['paths'];need(set(base_paths(user))<=set(paths) and len(paths)==len(set(paths)),'Manifest incomplet.')
+    need(all(allowed(r,user) for r in paths),'Manifest are cai neautorizate.')
+    need(not any(a!=b and b.startswith(a+'/') for a in paths for b in paths),'Cai suprapuse.')
+    need(set(paths)==set(m['trees']),'Inventar incomplet.')
+    need(all(any(k==r or k.startswith(r+'/') for r in paths) for k in m['critical']),'Hash in afara inventarului.')
+    ref=m['system_reference'];need(set(ref['paths'])==set(ref['trees']) and all((r.startswith('usr/bin/') or r.startswith('usr/lib/hao/') or r=='usr/libexec/hao') and '..' not in P(r).parts for r in ref['paths']),'Cai referinta invalide.')
+    need(set(ref['sha256'])<=set(ref['paths']),'Hash referinta invalid.')
+
+def receive(work,tgroup,user,expected_sha):
+    need(os.geteuid()==0,'Necesita sudo pe MacBook.')
+    _,u=target(tgroup,user); work=P(work)
+    raw=(work/'manifest.json').read_bytes();need(hashlib.sha256(raw).hexdigest()==expected_sha,'Manifest alterat.');m=json.loads(raw);validate_manifest(m,tgroup,user)
+    need((u.pw_uid,u.pw_gid)==(m['owner']['uid'],m['owner']['gid']),'UID/GID utilizator difera intre D si E.')
+    busy();account_check(m['account'])
+    for rel in m['paths']:contained(DATA,rel,True)
+    ref=m['system_reference']; size=sum(v['bytes'] for v in m['trees'].values())+sum(v['bytes'] for v in ref['trees'].values())
+    free=shutil.disk_usage(DATA).free;print(f'GG_E_SPACE free={free} required={size+3*1024**3} bytes',flush=True)
+    need(free>size+3*1024**3,'Spatiu insuficient pe E pentru staging + rezerva 3 GiB; nimic activat.')
+    stage=P(tempfile.mkdtemp(prefix='GoldenGate-Toolchain-E-stage-',dir=DATA/'private/var/tmp')); payload=stage/'payload';payload.mkdir();reference=stage/'D-System-Reference';reference.mkdir()
+    tx=DATA/'private/var/db/GoldenGate-Toolchain-Migration'/stage.name;tx.mkdir(parents=True,mode=0o700);(tx/'manifest.json').write_bytes(raw)
+    fifos=[work/'stream']+([work/'reference-stream'] if ref['paths'] else [])
+    moved=[];backups=[]
+    try:
+        for fifo in fifos:need(not lexists(fifo),'FIFO deja exista.');os.mkfifo(fifo,0o600);os.chown(fifo,u.pw_uid,u.pw_gid)
+        (work/'ready').write_text('READY\n');os.chmod(work/'ready',0o644)
+        print('GG_RECEIVER_READY stage='+str(stage),flush=True)
+        sp.run(['/usr/bin/tar','-xpf',str(fifos[0]),'--numeric-owner',*FLAGS,'-C',str(payload)],check=True,timeout=8*3600)
+        if ref['paths']:sp.run(['/usr/bin/tar','-xpf',str(fifos[1]),'--numeric-owner',*FLAGS,'-C',str(reference)],check=True,timeout=8*3600)
+        end=time.monotonic()+180
+        while not (work/'transfer-ok').is_file() and time.monotonic()<end:time.sleep(1)
+        need((work/'transfer-ok').is_file(),'Fluxul nu a fost confirmat complet.')
+        target(tgroup,user)
+        for rel in m['paths']:print('Verific '+rel,flush=True);need(pathstat(payload,rel)==m['trees'][rel],'Metadate/dimensiuni diferite: '+rel)
+        for rel,d in m['critical'].items():need(sha(inroot(payload,rel))==d,'SHA diferit: '+rel)
+        for rel in ref['paths']:need(pathstat(reference,rel)==ref['trees'][rel],'Metadate referinta diferite: '+rel)
+        for rel,d in ref['sha256'].items():need(sha(contained(reference,rel))==d,'SHA referinta diferit: '+rel)
+        need(registry(payload)[0]==m['ports'],'Registrul transferat difera.')
+        # Preserve old HAO files outside all active paths, even when the new runtime differs.
+        os.rename(reference,tx/'D-System-Reference')
+        busy();account_check(m['account'],True)
+        for rel in m['paths']:
+            src=contained(payload,rel,True);dst=contained(DATA,rel,True);bk=tx/'backup'/rel
+            makeparents(dst.parent,DATA,user)
+            if lexists(dst):bk.parent.mkdir(parents=True,exist_ok=True);os.rename(dst,bk);backups.append((dst,bk))
+            os.rename(src,dst);moved.append((src,dst));print('INSTALAT '+rel,flush=True)
+        need(registry(DATA)[0]==m['ports'],'Registrul instalat difera.')
+        (tx/'data-confirmed').write_text('confirmed\n')
+    except BaseException:
+        for src,dst in reversed(moved):
+            try:os.rename(dst,src)
+            except OSError as e:print('ROLLBACK_ERROR '+str(dst)+': '+str(e),flush=True)
+        for dst,bk in reversed(backups):
+            try:
+                if not lexists(dst):os.rename(bk,dst)
+            except OSError as e:print('ROLLBACK_ERROR '+str(bk)+': '+str(e),flush=True)
+        print('STOP: staging/backup pastrate '+str(stage)+' '+str(tx),flush=True);raise
+    finally:
+        for fifo in fifos:
+            if lexists(fifo):fifo.unlink()
+    old=sp.run(['/usr/bin/xcode-select','-p'],capture_output=True,text=True,timeout=30)
+    (tx/'xcode-select-before.txt').write_text(old.stdout+old.stderr)
+    rc=sp.run(['/usr/bin/xcode-select','--switch','/Library/Developer/CommandLineTools'],timeout=60).returncode
+    print('GG_XCODE_SELECT='+str(rc),flush=True)
+    print('GG_D_TO_E_DATA_READY ports='+str(len(m['ports']))+' transaction='+str(tx),flush=True)
+    print('GG_D_SYSTEM_REFERENCE_ONLY files='+str(len(ref['paths']))+' status='+ref['status']+' path='+str(tx/'D-System-Reference'),flush=True)
+    print('GG_OUTSIDE_UNHANDLED '+json.dumps(m['outside_unhandled']),flush=True)
+    print('GG_SWIFT_BUILD_DEFERRED; fara modificari System/HAO/OCLP/PSP/EFI.',flush=True)
+
+def verify(tgroup,user):
+    target(tgroup,user);need(os.geteuid()!=0,'Probele se executa ca utilizator, nu root.')
+    env=dict(os.environ,PATH='/opt/local/bin:/opt/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin');env.pop('SDKROOT',None);env.pop('DEVELOPER_DIR',None)
+    for label,cmd in [('MacPorts',['/opt/local/bin/port','version']),('MacPorts active',['/opt/local/bin/port','installed']),('xcode-select',['/usr/bin/xcode-select','-p']),('CLT clang',['/usr/bin/xcrun','--find','clang'])]:
+        try:
+            p=sp.run(cmd,capture_output=True,text=True,errors='replace',env=env,timeout=60)
+            value=p.stdout.strip(); value=('active='+str(sum('(active)' in l for l in value.splitlines()))) if label=='MacPorts active' else value[-500:]
+            print('GG_POSTCOPY '+label+' rc='+str(p.returncode)+' '+value+((' '+p.stderr[-300:]) if p.returncode else ''),flush=True)
+        except (OSError,sp.SubprocessError) as e:print('GG_POSTCOPY_DEFERRED '+label+' '+str(e),flush=True)
+    print('GG_D_TO_E_FINISHED; verificarea GUI/Swift si reconcilierea HAO urmeaza separat.',flush=True)
+
+def transfer(args):
+    need(sys.platform=='darwin' and os.geteuid()!=0,'Ruleaza pe iMac fara sudo.')
+    user=args.host.split('@',1)[0];need(user==pwd.getpwuid(os.getuid()).pw_name,'Utilizatorul SSH trebuie sa corespunda contului sursa.')
+    sp.run(['/usr/bin/sudo','-v'],check=True)
+    script=P(__file__).resolve();m=json.loads(sp.check_output(['/usr/bin/sudo',sys.executable,'-I','-B',str(script),'--source','--source-group',args.source_group,'--target-group',args.target_group,'--host',args.host]))
+    validate_manifest(m,args.target_group,user)
+    report=P.home()/'Desktop'/'Golden';report.mkdir(exist_ok=True);report=report/('GoldenGate-D-to-E-Toolchain-'+time.strftime('%Y%m%d-%H%M%S')+'.json');raw=json.dumps(m,indent=2).encode();report.write_bytes(raw);print('Manifest: '+str(report),flush=True)
+    with tempfile.TemporaryDirectory(prefix='gg-tc-') as td:
+        ssh=['/usr/bin/ssh','-o','ControlMaster=auto','-o','ControlPersist=300','-o','ControlPath='+td+'/s','-o','ConnectTimeout=10','-o','ConnectionAttempts=1','-o','StrictHostKeyChecking=yes','-o','ClearAllForwardings=yes','-o','ForwardAgent=no']
+        def cmd(s,**kw):return sp.run([*ssh,args.host,s],check=True,**kw)
+        def capture(s):return sp.check_output([*ssh,args.host,s],text=True).strip()
+        # The installed HAO Python was used by C->D v2. Do not rely on the CLT being migrated.
+        py=capture("for p in /usr/local/lib/hao/python/bin/python3.12 /usr/local/lib/hao/python/bin/python3 /usr/lib/hao/python/bin/python3.12; do if test -x \"$p\" && \"$p\" -I -B -c 'import sqlite3,plistlib,hashlib' >/dev/null 2>&1; then printf '%s\\n' \"$p\"; exit 0; fi; done; exit 9")
+        need(py in ('/usr/local/lib/hao/python/bin/python3.12','/usr/local/lib/hao/python/bin/python3','/usr/lib/hao/python/bin/python3.12'),'Python HAO indisponibil pe E.')
+        work=capture('umask 077; /usr/bin/mktemp -d /private/tmp/gg-toolchain.XXXXXXXX');need(re.fullmatch(r'/private/tmp/gg-toolchain\.[A-Za-z0-9]+',work),'Director SSH invalid.');q=shlex.quote(work)
+        common=' --source-group '+shlex.quote(args.source_group)+' --target-group '+shlex.quote(args.target_group)+' --host '+shlex.quote(args.host)
+        cmd('cat > '+q+'/transfer.py',input=script.read_bytes());cmd('cat > '+q+'/manifest.json',input=raw)
+        remote=shlex.quote(py)+' -I -B '+q+'/transfer.py'
+        cmd(remote+' --target-check'+common)
+        receiver=sp.Popen([*ssh,'-tt',args.host,'/usr/bin/sudo -- '+remote+' --receive '+q+' --manifest-sha '+hashlib.sha256(raw).hexdigest()+common])
+        try:
+            print('Introdu parola de administrator a MacBook-ului cand este ceruta.',flush=True)
+            deadline=time.monotonic()+300
+            while time.monotonic()<deadline:
+                need(receiver.poll() is None,'Receptorul s-a oprit in preflight.')
+                p=sp.run([*ssh,args.host,'test -p '+q+'/stream && test -f '+q+'/ready'],stdout=sp.DEVNULL,stderr=sp.DEVNULL,timeout=15)
+                if p.returncode==0:break
+                time.sleep(2)
+            else:raise RuntimeError('Receptorul nu este pregatit.')
+            def send(root,paths,fifo):
+                sp.run(['/usr/bin/sudo','-v'],check=True)
+                prod=sp.Popen(['/usr/bin/sudo','/usr/bin/tar','-cpf','-',*FLAGS,'--one-file-system','-C',root,*paths],stdout=sp.PIPE)
+                try:
+                    tr=sp.Popen([*ssh,args.host,'/bin/cat > '+q+'/'+fifo],stdin=prod.stdout);prod.stdout.close();trc=tr.wait();prc=prod.wait();need(trc==prc==0,'Flux incomplet: '+fifo)
+                finally:
+                    if prod.poll() is None:prod.terminate();prod.wait()
+            print('GG_TRANSFER_DATA_GIB %.2f'% (sum(v['bytes'] for v in m['trees'].values())/1024**3),flush=True)
+            send(m['source'],m['paths'],'stream')
+            ref=m['system_reference']
+            if ref['paths']:
+                print('GG_TRANSFER_D_SYSTEM_REFERENCE '+str(len(ref['paths']))+' files (inactive)',flush=True);send(ref['source'],ref['paths'],'reference-stream')
+            cmd('/usr/bin/touch '+q+'/transfer-ok');need(receiver.wait()==0,'Receptorul a esuat; vezi STOP.')
+            # Never gate the copied Data on Swift/CLT compatibility.
+            sp.run([*ssh,args.host,remote+' --verify'+common],check=False)
+        finally:
+            if receiver.poll() is None:
+                receiver.terminate()
+                try:receiver.wait(timeout=10)
+                except sp.TimeoutExpired:receiver.kill();receiver.wait()
+            sp.run([*ssh,'-O','exit',args.host],stdout=sp.DEVNULL,stderr=sp.DEVNULL)
+
+def self_test():
+    # Host-independent tests of inherited registry, manifest and path logic.
+    with tempfile.TemporaryDirectory() as td:
+        root=P(td); p=root/REG;p.parent.mkdir(parents=True)
+        with closing(sqlite3.connect(p)) as db:
+            db.create_collation('VERSION',macports_version_compare)
+            db.execute('CREATE TABLE ports(id INTEGER,name TEXT,version TEXT COLLATE VERSION,revision INTEGER,variants TEXT,state TEXT)')
+            db.execute('CREATE TABLE files(id INTEGER,path TEXT,actual_path TEXT,active INTEGER)')
+            db.execute('INSERT INTO ports VALUES(1,\'git\',\'2.10\',0,\'\',\'installed\')');db.execute('INSERT INTO files VALUES(1,\'/opt/local/bin/git\',NULL,1)');db.commit()
+        assert registry(root)[0]==[['git','2.10',0,'']]
+        assert registry(root)[1]==['/opt/local/bin/git']
+        assert macports_version_compare('1.10','1.2')>0
+        assert pathstat(root,'opt/local')['entries']>=4
+        (root/'link').symlink_to('/opt/local/var/macports/registry/registry.db');assert inroot(root,'link')==p
+        try:contained(root,'link/bad');raise AssertionError('symlink parent')
+        except RuntimeError:pass
+        assert not allowed('System/Library/Frameworks','gg-user') and not allowed('usr/lib/hao/libhao.dylib','gg-user')
+        assert allowed('Users/gg-user/Developer/GoldenGateToolchain','gg-user') and allowed('Library/LaunchDaemons/org.macports.smartd.plist','gg-user')
+        paths=base_paths('gg-user');m={'schema':1,'target_group':TARGET_DEFAULT,'user':'gg-user','paths':paths,'trees':dict.fromkeys(paths,{}),'critical':{},'system_reference':{'paths':['usr/lib/hao/libhao.dylib'],'trees':{'usr/lib/hao/libhao.dylib':{}},'sha256':{}}};validate_manifest(m,TARGET_DEFAULT,'gg-user')
+        m['paths']=paths+['usr/lib/hao/libhao.dylib']
+        try:validate_manifest(m,TARGET_DEFAULT,'gg-user');raise AssertionError('system admission')
+        except RuntimeError:pass
+    print('GG_D_TO_E_SELF_TEST PASS (registry, VERSION, metadata, symlink, allowlist, manifest)')
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);mode=p.add_mutually_exclusive_group();mode.add_argument('--source',action='store_true');mode.add_argument('--receive');mode.add_argument('--verify',action='store_true');mode.add_argument('--target-check',action='store_true');mode.add_argument('--self-test',action='store_true')
+    p.add_argument('--source-group',default=SOURCE_DEFAULT);p.add_argument('--target-group',default=TARGET_DEFAULT);p.add_argument('--host',default=HOST_DEFAULT);p.add_argument('--manifest-sha');a=p.parse_args()
+    if a.self_test:self_test();return
+    a.source_group=a.source_group.upper();a.target_group=a.target_group.upper()
+    need(all(re.fullmatch(r'[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}',x) for x in (a.source_group,a.target_group)) and a.source_group!=a.target_group,'Grupuri APFS invalide.')
+    need(re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_.-]*@[a-zA-Z0-9][a-zA-Z0-9.-]*',a.host),'Tinta SSH invalida.');user=a.host.split('@')[0]
+    if a.source:print(json.dumps(source(a.source_group,a.target_group,user)))
+    elif a.receive:receive(a.receive,a.target_group,user,a.manifest_sha)
+    elif a.verify:verify(a.target_group,user)
+    elif a.target_check:target(a.target_group,user);print('GG_E_TARGET_CONFIRMED '+a.target_group)
+    else:transfer(a)
+if __name__=='__main__':
+    try:main()
+    except (RuntimeError,OSError,ValueError,KeyError,sp.SubprocessError,sqlite3.Error) as e:print('STOP: '+str(e),file=sys.stderr,flush=True);sys.exit(1)

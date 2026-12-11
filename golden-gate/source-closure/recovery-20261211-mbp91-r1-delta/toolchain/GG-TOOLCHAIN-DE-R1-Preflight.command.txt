@@ -1,0 +1,48 @@
+#!/bin/bash
+# GG-TOOLCHAIN-DE-R1-Preflight — STRICT READ-ONLY. Nu monteaza, nu scrie pe E, nu instaleaza nimic.
+# Verifica: identitatea Data E, starea tranzactiei, data-confirmed, publicari partiale,
+# backupuri, concurenta, existenta Publish-Only-R3.py. Raport in ~/Desktop/Golden/rapoarte-toolchain.
+TX="GoldenGate-Toolchain-E-stage-20261205-6620-1xr84o"
+MAN="ab72d3a7559b95dfe4ac534fcf70caffed98c72679586aedc39536228ceb2af3"
+OUTD="$HOME/Desktop/Golden/rapoarte-toolchain"; mkdir -p "$OUTD"
+OUT="$OUTD/Preflight-$(date +%Y%m%d-%H%M%S).txt"
+if [ "$(id -u)" != 0 ]; then echo "Cer parola o singura data (sudo, doar citire)."; exec sudo "$0"; fi
+REAL_HOME=$(eval echo "~${SUDO_USER:-gg-user}"); OUTD="$REAL_HOME/Desktop/Golden/rapoarte-toolchain"; mkdir -p "$OUTD"
+OUT="$OUTD/Preflight-$(date +%Y%m%d-%H%M%S).txt"
+{
+echo "== GG-TOOLCHAIN-DE-R1 Preflight (read-only) $(date)"
+echo "-- volume montate:"; ls -la /Volumes
+echo "-- cautare tranzactie $TX"
+FOUND=""
+for v in /Volumes/*; do
+  [ -L "$v" ] && continue
+  t="$v/private/var/db/GoldenGate-Toolchain-Migration/$TX"
+  if [ -d "$t" ]; then echo "GASIT: $t"; FOUND="$v"; fi
+done
+if [ -z "$FOUND" ]; then echo "NEGASIT: Data E nu este montat (nu montez automat). Monteaza Data E din Disk Utility si reia."; echo "-- R3:"; ls -la "$REAL_HOME"/Downloads/*Publish* "$REAL_HOME"/Desktop/Golden/*Publish* 2>&1; exit 0; fi
+T="$FOUND/private/var/db/GoldenGate-Toolchain-Migration/$TX"
+echo "-- diskutil info destinatie"; diskutil info "$FOUND" | grep -E 'Device Identifier|Volume Name|Volume UUID|APFS Volume Group|Read-Only|Ownership|File System|Mount Point|Volume Used|Volume Free'
+echo "-- continut tranzactie"; ls -laeO "$T"
+echo "-- manifest sha256 (asteptat $MAN)"; shasum -a 256 "$T/manifest.json"
+[ "$(shasum -a 256 "$T/manifest.json" | cut -d' ' -f1)" = "$MAN" ] && echo "MANIFEST: OK" || echo "MANIFEST: DIFERIT"
+for f in data-confirmed offline-stage-ready offline-publish.json backup D-System-Reference offline-resume.lock; do
+  if [ -e "$T/$f" ]; then echo "PREZENT: $f"; else echo "absent:  $f"; fi
+done
+[ -f "$T/data-confirmed" ] && { echo "data-confirmed:"; cat "$T/data-confirmed"; }
+[ -f "$T/offline-publish.json" ] && { echo "jurnal publicare:"; head -c 3000 "$T/offline-publish.json"; echo; }
+[ -d "$T/backup" ] && { echo "backup (primele 40):"; find "$T/backup" -maxdepth 4 | head -40; du -sh "$T/backup" 2>/dev/null; }
+echo "-- staging"; S="$FOUND/private/var/tmp/$TX"; ls -laeO "$S" 2>&1; du -sh "$S"/payload "$S"/D-System-Reference 2>&1
+echo "-- destinatie curenta pe E (existenta cai publicate)"
+for p in "opt/local" "Applications/MacPorts" "Applications/Xcode-27.2.app" "Applications/Xcode.app" "Library/Developer/CommandLineTools" "Users/gg-user/Developer/GoldenGateToolchain" "Users/gg-user/Library/Application Support/GoldenGate/Xcode-Locations" "Library/Preferences/com.apple.dt.Xcode.plist"; do
+  if [ -e "$FOUND/$p" ] || [ -L "$FOUND/$p" ]; then echo "EXISTA pe E: $p  ($(stat -f '%Su:%Sg %Sp mtime=%Sm' "$FOUND/$p"))"; else echo "lipseste pe E: $p"; fi
+done
+echo "registry E: $(ls -la "$FOUND/opt/local/var/macports/registry/registry.db" 2>&1)"
+echo "-- siguranta boot: usr/lib/hao/if pe sistemul E (trebuie ABSENT)"
+ls -d "$FOUND"/../*/usr/lib/hao/if /Volumes/*/usr/lib/hao/if 2>&1 | head
+echo "-- concurenta"; ps -axo pid,etime,command | grep -E 'rsync|GoldenGate|Toolchain|port |python.*(Publish|Transfer|Resume)' | grep -v grep || echo "niciun proces concurent"
+echo "-- snapshoturi/diskutil apfs list (rezumat)"; diskutil apfs list 2>&1 | grep -E 'Container|Volume Disk|Name:|Snapshot|Sealed' | head -60
+echo "-- candidati Publish-Only-R3"; ls -la "$REAL_HOME"/Downloads/*Publish* "$REAL_HOME"/Desktop/Golden/*Publish* "$REAL_HOME"/Documents/ChatGPT/*/*Publish* 2>&1
+echo "== SFARSIT (nimic nu a fost scris pe E)"
+} 2>&1 | tee "$OUT"
+chown "${SUDO_USER:-gg-user}" "$OUT" 2>/dev/null
+echo; echo "Raport: $OUT"; echo "Poti inchide fereastra."

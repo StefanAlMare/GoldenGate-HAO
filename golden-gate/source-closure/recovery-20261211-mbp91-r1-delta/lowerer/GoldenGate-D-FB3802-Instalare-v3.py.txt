@@ -1,0 +1,287 @@
+#!/opt/local/bin/python3
+"""Golden Gate D / PSP 2.0.9 — native framebuffer ABI integration.
+Build and prove the exact runtime transform on iMac before writing anything to D.
+Only /usr/lib/libmetal-framebuffer.dylib is replaced in a new APFS snapshot.
+The current instrumented Intel backend is preserved for postboot evidence.
+"""
+import argparse, base64, fcntl, hashlib, importlib.util, io, json, os, plistlib, re
+from pathlib import Path
+import shutil, struct, subprocess, sys, tempfile, uuid, zipfile
+
+WORK=Path("/Users/gg-user/Documents/Codex/2026-11-27/vad-c-nu-reu-e-ti/work")
+BASE="C22C1CF8-0000-0000-0000-000000000000"
+REL="usr/lib/libmetal-framebuffer.dylib"
+OLD="4e8f0b4411a15ace9701e64bd4ee5859a58d07c4fbb196810bd81dc5e0813ec5"
+DRIVER="System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/"
+PINS={
+    DRIVER+"Ivy.dylib":"6515519b0516e7009f83ef91eea0c99d359cf77e825465fe6e98fb328a017521",
+    DRIVER+"libMTLIntelCompilerPlugin.dylib":"48b46bae9264373b73c33ced25a77b6d9a4b6128d4a263d581ce11ef9c531311",
+    DRIVER+"libMTLIntelCompilerPlugin.PSP209.dylib":"5593dee660b6b232554c29a7c9138ce249713b5ad52675b6fc8eb37131ac2b0a",
+    "System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libLLVM.dylib":"9f986da09e453c6666e597461fee09205452ee57fba9e07c9112aa9256d71a2d",
+    "System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/libMTLRestore.dylib":"b83b0bef4cdf36829aef44335de977975e4e95e36705473f0080dd4c8d92fa31",
+}
+SOURCE_HASH={
+    "desktop2-209/reader/snapshot.py":"a728a2f53f2a163b145871b1ffcfbbd5104205adcfea614f3da040cb969b1a6b",
+    "desktop2-209/reader/check_backend.py":"38b6d4176902ac3b1c248ea7670441dddb43bf50958b1e7b1c5ec613231629dc",
+    "desktop2-209/reader/build.py":"fb6dec8443364cb424b136b741a75cd8b61c56ec6c1820d809a1715c3b9e38d7",
+}
+PAYLOAD = None  # ARCHIVAL PROJECTION: donor AIR/request fixtures withheld; five source members referenced in AUDIT.json.
+
+def need(ok,msg):
+    if not ok: raise RuntimeError(msg)
+
+def sha(p):
+    with Path(p).open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
+
+def run(*args,env=None,timeout=120,log=None):
+    p=subprocess.run([str(a) for a in args],env=env,timeout=timeout,capture_output=True)
+    data=p.stdout+p.stderr
+    if log is not None: Path(log).write_bytes(data)
+    need(p.returncode==0, f"{args[0]}: exit={p.returncode}\n"+data.decode(errors="replace")[-4500:])
+    return p.stdout.decode(errors="replace")
+
+def checked(rel):
+    p=WORK/rel
+    need(p.is_file() and sha(p)==SOURCE_HASH[rel],"Sursa Work5 lipseste sau difera: "+str(p))
+    return p
+
+def load_module(name,p):
+    spec=importlib.util.spec_from_file_location(name,p)
+    obj=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(obj)
+    return obj
+
+def sign(p,ident):
+    run("/usr/bin/codesign","--force","--sign","-","--timestamp=none","-i",ident,p)
+    run("/usr/bin/codesign","--verify","--strict",p)
+
+def deps(p):
+    return {s.strip().split(" (compatibility version",1)[0]
+            for s in run("/usr/bin/otool","-L",p).splitlines()[1:]
+            if " (compatibility version" in s}
+
+def exports(p):
+    return {line.strip() for line in run("/usr/bin/nm","-gjU",p).splitlines() if line.strip()}
+
+# Compiler-generated weak C++ definitions are not a stable dylib ABI.
+# Preserve all other defined exports and the six source-level entry points.
+FB_C_API={"_FBFramebufferFunction","_FBFramebufferVertexFunction"}
+FB_CPP_PREFIXES=("__Z7fbLower", "__Z7fbSplit", "__Z12fbDrawInputs", "__Z12fbAirVersion")
+
+def export_contract(all_exports, nm_detail):
+    weak=set()
+    for line in nm_detail.splitlines():
+        if not re.search(r"\bweak external\b",line):
+            continue
+        # Darwin nm -m prints the symbol after the external/visibility flags.
+        for sym in re.findall(r"(?<!\S)__Z[^\s]+",line):
+            if sym in all_exports:
+                weak.add(sym)
+    public={x for x in all_exports if x in FB_C_API or x.startswith(FB_CPP_PREFIXES)}
+    # Do not accidentally omit a strong export or either public C entry point.
+    need(FB_C_API <= all_exports,"API C framebuffer neasteptat: "+str(sorted(all_exports)))
+    keep=(all_exports-weak)|public
+    return keep,all_exports-keep
+
+def identify(t):
+    ids=t.discover()
+    info=t.disk("info","-plist",ids["Physical"])
+    need(info.get("WholeDisk") is True and info.get("Internal") is False and
+         info.get("BusProtocol")=="USB" and info.get("VirtualOrPhysical")=="Physical" and
+         (info.get("TotalSize") or info.get("Size"))==128035676160,
+         "Verbatim D fizic nu este confirmat.")
+    return ids
+
+def check_system(root):
+    p=root/"System/Library/CoreServices"
+    v=plistlib.loads((p/"SystemVersion.plist").read_bytes())
+    r=plistlib.loads((p/"OpenCore-Legacy-Patcher.plist").read_bytes())
+    need((v.get("ProductVersion"),v.get("ProductBuildVersion"))==("27.2.1","26B131") and
+         r.get("PatcherSupportPkg")=="v2.0.9" and
+         r.get("OCLP Source Commit")=="e39285235164fcfe537aeefb92922be49a64ff84",
+         "Build/PSP neasteptat.")
+    for rel,want in {**PINS,REL:OLD}.items():
+        p=root/rel
+        need(p.is_file() and not p.is_symlink() and sha(p)==want,"Fisier din snapshot diferit: "+rel)
+    run("/usr/bin/codesign","--verify","--strict",root/REL)
+
+def unpack(out):
+    with zipfile.ZipFile(io.BytesIO(base64.b64decode(PAYLOAD))) as z:
+        for n in z.namelist():
+            p=out/n
+            need(p.resolve().is_relative_to(out.resolve()),"Invalid payload path")
+            p.parent.mkdir(parents=True,exist_ok=True)
+            p.write_bytes(z.read(n))
+
+def build(out,orig):
+    unpack(out)
+    # Both the replay and the installed dylib compile the same frontend.mm and lower.cpp.
+    opts=["-arch","x86_64","-mmacosx-version-min=13.0","-O2","-std=c++17"]
+    native=WORK/"login-209/native27"
+    for n in ("libLLVM.dylib","libGPUCompiler.dylib"):
+        need((native/n).is_file(),"Missing native27/"+n)
+    exe=out/"fb-replay"
+    run("/usr/bin/clang++",*opts,"-fobjc-arc","-fblocks","-DGG_FB_HOST=1",
+        '-DGG_FB_HOST_LLVM="'+str(native/"libLLVM.dylib")+'"',
+        '-DGG_FB_HOST_GPU="'+str(native/"libGPUCompiler.dylib")+'"',
+        out/"frontend.mm",out/"lower.cpp","-framework","Foundation","-framework","Metal",
+        "-o",exe,log=out/"build-replay.log")
+    sign(exe,"ro.goldengate.fb3802.replay")
+    print("Generatorul runtime a fost compilat pentru proba exacta.",flush=True)
+    run("/usr/bin/clang", "-arch","x86_64","-mmacosx-version-min=13.0","-O2",
+        "-fobjc-arc","-fblocks","-DFB_SYSTEM=1","-c",out/"encoder.m","-o",out/"encoder.o",
+        log=out/"build-encoder.log")
+    # Retain the original dylib identity, external symbol surface and dependencies.
+    all_old_exports=exports(orig)
+    detail=run("/usr/bin/nm","-m","-g","-U",orig)
+    (out/"original-exports-nm.txt").write_text(detail)
+    old_exports, weak_internal=export_contract(all_old_exports,detail)
+    (out/"weak-internal-exports.txt").write_text("\n".join(sorted(weak_internal))+"\n")
+    print("Exporturi ABI pastrate:",len(old_exports),"; definitii C++ weak excluse:",len(weak_internal),flush=True)
+    export_args=[]
+    if old_exports:
+        (out/"exports.txt").write_text("\n".join(sorted(old_exports))+"\n")
+        export_args=["-Wl,-exported_symbols_list,"+str(out/"exports.txt")]
+    else:
+        export_args=["-fvisibility=hidden"]
+    ident=run("/usr/bin/otool","-D",orig).splitlines()
+    need(len(ident)==2 and bool(ident[1].strip()),"Install name neasteptat")
+    dest=out/"libmetal-framebuffer.dylib"
+    run("/usr/bin/clang++",*opts,"-fobjc-arc","-fblocks","-dynamiclib",
+        out/"frontend.mm",out/"lower.cpp",out/"encoder.o","-framework","Foundation",
+        "-install_name",ident[1].strip(),"-Wl,-headerpad_max_install_names",*export_args,
+        "-o",dest,log=out/"build-runtime.log")
+    sign(dest,"ro.goldengate.metal-framebuffer")
+    need(exports(dest)==old_exports,"Suprafata ABI nu coincide: lipsa="+str(sorted(old_exports-exports(dest)))+"; suplimentare="+str(sorted(exports(dest)-old_exports)))
+    need(deps(dest)==deps(orig),"Dependente dylib diferite:\nvechi="+str(sorted(deps(orig)))+"\nnou="+str(sorted(deps(dest))))
+    need(os.fsencode(native) not in dest.read_bytes() and b"GG_FB_RUNTIME_PATH_PASS" not in dest.read_bytes(),
+         "Cod/cai de proba prezente in biblioteca sistemului.")
+    print("Biblioteca candidat semnata si verificata:",sha(dest),flush=True)
+    return dest
+
+def gate(out):
+    checked("desktop2-209/reader/build.py")
+    b=load_module("gg_backend",checked("desktop2-209/reader/check_backend.py"))
+    with tempfile.TemporaryDirectory(prefix="ggfb-",dir="/private/tmp") as tmp:
+        gate_with_host(out,b,Path(tmp).resolve())
+
+def gate_with_host(out,b,hostroot):
+    host,depsdir=b.setup_host(hostroot)
+    env=dict(os.environ, RP_ROOT=str(b.old/"control/root"),
+             DYLD_FRAMEWORK_PATH=str(b.old/"compiler-D/fw"),
+             DYLD_LIBRARY_PATH=str(depsdir),
+             DYLD_INSERT_LIBRARIES=str(b.old/"control/bin/ip.dylib"))
+    def compile_air(tgt,key,air,output,expected):
+        p=subprocess.run([str(x) for x in (b.service,host/b.outer,tgt,key,air,"0",output)],
+                         env=env,capture_output=True,timeout=90)
+        log=p.stdout+p.stderr
+        output.with_suffix(".log").write_bytes(log)
+        need(p.returncode==0 and b"Intel compile status=0" in log and
+             b"original backend returned 0" in log and output.is_file(),
+             "Backend: "+output.name+"\n"+log.decode(errors="replace")[-3000:])
+        data=output.read_bytes()
+        need(len(data)>=40,"Backend output incomplet")
+        h=struct.unpack_from("<10I",data)
+        need(h[:3]==(1,2,40) and h[-1]==len(data) and 40<=h[7]<h[-1],"Format output GPU neasteptat.")
+        actual={"header":list(h),"code_sha256":hashlib.sha256(data[h[7]:]).hexdigest(),"bytes":len(data)}
+        need(actual==expected,"Cod GPU diferit fata de proba validata: "+output.name+
+             "\nactual="+json.dumps(actual)+"\nexpected="+json.dumps(expected))
+        print("PASS cod GPU identic:",output.stem,len(data),"B",flush=True)
+    results={}
+    # Retest known controls automatically; no user intervention and no hardware changes.
+    for label,tgt,key,air,reference in b.cases:
+        ref=reference.read_bytes()
+        h=struct.unpack_from("<10I",ref)
+        expected={"header":list(h),"code_sha256":hashlib.sha256(ref[h[7]:]).hexdigest(),"bytes":len(ref)}
+        compile_air(tgt,key,air,out/("control-"+label+".bin"),expected)
+    expected=json.loads((out/"expected.json").read_text())
+    for name,row in expected.items():
+        d=out/"cases"/name
+        # The runtime frontend performs the downgrade, generates the wrapper,
+        # verifies and inlines it, serializes with Apple's writer and packs MTLB.
+        run(out/"fb-replay",d/"original.air",name,d/"candidate.air",d/"candidate.metallib",
+            log=d/"runtime.log",timeout=45)
+        need(b"GG_FB_RUNTIME_PATH_PASS" in (d/"runtime.log").read_bytes(),"Route runtime neconfirmata: "+name)
+        air=(d/"candidate.air").read_bytes()
+        mtlb=(d/"candidate.metallib").read_bytes()
+        need(mtlb[:4]==b"MTLB" and len(mtlb)>=88,"MTLB invalid")
+        total,_,_,_,_,_,_,off,length=struct.unpack_from("<9Q",mtlb,16)
+        need(total==len(mtlb) and length==len(air) and mtlb[off:off+length]==air,
+             "Ambalare AIR/MTLB diferita")
+        compile_air(b.cases[0][1],d/"request.key",d/"candidate.air",d/"gpu.bin",row)
+        results[name]={"runtime":True,"gpu_code_identical":True}
+    need(len(results)==5,"Nu au trecut toate cele cinci module.")
+    (out/"gate.json").write_text(json.dumps(results,indent=2))
+    print("GG_FB_INTEGRATION_PASS: 5/5 cereri reale + 4/4 controale",flush=True)
+
+def validate_journal(t,j):
+    need(j.get("group")==t.GROUP and j.get("baseline")==BASE and BASE in j.get("catalog",{}) and
+         len(j.get("rows",[]))==1,"Jurnal strain.")
+    row=j["rows"][0]
+    need(row.get("role")=="System" and row.get("path")==REL and row.get("old")==OLD and
+         Path(row["source"]).is_relative_to(t.STATE),"Rand de jurnal neasteptat.")
+
+def apply(t,ids):
+    jpath=t.STATE/"transaction.json"
+    need(not jpath.exists(),"Tranzactie deja existenta. Nu suprascriu; foloseste --revino daca este necesar.")
+    stage=Path(tempfile.mkdtemp(prefix="candidate-",dir=t.STATE))
+    print("Surse, binare si rezultate de test:",stage,flush=True)
+    # All candidate checks take place while D is mounted read-only.
+    with t.views(readonly=True,expected=ids) as roots:
+        cat,active=t.cat_snapshot(roots["System"],ids["System"])
+        need(active==BASE,"Snapshot activ neasteptat: "+str(active))
+        t.BASE_NAME=cat[BASE]
+        with t.snapshot_view(roots["System"],cat[BASE]) as frozen:
+            check_system(frozen)
+            print("Snapshot D verificat:",active,flush=True)
+            dest=build(stage,frozen/REL)
+        gate(stage)
+        check_system(roots["System"])
+        rows=[dict(role="System",path=REL,old=OLD,new=sha(dest),mode=0o755,source=str(dest))]
+        devices={k:p.stat().st_dev for k,p in roots.items()}
+        t.baseline(roots,devices,rows)
+        boot=t.boot_files(roots,devices)
+        j=dict(version=1,id=uuid.uuid4().hex,group=t.GROUP,phase="prepared",
+               baseline=BASE,catalog=cat,rows=rows,boot_files=boot)
+        t.verify_snapshot(roots["System"],cat[BASE],j,"old")
+        t.backups(roots,devices,rows+boot)
+        t.save(jpath,j)
+    print("Verificari trecute. Aplic EXCLUSIV "+REL+" pe D.",flush=True)
+    with t.views(readonly=False,expected=ids) as roots:
+        t.activate(roots,ids,j)
+    with t.views(readonly=True,expected=ids) as roots:
+        cat,active=t.cat_snapshot(roots["System"],ids["System"])
+        need(active==j["candidate"] and BASE in cat,"Snapshot nou/revenire neconfirmate")
+        t.verify_snapshot(roots["System"],cat[active],j,"new")
+        with t.snapshot_view(roots["System"],cat[active]) as frozen:
+            for rel,want in PINS.items():
+                need(sha(frozen/rel)==want,"Ancora modificata: "+rel)
+    print("GG_FB3802_READY",active,flush=True)
+    print("Snapshot anterior pastrat:",BASE,flush=True)
+    print("Revenire: aceeasi comanda --revino",flush=True)
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--revino",action="store_true")
+    args=parser.parse_args()
+    need(sys.platform=="darwin" and os.geteuid()==0,"Ruleaza local pe iMac cu sudo.")
+    need(run("/usr/sbin/sysctl","-n","hw.model").strip()!="MacBookPro9,1","Nu rula pe MacBook.")
+    os.umask(0o077)
+    t=load_module("gg_snapshot",checked("desktop2-209/reader/snapshot.py"))
+    t.STATE=t.STATE.parent/"fb3802-native-abi-v3"
+    t.state_dir()
+    with (t.STATE.parent/"build.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        ids=identify(t)
+        if args.revino:
+            j=json.loads((t.STATE/"transaction.json").read_bytes())
+            validate_journal(t,j)
+            t.BASE_NAME=j["catalog"][BASE]
+            with t.views(readonly=False,expected=ids) as roots:
+                t.rollback(roots,ids,j)
+        else:apply(t,ids)
+if __name__=="__main__":
+    try:main()
+    except (Exception,KeyboardInterrupt) as e:
+        print("STOP:",str(e) or type(e).__name__,file=sys.stderr,flush=True)
+        sys.exit(1)

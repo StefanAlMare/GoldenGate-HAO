@@ -1,0 +1,56 @@
+#!/bin/bash
+# GG-TOOLCHAIN-DE-R2-Preflight-MacBook — STRICT READ-ONLY.
+# Rulat PE MacBook, pornit pe E. Nu muta, nu scrie, nu instaleaza, nu modifica Data.
+# Singura scriere: raportul text in ~/Desktop/GG-Rapoarte-Toolchain (doar daca nu e deja in curs R3).
+TX="GoldenGate-Toolchain-E-stage-20261205-6620-1xr84o"
+MAN="ab72d3a7559b95dfe4ac534fcf70caffed98c72679586aedc39536228ceb2af3"
+GROUP="6EE3990C-0000-0000-0000-000000000000"
+if [ "$(id -u)" != 0 ]; then echo "Cer parola o singura data (sudo, doar citire)."; exec sudo "$0"; fi
+U=${SUDO_USER:-gg-user}; H=$(eval echo "~$U")
+OUTD="$H/Desktop/GG-Rapoarte-Toolchain"; mkdir -p "$OUTD"; chown "$U" "$OUTD"
+OUT="$OUTD/Preflight-MacBook-$(date +%Y%m%d-%H%M%S).txt"
+DATA=/System/Volumes/Data
+D="$DATA/private/var/db/GoldenGate-Toolchain-Migration/$TX"
+S="$DATA/private/var/tmp/$TX"
+{
+echo "== GG-TOOLCHAIN-DE-R2 Preflight MacBook (read-only) $(date)"
+echo "build=$(sysctl -n kern.osversion) (asteptat 26B131)  model=$(sysctl -n hw.model) (asteptat MacBookPro9,1)"
+echo "bootsession=$(sysctl -n kern.bootsessionuuid)"
+echo "-- grup APFS (asteptat $GROUP)"
+for v in / "$DATA"; do echo "$v:"; diskutil info "$v" | grep -E 'Device Identifier|Volume Name|Volume UUID|APFS Volume Group|Read-Only Volume|Mount Point|Volume Free'; done
+echo "-- snapshot boot curent"; mount | grep -E ' / ' ; 
+echo "-- usr/lib/hao/if (trebuie ABSENT pe System)"; ls -ld /usr/lib/hao/if 2>&1
+echo "-- tranzactie"; ls -laeO "$D" 2>&1
+echo "-- manifest"; shasum -a 256 "$D/manifest.json" 2>&1
+[ "$(shasum -a 256 "$D/manifest.json" 2>/dev/null | cut -d' ' -f1)" = "$MAN" ] && echo "MANIFEST: OK" || echo "MANIFEST: DIFERIT/LIPSA"
+echo "-- markere (trebuie ABSENT, cu exceptia offline-stage-ready/online-publish-only-R3*.json optionale)"
+for f in data-confirmed backup offline-publish.json D-System-Reference offline-resume.lock offline-stage-ready xcode-select-before.txt; do
+  [ -e "$D/$f" ] && echo "PREZENT: $f" || echo "absent:  $f"; done
+ls "$D"/online-publish-only-R3*.json 2>/dev/null && echo "ATENTIE: bon audit R3 anterior"
+[ -f "$D/data-confirmed" ] && { echo "data-confirmed:"; cat "$D/data-confirmed"; }
+echo "-- staging"; ls -laeO "$S" "$S/payload" "$S/D-System-Reference" 2>&1 | head -80
+echo "-- cai manifest: radacina staging / exista deja pe E (had) / backup"
+/usr/bin/ruby -rjson -e '
+m=JSON.parse(File.read(ARGV[0])); d=ARGV[1]; s=ARGV[2]; t=ARGV[3]
+m["paths"].each{|r|
+ src=File.exist?("#{s}/payload/#{r}")||File.symlink?("#{s}/payload/#{r}")
+ dst=File.exist?("#{d}/#{r}")||File.symlink?("#{d}/#{r}")
+ puts "%-90s staging=%-5s dstE=%-5s %s" % [r,src,dst,(dst ? "<< EXISTA pe E: va fi mutat in backup" : "")]}
+puts "porturi=#{m["ports"].length} (asteptat 173)  user=#{m["user"]} account=#{m["account"].inspect} owner=#{m["owner"].inspect}"
+puts "target_group=#{m["target_group"]}"
+' "$D/manifest.json" "$DATA" "$S" "$D" 2>&1
+echo "-- conturi (conflict UID/GID)"
+dscl . -read /Users/macports UniqueID PrimaryGroupID 2>&1 | head -3; dscl . -read /Groups/macports PrimaryGroupID 2>&1 | head -2
+dscl . -search /Users UniqueID 502 2>&1 | head; dscl . -search /Groups PrimaryGroupID 501 2>&1 | head
+echo "-- gg-user uid/gid: $(id -u gg-user 2>&1) / $(id -g gg-user 2>&1)"
+echo "-- procese care ar bloca (busy)"; ps -axo pid=,comm= | grep -E '/opt/local/|/Applications/Xcode|/Library/Developer/CommandLineTools/|/SWBBuildServiceBundle' | grep -v grep || echo "niciunul"
+echo "-- procese concurente tranzactie"; ps -axo pid=,etime=,command= | grep -E 'GoldenGate|gg-publish|rsync' | grep -v grep || echo "niciunul"
+echo "-- spatiu liber Data"; df -Pk "$DATA" | tail -1
+echo "-- LaunchDaemons din staging (se incarca la urmatorul boot)"
+for f in "$S"/payload/Library/LaunchDaemons/* "$S"/payload/Library/LaunchAgents/*; do [ -e "$f" ] && { echo "$f"; grep -A1 -E 'RunAtLoad|KeepAlive|ProgramArguments' "$f" | head -12; }; done 2>&1
+echo "-- ssh (R3 ruleaza de pe iMac): Remote Login"; systemsetup -getremotelogin 2>&1
+echo "-- snapshoturi locale Data"; tmutil listlocalsnapshots "$DATA" 2>&1 | head -20; diskutil apfs listSnapshots "$DATA" 2>&1 | grep -E 'Name|XID|Purgeable' | head -30
+echo "== SFARSIT. Nimic nu a fost modificat pe Data/System."
+} 2>&1 | tee "$OUT"
+chown "$U" "$OUT" 2>/dev/null
+echo; echo "Raport: $OUT"

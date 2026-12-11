@@ -1,0 +1,14 @@
+#!/bin/bash
+# PRODUS: reconstruieste libmetal-framebuffer.dylib 50d01dad (comenzile din GoldenGate-D-FB3802-Instalare-v3.py).
+# Mediu verificat: Xcode, Apple clang 21.0.0 (clang-2100.1.1.101), SDK 26.5, ld 1267.
+set -euo pipefail
+cd "$(dirname "$0")"; B="$(mktemp -d)"
+cp frontend.mm frontend.h lower.cpp lower.h encoder.m exports.txt "$B/"; cd "$B"
+xcrun clang -arch x86_64 -mmacosx-version-min=13.0 -O2 -fobjc-arc -fblocks -DFB_SYSTEM=1 -c encoder.m -o encoder.o
+xcrun clang++ -arch x86_64 -mmacosx-version-min=13.0 -O2 -std=c++17 -fobjc-arc -fblocks -dynamiclib \
+  frontend.mm lower.cpp encoder.o -framework Foundation -install_name /usr/lib/libmetal-framebuffer.dylib \
+  -Wl,-headerpad_max_install_names -Wl,-exported_symbols_list,"$B/exports.txt" -o libmetal-framebuffer.dylib
+codesign --force --sign - --timestamp=none -i ro.goldengate.metal-framebuffer libmetal-framebuffer.dylib
+shasum -a 256 libmetal-framebuffer.dylib
+echo "asteptat 50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b"
+echo "iesire: $B"

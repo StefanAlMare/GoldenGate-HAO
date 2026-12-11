@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""Transfer Golden C development tools to the currently booted external Golden D.
+Only Data is written. Source C is never changed. No system snapshot/EFI operations.
+Run on iMac as the ordinary user; local and remote sudo prompt on their TTYs.
+"""
+import base64, hashlib, io, runpy, tarfile, json, os, pathlib, plistlib, pwd, re, shlex, shutil, sqlite3, stat, subprocess as sp, sys, tempfile, time, urllib.parse
+from contextlib import closing
+P = pathlib.Path
+C = '75CEB988-0000-0000-0000-000000000000'
+D = '78030DEB-0000-0000-0000-000000000000'
+BUILD = '26B131'
+HOST = 'gg-user@<lan-ip>'
+PY = '/usr/local/lib/hao/python/bin/python3.12'
+DATA = P('/System/Volumes/Data')
+LOCATIONS = 'Users/gg-user/Library/Application Support/GoldenGate/Xcode-Locations'
+BASE = ['opt/local','Applications/Xcode-27.2.app','Applications/Xcode.app','Library/Developer/CommandLineTools','Users/gg-user/Developer/GoldenGateToolchain',LOCATIONS]
+SERVICE_REF='Users/gg-user/Developer/GoldenGateToolchain/Proba-SwiftBuild-Intel-4f0vg0uo/Din-surse/SwiftBuild-Surse-r9d7hkub/Proba-2/ServiceBuild/x86_64-apple-macosx/debug/SWBBuildServiceBundle'
+PROOF_ARCHIVE_SHA='8c2de7917340f643978c1cd79506071fce7646249e9d5803f45c45c8f92274b8'
+REG = 'opt/local/var/macports/registry/registry.db'
+REQUIRED = {'python314','py314-pip','git','curl','wget','rsync','jq','htop','tree','coreutils','xz','zstd','7zip','smartmontools','iperf3'}
+PROOF_ARCHIVE = None  # ARCHIVAL PROJECTION: decoded sources in proof-sources; original archive retained privately.
+TARFLAGS = ['--acls','--xattrs','--fflags','--mac-metadata']
+
+def need(ok,msg):
+    if not ok: raise RuntimeError(msg)
+
+def out(*args,timeout=30):
+    return sp.check_output(list(map(str,args)),timeout=timeout)
+
+def disk(*args):
+    return plistlib.loads(out('/usr/sbin/diskutil',*args,timeout=30))
+
+def group(info): return str(info.get('APFSVolumeGroupID','')).upper()
+def lexists(p): return os.path.lexists(p)
+def sha(p):
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+    return h.hexdigest()
+
+def contained(root, rel, final_link=False):
+    p=P(rel)
+    need(not p.is_absolute() and p.parts and all(x not in ('..','.') for x in p.parts),'Cale invalida: '+str(rel))
+    q=root
+    for i,part in enumerate(p.parts):
+        q=q/part
+        if lexists(q) and not (final_link and i==len(p.parts)-1):
+            need(not q.is_symlink(),'Parinte simbolic neasteptat: '+str(q))
+    return q
+
+def inroot(root,rel):
+    pending=list(P(rel).parts); done=[]; seen=0
+    while pending:
+        part=pending.pop(0)
+        if part in ('','.','/'):continue
+        if part=='..':
+            need(bool(done),'Symlink in afara volumului: '+str(rel));done.pop();continue
+        q=root.joinpath(*done,part)
+        if q.is_symlink():
+            seen+=1;need(seen<=40,'Bucla symlink: '+str(rel));link=P(os.readlink(q))
+            if link.is_absolute():done=[]
+            pending=list(link.parts)+pending
+        else:done.append(part)
+    return root.joinpath(*done)
+
+def location_views(root):
+    base=contained(root,LOCATIONS); apple=root/'Applications/Xcode-27.2.app/Contents'
+    views=[]
+    for v in sorted(base.glob('v1-*')):
+        c=v/'Xcode.app/Contents'
+        if c.is_dir() and not (c/'Developer').is_symlink():
+            try:
+                ok=all(inroot(root,str((c/name).relative_to(root))).samefile(inroot(root,str((apple/name).relative_to(root)))) for name in ('Info.plist','version.plist','Developer/usr/bin/xcodebuild'))
+                if ok and (c/'MacOS/hao').is_file() and (c/'MacOS/Xcode').is_file():views.append(str(c.relative_to(root)))
+            except OSError:pass
+    need(bool(views),'Lipseste copia Xcode-Locations v1 functionala din C.')
+    return views
+
+def selected_service(root):
+    home=root/'Users/gg-user'; reports=[]
+    for parent in (home/'Desktop',home/'Desktop/xcode'):
+        reports.extend(parent.glob('GoldenGate-Xcode-SwiftBuild-Intel-*/Rezultate.json'))
+    for report in sorted(reports,key=lambda p:p.stat().st_mtime,reverse=True):
+        try:
+            j=json.loads(report.read_text()); target=P(j['serviciu'])
+            if j.get('cod')!=0 or j.get('stadiu')!='terminat' or j.get('sursa')!='swift-6.4.2-RELEASE' or not target.is_absolute():continue
+            rel=str(target).lstrip('/')
+            if not rel.startswith('Users/gg-user/Developer/GoldenGateToolchain/') or not (root/rel).is_file():continue
+            plans=report.parent.glob('Proba-*/Build-cu-LD-Apple/Unelte/Plan.json')
+            for plan in plans:
+                reason=json.loads(plan.read_text())['trigger']
+                if reason.get('mode')=='validated-apple-linker' and reason['apple_linker']['path']=='/Library/Developer/CommandLineTools/usr/bin/ld':
+                    return {'path':rel,'proof':str(report.relative_to(root)),'plan':reason}
+        except (OSError,KeyError,TypeError,ValueError):continue
+    # The path is documented by the successful Work3 service build. It must exist.
+    need((root/SERVICE_REF).is_file(),'Serviciul Intel Swift Build 6.4.2 nu a fost gasit in C.')
+    return {'path':SERVICE_REF,'proof':'Work3 documented path; validate again on D','plan':{'mode':'validated-apple-linker','tool':'ld','service':'/'+SERVICE_REF,'apple_linker':{'path':'/Library/Developer/CommandLineTools/usr/bin/ld'}}}
+
+def system_manifest(root):
+    base=root/'Users/gg-user/Developer/GoldenGateToolchain/candidates'; found={}
+    for p in sorted(base.glob('*/system-staging/*/stage/manifest.json'),key=lambda p:p.stat().st_mtime):
+        try:
+            j=json.loads(p.read_text());files=j.get('files',{})
+            if isinstance(files,dict) and len(files)>=80:
+                found={k.lstrip('/'):v['sha256'] for k,v in files.items() if isinstance(v,dict) and re.fullmatch(r'[0-9a-fA-F]{64}',str(v.get('sha256',''))) and (k.lstrip('/').startswith('usr/bin/') or k.lstrip('/').startswith('usr/lib/hao/'))}
+        except (OSError,KeyError,TypeError,ValueError):continue
+    return found
+
+def target():
+    info=disk('info','-plist','/')
+    need(group(info)==D and info.get('APFSSnapshot') is True and info.get('Internal') is False,'Nu esti pornit in Golden D extern.')
+    need(out('/usr/bin/sw_vers','-buildVersion').decode().strip()==BUILD,'Build diferit.')
+    need(out('/usr/sbin/sysctl','-n','hw.model').decode().strip()=='MacBookPro9,1','Model diferit.')
+    need(group(disk('info','-plist',DATA))==D and DATA.is_dir(),'Data D neconfirmat.')
+    return info
+
+def srcroot():
+    need(group(disk('info','-plist','/')) not in (C,D),'Ruleaza de pe iMac, nu din C/D.')
+    v=[]
+    for con in disk('apfs','list','-plist').get('Containers',[]):
+        for row in con.get('Volumes',[]):
+            if 'Data' not in row.get('Roles',[]): continue
+            i=disk('info','-plist',row['DeviceIdentifier'])
+            if group(i)==C and i.get('Internal') is False:v.append(i)
+    need(len(v)==1,'Conecteaza exclusiv SSD-ul C; Data C nu este identificat unic.')
+    i=v[0]
+    if not i.get('MountPoint'):
+        sp.run(['/usr/sbin/diskutil','mount','readOnly',i['DeviceIdentifier']],check=True,timeout=40,stdout=sys.stderr)
+        i=disk('info','-plist',i['DeviceIdentifier'])
+    root=P(i['MountPoint'])
+    need(root.parent==P('/Volumes') and root.is_dir() and not root.is_symlink(),'Punct montare C neasteptat.')
+    need(group(disk('info','-plist',root))==C,'Identitate C schimbata.')
+    return root
+
+def macports_version_compare(a, b):
+    # MacPorts 2.12.7, src/cregistry/vercomp.c (VERSION collation).
+    # Bounded ASCII segment comparison; numeric runs ignore leading zeroes.
+    # The manifest itself uses BINARY ordering, not this collation.
+    a, b = a.encode('utf-8'), b.encode('utf-8')
+    if a == b: return 0
+    def digit(c): return 48 <= c <= 57
+    def alpha(c): return 65 <= c <= 90 or 97 <= c <= 122
+    def alnum(c): return digit(c) or alpha(c)
+    i = j = 0
+    while i < len(a) and j < len(b):
+        while i < len(a) and not alnum(a[i]): i += 1
+        while j < len(b) and not alnum(b[j]): j += 1
+        if i == len(a) or j == len(b): break
+        da, db = digit(a[i]), digit(b[j])
+        if da != db: return 1 if da else -1
+        x, y = i, j
+        pred = digit if da else alpha
+        while x < len(a) and pred(a[x]): x += 1
+        while y < len(b) and pred(b[y]): y += 1
+        va, vb = a[i:x], b[j:y]
+        if da:
+            va, vb = va.lstrip(b'0'), vb.lstrip(b'0')
+            if len(va) != len(vb): return (len(va) > len(vb)) - (len(va) < len(vb))
+        # Match the upstream comparison over the common segment length.
+        n = min(len(va), len(vb))
+        if va[:n] != vb[:n]: return (va[:n] > vb[:n]) - (va[:n] < vb[:n])
+        i, j = x, y
+    return (i < len(a)) - (j < len(b))
+
+
+def registry(root, copy=False):
+    p=contained(root,REG)
+    need(p.is_file(),'Lipseste registrul MacPorts.')
+    # A booted D can have WAL; C is offline. Never open the original database for writing.
+    with tempfile.TemporaryDirectory(prefix='gg-registry-') as tmp:
+        dest=P(tmp)/'registry.db'
+        for suffix in ('','-wal'):
+            f=P(str(p)+suffix)
+            if f.is_file():shutil.copyfile(f,P(str(dest)+suffix))
+        with closing(sqlite3.connect(dest)) as db:
+            # Only on a private copy. Never REINDEX or alter the source DB.
+            db.create_collation('VERSION', macports_version_compare)
+            db.execute('PRAGMA query_only=ON')
+            need(db.execute('PRAGMA quick_check').fetchall()==[('ok',)],'Registru SQLite inconsistent.')
+            cols={x[1] for x in db.execute('PRAGMA table_info(ports)')}
+            need({'id','name','version','revision','variants','state'}<=cols,'Schema MacPorts nerecunoscuta.')
+            rows=db.execute("SELECT name,version,revision,variants FROM ports WHERE state='installed' ORDER BY name COLLATE BINARY,version COLLATE BINARY,revision,variants COLLATE BINARY").fetchall()
+            need(len(rows)>=173 and REQUIRED<={r[0] for r in rows},'Registrul nu contine cele 173 porturi active/15 BASIC: '+str(len(rows)))
+            fc={x[1] for x in db.execute('PRAGMA table_info(files)')}
+            need({'id','path','actual_path','active'}<=fc,'Schema files nerecunoscuta.')
+            files=db.execute("SELECT DISTINCT CASE WHEN f.actual_path IS NULL OR f.actual_path='' THEN f.path ELSE f.actual_path END FROM files f JOIN ports p ON f.id=p.id WHERE p.state='installed' AND f.active=1").fetchall()
+    return [list(r) for r in rows], sorted({r[0] for r in files if r[0]})
+
+def source_account(root):
+    base=root/'private/var/db/dslocal/nodes/Default'
+    def load(p): return plistlib.loads(p.read_bytes())
+    u=load(base/'users/macports.plist');g=load(base/'groups/macports.plist')
+    uid=int(u['uid'][0]);gid=int(u['gid'][0])
+    need(uid>0 and gid>0 and int(g['gid'][0])==gid,'UID/GID MacPorts C nevalid.')
+    return {'uid':uid,'gid':gid}
+
+def pathstat(root,rel):
+    # Metadata digest for every entry; byte contents of critical files are separately hashed.
+    start=contained(root,rel,True);dev=root.stat().st_dev
+    h=hashlib.sha256(); count=0; size=0
+    def visit(p):
+        nonlocal count,size
+        s=p.lstat();need(s.st_dev==dev,'Montare imbricata: '+str(p))
+        mode=s.st_mode
+        need(stat.S_ISREG(mode) or stat.S_ISDIR(mode) or stat.S_ISLNK(mode),'Tip special neacceptat: '+str(p))
+        row=[p.relative_to(root).as_posix(),stat.S_IFMT(mode),stat.S_IMODE(mode),s.st_uid,s.st_gid]
+        if stat.S_ISREG(mode):row.append(s.st_size);size+=s.st_size
+        if stat.S_ISLNK(mode):row.append(os.readlink(p))
+        h.update(json.dumps(row,ensure_ascii=True,separators=(',',':')).encode()+b'\n');count+=1
+        if stat.S_ISDIR(mode):
+            for child in sorted(p.iterdir(),key=lambda x:os.fsencode(x.name)):visit(child)
+    visit(start)
+    return {'entries':count,'bytes':size,'metadata':h.hexdigest()}
+
+def source():
+    root=srcroot(); print('Sursa C: '+str(root),file=sys.stderr,flush=True)
+    need((root/'Users/gg-user').stat().st_uid==501,'Ownership sursa C nu este activ sau UID diferit.')
+    for rel in BASE:need(lexists(contained(root,rel,True)),'Lipseste din C: '+rel)
+    info=plistlib.loads((root/'Applications/Xcode-27.2.app/Contents/Info.plist').read_bytes())
+    need(info.get('CFBundleShortVersionString')=='27.2' and plistlib.loads((root/'Applications/Xcode-27.2.app/Contents/version.plist').read_bytes()).get('ProductBuildVersion')=='27B52','Xcode C diferit de 27.2 (27B52).')
+    views=location_views(root); service=selected_service(root)
+    print('GG_SOURCE_LOCATIONS '+json.dumps(views)+'; Swift Build '+service['path'],file=sys.stderr,flush=True)
+    rows,files=registry(root)
+    extra=[];unhandled=[]
+    # Only Xcode-specific support and its launcher agents; do not clone user settings.
+    for x in (root/LOCATIONS).parent.iterdir():
+        if x.name.lower().startswith('xcode') and x.name!='Xcode-Locations' and not x.is_symlink():extra.append(str(x.relative_to(root)))
+    for folder in (root/'Users/gg-user/Library/LaunchAgents',root/'Library/LaunchAgents'):
+        if folder.is_dir():
+            for x in folder.glob('*.plist'):
+                if 'goldengate' in x.name.lower() and 'xcode' in x.name.lower():extra.append(str(x.relative_to(root)))
+    for rel in ('Library/Preferences/com.apple.dt.Xcode.plist',):
+        if (root/rel).is_file() and not (root/rel).is_symlink():extra.append(rel)
+    # Preserve only actual location settings from the user domain, not recent files.
+    pref=root/'Users/gg-user/Library/Preferences/com.apple.dt.Xcode.plist'; locations_pref={}
+    if pref.is_file():
+        try:
+            for k,v in plistlib.loads(pref.read_bytes()).items():
+                if k.lower() in ('idecustompaths','dvtcustompaths','idexcodeselectpath','ideselectedxcodepath','idedeveloperdirectory'):
+                    locations_pref[k]=base64.b64encode(plistlib.dumps(v)).decode()
+        except (OSError,ValueError,TypeError):pass
+    for f in files:
+        if f=='/opt/local' or f.startswith('/opt/local/'):continue
+        if not isinstance(f,str) or not f.startswith('/'):unhandled.append(str(f));continue
+        rel=f.lstrip('/')
+        if any(rel==b or rel.startswith(b+'/') for b in BASE):continue
+        # Only exact MacPorts-owned Data paths. Never copy System or account databases.
+        if (rel.startswith('Applications/MacPorts/') or rel.startswith('Library/Frameworks/') or rel.startswith('Library/LaunchDaemons/') or rel.startswith('Library/LaunchAgents/')) and lexists(contained(root,rel,True)):
+            extra.append(rel)
+        else:unhandled.append(f)
+    # MacPorts apps and launcher links may not be recorded in registry.
+    if (root/'Applications/MacPorts').is_dir():extra.append('Applications/MacPorts')
+    for d in ('Library/LaunchDaemons','Library/LaunchAgents'):
+        folder=root/d
+        if folder.is_dir():
+            for x in folder.glob('org.macports.*'):
+                if x.is_symlink() and os.readlink(x).startswith('/opt/local/'):extra.append(str(x.relative_to(root)))
+    paths=[]
+    for rel in sorted(set(BASE+extra),key=lambda x:(x.count('/'),x)):
+        if not any(rel==p or rel.startswith(p+'/') for p in paths):paths.append(rel)
+    print('Porturi active: '+str(len(rows))+'; cai externe: '+str(len(extra))+'; neincluse: '+str(len(unhandled)),file=sys.stderr,flush=True)
+    manifest={'source':str(root),'paths':paths,'ports':rows,'outside_unhandled':unhandled,'account':source_account(root),'trees':{},'critical':{},'locations':views,'location_preferences':locations_pref,'service':service,'system_manifest':system_manifest(root)}
+    for rel in paths:
+        print('Inventar: '+rel,file=sys.stderr,flush=True);manifest['trees'][rel]=pathstat(root,rel)
+    critical=[REG,'opt/local/bin/port','opt/local/bin/python3.14','Applications/Xcode-27.2.app/Contents/Info.plist','Applications/Xcode-27.2.app/Contents/Developer/usr/bin/xcodebuild','Library/Developer/CommandLineTools/usr/bin/clang','Library/Developer/CommandLineTools/usr/bin/ld',service['path']]
+    for cfg in ('clang.cfg','clang++.cfg','clang-cpp.cfg'):
+        rel='Library/Developer/CommandLineTools/usr/bin/'+cfg;need((root/rel).is_file(),'Lipseste configuratia '+cfg);critical.append(rel)
+    for rel in critical:
+        p=inroot(root,rel);need(p.is_file(),'Lipseste: '+rel);manifest['critical'][rel]=sha(p)
+    return manifest
+
+def busy():
+    ps=out('/bin/ps','-axo','pid=,comm=').decode(errors='replace')
+    bad=[l.strip() for l in ps.splitlines() if any(k in l for k in ('/opt/local/','/Applications/Xcode','/Library/Developer/CommandLineTools/','/SWBBuildServiceBundle','GoldenGate-D-AIR-Core-R1.py'))]
+    need(not bad,'Inchide procesele toolchain/MacPorts de pe D: '+str(bad[:10]))
+
+def account_check(m,create=False):
+    import grp
+    uid=m['uid'];gid=m['gid']
+    try:g=grp.getgrnam('macports')
+    except KeyError:g=None
+    try:u=pwd.getpwnam('macports')
+    except KeyError:u=None
+    if g:need(g.gr_gid==gid,'Grup macports D cu GID diferit.')
+    else:
+        try:other=grp.getgrgid(gid)
+        except KeyError:other=None
+        need(other is None,'GID MacPorts C ocupat pe D.')
+    if u:need(u.pw_uid==uid and u.pw_gid==gid,'Cont macports D cu UID/GID diferit.')
+    else:
+        try:other=pwd.getpwuid(uid)
+        except KeyError:other=None
+        need(other is None,'UID MacPorts C ocupat pe D.')
+    if create:
+        def ds(*args):sp.run(['/usr/bin/dscl','.',*map(str,args)],check=True,timeout=30)
+        if not g:
+            ds('-create','/Groups/macports','PrimaryGroupID',gid);ds('-create','/Groups/macports','RealName','MacPorts')
+        if not u:
+            for k,v in [('UniqueID',uid),('PrimaryGroupID',gid),('RealName','MacPorts'),('UserShell','/usr/bin/false'),('NFSHomeDirectory','/opt/local/var/macports/home'),('Password','*'),('IsHidden','1')]:ds('-create','/Users/macports',k,v)
+        print('GG_MACPORTS_ACCOUNT_READY',flush=True)
+
+def makeparents(path, root):
+    # Create only necessary Data parents; user-owned subtree keeps its user ownership.
+    missing=[];p=path
+    while not p.exists():missing.append(p);p=p.parent
+    need(p.is_dir() and not p.is_symlink() and (p==root or root in p.parents),'Parinte nevalid: '+str(p))
+    for q in reversed(missing):
+        q.mkdir(mode=0o755)
+        if q==root/'Users/gg-user/Developer' or root/'Users/gg-user' in q.parents:
+            u=pwd.getpwnam('gg-user');os.chown(q,u.pw_uid,u.pw_gid)
+
+def receive(work):
+    need(os.geteuid()==0,'Necesita sudo pe MacBook.')
+    info=target();m=json.loads((work/'manifest.json').read_text());busy();account_check(m['account'])
+    paths=m['paths'];need(all(b in paths for b in BASE),'Manifest incomplet.')
+    for rel in paths:contained(DATA,rel,True)
+    size=sum(x['bytes'] for x in m['trees'].values())
+    need(shutil.disk_usage(DATA).free>size+3*1024**3,'Spatiu liber insuficient pentru staging si rezerva de 3 GiB; D nemodificat.')
+    stage=P(tempfile.mkdtemp(prefix='GoldenGate-Toolchain-stage-',dir=DATA/'private/var/tmp'))
+    tx=DATA/'private/var/db/GoldenGate-Toolchain-Migration'/stage.name
+    tx.mkdir(parents=True,mode=0o700);(tx/'manifest.json').write_text(json.dumps(m,indent=2))
+    fifo=work/'stream';need(not lexists(fifo),'FIFO deja exista.')
+    os.mkfifo(fifo,0o600);u=pwd.getpwnam('gg-user');os.chown(fifo,u.pw_uid,u.pw_gid)
+    (work/'ready').write_text('READY\n');os.chmod(work/'ready',0o644)
+    print('GG_RECEIVER_READY; scriere in staging Data D, nu in System.',flush=True)
+    moved=[];backups=[]
+    try:
+        sp.run(['/usr/bin/tar','-xpf',str(fifo),'--numeric-owner',*TARFLAGS,'-C',str(stage)],check=True,timeout=8*3600)
+        until=time.monotonic()+180
+        while not (work/'transfer-ok').is_file() and time.monotonic()<until:time.sleep(1)
+        need((work/'transfer-ok').is_file(),'Transmitatorul nu a confirmat fluxul complet.')
+        need(group(target())==D,'D schimbat.')
+        for rel in paths:
+            print('Verific: '+rel,flush=True);need(pathstat(stage,rel)==m['trees'][rel],'Metadate/dimensiuni diferite: '+rel)
+        for rel,digest in m['critical'].items():need(sha(inroot(stage,rel))==digest,'SHA diferit: '+rel)
+        need(registry(stage)[0]==m['ports'],'Registrul copiat difera.')
+        need(location_views(stage)==m['locations'],'Proiectia Locations copiata difera.')
+        busy();account_check(m['account'],True)
+        # Move each prepared subtree atomically on Data. Existing trees remain in backup.
+        for rel in paths:
+            src=contained(stage,rel,True);dst=contained(DATA,rel,True);bk=tx/'backup'/rel
+            makeparents(dst.parent,DATA)
+            if lexists(dst):
+                bk.parent.mkdir(parents=True,exist_ok=True);os.rename(dst,bk);backups.append((dst,bk))
+            os.rename(src,dst);moved.append((src,dst));print('INSTALAT '+rel,flush=True)
+        need(registry(DATA)[0]==m['ports'],'Registrul instalat difera.')
+    except BaseException:
+        for src,dst in reversed(moved):
+            try:os.rename(dst,src)
+            except OSError as e:print('ATENTIE rollback '+str(dst)+': '+str(e),flush=True)
+        for dst,bk in reversed(backups):
+            try:
+                if not lexists(dst):os.rename(bk,dst)
+            except OSError as e:print('ATENTIE backup '+str(bk)+': '+str(e),flush=True)
+        print('STOP; staging si backup pastrate: '+str(stage)+' '+str(tx),flush=True);raise
+    finally:
+        fifo.unlink(missing_ok=True)
+    # Keep prior Data versions in backup; no destructive cleanup of user data.
+    print('GG_DATA_TRANSFER_READY '+str(len(m['ports']))+' porturi; backup '+str(tx),flush=True)
+    print('Cai externe neincluse: '+json.dumps(m['outside_unhandled']),flush=True)
+    # Data is already validated. Failures here do not discard the transferred binaries.
+    old=sp.run(['/usr/bin/xcode-select','-p'],capture_output=True,text=True,timeout=30)
+    (tx/'xcode-select-before.txt').write_text(old.stdout+old.stderr)
+    rc=sp.run(['/usr/bin/xcode-select','--switch','/Library/Developer/CommandLineTools'],timeout=60).returncode
+    print('GG_XCODE_SELECT='+str(rc),flush=True)
+    # Save actual System toolchain marker for later selective integration, never replace it here.
+    marker=P('/usr/lib/hao/toolchain-translation.json')
+    print('GG_HAO_TOOLCHAIN_MARKER='+('present '+sha(marker) if marker.is_file() else 'absent'),flush=True)
+    print('GG_DATA_MIGRATION_DONE; ruleaza validarile fara sudo de pe iMac.',flush=True)
+
+def project_test(root, service_record, env):
+    data=base64.b64decode(PROOF_ARCHIVE);need(hashlib.sha256(data).hexdigest()==PROOF_ARCHIVE_SHA,'Proba originala Work3 corupta.')
+    kit=root/'Work3';kit.mkdir()
+    with tarfile.open(fileobj=io.BytesIO(data)) as t:
+        for entry in t.getmembers():
+            need(entry.isfile() and re.fullmatch(r'[a-z_]+\.py',entry.name),'Membru neasteptat in proba Work3.')
+            (kit/entry.name).write_bytes(t.extractfile(entry).read())
+    api=runpy.run_path(str(kit/'proof_api.py'));native=runpy.run_path(str(kit/'native_proof.py'))
+    service=P('/')/service_record['path']; native['_intel_slices'](service)
+    plan=dict(service_record['plan']);plan['service']=str(service)
+    need(plan.get('mode')=='validated-apple-linker' and plan['apple_linker']['path']=='/Library/Developer/CommandLineTools/usr/bin/ld','Planul linkerului nu este cel Apple.')
+    # Preserve the source link plan, but test it on the actual D runtime rather than requiring C UUID/SHA.
+    for k in ('liblto_from','liblto_to'):
+        if plan['apple_linker'].get(k):need(P(plan['apple_linker'][k]).is_file(),'LibLTO lipseste: '+plan['apple_linker'][k])
+    dev=P('/Applications/Xcode-27.2.app/Contents/Developer');tools=dev/'Toolchains/XcodeDefault.xctoolchain/usr/bin'
+    project=api['prepare'](root); wrappers=native['_wrappers'](root,plan)
+    args=['/usr/libexec/hao','--',str(dev/'usr/bin/xcodebuild'),'-project',str(project),'-scheme','ProbaIntel','-configuration','Debug','-derivedDataPath',str(root/'DerivedData'),'-destination',api['DESTINATION'],'-sdk',str(dev/'Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk'),'-jobs','1','ARCHS=x86_64','EXCLUDED_ARCHS=','ONLY_ACTIVE_ARCH=NO','CODE_SIGNING_ALLOWED=NO','COMPILER_INDEX_STORE_ENABLE=NO','CC='+str(tools/'clang'),'LD='+str(wrappers/'link-driver'),'CONFIGURATION_BUILD_DIR='+str(root/'Produse'),'OBJROOT='+str(root/'Obiecte'),'build']
+    clean=dict(env)
+    for k in (*native['SWITCHES'],'SDKROOT','TOOLCHAINS','XCODE_XCCONFIG_FILE','ARCHFLAGS','CC','LD','HAO_EXEC'):clean.pop(k,None)
+    clean.update(DEVELOPER_DIR=str(dev),XCODE_DEVELOPER_DIR_PATH=str(dev),SWBBUILDSERVICE_PATH=str(service),XCBBUILDSERVICE_PATH=str(service))
+    # Observer checks real x86_64 build-service descendant; only cleans its own process group.
+    with (root/'Build.log').open('w') as log:
+        log.write(shlex.join(args)+'\n');log.flush()
+        cp=sp.run([sys.executable,'-I','-B','-S',str(kit/'native_proof.py'),'--observe',str(service),str(root/'Proces.json'),*args],env=clean,cwd=root,stdout=log,stderr=sp.STDOUT,timeout=1250)
+    evidence=json.loads((root/'Proces.json').read_text());binary=root/'Produse/ProbaIntel'
+    actions=native['_build_actions'](root)
+    links=[json.loads(x) for x in (wrappers/'Linker.jsonl').read_text().splitlines()] if (wrappers/'Linker.jsonl').is_file() else []
+    ok=cp.returncode==0 and bool(evidence.get('native_process')) and all(actions.values()) and any(x.get('event')=='finish' and x.get('exit')==0 and x.get('output')==str(binary) for x in links)
+    if ok:
+        arch=out('/usr/bin/lipo','-archs',binary).decode().strip(); result=out(binary,'3589',timeout=30).decode();ok='x86_64' in arch.split() and 'model=MacBookPro9,1 arch=x86_64 n=3589 sum=6442255' in result
+        print(result,flush=True)
+    if not ok:
+        with (root/'Build.log').open(errors='replace') as f:tail=f.readlines()[-20:]
+        print(''.join(tail)[-4000:],flush=True)
+    return bool(ok)
+
+def verify(manifest_path=None):
+    target();
+    m=json.loads(P(manifest_path).read_text()) if manifest_path else {}
+    need(os.geteuid()!=0,'Validare ca gg-user, fara sudo.')
+    env=dict(os.environ,PATH='/opt/local/bin:/opt/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin',HOME='/Users/gg-user')
+    env.pop('DEVELOPER_DIR',None);env.pop('SDKROOT',None)
+    results={}
+    def test(name,cmd,timeout=180,check=None,extra=None):
+        try:
+            p=sp.run(list(map(str,cmd)),capture_output=True,text=True,errors='replace',timeout=timeout,env=dict(env,**(extra or {})))
+            ok=p.returncode==0 and (check is None or check(p.stdout+p.stderr));output=(p.stdout+p.stderr)[-4000:]
+        except Exception as e:ok=False;output=str(e)
+        results[name]=ok;print(('PASS ' if ok else 'FAIL ')+name+'\n'+output,flush=True);return ok
+    test('MacPorts version',['/opt/local/bin/port','version'],check=lambda s:'2.12.7' in s)
+    test('MacPorts installed',['/opt/local/bin/port','installed'],timeout=60,check=lambda s:sum('(active)' in l for l in s.splitlines())>=173)
+    test('Python 3.14',['/opt/local/bin/python3.14','-B','-c','import ssl,sqlite3,ctypes,zlib;print(ssl.OPENSSL_VERSION,sqlite3.sqlite_version)'])
+    for name,arg in [('git','--version'),('curl','--version'),('jq','--version'),('rsync','--version'),('wget','--version'),('iperf3','--version')]:test(name,['/opt/local/bin/'+name,arg],timeout=30)
+    test('xcrun clang',['/usr/bin/xcrun','--find','clang'],check=lambda x:x.strip()=='/Library/Developer/CommandLineTools/usr/bin/clang')
+    test('xcode-select global',['/usr/bin/xcode-select','-p'],check=lambda x:x.strip()=='/Library/Developer/CommandLineTools')
+    views=location_views(DATA)
+    devview='/'+views[-1]+'/Developer'
+    test('Xcode Locations custom',['/usr/bin/xcode-select','-p'],extra={'DEVELOPER_DIR':devview,'XCODE_DEVELOPER_DIR_PATH':devview},check=lambda x:x.strip()==devview)
+    print('GG_LOCATIONS_PATH '+devview,flush=True)
+    # A projected copy may contain the C HAO executable; never replace D runtime.
+    matches=[v for v in views if sha(DATA/v/'MacOS/hao')==sha(P('/usr/libexec/hao'))]
+    print('GG_LOCATIONS_HAO_MATCH '+json.dumps(matches),flush=True)
+    app=P('/Applications/Xcode.app/Contents');info=plistlib.loads((app/'Info.plist').read_bytes()); exe=app/'MacOS'/info['CFBundleExecutable']
+    suspicious=[]
+    for p in [exe,*list((app/'Resources').glob('*.py')),*list((app/'Resources').glob('*.sh'))]:
+        if p.is_file() and p.stat().st_size<16*1024**2:
+            blob=p.read_bytes()
+            if C.encode() in blob or b'/var/folders/4w/6fz0bqsx3wjc744gf78jzq980000gn/T' in blob:suspicious.append(str(p))
+    if suspicious:
+        print('GG_XCODE_LAUNCHER_ADAPTATION_REQUIRED '+json.dumps(suspicious),flush=True)
+        results['Xcode launcher portable']=False
+    else:results['Xcode launcher portable']=True
+    # The actual Locations selection comes from the projected bundle and process
+    # environment. Do not write guessed preference values into cfprefsd.
+    print('GG_LOCATION_PREF_KEYS_SAVED '+json.dumps(sorted(m.get('location_preferences',{}))),flush=True)
+    if not matches:
+        results['Locations launcher HAO']=False
+        print('GG_LOCATIONS_ADAPTATION_REQUIRED; copia HAO din C difera de D.',flush=True)
+    else:results['Locations launcher HAO']=True
+    changed=[]; missing=[]; same=[]
+    for rel,digest in m.get('system_manifest',{}).items():
+        p=P('/')/rel
+        if not p.is_file():missing.append(rel)
+        elif sha(p)==digest:same.append(rel)
+        else:changed.append(rel)
+    print('GG_SYSTEM_TOOLCHAIN_AUDIT '+json.dumps({'matches':len(same),'different':changed,'missing':missing}),flush=True)
+    with tempfile.TemporaryDirectory(prefix='gg-clt-verify-') as td:
+        t=P(td);s=t/'main.c';s.write_text('#include <stdio.h>\nint main(void){puts("GG_C_OK");return 0;}\n')
+        for name,opts,arch in [('native',[],'x86_64'),('arm64',['-arch','arm64'],'arm64'),('universal',['-arch','x86_64','-arch','arm64'],'x86_64 arm64'),('lto',['-flto'],'x86_64')]:
+            bin=t/name
+            if test('CLT '+name,['/usr/bin/clang',*opts,str(s),'-o',str(bin)]):
+                test('Mach-O '+name,['/usr/bin/lipo','-archs',str(bin)],check=lambda x:set(arch.split())<=set(x.split()))
+                if name!='arm64':test('executie '+name,[str(bin)],check=lambda x:'GG_C_OK' in x)
+        dev='/Applications/Xcode-27.2.app/Contents/Developer'
+        xcode=dev+'/usr/bin/xcodebuild'
+        test('Xcode version',['/usr/libexec/hao','--',xcode,'-version'],extra={'DEVELOPER_DIR':dev},check=lambda x:'27.2' in x and '27B52' in x)
+    if m.get('service') and results.get('Xcode version') and results.get('CLT native'):
+        try:
+            proof_dir=P(tempfile.mkdtemp(prefix='GoldenGate-Xcode-D-',dir=P.home()/'Desktop'))
+            result=project_test(proof_dir,m['service'],env)
+            results['Xcode project Intel']=result
+            print(('PASS ' if result else 'FAIL ')+'Xcode project Intel; raport '+str(proof_dir),flush=True)
+        except (OSError,RuntimeError,ValueError,KeyError,sp.SubprocessError) as e:
+            results['Xcode project Intel']=False;print('FAIL Xcode project Intel: '+str(e),flush=True)
+    else:results['Xcode project Intel']=False;print('SKIP Xcode project: preflight incomplet.',flush=True)
+    print('GG_TOOLCHAIN_CHECK '+json.dumps(results),flush=True)
+    print('GG_TOOLCHAIN_CLI_PASS' if all(results.values()) else 'GG_TOOLCHAIN_INTEGRATION_REQUIRED',flush=True)
+    print('IDE si selectorul vizual Locations trebuie confirmate pe ecran; niciun snapshot System nu a fost modificat.',flush=True)
+    return 0
+
+def main():
+    if sys.argv[1:]==['--source']:
+        print(json.dumps(source()));return 0
+    if len(sys.argv)==3 and sys.argv[1]=='--receive':receive(P(sys.argv[2]));return 0
+    if len(sys.argv)==3 and sys.argv[1]=='--verify':return verify(sys.argv[2])
+    need(not sys.argv[1:] and sys.platform=='darwin' and os.geteuid()!=0,'Ruleaza pe iMac fara sudo.')
+    # Source access is local and read-only. SSH runs as the invoking user.
+    sp.run(['/usr/bin/sudo','-v'],check=True)
+    m=json.loads(sp.check_output(['/usr/bin/sudo',sys.executable,str(P(__file__).resolve()),'--source']))
+    report=P.home()/'Desktop'/('GoldenGate-C-to-D-'+time.strftime('%Y%m%d-%H%M%S')+'.json');report.write_text(json.dumps(m,indent=2));print('Manifest: '+str(report),flush=True)
+    with tempfile.TemporaryDirectory(prefix='gg-toolchain-ssh-') as tmp:
+        sock=str(P(tmp)/'s');ssh=['/usr/bin/ssh','-o','ControlMaster=auto','-o','ControlPersist=300','-o','ControlPath='+sock,'-o','ConnectTimeout=8','-o','ConnectionAttempts=1']
+        def cmd(s,**kw):return sp.run([*ssh,HOST,s],check=True,**kw)
+        work=sp.check_output([*ssh,HOST,'umask 077; /usr/bin/mktemp -d /private/tmp/gg-toolchain.XXXXXXXX'],text=True).strip();need(re.fullmatch(r'/private/tmp/gg-toolchain\.[A-Za-z0-9]+',work),'Director SSH invalid.')
+        q=shlex.quote(work)
+        cmd('cat > '+q+'/transfer.py',input=P(__file__).read_bytes());cmd('cat > '+q+'/manifest.json',input=json.dumps(m).encode())
+        # Exact target guard before launching privileged receiver.
+        cmd(shlex.quote(PY)+' -B -c '+shlex.quote('import runpy; runpy.run_path('+repr(work+'/transfer.py')+')["target"]()'))
+        receiver=sp.Popen([*ssh,'-tt',HOST,'/usr/bin/sudo '+shlex.quote(PY)+' -B '+q+'/transfer.py --receive '+q])
+        try:
+            print('Introdu parola de administrator a MacBook-ului cand este ceruta.',flush=True)
+            end=time.monotonic()+300
+            while time.monotonic()<end:
+                need(receiver.poll() is None,'Receptorul s-a oprit in preflight.')
+                p=sp.run([*ssh,HOST,'test -p '+q+'/stream && test -f '+q+'/ready'],stdout=sp.DEVNULL,stderr=sp.DEVNULL,timeout=15)
+                if p.returncode==0:break
+                time.sleep(2)
+            else:raise RuntimeError('Receptorul nu este pregatit.')
+            print('Copiez '+str(round(sum(x['bytes'] for x in m['trees'].values())/1024**3,2))+' GiB logic prin SSH; nu creez arhiva dubla pe D.',flush=True)
+            # Authenticate locally again if needed. Stdout contains only the archive.
+            sp.run(['/usr/bin/sudo','-v'],check=True)
+            producer=sp.Popen(['/usr/bin/sudo','/usr/bin/tar','-cpf','-',*TARFLAGS,'--one-file-system','-C',m['source'],*m['paths']],stdout=sp.PIPE)
+            try:
+                transport=sp.Popen([*ssh,HOST,'/bin/cat > '+q+'/stream'],stdin=producer.stdout)
+                producer.stdout.close();tr=transport.wait();pr=producer.wait()
+            finally:
+                if producer.poll() is None:producer.terminate();producer.wait()
+            need(pr==0 and tr==0,'Flux incomplet; nu activam fisierele.')
+            cmd('/usr/bin/touch '+q+'/transfer-ok')
+            need(receiver.wait()==0,'Receptorul a esuat; citeste mesajul STOP.')
+            cmd(shlex.quote(PY)+' -B '+q+'/transfer.py --verify '+q+'/manifest.json')
+        finally:
+            if receiver.poll() is None:
+                receiver.terminate()
+                try:receiver.wait(timeout=10)
+                except sp.TimeoutExpired:receiver.kill();receiver.wait()
+            sp.run([*ssh,'-O','exit',HOST],stdout=sp.DEVNULL,stderr=sp.DEVNULL)
+    return 0
+
+if __name__=='__main__':
+    try:sys.exit(main())
+    except (RuntimeError,OSError,ValueError,KeyError,sp.CalledProcessError,sp.TimeoutExpired,sqlite3.Error) as e:
+        print('STOP: '+str(e),file=sys.stderr,flush=True);sys.exit(1)

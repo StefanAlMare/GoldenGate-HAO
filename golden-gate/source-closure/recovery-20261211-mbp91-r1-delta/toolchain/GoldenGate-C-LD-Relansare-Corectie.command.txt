@@ -1,0 +1,2426 @@
+#!/bin/sh
+""":"
+for GG_PROBE_PYTHON in /usr/local/lib/hao/python/bin/python3.12 /opt/local/bin/python3 /usr/bin/python3; do
+    if [ -x "$GG_PROBE_PYTHON" ]; then
+        exec "$GG_PROBE_PYTHON" -IBu "$0" "$@"
+    fi
+done
+echo "Nu am gasit Python 3 pentru lansarea probei."
+exit 127
+":"""
+
+
+# Private ld relaunch diagnosis; reuses already-built runtime. No installed changes.
+
+"""Golden C: probă de compilare și legare Intel prin HAO, fără instalare globală."""
+import argparse
+import base64
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import shutil
+import signal
+import stat
+import struct
+import subprocess
+import sys
+import tempfile
+import threading
+import uuid
+import zlib
+
+GROUP = "75CEB988-0000-0000-0000-000000000000"
+CLT = Path("/Library/Developer/CommandLineTools")
+XCRUN = "/usr/bin/xcrun"
+PYTHON = "/usr/local/lib/hao/python/bin/python3.12"
+PINS = {
+    "/usr/lib/hao/libhao.dylib": "761869bff61ab80a184ad824e1436f19884bb721b69e55183812d72c3b57a02f",
+    "/usr/lib/hao/libhao_identity.dylib": "84bb5a455ca934036dd8a7394b02b221f0b755c94e507111d7d4a3b4e4e244b1",
+    "/usr/libexec/hao": "f0865a17c4c410c840699aea514acd49786f21ae141c79423c51e54b6b6a8260",
+    str(CLT / "usr/lib/libxcrun.dylib"): "a820d7e878cdccc93dfebf387ef70a7095dac024cec38798f7badd220e611b14",
+    XCRUN: "687fe96553cdb08386f4ab9771066d71807d53a4460dc87749a590d69253161e",
+}
+CANDIDATE_SHA = '35fe47723b7ee47583419329f6e9d223b1e93382a6571d5763d07fb91dc94d36'
+CANDIDATE_UUID = '8CBA9EA0-0000-0000-0000-000000000000'
+MARKER = "xcrun_main: pinned typed native entry"
+SSH = ["/usr/bin/ssh", "-F", "/dev/null", "-o", "StrictHostKeyChecking=yes",
+       "-o", "UpdateHostKeys=no", "-o", "ClearAllForwardings=yes",
+       "-o", "ForwardAgent=no", "-o", "ForwardX11=no", "-o", "ConnectTimeout=8",
+       "-o", "ServerAliveInterval=10", "-o", "ServerAliveCountMax=3", "-T"]
+
+
+# Reproducible source overlay and focused test sources; ZIP data, not executed.
+
+def report(message):
+    print("GG_XCRUN " + str(message), flush=True)
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+
+
+
+
+def read_pinned(path, digest):
+    fd = os.open(str(path), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as source:
+        details = os.fstat(source.fileno())
+        require(stat.S_ISREG(details.st_mode) and details.st_uid == 0 and
+                not details.st_mode & 0o022 and details.st_size <= 64 * 1024 * 1024,
+                "Sursă root neașteptată: " + str(path))
+        data = source.read(64 * 1024 * 1024 + 1)
+    require(hashlib.sha256(data).hexdigest() == digest, "Fișierul instalat diferă: " + str(path))
+    return data
+
+
+def checked(command, seconds=15):
+    result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, timeout=seconds)
+    require(result.returncode == 0, "Verificare eșuată: " + " ".join(command) + ": " +
+            result.stderr.decode(errors="replace")[-1000:])
+    return result.stdout
+
+
+def guard_values(model, build, root, uid, console_uid):
+    require(model == "MacBookPro9,1" and build == "26B131", "Este necesar MacBookPro9,1 cu Golden 26B131.")
+    require(str(root.get("APFSVolumeGroupID", "")).upper() == GROUP,
+            "Sistemul pornit nu este varianta C verificată.")
+    require(uid == 501 and console_uid == uid, "Folosește contul gg-user conectat la ecran, fără sudo.")
+
+
+def selected_sdk():
+    root = CLT.resolve()
+    candidates = [CLT / "SDKs/MacOSX.sdk"] + sorted(CLT.glob("SDKs/MacOSX27*.sdk"), reverse=True)
+    for candidate in candidates:
+        real = candidate.resolve()
+        if real.is_dir() and root in real.parents:
+            settings = real / "SDKSettings.plist"
+            if settings.is_file():
+                version = str(plistlib.loads(settings.read_bytes()).get("Version", ""))
+                if version == "27.2":
+                    return real
+    raise ValueError("SDK-ul 27.2 nu este disponibil în CommandLineTools activ.")
+
+
+class BoundedCapture:
+    def __init__(self, limit=2 * 1024 * 1024, head=256 * 1024):
+        self.head_limit = min(head, limit)
+        self.tail_limit = limit - self.head_limit
+        self.head = bytearray()
+        self.tail = bytearray()
+        self.total = 0
+
+    def feed(self, chunk):
+        self.total += len(chunk)
+        room = max(0, self.head_limit - len(self.head))
+        self.head.extend(chunk[:room])
+        if self.tail_limit:
+            self.tail.extend(chunk[room:])
+            if len(self.tail) > self.tail_limit:
+                del self.tail[:-self.tail_limit]
+
+    def bytes(self):
+        kept = bytes(self.head) + bytes(self.tail)
+        if self.total > len(kept):
+            return bytes(self.head) + b"\n[MIJLOCUL JURNALULUI A FOST LIMITAT]\n" + bytes(self.tail)
+        return kept
+
+
+def drain(pipe, capture):
+    try:
+        for chunk in iter(lambda: pipe.read(65536), b""):
+            capture.feed(chunk)
+    finally:
+        pipe.close()
+
+
+def stop_owned(process):
+    monitor = getattr(process, "_gg_monitor", None)
+    monitor_stopped = monitor.stop() if monitor is not None else True
+    if process.poll() is None:
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            process.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait(timeout=3)
+    reader = getattr(process, "_gg_reader", None)
+    if reader is not None:
+        reader.join(timeout=2)
+        if reader.is_alive():
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            reader.join(timeout=2)
+    return monitor_stopped and (reader is None or not reader.is_alive())
+
+
+def load_evidence(raw, runtime):
+    lines = raw.decode("utf-8", errors="replace").splitlines()
+    loaded = any(line.startswith("dyld[") and str(runtime / "libhao.dylib") in line and
+                 CANDIDATE_UUID in line.upper() for line in lines)
+    return loaded, any(MARKER in line for line in lines)
+
+
+def run_case(label, command, seconds, env, runtime, active, need_bridge=True, expected_exit=0, diagnostic_dir=None, sample_prefix=None):
+    report("CASE_BEGIN=" + label + "; LIMIT_SECONDS=" + str(seconds))
+    process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, env=env, start_new_session=True)
+    capture = BoundedCapture()
+    reader = threading.Thread(target=drain, args=(process.stdout, capture), daemon=True)
+    process._gg_reader = reader
+    active.append(process)
+    reader.start()
+    if diagnostic_dir is not None:
+        process._gg_monitor = CompileMonitor(process, label, seconds, diagnostic_dir, env, sample_prefix=sample_prefix).start()
+    timed_out = False
+    try:
+        try:
+            process.wait(timeout=seconds)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+        require(stop_owned(process), "Nu pot încheia colectarea procesului propriu.")
+        active.remove(process)
+        raw = capture.bytes()
+        report_runtime_generations(label, raw)
+        sys.stdout.buffer.write(raw + b"\n")
+        sys.stdout.buffer.flush()
+        monitor = getattr(process, "_gg_monitor", None)
+        if monitor is not None:
+            report_ld_monitor(label, monitor.dump())
+            sys.stdout.buffer.write(monitor.dump() + b"\n")
+            sys.stdout.buffer.flush()
+        loaded, bridged = load_evidence(raw, runtime)
+        result = {"case": label, "exit": process.returncode, "timeout": timed_out,
+                  "candidate_loaded": loaded, "typed_entry_observed": bridged,
+                  "captured_bytes": capture.total}
+        report("CASE_RESULT=" + json.dumps(result, ensure_ascii=False))
+        error_lines = [line.strip() for line in raw.decode(errors="replace").splitlines()
+                       if "error:" in line.lower() or "bridge: REFUSED" in line]
+        detail = " | ".join(error_lines[-2:]) or raw.decode(errors="replace")[-1000:].replace("\n", " | ")
+        require(not timed_out and process.returncode == expected_exit,
+                label + " a eșuat: " + detail)
+        if need_bridge:
+            require(loaded and bridged, label + ": încărcarea runtime-ului privat și apelul adaptat nu sunt dovedite.")
+        return raw
+    finally:
+        if process in active and stop_owned(process):
+            active.remove(process)
+
+
+def write_private(path, data, mode=0o600):
+    fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode)
+    with os.fdopen(fd, "wb") as output:
+        output.write(data)
+
+
+def interrupted(number, frame):
+    raise InterruptedError("Proba a fost întreruptă de semnalul " + str(number))
+
+
+# BEGIN OWN COMPILE DIAGNOSTICS
+"""Bounded diagnostics for the private xcrun compile probe; no installation actions."""
+import os
+from pathlib import Path
+import signal
+import stat
+import subprocess
+import tempfile
+import threading
+import time
+
+
+def diagnostic_env(inherited):
+    env = {key: value for key, value in inherited.items()
+           if not key.startswith(("HAO_", "DYLD_"))}
+    # opts.c / security-model.md permit these printing/engine options in guarded processes.
+    # HAO_DIAG_DIR is intentionally absent: guarded children reject it on every exec.
+    env.update({"HAO_VERBOSE": "1", "HAO_DIAG_TIME": "1", "HAO_NO_AOT": "1",
+                "DYLD_PRINT_LIBRARIES": "1"})
+    return env
+
+
+
+
+class HeadTail:
+    def __init__(self, limit=2 * 1024 * 1024, head=256 * 1024):
+        self.head_limit = min(head, limit)
+        self.tail_limit = limit - self.head_limit
+        self.head = bytearray()
+        self.tail = bytearray()
+        self.total = 0
+
+    def feed(self, data):
+        self.total += len(data)
+        room = max(0, self.head_limit - len(self.head))
+        self.head.extend(data[:room])
+        if self.tail_limit:
+            self.tail.extend(data[room:])
+            if len(self.tail) > self.tail_limit:
+                del self.tail[:-self.tail_limit]
+
+    def bytes(self):
+        middle = b"\n[DIAGNOSTIC MIDDLE LIMITED]\n" if self.total > len(self.head) + len(self.tail) else b""
+        return bytes(self.head) + middle + bytes(self.tail)
+
+
+def parse_group_rows(raw, pgid, uid, getpgid=os.getpgid, getsid=os.getsid):
+    """Return only verified members of our freshly created process session/group."""
+    rows = []
+    for line in raw.decode(errors="replace").splitlines():
+        parts = line.split(None, 7)
+        if len(parts) != 8:
+            continue
+        try:
+            row_uid, pid, ppid, row_pgid = map(int, parts[:4])
+            cpu = float(parts[6])
+            if row_uid != uid or row_pgid != pgid or getpgid(pid) != pgid or getsid(pid) != pgid:
+                continue
+        except (ValueError, OSError):
+            continue
+        rows.append({"uid": row_uid, "pid": pid, "ppid": ppid, "pgid": row_pgid,
+                     "cpu": cpu, "line": line.strip()})
+    return rows
+
+
+def _stop_owned(process):
+    if process.poll() is None:
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            process.wait(timeout=1)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait(timeout=1)
+
+
+class CompileMonitor:
+    """Observe only a Popen child created with start_new_session=True.
+
+    Start after the compile process. Stop *before* killing/removing its files,
+    then append dump() to the report. False from stop() means keep the private
+    directory, because a diagnostic worker may still be using it.
+    """
+    def __init__(self, process, label, seconds, private_dir, env, sample_prefix=None):
+        self.process, self.label, self.seconds = process, label, seconds
+        self.directory = Path(private_dir)
+        info = self.directory.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ValueError("Diagnostic directory must be an owned private directory")
+        self.env = diagnostic_env(env)
+        self.tool_env = {key: value for key, value in env.items()
+                         if not key.startswith(("HAO_", "DYLD_"))}
+        self.tool_env["HAO_NO_AOT"] = "1"
+        self.sample_prefix = list(sample_prefix or ["/usr/bin/sample"])
+        if not all(isinstance(value, str) and value for value in self.sample_prefix):
+            raise ValueError("Sample command prefix must contain nonempty arguments")
+        self.cancel = threading.Event()
+        self.log = HeadTail()
+        self.lock = threading.Lock()
+        self.started = time.monotonic()
+        self.unreaped_reader = False
+        self.worker = threading.Thread(target=self._watch, daemon=True)
+
+    def _record(self, title, raw=b""):
+        header = ("\n=== OWN_COMPILE_DIAGNOSTIC %s %s elapsed=%.2fs ===\n" %
+                  (self.label, title, time.monotonic() - self.started)).encode()
+        with self.lock:
+            self.log.feed(header + raw + b"\n")
+
+    def _member(self, pid):
+        if self.process.poll() is not None:
+            return False
+        try:
+            return os.getpgid(pid) == self.process.pid and os.getsid(pid) == self.process.pid
+        except OSError:
+            return False
+
+    def _run_tool(self, command, seconds):
+        capture = HeadTail(limit=256 * 1024, head=64 * 1024)
+        try:
+            process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                       stderr=subprocess.STDOUT, env=self.tool_env, start_new_session=True)
+        except OSError as error:
+            return -1, (str(error) + "\n").encode()
+        def drain():
+            try:
+                for chunk in iter(lambda: process.stdout.read(65536), b""):
+                    capture.feed(chunk)
+            finally:
+                process.stdout.close()
+        reader = threading.Thread(target=drain, daemon=True)
+        reader.start()
+        deadline = time.monotonic() + seconds
+        try:
+            while process.poll() is None and not self.cancel.is_set() and time.monotonic() < deadline:
+                self.cancel.wait(0.05)
+        finally:
+            _stop_owned(process)
+            reader.join(timeout=1)
+            if reader.is_alive():
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                reader.join(timeout=1)
+            self.unreaped_reader |= reader.is_alive()
+        return process.returncode, capture.bytes()
+
+    def _sample(self, pid, checkpoint):
+        if self.cancel.is_set() or not self._member(pid):
+            return
+        fd, name = tempfile.mkstemp(prefix="own-compile-sample-", suffix=".txt", dir=str(self.directory))
+        os.close(fd)
+        path = Path(name)
+        try:
+            code, output = self._run_tool(self.sample_prefix + [str(pid), "1", "1", "-mayDie", "-file", str(path)], 6)
+            self._record("SAMPLE %s pid=%d exit=%s" % (checkpoint, pid, code), output)
+            fd = os.open(str(path), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(fd, "rb") as source:
+                info = os.fstat(source.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid():
+                    raise ValueError("Unexpected sample output file")
+                data = source.read(128 * 1024)
+                if info.st_size > len(data):
+                    source.seek(max(len(data), info.st_size - 512 * 1024))
+                    data += b"\n[SAMPLE MIDDLE LIMITED]\n" + source.read(512 * 1024)
+            self._record("SAMPLE_DATA %s pid=%d" % (checkpoint, pid), data)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            self._record("SAMPLE_UNAVAILABLE pid=%d" % pid, str(error).encode())
+        finally:
+            try:
+                path.unlink()
+            except OSError:
+                pass
+
+    def _checkpoint(self, label):
+        if not self._member(self.process.pid):
+            return
+        command = ["/bin/ps", "-x", "-ww", "-g", str(self.process.pid), "-o",
+                   "uid=,pid=,ppid=,pgid=,stat=,etime=,%cpu=,command="]
+        code, raw = self._run_tool(command, 3)
+        rows = parse_group_rows(raw, self.process.pid, os.getuid()) if code == 0 else []
+        if rows:
+            self._record("PS " + label, ("\n".join(row["line"] for row in rows)).encode())
+        else:
+            self._record("PS_UNAVAILABLE " + label, raw if code != 0 else b"No verified members")
+        self._sample(self.process.pid, label)
+        children = sorted((row for row in rows if row["pid"] != self.process.pid),
+                          key=lambda row: (-row["cpu"], row["pid"]))
+        if children:
+            self._sample(children[0]["pid"], label)
+
+    def _watch(self):
+        try:
+            points = sorted({10.0, max(10.0, self.seconds - 10.0)})
+            for point in points:
+                if point >= self.seconds or self.cancel.wait(max(0.0, self.started + point - time.monotonic())):
+                    break
+                if self.process.poll() is not None:
+                    break
+                self._checkpoint("at-%.0fs" % point)
+        except Exception as error:
+            self._record("MONITOR_ERROR", repr(error).encode())
+
+    def start(self):
+        self.worker.start()
+        return self
+
+    def stop(self):
+        self.cancel.set()
+        self.worker.join(timeout=5)
+        return not self.worker.is_alive() and not self.unreaped_reader
+
+    def dump(self):
+        with self.lock:
+            return self.log.bytes()
+
+# END OWN COMPILE DIAGNOSTICS
+
+def validate_clang_version(raw):
+    lines = raw.decode(errors="replace").splitlines()
+    require("Apple clang version 21.0.0 (clang-2100.4.1.1)" in lines,
+            "Lansarea nu a confirmat versiunea Clang 21 din CLT 27.2.")
+    require("InstalledDir: " + str(CLT / "usr/bin") in lines,
+            "Clang nu a confirmat directorul normal al CLT activ.")
+
+
+
+
+
+
+
+
+
+
+EMBED_SOURCE_FILES = None  # ARCHIVAL PROJECTION: decoded sources and MIT license references in AUDIT.json.
+
+"""Local C-only non-LTO linker experiment; inserted before the script's main guard."""
+import importlib
+import shlex
+
+
+def parse_link_plan(raw, sdk, object_path, executable_path, clt=CLT):
+    """Return original/filtered argv for exactly the requested simple native link.
+
+    This parses, never evaluates, Clang's -### output. It only accepts one
+    canonical CLT ld invocation, one named object and one named executable.
+    It removes exactly the pinned libLTO option/value pair, preserving all else.
+    """
+    text_plan = raw.decode("utf-8", errors="strict") if isinstance(raw, bytes) else raw
+    require(isinstance(text_plan, str), "Planul linkerului nu este text.")
+    clt, sdk = Path(clt), Path(sdk)
+    object_path, executable_path = Path(object_path), Path(executable_path)
+    expected_ld = str(clt / "usr/bin/ld")
+    expected_lto = str(clt / "usr/lib/libLTO.dylib")
+    require(all(path.is_absolute() for path in (clt, sdk, object_path, executable_path)),
+            "Căile probei trebuie să fie absolute.")
+    commands = []
+    for line in text_plan.splitlines():
+        line = line.strip()
+        if not line.startswith(('"', "'", expected_ld)):
+            continue
+        try:
+            argv = shlex.split(line, posix=True)
+        except ValueError as error:
+            raise ValueError("Plan Clang cu citare incompletă: " + str(error))
+        if argv and argv[0].startswith("/"):
+            require(argv[0] == expected_ld,
+                    "Planul conține altă comandă decât linkerul CLT așteptat.")
+            commands.append(argv)
+    require(len(commands) == 1, "Planul trebuie să conțină exact un apel al linkerului CLT.")
+    original = commands[0]
+    require(not any("\x00" in arg or "\n" in arg or "\r" in arg for arg in original),
+            "Argument de linker nevalid.")
+    require(not any(arg.startswith("@") for arg in original[1:]),
+            "Fișierele de răspuns nu sunt acceptate în proba simplă.")
+    require(not any(arg == "-flto" or arg.startswith("-flto=") or
+                    arg in ("-filelist", "-object_path_lto", "-cache_path_lto")
+                    for arg in original[1:]), "Planul nu este legarea simplă fără LTO.")
+
+    def single_value(option, expected):
+        positions = [i for i, value in enumerate(original) if value == option]
+        require(len(positions) == 1 and positions[0] + 1 < len(original),
+                "Opțiunea trebuie să apară exact o dată: " + option)
+        require(original[positions[0] + 1] == str(expected),
+                "Valoare neașteptată pentru " + option)
+        return positions[0]
+
+    single_value("-arch", "x86_64")
+    single_value("-syslibroot", sdk)
+    single_value("-o", executable_path)
+    lto_index = single_value("-lto_library", expected_lto)
+    require(original.count(str(object_path)) == 1,
+            "Planul nu conține exact obiectul Intel al probei.")
+    allowed_files = {str(object_path), str(executable_path)}
+    for arg in original[1:]:
+        require(not any(part == ".." for part in Path(arg).parts),
+                "Planul conține o cale cu ascensiune.")
+        if arg.startswith("/"):
+            path = Path(arg)
+            require(arg in allowed_files or path == clt or clt in path.parents,
+                    "Planul conține o cale absolută în afara CLT/probei: " + arg)
+        # The one object is native Mach-O, and additional inputs are restricted
+        # to the Clang runtime archive within this exact CLT installation.
+        if arg.endswith((".o", ".bc", ".c", ".cc", ".cpp")):
+            require(arg == str(object_path), "Planul conține încă un fișier de intrare.")
+        if arg.endswith((".a", ".dylib", ".tbd")):
+            path = Path(arg)
+            require(path.is_absolute() and clt in path.parents,
+                    "Bibliotecă suplimentară în afara CLT.")
+        if arg.startswith(("-L", "-F")) and len(arg) > 2:
+            path = Path(arg[2:])
+            require(path.is_absolute() and (path == clt or clt in path.parents),
+                    "Cale suplimentară de biblioteci în afara CLT.")
+    stripped = original[:lto_index] + original[lto_index + 2:]
+    require(len(original) - len(stripped) == 2 and "-lto_library" not in stripped,
+            "Nu s-a eliminat exact opțiunea LTO selectată.")
+    return original, stripped
+
+
+def verify_native_macho(path, expected_type):
+    """Require a thin x86_64 object/executable rather than LLVM bitcode or ARM."""
+    with Path(path).open("rb") as source:
+        header = source.read(32)
+    require(len(header) == 32 and struct.unpack_from("<II", header) ==
+            (0xfeedfacf, 0x01000007) and
+            struct.unpack_from("<I", header, 12)[0] == expected_type,
+            "Fișierul nu este Mach-O Intel cu tipul cerut: " + str(path))
+
+
+def python_macho_identity(path):
+    """Inspect the interpreter's real file, accepting thin or universal Intel."""
+    path = Path(path).resolve(strict=True)
+    with path.open("rb") as source:
+        size = os.fstat(source.fileno()).st_size
+        first = source.read(32)
+        require(len(first) == 32, "Antetul Python este incomplet.")
+        offsets = [0]
+        fat = {b"\xca\xfe\xba\xbe": (">", 20), b"\xbe\xba\xfe\xca": ("<", 20),
+               b"\xca\xfe\xba\xbf": (">", 32), b"\xbf\xba\xfe\xca": ("<", 32)}
+        if first[:4] in fat:
+            endian, entry_size = fat[first[:4]]
+            count = struct.unpack_from(endian + "I", first, 4)[0]
+            require(0 < count <= 64 and 8 + count * entry_size <= size,
+                    "Antet universal Python nevalid.")
+            source.seek(8)
+            table = source.read(count * entry_size)
+            require(len(table) == count * entry_size, "Tabel universal Python incomplet.")
+            offsets = []
+            for index in range(count):
+                entry = table[index * entry_size:(index + 1) * entry_size]
+                cpu = struct.unpack_from(endian + "I", entry)[0]
+                if cpu != 0x01000007:
+                    continue
+                offset, length = struct.unpack_from(endian + ("II" if entry_size == 20 else "QQ"), entry, 8)
+                require(length >= 32 and offset >= 8 + count * entry_size and offset + length <= size,
+                        "Slice Intel Python nevalid.")
+                offsets.append(offset)
+        require(len(offsets) == 1, "Python trebuie să conțină exact un slice Intel.")
+        source.seek(offsets[0])
+        header = source.read(32)
+        require(len(header) == 32 and struct.unpack_from("<II", header) ==
+                (0xfeedfacf, 0x01000007) and struct.unpack_from("<I", header, 12)[0] == 2,
+                "Interpretorul existent nu conține un executabil Mach-O Intel.")
+    return {"real_path": str(path), "format": "universal" if offsets[0] else "thin",
+            "slice_offset": offsets[0], "cputype": "x86_64", "filetype": "MH_EXECUTE"}
+
+
+def python_runtime_check():
+    """Offline checks of the existing HAO interpreter, not a Python installer."""
+    import platform
+    import sysconfig
+    info = {"executable": sys.executable, "version": sys.version,
+            "platform": sys.platform, "machine": platform.machine(),
+            "pointer_bits": 8 * struct.calcsize("P"),
+            "configured_compiler": sysconfig.get_config_var("CC"),
+            "build_host": sysconfig.get_config_var("HOST_GNU_TYPE"),
+            "executable_macho": python_macho_identity(sys.executable),
+            "user_python_installation_performed": False,
+            "modules": {}}
+    require(sys.platform == "darwin" and info["pointer_bits"] == 64,
+            "Interpretorul probei nu este macOS pe 64 de biți.")
+    for name in ("_ctypes", "ctypes", "ssl", "sqlite3", "hashlib", "zlib", "bz2", "lzma"):
+        try:
+            module = importlib.import_module(name)
+            detail = "import OK"
+            if name == "ctypes":
+                function = module.CDLL(None).getpid
+                function.argtypes, function.restype = [], module.c_int
+                require(function() == os.getpid(), "ctypes.getpid diferă de os.getpid")
+                detail = "native getpid OK"
+            elif name == "ssl":
+                module.SSLContext(module.PROTOCOL_TLS_CLIENT)
+                detail = module.OPENSSL_VERSION
+            elif name == "sqlite3":
+                with module.connect(":memory:") as database:
+                    require(database.execute("select 40 + 2").fetchone() == (42,),
+                            "Rezultatul SQLite este incorect")
+                detail = "in-memory query OK; " + module.sqlite_version
+            elif name == "hashlib":
+                require(module.sha256(b"abc").hexdigest() ==
+                        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                        "Rezultatul SHA-256 este incorect")
+                detail = "SHA-256 vector OK"
+            elif name in ("zlib", "bz2", "lzma"):
+                require(module.decompress(module.compress(b"GoldenGate C")) == b"GoldenGate C",
+                        "Compresia/decompresia diferă")
+                detail = "round trip OK"
+            info["modules"][name] = {"ok": True, "detail": detail}
+        except Exception as error:
+            info["modules"][name] = {"ok": False, "error": repr(error)}
+    report("HAO_PYTHON=" + json.dumps(info, ensure_ascii=False))
+    report("Interpretorul HAO existent a fost verificat; proba nu instalează un Python separat pentru utilizator.")
+    return info
+
+
+def remote_main():
+    model = checked(["/usr/sbin/sysctl", "-n", "hw.model"]).decode().strip()
+    build = checked(["/usr/bin/sw_vers", "-buildVersion"]).decode().strip()
+    root = plistlib.loads(checked(["/usr/sbin/diskutil", "info", "-plist", "/"], 20))
+    guard_values(model, build, root, os.getuid(), os.stat("/dev/console").st_uid)
+    candidate = payload()
+    inputs = {path: read_pinned(path, digest) for path, digest in PINS.items()}
+    sdk = selected_sdk()
+    report("Golden C, runtime-ul privat și SDK 27.2 verificate.")
+    report("BOOT_SNAPSHOT=" + str(root.get("APFSSnapshotName")))
+    report("SDK=" + str(sdk))
+    python_runtime_check()
+    private = Path(tempfile.mkdtemp(prefix="GoldenGate-C-LdDirect-", dir="/private/var/tmp"))
+    os.chmod(str(private), 0o700)
+    identity = private.stat()
+    active = []
+    handlers = {number: signal.signal(number, interrupted)
+                for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)}
+    try:
+        runtime = private / "runtime"
+        runtime.mkdir(mode=0o700)
+        write_private(runtime / "libhao.dylib", candidate)
+        write_private(runtime / "hao", inputs["/usr/libexec/hao"], 0o700)
+        write_private(runtime / "libhao_identity.dylib", inputs["/usr/lib/hao/libhao_identity.dylib"])
+        checked(["/usr/bin/codesign", "--verify", "--strict", str(runtime / "libhao.dylib")])
+        diag = private / "diagnostics"
+        diag.mkdir(mode=0o700)
+        env = diagnostic_env(os.environ)
+        for name in ("CCC_OVERRIDE_OPTIONS", "CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH",
+                     "OBJC_INCLUDE_PATH", "LIBRARY_PATH", "COMPILER_PATH", "GCC_EXEC_PREFIX",
+                     "SDKROOT", "MACOSX_DEPLOYMENT_TARGET", "TOOLCHAINS"):
+            env.pop(name, None)
+        env["DEVELOPER_DIR"] = str(CLT)
+        prefix = [str(runtime / "hao"), "-v", "--", XCRUN, "--sdk", "macosx"]
+        raw = run_case("CLANG_VERSION", prefix + ["clang", "--version"],
+                       30, env, runtime, active)
+        validate_clang_version(raw)
+        source, obj, executable = private / "probe.c", private / "probe.o", private / "probe"
+        write_private(source, b'#include <stdio.h>\n#ifndef __x86_64__\n#error Intel required\n#endif\nint main(void) { puts("GG_XCRUN_INTEL_OK"); return 0; }\n')
+        common = ["-fno-lto", "-arch", "x86_64", "-isysroot", str(sdk),
+                  "-mmacosx-version-min=27.0"]
+        run_case("COMPILE_NATIVE_OBJECT", prefix + ["clang", "-fintegrated-cc1"] + common +
+                 ["-c", str(source), "-o", str(obj)], 60, env, runtime, active,
+                 diagnostic_dir=diag, sample_prefix=prefix + ["sample"])
+        verify_native_macho(obj, 1)
+        report("NATIVE_OBJECT_VERIFIED: Mach-O x86_64 MH_OBJECT, fără bitcode.")
+        plan = run_case("NATIVE_OBJECT_LINK_PLAN", prefix + ["clang", "-###"] + common +
+                        [str(obj), "-o", str(executable)], 30, env, runtime, active)
+        original, filtered = parse_link_plan(plan, sdk, obj, executable)
+        report("LD_ORIGINAL_ARGV=" + json.dumps(original, ensure_ascii=False))
+        report("LD_NO_LTO_ARGV=" + json.dumps(filtered, ensure_ascii=False))
+        raw = run_case("DIRECT_LD_WITHOUT_LTO_LIBRARY",
+                       [str(runtime / "hao"), "-v", "--"] + filtered,
+                       60, env, runtime, active, need_bridge=False,
+                       diagnostic_dir=diag, sample_prefix=prefix + ["sample"])
+        loaded, _ = load_evidence(raw, runtime)
+        require(loaded, "Încărcarea aceluiași runtime privat nu este dovedită pentru ld direct.")
+        verify_native_macho(executable, 2)
+        raw = run_case("DIRECT_NATIVE_INTEL", [str(executable)], 10,
+                       env, runtime, active, need_bridge=False)
+        require(b"GG_XCRUN_INTEL_OK" in raw.splitlines(),
+                "Programul Intel nu a confirmat execuția directă.")
+        require(not load_evidence(raw, runtime)[0],
+                "Executabilul de control a încărcat neașteptat runtime-ul privat.")
+        for path, digest in PINS.items():
+            read_pinned(path, digest)
+        report("DIRECT_LD_PROBE_PASSED: compilare ARM prin HAO, obiect/link/executabil Intel fără -lto_library.")
+        report("Rezultatul privește această probă C fără LTO; comenzile globale, MacPorts și un Python separat nu sunt instalate sau validate de ea.")
+    finally:
+        for number in handlers:
+            signal.signal(number, signal.SIG_IGN)
+        reaped = True
+        for process in active[:]:
+            try:
+                reaped = stop_owned(process) and reaped
+            except (OSError, subprocess.TimeoutExpired):
+                reaped = False
+        current = private.lstat()
+        same = stat.S_ISDIR(current.st_mode) and current.st_uid == os.getuid() and \
+               (current.st_dev, current.st_ino) == (identity.st_dev, identity.st_ino)
+        if reaped and same:
+            shutil.rmtree(str(private))
+            report("Fișierele private ale probei au fost eliminate.")
+        else:
+            report("CLEANUP_INCOMPLETE: director păstrat: " + str(private))
+        for number, handler in handlers.items():
+            signal.signal(number, handler)
+
+
+"""Local ARM guest/libLTO diagnostics. No installed runtime or CLT writes."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shlex
+import struct
+import uuid
+import re
+
+
+def lto_macho_identity(path):
+    path = Path(path)
+    digest = hashlib.sha256()
+    with path.open('rb') as source:
+        size = os.fstat(source.fileno()).st_size
+        for chunk in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(chunk)
+        source.seek(0)
+        first = source.read(32)
+        require(len(first) == 32, 'Mach-O incomplet: ' + str(path))
+        slices = [(0, size)]
+        fat_formats = {b'\xca\xfe\xba\xbe': ('>', 20), b'\xbe\xba\xfe\xca': ('<', 20),
+                       b'\xca\xfe\xba\xbf': ('>', 32), b'\xbf\xba\xfe\xca': ('<', 32)}
+        if first[:4] in fat_formats:
+            endian, entry_size = fat_formats[first[:4]]
+            count = struct.unpack_from(endian + 'I', first, 4)[0]
+            require(0 < count <= 64 and 8 + count * entry_size <= size, 'Tabel FAT nevalid.')
+            source.seek(8)
+            table = source.read(count * entry_size)
+            require(len(table) == count * entry_size, 'Tabel FAT incomplet.')
+            slices = []
+            for index in range(count):
+                offset, length = struct.unpack_from(endian + ('II' if entry_size == 20 else 'QQ'),
+                                                     table, index * entry_size + 8)
+                require(length >= 32 and offset >= 8 + count * entry_size and offset + length <= size,
+                        'Slice FAT nevalid.')
+                slices.append((offset, length))
+        result = []
+        for offset, length in slices:
+            source.seek(offset)
+            header = source.read(32)
+            require(header[:4] == b'\xcf\xfa\xed\xfe', 'Slice Mach-O64 nevalid.')
+            cpu, subtype, filetype, count, command_size = struct.unpack_from('<IIIII', header, 4)
+            require(count <= 100000 and command_size <= 16 * 1024 * 1024 and command_size <= length - 32,
+                    'Comenzi Mach-O nevalide.')
+            commands = source.read(command_size)
+            require(len(commands) == command_size, 'Comenzi Mach-O incomplete.')
+            cursor, identity = 0, None
+            for _ in range(count):
+                require(cursor + 8 <= len(commands), 'Comandă Mach-O incompletă.')
+                kind, command_length = struct.unpack_from('<II', commands, cursor)
+                require(command_length >= 8 and cursor + command_length <= len(commands),
+                        'Lungime Mach-O nevalidă.')
+                if kind == 0x1b:
+                    require(command_length == 24, 'UUID Mach-O nevalid.')
+                    identity = str(uuid.UUID(bytes=commands[cursor + 8:cursor + 24])).upper()
+                cursor += command_length
+            result.append({'offset': offset, 'size': length, 'cputype': cpu,
+                           'cpusubtype': subtype, 'filetype': filetype, 'uuid': identity})
+    return {'path': str(path), 'size': size, 'sha256': digest.hexdigest(), 'slices': result}
+
+
+def lto_arm_link_plan(raw, clt, sdk, obj, executable):
+    """One ARM object-only driver job; remove only pinned libLTO selection."""
+    clt, sdk, obj, executable = map(Path, (clt, sdk, obj, executable))
+    expected_ld = str(clt / 'usr/bin/ld')
+    commands = []
+    for line in raw.decode('utf-8', errors='strict').splitlines():
+        if not line.lstrip().startswith(('"', "'", expected_ld)):
+            continue
+        argv = shlex.split(line)
+        if argv and argv[0].startswith('/'):
+            require(argv[0] == expected_ld, 'Altă comandă în planul ARM.')
+            commands.append(argv)
+    require(len(commands) == 1, 'Planul ARM nu conține exact un linker CLT.')
+    original = commands[0]
+    require(not any(arg.startswith('@') or '\x00' in arg for arg in original),
+            'Argument de răspuns sau nul în planul ARM.')
+    def position(option, expected):
+        matches = [index for index, value in enumerate(original) if value == option]
+        require(len(matches) == 1 and matches[0] + 1 < len(original), 'Opțiune ARM ambiguă: ' + option)
+        value = original[matches[0] + 1]
+        require(os.path.normpath(value) == os.path.normpath(str(expected)),
+                'Valoare ARM neașteptată: ' + option)
+        return matches[0]
+    position('-arch', 'arm64')
+    position('-syslibroot', sdk)
+    position('-o', executable)
+    lto = position('-lto_library', clt / 'usr/lib/libLTO.dylib')
+    require(original.count(str(obj)) == 1, 'Obiect ARM neașteptat.')
+    for arg in original[1:]:
+        require(arg not in ('-filelist', '-object_path_lto', '-cache_path_lto'), 'Plan ARM cu intrări ascunse.')
+        if arg.endswith(('.o', '.bc', '.c', '.cpp')):
+            require(arg == str(obj), 'Altă intrare în planul ARM.')
+        if arg.startswith('/'):
+            path = Path(os.path.normpath(arg))
+            require(arg in (str(obj), str(executable)) or path == clt or clt in path.parents,
+                    'Cale în afara probei ARM/CLT.')
+    return original, original[:lto] + original[lto + 2:]
+
+
+def lto_arm_helper_source():
+    return br'''#include <stdio.h>
+#include <stdlib.h>
+#include <dlfcn.h>
+#include <mach-o/loader.h>
+extern const char *dyld_image_path_containing_address(const void *) __attribute__((weak_import));
+extern const struct mach_header *dyld_image_header_containing_address(const void *) __attribute__((weak_import));
+typedef const char *(*version_fn)(void);
+static void show(const char *label, void *symbol) {
+    Dl_info info = {0};
+    int found = symbol ? dladdr(symbol, &info) : 0;
+    printf("GG_LTO_%s_SYMBOL=%p\n", label, symbol);
+    printf("GG_LTO_%s_DLADDR=%d;FILE=%s;BASE=%p;NAME=%s\n", label, found,
+           found && info.dli_fname ? info.dli_fname : "<none>",
+           found ? info.dli_fbase : NULL, found && info.dli_sname ? info.dli_sname : "<none>");
+    if (symbol && dyld_image_path_containing_address) {
+        const char *path = dyld_image_path_containing_address(symbol);
+        printf("GG_LTO_%s_DYLD_PATH=%s\n", label, path ? path : "<none>");
+    } else printf("GG_LTO_%s_DYLD_PATH=<API-or-symbol-unavailable>\n", label);
+    if (symbol && dyld_image_header_containing_address)
+        printf("GG_LTO_%s_DYLD_HEADER=%p\n", label, dyld_image_header_containing_address(symbol));
+    else printf("GG_LTO_%s_DYLD_HEADER=<API-or-symbol-unavailable>\n", label);
+    fflush(stdout);
+}
+int main(int argc, char **argv) {
+    setvbuf(stdout, NULL, _IOLBF, 0);
+    const char *env = getenv("DYLD_LIBRARY_PATH");
+    printf("GG_LTO_ENV=%s\n", env ? env : "<unset>");
+    (void)dlerror();
+    void *before = dlsym(RTLD_DEFAULT, "lto_get_version");
+    const char *error = dlerror();
+    printf("GG_LTO_DEFAULT_ERROR=%s\n", error ? error : "<none>");
+    show("DEFAULT", before);
+    if (argc != 2) { puts("GG_LTO_RESULT=BAD_ARGUMENTS"); return 0; }
+    printf("GG_LTO_OPENING=%s\n", argv[1]);
+    void *handle = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);
+    error = dlerror();
+    printf("GG_LTO_HANDLE=%p;ERROR=%s\n", handle, error ? error : "<none>");
+    if (!handle) { puts("GG_LTO_RESULT=LOAD_FAILED"); return 0; }
+    (void)dlerror();
+    void *symbol = dlsym(handle, "lto_get_version");
+    error = dlerror();
+    printf("GG_LTO_EXPLICIT_ERROR=%s\n", error ? error : "<none>");
+    show("EXPLICIT", symbol);
+    if (!symbol) { puts("GG_LTO_RESULT=SYMBOL_FAILED"); return 0; }
+    puts("GG_LTO_CALLING_VERSION");
+    const char *version = ((version_fn)symbol)();
+    printf("GG_LTO_VERSION=%s\n", version ? version : "<null>");
+    puts("GG_LTO_RESULT=COMPLETED");
+    return 0;
+}
+'''.replace(b'printf("GG_LTO_', b'printf("GG_XCRUN GG_LTO_').replace(
+            b'puts("GG_LTO_', b'puts("GG_XCRUN GG_LTO_')
+
+
+def run_lto_diagnostics(config, env, runtime, active, private):
+    clt, sdk, runtime, private = map(Path, (config['clt'], config['sdk'], runtime, private))
+    hao = runtime / 'hao'
+    ld, liblto = clt / 'usr/bin/ld', clt / 'usr/lib/libLTO.dylib'
+    private = private / 'lto-diagnostic'
+    private.mkdir(mode=0o700)
+    clean_env = dict(env)
+    clean_env.pop('DYLD_LIBRARY_PATH', None)
+    clean_env['HAO_NO_AOT'] = '1'
+    def publish(raw, prefix='GG_LTO_'):
+        for line in raw.decode(errors='replace').splitlines():
+            if line.startswith(prefix):
+                report(line[:3000])
+    def case(label, command, seconds=30, case_env=None, surface=False):
+        raw = run_case(label, list(map(str, command)), seconds, case_env or clean_env,
+                       runtime, active, need_bridge=False)
+        if surface:
+            publish(raw)
+        return raw
+    def branch(label, function):
+        try:
+            function()
+        except Exception as error:
+            report('GG_LTO_BRANCH_ERROR=' + label + '; ' + str(error)[:3000])
+    def identities():
+        for path in (ld, liblto):
+            try:
+                report('GG_LTO_MACHO=' + json.dumps(lto_macho_identity(path), sort_keys=True))
+            except Exception as error:
+                report('GG_LTO_IDENTITY_ERROR=' + str(path) + '; ' + str(error))
+    branch('MACHO_IDENTITIES', identities)
+    def headers():
+        otool = clt / 'usr/bin/otool'
+        for path in (ld, liblto):
+            for flag in ('-L', '-l'):
+                try:
+                    raw = case('LTO_HEADERS_' + path.name + flag, [hao, '--', otool, flag, path], 30)
+                    lines = raw.decode(errors='replace').splitlines()
+                    if flag == '-L':
+                        visible = [line for line in lines if line.strip() == str(path) + ':' or
+                                   re.search(r'\(compatibility version .*current version ', line)]
+                    else:
+                        visible = []
+                        blocks = re.split(r'(?m)^\s*(?=Load command [0-9]+\s*$)', '\n'.join(lines))
+                        for block in blocks:
+                            if re.search(r'\bcmd LC_(?:LOAD_DYLIB|LOAD_WEAK_DYLIB|REEXPORT_DYLIB|LAZY_LOAD_DYLIB|ID_DYLIB|RPATH|UUID|BUILD_VERSION|VERSION_MIN_MACOSX)\b', block):
+                                visible += [line for line in block.splitlines()
+                                            if not line.startswith(('dyld[','[hao','hao:'))]
+                    report('GG_LTO_HEADERS_BEGIN=' + str(path) + '; ' + flag)
+                    for line in visible[:700]:
+                        report('GG_LTO_HEADER ' + line[:1500])
+                    report('GG_LTO_HEADERS_END;LINES=' + str(len(lines)))
+                except Exception as error:
+                    report('GG_LTO_HEADER_ERROR=' + str(path) + '; ' + flag + '; ' + str(error)[:1500])
+    branch('HEADERS', headers)
+    def disassemble():
+        objdump = clt / 'usr/bin/llvm-objdump'
+        require(objdump.is_file(), 'llvm-objdump nu există în CLT.')
+        raw = case('LTO_LD_REEXEC_DISASSEMBLY', [hao, '--', objdump, '-d',
+                   '--start-address=0x10008de00', '--stop-address=0x10008e1c0', ld], 30)
+        report('GG_LTO_DISASSEMBLY_BEGIN=0x10008de00..0x10008e1c0')
+        visible = [line for line in raw.decode(errors='replace').splitlines()
+                   if re.match(r'^\s*(?:0x)?[0-9a-fA-F]{8,16}(?::|\s+<)', line) or 'file format' in line]
+        for line in visible[:400]:
+            report('GG_LTO_DISASM ' + line[:2000])
+        if not visible:
+            report('GG_LTO_DISASSEMBLY_NO_RANGE_LINES; see full captured report')
+        report('GG_LTO_DISASSEMBLY_END')
+    branch('LD_REEXEC_DISASSEMBLY', disassemble)
+    def helper():
+        source, obj, executable = private / 'lto-helper.c', private / 'lto-helper.o', private / 'lto-helper'
+        write_private(source, lto_arm_helper_source())
+        compiler = [hao, '--', clt / 'usr/bin/clang']
+        common = ['-fintegrated-cc1', '-fno-lto', '-arch', 'arm64', '-isysroot', sdk,
+                  '-mmacosx-version-min=27.0']
+        case('LTO_HELPER_COMPILE_ARM', compiler + common + ['-c', source, '-o', obj], 60)
+        identity = lto_macho_identity(obj)
+        require(len(identity['slices']) == 1 and identity['slices'][0]['cputype'] == 0x0100000c and
+                identity['slices'][0]['filetype'] == 1, 'Obiectul helperului nu este ARM MH_OBJECT.')
+        plan = case('LTO_HELPER_LINK_PLAN', compiler + common + ['-###', obj, '-o', executable], 30)
+        original, filtered = lto_arm_link_plan(plan, clt, sdk, obj, executable)
+        report('GG_LTO_HELPER_LINK_ORIGINAL=' + json.dumps(original))
+        report('GG_LTO_HELPER_LINK_NO_PLUGIN_SELECTION=' + json.dumps(filtered))
+        case('LTO_HELPER_LINK_ARM', [hao, '--'] + filtered, 60)
+        identity = lto_macho_identity(executable)
+        require(len(identity['slices']) == 1 and identity['slices'][0]['cputype'] == 0x0100000c and
+                identity['slices'][0]['filetype'] == 2, 'Helperul nu este ARM MH_EXECUTE.')
+        # Only our newly created helper is ad-hoc signed; original Apple files
+        # and all installed HAO files are untouched, with strict checks retained.
+        checked(['/usr/bin/codesign', '-s', '-', '-f', '--timestamp=none', str(executable)], 20)
+        checked(['/usr/bin/codesign', '--verify', '--strict', str(executable)], 20)
+        report('GG_LTO_HELPER_ARM_SIGNED_AND_VERIFIED=' + str(executable))
+        for label, library_path in (('UNSET', None), ('CLT_LIBRARY_PATH', str(clt / 'usr/lib'))):
+            helper_env = dict(clean_env)
+            if library_path is not None:
+                helper_env['DYLD_LIBRARY_PATH'] = library_path
+            try:
+                report('GG_LTO_HELPER_CASE=' + label)
+                case('LTO_HELPER_' + label, [hao, '--', executable, liblto], 60,
+                     case_env=helper_env, surface=True)
+            except Exception as error:
+                report('GG_LTO_HELPER_ERROR=' + label + '; ' + str(error)[:3000])
+    branch('ARM_GUEST_HELPER', helper)
+    report('GG_LTO_DIAGNOSTICS_FINISHED; instalarea și politicile de securitate nu au fost modificate.')
+
+
+"""Stage the official HAO --translate route on a private copy of xcrun."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+
+EMBED_BASE_COMMIT = '5a7d3fc49758f1555042a5a6f0fb6523a56b124b'
+EMBED_PINNED_SOURCES = {
+    'LICENSE': '62bba7a8b645186dd6e2d518a27ed4c7a779eb3f683c62fc9bac62aeb7eed8fa',
+    'tools/hao-embed': '47c95afea2446cdad7c8a8600c7c3aa5bc27208b47314df182ed7c5b5ee4705c',
+    'tools/hao_codesig.py': '9f895f160f9c96cc4ea890fb6b66db879191b037c8e04071c3c57e1d6adc0331',
+    'tools/hao_fat.py': 'e2cec7bf465549ad8a8e8afa4a23f4b71f0359dfeb2fe18ee4396c0d40299d41',
+    'tools/hao_root.py': 'b351dfb86afa38e7a8bb30c52307ff830b075fbd69d60d1564f72818e2762b99',
+    'tools/stub_identity_gate.py': '6af6019cbe4d015acf67476b57d2af40554b54dafeb63ecbaa93c89e4822c9e7',
+    'tools/hao_macho.py': 'de659acf1122b5405710f4ab1041ae7e92c3e5ecc0dcba6dd8adcb0afe0ef897',
+    'src/front/stub.c': '4269d2c2c8e9df641831ca8dec2eadfcd4e116a7220bf53d2e96316524b8ab1d',
+}
+EMBED_CACHE_DIRS = (
+    '/System/Volumes/Preboot/Cryptexes/Rosetta/System/Library/dyld',
+    '/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld',
+    '/System/Library/dyld',
+)
+
+
+def embed_x86_load_commands(path):
+    """Read native slice dependencies/rpaths without executing the output."""
+    path = Path(path)
+    with path.open('rb') as source:
+        total = os.fstat(source.fileno()).st_size
+        first = source.read(32)
+        require(len(first) == 32, 'Antet de program incomplet.')
+        slices = [(0, total)]
+        fat = {b'\xca\xfe\xba\xbe': ('>',20), b'\xbe\xba\xfe\xca': ('<',20),
+               b'\xca\xfe\xba\xbf': ('>',32), b'\xbf\xba\xfe\xca': ('<',32)}
+        if first[:4] in fat:
+            order, stride = fat[first[:4]]
+            count = struct.unpack_from(order+'I',first,4)[0]
+            require(0 < count <= 64 and 8+count*stride <= total, 'Antet universal nevalid.')
+            source.seek(8)
+            table = source.read(count*stride)
+            slices=[]
+            for n in range(count):
+                cpu = struct.unpack_from(order+'I',table,n*stride)[0]
+                if cpu != 0x01000007:
+                    continue
+                offset,length = struct.unpack_from(order+('II' if stride==20 else 'QQ'),table,n*stride+8)
+                require(length >= 32 and offset+length <= total, 'Slice Intel nevalid.')
+                slices.append((offset,length))
+        native=[]
+        for offset,length in slices:
+            source.seek(offset)
+            header=source.read(32)
+            require(header[:4] == b'\xcf\xfa\xed\xfe', 'Mach-O64 nevalid.')
+            cpu,subtype,filetype,count,size = struct.unpack_from('<IIIII',header,4)
+            if cpu != 0x01000007:
+                continue
+            require(filetype==2 and size <= min(length-32,16*1024*1024), 'Programul Intel nu este MH_EXECUTE.')
+            commands=source.read(size)
+            require(len(commands)==size, 'Comenzi Mach-O incomplete.')
+            cursor=0; libraries=[]; rpaths=[]
+            for _ in range(count):
+                require(cursor+8 <= size,'Comanda Mach-O incompleta.')
+                command,nbytes=struct.unpack_from('<II',commands,cursor)
+                require(nbytes>=8 and cursor+nbytes <= size,'Lungime Mach-O nevalida.')
+                if command in (0xc,0x80000018,0x8000001f,0x80000023,0x8000001c):
+                    require(nbytes>=12,'Comanda string Mach-O incompleta.')
+                    start=struct.unpack_from('<I',commands,cursor+8)[0]
+                    require(12 <= start < nbytes,'Offset string Mach-O nevalid.')
+                    name=commands[cursor+start:cursor+nbytes].split(b'\0',1)[0].decode('utf-8')
+                    (rpaths if command==0x8000001c else libraries).append(name)
+                cursor += nbytes
+            native.append({'libraries':libraries,'rpaths':rpaths})
+    require(len(native)==1,'Rezultatul trebuie sa aiba exact un program Intel.')
+    return native[0]
+
+
+def run_system_embed_probe(config, env, runtime, active, private):
+    """No installed paths are written, and no MacPorts packages are installed."""
+    private=Path(private)/'system-embed-probe'
+    private.mkdir(mode=0o700)
+    runtime=Path(runtime)
+    identities={}
+    for name in ('xcrun','clang','clang++','cc','c++','make','git','xcodebuild'):
+        path=Path('/usr/bin')/name
+        if not path.is_file():
+            report('SYSTEM_TOOL_MISSING='+str(path))
+            continue
+        try:
+            value=lto_macho_identity(path)
+            identities[name]=value
+            report('SYSTEM_TOOL_MACHO='+json.dumps(value,sort_keys=True))
+        except Exception as error:
+            report('SYSTEM_TOOL_IDENTITY_ERROR='+str(path)+'; '+str(error)[:1000])
+    caches=[]
+    for directory in EMBED_CACHE_DIRS:
+        path=Path(directory)/'dyld_shared_cache_x86_64'
+        if path.is_file():
+            info=path.stat()
+            caches.append(directory)
+            report('SYSTEM_X86_CACHE='+json.dumps({'path':str(path),'bytes':info.st_size}))
+    for name in ('install.json','stub-identities','trusted-cdhashes'):
+        path=Path('/usr/lib/hao')/name
+        if path.is_file():
+            info=path.stat()
+            report('SYSTEM_HAO_RECORD='+json.dumps({'path':str(path),'bytes':info.st_size,
+                                                   'uid':info.st_uid,'mode':oct(info.st_mode&0o7777)}))
+    identity=identities.get('xcrun')
+    if not identity or not any(part['cputype']==0x0100000c for part in identity['slices']):
+        report('SYSTEM_EMBED_NOT_STAGED: xcrun nu contine un slice ARM; este necesar originalul Apple ARM.')
+        return False
+    if not caches:
+        report('SYSTEM_EMBED_NOT_STAGED: cache-ul Intel cerut de hao-embed nu a fost identificat.')
+        return False
+    try:
+        require(set(EMBED_SOURCE_FILES)==set(EMBED_PINNED_SOURCES), 'Sursele hao-embed sunt incomplete.')
+        sources=private/'source'; sources.mkdir(mode=0o700)
+        for relative,expected in EMBED_PINNED_SOURCES.items():
+            data=EMBED_SOURCE_FILES[relative].encode('utf-8')
+            require(hashlib.sha256(data).hexdigest()==expected, 'Sursa inclusa difera: '+relative)
+            path=sources/relative
+            path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+            write_private(path,data,0o700 if relative=='tools/hao-embed' else 0o600)
+        build=private/'build'; build.mkdir(mode=0o700)
+        (build/'front').mkdir(mode=0o700)
+        candidate=(runtime/'libhao.dylib').read_bytes()
+        require(hashlib.sha256(candidate).hexdigest()==CANDIDATE_SHA, 'Runtime-ul privat nu coincide cu cel validat.')
+        identity_data=(runtime/'libhao_identity.dylib').read_bytes()
+        require(hashlib.sha256(identity_data).hexdigest()==PINS['/usr/lib/hao/libhao_identity.dylib'],
+                'Biblioteca identity difera de cea validata.')
+        write_private(build/'libhao.dylib',candidate)
+        write_private(build/'libhao_identity.dylib',identity_data)
+        build_env=dict(env)
+        build_env.update({'PATH':config['bin_dir']+':/usr/local/lib/hao/python/bin:/usr/bin:/bin:/usr/sbin:/sbin',
+                          'DEVELOPER_DIR':config['clt'],'SDKROOT':config['sdk']})
+        def case(label,argv,seconds=60,case_env=None):
+            return run_case(label,list(map(str,argv)),seconds,case_env or build_env,
+                            runtime,active,need_bridge=False)
+        compiler=Path(config['bin_dir'])/'clang'
+        stub_source=sources/'src/front/stub.c'
+        flags=['-arch','x86_64','-mmacosx-version-min=27.0','-march=x86-64-v2','-O2',
+               '-Wall','-Wextra','-Wno-unused-parameter','-Wno-missing-field-initializers']
+        case('SYSTEM_EMBED_STUB_OBJECT',[compiler]+flags+['-c',stub_source,'-o',build/'front/stub.o'])
+        # This is a private host-test seed. Its ONLY own runtime rpath is
+        # BUILD, so the official --host-test relink selects this candidate,
+        # not the old global /usr/lib/hao runtime. Production embedding is a
+        # separate operation with the official protected-storage runtime path.
+        case('SYSTEM_EMBED_STUB_SEED',[compiler]+flags+[stub_source,'-L'+str(build),'-lhao','-lhao_identity',
+             '-Wl,-rpath,'+str(build),'-Wl,-no_adhoc_codesign','-o',build/'hao-stub'])
+        outputs=private/'programs'; outputs.mkdir(mode=0o700)
+        translated=outputs/'xcrun'
+        report('SYSTEM_EMBED_SOURCE_COMMIT='+EMBED_BASE_COMMIT)
+        case('SYSTEM_EMBED_PRIVATE_XCRUN',[config['python'],'-IBu',sources/'tools/hao-embed',
+             '--stub',build/'hao-stub','--translate','--host-test','--x86-cache',caches[0],
+             '-o',translated,'/usr/bin/xcrun'],120)
+        checked(['/usr/bin/codesign','--verify','--strict','--all-architectures',str(translated)],25)
+        output_identity=lto_macho_identity(translated)
+        load=embed_x86_load_commands(translated)
+        require(load['rpaths'] and load['rpaths'][0]==str(build),
+                'Copia de test nu selecteaza intai runtime-ul privat.')
+        require('@rpath/libhao.dylib' in load['libraries'] and '@rpath/libhao_identity.dylib' in load['libraries'],
+                'Copia de test nu incarca ambele biblioteci private prin rpath.')
+        require(not any(name.startswith('/usr/lib/hao/') for name in load['libraries']),
+                'Copia de test ar incarca runtime-ul global in locul candidatului.')
+        original_arm={(part['cputype'],part['cpusubtype'],part['uuid']) for part in identity['slices']
+                      if part['cputype']==0x0100000c}
+        translated_arm={(part['cputype'],part['cpusubtype'],part['uuid']) for part in output_identity['slices']
+                        if part['cputype']==0x0100000c}
+        require(original_arm==translated_arm,'Identitatea slice-urilor ARM nu este pastrata.')
+        report('SYSTEM_EMBED_PRIVATE_LOADING='+json.dumps({'program':str(translated),'load_commands':load,
+               'runtime_sha256':hashlib.sha256(candidate).hexdigest(),
+               'identity_sha256':hashlib.sha256(identity_data).hexdigest(),
+               'output_identity':output_identity},sort_keys=True))
+        # Native exec is deliberate: neither test command is prefixed by hao.
+        native_env={key:value for key,value in build_env.items() if not key.startswith(('HAO_','DYLD_'))}
+        native_env['HAO_NO_AOT']='1'
+        native_env['HAO_VERBOSE']='1'
+        raw=case('SYSTEM_EMBED_NATIVE_XCRUN_SDK',[translated,'--sdk','macosx','--show-sdk-path'],45,native_env)
+        sdk_lines=raw.decode(errors='replace').splitlines()
+        accepted={config['sdk'],str(Path(config['clt'])/'SDKs/MacOSX.sdk')}
+        require(any(line.strip() in accepted for line in sdk_lines),'xcrun de test nu a returnat SDK-ul asteptat.')
+        raw=case('SYSTEM_EMBED_NATIVE_XCRUN_FIND_CLANG',[translated,'--sdk','macosx','--find','clang'],45,native_env)
+        require(str(Path(config['clt'])/'usr/bin/clang').encode() in raw.splitlines(),
+                'xcrun de test nu a gasit clang-ul Apple normal.')
+        report('SYSTEM_EMBED_NATIVE_XCRUN_PASSED: copia xcrun a rulat prin exec normal, cu runtime privat selectat prin LC_RPATH; sistemul nu a fost modificat.')
+        return True
+    except (OSError,ValueError,subprocess.TimeoutExpired) as error:
+        report('SYSTEM_EMBED_STAGING_ERROR='+str(error)[:3500])
+        return False
+
+
+"""Measure strong-linked libLTO identity and genuine LTO with unchanged ld args."""
+import os
+from pathlib import Path
+import re
+import shlex
+import struct
+import json
+
+
+def lto_linked_helper_source():
+    source = lto_arm_helper_source()
+    old = b'typedef const char *(*version_fn)(void);'
+    require(source.count(old) == 1, 'Sursa helperului LTO nu corespunde versiunii cunoscute.')
+    source = source.replace(old, b'extern const char *lto_get_version(void);\n' + old)
+    old = b'    (void)dlerror();\n    void *before = dlsym(RTLD_DEFAULT, "lto_get_version");'
+    require(source.count(old) == 1, 'Punct de inserare LTO nevalid.')
+    new = br'''    version_fn imported = &lto_get_version;
+    show("IMPORTED", (void *)imported);
+    printf("GG_XCRUN GG_LTO_IMPORTED_VERSION=%s\n", imported());
+    (void)dlerror();
+    void *before = dlsym(RTLD_DEFAULT, "lto_get_version");'''
+    source = source.replace(old, new)
+    source = source.replace(b'    show("DEFAULT", before);',
+                            b'    show("DEFAULT", before);\n'
+                            b'    printf("GG_XCRUN GG_LTO_DEFAULT_EQUALS_IMPORTED=%d\\n", before == (void *)imported);')
+    source = source.replace(b'    show("EXPLICIT", symbol);',
+                            b'    show("EXPLICIT", symbol);\n'
+                            b'    printf("GG_XCRUN GG_LTO_EXPLICIT_EQUALS_IMPORTED=%d\\n", symbol == (void *)imported);')
+    return source
+
+
+def lto_proof_link_plan(raw, clt, sdk, obj, executable, private):
+    """Validate original Intel ld argv without removing its LTO selection."""
+    clt, sdk, obj, executable, private = map(Path, (clt, sdk, obj, executable, private))
+    expected = str(clt / 'usr/bin/ld')
+    commands = []
+    for line in raw.decode('utf-8', errors='strict').splitlines():
+        if not line.lstrip().startswith(('"', "'", expected)):
+            continue
+        argv = shlex.split(line)
+        if argv and argv[0].startswith('/'):
+            require(argv[0] == expected, 'Altă comandă în planul LTO Intel.')
+            commands.append(argv)
+    require(len(commands) == 1, 'Este necesar exact un linker Intel.')
+    original = commands[0]
+    require(not any(arg.startswith('@') or '\x00' in arg for arg in original),
+            'Fișier de răspuns sau argument nul în planul Intel.')
+    def single(option, value):
+        indices = [index for index, arg in enumerate(original) if arg == option]
+        require(len(indices) == 1 and indices[0] + 1 < len(original), 'Opțiune Intel ambiguă: ' + option)
+        require(os.path.normpath(original[indices[0] + 1]) == os.path.normpath(str(value)),
+                'Valoare Intel neașteptată: ' + option)
+    single('-arch', 'x86_64')
+    single('-syslibroot', sdk)
+    single('-o', executable)
+    single('-lto_library', clt / 'usr/lib/libLTO.dylib')
+    require(original.count(str(obj)) == 1, 'Obiect Intel neașteptat în plan.')
+    auxiliary_outputs = set()
+    for index, arg in enumerate(original):
+        if arg in ('-object_path_lto', '-cache_path_lto'):
+            require(index + 1 < len(original), 'Lipsește calea auxiliară LTO.')
+            path = Path(os.path.normpath(original[index + 1]))
+            require(private in path.parents, 'Calea auxiliară LTO nu este privată.')
+            auxiliary_outputs.add(original[index + 1])
+        require(arg != '-filelist', 'Listele ascunse de intrări nu sunt acceptate.')
+        if arg.startswith('/'):
+            path = Path(os.path.normpath(arg))
+            require(arg in (str(obj), str(executable)) or clt in path.parents or private in path.parents,
+                    'Cale în afara CLT/probei Intel.')
+    for arg in original[1:]:
+        if arg.endswith(('.o', '.bc', '.c', '.cpp')):
+            require(arg == str(obj) or arg in auxiliary_outputs, 'Altă intrare în planul Intel.')
+    return original
+
+
+def lto_nm_functions(raw):
+    """Discover actual current symbol addresses; never reuse a previous build's VMAs."""
+    all_symbols = []
+    for line in raw.decode(errors='replace').splitlines():
+        match = re.match(r'^\s*([0-9a-fA-F]{8,16})\s+([tT])\s+(\S.*)$', line)
+        if match:
+            all_symbols.append((int(match.group(1), 16), match.group(3)))
+    all_symbols.sort()
+    addresses = sorted(set(address for address, _ in all_symbols))
+    selected = []
+    for address, name in all_symbols:
+        if name == '_main' or re.search(r'relaunch|re.?exec|restart|lto.*(?:path|library)|(?:path|library).*lto', name, re.I):
+            next_address = next((value for value in addresses if value > address), address + 0x2000)
+            selected.append({'start': address, 'stop': min(next_address, address + 0x8000), 'symbol': name})
+    def priority(item):
+        name = item['symbol']
+        return (0 if re.search(r'relaunch', name, re.I) else
+                1 if name == '_main' else
+                2 if re.search(r're.?exec|restart', name, re.I) else 3, item['start'])
+    selected.sort(key=priority)
+    return all_symbols, selected
+
+
+def run_lto_linked_probe(config, env, runtime, active, private, strict_default=False):
+    results={'linked_helper':False,'native_original_args':False,'true_lto_original_args':False}
+    clt, sdk, runtime, private = map(Path, (config['clt'], config['sdk'], runtime, private))
+    private = private / 'lto-linked-probe'
+    private.mkdir(mode=0o700)
+    tmp = private / 'tmp'
+    tmp.mkdir(mode=0o700)
+    hao, clang, ld, liblto = runtime / 'hao', clt / 'usr/bin/clang', clt / 'usr/bin/ld', clt / 'usr/lib/libLTO.dylib'
+    clean = dict(env)
+    clean.pop('DYLD_LIBRARY_PATH', None)
+    clean['HAO_NO_AOT'] = '1'
+    clean['TMPDIR'] = str(tmp) + '/'
+    for name in ('CCC_OVERRIDE_OPTIONS', 'CLANG_CONFIG_FILE_SYSTEM_DIR', 'CLANG_CONFIG_FILE_USER_DIR',
+                 'CPATH', 'C_INCLUDE_PATH', 'CPLUS_INCLUDE_PATH', 'LIBRARY_PATH', 'COMPILER_PATH', 'GCC_EXEC_PREFIX'):
+        clean.pop(name, None)
+    preseed = dict(clean)
+    preseed['DYLD_LIBRARY_PATH'] = str(clt / 'usr/lib')
+    def case(label, command, seconds=30, case_env=None):
+        report('GG_LTO_NEXT_CASE=' + label)
+        return run_case(label, list(map(str, command)), seconds, clean if case_env is None else case_env,
+                        runtime, active, need_bridge=False)
+    def branch(label, function):
+        try:
+            return function()
+        except Exception as error:
+            report('GG_LTO_NEXT_BRANCH_ERROR=' + label + '; ' + str(error)[:3000])
+            return None
+    common = ['-fintegrated-cc1', '-arch', 'arm64', '-isysroot', sdk, '-mmacosx-version-min=27.0']
+    def linked_helper():
+        source, obj, executable = private / 'linked-helper.c', private / 'linked-helper.o', private / 'linked-helper'
+        write_private(source, lto_linked_helper_source())
+        compiler = [hao, '--', clang]
+        case('LTO_LINKED_HELPER_COMPILE', compiler + common + ['-fno-lto', '-c', source, '-o', obj], 60)
+        identity = lto_macho_identity(obj)
+        require(len(identity['slices']) == 1 and identity['slices'][0]['cputype'] == 0x100000c and
+                identity['slices'][0]['filetype'] == 1, 'Helperul legat nu are obiect ARM.')
+        link_args = ['-fno-lto', obj, '-L' + str(clt / 'usr/lib'), '-lLTO',
+                     '-Wl,-rpath,' + str(clt / 'usr/lib'), '-o', executable]
+        raw = case('LTO_LINKED_HELPER_PLAN', compiler + common + ['-###'] + link_args, 30)
+        original, filtered = lto_arm_link_plan(raw, clt, sdk, obj, executable)
+        require('-lLTO' in original and original.count('-rpath') == 1,
+                'Helperul nu este legat puternic la libLTO.')
+        report('GG_LTO_LINKED_HELPER_ARGV=' + json.dumps(filtered))
+        case('LTO_LINKED_HELPER_BUILD', [hao, '--'] + filtered, 60)
+        identity = lto_macho_identity(executable)
+        require(len(identity['slices']) == 1 and identity['slices'][0]['cputype'] == 0x100000c and
+                identity['slices'][0]['filetype'] == 2, 'Helperul legat nu este executabil ARM.')
+        checked(['/usr/bin/codesign', '-s', '-', '-f', '--timestamp=none', str(executable)], 20)
+        checked(['/usr/bin/codesign', '--verify', '--strict', str(executable)], 20)
+        for label, helper_env in (('UNSET', clean), ('PRESEEDED', preseed)):
+            raw=case('LTO_LINKED_HELPER_' + label,[hao,'--',executable,liblto],60,helper_env)
+            if strict_default:
+                require(b'GG_XCRUN GG_LTO_DEFAULT_EQUALS_IMPORTED=1' in raw.splitlines() and
+                        b'GG_XCRUN GG_LTO_DEFAULT_ERROR=<none>' in raw.splitlines(),
+                        'RTLD_DEFAULT nu a confirmat simbolul importat si eliminarea erorii native.')
+        results['linked_helper']=True
+    branch('LINKED_HELPER', linked_helper)
+    source = private / 'native-proof.c'
+    write_private(source, b'#include <stdio.h>\n#ifndef __x86_64__\n#error Intel required\n#endif\nint main(void) { puts("GG_LTO_NATIVE_EXEC_OK"); return 0; }\n')
+    intel = ['-fintegrated-cc1', '-arch', 'x86_64', '-isysroot', sdk, '-mmacosx-version-min=27.0']
+    def proof(lto):
+        label = 'TRUE_LTO' if lto else 'NATIVE_OBJECT'
+        obj, executable = private / (label + '.o'), private / (label + '-proof')
+        flags = ['-flto'] if lto else ['-fno-lto']
+        case('LTO_NEXT_COMPILE_' + label, [hao, '--', clang] + intel + flags +
+             ['-c', source, '-o', obj], 60)
+        if lto:
+            with obj.open('rb') as file:
+                magic = file.read(4)
+            require(magic in (b'BC\xc0\xde', b'\xde\xc0\x17\x0b'), 'Nu s-a produs LLVM bitcode autentic.')
+            report('GG_LTO_TRUE_BITCODE_CONFIRMED=' + magic.hex())
+        else:
+            verify_native_macho(obj, 1)
+            report('GG_LTO_NATIVE_OBJECT_CONFIRMED')
+        raw = case('LTO_NEXT_PLAN_' + label, [hao, '--', clang] + intel + flags +
+                   ['-###', obj, '-o', executable], 30)
+        original = lto_proof_link_plan(raw, clt, sdk, obj, executable, private)
+        report('GG_LTO_ORIGINAL_LD_ARGV_KEPT=' + json.dumps(original))
+        if not lto:
+            branch('ORIGINAL_LD_UNSET_BASELINE', lambda: case('LTO_ORIGINAL_LD_UNSET', [hao, '--'] + original, 10))
+        case('LTO_ORIGINAL_LD_PRESEEDED_' + label, [hao, '--'] + original, 45, preseed)
+        verify_native_macho(executable, 2)
+        raw = case('LTO_NATIVE_EXEC_' + label, [executable], 10)
+        require(b'GG_LTO_NATIVE_EXEC_OK' in raw.splitlines(), 'Programul Intel nu a confirmat execuția.')
+        report('GG_LTO_ORIGINAL_ARGS_PROOF_PASSED=' + label)
+        results['true_lto_original_args' if lto else 'native_original_args']=True
+    branch('ORIGINAL_ARGS_NATIVE_OBJECT', lambda: proof(False))
+    branch('ORIGINAL_ARGS_TRUE_LTO', lambda: proof(True))
+    def symbols():
+        raw = case('LTO_LD_SYMBOL_DISCOVERY', [hao, '--', clt / 'usr/bin/nm', '-n', ld], 30)
+        all_symbols, selected = lto_nm_functions(raw)
+        report('GG_LTO_LD_TEXT_SYMBOL_COUNT=' + str(len(all_symbols)))
+        visible = [(address, name) for address, name in all_symbols
+                   if re.search(r'relaunch|re.?exec|restart|lto|main|Options', name, re.I)]
+        visible.sort(key=lambda item: (not (item[1] == '_main' or re.search(r'relaunch|re.?exec|restart', item[1], re.I)), item[0]))
+        for address, name in visible[:180]:
+            report('GG_LTO_LD_SYMBOL=' + hex(address) + '; ' + name[:2000])
+        report('GG_LTO_LD_DISCOVERED_FUNCTIONS=' + json.dumps(selected[:8]))
+        objdump = clt / 'usr/bin/llvm-objdump'
+        require(objdump.is_file(), 'llvm-objdump lipsește.')
+        interesting = re.compile(r'dladdr|dlsym|dyld_|execve|execv|posix_spawn|setenv|getenv|strcmp|realpath|lto_get_version', re.I)
+        for item in selected[:4]:
+            try:
+                # Mach-O's native dumper resolves indirect import stubs; the
+                # generic dumper can leave exactly the calls we need unnamed.
+                raw = case('LTO_LD_DISCOVERED_MACHO_SYMBOL', [hao, '--', objdump, '--macho', '-d',
+                           '--dis-symname=' + item['symbol'], ld], 30)
+            except Exception as error:
+                report('GG_LTO_LD_MACHO_SYMBOL_FALLBACK=' + str(error)[:1500])
+                raw = case('LTO_LD_DISCOVERED_DISASSEMBLY', [hao, '--', objdump, '-d',
+                           '--start-address=' + hex(item['start']), '--stop-address=' + hex(item['stop']), ld], 30)
+            lines = [line for line in raw.decode(errors='replace').splitlines()
+                     if re.match(r'^\s*(?:0x)?[0-9a-fA-F]{8,16}(?::|\s)', line)
+                     or line.strip().startswith(item['symbol'] + ':')]
+            report('GG_LTO_LD_REAL_FUNCTION=' + json.dumps(item))
+            if re.search(r'relaunch|re.?exec|restart', item['symbol'], re.I):
+                report('GG_LTO_LD_FULL_FUNCTION_BEGIN=' + item['symbol'])
+                for line in lines:
+                    report('GG_LTO_LD_FULL_FUNCTION ' + line[:2000])
+                report('GG_LTO_LD_FULL_FUNCTION_END;LINES=' + str(len(lines)))
+                continue
+            indexes = set()
+            for index, line in enumerate(lines):
+                if interesting.search(line):
+                    indexes.update(range(max(0, index - 12), min(len(lines), index + 14)))
+            if not indexes:
+                report('GG_LTO_LD_NO_RELEVANT_CALLS_IN_FUNCTION')
+            for index in sorted(indexes)[:550]:
+                report('GG_LTO_LD_CALL_WINDOW ' + lines[index][:2000])
+    branch('CURRENT_LD_SYMBOLS', symbols)
+    report('GG_LTO_NEXT_MEASUREMENT_COMPLETED; fără instalare de pachete sau modificări de sistem.')
+    return results
+
+
+"""Read-only, pinned Apple ld inspection; no external disassembler ABI guesses.
+
+Decode indirect import tables before annotating the installed generic objdump.
+Only ordinary little-endian ARM64 Mach-O is needed by this exact ld pin.
+"""
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+
+LD_INSPECT_SHA256 = '7f7041b1bb30e5e6a815a55edf374065d5c82e1ab93f84d5b6ed5656ded24bcf'
+
+
+def _ld_need(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def _ld_cstring(data, offset, end, limit=2048):
+    _ld_need(0 <= offset < end <= len(data), 'String Mach-O în afara fișierului.')
+    stop = data.find(b'\0', offset, min(end, offset + limit + 1))
+    _ld_need(stop >= 0, 'String Mach-O fără terminator în limită.')
+    return data[offset:stop].decode('utf-8', errors='replace')
+
+
+def parse_ld_macho(data, expected_sha256=None):
+    """Return validated symbols, indirect stubs/pointers and section ranges."""
+    digest = hashlib.sha256(data).hexdigest()
+    _ld_need(expected_sha256 is None or digest == expected_sha256, 'ld diferă de pinul măsurat.')
+    _ld_need(len(data) >= 32 and data[:4] == b'\xcf\xfa\xed\xfe', 'Este necesar Mach-O64 thin.')
+    cpu, subtype, filetype, count, command_size = struct.unpack_from('<IIIII', data, 4)
+    _ld_need(cpu == 0x0100000c and filetype == 2 and count <= 4096 and
+             32 + command_size <= len(data), 'ld nu este executabil ARM64 valid.')
+    end, cursor, sections, symtab, indirect, uuid = 32 + command_size, 32, [], None, None, None
+    for _ in range(count):
+        _ld_need(cursor + 8 <= end, 'Comandă Mach-O incompletă.')
+        kind, size = struct.unpack_from('<II', data, cursor)
+        _ld_need(size >= 8 and cursor + size <= end, 'Lungime comandă Mach-O nevalidă.')
+        if kind == 0x19:
+            _ld_need(size >= 72, 'Segment Mach-O incomplet.')
+            n = struct.unpack_from('<I', data, cursor + 64)[0]
+            _ld_need(72 + 80*n <= size, 'Tabel secțiuni nevalid.')
+            for i in range(n):
+                pos = cursor + 72 + 80*i
+                section = data[pos:pos+16].split(b'\0', 1)[0].decode('ascii')
+                segment = data[pos+16:pos+32].split(b'\0', 1)[0].decode('ascii')
+                address, length, offset, alignment, reloff, nreloc, flags, r1, r2, r3 = struct.unpack_from('<QQIIIIIIII', data, pos+32)
+                _ld_need(length <= 256*1024*1024 and
+                         (flags & 0xff in (1, 0xc, 0x12) or offset + length <= len(data)),
+                         'Secțiune Mach-O în afara fișierului.')
+                sections.append({'index': len(sections)+1, 'name': section, 'segment': segment,
+                                 'address': address, 'size': length, 'offset': offset,
+                                 'flags': flags, 'reserved1': r1, 'reserved2': r2})
+        elif kind == 2:
+            _ld_need(size == 24 and symtab is None, 'LC_SYMTAB nevalid/duplicat.')
+            symtab = struct.unpack_from('<IIII', data, cursor+8)
+        elif kind == 0xb:
+            _ld_need(size == 80 and indirect is None, 'LC_DYSYMTAB nevalid/duplicat.')
+            indirect = struct.unpack_from('<II', data, cursor+56)
+        elif kind == 0x1b:
+            _ld_need(size == 24, 'LC_UUID nevalid.')
+            uuid = data[cursor+8:cursor+24].hex()
+        cursor += size
+    _ld_need(cursor == end and symtab is not None and indirect is not None, 'Lipsesc tabelele de simboluri.')
+    symoff, nsyms, stroff, strsize = symtab
+    ioff, icount = indirect
+    _ld_need(nsyms <= 1000000 and symoff+16*nsyms <= len(data) and strsize > 0 and
+             stroff+strsize <= len(data) and icount <= 1000000 and ioff+4*icount <= len(data),
+             'Tabele de simboluri în afara fișierului.')
+    symbols = []
+    for i in range(nsyms):
+        string_index, kind, section, description, value = struct.unpack_from('<IBBHQ', data, symoff+16*i)
+        _ld_need(string_index < strsize, 'Indice string simbol nevalid.')
+        name = _ld_cstring(data, stroff+string_index, stroff+strsize, 16384)
+        symbols.append({'name': name, 'type': kind, 'section': section, 'address': value})
+    indirect_symbols = struct.unpack_from('<'+'I'*icount, data, ioff) if icount else ()
+    stubs, pointers = {}, {}
+    for section in sections:
+        kind = section['flags'] & 0xff
+        if kind not in (6, 7, 8, 0x10):
+            continue
+        stride = section['reserved2'] if kind == 8 else 8
+        _ld_need(stride > 0 and section['size'] % stride == 0, 'Pas tabel indirect nevalid.')
+        number = section['size'] // stride
+        first = section['reserved1']
+        _ld_need(first+number <= icount, 'Tabel indirect de secțiune depășit.')
+        for index in range(number):
+            sym_index = indirect_symbols[first+index]
+            if sym_index & 0xc0000000:
+                continue
+            _ld_need(sym_index < len(symbols), 'Indice indirect de simbol nevalid.')
+            (stubs if kind == 8 else pointers)[section['address']+index*stride] = symbols[sym_index]['name']
+    text = [s for s in sections if s['name'] == '__text' and s['segment'] == '__TEXT']
+    _ld_need(len(text) == 1, 'Este necesară o singură secțiune text.')
+    text = text[0]
+    functions = [s for s in symbols if not s['type'] & 0xe0 and s['type'] & 0x0e == 0x0e and
+                 s['section'] == text['index'] and text['address'] <= s['address'] < text['address']+text['size']]
+    functions.sort(key=lambda s: (s['address'], s['name']))
+    starts = sorted({s['address'] for s in functions})
+    stops = dict(zip(starts, starts[1:]+[text['address']+text['size']]))
+    for item in functions:
+        item['stop'] = stops[item['address']]
+    return {'sha256': digest, 'uuid': uuid, 'sections': sections, 'symbols': symbols,
+            'stubs': stubs, 'pointers': pointers, 'functions': functions, 'data': data,
+            'text': text}
+
+
+def _ld_sign(value, bits):
+    return value - (1 << bits) if value & (1 << (bits-1)) else value
+
+
+def ld_virtual_bytes(image, address, length):
+    for section in image['sections']:
+        if section['address'] <= address and address+length <= section['address']+section['size'] and section['flags'] & 0xff not in (1, 0xc, 0x12):
+            offset = section['offset']+address-section['address']
+            return image['data'][offset:offset+length]
+    return None
+
+
+def ld_literal(image, address):
+    for section in image['sections']:
+        if section['name'] == '__cstring' and section['address'] <= address < section['address']+section['size']:
+            offset = section['offset']+address-section['address']
+            return _ld_cstring(image['data'], offset, section['offset']+section['size'])
+    return None
+
+
+def ld_arm64_annotations(image, start, stop):
+    """Decode exact branch immediates and ADR/ADRP+ADD/import-GOT references.
+
+    Register tracking is intentionally linear and discarded at control flow.
+    Its annotations are candidate references, not a simulated executed path.
+    """
+    _ld_need(start % 4 == 0 and stop % 4 == 0 and 0 <= stop-start <= 16*1024*1024,
+             'Interval ARM64 nevalid.')
+    raw = ld_virtual_bytes(image, start, stop-start)
+    _ld_need(raw is not None, 'Intervalul nu este în secțiunile executabilului.')
+    names = {item['address']: item['name'] for item in image['functions']}
+    names.update(image['stubs'])
+    result, registers = {}, {}
+    for offset in range(0, len(raw), 4):
+        pc = start+offset
+        insn = struct.unpack_from('<I', raw, offset)[0]
+        note = []
+        if insn & 0x7c000000 == 0x14000000:
+            target = pc + (_ld_sign(insn & 0x03ffffff, 26) << 2)
+            name = names.get(target)
+            note.append(('BL' if insn & 0x80000000 else 'B')+' '+hex(target)+((' '+name) if name else ''))
+            registers.clear()
+        elif insn & 0x9f000000 in (0x10000000, 0x90000000):
+            delta = _ld_sign(((insn >> 5) & 0x7ffff) << 2 | ((insn >> 29) & 3), 21)
+            value = ((pc & ~4095)+(delta << 12)) if insn & 0x80000000 else pc+delta
+            registers[insn & 31] = value
+            literal = ld_literal(image, value)
+            if literal is not None:
+                note.append('STRING '+hex(value)+' '+json.dumps(literal, ensure_ascii=False))
+        elif insn & 0xff000000 == 0x91000000:
+            dst, src = insn & 31, (insn >> 5) & 31
+            if src in registers:
+                value = registers[src]+(((insn >> 10) & 4095) << (12 if insn & 0x400000 else 0))
+                registers[dst] = value
+                literal = ld_literal(image, value)
+                if literal is not None:
+                    note.append('STRING '+hex(value)+' '+json.dumps(literal, ensure_ascii=False))
+                if value in image['pointers']:
+                    note.append('GOT_ADDRESS '+hex(value)+' '+image['pointers'][value])
+            else:
+                registers.pop(dst, None)
+        elif insn & 0xffc00000 == 0xf9400000:
+            dst, src = insn & 31, (insn >> 5) & 31
+            if src in registers:
+                slot = registers[src]+((insn >> 10) & 4095)*8
+                if slot in image['pointers']:
+                    note.append('GOT_LOAD '+hex(slot)+' '+image['pointers'][slot])
+            registers.pop(dst, None)
+        else:
+            # Avoid stale ADRP values when an unhandled instruction writes Rd.
+            registers.pop(insn & 31, None)
+            if insn & 0xff000010 == 0x54000000 or insn & 0x7e000000 in (0x34000000, 0x36000000) or insn & 0xfe000000 == 0xd6000000:
+                registers.clear()
+        if note:
+            result[pc] = '; '.join(note)
+    return result
+
+
+def annotate_ld_disassembly(raw, annotations):
+    lines = []
+    for line in raw.decode('utf-8', errors='replace').splitlines():
+        match = re.match(r'^\s*(?:0x)?([0-9a-fA-F]{8,16})(?::|\s)', line)
+        if match:
+            pc = int(match.group(1), 16)
+            lines.append(line[:2000]+((' ; GG_RESOLVED '+annotations[pc]) if pc in annotations else ''))
+    return lines
+
+
+def inspect_ld(path):
+    """Pure file read: pinned identity + resolved references, no subprocesses.
+
+    Each returned function contains only branch/import/literal references.
+    This avoids sending another full 645-instruction relaunch dump.
+    """
+    image = parse_ld_macho(Path(path).read_bytes(), LD_INSPECT_SHA256)
+    chosen = []
+    for fragment in ('relaunch', '_main', 'extractSupportDirFromDyldPaths'):
+        matches = [item for item in image['functions'] if
+                   (item['name'] == '_main' if fragment == '_main' else fragment in item['name'])]
+        _ld_need(len(matches) == 1, 'Funcția Apple ld nu este unică: '+fragment)
+        chosen.append(matches[0])
+    text = image['text']
+    all_annotations = ld_arm64_annotations(image, text['address'], text['address']+text['size'])
+    relaunch, callers = chosen[0]['address'], []
+    for pc, note in all_annotations.items():
+        if note.startswith('BL '+hex(relaunch)+' '):
+            owners = [item for item in image['functions'] if item['address'] <= pc < item['stop']]
+            callers.append({'pc': hex(pc), 'functions': [item['name'] for item in owners], 'note': note})
+            for item in owners:
+                if item not in chosen:
+                    chosen.append(item)
+    functions = []
+    for item in chosen[:8]:
+        annotations = ld_arm64_annotations(image, item['address'], item['stop'])
+        refs = [{'pc': hex(pc), 'note': note} for pc, note in annotations.items()]
+        functions.append({'name': item['name'], 'start': hex(item['address']),
+                          'stop': hex(item['stop']), 'references': refs})
+    return {'sha256': image['sha256'], 'uuid': image['uuid'],
+            'stubs': len(image['stubs']), 'pointers': len(image['pointers']),
+            'relaunch_callers': callers, 'functions': functions}
+
+
+def run_ld_inspection(path):
+    """Emit no more than 300 useful marker lines using the existing reporter."""
+    result = inspect_ld(path)
+    report('GG_LD_INSPECT_IDENTITY='+json.dumps({key: result[key] for key in
+           ('sha256', 'uuid', 'stubs', 'pointers')}))
+    for item in result['relaunch_callers']:
+        report('GG_LD_RELAUNCH_CALLER='+json.dumps(item))
+    # Prioritize meaningful external calls and literals over internal branches.
+    budget = max(0, 290-len(result['relaunch_callers']))
+    selected = []
+    for item in result['functions']:
+        report('GG_LD_FUNCTION='+json.dumps({key: item[key] for key in ('name', 'start', 'stop')}))
+        refs = item['references']
+        useful = [ref for ref in refs if not ref['note'].startswith('B ')]
+        selected.extend((item['name'], ref) for ref in useful)
+    # Preserve every function's call order; no speculative execution inference.
+    for name, ref in selected[:budget]:
+        report('GG_LD_REFERENCE='+json.dumps({'function': name, **ref}, ensure_ascii=False))
+    if len(selected) > budget:
+        report('GG_LD_REFERENCES_OMITTED='+str(len(selected)-budget))
+    return result
+
+
+def run_ld_relaunch_inspect(config, env, runtime, active, private):
+    """Report full actual main/relaunch bodies with resolved Apple import names."""
+    clt, runtime = Path(config['clt']), Path(runtime)
+    ld = clt/'usr/bin/ld'
+    image = parse_ld_macho(ld.read_bytes(), LD_INSPECT_SHA256)
+    report('GG_LD_INSPECT_IDENTITY='+json.dumps({'sha256':image['sha256'],'uuid':image['uuid'],
+           'indirect_stubs':len(image['stubs']),'indirect_pointers':len(image['pointers'])}))
+    chosen=[]
+    for fragment in ('relaunch', '_main', 'extractSupportDirFromDyldPaths'):
+        matches=[item for item in image['functions'] if (item['name']=='_main' if fragment=='_main' else fragment in item['name'])]
+        require(len(matches)==1, 'Funcția Apple ld nu este unică: '+fragment)
+        if matches[0] not in chosen:
+            chosen.append(matches[0])
+    text=image['text']
+    all_annotations=ld_arm64_annotations(image,text['address'],text['address']+text['size'])
+    relaunch=chosen[0]['address']
+    for pc,note in all_annotations.items():
+        if note.startswith('BL '+hex(relaunch)+' '):
+            owners=[item for item in image['functions'] if item['address']<=pc<item['stop']]
+            report('GG_LD_RELAUNCH_CALLER='+json.dumps({'pc':hex(pc),'functions':[item['name'] for item in owners],
+                   'note':note}))
+            for item in owners:
+                if item not in chosen:
+                    chosen.append(item)
+    for item in chosen[:8]:
+        report('GG_LD_FULL_BEGIN='+json.dumps({'name':item['name'],'start':hex(item['address']), 'stop':hex(item['stop'])}))
+        annotations=ld_arm64_annotations(image,item['address'],item['stop'])
+        raw=run_case('LD_RESOLVED_'+item['name'][:100],
+                     [str(runtime/'hao'),'--',str(clt/'usr/bin/llvm-objdump'),'-d',
+                      '--start-address='+hex(item['address']),'--stop-address='+hex(item['stop']),str(ld)],
+                     30,env,runtime,active,need_bridge=False)
+        for line in annotate_ld_disassembly(raw,annotations):
+            report('GG_LD_FULL '+line)
+        report('GG_LD_FULL_END='+item['name'])
+    return {'functions':len(chosen),'stubs':len(image['stubs']),'pointers':len(image['pointers'])}
+
+
+"""Pure Python payload for offline analysis of the exact measured Apple ld."""
+import base64
+import json
+from pathlib import Path
+import re
+import struct
+
+
+def _ld_payload_chunks(label, entries):
+    """Keep each transport marker below readline(65536), including JSON."""
+    chunks, current, size = [], [], 0
+    for entry in entries:
+        entry_size = len(json.dumps(entry, separators=(',', ':')))
+        if current and size + entry_size > 45000:
+            chunks.append(current)
+            current, size = [], 0
+        _ld_need(entry_size <= 45000, 'Simbol ld peste limita raportului.')
+        current.append(entry)
+        size += entry_size + 1
+    if current:
+        chunks.append(current)
+    for index, chunk in enumerate(chunks):
+        value = json.dumps({'part': index+1, 'parts': len(chunks), 'entries': chunk},
+                           separators=(',', ':'))
+        _ld_need(len(value) < 60000, 'Fragment ld peste limita transportului.')
+        report(label + '=' + value)
+
+
+def report_ld_main_payload(path):
+    """Read pinned ARM ld only; emit main bytes and full indirect import maps.
+
+    No compiler, disassembler, helper binary or installed path is executed or
+    modified. Base64 is only the ~4KB main code, not a runtime/source archive.
+    """
+    image = parse_ld_macho(Path(path).read_bytes(), LD_INSPECT_SHA256)
+    matches = [item for item in image['functions'] if item['name'] == '_main']
+    _ld_need(len(matches) == 1, 'Main Apple ld nu este unică.')
+    main = matches[0]
+    code = ld_virtual_bytes(image, main['address'], main['stop']-main['address'])
+    _ld_need(code is not None and 0 < len(code) <= 65536, 'Main depășește limita payloadului.')
+    annotations = ld_arm64_annotations(image, main['address'], main['stop'])
+    strings = {}
+    for note in annotations.values():
+        match = re.search(r'(?:^|; )STRING (0x[0-9a-f]+) (.*?)(?:; |$)', note)
+        if match:
+            try:
+                strings[match.group(1)] = json.loads(match.group(2))
+            except ValueError:
+                pass
+    names = {item['address']: item['name'] for item in image['functions']}
+    names.update(image['stubs'])
+    branches = {}
+    for offset in range(0, len(code), 4):
+        word = struct.unpack_from('<I', code, offset)[0]
+        if word & 0x7c000000 == 0x14000000:
+            target = main['address']+offset+(_ld_sign(word & 0x03ffffff,26)<<2)
+            if target in names:
+                branches[hex(target)] = names[target]
+    payload = {'sha256': image['sha256'], 'uuid': image['uuid'], 'architecture': 'arm64',
+               'name': '_main', 'start': hex(main['address']), 'stop': hex(main['stop']),
+               'bytes': len(code), 'code_base64': base64.b64encode(code).decode('ascii'),
+               'referenced_cstrings': strings, 'branch_target_names': branches}
+    encoded = json.dumps(payload, separators=(',', ':'))
+    _ld_need(len(encoded) < 60000, 'Payload main peste limita transportului.')
+    report('GG_LD_MAIN_PAYLOAD=' + encoded)
+    for label, table in (('GG_LD_STUB_MAP', image['stubs']), ('GG_LD_POINTER_MAP', image['pointers'])):
+        entries = [[hex(address), name] for address, name in sorted(table.items())]
+        _ld_payload_chunks(label, entries)
+    return {'main_bytes': len(code), 'stub_count': len(image['stubs']),
+            'pointer_count': len(image['pointers']), 'cstrings': len(strings)}
+
+
+"""Verify each signed ld slice and the native executable's universal view."""
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import stat
+import struct
+import subprocess
+import sys
+import tempfile
+
+
+LD_SIGNATURE_ORIGINAL_SHA256 = '7f7041b1bb30e5e6a815a55edf374065d5c82e1ab93f84d5b6ed5656ded24bcf'
+LD_SIGNATURE_MODULE_PINS = {
+    'hao_fat.py': 'e2cec7bf465549ad8a8e8afa4a23f4b71f0359dfeb2fe18ee4396c0d40299d41',
+    'hao_codesig.py': '9f895f160f9c96cc4ea890fb6b66db879191b037c8e04071c3c57e1d6adc0331',
+}
+
+
+def _ld_signature_read(path, owner=None, limit=32 * 1024 * 1024):
+    fd = os.open(str(path), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as source:
+        info = os.fstat(source.fileno())
+        require(stat.S_ISREG(info.st_mode) and not info.st_mode & 0o022
+                and info.st_size <= limit and (owner is None or info.st_uid == owner),
+                'Fișier neașteptat în verificarea semnăturii: ' + str(path))
+        data = source.read(limit + 1)
+        require(len(data) == info.st_size and len(data) <= limit,
+                'Dimensiunea fișierului s-a schimbat: ' + str(path))
+    return data
+
+
+def _ld_signature_macho(payload):
+    require(len(payload) >= 32 and payload[:4] == b'\xcf\xfa\xed\xfe', 'Antet Mach-O64 incomplet sau nevalid.')
+    cpu, subtype, kind, count, size = struct.unpack_from('<IIIII', payload, 4)
+    require(kind == 2 and 0 < count <= size // 8 and size <= len(payload) - 32,
+            'Antetul slice-ului nu este un executabil Mach-O64 valid.')
+    cursor, end = 32, 32 + size
+    for unused in range(count):
+        require(cursor + 8 <= end, 'Comandă Mach-O trunchiată.')
+        command, length = struct.unpack_from('<II', payload, cursor)
+        require(length >= 8 and length % 8 == 0 and length <= end - cursor,
+                'Lungime nevalidă pentru comanda Mach-O.')
+        cursor += length
+    require(cursor == end, 'Comenzile Mach-O nu acoperă exact sizeofcmds.')
+    return {'cputype': cpu, 'cpusubtype': subtype, 'filetype': kind,
+            'bytes': len(payload), 'sha256': hashlib.sha256(payload).hexdigest()}
+
+
+def _ld_signature_fat(data):
+    """Accept exactly the official hao_fat.combine FAT32 output shape."""
+    require(len(data) >= 48 and data[:4] == b'\xca\xfe\xba\xbe',
+            'Copia ld nu este FAT32 big-endian produs de hao-embed.')
+    count = struct.unpack_from('>I', data, 4)[0]
+    require(count == 2, 'Copia ld trebuie să aibă exact două slices.')
+    table_end = 8 + count * 20
+    previous_end, parts, seen = table_end, [], set()
+    for index in range(count):
+        cpu, subtype, offset, size, alignment = struct.unpack_from('>IIIII', data, 8 + index * 20)
+        require(cpu in (0x0100000c, 0x01000007) and cpu not in seen,
+                'Arhitectură lipsă, duplicată sau neașteptată în FAT.')
+        require(alignment == 14 and offset % (1 << alignment) == 0
+                and offset >= table_end and size >= 32 and offset <= len(data)
+                and size <= len(data) - offset, 'Interval sau aliniere FAT nevalidă.')
+        require(offset >= previous_end, 'Slices FAT suprapuse sau în ordine nevalidă.')
+        require(not any(data[previous_end:offset]), 'Padding FAT diferit de zero.')
+        payload = data[offset:offset + size]
+        metadata = _ld_signature_macho(payload)
+        require((cpu, subtype) == (metadata['cputype'], metadata['cpusubtype']),
+                'CPU/subtype din tabelul FAT diferă de antetul slice-ului.')
+        metadata.update(offset=offset, alignment=alignment)
+        parts.append((metadata, payload))
+        seen.add(cpu)
+        previous_end = offset + size
+    require(previous_end == len(data), 'Octeți suplimentari după ultimul slice FAT.')
+    require([part[0]['cputype'] for part in parts] == [0x0100000c, 0x01000007],
+            'Ordinea slices nu este cea produsă de hao_fat.combine pentru ld ARM.')
+    return parts
+
+
+def _ld_signature_modules(sources):
+    """Execute only pinned source bytes, with no sys.path changes."""
+    modules = {}
+    sentinel = object()
+    old_fat = sys.modules.get('hao_fat', sentinel)
+    try:
+        for name in ('hao_fat.py', 'hao_codesig.py'):
+            path = Path(sources) / 'tools' / name
+            data = _ld_signature_read(path, owner=os.getuid(), limit=1024 * 1024)
+            expected = LD_SIGNATURE_MODULE_PINS[name]
+            require(hashlib.sha256(data).hexdigest() == expected,
+                    'Modulul oficial de semnătură diferă: ' + name)
+            module_name = '_gg_ld_signature_' + path.stem + '_' + expected[:16]
+            spec = importlib.util.spec_from_file_location(module_name, str(path))
+            require(spec is not None, 'Nu pot încărca modulul de semnătură verificat.')
+            module = importlib.util.module_from_spec(spec)
+            exec(compile(data, str(path), 'exec'), module.__dict__)
+            modules[path.stem] = module
+            if name == 'hao_fat.py':
+                # hao_codesig imports this exact module by its upstream name.
+                # Restore any caller's prior alias immediately after loading.
+                sys.modules['hao_fat'] = module
+    finally:
+        if old_fat is sentinel:
+            sys.modules.pop('hao_fat', None)
+        else:
+            sys.modules['hao_fat'] = old_fat
+    return modules['hao_codesig']
+
+
+def _ld_signature_summary(check):
+    result = {key: check[key] for key in ('verdict', 'why', 'flags', 'platform', 'hash_type',
+              'hash_size', 'page_shift', 'n_code_slots', 'code_limit') if key in check}
+    for key in ('ident', 'team', 'cdhash'):
+        value = check.get(key)
+        if value is not None:
+            result['identifier' if key == 'ident' else key] = (
+                value.hex() if key == 'cdhash' else value.decode('utf-8', errors='replace'))
+    return result
+
+
+def _ld_signature_codesign(arguments):
+    command = ['/usr/bin/codesign', '--verify', '--strict'] + list(map(str, arguments))
+    native_env = {key: value for key, value in os.environ.items()
+                  if not key.startswith(('HAO_', 'DYLD_'))}
+    try:
+        process = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                 stderr=subprocess.STDOUT, timeout=25, env=native_env)
+        return {'command': command, 'exit': process.returncode, 'timeout': False,
+                'output': process.stdout.decode(errors='replace')[-5000:]}
+    except subprocess.TimeoutExpired as error:
+        return {'command': command, 'exit': None, 'timeout': True,
+                'output': (error.stdout or b'').decode(errors='replace')[-5000:]}
+
+
+def verify_private_ld_signature(original_ld, translated, private, sources):
+    """Return bounded provenance only after both native strict checks pass.
+
+    Universal all-architecture and original ARM native codesign outcomes are
+    diagnostic. The host's thin + FAT x86_64 strict verification, both HAO
+    integrity checks and the exact pinned original ARM bytes are mandatory.
+    No signatures or executable bytes are modified by this helper.
+    """
+    original_ld, translated, private = map(Path, (original_ld, translated, private))
+    directory = private.lstat()
+    require(stat.S_ISDIR(directory.st_mode) and directory.st_uid == os.getuid()
+            and not directory.st_mode & 0o077, 'Directorul verificării trebuie să fie propriu și privat.')
+    original = _ld_signature_read(original_ld, owner=0)
+    original_meta = _ld_signature_macho(original)
+    require(original_meta['sha256'] == LD_SIGNATURE_ORIGINAL_SHA256
+            and original_meta['cputype'] == 0x0100000c and original_meta['cpusubtype'] == 0,
+            'Originalul ARM ld diferă de fișierul Apple fixat în probă.')
+    data = _ld_signature_read(translated, owner=os.getuid())
+    parts = _ld_signature_fat(data)
+    arm_meta, arm = parts[0]
+    x86_meta, x86 = parts[1]
+    require(arm == original and arm_meta['sha256'] == LD_SIGNATURE_ORIGINAL_SHA256,
+            'Slice-ul ARM din ld FAT nu este identic cu originalul fixat.')
+    codesig = _ld_signature_modules(sources)
+    arm_check = codesig.check(arm)
+    native_check = codesig.check(x86)
+    metadata = {'fat_sha256': hashlib.sha256(data).hexdigest(), 'fat_bytes': len(data),
+                'fat_structure_verified': True, 'arm_exact_original_verified': True,
+                'arm': {**arm_meta, 'signature': _ld_signature_summary(arm_check)},
+                'x86_64': {**x86_meta, 'signature': _ld_signature_summary(native_check)}}
+    report('PRIVATE_LD_SIGNATURE_INTEGRITY=' + json.dumps(metadata, sort_keys=True))
+    require(arm_check.get('verdict') == 'valid' and native_check.get('verdict') == 'valid',
+            'Integritatea semnăturilor ARM/Intel nu este validă.')
+    output = Path(tempfile.mkdtemp(prefix='signature-slices-', dir=str(private)))
+    thin_x86 = output / 'ld-x86_64'
+    fd = os.open(str(thin_x86), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o700)
+    with os.fdopen(fd, 'wb') as target:
+        target.write(x86)
+    checks = {
+        'thin_x86_64_strict': _ld_signature_codesign([thin_x86]),
+        'fat_x86_64_strict': _ld_signature_codesign(['--architecture', 'x86_64', translated]),
+        'fat_all_architectures_diagnostic': _ld_signature_codesign(['--all-architectures', translated]),
+        'original_arm_diagnostic': _ld_signature_codesign([original_ld]),
+    }
+    metadata.update(codesign=checks, thin_x86_64_path=str(thin_x86))
+    report('PRIVATE_LD_SIGNATURE_CODESIGN=' + json.dumps(checks, sort_keys=True))
+    for name in ('thin_x86_64_strict', 'fat_x86_64_strict'):
+        check = checks[name]
+        require(check['exit'] == 0 and not check['timeout'],
+                'Verificarea codesign obligatorie a eșuat: ' + name + '; ' + check['output'])
+    # Ensure the paths still expose exactly the bytes verified above.
+    require(_ld_signature_read(translated, owner=os.getuid()) == data
+            and _ld_signature_read(thin_x86, owner=os.getuid()) == x86,
+            'Copia verificată a fost modificată în timpul verificării codesign.')
+    metadata['native_strict_verification_passed'] = True
+    metadata['arm_trust_basis'] = 'exact-pinned-original-sha256-and-hao-page-integrity'
+    return metadata
+
+
+"""Keep ld self-execs inside one officially embedded, private CLT copy."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+
+
+LD_PRIVATE_ORIGINAL_SHA256 = '7f7041b1bb30e5e6a815a55edf374065d5c82e1ab93f84d5b6ed5656ded24bcf'
+
+
+def ld_private_arm_hashes(path, identity):
+    """Hash the actual signed ARM slice, rather than just comparing its UUID."""
+    result = []
+    with Path(path).open('rb') as source:
+        for part in identity['slices']:
+            if part['cputype'] != 0x0100000c:
+                continue
+            source.seek(part['offset'])
+            remaining = part['size']
+            digest = hashlib.sha256()
+            while remaining:
+                chunk = source.read(min(remaining, 1024 * 1024))
+                require(chunk, 'Slice ARM incomplet în copia linkerului.')
+                digest.update(chunk)
+                remaining -= len(chunk)
+            result.append({'cputype': part['cputype'], 'cpusubtype': part['cpusubtype'],
+                           'uuid': part['uuid'], 'bytes': part['size'],
+                           'sha256': digest.hexdigest()})
+    require(result, 'Linkerul nu conține un slice ARM.')
+    return sorted(result, key=lambda item: (item['cputype'], item['cpusubtype'], item['sha256']))
+
+
+def ld_private_runtime_evidence(raw, runtime):
+    """Summarize retained dyld records; repeated records expose self-execs."""
+    runtime = Path(runtime)
+    records = []
+    pattern = re.compile(r'^dyld\[(\d+)\]:.*?<?([0-9A-Fa-f]{8}-[0-9A-Fa-f-]{27,})>?\s+(.+)$')
+    for line in raw.decode(errors='replace').splitlines():
+        if not line.startswith('dyld[') or 'libhao' not in line:
+            continue
+        match = pattern.match(line)
+        if match:
+            records.append({'pid': int(match.group(1)), 'uuid': match.group(2).upper(),
+                            'path': match.group(3).strip()})
+        else:
+            records.append({'line': line[:1500]})
+    candidate = [record for record in records if record.get('path') == str(runtime / 'libhao.dylib')
+                 and record.get('uuid') == CANDIDATE_UUID.upper()]
+    return {'retained_libhao_records': records[:120],
+            'records_limited': len(records) > 120,
+            'tracing_available': bool(records),
+            'candidate_loads': len(candidate),
+            'candidate_pids': sorted(set(record['pid'] for record in candidate)),
+            'different_libhao_paths': sorted(set(record['path'] for record in records
+                                                if 'path' in record and record['path'].endswith('/libhao.dylib')
+                                                and record['path'] != str(runtime / 'libhao.dylib')))}
+
+
+def run_private_ld_probe(config, env, runtime, active, private):
+    """Stage native + ARM ld, then link normal Intel objects and real bitcode.
+
+    Installed files, active toolchain, runtime sources and MacPorts stay untouched.
+    Only the executable path changes in each original Clang-generated ld argv.
+    """
+    runtime, private = Path(runtime), Path(private)
+    parent_info = private.lstat()
+    require(stat.S_ISDIR(parent_info.st_mode) and parent_info.st_uid == os.getuid()
+            and not parent_info.st_mode & 0o077, 'Directorul probei trebuie să fie privat și propriu.')
+    private = private / 'ld-private-exec-probe'
+    private.mkdir(mode=0o700)
+    diagnostics = private / 'diagnostics'
+    diagnostics.mkdir(mode=0o700)
+    clt, sdk = Path(config['clt']), Path(config['sdk'])
+    original_ld = clt / 'usr/bin/ld'
+    result = {'staged': False, 'native_original_args': False, 'true_lto_original_args': False,
+              'system_modified': False, 'macports_packages_installed': False,
+              'directory': str(private), 'errors': {}}
+    clean = {key: value for key, value in env.items() if not key.startswith(('HAO_', 'DYLD_'))}
+    for name in ('CCC_OVERRIDE_OPTIONS', 'CLANG_CONFIG_FILE_SYSTEM_DIR', 'CLANG_CONFIG_FILE_USER_DIR',
+                 'CPATH', 'C_INCLUDE_PATH', 'CPLUS_INCLUDE_PATH', 'LIBRARY_PATH', 'COMPILER_PATH',
+                 'GCC_EXEC_PREFIX', 'LD_PRELOAD'):
+        clean.pop(name, None)
+    tmp = private / 'tmp'
+    tmp.mkdir(mode=0o700)
+    clean.update({'HAO_NO_AOT': '1', 'HAO_VERBOSE': '1', 'HAO_DIAG_TIME': '1',
+                  'DYLD_PRINT_LIBRARIES': '1', 'TMPDIR': str(tmp) + '/',
+                  'DEVELOPER_DIR': str(clt), 'SDKROOT': str(sdk),
+                  'PATH': str(config['bin_dir']) + ':/usr/local/lib/hao/python/bin:/usr/bin:/bin:/usr/sbin:/sbin'})
+
+    def case(label, command, seconds=60, native_link=False):
+        report('PRIVATE_LD_CASE=' + label)
+        options = {'diagnostic_dir': diagnostics} if native_link else {}
+        raw = run_case(label, list(map(str, command)), seconds, clean, runtime, active,
+                       need_bridge=False, **options)
+        if native_link:
+            evidence = ld_private_runtime_evidence(raw, runtime)
+            report('PRIVATE_LD_RUNTIME_CHAIN=' + json.dumps({'case': label, **evidence}, sort_keys=True))
+            require(not evidence['different_libhao_paths'],
+                    'Execuția linkerului privat a încărcat un alt runtime.')
+            if not evidence['candidate_loads']:
+                report('PRIVATE_LD_RUNTIME_TRACE_UNAVAILABLE=' + label +
+                       '; selectia candidatului este verificata static prin LC_RPATH si SHA, fara confirmare dinamica')
+        return raw
+
+    def branch(label, action):
+        try:
+            return action()
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            result['errors'][label] = str(error)[:3500]
+            report('PRIVATE_LD_BRANCH_ERROR=' + label + '; ' + str(error)[:3500])
+            return None
+
+    def stage():
+        original = lto_macho_identity(original_ld)
+        require(original['sha256'] == LD_PRIVATE_ORIGINAL_SHA256,
+                'Originalul ld diferă de linkerul Apple măsurat.')
+        require(len(original['slices']) == 1 and original['slices'][0]['cputype'] == 0x0100000c
+                and original['slices'][0]['filetype'] == 2, 'Originalul ld nu este executabilul ARM așteptat.')
+        runtime_identity = lto_macho_identity(runtime / 'libhao.dylib')
+        require(runtime_identity['sha256'] == CANDIDATE_SHA and len(runtime_identity['slices']) == 1
+                and runtime_identity['slices'][0]['uuid'] == CANDIDATE_UUID,
+                'Runtime-ul candidat nu corespunde versiunii validate.')
+        identity_data = (runtime / 'libhao_identity.dylib').read_bytes()
+        require(hashlib.sha256(identity_data).hexdigest() == PINS['/usr/lib/hao/libhao_identity.dylib'],
+                'Biblioteca identity nu corespunde versiunii validate.')
+        require(set(EMBED_SOURCE_FILES) == set(EMBED_PINNED_SOURCES), 'Sursele oficiale hao-embed sunt incomplete.')
+        sources = private / 'source'
+        sources.mkdir(mode=0o700)
+        for relative, expected in EMBED_PINNED_SOURCES.items():
+            data = EMBED_SOURCE_FILES[relative].encode('utf-8')
+            require(hashlib.sha256(data).hexdigest() == expected, 'Sursa hao-embed diferă: ' + relative)
+            path = sources / relative
+            path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            write_private(path, data, 0o700 if relative == 'tools/hao-embed' else 0o600)
+        caches = [str(Path(directory)) for directory in EMBED_CACHE_DIRS
+                  if (Path(directory) / 'dyld_shared_cache_x86_64').is_file()]
+        require(caches, 'Cache-ul Intel cerut de hao-embed nu a fost identificat.')
+        build = private / 'build'
+        build.mkdir(mode=0o700)
+        (build / 'front').mkdir(mode=0o700)
+        # hao-embed's official build_inputs also verifies these files in
+        # the seed directory, independently of the selected runtime RPATH.
+        write_private(build / 'libhao.dylib', (runtime / 'libhao.dylib').read_bytes())
+        write_private(build / 'libhao_identity.dylib', identity_data)
+        compiler = Path(config['bin_dir']) / 'clang'
+        flags = ['-arch', 'x86_64', '-mmacosx-version-min=27.0', '-march=x86-64-v2', '-O2',
+                 '-Wall', '-Wextra', '-Wno-unused-parameter', '-Wno-missing-field-initializers']
+        source = sources / 'src/front/stub.c'
+        case('PRIVATE_LD_STUB_OBJECT', [compiler] + flags + ['-c', source, '-o', build / 'front/stub.o'])
+        # The official host-test relink retains this first RPATH. Point it
+        # directly at runtime so every ld self-exec has the same pinned libhao.
+        case('PRIVATE_LD_STUB_SEED', [compiler] + flags + [source, '-L' + str(runtime), '-lhao',
+             '-lhao_identity', '-Wl,-rpath,' + str(runtime), '-Wl,-no_adhoc_codesign', '-o', build / 'hao-stub'])
+        staged_clt = private / 'CLT'
+        staged_bin = staged_clt / 'usr/bin'
+        staged_bin.mkdir(mode=0o700, parents=True)
+        library_link = staged_clt / 'usr/lib'
+        os.symlink(str(clt / 'usr/lib'), str(library_link))
+        require(library_link.is_symlink() and os.readlink(library_link) == str(clt / 'usr/lib'),
+                'Calea de biblioteci CLT privată nu este cea așteptată.')
+        translated = staged_bin / 'ld'
+        report('PRIVATE_LD_EMBED_SOURCE_COMMIT=' + EMBED_BASE_COMMIT)
+        case('PRIVATE_LD_OFFICIAL_EMBED', [config['python'], '-IBu', sources / 'tools/hao-embed',
+             '--stub', build / 'hao-stub', '--translate', '--host-test', '--x86-cache', caches[0],
+             '-o', translated, original_ld], 120)
+        output = lto_macho_identity(translated)
+        load = embed_x86_load_commands(translated)
+        require(load['rpaths'] and load['rpaths'][0] == str(runtime),
+                'ld privat nu selectează întâi runtime-ul nou.')
+        require('@rpath/libhao.dylib' in load['libraries'] and
+                '@rpath/libhao_identity.dylib' in load['libraries'] and
+                not any(value.startswith('/usr/lib/hao/') for value in load['libraries']),
+                'ld privat ar selecta un backend global.')
+        before = ld_private_arm_hashes(original_ld, original)
+        after = ld_private_arm_hashes(translated, output)
+        require(before == after, 'Copierea ld nu a păstrat exact octeții semnați ai slice-ului ARM.')
+        signatures = verify_private_ld_signature(original_ld, translated, private, sources)
+        metadata = {'path': str(translated), 'identity': output, 'load_commands': load,
+                    'original_sha256': original['sha256'], 'arm_slices': after,
+                    'signatures': signatures,
+                    'runtime_sha256': runtime_identity['sha256'],
+                    'runtime_uuid': CANDIDATE_UUID, 'usr_lib_symlink': str(clt / 'usr/lib')}
+        result['staged'] = True
+        result['stage'] = metadata
+        report('PRIVATE_LD_STAGED=' + json.dumps(metadata, sort_keys=True))
+        return translated
+
+    translated = branch('STAGING', stage)
+    if translated is None:
+        return result
+    source = private / 'native-proof.c'
+    write_private(source, b'#include <stdio.h>\n#ifndef __x86_64__\n#error Intel required\n#endif\n'
+                  b'int main(void) { puts("GG_PRIVATE_LD_NATIVE_EXEC_OK"); return 0; }\n')
+    intel = ['-fintegrated-cc1', '-arch', 'x86_64', '-isysroot', sdk, '-mmacosx-version-min=27.0']
+    clang = clt / 'usr/bin/clang'
+    hao = runtime / 'hao'
+
+    def proof(lto):
+        label = 'TRUE_LTO' if lto else 'NATIVE_OBJECT'
+        obj, executable = private / (label + '.o'), private / (label + '-proof')
+        flags = ['-flto'] if lto else ['-fno-lto']
+        case('PRIVATE_LD_COMPILE_' + label, [hao, '--', clang] + intel + flags +
+             ['-c', source, '-o', obj], 60)
+        if lto:
+            with obj.open('rb') as file:
+                magic = file.read(4)
+            require(magic in (b'BC\xc0\xde', b'\xde\xc0\x17\x0b'), 'Lipsește LLVM bitcode autentic.')
+            report('PRIVATE_LD_TRUE_BITCODE=' + magic.hex())
+        else:
+            verify_native_macho(obj, 1)
+        raw = case('PRIVATE_LD_PLAN_' + label, [hao, '--', clang] + intel + flags +
+                   ['-###', obj, '-o', executable], 30)
+        original = lto_proof_link_plan(raw, clt, sdk, obj, executable, private)
+        command = [str(translated)] + original[1:]
+        require(command[1:] == original[1:] and '-lto_library' in command,
+                'Planul ld privat a schimbat argumentele originale.')
+        report('PRIVATE_LD_ORIGINAL_ARGV=' + json.dumps(original))
+        report('PRIVATE_LD_NATIVE_EXEC_ARGV=' + json.dumps(command))
+        # Deliberately no hao prefix, wrapper, removed LTO option or preseeded
+        # DYLD_LIBRARY_PATH. The embedded file also handles its own self-execs.
+        case('PRIVATE_LD_EXEC_' + label, command, 90 if lto else 60, native_link=True)
+        verify_native_macho(executable, 2)
+        raw = case('PRIVATE_LD_EXEC_PROOF_' + label, [executable], 10)
+        require(b'GG_PRIVATE_LD_NATIVE_EXEC_OK' in raw.splitlines(), 'Programul Intel nu a confirmat execuția.')
+        result['true_lto_original_args' if lto else 'native_original_args'] = True
+        report('PRIVATE_LD_PASSED=' + label)
+
+    branch('NATIVE_OBJECT', lambda: proof(False))
+    branch('TRUE_LTO', lambda: proof(True))
+    report('PRIVATE_LD_RESULT=' + json.dumps(result, sort_keys=True))
+    return result
+
+
+def report_runtime_generations(label, raw):
+    observations = []
+    all_lines = raw.decode('utf-8', errors='replace').splitlines()
+    for line in all_lines:
+        if line.startswith('dyld[') and 'libhao.dylib' in line:
+            observations.append(line[:1600])
+    report('LD_RUNTIME_CHAIN=' + json.dumps({'case': label, 'loads_seen': len(observations),
+           'capture_limited': '[MIJLOCUL JURNALULUI A FOST LIMITAT]' in all_lines,
+           'lines': observations[:24] + (observations[-8:] if len(observations)>24 else [])}, ensure_ascii=False))
+    hints = [line for line in all_lines if any(key in line for key in
+             ('dyld: exact query trap', 'exec identity', '_abort_report_np', 'relaunch',
+              'bridge: REFUSED', 'cannot find own path', 'refusing to run'))]
+    for line in hints[-12:]:
+        report('LD_EXEC_HINT=' + label + '; ' + line[:1800])
+
+
+def report_ld_monitor(label, raw):
+    lines = raw.decode('utf-8', errors='replace').splitlines()
+    wanted = set()
+    for index, line in enumerate(lines):
+        if '=== OWN_COMPILE_DIAGNOSTIC' in line:
+            wanted.update(range(index, min(index + (65 if 'SAMPLE_DATA' in line else 5), len(lines))))
+        if 'libhao' in line:
+            wanted.add(index)
+    for index in sorted(wanted)[:180]:
+        report('LD_MONITOR=' + label + '; ' + lines[index][:1600])
+
+
+def remote_main():
+    global CANDIDATE_SHA, CANDIDATE_UUID
+    model = checked(['/usr/sbin/sysctl', '-n', 'hw.model']).decode().strip()
+    build = checked(['/usr/bin/sw_vers', '-buildVersion']).decode().strip()
+    root = plistlib.loads(checked(['/usr/sbin/diskutil', 'info', '-plist', '/'], 20))
+    guard_values(model, build, root, os.getuid(), os.stat('/dev/console').st_uid)
+    require(root.get('APFSSnapshotName') == 'com.apple.bless.1DDE6682-0000-0000-0000-000000000000',
+            'Snapshotul C s-a schimbat; proba trebuie revizuita.')
+    for path, digest in PINS.items():
+        read_pinned(path, digest)
+    current = Path.home() / 'Developer/GoldenGateToolchain/current'
+    config = json.loads((current / 'config.json').read_text())
+    require(Path(config['clt']).resolve() == CLT.resolve() and
+            Path(config['sdk']).resolve() == selected_sdk(), 'CLT/SDK diferite de cele masurate.')
+    candidate = Path.home() / 'Developer/GoldenGateToolchain/candidates/rtld-ae1cf7e7cd13577d'
+    runtime = candidate / 'runtime'
+    expected_sha = '59e5fdf95a166a5b30dbc6250eb3842400c3d24818d858fe69a16878c9021fcc'
+    expected_uuid = 'C1882145-0000-0000-0000-000000000000'
+    expected_files = {'libhao.dylib': expected_sha,
+                      'libhao_identity.dylib': PINS['/usr/lib/hao/libhao_identity.dylib'],
+                      'hao': PINS['/usr/libexec/hao']}
+    for name, digest in expected_files.items():
+        path = runtime / name
+        info = path.lstat()
+        require(stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid() and
+                not info.st_mode & 0o022 and info.st_size < 64 * 1024 * 1024,
+                'Fisier candidat neasteptat: ' + str(path))
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == digest,
+                'Fisier candidat schimbat: ' + str(path))
+    identity = lto_macho_identity(runtime / 'libhao.dylib')
+    require(len(identity['slices']) == 1 and identity['slices'][0]['uuid'] == expected_uuid,
+            'UUID-ul candidatului nu coincide.')
+    CANDIDATE_SHA, CANDIDATE_UUID = expected_sha, expected_uuid
+    report('LD_EXEC_CANDIDATE_REUSED=' + json.dumps(identity, sort_keys=True))
+    report('LD_EXEC_SCOPE=probe private, fara recompilarea runtime-ului, modificari de sistem sau instalari MacPorts')
+    ld = CLT / 'usr/bin/ld'
+    require(hashlib.sha256(ld.read_bytes()).hexdigest() ==
+            '7f7041b1bb30e5e6a815a55edf374065d5c82e1ab93f84d5b6ed5656ded24bcf',
+            'Linkerul Apple s-a schimbat.')
+    run_ld_inspection(ld)
+    report_ld_main_payload(ld)
+    private = Path(tempfile.mkdtemp(prefix='ld-exec-', dir=str(candidate)))
+    os.chmod(private, 0o700)
+    owned = private.stat()
+    active = []
+    handlers = {number: signal.signal(number, interrupted)
+                for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)}
+    env = diagnostic_env(os.environ)
+    env.update({'DEVELOPER_DIR': config['clt'], 'SDKROOT': config['sdk'],
+                'PATH': config['bin_dir'] + ':/usr/local/lib/hao/python/bin:/usr/bin:/bin:/usr/sbin:/sbin'})
+    try:
+        results = run_private_ld_probe(config, env, runtime, active, private)
+        report('LD_EXEC_PROBE_RESULT=' + json.dumps(results, sort_keys=True, ensure_ascii=False))
+        report('MACPORTS_FORMULA_NOT_YET_RELEASED: urmeaza integrarea globala si verificarea comenzilor normale')
+    finally:
+        for number in handlers:
+            signal.signal(number, signal.SIG_IGN)
+        reaped = True
+        for process in active[:]:
+            try:
+                reaped = stop_owned(process) and reaped
+            except (OSError, subprocess.TimeoutExpired):
+                reaped = False
+        now = private.lstat()
+        if reaped and (now.st_dev, now.st_ino) == (owned.st_dev, owned.st_ino):
+            shutil.rmtree(str(private))
+        else:
+            report('LD_EXEC_PRIVATE_RETAINED=' + str(private))
+        for number, handler in handlers.items():
+            signal.signal(number, handler)
+
+
+def direct_entry():
+    """Run on C or transport this exact self-contained source through SSH."""
+    parser = argparse.ArgumentParser(description="Golden C: compilare si legare Intel prin HAO, fara instalare globala.")
+    parser.add_argument("--ssh", action="store_true", help="Lanseaza proba pe Golden din Macul de control.")
+    parser.add_argument("--host", default="<lan-ip>", help="Adresa Golden confirmata in sesiunea curenta.")
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    require(sys.platform == "darwin" and os.getuid() != 0,
+            "Ruleaza pe macOS din contul normal, fara sudo.")
+    if args.worker:
+        require(not args.ssh, "Combinatie de argumente nevalida.")
+        remote_main()
+        return 0
+    require(len(args.host) <= 253 and re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?", args.host),
+            "Adresa SSH nevalida.")
+    script = Path(__file__).resolve()
+    script_bytes = script.read_bytes()
+    destination = Path.home() / "Desktop"
+    if not destination.is_dir():
+        destination = Path.home()
+    report_path = destination / ("GoldenGate-C-LD-Relansare-Corectie-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".txt")
+    descriptor = os.open(str(report_path), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    if args.ssh:
+        command = SSH + ["gg-user@" + args.host, "exec " + PYTHON + " -IBu - --worker"]
+    else:
+        command = [sys.executable, "-IBu", str(script), "--worker"]
+    report("Raport: " + str(report_path))
+    if args.ssh:
+        report("Conectare la gg-user@" + args.host + "; parola SSH se introduce in Terminal.")
+    process = None
+    watchdog = None
+    expired = threading.Event()
+    with os.fdopen(descriptor, "wb") as output:
+        output.write(("GoldenGate C - compilare directa Intel prin HAO\nUTC=" +
+                      datetime.now(timezone.utc).isoformat() + "\nMODE=" +
+                      ("SSH:" + args.host if args.ssh else "DIRECT_C") +
+                      "\nSCRIPT_SHA256=" + hashlib.sha256(script_bytes).hexdigest() + "\n").encode())
+        output.flush()
+        try:
+            process = subprocess.Popen(command, stdin=subprocess.PIPE if args.ssh else subprocess.DEVNULL,
+                                       stdout=subprocess.PIPE, stderr=None, start_new_session=False)
+            def expire():
+                expired.set()
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=20)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+            watchdog = threading.Timer(720, expire)
+            watchdog.daemon = True
+            watchdog.start()
+            if args.ssh:
+                try:
+                    process.stdin.write(script_bytes)
+                    process.stdin.close()
+                except BrokenPipeError:
+                    try:
+                        process.stdin.close()
+                    except BrokenPipeError:
+                        pass
+            for line in iter(lambda: process.stdout.readline(65536), b""):
+                output.write(line)
+                output.flush()
+                if line.startswith(b"GG_XCRUN "):
+                    print(line.decode(errors="replace").rstrip(), flush=True)
+            status = process.wait(timeout=15)
+            if expired.is_set():
+                status = 124
+        except KeyboardInterrupt:
+            if process is not None and process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=20)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=5)
+            status = 130
+        finally:
+            if watchdog is not None:
+                watchdog.cancel()
+            if process is not None and process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=20)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=5)
+        output.write(("\nPROBE_EXIT_CODE=" + str(status) + "\n").encode())
+        output.flush()
+        os.fsync(output.fileno())
+    report(("Verificarea s-a incheiat. " if status == 0 else "Proba oprita cu cod " + str(status) + ". ") +
+           "Raport: " + str(report_path))
+    return status
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(direct_entry())
+    except (OSError, ValueError, plistlib.InvalidFileException, subprocess.TimeoutExpired) as error:
+        report("EROARE: " + str(error))
+        sys.exit(2)
