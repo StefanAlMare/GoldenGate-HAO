@@ -12,7 +12,7 @@
   "direct_work_role": "CURRENT_GOLDEN",
   "sole_technical_publisher": "CURRENT_GOLDEN",
   "chief_auditor": "CHIEF_ARCHITECT",
-  "inflight_publication_id": "GG-MBP91-R8-S8",
+  "inflight_publication_id": "GG-MBP91-DELTA-S10-R1",
   "publications": [
     {
       "id": "GG-MBP91-R8-S8",
@@ -99,6 +99,40 @@
         "approval_reference": null
       },
       "next_action": "Recover Delta S9 R1 archive (SHA-256 prefix 06313ab5), verify original post-boot and registry receipts, and record rollback receipt when executed."
+    },
+    {
+      "id": "GG-MBP91-DELTA-S10-R1",
+      "parent_id": "GG-MBP91-DOVEZI-R1",
+      "platform": "MBP9,1",
+      "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+      "core2_forward": false,
+      "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+      "inputs": [
+        {
+          "name": "GG-HANDOVER-CHATGPT-MBP91-DELTA-S10-R1.zip",
+          "bytes": 6280926,
+          "sha256": "3fabf1d3d4fe450fc74a001039fe64ed81de01abc266f532e7e8d17eeaeb7fc9",
+          "checksum_members_verified": 137
+        }
+      ],
+      "base_commit": "04b1b8b718a02a4fda824397770b9f4a07cc0734",
+      "candidate_commit": "c6f8c338b007b7b60b8ddc4911962745c3a70adf",
+      "candidate_tree": "1061c4797000ad7e016d44bf3c789b272c25d3bb",
+      "result_default_head": "c6f8c338b007b7b60b8ddc4911962745c3a70adf",
+      "technical_scope": "S10_PHYSICAL_ACCEPTANCE_SCOPED",
+      "receipt": "receipts/GG-MBP91-DELTA-S10-R1.json",
+      "independent_audit": {
+        "reviewer": "CHIEF_ARCHITECT",
+        "status": "PARTIAL_PASS_SCRIPT_REPRODUCTION",
+        "verified_commit": "c6f8c338b007b7b60b8ddc4911962745c3a70adf",
+        "scope": [
+          "Independently regenerated all three S10 and all three S11 scripts using public S8 and S9 inputs and four source generators.",
+          "Six of six full SHA-256 values matched the original ZIP members and six of six passed bash -n. Operational scripts were not executed."
+        ],
+        "findings": [],
+        "approval_reference": null
+      },
+      "next_action": "Chief Architect verifies public technical claims and EN/RO links and handles the exact owner-approved editorial update. Continue the listed evidence recovery in subsequent technical handovers."
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
