@@ -24,3 +24,5 @@ python3 golden-gate/source-closure/recovery-20261211-mbp91-r1/installer-rt4/repl
 ```
 
 This reconstructs text files only; checks each digest and keeps the base shared once. The historical source contains build-specific placeholders and guards, not future hardware eligibility conditions. Do not execute it against a real system. No new macOS compilation or physical test was performed.
+
+**Superseding intake:** [Expanded R1 review](../recovery-20261211-mbp91-r1-delta/README.md) identifies 78bee270 as a service binary digest prefix and verifies the five historical lowerer source files. The earlier recovery list is historical.

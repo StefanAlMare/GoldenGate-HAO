@@ -60,11 +60,17 @@
       "git_sha": "f8de341a0b9ce05cb17ae8b7a4d5e06e8780c57c",
       "type": "blob",
       "role": "scoped R7/R163 results and open raw receipts"
+    },
+    {
+      "path": "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/INTAKE.json",
+      "git_sha": "9b0ef363f7ef3a088a677afcbfc7be25e7c29e49",
+      "type": "blob",
+      "role": "Recovered C/D/E and LD source evidence, with original receipts still open"
     }
   ],
   "scope": {
-    "en": "MBP Command+B owner-confirmed after Data relocation; historical native Swift Build receipt identifies pinned upstream commit and seven dependency revisions. Core2 tracked source matches official upstream (1310/1310), same commit; observed swift-system checkout differs. Actual platform locks, build/link contract, raw receipts and SwiftPM xcodebuild remain open.",
-    "ro": "MBP Command+B confirmat după mutarea pe Data; bonul istoric Swift Build nativ identifică revizia upstream fixată și șapte dependențe. Sursa urmărită Core2 concordă cu upstream (1310/1310), același commit; checkout swift-system observat diferit. Lock-urile reale per platformă, compilarea/linkarea, bonurile brute și SwiftPM xcodebuild deschise."
+    "en": "MBP Command+B owner-confirmed after Data relocation; historical native Swift Build receipt identifies pinned upstream commit and seven dependency revisions. Core2 tracked source matches official upstream (1310/1310), same commit; observed swift-system checkout differs. Actual platform locks, build/link contract, raw receipts and SwiftPM xcodebuild remain open. Historical migration/LD sources recovered; 78bee270 is the native service SHA-256 prefix, not a commit.",
+    "ro": "MBP Command+B confirmat după mutarea pe Data; bonul istoric Swift Build nativ identifică revizia upstream fixată și șapte dependențe. Sursa urmărită Core2 concordă cu upstream (1310/1310), același commit; checkout swift-system observat diferit. Lock-urile reale per platformă, compilarea/linkarea, bonurile brute și SwiftPM xcodebuild deschise. Surse istorice migrare/LD recuperate; 78bee270 este prefixul SHA-256 al serviciului nativ, nu commit."
   },
   "upstream_source": {
     "platform": "GG-PC-P5Q-Q9300-GTX780Ti",
@@ -85,6 +91,10 @@
     "tag": "swift-6.4.2-RELEASE",
     "evidence": "golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json",
     "reported_dependencies": 7,
-    "source_to_binary_reproduction": false
+    "source_to_binary_reproduction": false,
+    "native_service_sha256_prefix": "78bee2709c159cd0",
+    "native_service_bytes": 67117056,
+    "native_service_identity_kind": "Executable SHA-256 prefix, not Git revision",
+    "native_service_identity_receipt": "golden-gate/build-e/r4-source/evidence/Xcode-SWBENV-Offline-R1-aplicare-20261208-002639.txt"
   }
 }

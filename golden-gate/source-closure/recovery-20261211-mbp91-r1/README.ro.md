@@ -24,3 +24,5 @@ python3 golden-gate/source-closure/recovery-20261211-mbp91-r1/installer-rt4/repl
 ```
 
 Reconstruiește exclusiv fișiere text; verifică fiecare digest și păstrează baza comună o singură dată. Sursele istorice au placeholder-e și gărzi specifice buildului, nu criterii de eligibilitate viitoare. Nu le executa asupra unui sistem real. Fără compilare macOS sau probă fizică nouă.
+
+**Predare ulterioară:** [Audit R1 extins](../recovery-20261211-mbp91-r1-delta/README.ro.md) identifică 78bee270 drept prefix digest binar și verifică cele cinci surse istorice lowerer. Lista anterioară de recuperare este istorică.

@@ -35,15 +35,27 @@
       "git_sha": "c3fc2ec4621a76a11e03caf62d5eaf339fcd1f81",
       "type": "blob",
       "role": "source or engineering reference"
+    },
+    {
+      "path": "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json",
+      "git_sha": "4a390c10b6a10f862b34393cd03a55554a7ce25c",
+      "type": "blob",
+      "role": "Historical exact source literals matched 5/5; reported binary rebuild not independently verified"
     }
   ],
   "scope": {
-    "en": "Historical lowerer source available; exact installed lowerer not reproduced.",
-    "ro": "Sursa istorică lowerer disponibilă; binarul exact instalat nereprodus."
+    "en": "Five historical lowerer sources verified 5/5 against embedded ZIP; source-only guarded rebuild provided. Exact installed binary rebuild reported, independent verification and raw build receipt pending.",
+    "ro": "Cinci surse istorice lowerer verificate 5/5 față de ZIP-ul încorporat; utilitar build cu gărzi disponibil. Binar exact raportat, verificarea independentă și bonul brut build restante."
   },
   "engine": "GG-I01/GG-I07",
   "automatic_activation": false,
   "deployable": false,
   "admission": "SOURCE_REVIEW_ONLY",
-  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation.",
+  "historical_rebuild": {
+    "audit": "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json",
+    "helper": "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/rebuild_lowerer.py",
+    "independent_binary_rebuild": false,
+    "deployable": false
+  }
 }

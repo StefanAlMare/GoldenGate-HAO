@@ -155,6 +155,8 @@ Cached Metal provider removes icon regression; removing WithObserver interpositi
 
 **11 December — source reproducibility:** Swift Build Core2 tracked source verified 1,310/1,310 against upstream; historical MBP native build receipt identifies the same commit and seven resolved dependencies. NTFS R3 build/link and launchd template recovered from published source. ORIENT min/fam regenerated bit-identically. [Toolchain/NTFS audit](source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json) · [ORIENT audit](source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json). Exact installed binary lineage and remaining physical receipts stay open.
 
+**11 December — expanded MBP91 source intake:** [Review](source-closure/recovery-20261211-mbp91-r1-delta/README.md) · [Lowerer source audit](source-closure/recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json) · [Toolchain and receipt crosswalk](source-closure/recovery-20261211-mbp91-r1-delta/INTAKE.json). Five lowerer sources match historical embedded payload; binary reproduction reported, not independently verified. 78bee270 is the native Swift service SHA-256 prefix, not a commit.
+
 ## Photo gallery
 
 These are real screenshots from the test MacBook Pro during earlier stages of development, not illustrations of future functionality.
