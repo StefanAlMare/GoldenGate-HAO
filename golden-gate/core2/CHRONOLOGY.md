@@ -78,3 +78,5 @@ No independent reproduction PASS is assigned solely from the handover.
 | 23:08 onward | R163 | Preview abort attributed outside libhao; Kepler placement heap limit. R6H/C2-L3 and R6H-S4 candidates not installed in available evidence. |
 
 [Recovered dossier](archive/source-review/R6.2-R7-recovery/README.md) · [R163 public projection](archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). 57 issues, 30 historical recipe IDs, 23 active/integrated, 48 probes in R163; not a compatibility percentage. R122 remains historical. No universal installer or physical rollback qualification.
+
+**11 December — Core 2 R4 receipt recovery:** [Reviewed sources and original receipts](archive/source-review/R4-recovery-20261211/README.md). GG-C2-70 PASS, 71 14/0, 14 ordered C2-L1 patches and build log, PCQ/Xgc link flags, original Swift lock/build log and Xcode matrices recovered. AppKit xcodebuild final 3/0; SwiftPM xcodebuild rc74 open. GG-C2-68 aborted with no results; rollback never executed. No new physical or installer/update qualification.

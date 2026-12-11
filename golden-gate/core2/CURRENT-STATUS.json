@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "platform": "GG-PC-P5Q-Q9300-GTX780Ti",
-  "checkpoint": "2026-12-10",
-  "source": "archive/source-review/R6.2-R7-recovery/README.md",
+  "checkpoint": "2026-12-11",
+  "source": "archive/source-review/R4-recovery-20261211/README.md",
   "historical_registry": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
   "raw_registry_counts": {
     "revision": "R163",
@@ -14,7 +14,7 @@
   },
   "automatic_activation": false,
   "deployable": false,
-  "scope": "R7 reported installed R6G, R163 later scoped editorial projection; raw apply and qualification receipts remain open.",
+  "scope": "R163 registry counts unchanged; recovered R4 original historical apply, verification, toolchain and build receipts. No new hardware test or deployment admission.",
   "issues": [
     {
       "id": "GG-C2-ISS-001",
@@ -121,12 +121,12 @@
     },
     {
       "id": "GG-C2-ISS-045",
-      "status": "REPORTED_NATIVE_SWIFT_XCODE_BUILD_RAW_MATRIX_OPEN",
+      "status": "RECOVERED_NATIVE_TOOLCHAIN_MATRIX_AND_SCOPED_XCODE_APP_PASS_SWIFTPM_XCODEBUILD_RC74_OPEN",
       "title": {
         "en": "xcrun and clang reported working",
         "ro": "xcrun și clang raportate funcționale"
       },
-      "evidence": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json"
+      "evidence": "archive/source-review/R4-recovery-20261211/matrice-xcode/rapoarte/xcodebuild81-20261210-211204.txt"
     },
     {
       "id": "GG-C2-ISS-046",
@@ -166,12 +166,12 @@
     },
     {
       "id": "GG-C2-ISS-050",
-      "status": "R6G_60S_CRASH_FREE_REPORTED_LONG_OBSERVATION_OPEN",
+      "status": "RECOVERED_R6G_60S_WEATHER_PHOTOBOOTH_CRASH_FREE_RECEIPT_LONG_OBSERVATION_OPEN",
       "title": {
         "en": "MTLCompilerService / photolibraryd crash",
         "ro": "Crash MTLCompilerService / photolibraryd"
       },
-      "evidence": "archive/source-review/R6.2-R7-recovery/README.md"
+      "evidence": "archive/source-review/R4-recovery-20261211/70-71/verifica71-20261210-170147.txt"
     },
     {
       "id": "GG-C2-ISS-051",
@@ -193,12 +193,12 @@
     },
     {
       "id": "GG-C2-ISS-053",
-      "status": "LAUNCHER_CONTRACT_AND_DISASSEMBLY_RECOVERED_ORIGINAL_SOURCE_OPEN",
+      "status": "ORIGINAL_SOURCE_UNAVAILABLE_LAUNCHER_CONTRACT_RECOVERED",
       "title": {
         "en": "Xcode launcher reported working",
         "ro": "Lansator Xcode raportat funcțional"
       },
-      "evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json"
+      "evidence": "archive/source-review/R4-recovery-20261211/goldengatestart/GG-C2-P2-5-GOLDENGATESTART.md"
     },
     {
       "id": "GG-C2-ISS-054",
@@ -211,12 +211,12 @@
     },
     {
       "id": "GG-C2-ISS-055",
-      "status": "REPORTED_PASS_11_0_DOCK_VISUAL_OPEN",
+      "status": "RECOVERED_PASS_11_0_DOCK_VISUAL_OPEN",
       "title": {
         "en": "Real Xcode relocation",
         "ro": "Mutare Xcode real"
       },
-      "evidence": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json"
+      "evidence": "archive/source-review/R4-recovery-20261211/proba-82/C2-10-XCODE-REAL/rapoarte/Xcode-Mutare-aplica-20261210-202519/raport.txt"
     },
     {
       "id": "GG-C2-ISS-056",
@@ -261,10 +261,10 @@
     "026": "CoreSpotlight compat active as reported",
     "027": "temporary configuration, not structural repair",
     "028": "JSC-AVX active as reported; actual tier proof open",
-    "029": "C2-L1 qualified 18/0/1 in private R6F test; installed in R6G as reported",
+    "029": "C2-L1 private 18/0/1 recovered earlier; ordered 14-patch headers/index endpoints and build log recovered, installed R6G receipt confirms identity prefix; independent source/build replay open",
     "001-004": "Penryn runtime qualified under Tahoe, incorporated into Golden E0 as reported",
     "005": "withdrawn, replaced by PATCH-029 (reported R6G)",
-    "030": "R6G r5g/C2-L1/Cryptex reported installed, GG-C2-71 14/0 reported; raw logs pending"
+    "030": "GG-C2-70 PASS and GG-C2-71 14/0 recovered; local Tahoe journal not delivered, physical rollback not executed"
   },
   "supplemental_owner_evidence": {
     "captured": "2026-12-09T18:52:59+02:00",
@@ -285,5 +285,36 @@
   "claim_evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json",
   "recovery_requests": "CHECKPOINT-20261210-R4.md",
   "active_manifest_review": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
-  "latest_registry": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json"
+  "latest_registry": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json",
+  "recovery_20261211": {
+    "archive": "GG-C2-RECOVERY-R4.zip",
+    "sha256": "620f74b745541b27852c26cdd4e47da6021e0cb48d73faedfbdc4ec63d5f7a46",
+    "verified_materials": 92,
+    "not_found": 5,
+    "inventory": "archive/source-review/R4-recovery-20261211/INTAKE.json",
+    "patches": 14,
+    "patch_index_transitions": 26,
+    "changed_paths_matched": 12,
+    "base_and_head_manifest_entries": 1089,
+    "source_replay_performed": false,
+    "r6g_apply": "PASS",
+    "r6g_verify": "14/0",
+    "raw_tahoe_journal_received": false,
+    "physical_rollback_executed": false,
+    "toolchain72": "7/0",
+    "matrix74": "33/3",
+    "matrix74b": "6/1",
+    "matrix79": "1/3",
+    "swift_test_79": "2 tests PASS",
+    "matrix81_final": "3/0; SwiftPM xcodebuild rc74 outside counted PASS",
+    "proba82": "11/0",
+    "proba84": "PASS_LA_LOGIN; visual Build Succeeded 29.7s recorded in R163, no raw visual/build receipt",
+    "gg_c2_68": "aborted, no results",
+    "pcq_xgc": "original link commands recovered from executor transcript projection; original binary digests checked; bit-identical rebuild executor-reported, not independently run",
+    "swift_lock": "archive/source-review/R4-recovery-20261211/matrice-xcode/swb/Package.resolved",
+    "swift_build_log": "archive/source-review/R4-recovery-20261211/matrice-xcode/swb/build.log",
+    "swift_binary_sha256": "a6ae5aa50602abaefec4cfc2b37de23d31ba603d00894720dc10fa6c0d7e165c",
+    "swift_system": "1.9.1",
+    "source_to_binary_independent": false
+  }
 }

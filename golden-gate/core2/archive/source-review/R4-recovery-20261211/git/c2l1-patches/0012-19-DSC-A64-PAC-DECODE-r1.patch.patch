@@ -1,0 +1,41 @@
+From ddc2322f5c463d4906af32922e33ba48267fd7d6 Mon Sep 17 00:00:00 2001
+From: c2 <c2@local>
+Date: Thu, 10 Dec 2026 14:18:31 +0200
+Subject: [PATCH 12/14] 19-DSC-A64-PAC-DECODE-r1.patch
+
+---
+ src/dsc.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/src/dsc.c b/src/dsc.c
+index a6b8a32..6a9fc02 100644
+--- a/src/dsc.c
++++ b/src/dsc.c
+@@ -1071,10 +1071,22 @@ static void a64_decode(uint32_t i, a64op *o)
+         case 0: if (((i >> 10) & 63) == 0) { o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return; } break;   /* ADC, SBC */
+         case 2: o->rd = RB(Rn) | ((i >> 11) & 1 ? 0 : RB(Rm)); return;                                  /* CCMN, CCMP */
+         case 4: o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return;                                         /* CSEL, ... */
+-        case 6: if (!((i >> 30) & 1)) { o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return; } break;        /* 2-source */
++        case 6:
++            if (!((i >> 30) & 1)) { o->rd = RB(Rn) | RB(Rm); o->wr = RB(Rd); return; }                   /* 2-source */
++            {   /* 1-source. GG-CORE-DSC-A64-PAC-DECODE: the fixed opcode bits of PACIZA & co. lie where the
++                 * generic decode reads Ra and Rm, so `paciza x16` (an IMP signed for class_addMethod) read
++                 * x8 and x1 there and left CoreRE's `dealloc` (adrp x8; add x1, x8) unpatched (GG-ISS-032) */
++                unsigned o2 = (i >> 16) & 31, opc = (i >> 10) & 63;
++                if (o2 == 0 && opc <= 5) { o->rd = RB(Rn); o->wr = RB(Rd); return; }                     /* RBIT, REV16, REV32, REV, CLZ, CLS */
++                if (o2 == 1 && (i >> 31) && !((i >> 29) & 1)) {
++                    if (opc <= 7) { o->rd = RB(Rd) | RB(Rn); o->wr = RB(Rd); return; }                   /* PACIA..AUTDB Xd, Xn|SP */
++                    if (opc <= 17 && Rn == 31) { o->rd = o->wr = RB(Rd); return; }                       /* PACIZA..AUTDZB, XPACI, XPACD */
++                }
++            }
++            break;
+         default: break;
+         }
+-        goto unknown;   /* 1-source (PAC*, AUT*, XPAC* read Rd), RMIF, SETF */
++        goto unknown;   /* other 1-source, RMIF, SETF */
+     }
+     if ((op0 & 7) == 7) {   /* SIMD and FP: general registers only in conversions and copies */
+         unsigned b = (i >> 24) & 31;
+-- 
+2.56.1
+

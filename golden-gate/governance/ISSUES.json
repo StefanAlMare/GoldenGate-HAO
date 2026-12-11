@@ -2193,18 +2193,19 @@
   "platform_registers": {
     "core2": {
       "status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
-      "checkpoint": "2026-12-10",
+      "checkpoint": "2026-12-11",
       "current": "../core2/CURRENT-STATUS.json",
       "historical": "../core2/archive/source-review/R3/GG-C2-PATCH-REGISTRY.json",
       "reported_issues": 57,
       "reported_recipes": 30,
-      "note": "Separate Core 2 scope; R163 counts are registry IDs, not deployable modules, compatibility or MBP91 counts. R6G/C2-L1/r5g reported installed; raw GG-C2-70/71, toolchain and physical rollback receipts remain open. R122 claim/evidence dossier retained as historical.",
+      "note": "Separate Core 2 scope; R163 counts unchanged. R4 recovery verifies original GG-C2-70 PASS/71 14/0 receipts, C2-L1 build/ordered patch chain, PCQ/Xgc flags and Swift Build lock/build/matrix. Physical rollback never executed; SwiftPM xcodebuild rc74 remains open. No deployable or compatibility percentage.",
       "revision": "R163",
       "current_registry": "../core2/archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json",
       "historical_r122_registry": "../core2/archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
       "claim_evidence": "../core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json",
       "reported_active_or_integrated_recipe_ids": 23,
-      "reported_probes": 48
+      "reported_probes": 48,
+      "r4_receipt_intake": "../core2/archive/source-review/R4-recovery-20261211/INTAKE.json"
     }
   }
 }

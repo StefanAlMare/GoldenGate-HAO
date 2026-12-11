@@ -1,0 +1,106 @@
+From 8432a9ddb02e261f1505eaddadb612321ff2e637 Mon Sep 17 00:00:00 2001
+From: c2 <c2@local>
+Date: Thu, 10 Dec 2026 14:18:30 +0200
+Subject: [PATCH 04/14] 11-SWIFT-LAYOUT-STATE-r1.patch
+
+---
+ src/swiftvalue/Recipe.c | 70 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 69 insertions(+), 1 deletion(-)
+
+diff --git a/src/swiftvalue/Recipe.c b/src/swiftvalue/Recipe.c
+index f90a154..51ee688 100644
+--- a/src/swiftvalue/Recipe.c
++++ b/src/swiftvalue/Recipe.c
+@@ -846,13 +846,19 @@ static int arm_xi(reflection *r, const void *type, unsigned depth, uint32_t *out
+     return 1;
+ }
+ 
++/* GG-CORE-SWIFT-LAYOUT-STATE (11): the children arm_struct_xi walks, at the layout state (below). */
++#ifdef HAO_SWIFT_VALUE_RUNTIME
++static void *layout_field_fn(void);
++#else
++#define layout_field_fn reflect_field_fn
++#endif
+ int arm_struct_xi(const void *const *fields, const uint8_t *tags, size_t n, uint32_t *out)
+ {
+     reflection r = {
+         HAO_DLSYM("swift_getMetadataKind"),
+         reflect_count_fn(),
+         reflect_offset_fn(),
+-        reflect_field_fn(),
++        layout_field_fn(),
+         HAO_DLSYM("$sSaMn"), HAO_DLSYM("$sSqMn"), HAO_DLSYM("$sSSN"), NULL, 0,
+     };
+     if (!r.kind || !r.count || !r.field || !r.optional || n > 4096) return 0;
+@@ -1835,6 +1841,68 @@ void *reflect_field_fn(void)
+            HAO_DLSYM("swift_reflectionMirror_recursiveChildMetadata") ? (void *)reflect_field : NULL;
+ }
+ 
++/* GG-CORE-SWIFT-LAYOUT-STATE (11). The questions HAO asks while a guest struct is being laid out
++ * (hao_swift_struct_layout_done: the extra inhabitant count arm64 code gives it, arm_struct_xi) run
++ * inside that struct's metadata completion function, on the thread that holds the struct's metadata
++ * initialization, and often inside the completion of the type that holds the struct inline. The
++ * runtime's reflection (getFieldAt) asks every child it names for the Complete state, blocking: a
++ * frozen native field such as Dictionary<String, C>, where C is a class whose initialization is
++ * in progress further up this same thread (C holds the struct, the struct holds the dictionary), has
++ * a child Dictionary<String, C>._Variant whose completeness waits on C, so the thread waits on itself
++ * (GG-ISS-032, Preview 09.12 14:38: SIGILL _os_unfair_lock_recursive_abort, SingletonMetadataCacheEntry
++ * awaitSatisfyingState <- getFieldAt <- reflect_entry <- arm_struct_xi). Compiler-generated completion
++ * functions never ask more than they need: the layout of their fields (MetadataState::LayoutComplete),
++ * without blocking. These questions are layout questions too, so they are asked the same way: a struct
++ * child is its field record's type name resolved at the layout state
++ * (swift_getTypeByMangledNameInContextInMetadataState2, 0x3f; a layout in progress further up this
++ * thread holds this struct inline, so no child of it can need that layout), a tuple child is read from
++ * the tuple metadata, a child known already (reflect_fields: a type complete before) is taken from
++ * there, and nothing found is "not known" (the count keeps its live value), never a blocking Complete
++ * request. The metadata pointer of a type does not depend on its state, so every answer is the one
++ * reflection gives once the types are complete. */
++static uint32_t lf_u32(const void *p) { uint32_t v; memcpy(&v, p, 4); return v; }
++static uint16_t lf_u16(const void *p) { uint16_t v; memcpy(&v, p, 2); return v; }
++static const char *lf_rel(const void *p) { int32_t v; memcpy(&v, p, 4); return v ? (const char *)p + v : NULL; }
++typedef const void *SWIFT state_resolve_fn(size_t, const char *, size_t, const void *, const void *const *);
++static const void *SWIFT layout_field(const void *type, intptr_t i, field_info *info)
++{
++    *info = (field_info){NULL, NULL, false, false};
++    if (!type || i < 0) return NULL;
++    const void *const *m = type;
++    uintptr_t kind = (uintptr_t)m[0];
++    if (kind == 0x301) {   /* tuple metadata: kind, element count, labels, then {type, offset} per element */
++        if ((uintptr_t)i >= (uintptr_t)m[1]) return NULL;
++        return m[3 + 2 * (size_t)i];
++    }
++    if (kind != 0x200) return NULL;
++    uint64_t key[2] = {(uint64_t)(uintptr_t)type, (uint64_t)i};
++    const uint64_t *e = hao_gmap_get(&reflect_fields, key);
++    if (e) return (const void *)(uintptr_t)e[2];
++    const char *desc = m[1];
++    if (!desc || (lf_u32(desc) & 0x1f) != 0x11) return NULL;   /* a struct context descriptor */
++    const char *fields = lf_rel(desc + 16);
++    /* the field records the reflection count names (StructImpl: the descriptor's NumFields) */
++    if (!fields || lf_u16(fields + 10) < 12 || lf_u32(fields + 12) != lf_u32(desc + 20) ||
++        (uint64_t)i >= lf_u32(fields + 12)) return NULL;
++    const char *record = fields + 16 + (size_t)i * lf_u16(fields + 10);
++    const char *name = lf_rel(record + 4);
++    if (!name) return NULL;
++    size_t n = 0;
++    while (n < 4096 && name[n]) {   /* symbolic references: 0x01-0x17 a 4-byte offset, 0x18-0x1f a pointer */
++        unsigned c = (unsigned char)name[n++];
++        if (c >= 1 && c <= 0x17) n += 4;
++        else if (c >= 0x18 && c <= 0x1f) n += sizeof(void *);
++    }
++    if (n >= 4096) return NULL;
++    state_resolve_fn *resolve = HAO_DLSYM("swift_getTypeByMangledNameInContextInMetadataState2");
++    if (!resolve) return NULL;
++    return resolve(0x3f, name, n, desc, (lf_u32(desc) & 0x80) ? m + 2 : NULL);   /* generic: its arguments */
++}
++static void *layout_field_fn(void)
++{
++    return HAO_DLSYM("swift_getTypeByMangledNameInContextInMetadataState2") ? (void *)layout_field : NULL;
++}
++
+ /* A CONVERT row (Facts.h): an enum whose empty cases' encodings differ by
+  * architecture, every case listed with each architecture's image and mask
+  * (the bits its injection defines: the same over zeros and over ones). A
+-- 
+2.56.1
+

@@ -23,7 +23,7 @@ The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recover
 | SRC-08 | IF data set and generator | 1,899 local unit digests verified; exact-set official release verifier published, not yet run on official bytes. Original upstream generator open. |
 | SRC-09 | R3/L1/L2 runtime source replay | 22 ordered patches and 10 upstream archive parts published. Independent replay and binary build open. |
 | SRC-10 | K1f-ds4 / K1g framebuffer | Main sources, build contract and seven A1 manifests published. Historical inputs and independent replay open; K1g not accepted. |
-| SRC-11 | Core 2 Penryn and platform build | R6.2/C2-L1 sources and scoped evidence recovered; R163 current. Raw 70/71, Swift/Xcode matrix, exact linking and rollback open. |
+| SRC-11 | Core 2 Penryn and platform build | R4: apply/verification receipts, C2-L1 ordered series/build log, PCQ/Xgc link flags, original Swift lock/matrix recovered. GoldenGateStart original unavailable; exact replay and physical rollback open. |
 
 ### Recovered provenance
 
@@ -124,3 +124,7 @@ Source-only reproduction; no target changes or new physical qualification.
 ## 11 December — MBP91 R1 expanded archive
 
 **11 December — MBP91 source delta:** 142/142 checksums, 140/140 manifest rows; 120 prior materials unchanged, 20 additional reviewed. Five lowerer source files verified against historical embedded payload; exact binary rebuild reported by Claude, raw receipt and independent macOS rebuild remain open. Swift Build 78bee270 is a binary digest prefix, not a Git revision. Historical toolchain migration/LD sources recovered. [Audit and limits](recovery-20261211-mbp91-r1-delta/README.md). [Lowerer source audit](recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json) · [Receipt classification](recovery-20261211-mbp91-r1-delta/INTAKE.json). No source recollection of the five lowerer sources or a nonexistent Swift commit is required.
+
+## 11 December — Core 2 R4 source recovery
+
+[Reviewed archive](../core2/archive/source-review/R4-recovery-20261211/README.md) · [92-member crosswalk](../core2/archive/source-review/R4-recovery-20261211/INTAKE.json). All 92 material hashes match the manifest; 85 text members represented publicly, 2 binaries and one host-key warning retained privately, four empty files represented by metadata. The 14 C2-L1 patch headers match the original log; 26 index transitions cover 12 changed paths with zero endpoint mismatches against both recorded 1,089-entry manifests. GG-C2-70 PASS and GG-C2-71 14/0 receipts recovered. Original Swift lockfile and successful build log recovered (Core2 swift-system 1.9.1). GG-C2-81 final 3/0 app scope; SwiftPM xcodebuild rc74 outside counted PASS. GG-C2-68 aborted and rollback never executed. No new hardware test or independent binary rebuild.

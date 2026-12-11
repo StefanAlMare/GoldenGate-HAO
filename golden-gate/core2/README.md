@@ -61,3 +61,5 @@ Credits: lythka (original HAO), StefanAlMare (project and physical validation), 
 [Original R3 handover (Romanian historical record)](archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md) · [Source verification](SOURCE-STATUS.md) · [Original R32 register](archive/source-review/R3/GG-C2-PATCH-REGISTRY.json) · [Publication inventory](PUBLICATION-INTEGRITY.json).
 
 **R85 remains a historical checkpoint.** Its Safari status is superseded by R122.
+
+**11 December — Core 2 R4 recovered original receipts:** [Source and receipt audit](archive/source-review/R4-recovery-20261211/README.md) · [Inventory](archive/source-review/R4-recovery-20261211/INTAKE.json). GG-C2-70 PASS; GG-C2-71 14/0; C2-L1 exact ordered 14-patch series and build log; PCQ/Xgc original link flags; Swift Build original lock and successful build log. GG-C2-81 final 3/0 AppKit scope (SwiftPM xcodebuild rc74 still open); Xcode relocation 11/0. R163 counts unchanged. GG-C2-68 produced no results; physical rollback not executed. No new physical qualification.

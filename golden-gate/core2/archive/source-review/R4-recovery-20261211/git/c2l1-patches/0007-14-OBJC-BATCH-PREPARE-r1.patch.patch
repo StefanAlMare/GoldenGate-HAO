@@ -1,0 +1,166 @@
+From caee9b92916f88c9be248a3cc5452b68a9db5b76 Mon Sep 17 00:00:00 2001
+From: c2 <c2@local>
+Date: Thu, 10 Dec 2026 14:18:31 +0200
+Subject: [PATCH 07/14] 14-OBJC-BATCH-PREPARE-r1.patch
+
+---
+ src/objc.c    | 98 +++++++++++++++++++++++++++++++++++++++++++++------
+ src/runtime.c | 11 ++++++
+ 2 files changed, 99 insertions(+), 10 deletions(-)
+
+diff --git a/src/objc.c b/src/objc.c
+index 26db29c..a2deda8 100644
+--- a/src/objc.c
++++ b/src/objc.c
+@@ -1008,12 +1008,33 @@ static void prepare_typed_methods(class_ro_t *ro)
+     ro->baseMethods = (uintptr_t)typed;
+ }
+ 
+-static void read_image(hao_image *img, bool early)
++/*
++ * GG-CORE-OBJC-BATCH-PREPARE r1. objc4's map_images reads every class of
++ * every image dyld maps in one batch before any of them is realized or any
++ * initializer runs, so a class is never realized before it was read. hao
++ * prepared and registered the classes image by image, in initializer order:
++ * within a dependency cycle (QuickLookUI <-> VisionKitCore in Preview, r6) an
++ * image's registration made the native runtime realize a superclass in an
++ * image not read yet, from its unprepared class_ro_t (cache-relative method
++ * lists the runtime cannot read), and that image's own read then found a
++ * runtime class_rw_t in its place. Now hao_run_initializers prepares every
++ * image of the batch first (prepare_image: steps 1-3 below, which run no
++ * guest code and register nothing); read_image then registers what was
++ * prepared, as before. An image read outside a batch (the plain early path,
++ * or one never offered) is prepared and registered in one go, as before.
++ * Every image is prepared once: `touched` holds the images whose step 1 ran
++ * (keyed by the image itself: a listed image is never freed, macho.c).
++ */
++typedef struct { hao_image *img; pending_list pl; } prepared_image;
++static prepared_image *prepared_v;
++static size_t prepared_n, prepared_cap;
++static class_set touched_images = CLASS_SET_INIT;   /* keys: hao_image pointers */
++static pthread_mutex_t prepared_lock = PTHREAD_MUTEX_INITIALIZER;
++
++/* steps 1-3 of read_image: selectors, protocols, class references, classes (superclass first) */
++static void prepare_image(hao_image *img, pending_list *pl)
+ {
+     uint64_t n, a;
+-    const struct objc_image_info *info = (const void *)(uintptr_t)hao_image_section(img, NULL, "__objc_imageinfo", &n);
+-    if (!info) return;
+-
+     /* 1. selectors */
+     a = hao_image_section(img, NULL, "__objc_selrefs", &n);
+     for (uint64_t k = 0; k < n / 8; k++) {
+@@ -1042,18 +1063,75 @@ static void read_image(hao_image *img, bool early)
+     }
+     /* 3. classes (superclass first) */
+     a = hao_image_section(img, NULL, "__objc_classlist", &n);
+-    pending_list pl = {NULL, 0, 0};
+-    for (uint64_t k = 0; k < n / 8; k++) prepare_class(img, *(class_t **)(uintptr_t)(a + 8 * k), &pl, 0);
++    for (uint64_t k = 0; k < n / 8; k++) prepare_class(img, *(class_t **)(uintptr_t)(a + 8 * k), pl, 0);
+     /* Prepare every still-unrealized class before registration can publish it
+      * or run a Swift metadata initializer. Installing these entries afterwards
+      * invokes libobjc's global owner search/cache flush once per method. Classes
+      * already realized retain bind_guest_imps' public-API repair below. */
+-    for (size_t k = 0; k < pl.n; k++) {
+-        if (!pl.v[k].ro) continue;
+-        prepare_typed_methods(pl.v[k].ro);
+-        class_t *meta = (void *)(uintptr_t)pl.v[k].cls->isa;
++    for (size_t k = 0; k < pl->n; k++) {
++        if (!pl->v[k].ro) continue;
++        prepare_typed_methods(pl->v[k].ro);
++        class_t *meta = (void *)(uintptr_t)pl->v[k].cls->isa;
+         if (meta) prepare_typed_methods((void *)(uintptr_t)class_data(meta->data));
+     }
++}
++
++/* true, with the image's prepared classes, when the batch prepared it */
++static bool take_prepared(hao_image *img, pending_list *pl)
++{
++    bool found = false;
++    pthread_mutex_lock(&prepared_lock);
++    for (size_t k = 0; k < prepared_n; k++) {
++        if (prepared_v[k].img != img) continue;
++        *pl = prepared_v[k].pl;
++        prepared_v[k] = prepared_v[--prepared_n];
++        found = true;
++        break;
++    }
++    pthread_mutex_unlock(&prepared_lock);
++    return found;
++}
++
++/* claims img for preparation: false when it was prepared or read already */
++static bool claim_image(hao_image *img)
++{
++    pthread_mutex_lock(&prepared_lock);
++    bool fresh = set_add(&touched_images, (uint64_t)(uintptr_t)img);
++    pthread_mutex_unlock(&prepared_lock);
++    return fresh;
++}
++
++/* the batch step (runtime.c hao_run_initializers): prepare img now, register it at its initialization */
++void hao_objc_prepare_image(hao_image *img)
++{
++    uint64_t n;
++    if (img->objc_prepared_early || !hao_image_section(img, NULL, "__objc_imageinfo", &n) || !claim_image(img)) return;
++    pending_list pl = {NULL, 0, 0};
++    prepare_image(img, &pl);
++    pthread_mutex_lock(&prepared_lock);
++    if (prepared_n == prepared_cap) {
++        prepared_cap = prepared_cap ? 2 * prepared_cap : 64;
++        prepared_v = hao_alloc_check(realloc(prepared_v, prepared_cap * sizeof *prepared_v), "ObjC prepared images");
++    }
++    prepared_v[prepared_n++] = (prepared_image){img, pl};
++    pthread_mutex_unlock(&prepared_lock);
++    HAO_LOG(2, "objc: %s: %zu classes prepared with its batch\n", img->path, pl.n);
++}
++
++static void read_image(hao_image *img, bool early)
++{
++    uint64_t n, a;
++    const struct objc_image_info *info = (const void *)(uintptr_t)hao_image_section(img, NULL, "__objc_imageinfo", &n);
++    if (!info) return;
++    pending_list pl = {NULL, 0, 0};
++    if (take_prepared(img, &pl)) {
++        if (img->dsc) catl_build(img);   /* the image's own category lists, for its categories below */
++    } else if (claim_image(img)) {
++        prepare_image(img, &pl);
++    } else {
++        HAO_LOG(1, "objc: %s was read already\n", img->path);
++        return;
++    }
+     if (early) {
+         hao_fnslots_image(img);
+         if (!hao_image_seal(img)) {
+diff --git a/src/runtime.c b/src/runtime.c
+index b29453c..ae47ad3 100644
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -5938,6 +5938,7 @@ out:
+ /* ---------------------------------------------------- initializers */
+ 
+ extern void hao_guest_image_init(hao_image *);
++extern void hao_objc_prepare_image(hao_image *);   /* objc.c, GG-CORE-OBJC-BATCH-PREPARE */
+ 
+ /* Native library initializers can reopen a guest bundle while an outer
+  * guest image is still binding. Initialize independent completed images, but
+@@ -6019,6 +6020,16 @@ bool hao_run_initializers(void)
+             !im->companion_rollback && !im->released)
+             register_framework_bundle(im, im->path);
+     }
++    /* GG-CORE-OBJC-BATCH-PREPARE r1: objc4's map_images order. Every class
++     * of the batch is prepared before any image registers its classes or runs
++     * code, so an image whose registration realizes a superclass in another
++     * image of a dependency cycle finds that class prepared (objc.c). */
++    for (size_t k = 0; k < n; k++) {
++        hao_image *im = ims[k];
++        if (!im->init_state && im->dependencies_checked && !im->companion_init_pending &&
++            !im->companion_rollback && !im->released)
++            hao_objc_prepare_image(im);
++    }
+     for (size_t k = 0; k < n; k++) init_tree(ims[k], 0);
+     free(ims);
+     if (hao_main_image && hao_main_image->init_state == 2) launched = true;
+-- 
+2.56.1
+

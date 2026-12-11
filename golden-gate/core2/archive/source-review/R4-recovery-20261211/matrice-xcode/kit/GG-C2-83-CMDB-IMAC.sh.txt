@@ -1,0 +1,26 @@
+#!/bin/bash
+# GG-C2-83 · CORE2 · ⌘B din Xcode pe P5Q. Rulat pe iMac, P5Q în GOLDEN, o parolă SSH, fără sudo.
+# Pornește Xcode prin lansatorul /Applications/Xcode.app cu `open --env` (serviciul + XCODE_XCCONFIG_FILE; verificat pe iMac: variabilele simple NU devin setări de build, xcconfig-ul DA) (doar pentru această pornire; nimic persistent,
+# fără launchctl setenv, fără LaunchAgent, xcode-select neatins), cu aceeași rețetă care a trecut în GG-C2-81:
+#   serviciul Swift Build 6.4.2 nativ (~/Developer/GG-C2-SWB), swiftc 6.4.2 (~/Developer/GG-C2-SW642), clang 26.6 nativ (~/Developer/GG-C2-TC),
+#   ld-ul CLT al lui Golden (felia x86_64). Xcode preia variabilele de mediu ca setări de build (nivelul cel mai de jos).
+# Lecție MBP91: ⌘B a trecut cu `open --env SWBBUILDSERVICE_PATH/XCBBUILDSERVICE_PATH` la lansare.
+set -u; T=gg-user@192.0.2.1; K=$(cd "$(dirname "$0")" && pwd); R=$K/rapoarte; st=$(date +%Y%m%d-%H%M%S); mkdir -p "$R"
+O=(-o ConnectTimeout=60 -o UpdateHostKeys=no -o UserKnownHostsFile=$HOME/.ssh/known_hosts_gg_golden_p5q)
+ssh "${O[@]}" $T 'bash -s' <<'G' 2>&1 | grep -v '^dyld' | sed -u -E 's|/Users/[^/ ]+|~|g' | tee "$R/cmdb83-$st.txt"
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+[[ $(sw_vers -buildVersion) == 26B131 ]] || { echo "OPRIT: P5Q nu e în Golden"; echo GG_C2_83=FAIL; exit 0; }
+SV=$HOME/Developer/GG-C2-SWB/SWBBuildServiceBundle; SW=$HOME/Developer/GG-C2-SW642/usr/bin/swiftc; TC=$HOME/Developer/GG-C2-TC/CommandLineTools/usr/bin; LDP=/Library/Developer/CommandLineTools/usr/bin/ld
+for f in "$SV" "$SW" "$TC/clang" "$LDP"; do [[ -x $f ]] || { echo "OPRIT: lipsește $f"; echo GG_C2_83=FAIL; exit 0; }; done
+[[ $(lipo -archs "$LDP") == *x86_64* ]] || { echo "OPRIT: ld CLT fără felie x86_64"; echo GG_C2_83=FAIL; exit 0; }
+pgrep -f 'Xcode.app/Contents/MacOS/Xcode|Xcode-27|SWBBuildService' >/dev/null && { echo "OPRIT: Xcode rulează. Închide-l cu ⌘Q pe P5Q și rulează din nou."; echo GG_C2_83=STOP; exit 0; }
+XC=$HOME/Developer/GG-C2-SWB/gg-c2-xcode.xcconfig
+printf 'SWIFT_EXEC = %s\nCC = %s/clang\nCPLUSPLUS = %s/clang++\nLD = %s/clang\nLDPLUSPLUS = %s/clang++\nOTHER_LDFLAGS = $(inherited) --ld-path=%s\nCOMPILER_INDEX_STORE_ENABLE = NO\n' "$SW" "$TC" "$TC" "$TC" "$TC" "$LDP" > "$XC"
+echo "  setări (xcconfig privat): $(tr '\n' ';' < "$XC" | sed -E 's|/Users/[^/ ]+|~|g' | cut -c1-300)"
+open -a /Applications/Xcode.app --env SWBBUILDSERVICE_PATH="$SV" --env XCBBUILDSERVICE_PATH="$SV" --env XCODE_XCCONFIG_FILE="$XC" || { echo "OPRIT: open"; echo GG_C2_83=FAIL; exit 0; }
+for i in $(seq 1 90); do pgrep -f 'Xcode-Locations/.*/MacOS/Xcode|Xcode-Real/.*/MacOS/Xcode' >/dev/null && break; sleep 2; done
+pgrep -fl 'MacOS/Xcode$' | head -2 | sed 's/^/  proces: /'
+echo "  Xcode pornit cu rețeta GG-C2-81 (doar pentru această pornire)."
+echo GG_C2_83=PORNIT
+G
+echo "raport: $R/cmdb83-$st.txt"

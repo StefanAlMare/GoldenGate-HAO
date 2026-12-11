@@ -78,3 +78,5 @@ Nicio bifă de reproducere independentă nu este acordată exclusiv pe baza pred
 | După 23:08 | R163 | Abort Preview atribuit în afara libhao; limită heap Placement Kepler. R6H/C2-L3 și R6H-S4 candidați neinstalați conform dovezilor disponibile. |
 
 [Dosar recuperat](archive/source-review/R6.2-R7-recovery/README.ro.md) · [Proiecție publică R163](archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json). 57 probleme, 30 ID-uri rețete istorice, 23 active/integrate, 48 probe în R163; nu procent compatibilitate. R122 rămâne istoric. Installer universal și rollback fizic necalificate.
+
+**11 decembrie — recuperare bonuri Core 2 R4:** [Surse și bonuri originale auditate](archive/source-review/R4-recovery-20261211/README.ro.md). GG-C2-70 PASS, 71 14/0, 14 patch-uri C2-L1 ordonate și log compilare, flag-uri PCQ/Xgc, lock/log Swift original și matrice Xcode recuperate. AppKit xcodebuild final 3/0; SwiftPM xcodebuild rc74 deschis. GG-C2-68 oprit fără rezultate; rollback neexecutat. Fără calificare fizică sau installer/update nouă.

@@ -1,0 +1,9 @@
+GG-C2 · flag-urile originale de compilare/linkare gg_pcq și gg_xgc (FOUND, 11.12)
+Sursa: transcriptul sesiunii CORE2 de pe iMac (bc5d857b…jsonl), comenzile exacte rulate la construire:
+  gg_xgc (10.12 03:24/03:27 locale, GG-C2-49/50; reconstruit 04:05 GG-C2-50b):
+    xcrun clang -fobjc-arc -O2 -arch x86_64 -mmacosx-version-min=12.0 -isysroot "$(xcrun --show-sdk-path)" -framework Metal -framework Foundation -o gg_xgc gg_xgc.m && codesign -s - -f gg_xgc
+  gg_pcq (10.12 11:13 locale, GG-C2-55):
+    sdk=$(xcrun --sdk macosx --show-sdk-path); xcrun clang -fobjc-arc -O2 -arch x86_64 -mmacosx-version-min=12.0 -isysroot "$sdk" -Wall gg_pcq.m -framework Metal -framework Foundation -o gg_pcq && codesign -f -s - gg_pcq
+Verificare 11.12: aceleași comenzi pe iMac (Xcode 26.6 17F113, SDK MacOSX 26.x) din sursele din kit dau fișiere BIT-IDENTICE:
+  gg_pcq f1718a495b794437… = kit/pcq/gg_pcq · gg_xgc b230750b4f3fa6e8… = kit/precompile/gg_xgc
+Înlocuiește constatarea R4-SOURCE-CLOSURE-R3 („lipsesc doar flag-urile exacte de legare; __text identic”): acum fișierul întreg e identic.

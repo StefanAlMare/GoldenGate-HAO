@@ -1,0 +1,14 @@
+#!/bin/bash
+# GG-C2 oglinda Xcode: un Xcode.app privat din legături simbolice spre Xcode-ul dat, identic, cu un singur adaos:
+# SDK-ul toolchain-ului izolat înregistrat în platforma macOS (Swift Build caută SDK-ul după numele canonic doar acolo).
+# Nimic din Xcode nu se schimbă. Folosire: oglinda-sdk.sh <Xcode.app sursă> <SDK de adăugat> <Xcode.app oglindă>
+set -u; X=$1; SDK=$2; O=$3
+lnk(){ local src=$1 dst=$2 skip=$3; mkdir -p "$dst"; for e in "$src"/* "$src"/.[!.]*; do [[ -e $e || -L $e ]] || continue; n=${e##*/}; [[ $n == "$skip" ]] && continue; ln -sfh "$e" "$dst/$n"; done; }
+C="$X/Contents"; P="$C/Developer/Platforms/MacOSX.platform"
+lnk "$C" "$O/Contents" Developer
+lnk "$C/Developer" "$O/Contents/Developer" Platforms
+lnk "$C/Developer/Platforms" "$O/Contents/Developer/Platforms" MacOSX.platform
+lnk "$P" "$O/Contents/Developer/Platforms/MacOSX.platform" Developer
+lnk "$P/Developer" "$O/Contents/Developer/Platforms/MacOSX.platform/Developer" SDKs
+lnk "$P/Developer/SDKs" "$O/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs" ""
+n=$(basename "$SDK"); [[ -e "$O/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/$n" ]] || ln -sfh "$SDK" "$O/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/$n"

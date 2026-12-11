@@ -1,0 +1,32 @@
+== 1 aplicație AppKit doar-arm64
+  PASS app-arm64                      rc=0      7s  
+App-arm64.app: replacing existing signature
+  info open (LaunchServices, aplicație fără felie x86_64, ISS-044): rc=1 The application cannot be opened because it has an incorrect executable format. 
+  PASS run-app-arm64-direct           rc=0      4s  
+  fereastra: OK_GG app fereastră=true arch=x86_64
+== 2 SwiftPM: test cu Swift Testing (CLT nu are XCTest), release universal felie cu felie + lipo (CLT nu are xcbuild)
+  FAIL spm-test                       rc=1     82s  error: emit-module command failed with exit code 1 (use -v to see invocation)
+    [12/18] Emitting module GGLibTests
+    ~/Developer/GG-C2-74B/pkg/Tests/GGLibTests/GGLibTests.swift:1:8: error: no such module 'Testing'
+    1 | import Testing
+      |        `- error: no such module 'Testing'
+    2 | @testable import GGLib
+    3 | @Test func sum() { #expect(ggSum(100) == 5050) }
+    [13/18] Compiling GGLibTests GGLibTests.swift
+    ~/Developer/GG-C2-74B/pkg/Tests/GGLibTests/GGLibTests.swift:1:8: error: no such module 'Testing'
+    1 | import Testing
+      |        `- error: no such module 'Testing'
+    2 | @testable import GGLib
+    3 | @Test func sum() { #expect(ggSum(100) == 5050) }
+    [13/18] Write Objects.LinkFileList
+    [14/18] Linking GGPkg
+    error: fatalError
+  PASS spm-release-x86_64             rc=0     77s  
+  PASS spm-release-arm64              rc=0     78s  
+  PASS spm-lipo                       rc=0      0s  
+  PASS spm-run-universal              rc=0      0s  
+  x86_64 arm64 
+== 3 rapoarte noi de cădere: 
+curățat ~/Developer/GG-C2-74B
+=== rezultat: PASS=6 FAIL=1
+GG_C2_74B=FAIL

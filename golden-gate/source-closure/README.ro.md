@@ -23,7 +23,7 @@
 | SRC-08 | Set IF și generator | 1.899 digesturi unități locale verificate; verificator set exact release oficial publicat, încă nerulat pe octeții oficiali. Generatorul upstream original deschis. |
 | SRC-09 | Reproducere sursă R3/L1/L2 | 22 patch-uri ordonate și 10 părți arhivă upstream publicate. Replay independent și build binar deschise. |
 | SRC-10 | Framebuffer K1f-ds4 / K1g | Surse principale, contract build și șapte manifeste A1 publicate. Intrări istorice și replay independent restante; K1g neacceptat. |
-| SRC-11 | Core 2 Penryn și construire platformă | Surse și dovezi delimitate R6.2/C2-L1 recuperate; R163 curent. Bonuri brute 70/71, matrice Swift/Xcode, linkare exactă și rollback restante. |
+| SRC-11 | Core 2 Penryn și construire platformă | R4: bonuri aplicare/verificare, serie ordonată și log C2-L1, flag-uri PCQ/Xgc, lock Swift original și matrice recuperate. Sursa GoldenGateStart indisponibilă; replay exact și rollback fizic deschise. |
 
 ### Proveniență recuperată
 
@@ -124,3 +124,7 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 ## 11 decembrie — arhivă MBP91 R1 extinsă
 
 **11 decembrie — delta surse MBP91:** 142/142 checksum-uri, 140/140 rânduri manifest; 120 materiale anterioare neschimbate, 20 suplimentare auditate. Cinci surse lowerer verificate față de payload-ul istoric; reconstruire binară exactă raportată de Claude, bon brut și build macOS independent restante. Swift Build 78bee270 este prefix digest binar, nu revizie Git. Sursele istorice migrare toolchain/LD recuperate. [Audit și limite](recovery-20261211-mbp91-r1-delta/README.ro.md). [Audit surse lowerer](recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json) · [Clasificare materiale](recovery-20261211-mbp91-r1-delta/INTAKE.json). Nu se mai solicită cele cinci surse lowerer sau un commit Swift inexistent.
+
+## 11 decembrie — recuperare surse Core 2 R4
+
+[Arhivă auditată](../core2/archive/source-review/R4-recovery-20261211/README.ro.md) · [Corespondențe 92 materiale](../core2/archive/source-review/R4-recovery-20261211/INTAKE.json). Toate cele 92 SHA-256 concordă cu manifestul; 85 texte reprezentate public, două binare și un avertisment cheie SSH păstrate privat, patru fișiere goale reprezentate prin metadate. Antetele celor 14 patch-uri C2-L1 concordă cu logul original; 26 tranziții index acoperă 12 căi modificate, zero neconcordanțe la capete față de cele două manifeste de 1.089 intrări. Bonuri GG-C2-70 PASS și GG-C2-71 14/0 recuperate. Lock Swift original și log build reușit recuperate (Core2 swift-system 1.9.1). GG-C2-81 final 3/0 în domeniul aplicațiilor; SwiftPM xcodebuild rc74 separat. GG-C2-68 oprit, rollback neexecutat. Fără probă fizică nouă sau build binar independent.

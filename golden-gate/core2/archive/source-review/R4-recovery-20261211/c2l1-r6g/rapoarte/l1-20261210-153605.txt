@@ -1,0 +1,44 @@
+GG_C2_69 start 2026-12-10 15:36:05
+=== 0: iMac
+  C2-L1 a0ce749be6d66d57 ✓
+  hao-r privat (rpath /Users/gg-user/Developer/GG-C2-69/priv) ✓
+  fixture-uri Swift (errnil, GENRES) ✓
+  martorul USD, dlsym, 07, gg-win, cubul ✓
+=== conexiune Golden (singura parolă)
+  curățat restul GG-C2-68: 0 directoare rămase; procese test: 0
+  pornit 15:31:29; load { 195,42 167,01 77,36 }; agent pcq: not
+  (la pasul 6 Preview se deschide pe ecranul P5Q cel mult 2 minute)
+=== 2: față de libhao instalat
+  instalat: feac00cb365166d7 UUID D8ABB8A6-BE91-3726-A5D5-4BF8B552922D · candidat: a0ce749be6d66d57 UUID 4C9876B4-4BEF-3234-A9DB-237553A8B835
+  PASS  LC_UUID nou (cache-urile AOT se refac)
+  PASS  dependențe identice
+  PASS  toate cele 896 exporturi păstrate
+GG_C2_L1_L_ADD=_hao_dsc_canonical _hao_dsc_sel_args _hao_dsc_sels_mapped_args _hao_dsc_store_ptr _hao_dsc_usd_closure _hao_dsc_usd_members _hao_dsc_usd_world _hao_dyld_guest_image_added _hao_image_bound_hook _hao_objc_prepare_image _hao_type_names_canon 
+=== mediul privat = oglinda /usr/lib/hao, doar libhao.dylib = C2-L1
+  PASS  oglinda priv = /usr/lib/hao (fără libhao.dylib)
+  PASS  hao-r privat pornește un program arm64 cu C2-L1
+=== 3: ERRBOX (familia searchpartyd/findmylocateagent) față de oracolul nativ
+  PASS  errnil cand = nativ (9 linii)
+  PASS  errnil candO = nativ (9 linii)
+  PASS  errnil interp = nativ (9 linii)
+=== 4: GENRES rev. 4 și 07
+  PASS  GENRES cand/all = nativ
+  PASS  GENRES cand/dall = nativ
+  PASS  GENRES interp/all = nativ
+  PASS  07: fără linia dyld_stub_binder
+  INFO  07 import lipsă: [hao: unresolved import _gg_absent_fn (ordinal -2) in /Users/gg-user/Developer/GG-C2-69/t/sb-arm]
+=== 5: USDZ
+  PASS  martor alias: PASS (rc=0)
+  PASS  martor dlopen: PASS (rc=0)
+  PASS  martor dlsym-dep: PASS ca nativul
+  PASS  martor dlsym-real: PASS ca nativul
+=== 6: Preview + cubul USDZ sub C2-L1, 120 s
+bash: line 62:  1434 Terminated: 15          env HAO_NO_AOT=1 HAO_CRASH_TRACE=1 MallocDebugReport=stderr "$H" -- "$PB" "$W/q/GG-cub.usdz" < /dev/null > "$KP/pv.out" 2> "$KP/pv.err"
+  [Preview] în viață la 120 s | ferestre: niciuna
+  PASS  Preview: fără eliberare greșită
+  PASS  Preview în viață 120 s cu cubul
+ZERO LEFTOVERS pe Golden
+
+REZULTAT C2-L1: PASS=18 FAIL=0 INFO=1
+GG_C2_69_VERDICT=PASS
+GG_C2_69_END 2026-12-10 15:43:33

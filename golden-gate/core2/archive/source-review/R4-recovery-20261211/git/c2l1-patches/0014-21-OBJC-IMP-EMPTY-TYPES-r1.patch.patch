@@ -1,0 +1,50 @@
+From d816081b91ece4d6b82dfb3ee7ebaffc780c35ed Mon Sep 17 00:00:00 2001
+From: c2 <c2@local>
+Date: Thu, 10 Dec 2026 14:18:32 +0200
+Subject: [PATCH 14/14] 21-OBJC-IMP-EMPTY-TYPES-r1.patch
+
+---
+ src/abi.c  |  5 ++++-
+ src/objc.c | 10 +++++++++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/src/abi.c b/src/abi.c
+index 857bb90..50a7e0f 100644
+--- a/src/abi.c
++++ b/src/abi.c
+@@ -804,7 +804,10 @@ void hao_sig_msgsend_facts(const void *sig, bool *simple, unsigned *codeslots, b
+  * grows by giving each new bucket its small bucket's chain. */
+ static hsig *sig_node(const char *enc)
+ {
+-    if (!enc) return NULL;
++    /* GG-CORE-OBJC-IMP-EMPTY-TYPES: "" is no signature, as NULL is: the ObjC runtime never reads a method's
++     * types, and class_addMethod takes "" (CoreRE's _REArcObject -dealloc); parsed, it would be a malformed
++     * encoding and its IMP a refusing entry that ends the process at the first call */
++    if (!enc || !*enc) return NULL;
+     uint32_t hash = strhash(enc);
+     hsig *s = cached_sig(sig_bucket(hash), enc);
+     if (s) return s;
+diff --git a/src/objc.c b/src/objc.c
+index a2deda8..3ef6501 100644
+--- a/src/objc.c
++++ b/src/objc.c
+@@ -2197,7 +2197,15 @@ static void trap_set_imp(hao_thread *t, uint64_t kind)
+         Class cls = (Class)(uintptr_t)c->x[0];
+         SEL sel = (SEL)(uintptr_t)c->x[1];
+         const char *types = (const char *)(uintptr_t)c->x[3];
+-        IMP imp = (IMP)(uintptr_t)guest_imp_entry(c->x[2], types);
++        /* GG-CORE-OBJC-IMP-EMPTY-TYPES: an IMP added or set without types (NULL or "") has the signature its
++         * selector already has in the class (inherited, or the method replaced), else the plain register
++         * bridge (abi.c sig_node); the runtime keeps the types as given */
++        const char *sigt = types;
++        if (!sigt || !*sigt) {
++            Method had = cls && sel ? class_getInstanceMethod(cls, sel) : NULL;
++            sigt = had ? method_getTypeEncoding(had) : NULL;
++        }
++        IMP imp = (IMP)(uintptr_t)guest_imp_entry(c->x[2], sigt);
+         if (kind == IMP_ADD) c->x[0] = class_addMethod(cls, sel, imp, types);
+         else {
+             /* the old IMP: the method's type, recorded now, since no method holds it any more */
+-- 
+2.56.1
+

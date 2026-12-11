@@ -1,0 +1,14 @@
+#!/bin/bash
+# GG-C2-79 · CORE2 · xcodebuild pe proiecte (aplicație AppKit .xcodeproj Debug x86_64 + Release universal, pachet SwiftPM cu test) + swift test reparat · rulat pe iMac, cu P5Q în GOLDEN. Fără sudo, ~20–40 min (xcodebuild e arm64, rulează prin HAO).
+# Copiază matrice/ (script + surse) în ~/GG-E0/c2-79 pe Golden, rulează, aduce raportul pe măsură, șterge tot la final. Fără xcodebuild (pas separat).
+set -u; T=gg-user@192.0.2.1; K=$(cd "$(dirname "$0")" && pwd); R=$K/rapoarte; st=$(date +%Y%m%d-%H%M%S); mkdir -p "$R"
+CP=$(mktemp -u /tmp/gg-c2-ssh.XXXXXX); O=(-o ConnectTimeout=60 -o ControlMaster=auto -o ControlPath="$CP" -o ControlPersist=60m -o ServerAliveInterval=30 -o UpdateHostKeys=no -o UserKnownHostsFile=$HOME/.ssh/known_hosts_gg_golden_p5q)
+fin(){ ssh "${O[@]}" $T 'rm -rf ~/GG-E0/c2-79' >/dev/null 2>&1; ssh "${O[@]}" -O exit $T >/dev/null 2>&1; rm -f "$CP"; }; trap fin EXIT
+echo "[$(date +%T)] conectare la Golden (parola contului)"
+[[ $(ssh "${O[@]}" $T 'sw_vers -buildVersion') == 26B131 ]] || { echo 'OPRIT: P5Q nu e în Golden.'; echo GG_C2_79=FAIL; exit 1; }
+ssh "${O[@]}" $T 'rm -rf ~/GG-E0/c2-79 && mkdir -p ~/GG-E0/c2-79' && tar -C "$K/matrice" -cf - matrice-79.sh src | ssh "${O[@]}" $T 'tar -C ~/GG-E0/c2-79 -xf -' || { echo 'OPRIT: copierea.'; echo GG_C2_79=FAIL; exit 1; }
+echo "[$(date +%T)] adaug Library/Developer din CLT 26.6 (Testing.framework, 5,6 MB) în toolchain-ul izolat"
+tar -C /Library/Developer -cf - CommandLineTools/Library/Developer | ssh "${O[@]}" $T 'tar -C ~/Developer/GG-C2-TC -xf -' || { echo 'OPRIT: copierea Testing.'; echo GG_C2_79=FAIL; exit 1; }
+echo "[$(date +%T)] rulează matricea pe Golden"
+ssh "${O[@]}" $T 'bash ~/GG-E0/c2-79/matrice-79.sh' 2>&1 | grep --line-buffered -v '^dyld' | sed -u -E 's|/Users/[^/ ]+|~|g' | tee "$R/xcodebuild79-$st.txt"
+echo "raport: $R/xcodebuild79-$st.txt"

@@ -1,0 +1,20 @@
+== 0 serviciu: a6ae5aa50602abae · felii x86_64 · ISA Penryn: 0
+  încercare ~/Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app: rc=0 Xcode 27.2 Build version 27B52 
+  SDK-uri văzute prin oglindă: -sdk macosx27.2 
+== 1 xcodebuild: ~/Library/Application Support/GoldenGate/Xcode-Locations/v1-d82da1eaba5f8a885a4a/Xcode.app · Xcode 27.2
+  FAIL xb-app-debug-x86_64            rc=65    19s  error: unable to resolve product type 'com.apple.product-type.application' (in target 'GGXApp' from project 'G
+  FAIL xb-app-release-universal       rc=65    19s  error: unable to resolve product type 'com.apple.product-type.application' (in target 'GGXApp' from project 'G
+  serviciul nativ GG-C2-SWB observat în timpul build-ului
+    error: unable to resolve product type 'com.apple.product-type.application' (in target 'GGXApp' from project 'GGXApp')
+    error: unable to find sdk 'macosx26.5' (in target 'GGXApp' from project 'GGXApp')
+    error: Couldn't look up product type 'com.apple.product-type.application' in domain '': Couldn't load spec with identifier 'com.apple.product-type.application' (in target 'GGXApp' from project 'GGXApp')
+    error: unable to resolve product type 'com.apple.product-type.application' (in target 'GGXApp' from project 'GGXApp')
+    error: unable to find sdk 'macosx26.5' (in target 'GGXApp' from project 'GGXApp')
+    error: Couldn't look up product type 'com.apple.product-type.application' in domain '': Couldn't load spec with identifier 'com.apple.product-type.application' (in target 'GGXApp' from project 'GGXApp')
+== 2 (informativ, limitare cunoscută și pe MBP91) xcodebuild pe pachet SwiftPM
+  rc=74 hao: error: Could not resolve package dependencies:
+== 3 rapoarte noi de cădere: 
+  xcode-select neschimbat: /Library/Developer/CommandLineTools
+curățat ~/Developer/GG-C2-81 (serviciul rămâne în ~/Developer/GG-C2-SWB ca unealtă izolată)
+=== rezultat: PASS=0 FAIL=2
+GG_C2_81=FAIL

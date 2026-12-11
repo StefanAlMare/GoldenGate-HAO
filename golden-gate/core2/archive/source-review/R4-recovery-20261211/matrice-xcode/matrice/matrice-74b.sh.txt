@@ -1,0 +1,32 @@
+#!/bin/bash
+# GG-C2-74B · refacerea celor 3 rânduri căzute din GG-C2-74 (r2) (rulat ÎN GOLDEN ca utilizator, fără sudo), cu toolchain-ul izolat ~/Developer/GG-C2-TC (GG-C2-72), prin căi explicite.
+# Corectează GG-C2-68: limită pe tot grupul de procese (setpgrp + kill pe grup), ieșire nebufferată, raport scris pe măsură. Fără xcrun/xcode-select.
+# 5 familii (C, C++17, ObjC, Swift, AppKit .app) × x86_64 / arm64 / universal: compilare, rulare (x86_64 nativ, arm64 prin HAO), ISA Penryn a feliei x86_64;
+# LTO (clang -flto, ld + libLTO din toolchain); SwiftPM (build, run, test x86_64, release universal). xcodebuild nu e aici (folosește Xcode.app; pas separat).
+# Scrie doar în ~/Developer/GG-C2-74B (șters la final).
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin; TC=$HOME/Developer/GG-C2-TC/CommandLineTools; B=$TC/usr/bin; SDK=$TC/SDKs/MacOSX26.5.sdk; export SDKROOT=$SDK
+W=$HOME/Developer/GG-C2-74B; S=$(cd "$(dirname "$0")" && pwd); rm -rf "${W:?}"; mkdir -p "$W"; cd "$W" || exit 1
+to(){ perl -e '$t=shift; $p=fork; if(!$p){setpgrp(0,0); exec @ARGV} $SIG{ALRM}=sub{kill -9,$p; exit 124}; alarm $t; waitpid $p,0; exit($?>>8)' "$@"; }
+P=0; F=0
+r(){ local n=$1 s=$2; shift 2; local t0=$(date +%s); to "$s" "$@" > "$W/$n.log" 2>&1; local rc=$?; local d=$(( $(date +%s)-t0 ))
+  if (( rc == 0 )); then P=$((P+1)); st=PASS; else F=$((F+1)); st=FAIL; fi
+  printf '  %-4s %-30s rc=%-3s %4ss  %s\n' "$st" "$n" "$rc" "$d" "$( (( rc )) && grep -m1 -iE 'error|fatal|undefined|killed|illegal' "$W/$n.log" | cut -c1-110)"; return $rc; }
+isa(){ $B/otool -arch x86_64 -tv "$1" 2>/dev/null | grep -ciE '\b(popcnt|crc32|pcmpestri|pcmpestrm|pcmpistri|pcmpistrm|pcmpgtq|lzcnt|andn|bextr|blsi|blsr|bzhi|pdep|pext|shlx|shrx|sarx|rorx|mulx|movbe|vzeroupper)\b|\sv[a-z0-9]+\s+%[xy]mm'; }
+[[ -x $B/clang && -d $SDK ]] || { echo "OPRIT: lipsește toolchain-ul izolat"; echo GG_C2_74B=FAIL; exit 1; }
+FW=$TC/Library/Developer/Frameworks; TL=$TC/Library/Developer/usr/lib
+cp -R "$S/src" "$W/src"; MIN=12.0; T=arm64-apple-macos$MIN
+echo "== 1 aplicație AppKit doar-arm64"
+mkdir -p App-arm64.app/Contents/MacOS && cp src/Info.plist App-arm64.app/Contents/ && r app-arm64 600 $B/swiftc -target $T -sdk $SDK -O src/app.swift -o App-arm64.app/Contents/MacOS/GGApp && codesign -f -s - App-arm64.app >/dev/null
+rm -f /tmp/ggapp-$USER.ok
+to 120 open -W -n App-arm64.app > open.log 2>&1; echo "  info open (LaunchServices, aplicație fără felie x86_64, ISS-044): rc=$? $(head -c 300 open.log | tr '\n' ' ')"
+r run-app-arm64-direct 120 ./App-arm64.app/Contents/MacOS/GGApp; echo "  fereastra: $(cat /tmp/ggapp-$USER.ok 2>/dev/null || echo lipsă)"; rm -f /tmp/ggapp-$USER.ok
+echo "== 2 SwiftPM: test cu Swift Testing (CLT nu are XCTest), release universal felie cu felie + lipo (CLT nu are xcbuild)"
+cp -R src/pkg3 pkg && cd pkg
+r spm-test 900 $B/swift test --arch x86_64 -Xswiftc -F -Xswiftc $FW -Xlinker -F -Xlinker $FW -Xlinker -rpath -Xlinker $FW -Xlinker -rpath -Xlinker $TL
+[[ $F -gt 0 ]] && tail -15 "$W/spm-test.log" | sed 's/^/    /'
+r spm-release-x86_64 900 $B/swift build -c release --arch x86_64 && r spm-release-arm64 900 $B/swift build -c release --arch arm64 && \
+r spm-lipo 60 $B/lipo -create .build/x86_64-apple-macosx/release/GGPkg .build/arm64-apple-macosx/release/GGPkg -output GGPkg-universal && \
+r spm-run-universal 120 ./GGPkg-universal && echo "  $($B/lipo -info GGPkg-universal | sed 's/.*are: //')"
+cd "$W"; echo "== 3 rapoarte noi de cădere: $(find ~/Library/Logs/DiagnosticReports -newer "$W/src" -type f 2>/dev/null | sed 's|.*/||' | grep -iE 'GGApp|swift|GGPkg|xctest' | tr '\n' ' ')"
+cd ~ && rm -rf "${W:?}"; echo "curățat ~/Developer/GG-C2-74B"
+echo "=== rezultat: PASS=$P FAIL=$F"; (( F == 0 )) && echo GG_C2_74B=PASS || echo GG_C2_74B=FAIL

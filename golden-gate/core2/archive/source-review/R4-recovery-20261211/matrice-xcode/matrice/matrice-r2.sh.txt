@@ -1,0 +1,42 @@
+#!/bin/bash
+# GG-C2-74 matricea de compilare r2 (rulat ÎN GOLDEN ca utilizator, fără sudo), cu toolchain-ul izolat ~/Developer/GG-C2-TC (GG-C2-72), prin căi explicite.
+# Corectează GG-C2-68: limită pe tot grupul de procese (setpgrp + kill pe grup), ieșire nebufferată, raport scris pe măsură. Fără xcrun/xcode-select.
+# 5 familii (C, C++17, ObjC, Swift, AppKit .app) × x86_64 / arm64 / universal: compilare, rulare (x86_64 nativ, arm64 prin HAO), ISA Penryn a feliei x86_64;
+# LTO (clang -flto, ld + libLTO din toolchain); SwiftPM (build, run, test x86_64, release universal). xcodebuild nu e aici (folosește Xcode.app; pas separat).
+# Scrie doar în ~/Developer/GG-C2-Matrice (șters la final).
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin; TC=$HOME/Developer/GG-C2-TC/CommandLineTools; B=$TC/usr/bin; SDK=$TC/SDKs/MacOSX26.5.sdk; export SDKROOT=$SDK
+W=$HOME/Developer/GG-C2-Matrice; S=$(cd "$(dirname "$0")" && pwd); rm -rf "${W:?}"; mkdir -p "$W"; cd "$W" || exit 1
+to(){ perl -e '$t=shift; $p=fork; if(!$p){setpgrp(0,0); exec @ARGV} $SIG{ALRM}=sub{kill -9,$p; exit 124}; alarm $t; waitpid $p,0; exit($?>>8)' "$@"; }
+P=0; F=0
+r(){ local n=$1 s=$2; shift 2; local t0=$(date +%s); to "$s" "$@" > "$W/$n.log" 2>&1; local rc=$?; local d=$(( $(date +%s)-t0 ))
+  if (( rc == 0 )); then P=$((P+1)); st=PASS; else F=$((F+1)); st=FAIL; fi
+  printf '  %-4s %-30s rc=%-3s %4ss  %s\n' "$st" "$n" "$rc" "$d" "$( (( rc )) && grep -m1 -iE 'error|fatal|undefined|killed|illegal' "$W/$n.log" | cut -c1-110)"; return $rc; }
+isa(){ $B/otool -arch x86_64 -tv "$1" 2>/dev/null | grep -ciE '\b(popcnt|crc32|pcmpestri|pcmpestrm|pcmpistri|pcmpistrm|pcmpgtq|lzcnt|andn|bextr|blsi|blsr|bzhi|pdep|pext|shlx|shrx|sarx|rorx|mulx|movbe|vzeroupper)\b|\sv[a-z0-9]+\s+%[xy]mm'; }
+[[ -x $B/clang && -d $SDK ]] || { echo "OPRIT: lipsește toolchain-ul izolat (rulează GG-C2-72)"; echo GG_C2_74=FAIL; exit 1; }
+echo "== 0 unelte: $($B/clang --version | head -1); $(to 60 $B/swiftc --version 2>&1 | grep -m1 -o 'Apple Swift version [0-9.]*'); SDK 26.5; xcode-select $(xcode-select -p)"
+cp -R "$S/src" "$W/src"; MIN=12.0
+echo "== 1 matrice"
+for a in x86_64 arm64; do T=$a-apple-macos$MIN
+  r c-$a 300 $B/clang -target $T -isysroot $SDK -O2 src/hello.c -lm -o c-$a
+  r cxx-$a 300 $B/clang++ -target $T -isysroot $SDK -std=c++17 -O2 src/hello.cpp -o cxx-$a
+  r objc-$a 300 $B/clang -target $T -isysroot $SDK -fobjc-arc -O2 src/hello.m -framework Foundation -o objc-$a
+  r swift-$a 600 $B/swiftc -target $T -sdk $SDK -O src/hello.swift -o swift-$a
+  mkdir -p App-$a.app/Contents/MacOS && cp src/Info.plist App-$a.app/Contents/ && r app-$a 600 $B/swiftc -target $T -sdk $SDK -O src/app.swift -o App-$a.app/Contents/MacOS/GGApp && codesign -f -s - App-$a.app >/dev/null 2>&1
+done
+for f in c cxx objc swift; do [[ -f $f-x86_64 && -f $f-arm64 ]] && r lipo-$f 60 $B/lipo -create $f-x86_64 $f-arm64 -output $f-universal; done
+echo "-- rulare"
+for f in c cxx objc swift; do for a in x86_64 arm64 universal; do [[ -f $f-$a ]] && r run-$f-$a 300 ./$f-$a; done; done
+for a in x86_64 arm64; do [[ -x App-$a.app/Contents/MacOS/GGApp ]] && r run-app-$a 300 open -W -n App-$a.app; done
+echo "-- LTO (ld + libLTO din toolchain)"
+r lto-c-x86_64 300 $B/clang -target x86_64-apple-macos$MIN -isysroot $SDK -O2 -flto src/hello.c -lm -o lto-c-x86_64 && r run-lto-c-x86_64 120 ./lto-c-x86_64
+r lto-cxx-universal 600 $B/clang++ -arch x86_64 -arch arm64 -mmacosx-version-min=$MIN -isysroot $SDK -std=c++17 -O2 -flto src/hello.cpp -o lto-cxx-universal && r run-lto-cxx-universal 120 ./lto-cxx-universal
+echo "-- ISA Penryn (instrucțiuni interzise în felia x86_64; tzcnt exclus = rep bsf)"
+for f in c-x86_64 cxx-x86_64 objc-x86_64 swift-x86_64 App-x86_64.app/Contents/MacOS/GGApp lto-c-x86_64; do [[ -f $f ]] && { n=$(isa $f); echo "  $f: $n"; (( n == 0 )) || F=$((F+1)); }; done
+echo "== 2 SwiftPM (toolchain izolat)"; cp -R src/pkg pkg && cd pkg
+r spm-build-x86_64 900 $B/swift build -c debug --arch x86_64 && r spm-run 120 ./.build/x86_64-apple-macosx/debug/GGPkg
+r spm-test 900 $B/swift test --arch x86_64
+r spm-release-universal 1200 $B/swift build -c release --arch x86_64 --arch arm64
+cd "$W"
+echo "== 3 rapoarte noi de cădere: $(find ~/Library/Logs/DiagnosticReports -newer "$W/src" -type f 2>/dev/null | sed 's|.*/||' | grep -iE 'GGApp|hello|swift|clang|ld|GGPkg|xctest|c-|cxx|objc|lto' | tr '\n' ' ')"
+cd ~ && rm -rf "${W:?}"; echo "curățat ~/Developer/GG-C2-Matrice"
+echo "=== rezultat: PASS=$P FAIL=$F"; (( F == 0 )) && echo GG_C2_74=PASS || echo GG_C2_74=FAIL

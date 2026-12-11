@@ -1,0 +1,20 @@
+[17:15:15] conectare la Golden (parola contului)
+[17:15:22] trimit CLT 26.6.0.0.1781586589 de pe iMac (usr + SDK 26.5, ~1,5 GB) în ~/Developer/GG-C2-TC
+[17:29:48] admitere pe Golden
+=== copia: clang f30550eab15fdf5a (iMac f30550eab15fdf5a) · swift-frontend f0bce5c648dcd580 (iMac f0bce5c648dcd580)
+  PASS  copia identică cu iMac-ul
+   felii: x86_64 arm64 (rulează felia x86_64 nativ)
+=== A. C, C++, ObjC (fiecare cu limită pe grupul de procese)
+  PASS  clang --version în 0.2s: Apple clang version 21.0.0 (clang-2100.1.1.101)
+  PASS  C: compilat și rulat în 1.0s
+  PASS  C++: compilat și rulat în 2.2s
+  PASS  ObjC: compilat și rulat în 1.7s
+=== B. Swift (admis după A)
+  PASS  swiftc --version în 1.7s: swift-driver version: 1.148.6 Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+  PASS  Swift: compilat și rulat în 82.2s
+  rapoarte noi de cădere ale uneltelor: 0
+  xcode-select neschimbat: /Library/Developer/CommandLineTools
+=== rezultat: PASS=7 FAIL=0
+toolchain izolat păstrat: ~/Developer/GG-C2-TC (căi explicite, fără setări globale)
+GG_C2_72=PASS
+raport: /Users/gg-user/Desktop/Golden/GG-CORE2/C2-07-TOOLCHAIN/rapoarte/toolchain72-20261210-171515.txt

@@ -1,0 +1,127 @@
+From 93462d6fa3624ffe67abcf78548f2290fb585adf Mon Sep 17 00:00:00 2001
+From: c2 <c2@local>
+Date: Thu, 10 Dec 2026 14:18:31 +0200
+Subject: [PATCH 13/14] 20-OBJC-SEL-BOUNDARY-r1.patch
+
+---
+ include/hao/runtime.h |  4 ++++
+ src/bridge.c          |  4 +++-
+ src/dsc.c             | 39 +++++++++++++++++++++++++++++++++++++--
+ src/runtime.c         |  7 +++++++
+ 4 files changed, 51 insertions(+), 3 deletions(-)
+
+diff --git a/include/hao/runtime.h b/include/hao/runtime.h
+index 6cc3bdc..2a8046d 100644
+--- a/include/hao/runtime.h
++++ b/include/hao/runtime.h
+@@ -380,6 +380,10 @@ uint64_t hao_dsc_selector_base(void);
+  * range (counted in hao_dsc_sels_mapped), else x1. */
+ extern uint64_t hao_dsc_sel_lo, hao_dsc_sel_span, hao_dsc_sels_mapped;
+ uint64_t hao_dsc_sel_map(uint64_t x1);
++/* hao_dsc_sel_args: the same for x[0..7] of a native call or trap at pc, in place (counted in
++ * hao_dsc_sels_mapped_args); only a register holding the start of such a string. */
++extern uint64_t hao_dsc_sels_mapped_args;
++void hao_dsc_sel_args(uint64_t *x, uint64_t pc);
+ const char *hao_dsc_method_encoding(const char *path, const char *cls, bool meta, const char *selector, const char *symbol);
+ uint64_t hao_dsc_load_ptr(uint64_t a);
+ bool hao_dsc_foreign(uint64_t a);
+diff --git a/src/bridge.c b/src/bridge.c
+index a158766..a505d0e 100644
+--- a/src/bridge.c
++++ b/src/bridge.c
+@@ -2152,7 +2152,9 @@ void hao_bridge_stats(void)
+                 (unsigned long long)__atomic_load_n(&hao_objc_records_full, __ATOMIC_RELAXED), hao_opt.no_objc_record ? " (off)" : "");
+     }
+     /* arm64e cache selector strings objc_msgSend mapped to native selectors (dsc.c hao_dsc_sel_map) */
+-    fprintf(f, "objc cache selectors mapped=%llu; ", (unsigned long long)__atomic_load_n(&hao_dsc_sels_mapped, __ATOMIC_RELAXED));
++    fprintf(f, "objc cache selectors mapped=%llu (native call arguments %llu); ",
++            (unsigned long long)__atomic_load_n(&hao_dsc_sels_mapped, __ATOMIC_RELAXED),
++            (unsigned long long)__atomic_load_n(&hao_dsc_sels_mapped_args, __ATOMIC_RELAXED));
+     fprintf(f, "host-code checks=%llu by image, %llu by the kernel; ", (unsigned long long)st_host_by_image,
+             (unsigned long long)st_host_by_kernel);
+     fprintf(f, "first-call binds=%llu (named %llu, typed %llu, to an interposer %llu, skipped in signal handlers %llu); "
+diff --git a/src/dsc.c b/src/dsc.c
+index 6a9fc02..eefb2e5 100644
+--- a/src/dsc.c
++++ b/src/dsc.c
+@@ -384,6 +384,39 @@ uint64_t hao_dsc_sel_map(uint64_t x1)
+     return (uint64_t)(uintptr_t)sel_registerName(str);
+ }
+ 
++/* GG-CORE-OBJC-SEL-BOUNDARY r1: the same selector strings in the argument
++ * registers of every native call and trap, not only in objc_msgSend's x1.
++ * The native runtime knows a selector by its native address alone, so a
++ * string hao could not patch reaching class_addMethod, class_replaceMethod,
++ * class_getInstanceMethod, sel_isEqual, a native IMP's SEL argument, ...
++ * names a selector nothing else uses: CoreRE adds _REArcObject's -dealloc
++ * under such a `dealloc` (dsc: "not patched: a reader that is no selector
++ * load"), the native release then finds NSObject's -dealloc, which frees
++ * the object CoreRE built inside its C++ owner ("pointer being freed was
++ * not allocated", GG-ISS-032). Only a register holding the start of a
++ * string of the range (the byte before it a terminator) is mapped; stack
++ * arguments and selectors stored in memory keep their value. */
++uint64_t hao_dsc_sels_mapped_args;
++
++void hao_dsc_sel_args(uint64_t *x, uint64_t pc)
++{
++    for (int k = 0; k < 8; k++) {
++        uint64_t a = x[k], off = a - hao_dsc_sel_lo;
++        if (off >= hao_dsc_sel_span) continue;
++        const char *str = (const char *)(uintptr_t)a;
++        if (!str[0] || (off && str[-1])) continue;   /* not the start of a selector string */
++        uint64_t left = hao_dsc_sel_span - off, lim = left < 4096 ? left : 4096;
++        if (strnlen(str, lim) == lim) continue;
++        x[k] = (uint64_t)(uintptr_t)sel_registerName(str);
++        __atomic_fetch_add(&hao_dsc_sels_mapped_args, 1, __ATOMIC_RELAXED);
++        if (hao_opt.bridge_check) {
++            hao_diag_prefix(HAO_DIAG);
++            fprintf(HAO_DIAG, "dsc: x%d of the native call or trap %#llx: the arm64e cache's selector string %s at %#llx "
++                    "mapped to the native selector\n", k, (unsigned long long)pc, str, (unsigned long long)a);
++        }
++    }
++}
++
+ static bool dsc_open(void)
+ {
+     if (D.state) return D.state > 0;
+@@ -963,7 +996,8 @@ static uint32_t enc_ldr(unsigned xt, unsigned xn, uint64_t slot)
+  * ADRPs keep their old treatment (GOT slots bound, shared-GOT addresses,
+  * addresses of native-backed data), now at any distance. Selector ADDs left
+  * unpatched are counted and named (-v, HAO_BRIDGE_CHECK); objc_msgSend maps
+- * a selector string of the cache that still reaches it (hao_dsc_sel_*). */
++ * a selector string of the cache that still reaches it (hao_dsc_sel_*), and
++ * so does every native call or trap in x0-x7 (hao_dsc_sel_args). */
+ 
+ enum { CF_NEXT, CF_B, CF_BCOND, CF_BL, CF_BLR, CF_BR, CF_RET, CF_SVC, CF_STOP, CF_UNKNOWN };
+ enum { LS_NONE, LS_STORE, LS_LOAD };
+@@ -1780,7 +1814,8 @@ static void scan_code(hao_image *img, const selmap *sm)
+     D.n_selmulti += s.multi;
+     D.n_selleft += s.left;
+     if (s.left) {
+-        /* not silently wrong: objc_msgSend maps such a selector (hao_dsc_sel_map), nothing else does */
++        /* not silently wrong: objc_msgSend maps such a selector in x1 (hao_dsc_sel_map), every native call
++         * and trap in x0-x7 (hao_dsc_sel_args, GG-CORE-OBJC-SEL-BOUNDARY) */
+         hao_diag_prefix(HAO_DIAG);
+         fprintf(HAO_DIAG, "%s: %llu of %llu selectors built in code not patched (first: %s at %#llx, ADRP %#llx: %s)\n", img->path,
+                 (unsigned long long)s.left, (unsigned long long)s.sites, s.first_sel, (unsigned long long)s.first_at,
+diff --git a/src/runtime.c b/src/runtime.c
+index 91aa02a..e8cf54f 100644
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -990,6 +990,13 @@ static void native_step(void *arg)
+         t->step_ring[k].lr = c->x[30];
+         t->step_ring[k].x0 = c->x[0];
+     }
++    {   /* GG-CORE-OBJC-SEL-BOUNDARY: an arm64e cache selector string in x0-x7 becomes the native selector
++         * (dsc.c hao_dsc_sel_args), for traps (class_addMethod, ...) and native functions alike */
++        uint64_t lo = hao_dsc_sel_lo, span = hao_dsc_sel_span;
++        if (__builtin_expect((c->x[0] - lo < span) | (c->x[1] - lo < span) | (c->x[2] - lo < span) | (c->x[3] - lo < span) |
++                             (c->x[4] - lo < span) | (c->x[5] - lo < span) | (c->x[6] - lo < span) | (c->x[7] - lo < span), 0))
++            hao_dsc_sel_args(c->x, pc);
++    }
+     if (seg->nc_hit && pc == seg->nc_target) p = seg->nc_plan;   /* run_loop's cache probe: not a trap, the settled plan */
+     else {
+         if (hao_is_trap(pc)) { run_trap(t, pc); return; }
+-- 
+2.56.1
+

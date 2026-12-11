@@ -1,0 +1,22 @@
+== 1 swift test (Swift Testing din CLT; GG-C2-72 copiase doar usr și SDK, fără Library/Developer)
+  Testing.framework prezent în toolchain-ul izolat
+  PASS spm-test                       rc=0     99s  
+    ◇ Test vec() started.
+    ✔ Test sum() passed after 0.001 seconds.
+    ✔ Test vec() passed after 0.002 seconds.
+    ✔ Test run with 2 tests in 0 suites passed after 0.005 seconds.
+== 2 xcodebuild: /Applications/Xcode-27.2.app (arm64) · Xcode 27.2 Build version 27B52 
+  FAIL xb-app-debug-x86_64            rc=65    23s  SWBTaskConstruction/TaskProducer.swift:358: Fatal error: 'try!' expression unexpectedly raised an error: Could
+  FAIL xb-app-release-universal       rc=65    22s  SWBTaskConstruction/TaskProducer.swift:358: Fatal error: 'try!' expression unexpectedly raised an error: Could
+    ~/Developer/GG-C2-79/xb-app-debug-x86_64.log:SWBTaskConstruction/TaskProducer.swift:358: Fatal error: 'try!' expression unexpectedly raised an error: Couldn't load spec with identifier 'com.
+    ~/Developer/GG-C2-79/xb-app-debug-x86_64.log:error: unexpected service error: The Xcode build system has crashed. Build again to continue.
+    ~/Developer/GG-C2-79/xb-app-release-universal.log:SWBTaskConstruction/TaskProducer.swift:358: Fatal error: 'try!' expression unexpectedly raised an error: Couldn't load spec with identifier 
+    ~/Developer/GG-C2-79/xb-app-release-universal.log:error: unexpected service error: The Xcode build system has crashed. Build again to continue.
+  FAIL xb-pkg-test                    rc=74    25s  hao-swift-audit {"v":1,"process":"xcodebuild","reason":"native result has unresolved active representation","c
+    hao: error: Could not resolve package dependencies:
+      error: unableToFind(tool: "swift")
+== 3 rapoarte noi de cădere: 
+  xcode-select neschimbat: /Library/Developer/CommandLineTools
+curățat ~/Developer/GG-C2-79
+=== rezultat: PASS=1 FAIL=3
+GG_C2_79=FAIL

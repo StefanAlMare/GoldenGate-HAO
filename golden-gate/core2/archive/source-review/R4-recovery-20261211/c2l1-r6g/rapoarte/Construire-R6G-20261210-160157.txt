@@ -1,0 +1,40 @@
+[16:01:57] === 1. intrări
+[16:01:58]   familie S3 verificată PASS, neschimbată; unelte OK; liber 89 GB
+[16:01:58]   parola de administrator (o singură dată, pentru împachetare):
+[16:02:00] === 2. familia R6G = clonă S3 + etapa JSC-AVX
+[16:02:27]   JavaScriptCore macOS (dyld_shared_cache_x86_64.01 @0x347f636): original
+[16:02:27]   JavaScriptCore iOSSupport (dyld_shared_cache_x86_64.03 @0x20ac6c81): original
+[16:02:27]      hash pagină 13439 actualizat
+[16:02:27]   JavaScriptCore macOS: reparat ✓
+[16:02:27]      hash pagină 133830 actualizat
+[16:02:27]   JavaScriptCore iOSSupport: reparat ✓
+[16:02:54]   fișiere schimbate față de S3: dyld_shared_cache_x86_64.01 dyld_shared_cache_x86_64.03 
+[16:02:57]   .01: 111 octeți diferiți (cod ≤95 + hash-ul paginii ≤32)
+[16:03:00]   .03: 63 octeți diferiți (cod ≤95 + hash-ul paginii ≤32)
+[16:03:00] === 3. os.dmg nou, sigilat (împachetarea HAO GG-R5B; root; ~12 min)
+[16:03:00]     [     0 s] montez baza (os.dmg Apple) doar-citire; verific că familia a fost construită din cache-ul ei
+[16:03:30]     [    30 s] imagine brută nouă (33.5 GB logic), APFS ca baza
+[16:03:31]   "<scratch-disk>" ejected.
+[16:03:31]     [    31 s] copiez Cryptex-ul de bază (ditto, păstrează proprietari și atribute)
+[16:04:39]     [    99 s] înlocuiesc familia x86_64 cu cea construită
+[16:07:33]   "<scratch-disk>" ejected.
+[16:07:33]   "<scratch-disk>" ejected.
+[16:07:33]     [   273 s] compactez imaginea la cât ocupă (ca fold/R7R5R1)
+[16:07:34]   "<scratch-disk>" ejected.
+[16:10:29]   "<scratch-disk>" ejected.
+[16:10:30]   "<scratch-disk>" ejected.
+[16:10:30]     [   450 s] sigilez (apfs_prepare_cryptex)
+[16:14:45]   "<scratch-disk>" ejected.
+[16:14:45]     [   705 s] citire înapoi: imaginea nouă față de bază și de familia construită
+[16:17:23]   "<scratch-disk>" ejected.
+[16:17:24]   "<scratch-disk>" ejected.
+[16:17:24]     [   864 s] SHA-256 os.dmg
+[16:17:52]   GG_R5B_PACK=PASS os.dmg=b02727c2d51947887217b10b672367737654d105df58a441ce95a335cf5b84dc bytes=14772338688
+[16:18:47]   os.dmg R6G: /Users/gg-user/Desktop/Golden/GG-CORE2/R6G/run-r6g-20261210-160157/os.dmg  14772338688 B  sha256 b02727c2d51947887217b10b672367737654d105df58a441ce95a335cf5b84dc
+[16:18:48]   JavaScriptCore macOS (dyld_shared_cache_x86_64.01 @0x347f636): reparat
+[16:18:48]   JavaScriptCore iOSSupport (dyld_shared_cache_x86_64.03 @0x20ac6c81): reparat
+[16:18:48]   semnături OK
+[16:18:53]   șirurile jurnalului: dsc/CFA34DA51DCD3FE7963B0AD4547B5430 af440f49070f152a
+[16:18:53] durata: 16 min
+[16:18:53] GG_C2_R6G_CONSTRUIRE=PASS os.dmg=b02727c2d51947887217b10b672367737654d105df58a441ce95a335cf5b84dc
+[16:18:53] Raport: /Users/gg-user/Desktop/Golden/GG-CORE2/R6G/rapoarte/Construire-R6G-20261210-160157.txt

@@ -49,6 +49,8 @@ R1: 1.161/1.161 SHA-256 verificate; toți cei 1.162 membri clasificați (296 rep
 **11 decembrie — predare surse MBP9,1 R1:** 122/122 checksum-uri, 120/120 materiale reconciliate, 100 reprezentări publice și 20 jurnale brute păstrate privat. Reconstituire surse istorice RT4–RT4.4 verificată 5/5; contracte Login ABI și SkyLight link-only, șabloane NTFS recuperate. [Predare și lacune restante](golden-gate/source-closure/recovery-20261211-mbp91-r1/README.ro.md) · [Registru central](golden-gate/source-closure/README.ro.md). Fără acceptanță fizică nouă sau release installer.
 
 **11 decembrie — delta surse MBP91:** 142/142 checksum-uri, 140/140 rânduri manifest; 120 materiale anterioare neschimbate, 20 suplimentare auditate. Cinci surse lowerer verificate față de payload-ul istoric; reconstruire binară exactă raportată de Claude, bon brut și build macOS independent restante. Swift Build 78bee270 este prefix digest binar, nu revizie Git. Sursele istorice migrare toolchain/LD recuperate. [Audit și limite](golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/README.ro.md).
+
+**11 decembrie — bonuri originale Core 2 R4 recuperate:** [Audit surse și bonuri](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.ro.md) · [Inventar](golden-gate/core2/archive/source-review/R4-recovery-20261211/INTAKE.json). GG-C2-70 PASS; GG-C2-71 14/0; serie exactă ordonată 14 patch-uri C2-L1 și log compilare; flag-uri originale PCQ/Xgc; lock Swift Build original și log build reușit. GG-C2-81 final 3/0 pentru AppKit (SwiftPM xcodebuild rc74 deschis); mutare Xcode 11/0. Numărătorile R163 neschimbate. GG-C2-68 fără rezultate; rollback fizic neexecutat. Fără calificare fizică nouă.
 <!-- GG:LATEST:END -->
 
 ## 01 — Hardware Apple original

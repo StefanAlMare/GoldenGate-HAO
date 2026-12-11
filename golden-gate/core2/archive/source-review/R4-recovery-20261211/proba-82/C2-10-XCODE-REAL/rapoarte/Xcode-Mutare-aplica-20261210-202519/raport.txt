@@ -1,0 +1,22 @@
+GG-C2-82 Xcode-Mutare r1 (CORE2, P5Q) mod=aplica start 2026-12-10 20:25:19
+=== 1: verificare
+  PASS  /Applications/Xcode-27.2.app = com.apple.dt.Xcode 27.2
+  PASS  același volum: mutarea e o redenumire
+  legături simbolice spre /Applications/Xcode-27.2.app: 19
+  PASS  nicio trimitere activă în binare; 0 fișiere text active de actualizat
+=== 2: mutare
+  PASS  mutat: /Applications/Xcode-27.2.app → /Users/gg-user/Library/Application Support/GoldenGate/Xcode-Real/Xcode-27.2.app
+=== 3: legături și fișiere
+  PASS  19 legături reîndreptate spre /Users/gg-user/Library/Application Support/GoldenGate/Xcode-Real/Xcode-27.2.app
+  PASS  0 fișiere text actualizate (copii .gg-bak)
+=== 4: LaunchServices
+  PASS  noul loc înregistrat
+  PASS  vechiul loc scos din LaunchServices
+=== 5: verificare după
+  PASS  toate legăturile proiecției se rezolvă
+  PASS  xcodebuild -version prin proiecție: Xcode 27.2
+  PASS  /Applications are acum un singur Xcode (lansatorul)
+  jurnal pentru anulare: /Users/gg-user/Library/Application Support/GoldenGate/Xcode-Real/mutare-20261210-202527.tsv
+REZULTAT: PASS=11 FAIL=0
+GG_XCODE_MUTARE=PASS
+dosar: /Users/gg-user/Desktop/Golden/GG-CORE2/C2-10-XCODE-REAL/rapoarte/Xcode-Mutare-aplica-20261210-202519

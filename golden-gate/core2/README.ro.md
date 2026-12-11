@@ -61,3 +61,5 @@ Credit: lythka (HAO original), StefanAlMare (proiect și validare fizică), Chat
 [Predarea R3 (istoric, română)](archive/source-review/R3/GG-C2-HANDOVER-CHATGPT-R3.md) · [Verificarea surselor](SOURCE-STATUS.ro.md) · [Registru original R32](archive/source-review/R3/GG-C2-PATCH-REGISTRY.json) · [Inventar public](PUBLICATION-INTEGRITY.json).
 
 **R85 rămâne checkpoint istoric.** Starea sa Safari este înlocuită de R122.
+
+**11 decembrie — bonuri originale Core 2 R4 recuperate:** [Audit surse și bonuri](archive/source-review/R4-recovery-20261211/README.ro.md) · [Inventar](archive/source-review/R4-recovery-20261211/INTAKE.json). GG-C2-70 PASS; GG-C2-71 14/0; serie exactă ordonată 14 patch-uri C2-L1 și log compilare; flag-uri originale PCQ/Xgc; lock Swift Build original și log build reușit. GG-C2-81 final 3/0 pentru AppKit (SwiftPM xcodebuild rc74 deschis); mutare Xcode 11/0. Numărătorile R163 neschimbate. GG-C2-68 fără rezultate; rollback fizic neexecutat. Fără calificare fizică nouă.

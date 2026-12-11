@@ -1,0 +1,15 @@
+== 0 serviciu: a6ae5aa50602abae · felii x86_64 · ISA Penryn: 0
+== 1 xcodebuild: ~/Library/Application Support/GoldenGate/Xcode-Real/Xcode-27.2.app · 
+  FAIL xb-app-debug-x86_64            rc=255    0s  
+  FAIL xb-app-release-universal       rc=255    0s  
+  serviciul nativ NU a fost observat
+~/GG-E0/c2-81/matrice-81.sh: line 29:  6359 Terminated: 15          ( while sleep 2; do
+    pgrep -f "GG-C2-SWB/SWBBuildServiceBundle" > /dev/null && { echo x > "$W/sv-seen"; break; };
+done )
+== 2 (informativ, limitare cunoscută și pe MBP91) xcodebuild pe pachet SwiftPM
+  rc=255 
+== 3 rapoarte noi de cădere: 
+  xcode-select neschimbat: /Library/Developer/CommandLineTools
+curățat ~/Developer/GG-C2-81 (serviciul rămâne în ~/Developer/GG-C2-SWB ca unealtă izolată)
+=== rezultat: PASS=0 FAIL=2
+GG_C2_81=FAIL

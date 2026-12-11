@@ -1,0 +1,38 @@
+#!/bin/bash
+# GG-C2-79 · xcodebuild pe proiecte (Xcode-27.2 de pe Golden, prin DEVELOPER_DIR, fără xcode-select) + swift test cu Testing.framework adăugat în toolchain-ul izolat (rulat ÎN GOLDEN ca utilizator, fără sudo), cu toolchain-ul izolat ~/Developer/GG-C2-TC (GG-C2-72), prin căi explicite.
+# Corectează GG-C2-68: limită pe tot grupul de procese (setpgrp + kill pe grup), ieșire nebufferată, raport scris pe măsură. Fără xcrun/xcode-select.
+# 5 familii (C, C++17, ObjC, Swift, AppKit .app) × x86_64 / arm64 / universal: compilare, rulare (x86_64 nativ, arm64 prin HAO), ISA Penryn a feliei x86_64;
+# LTO (clang -flto, ld + libLTO din toolchain); SwiftPM (build, run, test x86_64, release universal). xcodebuild nu e aici (folosește Xcode.app; pas separat).
+# Scrie doar în ~/Developer/GG-C2-79 (șters la final).
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin; TC=$HOME/Developer/GG-C2-TC/CommandLineTools; B=$TC/usr/bin; SDK=$TC/SDKs/MacOSX26.5.sdk; export SDKROOT=$SDK
+W=$HOME/Developer/GG-C2-79; S=$(cd "$(dirname "$0")" && pwd); rm -rf "${W:?}"; mkdir -p "$W"; cd "$W" || exit 1
+to(){ perl -e '$t=shift; $p=fork; if(!$p){setpgrp(0,0); exec @ARGV} $SIG{ALRM}=sub{kill -9,$p; exit 124}; alarm $t; waitpid $p,0; exit($?>>8)' "$@"; }
+P=0; F=0
+r(){ local n=$1 s=$2; shift 2; local t0=$(date +%s); to "$s" "$@" > "$W/$n.log" 2>&1; local rc=$?; local d=$(( $(date +%s)-t0 ))
+  if (( rc == 0 )); then P=$((P+1)); st=PASS; else F=$((F+1)); st=FAIL; fi
+  printf '  %-4s %-30s rc=%-3s %4ss  %s\n' "$st" "$n" "$rc" "$d" "$( (( rc )) && grep -m1 -iE 'error|fatal|undefined|killed|illegal' "$W/$n.log" | cut -c1-110)"; return $rc; }
+isa(){ $B/otool -arch x86_64 -tv "$1" 2>/dev/null | grep -ciE '\b(popcnt|crc32|pcmpestri|pcmpestrm|pcmpistri|pcmpistrm|pcmpgtq|lzcnt|andn|bextr|blsi|blsr|bzhi|pdep|pext|shlx|shrx|sarx|rorx|mulx|movbe|vzeroupper)\b|\sv[a-z0-9]+\s+%[xy]mm'; }
+[[ -x $B/clang && -d $SDK ]] || { echo "OPRIT: lipsește toolchain-ul izolat"; echo GG_C2_79=FAIL; exit 1; }
+FW=$TC/Library/Developer/Frameworks; TL=$TC/Library/Developer/usr/lib; cp -R "$S/src" "$W/src"; XS0=$(xcode-select -p 2>/dev/null)
+echo "== 1 swift test (Swift Testing din CLT; GG-C2-72 copiase doar usr și SDK, fără Library/Developer)"
+[[ -d $FW/Testing.framework ]] && echo "  Testing.framework prezent în toolchain-ul izolat" || echo "  Testing.framework LIPSĂ"
+cp -R src/pkg3 pkg && ( cd pkg && r spm-test 900 $B/swift test --arch x86_64 -Xswiftc -F -Xswiftc $FW -Xlinker -F -Xlinker $FW -Xlinker -rpath -Xlinker $FW -Xlinker -rpath -Xlinker $TL; echo "P=$P F=$F" > "$W/pf" ); . "$W/pf" 2>/dev/null; tail -4 "$W/spm-test.log" | sed 's/^/    /'
+XC=""; for c in /Applications/Xcode-27*.app $(mdfind "kMDItemCFBundleIdentifier == 'com.apple.dt.Xcode'" 2>/dev/null | grep -v "/Volumes/"); do [[ -x $c/Contents/Developer/usr/bin/xcodebuild ]] && { XC=$c; break; }; done
+[[ -n $XC ]] || { echo "OPRIT: Xcode-ul real (cu xcodebuild) negăsit"; echo GG_C2_79=FAIL; exit 1; }
+export DEVELOPER_DIR=$XC/Contents/Developer; XB=$DEVELOPER_DIR/usr/bin/xcodebuild
+echo "== 2 xcodebuild: $XC ($( /usr/bin/lipo -archs $XB 2>/dev/null)) · $(to 300 $XB -version 2>&1 | tr '\n' ' ')"
+cd "$W/src/xproj"
+r xb-app-debug-x86_64 1800 $XB -project GGXApp.xcodeproj -target GGXApp -configuration Debug ARCHS=x86_64 SYMROOT=$W/xb/sym OBJROOT=$W/xb/obj build
+r xb-app-release-universal 2400 $XB -project GGXApp.xcodeproj -target GGXApp -configuration Release ARCHS="x86_64 arm64" ONLY_ACTIVE_ARCH=NO SYMROOT=$W/xb/sym OBJROOT=$W/xb/obj build
+(( F )) && grep -m5 -E "error:|fatal" $W/xb-app-*.log | cut -c1-200 | sed 's/^/    /'
+A=$W/xb/sym/Release/GGXApp.app; if [[ -x $A/Contents/MacOS/GGXApp ]]; then
+  echo "  felii: $(/usr/bin/lipo -archs $A/Contents/MacOS/GGXApp) · ISA Penryn x86_64: $(isa $A/Contents/MacOS/GGXApp)"
+  rm -f /tmp/ggapp-$USER.ok; r xb-app-open 120 open -W -n "$A"; echo "  fereastra: $(cat /tmp/ggapp-$USER.ok 2>/dev/null || echo lipsă)"; rm -f /tmp/ggapp-$USER.ok; fi
+cd "$W"; cp -R src/pkg3 xpkg && cd xpkg
+r xb-pkg-test 2400 $XB -scheme GGPkg -destination 'platform=macOS,arch=x86_64' -derivedDataPath $W/xb/dd test
+grep -E "Test run with|TEST (SUCCEEDED|FAILED)|error:" $W/xb-pkg-test.log | head -4 | cut -c1-200 | sed 's/^/    /'
+cd "$W"; unset DEVELOPER_DIR
+echo "== 3 rapoarte noi de cădere: $(find ~/Library/Logs/DiagnosticReports -newer "$W/src" -type f 2>/dev/null | sed 's|.*/||' | grep -iE 'GGXApp|xcodebuild|swift|GGPkg|xctest|XCBBuildService|clang|ld' | tr '\n' ' ')"
+[[ $(xcode-select -p 2>/dev/null) == "$XS0" ]] && echo "  xcode-select neschimbat: $XS0"
+cd ~ && rm -rf "${W:?}"; echo "curățat ~/Developer/GG-C2-79"
+echo "=== rezultat: PASS=$P FAIL=$F"; (( F == 0 )) && echo GG_C2_79=PASS || echo GG_C2_79=FAIL

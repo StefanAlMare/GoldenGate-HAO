@@ -1,0 +1,52 @@
+== 0 unelte: Apple clang version 21.0.0 (clang-2100.1.1.101); Apple Swift version 6.3.3; SDK 26.5; xcode-select /Library/Developer/CommandLineTools
+== 1 matrice
+  PASS c-x86_64                       rc=0      2s  
+  PASS cxx-x86_64                     rc=0      3s  
+  PASS objc-x86_64                    rc=0      2s  
+  PASS swift-x86_64                   rc=0     41s  
+  PASS app-x86_64                     rc=0     59s  
+  PASS c-arm64                        rc=0      1s  
+  PASS cxx-arm64                      rc=0      3s  
+  PASS objc-arm64                     rc=0      1s  
+  PASS swift-arm64                    rc=0    106s  
+  PASS app-arm64                      rc=0     58s  
+  PASS lipo-c                         rc=0      0s  
+  PASS lipo-cxx                       rc=0      0s  
+  PASS lipo-objc                      rc=0      0s  
+  PASS lipo-swift                     rc=0      1s  
+-- rulare
+  PASS run-c-x86_64                   rc=0      0s  
+  PASS run-c-arm64                    rc=0      0s  
+  PASS run-c-universal                rc=0      0s  
+  PASS run-cxx-x86_64                 rc=0      0s  
+  PASS run-cxx-arm64                  rc=0      1s  
+  PASS run-cxx-universal              rc=0      0s  
+  PASS run-objc-x86_64                rc=0      0s  
+  PASS run-objc-arm64                 rc=0      1s  
+  PASS run-objc-universal             rc=0      0s  
+  PASS run-swift-x86_64               rc=0      0s  
+  PASS run-swift-arm64                rc=0      1s  
+  PASS run-swift-universal            rc=0      0s  
+  PASS run-app-x86_64                 rc=0      6s  
+  FAIL run-app-arm64                  rc=1      1s  
+-- LTO (ld + libLTO din toolchain)
+  PASS lto-c-x86_64                   rc=0      1s  
+  PASS run-lto-c-x86_64               rc=0      0s  
+  PASS lto-cxx-universal              rc=0      7s  
+  PASS run-lto-cxx-universal          rc=0      0s  
+-- ISA Penryn (instrucțiuni interzise în felia x86_64; tzcnt exclus = rep bsf)
+  c-x86_64: 0
+  cxx-x86_64: 0
+  objc-x86_64: 0
+  swift-x86_64: 0
+  App-x86_64.app/Contents/MacOS/GGApp: 0
+  lto-c-x86_64: 0
+== 2 SwiftPM (toolchain izolat)
+  PASS spm-build-x86_64               rc=0     86s  
+  PASS spm-run                        rc=0      0s  
+  FAIL spm-test                       rc=1      7s  error: emit-module command failed with exit code 1 (use -v to see invocation)
+  FAIL spm-release-universal          rc=1      6s  error: xcbuild executable at '/Library/Developer/SharedFrameworks/XCBuild.framework/Versions/A/Support/xcbuild
+== 3 rapoarte noi de cădere: 
+curățat ~/Developer/GG-C2-Matrice
+=== rezultat: PASS=33 FAIL=3
+GG_C2_74=FAIL

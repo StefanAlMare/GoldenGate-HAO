@@ -1,0 +1,51 @@
+#!/bin/bash
+# GG-C2-81 r5 · xcodebuild pe proiect cu serviciul Swift Build 6.4.2 nativ Intel (construit pentru CORE2, ~/Developer/GG-C2-SWB) și compilatoarele native din toolchain-ul izolat (rulat ÎN GOLDEN ca utilizator, fără sudo), cu toolchain-ul izolat ~/Developer/GG-C2-TC (GG-C2-72), prin căi explicite.
+# Corectează GG-C2-68: limită pe tot grupul de procese (setpgrp + kill pe grup), ieșire nebufferată, raport scris pe măsură. Fără xcrun/xcode-select.
+# 5 familii (C, C++17, ObjC, Swift, AppKit .app) × x86_64 / arm64 / universal: compilare, rulare (x86_64 nativ, arm64 prin HAO), ISA Penryn a feliei x86_64;
+# LTO (clang -flto, ld + libLTO din toolchain); SwiftPM (build, run, test x86_64, release universal). xcodebuild nu e aici (folosește Xcode.app; pas separat).
+# Scrie doar în ~/Developer/GG-C2-81 (șters la final).
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin; TC=$HOME/Developer/GG-C2-TC/CommandLineTools; B=$TC/usr/bin; SDK=$TC/SDKs/MacOSX26.5.sdk; export SDKROOT=$SDK
+W=$HOME/Developer/GG-C2-81; S=$(cd "$(dirname "$0")" && pwd); rm -rf "${W:?}"; mkdir -p "$W"; cd "$W" || exit 1
+to(){ perl -e '$t=shift; $p=fork; if(!$p){setpgrp(0,0); exec @ARGV} $SIG{ALRM}=sub{kill -9,$p; exit 124}; alarm $t; waitpid $p,0; exit($?>>8)' "$@"; }
+P=0; F=0
+r(){ local n=$1 s=$2; shift 2; local t0=$(date +%s); to "$s" "$@" > "$W/$n.log" 2>&1; local rc=$?; local d=$(( $(date +%s)-t0 ))
+  if (( rc == 0 )); then P=$((P+1)); st=PASS; else F=$((F+1)); st=FAIL; fi
+  printf '  %-4s %-30s rc=%-3s %4ss  %s\n' "$st" "$n" "$rc" "$d" "$( (( rc )) && grep -m1 -iE 'error|fatal|undefined|killed|illegal' "$W/$n.log" | cut -c1-110)"; return $rc; }
+isa(){ $B/otool -arch x86_64 -tv "$1" 2>/dev/null | grep -ciE '\b(popcnt|crc32|pcmpestri|pcmpestrm|pcmpistri|pcmpistrm|pcmpgtq|lzcnt|andn|bextr|blsi|blsr|bzhi|pdep|pext|shlx|shrx|sarx|rorx|mulx|movbe|vzeroupper)\b|\sv[a-z0-9]+\s+%[xy]mm'; }
+[[ -x $B/clang && -d $SDK ]] || { echo "OPRIT: lipsește toolchain-ul izolat"; echo GG_C2_81=FAIL; exit 1; }
+SV=$HOME/Developer/GG-C2-SWB/SWBBuildServiceBundle; [[ -x $SV ]] || { echo "OPRIT: serviciul lipsește"; echo GG_C2_81=FAIL; exit 1; }
+cp -R "$S/src" "$W/src"; XS0=$(xcode-select -p 2>/dev/null)
+echo "== 0 serviciu: $(shasum -a 256 $SV | cut -c1-16) · felii $(/usr/bin/lipo -archs $SV) · ISA Penryn: $(isa $SV)"
+XC=""; # r3: căile cu spațiu („Application Support”) puse între ghilimele (r1/r2: rc=255 = exec eșuat pe cale despărțită). r2: ca pe MBP91 (GG-XCODE-REAL-LOCATION): xcodebuild din Terminal prin PROIECȚIA lansatorului; r1 prin Xcode-Real direct: -version gol, rc=255
+for c in "$HOME/Library/Application Support/GoldenGate/Xcode-Locations"/v1-*/Xcode.app "$HOME/Library/Application Support/GoldenGate/Xcode-Real"/Xcode-27*.app; do
+  v=$(DEVELOPER_DIR="$c/Contents/Developer" to 300 "$c/Contents/Developer/usr/bin/xcodebuild" -version 2>&1); rc=$?
+  echo "  încercare $c: rc=$rc $(echo "$v" | head -2 | tr '\n' ' ' | cut -c1-200)"
+  [[ $rc == 0 && $v == Xcode* ]] && { XC=$c; break; }; done
+[[ -n $XC ]] || { echo "OPRIT: Xcode-ul real negăsit"; echo GG_C2_81=FAIL; exit 1; }
+# r5: Xcode 27.2 vede doar SDK-ul lui (r4: macosx26.5 refuzat). SDK 27.2 cere Swift 6.4 → swiftc 6.4.2 swift.org (nativ x86_64, ~/Developer/GG-C2-SW642).
+# Linker: ld-ul CLT al lui Golden dacă are felie x86_64 (pe MBP91 ld-27106.1 universal), altfel ld-ul Xcode (arm64, prin HAO). Clang 26.6 nativ compilează C/ObjC.
+export DEVELOPER_DIR="$XC/Contents/Developer" SWBBUILDSERVICE_PATH="$SV" XCBBUILDSERVICE_PATH="$SV"; XB="$DEVELOPER_DIR/usr/bin/xcodebuild"
+SW=$HOME/Developer/GG-C2-SW642/usr/bin/swiftc; [[ -x $SW ]] || { echo "OPRIT: Swift 6.4.2 lipsește"; echo GG_C2_81=FAIL; exit 1; }
+echo "  swiftc: $(to 120 $SW --version 2>&1 | head -1)"
+LDP=""; for l in /Library/Developer/CommandLineTools/usr/bin/ld "$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld"; do
+  a=$(/usr/bin/lipo -archs "$l" 2>/dev/null); echo "  ld $l: felii ${a:-?} · $(to 120 "$l" -v 2>&1 | head -1 | cut -c1-60)"
+  [[ -z $LDP && $a == *x86_64* ]] && LDP=$l; done
+[[ -n $LDP ]] || LDP="$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld"; echo "  linker ales: $LDP"
+echo "  SDK-uri: $(to 300 "$XB" -showsdks 2>&1 | grep -o -- '-sdk macosx[0-9.]*' | sort -u | tr '\n' ' ')"
+N=(SDKROOT=macosx CC=$B/clang CPLUSPLUS=$B/clang++ LD=$B/clang LDPLUSPLUS=$B/clang++ "OTHER_LDFLAGS=--ld-path=$LDP" SWIFT_EXEC=$SW COMPILER_INDEX_STORE_ENABLE=NO)
+cd "$W/src/xproj"
+( while sleep 2; do pgrep -f "GG-C2-SWB/SWBBuildServiceBundle" >/dev/null && { echo x > "$W/sv-seen"; break; }; done ) & OB=$!
+r xb-app-debug-x86_64 2400 "$XB" -project GGXApp.xcodeproj -target GGXApp -configuration Debug ARCHS=x86_64 SYMROOT=$W/xb/sym OBJROOT=$W/xb/obj "${N[@]}" build
+r xb-app-release-universal 2400 "$XB" -project GGXApp.xcodeproj -target GGXApp -configuration Release ARCHS="x86_64 arm64" ONLY_ACTIVE_ARCH=NO SYMROOT=$W/xb/sym OBJROOT=$W/xb/obj "${N[@]}" build
+kill $OB 2>/dev/null; [[ -f $W/sv-seen ]] && echo "  serviciul nativ GG-C2-SWB observat în timpul build-ului" || echo "  serviciul nativ NU a fost observat"
+(( F )) && grep -h -m6 -E "error:|Fatal|crashed" $W/xb-app-*.log | cut -c1-220 | sed 's/^/    /'
+A=$W/xb/sym/Release/GGXApp.app; if [[ -x $A/Contents/MacOS/GGXApp ]]; then
+  echo "  felii: $(/usr/bin/lipo -archs $A/Contents/MacOS/GGXApp) · ISA Penryn x86_64: $(isa $A/Contents/MacOS/GGXApp)"
+  rm -f /tmp/ggapp-$USER.ok; r xb-app-open 120 open -W -n "$A"; echo "  fereastra: $(cat /tmp/ggapp-$USER.ok 2>/dev/null || echo lipsă)"; rm -f /tmp/ggapp-$USER.ok; fi
+echo "== 2 (informativ, limitare cunoscută și pe MBP91) xcodebuild pe pachet SwiftPM"
+cd "$W"; cp -R src/pkg3 xpkg && cd xpkg; to 1200 "$XB" -scheme GGPkg -destination 'platform=macOS,arch=x86_64' -derivedDataPath $W/xb/dd test > $W/xb-pkg.log 2>&1; echo "  rc=$? $(grep -m1 -E 'TEST SUCCEEDED|unableToFind|error:' $W/xb-pkg.log | cut -c1-160)"
+cd "$W"; unset DEVELOPER_DIR SWBBUILDSERVICE_PATH XCBBUILDSERVICE_PATH
+echo "== 3 rapoarte noi de cădere: $(find ~/Library/Logs/DiagnosticReports -newer "$W/src" -type f 2>/dev/null | sed 's|.*/||' | grep -iE 'GGXApp|xcodebuild|swift|SWBBuild|XCBBuild|clang|ld' | tr '\n' ' ')"
+[[ $(xcode-select -p 2>/dev/null) == "$XS0" ]] && echo "  xcode-select neschimbat: $XS0"
+cd ~ && rm -rf "${W:?}"; echo "curățat ~/Developer/GG-C2-81 (serviciul rămâne în ~/Developer/GG-C2-SWB ca unealtă izolată)"
+echo "=== rezultat: PASS=$P FAIL=$F"; (( F == 0 )) && echo GG_C2_81=PASS || echo GG_C2_81=FAIL
