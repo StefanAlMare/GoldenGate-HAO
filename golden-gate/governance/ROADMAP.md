@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Roadmap and evidence gates
 
+> **Binding operational addendum — GG-PUB-1.0 (2026-12-11):** apply the [publication policy](PUBLICATION-POLICY.md) and its persistent publication state before every handover or publication. Chief Architect directs architecture, routing and owner-approved visual/editorial changes and independently audits publication. Current Golden alone coordinates and directly invokes Work when justified, and remains the sole operational publisher. Only the sender explicitly designated for each batch forwards it. Work cannot design, edit protected presentation autonomously, run Claude technical development or self-approve. This decision supersedes conflicting older operational role/routing instructions, not GG-ARCH-2.3, E0 or authorization boundaries.
+
 [Română](ROADMAP.ro.md) · [GG-ARCH-2.3](ARCHITECTURE.md) · [Agent instructions](../../AGENTS.md)
 
 **Baseline, 2026-11-30:** public hardware evidence through Build C (2026-11-25) on MacBookPro9,1: desktop/restart, toolchain x86_64, ARM64/Universal 2 compilation, 15/173 active MacPorts inventory, Weather launch and main map, and battery/sound icon orientation. See [Build C](../build-c/README.md), [chronology](../build-c/CHRONOLOGY.md), [engineering evidence](../ENGINEERING.md). The small weather map, Wi-Fi/Bluetooth icons, some graphics/storage and Control Center paths remain open in that record. Later experimental builds require their own evidence; no claim of validated universal installation or OTA.

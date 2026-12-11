@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Instrucțiuni pentru agenți și contributori
 
+> **Addendum operațional obligatoriu — GG-PUB-1.0 (11.12.2026):** aplică [politica publicării](golden-gate/governance/PUBLICATION-POLICY.ro.md) și starea persistentă înaintea fiecărui handover sau publicări. Proiectantul șef conduce arhitectura, rutarea și schimbările vizuale/editoriale aprobate de proprietar și auditează independent publicarea. Numai Current Golden coordonează și invocă direct Work când este justificat și rămâne unicul publicator operațional. Numai expeditorul desemnat explicit per batch îl transmite. Work nu proiectează, nu editează autonom prezentarea protejată, nu execută dezvoltarea tehnică Claude și nu se autoaprobă. Decizia prevalează asupra rolurilor/rutării operaționale vechi incompatibile, nu asupra GG-ARCH-2.3, E0 sau limitelor de autorizare.
+
 **Contract în vigoare: GG-ARCH-2.3 (2026-12-02), cu păstrarea regulii permanente E0.** [English](AGENTS.md)
 
 Domeniu: întreaga activitate a proiectului, inclusiv conversații ChatGPT, Work, Codex, contributori umani și ramuri experimentale. Acest fișier este punctul de intrare; [contractul de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) sunt lecturi obligatorii.

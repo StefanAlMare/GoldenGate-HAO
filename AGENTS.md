@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Agent and contributor instructions
 
+> **Binding operational addendum — GG-PUB-1.0 (2026-12-11):** apply the [publication policy](golden-gate/governance/PUBLICATION-POLICY.md) and its persistent publication state before every handover or publication. Chief Architect directs architecture, routing and owner-approved visual/editorial changes and independently audits publication. Current Golden alone coordinates and directly invokes Work when justified, and remains the sole operational publisher. Only the sender explicitly designated for each batch forwards it. Work cannot design, edit protected presentation autonomously, run Claude technical development or self-approve. This decision supersedes conflicting older operational role/routing instructions, not GG-ARCH-2.3, E0 or authorization boundaries.
+
 **Effective contract: GG-ARCH-2.3 (2026-12-02), retaining the permanent E0 rule.** [Română](AGENTS.ro.md)
 
 Scope: all project work, including ChatGPT conversations, Work, Codex, human contributors and experimental branches. This file is the entry point; the normative [architecture contract](golden-gate/governance/ARCHITECTURE.md) and [roadmap](golden-gate/governance/ROADMAP.md) are mandatory companion reads.

@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Architecture contract
 
+> **Binding operational addendum — GG-PUB-1.0 (2026-12-11):** apply the [publication policy](PUBLICATION-POLICY.md) and its persistent publication state before every handover or publication. Chief Architect directs architecture, routing and owner-approved visual/editorial changes and independently audits publication. Current Golden alone coordinates and directly invokes Work when justified, and remains the sole operational publisher. Only the sender explicitly designated for each batch forwards it. Work cannot design, edit protected presentation autonomously, run Claude technical development or self-approve. This decision supersedes conflicting older operational role/routing instructions, not GG-ARCH-2.3, E0 or authorization boundaries.
+
 **GG-ARCH-2.3 · effective 2026-12-02 · E0 rule retained** · [Română](ARCHITECTURE.ro.md) · [Agent entry point](../../AGENTS.md) · [Roadmap](ROADMAP.md)
 
 This is the normative design and working contract for the independent Golden Gate adaptation of lythka's HAO. Universal means capability-based support developed and tested across Intel hardware, not an assertion that all Intel systems already work.

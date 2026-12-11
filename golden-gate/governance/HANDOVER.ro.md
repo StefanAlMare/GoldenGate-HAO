@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Șablon checkpoint / handover
 
+> **Addendum operațional obligatoriu — GG-PUB-1.0 (11.12.2026):** aplică [politica publicării](PUBLICATION-POLICY.ro.md) și starea persistentă înaintea fiecărui handover sau publicări. Proiectantul șef conduce arhitectura, rutarea și schimbările vizuale/editoriale aprobate de proprietar și auditează independent publicarea. Numai Current Golden coordonează și invocă direct Work când este justificat și rămâne unicul publicator operațional. Numai expeditorul desemnat explicit per batch îl transmite. Work nu proiectează, nu editează autonom prezentarea protejată, nu execută dezvoltarea tehnică Claude și nu se autoaprobă. Decizia prevalează asupra rolurilor/rutării operaționale vechi incompatibile, nu asupra GG-ARCH-2.3, E0 sau limitelor de autorizare.
+
 [English](HANDOVER.md) · [Arhitectură](ARCHITECTURE.ro.md) · [Foaie de parcurs](ROADMAP.ro.md)
 
 Utilizează după fiecare sarcină semnificativă, înainte de schimbarea sesiunii sau începerea implementării. Un checkpoint autorizat poate fi publicat în repository ca înregistrare bilingvă, datată; jurnalele private și intrările proprietare rămân în afara repository-ului public. Nu marca șablonul în sine drept rezultat.

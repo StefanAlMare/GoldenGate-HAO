@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Foaie de parcurs și criterii de validare
 
+> **Addendum operațional obligatoriu — GG-PUB-1.0 (11.12.2026):** aplică [politica publicării](PUBLICATION-POLICY.ro.md) și starea persistentă înaintea fiecărui handover sau publicări. Proiectantul șef conduce arhitectura, rutarea și schimbările vizuale/editoriale aprobate de proprietar și auditează independent publicarea. Numai Current Golden coordonează și invocă direct Work când este justificat și rămâne unicul publicator operațional. Numai expeditorul desemnat explicit per batch îl transmite. Work nu proiectează, nu editează autonom prezentarea protejată, nu execută dezvoltarea tehnică Claude și nu se autoaprobă. Decizia prevalează asupra rolurilor/rutării operaționale vechi incompatibile, nu asupra GG-ARCH-2.3, E0 sau limitelor de autorizare.
+
 [English](ROADMAP.md) · [GG-ARCH-2.3](ARCHITECTURE.ro.md) · [Instrucțiuni agenți](../../AGENTS.ro.md)
 
 **Referință, 2026-11-30:** dovezi hardware publice până la Build C (2026-11-25) pe MacBookPro9,1: desktop/restart, toolchain x86_64, compilare ARM64/Universal 2, inventar MacPorts 15/173 active, pornirea Vremea și harta mare, orientarea iconurilor baterie/sunet. Vezi [Build C](../build-c/README.ro.md), [cronologia](../build-c/CHRONOLOGY.ro.md), [dosarul tehnic](../ENGINEERING.ro.md). Mini-harta Vremea, iconurile Wi-Fi/Bluetooth, unele căi grafice/de stocare și Control Center rămân deschise în documentația respectivă. Build-urile experimentale ulterioare necesită propriile dovezi; fără afirmație de instalare universală sau OTA validate.

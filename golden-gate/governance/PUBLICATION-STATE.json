@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "policy": "GG-PUB-1.0",
+  "scope": "publication coordination only; physical status resides in existing registers",
+  "policy_status": "STAGED_FOR_CURRENT_GOLDEN_ACTIVATION",
+  "observed_default_head_at_preparation": "f8689bf2bff15e87a022cb9ff85b677018ea073e",
+  "source_of_technical_truth": [
+    "../source-closure/ACTIVE-BASELINES.json",
+    "../source-closure/SOURCE-CLOSURE.json",
+    "ISSUES.json"
+  ],
+  "direct_work_role": "CURRENT_GOLDEN",
+  "sole_publisher": "CURRENT_GOLDEN",
+  "chief_auditor": "CHIEF_ARCHITECT",
+  "inflight_publication_id": "GG-MBP91-R8-S8",
+  "publications": [
+    {
+      "id": "GG-MBP91-R8-S8",
+      "platform": "MBP9,1",
+      "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+      "core2_forward": false,
+      "status": "QUEUED",
+      "inputs": [
+        {
+          "name": "GG-HANDOVER-CHATGPT-R8-MBP91.zip",
+          "batch_id": "20261211T162309Z-dvd533eeec-94b9a544",
+          "sha256": "14f13dbb15dbd9e730a9dce53bfec79657986fca6b05570e92a4c5d722edc164",
+          "bytes": 16546146
+        },
+        {
+          "name": "GG-HANDOVER-CHATGPT-R8-SUPLIMENT-R1.zip",
+          "batch_id": "20261211T163738Z-dvd533eeec-7c38c07c",
+          "sha256": "eae004c5dd2c399c26001a54b37bd3ca1fbf33f3ec60c512e4304188be4af83f",
+          "bytes": 1409710
+        }
+      ],
+      "previous_work": {
+        "reported_prepared_tree_additions": 72,
+        "tree_sha": null,
+        "candidate_commit": null,
+        "note": "Prior Current Golden reports prepared unpublished source tree; retrieve exact reference if available; do not infer publication or redo verified recovery."
+      },
+      "physical_checkpoint_reference": "S8/L6; R8 plus supplement; no baseline promotion in governance change",
+      "receipt": null,
+      "independent_audit": null,
+      "next_action": "Recover and preserve prepared tree; reconcile onto actual HEAD with owner-approved governance, publish eligible technical delta; protected presentation only with approved exact grant."
+    }
+  ],
+  "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs."
+}
