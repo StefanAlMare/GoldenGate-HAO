@@ -2,7 +2,7 @@
 
 [English](BUILD-GUIDE.md) · [Acasă](../README.ro.md)
 
-[Construirea și verificarea artefactelor MBP9,1 S8](build-e/s8-source/STATUS.ro.md#fișiere-și-verificare)
+[Construirea și verificarea artefactelor MBP9,1 S8](build-e/s8-source/STATUS.ro.md#fișiere-și-verificare) · [Reproducerea offline a scripturilor S9 MBP9,1](build-e/s9-source/BUILD.ro.md)
 
 Acesta este ghidul de intrare pentru oricine dorește să înțeleagă și să compileze componentele proiectului, inclusiv fără experiență anterioară cu HAO. Compilarea produce fișiere într-un director nou; nu instalează macOS, nu modifică EFI și nu demonstrează funcționarea pe hardware. Etapele istorice rămân documentate chiar dacă nu au un kit complet.
 

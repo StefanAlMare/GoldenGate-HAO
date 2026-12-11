@@ -15,7 +15,10 @@ Obiectivul este **un singur ciclu de instalare, actualizare și reparare bazat p
 | Coexistență Tahoe | Grup System/Data Golden Gate separat în containerul autorizat existent; protejează Tahoe și auxiliarele comune | Necalificată fizic |
 | Verificare și recuperare | Validare înaintea primei porniri normale; păstrează System/Data/Preboot recuperabile și recuperare independentă | Referințe R4 delimitate; recuperare integrală deschisă |
 | Actualizare HAO | Descoperă versiunile reale, reconciliază rețetele și dependențele; regenerează doar artefactele afectate | Actualizare runtime R3 delimitată; recuperare completă deschisă |
-| Actualizare macOS | Păstrează datele, aplică HAO înaintea primei porniri normale; validează două build-uri reale și rollback | Cercetare; Software Update/OTA nativ nevalidat |
+| Upgrade macOS manual | Păstrează datele, aplică HAO înaintea primei porniri normale; validează două build-uri reale și revenirea | Cercetare; probele pe două build-uri și revenirea rămân deschise |
+| OTA nativ macOS | Software Update nativ, cu calificarea separată a tranziției și a recuperării | Nevalidat |
+
+Proveniența pentru `stub-identities`, `trusted-cdhashes` și `install.json` rămâne deschisă în Install, Update și Repair. Trebuie documentate producătorul, versiunile, intrările exacte, regenerarea și verificarea rezultatului. Dovezile despre hash-urile instalate nu închid proveniența de generare. [Registrul surselor](../source-closure/SOURCE-CLOSURE.json).
 
 Punctul de plecare este constructorul existent. Adaugă destinația grup de volume APFS alături de imagine și disc integral; nu șterge și nu repartitiona containerul comun. Rezolvă System/Data după identitatea grupului APFS, delimitează modificările Preboot la destinație, păstrează payloadurile Apple/OCLP/PSP originale și nu aplica automat EFI. Validează ordinea planului pentru fiecare combinație hardware/build suportată, cu un test negativ înaintea oricărei scrieri.
 

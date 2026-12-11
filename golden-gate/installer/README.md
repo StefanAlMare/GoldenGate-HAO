@@ -15,7 +15,10 @@ The objective is a **single hardware-driven installer, update and repair lifecyc
 | Coexist with Tahoe | Create separate Golden Gate System/Data group inside an authorized existing container; preserve the Tahoe group and shared auxiliaries | Not physically qualified |
 | Verify and recover | Validate before first normal boot; retain recoverable System/Data/Preboot and independently usable recovery | Scoped R4 recovery references, full recovery gate open |
 | Update HAO | Discover actual versions, reconcile recipes and derived dependencies; regenerate only affected artifacts | Scoped R3 runtime update; complete recovery still open |
-| Update macOS | Preserve data, apply HAO before first normal boot of the candidate system; validate two actual builds and rollback | Research; native Software Update/OTA unvalidated |
+| Manual macOS upgrade | Preserve data, apply HAO before first normal boot of the candidate system and qualify two real builds and rollback | Research; testing across two builds and rollback remain open |
+| Native macOS OTA | Qualify the Software Update transition and recovery separately | Unvalidated |
+
+Generation provenance remains open for `stub-identities`, `trusted-cdhashes` and `install.json` across Install, Update and Repair. Record the producer, versions, exact inputs, regeneration and output checks. Installed-file hashes establish the readback evidence. [Source closure register](../source-closure/SOURCE-CLOSURE.json).
 
 The existing assembler is the starting point. Add an APFS-volume-group destination alongside image and whole-disk targets; do not erase or repartition a shared container. Resolve System/Data by APFS group identity, scope Preboot changes to the target, preserve genuine Apple/OCLP/PSP payloads and never deploy EFI automatically. Validate plan ordering for each supported hardware/build combination, including a negative test before any write.
 

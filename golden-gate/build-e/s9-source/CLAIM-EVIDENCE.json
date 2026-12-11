@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "publication_id": "GG-MBP91-DOVEZI-R1",
+  "archive": {
+    "name": "GG-HANDOVER-CHATGPT-DOVEZI-R1.zip",
+    "bytes": 19001511,
+    "sha256": "e4fb63d98806b84e71721ca5424b567f8f0a353a3e11a95b4cff3653d9c2119a"
+  },
+  "claims": [
+    {
+      "claim": "S9_SELFTEST_AND_APPLY",
+      "status": "VERIFIED_SOURCE_RECEIPTS",
+      "evidence": [
+        {
+          "member": "tranzactie-S9/Snap-S9--selftest-20261211-202733.txt",
+          "sha256": "c414e96f4463492254c82840fe3c33ece8b18e9b70bdff4e79928771db8bba81"
+        },
+        {
+          "member": "tranzactie-S9/Snap-S9--preflight-20261211-202737.txt",
+          "sha256": "1d57edff6a820a7f70ec06d1d4f3b706fc5a573d51fb3ca538219d87fba2b4fc"
+        },
+        {
+          "member": "tranzactie-S9/Snap-S9--apply-20261211-202933.txt",
+          "sha256": "6c02d8f7b5d7836d71e49f919a73e9e48fb8a42a86ba8351fa3c3dd31dbb9783"
+        },
+        {
+          "member": "tranzactie-S9/tranzactie-20261211-202933/GG-S9-tranzactie.json",
+          "sha256": "7368ef6a4b30a9dfddf474e6b181027621b1fe616c8af03d66fac50d953e9053"
+        }
+      ],
+      "public_scope": "S9 C717523B selected for boot. Actual post-boot state requires Dupa-S9; EFI listed NOT_VERIFIED in transaction."
+    },
+    {
+      "claim": "S9_MODULE_IDENTITIES",
+      "status": "VERIFIED_TRANSACTION_SHA256",
+      "evidence": [
+        {
+          "member": "tranzactie-S9/tranzactie-20261211-202933/GG-S9-tranzactie.json",
+          "sha256": "7368ef6a4b30a9dfddf474e6b181027621b1fe616c8af03d66fac50d953e9053"
+        }
+      ],
+      "public_scope": "K1m and r5i staged; L6 retained. Binary bytes for K1m and r5i and exact build sources await Delta S9 R1."
+    },
+    {
+      "claim": "ISS_070_MENU_GUARD_ISOLATED",
+      "status": "VERIFIED_SOURCE_RECEIPTS",
+      "evidence": [
+        {
+          "member": "dovezi-garda-ISS070/mt-guard.txt",
+          "sha256": "b702a4265daa92b6cbb0709b0f18d390a2f6713b5120181d7425dda40796693a"
+        },
+        {
+          "member": "dovezi-garda-ISS070/mt-control.txt",
+          "sha256": "c83f64600832c15b06834a9de370acdc7be5a283b89e1da3803996240dfea2a5"
+        }
+      ],
+      "public_scope": "5/5 guarded probes passed; 3/3 expected hangs in the unguarded controls. Physical acceptance pending original post-boot receipt."
+    },
+    {
+      "claim": "S9_SCRIPT_GENERATION",
+      "status": "REPRODUCED_OFFLINE",
+      "evidence": [
+        {
+          "member": "generatoare-S9/mk9b.py",
+          "sha256": "f72141ad0e68b4de13c24ab2b68fa6dac250f09ab0c46d171623bc837cd42641"
+        },
+        {
+          "member": "generatoare-S9/mk_dupa9b.py",
+          "sha256": "c44bc5f99c83ac7d6e5147c6089676a6c5ceffe0a0c90f4eae9dd8812b9f8e56"
+        },
+        {
+          "member": "00-INDEX.md",
+          "sha256": "3396604d5a253a3d182c8e17606de989576852ce28e682535f8cdae8104ce910"
+        }
+      ],
+      "public_files": [
+        "generators/mk9b.py",
+        "generators/mk_dupa9b.py",
+        "BUILD.md",
+        "BUILD.ro.md"
+      ]
+    },
+    {
+      "claim": "S9_AIRDROP_TEST_FIXTURES",
+      "status": "FIXTURE_BYTES_VERIFIED",
+      "evidence": [
+        {
+          "member": "airdrop-S9/GG-AirDrop-iMac-20261211-204712.bin",
+          "sha256": "8d7f45d8fbaa95c99c6717263342af327353e10c099d4f90c7d8a17a397a6657"
+        },
+        {
+          "member": "airdrop-S9/GG-AirDrop-MacBook-20261211-204712.bin",
+          "sha256": "81048e7b73c2aee30061dbc0553c35b92d2d6735175d9fc0ea168c3d867758c8"
+        }
+      ],
+      "public_scope": "Two 3145728-byte synthetic inputs matched the archive manifest. Transfer and receiver readback await Dupa-S9."
+    },
+    {
+      "claim": "S9_POST_BOOT_52_0_0_AND_ISS_070",
+      "status": "INDEXED_PENDING_ORIGINAL",
+      "evidence": [
+        {
+          "member": "00-INDEX.md",
+          "sha256": "3396604d5a253a3d182c8e17606de989576852ce28e682535f8cdae8104ce910"
+        }
+      ],
+      "required": [
+        "1-acceptanta-S9/Dupa-S9-20261211-204712.txt",
+        "1-acceptanta-S9/S9-diag-20261211-204712/garda-meniuri.txt",
+        "1-acceptanta-S9/S9-diag-20261211-204712/meniuri.txt"
+      ]
+    },
+    {
+      "claim": "S9_JETSAM_ISS_053_071",
+      "status": "INDEXED_PENDING_ORIGINAL",
+      "evidence": [
+        {
+          "member": "00-INDEX.md",
+          "sha256": "3396604d5a253a3d182c8e17606de989576852ce28e682535f8cdae8104ce910"
+        }
+      ],
+      "required": [
+        "S9 Dupa-S9 post-boot receipt",
+        "Sanitized kernel-mem.txt and findmy-fereastra.txt extracts"
+      ],
+      "public_scope": "Location logs excluded."
+    },
+    {
+      "claim": "S9_COUNTED_RECIPES_53",
+      "status": "INDEXED_PENDING_CANONICAL_REGISTRY",
+      "evidence": [
+        {
+          "member": "numaratoare-53.txt",
+          "sha256": "ef03dbe856fff3388f28639e47756d0b3c66138d51fc8cc005bbf43b4910afdd"
+        },
+        {
+          "member": "00-INDEX.md",
+          "sha256": "3396604d5a253a3d182c8e17606de989576852ce28e682535f8cdae8104ce910"
+        }
+      ],
+      "required": [
+        "4-registru/GG-PATCH-REGISTRY-R1.json SHA-256 prefix 27f66542"
+      ],
+      "public_scope": "Export reports 70 total and 53 counted, including distinct FAT and NTFS. Retain the verified S8 count of 51 until comparing the underlying registry."
+    },
+    {
+      "claim": "L7_REJECTED",
+      "status": "VERIFIED_SOURCE_RECEIPT",
+      "evidence": [
+        {
+          "member": "L7/L7-candidat.txt",
+          "sha256": "68b9d82bd1714d197349cd69a48f49f12055ddd8eb9aea0c981b9603f8ccf1b6"
+        },
+        {
+          "member": "L7/L7-Construire-20261211-190257.txt",
+          "sha256": "7335b565b6560819a6c372ee57de2c24cf801f94e66d43084f707cfb207100d1"
+        }
+      ],
+      "public_scope": "42 PASS / 4 FAIL / 3 INFO. GENRES-BARE removal caused four divergences. L7 not installed."
+    },
+    {
+      "claim": "S9_ROLLBACK_S8",
+      "status": "PLAN_RECORDED_EXECUTION_PENDING",
+      "evidence": [
+        {
+          "member": "tranzactie-S9/tranzactie-20261211-202933/GG-S9-tranzactie.json",
+          "sha256": "7368ef6a4b30a9dfddf474e6b181027621b1fe616c8af03d66fac50d953e9053"
+        }
+      ],
+      "required": [
+        "S8-content rollback receipt with selected and booted snapshot, loaded hashes and functional check"
+      ],
+      "public_files": [
+        "../s8-source/artifacts/INDEX.json"
+      ]
+    },
+    {
+      "claim": "R8_R5H_BUILD",
+      "status": "VERIFIED_ARCHIVED_BUILD_RECEIPT",
+      "evidence": [
+        {
+          "member": "proveniență-R8/S4-Identitate-20261210-203528.txt",
+          "sha256": "2de97e01ed80bb4323216a4636adf8ad2b2debf18f4c56039e80777f117789ba"
+        }
+      ],
+      "public_files": [
+        "../s8-source/artifacts/INDEX.json",
+        "../s8-source/RECONSTRUIRE/10-construire/identitate-r5h/GG-S4-Identitate.command"
+      ]
+    },
+    {
+      "claim": "R8_S4_ADAPTER_BUILD",
+      "status": "VERIFIED_ARCHIVED_BUILD_RECEIPT",
+      "evidence": [
+        {
+          "member": "proveniență-R8/S4-Privat-20261210-203228/raport.txt",
+          "sha256": "158a7f044feb5efad2674bd29216d01ccbae70ebc27588f58fdb23287b16b184"
+        }
+      ],
+      "public_files": [
+        "../s8-source/artifacts/INDEX.json",
+        "../s8-source/RECONSTRUIRE/10-construire/adaptor-S4/GG-S4-Privat.command"
+      ]
+    },
+    {
+      "claim": "R8_CARRIED_R4_INGRESS",
+      "status": "VERIFIED_ARCHIVED_BUILD_RECEIPT",
+      "evidence": [
+        {
+          "member": "proveniență-R8/Raport-R4-K1f-bc-20261207-234953.txt",
+          "sha256": "1609f9c1f099855bf0f4e8250d0e48e8de412090a8f6066510e685dd0f1099d4"
+        }
+      ],
+      "public_files": [
+        "../s8-source/RECONSTRUIRE/10-construire/ingress-R4/GG-R4-K1f-bc.command"
+      ],
+      "public_scope": "Ingress build recorded. R4 texture test contained NVIDIA MSAA failure (21 PASS/1 FAIL); preserve historical scope."
+    }
+  ]
+}

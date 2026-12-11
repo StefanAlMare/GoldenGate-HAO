@@ -3,11 +3,15 @@
 [Cum construiești sursele](../BUILD-GUIDE.ro.md) — instrucțiuni, intrări, ieșiri, verificare și limite.
 
 
-**10 decembrie 2026 · MBP9,1 · 26B131 · S3 CC484768 / K1g 46BA8228**
+**11 decembrie 2026 · MBP9,1 · 26B131**
 
 [English](README.md) · [Cronologie](CHRONOLOGY.ro.md) · [Registru](../governance/ISSUES.ro.md) · [Acasă](../../README.ro.md)
 
 ## Checkpoint curent
+
+**S8 77A5E856** este ultimul checkpoint cu bon fizic verificat, 43 PASS / 1 FAIL la Finder GG-ISS-070. Vremea și recepția AirDrop au trecut. **S9 C717523B** a fost selectat pentru pornire printr-o tranzacție APPLY PASS. Bonul S9 după pornire și registrul S9 rămân de verificat. [Starea S8](s8-source/STATUS.ro.md) · [Starea și matricea dovezilor S9](s9-source/STATUS.ro.md)
+
+## Checkpoint istoric S3 / K1g — 10 decembrie
 
 S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indicatorul verde al camerei recuperate; zero căderi compilator Metal, WindowServer sau WallpaperAgent în fereastra observată. Finder Rețea a reapărut fără patch dedicat. K1g instalat, neacceptat: fundalul dinamic Vremea lipsește la 17:15; blocaj raportat în metadatele compilatorului GeForce. Șapte manifeste A1 verificate; sursele R1 încă de integrat. USDZ rămâne blocat de limita hardware Placement heap GT 650M; AirDrop, verificările punctuale de autentificare/servicii și recuperarea coerentă rămân deschise.
 

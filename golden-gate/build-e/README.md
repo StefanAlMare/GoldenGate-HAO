@@ -3,11 +3,15 @@
 [How to build the sources](../BUILD-GUIDE.md) — instructions, inputs, outputs, verification and limits.
 
 
-**10 December 2026 · MBP9,1 · 26B131 · S3 CC484768 / K1g 46BA8228**
+**11 December 2026 · MBP9,1 · 26B131**
 
 [Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Home](../../README.md)
 
 ## Current checkpoint
+
+**S8 77A5E856** is the latest checkpoint with a verified physical receipt, 43 PASS / 1 FAIL for Finder GG-ISS-070. Weather and AirDrop receive passed. The apply transaction selected **S9 C717523B** for boot and reported APPLY PASS. The S9 post-boot receipt and canonical registry remain pending. [S8 status](s8-source/STATUS.md) · [S9 status and evidence matrix](s9-source/STATUS.md)
+
+## Historical S3 / K1g checkpoint — 10 December
 
 S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g installed, not accepted: dynamic Weather background missing at 17:15; GeForce compiler metadata blocker reported. Seven A1 manifests verified; R1 source payload still pending. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open.
 

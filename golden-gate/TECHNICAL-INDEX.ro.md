@@ -4,6 +4,8 @@
 
 Acest index separă dosarele detaliate de inginerie de prezentarea publică. Experimentele istorice rămân distincte de dovezile fizice actuale. Registrul viu este sursa canonică pentru problemele tehnice deschise și închise; numărătoarea lor nu reprezintă un procent general al compatibilității macOS.
 
+[MBP9,1 S8 · acceptanță fizică și artefacte](build-e/s8-source/STATUS.ro.md) · [MBP9,1 S9 · aplicare și dovezi](build-e/s9-source/STATUS.ro.md) · [Core 2 · starea proprie](core2/README.ro.md)
+
 ## Dezvoltare și dovezi
 
 | Dosar | Conținut |
@@ -44,6 +46,10 @@ Registrul păstrează ID-urile stabile, dependențele, prioritățile, dovezile 
 | [Șablon handover](governance/HANDOVER.ro.md) | Bonuri, delta problemelor și curățare |
 | [Cercetare externă](governance/EXTERNAL-RESEARCH.ro.md) | Referințe sursă datate, proveniență și criterii de licențiere |
 | [Notificări terțe](LEGAL.ro.md) | Atribuire și licențe |
+
+### Traseul Core 2
+
+Proiectantul șef predă materialele către Installer Core2. Installer Core2 întoarce răspunsul tehnic proiectantului șef, care îl predă lui Alexandru. Alexandru este expeditorul către Claude. Pentru publicare, proiectantul șef desemnează un singur expeditor către Current Golden, care administrează registrul și coada unică. Core2 nu retransmite batch-urile MBP9,1. [Registrul publicării](governance/PUBLICATION-STATE.json).
 
 ## Prezentări conservate
 

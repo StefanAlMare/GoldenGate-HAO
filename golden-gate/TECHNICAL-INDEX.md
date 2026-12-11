@@ -4,6 +4,8 @@
 
 This index separates detailed engineering records from the public introduction. Historical experiments and current physical evidence remain distinct. The live issue register is the canonical source for open and closed technical issues; no count is a general macOS compatibility percentage.
 
+[MBP9,1 S8 · physical acceptance and artifacts](build-e/s8-source/STATUS.md) · [MBP9,1 S9 · apply and evidence](build-e/s9-source/STATUS.md) · [Core 2 · platform status](core2/README.md)
+
 ## Development and evidence
 
 | Dossier | Contents |
@@ -44,6 +46,10 @@ The register retains stable issue IDs, dependencies, priority, evidence and vali
 | [Handover template](governance/HANDOVER.md) | Receipts, issue deltas and cleanup |
 | [External research](governance/EXTERNAL-RESEARCH.md) | Dated source references, provenance and license gates |
 | [Third-party notices](../NOTICE.md) | Attribution and licenses |
+
+### Core 2 routing
+
+The Chief Architect hands materials to Installer Core2. Installer Core2 returns the technical response to the Chief Architect, who hands it to Alexandru. Alexandru forwards it to Claude. For publication, the Chief Architect designates one sender to Current Golden, which maintains the single queue and publication register. Core2 does not forward MBP9,1 batches. [Publication register](governance/PUBLICATION-STATE.json).
 
 ## Preserved presentations
 
