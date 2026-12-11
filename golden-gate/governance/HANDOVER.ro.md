@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Șablon checkpoint / handover
 
-> **Addendum operațional obligatoriu — GG-PUB-1.0 (11.12.2026):** aplică [politica publicării](PUBLICATION-POLICY.ro.md) și starea persistentă înaintea fiecărui handover sau publicări. Proiectantul șef conduce arhitectura, rutarea și schimbările vizuale/editoriale aprobate de proprietar și auditează independent publicarea. Numai Current Golden coordonează și invocă direct Work când este justificat și rămâne unicul publicator operațional. Numai expeditorul desemnat explicit per batch îl transmite. Work nu proiectează, nu editează autonom prezentarea protejată, nu execută dezvoltarea tehnică Claude și nu se autoaprobă. Decizia prevalează asupra rolurilor/rutării operaționale vechi incompatibile, nu asupra GG-ARCH-2.3, E0 sau limitelor de autorizare.
+> **Addendum operațional obligatoriu — GG-PUB-1.0 (11.12.2026):** aplică [politica publicării](PUBLICATION-POLICY.ro.md) și starea persistentă înaintea fiecărui handover sau publicări. Proiectantul șef conduce arhitectura și rutarea, auditează independent publicarea tehnică și redactează, proiectează, publică și verifică modificarea exactă EN/RO a homepage-ului, cu aprobarea proprietarului. Current Golden publică materialele tehnice și este singurul rol autorizat să coordoneze Work. Numai expeditorul desemnat transmite batch-ul. Decizia prevalează asupra atribuirilor operaționale anterioare.
 
 [English](HANDOVER.md) · [Arhitectură](ARCHITECTURE.ro.md) · [Foaie de parcurs](ROADMAP.ro.md)
 
@@ -92,16 +92,16 @@ Continuă către următoarea acțiune executabilă. Nu transforma documentarea s
 
 ## Reconcilierea obligatorie a publicării — fiecare handover Claude (10 decembrie 2026)
 
-**Execuție centralizată — decizia proprietarului, 10 decembrie 2026.** Current Golden coordonează și execută în mod unic reconcilierea și publicarea repository-ului pentru ambele platforme. Installer MBP9,1 și Installer Core2 rămân responsabili de managementul tehnic și dezvoltarea cu Claude pe platforma proprie și transmit către Current Golden fiecare handover incremental, delta surselor și a dovezilor, fără să dubleze independent publicarea. Current Golden menține un singur inventar comun source-closure, coordonează dependențele comune, auditează HEAD-ul canonic real și publică atomic delta bilingvă scrisă, vizuală și tehnică. Obligația de reconciliere după fiecare handover Claude rămâne neschimbată; se schimbă numai responsabilitatea operațională de publicare. Proprietarul păstrează deciziile strategice, validarea fizică și toate limitele de autorizare. Această atribuire nu autorizează implementarea, scrierile EFI sau publicarea materialelor restricționate.
+**Publicare coordonată — GG-PUB-1.0.** Installerii predau delta tehnică prin expeditorul desemnat. Current Golden menține inventarul comun de surse, reconciliază HEAD-ul real și publică documentația și materialele tehnice EN/RO. Proiectantul șef pregătește homepage-ul în același handover, aplică exact modificarea aprobată de proprietar și verifică paginile randate și legăturile după publicarea tehnică.
 
 | Câmp | Completează |
 |:--|:--|
 | Delta fizică actuală | Platformă, checkpoint anterior/nou; confirmare proprietar vs raport executant; remedieri, regresii, restante și candidați neinstalați |
 | Preflight GitHub | HEAD canonic și rânduri afirmație/sursă/dovadă afectate; fișiere existente reutilizate, lipsuri exacte și restricții de publicare |
-| Publicare tehnică | Surse, generator, compilare/integrare, dependențe, teste, rollback, linkuri registru și source-closure; limite delimitate |
-| Reconciliere vizuală și scrisă | Prima pagină bilingvă, listele realizărilor, parcursul, cronologia, registrele, profilurile/modulele și SVG-urile afectate verificate față de aceeași stare fizică |
+| Bonul tehnic Current Golden | Pentru fiecare calculator și problemă: simptom, rezultat, restanță, configurație și nivelul probei. Commit public, paritate EN/RO, linkuri directe și verificate la surse, compilare, folosire, verificare, dovezi și revenire. Enumeră golurile exacte. |
+| Predarea homepage-ului | Proiectantul șef redactează și pregătește EN/RO în același handover. După publicarea tehnică, verifică legăturile, aplică exact modificarea aprobată de proprietar și verifică randarea, bannerele și commitul editorial. |
 | Coordonare între instalatori | Installer transmite delta tehnică; Current Golden execută publicarea comună, gestionează sursele comune, evită cererile duplicate și confirmă commitul; următoarea acțiune |
-| Bon publicare | Commit anterior/nou sau motiv lipsă schimbări/blocaj; căi modificate; paritate bilingvă, referințe/numărători, concordanță text–grafică; verificarea obiectelor Git ale bannerelor originale |
+| Bon publicare | Leagă commitul tehnic și, când homepage-ul este afectat, commitul editorial verificat. Consemnează căile modificate per commit și eventualele restanțe. |
 
 Aplică regula permanentă din 10 decembrie din [Arhitectură](ARCHITECTURE.ro.md). Starea publicării și calificarea fizică sunt distincte.
 

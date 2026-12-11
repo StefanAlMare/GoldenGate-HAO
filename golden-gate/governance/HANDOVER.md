@@ -1,6 +1,6 @@
 # Golden Gate — HAO | Checkpoint / handover template
 
-> **Binding operational addendum — GG-PUB-1.0 (2026-12-11):** apply the [publication policy](PUBLICATION-POLICY.md) and its persistent publication state before every handover or publication. Chief Architect directs architecture, routing and owner-approved visual/editorial changes and independently audits publication. Current Golden alone coordinates and directly invokes Work when justified, and remains the sole operational publisher. Only the sender explicitly designated for each batch forwards it. Work cannot design, edit protected presentation autonomously, run Claude technical development or self-approve. This decision supersedes conflicting older operational role/routing instructions, not GG-ARCH-2.3, E0 or authorization boundaries.
+> **Binding operational addendum — GG-PUB-1.0 (2026-12-11):** apply the [publication policy](PUBLICATION-POLICY.md) and its persistent publication state before every handover or publication. The Chief Architect directs architecture and routing, independently audits technical publication, and writes, designs, publishes and verifies the exact owner-approved EN/RO homepage update. Current Golden publishes technical materials and is the sole role authorized to direct Work. Only the designated sender forwards a batch. This decision supersedes earlier conflicting operational assignments.
 
 [Română](HANDOVER.ro.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
@@ -92,16 +92,16 @@ Keep working toward the next executable action. Do not use documentation or a fu
 
 ## Mandatory publication reconciliation — every Claude handover (10 December 2026)
 
-**Centralized execution — owner decision, 10 December 2026.** Current Golden alone coordinates and executes repository reconciliation and publication for both platforms. Installer MBP9,1 and Installer Core2 remain responsible for their respective technical management and Claude development, and send each incremental handover, source and evidence delta to Current Golden without independently duplicating publication. Current Golden maintains one shared source-closure inventory, coordinates common dependencies, audits the actual canonical HEAD and publishes the bilingual written, visual and technical delta atomically. The obligation of reconciliation after each Claude handover remains unchanged; only the operational responsibility for publication changes. The owner retains strategic decisions, physical validation and all authorization boundaries. This assignment does not authorize implementation, EFI writes, or publication of restricted materials.
+**Coordinated publication — GG-PUB-1.0.** Installer sessions supply the technical delta through the designated sender. Current Golden maintains the shared source inventory, reconciles actual HEAD and publishes EN/RO technical documentation and materials. The Chief Architect prepares the homepage in the same handover, applies the exact owner-approved change and checks the rendered pages and links after technical publication.
 
 | Field | Fill in |
 |:--|:--|
 | Current physical delta | Platform, prior/new checkpoint; owner-confirmed vs executor-reported; repaired, regressed, pending and uninstalled candidates |
 | GitHub preflight | Canonical HEAD and affected claim/source/evidence rows; existing files reused, exact missing files and publication restrictions |
-| Technical publication | Source, generator, build/integration, dependencies, tests, rollback, registry and source-closure links; scoped limits |
-| Visual and written reconciliation | Bilingual homepage, achievement lists, journey, chronology, registers, profiles/modules and affected SVGs checked against the same physical state |
+| Current Golden technical receipt | For each computer and issue: symptom, result, remaining work, configuration and evidence level. Public commit, EN/RO parity and verified direct links to source, build, use, verification, evidence and recovery. List exact gaps. |
+| Homepage handover | The Chief Architect writes and prepares the EN/RO update in the same handover. After technical publication, check the links, apply the exact owner-approved change and verify rendering, heroes and the editorial commit. |
 | Cross-installer coordination | Installer delivers the technical delta; Current Golden executes shared publication, coordinates common sources, avoids duplicate requests and confirms the commit; next action |
-| Publication receipt | Previous/new commit or no-change/blocked reason; changed paths; bilingual parity, references/counts, text/graphic consistency; original hero blob checks |
+| Publication receipt | Link the technical commit and, when the homepage is affected, the verified editorial commit. Record changed paths per commit and remaining gaps. |
 
 Follow the permanent 10 December rule in [Architecture](ARCHITECTURE.md). Publication status and physical qualification are separate.
 

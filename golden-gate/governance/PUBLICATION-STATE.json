@@ -10,7 +10,7 @@
     "ISSUES.json"
   ],
   "direct_work_role": "CURRENT_GOLDEN",
-  "sole_publisher": "CURRENT_GOLDEN",
+  "sole_technical_publisher": "CURRENT_GOLDEN",
   "chief_auditor": "CHIEF_ARCHITECT",
   "inflight_publication_id": "GG-MBP91-R8-S8",
   "publications": [
@@ -112,7 +112,6 @@
     "recorded_commit": "f4c4ff8b01827cda12d2bcb5551f4febdd19d90c"
   },
   "operational_routes": {
-    "sole_publication_inbox": "CURRENT_GOLDEN",
     "core2": {
       "technical_return": [
         "INSTALLER_CORE2",
@@ -132,8 +131,54 @@
       ],
       "monitoring_mode": "READ_ONLY",
       "when_access_is_unavailable": "Chief Architect sends the relevant findings, timestamps and source references in the Installer Core2 conversation; Installer Core2 confirms receipt before the Claude handover and names any missing or unread results.",
-      "github_batch_routing": "Chief Architect designates one sender per batch. Current Golden maintains the single queue and publishes.",
+      "github_batch_routing": "Chief Architect designates one technical sender per batch. Current Golden maintains the single technical queue and publishes technical materials.",
       "dovezi_r1_core2_forward": false
+    },
+    "sole_technical_publication_inbox": "CURRENT_GOLDEN",
+    "homepage": {
+      "editor_designer_publisher_and_verifier": "CHIEF_ARCHITECT",
+      "languages": [
+        "en",
+        "ro"
+      ],
+      "exact_change_approval": "OWNER",
+      "technical_handover_sender": "CURRENT_GOLDEN",
+      "same_handover_editorial_preparation": true,
+      "technical_link_readback_after_publication": "CHIEF_ARCHITECT",
+      "current_golden_or_work_homepage_operations": false
+    },
+    "technical_handover": {
+      "sender": "CURRENT_GOLDEN",
+      "recipient": "CHIEF_ARCHITECT",
+      "required_per_computer_and_issue": [
+        "symptom",
+        "resolution",
+        "remaining_work",
+        "configuration",
+        "evidence_level"
+      ],
+      "required_links": [
+        "files",
+        "build",
+        "use",
+        "verification",
+        "evidence",
+        "recovery"
+      ],
+      "additional_fields": [
+        "public_commit",
+        "explicit_gaps"
+      ]
     }
-  }
+  },
+  "policy_amendments": [
+    {
+      "id": "GG-PUB-1.0-HOMEPAGE-OWNERSHIP",
+      "scope": "Technical publication and EN/RO homepage ownership",
+      "authorized_by": "OWNER",
+      "designated_sender": "CHIEF_ARCHITECT",
+      "status": "PUBLISHED_PENDING_AUDIT",
+      "receipt": "receipts/GG-PUB-1.0-HOMEPAGE-OWNERSHIP.json"
+    }
+  ]
 }
