@@ -47,5 +47,29 @@
   "passed": 8,
   "macos_build_executed": false,
   "historical_payload_byte_reproduction": false,
-  "physical_qualification_changed": false
+  "physical_qualification_changed": false,
+  "independent_execution": {
+    "date": "2026-12-11",
+    "platform": "Linux",
+    "python_version": "3.13.5",
+    "helper_git_blob": "c8cc7bb3fdce9974ea7aaf669fe29c4f06e3d730",
+    "test_git_blob": "ff485526967526fcc99d0988dc9e5861241fa12f",
+    "git_hash_object_matches": 2,
+    "commands": [
+      "python3 -m py_compile rebuild_step3.py test_rebuild_step3.py",
+      "python3 test_rebuild_step3.py"
+    ],
+    "exit_code": 0,
+    "stdout": [
+      "exact 404-item fixture PASS",
+      "content mismatch rejected PASS",
+      "mode mismatch rejected PASS",
+      "missing file rejected PASS",
+      "extra file rejected PASS",
+      "symlink target mismatch rejected PASS",
+      "receipt input mismatch rejected PASS",
+      "non-macOS builder rejected PASS"
+    ],
+    "scope": "Actual independent execution of byte-identical published scripts; confirms prior synthetic PASS record. No real Apple payload, macOS build or deployment."
+  }
 }
