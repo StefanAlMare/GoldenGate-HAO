@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "helper_git_blob": "c8cc7bb3fdce9974ea7aaf669fe29c4f06e3d730",
+  "test_platform": "Linux container, Python standard library",
+  "fixture": {
+    "regular_files": 400,
+    "symlinks": 4,
+    "synthetic": true
+  },
+  "syntax": "PASS",
+  "tests": [
+    {
+      "test": "exact 404-item fixture",
+      "result": "PASS"
+    },
+    {
+      "test": "content mismatch rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "mode mismatch rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "missing file rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "extra file rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "symlink target mismatch rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "receipt input mismatch rejected",
+      "result": "PASS"
+    },
+    {
+      "test": "non-macOS builder rejected",
+      "result": "PASS"
+    }
+  ],
+  "total": 8,
+  "passed": 8,
+  "macos_build_executed": false,
+  "historical_payload_byte_reproduction": false,
+  "physical_qualification_changed": false
+}

@@ -50,3 +50,5 @@ The helper refuses wrong input/source hashes, an existing output, or root execut
 python3 golden-gate/etape-a/steps-2-4-recovered/rebuild_step3.py \
   --verify-only --out /path/to/locally-built-artifact
 ```
+
+The exact published verifier passed syntax checking and 8/8 synthetic tests in a Linux container (404-entry fixture and rejection cases). [Evidence](STEP3-VERIFIER-TEST.json). Reproduce the synthetic test suite with `python3 golden-gate/etape-a/steps-2-4-recovered/test_rebuild_step3.py`; the platform-specific rejection is skipped on macOS. This is not a historical hardware artifact rebuild.

@@ -50,3 +50,5 @@ Utilitarul refuză digesturi greșite, o destinație existentă sau execuția ro
 python3 golden-gate/etape-a/steps-2-4-recovered/rebuild_step3.py \
   --verify-only --out /cale/catre/artefact-construit-local
 ```
+
+Utilitarul exact publicat a trecut verificarea sintaxei și 8/8 teste sintetice într-un container Linux (fixture cu 404 intrări și cazuri de refuz). [Dovadă](STEP3-VERIFIER-TEST.json). Repetă testele sintetice cu `python3 golden-gate/etape-a/steps-2-4-recovered/test_rebuild_step3.py`; testul de refuz specific platformei este omis pe macOS. Nu reprezintă reconstruirea artefactului hardware istoric.
