@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "publication_id": "GG-MBP91-R8-S8-VISUAL",
+  "inputs": [
+    {
+      "name": "GG-Homepage-EN-RO.patch",
+      "sha256": "91fbcd6f10c056365ca8c79d8d1c07a99214d8a8e937a07afc2cb5613b40d68d"
+    },
+    {
+      "name": "GG-Homepage-preview.html",
+      "sha256": "37d671289aab3279ed48316a5b387669b38865b57d5cfeef0f7e8585ca88368b"
+    },
+    {
+      "name": "GG-Homepage-preview-EN.md",
+      "sha256": "bc62113ffb9d8b9a46fe6cea723052103e865e48bcbc3e2d82232579e6c3edc4"
+    },
+    {
+      "name": "GG-Homepage-preview-RO.md",
+      "sha256": "8ab4f6a21f268bb5da1c043ebd8b4fd0c6d1e51d71d51c86ccdfcbd8fece5204"
+    }
+  ],
+  "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+  "publisher": "CURRENT_GOLDEN",
+  "work_used": false,
+  "work_scope": "Direct Git, GitHub readback and rendered preview review. No separate Work session.",
+  "work_budget_stop_checkpoint": null,
+  "base_commit": "643d89a3b225e4b8578648abbfac0f51ce82f7ca",
+  "candidate_commit": "ee209a0a5f896031aeac7bd61e53c1bb22205fdc",
+  "candidate_tree": "e8770db29457eaed0d797d8a71375f40b821ec66",
+  "result_default_head": "ee209a0a5f896031aeac7bd61e53c1bb22205fdc",
+  "changed_paths": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "git_blob": "d73d86ec80c6e98d0b511bc6f8fa400dc1692033",
+      "sha256_git_blob_bytes": "bc62113ffb9d8b9a46fe6cea723052103e865e48bcbc3e2d82232579e6c3edc4",
+      "previous_git_blob": "3f90e7c90950fec40492861dd6988deab09b954e"
+    },
+    {
+      "path": "README.ro.md",
+      "mode": "100644",
+      "git_blob": "ec73aa481ccae73a24a13ad7da581cfca19ede83",
+      "sha256_git_blob_bytes": "8ab4f6a21f268bb5da1c043ebd8b4fd0c6d1e51d71d51c86ccdfcbd8fece5204",
+      "previous_git_blob": "f58124aa2ff52eb552fb147ff6bf1d52dfd2d831"
+    }
+  ],
+  "source_build_evidence": [],
+  "artifacts": [],
+  "bilingual_parity": "Both README Git blobs are byte-identical to their approved previews. The two platform rows, evidence scope, S9 post-boot wording and navigation correspond between EN and RO.",
+  "visual_grant_reference": "Owner response 01a266bb-7302-7002-b3d7-da5499c68f98 to Chief Architect proposal for exact EN/RO preview.",
+  "visual_gate_result": "PASS: 2 changed paths; 2 authorized visual paths; immutable heroes intact. Grant used outside candidate tree.",
+  "rendered_review": "Both GitHub default-branch README preview pages inspected in browser and independently by Chief Architect. Each first hero loaded at its article width, followed by the two-platform progress table. At the observed desktop width neither table extended outside the article. The historical detail sections and new links rendered.",
+  "hero_blobs": {
+    "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+    "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+  },
+  "verification_scope": [
+    "Derived grant rebased from the original homepage draft base to the technical commit only after comparing both protected README identities. No adaptation to approved patch.",
+    "Post-promotion GitHub readback confirmed README blob IDs and immutable hero IDs.",
+    "S9 apply confirmed; acceptance after boot remains pending under the approved wording."
+  ],
+  "withheld_or_missing": [],
+  "status": "PUBLISHED_PENDING_AUDIT",
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PASS",
+    "verified_commit": "ee209a0a5f896031aeac7bd61e53c1bb22205fdc",
+    "scope": [
+      "Approved EN and RO blob equality",
+      "Exact two README paths",
+      "Both rendered banners loaded",
+      "Current progress for both distinct platforms appeared beneath the banners"
+    ],
+    "findings": [],
+    "approval_reference": "Owner response 01a266bb-7302-7002-b3d7-da5499c68f98 to Chief Architect proposal for exact EN/RO preview."
+  },
+  "next_action": "Use pinned S9 technical links for any separately approved editorial follow-up."
+}

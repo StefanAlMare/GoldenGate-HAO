@@ -51,6 +51,8 @@ Registrul păstrează ID-urile stabile, dependențele, prioritățile, dovezile 
 
 Proiectantul șef predă materialele către Installer Core2. Installer Core2 întoarce răspunsul tehnic proiectantului șef, care îl predă lui Alexandru. Alexandru este expeditorul către Claude. Pentru publicare, proiectantul șef desemnează un singur expeditor către Current Golden, care administrează registrul și coada unică. Core2 nu retransmite batch-urile MBP9,1. [Registrul publicării](governance/PUBLICATION-STATE.json).
 
+Pentru fiecare predare, proiectantul șef transmite constatările relevante din Control arhitectură, Contribuții externe și Urmărește Golden Gate HAO, cu ora și sursa, dacă Installer Core2 nu are acces direct. Installer Core2 confirmă primirea și consemnează ce lipsește înaintea predării către Alexandru.
+
 ## Prezentări conservate
 
 Pagina principală detaliată anterioară, inclusiv lista completă a problemelor, cronologia exactă și creditele datate, rămâne disponibilă la revizia Git imuabilă dinaintea refacerii prezentării publice:

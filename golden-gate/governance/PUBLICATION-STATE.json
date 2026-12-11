@@ -19,7 +19,7 @@
       "platform": "MBP9,1",
       "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
       "core2_forward": false,
-      "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+      "status": "PUBLISHED_PENDING_AUDIT",
       "inputs": [
         {
           "name": "GG-HANDOVER-CHATGPT-R8-MBP91.zip",
@@ -45,10 +45,12 @@
       "physical_checkpoint_reference": "S8/L6; R8 plus supplement; no baseline promotion in governance change",
       "receipt": "receipts/GG-MBP91-R8-S8.json",
       "independent_audit": {
-        "status": "PENDING",
-        "reviewer": "CHIEF_ARCHITECT"
+        "reviewer": "CHIEF_ARCHITECT",
+        "status": "VISUAL_PASS_TECHNICAL_EVIDENCE_REVIEWED",
+        "verified_visual_commit": "ee209a0a5f896031aeac7bd61e53c1bb22205fdc",
+        "technical_scope": "104/104 paths, 7/7 artifact Git blob IDs and original S8 physical receipt. Full macOS rebuild has separate qualification."
       },
-      "next_action": "Chief Architect independently audit published technical scope and prepare the factual EN/RO homepage delta for exact owner approval. Continue source-closure and filesystem-registry reconciliation in the existing registers.",
+      "next_action": "Chief Architect records formal batch closure after reviewing technical and visual receipts. S9 follow-up is tracked in the linked DOVEZI-R1 entry.",
       "base_commit": "f4c4ff8b01827cda12d2bcb5551f4febdd19d90c",
       "candidate_commit": "897cd557da99336335b1313e23e30eb697c30030",
       "candidate_tree": "daf3a7284a6ae9958e025e22df2770addff43aff",
@@ -56,7 +58,47 @@
       "technical_commits": [
         "e64344a5ec91f2bdc91f3f963c3e38fd40432df4",
         "897cd557da99336335b1313e23e30eb697c30030"
-      ]
+      ],
+      "visual_publication": {
+        "candidate_commit": "ee209a0a5f896031aeac7bd61e53c1bb22205fdc",
+        "candidate_tree": "e8770db29457eaed0d797d8a71375f40b821ec66",
+        "receipt": "receipts/GG-MBP91-R8-S8-VISUAL.json",
+        "independent_audit": "PASS"
+      }
+    },
+    {
+      "id": "GG-MBP91-DOVEZI-R1",
+      "parent_id": "GG-MBP91-R8-S8",
+      "platform": "MBP9,1",
+      "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+      "core2_forward": false,
+      "status": "PUBLISHED_PENDING_AUDIT",
+      "inputs": [
+        {
+          "name": "GG-HANDOVER-CHATGPT-DOVEZI-R1.zip",
+          "batch_id": "20261211T200042Z-dvd533eeec-9105551c",
+          "sha256": "e4fb63d98806b84e71721ca5424b567f8f0a353a3e11a95b4cff3653d9c2119a",
+          "bytes": 19001511
+        }
+      ],
+      "base_commit": "c640a8f5fdb8df3672732fec58c9a0dd3c9e3ea4",
+      "candidate_commit": "643d89a3b225e4b8578648abbfac0f51ce82f7ca",
+      "candidate_tree": "77c8d9ff11754be6dfb0d42b4178321622ca9812",
+      "result_default_head": "643d89a3b225e4b8578648abbfac0f51ce82f7ca",
+      "receipt": "receipts/GG-MBP91-DOVEZI-R1.json",
+      "technical_scope": "APPLY_PASS_POST_BOOT_EVIDENCE_PENDING",
+      "independent_audit": {
+        "reviewer": "CHIEF_ARCHITECT",
+        "status": "PARTIAL_PASS_SCRIPT_REPRODUCTION",
+        "verified_commit": "643d89a3b225e4b8578648abbfac0f51ce82f7ca",
+        "scope": [
+          "5/5 SHA-256 for three S8 inputs and two generators read back from GitHub",
+          "3/3 exact output digests independently regenerated offline; bash -n PASS for all three scripts. Operational scripts were not executed."
+        ],
+        "findings": [],
+        "approval_reference": null
+      },
+      "next_action": "Recover Delta S9 R1 archive (SHA-256 prefix 06313ab5), verify original post-boot and registry receipts, and record rollback receipt when executed."
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
@@ -68,5 +110,30 @@
     "independent_audit": "PENDING",
     "receipt": "receipts/GG-PUB-1.0.json",
     "recorded_commit": "f4c4ff8b01827cda12d2bcb5551f4febdd19d90c"
+  },
+  "operational_routes": {
+    "sole_publication_inbox": "CURRENT_GOLDEN",
+    "core2": {
+      "technical_return": [
+        "INSTALLER_CORE2",
+        "CHIEF_ARCHITECT",
+        "ALEXANDRU_OWNER",
+        "CLAUDE"
+      ],
+      "owner_is_sole_claude_sender_for_core2": true,
+      "incoming_materials": [
+        "CHIEF_ARCHITECT",
+        "INSTALLER_CORE2"
+      ],
+      "monitoring": [
+        "Control arhitectură",
+        "Contribuții externe",
+        "Urmărește Golden Gate HAO"
+      ],
+      "monitoring_mode": "READ_ONLY",
+      "when_access_is_unavailable": "Chief Architect sends the relevant findings, timestamps and source references in the Installer Core2 conversation; Installer Core2 confirms receipt before the Claude handover and names any missing or unread results.",
+      "github_batch_routing": "Chief Architect designates one sender per batch. Current Golden maintains the single queue and publishes.",
+      "dovezi_r1_core2_forward": false
+    }
   }
 }

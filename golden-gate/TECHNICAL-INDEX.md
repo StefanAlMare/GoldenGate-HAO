@@ -51,6 +51,8 @@ The register retains stable issue IDs, dependencies, priority, evidence and vali
 
 The Chief Architect hands materials to Installer Core2. Installer Core2 returns the technical response to the Chief Architect, who hands it to Alexandru. Alexandru forwards it to Claude. For publication, the Chief Architect designates one sender to Current Golden, which maintains the single queue and publication register. Core2 does not forward MBP9,1 batches. [Publication register](governance/PUBLICATION-STATE.json).
 
+When Installer Core2 cannot read the monitoring threads directly, the Chief Architect forwards the relevant findings from Architecture Review, External Contributions and HAO Monitoring with timestamps and sources. Installer Core2 confirms receipt and identifies any missing material before the handover to Alexandru.
+
 ## Preserved presentations
 
 The previous detailed homepage, including its complete issue checklist, exact chronology and dated credits, is retained at the immutable Git revision preceding the public redesign:
