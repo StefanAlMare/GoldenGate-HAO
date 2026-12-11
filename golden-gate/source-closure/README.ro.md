@@ -138,3 +138,5 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 ## 11 decembrie — predare arhivă istorică Tahoe
 
 [Audit de conținut și legături către surse](recovery-20261211-tahoe-files/README.ro.md). Douăzeci de fișiere existente concordă (11 exacte, 9 doar anonimizate); opt surse/texte pas 16 recuperate cu ghid de compilare temporară. Dovezi macFUSE și First Launch istorice adăugate. Arhivele imbricate/workspace și readback instalat rămân deschise.
+
+**11 decembrie — etapa A, pașii 2–4:** [55 membri verificați și ghid de verificare a sursei](../etape-a/steps-2-4-recovered/README.ro.md). Zece surse finale exacte referite în commitul istoric, două ținte intermediare și constructorul Step 4 original recuperate. Recompilarea independentă rămâne deschisă.

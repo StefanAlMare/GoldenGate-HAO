@@ -1,0 +1,872 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "base_commit": "cd1c5b1678e4f075cbdb899292ffaee6ae14f0d7",
+  "upstream_commit": "6bd75aab112d1078acd8e75180eb510672461365",
+  "historical_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+  "source_archive": "Fisiere.zip",
+  "scope": "Three nested ZIPs fully decompressed and member CRCs verified, 55 regular members. No transfer of outer archive. Exact historic references, 3 new source files, scoped receipts; raw private local profiles, generated EFI, logs and other receipts not published.",
+  "archives": [
+    {
+      "name": "HAO-mbp91-step2.zip",
+      "bytes": 17068,
+      "sha256": "98aff1a45cbfde3ca86a0a450e994c31e7afad1ca8e671ce06cd1efd84179961",
+      "crc32": "f122ac76",
+      "members": 15,
+      "verified": 15
+    },
+    {
+      "name": "HAO-mbp91-step3.zip",
+      "bytes": 39423,
+      "sha256": "c591f975fd078c0b561ecbb59ff680884e871fcb81b8b5fc3df159eb7aa62bf2",
+      "crc32": "3eeb4380",
+      "members": 21,
+      "verified": 21
+    },
+    {
+      "name": "HAO-mbp91-step4.zip",
+      "bytes": 47535,
+      "sha256": "711e121d1de602337917f17c5a3972a90621c3a57d51f7a3015b5be2baf3178c",
+      "crc32": "6a009827",
+      "members": 19,
+      "verified": 19
+    }
+  ],
+  "counts": {
+    "members": 55,
+    "exact_in_current": 2,
+    "exact_in_historical": 18,
+    "unique_content": 45,
+    "new_exact_sources": 3
+  },
+  "records": [
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "pipeline/targets/mbp91.json",
+      "bytes": 9847,
+      "sha256": "f26b09d100ef14491af59f191c2530281efafce6dfdb60513fc763cfa051e259",
+      "crc32": "28686b27",
+      "git_blob": "a36af91829e56ae867ffe25376e290897d66f8a0",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "EXACT_NEW_SOURCE",
+      "public_path": "golden-gate/etape-a/steps-2-4-recovered/step2/pipeline/targets/mbp91.json"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "pipeline/assemblies/mbp91-26B131.json",
+      "bytes": 531,
+      "sha256": "09c398507d41f8ec3b4616799f2b89289bc5f38cd018509c8db945a248ba6871",
+      "crc32": "487f1458",
+      "git_blob": "55939c2a68ff16fb75c225d309ab81d2fdda908a",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "pipeline/assemblies/mbp91-26B131.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "packs/mbp91.json",
+      "bytes": 340,
+      "sha256": "29f97a57473b52bc1bf6ab7b0bdcb18ae2a5d110f198e614fb7b78d8a1b15791",
+      "crc32": "ebfcdfc4",
+      "git_blob": "949cbaf6f227e9f975ff2ae75075e94884a99157",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "packs/mbp91.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "tools/oclp-hardware/make",
+      "bytes": 4636,
+      "sha256": "19e6bf61df2669776cb8b87f9cd11226a3b91450e0442e27366d1f1933631a78",
+      "crc32": "02bb4219",
+      "git_blob": "c5768afbba34d07f7885f45b08c8652e213b6d0c",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "tools/oclp-hardware/make"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/profile.json",
+      "bytes": 5519,
+      "sha256": "1909e490786a21183bdbb98d275082d1e49f28cf9ba21e62f5fa8ba4bb8dc12a",
+      "crc32": "0fcde3b5",
+      "git_blob": "7a667d02b294b05218881c89bff68c737a636c54",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/pci-inventory.json",
+      "bytes": 5378,
+      "sha256": "c1ca55169a849e48578b08a29f9aaa1a91b515d1795149174f683f68c789fd98",
+      "crc32": "53b477e1",
+      "git_blob": "5d5109e6c4086728c1f9773311c8d5af9dc0ab79",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "pipeline/profiles/mbp91-26B131.json",
+      "bytes": 218,
+      "sha256": "a4528467f9da9c3d6932604295704c286f247b351ee8f1b2547385134dd5524b",
+      "crc32": "21d44ac8",
+      "git_blob": "f59253b54007947d6f247dee58355961bd572208",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "pipeline/profiles/mbp91-26B131.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/plan.txt",
+      "bytes": 151,
+      "sha256": "5bfab31da6ad0bd9c0b97874c6207de70b7b0dd1540a28e31a960ae3eecd0d8d",
+      "crc32": "d3674365",
+      "git_blob": "caad7788d4005ffab125a001f7d57764b54e5e39",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/step2-result.json",
+      "bytes": 763,
+      "sha256": "349c4ac2706e0d04de0a299de49af45a69b2cd417b3c84cd66380dfbddcbf4af",
+      "crc32": "bb0040f4",
+      "git_blob": "ca5fd4d6fcbe60945e3760dde91d666a0fa4d64e",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_PUBLIC_SCOPED_RECEIPT"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/reference/mbp92-assembly.json",
+      "bytes": 531,
+      "sha256": "f7fe1226e24dd20e3352416e768631c00ae51e8cb142fb19d007a541525f3f30",
+      "crc32": "f740ce97",
+      "git_blob": "934bbffdfb20f6b82745bbb3e87133cdc424d42d",
+      "existing_current": [
+        "pipeline/assemblies/mbp92-26B131.json"
+      ],
+      "existing_at_historical_commit": [
+        "pipeline/assemblies/mbp92-26B131.json"
+      ],
+      "disposition": "EXACT_CURRENT_REFERENCE"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/reference/mbp92-target.json",
+      "bytes": 9658,
+      "sha256": "6c061cd6783fd9925c0b97fa8d922cb6f561d31ee9ce4c6277eb8f10542ad8bf",
+      "crc32": "e9bdb2c5",
+      "git_blob": "8fae3aca68b8318e2d99a3cd7c712169d79eec6d",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/reference/input-profile.json",
+      "bytes": 5267,
+      "sha256": "c36aabe0f46b0ff63f9cdfe66a4ff19b55575b1ac1118ce61f860cb10e6502d8",
+      "crc32": "719d0f80",
+      "git_blob": "478a6bd043507002abef1adfb2c7674fcf60589a",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/reference/oclp-hardware-make.original.py",
+      "bytes": 4530,
+      "sha256": "44fc41371767749459ea2373b23f578ea9ba99c7a4d22fb326a01c5f8e96e8ae",
+      "crc32": "fb3f8e1f",
+      "git_blob": "ad852eb232ca90d56551a1a3785d5360b1d3d5e2",
+      "existing_current": [
+        "tools/oclp-hardware/make"
+      ],
+      "existing_at_historical_commit": [],
+      "disposition": "EXACT_CURRENT_REFERENCE"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/step2-report.txt",
+      "bytes": 447,
+      "sha256": "d6690ea2ab1f597b189295a393558ccb5e3d8feedb8d57c035715fb8bf8ff938",
+      "crc32": "583e873b",
+      "git_blob": "0a4711f53a03f9de88f8c7a3a11c714b1ecafc94",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 2,
+      "archive": "HAO-mbp91-step2.zip",
+      "member": "local/mbp91/step2-manifest.json",
+      "bytes": 1625,
+      "sha256": "c39d12f0fb0ceb3fe7fe3c0ba3b57d3a26f277bdf76fd0cfc6774d322eb2a164",
+      "crc32": "859fae2b",
+      "git_blob": "3ad440773ee17392af6cbfeaa0a8166ffeb2cd6a",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/pci-inventory.json",
+      "bytes": 5378,
+      "sha256": "c1ca55169a849e48578b08a29f9aaa1a91b515d1795149174f683f68c789fd98",
+      "crc32": "53b477e1",
+      "git_blob": "5d5109e6c4086728c1f9773311c8d5af9dc0ab79",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/profile.json",
+      "bytes": 5950,
+      "sha256": "c17925e1874c37387d454442c8288b59a623dedcd85362fe663c51ffd80bdf7f",
+      "crc32": "ee7f5538",
+      "git_blob": "4925bb78b841f0a5c85042046d89476619811634",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/step2-result.json",
+      "bytes": 763,
+      "sha256": "349c4ac2706e0d04de0a299de49af45a69b2cd417b3c84cd66380dfbddcbf4af",
+      "crc32": "bb0040f4",
+      "git_blob": "ca5fd4d6fcbe60945e3760dde91d666a0fa4d64e",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/step3-build-hardware.txt",
+      "bytes": 585,
+      "sha256": "66e0e46c9d89c5e5dbc1f3f34ae65ff7f3b410615b4bc41b7e17b1257862e215",
+      "crc32": "e84ecbd4",
+      "git_blob": "4db289faa30bf3d07cc8eba584ada6b45cf07de3",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/step3-check.txt",
+      "bytes": 98,
+      "sha256": "55c919d364b9072644df5a933adba88eb53ecc6b7587aaea78c1f7d505c608e7",
+      "crc32": "ade4b9ee",
+      "git_blob": "86af2d817b8744f5714488d43eae3dfb7a74a815",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/step3-manifest.json",
+      "bytes": 784,
+      "sha256": "0086eccaa6b93d7b0f79326b16a98d4164cc4d70b5e9c7107632c86e500f5eef",
+      "crc32": "0717d704",
+      "git_blob": "32c2738c4111d6360d79a32a81721779d9c52103",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/step3-mount.txt",
+      "bytes": 1526,
+      "sha256": "8fdae766841b11ecfe6a2ec59c5f8868ed3d4417e9be65b0242c0f3b5dba3284",
+      "crc32": "62c24678",
+      "git_blob": "851a6f464db8380712b7b09797a181bafabaef92",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/step3-packs.txt",
+      "bytes": 1075,
+      "sha256": "8f168fda84e804142bd20c8e9d9ca6b8e1155098930791e1f3697439351c787f",
+      "crc32": "e41746fc",
+      "git_blob": "63af66bb92b93d2e04c25fd82648584c1c835e2f",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/step3-plan.txt",
+      "bytes": 1866,
+      "sha256": "db716eb2d4f7fe6b10eb7fccaf8909150f86eb776ce76fe9853311a3a4f5509e",
+      "crc32": "03982e86",
+      "git_blob": "e3bb892fd367857d41fa9e53ad2c0565aa089ca7",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/step3-result.json",
+      "bytes": 1313,
+      "sha256": "d27a98128c2913cbfdca0cab783bd52b16fff42badf086045eca3d073bfa1370",
+      "crc32": "4dc2778d",
+      "git_blob": "8e06268524519a69504b74c228fd79abd676171a",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_PUBLIC_SCOPED_RECEIPT"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "packs/mbp91-nvidia-kepler.json",
+      "bytes": 348,
+      "sha256": "3fd3abab9487170f58ed7a363f4068b9691da71d2d884d102c62b8fb587a1ba6",
+      "crc32": "338bd448",
+      "git_blob": "a5843a327a4c17c24ae695633281c709fe522474",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "packs/mbp91-nvidia-kepler.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "packs/mbp91.json",
+      "bytes": 340,
+      "sha256": "29f97a57473b52bc1bf6ab7b0bdcb18ae2a5d110f198e614fb7b78d8a1b15791",
+      "crc32": "ebfcdfc4",
+      "git_blob": "949cbaf6f227e9f975ff2ae75075e94884a99157",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "packs/mbp91.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "pipeline/assemblies/mbp91-26B131.json",
+      "bytes": 531,
+      "sha256": "09c398507d41f8ec3b4616799f2b89289bc5f38cd018509c8db945a248ba6871",
+      "crc32": "487f1458",
+      "git_blob": "55939c2a68ff16fb75c225d309ab81d2fdda908a",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "pipeline/assemblies/mbp91-26B131.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "pipeline/inputs/golden/26B131/oclp_hardware_mbp91",
+      "bytes": 243,
+      "sha256": "d5af58d2bdcb584af8030ff702e427296204b57afae8083e0798190d2b9a232e",
+      "crc32": "b9527d2b",
+      "git_blob": "5929f11c77983a92d02a3ced5e5e024c3246a077",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "pipeline/inputs/golden/26B131/oclp_hardware_mbp91"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "pipeline/profiles/mbp91-26B131.json",
+      "bytes": 218,
+      "sha256": "a4528467f9da9c3d6932604295704c286f247b351ee8f1b2547385134dd5524b",
+      "crc32": "21d44ac8",
+      "git_blob": "f59253b54007947d6f247dee58355961bd572208",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "pipeline/profiles/mbp91-26B131.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "pipeline/targets/mbp91.json",
+      "bytes": 10178,
+      "sha256": "a877930416b0fbe3c7759fd732f63b0ebd4dd2eef8dcdc0bb639a259b5337b7d",
+      "crc32": "11e65675",
+      "git_blob": "c1a65a4f4e1ff52692aa4e91b1cbdbe1bdcef880",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "EXACT_NEW_SOURCE",
+      "public_path": "golden-gate/etape-a/steps-2-4-recovered/step3/pipeline/targets/mbp91.json"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "tools/hao/data/detect-rules.json",
+      "bytes": 1734,
+      "sha256": "6dcde9ee78d82beb9fee370fc7310ebe310c4fe6a863254181afa416ad055c58",
+      "crc32": "5f693ea9",
+      "git_blob": "4feedd790277c4853432d5e315e81462bbe19847",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "tools/hao/data/detect-rules.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "tools/oclp-hardware/make",
+      "bytes": 4636,
+      "sha256": "19e6bf61df2669776cb8b87f9cd11226a3b91450e0442e27366d1f1933631a78",
+      "crc32": "02bb4219",
+      "git_blob": "c5768afbba34d07f7885f45b08c8652e213b6d0c",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "tools/oclp-hardware/make"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "tools/oclp-hardware/profiles/mbp91.json",
+      "bytes": 18540,
+      "sha256": "b9a0093f700739b6db2c86784ad55d831f7ad8235460a9c24c0f1472fb548e34",
+      "crc32": "e2518730",
+      "git_blob": "504c60d089abc62101100199b1486775f5a22260",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "tools/oclp-hardware/profiles/mbp91.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/artifact-metadata/build.json",
+      "bytes": 120204,
+      "sha256": "fca85d64ee8d97c9a72a0b2df992b3db64e4a5d636fb8f2f201d9feed51cf2fd",
+      "crc32": "5e261891",
+      "git_blob": "aa967080c8ed3e140d1610d5d596d52fd169a1db",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 3,
+      "archive": "HAO-mbp91-step3.zip",
+      "member": "local/mbp91/artifact-metadata/install-map.json",
+      "bytes": 18540,
+      "sha256": "b9a0093f700739b6db2c86784ad55d831f7ad8235460a9c24c0f1472fb548e34",
+      "crc32": "e2518730",
+      "git_blob": "504c60d089abc62101100199b1486775f5a22260",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "tools/oclp-hardware/profiles/mbp91.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "pipeline/targets/mbp91.json",
+      "bytes": 10309,
+      "sha256": "d2cc9358071b01a1533c7593d04d169e1ac3f908c4d05474ba3c04ecbde4907b",
+      "crc32": "e346c009",
+      "git_blob": "2434355002659ceb46069a101b395b18f524055a",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "pipeline/targets/mbp91.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "pipeline/stages/build-efi.py",
+      "bytes": 7444,
+      "sha256": "6eef5f53d48a1c29ce8e0f30449b1bee489216e54be7819b737cb09ee15dba91",
+      "crc32": "2fab2646",
+      "git_blob": "baf7147ebf7003ea90096cb212c15f0049c699ae",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "pipeline/stages/build-efi.py"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-base-config.plist",
+      "bytes": 33717,
+      "sha256": "2059d2cb0bf5dc200ad3462cfe3dcc8f7e67bb655e5def18513b846cb6aec0e3",
+      "crc32": "dee929bc",
+      "git_blob": "736ce5ecd443287d1f37d04f01715b22ecb4fc5b",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-base-efi-record.json",
+      "bytes": 27318,
+      "sha256": "a7d0df10a88051625868cd193fd534532c200002ee670844f66c26ea0252c64a",
+      "crc32": "5aaf41a0",
+      "git_blob": "254d76ed17a41444c0893ee48f7aeb870e3a332a",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-downloads.txt",
+      "bytes": 13538,
+      "sha256": "3726f68c640e9001c28a12825779e983b5d471ced34511e85a2ad999d26568bd",
+      "crc32": "98cb6494",
+      "git_blob": "7eb270cd345e0dd80b1dfad2a8efe92869811c1b",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-efi-build.txt",
+      "bytes": 3242,
+      "sha256": "34b69e8d1dce150bc1f8b0bc9e794a8e38412f072b102876cc96a6460599a06a",
+      "crc32": "58b9a5d1",
+      "git_blob": "73e5f8c80d55156c38792f430fb43657d749e0bf",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-hardware-integrity.txt",
+      "bytes": 177,
+      "sha256": "c23f6f16057f72045cf53574896e715b4e7f4d1405e46554936a1803d61d6cf0",
+      "crc32": "f7db95d7",
+      "git_blob": "bcc20dffbbd681ddb7d5b299e48c8e2c291e7416",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-oclp-source-build.json",
+      "bytes": 727,
+      "sha256": "29a532698bac9f5953d42545a38ce0a0004ce040b52227caf2657911c366577d",
+      "crc32": "5062e3b9",
+      "git_blob": "d14c063138328367cd9e42e0f41210a18fc2c06e",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-ocvalidate.txt",
+      "bytes": 381,
+      "sha256": "34b6c7868e6c35139b441664aee587a05d507d61e8839ac3f77903e0b3f2e9e2",
+      "crc32": "c9d9aced",
+      "git_blob": "05da262001e6ad80c19bfc11adabdc38a1270243",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-patches-check.txt",
+      "bytes": 100,
+      "sha256": "758d208464a36e1762106977f035fc97ce24436bfabe1b31acd958206781d8f9",
+      "crc32": "3d3e6a74",
+      "git_blob": "f7d3c946688cdd0d7d5c4b023db178ed36940f9b",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-python-site-check.txt",
+      "bytes": 190,
+      "sha256": "9e8bbcdec4b2074c301212f992c8f3c1c8bf20550dd087170669f953dd833d84",
+      "crc32": "3814fc77",
+      "git_blob": "d328fc334a0db3f1c86f2b0c2dcaf411c4cd6843",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-python-site.txt",
+      "bytes": 2924,
+      "sha256": "c65f5dadfaff0d1477907a09a4c7abbf6c518ba19de694acd22dc7cd892e9a7e",
+      "crc32": "e004a25a",
+      "git_blob": "a922000a008ae927a52f71ad2f77febc8641d991",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-result.json",
+      "bytes": 9024,
+      "sha256": "78f0258d9e576e7702d2332c1c89ee3762f780c0b683f14d5d89f6f04a51e155",
+      "crc32": "76558fef",
+      "git_blob": "cba31c174872662ec0d1ac74c950f41f59b0184e",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_PUBLIC_SCOPED_RECEIPT"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-source-fetch.txt",
+      "bytes": 1433,
+      "sha256": "357a752a8661e1613ea608cc4419dc2b34d75a73d7cff40d8c8b96b316c5e963",
+      "crc32": "ac06d444",
+      "git_blob": "0cdc8296d6f9a34a3a26803756fdc8246cc8a1ea",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/step4-source-integration.txt",
+      "bytes": 659,
+      "sha256": "5e29c3e42c5a9ba55bfcfef0d4a5f8369d650f929ae55429049d1373af3f55eb",
+      "crc32": "dbb766bf",
+      "git_blob": "a6e929bb24111142fcbe2fa079af566174e560f1",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/profile.json",
+      "bytes": 5950,
+      "sha256": "c17925e1874c37387d454442c8288b59a623dedcd85362fe663c51ffd80bdf7f",
+      "crc32": "ee7f5538",
+      "git_blob": "4925bb78b841f0a5c85042046d89476619811634",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "PRIVATE_ORIGINAL_METADATA_ONLY"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "pipeline/assemblies/mbp91-26B131.json",
+      "bytes": 531,
+      "sha256": "09c398507d41f8ec3b4616799f2b89289bc5f38cd018509c8db945a248ba6871",
+      "crc32": "487f1458",
+      "git_blob": "55939c2a68ff16fb75c225d309ab81d2fdda908a",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "pipeline/assemblies/mbp91-26B131.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "tools/oclp-hardware/profiles/mbp91.json",
+      "bytes": 18540,
+      "sha256": "b9a0093f700739b6db2c86784ad55d831f7ad8235460a9c24c0f1472fb548e34",
+      "crc32": "e2518730",
+      "git_blob": "504c60d089abc62101100199b1486775f5a22260",
+      "existing_current": [],
+      "existing_at_historical_commit": [
+        "tools/oclp-hardware/profiles/mbp91.json"
+      ],
+      "disposition": "EXACT_HISTORICAL_REFERENCE"
+    },
+    {
+      "step": 4,
+      "archive": "HAO-mbp91-step4.zip",
+      "member": "local/mbp91/HAO-mbp91-step4.py",
+      "bytes": 33403,
+      "sha256": "b7c1f1e1251225cb80ebf874b00970f61cf71a4e89d708db5ec24c15a57a4168",
+      "crc32": "08742718",
+      "git_blob": "091cd913ff3272bf283aac63cc17ffed639958d2",
+      "existing_current": [],
+      "existing_at_historical_commit": [],
+      "disposition": "EXACT_NEW_SOURCE",
+      "public_path": "golden-gate/etape-a/steps-2-4-recovered/step4/HAO-mbp91-step4.py"
+    }
+  ],
+  "receipts": {
+    "step2": {
+      "source_sha256": "349c4ac2706e0d04de0a299de49af45a69b2cd417b3c84cd66380dfbddcbf4af",
+      "projection": {
+        "schema": "hao-mbp91-step2-v1",
+        "upstream_commit": "6bd75aab112d1078acd8e75180eb510672461365",
+        "model": "MacBookPro9,1",
+        "target_registered": true,
+        "profile_loaded_by_hao": true,
+        "hardware_builder_accepts_profile": true,
+        "pci_devices": 28,
+        "packs": [
+          "audio-modern",
+          "base",
+          "intel-hd4000",
+          "metal-3802",
+          "mbp91"
+        ],
+        "planner_exit_code": 1,
+        "planner_status": "blocked; see plan.txt",
+        "image_built": false,
+        "boot_validated": false,
+        "hardware_artifact_row": "oclp_hardware_mbp91",
+        "next_required_work": [
+          "Reviewed OCLP hardware profile and oclp_hardware_mbp91 artifact",
+          "NVIDIA Kepler / GMUX integration",
+          "BCM43602 integration",
+          "Remaining build assets and actual image / boot validation"
+        ]
+      }
+    },
+    "step3": {
+      "source_sha256": "d27a98128c2913cbfdca0cab783bd52b16fff42badf086045eca3d073bfa1370",
+      "projection": {
+        "schema": "hao-mbp91-step3-v1",
+        "upstream_commit": "6bd75aab112d1078acd8e75180eb510672461365",
+        "model": "MacBookPro9,1",
+        "operations_profile_created": true,
+        "planner_ok": true,
+        "hardware_artifact_built": true,
+        "image_built": false,
+        "boot_validated": false,
+        "operations": 38,
+        "selected_packs": [
+          "audio-modern",
+          "base",
+          "intel-hd4000",
+          "mbp91-nvidia-kepler",
+          "mbp91",
+          "metal-3802",
+          "wifi-broadcom-modern"
+        ],
+        "pci_devices": 28,
+        "planner_exit_code": 0,
+        "artifact_inventory_entries": 404,
+        "artifact_build_json_sha256": "fca85d64ee8d97c9a72a0b2df992b3db64e4a5d636fb8f2f201d9feed51cf2fd",
+        "operations_profile_sha256": "b9a0093f700739b6db2c86784ad55d831f7ad8235460a9c24c0f1472fb548e34"
+      }
+    },
+    "step4": {
+      "source_sha256": "78f0258d9e576e7702d2332c1c89ee3762f780c0b683f14d5d89f6f04a51e155",
+      "projection": {
+        "schema": "hao-mbp91-step4-v1",
+        "upstream_commit": "6bd75aab112d1078acd8e75180eb510672461365",
+        "model": "MacBookPro9,1",
+        "sources_ready": true,
+        "python_site_ready": true,
+        "base_efi_built": true,
+        "ocvalidate_ok": true,
+        "image_built": false,
+        "final_golden_efi_ready": false,
+        "boot_validated": false,
+        "oclp_python_version": "3.12.14 x86_64",
+        "python_site_sha256": "caf664fc41345fe3a1a711d01da97bc312a982a1890a313b614692c1059ef81f",
+        "oclp_reconstructed_commit": "66c6d82ba193bc3d4e4fb986af389aab6a816c6f",
+        "oclp_tree": "77b788410c4d5d73029d1c3845305eecd8d169eb",
+        "equivalent_reference_commit": "fd83bda09bdebc6d128287f5c599b5e0d679b8de",
+        "base_efi_record_sha256": "a7d0df10a88051625868cd193fd534532c200002ee670844f66c26ea0252c64a"
+      }
+    }
+  },
+  "activation": false,
+  "physical_qualification_changed": false,
+  "historical_source_set": [
+    {
+      "path": "packs/mbp91-nvidia-kepler.json",
+      "git_blob": "a5843a327a4c17c24ae695633281c709fe522474"
+    },
+    {
+      "path": "packs/mbp91.json",
+      "git_blob": "949cbaf6f227e9f975ff2ae75075e94884a99157"
+    },
+    {
+      "path": "pipeline/assemblies/mbp91-26B131.json",
+      "git_blob": "55939c2a68ff16fb75c225d309ab81d2fdda908a"
+    },
+    {
+      "path": "pipeline/inputs/golden/26B131/oclp_hardware_mbp91",
+      "git_blob": "5929f11c77983a92d02a3ced5e5e024c3246a077"
+    },
+    {
+      "path": "pipeline/profiles/mbp91-26B131.json",
+      "git_blob": "f59253b54007947d6f247dee58355961bd572208"
+    },
+    {
+      "path": "pipeline/stages/build-efi.py",
+      "git_blob": "baf7147ebf7003ea90096cb212c15f0049c699ae"
+    },
+    {
+      "path": "pipeline/targets/mbp91.json",
+      "git_blob": "2434355002659ceb46069a101b395b18f524055a"
+    },
+    {
+      "path": "tools/hao/data/detect-rules.json",
+      "git_blob": "4feedd790277c4853432d5e315e81462bbe19847"
+    },
+    {
+      "path": "tools/oclp-hardware/make",
+      "git_blob": "c5768afbba34d07f7885f45b08c8652e213b6d0c"
+    },
+    {
+      "path": "tools/oclp-hardware/profiles/mbp91.json",
+      "git_blob": "504c60d089abc62101100199b1486775f5a22260"
+    }
+  ]
+}

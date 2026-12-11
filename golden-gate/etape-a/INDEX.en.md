@@ -24,3 +24,5 @@ Initial construction used HAO `6bd75aab112d1078acd8e75180eb510672461365` and mac
 [SURSE.tsv](SURSE.tsv) identifies each source by original and archived SHA-256. The 25 files in [probe-16-19](probe-16-19) add later log, DiskImages and automount probes. Revisions 18 and 19 are separate to trace the change from NTFS-only to both filesystems.
 
 Archived files are documentary. Copies of sources that identified physical drives use test UUIDs and identifiers. Step 13 write target is marked `diskNECONFIGURAT`. The two hashes differ where local values were replaced. Apple inputs, full logs, disk images and captures remain in the private source archive.
+
+**11 December source reconciliation:** [Steps 2–4 crosswalk, recovered intermediate sources, original Step 4 constructor and reproducibility guide](steps-2-4-recovered/README.md). [Step 16 observer source and scratch-build guide](probe-16-19/step16-recovered/README.md). Historical only; no new boot or deployment acceptance.
