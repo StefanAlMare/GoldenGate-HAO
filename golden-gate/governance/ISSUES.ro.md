@@ -2,15 +2,17 @@
 
 [English](ISSUES.md) · [JSON](ISSUES.json) · [Patch-uri](../patch-registry/PATCHES.ro.md) · [R6E](../build-e/CHECKPOINT-20261209-R6E.ro.md)
 
-[Checkpointul MBP9,1 S8](../build-e/s8-source/STATUS.ro.md) consemnează 72 de probleme în registrul platformei. Finder GG-ISS-070 și investigația opririlor jetsam Find My și modelmanagerd rămân deschise.
+[Registrul MBP9,1 S10](../build-e/s10-source/REGISTRY.json) consemnează 73 de probleme. AIR-I16 și meniurile Finder au trecut în proba S10. Găsire, dublura AirDrop și log stream rămân deschise.
+
+[Checkpointul MBP9,1 S8](../build-e/s8-source/STATUS.ro.md) consemna 72 de probleme în registrul platformei. Finder GG-ISS-070 și investigația opririlor jetsam Find My și modelmanagerd erau deschise la acel checkpoint.
 
 **10 decembrie 2026 · MBP9,1 · 26B131 · S3 / K1g**
 
-Registrul MBP9,1 și probleme comune: 87 intrări, 31 închideri delimitate, 2 fără patch. Nu procent de compatibilitate.
+La acest checkpoint, registrul MBP9,1 și comun avea 87 de intrări, 31 de închideri delimitate și 2 fără patch. Nu procent de compatibilitate.
 
 ![Starea registrului](../images/project/progress-20261210-mbp91-ro.svg)
 
-Inventar local datat 17:55: 62 probleme, 62 rețete, 48 active contabilizate. S3 23/0/2; K1g instalat, neacceptat la acel checkpoint. ISS-060/061 locale mapate la GG-ISSUE-27B/28A. Inventar R2 ulterior la 20:45: 65 probleme, 64 rețete, 49 active contabilizate. Predarea R1/R2 documentată. **11 decembrie:** proprietarul confirmă Vremea și transmiterea AirDrop; recepția și delta exactă instalată rămân deschise. Tabelul istoric al problemelor se păstrează până la reconcilierea exactă a sursei/readback-ului. [Baza curentă](../source-closure/ACTIVE-BASELINES.ro.md).
+Inventar local datat 17:55: 62 probleme, 62 rețete, 48 active contabilizate. S3 23/0/2; K1g instalat, neacceptat la acel checkpoint. ISS-060/061 locale mapate la GG-ISSUE-27B/28A. Inventar R2 ulterior la 20:45: 65 probleme, 64 rețete, 49 active contabilizate. Predarea R1/R2 documentată. La observația anterioară din 11 decembrie, proprietarul confirmase Vremea și transmiterea AirDrop. Predările S8 și S10 de mai sus actualizează această stare. [Baza curentă](../source-closure/ACTIVE-BASELINES.ro.md).
 
 **Core 2 — R7/R163, 10 decembrie:** [checkpoint separat](../core2/README.ro.md) · [stare structurată](../core2/CURRENT-STATUS.json) · [proiecție publică R163](../core2/archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json) · [dovezi istorice R122](../core2/archive/source-review/R6-R122/README.ro.md): 57 probleme raportate, 30 rețete istorice, 23 ID-uri active/integrate și 48 probe. R6G/C2-L1/r5g instalate conform bonurilor originale GG-C2-70/71 recuperate; [recuperare R4](../core2/archive/source-review/R4-recovery-20261211/README.ro.md) include matricele toolchain, lock Swift și bonul C2-L1. Rollback fizic neexecutat; SwiftPM xcodebuild rc74 deschis. Neadunate la MBP9,1, nu procent de compatibilitate.
 

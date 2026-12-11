@@ -10,467 +10,508 @@
   "platforms": {
     "MBP9,1": {
       "last_detailed_inventory": {
-        "reference": "golden-gate/build-e/s4-source/CURRENT-STATE.json",
-        "registry": "golden-gate/build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json",
-        "registry_git_blob": "31e770796e8dece3189e405216cd283472bf7e6b",
-        "manifest": "golden-gate/build-e/s4-source/evidence/registry/GG-MANIFEST-MBP91-R1.json",
-        "as_of": "2026-12-10T20:45+02:00",
-        "reported_installed": "K1g / L1 / identity r5g / S3 Cryptex",
-        "scoped_reference": "S3 23 PASS / 0 FAIL / 2 NOT_VERIFIED; K1g not accepted for Weather at that checkpoint",
-        "latest_readback": false
+        "reference": "golden-gate/build-e/s10-source/CURRENT-STATE.json",
+        "registry": "golden-gate/build-e/s10-source/REGISTRY.json",
+        "manifest": "golden-gate/build-e/s10-source/INSTALLED-MANIFEST.json",
+        "as_of": "2026-12-11T23:53:54+02:00",
+        "reported_installed": "S10 84C69357 / K1n / L6 / r5i",
+        "scoped_reference": "68 PASS / 0 FAIL / 0 NOT_VERIFIED",
+        "latest_readback": true
       },
       "later_observation": {
-        "reference": "golden-gate/build-e/s8-source/CURRENT-STATE.json",
-        "weather": "Complete Weather functionality confirmed in S8",
-        "airdrop": "RX confirmed in S8; TX last confirmed in S6",
-        "exact_post_observation_snapshot_runtime_recipe_delta": "S8_READBACK_RECEIVED",
-        "registry": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json",
-        "manifest": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-MANIFEST-MBP91-R1.json"
+        "reference": "golden-gate/build-e/s10-source/STATUS.md",
+        "weather": "Reported working in S10 physical test",
+        "airdrop": "Both directions pass with SHA-256 match; duplicate discovery GG-ISS-068 open",
+        "finder_menus": "One intervention, zero failures in scope",
+        "s9_original_post_boot_still_unavailable": true
       },
       "counted_recipe_records": [
         {
-          "record_index": 2,
+          "record_index": 3,
           "id": "GG-CORE-XCRUN-MAIN",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 3,
+          "record_index": 4,
           "id": "GG-CORE-DYLD-IMAGE-VERSIONS",
           "revision_label": "r2",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 5,
+          "record_index": 6,
           "id": "GG-CORE-ROUTED-DYLD",
           "revision_label": "r2",
           "source_groups": [
             "runtime",
             "identity"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 6,
+          "record_index": 7,
           "id": "GG-CORE-AGGSPI-ORDER",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 7,
+          "record_index": 8,
           "id": "GG-CORE-UNRESOLVED-DATA",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 8,
+          "record_index": 9,
           "id": "GG-CORE-SPAWN-ARMPREF",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 9,
+          "record_index": 10,
           "id": "GG-WS-CA-DISPLAY-GUARD",
           "revision_label": "r2",
           "source_groups": [
             "ingress"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
-        },
-        {
-          "record_index": 11,
-          "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
-          "revision_label": "G5-adapter-r1",
-          "source_groups": [
-            "cache"
-          ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
           "record_index": 12,
+          "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+          "revision_label": null,
+          "source_groups": [
+            "identity",
+            "cache"
+          ],
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
+        },
+        {
+          "record_index": 13,
           "id": "GG-CORE-IF-SWIFTUI-CC",
           "revision_label": "r1",
           "source_groups": [
             "definitions"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 13,
+          "record_index": 14,
           "id": "GG-CORE-IF-WEATHERKIT-STACKPACK",
           "revision_label": "r1",
           "source_groups": [
             "definitions"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 14,
+          "record_index": 15,
           "id": "GG-UI-RTL-NARROWRET",
           "revision_label": "r1",
           "source_groups": [
             "definitions"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 17,
+          "record_index": 18,
           "id": "GG-CORE-GENRES-BARE",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 18,
+          "record_index": 19,
           "id": "GG-CORE-ERRBOX-XI",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 21,
+          "record_index": 22,
           "id": "GG-I01-HAO-DEFINITIONS",
           "revision_label": "r4",
           "source_groups": [
             "definitions"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
-        },
-        {
-          "record_index": 22,
-          "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
-          "revision_label": "r3",
-          "source_groups": [
-            "identity",
-            "cache"
-          ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
-        },
-        {
-          "record_index": 23,
-          "id": "GG-METAL-ABI-INGRESS",
-          "revision_label": "Scheduler-HAO",
-          "source_groups": [
-            "ingress"
-          ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
           "record_index": 24,
+          "id": "GG-METAL-ABI-INGRESS",
+          "revision_label": null,
+          "source_groups": [
+            "ingress"
+          ],
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
+        },
+        {
+          "record_index": 25,
           "id": "GG-LEGACY-METAL-WEATHER",
           "revision_label": "r2",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 25,
+          "record_index": 26,
           "id": "GG-LEGACY-METAL-TEXGUARD",
           "revision_label": "r1",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
-        },
-        {
-          "record_index": 26,
-          "id": "GG-LEGACY-GL-TSD-PIN",
-          "revision_label": "r5 PREGĂTIT 09.12 22:52",
-          "source_groups": [
-            "cache"
-          ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
           "record_index": 27,
+          "id": "GG-LEGACY-GL-TSD-PIN",
+          "revision_label": "r5",
+          "source_groups": [
+            "cache"
+          ],
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
+        },
+        {
+          "record_index": 28,
           "id": "GG-LEGACY-METAL-DSGUARD",
           "revision_label": "r3",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 28,
+          "record_index": 29,
           "id": "GG-LEGACY-METAL-CPUGUARD",
           "revision_label": "r1",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 29,
+          "record_index": 30,
           "id": "GG-HAO-X86-OBJC-GAP",
           "revision_label": "r0",
           "source_groups": [
             "objc"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 30,
+          "record_index": 31,
           "id": "GG-LEGACY-METAL-BUFCOH",
           "revision_label": "r1",
           "source_groups": [
             "framebuffer",
             "ingress"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 31,
+          "record_index": 32,
           "id": "GG-KEPLER-ACTIVATION",
           "revision_label": "r1",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 33,
+          "record_index": 34,
           "id": "GG-GFX-FB-LOWERER",
           "revision_label": "r1",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 34,
+          "record_index": 35,
           "id": "GG-TOOLCHAIN-DATA",
           "revision_label": "r2",
           "source_groups": [
             "toolchain"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 35,
+          "record_index": 36,
           "id": "GG-HAO-ARM64-LS-SLICE",
-          "revision_label": "r2 cfe8ce60 ACTIV",
+          "revision_label": "r2",
           "source_groups": [
             "toolchain"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
           "record_index": 37,
+          "id": "GG-DATA-FAT-KEXT-MOUNT",
+          "revision_label": "r1",
+          "source_groups": [
+            "storage"
+          ],
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
+        },
+        {
+          "record_index": 38,
+          "id": "GG-DATA-NTFS-DA-GUARD",
+          "revision_label": "r3",
+          "source_groups": [
+            "storage"
+          ],
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
+        },
+        {
+          "record_index": 39,
           "id": "GG-METAL-ABI-NATIVE-EXPORTS",
           "revision_label": "r1",
           "source_groups": [
             "cache"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 38,
+          "record_index": 40,
           "id": "GG-KEPLER-NATIVE-ADMIT",
           "revision_label": "r1",
           "source_groups": [
             "cache"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 40,
+          "record_index": 42,
           "id": "GG-CORE-STUB-BINDER-QUIET",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 41,
+          "record_index": 43,
           "id": "GG-CORE-CXXSTR-VEC",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 42,
+          "record_index": 44,
           "id": "GG-CORE-CXX-TYPEINFO",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 43,
+          "record_index": 45,
           "id": "GG-CORE-SWIFT-LAYOUT-STATE",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 44,
+          "record_index": 46,
           "id": "GG-CORE-USD-GUEST",
           "revision_label": "r4",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 45,
+          "record_index": 47,
           "id": "GG-CORE-OBJC-DATA-MASK",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 46,
+          "record_index": 48,
           "id": "GG-CORE-DYLD-IMAGE-NOTIFY",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 47,
+          "record_index": 49,
           "id": "GG-CORE-OBJC-BATCH-PREPARE",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 48,
+          "record_index": 50,
           "id": "GG-CORE-DSC-TLV-TEMPLATE",
           "revision_label": "r2",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 49,
+          "record_index": 51,
           "id": "GG-CORE-GUEST-DLOPEN-PLACEMENT",
           "revision_label": "r2",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 50,
+          "record_index": 52,
           "id": "GG-CORE-GUEST-DLSYM-DEPENDENTS",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 51,
+          "record_index": 53,
           "id": "GG-CORE-DSC-A64-PAC-DECODE",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 52,
+          "record_index": 54,
           "id": "GG-CORE-OBJC-SEL-BOUNDARY",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 53,
+          "record_index": 55,
           "id": "GG-CORE-OBJC-IMP-EMPTY-TYPES",
           "revision_label": "r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 54,
+          "record_index": 56,
           "id": "GG-METAL-COMPILER-GUARD",
           "revision_label": "r1",
           "source_groups": [
             "cache"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 55,
+          "record_index": 57,
           "id": "GG-LIVE-LIBSYSTEM",
           "revision_label": "r2",
           "source_groups": [
             "cache"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 56,
+          "record_index": 58,
           "id": "GG-METAL-ABI-DIAG-QUIET",
           "revision_label": "r1",
           "source_groups": [
             "cache"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 59,
+          "record_index": 61,
           "id": "GG-LEGACY-METAL-TEXVIEW",
           "revision_label": "r1",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 60,
+          "record_index": 62,
           "id": "GG-LEGACY-METAL-ASTC",
           "revision_label": "r2",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         },
         {
-          "record_index": 63,
+          "record_index": 66,
+          "id": "GG-HAO-MENUGUARD",
+          "revision_label": "r1",
+          "source_groups": [
+            "framebuffer"
+          ],
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
+        },
+        {
+          "record_index": 67,
+          "id": "GG-KEPLER-AIR-I16",
+          "revision_label": "r1",
+          "source_groups": [
+            "framebuffer"
+          ],
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
+        },
+        {
+          "record_index": 69,
+          "id": "GG-HAO-STACKWORDS-L1",
+          "revision_label": "r1",
+          "source_groups": [
+            "runtime"
+          ],
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
+        },
+        {
+          "record_index": 71,
+          "id": "GG-LEGACY-METAL-AIR-AMPLIFICATION",
+          "revision_label": "r1",
+          "source_groups": [],
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
+        },
+        {
+          "record_index": 72,
           "id": "GG-XCODE-REAL-LOCATION",
           "revision_label": "r1",
           "source_groups": [
             "toolchain"
           ],
-          "status": "REPORTED_AT_RECORDED_CHECKPOINT_NOT_NEW_ACCEPTANCE"
+          "status": "COUNTED_IN_RECONCILED_S10_INVENTORY"
         }
       ],
       "uncounted_required_or_reported_carriers": [
@@ -515,122 +556,82 @@
         {
           "path": "/usr/libexec/hao",
           "sha256": "d838eee06c923edbd3324c2569c726928dd29b0d128573a4ceaa3154b1ca5dbb",
-          "role": "RECORDED_INVENTORY"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
           "path": "/usr/lib/hao/libhao.dylib",
-          "sha256": "fbafeff519f3d2ef6b3f75645bdc040cfd09e90d48cfe76d37760953f739d603",
-          "role": "RECORDED_INVENTORY"
+          "sha256": "1758a308c62bf8b0d0cae9be4a1139e7f1e98519d8fbf7480ef45d41df2c3910",
+          "evidence": "S10_TRANSACTION_AND_POST_BOOT"
         },
         {
           "path": "/usr/lib/hao/libhao_identity.dylib",
-          "sha256": "dccce48dbcfa9f47131fe855e9527d53a3d6d067320b0a86f90074d950cc2290",
-          "role": "RECORDED_INVENTORY"
+          "sha256": "68cacc08964f66864432efb15fd21125a5664f84af0cfda10059d49a84e1ea32",
+          "evidence": "S10_TRANSACTION_AND_POST_BOOT"
         },
         {
           "path": "/usr/lib/hao/libhao_swift_compat.dylib",
           "sha256": "0d40a6c4ad52dc988d44d3c13876ea26d720c47da4574244dc770bf811a0bfb4",
-          "role": "RECORDED_INVENTORY"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
           "path": "/usr/lib/hao/libGGKeplerFramebuffer.dylib",
-          "sha256": "275d24e9d99f77f0fd3aa8840146db85dc21ff23552c3d2c9a49d3607c538278",
-          "role": "RECORDED_INVENTORY"
+          "sha256": "a9e66d03e495d7615e69c308544c03ff3bc62c03607486d414b8dec5befa4865",
+          "evidence": "S10_TRANSACTION_AND_POST_BOOT"
         },
         {
           "path": "/usr/lib/hao/libmetal-framebuffer.dylib",
           "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
-          "role": "RECORDED_INVENTORY"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
           "path": "/usr/lib/hao/libGGMetalABIIngress.dylib",
           "sha256": "c79544cf09074d2bfcfc50bd21d9f7d2eaa4f0d7f7f3906e1882703172e6e701",
-          "role": "RECORDED_INVENTORY"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
           "path": "/usr/lib/hao/libGGX86ObjCGap.dylib",
-          "sha256": "d8c87c048f8f6df96f8e5b9ee3cebdfb5c9efbf0bd99992d3d42d9e0a84b1ae6",
-          "role": "RECORDED_INVENTORY"
+          "sha256": "e047a436ef162c13d9b6a9f1b4e2b08f460b179e4ebf6d7e5e21ed97ed2599fd",
+          "evidence": "CARRIED_REFERENCE"
         },
         {
           "path": "/usr/lib/hao/stub-identities",
           "sha256": "0381ea87f1109845a9ae3e48be8ae398742a1081f69af99933537e91422c0c3f",
-          "role": "RECORDED_INVENTORY"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
           "path": "/usr/lib/hao/trusted-cdhashes",
           "sha256": "35c64c465537c73fbd9ec6fdd3b0ed04505531b27fd3a97b842094b8a72b6350",
-          "role": "RECORDED_INVENTORY"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
           "path": "/usr/lib/hao/install.json",
           "sha256": "668d17cd5328cbfeb4d95469c210258cbb8062dd3cc77dc09f8d98293b5fea67",
-          "role": "RECORDED_INVENTORY"
-        },
-        {
-          "path": "/usr/lib/hao/if/0ce597f8a4db3f90a7248147a168bd48",
-          "sha256": "62820710be17de9720ac14ae123edd7f6ea1bdc58e1162f62b57e0e2a815819a",
-          "role": "RECORDED_INVENTORY"
-        },
-        {
-          "path": "/usr/lib/hao/if/3825ddec72013b968fe9ab77c58742cf",
-          "sha256": "6b44bd768c101bd05d669c2642e434cf8cba620d0bdb4afef36522a07eab63b2",
-          "role": "RECORDED_INVENTORY"
-        },
-        {
-          "path": "/usr/lib/hao/if/49108603ba403392aba48e7815296603",
-          "sha256": "5b92e3a3373a3fede98b171e01a7c0a6569bb4a0fb6f0734b43ffe705f0a1875",
-          "role": "RECORDED_INVENTORY"
-        },
-        {
-          "path": "/usr/lib/hao/if/54f671eeb22d3f02930c2cc027116e14",
-          "sha256": "c0b2cc8db6845973d4807a830493a96cb7ef3dfde8ce310550ee5bdbe9828e81",
-          "role": "RECORDED_INVENTORY"
-        },
-        {
-          "path": "/usr/lib/hao/if/710e7a8a45ae3a1ead5fbaac223c3dee",
-          "sha256": "1761838cc0b3ddf1884f21d4716510fd09902cfd749dc35fee203c5159720b1a",
-          "role": "RECORDED_INVENTORY"
-        },
-        {
-          "path": "/usr/lib/hao/if/a56d71461c963bb99fe47fa8b6a66c69",
-          "sha256": "50bad45f0647f19e77ea3d5c95592acc656c3f9a3c98900f1e0ffd4a8df5851d",
-          "role": "RECORDED_INVENTORY"
-        },
-        {
-          "path": "/usr/lib/hao/if/e6ffda98360b399e801cfb42cba208d6",
-          "sha256": "1848ef4ed10a402e3328d9d3407d9f3094951f8a35eb84bb1731ff3f4d34d1be",
-          "role": "RECORDED_INVENTORY"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
           "path": "/usr/lib/hao/if/swift.thunks",
           "sha256": "de64ffaaa10d1de075bcd8960f3b61c98e0caa7ab4119eb8cabde84d8ae58e76",
-          "role": "RECORDED_INVENTORY"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
-          "path": "/usr/lib/hao/if/e87ba82e89d6375fa93b64bde904a68d",
-          "sha256": "c1d7ccf983d239d054af26138a8052ea27670717a16af0755b023b5ff0ec9572",
-          "role": "RECORDED_INVENTORY"
-        },
-        {
-          "path": "/Library/Application Support/hao/definitions/26B131-4.haodefs (Data, activă)",
+          "path": "/Library/Application Support/hao/definitions/26B131-4.haodefs",
           "sha256": "577094c7008fdd429da77a6952b00655cb2acfcb1cbed6c0f14077163e101e36",
-          "role": "RECORDED_INVENTORY"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
-          "path": "/Library/Application Support/hao/definitions/26B131-3.haodefs (Data, predecesor)",
+          "path": "/Library/Application Support/hao/definitions/26B131-3.haodefs",
           "sha256": "9560842e132c516cab270c17540f289b64e0e36984241c1db9dda0942468b9a7",
-          "role": "HISTORICAL_PREDECESSOR"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
-          "path": "/Library/Application Support/hao/definitions/26B131-2.haodefs (Data, predecesor)",
+          "path": "/Library/Application Support/hao/definitions/26B131-2.haodefs",
           "sha256": "5254c695585fdfd3f78adcc9ba90e94f48e2e50e4cb64e768ac4a97808110ddc",
-          "role": "HISTORICAL_PREDECESSOR"
+          "evidence": "CARRIED_REFERENCE"
         },
         {
-          "path": "/Library/Application Support/hao/definitions/26B131-1.haodefs (Data, predecesor)",
+          "path": "/Library/Application Support/hao/definitions/26B131-1.haodefs",
           "sha256": "b73a054f65a83a6585aa02184fbd989137cf598b533b5e8f78cd9a9e993bc769",
-          "role": "HISTORICAL_PREDECESSOR"
+          "evidence": "CARRIED_REFERENCE"
         }
       ],
       "recorded_cryptex_entries": [
@@ -677,7 +678,8 @@
           "refs": [
             "golden-gate/build-e/reproduction/build_kepler_reference.sh",
             "golden-gate/build-e/s3-k1g-source/build-contracts/K1F-DS4-K1G-KEPLER-BUILD.md",
-            "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/rebuild_lowerer.py"
+            "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/rebuild_lowerer.py",
+            "golden-gate/build-e/s10-source/BUILD-INPUTS.json"
           ],
           "src": [
             "SRC-01",
@@ -736,11 +738,11 @@
         }
       },
       "candidates_at_recorded_checkpoint": [
-        "S4/L2/r5h/OBJC-GAP r1"
+        "S11/L8: uninstalled; original build qualification FAIL 48/1/5; r2 not rerun."
       ],
       "open": [
-        "Finder GG-ISS-070; Find My and modelmanagerd jetsam; repeat AirDrop TX on S8 or successor.",
-        "Filesystem registry reconciliation and independent source/build and recovery qualification; SwiftPM xcodebuild rc74."
+        "Find My GG-ISS-053; AirDrop duplicate GG-ISS-068; log stream GG-ISS-071; physical rollback and independent Data-state verification.",
+        "Original S9 receipt and sources, independent full K1n binary replay, current recovery qualification and SwiftPM xcodebuild rc74."
       ],
       "functional_release_ready": false,
       "later_transaction": {
@@ -748,7 +750,36 @@
         "ref": "golden-gate/build-e/s9-source/CURRENT-STATE.json",
         "selected_snapshot": "C717523B",
         "previous_physical_reference": "77A5E856"
-      }
+      },
+      "prior_detailed_inventory": {
+        "reference": "golden-gate/build-e/s4-source/CURRENT-STATE.json",
+        "registry": "golden-gate/build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json",
+        "registry_git_blob": "31e770796e8dece3189e405216cd283472bf7e6b",
+        "manifest": "golden-gate/build-e/s4-source/evidence/registry/GG-MANIFEST-MBP91-R1.json",
+        "as_of": "2026-12-10T20:45+02:00",
+        "reported_installed": "K1g / L1 / identity r5g / S3 Cryptex",
+        "scoped_reference": "S3 23 PASS / 0 FAIL / 2 NOT_VERIFIED; K1g not accepted for Weather at that checkpoint",
+        "latest_readback": false
+      },
+      "prior_later_observation": {
+        "reference": "golden-gate/build-e/s8-source/CURRENT-STATE.json",
+        "weather": "Complete Weather functionality confirmed in S8",
+        "airdrop": "RX confirmed in S8; TX last confirmed in S6",
+        "exact_post_observation_snapshot_runtime_recipe_delta": "S8_READBACK_RECEIVED",
+        "registry": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json",
+        "manifest": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-MANIFEST-MBP91-R1.json"
+      },
+      "latest_scoped_checkpoint": {
+        "state": "S10_PHYSICAL_ACCEPTANCE_SCOPED",
+        "ref": "golden-gate/build-e/s10-source/CURRENT-STATE.json",
+        "counts": {
+          "issues": 73,
+          "recipes": 72,
+          "counted_recipes": 54
+        }
+      },
+      "prior_recorded_recipe_reference": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json",
+      "current_carrier_manifest": "golden-gate/build-e/s10-source/INSTALLED-MANIFEST.json"
     },
     "Core2": {
       "last_detailed_inventory": {

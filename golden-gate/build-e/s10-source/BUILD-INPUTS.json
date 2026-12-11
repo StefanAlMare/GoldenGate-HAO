@@ -1,0 +1,99 @@
+{
+  "recipe_source": {
+    "archive_member": "A-S10/construire/GG-S10-Construire.command",
+    "sha256": "c52c993012f004ca12e605689e9e6688a53d7a48ea72b7f8873539b67652be44"
+  },
+  "source_pins": [
+    {
+      "original_input": "$C/kepler/Encoder.m",
+      "sha256": "b28f1da09b911dcd7a4b173c825e1281510dd98f947420221cc45a5d94c987c9",
+      "repository_path": "golden-gate/build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1c-kepler-src/Encoder.m",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$C/kepler/kepler_log.h",
+      "sha256": "7275a0b5385f2db3fb350565e3f38fe89e0bea6db1957e9175bdebc9d2ab5f08",
+      "repository_path": "golden-gate/build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1c-kepler-src/kepler_log.h",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$T/TexGuard.m",
+      "sha256": "bca114e42b4d3c59c28c61ee2e472b92fa421c143e9e7a89d3c113d24d41c24d",
+      "repository_path": "golden-gate/build-e/r4-source/source/graphics/K1f-tg/TexGuard.m",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$S/BufCoherence.m",
+      "sha256": "f70297905b240e020d93de2f3bea592ce3fa267c1d1458f63bb53859bfe202fd",
+      "repository_path": "golden-gate/build-e/r4-source/source/graphics/K1f-bc/BufCoherence.m",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$S/bc_k1f.h",
+      "sha256": "b779349edcbc72493a165c551ec27a37cdeca014b15216a2bd8af5e7bb7e6723",
+      "repository_path": "golden-gate/build-e/r4-source/source/graphics/K1f-bc/bc_k1f.h",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$CG/K1f-ds4/DSGuard.m",
+      "sha256": "42b99d7b87c54e483be3442b6e2ebdad54fae6ad1eeaee8f845091481f2e6463",
+      "repository_path": "golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/DSGuard.m",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$K4/WeatherRamp.m",
+      "sha256": "9bd04032e239672aa001fc5da016ffdcca185c4cb582c101eaa6a408e7201a1c",
+      "repository_path": "golden-gate/build-e/s3-k1g-source/sources/vreme-r4-k1g/K1g/WeatherRamp.m",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$K4/KeplerHAO.m",
+      "sha256": "5a062c14a12efa2524140072d5b1482e2f22b2ca9b306bb67b9386d1a323d316",
+      "repository_path": "golden-gate/build-e/s3-k1g-source/sources/vreme-r4-k1g/K1g/KeplerHAO.m",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$K5/WeatherASTC.m",
+      "sha256": "b0ccd97f9c31f1a02fb86387da15cfd1f799593dc1159412d82f802587c91955",
+      "repository_path": "golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/WeatherASTC.m",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$K5/CpuGuard.m",
+      "sha256": "94ca898f0eb7fada78463c765d0aee89294f37c6056af761bcfd9c1f91fdd637",
+      "repository_path": "golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/CpuGuard.m",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$M/MenuGuard.m",
+      "sha256": "34d8c1eb6c5790dae7014c6e459d98d18879538c83e5b1634327a336f7b22eac",
+      "repository_path": null,
+      "status": "MISSING_S9_SOURCE"
+    },
+    {
+      "original_input": "$M/KeplerHAO.m",
+      "sha256": "70ea9af6945f98d6e85466365ec79741b6de4aaf509491329ddad6eef94847ed",
+      "repository_path": null,
+      "status": "MISSING_S9_SOURCE"
+    },
+    {
+      "original_input": "$N/src/KeplerHAO.m",
+      "sha256": "e217591048645136d474b8c57619eb04df46702cd322c87f1b8d9f1a2dff9195",
+      "repository_path": "golden-gate/build-e/s10-source/src/KeplerHAO.m",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$N/src/AirI16.mm",
+      "sha256": "a72cdaa57ec9ac66965c4b9c4a39150d1a4f87aeb47ef53a7946955165b604c0",
+      "repository_path": "golden-gate/build-e/s10-source/src/AirI16.mm",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$N/src/gg_kepler_i16k.m",
+      "sha256": "56088ea7aca1a8ab498187de03a37a4bfb9b3f1405dda6f26964071558873d4d",
+      "repository_path": "golden-gate/build-e/s10-source/src/gg_kepler_i16k.m",
+      "status": "VERIFIED"
+    }
+  ],
+  "note": "Historical recipe also uses adjacent headers and Intel macOS SDK 26.5. Full independent binary replay is pending the two S9 sources and pinned toolchain."
+}

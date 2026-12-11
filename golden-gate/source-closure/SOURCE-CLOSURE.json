@@ -730,6 +730,21 @@
         "S8 rollback receipt",
         "Install/Update/Repair generation provenance: stub-identities, trusted-cdhashes, install.json"
       ]
+    },
+    "mbp91_s10": {
+      "status": "PARTIAL_BINARY_SOURCE_CLOSURE",
+      "checkpoint": "golden-gate/build-e/s10-source/CURRENT-STATE.json",
+      "claims": "golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json",
+      "source_pins": "golden-gate/build-e/s10-source/BUILD-INPUTS.json",
+      "artifacts": "golden-gate/build-e/s10-source/artifacts/INDEX.json",
+      "reproduction": "golden-gate/build-e/s10-source/REPRODUCTION.json",
+      "pending": [
+        "Original Delta S9 R1; MenuGuard.m and K1m KeplerHAO.m; exact toolchain and independent binary rebuild",
+        "Physical rollback and persistent modelmanagerd Data readback",
+        "L8 r2 rerun, Find My, AirDrop duplicate mechanism",
+        "Core 2 R-DINAMIC-1/PATCH-031 separate receipt",
+        "Install/Update/Repair provenance: stub-identities, trusted-cdhashes, install.json"
+      ]
     }
   },
   "mbp91_archive_reconciliation": {
@@ -883,12 +898,13 @@
     "policy_date": "2026-12-11",
     "index": "ACTIVE-BASELINES.json",
     "priority": "Current active source and qualification closure; historical-only gaps nonblocking unless required by active producer",
-    "mbp91_recorded_counted_recipes": 49,
+    "mbp91_recorded_counted_recipes": 54,
     "core2_recorded_active_or_embedded_ids": 23,
     "latest_mbp91_installed_delta_open": false,
     "core2_current_per_id_map_open": true,
     "complete": false,
     "automatic_activation": false,
-    "mbp91_r8_s8_checkpoint": "golden-gate/build-e/s8-source/CURRENT-STATE.json"
+    "mbp91_r8_s8_checkpoint": "golden-gate/build-e/s8-source/CURRENT-STATE.json",
+    "mbp91_s10_checkpoint": "golden-gate/build-e/s10-source/CURRENT-STATE.json"
   }
 }

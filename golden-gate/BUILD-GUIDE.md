@@ -2,7 +2,7 @@
 
 [Română](BUILD-GUIDE.ro.md) · [Home](../README.md)
 
-[MBP9,1 S8 build and artifact verification](build-e/s8-source/STATUS.md#files-and-verification) · [Offline reproduction of MBP9,1 S9 scripts](build-e/s9-source/BUILD.md)
+[S10 · build, verify and use](build-e/s10-source/BUILD.md) · [MBP9,1 S8 build and artifact verification](build-e/s8-source/STATUS.md#files-and-verification) · [Offline reproduction of MBP9,1 S9 scripts](build-e/s9-source/BUILD.md)
 
 This is the entry guide for anyone who wants to understand and compile project components, including newcomers to HAO. Compilation creates files in a new directory; it does not install macOS, modify EFI or prove physical compatibility. Historical stages stay documented even when no complete build kit exists.
 

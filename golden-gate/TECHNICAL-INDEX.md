@@ -4,7 +4,7 @@
 
 This index separates detailed engineering records from the public introduction. Historical experiments and current physical evidence remain distinct. The live issue register is the canonical source for open and closed technical issues; no count is a general macOS compatibility percentage.
 
-[MBP9,1 S8 · physical acceptance and artifacts](build-e/s8-source/STATUS.md) · [MBP9,1 S9 · apply and evidence](build-e/s9-source/STATUS.md) · [Core 2 · platform status](core2/README.md)
+[MBP9,1 S10 · status, evidence and artifact](build-e/s10-source/STATUS.md) · [MBP9,1 S8 · physical acceptance and artifacts](build-e/s8-source/STATUS.md) · [MBP9,1 S9 · apply and evidence](build-e/s9-source/STATUS.md) · [Core 2 · platform status](core2/README.md)
 
 ## Development and evidence
 

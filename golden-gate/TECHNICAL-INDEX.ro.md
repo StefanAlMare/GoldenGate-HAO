@@ -4,7 +4,7 @@
 
 Acest index separă dosarele detaliate de inginerie de prezentarea publică. Experimentele istorice rămân distincte de dovezile fizice actuale. Registrul viu este sursa canonică pentru problemele tehnice deschise și închise; numărătoarea lor nu reprezintă un procent general al compatibilității macOS.
 
-[MBP9,1 S8 · acceptanță fizică și artefacte](build-e/s8-source/STATUS.ro.md) · [MBP9,1 S9 · aplicare și dovezi](build-e/s9-source/STATUS.ro.md) · [Core 2 · starea proprie](core2/README.ro.md)
+[MBP9,1 S10 · stare, dovezi și artefact](build-e/s10-source/STATUS.ro.md) · [MBP9,1 S8 · acceptanță fizică și artefacte](build-e/s8-source/STATUS.ro.md) · [MBP9,1 S9 · aplicare și dovezi](build-e/s9-source/STATUS.ro.md) · [Core 2 · starea proprie](core2/README.ro.md)
 
 ## Dezvoltare și dovezi
 

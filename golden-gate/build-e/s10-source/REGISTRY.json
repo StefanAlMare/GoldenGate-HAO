@@ -1,0 +1,689 @@
+{
+  "schema": 1,
+  "projection": "Privacy-safe public inventory. Source S9 header is stale and the S10 state below derives from the original S10 post-boot and transaction records.",
+  "source_registry": {
+    "archive_member": "G-registru/GG-PATCH-REGISTRY-R1.json",
+    "sha256": "589afa05079e9e1b81b543e904f132ae4c08e28a75340750e09ff898806b4744"
+  },
+  "count_source": {
+    "archive_member": "G-registru/numaratoare-54.txt",
+    "sha256": "1355ddf71c3e02fd037b9838c54ea2685e946ab98079d6e9753efa86d2ddd9c2",
+    "public_copy": "evidence/numaratoare-54.txt"
+  },
+  "current_snapshot": "84C69357",
+  "current_framebuffer": "K1n a9e66d03",
+  "previous_snapshot": "C717523B",
+  "previous_framebuffer": "K1m a03a3876",
+  "counts": {
+    "issues": 73,
+    "recipes": 72,
+    "counted_recipes": 54
+  },
+  "issues": [
+    {
+      "id": "GG-ISS-001",
+      "symptom_label": "ld + libLTO în buclă sub HAO"
+    },
+    {
+      "id": "GG-ISS-002",
+      "symptom_label": "Politica DYLD_* pentru programe traduse nu e identică cu cea nativă"
+    },
+    {
+      "id": "GG-ISS-003",
+      "symptom_label": "Control Center cade (swift_setAtWritableKeyPath)"
+    },
+    {
+      "id": "GG-ISS-004",
+      "symptom_label": "Slidere luminozitate/sunet inversate (Control Center și overlay FN), icoane bară orientate greșit [canonic GG-ISSUE-24]"
+    },
+    {
+      "id": "GG-ISS-005",
+      "symptom_label": "WeatherMenu (iconița Vremii din bară) cade"
+    },
+    {
+      "id": "GG-ISS-006",
+      "symptom_label": "Aplicația Vremea cade la pornire (metadata generică)"
+    },
+    {
+      "id": "GG-ISS-007",
+      "symptom_label": "Vremea: fundal animat (ColorRamps) cade"
+    },
+    {
+      "id": "GG-ISS-008",
+      "symptom_label": "Vremea: harta mică (miniatura) cade"
+    },
+    {
+      "id": "GG-ISS-009",
+      "symptom_label": "xcodebuild pe pachet SwiftPM: unableToFind(tool: \"swift\")"
+    },
+    {
+      "id": "GG-ISS-010",
+      "symptom_label": "NSBundle.executablePath = /usr/libexec/hao în procesele rutate/guarded"
+    },
+    {
+      "id": "GG-ISS-011",
+      "symptom_label": "SwiftPM build/test fără ocoliș"
+    },
+    {
+      "id": "GG-ISS-012",
+      "symptom_label": "Overlay FN (luminozitate/volum) prin MenuBarAgent"
+    },
+    {
+      "id": "GG-ISS-013",
+      "symptom_label": "Dock: biluța aplicațiilor active apare apoi dispare; Cmd+Tab incomplet"
+    },
+    {
+      "id": "GG-ISS-014",
+      "symptom_label": "Wi-Fi: simbol „‹···›” și „Ethernet: en0” în meniul Wi-Fi"
+    },
+    {
+      "id": "GG-ISS-015",
+      "symptom_label": "Icoane goale după restart (Kepler refuzat când Intel e deja încărcat)"
+    },
+    {
+      "id": "GG-ISS-016",
+      "symptom_label": "Accelerare Metal pe GT 650M (Kepler) în procesele de interfață"
+    },
+    {
+      "id": "GG-ISS-017",
+      "symptom_label": "Metal binary archive: aserție pe calea directă (Dock și alții, 04.12)"
+    },
+    {
+      "id": "GG-ISS-018",
+      "symptom_label": "Bara de meniu lentă (MenuBarAgent CPU)"
+    },
+    {
+      "id": "GG-ISS-019",
+      "symptom_label": "xcrun prin HAO (intrare tipizată, dyld_get_image_versions)"
+    },
+    {
+      "id": "GG-ISS-020",
+      "symptom_label": "Lansatorul Xcode (icoană, Locations, ⌘B)"
+    },
+    {
+      "id": "GG-ISS-021",
+      "symptom_label": "Boot loop cu set complet if/ (R14 1.892 unități, R16 3 unități)"
+    },
+    {
+      "id": "GG-ISS-022",
+      "symptom_label": "Finder / IconServices (GG-01)"
+    },
+    {
+      "id": "GG-ISS-023",
+      "symptom_label": "SecurityAgent: erori de compilare Metal (dialogurile de autentificare pe GT 650M)"
+    },
+    {
+      "id": "GG-ISS-024",
+      "symptom_label": "Safari cade la deschiderea Configurări (Settings); navigarea merge"
+    },
+    {
+      "id": "GG-ISS-025",
+      "symptom_label": "FaceTime și Photo Booth: la pornirea camerei cade WindowServer (ecranul se resetează; FaceTime de 2 ori 06.12 23:25; Photo Booth buclă la login 07.12) — canonic GG-ISSUE-45"
+    },
+    {
+      "id": "GG-ISS-026",
+      "symptom_label": "Meniul Partajează (clic dreapta → Partajează) e gol"
+    },
+    {
+      "id": "GG-ISS-027",
+      "symptom_label": "nsurlsessiond (descărcări/încărcări din fundal) cade repetat"
+    },
+    {
+      "id": "GG-ISS-028",
+      "symptom_label": "Serviciul camerei com.apple.cmio.registerassistantservice cade repetat după pornirea camerei (FaceTime 06.12 23:24; Photo Booth 07.12 01:01–01:14, la ~1–3 min)"
+    },
+    {
+      "id": "GG-ISS-029",
+      "symptom_label": "python3 din Command Line Tools (/usr/bin/python3) nu pornește pe MacBook sub HAO"
+    },
+    {
+      "id": "GG-ISS-030",
+      "symptom_label": "Python din CLT tipărește „hao: unresolved import dyld_stub_binder” la încărcarea modulelor lib-dynload"
+    },
+    {
+      "id": "GG-ISS-031",
+      "symptom_label": "Baza HAO f3abab48 depășită de upstream e0422273 (106 commituri, 108 fișiere)"
+    },
+    {
+      "id": "GG-ISS-032",
+      "symptom_label": "Preview leagă leneș CoreUSDEdit, bibliotecă absentă pe Mac-urile de serie"
+    },
+    {
+      "id": "GG-ISS-033",
+      "symptom_label": "Vremea: crash la revenirea din harta mare după schimbarea stratului (precipitații, vânt)"
+    },
+    {
+      "id": "GG-ISS-034",
+      "symptom_label": "FaceTime: apelurile video cu telefonul (iPhone) nu se conectează; audio merge"
+    },
+    {
+      "id": "GG-ISS-035",
+      "symptom_label": "Cu NVIDIA ca GPU al ecranului: pâlpâire în zonele transparente și contururi albe care pâlpâie la granița transparent/solid"
+    },
+    {
+      "id": "GG-ISS-036",
+      "symptom_label": "sharingd cade: objc_retain(0x2) prin swift_errorRetain dintr-o sarcină Swift ARM tradusă"
+    },
+    {
+      "id": "GG-ISS-037",
+      "symptom_label": "FAT, exFAT și NTFS nu se montează pe Golden; montarea lor prin FSKit poate bloca Disk Arbitration, DiskImages și Setup Assistant [canonic GG-ISSUE-34]"
+    },
+    {
+      "id": "GG-ISS-037B",
+      "symptom_label": "Subproblemă a GG-ISS-037: partițiile EFI nu se montează pe R3 nici prin ESP Mounter Pro Tahoe, nici prin Hackintool [canonic GG-ISSUE-34, subproblema EFI]"
+    },
+    {
+      "id": "GG-ISS-038",
+      "symptom_label": "Setări Sistem → Bară de meniu → „Resetați Control Center” nu resetează Control Center"
+    },
+    {
+      "id": "GG-ISS-039",
+      "symptom_label": "AirDrop: trimiterea către un Mac eșuează („Eșuat”), icoana destinatarului clipește și dialogul AirDrop nu se mai închide nici după OK"
+    },
+    {
+      "id": "GG-ISS-040",
+      "symptom_label": "Kexturile terțe nu se pot încărca la cerere pe R3 (ex. macFUSE 5.5.0 pentru NTFS BOOTCAMP): kmutil/kernelmanagerd din 27 nu construiesc colecția auxiliară x86_64"
+    },
+    {
+      "id": "GG-ISS-041",
+      "symptom_label": "Rezervele auditului Installer pentru R4 (motorul tranzacțional GG-I01/GG-I07) [handover GG-E-R4-GO-PHYSICAL-R1, 08.12]"
+    },
+    {
+      "id": "GG-ISS-042",
+      "symptom_label": "NVIDIA: un pipeline construit INTERN de driverul GeForce cade în compilatorul Metal macOS 27 (-[_MTLFunctionInternal layouts]: unrecognized selector)"
+    },
+    {
+      "id": "GG-ISS-043",
+      "symptom_label": "Pictograma camerei (indicator verde) rămâne în bara de meniu după Photo Booth → FaceTime, deși aplicațiile sunt închise"
+    },
+    {
+      "id": "GG-ISS-044",
+      "symptom_label": "Hub Thunderbolt Elgato pe portul Thunderbolt/Mini DisplayPort: monitorul conectat prin HDMI la hub nu primește imagine; adaptorul Mini DP→HDMI direct merge"
+    },
+    {
+      "id": "GG-ISS-045",
+      "symptom_label": "Aplicațiile noi (terțe) se blochează ~3 minute la prima folosire: o compilare Metal de ~180 s în MTLCompilerService (Open Core Configurator, PlistEdit Pro, TextMate)"
+    },
+    {
+      "id": "GG-ISS-046",
+      "symptom_label": "Spotlight cade în buclă: hybridsearchd, corespotlightd și managedcorespotlightd repornesc și cad la câteva minute"
+    },
+    {
+      "id": "GG-ISS-047",
+      "symptom_label": "Hash-ul brut al partiției EFI a discului E diferă după R4: b4eddef2 față de 9db61d24 la R4"
+    },
+    {
+      "id": "GG-ISS-048",
+      "symptom_label": "Desktop: orice icoană nouă apărută după login se așază peste icoana din dreapta sus (OneDrive), deși sunt active „Sortare după” și alinierea la grilă"
+    },
+    {
+      "id": "GG-ISS-049",
+      "symptom_label": "Xcode: elementele care pornesc din Xcode (pop-out-urile: uneltele din Xcode și documentele/proiectele Xcode, care ar trebui să aibă iconița Xcode) apar cu semnul de interzis, deși iconița principală Xcode e reparată"
+    },
+    {
+      "id": "GG-ISS-050",
+      "symptom_label": "REGRESIE după faza 2 R5 (snapshot 9C25E00B): iconițele Bluetooth, Wi-Fi, baterie și însemnele din bara de meniu lipsesc, imaginea widgeturilor nu se vede, Vremea cade imediat la pornire; Safari → Configurări tot cade"
+    },
+    {
+      "id": "GG-ISS-051",
+      "symptom_label": "REGRESIE după R6C (snapshot 46C43500, Cryptex 9328096a): fundalul desktopului gri (extensia de fundal iese), Photo Booth „fără cameră” cu pastila verde intermitentă, deschiderea FaceTime repornește MacBook-ul"
+    },
+    {
+      "id": "GG-ISS-052",
+      "symptom_label": "MTLCompilerService cade în serie când Vremea compilează shadere (10 căderi 01:37–01:38 pe R6E): llvm::parseBitcodeFile din libLLVM 3802, apelat de GeForceAIRPlugin"
+    },
+    {
+      "id": "GG-ISS-053",
+      "symptom_label": "WallpaperAgent (01:25:46) și findmylocateagent (02:15:58) cad în cod oaspete HAO pornit dintr-un job Swift Concurrency (citire, respectiv scriere la adresa 0)",
+      "status": "OPEN",
+      "result": "Find My remained open. findmylocateagent recorded 29 terminations after AOT. modelmanagerd recorded zero after a persistent operational disable on this test system. A systemic cause and repair remain unvalidated."
+    },
+    {
+      "id": "GG-ISS-054",
+      "symptom_label": "Finder: „Rețea” lipsește din bara laterală (Locații), deși „Computere Bonjour” și „Servere conectate” sunt bifate"
+    },
+    {
+      "id": "GG-ISS-055",
+      "symptom_label": "HAO: dlopen-ul unui cod oaspete ignoră plasarea legătorului (lumea USD și imaginile doar arm64e din cache)"
+    },
+    {
+      "id": "GG-ISS-056",
+      "symptom_label": "sharingd cade: swift_retain pe un obiect din memorie doar-citire, din martorul de copiere al lui Character (cod Swift nativ chemat de sharingd tradus)"
+    },
+    {
+      "id": "GG-ISS-057",
+      "symptom_label": "Jurnalul unificat nu poate citi mesajele bibliotecilor din cache-ul GG („<compose failure [shared UUID]>”), de la R6C încoace"
+    },
+    {
+      "id": "GG-ISS-058",
+      "symptom_label": "Adaptorul GG din cache scrie diagnosticul (GG_E_GLPIN, GG_E_R4_ABI, GG_E_KEPLER_NATIVE) în stderr-ul oricărui proces care încarcă Metal"
+    },
+    {
+      "id": "GG-ISS-059",
+      "symptom_label": "Scripturile iMac → MacBook: sudo cu parola pe terminal, prin conexiunea SSH comună (ControlMaster), refuză imediat"
+    },
+    {
+      "id": "GG-ISS-060",
+      "symptom_label": "Vremea: fundalul dinamic (norii, ploaia, vântul care se mișcă) lipsește; se vede doar culoarea cerului după oră"
+    },
+    {
+      "id": "GG-ISS-061",
+      "symptom_label": "Vremea: miniatura hărții nu arată precipitațiile (se vede doar harta)"
+    },
+    {
+      "id": "GG-ISS-062",
+      "symptom_label": "symptomsd cade în buclă: excepție „selector nerecunoscut” din -[WiFiShim networkProfileAttributes] (SymptomEvaluator nativ x86_64), apoi cădere la desfășurarea excepției"
+    },
+    {
+      "id": "GG-ISS-063",
+      "symptom_label": "logd_reporter cade: objc_retain ← hao_native_call ← cod oaspete (activitate XPC)"
+    },
+    {
+      "id": "GG-ISS-064",
+      "symptom_label": "Lista „Aplicații” din Dock arată două Xcode: „Xcode” (lansatorul GoldenGate) și „Xcode 27.2” (Xcode-ul real, ascuns în Finder)"
+    },
+    {
+      "id": "GG-ISS-065",
+      "symptom_label": "[MBP91] Surse și contracte lipsă pentru GitHub (SRC-01…SRC-11)"
+    },
+    {
+      "id": "GG-ISS-066",
+      "symptom_label": "Panică de kernel (page fault, IOHIDFamily în stivă) raportată la pornirea S4"
+    },
+    {
+      "id": "GG-ISS-067",
+      "symptom_label": "Cuvinte de plan HAO rămase în valori Swift (Optional<…> copiate prin martori) și ca argument de callback, prinse de garda PLANWORD r2"
+    },
+    {
+      "id": "GG-ISS-068",
+      "symptom_label": "AirDrop pe iMac: MacBook-ul apare de două ori (ca „calculator” și ca persoană)",
+      "status": "OPEN",
+      "result": "Same account confirmed. rapportd reported one entry. Everyone showed two entries and five pairable log events; Contacts Only with a sharingd restart showed one entry and zero events. Everyone was restored without a final recount. Mechanism unresolved."
+    },
+    {
+      "id": "GG-ISS-069",
+      "symptom_label": "MPS de imagine pe GT 650M (Kepler): intrinsecile AIR de textură cu coordonate ushort (air.write_texture_2d.i16 / air.read_texture_2d.i16) — lecție Core 2, neverificată pe MBP91",
+      "status": "PHYSICAL_PASS_SCOPED_S10",
+      "result": "K1n AIR-I16 on GT 650M: 41 processes armed, 6 functions legalized, zero refused."
+    },
+    {
+      "id": "GG-ISS-070",
+      "symptom_label": "Finder: meniul Apple se deschide și se închide imediat; după aceea niciun meniu al barei (Apple, Fișier, Editare, Vizualizare) nu se mai deschide până nu treci în altă aplicație",
+      "status": "PHYSICAL_PASS_SCOPED_S10",
+      "result": "Finder menu guard: one intervention and zero menu-action failures in the S10 window."
+    },
+    {
+      "id": "GG-ISS-071",
+      "symptom_label": "log stream (/usr/bin/log, prin HAO) cade la primul mesaj: SIGSEGV în libhao run_loop, într-un callback din LoggingSupport OSLogEventLiveStream",
+      "status": "OPEN_CANDIDATE_L8",
+      "result": "Isolated L8 log stream produced 484 lines in 12 seconds without host fault. Verdict FAIL (48 PASS, 1 FAIL, 5 INFO); revised regex not rerun."
+    },
+    {
+      "id": "GG-ISS-072",
+      "symptom_label": "Legare rigidă EFI ↔ colecția kernelului: 3 din cele 4 Kernel→Patch 27.2.0 din EFI (Initialize early VM range, physical-page aliases code/registration) au adrese absolute calculate pentru o anumită colecție Boot; la refacerea colecției pornirea se oprește la EXITBS:START; __ic_table din IntelCommpage la fel",
+      "status": "REFERENCE_PENDING_CORE2_RECEIPT",
+      "result": "R-DINAMIC-1 referenced in the S10 handover. Separate Core 2 documentation and authorization required. No cross-platform rule, EFI or kernel collection result is adopted here."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "GG-CORE-HAO-RUNTIME-BASE",
+      "counted": false
+    },
+    {
+      "id": "GG-CORE-HAO-RUNTIME-BASE",
+      "counted": false
+    },
+    {
+      "id": "GG-CORE-XCRUN-MAIN",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-DYLD-IMAGE-VERSIONS",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-CORE-ROUTED-DYLD",
+      "counted": false,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-ROUTED-DYLD",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-CORE-AGGSPI-ORDER",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-UNRESOLVED-DATA",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-SPAWN-ARMPREF",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-WS-CA-DISPLAY-GUARD",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "counted": false,
+      "revision": "r4"
+    },
+    {
+      "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "counted": true
+    },
+    {
+      "id": "GG-CORE-IF-SWIFTUI-CC",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-IF-WEATHERKIT-STACKPACK",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-UI-RTL-NARROWRET",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-IF-MENUBARAGENT",
+      "counted": false,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-IF-XCODEBUILD",
+      "counted": false,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-GENRES-BARE",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-ERRBOX-XI",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-I01-HAO-DEFINITIONS",
+      "counted": false,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-I01-HAO-DEFINITIONS",
+      "counted": false,
+      "revision": "r3"
+    },
+    {
+      "id": "GG-I01-HAO-DEFINITIONS",
+      "counted": true,
+      "revision": "r4"
+    },
+    {
+      "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "counted": false,
+      "revision": "r3"
+    },
+    {
+      "id": "GG-METAL-ABI-INGRESS",
+      "counted": true
+    },
+    {
+      "id": "GG-LEGACY-METAL-WEATHER",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-LEGACY-METAL-TEXGUARD",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-LEGACY-GL-TSD-PIN",
+      "counted": true,
+      "revision": "r5"
+    },
+    {
+      "id": "GG-LEGACY-METAL-DSGUARD",
+      "counted": true,
+      "revision": "r3"
+    },
+    {
+      "id": "GG-LEGACY-METAL-CPUGUARD",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-HAO-X86-OBJC-GAP",
+      "counted": true,
+      "revision": "r0"
+    },
+    {
+      "id": "GG-LEGACY-METAL-BUFCOH",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-KEPLER-ACTIVATION",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-KEPLER-FRAMEBUFFER",
+      "counted": false,
+      "revision": "r3"
+    },
+    {
+      "id": "GG-GFX-FB-LOWERER",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-TOOLCHAIN-DATA",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-HAO-ARM64-LS-SLICE",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-DATA-FAT-KEXT-MOUNT",
+      "counted": true,
+      "revision": "r1",
+      "family": "filesystem"
+    },
+    {
+      "id": "GG-DATA-NTFS-DA-GUARD",
+      "counted": true,
+      "revision": "r3",
+      "family": "filesystem"
+    },
+    {
+      "id": "GG-METAL-ABI-NATIVE-EXPORTS",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-KEPLER-NATIVE-ADMIT",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-METAL-LOWPOWER-ROUTE",
+      "counted": false,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-STUB-BINDER-QUIET",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-CXXSTR-VEC",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-CXX-TYPEINFO",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-SWIFT-LAYOUT-STATE",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-USD-GUEST",
+      "counted": true,
+      "revision": "r4"
+    },
+    {
+      "id": "GG-CORE-OBJC-DATA-MASK",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-DYLD-IMAGE-NOTIFY",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-OBJC-BATCH-PREPARE",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-DSC-TLV-TEMPLATE",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-CORE-GUEST-DLOPEN-PLACEMENT",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-CORE-GUEST-DLSYM-DEPENDENTS",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-DSC-A64-PAC-DECODE",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-OBJC-SEL-BOUNDARY",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-CORE-OBJC-IMP-EMPTY-TYPES",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-METAL-COMPILER-GUARD",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-LIVE-LIBSYSTEM",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-METAL-ABI-DIAG-QUIET",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-S3-EXPORTS",
+      "counted": false,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-HAO-IDENTITY-ADMIT",
+      "counted": false,
+      "revision": "r5g"
+    },
+    {
+      "id": "GG-LEGACY-METAL-TEXVIEW",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-LEGACY-METAL-ASTC",
+      "counted": true,
+      "revision": "r2"
+    },
+    {
+      "id": "GG-ADAPTER-NO-TLV",
+      "counted": false,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-HAO-PLANWORD-GUARD",
+      "counted": false,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-HAO-STACKWORDS",
+      "counted": false,
+      "revision": "r5"
+    },
+    {
+      "id": "GG-HAO-MENUGUARD",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-KEPLER-AIR-I16",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-LAUNCHD-MODELMANAGERD-OFF",
+      "counted": false,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-HAO-STACKWORDS-L1",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-HAO-LOWLIMIT-LAZY",
+      "counted": false,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-LEGACY-METAL-AIR-AMPLIFICATION",
+      "counted": true,
+      "revision": "r1"
+    },
+    {
+      "id": "GG-XCODE-REAL-LOCATION",
+      "counted": true,
+      "revision": "r1"
+    }
+  ],
+  "original_register_manifest": "evidence/SHA256SUMS-registru-original.txt"
+}

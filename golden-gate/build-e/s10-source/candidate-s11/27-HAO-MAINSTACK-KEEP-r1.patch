@@ -1,0 +1,16 @@
+--- a/src/runtime.c	2026-12-11 14:20:36.232402505 +0000
++++ b/src/runtime.c	2026-12-11 22:36:27.087401575 +0000
+@@ -132,6 +132,13 @@
+     if (t->cpu_saves) munmap(t->cpu_saves, CPU_SAVES * sizeof(hao_cpu));
+     if (t->leaf_cpu) munmap(t->leaf_cpu, (sizeof(hao_cpu) + 4095) & ~(size_t)4095);
+     if (t->noret) munmap(t->noret, NORET_SIZE);
++    /* GG-HAO-MAINSTACK-KEEP r1 (GG-ISS-071): the main thread's guest stack
++     * stays mapped for the life of the process, as Darwin keeps the main
++     * thread's native stack after pthread_exit (dispatch_main). Blocks and
++     * other threads may still point at locals of main's frames: log stream's
++     * event handler read one through a captured pointer and faulted once the
++     * stack was unmapped. Other threads' stacks are released as before. */
++    if (pthread_main_np() == 1) return;
+     /* Safe with guest frames still on this stack (pthread_exit from guest
+      * code): Darwin's pthread_exit never returns into them. The mapping
+      * holds t itself, so nothing reads t after this. */

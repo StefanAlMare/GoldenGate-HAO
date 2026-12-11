@@ -16,17 +16,17 @@
     "main": 48,
     "sub": 39,
     "closed": 13,
-    "closedSub": 18,
+    "closedSub": 19,
     "total": 87,
     "closed_without_patch": 2,
     "by_status": {
-      "RESOLVED_SCOPED": 31,
+      "RESOLVED_SCOPED": 32,
       "PARTIAL": 29,
       "APPLIED_UNVERIFIED": 6,
       "HISTORICAL_PASS": 4,
       "OPEN": 9,
       "CLOSED_NO_PATCH": 2,
-      "IN_PROGRESS": 3,
+      "IN_PROGRESS": 2,
       "PLANNED": 3
     }
   },
@@ -1849,23 +1849,24 @@
         "ro": "Transfer AirDrop după acceptare"
       },
       "first_documented": "2026-12-08",
-      "status": "IN_PROGRESS",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "AirDrop both directions not yet accepted.",
-        "ro": "AirDrop în ambele sensuri neacceptat încă."
+        "en": "S10 transfers passed in both directions with equal receiver SHA-256. Duplicate discovery remains open under GG-ISS-068.",
+        "ro": "Transferurile S10 au trecut în ambele sensuri cu SHA-256 egal la destinație. Dublura de descoperire rămâne deschisă în GG-ISS-068."
       },
-      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
+      "evidence": "Original S10 post-boot receipt reviewed; privacy-safe extract in S10.",
       "evidence_links": [
         "../build-e/CHECKPOINT-20261210-S3-K1g.md",
-        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
+        "../build-e/s10-source/CLAIM-EVIDENCE.json"
       ],
       "dependencies": [
         "GG-ISSUE-46A",
         "GG-ISSUE-20"
       ],
       "previous_scope": {
-        "en": "AirDrop transfer still fails; no end-to-end pass.",
-        "ro": "Transferul AirDrop încă eșuează; fără PASS integral."
+        "en": "AirDrop both directions not yet accepted.",
+        "ro": "AirDrop în ambele sensuri neacceptat încă."
       },
       "previous_status": "IN_PROGRESS",
       "local_work_ids": [
@@ -2219,6 +2220,26 @@
         "GG-ISS-053"
       ],
       "later_transaction": "../build-e/s9-source/CURRENT-STATE.json"
+    },
+    "mbp91_s10": {
+      "status": "S10_PHYSICAL_ACCEPTANCE_SCOPED",
+      "current": "../build-e/s10-source/REGISTRY.json",
+      "checkpoint": "../build-e/s10-source/CURRENT-STATE.json",
+      "issues": 73,
+      "recipes": 72,
+      "counted_recipes": 54,
+      "scoped_physical_pass_local_ids": [
+        "GG-ISS-069",
+        "GG-ISS-070"
+      ],
+      "open_local_work_ids": [
+        "GG-ISS-053",
+        "GG-ISS-068",
+        "GG-ISS-071"
+      ],
+      "cross_reference_pending_core2": [
+        "GG-ISS-072"
+      ]
     }
   }
 }

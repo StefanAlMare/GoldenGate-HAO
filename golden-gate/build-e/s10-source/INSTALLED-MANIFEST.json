@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "source_manifest": {
+    "archive_member": "G-registru/GG-MANIFEST-MBP91-R1.json",
+    "sha256": "238cdea3a5ec49d8a1b6fe4c123f6fa01976709a4edbba9d771de517e8fdf0ac"
+  },
+  "source_transaction": {
+    "archive_member": "A-S10/tranzactie/GG-S10-tranzactie.json",
+    "sha256": "c438e2177ef179ca6a9c6d0acb326afc8fbbf99c3bd3fe204d014216219d4223"
+  },
+  "source_acceptance": {
+    "archive_member": "A-S10/Dupa-S10-20261211-234132.txt",
+    "sha256": "89daca57abeeaef0cfa8cdb934ebcaebdc8484fc34b10d9579fd9d8009c99050"
+  },
+  "snapshot": "84C69357",
+  "rollback_reference": "C717523B",
+  "rollback_status": "PLAN_ONLY",
+  "entries": [
+    {
+      "path": "/usr/libexec/hao",
+      "sha256": "d838eee06c923edbd3324c2569c726928dd29b0d128573a4ceaa3154b1ca5dbb",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/usr/lib/hao/libhao.dylib",
+      "sha256": "1758a308c62bf8b0d0cae9be4a1139e7f1e98519d8fbf7480ef45d41df2c3910",
+      "evidence": "S10_TRANSACTION_AND_POST_BOOT"
+    },
+    {
+      "path": "/usr/lib/hao/libhao_identity.dylib",
+      "sha256": "68cacc08964f66864432efb15fd21125a5664f84af0cfda10059d49a84e1ea32",
+      "evidence": "S10_TRANSACTION_AND_POST_BOOT"
+    },
+    {
+      "path": "/usr/lib/hao/libhao_swift_compat.dylib",
+      "sha256": "0d40a6c4ad52dc988d44d3c13876ea26d720c47da4574244dc770bf811a0bfb4",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/usr/lib/hao/libGGKeplerFramebuffer.dylib",
+      "sha256": "a9e66d03e495d7615e69c308544c03ff3bc62c03607486d414b8dec5befa4865",
+      "evidence": "S10_TRANSACTION_AND_POST_BOOT"
+    },
+    {
+      "path": "/usr/lib/hao/libmetal-framebuffer.dylib",
+      "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/usr/lib/hao/libGGMetalABIIngress.dylib",
+      "sha256": "c79544cf09074d2bfcfc50bd21d9f7d2eaa4f0d7f7f3906e1882703172e6e701",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/usr/lib/hao/libGGX86ObjCGap.dylib",
+      "sha256": "e047a436ef162c13d9b6a9f1b4e2b08f460b179e4ebf6d7e5e21ed97ed2599fd",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/usr/lib/hao/stub-identities",
+      "sha256": "0381ea87f1109845a9ae3e48be8ae398742a1081f69af99933537e91422c0c3f",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/usr/lib/hao/trusted-cdhashes",
+      "sha256": "35c64c465537c73fbd9ec6fdd3b0ed04505531b27fd3a97b842094b8a72b6350",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/usr/lib/hao/install.json",
+      "sha256": "668d17cd5328cbfeb4d95469c210258cbb8062dd3cc77dc09f8d98293b5fea67",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/usr/lib/hao/if/swift.thunks",
+      "sha256": "de64ffaaa10d1de075bcd8960f3b61c98e0caa7ab4119eb8cabde84d8ae58e76",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/Library/Application Support/hao/definitions/26B131-4.haodefs",
+      "sha256": "577094c7008fdd429da77a6952b00655cb2acfcb1cbed6c0f14077163e101e36",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/Library/Application Support/hao/definitions/26B131-3.haodefs",
+      "sha256": "9560842e132c516cab270c17540f289b64e0e36984241c1db9dda0942468b9a7",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/Library/Application Support/hao/definitions/26B131-2.haodefs",
+      "sha256": "5254c695585fdfd3f78adcc9ba90e94f48e2e50e4cb64e768ac4a97808110ddc",
+      "evidence": "CARRIED_REFERENCE"
+    },
+    {
+      "path": "/Library/Application Support/hao/definitions/26B131-1.haodefs",
+      "sha256": "b73a054f65a83a6585aa02184fbd989137cf598b533b5e8f78cd9a9e993bc769",
+      "evidence": "CARRIED_REFERENCE"
+    }
+  ],
+  "identity": "r5i",
+  "runtime": "L6",
+  "framebuffer": "K1n",
+  "data_state": {
+    "modelmanagerd": "PERSISTENTLY_DISABLED_ON_TEST_SYSTEM",
+    "rollback_requires_separate_data_state_verification": true
+  },
+  "note": "Corrected public projection. Carried identities are historical evidence. Redacted identifying IF paths and restricted Apple files are outside this projection."
+}
