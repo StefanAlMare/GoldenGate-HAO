@@ -11,7 +11,7 @@
 
 Bringing newer macOS software to Intel computers, with a clear goal: a system that can continue to evolve.
 
-**Current stage: Build E / S3 · K1g not accepted · macOS 27.2.1 · Experimental development**
+**Current stage: Build E · last detailed technical inventory K1g/S3 (10 December) · macOS 27.2.1 · Experimental development**
 
 **ENGLISH** &nbsp; | &nbsp; [**ROMÂNĂ**](PROJECT-JOURNEY.ro.md)
 
@@ -59,6 +59,8 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 ![S3 / K1g](images/project/milestone-20261210-mbp91-en.svg)
 
 **10 December 2026 — S3 scoped acceptance; K1g installed, not accepted.** S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g installed, not accepted: dynamic Weather background missing at 17:15; GeForce compiler metadata blocker reported. Seven A1 manifests verified; R1 source payload still pending. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open. [Checkpoint](build-e/CHECKPOINT-20261210-S3-K1g.md).
+
+**11 December — later owner observation (MBP9,1):** Weather is confirmed working in the observed scope: dynamic background, mini-map, full map and dynamic precipitation. AirDrop sending works; receiving remains open. The exact newer installed snapshot/runtime/recipe delta and its source/build/rollback evidence have not yet been received. This observation does not promote K1g or S4 to an accepted release. See the [current functional baselines](source-closure/ACTIVE-BASELINES.md).
 
 <!-- GG:LATEST:END -->
 
@@ -151,7 +153,7 @@ Cached Metal provider removes icon regression; removing WithObserver interpositi
 
 **10 December — R122:** Wi-Fi recovered; earlier NTFS read-write witnessed. Safari navigation recovered through Metal precompilation (96/96 reported), JIT re-enabled, CoreWiFi/CoreSpotlight restored; C/C++/Objective-C reported working for x86_64, arm64 and universal output. Swift, DFG/FTL tier proof, camera, Weather, Find My, Terminal, post-update NTFS and complete recovery remain open. C2-L1/R6G prepared, not installed; raw R6 receipts pending. [Sources and evidence](core2/archive/source-review/R6-R122/README.md).
 
-**10 December — R7 / R163:** R6G is reported installed and verified on Core 2. C2-L1 private qualification 18/0/1 is documented; R6G 14/0 is reported. The later R163 register records Swift Xcode build success after login; raw build and R6G receipts remain to be recovered. Camera image, AirDrop, Find My, dynamic Weather, DFG/FTL and recovery remain unqualified. R6H/C2-L3 is a candidate, not an installed release. [Recovered evidence](core2/archive/source-review/R6.2-R7-recovery/README.md).
+**10 December — R7 / R163:** R6G is reported installed and verified on Core 2. C2-L1 private qualification 18/0/1 is documented; R6G 14/0 is reported. The later R163 register records Swift Xcode build success after login; the 11 December recovery includes the original R6G apply/verification receipts; exact Swift Build inputs and remaining feature-specific evidence still require reconciliation. Camera image, AirDrop, Find My, dynamic Weather, DFG/FTL and recovery remain unqualified. R6H/C2-L3 is a candidate, not an installed release. [Recovered evidence](core2/archive/source-review/R6.2-R7-recovery/README.md).
 
 **11 December — source reproducibility:** Swift Build Core2 tracked source verified 1,310/1,310 against upstream; historical MBP native build receipt identifies the same commit and seven resolved dependencies. NTFS R3 build/link and launchd template recovered from published source. ORIENT min/fam regenerated bit-identically. [Toolchain/NTFS audit](source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json) · [ORIENT audit](source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json). Exact installed binary lineage and remaining physical receipts stay open.
 

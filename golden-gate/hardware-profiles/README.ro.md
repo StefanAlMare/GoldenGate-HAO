@@ -18,6 +18,8 @@ S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicato
 
 [S3/K1g](../build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse](../build-e/s3-k1g-source/README.ro.md) · [JSON](apple/MacBookPro9,1.json).
 
+**11 decembrie — observație ulterioară a proprietarului (MBP9,1):** Vremea este confirmată funcțională în domeniul observat: fundal dinamic, mini-hartă, hartă mare și precipitații dinamice. AirDrop transmite; recepția rămâne deschisă. Delta exactă instalată ulterior (snapshot/runtime/rețete) și dovezile de sursă/compilare/rollback nu au fost încă primite. Observația nu promovează K1g sau S4 drept release acceptat. Consultă [bazele funcționale actuale](../source-closure/ACTIVE-BASELINES.ro.md).
+
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 
 **lythka / HAO** · `UPSTREAM_REFERENCE` · 26B131 / macOS 27.2.1
@@ -129,4 +131,4 @@ Prima ediție nu este exhaustivă. Nicio contribuție executabilă externă nou�
 
 [18 module și două profile sursă](packages/README.ro.md) · [Manifest structurat](packages/PACKAGES.json). Referințele sunt verificate, dar nu autorizează instalarea automată.
 
-**CORE2 R7/R163:** [Dovezi recuperate](../core2/archive/source-review/R6.2-R7-recovery/README.ro.md). R7 raportează R6G/C2-L1 instalate și verificarea 14/0; calificarea C2-L1 18/0/1 este documentată. R163 consemnează compilare Swift în Xcode după login. R6H/C2-L3 rămâne candidat; camera, AirDrop, Find My, Vremea dinamică, DFG/FTL, bonurile brute tranzacție/toolchain și recuperarea rămân deschise. Fără publicare EFI/SimpleBCM.
+**CORE2 R7/R163:** [Dovezi recuperate](../core2/archive/source-review/R6.2-R7-recovery/README.ro.md). R7 raportează R6G/C2-L1 instalate și verificarea 14/0; calificarea C2-L1 18/0/1 este documentată. R163 consemnează compilare Swift în Xcode după login. R6H/C2-L3 rămâne candidat; camera, AirDrop, Find My, Vremea dinamică, DFG/FTL, intrările exacte toolchain restante și recuperarea rămân deschise. Bonurile originale aplicare/verificare R6G au fost recuperate la 11 decembrie (GG-C2-70 PASS; GG-C2-71 14/0). Fără publicare EFI/SimpleBCM.

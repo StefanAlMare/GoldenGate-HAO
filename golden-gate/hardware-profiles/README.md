@@ -18,6 +18,8 @@ S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camer
 
 [S3/K1g](../build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake](../build-e/s3-k1g-source/README.md) · [JSON](apple/MacBookPro9,1.json).
 
+**11 December — later owner observation (MBP9,1):** Weather is confirmed working in the observed scope: dynamic background, mini-map, full map and dynamic precipitation. AirDrop sending works; receiving remains open. The exact newer installed snapshot/runtime/recipe delta and its source/build/rollback evidence have not yet been received. This observation does not promote K1g or S4 to an accepted release. See the [current functional baselines](../source-closure/ACTIVE-BASELINES.md).
+
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 
 **lythka / HAO** · `UPSTREAM_REFERENCE` · 26B131 / macOS 27.2.1
@@ -129,4 +131,4 @@ This first edition is not exhaustive. No new external executable contribution ha
 
 [18 modules and two platform source bundles](packages/README.md) · [Structured manifest](packages/PACKAGES.json). Source references are verified; automatic installation is not authorized.
 
-**CORE2 R7/R163:** [Recovered evidence](../core2/archive/source-review/R6.2-R7-recovery/README.md). R7 reports R6G/C2-L1 installed and verification 14/0; C2-L1 qualification 18/0/1 is documented. R163 records scoped Swift Xcode build after login. R6H/C2-L3 remains a candidate; camera, AirDrop, Find My, dynamic Weather, DFG/FTL, raw transaction/toolchain receipts and recovery remain open. EFI/SimpleBCM implementation withheld.
+**CORE2 R7/R163:** [Recovered evidence](../core2/archive/source-review/R6.2-R7-recovery/README.md). R7 reports R6G/C2-L1 installed and verification 14/0; C2-L1 qualification 18/0/1 is documented. R163 records scoped Swift Xcode build after login. R6H/C2-L3 remains a candidate; camera, AirDrop, Find My, dynamic Weather, DFG/FTL, remaining exact toolchain inputs and recovery remain open. Original R6G apply/verification receipts were recovered on 11 December (GG-C2-70 PASS; GG-C2-71 14/0). EFI/SimpleBCM implementation withheld.

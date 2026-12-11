@@ -40,6 +40,8 @@ S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and th
 
 [Physical checkpoint](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake and gaps](golden-gate/build-e/s3-k1g-source/README.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.md)
 
+**11 December — later owner observation (MBP9,1):** Weather is confirmed working in the observed scope: dynamic background, mini-map, full map and dynamic precipitation. AirDrop sending works; receiving remains open. The exact newer installed snapshot/runtime/recipe delta and its source/build/rollback evidence have not yet been received. This observation does not promote K1g or S4 to an accepted release. See the [current functional baselines](golden-gate/source-closure/ACTIVE-BASELINES.md).
+
 R1: 1,161/1,161 SHA-256 verified; all 1,162 members classified (296 represented by exact files or aliases, 866 retained for review). Full source closure remains open. [R1 inventory](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Build S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.md) · [S4 candidate: source and build](golden-gate/build-e/s4-source/BUILD.md).
 
 **11 December — source reproducibility:** Swift Build Core2 tracked source verified 1,310/1,310 against official upstream; historical MBP native build receipt identifies the same commit and seven resolved dependencies. NTFS R3 build/link and launchd template located in existing sources. Exact installed binaries and full source closure remain open. [Evidence and remaining gaps](golden-gate/source-closure/README.md) · [Contract audit](golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json).
@@ -69,7 +71,7 @@ Each stage preserves its obstacles, repairs and failures in chronological contex
 
 ## Where we stand today
 
-Historical R6E overview (9 December); the current S3/K1g delta is above.
+Historical R6E overview (9 December); the dated S3/K1g technical checkpoint and later owner observation are above.
 
 <img src="golden-gate/images/project/status-working-en.svg" width="100%" alt="Demonstrated physical working features" />
 
@@ -95,7 +97,7 @@ Historical R6E overview (9 December); the current S3/K1g delta is above.
 
 **10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](golden-gate/core2/archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Historical checkpoint, supplemented by R6.2 recovery and R7/R163. No EFI or SimpleBCM implementation is distributed.
 
-**10 December — R7 / R163:** R6G is reported installed and verified on Core 2. C2-L1 private qualification 18/0/1 is documented; R6G 14/0 is reported. The later R163 register records Swift Xcode build success after login; raw build and R6G receipts remain to be recovered. Camera image, AirDrop, Find My, dynamic Weather, DFG/FTL and recovery remain unqualified. R6H/C2-L3 is a candidate, not an installed release. [Recovered dossier](golden-gate/core2/archive/source-review/R6.2-R7-recovery/README.md).
+**10 December — R7 / R163:** R6G is reported installed and verified on Core 2. C2-L1 private qualification 18/0/1 is documented; R6G 14/0 is reported. The later R163 register records Swift Xcode build success after login; the 11 December recovery includes the original R6G apply/verification receipts; exact Swift Build inputs and remaining feature-specific evidence still require reconciliation. Camera image, AirDrop, Find My, dynamic Weather, DFG/FTL and recovery remain unqualified. R6H/C2-L3 is a candidate, not an installed release. [Recovered dossier](golden-gate/core2/archive/source-review/R6.2-R7-recovery/README.md).
 
 Experimental system. No general installer or full binary reproduction claim. [Hardware profile, chronology, sources and evidence](golden-gate/core2/README.md) · [Penryn source verification](golden-gate/core2/SOURCE-STATUS.md). · [Build Core 2](golden-gate/core2/BUILD.md).
 

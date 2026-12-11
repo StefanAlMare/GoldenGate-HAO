@@ -23,14 +23,16 @@
     "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/governance/ISSUES.json",
     "../../build-e/r4-source/README.md",
     "../../build-e/r6e-source/README.md",
-    "../../build-e/s3-k1g-source/README.md"
+    "../../build-e/s3-k1g-source/README.md",
+    "../../build-e/s4-source/CURRENT-STATE.json",
+    "../../source-closure/ACTIVE-BASELINES.json"
   ],
   "build": "26B131 / macOS 27.2.1",
   "tested": "2026-12-10 17:55 EET — S3 scoped executor-reported acceptance; K1g installed, NOT_ACCEPTED",
-  "evidence_en": "S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camera indicator and Metal compiler recovered in observed window; Finder Network reappeared without patch. K1g installed but not accepted: dynamic Weather background missing at 17:15, reported AIR metadata rejection in legacy GeForce compiler.",
-  "evidence_ro": "S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicator verde și compilator Metal recuperate în fereastra observată; Finder Rețea reapărut fără patch. K1g instalat, dar neacceptat: fundal dinamic Vremea absent la 17:15, refuz raportat al metadatei AIR în compilatorul GeForce vechi.",
-  "limits_en": "USDZ Placement-heap hardware limit; AirDrop, specific authentication/service checks, Xcode build and coherent recovery open. A1 seven manifests verified; original R1 source payload not directly ingested. No deployable certification.",
-  "limits_ro": "Limită hardware Placement heap USDZ; AirDrop, verificări punctuale autentificare/servicii, build Xcode și recuperare coerentă deschise. Șapte manifeste A1 verificate; sursele R1 originale neintegrate direct. Fără certificare instalabilă.",
+  "evidence_en": "S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camera indicator and Metal compiler recovered in observed window; Finder Network reappeared without patch. K1g installed but not accepted: dynamic Weather background missing at 17:15, reported AIR metadata rejection in legacy GeForce compiler. At the later 11 December owner observation, Weather is reported functional (dynamic background, mini-map, full map, dynamic precipitation); AirDrop TX works, RX open. Exact installed source delta pending.",
+  "evidence_ro": "S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicator verde și compilator Metal recuperate în fereastra observată; Finder Rețea reapărut fără patch. K1g instalat, dar neacceptat: fundal dinamic Vremea absent la 17:15, refuz raportat al metadatei AIR în compilatorul GeForce vechi. La observația ulterioară a proprietarului din 11 decembrie, Vremea este raportată funcțională (fundal dinamic, mini-hartă, hartă mare, precipitații dinamice); AirDrop TX funcțional, RX deschis. Delta exactă instalată restantă.",
+  "limits_en": "USDZ Placement-heap hardware limit; AirDrop RX, specific authentication/service checks, SwiftPM xcodebuild rc74 and coherent recovery remain open. Source intake exists; complete current source/build/installed readback and independent qualification remain open. No deployable certification.",
+  "limits_ro": "Limită hardware Placement heap USDZ; AirDrop RX, verificări punctuale autentificare/servicii, SwiftPM xcodebuild rc74 și recuperare coerentă deschise. Predarea surselor există; completarea surselor/buildului/readback-ului curent și calificarea independentă rămân deschise. Fără certificare instalabilă.",
   "rights_en": "Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.",
   "rights_ro": "Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.",
   "recipe_registry": "../../patch-registry/PATCHES.json",
@@ -70,8 +72,11 @@
     "reported_cryptex": "S3 / 5e52428f"
   },
   "reported_active_interventions": {
-    "total": 48,
-    "scope": "local reported inventory, canonical reconciliation pending"
+    "total": 49,
+    "scope": "49 counted recipe records in the 10 December 20:45 R2 registry; not independently qualified repairs or a newer physical readback",
+    "as_of": "2026-12-10T20:45:00+02:00",
+    "source": "../../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json"
   },
-  "latest_checkpoint": "../../build-e/CHECKPOINT-20261210-S3-K1g.md"
+  "latest_checkpoint": "../../build-e/CHECKPOINT-20261210-S3-K1g.md",
+  "current_functional_baseline": "../../source-closure/ACTIVE-BASELINES.json"
 }

@@ -11,7 +11,7 @@
 
 Versiuni mai noi de macOS pe calculatoare Intel, cu un obiectiv clar: un sistem care să poată evolua în continuare.
 
-**Etapa actuală: Build E / S3 · K1g neacceptat · macOS 27.2.1 · Dezvoltare experimentală**
+**Etapa actuală: Build E · ultimul inventar tehnic detaliat K1g/S3 (10 decembrie) · macOS 27.2.1 · Dezvoltare experimentală**
 
 [**ENGLISH**](PROJECT-JOURNEY.md) &nbsp; | &nbsp; **ROMÂNĂ**
 
@@ -49,6 +49,8 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 ![S3 / K1g](images/project/milestone-20261210-mbp91-ro.svg)
 
 **10 decembrie 2026 — S3 acceptat delimitat; K1g instalat, neacceptat.** S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indicatorul verde al camerei recuperate; zero căderi compilator Metal, WindowServer sau WallpaperAgent în fereastra observată. Finder Rețea a reapărut fără patch dedicat. K1g instalat, neacceptat: fundalul dinamic Vremea lipsește la 17:15; blocaj raportat în metadatele compilatorului GeForce. Șapte manifeste A1 verificate; sursele R1 încă de integrat. USDZ rămâne blocat de limita hardware Placement heap GT 650M; AirDrop, verificările punctuale de autentificare/servicii și recuperarea coerentă rămân deschise. [Checkpoint](build-e/CHECKPOINT-20261210-S3-K1g.ro.md).
+
+**11 decembrie — observație ulterioară a proprietarului (MBP9,1):** Vremea este confirmată funcțională în domeniul observat: fundal dinamic, mini-hartă, hartă mare și precipitații dinamice. AirDrop transmite; recepția rămâne deschisă. Delta exactă instalată ulterior (snapshot/runtime/rețete) și dovezile de sursă/compilare/rollback nu au fost încă primite. Observația nu promovează K1g sau S4 drept release acceptat. Consultă [bazele funcționale actuale](source-closure/ACTIVE-BASELINES.ro.md).
 
 <!-- GG:LATEST:END -->
 
@@ -141,7 +143,7 @@ Providerul Metal în cache elimină regresia icoanelor; corecția interpunerii W
 
 **10 decembrie — R122:** Wi-Fi recuperat; NTFS read-write demonstrat anterior. Navigare Safari recuperată prin precompilare Metal (96/96 raportate), JIT reactivat, CoreWiFi/CoreSpotlight recuperate; C/C++/Objective-C raportate funcționale pentru x86_64, arm64 și universal. Swift, dovada DFG/FTL, camera, Vremea, Find My, Terminal, NTFS după update și recuperarea integrală rămân deschise. C2-L1/R6G pregătite, neinstalate; bonuri brute R6 restante. [Surse și dovezi](core2/archive/source-review/R6-R122/README.ro.md).
 
-**10 decembrie — R7 / R163:** R6G este raportat instalat și verificat pe Core 2. Calificarea privată C2-L1 18/0/1 este documentată; verificarea R6G 14/0 este raportată. Registrul ulterior R163 consemnează compilare Swift în Xcode după login; bonurile brute de compilare și R6G rămân de recuperat. Imaginea camerei, AirDrop, Find My, fundalul dinamic Vremea, DFG/FTL și recuperarea rămân necalificate. R6H/C2-L3 este candidat, nu release instalat. [Dovezi recuperate](core2/archive/source-review/R6.2-R7-recovery/README.ro.md).
+**10 decembrie — R7 / R163:** R6G este raportat instalat și verificat pe Core 2. Calificarea privată C2-L1 18/0/1 este documentată; verificarea R6G 14/0 este raportată. Registrul ulterior R163 consemnează compilare Swift în Xcode după login; recuperarea din 11 decembrie include bonurile originale aplicare/verificare R6G; intrările exacte Swift Build și dovezile funcțiilor restante necesită reconciliere. Imaginea camerei, AirDrop, Find My, fundalul dinamic Vremea, DFG/FTL și recuperarea rămân necalificate. R6H/C2-L3 este candidat, nu release instalat. [Dovezi recuperate](core2/archive/source-review/R6.2-R7-recovery/README.ro.md).
 
 **11 decembrie — reproductibilitatea surselor:** sursa urmărită Swift Build Core2 verificată 1.310/1.310 față de upstream; bonul istoric MBP de compilare nativă identifică același commit și șapte dependențe rezolvate. Contractul de compilare/linkare și șablonul launchd NTFS R3 recuperate din sursa publicată. ORIENT min/fam regenerate bit-identic. [Audit toolchain/NTFS](source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json) · [Audit ORIENT](source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json). Proveniența exactă a binarelor instalate și bonurile fizice restante rămân deschise.
 
