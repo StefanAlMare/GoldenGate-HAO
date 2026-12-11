@@ -8,7 +8,7 @@ Registrul MBP9,1 și probleme comune: 87 intrări, 31 închideri delimitate, 2 f
 
 ![Starea registrului](../images/project/progress-20261210-mbp91-ro.svg)
 
-Inventar local raportat: 62 probleme, 62 rețete, 48 active contabilizate. S3 23/0/2; K1g instalat, neacceptat. ISS-060/061 locale mapate la GG-ISSUE-27B/28A. Manifeste A1 verificate; sursele R1 de integrat.
+Inventar local datat 17:55: 62 probleme, 62 rețete, 48 active contabilizate. S3 23/0/2; K1g instalat, neacceptat la acel checkpoint. ISS-060/061 locale mapate la GG-ISSUE-27B/28A. Inventar R2 ulterior la 20:45: 65 probleme, 64 rețete, 49 active contabilizate. Predarea R1/R2 documentată. **11 decembrie:** proprietarul confirmă Vremea și transmiterea AirDrop; recepția și delta exactă instalată rămân deschise. Tabelul istoric al problemelor se păstrează până la reconcilierea exactă a sursei/readback-ului. [Baza curentă](../source-closure/ACTIVE-BASELINES.ro.md).
 
 **Core 2 — R7/R163, 10 decembrie:** [checkpoint separat](../core2/README.ro.md) · [stare structurată](../core2/CURRENT-STATUS.json) · [proiecție publică R163](../core2/archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json) · [dovezi istorice R122](../core2/archive/source-review/R6-R122/README.ro.md): 57 probleme raportate, 30 rețete istorice, 23 ID-uri active/integrate și 48 probe. R6G/C2-L1/r5g instalate conform bonurilor originale GG-C2-70/71 recuperate; [recuperare R4](../core2/archive/source-review/R4-recovery-20261211/README.ro.md) include matricele toolchain, lock Swift și bonul C2-L1. Rollback fizic neexecutat; SwiftPM xcodebuild rc74 deschis. Neadunate la MBP9,1, nu procent de compatibilitate.
 

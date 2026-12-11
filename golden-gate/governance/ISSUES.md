@@ -8,7 +8,7 @@ MBP9,1 and common register: 87 entries, 31 scoped closures, 2 closed without pat
 
 ![Issue status](../images/project/progress-20261210-mbp91-en.svg)
 
-Reported local inventory: 62 issues, 62 recipes, 48 counted active. S3 23/0/2; K1g installed, not accepted. Local ISS-060/061 mapped to GG-ISSUE-27B/28A. A1 manifests verified; R1 source payload pending.
+Dated 17:55 local inventory: 62 issues, 62 recipes, 48 counted active. S3 23/0/2; K1g installed, not accepted at that checkpoint. Local ISS-060/061 mapped to GG-ISSUE-27B/28A. Later R2 inventory at 20:45: 65 issues, 64 recipes, 49 counted active records. R1/R2 intake documented. **11 December:** owner confirms Weather and outgoing AirDrop; incoming AirDrop and exact installed delta remain open. Historical issue table retained until exact source/readback reconciliation. [Current baseline](../source-closure/ACTIVE-BASELINES.md).
 
 **Core 2 — R7/R163, 10 December:** [separate checkpoint](../core2/README.md) · [structured status](../core2/CURRENT-STATUS.json) · [R163 public projection](../core2/archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json) · [historical R122 evidence](../core2/archive/source-review/R6-R122/README.md): 57 reported issues, 30 historical recipes, 23 active/integrated recipe IDs and 48 probes. R6G/C2-L1/r5g installed per recovered original GG-C2-70/71 receipts; [R4 receipt recovery](../core2/archive/source-review/R4-recovery-20261211/README.md) includes toolchain matrices, Swift lock and C2-L1 build evidence. Physical rollback not executed; SwiftPM xcodebuild rc74 open. Not added to MBP9,1 counts or a compatibility percentage.
 

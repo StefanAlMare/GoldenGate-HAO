@@ -63,3 +63,7 @@ Detaliile reviziilor, limitele și dovezile rămân în JSON. Candidații USDZ/A
 Registru local 62 rețete / 48 active contabilizate; L1 06–21 și K1g instalate conform raportului. Tabelul canonic de mai sus rămâne R6E până la reconcilierea exactă a surselor/inventarului; fără activare automată. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.ro.md).
 
 **A1 17:55 EET:** K1g instalat, neacceptat; TEXVIEW 6/0 și rampă OK raportate, fundal dinamic Vremea absent. `GG-LEGACY-METAL-AIR-AMPLIFICATION` este candidat pe traseul compilatorului, neconstruit și neadmis. Acceptanța S3 neschimbată. Șapte manifeste verificate; filiația sursă R1 încă de integrat. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.ro.md).
+
+## Inventar R2 ulterior — 10 decembrie 20:45 (reconciliat la 11 decembrie)
+
+65 probleme locale raportate, 64 înregistrări de rețetă, 49 active contabilizate; 62/62/48 este inventarul datat 17:55. [Registrul](../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json) R2 ulterior și [indexul bazelor active](../source-closure/ACTIVE-BASELINES.ro.md) consemnează inventarul, nu 49 patch-uri calificate independent. Proprietarul a confirmat ulterior Vremea și transmiterea AirDrop; recepția și delta exactă instalată rămân deschise. Fără activare automată.

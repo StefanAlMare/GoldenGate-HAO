@@ -63,3 +63,7 @@ Revision details, limits and evidence remain in JSON. USDZ/AirDrop/S2 candidates
 Local register 62 recipes / 48 counted active; L1 06–21 and K1g installed as reported. Canonical family table above remains R6E until exact source/inventory reconciliation; no automatic activation. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.md).
 
 **A1 17:55 EET:** K1g installed, not accepted; TEXVIEW 6/0 and ramp OK reported, dynamic Weather background missing. `GG-LEGACY-METAL-AIR-AMPLIFICATION` is a compiler-path candidate, not built or admitted. S3 acceptance unchanged. Seven manifests verified; R1 source lineage intake still open. [Checkpoint](../build-e/CHECKPOINT-20261210-S3-K1g.md).
+
+## Later R2 inventory — 10 December 20:45 (reconciled 11 December)
+
+65 reported local issues, 64 recipe records, 49 counted active records; earlier 62/62/48 is the dated 17:55 inventory. The later R2 [registry](../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json) and [active baseline index](../source-closure/ACTIVE-BASELINES.md) carry the inventory, not 49 independently qualified patches. The owner later confirmed Weather and outgoing AirDrop; receiving and exact installed source delta remain open. No automatic activation.
