@@ -144,3 +144,5 @@ Source-only reproduction; no target changes or new physical qualification.
 **11 December — Stage A steps 14–15:** [Collector source and evidence](../etape-a/steps-14-15-recovered/README.md). Original Step 14 collector recovered with target identity redaction. Step 15 receipts and manifest matched; script and launchd template still missing, no captured observation or physical repair claim.
 
 **11 December — original HAO checkout:** [Git index and candidate source crosswalk](../etape-a/steps-2-4-recovered/CHECKOUT-AUDIT.json). All 2,104 index entries match the original HAO tree; ten inspected delta files match the existing historical integration commit. Initial detection profile recovered, not an installed profile. Equal-size worktree edits not fully excluded.
+
+**11 December — Step 3 hardware artifact build contract:** [original receipt-derived input/output contract](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json). Ten exact source SHA-256 checks and original receipt digest match; 404 output entries recorded. Build-only helper and independent verification instructions supplied, not executed on macOS.

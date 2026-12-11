@@ -30,3 +30,23 @@ Independent reconstruction of the hardware artifact/EFI and the complete local S
 ## Recovered checkout and exact integration delta
 
 [Checkout audit](CHECKOUT-AUDIT.json) verifies the archived Git index checksum and all 2,104 stage-0 path/mode/blob entries against original HAO `6bd75aab`. All tracked paths are present. Three tracked files differ in size; eight additional source candidates were identified outside Git metadata, local records and generated store. Ten actual candidate contents match the exact historical integration commit `0b3d86a`. The remaining candidate, [initial detection profile](initial-detection-mbp91.json), is preserved as an unproven initial observation: it did not yet detect Kepler/Wi-Fi and must not replace the later target. Equal-size changes in the other tracked worktree files have not been independently ruled out. No new installer admission.
+
+## Actual Step 3 build-only reproduction
+
+The [build contract](STEP3-BUILD-CONTRACT.json) is derived from the exact original 120,204-byte build receipt. Its SHA-256 matches the Step 3 result receipt. All 10 builder source hashes match the historical Git commit. The original output inventory contains 400 regular files and four symlinks; their names, SHA-256/targets and modes are recorded without distributing the files. To independently build and compare, first obtain the original authorized PSP archive and RSRRepair, mount or expand the PSP read-only yourself, and use the exact historical worktree from the preceding section. From the current repository root:
+
+```sh
+python3.14 golden-gate/etape-a/steps-2-4-recovered/rebuild_step3.py \
+  --worktree /tmp/gg-mbp91-historical \
+  --psp-root /path/to/expanded-PSP \
+  --psp-archive /path/to/Universal-Binaries-2.0.5.dmg \
+  --rsr-repair /path/to/RSRRepair \
+  --out "$HOME/gg-step3-rebuilt"
+```
+
+The helper refuses wrong input/source hashes, an existing output, or root execution; then invokes the original builder and compares actual output content, types and modes against all 404 recorded entries. No mounting, signing, EFI, installation or activation. The historical `.signed` marker was reported present; this is metadata, not permission to change the PSP. A different timestamp, absolute input path or Git dirty flag in generated build.json is expected; byte-identical receipt is not the criterion. This new helper has not been run on macOS and independent reproduction remains open. Verification of an existing local artifact can be done without rebuilding:
+
+```sh
+python3 golden-gate/etape-a/steps-2-4-recovered/rebuild_step3.py \
+  --verify-only --out /path/to/locally-built-artifact
+```

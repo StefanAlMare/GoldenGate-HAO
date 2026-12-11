@@ -30,3 +30,23 @@ Rămân deschise reconstrucția independentă a artefactului hardware/EFI și co
 ## Checkout recuperat și delta exactă de integrare
 
 [Audit checkout](CHECKOUT-AUDIT.json) verifică digestul indexului Git arhivat și toate cele 2.104 intrări stage-0 (cale/mod/blob) față de HAO original `6bd75aab`. Toate căile urmărite sunt prezente. Trei fișiere urmărite diferă ca dimensiune; au fost identificați opt candidați sursă suplimentari în afara metadatelor Git, înregistrărilor locale și store-ului generat. Conținutul a zece candidați concordă exact cu integrarea istorică `0b3d86a`. Candidatul rămas, [profilul detectării inițiale](initial-detection-mbp91.json), este păstrat ca observație inițială necalificată: nu detectase încă Kepler/Wi-Fi și nu înlocuiește ținta ulterioară. Modificările de aceeași dimensiune ale celorlalte fișiere urmărite nu au fost excluse independent. Fără admitere nouă în installer.
+
+## Reproducerea efectivă Step 3 — doar construire
+
+[Contractul de construire](STEP3-BUILD-CONTRACT.json) provine din bonul original de 120.204 octeți. SHA-256 coincide cu bonul rezultatului Step 3. Toate cele zece digesturi ale surselor constructorului coincid cu commitul Git istoric. Inventarul original include 400 fișiere regulate și patru symlink-uri; sunt consemnate numele, digesturile/țintele și modurile, fără redistribuirea fișierelor. Pentru construire și comparație independentă, obține intrările PSP și RSRRepair originale autorizate, montează sau extinde PSP read-only și folosește worktree-ul istoric exact din secțiunea anterioară. Din rădăcina repository-ului curent:
+
+```sh
+python3.14 golden-gate/etape-a/steps-2-4-recovered/rebuild_step3.py \
+  --worktree /tmp/gg-mbp91-historical \
+  --psp-root /cale/catre/PSP-extins \
+  --psp-archive /cale/catre/Universal-Binaries-2.0.5.dmg \
+  --rsr-repair /cale/catre/RSRRepair \
+  --out "$HOME/gg-step3-rebuilt"
+```
+
+Utilitarul refuză digesturi greșite, o destinație existentă sau execuția root, apoi invocă producătorul original și compară conținutul, tipul și modul tuturor celor 404 intrări consemnate. Fără montare, semnare, EFI, instalare sau activare. Markerul istoric `.signed` era consemnat prezent; este metadată, nu permisiune de modificare PSP. Data, căile locale și starea Git dirty din build.json pot diferi; identitatea binară a bonului generat nu este criteriul. Utilitarul nou nu a fost rulat pe macOS; reproducerea independentă rămâne deschisă. Pentru verificarea unui artefact local deja construit:
+
+```sh
+python3 golden-gate/etape-a/steps-2-4-recovered/rebuild_step3.py \
+  --verify-only --out /cale/catre/artefact-construit-local
+```

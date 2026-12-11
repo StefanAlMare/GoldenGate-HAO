@@ -144,3 +144,5 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 **11 decembrie — etapa A, pașii 14–15:** [Sursa colectorului și dovezi](../etape-a/steps-14-15-recovered/README.ro.md). Colector Step 14 original recuperat cu anonimizarea țintei. Bonuri și manifest Step 15 concordante; scriptul și șablonul launchd rămân lipsă, fără observație capturată sau reparație fizică demonstrată.
 
 **11 decembrie — checkout HAO original:** [Audit index Git și surse candidate](../etape-a/steps-2-4-recovered/CHECKOUT-AUDIT.json). Toate cele 2.104 intrări index concordă cu arborele HAO original; zece fișiere delta inspectate concordă cu integrarea istorică existentă. Profilul detectării inițiale recuperat, nu profil instalat. Modificările de aceeași dimensiune nu sunt integral excluse.
+
+**11 decembrie — contract construire artefact hardware Step 3:** [contract intrări/ieșiri din bonul original](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json). Zece surse verificate exact SHA-256 și digestul bonului original concordant; 404 intrări de ieșire consemnate. Utilitar și instrucțiuni construire/verificare fără instalare, nerulate pe macOS.
