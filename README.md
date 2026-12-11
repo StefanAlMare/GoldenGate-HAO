@@ -6,144 +6,91 @@
 
 [Română](README.ro.md) · [Source code & evidence](golden-gate/TECHNICAL-INDEX.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md) · [Universal installer](golden-gate/installer/README.md) · [How to build the sources](golden-gate/BUILD-GUIDE.md)
 
-**macOS 27.2.1 · Physical Intel development · 11 December 2026**
-
 </div>
 
-## Latest progress · 11 December 2026
+## Project status
 
-| Platform | Progress | Next steps |
+Golden Gate brings macOS 27.2.1 to genuine Intel Macs and Intel Hackintosh systems through a shared HAO engine. See what works on each computer, what remains open, and what you can reproduce from public files. The latest evidence reflected here is from **11 December 2026**.
+
+[MacBook Pro](#macbookpro91--genuine-apple) · [Core 2](#core-2-quad-q9300--hackintosh) · [Build and use](#build-and-use) · [Installer and updates](#installer-and-updates)
+
+## MacBookPro9,1 — Genuine Apple
+
+**MacBook Pro 15″ Mid 2012** · Intel HD 4000 · GeForce GT 650M · GMUX
+
+Tested configuration: macOS `26B131`, HAO `e0422273` + L6, hao-patcher `eb2beab7`, OCLP `b36abba`, PSP 2.0.9.
+
+[Hardware profile](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [MBP9,1 register](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json)
+
+| Issue or feature | What works | What remains | Evidence |
+| :-- | :-- | :-- | :-- |
+| **Boot, login and HAO runtime** | The pre-login black screen was cleared. The system booted on hardware after runtime reconciliation, and translated programs passed the reported DYLD behavior checks. | Login loops and incomplete interface bundles still need qualification. Full recovery remains open. | [Evidence](golden-gate/build-e/CHECKPOINT-20261207-R3.md) · [Register and checks](golden-gate/build-e/s8-source/STATUS.md) |
+| **Dock, Control Center and icons** | Dock running indicators and ⌘Tab recovered. Sliders, Fn keys and the battery, sound, Wi‑Fi and Bluetooth indicators passed scoped checks. Control Center reset and the network indicator follow native behavior. | Dock edge reveal, sporadic crashes, widgets and battery chart accuracy remain under review. Overlapping desktop icons have a documented workaround. | [Evidence](golden-gate/governance/ISSUES.md) · [Register and checks](golden-gate/build-e/CHECKPOINT-20261208-R4.md) |
+| **Finder → Network and icons** | Network lists computers in Finder. Alexandru confirmed it on 10 December, and the 11 December hardware receipt confirms it again. Finder icons passed the IconServices check. | Finder latency is tracked separately. | [Evidence](golden-gate/build-e/s8-source/GG-RECONCILIERE-S8-R1.md) · [Register and checks](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json) |
+| **Finder menus** | MenuGuard passed five isolated cases. The three unguarded controls remained stuck until the test harness released them. | Post-boot acceptance was reported. The original receipt is still pending. | [Evidence](golden-gate/build-e/s9-source/STATUS.md) · [Register and checks](golden-gate/build-e/s9-source/CLAIM-EVIDENCE.json) |
+| **Weather and WeatherMenu** | Weather opens with an animated background, working small and large maps, and precipitation that passed the hardware check. Map-layer switching and WeatherMenu access have separate confirmations. | Repeat the graphics checks after the next Metal provider change. | [Evidence](golden-gate/build-e/s8-source/STATUS.md) |
+| **Graphics acceleration, Metal compiler and Kepler** | The GT 650M accelerated UI work, and the NVIDIA transparency and flicker repairs passed scoped checks. The Metal archive assertion has a guard, and the compiler passed the Weather observation window. | GPU switching across all paths, the first-run compilation delay and AIR intrinsics for some MPS operations remain open. | [Evidence](golden-gate/build-e/s8-source/STATUS.md) · [Register and checks](golden-gate/build-e/CHECKPOINT-20261208-R4.md) |
+| **Camera, authentication and calls** | Photo Booth and FaceTime use the camera in local tests, and the green indicator clears on exit. The SecurityAgent dialog and audio calls passed their scoped checks. | FaceTime video with an iPhone remains limited by HEVC. | [Evidence](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Register and checks](golden-gate/governance/ISSUES.md) |
+| **Share, AirDrop and transfer services** | The Share menu lists destinations. Two-way AirDrop passed on an earlier boot. Reception was confirmed again on 11 December with identical SHA-256. The background download service remained stable in the recorded checks. | Confirm both AirDrop directions on one recent boot, address the duplicate recipient and continue sharingd checks. | [Evidence](golden-gate/build-e/s8-source/STATUS.md) · [Register and checks](golden-gate/build-e/s9-source/STATUS.md) |
+| **FAT, exFAT, NTFS and EFI** | FAT32 and exFAT passed scoped mount, write, read and eject tests. BOOTCAMP NTFS mounted automatically read-write, and EFI mounting was confirmed. | Hot-plug and eject on other layouts still need qualification. The receipt only covers EFI mounting. | [Evidence](golden-gate/build-e/s8-source/GG-RECONCILIERE-S8-R1.md) · [Register and checks](golden-gate/source-closure/ACTIVE-BASELINES.md) |
+| **Xcode, Clang, LTO and Python** | Xcode ⌘B, Xcode tool launch, the C/C++/Objective‑C/Swift matrix for x86_64, arm64 and Universal, genuine LTO, and CLT Python startup have documented results. The duplicate Xcode application entry was removed. | The simulator and executable identity edge cases need separate checks. | [Evidence](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json) · [Register and checks](golden-gate/governance/ISSUES.md) |
+| **SwiftPM, USDZ Preview and Thunderbolt** | In-app Xcode builds passed the recorded scope. Preview gets past the HAO loading issue and reaches rendering. | SwiftPM `xcodebuild` still exits with 74. USDZ Preview hits the GT 650M placement heap limit. HDMI via the Thunderbolt hub still needs qualification. | [Evidence](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json) · [Register and checks](golden-gate/governance/ISSUES.md) |
+| **Safari, Spotlight, Find My and logs** | Safari Settings opens. Spotlight returns results in the scoped test, and updated metadata made logs easier to decode. The team also tracked symptomsd crashes. | Find My still lacks the Mac’s own location. findmylocateagent and modelmanagerd terminations, logd_reporter and log stream remain under investigation. | [Evidence](golden-gate/build-e/s8-source/STATUS.md) · [Register and checks](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json) |
+| **Update, recovery and reproduction** | The scoped HAO update on the same macOS build passed. Seven MBP artifacts are public. The L6 source tree and S9 scripts have reproduction checks. | Complete recovery, provenance for some Cryptex inputs, and independent library rebuilds remain open. Transaction and startup incidents are tracked. | [Evidence](golden-gate/installer/README.md) · [Register and checks](golden-gate/build-e/s8-source/STATUS.md) |
+
+## Core 2 Quad Q9300 — Hackintosh
+
+**ASUS P5Q** · Q9300 Penryn · GeForce GTX 780 Ti
+
+Tested configuration: macOS `26B131`, HAO Penryn C2-L1 `a0ce749b`, identity r5g, Tahoe donor and KDK `25G342`.
+
+[Core 2 profile and evidence](golden-gate/core2/README.md) · [Core 2 public register](golden-gate/core2/CURRENT-STATUS.json) · [Evidence gallery](golden-gate/core2/evidence/README.md)
+
+| Issue or feature | What works | What remains | Evidence |
+| :-- | :-- | :-- | :-- |
+| **Boot, desktop and Penryn** | Golden Gate boots on the Q9300 without native AVX, SSE4.2 or POPCNT. Login and desktop recovered. The 58/58 Penryn checks ran under Tahoe. The latest recovered Golden post-boot receipt records 14/14 checks. | Full Golden qualification, cold boot and physical recovery remain open. | [Evidence](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.md) · [Register and checks](golden-gate/core2/README.md) |
+| **Penryn instructions and atomic operations** | The CRC32C fallback, PCMPGTQ exclusion on Q9300, 16-byte atomic operations and read-only page handling passed their checks. Penryn builds and the ABI safeguard for profile mismatches are documented. | Full Golden qualification for these paths remains separate from the Tahoe runtime checks. | [Penryn test register](golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json) |
+| **AOT cache, JIT and performance** | Cache compatibility is checked against the CPU profile. Q9300 tests documented faster paired accesses and fewer interpreter fallbacks. Penryn statistics use the startup configuration snapshot. | Residual 16-byte read behavior and further stack-access optimization remain open. | [Penryn test register](golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json) |
+| **SDK, tools and lab checks** | The SDK 26.5 shim enabled lab builds. Report collection, child-process cleanup and temporary path handling have test records. The ObjC reference was corrected, and Xcode, CLT and MacPorts tools were brought to the target. | The AOT `setgid` case and some upstream ObjC tests still lack full qualification. | [Penryn test register](golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json) |
+| **Boot foundation and installer inputs** | Golden uses the Tahoe `25G342` donor. EFI verification uses the same readback format before and after. Hardware boot was demonstrated on the P5Q. | The kernel/KC/HaoExec matrix, boot combinations and full Kepler reuse on GK110B need their own checks. Restricted boot-layer details follow the project’s publication policy. | [Penryn test register](golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json) |
+| **USB, networking and Wi‑Fi** | USB 2, Ethernet/SSH and Wi‑Fi are documented. The owner confirmed Wi‑Fi recovery with the SimpleBCM adaptation. | The SimpleBCM implementation is restricted. USB camera output has a separate test. | [Evidence](golden-gate/core2/README.md) · [Register and checks](golden-gate/core2/CURRENT-STATUS.json) |
+| **Tahoe coexistence and storage** | Golden Gate and Tahoe boot from one drive through the same OpenCore, in separate APFS containers. An earlier NTFS read-write result is documented. | Qualify FAT/exFAT and reconfirm NTFS after update. A separate System/Data group in an existing APFS container still needs its own qualification. | [Evidence](golden-gate/core2/INSTALLATION-LAYOUT.md) · [Register and checks](golden-gate/core2/CURRENT-STATUS.json) |
+| **Safari, JIT and precompilation** | Safari Settings opens and navigation passed a scoped check. PCQ/Xgc and cache reuse are documented. JSC JIT was re-enabled, and OCC has a confirmed workaround. | Prove DFG/FTL execution and longer GPU stability after one unresponsive event. | [Evidence](golden-gate/core2/CURRENT-STATUS.json) · [Register and checks](golden-gate/core2/archive/source-review/R6.2-R7-recovery/README.md) |
+| **Metal, Weather and camera output** | Desktop and graphics acceleration are reported. Weather and Photo Booth stayed running for the 60-second observation window without the monitored crashes. | Qualify animated Weather, camera image output, AIR i16 and broader graphics behavior. USDZ Preview hits the Kepler placement heap limit. | [Evidence](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.md) · [Register and checks](golden-gate/core2/CURRENT-STATUS.json) |
+| **Developer tools, Xcode and MacPorts** | `xcrun` and `clang` have test records. Swift built in Xcode after login in the AppKit scope. The Xcode relocation passed 11/0, and the MacPorts service account was repaired. | SwiftPM `xcodebuild` still exits with 74. Exact reproduction of the original launcher and the Dock item check remain open. | [Evidence](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.md) · [Register and checks](golden-gate/core2/BUILD.md) |
+| **Spotlight, AirDrop and system services** | CoreWiFi/CoreSpotlight are recorded in the booted inventory. The dyld ENOENT message cleared in the restart check. A menu delay was traced to a third-party app. | AirDrop, Find My, the Terminal hang and remaining ARM64 integration are open. The original Login Items crash receipt is still missing. | [Evidence](golden-gate/core2/CURRENT-STATUS.json) |
+| **HAO update and rollback** | The revised runtime, identity and cache were installed on the same macOS build and verified after boot. | Full rollback has no hardware receipt. C2-L3, automatic HAO delivery over the internet and native macOS OTA still need qualification. | [Evidence](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.md) · [Register and checks](golden-gate/installer/README.md) |
+
+## Build and use
+
+Start with the [build host setup guide](golden-gate/BUILD-GUIDE.md). Select the matching component and hardware, verify inputs and checksums, and build in a separate directory. The guides identify available usage tests and rollback instructions. Restricted or missing inputs are listed next to the affected component.
+
+| Component | What a third party can do | Files and instructions |
 | :-- | :-- | :-- |
-| **MacBookPro9,1** · Genuine Apple | **S8:** Weather passes with animated background, maps and precipitation. AirDrop reception passed with matching checksums. **S9:** installation transaction checks passed. | Publish the S9 post-boot evidence for Finder and two-way AirDrop. Resolve the Find My and modelmanagerd memory terminations and qualify full recovery. |
-| **Core 2 Quad Q9300** · Hackintosh | Golden Gate starts on an ASUS P5Q with a GTX 780 Ti. Golden Gate and Tahoe boot through the same OpenCore from separate APFS containers. The original Core 2 R4 test and build records have been recovered. | Qualify camera, AirDrop, dynamic Weather, graphics and recovery. The SwiftPM Xcode build still returns code 74. |
+| **HAO L6 · MacBook Pro** | Source tree independently reproduced. The build contract and public binary are available. An independent binary rebuild on macOS remains open. | [Build and verification](golden-gate/build-e/s8-source/STATUS.md) · [Files and checks](golden-gate/build-e/s8-source/artifacts/INDEX.json) |
+| **MacBook Pro libraries** | Seven Golden Gate binaries with checksums and provenance, including L6, identity, Metal adapter, Kepler framebuffer, lowerer, ingress and ObjC gap. The contracts describe inputs, checks and rollback. Some Cryptex inputs remain missing. | [Build and verification](golden-gate/build-e/s8-source/RECONSTRUIRE/CONTRACTE.md) · [Files and checks](golden-gate/build-e/s8-source/artifacts/MANIFEST-BINARE.md) · [Rollback](golden-gate/build-e/s8-source/RECONSTRUIRE/35-rollback/ROLLBACK.md) |
+| **MenuGuard K1m and r5i** | All three S9 scripts can be regenerated from a checkout. Final sources and build receipts for the two libraries are still needed from the S9 delta. | [Build and verification](golden-gate/build-e/s9-source/BUILD.md) · [Files and checks](golden-gate/build-e/s9-source/STATUS.md) |
+| **HAO Penryn / C2-L1** | The guide gives the upstream revision, patch order, CPU profile, SDK and build commands. Original receipts cover application and verification. Full independent reproduction and physical rollback remain open. | [Build and verification](golden-gate/core2/BUILD.md) · [Files and checks](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.md) |
+| **Core 2 components** | Commands and contracts for PCQ, Xgc, JSC, framebuffer, CoreWiFi and CoreSpotlight. The guide identifies missing inputs and restrictions on SimpleBCM and Apple files. | [Build and verification](golden-gate/core2/BUILD.md) · [Files and checks](golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-REPRODUCTIBILITATE-R6.md) · [Rollback](golden-gate/core2/SOURCE-STATUS.md) |
 
-[MacBook Pro source and evidence](golden-gate/build-e/s8-source/00-INDEX.md) · [Core 2 source and evidence](golden-gate/core2/README.md) · [How to build](golden-gate/BUILD-GUIDE.md)
+## Installer and updates
 
-**Installer and updates.** A scoped HAO runtime update has been tested. Native online macOS updates and full System/Data/Preboot recovery still need physical qualification. [Installer status and acceptance criteria](golden-gate/installer/README.md)
+Scoped HAO updates have hardware receipts on both platforms on the same macOS build. Native online updates between Golden builds, installation into a shared APFS container and full System/Data/Preboot recovery still need qualification.
 
-<!-- GG:FEATURED:CORE2:START -->
-## Golden Gate reaches Core 2 — first physical boot
+[Installer project](golden-gate/installer/README.md) · [Roadmap](golden-gate/governance/ROADMAP.md) · [Hardware packages](golden-gate/hardware-profiles/packages/README.md)
 
-<img src="golden-gate/images/project/core2-milestone-20261209-en.svg" width="100%" alt="Golden Gate on Core 2 Quad Q9300: desktop, login, graphics and USB 2" />
-
-**9 December 2026.** Golden Gate has booted on an ASUS P5Q with an Intel Core 2 Quad Q9300 and NVIDIA GeForce GTX 780 Ti, without native AVX, SSE4.2 or POPCNT. The owner confirms the physical boot; the engineering handover reports a desktop and graphics acceleration. The Penryn profile extends the shared HAO engine. Its 58/58 runtime checks were performed under Tahoe, not a full Golden acceptance test.
-
-**One drive. One OpenCore. Multiple operating systems.** Golden Gate was installed on the dedicated former Backup partition, creating its own APFS container alongside the existing macOS Tahoe installation on the same physical drive — not by erasing or restoring the whole drive. The existing partitions were reported preserved by the installation checks. The owner confirms that both macOS installations boot through the same OpenCore. This is a physical partition-scoped milestone; installing a separate System/Data group inside an already shared APFS container is still a distinct installer objective.
-
-<div align="center">
-<a href="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp"><img src="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Golden Gate 27.2.1 on Q9300 and GTX 780 Ti — authentic physical desktop" /></a>
-<sub>First authentic Core 2 desktop capture, 9 December 2026, 18:52:59 EET. MacCPUID, Hackintool, AppleMonitorCenter and About This Hack show the actual Q9300/Penryn, GTX 780 Ti, macOS 27.2.1 (26B131) and declared MacPro7,1 SMBIOS. The hostname alone is masked. This is not a performance benchmark.</sub>
-</div>
-
-[Partition-only installation and shared OpenCore](golden-gate/core2/INSTALLATION-LAYOUT.md) · [Visual evidence](golden-gate/core2/evidence/README.md)
-
-[Core 2 milestone, source code and evidence](golden-gate/core2/README.md)
-<!-- GG:FEATURED:CORE2:END -->
-
-I started Golden Gate to give Intel computers a future beyond their original macOS support — not simply to make them boot, but to make them useful, reliable and capable of evolving. Our ambition is one hardware-aware HAO compatibility architecture for genuine Apple Macs and Intel Hackintosh systems.
-
-<!-- GG:LATEST:START -->
-## Archive · MacBook Pro and source recovery
+## History and engineering evidence
 
 <details>
-<summary>Earlier results and source recovery</summary>
+<summary>Photographs from both computers</summary>
 
-<img src="golden-gate/images/project/milestone-20261210-mbp91-en.svg" width="100%" alt="S3 23/0/2; K1g not accepted" />
+![MacBookPro9,1 desktop, reference capture](golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp)
 
-S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED in the reported physical test. CMIO and the green camera indicator recovered; no Metal compiler, WindowServer or WallpaperAgent crash in the observed window. Finder Network reappeared without a dedicated patch. K1g is installed but not accepted: missing dynamic Weather background (17:15); reported legacy GeForce compiler metadata blocker. USDZ remains blocked by the GT 650M Placement-heap hardware limitation; AirDrop, specific authentication/service checks and coherent recovery remain open.
+![First Core 2 Q9300 and GTX 780 Ti desktop](golden-gate/images/core2/core2-first-desktop-20261209-185259.webp)
 
-[Physical checkpoint](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake and gaps](golden-gate/build-e/s3-k1g-source/README.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.md)
-
-**11 December — later owner observation (MBP9,1):** Weather is confirmed working in the observed scope: dynamic background, mini-map, full map and dynamic precipitation. AirDrop sending works; receiving remains open. The exact newer installed snapshot/runtime/recipe delta and its source/build/rollback evidence have not yet been received. This observation does not promote K1g or S4 to an accepted release. See the [current functional baselines](golden-gate/source-closure/ACTIVE-BASELINES.md).
-
-R1: 1,161/1,161 SHA-256 verified; all 1,162 members classified (296 represented by exact files or aliases, 866 retained for review). Full source closure remains open. [R1 inventory](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Build S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.md) · [S4 candidate: source and build](golden-gate/build-e/s4-source/BUILD.md).
-
-**11 December — source reproducibility:** Swift Build Core2 tracked source verified 1,310/1,310 against official upstream; historical MBP native build receipt identifies the same commit and seven resolved dependencies. NTFS R3 build/link and launchd template located in existing sources. Exact installed binaries and full source closure remain open. [Evidence and remaining gaps](golden-gate/source-closure/README.md) · [Contract audit](golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json).
-
-**11 December — ORIENT source replay:** both historical min/fam definitions independently regenerated bit-identical (2/2 units and 2/2 complete definitions); family matches published R4 exactly. [Audit](golden-gate/source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json) · [Source-only replay tool](golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py). No new physical acceptance.
-
-**11 December — MBP9,1 source intake R1:** 122/122 checksums, 120/120 material rows reconciled, 100 public representations and 20 private raw disk logs. RT4–RT4.4 historical source reconstruction verified 5/5; Login ABI and SkyLight link-only generation/linking and NTFS templates recovered. [Intake and remaining gaps](golden-gate/source-closure/recovery-20261211-mbp91-r1/README.md) · [Central register](golden-gate/source-closure/README.md). No new physical acceptance or installer release.
-
-**11 December — MBP91 source delta:** 142/142 checksums, 140/140 manifest rows; 120 prior materials unchanged, 20 additional reviewed. Five lowerer source files verified against historical embedded payload; exact binary rebuild reported by Claude, raw receipt and independent macOS rebuild remain open. Swift Build 78bee270 is a binary digest prefix, not a Git revision. Historical toolchain migration/LD sources recovered. [Audit and limits](golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/README.md).
-
-**11 December — Core 2 R4 recovered original receipts:** [Source and receipt audit](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.md) · [Inventory](golden-gate/core2/archive/source-review/R4-recovery-20261211/INTAKE.json). GG-C2-70 PASS; GG-C2-71 14/0; C2-L1 exact ordered 14-patch series and build log; PCQ/Xgc original link flags; Swift Build original lock and successful build log. GG-C2-81 final 3/0 AppKit scope (SwiftPM xcodebuild rc74 still open); Xcode relocation 11/0. R163 counts unchanged. GG-C2-68 produced no results; physical rollback not executed. No new physical qualification.
 </details>
-<!-- GG:LATEST:END -->
 
-## 01 — Genuine Apple hardware
-
-<table>
-<tr><td width="43%" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="Authentic earlier MacBookPro9,1 desktop" /></a><br/><sub>Authentic screenshot, 20 November 2026. Not presented as the latest milestone.</sub></td><td valign="top"><h3>MacBook Pro (15-inch, Mid 2012)</h3><strong>MacBookPro9,1</strong><br/>Intel Core i7 · Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/>First physical reference platform. Each additional computer is independently qualified.<br/><br/><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.md">Hardware profile and evidence</a><br/><a href="golden-gate/GALLERY.md">Authentic photo gallery</a></td></tr>
-</table>
-
-## From first boot to everyday usability
-
-<img src="golden-gate/images/project/build-journey-en.svg" width="100%" alt="A–E journey: challenges, repairs and open work" />
-
-Each stage preserves its obstacles, repairs and failures in chronological context. The trajectory is qualitative, not a compatibility percentage.
-
-[Build A](golden-gate/ISTORIC-A-B.en.md) · [Build B](golden-gate/REGISTRU-TEHNIC-B.en.md) · [Build C](golden-gate/build-c/README.md) · [Build D](golden-gate/build-e/CHRONOLOGY.md) · [Build E](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md) · [Full project journey](golden-gate/PROJECT-JOURNEY.md)
-
-## R6E status · 9 December
-
-Historical view of the MacBook Pro validation.
-
-<img src="golden-gate/images/project/status-working-en.svg" width="100%" alt="Demonstrated physical working features" />
-
-<img src="golden-gate/images/project/status-remaining-en.svg" width="100%" alt="Remaining research and qualification" />
-
-**Communication:** ordinary iPhone phone calls work, as confirmed by the owner; FaceTime video remains limited by HEVC. **Storage:** FAT/exFAT use native drivers; BOOTCAMP NTFS uses macFUSE 5.5.0 through owner-controlled OpenCore and NTFS-3G. Hot-plug/eject and complete recovery still need qualification.
-
-[Full issue register](golden-gate/governance/ISSUES.md) · [Current research](golden-gate/build-e/r6e-source/RESEARCH.md)
-
-## 02 — Intel Core 2 Hackintosh
-
-**ASUS P5Q · Core 2 Quad Q9300 · 8 GB DDR2 · GTX 780 Ti (Kepler).** The second physical platform journey, with an authentic non-AVX CPU profile, not a copy of the MacBook's qualification.
-
-<img src="golden-gate/images/project/core2-journey-en.svg" width="100%" alt="Core 2 journey through 10 December: runtime, desktop, Wi-Fi, Safari, Metal, JIT and development tools" />
-
-| Working in the reported scope | Still to qualify |
-|:--|:--|
-| Boot, login, desktop, reported graphics acceleration; USB 2, Ethernet/SSH | Full graphics and recovery qualification |
-| Wi-Fi recovered with SimpleBCM; earlier NTFS read-write witness | FAT/exFAT, USB camera; post-upgrade RW witness |
-| Scoped Safari navigation recovery; R6.2 receipts recovered; JIT re-enabled | One GPU-unresponsive event; DFG/FTL proof and general Metal reuse |
-| CoreWiFi/CoreSpotlight restored; Swift Xcode build after login reported in R163 | Raw toolchain receipts; SwiftPM xcodebuild, remaining ARM64 and Find My |
-| R6G/C2-L1 reported installed; R163: 23 active/integrated IDs of 30 historical | R6H/C2-L3 candidate; camera, AirDrop, dynamic Weather and recovery |
-
-**10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](golden-gate/core2/archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Historical checkpoint, supplemented by R6.2 recovery and R7/R163. No EFI or SimpleBCM implementation is distributed.
-
-**10 December — R7 / R163:** R6G is reported installed and verified on Core 2. C2-L1 private qualification 18/0/1 is documented; R6G 14/0 is reported. The later R163 register records Swift Xcode build success after login; the 11 December recovery includes the original R6G apply/verification receipts; exact Swift Build inputs and remaining feature-specific evidence still require reconciliation. Camera image, AirDrop, Find My, dynamic Weather, DFG/FTL and recovery remain unqualified. R6H/C2-L3 is a candidate, not an installed release. [Recovered dossier](golden-gate/core2/archive/source-review/R6.2-R7-recovery/README.md).
-
-Experimental system. No general installer or full binary reproduction claim. [Hardware profile, chronology, sources and evidence](golden-gate/core2/README.md) · [Penryn source verification](golden-gate/core2/SOURCE-STATUS.md). · [Build Core 2](golden-gate/core2/BUILD.md).
-
-## One HAO. Many Intel computers.
-
-<img src="golden-gate/images/project/hardware-architecture-en.svg" width="100%" alt="Shared HAO foundation and hardware modules" />
-
-Preserve genuine macOS inputs and original OCLP/PatcherSupportPkg; prefer systemic HAO repairs, with owner-controlled OpenCore/EFI as the separate startup layer. Exceptional Apple-file adaptations are individually authorized and documented. Select modules by actual CPU, GPU, connectivity and topology rather than maintaining a separate HAO for each computer. MacBookPro9,1 and Core 2 now have distinct journeys; future platforms follow the same evidence-based qualification model.
-
-[Modular hardware source packages — CPU, GPU, connectivity and platforms](golden-gate/hardware-profiles/packages/README.md)
-
-## The universal installer project
-
-<img src="golden-gate/images/project/installer-vision-en.svg" width="100%" alt="USB installer, APFS, HAO and future macOS updates" />
-
-The goal is a bootable USB installer that assembles a clean system directly, including a separate APFS group beside Tahoe, without cloning an experimental disk. Independent HAO updates and future macOS upgrades must preserve personal data and verified recovery. These are development objectives, not released universal features.
-
-[Installer project](golden-gate/installer/README.md) · [Architecture](golden-gate/governance/ARCHITECTURE.md) · [Roadmap](golden-gate/governance/ROADMAP.md)
-
-## Explore. Reproduce. Contribute.
-
-| Start here | What you will find |
-|:--|:--|
-| [MacBook Pro S8 sources and evidence](golden-gate/build-e/s8-source/00-INDEX.md) | Reviewed source archive, build references, tests and integrity |
-| [Source completeness](golden-gate/source-closure/README.md) | Recovery inventory and exact dependency gaps |
-| [Current functional baselines](golden-gate/source-closure/ACTIVE-BASELINES.md) | Platform-specific installed/accepted state and build/qualification gaps |
-| [Hardware catalog](golden-gate/hardware-profiles/README.md) | Individual profiles and evidence-based compatibility |
-| [Engineering records](golden-gate/TECHNICAL-INDEX.md) | Chronology, patch families and issues |
-| [Real hardware gallery](golden-gate/GALLERY.md) | Authentic earlier physical screenshots |
-
-Source code, negative results and reproducibility gaps remain visible. The archive is not a ready-to-install package; do not run historical scripts against arbitrary disks.
+[Project journey](golden-gate/PROJECT-JOURNEY.md) · [Core 2 chronology](golden-gate/core2/CHRONOLOGY.md) · [Hardware gallery](golden-gate/GALLERY.md) · [Engineering index](golden-gate/TECHNICAL-INDEX.md) · [Source closure](golden-gate/source-closure/README.md)
 
 ## The people behind Golden Gate
 

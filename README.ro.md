@@ -6,144 +6,91 @@
 
 [English](README.md) · [Surse și dovezi](golden-gate/TECHNICAL-INDEX.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Installer universal](golden-gate/installer/README.ro.md) · [Cum construiești sursele](golden-gate/BUILD-GUIDE.ro.md)
 
-**macOS 27.2.1 · Dezvoltare pe Intel fizic · 11 decembrie 2026**
-
 </div>
 
-## Progres recent · 11 decembrie 2026
+## Starea proiectului
 
-| Platformă | Progres | Ce urmează |
+Golden Gate aduce macOS 27.2.1 pe Mac-uri Intel originale și pe sisteme Hackintosh Intel, cu HAO ca motor comun. Mai jos vezi ce funcționează pe fiecare calculator, ce rămâne și ce poți reproduce din fișierele publice. Ultimele dovezi integrate aici sunt din **11 decembrie 2026**.
+
+[MacBook Pro](#macbookpro91--apple-original) · [Core 2](#core-2-quad-q9300--hackintosh) · [Compilare și folosire](#compilare-și-folosire) · [Installer și actualizări](#installer-și-actualizări)
+
+## MacBookPro9,1 — Apple original
+
+**MacBook Pro 15″ Mid 2012** · Intel HD 4000 · GeForce GT 650M · GMUX
+
+Configurația probată: macOS `26B131`, HAO `e0422273` + L6, hao-patcher `eb2beab7`, OCLP `b36abba`, PSP 2.0.9.
+
+[Profil hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Registrul MBP9,1](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json)
+
+| Problemă sau funcție | Ce am obținut | Ce mai rămâne | Dovezi |
+| :-- | :-- | :-- | :-- |
+| **Pornire, login și runtime HAO** | Ecranul negru înainte de login a fost depășit. Sistemul a pornit fizic după reconcilierea runtime-ului, iar comportamentul DYLD al programelor traduse a fost verificat în probele raportate. | Login loop și pachetele de interfețe incomplete mai cer calificare. Proba de boot nu închide recuperarea integrală. | [Dovezi](golden-gate/build-e/CHECKPOINT-20261207-R3.ro.md) · [Registru și probe](golden-gate/build-e/s8-source/STATUS.ro.md) |
+| **Dock, Control Center și pictograme** | Indicatorii din Dock și ⌘Tab au revenit. Sliderele, tastatura Fn și pictogramele de baterie, sunet, Wi‑Fi și Bluetooth au fost verificate în probele lor. Resetarea Control Center și indicatorul de rețea folosesc comportamentul nativ. | Urmărim revenirea Dock la margine, căderile sporadice, widgeturile și precizia graficelor bateriei. Suprapunerea pictogramelor rămâne un defect Finder cu ocolire documentată. | [Dovezi](golden-gate/governance/ISSUES.ro.md) · [Registru și probe](golden-gate/build-e/CHECKPOINT-20261208-R4.ro.md) |
+| **Finder → Rețea și pictograme** | Intrarea Rețea afișează calculatoarele din rețea. Alexandru a confirmat-o pe 10 decembrie, iar bonul fizic din 11 decembrie o reconfirmă. Pictogramele Finder au trecut proba IconServices. | Latența Finder se urmărește separat. | [Dovezi](golden-gate/build-e/s8-source/GG-RECONCILIERE-S8-R1.md) · [Registru și probe](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json) |
+| **Meniurile Finder** | MenuGuard a trecut cinci cazuri izolate. Cele trei controale fără gardă au rămas blocate până la intervenția probei. | Acceptanța după pornire este raportată. Bonul original rămâne de recuperat. | [Dovezi](golden-gate/build-e/s9-source/STATUS.ro.md) · [Registru și probe](golden-gate/build-e/s9-source/CLAIM-EVIDENCE.json) |
+| **Vremea și WeatherMenu** | Aplicația se deschide, fundalul este animat, mini-harta și harta mare afișează datele, iar precipitațiile trec proba fizică. Revenirea după schimbarea stratului și accesul la WeatherMenu au confirmări proprii. | Păstrăm probele grafice la următoarea schimbare a providerului Metal. | [Dovezi](golden-gate/build-e/s8-source/STATUS.ro.md) |
+| **Accelerare grafică, compilator Metal și Kepler** | Accelerarea pe GT 650M, transparențele și pâlpâirea din traseul NVIDIA au probe delimitate. Blocajul arhivei Metal are o gardă, iar compilatorul a trecut fereastra de probă pentru Vremea. | Comutarea GPU pe toate traseele, pauza de compilare la pornire și intrinsecii AIR pentru unele operații MPS rămân de calificat. | [Dovezi](golden-gate/build-e/s8-source/STATUS.ro.md) · [Registru și probe](golden-gate/build-e/CHECKPOINT-20261208-R4.ro.md) |
+| **Cameră, autentificare și apeluri** | Camera în Photo Booth și FaceTime funcționează în proba locală, cu indicatorul verde care dispare la ieșire. Dialogul SecurityAgent și apelurile audio au trecut probele lor. | Apelul video FaceTime cu iPhone rămâne limitat de HEVC. | [Dovezi](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Registru și probe](golden-gate/governance/ISSUES.ro.md) |
+| **Partajează, AirDrop și servicii de transfer** | Meniul Partajează afișează destinațiile. AirDrop a trecut în ambele sensuri pe aceeași pornire anterioară. Recepția a fost reconfirmată pe 11 decembrie, cu SHA-256 identic. Serviciul descărcărilor a rămas stabil în probele consemnate. | Confirmarea ambelor sensuri pe aceeași pornire recentă, dublarea destinatarului în AirDrop și verificări suplimentare sharingd. | [Dovezi](golden-gate/build-e/s8-source/STATUS.ro.md) · [Registru și probe](golden-gate/build-e/s9-source/STATUS.ro.md) |
+| **FAT, exFAT, NTFS și EFI** | FAT32 și exFAT au trecut montare, scriere, citire și demontare în proba delimitată. NTFS BOOTCAMP s-a montat automat cu scriere, iar montarea EFI a fost confirmată. | Mai sunt de calificat conectarea și scoaterea dispozitivelor pe configurații diferite. Jurnalul nu califică modificări EFI. | [Dovezi](golden-gate/build-e/s8-source/GG-RECONCILIERE-S8-R1.md) · [Registru și probe](golden-gate/source-closure/ACTIVE-BASELINES.ro.md) |
+| **Xcode, Clang, LTO și Python** | ⌘B în Xcode, lansarea uneltelor Xcode, matricea C/C++/Objective‑C/Swift pentru x86_64, arm64 și Universal, LTO autentic și pornirea Python din CLT au rezultate documentate. Dublura Xcode din lista Aplicații a fost eliminată. | Simulatorul și cazurile de identitate a executabilului cer probe separate. | [Dovezi](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json) · [Registru și probe](golden-gate/governance/ISSUES.ro.md) |
+| **SwiftPM, Preview USDZ și Thunderbolt** | Compilarea din Xcode este disponibilă în proba consemnată. Preview depășește defectul de încărcare HAO și ajunge la randare. | `xcodebuild` pe SwiftPM încă iese cu 74. Preview USDZ are limita Placement heap a GT 650M. Monitorul HDMI prin hub Thunderbolt rămâne de verificat. | [Dovezi](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json) · [Registru și probe](golden-gate/governance/ISSUES.ro.md) |
+| **Safari, Spotlight, Găsire și jurnale** | Setările Safari se deschid. Spotlight întoarce rezultate în proba delimitată, iar jurnalul a devenit mai lizibil după completarea metadatelor. Au fost urmărite și căderile `symptomsd`. | Poziția proprie în Găsire lipsește. Opririle `findmylocateagent` și `modelmanagerd`, `logd_reporter` și `log stream` rămân în investigație. | [Dovezi](golden-gate/build-e/s8-source/STATUS.ro.md) · [Registru și probe](golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json) |
+| **Actualizare, recuperare și reproducere** | Actualizarea HAO peste aceeași versiune macOS a trecut proba delimitată. Șapte artefacte MBP sunt publice. Arborele sursă L6 și scripturile S9 au verificări de reproducere. | Rămân revenirea completă, proveniența unor intrări Cryptex și recompilarea independentă a bibliotecilor. Se urmăresc și incidentele de tranzacție sau pornire. | [Dovezi](golden-gate/installer/README.ro.md) · [Registru și probe](golden-gate/build-e/s8-source/STATUS.ro.md) |
+
+## Core 2 Quad Q9300 — Hackintosh
+
+**ASUS P5Q** · Q9300 Penryn · GeForce GTX 780 Ti
+
+Configurația probată: macOS `26B131`, HAO Penryn C2-L1 `a0ce749b`, identitate r5g, donor și KDK Tahoe `25G342`.
+
+[Profil și dovezi Core 2](golden-gate/core2/README.ro.md) · [Registrul public Core 2](golden-gate/core2/CURRENT-STATUS.json) · [Galeria dovezilor](golden-gate/core2/evidence/README.ro.md)
+
+| Problemă sau funcție | Ce am obținut | Ce mai rămâne | Dovezi |
+| :-- | :-- | :-- | :-- |
+| **Pornire, desktop și profil Penryn** | Golden Gate pornește fizic pe Q9300 fără AVX, SSE4.2 sau POPCNT native. Loginul și desktopul au fost recuperate. Cele 58/58 probe Penryn sunt sub Tahoe. Cel mai recent bon Golden recuperat consemnează 14/14 verificări după pornire. | Mai rămân calificarea completă Golden, pornirea la rece și recuperarea fizică. | [Dovezi](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.ro.md) · [Registru și probe](golden-gate/core2/README.ro.md) |
+| **Instrucțiuni Penryn și atomicitate** | Fallback-ul CRC32C, interdicția de a emite PCMPGTQ pe Q9300, operațiile atomice de 16 octeți și citirea paginilor read-only au trecut probele lor. Compilarea Penryn și protecția ABI pentru legarea cu profil greșit sunt documentate. | Calificarea completă a acestor căi în Golden rămâne distinctă de probele runtime sub Tahoe. | [Registrul probelor Penryn](golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json) |
+| **Cache AOT, JIT și performanță** | Compatibilitatea cache-ului cu profilul CPU este controlată. Probele Q9300 au documentat îmbunătățirea perechilor de acces și reducerea rutărilor la interpretor. Statisticile Penryn citesc configurația capturată la pornire. | Măsurarea riscurilor reziduale la citirile de 16 octeți și optimizarea operațiilor pe stivă rămân deschise. | [Registrul probelor Penryn](golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json) |
+| **SDK, unelte și probe de laborator** | Shim-ul SDK 26.5 a permis compilarea de laborator. Colectorul, curățarea proceselor copil și normalizarea căilor temporare au probe. Referința ObjC a fost corectată, iar uneltele Xcode, CLT și MacPorts au fost aduse pe țintă. | Cazul AOT `setgid` și unele probe ObjC upstream nu au calificare completă. | [Registrul probelor Penryn](golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json) |
+| **Fundația de pornire și intrările installerului** | Donorul ales pentru Golden este Tahoe `25G342`. Citirea de verificare EFI folosește același format înainte și după. Pornirea fizică a fost demonstrată pe P5Q. | Matricea kernel/KC/HaoExec, combinațiile de boot și transferul complet al reparațiilor Kepler pe GK110B cer probe proprii. Detaliile restricționate ale stratului de boot rămân în regimul convenit. | [Registrul probelor Penryn](golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json) |
+| **USB, rețea și Wi‑Fi** | USB 2, Ethernet/SSH și Wi‑Fi sunt documentate. Wi‑Fi a revenit cu adaptarea SimpleBCM confirmată de proprietar. | Implementarea SimpleBCM este restricționată. Camera USB are probă separată. | [Dovezi](golden-gate/core2/README.ro.md) · [Registru și probe](golden-gate/core2/CURRENT-STATUS.json) |
+| **Coexistență cu Tahoe și stocare** | Golden Gate și Tahoe pornesc de pe același disc prin același OpenCore, din containere APFS distincte. Există o probă anterioară NTFS cu citire și scriere. | FAT/exFAT și confirmarea NTFS după actualizare. Instalarea într-un grup System/Data pe un container APFS existent cere calificare proprie. | [Dovezi](golden-gate/core2/INSTALLATION-LAYOUT.ro.md) · [Registru și probe](golden-gate/core2/CURRENT-STATUS.json) |
+| **Safari, JIT și precompilare** | Safari își deschide Configurările și navigarea a trecut proba delimitată. PCQ/Xgc și reutilizarea cache-ului sunt documentate. JIT JSC a fost reactivat, iar OCC are o ocolire confirmată. | Execuția DFG/FTL și stabilitatea GPU pe durată mai lungă, după un eveniment de GPU blocat. | [Dovezi](golden-gate/core2/CURRENT-STATUS.json) · [Registru și probe](golden-gate/core2/archive/source-review/R6.2-R7-recovery/README.ro.md) |
+| **Metal, Vremea și imaginea camerei** | Desktopul și accelerarea grafică sunt raportate. Vremea și Photo Booth au rămas pornite în fereastra de 60 de secunde, fără căderile urmărite. | Fundalul dinamic Vremea, imaginea reală a camerei, intrinsecii AIR i16 și calificarea grafică mai largă. Preview USDZ întâlnește limita Placement heap Kepler. | [Dovezi](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.ro.md) · [Registru și probe](golden-gate/core2/CURRENT-STATUS.json) |
+| **Unelte de dezvoltare, Xcode și MacPorts** | `xcrun` și `clang` au probe. Swift a fost compilat din Xcode după login în proba AppKit. Relocarea Xcode are bon 11/0, iar contul de serviciu MacPorts a fost reparat. | SwiftPM `xcodebuild` încă întoarce 74. Reproducerea exactă a lansatorului original și verificarea elementului din Dock rămân deschise. | [Dovezi](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.ro.md) · [Registru și probe](golden-gate/core2/BUILD.ro.md) |
+| **Spotlight, AirDrop și servicii de sistem** | CoreWiFi/CoreSpotlight au fost consemnate în inventarul pornit. Mesajul dyld ENOENT a dispărut în proba după restart. Întârzierea unui meniu a fost atribuită unei aplicații terțe. | AirDrop, Find My, blocarea Terminal și integrarea ARM64 rămasă. Pentru căderea la Elemente de conectare mai lipsește bonul original. | [Dovezi](golden-gate/core2/CURRENT-STATUS.json) |
+| **Actualizare HAO și revenire** | Runtime-ul, identitatea și cache-ul revizuit au fost instalate și verificate după pornire peste aceeași versiune macOS. | Revenirea completă nu are probă fizică, iar C2-L3, actualizarea automată HAO prin internet și OTA macOS rămân de calificat. | [Dovezi](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.ro.md) · [Registru și probe](golden-gate/installer/README.ro.md) |
+
+## Compilare și folosire
+
+Pornește de la [ghidul de pregătire a gazdei](golden-gate/BUILD-GUIDE.ro.md). Alege componenta și configurația potrivită, verifică intrările și hash-urile, apoi compilează într-un director separat. Ghidurile indică unde există o probă de folosire sau o procedură de revenire. Intrările neredistribuibile sau încă lipsă sunt semnalate la componenta afectată.
+
+| Componentă | Ce poate face un terț | Fișiere și instrucțiuni |
 | :-- | :-- | :-- |
-| **MacBookPro9,1** · Apple original | **S8:** Vremea trece probele pentru fundal animat, hărți și precipitații. Recepția AirDrop a trecut cu sume de control identice. **S9:** instalarea a trecut verificările de tranzacție. | Publicarea probelor S9 după pornire pentru Finder și AirDrop în ambele sensuri. Rezolvarea opririlor Find My și modelmanagerd provocate de limita de memorie și calificarea recuperării complete. |
-| **Core 2 Quad Q9300** · Hackintosh | Golden Gate pornește pe ASUS P5Q cu GTX 780 Ti. Golden Gate și Tahoe pornesc prin același OpenCore din containere APFS distincte. Au fost recuperate bonurile originale de test și compilare Core 2 R4. | Calificarea camerei, AirDrop, vremii dinamice, graficii și recuperării. Compilarea SwiftPM prin Xcode încă se oprește cu codul 74. |
+| **HAO L6 · MacBook Pro** | Arbore sursă reprodus independent. Contractul de construire și binarul public sunt disponibile. Recompilarea independentă a binarului pe macOS rămâne deschisă. | [Compilare și verificare](golden-gate/build-e/s8-source/STATUS.ro.md) · [Fișiere și verificări](golden-gate/build-e/s8-source/artifacts/INDEX.json) |
+| **Bibliotecile MacBook Pro** | Șapte binare Golden Gate cu amprente și proveniență, inclusiv L6, identitate, adaptor și framebuffer Kepler, lowerer, ingress și ObjC gap. Contractele indică intrările, probele și revenirea. Unele intrări Cryptex rămân de recuperat. | [Compilare și verificare](golden-gate/build-e/s8-source/RECONSTRUIRE/CONTRACTE.md) · [Fișiere și verificări](golden-gate/build-e/s8-source/artifacts/MANIFEST-BINARE.md) · [Revenire](golden-gate/build-e/s8-source/RECONSTRUIRE/35-rollback/ROLLBACK.md) |
+| **MenuGuard K1m și r5i** | Cele trei scripturi S9 se pot regenera din checkout. Pentru cele două biblioteci mai trebuie sursa finală și bonurile de construire din Delta S9. | [Compilare și verificare](golden-gate/build-e/s9-source/BUILD.ro.md) · [Fișiere și verificări](golden-gate/build-e/s9-source/STATUS.ro.md) |
+| **HAO Penryn / C2-L1** | Ghid cu revizia upstream, seria de patch-uri, profilul procesorului, SDK-ul și comenzile de compilare. Bonurile originale arată aplicarea și verificarea. Reproducerea independentă completă și revenirea fizică rămân deschise. | [Compilare și verificare](golden-gate/core2/BUILD.ro.md) · [Fișiere și verificări](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.ro.md) |
+| **Componente Core 2** | Comenzi și contracte pentru PCQ, Xgc, JSC, framebuffer, CoreWiFi și CoreSpotlight. Ghidul identifică intrările lipsă și restricțiile pentru SimpleBCM și fișierele Apple. | [Compilare și verificare](golden-gate/core2/BUILD.ro.md) · [Fișiere și verificări](golden-gate/core2/archive/source-review/R6-R122/R4-SOURCE-CLOSURE-R3/GG-C2-REPRODUCTIBILITATE-R6.md) · [Revenire](golden-gate/core2/SOURCE-STATUS.ro.md) |
 
-[Surse și dovezi MacBook Pro](golden-gate/build-e/s8-source/00-INDEX.md) · [Surse și dovezi Core 2](golden-gate/core2/README.ro.md) · [Cum compilezi](golden-gate/BUILD-GUIDE.ro.md)
+## Installer și actualizări
 
-**Installer și actualizări.** Am testat o actualizare punctuală a runtime-ului HAO. Actualizarea online nativă a macOS și recuperarea integrală System/Data/Preboot rămân de calificat fizic. [Starea installerului și criteriile de acceptanță](golden-gate/installer/README.ro.md)
+Actualizarea punctuală HAO are probe fizice pe ambele platforme, pe același build macOS. Actualizarea online nativă între două builduri Golden, instalarea într-un grup APFS comun și revenirea integrală System/Data/Preboot rămân de calificat.
 
-<!-- GG:FEATURED:CORE2:START -->
-## Golden Gate ajunge pe Core 2 — prima pornire fizică
+[Proiectul installerului](golden-gate/installer/README.ro.md) · [Foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) · [Pachete hardware](golden-gate/hardware-profiles/packages/README.ro.md)
 
-<img src="golden-gate/images/project/core2-milestone-20261209-ro.svg" width="100%" alt="Golden Gate pe Core 2 Quad Q9300: desktop, login, grafică și USB 2" />
-
-**9 decembrie 2026.** Golden Gate a pornit pe ASUS P5Q cu Intel Core 2 Quad Q9300 și NVIDIA GeForce GTX 780 Ti, fără AVX, SSE4.2 sau POPCNT native. Proprietarul confirmă pornirea fizică, iar predarea raportează desktop și accelerare grafică. Profilul Penryn face parte din motorul comun HAO; cele 58/58 probe runtime au fost efectuate sub Tahoe, nu constituie acceptanță integrală Golden.
-
-**Un disc. Un OpenCore. Mai multe sisteme de operare.** Golden Gate a fost instalat exclusiv pe fosta partiție Backup, în propriul container APFS, lângă instalarea macOS Tahoe existentă pe același disc fizic — fără ștergerea sau restaurarea întregului disc. Verificările de instalare au raportat conservarea celorlalte partiții. Proprietarul confirmă că ambele instalații macOS pornesc prin același OpenCore. Este o realizare fizică la nivel de partiție; instalarea într-un grup System/Data separat în interiorul unui container APFS deja partajat rămâne un obiectiv distinct.
-
-<div align="center">
-<a href="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp"><img src="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Golden Gate 27.2.1 pe Q9300 și GTX 780 Ti — captură autentică" /></a>
-<sub>Prima captură autentică a desktopului Core 2, 9 decembrie 2026, 18:52:59 EET. MacCPUID, Hackintool, AppleMonitorCenter și About This Hack afișează Q9300/Penryn, GTX 780 Ti, macOS 27.2.1 (26B131) și SMBIOS-ul declarat MacPro7,1. Doar numele gazdei a fost mascat. Nu este un benchmark de performanță.</sub>
-</div>
-
-[Instalare pe partiție și OpenCore comun](golden-gate/core2/INSTALLATION-LAYOUT.ro.md) · [Dovezi vizuale](golden-gate/core2/evidence/README.ro.md)
-
-[Realizarea Core 2, sursele și dovezile](golden-gate/core2/README.ro.md)
-<!-- GG:FEATURED:CORE2:END -->
-
-Am inițiat Golden Gate pentru a oferi calculatoarelor Intel un viitor dincolo de suportul lor macOS original — nu doar să pornească, ci să fie utile, fiabile și capabile să evolueze. Obiectivul nostru este o arhitectură HAO comună, adaptată hardware, pentru Mac-uri Apple originale și sisteme Hackintosh Intel.
-
-<!-- GG:LATEST:START -->
-## Arhivă · MacBook Pro și recuperarea surselor
+## Istoric și dovezi tehnice
 
 <details>
-<summary>Rezultatele anterioare și recuperarea surselor</summary>
+<summary>Capturi de pe cele două calculatoare</summary>
 
-<img src="golden-gate/images/project/milestone-20261210-mbp91-ro.svg" width="100%" alt="S3 23/0/2; K1g neacceptat" />
+![Desktop MacBookPro9,1, captură de referință](golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp)
 
-S3: 23 PASS / 0 FAIL / 2 NOT_VERIFIED în testul fizic raportat. CMIO și indicatorul verde al camerei recuperate; zero căderi compilator Metal, WindowServer sau WallpaperAgent în fereastra observată. Finder Rețea a reapărut fără patch dedicat. K1g este instalat, dar neacceptat: fundalul dinamic Vremea lipsește (17:15); blocaj raportat în metadatele compilatorului GeForce. USDZ rămâne blocat de limita hardware Placement heap GT 650M; AirDrop, verificările punctuale de autentificare/servicii și recuperarea coerentă rămân deschise.
+![Primul desktop Core 2 Q9300 și GTX 780 Ti](golden-gate/images/core2/core2-first-desktop-20261209-185259.webp)
 
-[Checkpoint fizic](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse și lacune](golden-gate/build-e/s3-k1g-source/README.ro.md) · [R6E](golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md)
-
-**11 decembrie — observație ulterioară a proprietarului (MBP9,1):** Vremea este confirmată funcțională în domeniul observat: fundal dinamic, mini-hartă, hartă mare și precipitații dinamice. AirDrop transmite; recepția rămâne deschisă. Delta exactă instalată ulterior (snapshot/runtime/rețete) și dovezile de sursă/compilare/rollback nu au fost încă primite. Observația nu promovează K1g sau S4 drept release acceptat. Consultă [bazele funcționale actuale](golden-gate/source-closure/ACTIVE-BASELINES.ro.md).
-
-R1: 1.161/1.161 SHA-256 verificate; toți cei 1.162 membri clasificați (296 reprezentați prin fișiere exacte sau aliasuri, 866 păstrați pentru revizuire). Completarea integrală a surselor rămâne deschisă. [Inventar R1](golden-gate/build-e/s3-k1g-source/R1-ARCHIVE-RECONCILIATION.tsv) · [Cum compilezi S3/K1g](golden-gate/build-e/s3-k1g-source/BUILD.ro.md) · [S4 candidat: surse și compilare](golden-gate/build-e/s4-source/BUILD.ro.md).
-
-**11 decembrie — reproductibilitatea surselor:** sursa urmărită Swift Build Core2 verificată 1.310/1.310 față de upstream oficial; bonul istoric MBP de compilare nativă identifică același commit și șapte dependențe rezolvate. Contractul de compilare/linkare și șablonul launchd NTFS R3 localizate în sursele existente. Binarele instalate exacte și închiderea integrală a surselor rămân deschise. [Dovezi și lacune restante](golden-gate/source-closure/README.ro.md) · [Audit contracte](golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json).
-
-**11 decembrie — reproducere sursă ORIENT:** ambele definiții istorice min/fam regenerate independent bit-identic (2/2 unități și 2/2 definiții integrale); familia concordă exact cu R4 publicat. [Audit](golden-gate/source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json) · [Utilitar exclusiv reproducere sursă](golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py). Fără acceptanță fizică nouă.
-
-**11 decembrie — predare surse MBP9,1 R1:** 122/122 checksum-uri, 120/120 materiale reconciliate, 100 reprezentări publice și 20 jurnale brute păstrate privat. Reconstituire surse istorice RT4–RT4.4 verificată 5/5; contracte Login ABI și SkyLight link-only, șabloane NTFS recuperate. [Predare și lacune restante](golden-gate/source-closure/recovery-20261211-mbp91-r1/README.ro.md) · [Registru central](golden-gate/source-closure/README.ro.md). Fără acceptanță fizică nouă sau release installer.
-
-**11 decembrie — delta surse MBP91:** 142/142 checksum-uri, 140/140 rânduri manifest; 120 materiale anterioare neschimbate, 20 suplimentare auditate. Cinci surse lowerer verificate față de payload-ul istoric; reconstruire binară exactă raportată de Claude, bon brut și build macOS independent restante. Swift Build 78bee270 este prefix digest binar, nu revizie Git. Sursele istorice migrare toolchain/LD recuperate. [Audit și limite](golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/README.ro.md).
-
-**11 decembrie — bonuri originale Core 2 R4 recuperate:** [Audit surse și bonuri](golden-gate/core2/archive/source-review/R4-recovery-20261211/README.ro.md) · [Inventar](golden-gate/core2/archive/source-review/R4-recovery-20261211/INTAKE.json). GG-C2-70 PASS; GG-C2-71 14/0; serie exactă ordonată 14 patch-uri C2-L1 și log compilare; flag-uri originale PCQ/Xgc; lock Swift Build original și log build reușit. GG-C2-81 final 3/0 pentru AppKit (SwiftPM xcodebuild rc74 deschis); mutare Xcode 11/0. Numărătorile R163 neschimbate. GG-C2-68 fără rezultate; rollback fizic neexecutat. Fără calificare fizică nouă.
 </details>
-<!-- GG:LATEST:END -->
 
-## 01 — Hardware Apple original
-
-<table>
-<tr><td width="43%" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="Captură fizică istorică MacBookPro9,1" /></a><br/><sub>Captură reală, 20 noiembrie 2026. Nu este prezentată ca rezultat actual.</sub></td><td valign="top"><h3>MacBook Pro (15-inch, Mid 2012)</h3><strong>MacBookPro9,1</strong><br/>Intel Core i7 · Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/>Prima platformă fizică de referință. Calificare distinctă pentru fiecare calculator.<br/><br/><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md">Profil hardware și dovezi</a><br/><a href="golden-gate/GALLERY.ro.md">Galerie foto autentică</a></td></tr>
-</table>
-
-## De la primul boot la utilizare
-
-<img src="golden-gate/images/project/build-journey-ro.svg" width="100%" alt="Evoluția A–E: obstacole, reparații și restanțe" />
-
-Fiecare etapă păstrează problemele, reparațiile și rezultatele negative în contextul lor cronologic. Traiectoria este calitativă, nu un procent de compatibilitate.
-
-[Build A](golden-gate/ISTORIC-A-B.md) · [Build B](golden-gate/REGISTRU-TEHNIC-B.md) · [Build C](golden-gate/build-c/README.ro.md) · [Build D](golden-gate/build-e/CHRONOLOGY.ro.md) · [Build E](golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Istoricul complet](golden-gate/PROJECT-JOURNEY.ro.md)
-
-## Starea R6E · 9 decembrie
-
-Situația istorică a validării pe MacBook Pro.
-
-<img src="golden-gate/images/project/status-working-ro.svg" width="100%" alt="Funcționalități fizice demonstrate" />
-
-<img src="golden-gate/images/project/status-remaining-ro.svg" width="100%" alt="Cercetări și calificări restante" />
-
-**Comunicații:** apelurile telefonice prin iPhone funcționează, conform proprietarului. FaceTime video rămâne limitat de HEVC. **Stocare:** FAT/exFAT folosesc drivere native; NTFS BOOTCAMP folosește macFUSE 5.5.0 prin OpenCore controlat de proprietar și NTFS-3G. Hot-plug/Eject și recuperarea completă rămân de calificat.
-
-[Registrul complet](golden-gate/governance/ISSUES.ro.md) · [Cercetare curentă](golden-gate/build-e/r6e-source/RESEARCH.ro.md)
-
-## 02 — Hackintosh Intel Core 2
-
-**ASUS P5Q · Core 2 Quad Q9300 · 8 GB DDR2 · GTX 780 Ti (Kepler).** A doua traiectorie fizică a proiectului, cu un profil CPU autentic fără AVX, nu o copie a calificării MacBook-ului.
-
-<img src="golden-gate/images/project/core2-journey-ro.svg" width="100%" alt="Evoluția Core 2 până la 10 decembrie: runtime, desktop, Wi-Fi, Safari, Metal, JIT și unelte" />
-
-| Funcționează în domeniul raportat | Rămâne de calificat |
-|:--|:--|
-| Boot, login, desktop, accelerare grafică raportată; USB 2, Ethernet/SSH | Calificare grafică integrală și recuperare |
-| Wi-Fi recuperat cu SimpleBCM; NTFS read-write demonstrat anterior | FAT/exFAT, cameră USB; confirmare RW după upgrade |
-| Safari navigare recuperată delimitat; bonuri R6.2 recuperate; JIT reactivat | Un eveniment GPU-unresponsive; DFG/FTL și reutilizare generală Metal |
-| CoreWiFi/CoreSpotlight restaurate; compilare Swift în Xcode după login raportată în R163 | Bonuri toolchain; SwiftPM xcodebuild, integrare ARM64, Find My |
-| R6G/C2-L1 raportate instalate; R163: 23 ID-uri active/integrate din 30 istorice | R6H/C2-L3 candidat; camera, AirDrop, Vremea dinamică și recuperare |
-
-**10 decembrie — Core 2 R6/R6.1 (R122).** [Dosarul surselor și dovezilor](golden-gate/core2/archive/source-review/R6-R122/README.ro.md) · [Matricea afirmație–fișiere](golden-gate/core2/archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Checkpoint istoric, completat de recuperarea R6.2 și de R7/R163. Nu publicăm EFI sau implementarea SimpleBCM.
-
-**10 decembrie — R7 / R163:** R6G este raportat instalat și verificat pe Core 2. Calificarea privată C2-L1 18/0/1 este documentată; verificarea R6G 14/0 este raportată. Registrul ulterior R163 consemnează compilare Swift în Xcode după login; recuperarea din 11 decembrie include bonurile originale aplicare/verificare R6G; intrările exacte Swift Build și dovezile funcțiilor restante necesită reconciliere. Imaginea camerei, AirDrop, Find My, fundalul dinamic Vremea, DFG/FTL și recuperarea rămân necalificate. R6H/C2-L3 este candidat, nu release instalat. [Dosarul recuperat](golden-gate/core2/archive/source-review/R6.2-R7-recovery/README.ro.md).
-
-Sistem experimental. Nu declarăm un installer general sau reproducerea integrală a tuturor binarelor. [Profil, cronologie, surse și dovezi](golden-gate/core2/README.ro.md) · [Verificarea surselor Penryn](golden-gate/core2/SOURCE-STATUS.ro.md). · [Cum compilezi Core 2](golden-gate/core2/BUILD.ro.md).
-
-## Un HAO. Multe calculatoare Intel.
-
-<img src="golden-gate/images/project/hardware-architecture-ro.svg" width="100%" alt="Nucleu HAO comun și module hardware" />
-
-Păstrăm intrările originale macOS, OCLP și PatcherSupportPkg și preferăm reparațiile sistemice HAO; OpenCore/EFI rămâne stratul de pornire controlat de proprietar. Excepțiile Apple sunt individual aprobate și documentate. Selectăm modulele după CPU, GPU, conectivitate și topologie reală. Nu întreținem un HAO diferit pentru fiecare calculator. Traiectoriile MacBookPro9,1 și Core 2 sunt publicate separat; platformele viitoare urmează aceeași regulă, după sincronizarea dovezilor cu responsabilul fiecăreia.
-
-[Pachete sursă modulare — CPU, GPU, conectivitate și platforme](golden-gate/hardware-profiles/packages/README.ro.md)
-
-## Proiectul installerului universal
-
-<img src="golden-gate/images/project/installer-vision-ro.svg" width="100%" alt="Installer USB, APFS, actualizări HAO și macOS" />
-
-Obiectivul este un installer USB care asamblează direct o instalație curată, inclusiv într-un grup APFS separat lângă Tahoe, fără clonarea unui disc experimental. Actualizarea independentă HAO și viitoarele upgrade-uri macOS trebuie să conserve datele și să aibă recuperare verificată. Sunt obiective în dezvoltare, nu funcționalități universale lansate.
-
-[Proiect installer](golden-gate/installer/README.ro.md) · [Arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) · [Roadmap](golden-gate/governance/ROADMAP.ro.md)
-
-## Explorează. Reproduce. Contribuie.
-
-| Document | Conținut |
-|:--|:--|
-| [Surse și dovezi MacBook Pro S8](golden-gate/build-e/s8-source/00-INDEX.md) | Arhivă de surse, referințe de compilare, teste și integritate |
-| [Completarea surselor](golden-gate/source-closure/README.ro.md) | Inventarul recuperării și lipsurile exacte de dependențe |
-| [Bazele funcționale actuale](golden-gate/source-closure/ACTIVE-BASELINES.ro.md) | Stare instalată/acceptată per platformă și lacune de construire/calificare |
-| [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) | Profile individuale și compatibilitate bazată pe dovezi |
-| [Index tehnic](golden-gate/TECHNICAL-INDEX.ro.md) | Cronologie, familii patch-uri și probleme |
-| [Galerie](golden-gate/GALLERY.ro.md) | Capturi fizice istorice autentice |
-
-Sursele, rezultatele negative și golurile de reproducere rămân publice. Arhiva nu este un pachet instalabil; nu rula scripturile istorice împotriva unui disc arbitrar.
+[Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Cronologia Core 2](golden-gate/core2/CHRONOLOGY.ro.md) · [Galeria hardware](golden-gate/GALLERY.ro.md) · [Indexul tehnic](golden-gate/TECHNICAL-INDEX.ro.md) · [Completarea surselor](golden-gate/source-closure/README.ro.md)
 
 ## Oamenii din spatele Golden Gate
 
