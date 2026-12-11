@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "base_commit": "f426e6e4501ac6fe3aae425ef1aaf8c16e7e0f44",
+  "archive": "Fisiere.zip",
+  "archive_scope": "hao-patcher/",
+  "upstream_commit": "6bd75aab112d1078acd8e75180eb510672461365",
+  "historical_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+  "source_index": {
+    "archive_member": "Fisiere/hao-patcher/.git/index",
+    "bytes": 247320,
+    "version": 2,
+    "verified_trailing_sha1": "6c387318fc70d491441fa80a0d98d3c747715ad2",
+    "entries": 2104,
+    "compared_to_tree": 2104,
+    "mode_path_blob_stage_mismatches": 0,
+    "missing": 0
+  },
+  "worktree_listing": {
+    "entries": 9517,
+    "regular_files": 7055,
+    "tracked_paths_present": 2104,
+    "tracked_paths_missing": 0,
+    "tracked_size_changed": 3,
+    "tracked_size_equal": 2101,
+    "other_files": 83,
+    "store_files": 4805,
+    "local_files": 35,
+    "git_files": 28,
+    "untracked_source_candidates": 8,
+    "full_worktree_byte_comparison": false
+  },
+  "verified_delta_files": [
+    {
+      "path": "pipeline/stages/build-efi.py",
+      "bytes": 7444,
+      "git_blob": "baf7147ebf7003ea90096cb212c15f0049c699ae",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    },
+    {
+      "path": "tools/hao/data/detect-rules.json",
+      "bytes": 1734,
+      "git_blob": "4feedd790277c4853432d5e315e81462bbe19847",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    },
+    {
+      "path": "tools/oclp-hardware/make",
+      "bytes": 4636,
+      "git_blob": "c5768afbba34d07f7885f45b08c8652e213b6d0c",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    },
+    {
+      "path": "packs/mbp91-nvidia-kepler.json",
+      "bytes": 348,
+      "git_blob": "a5843a327a4c17c24ae695633281c709fe522474",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    },
+    {
+      "path": "packs/mbp91.json",
+      "bytes": 340,
+      "git_blob": "949cbaf6f227e9f975ff2ae75075e94884a99157",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    },
+    {
+      "path": "pipeline/targets/mbp91.json",
+      "bytes": 10309,
+      "git_blob": "2434355002659ceb46069a101b395b18f524055a",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    },
+    {
+      "path": "pipeline/assemblies/mbp91-26B131.json",
+      "bytes": 531,
+      "git_blob": "55939c2a68ff16fb75c225d309ab81d2fdda908a",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    },
+    {
+      "path": "pipeline/profiles/mbp91-26B131.json",
+      "bytes": 218,
+      "git_blob": "f59253b54007947d6f247dee58355961bd572208",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    },
+    {
+      "path": "tools/oclp-hardware/profiles/mbp91.json",
+      "bytes": 18540,
+      "git_blob": "504c60d089abc62101100199b1486775f5a22260",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    },
+    {
+      "path": "pipeline/inputs/golden/26B131/oclp_hardware_mbp91",
+      "bytes": 243,
+      "git_blob": "5929f11c77983a92d02a3ced5e5e024c3246a077",
+      "reference_commit": "0b3d86aba06b3c0d85fc9436f4395194664e75fe",
+      "relation": "EXACT_WORKTREE_TO_HISTORICAL_GIT_BLOB"
+    }
+  ],
+  "additional_initial_detection_profile": {
+    "archive_member": "Fisiere/hao-patcher/mbp91.json",
+    "public_path": "initial-detection-mbp91.json",
+    "bytes": 1643,
+    "git_blob": "505ab392e017fc2de173785b513fc008acf7ed7d",
+    "role": "INITIAL_UNPROVEN_DETECTION_ONLY",
+    "not_complete_inventory": true,
+    "not_deployable": true
+  },
+  "remaining": "Equal-size worktree changes are not excluded by size/index checks. Generated store and historical logs not reclassified as source; local records crosswalk remains separate. Workspace TAR not independently inventoried.",
+  "activation": false,
+  "physical_qualification_changed": false
+}

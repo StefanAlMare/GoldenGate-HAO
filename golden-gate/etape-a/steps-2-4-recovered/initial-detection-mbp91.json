@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "model": "MacBookPro9,1",
+ "board_id": "Mac-4B7AC7E43945597E",
+ "cpu": "Intel(R) Core(TM) i7-3615QM CPU @ 2.30GHz",
+ "memory_bytes": 17179869184,
+ "machine": "x86_64",
+ "gpu": [
+  {
+   "vendor": "8086",
+   "device": "0166",
+   "class": "0300",
+   "role": "gpu",
+   "name": "Intel HD Graphics 4000"
+  }
+ ],
+ "wifi": [],
+ "audio": [
+  {
+   "vendor": "8086",
+   "device": "1e20",
+   "class": "0403",
+   "role": "audio",
+   "name": "pci8086,1e20"
+  }
+ ],
+ "matched": [
+  {
+   "device": "8086:0166",
+   "role": "gpu",
+   "family": "Intel Ivy Bridge (HD 2500/4000)",
+   "patchsets": [
+    "Metal 3802 Common",
+    "Metal 3802 .metallibs Tahoe",
+    "Big Sur GVA",
+    "Monterey OpenCL",
+    "Big Sur OpenCL",
+    "Tahoe Graphics",
+    "Intel Ivy Bridge"
+   ]
+  },
+  {
+   "device": "8086:1e20",
+   "role": "audio",
+   "family": "Intel 7 Series HDA",
+   "patchsets": [
+    "Modern Audio"
+   ]
+  }
+ ],
+ "oclp_patchsets": [
+  "Metal 3802 Common",
+  "Metal 3802 .metallibs Tahoe",
+  "Big Sur GVA",
+  "Monterey OpenCL",
+  "Big Sur OpenCL",
+  "Tahoe Graphics",
+  "Intel Ivy Bridge",
+  "Modern Audio"
+ ],
+ "patchsets_source": "device rules (tools/hao/data/detect-rules.json)",
+ "packs": [
+  "audio-modern",
+  "base",
+  "intel-hd4000",
+  "metal-3802"
+ ],
+ "proven": {
+  "audio-modern": false,
+  "base": false,
+  "intel-hd4000": false,
+  "metal-3802": false
+ },
+ "proven_model": false,
+ "notes": [
+  "no recorded OCLP profile for MacBookPro9,1: patch sets come from device rules, not OCLP",
+  "packs not proven on MacBookPro9,1: audio-modern, base, intel-hd4000, metal-3802"
+ ],
+ "firmware_vendor": "Apple",
+ "unknown": [],
+ "target": null
+}
