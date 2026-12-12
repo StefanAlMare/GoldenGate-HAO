@@ -249,7 +249,8 @@
       "origin": "lythka/hao-patcher@eb2beab7, golden-gate-fat-kext-mount; extracted exact bytes from F-R1",
       "original_sha256": "b7dc0af3576bef7d8e19f4bfd238b2e11fb2215d69686cebcc189b76f7d6fa1b",
       "byte_identical": true,
-      "status": "upstream seed"
+      "status": "upstream seed",
+      "public_availability": "PREPARE_PINNED_UPSTREAM_FAT_EXFAT"
     },
     {
       "path": "source/storage/fat-exfat/upstream/DiskArbitration.plist",
@@ -260,7 +261,8 @@
       "origin": "lythka/hao-patcher@eb2beab7, golden-gate-fat-kext-mount; extracted exact bytes from F-R1",
       "original_sha256": "1f75b871fe6e00ac32d1e269f7e831078dd7993c1e10cc6e9c1370cddca4b947",
       "byte_identical": true,
-      "status": "upstream seed"
+      "status": "upstream seed",
+      "public_availability": "PREPARE_PINNED_UPSTREAM_FAT_EXFAT"
     },
     {
       "path": "source/storage/fat-exfat/upstream/com.apple.DiskArbitration.diskarbitrationd.plist",
@@ -271,7 +273,8 @@
       "origin": "lythka/hao-patcher@eb2beab7, golden-gate-fat-kext-mount; extracted exact bytes from F-R1",
       "original_sha256": "10c4befe17025b25770cf532d6f56bf0df921346d5e231afb2d4e62c8dfe5082",
       "byte_identical": true,
-      "status": "upstream seed"
+      "status": "upstream seed",
+      "public_availability": "PREPARE_PINNED_UPSTREAM_FAT_EXFAT"
     },
     {
       "path": "source/storage/ntfs/gg-ntfsd.c",
@@ -293,7 +296,8 @@
       "origin": "pre-R4 handover/GG-FSKIT-R2/MF/GG-OC-KernelAdd-macfuse.plist",
       "original_sha256": "227f5f716793675f78772d1af605a3e16a4e47ce45db2aebec32715d90c57b58",
       "byte_identical": true,
-      "status": "owner-approved example; not a full EFI"
+      "status": "owner-approved example; not a full EFI",
+      "public_availability": "HASH_ONLY_HISTORICAL_STARTUP_EXAMPLE"
     },
     {
       "path": "historical/scripts/GG-R4-K1f-bc.command.txt",
@@ -678,18 +682,24 @@
       "origin": "lythka/hao-patcher@eb2beab7/LICENSE",
       "original_sha256": null,
       "byte_identical": null,
-      "status": "MIT notice for upstream seeds"
+      "status": "MIT notice for upstream seeds",
+      "public_availability": "PREPARE_PINNED_UPSTREAM_FAT_EXFAT"
     },
     {
       "path": "verify-export.py",
-      "sha256": "e1a64e4ce790272ed7c9f9d3927f67c60051bf6d1fce918a0256988a338a0eea",
-      "git_sha": "81cc53213a7d0fefca6f416656166f57cc5587f6",
-      "size": 952,
+      "sha256": "79d2a0133f6a55934feb0f65c1653c5d35ef2b6386ffc094a779a96ab942f3b8",
+      "git_sha": "decaaee686009a0928055a9b0a02a193ee042fab",
+      "size": 1205,
       "kind": "verifier",
       "origin": "Installer",
       "original_sha256": null,
-      "byte_identical": null,
-      "status": "non-destructive"
+      "byte_identical": false,
+      "status": "Current verifier distinguishes historical hash-only record from prepared upstream inputs.",
+      "historical_public_identity": {
+        "sha256": "e1a64e4ce790272ed7c9f9d3927f67c60051bf6d1fce918a0256988a338a0eea",
+        "size": 952,
+        "git_sha": "81cc53213a7d0fefca6f416656166f57cc5587f6"
+      }
     },
     {
       "path": "build-graphics-reference.sh",

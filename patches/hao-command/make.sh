@@ -6,6 +6,7 @@ set -eu
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 TOP=$(cd "$HERE/../.." && pwd)
 OUT=${1:?output}
+python3 "$TOP/tools/upstream/prepare.py" --check rich
 rm -rf "$OUT/hao"
 mkdir -p "$OUT/hao"
 if [ -e "$TOP/.git" ]; then
@@ -14,11 +15,25 @@ if [ -e "$TOP/.git" ]; then
     rm -rf "$OUT/hao/tools/hao/tests"
     VERSION=$(git -C "$TOP" describe --always --abbrev=12)
 else
-    (cd "$TOP" && find tools/hao NOTICE.md -type f ! -path 'tools/hao/tests/*' ! -path '*/__pycache__/*' ! -name '*.pyc' \
+    (cd "$TOP" && find tools/hao NOTICE.md -type f ! -path 'tools/hao/tests/*' ! -path 'tools/hao/vendor/rich/*' ! -path '*/__pycache__/*' ! -name '*.pyc' \
         ! -name '.DS_Store' | tar -cf - -T -) | (cd "$OUT/hao" && tar -xf -)
     VERSION=$(cat "$TOP/pipeline/SOURCE_COMMIT" 2>/dev/null || true)
     case $VERSION in ''|*Format*) VERSION=unknown ;; esac
 fi
+# Stage only wheel entries listed in the pinned manifest.
+python3 - "$TOP" "$OUT/hao" <<'PYTHON'
+import json
+from pathlib import Path
+from shutil import copyfile
+import sys
+top, output = map(Path, sys.argv[1:])
+manifest = json.loads((top / 'tools/upstream/SOURCES.json').read_text())
+for item in manifest['dependencies']['rich']['files']:
+    relative = Path(item['destination'])
+    target = output / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    copyfile(top / relative, target)
+PYTHON
 # release.json is not source (the user downloads it) and is signed: it goes with its signature, which hao checks
 # whenever it reads it; a candidate build's candidate key (release-cut --candidate) goes too
 for f in release.json release.json.sig SHA256SUMS data/candidate-keys.pub; do

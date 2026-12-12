@@ -15,6 +15,7 @@ The original R4 script checked these exact R3 source inputs (all 15 match the pu
 See the [original build contract](historical/scripts/GG-R4-K1f-bc.command.txt) and [receipt](evidence/Raport-R4-K1f-bc-20261207-234953.txt). The new reference script creates only a new output directory; it does not install, execute a probe on a remote computer, write EFI or modify a system volume.
 
 ```sh
+python3 tools/upstream/prepare.py hao-runtime-e0422273 hao-runtime-f3abab48 fat-exfat
 python3 golden-gate/build-e/r3-source/verify-export.py
 python3 golden-gate/build-e/r4-source/verify-export.py
 bash golden-gate/build-e/r4-source/build-graphics-reference.sh framebuffer ./r4-framebuffer-build

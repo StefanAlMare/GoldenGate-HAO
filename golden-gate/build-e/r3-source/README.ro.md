@@ -39,18 +39,16 @@
 | `GG-LEGACY-METAL-WEATHER` | r2 | [Sursă](export/R3-active/04-gfx-kepler-weather/K1e-active-src/) | [Bon](export/R3-active/04-gfx-kepler-weather/probes/Raport-VREME-K1e-20261206-221639.txt) · Sursă recuperată și dovadă delimitată raportată. |
 | `GG-TOOLCHAIN-DATA` | r1 | [Sursă](export/R3-active/07-toolchain-data/) | [Bon](export/R3-active/07-toolchain-data/GG-TOOLCHAIN-E-Validare-R3.sh) · Scripturi de adaptare; arborele Swift Build integral lipsește. |
 
-## Verificare și reconstruirea celor două arhive sursă
+## Verificarea exportului și pregătirea surselor oficiale
 
-Copia publică are **314 fișiere logice** (313 intrări în manifest plus SHA256SUMS). GitHub stochează 312 fișiere individuale și cele două arhive mari în 20 de segmente binare ordonate: 332 obiecte blob în export. SHA-256 și amprentele Git originale sunt în [PUBLICATION-INTEGRITY.json](PUBLICATION-INTEGRITY.json). Reprezentarea nu schimbă octeții arhivelor.
+Din rădăcina repository-ului, pregătește sursele pe gazda de dezvoltare, apoi verifică offline. Arhivele originale în 20 de părți sunt documentate în manifestul istoric și conservate în Git.
 
-Dintr-un checkout, cu Python 3.9 sau ulterior:
-
-```sh
+```bash
+python3 tools/upstream/prepare.py hao-runtime-e0422273 hao-runtime-f3abab48
 python3 golden-gate/build-e/r3-source/verify-export.py
-python3 golden-gate/build-e/r3-source/verify-export.py --restore-archives
 ```
 
-A doua comandă este opțională: restaurează numai cele două arhive tar.gz fără suprascriere. Nu extrage arhive, nu execută build-uri și nu atinge volumele macOS. Verifică sursele și contractele înainte de adaptarea scripturilor istorice: valorile anonimizate sunt substituenți, iar trei wrapper-e istorice cu payload încorporat sunt dezactivate intenționat. `SERIES` și patch-urile originale sunt neschimbate.
+[Pregătire și surse oficiale](../../../tools/upstream/README.ro.md) · [Dovada istorică](https://github.com/StefanAlMare/GoldenGate-HAO/tree/ba9223622306d69ee367d2ed83895276b432a61b/golden-gate/build-e/r3-source)
 
 ## Domeniul fizic și pasul următor
 

@@ -2,13 +2,14 @@
 
 [English](BUILD.md) · [Surse R3](README.ro.md) · [Pregătire](../../BUILD-GUIDE.ro.md)
 
-Din rădăcina repository-ului, verifică exportul, apoi reconstituie sursa în director nou. Utilitarul verifică arhiva originală, ordinea celor cinci patch-uri și digestul arborelui. Dacă directorul de ieșire există deja, alege un alt nume; nu-l șterge automat.
+Din rădăcina repository-ului, verifică exportul, apoi reconstituie sursa în director nou. Utilitarul verifică arborele sursă upstream pregătit, ordinea celor cinci patch-uri și digestul arborelui. Dacă directorul de ieșire există deja, alege un alt nume; nu-l șterge automat.
 
 ```sh
 python3 golden-gate/build-e/r3-source/verify-export.py
 ```
 ```sh
 ROOT="$(pwd -P)"
+python3 "$ROOT/tools/upstream/prepare.py" hao-runtime-e0422273
 OUT="$HOME/GG-build-R3"
 python3 "$ROOT/golden-gate/build-e/reproduction/replay_runtime.py" R3 "$OUT" &&
 (

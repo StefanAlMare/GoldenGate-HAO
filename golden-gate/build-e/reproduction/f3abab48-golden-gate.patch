@@ -1,0 +1,112 @@
+diff --git a/src/interpose.c b/src/interpose.c
+index c1ea28f0ba75d6baa68c32487d59dcb7095678ce..712b04dca33521e0d9581f79a536c601125aacbc 100644
+--- a/src/interpose.c
++++ b/src/interpose.c
+@@ -1009,6 +1009,66 @@ static void trap_dyld_main(hao_thread *t, uint64_t kind)
+     }
+ }
+ 
++/* GG-XCRUN-R1-versions-v2: dyld_get_image_versions(mh, ^(platform, sdk, minos)) from translated code.
++ * xcrun asks it (dispatch_once block, entered by native libdispatch through hao_callback) for the versions of the
++ * image that made the call, to learn the host OS version: natively that is libdispatch, whose minos/sdk are the
++ * OS's. In translated code that caller's address is hao's return sentinel, no image, so the header query
++ * answers NULL and dyld dereferences it. Guest images are not registered with dyld either.
++ *  - MH a guest image: its own load commands (LC_BUILD_VERSION, LC_VERSION_MIN_*), like dyld reads them;
++ *  - MH NULL (the caller was native, not a guest image): the host's system image, libdispatch, as the native
++ *    caller of such a block is, answered by dyld itself;
++ *  - any other MH is a native image: dyld answers.
++ * dyld's answers are collected with a native block and handed to the guest's block one at a time. The guest
++ * block's invoke is a guest function (a native thunk is mapped back to it). */
++extern void dyld_get_image_versions(const struct mach_header *mh, void (^cb)(uint32_t platform, uint32_t sdk, uint32_t minos));
++extern void dispatch_once_f(void *pred, void *ctx, void (*fn)(void *));
++typedef struct { uint32_t n, platform[16], sdk[16], minos[16]; } ver_rec;
++static void ver_add(ver_rec *r, uint32_t platform, uint32_t sdk, uint32_t minos)
++{
++    if (r->n >= 16) return;
++    r->platform[r->n] = platform; r->sdk[r->n] = sdk; r->minos[r->n] = minos; r->n++;
++}
++static void trap_dyld_versions(hao_thread *t, uint64_t a)
++{
++    (void)a;
++    hao_cpu *c = &t->cpu;
++    uint64_t mh = c->x[0], blk = c->x[1];
++    if (!blk) return;
++    uint64_t inv = a64_xpac(*(uint64_t *)(uintptr_t)(blk + 16), false);
++    uint64_t g = hao_guest_of_entry(inv);
++    if (g) inv = g;
++    if (!inv) return;
++    ver_rec rec = {0};
++    ver_rec *r = &rec;
++    hao_image *im = mh ? hao_image_for_addr(mh) : NULL;
++    if (im && im->base == mh) {
++        const struct mach_header_64 *h = (const struct mach_header_64 *)(uintptr_t)mh;
++        if (h->magic != MH_MAGIC_64) return;
++        const struct load_command *lc = (const void *)(h + 1);
++        for (uint32_t i = 0; i < h->ncmds && lc->cmdsize; i++, lc = (const void *)((const char *)lc + lc->cmdsize)) {
++            if (lc->cmd == LC_BUILD_VERSION && lc->cmdsize >= sizeof(struct build_version_command)) {
++                const struct build_version_command *b = (const void *)lc;
++                ver_add(r, b->platform, b->sdk, b->minos);
++            } else if ((lc->cmd == LC_VERSION_MIN_MACOSX || lc->cmd == LC_VERSION_MIN_IPHONEOS ||
++                        lc->cmd == LC_VERSION_MIN_TVOS || lc->cmd == LC_VERSION_MIN_WATCHOS) &&
++                       lc->cmdsize >= sizeof(struct version_min_command)) {
++                const struct version_min_command *v = (const void *)lc;
++                ver_add(r, lc->cmd == LC_VERSION_MIN_MACOSX ? 1 : lc->cmd == LC_VERSION_MIN_IPHONEOS ? 2 :
++                           lc->cmd == LC_VERSION_MIN_TVOS ? 3 : 4, v->sdk, v->version);
++            }
++        }
++    } else {
++        const struct mach_header *nmh = mh ? (const struct mach_header *)(uintptr_t)mh
++                                           : dyld_image_header_containing_address((const void *)dispatch_once_f);
++        if (!nmh) return;
++        dyld_get_image_versions(nmh, ^(uint32_t platform, uint32_t sdk, uint32_t minos) { ver_add(r, platform, sdk, minos); });
++    }
++    for (uint32_t k = 0; k < rec.n; k++) {
++        uint64_t args[4] = {blk, rec.platform[k], rec.sdk[k], rec.minos[k]};
++        hao_call_guest(t, inv, args, 4);
++    }
++}
++
+ /* libmacho's implicit-main-executable functions, on the guest's header
+  * (same results as libmacho's: unslid addresses, as there). The
+  * deprecated *fromheader_64 calls are libmacho's own definitions of them. */
+@@ -1153,6 +1213,7 @@ static const struct { const char *name; hao_trap_fn fn; uint64_t arg; } fixed[]
+     {"__dyld_get_prog_image_header", trap_dyld_main, DY_PROG_HEADER}, {"__dyld_get_image_slide", trap_dyld_main, DY_SLIDE},
+     {"_dyld_image_path_containing_address", trap_dyld_main, DY_PATH_AT},
+     {"_dyld_image_header_containing_address", trap_dyld_main, DY_HEADER_AT},
++    {"_dyld_get_image_versions", trap_dyld_versions, 0},   /* GG-XCRUN-R1-versions */
+     {"_getsectbyname", trap_macho_main, MO_SECTBYNAME}, {"_getsegbyname", trap_macho_main, MO_SEGBYNAME},
+     {"_getsectdata", trap_macho_main, MO_SECTDATA}, {"_get_end", trap_macho_main, MO_END},
+     {"_get_etext", trap_macho_main, MO_ETEXT}, {"_get_edata", trap_macho_main, MO_EDATA},
+diff --git a/src/runtime.c b/src/runtime.c
+index 8594f92d63bb5a63b6a78c8ac0d541ff4cb1b508..73a5783d9fe23bcbfc596b9e8c5d7d0c4319fc2e 100644
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -5555,6 +5555,9 @@ static bool local_only_image(const hao_image *im)
+     }
+     return local;
+ }
++#define GG_XCRUN_PROVIDER "/Library/Developer/CommandLineTools/usr/lib/libxcrun.dylib"
++#define GG_XCRUN_SYMBOL "xcrun_main"
++#define GG_XCRUN_ENCODING "v^ci^^c^c" /* void(const char *, int, char **, const char *) */
+ static int bundle_sym(void *handle, const char *name, bool guest_caller, void **result)
+ {
+     lock_loads();
+@@ -5589,7 +5592,17 @@ static int bundle_sym(void *handle, const char *name, bool guest_caller, void **
+      * (trap_cfbundle_fn) return to it: a guest caller too. */
+     hao_thread *self = hao_current_peek();
+     if (self && self->guest_bundle_lookup) guest_caller = true;
+-    if (found && !guest_caller && hao_image_for_code(address)) found = false;
++    /* GG-XCRUN-R1: one exact typed native entry for the Apple CLT's xcrun_main, the only untyped C export a
++     * native caller (the Intel xcrun shim) is given. Provider path, symbol and verified image are pinned and the
++     * signature is the demonstrated ABI void(const char *, int, char **, const char *). Every other untyped
++     * guest export stays refused below; an entry that cannot be made exactly leaves the refusal in place. */
++    bool gg_typed = false;
++    if (found && !guest_caller && h && name && !strcmp(name, GG_XCRUN_SYMBOL) && !strcmp(h->image->path, GG_XCRUN_PROVIDER) &&
++        h->image->cdhash_type && hao_is_guest_function(address)) {
++        uint64_t entry = hao_guest_entry_for_exact_sig(address, GG_XCRUN_ENCODING);
++        if (entry) { address = entry; gg_typed = true; }
++    }
++    if (found && !guest_caller && !gg_typed && hao_image_for_code(address)) found = false;
+     *result = found ? (void *)(uintptr_t)address : NULL;
+     unlock_loads();
+     return found;

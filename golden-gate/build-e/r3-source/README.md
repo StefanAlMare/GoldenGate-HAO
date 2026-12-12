@@ -39,18 +39,16 @@
 | `GG-LEGACY-METAL-WEATHER` | r2 | [Source](export/R3-active/04-gfx-kepler-weather/K1e-active-src/) | [Receipt](export/R3-active/04-gfx-kepler-weather/probes/Raport-VREME-K1e-20261206-221639.txt) · Recovered source and reported scoped evidence. |
 | `GG-TOOLCHAIN-DATA` | r1 | [Source](export/R3-active/07-toolchain-data/) | [Receipt](export/R3-active/07-toolchain-data/GG-TOOLCHAIN-E-Validare-R3.sh) · Adaptation scripts; full Swift Build tree not included. |
 
-## Verify and reconstruct the two source archives
+## Verify the export and prepare upstream source
 
-The public copy contains **314 logical files** (313 manifest entries plus SHA256SUMS). GitHub stores 312 files individually and the two large source archives as 20 ordered binary segments, giving 332 export blobs. Their original SHA-256 values and Git object IDs are recorded in [PUBLICATION-INTEGRITY.json](PUBLICATION-INTEGRITY.json). This representation does not change archive bytes.
+From the repository root, prepare the sources on the build host, then verify offline. The original 20 archive parts remain documented in the historical manifest and preserved in Git.
 
-From a checkout, with Python 3.9 or later:
-
-```sh
+```bash
+python3 tools/upstream/prepare.py hao-runtime-e0422273 hao-runtime-f3abab48
 python3 golden-gate/build-e/r3-source/verify-export.py
-python3 golden-gate/build-e/r3-source/verify-export.py --restore-archives
 ```
 
-The optional second command only restores the two source tar.gz files without overwriting existing files. It does not extract archives, run build scripts or touch macOS system volumes. Verify the source and build contracts before adapting any historical scripts: anonymized values are placeholders, and three historical embedded-payload wrappers are deliberately disabled. The original `SERIES` and patches remain unchanged.
+[Preparation and official sources](../../../tools/upstream/README.md) · [Historical Git tree](https://github.com/StefanAlMare/GoldenGate-HAO/tree/ba9223622306d69ee367d2ed83895276b432a61b/golden-gate/build-e/r3-source)
 
 ## Physical scope and next work
 

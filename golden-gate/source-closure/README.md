@@ -39,17 +39,18 @@ The lowerer candidate's 21 published files were compared to [lythka's initial fr
 
 | Dependency | Source and status |
 |---|---|
-| HAO runtime | [Original archived source and exact local series](../build-e/r3-source/export/R3-active/00-hao-core/). |
-| FAT/exFAT | [Complete original MIT recipe](vendor/hao-fat-exfat/README.md), declaration, three seed files and tests, pinned to `eb2beab7`. This is a source reference; no automatic activation. |
+| HAO runtime | [Prepared upstream source and exact local series](../build-e/r3-source/BUILD.md). |
+| FAT/exFAT | [Complete original MIT recipe](https://github.com/lythka/hao-patcher/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-fat-kext-mount), declaration, three seed files and tests, pinned to `eb2beab7`. This is a source reference; no automatic activation. |
 | HAO interface data | [Official release](https://github.com/lythka/hao-runtime/releases/tag/v0.0.1-beta.1) and published asset digest pinned; full locally recorded IF archive digest listed separately. Asset bytes and generator still need recovery. |
 | macFUSE 5.5.0 | [Exact upstream source revision](https://github.com/macfuse/macfuse/tree/60ce6003f470896a0dfb6bf6649360d8484d2a65), submodule revisions and official release digest pinned. The kernel extension is closed source according to upstream; use the official dependency, not an alleged source rebuild. |
 | NTFS-3G | [Original 2022.10.3 reference source](https://github.com/tuxera/ntfs-3g/tree/78414d93613532fd82f3a82aba5d4a1c32898781). This is the separately recorded build candidate, not confirmation of the installed MacPorts port version. |
 | Swift Build | [Pinned historical upstream](https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09); MBP receipt and Core2 tracked tree agree. Current installed lineage and platform-specific build contracts remain open. |
 | Apple SDK / macOS donors | Authorized local inputs only. No redistribution of proprietary software, donor images or personal EFI. |
 
-The full FAT/exFAT recipe is copied byte-for-byte, with its original [MIT notice](vendor/hao-fat-exfat/LICENSE). The three seed files match the earlier published R4 export. Run its original source tests in a development checkout:
+Prepare the FAT/exFAT recipe directly from the author and verify every file hash. [Instructions](../../tools/upstream/README.md) · [MIT notice](vendor/hao-fat-exfat/LICENSE).
 
 ```sh
+python3 tools/upstream/prepare.py fat-exfat
 python3 -B -m unittest discover -s golden-gate/source-closure/vendor/hao-fat-exfat/tests
 ```
 

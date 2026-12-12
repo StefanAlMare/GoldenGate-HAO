@@ -22,13 +22,13 @@
   "source_refs": [
     {
       "path": "golden-gate/source-closure/vendor/hao-fat-exfat",
-      "git_sha": "94d8bfb9b9b3eea5c41c743cdb33bf0984799989",
+      "git_sha": "028ac29e3e6a531b9e04bde04dbbf95cbcbe6d20",
       "type": "tree",
-      "role": "source or engineering reference"
+      "role": "local attribution and offline preparation reference"
     },
     {
       "path": "golden-gate/build-e/r4-source/README.md",
-      "git_sha": "e1d15fc79b2a6aa999669df4a6955ed0eb681b66",
+      "git_sha": "dc5b50c1f05044543c0ea0e4a5b39a89954a4d3c",
       "type": "blob",
       "role": "source or engineering reference"
     },
@@ -47,5 +47,12 @@
   "automatic_activation": false,
   "deployable": false,
   "admission": "SOURCE_REVIEW_ONLY",
-  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation."
+  "provenance_note": "Source references identify archived Git content, not future hardware eligibility gates. Reconcile actual CPU/GPU/ABI/build before generation.",
+  "external_reference": {
+    "url": "https://github.com/lythka/hao-patcher/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-fat-kext-mount",
+    "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+    "license": "MIT",
+    "prepared_dependency": "fat-exfat",
+    "manifest": "tools/upstream/SOURCES.json"
+  }
 }

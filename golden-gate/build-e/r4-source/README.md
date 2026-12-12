@@ -6,14 +6,15 @@
 
 ## Start here
 
-From the repository root, with Python 3.9 or later:
+From the repository root, with Python 3.12 or later:
 
 ```sh
+python3 tools/upstream/prepare.py hao-runtime-e0422273 hao-runtime-f3abab48 fat-exfat
 python3 golden-gate/build-e/r3-source/verify-export.py
 python3 golden-gate/build-e/r4-source/verify-export.py
 ```
 
-The verifiers read the local source files, compare size and SHA-256, and make no system changes. The R3 verifier has an optional archive restoration mode described in its own documentation. The [R4 inventory](SOURCE-INVENTORY.json) identifies the original and public-copy hashes, exact source paths, origin and status. Original code/configuration files are byte-identical to the reviewed inputs; public historical scripts and logs are separately identified as redacted copies where applicable. Original evidence and code comments retain their recorded language; English and Romanian explanatory pages are separate.
+The verifiers read the local source files, compare size and SHA-256, and make no system changes. The upstream inputs are prepared separately. The historical macFUSE startup example is referenced by hash because its bytes were absent from the original public export. The [R4 inventory](SOURCE-INVENTORY.json) identifies the original and public-copy hashes, exact source paths, origin and status. Original code/configuration files are byte-identical to the reviewed inputs; public historical scripts and logs are separately identified as redacted copies where applicable. Original evidence and code comments retain their recorded language; English and Romanian explanatory pages are separate.
 
 ## Source-to-result map
 
@@ -23,7 +24,7 @@ The verifiers read the local source files, compare size and SHA-256, and make no
 | WindowServer ingress integration | [ws_bufcoh.c](source/graphics/K1f-bc/ingress/ws_bufcoh.c), [header](source/graphics/K1f-bc/ingress/bc_ingress.h), shared buffer module and R3 WSG source | [Build](evidence/Raport-R4-K1f-bc-20261207-234953.txt), [physical](evidence/Dupa-R4-complet-20261208-010057.txt) |
 | Legacy texture guard | [TexGuard.m](source/graphics/K1f-tg/TexGuard.m), [integration](source/graphics/K1f-tg/KeplerHAO.m), [test](source/graphics/K1f-tg/tgtest.m), [split test](source/graphics/NV-Dupa/tgsplit.m) | [Qualification](evidence/Raport-R4-K1f-tg-P13b-20261207-183739.txt), [installed test](evidence/Raport-R4-NV-Dupa-20261208-013149.txt); Weather layer switch remains open |
 | Interface orientation | [Active definitions](source/definitions/26B131-4.haodefs), [R3 preimage](source/definitions/26B131-3.haodefs.predecesor), [definition comparison and integration](historical/scripts/GG-SNAPSHOT-R4.command.txt) | [Second boot](evidence/Dupa-R4-scurt-20261208-021247.txt); generator pending |
-| FAT32/exFAT/EFI | [Upstream MIT recipe seeds](source/storage/fat-exfat/upstream/), [Data reconciliation reference](historical/scripts/GG-FSKIT-F-R1.command.txt) | [Physical receipt](evidence/F-R1--verifica-20261207-204338.txt) |
+| FAT32/exFAT/EFI | [Upstream MIT recipe seeds](https://github.com/lythka/hao-patcher/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-fat-kext-mount), [Data reconciliation reference](historical/scripts/GG-FSKIT-F-R1.command.txt) | [Physical receipt](evidence/F-R1--verifica-20261207-204338.txt) |
 | NTFS through macFUSE | Startup-layer configuration withheld, [daemon source — candidate correction](source/storage/ntfs/gg-ntfsd.c), [integration reference](historical/scripts/GG-NTFS-AUTO-R2.command.txt) | [macFUSE probe](evidence/NTFS-MF-P1-20261207-205921.txt), [retained BOOTCAMP mount](evidence/Dupa-R4-complet-20261208-010057.txt); exact installed daemon preimage missing |
 | Xcode Command-B | [Offline launch environment](historical/scripts/GG-XCODE-SWBENV-Offline-R1.command.txt), [diagnostic](historical/scripts/GG-XCODE-CmdB-Diag.command.txt) | [Application receipt](evidence/Xcode-SWBENV-Offline-R1-aplicare-20261208-002639.txt), [Build Succeeded](evidence/Dupa-R4-complet-20261208-010057.txt) |
 | Physical transaction | [Historical transaction reference](historical/scripts/GG-SNAPSHOT-R4.command.txt), [acceptance reference](historical/scripts/GG-SNAPSHOT-R4-Dupa.command.txt) | [Preflight](evidence/Snap-R4--preflight-20261208-004356.txt), [apply](evidence/Snap-R4--apply-20261208-004832.txt), [first](evidence/Dupa-R4-complet-20261208-010057.txt) and [second boot](evidence/Dupa-R4-scurt-20261208-021247.txt), [correction](evidence/Dupa-R4-complet-20261208-010057-CORECTIE.txt) |
@@ -40,7 +41,7 @@ The R4 transaction changed two HAO System libraries and Data definitions; the ex
 
 ## Rights and provenance
 
-The FAT/exFAT seed plists are the exact upstream files from [lythka's MIT-licensed recipe](https://github.com/lythka/hao-patcher/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-fat-kext-mount), with [MIT notice](source/storage/fat-exfat/upstream/LICENSE). Golden Gate code and tests retain project attribution and applicable repository notices. macFUSE, NTFS-3G, MacPorts, Swift Build, OpenCore and OCLP are independent dependencies; no claim to their code or binaries. Consult [project notices](../../LEGAL.md) and [external research](../../governance/EXTERNAL-RESEARCH.md).
+The FAT/exFAT seed plists are the exact upstream files from [lythka's MIT-licensed recipe](https://github.com/lythka/hao-patcher/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-fat-kext-mount), with [MIT notice](../../source-closure/vendor/hao-fat-exfat/LICENSE). Golden Gate code and tests retain project attribution and applicable repository notices. macFUSE, NTFS-3G, MacPorts, Swift Build, OpenCore and OCLP are independent dependencies; no claim to their code or binaries. Consult [project notices](../../LEGAL.md) and [external research](../../governance/EXTERNAL-RESEARCH.md).
 
 ## Source collection closure
 

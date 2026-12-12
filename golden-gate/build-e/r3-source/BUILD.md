@@ -2,13 +2,14 @@
 
 [Română](BUILD.ro.md) · [R3 sources](README.md) · [Getting started](../../BUILD-GUIDE.md)
 
-From the repository root, verify the export and reconstruct the source in a new directory. The helper checks the original archive, the ordered five-patch series and the source tree digest. If the output directory exists, choose another name; do not remove it automatically.
+From the repository root, verify the export and reconstruct the source in a new directory. The helper checks the prepared upstream source tree, the ordered five-patch series and the source tree digest. If the output directory exists, choose another name; do not remove it automatically.
 
 ```sh
 python3 golden-gate/build-e/r3-source/verify-export.py
 ```
 ```sh
 ROOT="$(pwd -P)"
+python3 "$ROOT/tools/upstream/prepare.py" hao-runtime-e0422273
 OUT="$HOME/GG-build-R3"
 python3 "$ROOT/golden-gate/build-e/reproduction/replay_runtime.py" R3 "$OUT" &&
 (

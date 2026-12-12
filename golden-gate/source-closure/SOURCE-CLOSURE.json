@@ -450,10 +450,13 @@
       "repository": "https://github.com/lythka/hao-runtime",
       "commit": "e0422273b6c78d35b065c903c2342cb3205b5286",
       "license": "MIT",
-      "status": "ORIGINAL_SOURCE_ARCHIVE_ALREADY_PUBLISHED",
-      "published": "../build-e/r3-source/export/R3-active/00-hao-core/upstream/",
+      "status": "VERIFIED_OFFICIAL_TREE_PREPARED_OFFLINE",
       "source_archive_sha256": "be131f4c53cc6230a53c22d1419fceae5d9004ed7e1096524b2c3c610a3c3683",
-      "local_series": "../build-e/r3-source/export/R3-active/00-hao-core/series/SERIES"
+      "local_series": "../build-e/r3-source/export/R3-active/00-hao-core/series/SERIES",
+      "published_archive_history": "../build-e/r3-source/export/R3-active/00-hao-core/upstream/",
+      "historic_git_commit": "ba9223622306d69ee367d2ed83895276b432a61b",
+      "prepared_dependency": "hao-runtime-e0422273",
+      "manifest": "tools/upstream/SOURCES.json"
     },
     {
       "id": "HAO-IF-RELEASE",
@@ -484,8 +487,10 @@
       "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
       "original_path": "patches/golden-gate-fat-kext-mount",
       "license": "MIT",
-      "status": "COMPLETE_RECIPE_SOURCE_AND_TESTS_MIRRORED",
-      "published": "vendor/hao-fat-exfat/"
+      "status": "VERIFIED_OFFICIAL_RECIPE_PREPARED_OFFLINE",
+      "attribution": "vendor/hao-fat-exfat/",
+      "prepared_dependency": "fat-exfat",
+      "manifest": "tools/upstream/SOURCES.json"
     },
     {
       "id": "HAO-FRAMEBUFFER-INITIAL",
@@ -593,7 +598,9 @@
         "repo": "lythka/hao-patcher",
         "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
         "path": "patches/golden-gate-fat-kext-mount/README.md"
-      }
+      },
+      "location_state": "PREPARED_LOCALLY",
+      "preparation_manifest": "tools/upstream/SOURCES.json"
     },
     {
       "path": "vendor/hao-fat-exfat/patch.json",
@@ -602,7 +609,9 @@
         "repo": "lythka/hao-patcher",
         "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
         "path": "patches/golden-gate-fat-kext-mount/patch.json"
-      }
+      },
+      "location_state": "PREPARED_LOCALLY",
+      "preparation_manifest": "tools/upstream/SOURCES.json"
     },
     {
       "path": "vendor/hao-fat-exfat/tests/test_recipe.py",
@@ -611,7 +620,9 @@
         "repo": "lythka/hao-patcher",
         "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
         "path": "patches/golden-gate-fat-kext-mount/tests/test_recipe.py"
-      }
+      },
+      "location_state": "PREPARED_LOCALLY",
+      "preparation_manifest": "tools/upstream/SOURCES.json"
     },
     {
       "path": "vendor/hao-fat-exfat/src/DiskArbitration.plist",
@@ -620,7 +631,9 @@
         "repo": "lythka/hao-patcher",
         "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
         "path": "patches/golden-gate-fat-kext-mount/src/DiskArbitration.plist"
-      }
+      },
+      "location_state": "PREPARED_LOCALLY",
+      "preparation_manifest": "tools/upstream/SOURCES.json"
     },
     {
       "path": "vendor/hao-fat-exfat/src/FSKit.plist",
@@ -629,7 +642,9 @@
         "repo": "lythka/hao-patcher",
         "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
         "path": "patches/golden-gate-fat-kext-mount/src/FSKit.plist"
-      }
+      },
+      "location_state": "PREPARED_LOCALLY",
+      "preparation_manifest": "tools/upstream/SOURCES.json"
     },
     {
       "path": "vendor/hao-fat-exfat/src/com.apple.DiskArbitration.diskarbitrationd.plist",
@@ -638,7 +653,9 @@
         "repo": "lythka/hao-patcher",
         "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
         "path": "patches/golden-gate-fat-kext-mount/src/com.apple.DiskArbitration.diskarbitrationd.plist"
-      }
+      },
+      "location_state": "PREPARED_LOCALLY",
+      "preparation_manifest": "tools/upstream/SOURCES.json"
     },
     {
       "path": "vendor/hao-fat-exfat/LICENSE",
@@ -647,7 +664,9 @@
         "repo": "lythka/hao-patcher",
         "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
         "path": "LICENSE"
-      }
+      },
+      "location_state": "TRACKED_LICENSE",
+      "preparation_manifest": "tools/upstream/SOURCES.json"
     }
   ],
   "current_checkpoint": "2026-12-11",
@@ -955,27 +974,28 @@
           "en": "Native identity r5i",
           "ro": "Identitate nativă r5i"
         },
-        "required_file": "Exact original SDK and clang identification, build log or toolchain manifest",
-        "identity": "r5i 68cacc08964f66864432efb15fd21125a5664f84af0cfda10059d49a84e1ea32",
-        "provenance": "S9-Identitate-20261211-200738.txt and published selected GG-RECON-R1 members",
+        "required_file": "Exact original identity build invocation and GoldenGate-XCRUN-R1 selection or wrapper fingerprint",
+        "identity": "r5i 68cacc08; original LC_BUILD_VERSION SDK 27.2, minos 27.0, LD 27106.1",
+        "provenance": "Original r5h/r5i Mach-O, S4/S9 receipts and separate R24 clang-2100.4.1.1 observation",
         "reason": {
-          "en": "Record which compiler and SDK produced the installed bytes",
-          "ro": "Fixează compilatorul și SDK-ul care au produs binarul instalat"
+          "en": "Bind the official toolchain to the exact original wrapper invocation",
+          "ro": "Leagă toolchain-ul oficial de invocarea exactă a wrapperului original"
         },
         "impact": {
-          "en": "Signed comparative build succeeds; exact binary replay is open",
-          "ro": "Compilarea comparativă semnată trece; reproducerea binară identică rămâne deschisă"
+          "en": "Official SDK is available; exact r5i binary reproduction remains open",
+          "ro": "SDK-ul oficial este disponibil; reproducerea binară identică r5i rămâne deschisă"
         },
         "recovery": {
-          "en": "Ask for xcrun/clang output, SDK metadata and invocation from the original MBP9,1 build",
-          "ro": "Cere ieșirea xcrun/clang, metadatele SDK și comanda de pe MBP9,1"
+          "en": "Obtain the SDK from Apple; ask for original wrapper source/hash or evidence it was unused",
+          "ro": "Obține SDK-ul de la Apple; cere sursa/hash-ul wrapperului ori dovada că nu a fost folosit"
         },
         "owner": "Chief Architect",
         "priority": "P0",
         "state": "missing",
         "references": [
           "golden-gate/build-e/s9-source/evidence/IDENTITY-BUILD.json"
-        ]
+        ],
+        "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
       {
         "id": "SRC-06-R5H",
@@ -984,8 +1004,8 @@
           "en": "Native identity r5h",
           "ro": "Identitate nativă r5h"
         },
-        "required_file": "Core 2 copy or transaction provenance plus original r5h builder toolchain metadata",
-        "identity": "r5h 3e5e48fdf658ff134e52de8f18eb6a7ab10d96c0b7af69f4d9ce5df0bbda540a",
+        "required_file": "Core 2 r5h ingress/readback and exact wrapper/producer metadata",
+        "identity": "r5h 3e5e48fd; original LC_BUILD_VERSION SDK 27.2, minos 27.0, LD 27106.1",
         "provenance": "S4 and S9 identity receipts; Core 2 R6H transaction prefix",
         "reason": {
           "en": "The S4 artifact matches the Core 2 prefix; complete producer/transfer readback is needed",
@@ -996,8 +1016,8 @@
           "ro": "Rețeta a fost recuperată și compilarea comparativă trece; filiația Core 2 și reproducerea identică rămân deschise"
         },
         "recovery": {
-          "en": "Reconcile Core 2 full r5h digest and its ingress with the original S4 build metadata",
-          "ro": "Reconciliază digestul integral r5h și transferul Core 2 cu metadatele S4"
+          "en": "Verify Core 2 full digest and transfer; compare wrapper and compiler identification with S4 and official Apple inputs",
+          "ro": "Verifică digestul integral și transferul Core 2; compară wrapperul și compilatorul cu S4 și intrările oficiale Apple"
         },
         "owner": "Installer Core2",
         "priority": "P0",
@@ -1005,7 +1025,8 @@
         "references": [
           "golden-gate/build-e/s9-source/evidence/IDENTITY-BUILD.json",
           "golden-gate/core2/r6h-source/READBACK.json"
-        ]
+        ],
+        "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
       {
         "id": "GG-MBP91-S9-DELTA-R1",
@@ -1034,7 +1055,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s9-source/CURRENT-STATE.json"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "GG-MBP91-S9-REGISTRY",
@@ -1063,7 +1085,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s9-source/CURRENT-STATE.json"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "GG-MBP91-ROLLBACK-S10-S9",
@@ -1092,7 +1115,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-MBP91-ROLLBACK-S9-S8",
@@ -1121,7 +1145,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s9-source/CURRENT-STATE.json"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-MBP91-ROLLBACK-DATA",
@@ -1150,7 +1175,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s10-source/INSTALLED-MANIFEST.json"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-ISS-068",
@@ -1179,7 +1205,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-ISS-053",
@@ -1208,7 +1235,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s10-source/STATUS.md"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-MBP91-MODELMANAGERD",
@@ -1237,7 +1265,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s10-source/STATUS.md"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-ISS-071",
@@ -1266,7 +1295,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-C2-C2-L6-METADATA",
@@ -1295,7 +1325,8 @@
         "state": "missing",
         "references": [
           "golden-gate/core2/r6h-source/C2-L6-BINARY-COMPARISON.json"
-        ]
+        ],
+        "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
       {
         "id": "GG-C2-R6H-MANIFEST",
@@ -1324,7 +1355,8 @@
         "state": "missing",
         "references": [
           "golden-gate/core2/r6h-source/READBACK.json"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "GG-C2-R163-SUCCESSOR",
@@ -1353,7 +1385,8 @@
         "state": "missing",
         "references": [
           "golden-gate/core2/CURRENT-STATUS.json"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "GG-C2-ISS-048-050-CAMERA",
@@ -1382,7 +1415,8 @@
         "state": "missing",
         "references": [
           "golden-gate/core2/r6h-source/STATUS.md"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-C2-ISS-056",
@@ -1411,7 +1445,8 @@
         "state": "missing",
         "references": [
           "golden-gate/core2/CURRENT-STATUS.json"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-C2-R6H-WEATHER",
@@ -1440,7 +1475,8 @@
         "state": "missing",
         "references": [
           "golden-gate/core2/r6h-source/READBACK.json"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-C2-USB11-R1",
@@ -1469,7 +1505,8 @@
         "state": "missing",
         "references": [
           "golden-gate/core2/r6h-source/READBACK.json"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-C2-R6H-ROLLBACK",
@@ -1498,7 +1535,8 @@
         "state": "missing",
         "references": [
           "golden-gate/core2/r6h-source/BUILD.md"
-        ]
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
       {
         "id": "GG-I01-STUB-IDENTITIES",
@@ -1527,7 +1565,8 @@
         "state": "missing",
         "references": [
           "golden-gate/installer/README.md"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "GG-I01-TRUSTED-CDHASHES",
@@ -1556,7 +1595,8 @@
         "state": "missing",
         "references": [
           "golden-gate/installer/README.md"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "GG-I01-INSTALL-JSON",
@@ -1585,7 +1625,8 @@
         "state": "missing",
         "references": [
           "golden-gate/installer/README.md"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "SRC-05-CRYPTEX-APPLE",
@@ -1614,7 +1655,8 @@
         "state": "restricted",
         "references": [
           "golden-gate/build-e/s8-source/RECONSTRUIRE/LIPSURI.md"
-        ]
+        ],
+        "kind": "AUTHORIZED_EXTERNAL_OR_OWNER_CONTROLLED"
       },
       {
         "id": "SRC-07-LIFECYCLE",
@@ -1643,7 +1685,8 @@
         "state": "missing",
         "references": [
           "golden-gate/installer/README.md"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "GG-I01-EFI-OC",
@@ -1672,7 +1715,8 @@
         "state": "restricted",
         "references": [
           "golden-gate/governance/ARCHITECTURE.md"
-        ]
+        ],
+        "kind": "AUTHORIZED_EXTERNAL_OR_OWNER_CONTROLLED"
       },
       {
         "id": "GG-C2-SIMPLEBCM",
@@ -1701,7 +1745,8 @@
         "state": "restricted",
         "references": [
           "golden-gate/core2/README.md"
-        ]
+        ],
+        "kind": "AUTHORIZED_EXTERNAL_OR_OWNER_CONTROLLED"
       },
       {
         "id": "SRC-01-LOWERER",
@@ -1730,7 +1775,8 @@
         "state": "missing",
         "references": [
           "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json"
-        ]
+        ],
+        "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
       {
         "id": "SRC-03-NTFS",
@@ -1759,7 +1805,8 @@
         "state": "missing",
         "references": [
           "golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json"
-        ]
+        ],
+        "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
       {
         "id": "SRC-04-SWIFT",
@@ -1768,7 +1815,7 @@
           "en": "Native Swift Build",
           "ro": "Swift Build nativ"
         },
-        "required_file": "Exact original invocations and remaining generated/local inputs by platform",
+        "required_file": "Original project build invocations and remaining generated/local inputs by platform; upstream separately pinned",
         "identity": "swift-build 2d847030; MBP 78bee270; Core 2 a6ae5aa5",
         "provenance": "Historical toolchain evidence and Core 2 recovery receipts",
         "reason": {
@@ -1788,7 +1835,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-c/TOOLCHAIN-EVIDENCE.md"
-        ]
+        ],
+        "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
       {
         "id": "SRC-08-IF",
@@ -1817,7 +1865,8 @@
         "state": "missing",
         "references": [
           "golden-gate/source-closure/recovery-20261210/IF-ARCHIVE-AUDIT.json"
-        ]
+        ],
+        "kind": "UPSTREAM_GENERATOR_PROVENANCE_OPEN"
       },
       {
         "id": "GG-HIST-A-B-IMAGES",
@@ -1846,7 +1895,8 @@
         "state": "restricted",
         "references": [
           "golden-gate/ISTORIC-A-B.en.md"
-        ]
+        ],
+        "kind": "AUTHORIZED_EXTERNAL_OR_OWNER_CONTROLLED"
       },
       {
         "id": "GG-HIST-C-TOOLCHAIN",
@@ -1875,7 +1925,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-c/README.md"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "GG-HIST-D-E0",
@@ -1904,7 +1955,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/CHRONOLOGY.md"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       },
       {
         "id": "GG-C2-GOLDENGATESTART",
@@ -1933,7 +1985,8 @@
         "state": "missing",
         "references": [
           "golden-gate/core2/SOURCE-STATUS.md"
-        ]
+        ],
+        "kind": "MISSING_PROJECT_MATERIAL"
       }
     ],
     "recovered_materials": [
@@ -2143,6 +2196,34 @@
       "GG-C2-ISS-054": [
         "GG-C2-R6H-WEATHER"
       ]
+    },
+    "external_dependency_reconciliation": {
+      "manifest": "tools/upstream/SOURCES.json",
+      "audit": "tools/upstream/UPSTREAM-CLEANUP.json",
+      "external_available": [
+        {
+          "id": "APPLE-SDK-27.2",
+          "official": "https://developer.apple.com/news/releases/release-20261029a/",
+          "distribution": "https://developer.apple.com/download/all/?q=Xcode%2027.2",
+          "version": "Xcode 27.2 (27B52) / macOS SDK 27.2",
+          "state": "AUTHORIZED_EXTERNAL_INPUT_AVAILABLE",
+          "counts_as_missing_project_work": false
+        },
+        {
+          "id": "APPLE-CLT-27.2",
+          "official": "https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/",
+          "distribution": "https://developer.apple.com/download/all/?q=Xcode%2027.2",
+          "version": "Command Line Tools for Xcode 27.2; Apple Developer authentication may be required",
+          "counts_as_missing_project_work": false
+        },
+        {
+          "id": "UPSTREAM-VERIFIED-SETS",
+          "reference": "tools/upstream/SOURCES.json",
+          "counts_as_missing_project_work": false
+        }
+      ],
+      "reviewed_material_rows": 34,
+      "retained_open_scope": "Exact project-built wrapper selection, original local binary equivalence, physical qualification and restricted donor identities remain separate from upstream acquisition."
     }
   }
 }

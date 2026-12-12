@@ -4,10 +4,10 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
-import tarfile
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -39,15 +39,6 @@ def tree_hash(root):
         h.update(sha(p).encode("ascii") + b"  ./" +
                  os.fsencode(p.relative_to(root).as_posix()) + b"\n")
     return h.hexdigest()
-def unpack(archive, dest):
-    with tarfile.open(archive, "r:gz") as t:
-        for member in t.getmembers():
-            p = PurePosixPath(member.name)
-            if p.is_absolute() or ".." in p.parts:
-                raise ValueError("Unsafe archive path")
-            if not (member.isdir() or member.isfile()):
-                raise ValueError("Archive link or special file refused: " + member.name)
-        t.extractall(dest, filter="data")
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("variant", choices=("R3", "L1", "L2"))
@@ -61,26 +52,12 @@ def main():
     entries = m["patches"][:target["through"]]
     for e in entries:
         verify(repo_path(e["path"]), e["sha256"])
+    dependency = m["upstream_source"]["prepared_dependency"]
+    subprocess.run([sys.executable, str(REPO / "tools/upstream/prepare.py"), "--check", dependency], check=True)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="gg-source-", dir=output.parent) as tmp:
-        work = Path(tmp)
-        archive = work / "source.tar.gz"
-        with archive.open("wb") as out:
-            for part in m["upstream_archive"]["parts"]:
-                p = repo_path(part["path"])
-                if p.stat().st_size != part["size"]:
-                    raise ValueError("Part size mismatch")
-                with p.open("rb") as src:
-                    shutil.copyfileobj(src, out)
-        verify(archive, m["upstream_archive"]["sha256"])
-        src = work / "src"
-        src.mkdir()
-        unpack(archive, src)
-        if not (src / "Makefile").exists():
-            children = list(src.iterdir())
-            if len(children) != 1 or not (children[0] / "Makefile").is_file():
-                raise ValueError("Unexpected upstream source root")
-            src = children[0]
+        src = Path(tmp) / "src"
+        shutil.copytree(REPO / ".upstream-cache" / dependency, src)
         checkpoints = {v["through"]: v for v in m["checkpoints"].values()}
         checkpoints.update({v["through"]: v for v in m["intermediate"]})
         for e in entries:

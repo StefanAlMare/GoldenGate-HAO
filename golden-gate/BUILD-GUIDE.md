@@ -6,9 +6,11 @@
 
 This is the entry guide for anyone who wants to understand and compile project components, including newcomers to HAO. Compilation creates files in a new directory; it does not install macOS, modify EFI or prove physical compatibility. Historical stages stay documented even when no complete build kit exists.
 
+[Official dependencies and offline verification](../tools/upstream/README.md)
+
 ## 1. Prepare a development computer
 
-Use a macOS development host with Xcode or Command Line Tools, a legitimate Apple SDK, Git and Python 3.12+. The separate S8 script also requires GNU patch and `sort -z`. Do not change the toolchain on the Golden Gate target. Open Terminal. Start in a directory you can write to.
+Use a macOS development host with Xcode or Command Line Tools, a legitimate Apple SDK, Git and Python 3.12+. Do not change the toolchain on the Golden Gate target. Open Terminal. Start in a directory you can write to.
 
 ```sh
 git clone --branch golden-gate/mbp91-stage-1 https://github.com/StefanAlMare/GoldenGate-HAO.git
@@ -18,6 +20,8 @@ xcrun --find clang
 xcrun --sdk macosx --show-sdk-path
 python3 --version
 git --version
+python3 tools/upstream/prepare.py
+python3 tools/upstream/prepare.py --check
 ```
 If a tool is missing, stop and install it on the development host. For historical rebuilds, each stage guide identifies the original SDK and contract; do not assume the latest Xcode produces the same bytes.
 

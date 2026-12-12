@@ -6,9 +6,11 @@
 
 Acesta este ghidul de intrare pentru oricine dorește să înțeleagă și să compileze componentele proiectului, inclusiv fără experiență anterioară cu HAO. Compilarea produce fișiere într-un director nou; nu instalează macOS, nu modifică EFI și nu demonstrează funcționarea pe hardware. Etapele istorice rămân documentate chiar dacă nu au un kit complet.
 
+[Dependențe oficiale și verificare offline](../tools/upstream/README.ro.md)
+
 ## 1. Pregătește calculatorul
 
-Folosește un Mac gazdă de dezvoltare, cu Xcode sau Command Line Tools și SDK-ul macOS obținut legal de la Apple, Git și Python 3.12+. Scriptul separat S8 cere și GNU patch și `sort -z`. Nu schimba toolchain-ul de pe sistemul Golden Gate țintă. Deschide Terminal. Comenzile pornesc dintr-un director în care ai drept de scriere.
+Folosește un Mac gazdă de dezvoltare, cu Xcode sau Command Line Tools și SDK-ul macOS obținut legal de la Apple, Git și Python 3.12+. Nu schimba toolchain-ul de pe sistemul Golden Gate țintă. Deschide Terminal. Comenzile pornesc dintr-un director în care ai drept de scriere.
 
 ```sh
 git clone --branch golden-gate/mbp91-stage-1 https://github.com/StefanAlMare/GoldenGate-HAO.git
@@ -18,6 +20,8 @@ xcrun --find clang
 xcrun --sdk macosx --show-sdk-path
 python3 --version
 git --version
+python3 tools/upstream/prepare.py
+python3 tools/upstream/prepare.py --check
 ```
 Dacă lipsește o unealtă, oprește-te și instaleaz-o pe gazda de dezvoltare. Pentru reproduceri istorice, ghidul fiecărei etape indică SDK-ul și contractul original; nu presupune că ultima versiune Xcode produce aceiași octeți.
 

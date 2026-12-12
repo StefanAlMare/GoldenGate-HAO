@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-"""Verify the R3 public source export. No installation, disk changes, extraction,
-sudo, or external dependencies. Optional archive reconstruction only writes the
-two named source archives inside the checked-out export; never overwrites files.
-"""
-import argparse
+"""Verify project files and prepared upstream trees for the R3 export."""
 import hashlib
 import json
-import os
 from pathlib import Path
-import tempfile
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent
 EXPORT = ROOT / "export"
@@ -53,40 +49,14 @@ def verify_record(record, paths):
         raise ValueError(f"Digest mismatch: {record['path']}")
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--restore-archives", action="store_true",
-                        help="Recreate the two source tar.gz files, without overwriting")
-    args = parser.parse_args()
     manifest = json.loads((ROOT / "PUBLICATION-INTEGRITY.json").read_text())
     for item in manifest["individual"]:
         verify_record(item, [checked_path(item["path"])])
     print(f"Individual files: {len(manifest['individual'])} PASS")
-    for item in manifest["split_archives"]:
-        paths = []
-        for part in item["parts"]:
-            p = checked_path(part["path"])
-            _, sha = digest([p], part["size"])
-            if sha != part["git_sha"]:
-                raise ValueError(f"Part digest mismatch: {part['path']}")
-            paths.append(p)
-        verify_record(item, paths)
-        print(f"Split archive: {item['path']} PASS")
-        dest = checked_path(item["path"])
-        if dest.exists():
-            verify_record(item, [dest])
-        elif args.restore_archives:
-            fd, tmp_name = tempfile.mkstemp(prefix=".gg-source-", dir=dest.parent)
-            tmp = Path(tmp_name)
-            try:
-                with os.fdopen(fd, "wb") as out:
-                    sha256, sha1 = digest(paths, item["size"], out)
-                if sha256 != item["sha256"] or sha1 != item["git_sha"]:
-                    raise ValueError(f"Restoration mismatch: {item['path']}")
-                os.link(tmp, dest)  # refuses to overwrite an existing destination
-                print(f"Restored: {item['path']}")
-            finally:
-                tmp.unlink(missing_ok=True)
-    print("R3 public source integrity: PASS (314 logical files).")
+    prepare = ROOT.parents[2] / "tools/upstream/prepare.py"
+    subprocess.run([sys.executable, str(prepare), "--check",
+                    "hao-runtime-e0422273", "hao-runtime-f3abab48"], check=True)
+    print("Original split archive byte identities remain in PUBLICATION-INTEGRITY.json and Git history.")
     print("This verifies source data, not a macOS build or hardware qualification.")
 
 if __name__ == "__main__":

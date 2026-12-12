@@ -47,9 +47,10 @@ Cele 21 de fișiere publicate ale lowererului candidat au fost comparate cu [re�
 | Swift Build | [Upstream istoric fixat](https://github.com/swiftlang/swift-build/commit/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09); bonul MBP și arborele urmărit Core2 concordă. Proveniența instalată curentă și contractele specifice platformei rămân deschise. |
 | SDK Apple / donatori macOS | Numai intrări locale autorizate. Fără redistribuirea software-ului proprietar, imaginilor donatoare sau EFI personal. |
 
-Rețeta FAT/exFAT completă este copiată identic octet cu octet, cu [notificarea MIT originală](vendor/hao-fat-exfat/LICENSE). Cele trei fișiere corespund exportului R4 publicat anterior. Testele originale de sursă pot fi rulate într-un checkout de dezvoltare:
+Pregătește rețeta FAT/exFAT de la autor, cu toate sumele verificate. [Instrucțiuni](../../tools/upstream/README.ro.md) · [Notificarea MIT](vendor/hao-fat-exfat/LICENSE).
 
 ```sh
+python3 tools/upstream/prepare.py fat-exfat
 python3 -B -m unittest discover -s golden-gate/source-closure/vendor/hao-fat-exfat/tests
 ```
 

@@ -15,6 +15,7 @@ Scriptul R4 original verifică aceste intrări R3 (toate cele 15 corespund inven
 Consultă [contractul original](historical/scripts/GG-R4-K1f-bc.command.txt) și [bonul](evidence/Raport-R4-K1f-bc-20261207-234953.txt). Noua referință creează doar un director de ieșire nou; nu instalează, nu execută probe pe alt calculator, nu scrie EFI și nu modifică volume de sistem.
 
 ```sh
+python3 tools/upstream/prepare.py hao-runtime-e0422273 hao-runtime-f3abab48 fat-exfat
 python3 golden-gate/build-e/r3-source/verify-export.py
 python3 golden-gate/build-e/r4-source/verify-export.py
 bash golden-gate/build-e/r4-source/build-graphics-reference.sh framebuffer ./r4-framebuffer-build

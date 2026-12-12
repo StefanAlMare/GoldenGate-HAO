@@ -36,3 +36,5 @@ NEEDS VALIDATION: not yet run in an image build, a QEMU install or on a laptop.
 - r3 2026-11-16 make.sh stages from a release archive too (no .git): files on disk, VERSION from pipeline/SOURCE_COMMIT
 - r2 2026-11-16 make.sh writes tools/hao/VERSION (the staged commit) for hao's version on a dev image
 - r1 2026-11-16 first recipe: CPython row and tools/hao under /usr/local/lib/hao, launcher at /usr/local/bin/hao
+
+Before staging this recipe, prepare the exact Rich wheel with `python3 tools/upstream/prepare.py rich`. Staging verifies the local files and includes only the pinned package files and their MIT notice. [Offline preparation](../../tools/upstream/README.md).

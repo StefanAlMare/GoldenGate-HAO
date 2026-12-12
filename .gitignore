@@ -53,3 +53,20 @@ AGENTS.md
 CLAUDE.md
 # a candidate cut writes it into its own copy of hao; never in the repository (a final cut trusts release-keys.pub only)
 tools/hao/data/candidate-keys.pub
+
+# Verified external inputs prepared on the host by tools/upstream/prepare.py.
+/.upstream-cache/
+/tools/kernel-fixes/vendor/MacKernelSDK/Headers/
+/tools/kernel-fixes/vendor/Lilu/Lilu/
+/tools/kernel-fixes/vendor/XNU/osfmk/
+/tools/shared-cache/vendor/swift-remote-mirror/*.h
+/tools/shared-cache/vendor/frida-gum/*.h
+/tools/hao/vendor/rich/*
+!/tools/hao/vendor/rich/LICENSE
+/golden-gate/source-closure/vendor/hao-fat-exfat/src/
+/golden-gate/source-closure/vendor/hao-fat-exfat/tests/
+/golden-gate/source-closure/vendor/hao-fat-exfat/patch.json
+/golden-gate/source-closure/vendor/hao-fat-exfat/README.md
+/golden-gate/build-e/r4-source/source/storage/fat-exfat/upstream/
+/golden-gate/build-e/s9-source/identity-source/base/src/
+/golden-gate/build-e/s9-source/identity-source/base/include/

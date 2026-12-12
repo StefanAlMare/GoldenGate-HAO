@@ -1,0 +1,3085 @@
+{
+  "id": "GG-GITHUB-UPSTREAM-CLEANUP-R1",
+  "base_commit": "ba9223622306d69ee367d2ed83895276b432a61b",
+  "manifest": "SOURCES.json",
+  "baseline_inventory": {
+    "tracked_blob_paths": 4570,
+    "tracked_blob_bytes": 64004454,
+    "archive_candidates": {
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-000": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-001": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-002": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-003": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-004": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-005": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-006": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-007": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-008": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-009": 83429,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-000": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-001": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-002": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-003": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-004": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-005": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-006": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-007": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-008": 393216,
+      "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-009": 66232,
+      "golden-gate/milestones/gg-i07/rt2-reconcile-v1/GoldenGate-GG-I07-RT2-Reconcile-v1.zip": 21805
+    },
+    "artifact_tally_by_suffix": {
+      ".dylib": 11
+    }
+  },
+  "removed_files": [
+    {
+      "path": "docs/repair-review-26B131.md",
+      "bytes": 3311,
+      "former_git_blob": "5a5f4eb926427d46cc7105c582c0d4b8f78e69cb",
+      "prepared_dependency": "hao-patcher-documentation",
+      "replacement_url": "https://github.com/lythka/hao-patcher/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/docs/repair-review-26B131.md"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-000",
+      "bytes": 393216,
+      "former_git_blob": "505b9321ce5fc72d5e5d0222717016fa3e74afe0",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-001",
+      "bytes": 393216,
+      "former_git_blob": "047e16d724bcafea2376da57d1bc695e20c693ac",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-002",
+      "bytes": 393216,
+      "former_git_blob": "4f1da1ff7001737fadd33687626c030a21a752d9",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-003",
+      "bytes": 393216,
+      "former_git_blob": "6257784f55a4221d0606248a7a64213b4549f60b",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-004",
+      "bytes": 393216,
+      "former_git_blob": "4007288ec0da331b3dff4c439bc87854e35b174d",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-005",
+      "bytes": 393216,
+      "former_git_blob": "bbd70b7ade5a19946db1308252a90a7134e0689d",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-006",
+      "bytes": 393216,
+      "former_git_blob": "c64b5fb0dcc13fa71db388297c656d926ca20017",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-007",
+      "bytes": 393216,
+      "former_git_blob": "bce2389ed56c681e217f2d031dceb9db14c81ea1",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-008",
+      "bytes": 393216,
+      "former_git_blob": "2d2076d979d69f471fb8e47aedf2b1a50687dd23",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/00-hao-core/upstream/hao-runtime-e0422273.tar.gz.parts/part-009",
+      "bytes": 83429,
+      "former_git_blob": "224f69be66647f32d3d2344a1f46be98c94daefe",
+      "prepared_dependency": "hao-runtime-e0422273"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-000",
+      "bytes": 393216,
+      "former_git_blob": "6f83dfb82a564d369e77d33ca8b6a85688eefd08",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-001",
+      "bytes": 393216,
+      "former_git_blob": "2eb9e5a24092e11b5247cf67f80e2bd1af65047f",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-002",
+      "bytes": 393216,
+      "former_git_blob": "fb0af3057886ff65262b79125a8324da4211cc3a",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-003",
+      "bytes": 393216,
+      "former_git_blob": "59f60a60e52d1be0487d10819f37550aeec8330a",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-004",
+      "bytes": 393216,
+      "former_git_blob": "2d586837925999b7ab760b46ddbed6853eb4a624",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-005",
+      "bytes": 393216,
+      "former_git_blob": "233d5a3f897ef2a2fbb8a7a12fba132d9f8be04d",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-006",
+      "bytes": 393216,
+      "former_git_blob": "07874f9e4a3a84df1ca705efdf93b5b005afb830",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-007",
+      "bytes": 393216,
+      "former_git_blob": "5f6588a4bbef1f6e9889806de463bbaa7f9af657",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-008",
+      "bytes": 393216,
+      "former_git_blob": "36773fd7adce240173dc2eedf70af4981b64bad3",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/base/hao-runtime-f3abab48-gg-r1.tar.gz.parts/part-009",
+      "bytes": 66232,
+      "former_git_blob": "281200a0f8d8a5742ca7e2008b823b066e3ae0d9",
+      "prepared_dependency": "hao-runtime-f3abab48"
+    },
+    {
+      "path": "golden-gate/build-e/r4-source/source/storage/fat-exfat/upstream/DiskArbitration.plist",
+      "bytes": 267,
+      "former_git_blob": "f27b6d4a7530d712d05c6e865e1090a9887539ce",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "golden-gate/build-e/r4-source/source/storage/fat-exfat/upstream/FSKit.plist",
+      "bytes": 269,
+      "former_git_blob": "d654a60ba73bcc0ab65d7401226ee3a83b294cb7",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "golden-gate/build-e/r4-source/source/storage/fat-exfat/upstream/LICENSE",
+      "bytes": 1063,
+      "former_git_blob": "4b99f16b8f75ab099ba63aae2094dbf2741e2eb3",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "golden-gate/build-e/r4-source/source/storage/fat-exfat/upstream/com.apple.DiskArbitration.diskarbitrationd.plist",
+      "bytes": 237,
+      "former_git_blob": "170e83001a3392154fc3ddc99b883238226bce0c",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/identity-source/base/include/hao/execfd.h",
+      "bytes": 2292,
+      "former_git_blob": "711c53c9d1083409c9d6c137d5d6f67a8b843c40",
+      "prepared_dependency": "identity-base"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/identity-source/base/include/hao/identity.h",
+      "bytes": 1908,
+      "former_git_blob": "689a30cea5339e1d1b94c4ceff27211cd3eb7369",
+      "prepared_dependency": "identity-base"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/identity-source/base/include/hao/native_bundle.h",
+      "bytes": 1835,
+      "former_git_blob": "d4398f84d0bd1026adc7aac151435bd152b647f7",
+      "prepared_dependency": "identity-base"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/identity-source/base/src/main.c",
+      "bytes": 68646,
+      "former_git_blob": "5aa45179c2fa9ec8b642f0d951d6651fb135ce40",
+      "prepared_dependency": "identity-base"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/identity-source/base/src/oslog.c",
+      "bytes": 22925,
+      "former_git_blob": "99fe602d87e951c2090bbb1d7ac5ea063dbc3a69",
+      "prepared_dependency": "identity-base"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/identity-source/base/src/process_identity.c",
+      "bytes": 59846,
+      "former_git_blob": "b1bb94e4983d42a871b8c6e1033a19c506e00d49",
+      "prepared_dependency": "identity-base"
+    },
+    {
+      "path": "golden-gate/source-closure/vendor/hao-fat-exfat/README.md",
+      "bytes": 2851,
+      "former_git_blob": "c604ed063f618e6731f85950104b60c3ee7d2a17",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "golden-gate/source-closure/vendor/hao-fat-exfat/patch.json",
+      "bytes": 1890,
+      "former_git_blob": "dd7c3dc93e5743982ece4c526438cd652a45e23b",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "golden-gate/source-closure/vendor/hao-fat-exfat/src/DiskArbitration.plist",
+      "bytes": 267,
+      "former_git_blob": "f27b6d4a7530d712d05c6e865e1090a9887539ce",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "golden-gate/source-closure/vendor/hao-fat-exfat/src/FSKit.plist",
+      "bytes": 269,
+      "former_git_blob": "d654a60ba73bcc0ab65d7401226ee3a83b294cb7",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "golden-gate/source-closure/vendor/hao-fat-exfat/src/com.apple.DiskArbitration.diskarbitrationd.plist",
+      "bytes": 237,
+      "former_git_blob": "170e83001a3392154fc3ddc99b883238226bce0c",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "golden-gate/source-closure/vendor/hao-fat-exfat/tests/test_recipe.py",
+      "bytes": 3103,
+      "former_git_blob": "831a22b575514e79971ebb92ec3cd9cb1c38fd26",
+      "prepared_dependency": "fat-exfat"
+    },
+    {
+      "path": "tools/hao-contract/README.md",
+      "bytes": 2529,
+      "former_git_blob": "a4e7f76e594d0345c146d9de908e7de816960021",
+      "prepared_dependency": "hao-patcher-documentation",
+      "replacement_url": "https://github.com/lythka/hao-patcher/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/tools/hao-contract/README.md"
+    },
+    {
+      "path": "tools/hao/vendor/rich/__init__.py",
+      "bytes": 6066,
+      "former_git_blob": "b631d54495e838fd7d989fd1dd06d2e5e3e321f3",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/__main__.py",
+      "bytes": 8333,
+      "former_git_blob": "8b55130ff18ba55b49026789863a9edab0ea87dc",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_cell_widths.py",
+      "bytes": 10209,
+      "former_git_blob": "608ae3a75d16ef5af4a6afcc1958b03239f2067e",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_emoji_codes.py",
+      "bytes": 140235,
+      "former_git_blob": "1f2877bb2bd520253502b1c05bb811bb0d7ef64c",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_emoji_replace.py",
+      "bytes": 1064,
+      "former_git_blob": "bb2cafa18011e7115773055338291c366f173d6f",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_export_format.py",
+      "bytes": 2128,
+      "former_git_blob": "e7527e52f6613328630fc6305f957d9ea58027d8",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_extension.py",
+      "bytes": 241,
+      "former_git_blob": "38658864eb1e9b9839e953e070af11c8bc0d1836",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_fileno.py",
+      "bytes": 799,
+      "former_git_blob": "b17ee6511742d7a8d5950bf0ee57ced4d5fd45c2",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_inspect.py",
+      "bytes": 9655,
+      "former_git_blob": "e87698d1fa8f844f04d08eb452cf4cadc25b6411",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_log_render.py",
+      "bytes": 3213,
+      "former_git_blob": "e8810100b323450c63507e16629a09bb2e9dc97f",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_loop.py",
+      "bytes": 1236,
+      "former_git_blob": "01c6cafbe53f1fcb12f7b382b2b35e2fd2c69933",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_null_file.py",
+      "bytes": 1394,
+      "former_git_blob": "6ae05d3e2a901af754b1626d911ebc3c45e22a40",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_palettes.py",
+      "bytes": 7063,
+      "former_git_blob": "3c748d33e45bfcdc690ceee490cbb50b516cd2b3",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_pick.py",
+      "bytes": 423,
+      "former_git_blob": "4f6d8b2d79406012c5f8bae9c289ed5bf4d179cc",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_ratio.py",
+      "bytes": 5459,
+      "former_git_blob": "e12397af6fc6102a1866986f28017fb4129522b9",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_spinners.py",
+      "bytes": 19919,
+      "former_git_blob": "d0bb1fe751677f0ee83fc6bb876ed72443fdcde7",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_stack.py",
+      "bytes": 351,
+      "former_git_blob": "194564e761ddae165b39ef6598877e2e3820af0a",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_timer.py",
+      "bytes": 417,
+      "former_git_blob": "a2ca6be03c43054caaa3660998273ebf704345dd",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_win32_console.py",
+      "bytes": 22719,
+      "former_git_blob": "371ec09fac6954e5fc2473543db4225f760450cb",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_windows.py",
+      "bytes": 1901,
+      "former_git_blob": "e17c5c0fdcaeec4b2b0c007733970ae4ffa9c641",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_windows_renderer.py",
+      "bytes": 2759,
+      "former_git_blob": "0fc2ba852a92a45ef510d27ca6ce5e5348bec8a1",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/_wrap.py",
+      "bytes": 3404,
+      "former_git_blob": "2e94ff6f43adfb6a6900a3a2147781e91220b189",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/abc.py",
+      "bytes": 878,
+      "former_git_blob": "42db7c00202962561f5dfdb295b2cab54d4868c7",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/align.py",
+      "bytes": 10421,
+      "former_git_blob": "fac50b1e36719c52a586549861d7122f81617080",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/ansi.py",
+      "bytes": 6921,
+      "former_git_blob": "7de86ce5043feeee4b6c28302cc1e72c2ad4cfe1",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/bar.py",
+      "bytes": 3263,
+      "former_git_blob": "022284b57881d8b133aced5b5a843e6447bb4e0b",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/box.py",
+      "bytes": 10783,
+      "former_git_blob": "aa4ada32ed6a9f7813d7eb16f475cee4a1b8caa7",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/cells.py",
+      "bytes": 5130,
+      "former_git_blob": "a85462271c9a14f88fda9a3954f98e857fb5aac8",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/color.py",
+      "bytes": 18211,
+      "former_git_blob": "e2c23a6a91b833fd9bb20bd5238421a5c0f08df3",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/color_triplet.py",
+      "bytes": 1054,
+      "former_git_blob": "02cab328251af9bfa809981aaa44933c407e2cd7",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/columns.py",
+      "bytes": 7131,
+      "former_git_blob": "669a3a7074f9a9e1af29cb4bc78b05851df67959",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/console.py",
+      "bytes": 100084,
+      "former_git_blob": "3ec9a8aabbaa6e38ce59b2ef6ce3038e8e8d68eb",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/constrain.py",
+      "bytes": 1288,
+      "former_git_blob": "65fdf56342e8b5b8e181914881025231684e1871",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/containers.py",
+      "bytes": 5502,
+      "former_git_blob": "901ff8ba6ea0836481a015ed5c627889cc416c03",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/control.py",
+      "bytes": 6606,
+      "former_git_blob": "a8a912553a94660e55d94c958a4483d3ba2884d4",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/default_styles.py",
+      "bytes": 8123,
+      "former_git_blob": "28e8f6f9461e789a97753535f300ed06e1c1315d",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/diagnose.py",
+      "bytes": 924,
+      "former_git_blob": "91e55bd8aff27a83a8e1ad9e13e6258e3d7bd1f1",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/emoji.py",
+      "bytes": 2465,
+      "former_git_blob": "d5a1062a965c0ee75d20ad08d0179a90fca1646d",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/errors.py",
+      "bytes": 642,
+      "former_git_blob": "0bcbe53ef59373c608e62ea285536f8b22b47ecb",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/file_proxy.py",
+      "bytes": 1683,
+      "former_git_blob": "4b0b0da6c2a62b2b1468c35ddd69f1bbb9b91aa8",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/filesize.py",
+      "bytes": 2484,
+      "former_git_blob": "83bc9118d2bdb8983f863063687c2ea394a9abb1",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/highlighter.py",
+      "bytes": 9586,
+      "former_git_blob": "e4c462e2b632a268ecfb4772320206b94a3d859c",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/json.py",
+      "bytes": 5019,
+      "former_git_blob": "f048902df16d2bc1914b2297eb058e809bb4da8a",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/jupyter.py",
+      "bytes": 3228,
+      "former_git_blob": "24135a9f7d0b3c6622a0cb03974e94f1e42ffc11",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/layout.py",
+      "bytes": 13944,
+      "former_git_blob": "7fa2852ea14b4b22c5a9cbc3acdfddc5c55c4200",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/live.py",
+      "bytes": 14270,
+      "former_git_blob": "8738cf09f494e12ab9a38119f3558ae9419de7e6",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/live_render.py",
+      "bytes": 3654,
+      "former_git_blob": "4284cccc4b13d5b4a4d62e1838e0eae4a9b80471",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/logging.py",
+      "bytes": 12446,
+      "former_git_blob": "b2624cd54a9a967990eb1e9803ce47facca8e2e4",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/markdown.py",
+      "bytes": 25969,
+      "former_git_blob": "26c58d1558bc151489178b0cdd05d52990d6d493",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/markup.py",
+      "bytes": 8427,
+      "former_git_blob": "bd9c05a712a8077098507d6870ddc0b0bf3028b0",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/measure.py",
+      "bytes": 5305,
+      "former_git_blob": "a508ffa80bd715b47c190ed9d747dbc388fa5b19",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/padding.py",
+      "bytes": 4896,
+      "former_git_blob": "d1aa01bee541c0b7899f137fe1c355ac19109525",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/pager.py",
+      "bytes": 828,
+      "former_git_blob": "a3f7aa62af1ee2690e1e17ee41f3c368953625b8",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/palette.py",
+      "bytes": 3288,
+      "former_git_blob": "f29587945cb2214ab6d92856dac6d11c320a8ca1",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/panel.py",
+      "bytes": 11235,
+      "former_git_blob": "8cfa6f4a243a9ae34fde64bdc841e89d20a3976f",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/pretty.py",
+      "bytes": 36355,
+      "former_git_blob": "5c725c0c53b3d59149f2b69e4b0f11c236743437",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/progress.py",
+      "bytes": 60333,
+      "former_git_blob": "1e92eb6b1362515efa93395f3484088b57db8eb8",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/progress_bar.py",
+      "bytes": 8162,
+      "former_git_blob": "41794f767877ad6330541c076801c8e76e324bbe",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/prompt.py",
+      "bytes": 12435,
+      "former_git_blob": "c7cf25bae8554bf53173ed1eb78a3206f6e3c05d",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/protocol.py",
+      "bytes": 1367,
+      "former_git_blob": "c6923dd7d870ec02decdb66b55889df9041574d2",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/py.typed",
+      "bytes": 0,
+      "former_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/region.py",
+      "bytes": 166,
+      "former_git_blob": "75b3631c3879294549f1f27418859aefb63925a7",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/repr.py",
+      "bytes": 4419,
+      "former_git_blob": "95331006eede0f7b4fa3a5e0ed8a95dc96cbec18",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/rule.py",
+      "bytes": 4590,
+      "former_git_blob": "fb3d43271dc1c20cc79bd628df0544e92040e401",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/scope.py",
+      "bytes": 2831,
+      "former_git_blob": "36c06241f4618d4a8b74dfb1581f17514c693dc1",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/screen.py",
+      "bytes": 1579,
+      "former_git_blob": "b4f7fd19de7ffc7e3c18702389e093402a633c5b",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/segment.py",
+      "bytes": 24707,
+      "former_git_blob": "edcb52dd3f0c293daa3eb83c8aed69fc97639aff",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/spinner.py",
+      "bytes": 4364,
+      "former_git_blob": "70570b6b0962e530e76d599d2f886d14d91bda33",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/status.py",
+      "bytes": 4424,
+      "former_git_blob": "65744838e3fcd7365ce6f268fe511d75d55e6a07",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/style.py",
+      "bytes": 27067,
+      "former_git_blob": "262fd6ecad6296544b3f063b7e1e72264f273b80",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/styled.py",
+      "bytes": 1234,
+      "former_git_blob": "27243beb76bb22c2851b97227249e70068ec4420",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/syntax.py",
+      "bytes": 35655,
+      "former_git_blob": "cff8fd235dba57f0ae660b5cbf3409d431452d8c",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/table.py",
+      "bytes": 40067,
+      "former_git_blob": "7b1fa9e4be8300e40fe2134f5b384ae91c4eef65",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/terminal_theme.py",
+      "bytes": 3370,
+      "former_git_blob": "565e9d960f8604c487e063ad9ed3f6f63027f3b4",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/text.py",
+      "bytes": 47540,
+      "former_git_blob": "b57d77c276c5e52f11f736ef6ab3c58b31e23045",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/theme.py",
+      "bytes": 3771,
+      "former_git_blob": "227f1d8635f8ba915153b21a6b925643a11d286e",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/themes.py",
+      "bytes": 102,
+      "former_git_blob": "bf6db104a2c4fd4f3dc699e85f2b262c3d31e9a0",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/traceback.py",
+      "bytes": 31725,
+      "former_git_blob": "3bf5baa7b6238f943132fd3ca115379f1af6aa45",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/hao/vendor/rich/tree.py",
+      "bytes": 9391,
+      "former_git_blob": "9a87d60ded6fc3c8a6e678644dbf2931005dc71f",
+      "prepared_dependency": "rich"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/Lilu/Lilu/Headers/kern_compat.hpp",
+      "bytes": 1030,
+      "former_git_blob": "ff2c1f0a6f8c6bdb4c56ac9f628e7140b69af37a",
+      "prepared_dependency": "Lilu"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/Lilu/Lilu/Headers/kern_config.hpp",
+      "bytes": 634,
+      "former_git_blob": "d5cdbf2235cfc05c1b9652fea8dd01063edb2bdc",
+      "prepared_dependency": "Lilu"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/Lilu/Lilu/Headers/kern_mach.hpp",
+      "bytes": 11348,
+      "former_git_blob": "38e0846747ed7f6b3a3b6d28ca32e1f147f7910f",
+      "prepared_dependency": "Lilu"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/Lilu/Lilu/Headers/kern_util.hpp",
+      "bytes": 28992,
+      "former_git_blob": "0cef9de655b44afaa65196176a8725b8872b9913",
+      "prepared_dependency": "Lilu"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/Availability.h",
+      "bytes": 22502,
+      "former_git_blob": "7f02d20ac12bb2e56c6a3526b55ed94c03860875",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/AvailabilityInternal.h",
+      "bytes": 27899,
+      "former_git_blob": "9e0f124ef4fb31bb2ed82354a05fd7ac509a6b80",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/AvailabilityInternalLegacy.h",
+      "bytes": 414503,
+      "former_git_blob": "9226c576293bfbc33711df2fd0d060a0939118a4",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/AvailabilityVersions.h",
+      "bytes": 25537,
+      "former_git_blob": "bdcc3e119861134f10846c62bf973951b0645c7a",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/DriverKit/IOMemoryDescriptor.h",
+      "bytes": 8511,
+      "former_git_blob": "c921237e71e93e5f9127c61081f43482724e99fc",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/DriverKit/IOMemoryMap.h",
+      "bytes": 4096,
+      "former_git_blob": "268c70ac4faa6ae953874299e98a434ceed8ec56",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/DriverKit/IOService.h",
+      "bytes": 24642,
+      "former_git_blob": "6b4caaf847a07372208135b967b522c4d44187b5",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/DriverKit/IOUserClient.h",
+      "bytes": 16501,
+      "former_git_blob": "d36cb6a8e49b15557872f513372b1ae0c6395c62",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/DriverKit/OSAction.h",
+      "bytes": 10197,
+      "former_git_blob": "a348bb278569aeacefd0991ded8f04f67c86bd09",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/DriverKit/OSObject.h",
+      "bytes": 7419,
+      "former_git_blob": "31be10b4d0bd67f7b18ed6e3965e739ec6642baa",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IODeviceMemory.h",
+      "bytes": 4808,
+      "former_git_blob": "dadc043b03dea684469d04e9d79a0ef5fba2fe35",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IODeviceTreeSupport.h",
+      "bytes": 4258,
+      "former_git_blob": "105b86be09e8f627b35874d5a3c201e693be30cf",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOInterrupts.h",
+      "bytes": 1954,
+      "former_git_blob": "86e737d82bc89e298b016725647495267f3f3242",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOKitDebug.h",
+      "bytes": 7052,
+      "former_git_blob": "082d1b2a0eb8b74ddc7193a3424e978f860f6981",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOLib.h",
+      "bytes": 21869,
+      "former_git_blob": "9775c1ddb9204713ab04408f271c372836fa2979",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOLocks.h",
+      "bytes": 18629,
+      "former_git_blob": "aa4951e1ce7ca345aae7b0eaf012b464710a813a",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOMemoryDescriptor.h",
+      "bytes": 52757,
+      "former_git_blob": "8f92bd26e134b98dd38c695c10e1329c0235c52d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOMessage.h",
+      "bytes": 9462,
+      "former_git_blob": "cdd53930aad71171c41e894f681e6b318a1010ff",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IONotifier.h",
+      "bytes": 3244,
+      "former_git_blob": "3324fc7f555d654ba5439e210325358e11925b01",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IORPC.h",
+      "bytes": 3935,
+      "former_git_blob": "bb729c8a062697ad245556bb8ed1f4a729864b0d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IORegistryEntry.h",
+      "bytes": 65576,
+      "former_git_blob": "a590e92945df7c4b3e15e34e6240a22ee7322553",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOReportTypes.h",
+      "bytes": 17208,
+      "former_git_blob": "dd81759a416ba5cc3b5f6b79f843554765053c22",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOReturn.h",
+      "bytes": 8545,
+      "former_git_blob": "f0c0d2e698e842125cc622fa7df8982878b26f86",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOService.h",
+      "bytes": 135715,
+      "former_git_blob": "00d4ceef150460e4f6db68f47a35eb62ed118188",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOServicePM.h",
+      "bytes": 1604,
+      "former_git_blob": "e4a928fa627752dd1544c6200ea4c9426c20424c",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOTypes.h",
+      "bytes": 7000,
+      "former_git_blob": "22f8942fe75aef73c51382ad66e4a67465a49b05",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/IOUserClient.h",
+      "bytes": 15042,
+      "former_git_blob": "4deedeaa7acc6142b608cb505d10ff44f912dc30",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/OSMessageNotification.h",
+      "bytes": 4502,
+      "former_git_blob": "42f1bc85a38dbdfe4a1bb357d060cbc9aaa9ef30",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/assert.h",
+      "bytes": 1742,
+      "former_git_blob": "cb021298b7fb32a491bc6b71bf09bc801d3f2c13",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/pwr_mgt/IOPM.h",
+      "bytes": 41199,
+      "former_git_blob": "84fcaa788d9293d38ce7377f710b42f77445f8ab",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/pwr_mgt/IOPMpowerState.h",
+      "bytes": 3972,
+      "former_git_blob": "1ca2452976c67d62876a14a9e8fdf07ecd336aa9",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/IOKit/system.h",
+      "bytes": 2140,
+      "former_git_blob": "75c0ac6745fb8795f40c6f0d2c9342a10bd62cae",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/TargetConditionals.h",
+      "bytes": 20570,
+      "former_git_blob": "dff3df1cd3f023af1c873f7c9db8b254cb8952f2",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/architecture/byte_order.h",
+      "bytes": 7006,
+      "former_git_blob": "72507854a922046b2a04770e0d3ee08561036937",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/bsm/audit.h",
+      "bytes": 10601,
+      "former_git_blob": "895a72b35a047cc4e51bfd61a77090734ef2aa4f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/device/device_types.h",
+      "bytes": 3613,
+      "former_git_blob": "ab1f78c137000be4ff77b985ba8cbb37987922e2",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/_limits.h",
+      "bytes": 1085,
+      "former_git_blob": "0d46e8511fc15e3102853baa9c400620311d6793",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/_mcontext.h",
+      "bytes": 6172,
+      "former_git_blob": "ee3dfe990d010218e72343a815dacf3ef42bd95a",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/_param.h",
+      "bytes": 2022,
+      "former_git_blob": "3a0ac8bba7abbbbb5c0c174b14cd1424f1664878",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/_types.h",
+      "bytes": 4964,
+      "former_git_blob": "b115ed12daab546980669bc928e56b7850bc5a90",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/eflags.h",
+      "bytes": 4000,
+      "former_git_blob": "1ac8b7268014fc428eb55e579a7743a770ff79b1",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/endian.h",
+      "bytes": 4180,
+      "former_git_blob": "34f936830a801d420f272e3012b175f991c7fdc8",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/limits.h",
+      "bytes": 5060,
+      "former_git_blob": "9bc2e5718409aa2460b035d66089ab88f4b771c9",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/locks.h",
+      "bytes": 1683,
+      "former_git_blob": "dc5239ab58ae8baa4944ebc657aa820560d83df7",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/machine_routines.h",
+      "bytes": 2171,
+      "former_git_blob": "23c4553fd0e93eec619bf7beb7748d05e07aad33",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/param.h",
+      "bytes": 6740,
+      "former_git_blob": "3c483d04a81ac02b590fec7c02437c342ae813e1",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/signal.h",
+      "bytes": 1570,
+      "former_git_blob": "1843b79e5119c837b8da0ae652aa3ca0721307da",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/i386/types.h",
+      "bytes": 6324,
+      "former_git_blob": "eec4d62d6d8aa7f7012371824f81352fea54f96a",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/assert.h",
+      "bytes": 5304,
+      "former_git_blob": "73b701baa37d1bc7f2d08d6ea58171f4c4e9d2be",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/block_hint.h",
+      "bytes": 2421,
+      "former_git_blob": "cc84276848d375361faf896db361ac25a6ce1f92",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/clock.h",
+      "bytes": 4779,
+      "former_git_blob": "d429f1aa1935a377bb0c6236c1569ebec9f54a7d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/debug.h",
+      "bytes": 17723,
+      "former_git_blob": "c6120bddc740edce31140e014a95c44fba362dbb",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/ipc_mig.h",
+      "bytes": 2614,
+      "former_git_blob": "53d8f7b94abacae0117c60af1be4d97359326589",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/kcdata.h",
+      "bytes": 49130,
+      "former_git_blob": "f00a3be8fd027cf46a406a76998602f06ec80dec",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/kern_types.h",
+      "bytes": 8233,
+      "former_git_blob": "9d32780d2804b22f3101d0b98b49d8b2ba9f601e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/lock_group.h",
+      "bytes": 2302,
+      "former_git_blob": "024092523d954ebec7803ed46a249885ff8d99b0",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/locks.h",
+      "bytes": 10095,
+      "former_git_blob": "3dbfbb15ba2329d053031d135f8651049cbed692",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/macro_help.h",
+      "bytes": 2921,
+      "former_git_blob": "03d52e5a998e4d0acf87db96c59fdf1871080a89",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/queue.h",
+      "bytes": 32654,
+      "former_git_blob": "ebb2dfa98326c98d918356c691247984fb25acd2",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/sched_prim.h",
+      "bytes": 5203,
+      "former_git_blob": "3c338726ff96ba009af261eeefea256ef966dcf5",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/task.h",
+      "bytes": 5321,
+      "former_git_blob": "3433b91676a2d3eb4f0977c0feed95c1d711522b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/thread.h",
+      "bytes": 6242,
+      "former_git_blob": "ddafde78a287d25f0815278e64097b9dd4e04e4c",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/thread_call.h",
+      "bytes": 10949,
+      "former_git_blob": "09cf94f2a28583f93c90c0dc858e9bb077e34e64",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/kern/waitq.h",
+      "bytes": 1395,
+      "former_git_blob": "2e7f092d55cf1c00d73715d9c9bff7f5e78c4da7",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/OSAtomic.h",
+      "bytes": 25322,
+      "former_git_blob": "f6f9735bd6cc60aa3b70ad34ddfde3c2b855d930",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/OSBase.h",
+      "bytes": 2724,
+      "former_git_blob": "9a34bd5198e1f920e9a52bd605886e76947aa764",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/OSByteOrder.h",
+      "bytes": 10502,
+      "former_git_blob": "d9712031e5103030390c0f0bccb88a00d017f440",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/OSDebug.h",
+      "bytes": 2503,
+      "former_git_blob": "14d65743c6ac1939bb92527b4568108da03d1f95",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/OSReturn.h",
+      "bytes": 6293,
+      "former_git_blob": "6a407e65c1ef524a15af655820f202c32900e430",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/OSTypes.h",
+      "bytes": 3388,
+      "former_git_blob": "98270d13b8b6287591ded1f66176c75fb90e20e3",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/_OSByteOrder.h",
+      "bytes": 4240,
+      "former_git_blob": "89c2714b3bae33af1d1ecdbfc1eae973dbb57442",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSArray.h",
+      "bytes": 22438,
+      "former_git_blob": "73edeb601b9ed838378294d78679cc8ab79ebd80",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSBoolean.h",
+      "bytes": 7490,
+      "former_git_blob": "67e3b840beb17ad42d9831f9f718f1c2f93288f1",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSCollection.h",
+      "bytes": 14932,
+      "former_git_blob": "f8f82f5747e5252e20e997418db4d2f0689ea172",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSCollectionIterator.h",
+      "bytes": 6341,
+      "former_git_blob": "eb57231d99ce36b9eaa5b8eaff62509c03e39ff7",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSContainers.h",
+      "bytes": 1947,
+      "former_git_blob": "f3e07940ef634cd78f0daaafb7aa52b56daa0468",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSData.h",
+      "bytes": 21355,
+      "former_git_blob": "4e99282936cf93a8ed796d795c1416de5dceebcb",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSDictionary.h",
+      "bytes": 30908,
+      "former_git_blob": "651938aac08aa537fa8d2f557269ecab1ed0d2ed",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSIterator.h",
+      "bytes": 4148,
+      "former_git_blob": "a9c049b8721a83398ba08d2681b7e011edc51d0f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSMetaClass.h",
+      "bytes": 71194,
+      "former_git_blob": "29da4ed9c82e896fc5be3cd4d965207f4ad94a08",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSNumber.h",
+      "bytes": 12206,
+      "former_git_blob": "34a9472d57fe093741e81c6d9cb50863539de02b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSObject.h",
+      "bytes": 14473,
+      "former_git_blob": "ff89e38e2baad5f37c092a2a51d16eb2a3db586f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSOrderedSet.h",
+      "bytes": 24257,
+      "former_git_blob": "dc1a61d20a143c211b8a0a11fb65801ee59c1207",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSPtr.h",
+      "bytes": 2474,
+      "former_git_blob": "a3042c950889e37e106871b9611475b3a0a37acd",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSSerialize.h",
+      "bytes": 10101,
+      "former_git_blob": "c99c1e9147e031d4a454112a461ce020ccfe470f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSSet.h",
+      "bytes": 24191,
+      "former_git_blob": "9c7718807a0e7b8b7e9501a2cd8af3ebb7deb370",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSString.h",
+      "bytes": 12928,
+      "former_git_blob": "a5b384addd5c55fcc497897616ef8fdd16fc1631",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSSymbol.h",
+      "bytes": 12386,
+      "former_git_blob": "418d66ed8844bc941071d65b6c5793076d8de7d0",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/c++/OSUnserialize.h",
+      "bytes": 3752,
+      "former_git_blob": "7545bd08c28db3b185f0ad8ac037da6fbca005c8",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/copyio.h",
+      "bytes": 2523,
+      "former_git_blob": "fc782cf05be0debf11a09967df909e30460dd084",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/crc.h",
+      "bytes": 1611,
+      "former_git_blob": "f34eab1473455fdb777c8de4f45c98c9fdf21338",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/i386/OSByteOrder.h",
+      "bytes": 2844,
+      "former_git_blob": "84c632bb521ac4c787183d71aede0fb8cfdb8d28",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/i386/_OSByteOrder.h",
+      "bytes": 2704,
+      "former_git_blob": "e95c3975d46035313c3928d467613da48ff32483",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/libkern.h",
+      "bytes": 7414,
+      "former_git_blob": "c4347d013e40ac40c721de03b6f8f6499b9dff25",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/libkern/locks.h",
+      "bytes": 1492,
+      "former_git_blob": "cde5b13939d598a796f0e142502cb006bf3068f4",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach-o/loader.h",
+      "bytes": 71984,
+      "former_git_blob": "b40dba1c791d3878af17c1d020b05b1e9af0e2a8",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/boolean.h",
+      "bytes": 2823,
+      "former_git_blob": "6ef6d4bcd578cd5211e881e337cde6a6400e8395",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/clock.h",
+      "bytes": 6105,
+      "former_git_blob": "81e90eea3bbe632a6bb4f0b96bb8198d8556558b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/clock_priv.h",
+      "bytes": 5163,
+      "former_git_blob": "ec6a65840d967e5a5178755378138b6e80764423",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/clock_reply_server.h",
+      "bytes": 4475,
+      "former_git_blob": "f74b3f9b113b5c83b13b9758520b851b19357718",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/clock_types.h",
+      "bytes": 5469,
+      "former_git_blob": "9b3d49a94b7847f3442d3b266df535166cd3370e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/dyld_kernel.h",
+      "bytes": 2623,
+      "former_git_blob": "b28e45f1996ba16062a693653dc61ef95251dd0c",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/error.h",
+      "bytes": 4181,
+      "former_git_blob": "50c77b9cdad55080858899a4336c78f2c1eb5534",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/exc_server.h",
+      "bytes": 7545,
+      "former_git_blob": "5745a348941c1cc6c95ccd926ee0e1c02e41a048",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/exception_types.h",
+      "bytes": 7887,
+      "former_git_blob": "ccbcf0bb42b636077162eb4d23bdd153c203f579",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/host_info.h",
+      "bytes": 10486,
+      "former_git_blob": "648d25ca796675c7d21e656a875bede81dd72289",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/host_notify.h",
+      "bytes": 1672,
+      "former_git_blob": "cda654bf4c33866c55262dfd99b1324d0ad6413d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/host_priv.h",
+      "bytes": 28317,
+      "former_git_blob": "33d87f2f2318ddce5f09b05c0810517492df1b16",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/host_security.h",
+      "bytes": 6216,
+      "former_git_blob": "a7928db8efdb482ea0bbd22d5140cedab08e7b62",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/host_special_ports.h",
+      "bytes": 11841,
+      "former_git_blob": "d09b44b6b624b9fe1dcf928953ddd0819390130d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/_structs.h",
+      "bytes": 41447,
+      "former_git_blob": "c9cc8992cf26c33f5fd9038981785f84e5270723",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/boolean.h",
+      "bytes": 2590,
+      "former_git_blob": "189bccfe66752db2c94be8f89116423033b020cf",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/exception.h",
+      "bytes": 4730,
+      "former_git_blob": "44b5272d30ea60792e215896663cc90ef95b4308",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/fp_reg.h",
+      "bytes": 5268,
+      "former_git_blob": "3593705935d99f4e8afa49be65033f1b069d5c7f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/kern_return.h",
+      "bytes": 2735,
+      "former_git_blob": "5caefe8a6f937390584268ff7b0116171ef3f938",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/processor_info.h",
+      "bytes": 1561,
+      "former_git_blob": "a1930895ec15be2e773f99da5ed6b105eb038708",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/thread_state.h",
+      "bytes": 1714,
+      "former_git_blob": "759489dcf7bc4f492e13a931e2c3fc26488ca07a",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/thread_status.h",
+      "bytes": 11976,
+      "former_git_blob": "105fe352df7e04da320246ce46db4a4d7e9d56e0",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/vm_param.h",
+      "bytes": 6513,
+      "former_git_blob": "fc37cd1d805c32be7fa69f15d227e3e312d12618",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/i386/vm_types.h",
+      "bytes": 4873,
+      "former_git_blob": "f75fd05a919a2ac2814d887b3f1143577293f836",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/kern_return.h",
+      "bytes": 9620,
+      "former_git_blob": "cbc29d937418d6716a04b7b9b3944649886e8500",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/kmod.h",
+      "bytes": 6533,
+      "former_git_blob": "d23086b52f800e4ab96ec8d34d684cbaa39ee480",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/lock_set.h",
+      "bytes": 7997,
+      "former_git_blob": "e4dcf8a829aaaadb88f2eb654137df7e56264bbb",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mach_exc_server.h",
+      "bytes": 7824,
+      "former_git_blob": "f7d36aa796154f8e451c290b0286554421528d91",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mach_host.h",
+      "bytes": 33551,
+      "former_git_blob": "fba930b71087ae782ae45d8f72e9cb0b14130d6e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mach_interface.h",
+      "bytes": 1918,
+      "former_git_blob": "418661a60a9f147e3b4735f890aef60ffc1dc041",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mach_port.h",
+      "bytes": 43669,
+      "former_git_blob": "844c347e3917d1d36230188923fc925cbeae9165",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mach_time.h",
+      "bytes": 2360,
+      "former_git_blob": "79f2ca49f1785ece416471a70d6dd82a8c4196f8",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mach_types.h",
+      "bytes": 10086,
+      "former_git_blob": "3d7d9629a451e4098061d5d7de52010179f938bf",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mach_voucher_types.h",
+      "bytes": 10421,
+      "former_git_blob": "73ae77eafda1e379c876779dcd75c7e413f41967",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine.h",
+      "bytes": 15744,
+      "former_git_blob": "a209623264446a33a1186abe7171a3dbc9cdc23b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine/_structs.h",
+      "bytes": 1555,
+      "former_git_blob": "e0bdc10828dbf88d0e0677b90dc5a398df7887a3",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine/boolean.h",
+      "bytes": 1556,
+      "former_git_blob": "6423078b8bf98ed633e24986f72c8730da56eba4",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine/exception.h",
+      "bytes": 1564,
+      "former_git_blob": "5a85bd37f3035a3f66ff0db374b3cd1b61cc1156",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine/kern_return.h",
+      "bytes": 1572,
+      "former_git_blob": "276656cbc54da0bba272e945d0d70ecd34298703",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine/processor_info.h",
+      "bytes": 1584,
+      "former_git_blob": "da865d7fc5c9a7c7f6e73db0e32716e79945b931",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine/thread_state.h",
+      "bytes": 1576,
+      "former_git_blob": "7dbfecefc3d787788545e4ce75b9b2cdb0aceafa",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine/thread_status.h",
+      "bytes": 1580,
+      "former_git_blob": "1c389658b03dff4b7a19145513c60b3b8d9b1959",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine/vm_param.h",
+      "bytes": 1560,
+      "former_git_blob": "08f4ac5fc91f0ce5def98b57ffb4fe8dc043d468",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/machine/vm_types.h",
+      "bytes": 1560,
+      "former_git_blob": "66cbebfda9a105b013a20eaa8b701b558311bc30",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/memory_object_types.h",
+      "bytes": 18279,
+      "former_git_blob": "e8a385886d69ce6bd7e0ee4b0d3241092c5c717a",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/message.h",
+      "bytes": 33926,
+      "former_git_blob": "6faddad06832deb5a65db4b2442be405d391aa67",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mig.h",
+      "bytes": 6329,
+      "former_git_blob": "066ffa75b4848265709eef63d6135b1703659cbd",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mig_errors.h",
+      "bytes": 4614,
+      "former_git_blob": "418a05da3a885147a7c805edcc45cf183b7f96c7",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/mig_strncpy_zerofill_support.h",
+      "bytes": 1750,
+      "former_git_blob": "92d0ff8e445c02b88258f41f9eb7d0c13b4b94f5",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/ndr.h",
+      "bytes": 6775,
+      "former_git_blob": "61c00ff1d3ccebda9d7e2908f594ab24fd1eeb52",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/notify.h",
+      "bytes": 5121,
+      "former_git_blob": "5737dbc9defa2d1d61eac28996c22865add9b4a3",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/notify_server.h",
+      "bytes": 7985,
+      "former_git_blob": "996ef9ed4f86859c7c853505f178807d6a04701f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/policy.h",
+      "bytes": 7826,
+      "former_git_blob": "836b95f7471c6ac7be6314a1d7433b7543fcc2cb",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/port.h",
+      "bytes": 18406,
+      "former_git_blob": "894432bd174be272717fa54eac9f37d94f562752",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/processor.h",
+      "bytes": 8897,
+      "former_git_blob": "a1b9c3ba565eb1d0803d7839af6b884613ba7450",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/processor_info.h",
+      "bytes": 6001,
+      "former_git_blob": "85537607993745a98033ce267159c88bdd0fa598",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/processor_set.h",
+      "bytes": 13616,
+      "former_git_blob": "c306155ff2b1a5523108bd42f617a896f85f2c74",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/semaphore.h",
+      "bytes": 2517,
+      "former_git_blob": "a4d7e5a244787500be1437052b460a05b7645a0a",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/std_types.h",
+      "bytes": 2741,
+      "former_git_blob": "5815302d424fa4f1a955ebcc95ff2aaafb3a1df0",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/sync_policy.h",
+      "bytes": 1857,
+      "former_git_blob": "ff487f6a80497fd9df66725a43de45c8308be8bb",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/task.h",
+      "bytes": 59206,
+      "former_git_blob": "e6e4099920afb4b25668b9112dbf790a7484ee23",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/task_info.h",
+      "bytes": 19507,
+      "former_git_blob": "86cfdb3492d541302dd7866402bf9c5bd9942ffc",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/task_inspect.h",
+      "bytes": 2006,
+      "former_git_blob": "b13310f75e1cd4c2d5a8e0441d3ae550585751e4",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/task_policy.h",
+      "bytes": 7176,
+      "former_git_blob": "04970a5b636a9ca8fe249c7462b03f06a0418288",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/task_special_ports.h",
+      "bytes": 4855,
+      "former_git_blob": "ded90941a442efe8b9be648cbc0aa13bb85558f5",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/thread_act.h",
+      "bytes": 31224,
+      "former_git_blob": "237eff66b7d12afca09a0e6d786f9c32dc40d752",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/thread_info.h",
+      "bytes": 8114,
+      "former_git_blob": "c31a27b0242b8b8a70ecc9459fa4bbad23811aa6",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/thread_policy.h",
+      "bytes": 9027,
+      "former_git_blob": "d5c8c1bafabd9ba0dc5183e1754194778c990889",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/thread_special_ports.h",
+      "bytes": 3175,
+      "former_git_blob": "02199835a4d2504c392c5b8a4f76fcf26cc8d6d7",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/thread_status.h",
+      "bytes": 3671,
+      "former_git_blob": "a91b936ebade78aae44ee2e826661685d59dfef9",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/time_value.h",
+      "bytes": 3570,
+      "former_git_blob": "8cfd37d74051c8139046081841ae38a7421393d7",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_attributes.h",
+      "bytes": 3812,
+      "former_git_blob": "bac0993cb32d23a7d613d0f1293474ef19e4daac",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_behavior.h",
+      "bytes": 3046,
+      "former_git_blob": "727980d51e3063b48f8e5c0e36b3a7f4bd0de247",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_inherit.h",
+      "bytes": 3254,
+      "former_git_blob": "528d6917985e719e0d27a591968f2bae0ec8aa73",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_map.h",
+      "bytes": 32459,
+      "former_git_blob": "7fbe5be3d2ccf9b2a17db666a7ea7e6a9f0c6f1d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_param.h",
+      "bytes": 9560,
+      "former_git_blob": "f0fe710a2b1a87867d799738da57f2e1cd3711bc",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_prot.h",
+      "bytes": 5294,
+      "former_git_blob": "8914da2372dd972e5e60c58dabfa8b2c399bcbf2",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_purgable.h",
+      "bytes": 7241,
+      "former_git_blob": "80ea756d9d63c4e1800c4f7da94b2d35ea413061",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_region.h",
+      "bytes": 13538,
+      "former_git_blob": "f6f371fa443568135d007d1d763d70edd0809f60",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_statistics.h",
+      "bytes": 18724,
+      "former_git_blob": "eb172f77f08ea0d22d9d9a5f00111d2bbc213061",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_sync.h",
+      "bytes": 3047,
+      "former_git_blob": "8dccb9c2c9a295d233ba5d8ea56211aebde9c371",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach/vm_types.h",
+      "bytes": 3206,
+      "former_git_blob": "8cb982cedb9d8e9b1695093a0d377020fde2bdea",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach_debug/hash_info.h",
+      "bytes": 2844,
+      "former_git_blob": "ba4bd39e8531d4cdc677078ea84f5be5b5ae59a0",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach_debug/ipc_info.h",
+      "bytes": 4466,
+      "former_git_blob": "520830894a95b65f8a67cc268eec5e077716b5a1",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach_debug/lockgroup_info.h",
+      "bytes": 2681,
+      "former_git_blob": "ee744bb5763ddd1cdb7a65edaf3c651cf652e947",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach_debug/mach_debug_types.h",
+      "bytes": 3391,
+      "former_git_blob": "8781b108e7f4e733853bf20a546476f28aea5be3",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach_debug/page_info.h",
+      "bytes": 2577,
+      "former_git_blob": "b0b5db38726ae83ce7858794b95f6488611261bc",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach_debug/vm_info.h",
+      "bytes": 6030,
+      "former_git_blob": "8e2eb5f0591b8185580cc4bf07dc1d5808bc2e8b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/mach_debug/zone_info.h",
+      "bytes": 7423,
+      "former_git_blob": "1022eca68c662a889004b6b032357f4de62c1ecb",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/machine/_mcontext.h",
+      "bytes": 1447,
+      "former_git_blob": "27ac45190e48314ae8448f7c2e413b6eee8927e4",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/machine/_types.h",
+      "bytes": 1543,
+      "former_git_blob": "2873a84a85a6f20302c59c99161e10d671d1862f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/machine/endian.h",
+      "bytes": 1609,
+      "former_git_blob": "4bbc8c4df898ddc1777161fc0cae593d8baa799e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/machine/limits.h",
+      "bytes": 340,
+      "former_git_blob": "bfe42ba6496b336e1a98dd9aaa6e2fdcff1613a2",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/machine/locks.h",
+      "bytes": 1528,
+      "former_git_blob": "21cd88617b827787e470c8d5dbb470bee62fde58",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/machine/machine_routines.h",
+      "bytes": 1568,
+      "former_git_blob": "304a5ff0e60c277172d2b00de09dc04bf86c1550",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/machine/param.h",
+      "bytes": 1605,
+      "former_git_blob": "10f8f6332e061b78b10dbde92c0e0588af6b580f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/machine/signal.h",
+      "bytes": 1543,
+      "former_git_blob": "def4d744b76b14e49f307884c6f6b4756f77247e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/machine/types.h",
+      "bytes": 1605,
+      "former_git_blob": "a991f733e5fa428666b2b7075ab1c97717fbb096",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/os/base.h",
+      "bytes": 10894,
+      "former_git_blob": "ab4b437397e70209c09689282d4df49c9fd40722",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/os/cpp_util.h",
+      "bytes": 1157,
+      "former_git_blob": "dc7236bff098212b1fe7a64b9568e119c97acb16",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/os/overflow.h",
+      "bytes": 4137,
+      "former_git_blob": "f00a6024fe37a803a803f4310449f2ffe0367256",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/os/smart_ptr.h",
+      "bytes": 10592,
+      "former_git_blob": "5f89c7fec4a0f711412d5e9b81d1bca8fae69be5",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/pexpert/boot.h",
+      "bytes": 1446,
+      "former_git_blob": "2966d1f88ef3a0ed92e0b7a70e0ff2825647f6ea",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/pexpert/i386/boot.h",
+      "bytes": 6963,
+      "former_git_blob": "0476e8d333f3182916c337e6d884d29b926a0072",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/pexpert/machine/boot.h",
+      "bytes": 1552,
+      "former_git_blob": "fcb6d5b8a9cfaaabf118e4f1df93ec1f4a6b2673",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/pexpert/pexpert.h",
+      "bytes": 8692,
+      "former_git_blob": "3d31fa937391630d8d8301d9081d18d9c53e0e32",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/ptrauth.h",
+      "bytes": 15870,
+      "former_git_blob": "e7d7dfd9b0c110f6c127f4f32f4b60213807d097",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/stdarg.h",
+      "bytes": 2064,
+      "former_git_blob": "2957bf058ea8ff35fc275df0857aaaf3a5c85789",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/stdatomic.h",
+      "bytes": 7609,
+      "former_git_blob": "73105214769c119d2120a8c4f37f2944d5f808b2",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/stdbool.h",
+      "bytes": 1752,
+      "former_git_blob": "be545ce1a1ad51fa276ed32ad8991599a5cef207",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/stddef.h",
+      "bytes": 2195,
+      "former_git_blob": "9678b998fa4d9828b7464b522f4a7ab8f8dbf626",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/stdint.h",
+      "bytes": 6100,
+      "former_git_blob": "38385154338e6574f78dfa1663e4e974988229f2",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/string.h",
+      "bytes": 5972,
+      "former_git_blob": "02078f1e81614e16e33ae80cd93558b8f2a3a9be",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_endian.h",
+      "bytes": 6138,
+      "former_git_blob": "f297332cccefbfec0880aec34e6907850f14428e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types.h",
+      "bytes": 3888,
+      "former_git_blob": "4b13dca690e5d3246a58f27b15170f49e48390d9",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_blkcnt_t.h",
+      "bytes": 1476,
+      "former_git_blob": "9d4d1ee883ca61db48051fddd4004a674ba01872",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_blksize_t.h",
+      "bytes": 1482,
+      "former_git_blob": "82931f7bfa103d69b8dc6eda81ce0aab7004e654",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_caddr_t.h",
+      "bytes": 1409,
+      "former_git_blob": "159e186d39fd097b3dfeb88cbbee90810c55742b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_clock_t.h",
+      "bytes": 1472,
+      "former_git_blob": "991d2cd5289a9e7a553cb046c7d036df008419ae",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_dev_t.h",
+      "bytes": 1481,
+      "former_git_blob": "be5c73ee50adc40a85692e212dbf3eaa640bb3d7",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_errno_t.h",
+      "bytes": 1422,
+      "former_git_blob": "557282a2d371dad35aebc7a0c86f5799f0eb4f5e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fd_clr.h",
+      "bytes": 1406,
+      "former_git_blob": "eeb65b362738000d0bac829eabc7496ed2b2d8fb",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fd_copy.h",
+      "bytes": 1409,
+      "former_git_blob": "d0e9c1ec9aaa790bf2a487b42efdd9fbac6e3670",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fd_def.h",
+      "bytes": 3488,
+      "former_git_blob": "b33fcd4b3433bb1377a9c91f61f27a2f1c387575",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fd_isset.h",
+      "bytes": 1412,
+      "former_git_blob": "e3b3d98561128d98370da7bbf174f23fccad385f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fd_set.h",
+      "bytes": 1406,
+      "former_git_blob": "67f4fa4df33d728dba24047b0217b22153a14bde",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fd_setsize.h",
+      "bytes": 1412,
+      "former_git_blob": "c5c3ec9d8f756b18e9b7d3975e55555afa8c7697",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fd_zero.h",
+      "bytes": 1406,
+      "former_git_blob": "8363df3bd729507b2800d1691df7d38d06b59091",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fsblkcnt_t.h",
+      "bytes": 1492,
+      "former_git_blob": "a80d02f671c9c5c2e63c140eb46523333eaf9723",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fsfilcnt_t.h",
+      "bytes": 1492,
+      "former_git_blob": "be5e9b4aba358cc0e9323af98ec029a008343edc",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fsid_t.h",
+      "bytes": 1494,
+      "former_git_blob": "d4e70f29974703d03b54381ec744a702d33788ad",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_fsobj_id_t.h",
+      "bytes": 1528,
+      "former_git_blob": "a396cdff9ef00feb587f838814a39df3984e432c",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_gid_t.h",
+      "bytes": 1438,
+      "former_git_blob": "ebf497068955d30b6a8f68986c2bf3de7eff0434",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_guid_t.h",
+      "bytes": 1642,
+      "former_git_blob": "df29f9ca3938db6e4c28f522105c0952021d1a70",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_id_t.h",
+      "bytes": 1494,
+      "former_git_blob": "9af9610a2762f949855b74ddf8e47f22261259de",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_in_addr_t.h",
+      "bytes": 1508,
+      "former_git_blob": "edcf66e507d2cc8b30414b52e5c0c1d5be06633b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_in_port_t.h",
+      "bytes": 1474,
+      "former_git_blob": "8b102566c9057ea99a4d7cab4e64a39d6d8c332b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_ino64_t.h",
+      "bytes": 1502,
+      "former_git_blob": "c142b1baec971edf0b2d574683fd8522ef861e7b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_ino_t.h",
+      "bytes": 1488,
+      "former_git_blob": "2a693ddbfdc29fdac4197a04d1e008e6e1df5d8d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_int16_t.h",
+      "bytes": 1417,
+      "former_git_blob": "3bf3da06816f0f236fc9df2ccdcce3b8bde46138",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_int32_t.h",
+      "bytes": 1417,
+      "former_git_blob": "9b1d72ba7490896f66b25c19b56926786846ac0b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_int64_t.h",
+      "bytes": 1417,
+      "former_git_blob": "4f3e7de38a6bfb8410a8ef137a9e03558625edc9",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_int8_t.h",
+      "bytes": 1413,
+      "former_git_blob": "9176298a5fe7cd913657caf2a25e590895c17db1",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_intptr_t.h",
+      "bytes": 1478,
+      "former_git_blob": "0f494b9e5c2f37d781322063d14452880c396918",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_iovec_t.h",
+      "bytes": 1601,
+      "former_git_blob": "f89c7306f2000b99c9ba7427003cae75b71ea87f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_key_t.h",
+      "bytes": 1489,
+      "former_git_blob": "ec093d7699df78050106b152808569898d6a6e61",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_mode_t.h",
+      "bytes": 1465,
+      "former_git_blob": "36f8d2b324a485cda50cf0ccc6c029dbea3a68e7",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_nlink_t.h",
+      "bytes": 1483,
+      "former_git_blob": "c3f83365ffc2aef85e9b92f1df3121ca6a7d4916",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_null.h",
+      "bytes": 1429,
+      "former_git_blob": "9c21571ea479c7bae1272b105aaecb6977287542",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_off_t.h",
+      "bytes": 1460,
+      "former_git_blob": "bdc3d5e3835ba75497f9ad8e62b1915b92127bc3",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_offsetof.h",
+      "bytes": 1418,
+      "former_git_blob": "fa831a51101b7998b043a801d00e11ad0dc46df3",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_os_inline.h",
+      "bytes": 1533,
+      "former_git_blob": "fd68cff47a57f2cfef94db5e7b4653c01b1f5e6e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_pid_t.h",
+      "bytes": 1458,
+      "former_git_blob": "994f84e87db780b812a19c046992f507a4d6fdbf",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_rsize_t.h",
+      "bytes": 1471,
+      "former_git_blob": "6aa2f6b320f2e940838ad2ae6501acb53a092955",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_sigaltstack.h",
+      "bytes": 1992,
+      "former_git_blob": "8c343058423ebdc178fb0006f0bb1f5f4075ba0b",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_sigset_t.h",
+      "bytes": 1483,
+      "former_git_blob": "51844dddbb0ed1c217d6a8878ac435c7790744e7",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_size_t.h",
+      "bytes": 1468,
+      "former_git_blob": "a14a8885fa6c4ae0141158fd40af6777ae15f747",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_ssize_t.h",
+      "bytes": 1473,
+      "former_git_blob": "056607814d2f52126f84970e880d742545d0474f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_suseconds_t.h",
+      "bytes": 1490,
+      "former_git_blob": "3980dfedf5cffff046de282ef5c8d7710e49f6dc",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_time_t.h",
+      "bytes": 1468,
+      "former_git_blob": "2a91ef225a65a99891cb3b0d1cc1013fe3dbe22d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_timespec.h",
+      "bytes": 1552,
+      "former_git_blob": "82cc723ec604ab0dddd06c8c88cf22b6c5387e77",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_timeval.h",
+      "bytes": 1667,
+      "former_git_blob": "1b9a000a6be78efe2f68b326051010994af8cdb2",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_timeval64.h",
+      "bytes": 1590,
+      "former_git_blob": "2eb3c434fb3f249a6e79f577953d8161918efcd4",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_u_char.h",
+      "bytes": 1405,
+      "former_git_blob": "b6add3feb3b9cc37601695ea611ed23ae7764cba",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_u_int.h",
+      "bytes": 1401,
+      "former_git_blob": "161b3baf14192e3b90c355409581d89dd83f1457",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_u_int16_t.h",
+      "bytes": 1433,
+      "former_git_blob": "5a01fc450b5695853cc26744c63f820dcc73ca16",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_u_int32_t.h",
+      "bytes": 1425,
+      "former_git_blob": "4f01b22bd2b12665ae3dd5be0c6a03a33aefb218",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_u_int64_t.h",
+      "bytes": 1425,
+      "former_git_blob": "bd866cbc2a1bda9ae60a25c74fdbb3c44f9597b4",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_u_int8_t.h",
+      "bytes": 1421,
+      "former_git_blob": "ac9bf77111116f226c4aaab2916d1139a1a963b3",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_u_short.h",
+      "bytes": 1409,
+      "former_git_blob": "58816d3576a9bee9d8a4523bcdcce021a1f04c79",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_ucontext.h",
+      "bytes": 2403,
+      "former_git_blob": "65184e44e4b9401d3863119ba76dbf66792c61ce",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_uid_t.h",
+      "bytes": 1458,
+      "former_git_blob": "a9769db30db26c48c8a3b157fcc5127bb1721df2",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_uintptr_t.h",
+      "bytes": 1430,
+      "former_git_blob": "c22d02b1ccbbebb6dca0b3755b99c904ba206e51",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_useconds_t.h",
+      "bytes": 1484,
+      "former_git_blob": "1b020a3bd2b306010e208db0cb5ed26dcfd01685",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_user32_itimerval.h",
+      "bytes": 1619,
+      "former_git_blob": "31ae046277952d68ccbe478c69d8c0d33f827b48",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_user32_timespec.h",
+      "bytes": 1580,
+      "former_git_blob": "78b2d9694aaf25fa46a264f1be30b64d39c14efb",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_user32_timeval.h",
+      "bytes": 1601,
+      "former_git_blob": "ef090986ac24badab271320af701c23b91bb203d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_user64_itimerval.h",
+      "bytes": 1621,
+      "former_git_blob": "5d40eb76df57f420273a1b000874d621b74b96ca",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_user64_timespec.h",
+      "bytes": 1580,
+      "former_git_blob": "b9a30260d53db81e4e2bdd1abd880c751c53f89c",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_user64_timeval.h",
+      "bytes": 1601,
+      "former_git_blob": "e9fcb8a5910fdb86451a188e09c2e6450ce1095e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_user_timespec.h",
+      "bytes": 1737,
+      "former_git_blob": "5825824160badac2b58d141bd6dff873733ef7f3",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_user_timeval.h",
+      "bytes": 1593,
+      "former_git_blob": "33fb9b8bd59bb2cd324647cfbc988c57a4d275e8",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/_types/_uuid_t.h",
+      "bytes": 1456,
+      "former_git_blob": "66e7da794913c541476cf4aaafb8dd87f5882100",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/appleapiopts.h",
+      "bytes": 2065,
+      "former_git_blob": "92e9fd6919bbc97d4923d15a5c36015d050b8193",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/buf.h",
+      "bytes": 48280,
+      "former_git_blob": "2ba1a4991dd198a62bad63d5facdb7fc195892ad",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/cdefs.h",
+      "bytes": 30143,
+      "former_git_blob": "273962f09aae521cb5170bb77baa5aada57f69cf",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/errno.h",
+      "bytes": 12375,
+      "former_git_blob": "d142ca994e0ec29f2ed0f0aea10cdd4bef7223c5",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/event.h",
+      "bytes": 17115,
+      "former_git_blob": "be849574675ff6a2c439ef15a5507d142a961509",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/kernel_types.h",
+      "bytes": 3783,
+      "former_git_blob": "c7bc8a8fe482841815eff5d0ad3435cb96f8580f",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/lock.h",
+      "bytes": 3638,
+      "former_git_blob": "5bff0f0baeb3eaa8905386906183d41ac3ff0d63",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/param.h",
+      "bytes": 10832,
+      "former_git_blob": "50dc35c8f7ce6fa4d3f75f581908f9f19301aff8",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/proc.h",
+      "bytes": 8915,
+      "former_git_blob": "cb759648a2d9132a81f5bbf6daa3e3ef5f8de67e",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/queue.h",
+      "bytes": 42618,
+      "former_git_blob": "4ae79ffc2392bb9115014e7b1c05a6e9fb9ba8d1",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/resource.h",
+      "bytes": 17699,
+      "former_git_blob": "009d360d44d7ee75b02606f4cca71f26c1432622",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/select.h",
+      "bytes": 5055,
+      "former_git_blob": "913bfff389620924c153e1345544245a5ee46417",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/signal.h",
+      "bytes": 16274,
+      "former_git_blob": "e64964a4e880b63aa1d35b16bae2df747d554a80",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/syslimits.h",
+      "bytes": 6013,
+      "former_git_blob": "28424700fab815e94864cf5a9c79209a976b5b32",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/time.h",
+      "bytes": 8827,
+      "former_git_blob": "34c5f69e9ddb9d5afe3e81e31a5cbf545b0ec0a9",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/types.h",
+      "bytes": 8230,
+      "former_git_blob": "448c2cec34dc3a3656344d05da508f6a4cc32016",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/ucred.h",
+      "bytes": 6688,
+      "former_git_blob": "0da4baad26fe0c194ba393ffc0ee963863784a4a",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/uio.h",
+      "bytes": 8972,
+      "former_git_blob": "b818e419c33bab3a6ef3f36dec0b9dfc13b88d12",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/vnode.h",
+      "bytes": 82202,
+      "former_git_blob": "217716dc2bd75e7375d45d062c874d7d289098ec",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/sys/vnode_if.h",
+      "bytes": 59001,
+      "former_git_blob": "2e8a8137eb0378553d7e27e0527de17fd6f87c1d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/uuid/uuid.h",
+      "bytes": 2756,
+      "former_git_blob": "28f231f8b4f54963d5cabb40eab84b577809da1d",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/MacKernelSDK/Headers/vm/vm_kern.h",
+      "bytes": 3221,
+      "former_git_blob": "472a75e81025af7a3a4ac8fad08ae653b1922c13",
+      "prepared_dependency": "MacKernelSDK"
+    },
+    {
+      "path": "tools/kernel-fixes/vendor/XNU/osfmk/vm/vm_shared_region.c",
+      "bytes": 129721,
+      "former_git_blob": "0b688296aed75ec523d005cf20f5bccae9d18e3c",
+      "prepared_dependency": "xnu"
+    },
+    {
+      "path": "tools/recovery-spikes/README.md",
+      "bytes": 8866,
+      "former_git_blob": "87a28f9f662efa060b499e7cbc48e4c5734a6a4f",
+      "prepared_dependency": "hao-patcher-documentation",
+      "replacement_url": "https://github.com/lythka/hao-patcher/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/tools/recovery-spikes/README.md"
+    },
+    {
+      "path": "tools/shared-cache/vendor/frida-gum/gumx86relocator.h",
+      "bytes": 2172,
+      "former_git_blob": "da0c3a5c4a029300b94d5ae1a64dd7a62f45f57e",
+      "prepared_dependency": "frida-gum"
+    },
+    {
+      "path": "tools/shared-cache/vendor/swift-remote-mirror/MemoryReaderInterface.h",
+      "bytes": 5427,
+      "former_git_blob": "f8fb89067c52293e8af7d18077e5ca2d7b33e78d",
+      "prepared_dependency": "swift-remote-mirror"
+    },
+    {
+      "path": "tools/shared-cache/vendor/swift-remote-mirror/Platform.h",
+      "bytes": 1609,
+      "former_git_blob": "eb666c3506159e1e3f277e825cacb037e8a1ea6c",
+      "prepared_dependency": "swift-remote-mirror"
+    },
+    {
+      "path": "tools/shared-cache/vendor/swift-remote-mirror/SwiftRemoteMirror.h",
+      "bytes": 22221,
+      "former_git_blob": "0513d9348d2b65560fcd9c2df38dcfa9c25ff630",
+      "prepared_dependency": "swift-remote-mirror"
+    },
+    {
+      "path": "tools/shared-cache/vendor/swift-remote-mirror/SwiftRemoteMirrorTypes.h",
+      "bytes": 9396,
+      "former_git_blob": "d634e20b9d0ce09f004d6a2d7fe8e953a4897966",
+      "prepared_dependency": "swift-remote-mirror"
+    }
+  ],
+  "removed_path_count": 429,
+  "removed_tree_bytes": 11646934,
+  "bytes_semantics": "Former file content summed per removed Git path; not a git clone-size estimate and not history rewriting.",
+  "by_dependency": {
+    "hao-runtime-e0422273": {
+      "files": 10,
+      "bytes": 3622373
+    },
+    "hao-runtime-f3abab48": {
+      "files": 10,
+      "bytes": 3605176
+    },
+    "fat-exfat": {
+      "files": 10,
+      "bytes": 10453
+    },
+    "identity-base": {
+      "files": 6,
+      "bytes": 157452
+    },
+    "rich": {
+      "files": 79,
+      "bytes": 930330
+    },
+    "Lilu": {
+      "files": 4,
+      "bytes": 42004
+    },
+    "MacKernelSDK": {
+      "files": 301,
+      "bytes": 3093894
+    },
+    "xnu": {
+      "files": 1,
+      "bytes": 129721
+    },
+    "frida-gum": {
+      "files": 1,
+      "bytes": 2172
+    },
+    "swift-remote-mirror": {
+      "files": 4,
+      "bytes": 38653
+    },
+    "hao-patcher-documentation": {
+      "files": 3,
+      "bytes": 14706
+    }
+  },
+  "retained_upstream_integration": {
+    "comparison": "All baseline tracked Git blobs compared against the official HAO Patcher eb2beab7 tree. Same-path entries match blob, size and mode. Cross-path matches are leads, not proof of interchangeability.",
+    "official_tree": "https://github.com/lythka/hao-patcher/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+    "same_path_unchanged_pending": 376,
+    "same_path_by_directory": {
+      ".gitattributes": 1,
+      ".github": 1,
+      "LICENSE": 1,
+      "SECURITY.md": 1,
+      "docs": 11,
+      "packs": 10,
+      "patches": 155,
+      "pipeline": 131,
+      "tools": 65
+    },
+    "crosspath_identity_leads": 540,
+    "crosspath_by_directory": {
+      "cache": 129,
+      "golden-gate": 22,
+      "patches": 39,
+      "pipeline": 8,
+      "tools": 342
+    },
+    "same_path_paths": [
+      ".gitattributes",
+      ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "LICENSE",
+      "SECURITY.md",
+      "docs/images/desktop-intel.jpg",
+      "docs/images/gallery/about-this-mac.jpg",
+      "docs/images/gallery/maps-3d-buildings.jpg",
+      "docs/images/gallery/safari-apple.jpg",
+      "docs/images/gallery/safari-webgpu.jpg",
+      "docs/images/gallery/safari-youtube.jpg",
+      "docs/images/gallery/scenekit.jpg",
+      "docs/images/gallery/weather-air-quality-map.jpg",
+      "docs/images/gallery/weather-temperature-map.jpg",
+      "docs/images/gallery/weather-wind-map.jpg",
+      "docs/images/gallery/weather.jpg",
+      "packs/audio-modern.json",
+      "packs/base.json",
+      "packs/dev.json",
+      "packs/generic.json",
+      "packs/intel-hd4000.json",
+      "packs/mbp92.json",
+      "packs/metal-3802-extras.json",
+      "packs/metal-3802.json",
+      "packs/os-extras.json",
+      "packs/wifi-broadcom-modern.json",
+      "patches/darwin27-kernel/edits/boot-kc.json",
+      "patches/darwin27-kernel/edits/system-kc.json",
+      "patches/darwin27-kernel/src/kc-hook.sh",
+      "patches/darwin27-kernel/src/kmutil_builder.py",
+      "patches/darwin27-kernel/src/members.py",
+      "patches/darwin27-kernel/tests/test_kmutil_builder.py",
+      "patches/dev-access/src/dev.hao.screensharing.plist",
+      "patches/dev-access/src/local.testssh.plist",
+      "patches/dev-access/src/sshd_config",
+      "patches/dev-capture/src/com.hao.plist",
+      "patches/dev-keepawake/src/dev.hao.keepawake.plist",
+      "patches/dev-keepawake/src/dev.hao.power.plist",
+      "patches/dev-session/src/dev-session.zsh",
+      "patches/dev-session/src/dev.hao.session.plist",
+      "patches/golden-gate-appstore-slices/src/org.hao.slice-guard.plist",
+      "patches/golden-gate-av1-encoder-x86/edits/av1-encoder-info.json",
+      "patches/golden-gate-corespotlight-compat/edits/corespotlightd.json",
+      "patches/golden-gate-corespotlight-compat/edits/managedcorespotlightd.json",
+      "patches/golden-gate-corespotlight-compat/src/add_load_dylib.py",
+      "patches/golden-gate-deep-sleep-off/src/local.hao.deep-sleep-off.plist",
+      "patches/golden-gate-hd4000-planes/edits/driver.json",
+      "patches/golden-gate-hello/edits/metal.json",
+      "patches/golden-gate-icon-caches/read-from-share.txt",
+      "patches/golden-gate-launchd-warm/edits/kernelmanager-helper-job.json",
+      "patches/golden-gate-launchd-warm/edits/mbsystemadministration-job.json",
+      "patches/golden-gate-live-text-service/apply.sh",
+      "patches/golden-gate-live-text-service/edits/config.json",
+      "patches/golden-gate-metal-argbuf/edits/driver.json",
+      "patches/golden-gate-metal-framebuffer/edits/driver.json",
+      "patches/golden-gate-model-gates-mbp92/edits/cache-01.json",
+      "patches/golden-gate-native-identities/src/kc-hook.sh",
+      "patches/golden-gate-native-identities/src/read-from-share.txt",
+      "patches/golden-gate-shared-cache-catalog/make.sh",
+      "patches/golden-gate-shared-cache-catalog/src/kc-hook.sh",
+      "patches/golden-gate-shared-cache-catalog/tests/test_catalog.py",
+      "patches/golden-gate-shared-cache/make.sh",
+      "patches/golden-gate-shared-cache/src/kc-hook.sh",
+      "patches/golden-gate-shared-cache/src/providers.txt",
+      "patches/golden-gate-unsupported-daemons/src/disabled-daemons.txt",
+      "patches/golden-gate-user-seed/src/seed.zsh",
+      "patches/golden-gate-user-seed/tests/test_as_account.py",
+      "patches/golden-gate-userspace/edits/cache-01.json",
+      "patches/golden-gate-userspace/edits/cache-03.json",
+      "patches/golden-gate-userspace/edits/cache-04.json",
+      "patches/golden-gate-userspace/edits/cache-06.json",
+      "patches/golden-gate-userspace/edits/cache-main.json",
+      "patches/golden-gate-userspace/edits/corewifi-tahoe.json",
+      "patches/golden-gate-userspace/edits/cryptex-app.json",
+      "patches/golden-gate-userspace/edits/embed-app-com-apple-safari-history.json",
+      "patches/golden-gate-userspace/edits/embed-app-com-apple-safari-passwordbreachagent.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-authenticationservices-helper.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-jsc-ios.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-jsc.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-safari-credentialextractionhelper.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-safari-searchhelper.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-safarifoundation-credentialproviderextensionhelper.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-safariplatformsupport-helper.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-safariservices-extensionhelper.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-safariservices.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-safarishared-safariconfigurationsubscriber.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webdriver-httpservice.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webdriver-mcpservice.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-gpu-ios.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-gpu.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-networking-ios.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-networking.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-webcontent-captiveportal-ios.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-webcontent-captiveportal.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-webcontent-development-ios.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-webcontent-development.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-webcontent-enhancedsecurity-ios.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-webcontent-enhancedsecurity.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-webcontent-ios.json",
+      "patches/golden-gate-userspace/edits/embed-os-com-apple-webkit-webcontent.json",
+      "patches/golden-gate-userspace/edits/hybridsearchd-job.json",
+      "patches/golden-gate-userspace/edits/launchd-job-cache.json",
+      "patches/golden-gate-userspace/edits/windowserver-27-identity.json",
+      "patches/golden-gate-userspace/make.sh",
+      "patches/golden-gate-userspace/src/cache_pages.py",
+      "patches/golden-gate-userspace/src/compat-locators.json",
+      "patches/golden-gate-userspace/src/core_routine.py",
+      "patches/golden-gate-userspace/src/cryptex-cache-alias.sh",
+      "patches/golden-gate-userspace/src/cryptex_stubs.py",
+      "patches/golden-gate-userspace/src/endpoint_security.py",
+      "patches/golden-gate-userspace/src/legacy_trackpad.py",
+      "patches/golden-gate-userspace/src/macho.py",
+      "patches/golden-gate-userspace/src/model-gates.json",
+      "patches/golden-gate-userspace/src/model_gates.py",
+      "patches/golden-gate-userspace/src/prespecialization-26B131.json",
+      "patches/golden-gate-userspace/src/prespecialization.py",
+      "patches/golden-gate-userspace/src/read-from-share.txt",
+      "patches/golden-gate-userspace/src/swift_refs.py",
+      "patches/golden-gate-userspace/tests/codeid_guest.c",
+      "patches/golden-gate-userspace/tests/codeid_harness.c",
+      "patches/golden-gate-userspace/tests/compat_fixture.py",
+      "patches/golden-gate-userspace/tests/core_routine_lldb.py",
+      "patches/golden-gate-userspace/tests/endpoint_probe.c",
+      "patches/golden-gate-userspace/tests/io80211-expected-26A428-x86_64.txt",
+      "patches/golden-gate-userspace/tests/io80211-expected-26B131-x86_64.txt",
+      "patches/golden-gate-userspace/tests/io80211_resolve.c",
+      "patches/golden-gate-userspace/tests/io80211_sweep.c",
+      "patches/golden-gate-userspace/tests/replay_v3.c",
+      "patches/golden-gate-userspace/tests/test_core_routine.py",
+      "patches/golden-gate-userspace/tests/test_cryptex_alias.py",
+      "patches/golden-gate-userspace/tests/test_cryptex_stubs.py",
+      "patches/golden-gate-userspace/tests/test_disable_jobs.py",
+      "patches/golden-gate-userspace/tests/test_endpoint_security.py",
+      "patches/golden-gate-userspace/tests/test_info_plist.py",
+      "patches/golden-gate-userspace/tests/test_legacy_trackpad.py",
+      "patches/golden-gate-userspace/tests/test_macho.py",
+      "patches/golden-gate-userspace/tests/test_model_gates.py",
+      "patches/golden-gate-userspace/tests/test_prespecialization.py",
+      "patches/golden-gate-userspace/tests/test_replace.py",
+      "patches/golden-gate-userspace/tests/test_swift_refs.py",
+      "patches/golden-gate-wifi-compat/edits/io80211-oclp.json",
+      "patches/golden-gate-wifi-compat/edits/wifip2p-oclp.json",
+      "patches/golden-gate-windowserver-filter/edits/dss-shim.json",
+      "patches/golden-gate-windowserver-filter/src/install_dss.py",
+      "patches/golden-gate-windowserver-filter/src/load_shim.py",
+      "patches/golden-gate-windowserver-filter/tests/test_install_dss.py",
+      "patches/hao-opencore/edits/haoexec-identity.json",
+      "patches/hao-opencore/read-from-share.txt",
+      "patches/hao-opencore/src/config_reasons.py",
+      "patches/hao-opencore/src/kext-provenance.json",
+      "patches/hao-opencore/src/repairs.py",
+      "patches/hao-opencore/tests/cow-entitlements.plist",
+      "patches/hao-opencore/tests/cow_guard_control.c",
+      "patches/hao-opencore/tests/iosurface_probe.py",
+      "patches/hao-opencore/tests/iosurface_value.c",
+      "patches/hao-opencore/tests/test_boot_logging.py",
+      "patches/hao-opencore/tests/test_config_reasons.py",
+      "patches/hao-opencore/tests/test_repair_binding.py",
+      "patches/hao-runtime/src/read-from-share.txt",
+      "patches/metal-compiler-compat/edits/libllvm-31001.json",
+      "patches/metalold-selectors/edits/driver.json",
+      "patches/opencore-generic/apply.sh",
+      "patches/opencore-generic/tests/test_generic.py",
+      "patches/opencore-mbp92/apply.sh",
+      "patches/opencore-mbp92/src/early-kexts.txt",
+      "patches/opencore-mbp92/src/early_kexts.py",
+      "patches/opencore-mbp92/tests/test_early_kexts.py",
+      "patches/rec-audio/kexts.txt",
+      "patches/rec-bluetooth-input/kexts.txt",
+      "patches/rec-bluetooth-input/src/local.btpower.plist",
+      "patches/rec-brightness-keys/src/local.brightkeys.plist",
+      "patches/rec-display-ethernet/kexts.txt",
+      "patches/rec-power/src/local.power.plist",
+      "patches/rec-power/src/power.sh",
+      "patches/rec-progress-phase/src/iasphase.sh",
+      "patches/rec-progress-phase/src/local.iasphase.plist",
+      "patches/rec-reinstall/src/startup-internal",
+      "patches/rec-startup-guard/src/internal-esp",
+      "patches/rec-startup-guard/src/local.bootguard.plist",
+      "patches/rec-wifi-autojoin/src/local.wifijoin.plist",
+      "patches/rec-wifi-autojoin/src/wifijoin.sh",
+      "pipeline/SOURCE_COMMIT",
+      "pipeline/assemblies/dev-26B131-bootstrap.json",
+      "pipeline/assemblies/generic-26B131.json",
+      "pipeline/assemblies/mbp92-26B131.json",
+      "pipeline/diskguard.py",
+      "pipeline/image-compare",
+      "pipeline/inputs/25G332/display_install_helper",
+      "pipeline/inputs/25G332/hao_runtime",
+      "pipeline/inputs/25G332/installer",
+      "pipeline/inputs/25G332/intel_commpage_abi",
+      "pipeline/inputs/25G332/ipsw_27_0",
+      "pipeline/inputs/25G332/kdk",
+      "pipeline/inputs/25G332/lists",
+      "pipeline/inputs/25G332/opencore_debug",
+      "pipeline/inputs/25G332/opencore_release",
+      "pipeline/inputs/25G332/tahoe_amfi_25G330",
+      "pipeline/inputs/25G332/tahoe_kmutil",
+      "pipeline/inputs/25G332/tahoe_sandbox_25G330",
+      "pipeline/inputs/25G332/tree",
+      "pipeline/inputs/25G332/unpack",
+      "pipeline/inputs/25G342/display_install_helper",
+      "pipeline/inputs/25G342/hao_runtime",
+      "pipeline/inputs/25G342/installer",
+      "pipeline/inputs/25G342/intel_commpage_abi",
+      "pipeline/inputs/25G342/ipsw_27_0",
+      "pipeline/inputs/25G342/kdk",
+      "pipeline/inputs/25G342/lists",
+      "pipeline/inputs/25G342/opencore_debug",
+      "pipeline/inputs/25G342/opencore_release",
+      "pipeline/inputs/25G342/tahoe_amfi_25G330",
+      "pipeline/inputs/25G342/tahoe_basesystem",
+      "pipeline/inputs/25G342/tahoe_boot_donors",
+      "pipeline/inputs/25G342/tahoe_driverkit_donors",
+      "pipeline/inputs/25G342/tahoe_extensions_donors",
+      "pipeline/inputs/25G342/tahoe_kmutil",
+      "pipeline/inputs/25G342/tahoe_native_donors",
+      "pipeline/inputs/25G342/tahoe_native_donors_27first",
+      "pipeline/inputs/25G342/tahoe_recovery_donors",
+      "pipeline/inputs/25G342/tahoe_sandbox_25G330",
+      "pipeline/inputs/25G342/tree",
+      "pipeline/inputs/25G342/unpack",
+      "pipeline/inputs/common/dev_session_config",
+      "pipeline/inputs/common/hao_capture_inventory",
+      "pipeline/inputs/common/hao_capture_job",
+      "pipeline/inputs/common/hao_capture_plist",
+      "pipeline/inputs/common/ocbinarydata_hfsplus",
+      "pipeline/inputs/common/psp_2.0.5",
+      "pipeline/inputs/common/python_arm64",
+      "pipeline/inputs/common/python_site",
+      "pipeline/inputs/common/python_site_certifi",
+      "pipeline/inputs/common/python_site_charset_normalizer",
+      "pipeline/inputs/common/python_site_idna",
+      "pipeline/inputs/common/python_site_markdown2",
+      "pipeline/inputs/common/python_site_packaging",
+      "pipeline/inputs/common/python_site_py_applescript",
+      "pipeline/inputs/common/python_site_py_sip_xnu",
+      "pipeline/inputs/common/python_site_pyobjc_core",
+      "pipeline/inputs/common/python_site_pyobjc_framework_applescriptkit",
+      "pipeline/inputs/common/python_site_pyobjc_framework_applescriptobjc",
+      "pipeline/inputs/common/python_site_pyobjc_framework_cocoa",
+      "pipeline/inputs/common/python_site_requests",
+      "pipeline/inputs/common/python_site_urllib3",
+      "pipeline/inputs/common/python_x86_64",
+      "pipeline/inputs/common/screensharing_users",
+      "pipeline/inputs/common/test_authorized_key",
+      "pipeline/inputs/common/test_host_key",
+      "pipeline/inputs/common/virtualsmc_release",
+      "pipeline/inputs/golden/26B131/darwin27_boot_kc",
+      "pipeline/inputs/golden/26B131/intel_commpage_abi",
+      "pipeline/inputs/golden/26B131/ipsw_27_0",
+      "pipeline/inputs/golden/26B131/qemu_esp_hao",
+      "pipeline/kit-serve",
+      "pipeline/ledger-expected.json",
+      "pipeline/licenses/OpenCorePkg-LICENSE.txt",
+      "pipeline/prelinked_kc.py",
+      "pipeline/python-site",
+      "pipeline/shellquote.py",
+      "pipeline/source_commit.py",
+      "pipeline/stages/chunklist.py",
+      "pipeline/stages/copy-hooks.py",
+      "pipeline/stages/firmlinks.tsv",
+      "pipeline/stages/recovery-commands-25G342.txt",
+      "pipeline/stages/recovery-tools.py",
+      "pipeline/stages/rootuuid.tsv",
+      "pipeline/stages/stage-pb.py",
+      "pipeline/stages/unpack.sh",
+      "pipeline/stages/weaken-dylibs.py",
+      "pipeline/targets/generic.json",
+      "pipeline/targets/mbp92.json",
+      "pipeline/tests/fixtures/golden-workspace-usb.json",
+      "pipeline/tests/test_cache_images.py",
+      "pipeline/tests/test_chunklist.py",
+      "pipeline/tests/test_clean_vm.py",
+      "pipeline/tests/test_contract.py",
+      "pipeline/tests/test_copy_hooks.py",
+      "pipeline/tests/test_diskguard.py",
+      "pipeline/tests/test_fat_esp.py",
+      "pipeline/tests/test_golden_layout.py",
+      "pipeline/tests/test_golden_target.py",
+      "pipeline/tests/test_kit_serve.py",
+      "pipeline/tests/test_make_on_mac_producer.py",
+      "pipeline/tests/test_mirror_list.py",
+      "pipeline/tests/test_place.py",
+      "pipeline/tests/test_prelinked_kc.py",
+      "pipeline/tests/test_python_site.py",
+      "pipeline/tests/test_qemu_reference.py",
+      "pipeline/tests/test_recovery_tools.py",
+      "pipeline/tests/test_source_commit.py",
+      "pipeline/tests/test_sudo_checkout.py",
+      "pipeline/tests/test_vm_clones.py",
+      "pipeline/tests/test_weaken_dylibs.py",
+      "pipeline/unpack/.gitignore",
+      "pipeline/unpack/bomcheck.py",
+      "pipeline/unpack/bx50full.py",
+      "pipeline/unpack/cache-images",
+      "pipeline/unpack/chunklist.py",
+      "pipeline/unpack/compare.py",
+      "pipeline/unpack/datatemplate.py",
+      "pipeline/unpack/fillin.py",
+      "pipeline/unpack/inplace.py",
+      "pipeline/unpack/links.py",
+      "pipeline/unpack/pbzx.py",
+      "pipeline/unpack/pristine-tools/data-symlinks.pl",
+      "pipeline/unpack/pristine-tools/mklist.py",
+      "pipeline/unpack/qemu-reference.plist",
+      "pipeline/unpack/ranged.py",
+      "pipeline/unpack/tccheck.py",
+      "pipeline/unpack/walk.py",
+      "pipeline/unpack/yaa.py",
+      "pipeline/vm/clones.py",
+      "pipeline/vm/stop.sh",
+      "tools/acquire/host-check",
+      "tools/acquire/tests/test_host_check.py",
+      "tools/audiomxd-fix/audiomxd-fix",
+      "tools/audiomxd-fix/src/audio_no_console.py",
+      "tools/audiomxd-fix/src/cache_family.py",
+      "tools/audiomxd-fix/src/cache_pages.py",
+      "tools/audiomxd-fix/tests/test_audio.py",
+      "tools/display-fixes/display-fixes",
+      "tools/display-fixes/lib/macho.py",
+      "tools/display-fixes/tests/test_standalone.py",
+      "tools/first-boot-seeds/bootcost",
+      "tools/first-boot-seeds/tests/test_bootcost.py",
+      "tools/first-boot-seeds/tests/test_rootls.py",
+      "tools/gg-recovery/src/access/local.a0.marker.plist",
+      "tools/gg-recovery/src/access/local.a0.ssh.plist",
+      "tools/gg-recovery/src/access/marker.zsh",
+      "tools/gg-recovery/src/access/sshd_config",
+      "tools/gg-recovery/tests/test_a0.py",
+      "tools/hao-contract/hooks/check.py",
+      "tools/hao-contract/hooks/commit-msg",
+      "tools/hao-contract/hooks/install",
+      "tools/hao-contract/hooks/pre-commit",
+      "tools/hao-contract/tests/test_hygiene_hooks.py",
+      "tools/hao/data/security-statement.txt",
+      "tools/hao/laptop/hao9a.py",
+      "tools/hao/laptop/run-9a.sh",
+      "tools/hao/src/run.py",
+      "tools/hao/tests/fixtures/console/kit-steps.txt",
+      "tools/hao/tests/fixtures/live/apfs-list-disk1.plist",
+      "tools/hao/tests/fixtures/live/info-disk1s1.plist",
+      "tools/hao/tests/fixtures/live/info-disk1s2.plist",
+      "tools/hao/tests/fixtures/live/info-disk1s3.plist",
+      "tools/hao/tests/fixtures/live/info-disk1s4.plist",
+      "tools/hao/tests/fixtures/live/info-disk1s5.plist",
+      "tools/hao/tests/fixtures/live/info-disk1s6.plist",
+      "tools/hao/tests/fixtures/live/info-disk1s7.plist",
+      "tools/hao/tests/fixtures/live/info-disk1s8.plist",
+      "tools/hao/tests/fixtures/live/info-root.plist",
+      "tools/hao/tests/fixtures/live/mount.txt",
+      "tools/hao/tests/fixtures/live/snapshots-disk1s5.plist",
+      "tools/hao/tests/fixtures/live/snapshots-disk1s7.plist",
+      "tools/hao/tests/fixtures/signing/release.json",
+      "tools/hao/tests/fixtures/signing/release.json.sig",
+      "tools/hao/tests/fixtures/signing/rsa-key.pub",
+      "tools/hao/tests/fixtures/signing/sig-other-namespace",
+      "tools/hao/tests/fixtures/signing/sig-rsa",
+      "tools/hao/tests/fixtures/signing/sig-sha256",
+      "tools/hao/tests/fixtures/signing/test-key.pub",
+      "tools/hao/tests/test_check_trace.py",
+      "tools/hao/tests/test_launcher.py",
+      "tools/hao/tests/test_macos.py",
+      "tools/hao/tests/test_sudo_checkout.py",
+      "tools/hao/vendor/rich/LICENSE",
+      "tools/metal-fixes/lib/dyld_cache.py",
+      "tools/metal-fixes/lib/mps_matrix_initializer.py",
+      "tools/metal-fixes/mps_apply.py",
+      "tools/metal-fixes/tests/test_mps_apply.py",
+      "tools/metal-fixes/tests/test_mps_initializer.py",
+      "tools/recovery-spikes/remote/common.sh",
+      "tools/recovery-spikes/remote/cryptex_spike.py",
+      "tools/recovery-spikes/remote/group_spike.py",
+      "tools/recovery-spikes/remote/spike.sh",
+      "tools/recovery-spikes/remote/spikelib.py",
+      "tools/recovery-spikes/remote/survey.sh",
+      "tools/recovery-spikes/run.sh"
+    ],
+    "disposition": "Keep operational fork integration and protected graphics until their archive, release and offline installer contracts can be qualified with a prepared overlay. Matching copyright and license notices and historical custody remain explicit."
+  },
+  "other_retained": [
+    {
+      "item": "GoldenGate-GG-I07-RT2-Reconcile-v1.zip",
+      "disposition": "Original Golden Gate milestone artifact; not an unchanged upstream copy."
+    },
+    {
+      "item": "libhao-L6 and project-specific evidence/artifacts",
+      "disposition": "Golden Gate source lineage or measured historical evidence, not an upstream artifact equivalent."
+    },
+    {
+      "item": "Apple OEM inputs, OpenCore, OCLP, PSP, macFUSE, NTFS-3G, MacPorts, Swift Build",
+      "disposition": "Versioned supplier references where applicable; no identified standalone redundant distribution was removed for these entries. Exact vendor/owner-restricted and missing project materials remain distinguished."
+    },
+    {
+      "item": "GoldenGate-XCRUN-R1",
+      "disposition": "Local toolchain candidate; SDK 27.2 and LD 27106.1 are read directly from the installed binaries, but the exact local wrapper selection/source still needs evidence."
+    }
+  ],
+  "historical_archive_bytes": "The original split HAO archives and static manifests remain at the base commit. Current builds use official pinned sources and the retained Golden Gate delta."
+}

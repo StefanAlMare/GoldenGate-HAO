@@ -132,5 +132,31 @@
     "strict_signature_verified": true,
     "exact_installed_sha256_match": false,
     "functional_scope": "Built and verified without loading either library."
+  },
+  "installed_lc_build_version": {
+    "r5h": {
+      "minimum_macos": "27.0",
+      "sdk": "27.2",
+      "ld": "27106.1"
+    },
+    "r5i": {
+      "minimum_macos": "27.0",
+      "sdk": "27.2",
+      "ld": "27106.1"
+    },
+    "method": "xcrun vtool -show-build on the two published, previously SHA-256-verified libraries"
+  },
+  "official_sdk": {
+    "version": "27.2",
+    "xcode_build": "27B52",
+    "release": "https://developer.apple.com/news/releases/release-20261029a/",
+    "clt": "https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/"
+  },
+  "related_wrapper_receipt": {
+    "original_name": "Raport-R24-20261205-224259.txt",
+    "sha256": "850553e52f01fc95fdde986061b21072059b4e6d875be11be95ca047e212ec58",
+    "sdk": "27.2",
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "scope": "Separate runtime build using a local toolchain path, not proof of the exact invocation used for r5h/r5i."
   }
 }

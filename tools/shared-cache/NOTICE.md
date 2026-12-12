@@ -4,11 +4,11 @@ The code in this folder is covered by the repository's [MIT license](../../LICEN
 listed here, which keeps its own license. It contains no Apple binaries; the dyld cache and libraries it reads and the
 family it writes are the user's own files and keep Apple's terms.
 
-- `vendor/frida-gum/gumx86relocator.h`: [frida-gum](https://github.com/frida/frida-gum) 17.25.0, wxWindows Library
+- Prepared `vendor/frida-gum/gumx86relocator.h`: [frida-gum](https://github.com/frida/frida-gum) 17.25.0, wxWindows Library
   Licence 3.1 (`vendor/frida-gum/COPYING`; provenance in `source.json`).
-- `vendor/swift-remote-mirror/`: headers from [Swift](https://github.com/swiftlang/swift) at caab90f, Apache License
+- `vendor/swift-remote-mirror/`: prepared headers from [Swift](https://github.com/swiftlang/swift) at caab90f, Apache License
   2.0 with Runtime Library Exception (`vendor/swift-remote-mirror/LICENSE.txt`; provenance in `source.json`).
-- `toolchain/added-source/include/` and `toolchain/source.patch`: headers from Apple's open-source releases (libc,
+- `toolchain/added-source/include/` and `toolchain/source.patch`: prepared headers from Apple's open-source releases (libc,
   xnu, libplatform, libpthread, CommonCrypto; sources in `toolchain/inherited-header-provenance.json`) and a patch
   against Apple's published dyld source
   ([dyld-1378](https://github.com/apple-oss-distributions/dyld/tree/dyld-1378)), under the Apple Public Source
@@ -20,3 +20,5 @@ family it writes are the user's own files and keep Apple's terms.
   `toolchain/make`) and Apple's
   [AvailabilityVersions](https://github.com/apple-oss-distributions/AvailabilityVersions) (tag
   AvailabilityVersions-157.2, cloned by `toolchain/make`, which generates dyld's `VersionMap.h` from it).
+
+[Verified preparation](../upstream/README.md).
