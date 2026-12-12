@@ -1,0 +1,442 @@
+{
+  "schema": 1,
+  "publication_id": "GG-TECH-RECONCILIATION-20261212",
+  "base_commit": "4c2a8bd3ea58b00ffde656b58deea3be8bbd7fca",
+  "candidate_commit": "4ea0c74227d128df000af61c9601ea7ed8866bb0",
+  "candidate_tree": "0ec38cafb2037874a7419db16fac45e6fcdf86d9",
+  "result_default_head_at_technical_publication": "4ea0c74227d128df000af61c9601ea7ed8866bb0",
+  "status": "PUBLISHED_PENDING_AUDIT",
+  "designated_sender": "CURRENT_GOLDEN_TECHNICAL_RETURN_TO_CHIEF_ARCHITECT",
+  "work_used": false,
+  "scope": "Technical only; no homepage or visual paths in the change.",
+  "intake": "Incremental recovery of individual original records beyond the already audited S10 handover. No distinct complete post-S10 Claude archive was located.",
+  "remote_default_readback": {
+    "branch": "golden-gate/mbp91-stage-1",
+    "bilingual_blob_matches": {
+      "golden-gate/build-e/s10-source/STATUS.md": "eada8676c437a5f686b8ccbabf9e9e02b83afb70",
+      "golden-gate/build-e/s10-source/STATUS.ro.md": "dff161fc0a42a9a70c7529ec7e23b81da3a91112",
+      "golden-gate/build-e/s10-source/BUILD.md": "25ffd4f2fb11b20dd470bde88673395448bf2bec",
+      "golden-gate/build-e/s10-source/BUILD.ro.md": "19d8a609f0b1dfc5b54b2c8beb044e0713c458a4",
+      "golden-gate/core2/r6h-source/STATUS.md": "9a26c5d5f58e50a9919f5fdd697c7840955d7d70",
+      "golden-gate/core2/r6h-source/STATUS.ro.md": "d22e96eacd5d8d6f7540011cd2966811b506ef90",
+      "golden-gate/core2/r6h-source/BUILD.md": "c5d58ad52ad1cd88aaa4929dec61558a989d726b",
+      "golden-gate/core2/r6h-source/BUILD.ro.md": "4311a74ce0bb71499929ea9e1de17f2926bb186d",
+      "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.md": "741ebc7a832938d6e9f2199af6e196d4a65b2da1",
+      "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.ro.md": "eb4065752ac8b6de4d62386be761ed318a39d8e9"
+    }
+  },
+  "platforms": [
+    {
+      "platform": "MacBookPro9,1",
+      "resolution": "S10 84C69357 physical 68/0/0, K1n/L6/r5i. AirDrop TX/RX passed. S9 original 52/0/0 recovered. GG-ISS-068 follow-up 2/2/1/2, causality open.",
+      "build": "Clean committed tree, SDK 26.5, K1h/K1m/K1n match original SHA-256, strict signature and AIR-I16 export checks.",
+      "status_en": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/build-e/s10-source/STATUS.md",
+      "status_ro": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/build-e/s10-source/STATUS.ro.md",
+      "use_build_en": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/build-e/s10-source/BUILD.md",
+      "use_build_ro": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/build-e/s10-source/BUILD.ro.md",
+      "inputs": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/build-e/s10-source/BUILD-INPUTS.json",
+      "build_proof": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/build-e/s10-source/evidence/KEPLER-BUILD.json",
+      "proof": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json",
+      "s9_original_projection": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/build-e/s9-source/evidence/POST-BOOT.json",
+      "recovery": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/build-e/s10-source/BUILD.ro.md#revenire"
+    },
+    {
+      "platform": "Core 2",
+      "resolution": "Live Golden 26B131 readback C2-L6/K1k. r5h from transaction. Swift qualification 29/0/2. Weather tiles observed. R6G 14/0 is the prior scoped reference.",
+      "build": "Public upstream checkout plus 7 Penryn, 14 C2-L1 and C2-L6 delta reproduce all three trees. C2-L6 compiles/signs but differs from installed bytes. Kepler K1h/K1i/K1j/K1k exact.",
+      "status_en": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/core2/r6h-source/STATUS.md",
+      "status_ro": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/core2/r6h-source/STATUS.ro.md",
+      "use_build_en": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/core2/r6h-source/BUILD.md",
+      "use_build_ro": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/core2/r6h-source/BUILD.ro.md",
+      "inputs": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/core2/r6h-source/KEPLER-INPUTS.json",
+      "runtime_patch": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/core2/r6h-source/src/C2-L6-over-C2-L1.patch",
+      "build_proof": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/core2/r6h-source/KEPLER-BUILD.json",
+      "proof": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/core2/r6h-source/READBACK.json",
+      "recovery": "https://github.com/StefanAlMare/GoldenGate-HAO/blob/golden-gate/mbp91-stage-1/golden-gate/core2/r6h-source/BUILD.ro.md#utilizare-și-revenire"
+    }
+  ],
+  "remaining": [
+    "Full S9 Delta archive and registry 27f66542; exact r5i build; physical S10→S9 and S9→S8 rollback and Data daemon readback.",
+    "MBP9,1 GG-ISS-068 causal mechanism, Find My, systemic modelmanagerd fix and qualified log stream; L7 rejected and S11/L8 failed/uninstalled.",
+    "Core 2 exact installed C2-L6 binary and r5h producer; complete current carrier map; physical camera/AirDrop/dynamic Weather/USB 1.1 and recovery.",
+    "Install/Update/Repair provenance for stub-identities, trusted-cdhashes and install.json; authorized Apple inputs and separately restricted EFI/SimpleBCM."
+  ],
+  "checks": [
+    "74 path technical diff verified; no governed visual path changed, heroes intact.",
+    "10 bilingual public blob matches; all new local Markdown links resolved.",
+    "Three MBP9,1 and four Core 2 libraries reproduced exactly from the clean committed tree; four redistributed binaries checksum-verified.",
+    "No operation scripts executed, libraries not loaded, no new hardware writes or test claims."
+  ],
+  "changed_paths": [
+    {
+      "path": "golden-gate/BUILD-GUIDE.md",
+      "sha256": "e359af8575114115c7b36d2b0d35b1a52389996ab5266bef7fb52692edb1cb27",
+      "git_blob": "1b2383046c0c788e131146a08d31a8c851e12aac"
+    },
+    {
+      "path": "golden-gate/BUILD-GUIDE.ro.md",
+      "sha256": "b853572de4e4644377dd38424bb635162511c99689994ca87ecf6e396635af2d",
+      "git_blob": "4af9123ab70e17bd82cd42282a6fbe2a360c5c25"
+    },
+    {
+      "path": "golden-gate/build-e/README.md",
+      "sha256": "8e83cd15ca6a081d10857410af54b0f4e8d5f47a7718e762198ead5daa2afa90",
+      "git_blob": "fc3febe16b319db899142d992aae1b557509149c"
+    },
+    {
+      "path": "golden-gate/build-e/README.ro.md",
+      "sha256": "3806f6bc25cc0ed3041dedbf4d30ce4f0472197cc95166b49cbc1612b6643750",
+      "git_blob": "23a6178105a7036eafe83831a719661a3a32f041"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/BUILD-INPUTS.json",
+      "sha256": "3aad8e6da13b1089dc95dbebbf3eff3f31027a5e4b8f036094755e568d02d232",
+      "git_blob": "a7e1c4680ed79f67741e3087ee702f1d5b939e55"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/BUILD.md",
+      "sha256": "f685a682f23d5d7d09a2cac2e5ff0d482d896072f24ad2accfb4ac4b41b5d5a7",
+      "git_blob": "25ffd4f2fb11b20dd470bde88673395448bf2bec"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/BUILD.ro.md",
+      "sha256": "1c98a7a9fb08b3c5c40d99ca50f15f5baa073720d4942636949982e0dba07f36",
+      "git_blob": "19d8a609f0b1dfc5b54b2c8beb044e0713c458a4"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json",
+      "sha256": "59c373687cbf491d44ffe742edc2657c636b7fccd167a3acc0b5a2cdf769b912",
+      "git_blob": "f5c3adc6a13ba9b0d96da85bed370c53d25cc885"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/CURRENT-STATE.json",
+      "sha256": "be0b73f80572a4e09444e3fed11a85f1b49986fdc5eb1d1fffa0806d4a7d0558",
+      "git_blob": "0207e347bc37a0adc5d7b05e2fee03f78a550b67"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/HARDWARE-PROFILE.json",
+      "sha256": "316c628ee61c29d73dff046e51177bbe63d4e92598133db27b68f91acb3408bd",
+      "git_blob": "35901a9da382cd5982a835cc9741b738eaaadef6"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/INSTALLED-MANIFEST.json",
+      "sha256": "c5b1b503344ec02ede4f54556e782f85fa4686c7a97b68c0723c5919cb8290f0",
+      "git_blob": "0dca1a8fd7e4d64f9cd95c44806a1a45d6e7a989"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/STATUS.md",
+      "sha256": "a8c38bc1f1c0f763a6b30219c8d0fd6451bee37b988cca519f0c93e7275260f2",
+      "git_blob": "eada8676c437a5f686b8ccbabf9e9e02b83afb70"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/STATUS.ro.md",
+      "sha256": "d727311134fe6aeb08c1c1ed4b51b0f9366602cc187ead4e57cd30c9c939d53a",
+      "git_blob": "dff161fc0a42a9a70c7529ec7e23b81da3a91112"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/build-kepler.sh",
+      "sha256": "f1316afe1338bdd5e6ab88b11b866f82ef269cb6733bef501dac07a9dd79d85a",
+      "git_blob": "8d69b651aeac13464afa1f6e69e5b77174e8fe4b"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json",
+      "sha256": "fc29919ce4222f337dbb2879abf98f847a478c5430cb027ba156f4b67995f814",
+      "git_blob": "7aec18710847280fb02a9e81663b550306ebbe0d"
+    },
+    {
+      "path": "golden-gate/build-e/s10-source/evidence/KEPLER-BUILD.json",
+      "sha256": "d9278473661980dd5d458203e70f0ac9a0a2e8a5891315fbaf35b33f06203472",
+      "git_blob": "124916f8b5f4027adccbbb60518645a42131394c"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/BUILD.md",
+      "sha256": "ece8004ab7911b6297f6d20d23935bc4a8ddbf954afbb7f5d2b80a01985cfb57",
+      "git_blob": "4d29f0363ca2260c017c5b877d6d2205c218753e"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/BUILD.ro.md",
+      "sha256": "68eb96c0404f4ac29333f663253b5c44b7cdbad7a2357c2b875059e995d953ca",
+      "git_blob": "6c4543456f5071c110c4dad4eee5757b66389373"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/CLAIM-EVIDENCE.json",
+      "sha256": "e7be6d28db89a51c4bf5c5b321acac78c76d48d316da634162831a36af017826",
+      "git_blob": "10681847b5e9bbfb34b33d4960d5d0721fdba95a"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/CURRENT-STATE.json",
+      "sha256": "fd25f16e241aab993ba357f66b3c6cf4c6417ec530b48b1a826ebd6726fa59fb",
+      "git_blob": "204b6f48dc219cd331ff8f8a9036a64fe5308525"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/STATUS.md",
+      "sha256": "1f199ca7b9ccfc9f3befbbb4464c446d37a9cfbd35a5454b2b95521c2b9b787a",
+      "git_blob": "8797ca275560df9e43cddba29c05c2dbb8af03dc"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/STATUS.ro.md",
+      "sha256": "be6f33b63b1b7b7ca0d1ada710272f4f4d894778943bde670cd72f9f8c64aa7d",
+      "git_blob": "61e17777eca7127932e986684198f143346fcc14"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/artifacts/SHA256SUMS.txt",
+      "sha256": "9203c12f5b4f44dd3b37d20efc092c6eb5dfc91c70378c389767c3fcb4c6751c",
+      "git_blob": "8ea0b0f4fc56d5c63781e0843e69300752a8ded1"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/artifacts/libGGKeplerFramebuffer-K1m.dylib",
+      "sha256": "a03a3876492778954115284347e2f41197b3487feba6e4feb06adec87a06d90c",
+      "git_blob": "ac8ec296b816c696113da3038df2de291207fa17"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/artifacts/libhao_identity-r5i.dylib",
+      "sha256": "68cacc08964f66864432efb15fd21125a5664f84af0cfda10059d49a84e1ea32",
+      "git_blob": "e6322240f050ae1bf871d3caea9fae79fdd06ba9"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/evidence/POST-BOOT.json",
+      "sha256": "4d57c9bac8d5dc2f64388716b2a2ad891cda92c3a4c5d788dfed51cdb6a16e9f",
+      "git_blob": "d5739b18bb39c20a294a31cb175c325f5fba1516"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/src/Info.plist",
+      "sha256": "28e6075c3248b20731b5db44457573a17c37d29aa9889a0420f95c249a9125e8",
+      "git_blob": "b6844bbb2d02ffe22778df5c2ad32440ae2eeee9"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/src/KeplerHAO.m",
+      "sha256": "70ea9af6945f98d6e85466365ec79741b6de4aaf509491329ddad6eef94847ed",
+      "git_blob": "472265af41e4d2a8ee16d004536d87fdda1ddefc"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/src/MenuGuard.m",
+      "sha256": "34d8c1eb6c5790dae7014c6e459d98d18879538c83e5b1634327a336f7b22eac",
+      "git_blob": "358ff7f0ca6e0405f36ca712df7f36401ea36986"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/src/menutest.m",
+      "sha256": "802ce974bb6d16a82083459eefdbf2c69556a1d5cede81f7ac5cbff282483bd2",
+      "git_blob": "d118eb796d21d43ca10f555c2c52921006987504"
+    },
+    {
+      "path": "golden-gate/build-e/s9-source/src/native_bundle_identity-r5i.gg.c",
+      "sha256": "88ed6d65d162fba5fec0ddb24f4c7a2f825cea7cb0e47d17f9efb361f98314a5",
+      "git_blob": "d14b0e2325c3f1170b9318c721835ab26a21201c"
+    },
+    {
+      "path": "golden-gate/core2/BUILD.md",
+      "sha256": "4b62fd6d48104260a65569b2b8e48c25459106d3002145fe59a1c14d12df6ec7",
+      "git_blob": "907014a8b4739b6486c27c2c74ae17f530d13ee8"
+    },
+    {
+      "path": "golden-gate/core2/BUILD.ro.md",
+      "sha256": "3a727aa6f449adf5be79077b865dab0e3070abfa5881b217ae7b83343b934a37",
+      "git_blob": "62de0b6b35976845d8b2ac306a5000826f016143"
+    },
+    {
+      "path": "golden-gate/core2/CURRENT-STATUS.json",
+      "sha256": "3f38e0f7398837ddd7ef47c17cd2a9317e990768c659ff1b036aa0337e3ebfc4",
+      "git_blob": "e80e209362a4f5cdc2516b515ce5fe4d09ae87da"
+    },
+    {
+      "path": "golden-gate/core2/PROFILE.json",
+      "sha256": "1d3cc94ae5a3b878c877f8e9943ce4b17a1f8680c098591d31c3ebed1ac7dd0c",
+      "git_blob": "72fd17f0b113fcfd7f3a000a77ec3c380cc051b1"
+    },
+    {
+      "path": "golden-gate/core2/README.md",
+      "sha256": "9e7fa020885c2b76a38bdfff3308aaeb02a47665bcc29e975bee8f82dc26354b",
+      "git_blob": "8f229dea44f83ac5ffd85a8f43d197a25d0c0eb9"
+    },
+    {
+      "path": "golden-gate/core2/README.ro.md",
+      "sha256": "d625b2fbbb22c9d18fbf94ad8f5de37f80b1383b7f78a0999dc37c66f3ef5106",
+      "git_blob": "1d86cff4c37f740499bd7dc9e3802b1808d03fc2"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/BUILD.md",
+      "sha256": "c00faee3041fe3e98dffaf0a5fdb0b983afb7af2c23ec2664028cc6fad66330a",
+      "git_blob": "c5d58ad52ad1cd88aaa4929dec61558a989d726b"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/BUILD.ro.md",
+      "sha256": "96f5c0c8773ecfaefc0ab64a6afbe1e7e35c348ed5be5801983d72871c3ed062",
+      "git_blob": "4311a74ce0bb71499929ea9e1de17f2926bb186d"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/KEPLER-BUILD.json",
+      "sha256": "60ce0ccc20ee91c39675d0f125d36e810cedee2889dccbd5814ceddda5626712",
+      "git_blob": "b89400fb6998eaef615c0da46114daa936864151"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/KEPLER-INPUTS.json",
+      "sha256": "128325c85b2c314f88dc6bff560758d666da1ac4e02e9f00fafddbb2bcdcb661",
+      "git_blob": "8e9b1d7eb04d77a220dd89b34537acf39f92e8d3"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/READBACK.json",
+      "sha256": "7d40b1e2c17423dd88f3138c63be85ddf5fa03f7941f94c820767dfb7d3ffd98",
+      "git_blob": "f7034ff843ba568e67e58572a11682da11e2b751"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/STATUS.md",
+      "sha256": "e574b6ef383010d1072126c3fc3270b295cc084e52c652dd26197fdb5237b893",
+      "git_blob": "9a26c5d5f58e50a9919f5fdd697c7840955d7d70"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/STATUS.ro.md",
+      "sha256": "85b003030696ed52f66d0a96d87b6e84cf1b3bbe137ab5418a2d48a4c3999e00",
+      "git_blob": "d22e96eacd5d8d6f7540011cd2966811b506ef90"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/artifacts/SHA256SUMS.txt",
+      "sha256": "8dc89263868056532f128cdd06771e96033eacae32feb91694f4bfcb99895547",
+      "git_blob": "069706d3d52bf8c09877f1937e07a3a8a8201fb5"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/artifacts/libGGKeplerFramebuffer-K1k.dylib",
+      "sha256": "e2c16bbb2d171be2a5bb8b14d138679fea11fc36213639c4ba82020958620879",
+      "git_blob": "967738e7070ec805824f10150a6c2661430643bf"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/src/C2-L6-over-C2-L1.patch",
+      "sha256": "30bce8d8786552143c03fa66d0f46bd2d1406c3071af7ff7fc90f8051fba0128",
+      "git_blob": "484394030aec276dbe2b1a0d4a7cb68dd134730e"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/src/K1i-CpuGuard.m",
+      "sha256": "4d2d682f04cafe005b2e8a484aa39fd328ebd7b4d6fab8bea3f7752fbccafb43",
+      "git_blob": "1dad70aa3ce728a537bbe68d714426937ccb050e"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/src/K1i-DSGuard.m",
+      "sha256": "a0d99a801ee94e8444b303cdc5cc01c928119358ee52a2e6bf651a40b5cbf674",
+      "git_blob": "5a4bb0811432bd4211d3bbe8aa32567a9f3a113a"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/src/K1j-KeplerHAO.m",
+      "sha256": "b4c5774fd090257832eef2e096d84f5f043559b086b8bfc02d1e611f9740d3a5",
+      "git_blob": "784656ff4ec974fde73077aa7b17167bc05f9606"
+    },
+    {
+      "path": "golden-gate/core2/r6h-source/src/K1k-CpuGuard.m",
+      "sha256": "db4451c49f1a001c0a910dc524576478e7bb286b281ec5dfd66b401b39f648e8",
+      "git_blob": "a41ec9fd980e47ad7d2ef4b39c5c8a71d85c7c1e"
+    },
+    {
+      "path": "golden-gate/governance/ISSUES.json",
+      "sha256": "25280d0bc814d5ad8d9e1df13122cde9a4c6d856497f864972653ffab7d85027",
+      "git_blob": "af2c047a46d0c7d31812ebd8272d2c8691ce2f5d"
+    },
+    {
+      "path": "golden-gate/governance/ISSUES.md",
+      "sha256": "fb91f26209c37c4d184e85a63aef976e5c742c898652cce0605017a4c17d189c",
+      "git_blob": "d85cfcea4a4563f1f11bfdcdfbf9a7a7868a72fd"
+    },
+    {
+      "path": "golden-gate/governance/ISSUES.ro.md",
+      "sha256": "162ee10ff604d9f099955423d442058e3758926347339b1cd9a751923857a471",
+      "git_blob": "2b4a4883c5fe61bf357ee59c3a10409c1f404ceb"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/CATALOG.json",
+      "sha256": "f2e17dcc5dda2f0d95aa894640d5ecc81e7812f5343f6b136ca5605d1341f032",
+      "git_blob": "4eaa6e91aa0b8518434acbf8f34d4c142b96e085"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/README.md",
+      "sha256": "2f89ae9c374f4ff51697a83dfee9be301bc4057b947aa5219bfc42af561ebbb1",
+      "git_blob": "1e77f88781ab2bf6c28fe8d2e2ce66400df07ef7"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/README.ro.md",
+      "sha256": "de65a0e75e2c5b3bc01c119e0f31e9f2e9225fb69813fd17af1bb6f891dbb5e0",
+      "git_blob": "56039f69daa4eff5a6d30e7a82ab3d5698e3eb09"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/apple/MacBookPro9,1.json",
+      "sha256": "b6c2a48ba713f02a756e2e63415c8fbe7aa3e8d11f852bdda8426a6b511d00dc",
+      "git_blob": "d7cac32630e3ea703c564583a7f677305bb320b6"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/apple/MacBookPro9,1.md",
+      "sha256": "aa47a7abf92453f1c74fa0ae4f73a11549042ee56365e66d73ffaef7872cf972",
+      "git_blob": "aaff96b61ebb2fda062d4de7b29e8734028606b1"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md",
+      "sha256": "ea2104ce5eb0feca5327d88cf040dc77e3585651d9904f57ce327118ed1f057b",
+      "git_blob": "8874f91e5fc74cec7fc4a69fdef1f06a2b638872"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/hackintosh/ASUS-P5Q-Q9300-GTX780Ti.json",
+      "sha256": "6130389192ef3d4f1a619830ac05f1ffbe8ed43b7cf6ee5b9a097e3c9a2d3237",
+      "git_blob": "e6ed9cce6ebfa24fbada1b2d7591a88f8d190627"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/hackintosh/ASUS-P5Q-Q9300-GTX780Ti.md",
+      "sha256": "5cdf6c960561aa7bbac2e24701217ba58967450cbc50eb882121cac3bd4466bb",
+      "git_blob": "667aaf940d6b678f9c00933962a21e052742672b"
+    },
+    {
+      "path": "golden-gate/hardware-profiles/hackintosh/ASUS-P5Q-Q9300-GTX780Ti.ro.md",
+      "sha256": "39c50f04cb091437d7e5942b5f17896320042dc3079cdad30623b4d46226185d",
+      "git_blob": "8232d2fbb054ed413754e836350a2cbcb49b1943"
+    },
+    {
+      "path": "golden-gate/installer/README.md",
+      "sha256": "347c56bb3aac909d73fd591ceb44e0f726ce731fa20944890a090bdf0b40a67f",
+      "git_blob": "da7a0d400ea285c27d15ca9a2b557ea6e5d73221"
+    },
+    {
+      "path": "golden-gate/installer/README.ro.md",
+      "sha256": "ae2074201850539ece7c0ee71cb37f21a04120a090ef61f68a90990ba7e43453",
+      "git_blob": "2c76bb138f5d441027339f4b0cda0eef69f23875"
+    },
+    {
+      "path": "golden-gate/patch-registry/PATCHES.json",
+      "sha256": "a695ad77acb77a6a3e8cc139342c7d54285d4cb83bff4b60ce2166fdd7831b92",
+      "git_blob": "58013be0b929c236db14b8e0d339f11963fcdf28"
+    },
+    {
+      "path": "golden-gate/patch-registry/PATCHES.md",
+      "sha256": "95ab135e75998bc8584cfc223b21046e422579ec20e660618facb264654fd4a2",
+      "git_blob": "b726bed0a76763011475f2c2dec56b5af6d14c09"
+    },
+    {
+      "path": "golden-gate/patch-registry/PATCHES.ro.md",
+      "sha256": "37176df3861b2833b3aff9e7835165adbb1ced6f00adb2f58c02b981896a255b",
+      "git_blob": "a7358acb417ad98770fba7a8a942184d122e8335"
+    },
+    {
+      "path": "golden-gate/source-closure/ACTIVE-BASELINES.json",
+      "sha256": "b9a54edec4c8e6ef5b52ce107c6c4caef0b63d23eb7e28758812ba4e0e214365",
+      "git_blob": "a1806bc3e8508642ea77380258e95ad8cc49a96b"
+    },
+    {
+      "path": "golden-gate/source-closure/ACTIVE-BASELINES.md",
+      "sha256": "682afcd0289c6de5b6af6da51250131840534a8eee691212e5270de8a58bd7e1",
+      "git_blob": "1c94424a540c1b1e4686f5e50e1ec50251681c00"
+    },
+    {
+      "path": "golden-gate/source-closure/ACTIVE-BASELINES.ro.md",
+      "sha256": "6ff216c332bd6c3921792b3dace6b475e788bfa1f64dcc5d64bfd12b8abf0faf",
+      "git_blob": "2b4f711e743d4ee258122d5bb5e0c81852ce09ee"
+    },
+    {
+      "path": "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.md",
+      "sha256": "cb66e149bf935e713534100c2934a0ce4af1f00ab73bc1177bfe717c7834cab6",
+      "git_blob": "741ebc7a832938d6e9f2199af6e196d4a65b2da1"
+    },
+    {
+      "path": "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.ro.md",
+      "sha256": "a74b454b0c430e41c7b86dc63676fa620d06bdf5e596c53a5169cdb656fa9ed9",
+      "git_blob": "eb4065752ac8b6de4d62386be761ed318a39d8e9"
+    },
+    {
+      "path": "golden-gate/source-closure/SOURCE-CLOSURE.json",
+      "sha256": "20a436f5c6f9a19543fa8d92d7c0f2df1c8dc08c7395f5f617c23ce1a79898ff",
+      "git_blob": "2a86243e778d2bad49a36d45d433e7972fce27cd"
+    }
+  ]
+}
