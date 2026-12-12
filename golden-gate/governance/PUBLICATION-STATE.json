@@ -203,7 +203,30 @@
           "receipt": "receipts/GG-GITHUB-UPSTREAM-CLOSEOUT-R3.json",
           "candidate_commit": "cfb2de60ce2487b83a9d71488e1cf978519be006",
           "result_default_head": "cfb2de60ce2487b83a9d71488e1cf978519be006",
-          "status": "PUBLISHED_GENERAL_CLEANUP_COMPLETED"
+          "status": "CLOSED_BY_CHIEF_ARCHITECT",
+          "independent_audit": {
+            "reviewer": "CHIEF_ARCHITECT",
+            "verified_default_head": "950ad72c3af7060fcda0e5af13a25225f0492f1c",
+            "scope": "Independent acceptance of the general upstream cleanup R1–R3.",
+            "cumulative_removed_files": 1261,
+            "cumulative_removed_gross_bytes": 16349413,
+            "net_tree_reduction_percent": 24.07,
+            "r3_upstream_identities_matched": 21,
+            "r3_preparation_manifest_records_matched": 21,
+            "retained_paths_present": 84,
+            "protected_visual_assets_unchanged": true
+          },
+          "decision": {
+            "general_cleanup": "CLOSED_R1_R3",
+            "general_cleanup_r4_authorized": false,
+            "future_publications": "Apply GG-PUB-1.0 external dependencies by reference to each publication.",
+            "work_register": "../source-closure/SOURCE-CLOSURE.json",
+            "next_scope": "Recover Golden Gate-owned material and reconcile audited MBP9,1 and Core 2 handovers via designated routes.",
+            "evidence_gates": {
+              "MBP9,1_L9": "Candidate pending complete verdict.",
+              "Core_2_K1k_d3": "Apply evidence only; full functional acceptance pending."
+            }
+          }
         }
       ]
     }
