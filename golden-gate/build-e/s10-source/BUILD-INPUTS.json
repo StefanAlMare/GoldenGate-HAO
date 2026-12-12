@@ -67,14 +67,14 @@
     {
       "original_input": "$M/MenuGuard.m",
       "sha256": "34d8c1eb6c5790dae7014c6e459d98d18879538c83e5b1634327a336f7b22eac",
-      "repository_path": null,
-      "status": "MISSING_S9_SOURCE"
+      "repository_path": "golden-gate/build-e/s9-source/src/MenuGuard.m",
+      "status": "VERIFIED"
     },
     {
       "original_input": "$M/KeplerHAO.m",
       "sha256": "70ea9af6945f98d6e85466365ec79741b6de4aaf509491329ddad6eef94847ed",
-      "repository_path": null,
-      "status": "MISSING_S9_SOURCE"
+      "repository_path": "golden-gate/build-e/s9-source/src/KeplerHAO.m",
+      "status": "VERIFIED"
     },
     {
       "original_input": "$N/src/KeplerHAO.m",
@@ -93,7 +93,19 @@
       "sha256": "56088ea7aca1a8ab498187de03a37a4bfb9b3f1405dda6f26964071558873d4d",
       "repository_path": "golden-gate/build-e/s10-source/src/gg_kepler_i16k.m",
       "status": "VERIFIED"
+    },
+    {
+      "original_input": "$C/kepler/frontend.h",
+      "repository_path": "golden-gate/build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1c-kepler-src/frontend.h",
+      "sha256": "3c16f895e158e75f4aa1e8b2547214b13094c5e853556479def5cb3219a5553f",
+      "status": "VERIFIED"
+    },
+    {
+      "original_input": "$E/gg_at.h",
+      "repository_path": "golden-gate/build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1e-active-src/gg_at.h",
+      "sha256": "05e9af793b58f478af0536e8783db72bf46f4954518a45a398c42dc6f8714ef0",
+      "status": "VERIFIED"
     }
   ],
-  "note": "Historical recipe also uses adjacent headers and Intel macOS SDK 26.5. Full independent binary replay is pending the two S9 sources and pinned toolchain."
+  "note": "15 historical inputs plus two transitive header pins. Build with the macOS 26.5 SDK; see BUILD for the replay and its measured result."
 }

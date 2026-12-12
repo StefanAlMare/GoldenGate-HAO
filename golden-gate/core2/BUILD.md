@@ -92,3 +92,5 @@ The [audit](../source-closure/recovery-20261210/SWIFTBUILD-CORE2-UPSTREAM-AUDIT.
 ## 11 December — historical build contracts recovered
 
 [R4 inventory](archive/source-review/R4-recovery-20261211/INTAKE.json) identifies the 14 ordered patch files (do not apply the cumulative diff as well), [C2-L1 build log](archive/source-review/R4-recovery-20261211/c2l1-r6g/build-c2l1.log) and [original Core2 Swift Build lock](archive/source-review/R4-recovery-20261211/matrice-xcode/swb/Package.resolved). The patch index endpoints match both recorded source manifests. No independent full patch replay or macOS build was performed. Historical R6G apply/verification are recovered; rollback not executed. Keep Apple SDK/donor inputs local.
+
+[R6H status and C2-L6/K1k sources](r6h-source/BUILD.md)

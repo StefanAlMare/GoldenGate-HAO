@@ -9,7 +9,7 @@
 
 ## Checkpoint curent
 
-**S8 77A5E856** este ultimul checkpoint cu bon fizic verificat, 43 PASS / 1 FAIL la Finder GG-ISS-070. Vremea și recepția AirDrop au trecut. **S9 C717523B** a fost selectat pentru pornire printr-o tranzacție APPLY PASS. Bonul S9 după pornire și registrul S9 rămân de verificat. [Starea S8](s8-source/STATUS.ro.md) · [Starea și matricea dovezilor S9](s9-source/STATUS.ro.md)
+**Stare actuală — S10 `84C69357`.** Bon fizic 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX și RX au trecut cu SHA-256 concordant la receptor. Dublura de descoperire în modul Everyone (GG-ISS-068) rămâne deschisă. Vremea dinamică a fost observată anterior, în domeniul consemnat. Find My și revenirea fizică rămân deschise. [S10](s10-source/STATUS.ro.md) · [S9 52/0/0](s9-source/STATUS.ro.md)
 
 ## Checkpoint istoric S3 / K1g — 10 decembrie
 

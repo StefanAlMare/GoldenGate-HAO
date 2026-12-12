@@ -22,4 +22,6 @@ for script in ./*.command; do bash -n "$script" || exit; done
 shasum -a 256 ./*.command
 ```
 
-The K1m build requires the MenuGuard source, the KeplerHAO delta, the test source and Info.plist from Delta S9 R1, as well as the verified R8 inputs. The r5i build requires the final r5i source, the original successful build receipt and the verified base identity inputs. Compiling either dylib, testing on macOS and executing rollback remain outside this offline reproduction.
+K1m rebuilds byte for byte with the [shared tutorial](../s10-source/BUILD.md). Historical MenuGuard isolation passed 5/5 with 3/3 expected hangs in the control. Missing original test inputs, r5i provenance and physical rollback are tracked in the [S9 status](STATUS.md).
+
+[K1m/r5i artifacts](artifacts/SHA256SUMS.txt) · [r5i source](src/native_bundle_identity-r5i.gg.c) · [MenuGuard witness](src/menutest.m) · [Info.plist](src/Info.plist). Exact r5i replay still requires the pinned identity base, MODA patch, headers and original toolchain.

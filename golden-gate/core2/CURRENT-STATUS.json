@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "platform": "GG-PC-P5Q-Q9300-GTX780Ti",
-  "checkpoint": "2026-12-11",
+  "checkpoint": "2026-12-12",
   "source": "archive/source-review/R4-recovery-20261211/README.md",
   "historical_registry": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
   "raw_registry_counts": {
@@ -316,5 +316,18 @@
     "swift_binary_sha256": "a6ae5aa50602abaefec4cfc2b37de23d31ba603d00894720dc10fa6c0d7e165c",
     "swift_system": "1.9.1",
     "source_to_binary_independent": false
+  },
+  "latest_live_readback": {
+    "status": "LIVE_READBACK_SCOPED",
+    "components": "C2-L6 / K1k / r5h",
+    "golden": "26B131",
+    "readback": "golden-gate/core2/r6h-source/READBACK.json",
+    "build": "golden-gate/core2/r6h-source/BUILD.md",
+    "open": [
+      "Complete installed carrier manifest and r5h producer",
+      "Exact C2-L6 binary replay",
+      "Physical rollback",
+      "Physical camera/AirDrop/dynamic Weather/USB 1.1 qualification"
+    ]
   }
 }

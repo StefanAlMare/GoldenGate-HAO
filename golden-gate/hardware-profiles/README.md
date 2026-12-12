@@ -18,7 +18,7 @@ S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camer
 
 [S3/K1g](../build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake](../build-e/s3-k1g-source/README.md) · [JSON](apple/MacBookPro9,1.json).
 
-**11 December — later owner observation (MBP9,1):** Weather is confirmed working in the observed scope: dynamic background, mini-map, full map and dynamic precipitation. AirDrop sending works; receiving remains open. The exact newer installed snapshot/runtime/recipe delta and its source/build/rollback evidence have not yet been received. This observation does not promote K1g or S4 to an accepted release. See the [current functional baselines](../source-closure/ACTIVE-BASELINES.md).
+**Current state — S10 `84C69357`.** Physical receipt 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX and RX passed with receiver SHA-256 matching. Duplicate discovery in Everyone mode (GG-ISS-068) remains open. Dynamic Weather passed in the earlier recorded scope. Find My and physical rollback remain open. [S10](../build-e/s10-source/STATUS.md)
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 
@@ -131,4 +131,4 @@ This first edition is not exhaustive. No new external executable contribution ha
 
 [18 modules and two platform source bundles](packages/README.md) · [Structured manifest](packages/PACKAGES.json). Source references are verified; automatic installation is not authorized.
 
-**CORE2 R7/R163:** [Recovered evidence](../core2/archive/source-review/R6.2-R7-recovery/README.md). R7 reports R6G/C2-L1 installed and verification 14/0; C2-L1 qualification 18/0/1 is documented. R163 records scoped Swift Xcode build after login. R6H/C2-L3 remains a candidate; camera, AirDrop, Find My, dynamic Weather, DFG/FTL, remaining exact toolchain inputs and recovery remain open. Original R6G apply/verification receipts were recovered on 11 December (GG-C2-70 PASS; GG-C2-71 14/0). EFI/SimpleBCM implementation withheld.
+**Current state — Core 2 R6H.** Live Golden 26B131 readback confirms C2-L6 and K1k. The transaction records r5h and selection of `F4193AEB`; this snapshot was not certified by the live readback. C2-L6 has 29 PASS / 0 FAIL / 2 INFO in Swift qualification. R6G/C2-L1/r5g and its 14/0 receipt remain the prior broader qualified reference. Camera, AirDrop, dynamic Weather and physical rollback remain open. [R6H](../core2/r6h-source/STATUS.md)

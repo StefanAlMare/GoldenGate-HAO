@@ -6,8 +6,8 @@
 
 S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camera indicator and Metal compiler recovered in observed window; Finder Network reappeared without patch. K1g installed but not accepted: dynamic Weather background missing at 17:15, reported AIR metadata rejection in legacy GeForce compiler.
 
-USDZ Placement-heap hardware limit; AirDrop RX, specific authentication/service checks, SwiftPM xcodebuild rc74 and coherent recovery remain open. R1/R2 source intake is documented; full current source/build/installed readback and independent qualification remain open. No deployable certification.
+The USDZ placement-heap limit, specific authentication and service checks, SwiftPM xcodebuild rc74 and coherent recovery remain open.
 
 [Physical checkpoint](../../build-e/CHECKPOINT-20261210-S3-K1g.md) · [Sources and evidence](../../build-e/s3-k1g-source/README.md) · [Journey](../../PROJECT-JOURNEY.md) · [JSON](MacBookPro9,1.json).
 
-**11 December — later owner observation:** Weather dynamic background, mini-map, full map and dynamic precipitation confirmed working; AirDrop TX works, RX open. Exact installed source delta pending. The 10 December checkpoint remains historical. [Active baseline](../../source-closure/ACTIVE-BASELINES.md).
+**Current state — S10 `84C69357`.** Physical receipt 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX and RX passed with receiver SHA-256 matching. Duplicate discovery in Everyone mode (GG-ISS-068) remains open. Dynamic Weather passed in the earlier recorded scope. Find My and physical rollback remain open. [S10](../../build-e/s10-source/STATUS.md) · [Build and recovery](../../build-e/s10-source/BUILD.md)

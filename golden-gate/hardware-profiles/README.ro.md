@@ -18,7 +18,7 @@ S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicato
 
 [S3/K1g](../build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse](../build-e/s3-k1g-source/README.ro.md) · [JSON](apple/MacBookPro9,1.json).
 
-**11 decembrie — observație ulterioară a proprietarului (MBP9,1):** Vremea este confirmată funcțională în domeniul observat: fundal dinamic, mini-hartă, hartă mare și precipitații dinamice. AirDrop transmite; recepția rămâne deschisă. Delta exactă instalată ulterior (snapshot/runtime/rețete) și dovezile de sursă/compilare/rollback nu au fost încă primite. Observația nu promovează K1g sau S4 drept release acceptat. Consultă [bazele funcționale actuale](../source-closure/ACTIVE-BASELINES.ro.md).
+**Stare actuală — S10 `84C69357`.** Bon fizic 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX și RX au trecut cu SHA-256 concordant la receptor. Dublura de descoperire în modul Everyone (GG-ISS-068) rămâne deschisă. Vremea dinamică a fost observată anterior, în domeniul consemnat. Find My și revenirea fizică rămân deschise. [S10](../build-e/s10-source/STATUS.ro.md)
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 
@@ -131,4 +131,4 @@ Prima ediție nu este exhaustivă. Nicio contribuție executabilă externă nou�
 
 [18 module și două profile sursă](packages/README.ro.md) · [Manifest structurat](packages/PACKAGES.json). Referințele sunt verificate, dar nu autorizează instalarea automată.
 
-**CORE2 R7/R163:** [Dovezi recuperate](../core2/archive/source-review/R6.2-R7-recovery/README.ro.md). R7 raportează R6G/C2-L1 instalate și verificarea 14/0; calificarea C2-L1 18/0/1 este documentată. R163 consemnează compilare Swift în Xcode după login. R6H/C2-L3 rămâne candidat; camera, AirDrop, Find My, Vremea dinamică, DFG/FTL, intrările exacte toolchain restante și recuperarea rămân deschise. Bonurile originale aplicare/verificare R6G au fost recuperate la 11 decembrie (GG-C2-70 PASS; GG-C2-71 14/0). Fără publicare EFI/SimpleBCM.
+**Stare actuală — Core 2 R6H.** Citirea live Golden 26B131 confirmă C2-L6 și K1k. Bonul tranzacției indică r5h și selectarea `F4193AEB`; citirea live nu certifică acel snapshot. C2-L6 are 29 PASS / 0 FAIL / 2 INFO în calificarea Swift. R6G/C2-L1/r5g și bonul 14/0 rămân referința anterioară cu calificare mai largă. Camera, AirDrop, Vremea dinamică și revenirea fizică rămân deschise. [R6H](../core2/r6h-source/STATUS.ro.md)

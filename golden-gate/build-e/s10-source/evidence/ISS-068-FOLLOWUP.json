@@ -1,0 +1,49 @@
+{
+  "scope": "Sanitized S10 discovery counts. No logs, headers, account identities or device identities.",
+  "status": "OPEN_REPRODUCIBLE_MODE_ASSOCIATION_CAUSE_UNLOCALIZED",
+  "observations": [
+    {
+      "original_name": "ISS068-Treceri-20261212-020951.txt",
+      "original_sha256": "3a0e3e9c5f0d92d43666310c366b0989d6438b5b1abbe87c7bde5c62e53b1795",
+      "window_seconds": 40,
+      "transitions": [
+        {
+          "mode": "Everyone",
+          "restart": "none on observer",
+          "entries": 2
+        },
+        {
+          "mode": "Everyone",
+          "restart": "observer sharingd",
+          "entries": 2
+        },
+        {
+          "mode": "Contacts Only",
+          "restart": "sharingd on both sides",
+          "entries": 1
+        },
+        {
+          "mode": "Everyone",
+          "restart": "sharingd on both sides",
+          "entries": 2
+        }
+      ]
+    },
+    {
+      "original_name": "ISS068-Bonjour-20261212-022907.txt",
+      "original_sha256": "bc27c12458ac13c6a0a265b7497693a810ae5182158bbd484ce6f096cbf4bf91",
+      "service": "_airdrop._tcp",
+      "instances_observed": [
+        0,
+        0
+      ],
+      "implication": "Negative in this measurement only."
+    },
+    {
+      "original_name": "ISS068-Legatura-20261212-023246.txt",
+      "original_sha256": "1fbbf3ae40286077c4f89995bb9d3bde32f20fce8ea53512160af25578093aa2",
+      "conclusion": "Preliminary connection; no mechanism verdict."
+    }
+  ],
+  "next_test": "Matched full restart and equal observation interval in every A/B/A arm; identify which mechanism emits two entries."
+}

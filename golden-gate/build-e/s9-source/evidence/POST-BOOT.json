@@ -1,0 +1,38 @@
+{
+  "scope": "Public factual projection from the original MBP9,1 S9 post-boot receipt. Raw output and identifiers withheld.",
+  "source": {
+    "original_name": "Dupa-S9-20261211-204712.txt",
+    "original_sha256": "a2757f40a59f8e715798093ff1be3a3997dbc1767fd270310f5130eba3fce03b"
+  },
+  "result": {
+    "verdict": "PASS",
+    "passed": 52,
+    "failed": 0,
+    "not_verified": 0,
+    "snapshot_prefix": "C717523B",
+    "framebuffer": "K1m a03a3876",
+    "runtime": "L6 1758a308",
+    "identity": "r5i 68cacc08"
+  },
+  "scoped_checks": {
+    "airdrop_receiver_integrity": {
+      "rx": "PASS",
+      "tx": "PASS"
+    },
+    "finder_menu": {
+      "interventions": 1,
+      "abandoned": 0,
+      "failed_actions": 0
+    },
+    "process_terminations_since_aot": {
+      "findmylocateagent": 9,
+      "modelmanagerd": 402
+    }
+  },
+  "missing": [
+    "Complete Delta S9 R1 archive (SHA-256 prefix 06313ab5)",
+    "Canonical S9 registry (SHA-256 prefix 27f66542)",
+    "Physical S9 to S8 rollback receipt",
+    "Separate original diagnostic extracts"
+  ]
+}

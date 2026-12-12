@@ -1,0 +1,90 @@
+{
+  "scope": "Core 2 Q9300/GTX 780 Ti only; public factual projection of original local receipts, distinct from MBP9,1.",
+  "golden": "26B131",
+  "status": "LIVE_READBACK_SCOPED",
+  "loaded": {
+    "runtime": {
+      "revision": "C2-L6",
+      "artifact_sha256": "5820094417644cd4643e08838885f001cfcbeb4b0d8d1c5b761e54f4d76693a7"
+    },
+    "framebuffer": {
+      "revision": "K1k",
+      "artifact_sha256": "e2c16bbb2d171be2a5bb8b14d138679fea11fc36213639c4ba82020958620879"
+    },
+    "identity": "r5h 3e5e48fdf658ff13 (transaction prefix)"
+  },
+  "receipts": [
+    {
+      "original_name": "l6-20261211-210754.txt",
+      "original_sha256": "6e845ca187114efc258ad59e69079e9064a2e3d5fe3ca6a234a645d301fd7a5e",
+      "kind": "C2-L6 isolated Swift qualification",
+      "passed": 29,
+      "failed": 0,
+      "info": 2
+    },
+    {
+      "original_name": "l6-130-20261211-212630.txt",
+      "original_sha256": "62ba124062c8900a4dd2b9464a00f27424789b794ae2f02ff15a2228b9a22f3a",
+      "kind": "C2-L6 apply",
+      "result": "PASS"
+    },
+    {
+      "original_name": "k1k139-20261211-232329.txt",
+      "original_sha256": "7cb6e60cbbd9822b84ae7f7d24a3a66c6339c5b6212840f1b52f6fab56972146",
+      "kind": "K1k apply",
+      "result": "PASS",
+      "selected_snapshot_prefix": "F4193AEB"
+    },
+    {
+      "original_name": "gold145-20261212-014558.txt",
+      "original_sha256": "ffdfc4a563df115de61a100847c50cd1d7b0237776de9eaea0832fe30c0c4573",
+      "kind": "live Golden runtime and framebuffer identity readback",
+      "clock_integrity": "Boot timestamp unreliable; exact boot chronology and live snapshot are not established by this receipt."
+    },
+    {
+      "original_name": "vreme146-20261212-021034.txt",
+      "original_sha256": "6876fe653d772c8b1f622f0bb3d84cb043fdee2b9ce447667007c13fdab802b8",
+      "kind": "scoped application observation",
+      "weather_map": "tiles/snapshot observed",
+      "findmylocateagent_terminations_reported": 36,
+      "modelmanagerd": "disabled/absent, 0 in scope"
+    },
+    {
+      "original_name": "usb142-20261211-234832.txt",
+      "original_sha256": "e2f95e33ea3f3764739c60731478baca68fd51adbf7e16e54783c351bed0e48a",
+      "kind": "separate USB 1.1 experiment apply",
+      "result": "PASS_APPLY_ONLY",
+      "selected_snapshot_prefix": "1040D5E4"
+    },
+    {
+      "original_name": "dyn144-20261212-005847.txt",
+      "original_sha256": "6c158391541661688dcf8f977c0b3e7540d26cf8cf509cf2db0553cd82f498e6",
+      "kind": "separate R-DINAMIC-1 experiment apply",
+      "result": "PASS_APPLY_ONLY"
+    },
+    {
+      "original_name": "dyn144-20261212-023031.txt",
+      "original_sha256": "5c3340431df32117b3976321cf6af0215b8d199c92d01c9dcd7657b6e9d55fc6",
+      "kind": "separate R-DINAMIC-1 recovery attempt",
+      "result": "PREFLIGHT_ONLY_NO_FINAL_VERDICT"
+    }
+  ],
+  "predecessor": {
+    "revision": "R6G / C2-L1 / r5g",
+    "verification": "GG-C2-71 14/0",
+    "rollback": "Physical rollback unverified"
+  },
+  "unrelated_claims": [
+    "No Core 2 physical AirDrop, camera image, dynamic Weather, USB 1.1 functional, or EFI claim follows from these records.",
+    "No newer authoritative recipe count or full installed manifest was recovered."
+  ],
+  "source_replay": {
+    "public_upstream": "https://github.com/lythka/hao-runtime",
+    "upstream_commit": "e0422273b6c78d35b065c903c2342cb3205b5286",
+    "penryn_tree": "40c8e065d68b12b631fe29649a407b16ee1d4b12",
+    "c2_l1_tree": "2acbd145273ecb610e0699c579e9a31b4de5c68b",
+    "c2_l6_tree": "7c4feaf0db761e2a6b25fefe6149b5fc2847857a",
+    "compiled_sample_sha256": "7b256a05a47e52a5ad46597d71ba95e3466139bca847612fafcc8c345e4e396e",
+    "artifact_equality": "NOT_REPRODUCED; signature verified and exact source tree independently recreated"
+  }
+}

@@ -28,7 +28,8 @@
           "sha256": "7368ef6a4b30a9dfddf474e6b181027621b1fe616c8af03d66fac50d953e9053"
         }
       ],
-      "public_scope": "S9 C717523B selected for boot. Actual post-boot state requires Dupa-S9; EFI listed NOT_VERIFIED in transaction."
+      "public_scope": "S9 C717523B applied and selected; the recovered post-boot receipt confirms scoped boot. EFI unverified.",
+      "recovered_receipt": "evidence/POST-BOOT.json"
     },
     {
       "claim": "S9_MODULE_IDENTITIES",
@@ -39,7 +40,9 @@
           "sha256": "7368ef6a4b30a9dfddf474e6b181027621b1fe616c8af03d66fac50d953e9053"
         }
       ],
-      "public_scope": "K1m and r5i staged; L6 retained. Binary bytes for K1m and r5i and exact build sources await Delta S9 R1."
+      "public_scope": "K1m and r5i artifacts recovered and hashed. K1m independently rebuilt byte for byte; r5i exact producer replay pending.",
+      "recovered_receipt": "evidence/POST-BOOT.json",
+      "build_evidence": "../s10-source/evidence/KEPLER-BUILD.json"
     },
     {
       "claim": "ISS_070_MENU_GUARD_ISOLATED",
@@ -54,7 +57,8 @@
           "sha256": "c83f64600832c15b06834a9de370acdc7be5a283b89e1da3803996240dfea2a5"
         }
       ],
-      "public_scope": "5/5 guarded probes passed; 3/3 expected hangs in the unguarded controls. Physical acceptance pending original post-boot receipt."
+      "public_scope": "5/5 guarded probes and 3/3 expected hangs in controls. The original S9 receipt separately confirms one physical intervention and zero action failures.",
+      "recovered_receipt": "evidence/POST-BOOT.json"
     },
     {
       "claim": "S9_SCRIPT_GENERATION",
@@ -93,11 +97,12 @@
           "sha256": "81048e7b73c2aee30061dbc0553c35b92d2d6735175d9fc0ea168c3d867758c8"
         }
       ],
-      "public_scope": "Two 3145728-byte synthetic inputs matched the archive manifest. Transfer and receiver readback await Dupa-S9."
+      "public_scope": "The original post-boot receipt confirms both transfer directions and receiver integrity.",
+      "recovered_receipt": "evidence/POST-BOOT.json"
     },
     {
       "claim": "S9_POST_BOOT_52_0_0_AND_ISS_070",
-      "status": "INDEXED_PENDING_ORIGINAL",
+      "status": "VERIFIED_ORIGINAL_POST_BOOT_SCOPED",
       "evidence": [
         {
           "member": "00-INDEX.md",
@@ -108,11 +113,13 @@
         "1-acceptanta-S9/Dupa-S9-20261211-204712.txt",
         "1-acceptanta-S9/S9-diag-20261211-204712/garda-meniuri.txt",
         "1-acceptanta-S9/S9-diag-20261211-204712/meniuri.txt"
-      ]
+      ],
+      "public_scope": "Original 52/0/0 and scoped physical GG-ISS-070 acceptance verified.",
+      "recovered_receipt": "evidence/POST-BOOT.json"
     },
     {
       "claim": "S9_JETSAM_ISS_053_071",
-      "status": "INDEXED_PENDING_ORIGINAL",
+      "status": "VERIFIED_ORIGINAL_POST_BOOT_SCOPED",
       "evidence": [
         {
           "member": "00-INDEX.md",
@@ -123,7 +130,8 @@
         "S9 Dupa-S9 post-boot receipt",
         "Sanitized kernel-mem.txt and findmy-fereastra.txt extracts"
       ],
-      "public_scope": "Location logs excluded."
+      "public_scope": "Original post-boot receipt records 9 Find My and 402 modelmanagerd terminations after AOT. Separate diagnostic extracts and the log stream fix remain open.",
+      "recovered_receipt": "evidence/POST-BOOT.json"
     },
     {
       "claim": "S9_COUNTED_RECIPES_53",

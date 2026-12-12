@@ -6,8 +6,8 @@
 
 S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicator verde și compilator Metal recuperate în fereastra observată; Finder Rețea reapărut fără patch. K1g instalat, dar neacceptat: fundal dinamic Vremea absent la 17:15, refuz raportat al metadatei AIR în compilatorul GeForce vechi.
 
-Limită hardware Placement heap USDZ; AirDrop RX, verificări punctuale autentificare/servicii, SwiftPM xcodebuild rc74 și recuperare coerentă deschise. Predarea surselor R1/R2 este documentată; completarea sursei/buildului/readback-ului curent și calificarea independentă rămân deschise. Fără certificare instalabilă.
+Limită hardware Placement heap USDZ, verificări punctuale de autentificare și servicii, SwiftPM xcodebuild rc74 și recuperare coerentă rămase deschise.
 
 [Checkpoint fizic](../../build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Surse și dovezi](../../build-e/s3-k1g-source/README.ro.md) · [Evoluție](../../PROJECT-JOURNEY.ro.md) · [JSON](MacBookPro9,1.json).
 
-**11 decembrie — observație ulterioară a proprietarului:** Vremea confirmată funcțională (fundal dinamic, mini-hartă, hartă mare și precipitații dinamice); AirDrop TX funcțional, RX deschis. Delta exactă instalată restantă. Checkpointul din 10 decembrie rămâne istoric. [Baza activă](../../source-closure/ACTIVE-BASELINES.ro.md).
+**Stare actuală — S10 `84C69357`.** Bon fizic 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX și RX au trecut cu SHA-256 concordant la receptor. Dublura de descoperire în modul Everyone (GG-ISS-068) rămâne deschisă. Vremea dinamică a fost observată anterior, în domeniul consemnat. Find My și revenirea fizică rămân deschise. [S10](../../build-e/s10-source/STATUS.ro.md) · [Compilare și revenire](../../build-e/s10-source/BUILD.ro.md)

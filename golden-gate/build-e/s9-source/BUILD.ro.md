@@ -22,4 +22,6 @@ for script in ./*.command; do bash -n "$script" || exit; done
 shasum -a 256 ./*.command
 ```
 
-Pentru construirea K1m sunt necesare sursa MenuGuard, delta KeplerHAO, sursa probei și Info.plist din Delta S9 R1, împreună cu intrările R8 verificate. Pentru r5i sunt necesare sursa finală, bonul original al construirii reușite și intrările verificate ale identității de bază. Compilarea bibliotecilor, probele macOS și execuția revenirii rămân în afara acestei reproduceri offline.
+K1m se reproduce bit cu bit cu [tutorialul comun](../s10-source/BUILD.ro.md). Verificarea istorică izolată MenuGuard a dat 5/5 și 3/3 blocări în control. Intrările de test originale lipsă, proveniența r5i și revenirea fizică rămân în [fișa S9](STATUS.ro.md).
+
+[Artefacte K1m/r5i](artifacts/SHA256SUMS.txt) · [Sursă r5i](src/native_bundle_identity-r5i.gg.c) · [Probă MenuGuard](src/menutest.m) · [Info.plist](src/Info.plist). Recompilarea identică r5i cere baza de identitate, patch-ul MODA, antetele și toolchain-ul original cu proveniența fixată.

@@ -33,7 +33,7 @@ If a tool is missing, stop and install it on the development host. For historica
 | E/R6E | R3 + 06 source, historical cache construction | [R6E](build-e/r6e-source/BUILD.md) |
 | E/S3, K1g | L1, adapter and Kepler; scoped S3 acceptance, K1g not accepted | [S3/K1g](build-e/s3-k1g-source/BUILD.md) |
 | E/S4 | L2 and candidate adapter; not installed | [S4](build-e/s4-source/BUILD.md) |
-| Core 2 | Penryn P1–P9, R6/R6.1, R6G/C2-L1 reported installed; R6H candidate | [Core 2](core2/BUILD.md) |
+| Core 2 | R6H / C2-L6 / K1k | [R6H](core2/r6h-source/BUILD.md) |
 | Installer / Update | Contracts and prototypes; no qualified universal installer or OTA | [Installer](installer/README.md) · [Architecture](governance/ARCHITECTURE.md) |
 
 ## 3. Verify sources, then compile
@@ -48,3 +48,5 @@ Then follow only the guide for the selected stage. If a step fails, do not proce
 **Standing publication rule:** every milestone must connect its claim to source, build order, inputs, output and available verification. Recovered code, reported compilation, isolated test and physical acceptance are distinct. Apple payloads, EFI, restricted SimpleBCM material and private data are not redistributed. See the [source closure register](source-closure/README.md). Never run historical scripts directly against a working disk.
 
 **Current functional baseline:** Start at [ACTIVE-BASELINES](source-closure/ACTIVE-BASELINES.md). Check latest accepted scope, actual installed delta and open source/build/recovery gates before following component instructions. Historical-only gaps do not block unless required by the active producer.
+
+[Reproduction routes by function](source-closure/FUNCTIONAL-REPRODUCTION.md)

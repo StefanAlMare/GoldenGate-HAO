@@ -67,3 +67,5 @@ Registru local 62 rețete / 48 active contabilizate; L1 06–21 și K1g instalat
 ## Inventar R2 ulterior — 10 decembrie 20:45 (reconciliat la 11 decembrie)
 
 65 probleme locale raportate, 64 înregistrări de rețetă, 49 active contabilizate; 62/62/48 este inventarul datat 17:55. [Registrul](../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json) R2 ulterior și [indexul bazelor active](../source-closure/ACTIVE-BASELINES.ro.md) consemnează inventarul, nu 49 patch-uri calificate independent. Proprietarul a confirmat ulterior Vremea și transmiterea AirDrop; recepția și delta exactă instalată rămân deschise. Fără activare automată.
+
+[Fișa R6H și sursele C2-L6/K1k](../core2/r6h-source/BUILD.ro.md)

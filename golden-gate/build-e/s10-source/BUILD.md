@@ -16,18 +16,15 @@ codesign --verify --strict libGGKeplerFramebuffer-K1n.dylib
 
 [Binary and provenance](artifacts/INDEX.json) · [Installed S10 reference](INSTALLED-MANIFEST.json). K1n is the Kepler framebuffer library for this configuration. L6 and r5i are the matching runtime and identity. Third parties can verify the archive and review the sources without installing them. A hardware integration requires a matching MBP9,1 profile and target build, the verified L6/r5i environment, independently authorized local dependencies, scoped physical tests and a recoverable baseline.
 
-## K1n source build contract
+## Rebuild Kepler from source
 
-The historical build used the macOS 26.5 SDK, x86_64, minimum target macOS 15.0, `-O2` and blocks. It compiled `AirI16.mm` in Objective-C++17 with ARC, linked Foundation, Metal, Objective-C and C++, then ad hoc signed the dylib. [K1n hook](src/KeplerHAO.m) · [AIR-I16](src/AirI16.mm) · [MPS test source](src/gg_kepler_i16k.m). The exact pin list maps already published inputs and identifies the two unavailable S9 sources, `MenuGuard.m` and the K1m `KeplerHAO.m` used for the predecessor comparison. The archived K1n binary and build receipt establish provenance. Full identical recompilation remains pending.
-
-From the repository root on macOS, compile the AIR-I16 translation unit in a new directory with SDK 26.5. This produces an intermediate object.
+From the repository root with Xcode, macOS SDK 26.5, Python 3 and Bash. The script verifies 17 inputs, compiles and ad hoc signs in a temporary directory, and leaves the libraries unloaded.
 
 ```bash
-src="$PWD/golden-gate/build-e/s10-source/src"
-sdk="$(xcrun --sdk macosx26.5 --show-sdk-path)"
-out="$(mktemp -d)"
-xcrun clang -x objective-c++ -arch x86_64 -isysroot "$sdk"   -mmacosx-version-min=15.0 -O2 -fobjc-arc -fblocks -std=c++17   -Wall -Wextra -Wno-unused-parameter -Wno-deprecated-declarations   -c "$src/AirI16.mm" -o "$out/airi16.o"
+bash golden-gate/build-e/s10-source/build-kepler.sh
 ```
+
+[Build receipt](evidence/KEPLER-BUILD.json) · [K1n](src/KeplerHAO.m) · [AIR-I16](src/AirI16.mm) · [MenuGuard](../s9-source/src/MenuGuard.m)
 
 ## Reproduce the historical scripts offline
 
@@ -81,4 +78,4 @@ PY
 
 ## Recovery
 
-Record the current S10 snapshot, System/Data/Preboot state and file identities before testing. The archived rollback plan restores S9 content with K1m and keeps L6/r5i. The original K1m archive, a physical rollback receipt and an independent readback of `modelmanagerd` on Data are required to qualify the return path. Check which snapshot actually booted, loaded component hashes, the daemon state, and Finder and AirDrop before reporting recovery. [Evidence and limitations](CLAIM-EVIDENCE.json) · [Prior rollback reference](../s9-source/STATUS.md)
+Record the current S10 snapshot, System/Data/Preboot state and file identities before testing. The archived rollback plan restores S9 content with K1m and keeps L6/r5i. A physical rollback receipt and an independent readback of `modelmanagerd` on Data are required to qualify the return path. Check which snapshot actually booted, loaded component hashes, the daemon state, and Finder and AirDrop before reporting recovery. [Evidence and limitations](CLAIM-EVIDENCE.json) · [Prior rollback reference](../s9-source/STATUS.md)

@@ -3,17 +3,17 @@
   "publication_id": "GG-MBP91-DOVEZI-R1",
   "platform": "MacBookPro9,1",
   "date": "2026-12-11",
-  "status": "APPLY_PASS_POST_BOOT_EVIDENCE_PENDING",
+  "status": "SCOPED_PHYSICAL_PASS",
   "snapshot_selected_for_boot": "C717523B",
   "previous_physical_reference": "77A5E856",
   "modules": {
     "K1m": {
       "sha256": "a03a3876492778954115284347e2f41197b3487feba6e4feb06adec87a06d90c",
-      "binary": "PENDING_DELTA_S9"
+      "artifact": "artifacts/libGGKeplerFramebuffer-K1m.dylib"
     },
     "r5i": {
       "sha256": "68cacc08964f66864432efb15fd21125a5664f84af0cfda10059d49a84e1ea32",
-      "binary": "PENDING_DELTA_S9"
+      "artifact": "artifacts/libhao_identity-r5i.dylib"
     },
     "L6": {
       "sha256": "1758a308c62bf8b0d0cae9be4a1139e7f1e98519d8fbf7480ef45d41df2c3910",
@@ -27,13 +27,14 @@
       0
     ],
     "indexed_counted_recipes": 53,
-    "confirmed": false,
+    "confirmed": true,
     "originals_needed": [
       "GG-HANDOVER-CHATGPT-S9-DELTA-R1.zip (SHA-256 prefix 06313ab5)",
-      "1-acceptanta-S9/Dupa-S9-20261211-204712.txt",
       "4-registru/GG-PATCH-REGISTRY-R1.json (SHA-256 prefix 27f66542)"
     ],
-    "efi_readback": "NOT_VERIFIED"
+    "efi_readback": "NOT_VERIFIED",
+    "evidence": "evidence/POST-BOOT.json",
+    "indexed_counted_recipes_confirmed": false
   },
   "known_verified_s8_count": 51,
   "rollback": {
@@ -51,5 +52,6 @@
   "automatic_activation": false,
   "deployable": false,
   "claims": "CLAIM-EVIDENCE.json",
-  "offline_reproduction": "REPRODUCTION.json"
+  "offline_reproduction": "REPRODUCTION.json",
+  "build_evidence": "../s10-source/evidence/KEPLER-BUILD.json"
 }

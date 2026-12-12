@@ -92,3 +92,5 @@ diff -u "$ROOT/golden-gate/core2/archive/source-review/R6.2-R7-recovery/git/Core
 ## 11 decembrie — contracte istorice de construire recuperate
 
 [Inventarul R4](archive/source-review/R4-recovery-20261211/INTAKE.json) identifică cele 14 patch-uri ordonate (nu aplica și delta cumulativă), [log C2-L1](archive/source-review/R4-recovery-20261211/c2l1-r6g/build-c2l1.log) și [lock Swift Build Core2 original](archive/source-review/R4-recovery-20261211/matrice-xcode/swb/Package.resolved). Capetele index concordă cu cele două manifeste sursă. Replay integral și build macOS independent neexecutate. Bonuri aplicare/verificare R6G recuperate; rollback neexecutat. SDK/donori Apple rămân locali.
+
+[Fișa R6H și sursele C2-L6/K1k](r6h-source/BUILD.ro.md)

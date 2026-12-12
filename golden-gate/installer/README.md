@@ -35,3 +35,5 @@ The acceptance gates are the [canonical roadmap](../governance/ROADMAP.md). No d
 ## Modular source packages
 
 The [hardware source package catalog](../hardware-profiles/packages/README.md) provides separate MBP9,1 and Core 2 profiles with CPU/GPU, platform, connectivity, audio, USB, storage and toolchain modules. Use the [structured index](../hardware-profiles/packages/PACKAGES.json) as input to common-engine qualification. Reconcile source closure, actual ABI, dependencies and conflicts before assembly; do not combine incompatible runtime/provider variants. These source packages are not qualified binary installers.
+
+[Technical reproduction routes and platform gaps](../source-closure/FUNCTIONAL-REPRODUCTION.md).

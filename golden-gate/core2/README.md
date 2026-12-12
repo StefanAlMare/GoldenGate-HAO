@@ -52,7 +52,7 @@ P8: 52/52; P9: 58/58. These tests were performed on the physical Q9300 **under T
 
 **10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Historical checkpoint, supplemented by R6.2 recovery and R7/R163. No EFI or SimpleBCM implementation is distributed.
 
-**10 December — R7 / R163:** R6G is reported installed and verified on Core 2. C2-L1 private qualification 18/0/1 is documented; R6G 14/0 is reported. The later R163 register records Swift Xcode build success after login; the 11 December recovery includes the R6G apply/verification receipts; remaining exact Swift build inputs and feature-specific evidence still require reconciliation. Camera image, AirDrop, Find My, dynamic Weather, DFG/FTL and recovery remain unqualified. R6H/C2-L3 is a candidate, not an installed release. [Recovered dossier](archive/source-review/R6.2-R7-recovery/README.md).
+**Current state — Core 2 R6H.** Live Golden 26B131 readback confirms C2-L6 and K1k. The transaction records r5h and selection of `F4193AEB`; this snapshot was not certified by the live readback. C2-L6 has 29 PASS / 0 FAIL / 2 INFO in Swift qualification. R6G/C2-L1/r5g and its 14/0 receipt remain the prior broader qualified reference. Camera, AirDrop, dynamic Weather and physical rollback remain open. [R6H](r6h-source/STATUS.md)
 
 **Not production-ready.** The original R3 registry contains stale historical top-level fields; [PROFILE.json](PROFILE.json) and the chronology are a reconciled editorial snapshot, not an installer manifest. Original evidence and source identity must be kept separately.
 

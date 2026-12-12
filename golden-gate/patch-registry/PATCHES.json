@@ -906,7 +906,9 @@
       "current": "../core2/CURRENT-STATUS.json",
       "source": "../core2/SOURCE-STATUS.md",
       "profile": "../core2/PROFILE.json",
-      "note": "Shared Penryn engine and platform-specific recipes; not active MBP91 inventory."
+      "note": "Shared Penryn engine and platform-specific recipes; not active MBP91 inventory.",
+      "latest_live_readback": "../core2/r6h-source/READBACK.json",
+      "reconciled_checkpoint": "2026-12-12"
     },
     "mbp91_s3_k1g": {
       "source": "../build-e/s3-k1g-source/REPORTED-STATE.json",
@@ -955,6 +957,13 @@
       ],
       "new_patch": "GG-KEPLER-AIR-I16 r1",
       "automatic_activation": false
+    },
+    "mbp91_20261212": {
+      "status": "S10_ACTIVE_PHYSICAL_SCOPED",
+      "evidence": "../build-e/s10-source/CLAIM-EVIDENCE.json",
+      "source_build": "../build-e/s10-source/BUILD.md",
+      "s9_recovered_receipt": "../build-e/s9-source/evidence/POST-BOOT.json",
+      "discovery_issue": "../build-e/s10-source/evidence/ISS-068-FOLLOWUP.json"
     }
   },
   "current_functional_baseline_index": "../source-closure/ACTIVE-BASELINES.json"

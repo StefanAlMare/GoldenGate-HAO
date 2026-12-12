@@ -906,5 +906,32 @@
     "automatic_activation": false,
     "mbp91_r8_s8_checkpoint": "golden-gate/build-e/s8-source/CURRENT-STATE.json",
     "mbp91_s10_checkpoint": "golden-gate/build-e/s10-source/CURRENT-STATE.json"
+  },
+  "reconciliation_20261212": {
+    "mbp91": {
+      "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+      "snapshot": "84C69357",
+      "components": "K1n / L6 / r5i",
+      "air_drop_rx": "PASS",
+      "air_drop_tx": "PASS",
+      "evidence": "golden-gate/build-e/s10-source/STATUS.md",
+      "build": "golden-gate/build-e/s10-source/BUILD.md",
+      "s9_live_receipt": "golden-gate/build-e/s9-source/evidence/POST-BOOT.json",
+      "discovery": "GG-ISS-068 OPEN; mode association 2/2/1/2, mechanism unlocalized"
+    },
+    "core2": {
+      "status": "LIVE_READBACK_SCOPED",
+      "components": "C2-L6 / K1k / r5h",
+      "golden": "26B131",
+      "readback": "golden-gate/core2/r6h-source/READBACK.json",
+      "build": "golden-gate/core2/r6h-source/BUILD.md",
+      "open": [
+        "Complete installed carrier manifest and r5h producer",
+        "Exact C2-L6 binary replay",
+        "Physical rollback",
+        "Physical camera/AirDrop/dynamic Weather/USB 1.1 qualification"
+      ]
+    },
+    "functional_reproduction": "FUNCTIONAL-REPRODUCTION.md"
   }
 }

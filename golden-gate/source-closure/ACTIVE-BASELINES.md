@@ -7,12 +7,14 @@ The permanent owner decision of 11 December 2026 prioritizes reproducibility of 
 | Platform | Last detailed documented state | Accepted evidence and current gap |
 |---|---|---|
 | MBP9,1 | [S10 84C69357](../build-e/s10-source/STATUS.md), K1n / L6 / r5i, 54 counted recipes | 68 PASS / 0 FAIL / 0 NOT_VERIFIED. AIR-I16, Finder menus and both AirDrop transfer directions passed. Duplicate discovery, Find My, log stream and recovery are open. |
-| Core2 | R6G / C2-L1 / r5g; R163 23 active/embedded identifiers of 30 historical | GG-C2-70 PASS and GG-C2-71 14/0 recovered. R6H/C2-L3 remains candidate at this checkpoint. Physical rollback and complete current per-ID carrier map/rebuild remain open. |
+| Core2 | [R6H C2-L6 / K1k / r5h](../core2/r6h-source/STATUS.md) | Scoped live readback. R6G/C2-L1 remains the 14/0 reference. Physical rollback and full current inventory remain open. |
 
-The [S8 historical receipt](../build-e/s8-source/STATUS.md) remains available. The [S9 transaction](../build-e/s9-source/STATUS.md) is documented. Its original post-boot receipt and registry still need to be recovered separately.
+[S8](../build-e/s8-source/STATUS.md) · [S9 52/0/0](../build-e/s9-source/STATUS.md). The canonical S9 register remains missing.
 
 Counts are inventory records, not fully qualified repairs. The index links source groups to existing build contracts and SRC gaps; it does not assert every recipe is reproducible. No deployable release certification.
 
 Every Installer handover triggers immediate reconciliation of the changed recipe/source/build/readback and functional evidence, and cumulative integration through the existing HAO install/update/repair mechanism. Preserve an accepted recoverable predecessor, reuse unchanged PASS evidence, qualify affected regressions and recovery, and publish the verified bilingual GitHub delta with build/use instructions. Historical gaps remain recorded; they do not block unless required by an active producer. Functional reconstruction is permitted with transparent lineage and verified equivalence.
 
-[MBP9,1 build contracts](../build-e/s3-k1g-source/BUILD.md) · [Core2 build contracts](../core2/BUILD.md) · [Handover](../governance/HANDOVER.md). Next required evidence: the original S9 package and S10 recovery receipt from Installer MBP9,1 and latest active carrier map/delta from Installer Core2. Independent build and recovery qualification remain open.
+[MBP9,1](../build-e/s10-source/BUILD.md) · [Core 2](../core2/r6h-source/BUILD.md)
+
+[Reproduction paths and gaps](FUNCTIONAL-REPRODUCTION.md)

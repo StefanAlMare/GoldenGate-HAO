@@ -16,18 +16,15 @@ codesign --verify --strict libGGKeplerFramebuffer-K1n.dylib
 
 [Binar și proveniență](artifacts/INDEX.json) · [Referința instalată S10](INSTALLED-MANIFEST.json). K1n este biblioteca framebuffer Kepler pentru această configurație. L6 și r5i sunt runtime-ul și identitatea corespunzătoare. Un terț poate verifica artefactul și citi sursele fără instalare. Integrarea pe hardware cere profilul MBP9,1 și build-ul țintă corespunzătoare, mediul L6/r5i verificat, dependențe locale autorizate separat, probe fizice delimitate și o bază recuperabilă.
 
-## Contract de compilare K1n
+## Reproduce compilarea Kepler
 
-Construirea istorică a folosit SDK macOS 26.5, arhitectură x86_64, țintă minimă macOS 15.0, `-O2` și blocks. A compilat `AirI16.mm` în Objective-C++17 cu ARC, a legat Foundation, Metal, Objective-C și C++, apoi a semnat biblioteca ad hoc. [Hook-ul K1n](src/KeplerHAO.m) · [AIR-I16](src/AirI16.mm) · [Sursa probei MPS](src/gg_kepler_i16k.m). Lista intrărilor cu hash trimite la sursele publice și marchează cele două surse S9 lipsă, `MenuGuard.m` și `KeplerHAO.m` K1m folosit în comparația cu predecesorul. Binarul arhivat și bonul construirii stabilesc proveniența. Recompilarea identică rămâne deschisă.
-
-Compilarea izolată a fișierului AIR-I16 se poate porni din rădăcina repository-ului pe macOS cu SDK 26.5, într-un director nou. Rezultatul este un obiect intermediar.
+Cu Xcode, SDK macOS 26.5, Python 3 și Bash, rulează din rădăcina repository-ului. Scriptul verifică 17 intrări, compilează și semnează ad hoc în director temporar, fără a încărca bibliotecile.
 
 ```bash
-src="$PWD/golden-gate/build-e/s10-source/src"
-sdk="$(xcrun --sdk macosx26.5 --show-sdk-path)"
-out="$(mktemp -d)"
-xcrun clang -x objective-c++ -arch x86_64 -isysroot "$sdk"   -mmacosx-version-min=15.0 -O2 -fobjc-arc -fblocks -std=c++17   -Wall -Wextra -Wno-unused-parameter -Wno-deprecated-declarations   -c "$src/AirI16.mm" -o "$out/airi16.o"
+bash golden-gate/build-e/s10-source/build-kepler.sh
 ```
+
+[Bonul compilării](evidence/KEPLER-BUILD.json) · [K1n](src/KeplerHAO.m) · [AIR-I16](src/AirI16.mm) · [MenuGuard](../s9-source/src/MenuGuard.m)
 
 ## Reproduce offline scripturile istorice
 

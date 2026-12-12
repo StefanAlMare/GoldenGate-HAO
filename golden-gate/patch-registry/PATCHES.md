@@ -67,3 +67,5 @@ Local register 62 recipes / 48 counted active; L1 06–21 and K1g installed as r
 ## Later R2 inventory — 10 December 20:45 (reconciled 11 December)
 
 65 reported local issues, 64 recipe records, 49 counted active records; earlier 62/62/48 is the dated 17:55 inventory. The later R2 [registry](../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json) and [active baseline index](../source-closure/ACTIVE-BASELINES.md) carry the inventory, not 49 independently qualified patches. The owner later confirmed Weather and outgoing AirDrop; receiving and exact installed source delta remain open. No automatic activation.
+
+[R6H status and C2-L6/K1k sources](../core2/r6h-source/BUILD.md)

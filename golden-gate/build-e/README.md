@@ -9,7 +9,7 @@
 
 ## Current checkpoint
 
-**S8 77A5E856** is the latest checkpoint with a verified physical receipt, 43 PASS / 1 FAIL for Finder GG-ISS-070. Weather and AirDrop receive passed. The apply transaction selected **S9 C717523B** for boot and reported APPLY PASS. The S9 post-boot receipt and canonical registry remain pending. [S8 status](s8-source/STATUS.md) · [S9 status and evidence matrix](s9-source/STATUS.md)
+**Current state — S10 `84C69357`.** Physical receipt 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX and RX passed with receiver SHA-256 matching. Duplicate discovery in Everyone mode (GG-ISS-068) remains open. Dynamic Weather passed in the earlier recorded scope. Find My and physical rollback remain open. [S10](s10-source/STATUS.md) · [S9 52/0/0](s9-source/STATUS.md)
 
 ## Historical S3 / K1g checkpoint — 10 December
 

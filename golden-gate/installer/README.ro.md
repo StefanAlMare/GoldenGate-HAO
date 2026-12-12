@@ -35,3 +35,5 @@ Criteriile de acceptanță sunt în [foaia de parcurs canonică](../governance/R
 ## Pachete sursă modulare
 
 [Catalogul de pachete hardware](../hardware-profiles/packages/README.ro.md) oferă profile MBP9,1 și Core 2 cu module distincte CPU/GPU, platformă, conectivitate, audio, USB, stocare și toolchain. Folosește [manifestul structurat](../hardware-profiles/packages/PACKAGES.json) ca intrare pentru calificarea motorului comun. Verifică sursele, ABI-ul real, dependențele și conflictele înainte de asamblare. Nu combina variante runtime sau provideri incompatibili. Aceste pachete nu sunt instalatoare binare calificate.
+
+[Trasee tehnice și lacune pe platformă](../source-closure/FUNCTIONAL-REPRODUCTION.ro.md).
