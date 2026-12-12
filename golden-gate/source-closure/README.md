@@ -31,7 +31,7 @@ The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recover
 
 ### Recovered provenance
 
-The lowerer candidate's 21 published files were compared to [lythka's initial framebuffer recipe](https://github.com/lythka/hao-patcher/tree/1e2ab1462c2b1f1c2a39ce2d92c88bb7d6cdcc2d/patches/golden-gate-metal-framebuffer): **16 identical Git blobs**, 5 different or local. This does not establish that the candidate produced installed SHA-256 `50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b`. The historical recipe includes an Apple-driver edit; its activation is not authorized in Build E.
+The lowerer candidate's 21 published files were compared to [lythka's initial framebuffer recipe](https://github.com/lythka/hao/tree/1e2ab1462c2b1f1c2a39ce2d92c88bb7d6cdcc2d/patches/golden-gate-metal-framebuffer): **16 identical Git blobs**, 5 different or local. This does not establish that the candidate produced installed SHA-256 `50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b`. The historical recipe includes an Apple-driver edit; its activation is not authorized in Build E.
 
 [Metal ABI adapter source](../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/reference/adapter.m) and [archive guard](../build-e/r3-source/export/R3-active/01-libhao_identity/archive-guard-r3/source/archive_guard.h) already match the reported G5 source digests. The exact combined provider build and cache integration are not established by those two source matches alone. [Retained identity source](../build-e/r3-source/export/R3-active/01-libhao_identity/base/identity/native_bundle_identity.gg.c) matches the base used in the [R5ID test receipt](../build-e/r4-source/evidence/research/Proba-R5ID-20261208-021643.txt), which reports reproducing the R3/R4 installed identity. No independent macOS recompilation is claimed.
 
@@ -40,7 +40,7 @@ The lowerer candidate's 21 published files were compared to [lythka's initial fr
 | Dependency | Source and status |
 |---|---|
 | HAO runtime | [Prepared upstream source and exact local series](../build-e/r3-source/BUILD.md). |
-| FAT/exFAT | [Complete original MIT recipe](https://github.com/lythka/hao-patcher/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-fat-kext-mount), declaration, three seed files and tests, pinned to `eb2beab7`. This is a source reference; no automatic activation. |
+| FAT/exFAT | [Complete original MIT recipe](https://github.com/lythka/hao/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-fat-kext-mount), declaration, three seed files and tests, pinned to `eb2beab7`. This is a source reference; no automatic activation. |
 | HAO interface data | [Official release](https://github.com/lythka/hao-runtime/releases/tag/v0.0.1-beta.1) and published asset digest pinned; full locally recorded IF archive digest listed separately. Asset bytes and generator still need recovery. |
 | macFUSE 5.5.0 | [Exact upstream source revision](https://github.com/macfuse/macfuse/tree/60ce6003f470896a0dfb6bf6649360d8484d2a65), submodule revisions and official release digest pinned. The kernel extension is closed source according to upstream; use the official dependency, not an alleged source rebuild. |
 | NTFS-3G | [Original 2022.10.3 reference source](https://github.com/tuxera/ntfs-3g/tree/78414d93613532fd82f3a82aba5d4a1c32898781). This is the separately recorded build candidate, not confirmation of the installed MacPorts port version. |

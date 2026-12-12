@@ -21,7 +21,7 @@ its content, so Metal produces fresh reflection and cache keys. Encoders bind th
 actual attachments and order each primitive; wrapper buffers preserve base vertex,
 base instance and primitive IDs.
 
-The driver edit is declared in [`edits/driver.json`](edits/driver.json) for
+The driver edit is declared in [`edits/driver.json`](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-metal-framebuffer/edits/driver.json) for
 [tools/edit-engine](../../tools/edit-engine/README.md), as an edit of `metalold-selectors`' output (it runs first);
 `tests/test_edits.py` proves the engine writes the same bytes as `src/add_weak_dylib.py`.
 

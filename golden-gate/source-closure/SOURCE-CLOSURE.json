@@ -483,7 +483,7 @@
     {
       "id": "HAO-FAT-EXFAT",
       "kind": "vendored_source",
-      "repository": "https://github.com/lythka/hao-patcher",
+      "repository": "https://github.com/lythka/hao",
       "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
       "original_path": "patches/golden-gate-fat-kext-mount",
       "license": "MIT",
@@ -495,7 +495,7 @@
     {
       "id": "HAO-FRAMEBUFFER-INITIAL",
       "kind": "source_lineage",
-      "repository": "https://github.com/lythka/hao-patcher",
+      "repository": "https://github.com/lythka/hao",
       "commit": "1e2ab1462c2b1f1c2a39ce2d92c88bb7d6cdcc2d",
       "original_path": "patches/golden-gate-metal-framebuffer",
       "license": "MIT upstream; local additions subject to own provenance",
@@ -2223,7 +2223,15 @@
         }
       ],
       "reviewed_material_rows": 34,
-      "retained_open_scope": "Exact project-built wrapper selection, original local binary equivalence, physical qualification and restricted donor identities remain separate from upstream acquisition."
+      "retained_open_scope": "Exact project-built wrapper selection, original local binary equivalence, physical qualification and restricted donor identities remain separate from upstream acquisition.",
+      "overlay_r2": {
+        "upstream_repository": "https://github.com/lythka/hao",
+        "repository_id": 1453192224,
+        "upstream_commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+        "verified_inventory": "tools/upstream/UPSTREAM-CLEANUP.json",
+        "preparation": "tools/upstream/SOURCES.json",
+        "r4_recovered_historical_reference": "golden-gate/build-e/r4-source/source/storage/ntfs/GG-OC-KernelAdd-macfuse.plist"
+      }
     }
   }
 }

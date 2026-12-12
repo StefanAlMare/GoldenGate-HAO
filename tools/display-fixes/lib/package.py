@@ -55,6 +55,12 @@ def source_files():
     else:
         names = [str(path.relative_to(REPO)) for top in SOURCES for path in sorted((REPO / top).rglob('*'))
                  if '__pycache__' not in path.parts]
+    helper = REPO / 'tools/upstream/prepare.py'
+    if helper.is_file():
+        upstream = runpy.run_path(str(helper))
+        for relative, record in upstream['file_inputs'](upstream['checkout_entries'](REPO), SOURCES).items():
+            upstream['verify_checkout_pin'](REPO, relative, record, record['sha256'])
+            names.append(relative)
     return {name: sha(REPO / name) for name in names if name and (REPO / name).is_file()}
 
 

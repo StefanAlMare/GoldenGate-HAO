@@ -16,7 +16,7 @@ same file (it does not copy it again), builds the Boot and System kernel collect
 (the `tahoe_kmutil` input, re-signed ad hoc so it runs in the builder) over the image's Intel driver tree (Tahoe
 Extensions, KDK kexts, OCLP's hardware kexts), then copies the Boot collection to Preboot. The target keeps Golden
 Gate's own `/usr/bin/kmutil`. The files are declared in `patch.json` `files`: the kernel as an origin of row `darwin27_kernel`, each collection as a
-`kc.link` spec ([edits/boot-kc.json](edits/boot-kc.json), [edits/system-kc.json](edits/system-kc.json)) naming kmutil's
+`kc.link` spec ([edits/boot-kc.json](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/darwin27-kernel/edits/boot-kc.json), [edits/system-kc.json](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/darwin27-kernel/edits/system-kc.json)) naming kmutil's
 inputs as the hook passes them, the member list, and the two Preboot copies; `tests/test_edits.py` checks the specs against
 `src/kc-hook.sh`. The runner keeps a copy of this exact BootKC in the build record
 (`guest-output/guest/BootKernelExtensions.kc`), from which the `dev-golden-bootstrap` set derives `darwin27_boot_kc`.

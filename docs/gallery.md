@@ -42,7 +42,7 @@ Satellite imagery with 3D buildings, San Francisco:
 ## WebGPU in Safari
 
 A compute shader and a render pass, read back and checked
-([probes/webgpu-check.html](../tools/metal-argbuf/probes/webgpu-check.html)):
+([probes/webgpu-check.html](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/probes/webgpu-check.html)):
 
 ![Safari running a WebGPU compute and render check on the HD 4000](images/gallery/safari-webgpu.jpg)
 

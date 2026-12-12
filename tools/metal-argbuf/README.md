@@ -33,9 +33,9 @@ profile (the 31001 downgrader crashes on its depth sampler-form reads); RealityK
 | Piece | Where |
 |---|---|
 | Compiler side: iCBE wrapper = IGIL rewrite + AIR hook | [src/compiler](src/compiler) |
-| Device side: layout, encoder, draw-time binding (`libargbuf.dylib`) | [src/device](src/device) |
-| Slot contract shared by both | [src/argbuf_config.h](src/argbuf_config.h) |
-| GPU test programs | [probes](probes) |
+| Device side: layout, encoder, draw-time binding (`libargbuf.dylib`) | [src/device](https://github.com/lythka/hao/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/src/device) |
+| Slot contract shared by both | [src/argbuf_config.h](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/src/argbuf_config.h) |
+| GPU test programs | [probes](https://github.com/lythka/hao/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/probes) |
 | Host harness scripts | [harness](harness) |
 | Host tests (IGIL rewrite on captured IGIL) | [tests](tests) |
 | Build | [make](make) |
@@ -80,7 +80,7 @@ descriptor with `setType:1` (placement) whenever `usePlacementHeaps()` (a defaul
 `-[MTLIGAccelDevice newHeapWithDescriptor:]`; MetalOld's `-[MTLHeapDescriptorInternal validateWithDevice:]` aborts
 ("Placement heap type is not supported."). MetalOld's base heap has no offset placement either.
 
-[src/device/heap.m](src/device/heap.m) answers a placement descriptor with an emulated heap: each resource placed at an
+[src/device/heap.m](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/src/device/heap.m) answers a placement descriptor with an emulated heap: each resource placed at an
 offset (`newBufferWithLength:options:offset:`, `newTextureWithDescriptor:offset:`, what CoreRE calls) is an ordinary
 device resource with the heap's storage and CPU cache modes, hazard-tracked by MetalOld. The heap keeps the resources it
 made by byte range: the same offset and descriptor again returns the same object (the same memory, as on real
@@ -156,7 +156,7 @@ Graphics (vertex/fragment, lowered with a **32-bit pointer data layout**, `e-p:3
   an indexed CB range fails outright), so vertex shaders select the surface with an `IF_ICMP.eq` chain. Dynamic
   texture indexing does work in vertex shaders.
 
-Fixtures in [tests/fixtures](tests/fixtures): `t1`, `t5`, `kab` (compute, every member kind), `ks` (AB samplers),
+Fixtures in [tests/fixtures](https://github.com/lythka/hao/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/tests/fixtures): `t1`, `t5`, `kab` (compute, every member kind), `ks` (AB samplers),
 `kp`/`k13-c*` (the TextureTypeEncode drop, captured without the wrapper), `k13-c7-kept` (own sampler + AB sampler,
 captured with the wrapper), `forms/` (backend acceptance of single instruction forms).
 
@@ -190,7 +190,7 @@ are abstract (`encodedLength` -1); both public paths end in the device's
 Gen7 has no bindless heap: every argument-buffer resource gets a fixed slot in each pipeline's binding table, and the
 driver binds into those slots per draw.
 
-**Slot contract** ([src/argbuf_config.h](src/argbuf_config.h)):
+**Slot contract** ([src/argbuf_config.h](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/src/argbuf_config.h)):
 
 | Member | Value written into the argument buffer | Bound by the device at | Range |
 |---|---|---|---|
@@ -228,7 +228,7 @@ beside it as `iCBE-real.dylib`).
 While developing, `LLVMGetNamedMetadataNumOperands` crashed because `RTLD_DEFAULT` had resolved it in the 31001
 LLVM; resolved from the 3802 handle it works.
 
-**Device side** (`libargbuf.dylib`, [src/device](src/device)): loaded by the MTL driver bundle (a weak load command,
+**Device side** (`libargbuf.dylib`, [src/device](https://github.com/lythka/hao/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/src/device)): loaded by the MTL driver bundle (a weak load command,
 like `metalold-selectors`), or injected into a test program (`DYLD_INSERT_LIBRARIES` + `agb_install()`).
 
 - Adds `newIndirectArgumentBufferLayoutWithStructType:` and `newIndirectArgumentEncoderWithLayout:` to
@@ -236,13 +236,13 @@ like `metalold-selectors`), or injected into a test program (`DYLD_INSERT_LIBRAR
   writes the values above and records each encoded argument buffer (buffer, base offset) on the `MTLBuffer`.
 - Draw-time binding: hooks on `set{,Vertex,Fragment}Buffer(s)`, `...BufferOffset`, `...Bytes` track indices 0..30 per
   stage; every `draw*`/`dispatch*` method of the driver encoders goes through one assembly trampoline
-  ([argbuf_tramp.s](src/device/argbuf_tramp.s)) that calls `agb_pre` and tail-jumps to the original. `agb_pre` binds
+  ([argbuf_tramp.s](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/src/device/argbuf_tramp.s)) that calls `agb_pre` and tail-jumps to the original. `agb_pre` binds
   each bound argument buffer's recorded resources into the fixed slots (recursing into nested ones) through the
   driver's own setters, caching per encoder and stage.
 - Layouts are packed here, not by MetalOld (`MTLCreateStructTypeFromArgumentDescriptors` asserts on inline structs):
   index order, resources 8/8, constants natural size/alignment (float3 = 16), inline structs natural C layout,
   nested argument indices relative to the parent member (probe15), arrays of structs by stride.
-- ASTC ([astc.m](src/device/astc.m)): `newTextureWithDescriptor:` (device, heap) creates ASTC textures as RGBA8
+- ASTC ([astc.m](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/shims/argbuf/src/device/astc.m)): `newTextureWithDescriptor:` (device, heap) creates ASTC textures as RGBA8
   (sRGB as RGBA8 sRGB) and tags them; `replaceRegion` (slice form; the 4-argument form forwards to it) and both blit
   `copyFromBuffer:...toTexture:` variants decode the blocks with libate (`at_encoder_decompress_texels`) first.
   `pixelFormat` answers the ASTC format to the app and RGBA8 to the Metal stack (Metal, MetalOld, MetalTools, the GPU

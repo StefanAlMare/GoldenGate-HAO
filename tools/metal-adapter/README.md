@@ -14,11 +14,11 @@ installs them. Not booted yet.
 
 | Piece | Source | What |
 |---|---|---|
-| Metal27 | (input) | 27.2.1's own x86_64 Metal, cut from the 26B131 Rosetta dyld cache with `cache-dylib` (in the private tooling repository), under Apple's install name, plus `LC_REEXPORT_DYLIB` of the shim ([src/add_reexport.py](src/add_reexport.py)) |
-| `libHaoMetalShim.dylib` | [src/shim.c](src/shim.c), [src/ivars.inc](src/ivars.inc), `layouts.inc` (generated at build) | the 44 ivar offsets OCLP's 11.7.10 HD 4000 driver (31) and 31001 MTLCompiler (13) bind from Metal and 27's Metal no longer exports; a `copyAndNullifyRefsInDescriptor` stub; the `isInternalBuild` flip; the driver's view of three private descriptor structs in MetalOld's layout (render) |
+| Metal27 | (input) | 27.2.1's own x86_64 Metal, cut from the 26B131 Rosetta dyld cache with `cache-dylib` (in the private tooling repository), under Apple's install name, plus `LC_REEXPORT_DYLIB` of the shim ([src/add_reexport.py](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/metal/adapter/src/add_reexport.py)) |
+| `libHaoMetalShim.dylib` | [src/shim.c](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/metal/adapter/src/shim.c), [src/ivars.inc](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/metal/adapter/src/ivars.inc), `layouts.inc` (generated at build) | the 44 ivar offsets OCLP's 11.7.10 HD 4000 driver (31) and 31001 MTLCompiler (13) bind from Metal and 27's Metal no longer exports; a `copyAndNullifyRefsInDescriptor` stub; the `isInternalBuild` flip; the driver's view of three private descriptor structs in MetalOld's layout (render) |
 | compiler stand-in | [src/standin.c](src/standin.c) | `MTLCompiler.framework/Versions/{32023,32024}/MTLCompiler`, the in-process compiler 27's Metal `dlopen`s; routes every request to OCLP's 31001 and 3802 |
-| test program | [src/test.m](src/test.m), [src/kernels.metal](src/kernels.metal), [src/render.metal](src/render.metal) | one compute kernel checked against a CPU reference, or one offscreen draw read back pixel by pixel |
-| `q2log.dylib` | [src/q2log.c](src/q2log.c) | passive: echoes LLVM/MTLCompiler `os_log` faults to stderr, private strings included |
+| test program | [src/test.m](src/test.m), [src/kernels.metal](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/metal/adapter/src/kernels.metal), [src/render.metal](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/metal/adapter/src/render.metal) | one compute kernel checked against a CPU reference, or one offscreen draw read back pixel by pixel |
+| `q2log.dylib` | [src/q2log.c](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/metal/adapter/src/q2log.c) | passive: echoes LLVM/MTLCompiler `os_log` faults to stderr, private strings included |
 | runner | [run.sh](run.sh) | the target run: manifest check, one sandboxed process per case, summary |
 | builder | [make.py](make.py), [inputs.json](inputs.json), [abi.py](abi.py) | the bundle; the host replay runtime; the descriptor layout table |
 | host replay | [host-replay.sh](host-replay.sh), [host-control.sh](host-control.sh) | the bundle against the fake HD 4000; the same under MetalOld, with its requests captured |
@@ -88,7 +88,7 @@ installs them. Not booted yet.
 
 Every input is read-only and checked against [inputs.json](inputs.json) before use; `make.py inputs` checks them
 alone. Nothing Apple's is in this repository or built from anything but these. What the repository carries from
-Apple's binaries is interface facts only: class, ivar and symbol names with numbers ([src/ivars.inc](src/ivars.inc),
+Apple's binaries is interface facts only: class, ivar and symbol names with numbers ([src/ivars.inc](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/metal/adapter/src/ivars.inc),
 the getter offsets in the tests), the `isInternalBuild` instruction pattern, and the type-7 request framing.
 Tables copied out of Apple binaries (`layouts.inc`) are generated on the building machine.
 

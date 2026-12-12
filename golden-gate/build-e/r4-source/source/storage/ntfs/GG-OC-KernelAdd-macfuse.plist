@@ -1,0 +1,23 @@
+<!-- GG-ISS-040 · intrare OpenCore Kernel → Add pentru macFUSE 5.5.0 pe R3.
+     Se adaugă la SFÂRȘITUL listei Kernel → Add (după kexturile existente).
+     Kextul: EFI/OC/Kexts/macfuse.kext (copiat cu pasul 8).
+     MinKernel 27.0.0: se injectează doar pe R3 (macOS 27), nu pe Tahoe.
+     Rollback: Enabled = false (sau ștergi intrarea și kextul). -->
+<dict>
+	<key>Arch</key>
+	<string>x86_64</string>
+	<key>BundlePath</key>
+	<string>macfuse.kext</string>
+	<key>Comment</key>
+	<string>macFUSE 5.5.0 (GG-ISS-040, NTFS BOOTCAMP)</string>
+	<key>Enabled</key>
+	<true/>
+	<key>ExecutablePath</key>
+	<string>Contents/MacOS/macfuse</string>
+	<key>MaxKernel</key>
+	<string></string>
+	<key>MinKernel</key>
+	<string>27.0.0</string>
+	<key>PlistPath</key>
+	<string>Contents/Info.plist</string>
+</dict>

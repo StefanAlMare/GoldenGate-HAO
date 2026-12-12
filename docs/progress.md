@@ -4,7 +4,7 @@ What works on the development Mac (MacBookPro9,2: Ivy Bridge, Intel HD 4000), wh
 Back to the [README](../README.md).
 
 Tested with macOS 27.2.1 (26B131) on the MacBookPro9,2, 2026-11-14 to 2026-11-15.
-[The 26B131 repair review](https://github.com/lythka/hao-patcher/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/docs/repair-review-26B131.md) records earlier evidence.
+[The 26B131 repair review](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/docs/repair-review-26B131.md) records earlier evidence.
 
 **Working**
 - Startup: an Apple logo only; the screen comes on about 46 s after the kernel starts (about 50 s on the first start-up); Setup

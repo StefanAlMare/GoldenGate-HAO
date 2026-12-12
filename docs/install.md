@@ -27,7 +27,7 @@ MacBook Pro.
 1. Get hao and the release's file list:
 
    ```sh
-   git clone --branch v0.0.1 https://github.com/lythka/hao-patcher && cd hao-patcher/tools/hao
+   git clone --branch v0.0.1 https://github.com/lythka/hao && cd hao-patcher/tools/hao
    curl -LO https://github.com/lythka/hao-assets/releases/download/27.2.1-26B131.0/release.json
    ```
 
@@ -54,7 +54,7 @@ MacBook Pro.
 ## Logs
 
 If something doesn't work, save a report and attach it to a
-[GitHub issue](https://github.com/lythka/hao-patcher/issues/new/choose):
+[GitHub issue](https://github.com/lythka/hao/issues/new/choose):
 
 ```sh
 ./hao report --output report.txt
@@ -67,6 +67,6 @@ The report leaves out the serial number, user names and Wi-Fi names.
 To build hao and its kit yourself, follow [the developer guide](building.md):
 
 ```sh
-git clone https://github.com/lythka/hao-patcher && cd hao-patcher
+git clone https://github.com/lythka/hao && cd hao-patcher
 sudo tools/hao/hao create-installer --link-on-target
 ```

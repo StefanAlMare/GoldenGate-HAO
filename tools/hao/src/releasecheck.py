@@ -43,8 +43,10 @@ def layout():
         r = json.loads(HOST.read_text()).get('releases') or {}
     except (OSError, ValueError):
         r = {}
-    return {'owner': r.get('owner', 'lythka'), 'source': r.get('source', 'hao-patcher'),
-            'assets': r.get('assets', 'hao-assets')}
+    owner, source = r.get('owner', 'lythka'), r.get('source', 'hao')
+    if owner == 'lythka' and source == 'hao-patcher':
+        source = 'hao'  # same GitHub repository ID; historical asset names and contract keys stay intact
+    return {'owner': owner, 'source': source, 'assets': r.get('assets', 'hao-assets')}
 
 
 def check(name, state, detail, **more):

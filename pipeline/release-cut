@@ -40,7 +40,7 @@ Each row has two classes. By content (pipeline/release-classes.json, with a reas
                 published
   download      Apple or third-party bytes the user's Mac fetches by url, size and sha256 (tools/acquire)
   harvested     made on a running laptop (caches, seeds): never shipped; the target makes its own at first boot
-  in-checkout   a tracked file of hao-patcher, delivered with the source at the release commit
+  in-checkout   source in the release checkout, either committed or prepared and verified from a committed upstream pin
   dev-local     a dev pack's private input (the bench's SSH keys): never published; only a dev candidate cut (--dev)
                 lists it, in "dev_local", and the Mac that makes the dev USB installer uses its own store copy
   pending       held out of this release for the reason given
@@ -152,6 +152,17 @@ def classify(row, hit):
     return c, detail
 
 
+def prepared_checkout_pin(relative):
+    """Only pins in the release commit qualify local files as upstream inputs."""
+    prepared = runpy.run_path(str(TOP / 'tools/upstream/prepare.py'))
+    return prepared['git_file_pin'](prepared['checkout_entries'](TOP), relative)
+
+
+def check_checkout_pin(relative, pin, digest):
+    prepared = runpy.run_path(str(TOP / 'tools/upstream/prepare.py'))
+    prepared['verify_checkout_pin'](TOP, relative, pin, digest)
+
+
 def classify_record(row, hit):
     if hit is None:
         return 'missing', 'no row file for %s' % row
@@ -162,6 +173,14 @@ def classify_record(row, hit):
     if any(rel == r or rel.startswith(r + '/') for r in DOWNLOAD_ROOTS):
         return 'download', rel
     if not rel.startswith('store/'):                     # a tracked source file used as a row
+        pin = prepared_checkout_pin(rel)
+        if pin:
+            try:
+                check_checkout_pin(rel, pin, sha)
+            except ValueError as exc:
+                return 'unrecorded', str(exc)
+            return 'reproducible', '%s: verified upstream %s@%s:%s' % (
+                rel, pin['repository'], pin['commit'], pin['source_path'])
         tracked = subprocess.run(['git', '-C', str(TOP), 'ls-files', '--error-unmatch', rel], capture_output=True)
         clean = subprocess.run(['git', '-C', str(TOP), 'diff', '--quiet', 'HEAD', '--', rel]).returncode == 0
         if tracked.returncode == 0 and clean:
@@ -473,8 +492,18 @@ def build_release(assembly, name, stage=None, prerelease=True, channel='dev', ve
                 del item['repo']
             assets.append(item)
         elif kind == 'in-checkout':
-            in_checkout.append({'row': row, 'path': os.path.relpath(hit[1][1], TOP) if hit else None,
-                                'reason': entry['reason']})
+            relative = os.path.relpath(hit[1][1], TOP) if hit else None
+            item = {'row': row, 'path': relative, 'reason': entry['reason']}
+            if relative:
+                pin = prepared_checkout_pin(relative)
+                if pin:
+                    try:
+                        check_checkout_pin(relative, pin, hit[1][0])
+                    except ValueError as exc:
+                        problems.append('%s: %s' % (row, exc))
+                    else:
+                        item['upstream'] = pin
+            in_checkout.append(item)
         elif kind == 'dev-local':
             if dev:
                 dev_local.append({'row': row, 'reason': entry['reason']})

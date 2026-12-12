@@ -28,7 +28,7 @@ Ivy Bridge; Intel HD 4000.
 
 Upstream raportează boot fizic, HD4000 accelerat inclusiv cercetare argument buffers/ASTC, Wi-Fi reconectat, Bluetooth împerecheat, audio și sleep/wake. Monitoarele externe, căștile, Thunderbolt și actualizările nu erau testate în raportul citat. Nu este test propriu.
 
-[Sursa testelor](https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/docs/progress.md) · [Licență](https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE).
+[Sursa testelor](https://github.com/lythka/hao/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/docs/progress.md) · [Licență](https://github.com/lythka/hao/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE).
 MIT pentru sursa HAO originală, nu pentru fișierele donatoare Apple. Reutilizare upstream prioritară; fără import suplimentar acum.
 
 ### [MacPro6,1](apple/MacPro6,1.json)
@@ -110,7 +110,7 @@ Nu este verificată o licență generală a proiectului; MIT upstream privește 
 
 | Sursă | Decizie |
 |---|---|
-| [HAO](https://github.com/lythka/hao-patcher) | Fundație upstream; sursa MIT, intrările Apple separate. |
+| [HAO](https://github.com/lythka/hao) | Fundație upstream; sursa MIT, intrările Apple separate. |
 | [OCLP — matrice modele](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/b36abba19ce8494ae0e3e036df23b960ed61e56c/docs/MODELS.md) | Inventar util pentru detectare hardware, nu dovadă HAO/macOS 27. Intrări oficiale originale. |
 | [SimpleBCM — NOTICE](https://github.com/laobamac/SimpleBCM/blob/fcec84c2afb00d28ff85d33e241afd826dfb5ae0/NOTICE.md) | Referință externă; drepturi rezervate, componente Apple proprietare; fără redistribuire neautorizată. |
 | [SimpleHDA — NOTICE](https://github.com/laobamac/SimpleHDA/blob/0748ca787d049bc75ef1e4ea46701ddc92f552b4/NOTICE.md) | Referință externă; 1.0.2 raportat pe X299, versiunile noi necesită test separat; fără redistribuire neautorizată. |

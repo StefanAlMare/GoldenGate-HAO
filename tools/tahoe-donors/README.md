@@ -17,7 +17,7 @@ and `recovery --help` for each role's input paths. The source is the Tahoe
 25G332 installer unpacked by [`pipeline/unpack`](../../pipeline/unpack/README.md),
 with its installer metadata. DriverKit also needs the generic x86_64 cache from
 the SystemOS image. The
-recipe is [recipes/25G332.json](recipes/25G332.json).
+recipe is [recipes/25G332.json](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/host-tools/tahoe-donors/recipes/25G332.json).
 
 Outputs are new artifact directories with selected payload files and manifests
 recording content hashes, modes, ownership, symlink targets and source identity.

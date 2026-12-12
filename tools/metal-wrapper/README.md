@@ -35,7 +35,7 @@ are refused (below).
 |---|---|---|
 | class the SDK declares | `@implementation` with the header's superclass. Properties are synthesized. Every other declared method returns zero, `init…` returns `[super init]`, and NSCopying adopters copy by retain. A superclass `MetalOld` lacks is generated too | 46 + 3 superclasses |
 | function, data the SDK declares | the header's prototype returning zero; NSString constants hold their own name | 0 functions, 2 data |
-| private name | [src/private.m](src/private.m), always built in; the build refuses a private name it doesn't find | 18 classes, 15 functions, 2 data |
+| private name | [src/private.m](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/metal/wrapper/src/private.m), always built in; the build refuses a private name it doesn't find | 18 classes, 15 functions, 2 data |
 | ivar offset, class `MetalOld` defines | exported with `MetalOld`'s offset if its class has the ivar, read statically from its ObjC metadata and checked at load with `ivar_getOffset`; refused if it doesn't | 0 exported, 4 refused |
 | ivar offset, class we define | the ivar in that class's declaration, with 27.2.1's type | 18 |
 

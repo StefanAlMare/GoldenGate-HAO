@@ -39,7 +39,7 @@ Apple silicon Mac with the builder VM's base at `store/vm/base` and its tools (R
 files downloaded into `ASSETS` (`gh release download TAG -R lythka/hao-assets -D ASSETS`):
 
 ```sh
-git clone https://github.com/lythka/hao-patcher && cd hao-patcher && git checkout COMMIT   # release.json "hao_patcher"
+git clone https://github.com/lythka/hao && cd hao-patcher && git checkout COMMIT   # release.json "hao_patcher"
 mkdir -p ../store && ln -s ../store store                                                 # an empty store
 python3.14 -I tools/hao/hao fetch ASSETS/release.json --cache ../fetch --assets-from ASSETS
 python3.14 -I pipeline/place ASSETS/release.json ../fetch
@@ -92,7 +92,7 @@ account's first login are slower.
 python3.14 -I pipeline/golden-run pipeline/assemblies/mbp92-26B131.json --repo /path/to/image-repository
 ```
 
-The [assembly](../pipeline/assemblies/mbp92-26B131.json) selects target, OS and donor
+The [assembly](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/pipeline/assemblies/mbp92-26B131.json) selects target, OS and donor
 builds, image sizes, donor rows and the patch set.
 
 ### Choosing a profile
@@ -157,7 +157,7 @@ commands on PATH (`HAO_TEST_KIT=KIT` adds a staged kit's ESP).
 
 The Recovery cannot link the kernel collections: its `kmutil` links a kernel-only collection for the target volume
 (it reads none of its kexts). So a builder VM build stores the Boot and System collections it linked in
-`store/cache/kc/KEY/` ([`prelinked_kc.py`](../pipeline/prelinked_kc.py): KEY covers the input rows and sources that
+`store/cache/kc/KEY/` ([`prelinked_kc.py`](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/pipeline/prelinked_kc.py): KEY covers the input rows and sources that
 shape System up to `darwin27-kernel`). `golden-run --stage-kit` copies the entry with the kit's key into the kit's
 `darwin27-kernel` hook folder (`prelinked/`), and the hook checks each file's sha256 and installs them instead of
 linking. `hao create-installer` refuses a kit without them: build the image once in the VM first. Producing them

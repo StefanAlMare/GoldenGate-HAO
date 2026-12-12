@@ -358,6 +358,24 @@ def check_release_file(path, stage=None, url_prefix=URL_PREFIX):
             bad.append('release: made_on_mac %s has a url: it is made on the user\'s Mac, never uploaded' % e.get('row'))
         if not isinstance(e.get('inputs', []), list):
             bad.append('release: made_on_mac %s inputs is not a list' % e.get('row'))
+    for e in r.get('in_checkout', []):
+        if 'upstream' not in e:
+            continue
+        pin = e['upstream']
+        label = 'release: in_checkout %s' % e.get('row', '?')
+        if not isinstance(pin, dict):
+            bad.append('%s upstream is not a provenance record' % label)
+            continue
+        if not re.fullmatch(r'[0-9a-f]{40}', str(pin.get('commit', ''))) or not HEX64.fullmatch(str(pin.get('sha256', ''))):
+            bad.append('%s upstream commit/SHA-256 must be exact' % label)
+        if not str(pin.get('repository', '')).startswith('https://'):
+            bad.append('%s upstream repository must be HTTPS' % label)
+        upstream_path = Path(str(pin.get('source_path', '')))
+        if upstream_path == Path('.') or upstream_path.is_absolute() or '..' in upstream_path.parts:
+            bad.append('%s upstream source path is unsafe or missing' % label)
+        if pin.get('mode') not in (None, '100644', '100755'):
+            bad.append('%s upstream Git mode is invalid' % label)
+        rows.setdefault(e.get('row'), []).append('in_checkout')
     for row in r['harvested']:
         rows.setdefault(row, []).append('harvested')
     for row, where in sorted(rows.items(), key=lambda x: str(x[0])):

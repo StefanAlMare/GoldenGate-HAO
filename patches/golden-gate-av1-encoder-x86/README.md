@@ -2,7 +2,7 @@
 
 VideoToolbox offers Apple's AV1 software encoder (`AV1EncoderSW.bundle`) to arm64 programs only, so an x86_64
 program never loads it on a CPU without AVX2. One declared `plist.set` on the bundle's `Info.plist`
-([edits/av1-encoder-info.json](edits/av1-encoder-info.json)): `CMClassImplementations[0].CMExecutableArchitectures`
+([edits/av1-encoder-info.json](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-av1-encoder-x86/edits/av1-encoder-info.json)): `CMClassImplementations[0].CMExecutableArchitectures`
 becomes `["arm64"]` (was `["x86_64", "arm64"]`). Nothing else in the bundle changes. Fixes diag#0053.
 
 ## Root cause

@@ -24,6 +24,7 @@ import datetime
 import hashlib
 import json
 import os
+import runpy
 from pathlib import Path
 import plistlib
 import shlex
@@ -231,6 +232,14 @@ def hao_files(top):
     """The hao folder's files, relative: in a git checkout the tracked ones (so nothing git ignores, such as local
     notes, reaches a stick), in a release archive every file but the store and caches."""
     top = Path(top)
+    prepared = []
+    helper = top / 'tools/upstream/prepare.py'
+    if helper.is_file():
+        upstream = runpy.run_path(str(helper))
+        entries = upstream['checkout_entries'](top)
+        for relative, record in upstream['file_inputs'](entries).items():
+            upstream['verify_checkout_pin'](top, relative, record, record['sha256'])
+            prepared.append(relative)
     if (top / '.git').exists():
         r = subprocess.run(['git', '-c', 'safe.directory=%s' % top, '-C', str(top), 'ls-files', '-z'],  # a user's
                            stdout=subprocess.PIPE, check=True)                         # checkout, under sudo
@@ -240,10 +249,10 @@ def hao_files(top):
         cand = 'tools/hao/data/candidate-keys.pub'
         if (top / cand).is_file() and not (top / cand).is_symlink():
             out.append(cand)
-        return sorted(set(out))
+        return sorted(set(out) | set(prepared))
     out = []
     for root, dirs, files in os.walk(top):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP)
+        dirs[:] = sorted(d for d in dirs if d not in SKIP and d != '.upstream-cache')
         out += [str((Path(root) / f).relative_to(top)) for f in sorted(files) if f not in SKIP and not f.startswith('._')]
     return out
 

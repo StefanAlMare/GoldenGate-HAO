@@ -11,7 +11,7 @@ Stage `post`, any model and build. The Recovery comes in as the input row `endus
 ## How it works
 1. [pipeline/recovery](../../pipeline/recovery) `TARGET BUILD SET` builds the Recovery from the build's own
    BaseSystem and the set's `recovery` patches and writes `OUT/volume/`: `BaseSystem.dmg`, an unsigned
-   `BaseSystem.chunklist` for it ([pipeline/stages/chunklist.py](../../pipeline/stages/chunklist.py)) and the
+   `BaseSystem.chunklist` for it ([pipeline/stages/chunklist.py](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/pipeline/stages/chunklist.py)) and the
    Recovery's `patches.txt`.
 2. The row `pipeline/inputs/BUILD/enduser_recovery` names that folder.
 3. `apply.sh` runs with the Recovery volume mounted read-write at `REC`, finds the single

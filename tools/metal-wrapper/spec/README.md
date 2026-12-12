@@ -7,7 +7,7 @@ For each it records whether that build's Metal, MetalOld and Moraea's wrapper ex
 
 | File | What |
 |---|---|
-| [gap-26B131.json](gap-26B131.json) | The table for macOS 27.2.1 (26B131) |
+| [gap-26B131.json](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/metal/wrapper/spec/gap-26B131.json) | The table for macOS 27.2.1 (26B131) |
 | [make_gap.py](make_gap.py) | Generator (stdlib Python plus `ipsw` and `dyld_info`); re-run for each OS build |
 | [tests/](tests) | Parser and table tests on small text fixtures and synthetic Mach-O bytes |
 

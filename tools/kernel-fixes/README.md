@@ -21,7 +21,7 @@ gaps between them are closed in two places:
   [`../kernel-foundation`](../kernel-foundation)).
 
 Every address, prefix and table these need comes from the reviewed definitions in
-[`profiles/26A428/`](profiles/26A428). Each definition binds the exact target and donor
+[`profiles/26A428/`](https://github.com/lythka/hao/tree/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/src/kernel/fixes/profiles/26A428). Each definition binds the exact target and donor
 binaries by hash or UUID, so a build with different Apple inputs stops instead of guessing
 offsets. `profile.json` lists the definitions with their sha256. `sandbox-layout` and
 `iosurface-layout` regenerate two of them from new inputs; the others (AMFI, entry points,

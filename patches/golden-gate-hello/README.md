@@ -21,7 +21,7 @@ under macOS 27 (Golden Gate; 26A428 and 26B131).
 | `usr/lib/libhelloblur.dylib` (new) | blur cache and Continue-button warm-up | row `libhelloblur` |
 
 `edit-metal.py` checks every byte it replaces and stops on any other wrapper. The same edits are declared in
-[`edits/metal.json`](edits/metal.json) for [tools/edit-engine](../../tools/edit-engine/README.md), anchored on the
+[`edits/metal.json`](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-hello/edits/metal.json) for [tools/edit-engine](../../tools/edit-engine/README.md), anchored on the
 wrapper's symbols; `tests/test_edits.py` proves the engine writes the same bytes as the script. The image needs AMFI relaxed
 (`amfi_get_out_of_my_way=1`, set by [hao-opencore](../hao-opencore/README.md)).
 

@@ -50,6 +50,8 @@ def get_repo(entry, supplied, temporary):
     actual = git(local, 'rev-parse', entry['commit'] + '^{commit}').decode().strip()
     if actual != entry['commit']:
         raise ValueError(f'Commit mismatch: {repository}')
+    if entry.get('git_tree') and git(local, 'rev-parse', actual + '^{tree}').decode().strip() != entry['git_tree']:
+        raise ValueError(f'Upstream tree mismatch: {repository}')
     return local
 
 
@@ -88,9 +90,6 @@ def prepare_tree(name, entry, supplied, check):
     with tempfile.TemporaryDirectory(prefix='.gg-upstream-', dir=target.parent) as tmp:
         work = Path(tmp)
         upstream = get_repo(entry, supplied, work)
-        git_tree = git(upstream, 'rev-parse', entry['commit'] + '^{tree}').decode().strip()
-        if git_tree != entry['git_tree']:
-            raise ValueError(f'Upstream tree mismatch: {name}')
         archive = git(upstream, 'archive', '--format=tar', entry['commit'])
         output = work / 'source'
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
@@ -115,11 +114,74 @@ def prepare_tree(name, entry, supplied, check):
         output.rename(target)
 
 
+def git_file_pin(entries, relative):
+    """Return the manifest provenance of an exact prepared Git file, if registered."""
+    for entry in entries.values():
+        if entry['kind'] != 'git-files':
+            continue
+        for record in entry['files']:
+            if record['destination'] == relative:
+                return {
+                    'repository': entry['repository'], 'commit': entry['commit'],
+                    'source_path': record['source'], 'sha256': record['sha256'],
+                    **({'mode': record['mode']} if 'mode' in record else {}),
+                }
+    return None
+
+
+def verify_file_mode(path, record):
+    if 'mode' in record:
+        actual = '100755' if path.stat().st_mode & 0o111 else '100644'
+        if actual != record['mode']:
+            raise ValueError(f'Git executable mode mismatch: {path}')
+
+
+def verify_prepared_file(path, record):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f'Missing or unsafe prepared input: {path}')
+    verified(path.read_bytes(), record['sha256'], path)
+    verify_file_mode(path, record)
+
+
+def verify_checkout_pin(root, relative, record, lock_digest):
+    path = root / relative
+    if not path.resolve().is_relative_to(root.resolve()) or any(
+        p.is_symlink() for p in (path, *path.parents) if p.is_relative_to(root)
+    ):
+        raise ValueError(f'Unsafe prepared input: {relative}')
+    if lock_digest not in ('-', record['sha256']):
+        raise ValueError(f'Lock SHA-256 disagrees with prepared input: {relative}')
+    verify_prepared_file(path, record)
+
+
+def file_inputs(entries, prefixes=()):
+    """Index the prepared regular-file inputs needed by a source package."""
+    return {
+        record['destination']: record
+        for entry in entries.values() if entry['kind'] != 'git-tree'
+        for record in entry['files']
+        if not prefixes or any(record['destination'].startswith(prefix + '/') for prefix in prefixes)
+    }
+
+
+def checkout_entries(root):
+    """Use the committed pin in a Git checkout or the manifest carried by an export."""
+    manifest = 'tools/upstream/SOURCES.json'
+    if (root / '.git').exists():
+        result = subprocess.run(
+            ['git', '-c', f'safe.directory={root.resolve()}', '-C', str(root), 'show', 'HEAD:' + manifest],
+            capture_output=True,
+        )
+        return json.loads(result.stdout)['dependencies'] if result.returncode == 0 else {}
+    path = root / manifest
+    return json.loads(path.read_bytes())['dependencies'] if path.is_file() else {}
+
+
 def prepare_files(name, entry, supplied, check):
     if check:
         for record in entry['files']:
             path = pinned_path(record['destination'])
-            verified(path.read_bytes(), record['sha256'], path)
+            verify_prepared_file(path, record)
         return
     with tempfile.TemporaryDirectory(prefix='gg-upstream-') as tmp:
         source = None
@@ -134,7 +196,7 @@ def prepare_files(name, entry, supplied, check):
         for record in entry['files']:
             path = pinned_path(record['destination'])
             if path.exists():
-                verified(path.read_bytes(), record['sha256'], path)
+                verify_prepared_file(path, record)
                 continue
             if kind == 'git-files':
                 data = git(source, 'show', entry['commit'] + ':' + record['source'])
@@ -143,11 +205,13 @@ def prepare_files(name, entry, supplied, check):
             else:
                 local = supplied / name / record['source'] if supplied else None
                 data = obtain(record['url'], local)
-            pending.append((path, verified(data, record['sha256'], path)))
-        for path, data in pending:
+            pending.append((path, verified(data, record['sha256'], path), record.get('mode')))
+        for path, data, mode in pending:
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open('xb') as f:
                 f.write(data)
+            if mode:
+                path.chmod(0o755 if mode == '100755' else 0o644)
 
 
 def main():

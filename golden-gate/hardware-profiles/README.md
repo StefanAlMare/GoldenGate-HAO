@@ -28,7 +28,7 @@ Ivy Bridge; Intel HD 4000.
 
 Upstream reports laptop boot, accelerated HD4000 including argument-buffer/ASTC work, Wi-Fi remembered joins, Bluetooth pairing, audio and sleep/wake. External displays, headphone jack, Thunderbolt and updates were not tested in the cited progress report. Upstream result is not our own test.
 
-[Test evidence](https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/docs/progress.md) · [License](https://github.com/lythka/hao-patcher/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE).
+[Test evidence](https://github.com/lythka/hao/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/docs/progress.md) · [License](https://github.com/lythka/hao/blob/dde50c388e6e87c9dc7d1c97c12ddd36e74bc3fc/LICENSE).
 MIT for original HAO source, not a grant for Apple donor files. Reuse upstream first; no additional import in this commit.
 
 ### [MacPro6,1](apple/MacPro6,1.json)
@@ -110,7 +110,7 @@ No general project-wide license verified; upstream HAO MIT applies to its origin
 
 | Source | Decision |
 |---|---|
-| [HAO](https://github.com/lythka/hao-patcher) | Upstream foundation; MIT source, Apple inputs separate. |
+| [HAO](https://github.com/lythka/hao) | Upstream foundation; MIT source, Apple inputs separate. |
 | [OCLP — matrice modele](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/b36abba19ce8494ae0e3e036df23b960ed61e56c/docs/MODELS.md) | Hardware discovery inventory, not HAO/macOS 27 evidence. Keep official original inputs. |
 | [SimpleBCM — NOTICE](https://github.com/laobamac/SimpleBCM/blob/fcec84c2afb00d28ff85d33e241afd826dfb5ae0/NOTICE.md) | External dependency reference; reserved rights and proprietary Apple components; no unauthorized redistribution. |
 | [SimpleHDA — NOTICE](https://github.com/laobamac/SimpleHDA/blob/0748ca787d049bc75ef1e4ea46701ddc92f552b4/NOTICE.md) | External reference; 1.0.2 reported on X299, newer releases need separate tests; no unauthorized redistribution. |

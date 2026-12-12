@@ -3,7 +3,7 @@
 Unpacks a macOS installer into the pristine System tree, both cryptexes and the
 Recovery `BaseSystem.dmg`, on the host as a normal user: no root, no VM and no Intel
 CPU. It then checks the result against Apple's own manifests. The image build uses
-it, through [`pipeline/stages/unpack.sh`](../stages/unpack.sh), for the Tahoe
+it, through [`pipeline/stages/unpack.sh`](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/pipeline/stages/unpack.sh), for the Tahoe
 installer's `unpack`, `tree` and `lists` input rows.
 
 ## Usage

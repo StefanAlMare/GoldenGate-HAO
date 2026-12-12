@@ -31,7 +31,7 @@ by Metal debugging and replay tools. Details and tooling: [build/](build/README.
 | `usr/lib/libmetalold-selectors.dylib` (new) | x86_64 dylib from the `metalold_selectors` input, ad hoc signed. At load it adds each selector in its table that the class does not already answer; it never overrides a method. |
 | `System/Library/Extensions/AppleIntelHD4000GraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelHD4000GraphicsMTLDriver` | One `LC_LOAD_WEAK_DYLIB /usr/lib/libmetalold-selectors.dylib` in the zero padding after the load commands, then re-signed ad hoc. |
 
-The driver edit is declared in [`edits/driver.json`](edits/driver.json) for
+The driver edit is declared in [`edits/driver.json`](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/metalold-selectors/edits/driver.json) for
 [tools/edit-engine](../../tools/edit-engine/README.md); `tests/test_edits.py` proves the engine writes the same bytes
 as `src/add_weak_dylib.py`.
 

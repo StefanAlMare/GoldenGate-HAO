@@ -51,7 +51,7 @@ and no measurement switches. Dev sets add those with `dev-diagnostics` (pack `de
   `Misc.Debug.DisplayLevel`, `boot-args`, the Delete list) as `plist.set` edits in [edits/config.json](edits/config.json),
   after the kernel repairs and the IntelCommpage Kernel.Add entry as the external op `kc.bind` (made on the target,
   after the BootKC; `tests/test_kc_bind.py` proves the bytes), and the two kext folders as whole-folder origins. HaoExec's executable is declared on its own
-  ([edits/haoexec-identity.json](edits/haoexec-identity.json)): the external op `hao.stamp` (the row's
+  ([edits/haoexec-identity.json](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/hao-opencore/edits/haoexec-identity.json)): the external op `hao.stamp` (the row's
   `stamp_identity.py` against the linked BootKC), so the materialiser defers it to the target, after the BootKC; the
   stamp is not re-signed (OpenCore does not check the kext's signature). Not declared yet: the HaoExec `Kernel.Add` entry (no append
   in `plist.set`). The `boot-args` value is the one without the dev-only statistics arguments. `tests/test_edits.py`
@@ -76,7 +76,7 @@ reason that starts with `UNTRACED:` says what is not known yet and which test se
 was taken from a real image build's finished config, not from a QEMU test ESP. Those carry VirtualSMC and OVMF quirks
 a real image does not have.
 
-Every enabled kext must also come from a known source ([src/kext-provenance.json](src/kext-provenance.json)), and
+Every enabled kext must also come from a known source ([src/kext-provenance.json](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/hao-opencore/src/kext-provenance.json)), and
 `apply.sh` stops the build otherwise.
 - Every third-party bundle pins all of its files' sha256. Each is byte-identical to its zip in the pinned OCLP source,
   and every one of those zips is the same git blob as upstream OCLP's `payloads/` at tag 3.0.0-rc.5 (and main).

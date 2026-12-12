@@ -63,8 +63,8 @@ demand as before (per-user Setup after the first login still reaches it through 
 a work folder, and the hook puts each back root:wheel 0644 `restricted`, as
 [golden-gate-userspace](../golden-gate-userspace/README.md) does for its disabled hybridsearchd job. It must run after
 golden-gate-userspace, which also writes the job cache (the ledger chain apple -> golden-gate-userspace -> this
-recipe). The edits are declared as `plist.set` in [edits/kernelmanager-helper-job.json](edits/kernelmanager-helper-job.json),
-[edits/mbsystemadministration-job.json](edits/mbsystemadministration-job.json) and
+recipe). The edits are declared as `plist.set` in [edits/kernelmanager-helper-job.json](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-launchd-warm/edits/kernelmanager-helper-job.json),
+[edits/mbsystemadministration-job.json](https://github.com/lythka/hao/blob/eb2beab7d468c1d9b96c7e028fb09da503cbbec5/patches/golden-gate-launchd-warm/edits/mbsystemadministration-job.json) and
 [edits/launchd-job-cache.json](edits/launchd-job-cache.json); `tests/test_edits.py` proves the engine writes the
 script's bytes and that the hook installs every file the script writes. No input row. To add a job: append it to
 `JOBS`, add its plist to the hook's list, `patch.json` `files` and a spec, and its edits to the cache spec.
