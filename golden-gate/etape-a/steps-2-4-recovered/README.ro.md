@@ -52,3 +52,5 @@ python3 golden-gate/etape-a/steps-2-4-recovered/rebuild_step3.py \
 ```
 
 Utilitarul exact publicat a trecut verificarea sintaxei și 8/8 teste sintetice într-un container Linux (fixture cu 404 intrări și cazuri de refuz). [Dovadă](STEP3-VERIFIER-TEST.json). Repetă testele sintetice cu `python3 golden-gate/etape-a/steps-2-4-recovered/test_rebuild_step3.py`; testul de refuz specific platformei este omis pe macOS. Nu reprezintă reconstruirea artefactului hardware istoric.
+
+Supliment R5. Toate cele 14 identități Step 2 au fost confirmate din cele două arhive. Cele șase intrări restante coincid în ZIP-ul Step 2. Pentru referința MBP9,2, serializarea JSON cu indentare de două spații, UTF-8 și newline final reproduce octeții originali din revizia fixată. Cele două profiluri locale rămân la sursă. [Corespondențe și digesturi](INTAKE.json).

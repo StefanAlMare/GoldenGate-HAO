@@ -52,3 +52,5 @@ python3 golden-gate/etape-a/steps-2-4-recovered/rebuild_step3.py \
 ```
 
 The exact published verifier passed syntax checking and 8/8 synthetic tests in a Linux container (404-entry fixture and rejection cases). [Evidence](STEP3-VERIFIER-TEST.json). Reproduce the synthetic test suite with `python3 golden-gate/etape-a/steps-2-4-recovered/test_rebuild_step3.py`; the platform-specific rejection is skipped on macOS. This is not a historical hardware artifact rebuild.
+
+R5 follow-up. All 14 Step 2 identities are verified across the two archives. The six remaining entries match in the Step 2 ZIP. The MBP9,2 reference reproduces byte for byte from the pinned revision using two-space JSON indentation, UTF-8 and a final newline. The two local profiles remain at source. [Crosswalk and digests](INTAKE.json).

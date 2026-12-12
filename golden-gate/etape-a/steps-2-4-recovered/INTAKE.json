@@ -868,5 +868,75 @@
       "path": "tools/oclp-hardware/profiles/mbp91.json",
       "git_blob": "504c60d089abc62101100199b1486775f5a22260"
     }
-  ]
+  ],
+  "r5_step2_identity_closure": {
+    "id": "GG-STORAGE-R5-STEP2-IDENTITIES",
+    "authorization": "Chief Architect follow-up to the scoped R5 acceptance on 2026-12-12",
+    "accepted_prior_commit": "dd063350c257f2f08d5fe21e0302bdc1d86f7c79",
+    "canonical_rules": "5e706bd3621dc5c1f2c416d8e3c521e05bd293f9",
+    "input_archive": {
+      "name": "HAO-mbp91-step2.zip",
+      "bytes": 17068,
+      "sha256": "98aff1a45cbfde3ca86a0a450e994c31e7afad1ca8e671ce06cd1efd84179961"
+    },
+    "input_manifest_sha256": "c39d12f0fb0ceb3fe7fe3c0ba3b57d3a26f277bdf76fd0cfc6774d322eb2a164",
+    "verification": {
+      "prior_accepted_workspace_matches": 8,
+      "new_zip_member_matches": 6,
+      "combined_exact_identities": 14,
+      "total": 14
+    },
+    "members": [
+      {
+        "member": "local/mbp91/profile.json",
+        "sha256": "1909e490786a21183bdbb98d275082d1e49f28cf9ba21e62f5fa8ba4bb8dc12a",
+        "bytes": 5519,
+        "disposition": "ARCHIVED_ORIGINAL_RESTRICTED_PROFILE"
+      },
+      {
+        "member": "local/mbp91/reference/input-profile.json",
+        "sha256": "c36aabe0f46b0ff63f9cdfe66a4ff19b55575b1ac1118ce61f860cb10e6502d8",
+        "bytes": 5267,
+        "disposition": "ARCHIVED_ORIGINAL_RESTRICTED_PROFILE"
+      },
+      {
+        "member": "local/mbp91/reference/mbp92-assembly.json",
+        "sha256": "f7fe1226e24dd20e3352416e768631c00ae51e8cb142fb19d007a541525f3f30",
+        "bytes": 531,
+        "disposition": "EXACT_PINNED_GIT_BLOB",
+        "ref": "6bd75aab112d1078acd8e75180eb510672461365",
+        "path": "pipeline/assemblies/mbp92-26B131.json"
+      },
+      {
+        "member": "local/mbp91/reference/mbp92-target.json",
+        "sha256": "6c061cd6783fd9925c0b97fa8d922cb6f561d31ee9ce4c6277eb8f10542ad8bf",
+        "bytes": 9658,
+        "disposition": "EXACT_REPLAY_JSON_SERIALIZATION",
+        "ref": "6bd75aab112d1078acd8e75180eb510672461365",
+        "path": "pipeline/targets/mbp92.json"
+      },
+      {
+        "member": "local/mbp91/reference/oclp-hardware-make.original.py",
+        "sha256": "44fc41371767749459ea2373b23f578ea9ba99c7a4d22fb326a01c5f8e96e8ae",
+        "bytes": 4530,
+        "disposition": "EXACT_PINNED_GIT_BLOB",
+        "ref": "6bd75aab112d1078acd8e75180eb510672461365",
+        "path": "tools/oclp-hardware/make"
+      },
+      {
+        "member": "pipeline/targets/mbp91.json",
+        "sha256": "f26b09d100ef14491af59f191c2530281efafce6dfdb60513fc763cfa051e259",
+        "bytes": 9847,
+        "disposition": "EXACT_EXISTING_PUBLIC_FILE",
+        "path": "golden-gate/etape-a/steps-2-4-recovered/step2/pipeline/targets/mbp91.json"
+      }
+    ],
+    "scope": "Byte identity across two authorized source archives. Step 2 planner exit 1 is historical; separate build and physical boot remain unqualified.",
+    "retention": {
+      "workspace_and_step2_zip": "ARCHIVE at the authorized source",
+      "restricted_profiles": "Two private local hardware profiles retained at source",
+      "active_dependencies": "Existing pinned Git references and historical Step 2 target used read-only",
+      "hold_release_condition": "Any request for build or deployment needs separate verified inputs, authorized execution and physical evidence."
+    }
+  }
 }

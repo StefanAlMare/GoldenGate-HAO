@@ -158,6 +158,6 @@ Source-only reproduction; no target changes or new physical qualification.
 
 ## R5 — source preservation and verification
 
-The preserved workspace archive was fully SHA-256 verified and inventoried in place. Step 2 has 8/14 identities at the manifest paths. Step 3 has 5/6 in the archive and 6/6 with the already published historical target. The Step 5 constructor matches the published copy. [Evidence](recovery-20261211-tahoe-files/INTAKE.json) · [Historical Step 3 contract](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json).
+The preserved workspace archive was fully SHA-256 verified and inventoried in place. Step 2 has 14/14 identities verified across both archives. The workspace-only inventory retains its separate 8/14 result. [Stage A crosswalk](../etape-a/steps-2-4-recovered/INTAKE.json). Step 3 has 5/6 in the archive and 6/6 with the already published historical target. The Step 5 constructor matches the published copy. [Evidence](recovery-20261211-tahoe-files/INTAKE.json) · [Historical Step 3 contract](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json).
 
 For each technical handover, bind the eligible delta to the canonical inputs and existing retention evidence. The receipt records ACTIVE dependencies by path and identity, ARCHIVE references, and the reason and release condition for HOLD. Publication does not change local classification. Curent Codex handles transfers and restore verification separately.

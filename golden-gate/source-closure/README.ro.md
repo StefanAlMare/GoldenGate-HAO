@@ -158,6 +158,6 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 
 ## R5 — conservare și verificarea surselor
 
-Arhiva workspace conservată a fost verificată integral după SHA-256 și inventariată la sursă. Step 2 are 8/14 identități la căile din manifest. Step 3 are 5/6 în arhivă și 6/6 cu ținta istorică deja publicată. Constructorul Step 5 coincide cu copia publicată. [Dovezi](recovery-20261211-tahoe-files/INTAKE.json) · [Contract istoric Step 3](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json).
+Arhiva workspace conservată a fost verificată integral după SHA-256 și inventariată la sursă. Step 2 are 14/14 identități confirmate din cele două arhive. Inventarul workspace păstrează rezultatul separat de 8/14. [Corespondențele Stage A](../etape-a/steps-2-4-recovered/INTAKE.json). Step 3 are 5/6 în arhivă și 6/6 cu ținta istorică deja publicată. Constructorul Step 5 coincide cu copia publicată. [Dovezi](recovery-20261211-tahoe-files/INTAKE.json) · [Contract istoric Step 3](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json).
 
 Pentru fiecare predare tehnică, leagă delta publicabilă de intrările canonice și dovezile de retenție existente. În bon consemnează dependențele ACTIVE după cale și identitate, referințele ARCHIVE și motivul/condiția de ridicare pentru HOLD. Publicarea nu schimbă clasificarea locală. Curent Codex execută separat transferurile și verifică restaurarea.
