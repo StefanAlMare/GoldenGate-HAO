@@ -12,6 +12,18 @@ S11 a pornit din snapshotul `41290CA7`, cu L9 `666f6f2a`, K1n `a9e66d03` și r5i
 | GG-ISS-071 | PASS fizic delimitat. `log stream` a produs 5.671 de linii în 12 secunde și s-a oprit la expirarea temporizatorului. După restart, proba a produs 1.807 mesaje cu dată și zero rapoarte de cădere pentru log. Proba s-a încheiat la temporizator. |
 | [Bonul separat după restart](RESTART-READBACK.json) | **19 PASS / 1 FAIL / 0 NOT_VERIFIED**, verdict FAIL. Ambele transferuri au avut SHA-256 concordant. Pentru GG-ISS-057, toate cele 452 de mesaje ale adaptorului s-au decodat, iar jurnalul general a avut 551 mesaje ilizibile din 269.970. |
 | GG-ISS-068 | Deschis. Dublura a reapărut. `bluetoothd` rulează nativ, în afara libhao, iar interpunerea 28 r2 nu ajunge la el. |
-| GG-ISS-053 | 8 terminări Find My după AOT și 39 de la pornire. Inventarul alocărilor rămâne deschis. |
+| GG-ISS-053 | Deschis. 8 terminări Find My după marcajul AOT și 39 de la pornire. [Probe diferențiale](#găsire--gg-iss-053). |
 
 [Registrul existent și fișele celor 73 de poziții](../s10-source/REGISTRY.json) consemnează 54 de patch-uri active contabilizate. 27 și 28 r2 sunt candidați instalați. Proveniența generatorului consemnează cinci candidați în versiunea de la 18:50.
+
+## Găsire — GG-ISS-053
+
+| Etapă | Minute raportate de la pornire / de la marcajul AOT | Terminări kernel înainte / după marcaj | Primele 10 min de la cel mai recent dintre pornire și marcaj |
+| --- | --- | --- | --- |
+| S9 / L6 | 27 / 192 | 0 / 9 | 3 |
+| S10 / L6 | 17 / 360 | 0 / 29 | 10 |
+| S11 / L9 | 55 / 29 | 31 / 8 | 8 |
+
+S9 și S10 au reutilizat un marcaj anterior pornirii, cu zero cache-uri AOT noi. Zero terminări înainte de marcaj reflectă faptul că jurnalul consultat începe la pornire. S11 a generat 958 de cache-uri. Cele trei probe au inclus verificări interactive Găsire, AirDrop și Vremea. S10 și S11 au inclus și probe GPU, iar momentul dezactivării `modelmanagerd` a diferit. Ferestrele egale nu controlează aceste condiții.
+
+Un eșantion `vmmap` anterior S9 consemnează o amprentă fizică de 26,7M, un vârf de 27,6M și 8.707 KB alocați în 42.476 de alocări în sumarul zonelor malloc. Atribuirea pe locuri de alocare rămâne deschisă. S7/L5 a consemnat 45 de terminări, dintre care 22 după propriul marcaj AOT, cu LOWLIMIT-LAZY activ în proces. Candidatul a fost retras din L6. [Măsurători, digesturi și limite](ISS-053-DIFFERENTIAL.json)

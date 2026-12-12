@@ -1,0 +1,217 @@
+{
+  "scope": "Redacted retrospective MBP9,1 Find My evidence; existing readbacks only",
+  "issue": "GG-ISS-053",
+  "status": "OPEN",
+  "method": "Count timestamped killing_specific_process records for findmylocateagent in each boot-scoped kernel extract. Partition by recorded AOT marker and use half-open ten-minute intervals for the equal-duration views. The AOT marker is a global report marker, not a per-process AOT activation witness.",
+  "limits": [
+    "S9/S10 AOT markers predate their boots. Their zero pre-marker events reflect the boot-scoped capture and do not establish a zero-failure pre-AOT phase.",
+    "The elapsed windows are calculated from the receipt summary clock. The process-log counts and RSS samples are context, not exposure denominators or the footprint used by memorystatus.",
+    "Workloads, process lifetimes, runtimes, GPU probes and concurrent daemon activity differ; these equal-duration counts do not estimate repair efficacy."
+  ],
+  "stages": {
+    "S7": {
+      "snapshot_prefix": "B5383CCA",
+      "runtime": "L5 2b148d7e",
+      "receipt": {
+        "file": "Dupa-S7-20261211-142338.txt",
+        "bytes": 11052,
+        "sha256": "30d7196e48663bee1c2f000cd22a7f43ec2874ba35e9d67f30ab9e5cd990b2b6"
+      },
+      "kernel_extract": {
+        "file": "kernel-mem.txt",
+        "bytes": 42200,
+        "sha256": "7eaaac54d880961aa6a2e1f4c8294f033dde46f7dadc40e72e795649c36201e7",
+        "diagnostic_directory": "S7-diag-20261211-142338"
+      },
+      "workload": "LOWLIMIT-LAZY active; interactive Find My, AirDrop and Weather checks",
+      "boot": "2026-12-11T14:14:02",
+      "aot_marker": "2026-12-11T14:41:11",
+      "new_aot_caches": 958,
+      "reported_observation_minutes_since_boot": 37,
+      "reported_minutes_since_aot_marker": 10,
+      "boot_clamped_window_seconds_as_of_receipt_summary": 630,
+      "kernel_terminations_since_boot": 45,
+      "before_aot_marker_since_boot": 23,
+      "after_aot_marker_since_boot": 22,
+      "first_10_minutes_from_boot": 12,
+      "first_10_minutes_from_later_of_boot_and_aot_marker": 22,
+      "termination_memory_kb_since_boot": {
+        "min": 15364,
+        "max": 28668
+      },
+      "termination_memory_kb_post_marker": {
+        "min": 15364,
+        "max": 28668
+      },
+      "rss_sample_kb": null,
+      "process_log_context_since_aot_marker": null
+    },
+    "S9": {
+      "snapshot_prefix": "C717523B",
+      "runtime": "L6 1758a308",
+      "receipt": {
+        "file": "Dupa-S9-20261211-204712.txt",
+        "bytes": 9708,
+        "sha256": "a2757f40a59f8e715798093ff1be3a3997dbc1767fd270310f5130eba3fce03b"
+      },
+      "kernel_extract": {
+        "file": "kernel-mem.txt",
+        "bytes": 211879,
+        "sha256": "bba7318f533e631959c0282609a10186426229e51b76a09803e4970ba8c0c554",
+        "diagnostic_directory": "S9-diag-20261211-204712"
+      },
+      "workload": "Interactive Find My, AirDrop and Weather checks; modelmanagerd still active",
+      "boot": "2026-12-11T20:35:00",
+      "aot_marker": "2026-12-11T17:49:24",
+      "new_aot_caches": 0,
+      "reported_observation_minutes_since_boot": 27,
+      "reported_minutes_since_aot_marker": 192,
+      "boot_clamped_window_seconds_as_of_receipt_summary": 1622,
+      "kernel_terminations_since_boot": 9,
+      "before_aot_marker_since_boot": 0,
+      "after_aot_marker_since_boot": 9,
+      "first_10_minutes_from_boot": 3,
+      "first_10_minutes_from_later_of_boot_and_aot_marker": 3,
+      "termination_memory_kb_since_boot": {
+        "min": 15816,
+        "max": 26948
+      },
+      "termination_memory_kb_post_marker": {
+        "min": 15816,
+        "max": 26948
+      },
+      "rss_sample_kb": 200268,
+      "process_log_context_since_aot_marker": {
+        "matched_lines": 16590,
+        "distinct_process_ids_count": 16,
+        "boot_clamped": false
+      }
+    },
+    "S10": {
+      "snapshot_prefix": "84C69357",
+      "runtime": "L6 1758a308",
+      "receipt": {
+        "file": "Dupa-S10-20261211-234132.txt",
+        "bytes": 12375,
+        "sha256": "dee469e39f6b7c8d79b25d01e8b2eef30af76d98e68cb69cbc4a2ddc82dc358b"
+      },
+      "kernel_extract": {
+        "file": "kernel-mem.txt",
+        "bytes": 90047,
+        "sha256": "72c094f13b73e42ecc82ae128bf6dd1ef45f52842e006f8567fd983793e6e652",
+        "diagnostic_directory": "S10-diag-20261211-234132"
+      },
+      "workload": "Interactive Find My, AirDrop and Weather checks and installed GPU probe; modelmanagerd disabled during observation",
+      "boot": "2026-12-11T23:32:23",
+      "aot_marker": "2026-12-11T17:49:24",
+      "new_aot_caches": 0,
+      "reported_observation_minutes_since_boot": 17,
+      "reported_minutes_since_aot_marker": 360,
+      "boot_clamped_window_seconds_as_of_receipt_summary": 1061,
+      "kernel_terminations_since_boot": 29,
+      "before_aot_marker_since_boot": 0,
+      "after_aot_marker_since_boot": 29,
+      "first_10_minutes_from_boot": 10,
+      "first_10_minutes_from_later_of_boot_and_aot_marker": 10,
+      "termination_memory_kb_since_boot": {
+        "min": 19668,
+        "max": 27740
+      },
+      "termination_memory_kb_post_marker": {
+        "min": 19668,
+        "max": 27740
+      },
+      "rss_sample_kb": 184544,
+      "process_log_context_since_aot_marker": {
+        "matched_lines": 70736,
+        "distinct_process_ids_count": 54,
+        "boot_clamped": false
+      }
+    },
+    "S11": {
+      "snapshot_prefix": "41290CA7",
+      "runtime": "L9 666f6f2a",
+      "receipt": {
+        "file": "Dupa-S11-20261212-165954.txt",
+        "bytes": 15986,
+        "sha256": "45f66807ab54431bcb854ae8d827629d4443469f54059fe9a8b6f80ceb96e44b"
+      },
+      "kernel_extract": {
+        "file": "kernel-mem.txt",
+        "bytes": 34646,
+        "sha256": "3b0dd770eeb21f031a8de64215d30655e04f54c571087873633642c5cbf591bc",
+        "diagnostic_directory": "S11-diag-20261212-165954"
+      },
+      "workload": "Interactive Find My, AirDrop discovery and transfer, Weather and installed GPU probe; modelmanagerd already disabled",
+      "boot": "2026-12-12T16:50:52",
+      "aot_marker": "2026-12-12T17:16:26",
+      "new_aot_caches": 958,
+      "reported_observation_minutes_since_boot": 55,
+      "reported_minutes_since_aot_marker": 29,
+      "boot_clamped_window_seconds_as_of_receipt_summary": 1787,
+      "kernel_terminations_since_boot": 39,
+      "before_aot_marker_since_boot": 31,
+      "after_aot_marker_since_boot": 8,
+      "first_10_minutes_from_boot": 15,
+      "first_10_minutes_from_later_of_boot_and_aot_marker": 8,
+      "termination_memory_kb_since_boot": {
+        "min": 15312,
+        "max": 27456
+      },
+      "termination_memory_kb_post_marker": {
+        "min": 15312,
+        "max": 27456
+      },
+      "rss_sample_kb": 185236,
+      "process_log_context_since_aot_marker": {
+        "matched_lines": 10061,
+        "distinct_process_ids_count": 9,
+        "boot_clamped": false
+      }
+    }
+  },
+  "allocation_evidence": {
+    "source": {
+      "file": "vmmap-findmylocateagent.txt",
+      "bytes": 535473,
+      "sha256": "29a8765a6f5a533f6d62f2cfc692b4aaa4d342e4eddf5a48f6b422dde44c49f5",
+      "diagnostic_directory": "ISS053L-20261211-192425"
+    },
+    "companion_receipt": {
+      "file": "ISS053-Locatie-20261211-192425.txt",
+      "bytes": 38300,
+      "sha256": "19da3a55ad951ff4567b52a69ae6cb2840eb8ef75973254d3d0ad93cd7fdd6e9"
+    },
+    "phase": "11 December pre-S9 historical snapshot; one live findmylocateagent instance",
+    "physical_footprint_reported": "26.7M",
+    "physical_footprint_peak_reported": "27.6M",
+    "malloc_zone_reported_allocation_count": 42476,
+    "malloc_zone_reported_allocated_kb": 8707,
+    "largest_untagged_region": {
+      "virtual": "268.3M",
+      "resident": "10.9M",
+      "dirty": "10.9M",
+      "compressed": "24K"
+    },
+    "limits": "vmmap regions and malloc-zone aggregates are a partial inventory. Shared region totals and RSS are not physical footprint or allocation-site attribution. No per-site allocation trace across S9/S10/S11 was established."
+  },
+  "withdrawn": {
+    "patch": "GG-HAO-LOWLIMIT-LAZY r1 (25)",
+    "tested_on": "S7/L5 2b148d7e",
+    "evidence": "Activation observed in findmylocateagent. S7 recorded 45 kernel terminations since boot, including 22 after its AOT marker. The S7 overall verdict 40/3/0 remained FAIL; this record does not isolate a causal effect of the patch.",
+    "build_receipts": [
+      {
+        "file": "L5-Construire-20261211-124551.txt",
+        "bytes": 10378,
+        "sha256": "699a0575f4747ea65a51c6ecdc5e75ef3e0beb66a66d4be38433437920a9509c"
+      },
+      {
+        "file": "L6-Construire-20261211-162417.txt",
+        "bytes": 9140,
+        "sha256": "20d1ac4860b1d3326d970d470a990860e471e38cb4c56b22bce8528e78131b3c"
+      }
+    ],
+    "removal": "Patch 25 was removed from L6; the L6 build checked source and binary absence of LOWLIMIT and PLANWORD markers, and S9, S10 and S11 live receipts also report LOWLIMIT absent."
+  },
+  "still_required": "Comparable workload and per-process AOT attribution, allocation ownership/site evidence and an accepted repair receipt."
+}
