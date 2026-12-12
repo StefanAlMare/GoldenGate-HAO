@@ -228,7 +228,15 @@
             }
           }
         }
-      ]
+      ],
+      "visual_publication": {
+        "id": "GG-HOMEPAGE-R1-VISUAL",
+        "base_commit": "d0c5569eabf60805bc281a8b9992e7f1f67ed80f",
+        "candidate_commit": "e009377f10d4051897e3a8fda85c7c2de4843ac1",
+        "candidate_tree": "fb99ce52e74d080c56c02c03a0862f63ec26be3f",
+        "receipt": "receipts/GG-HOMEPAGE-R1-VISUAL.json",
+        "independent_audit": "SCOPED_IDENTITY_AND_LINK_CHECK_PASS_VISUAL_AND_EVIDENCE_OPEN"
+      }
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
@@ -323,6 +331,15 @@
         "reviewer": "CHIEF_ARCHITECT",
         "verified_documents": 4
       }
+    },
+    {
+      "id": "GG-PUB-1.0-HERO-DISPLAY-R1",
+      "scope": "Only two first-image reference strings to match the approved 1200px bilingual presentation. Original SVG bytes and all other protections are unchanged.",
+      "authorized_by": "OWNER",
+      "designated_sender": "CHIEF_ARCHITECT",
+      "status": "VERIFIED_EXACT_BILINGUAL_AMENDMENT",
+      "approved_commit": "d0c5569eabf60805bc281a8b9992e7f1f67ed80f",
+      "receipt": "receipts/GG-HOMEPAGE-R1-VISUAL.json"
     }
   ]
 }
