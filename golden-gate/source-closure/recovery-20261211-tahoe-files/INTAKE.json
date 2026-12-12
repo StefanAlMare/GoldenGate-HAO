@@ -285,13 +285,63 @@
       "member": "Fisiere/HAO-mbp91-workspace.tar",
       "bytes": 1931182080,
       "sidecar_sha256": "9d1a74a53b1498c003d9c633e20adf5bcaeedc23ba70aef18124c43b127114c5",
-      "nested_tar_uninspected": true,
-      "full_transfer": false
+      "nested_tar_uninspected": false,
+      "full_transfer": false,
+      "r5_verification": {
+        "archive_sha256_verified": "9d1a74a53b1498c003d9c633e20adf5bcaeedc23ba70aef18124c43b127114c5",
+        "archive_bytes_verified": 1931182080,
+        "inventory": {
+          "regular_files": 6960,
+          "directories": 2439,
+          "symlinks": 14
+        },
+        "method": "Read the retained backup in place, hash the full TAR, enumerate all headers and compare selected members without extraction or restore.",
+        "historical_origin_main": "6bd75aab112d1078acd8e75180eb510672461365",
+        "origin_scope": "Packed origin/main is a historical reference. It does not attest a clean archive worktree.",
+        "step2": {
+          "manifest_sha256": "c39d12f0fb0ceb3fe7fe3c0ba3b57d3a26f277bdf76fd0cfc6774d322eb2a164",
+          "result_sha256": "349c4ac2706e0d04de0a299de49af45a69b2cd417b3c84cd66380dfbddcbf4af",
+          "planner_exit_code": 1,
+          "image_built": false,
+          "boot_validated": false,
+          "matches_at_manifest_paths": 8,
+          "total_manifest_paths": 14,
+          "different_archive_versions": [
+            "pipeline/targets/mbp91.json",
+            "local/mbp91/profile.json"
+          ],
+          "absent_at_manifest_paths": [
+            "local/mbp91/reference/mbp92-assembly.json",
+            "local/mbp91/reference/mbp92-target.json",
+            "local/mbp91/reference/input-profile.json",
+            "local/mbp91/reference/oclp-hardware-make.original.py"
+          ]
+        },
+        "step3": {
+          "manifest_sha256": "0086eccaa6b93d7b0f79326b16a98d4164cc4d70b5e9c7107632c86e500f5eef",
+          "result_sha256": "d27a98128c2913cbfdca0cab783bd52b16fff42badf086045eca3d073bfa1370",
+          "planner_exit_code": 0,
+          "hardware_artifact_built": true,
+          "image_built": false,
+          "boot_validated": false,
+          "matches_at_manifest_paths": 5,
+          "combined_archive_and_public_matches": 6,
+          "total_manifest_paths": 6,
+          "exact_public_target": "golden-gate/etape-a/steps-2-4-recovered/step3/pipeline/targets/mbp91.json",
+          "hardware_build_receipt_sha256": "fca85d64ee8d97c9a72a0b2df992b3db64e4a5d636fb8f2f201d9feed51cf2fd",
+          "existing_build_contract": "golden-gate/etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json"
+        },
+        "step5_constructor": {
+          "sha256": "5dcf8cccfffe6b7a28c6c7e0df68d83ff63724ee7ac038ffa1e57d6433105fbb",
+          "exact_public_copy": "golden-gate/etape-a/constructor/HAO-mbp91-step5.py"
+        },
+        "scope_limit": "Historical source and manifest inspection. Full worktree reconstruction, hardware build replay and physical boot remain separate."
+      }
     }
   },
   "remaining": [
-    "Nested archives step2/3/4 and other historical bundles; contents not yet reconciled",
-    "Nested workspace TAR member inventory",
+    "Other historical nested bundles still require scoped reconciliation",
+    "Six Step 2 manifest identities remain unmatched in the archived workspace at the expected paths; see R5 verification",
     "Historical patcher tracked/local changes vs verified upstream ref",
     "Remaining toolchain receipts and actual installed readback",
     "Independent Step16 observer compile/compare; no historical installer execution",

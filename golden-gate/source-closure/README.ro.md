@@ -142,7 +142,7 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 
 ## 11 decembrie — predare arhivă istorică Tahoe
 
-[Audit de conținut și legături către surse](recovery-20261211-tahoe-files/README.ro.md). Douăzeci de fișiere existente concordă (11 exacte, 9 doar anonimizate); opt surse/texte pas 16 recuperate cu ghid de compilare temporară. Dovezi macFUSE și First Launch istorice adăugate. Arhivele imbricate/workspace și readback instalat rămân deschise.
+[Audit de conținut și legături către surse](recovery-20261211-tahoe-files/README.ro.md). Douăzeci de fișiere existente concordă (11 exacte, 9 doar anonimizate); opt surse/texte pas 16 recuperate cu ghid de compilare temporară. Dovezi macFUSE și First Launch istorice adăugate. Celelalte arhive imbricate și readback-ul instalat rămân deschise.
 
 **11 decembrie — etapa A, pașii 2–4:** [55 membri verificați și ghid de verificare a sursei](../etape-a/steps-2-4-recovered/README.ro.md). Zece surse finale exacte referite în commitul istoric, două ținte intermediare și constructorul Step 4 original recuperate. Recompilarea independentă rămâne deschisă.
 
@@ -155,3 +155,9 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 ## Completarea funcțională curentă — decizia proprietarului, 11 decembrie
 
 [Baze active și familii de surse](ACTIVE-BASELINES.ro.md) · [Index prelucrabil automat](ACTIVE-BASELINES.json). Prioritate reconstrucției/calificării surselor active. Lacunele istorice rămân consemnate, dar nu blochează dacă nu sunt necesare reproducerii active. Delta instalată MBP și maparea curentă Core2 rămân deschise. Fără activare automată sau afirmație de release complet.
+
+## R5 — conservare și verificarea surselor
+
+Arhiva workspace conservată a fost verificată integral după SHA-256 și inventariată la sursă. Step 2 are 8/14 identități la căile din manifest. Step 3 are 5/6 în arhivă și 6/6 cu ținta istorică deja publicată. Constructorul Step 5 coincide cu copia publicată. [Dovezi](recovery-20261211-tahoe-files/INTAKE.json) · [Contract istoric Step 3](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json).
+
+Pentru fiecare predare tehnică, leagă delta publicabilă de intrările canonice și dovezile de retenție existente. În bon consemnează dependențele ACTIVE după cale și identitate, referințele ARCHIVE și motivul/condiția de ridicare pentru HOLD. Publicarea nu schimbă clasificarea locală. Curent Codex execută separat transferurile și verifică restaurarea.
