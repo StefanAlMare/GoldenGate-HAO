@@ -17,7 +17,7 @@ The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recover
 
 | ID | Material | Current scope |
 |---|---|---|
-| SRC-01 | Exact Metal framebuffer lowerer | Five historical source literals matched 5/5. Build recipe and export list reconstructed; sender reports exact 50d01dad. Original rebuild receipt and independent macOS build remain open. |
+| SRC-01 | Exact Metal framebuffer lowerer | Five historical source literals verified. The independent macOS build reproduced 50d01dad exactly. The historical execution receipt remains open. |
 | SRC-02 | Orientation definitions | Independent historical min/fam regeneration bit-identical: 2/2 unit and 2/2 definition digests, family matches published R4. ABI selection and physical receipts separate. |
 | SRC-03 | NTFS daemon and integration | R3 source and extracted compile/launchd template published. Actual installed readback and MBP MacPorts dependency identity open. |
 | SRC-04 | Native Intel Swift Build | Upstream 2d847030; 78bee270 is native service binary SHA-256 prefix. Historical C/D/E migrations and C-LD sources recovered; exact build/lock and specified raw receipts open. |
@@ -128,7 +128,7 @@ Source-only reproduction; no target changes or new physical qualification.
 
 ## 11 December — MBP91 R1 expanded archive
 
-**11 December — MBP91 source delta:** 142/142 checksums, 140/140 manifest rows; 120 prior materials unchanged, 20 additional reviewed. Five lowerer source files verified against historical embedded payload; exact binary rebuild reported by Claude, raw receipt and independent macOS rebuild remain open. Swift Build 78bee270 is a binary digest prefix, not a Git revision. Historical toolchain migration/LD sources recovered. [Audit and limits](recovery-20261211-mbp91-r1-delta/README.md). [Lowerer source audit](recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json) · [Receipt classification](recovery-20261211-mbp91-r1-delta/INTAKE.json). No source recollection of the five lowerer sources or a nonexistent Swift commit is required.
+**11 December — MBP91 source delta:** 142/142 checksums, 140/140 manifest rows; 120 prior materials unchanged, 20 additional reviewed. Five lowerer source files verified against historical embedded payload; exact binary rebuild reported by Claude, the original execution receipt remained open at that checkpoint. Swift Build 78bee270 is a binary digest prefix, not a Git revision. Historical toolchain migration/LD sources recovered. [Audit and limits](recovery-20261211-mbp91-r1-delta/README.md). [Lowerer source audit](recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json) · [Receipt classification](recovery-20261211-mbp91-r1-delta/INTAKE.json). No source recollection of the five lowerer sources or a nonexistent Swift commit is required.
 
 ## 11 December — Core 2 R4 source recovery
 
@@ -161,3 +161,5 @@ Source-only reproduction; no target changes or new physical qualification.
 The preserved workspace archive was fully SHA-256 verified and inventoried in place. Step 2 has 14/14 identities verified across both archives. The workspace-only inventory retains its separate 8/14 result. [Stage A crosswalk](../etape-a/steps-2-4-recovered/INTAKE.json). Step 3 has 5/6 in the archive and 6/6 with the already published historical target. The Step 5 constructor matches the published copy. [Evidence](recovery-20261211-tahoe-files/INTAKE.json) · [Historical Step 3 contract](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json).
 
 For each technical handover, bind the eligible delta to the canonical inputs and existing retention evidence. The receipt records ACTIVE dependencies by path and identity, ARCHIVE references, and the reason and release condition for HOLD. Publication does not change local classification. Curent Codex handles transfers and restore verification separately.
+
+[Exact lowerer 50d01dad replay](recovery-20261211-mbp91-r1-delta/lowerer/MACOS-REPLAY.json) with [documented invocation](recovery-20261211-mbp91-r1-delta/README.md#exact-macos-replay). The original historical execution receipt remains separate.

@@ -9,14 +9,14 @@
       "id": "SRC-01",
       "name": "Metal framebuffer lowerer",
       "owner": "MIXED_UPSTREAM_AND_LOCAL_LINEAGE",
-      "status": "EXACT_HISTORICAL_SOURCE_LITERALS_VERIFIED_REBUILD_REPORTED_RECEIPT_AND_INDEPENDENT_MACOS_BUILD_OPEN",
+      "status": "INDEPENDENT_MACOS_BINARY_REPLAY_EXACT_HISTORICAL_RECEIPT_OPEN",
       "artifact": {
         "name": "libmetal-framebuffer.dylib",
         "size": 326752,
         "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b"
       },
       "published": "../build-e/r3-source/export/R3-active/05-gfx-fb-lowerer/hao-patcher-golden-gate-metal-framebuffer/",
-      "recovery": "Five source files recovered from historical Build D installer literal ZIP, independently matched 5/5 byte-for-byte; encoder.m and frontend.h already public. The new build contract and export list are reconstructed and sender reports exact 50d01dad output. No successful rebuild receipt or raw nm transcript is supplied; independent macOS build remains open. Do not recollect lowerer sources or historical candidate archives. Use reviewed scratch-only build helper with exact toolchain, digest, size and export guards; no deployment.",
+      "recovery": "The five historical sources and export list reproduce the published 50d01dad library byte for byte with Apple CLT, SDK 26.5 and ld-1267. Reuse the pinned inputs and scratch-only helper. The original historical execution receipt remains a distinct evidence gap.",
       "local_inventory_20261210": {
         "status": "EXACT_BINARY_LOCATED_68_DISTINCT_CANDIDATE_FILES_RECONCILED_PROVENANCE_OPEN",
         "binary_sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
@@ -50,8 +50,9 @@
         "reported_binary_bytes": 326752,
         "sender_rebuild_reported_exact": true,
         "raw_successful_build_receipt_received": false,
-        "independent_binary_rebuild": false,
-        "donor_fixtures_withheld": true
+        "independent_binary_rebuild": true,
+        "donor_fixtures_withheld": true,
+        "independent_build_receipt": "recovery-20261211-mbp91-r1-delta/lowerer/MACOS-REPLAY.json"
       }
     },
     {
@@ -1772,26 +1773,28 @@
           "en": "Historical framebuffer lowerer",
           "ro": "Lowerer framebuffer istoric"
         },
-        "required_file": "Original exact rebuild receipt and portable toolchain/SDK identity",
+        "required_file": "Original historical lowerer build receipt",
         "identity": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
-        "provenance": "R1 delta lowerer audit; S8 delivered reconstruction note",
+        "provenance": "Five historical source literals and export list; independent macOS replay exactly matches published S8 binary",
         "reason": {
           "en": "Verify claimed historical build from five recovered exact sources",
           "ro": "Verifică compilarea istorică raportată din cele cinci surse exacte"
         },
         "impact": {
-          "en": "Exact original reproduction reported; independent binary result still open",
-          "ro": "Reproducere identică raportată; rezultatul binar independent rămâne deschis"
+          "en": "Exact reproducibility verified. Original execution record remains open",
+          "ro": "Reproducere identică verificată. Bonul execuției istorice rămâne restant"
         },
         "recovery": {
-          "en": "Request exact receipt first; reuse verified five source files",
-          "ro": "Cere întâi bonul exact și reutilizează cele cinci surse verificate"
+          "en": "Reuse the verified build contract; reconcile only additional authenticated material from the designated handover",
+          "ro": "Reutilizează contractul verificat și reconciliază doar dovezile originale suplimentare din predarea desemnată"
         },
         "owner": "Chief Architect",
         "priority": "P1",
-        "state": "missing",
+        "state": "partial",
         "references": [
-          "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json"
+          "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json",
+          "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/MACOS-REPLAY.json",
+          "golden-gate/build-e/s8-source/artifacts/libmetal-framebuffer.dylib"
         ],
         "kind": "UNRECOVERED_PRODUCER_METADATA"
       },

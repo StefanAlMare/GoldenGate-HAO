@@ -17,7 +17,7 @@
 
 | ID | Material | Stadiu |
 |---|---|---|
-| SRC-01 | Lowerer Metal exact | Cinci surse istorice încorporate concordă 5/5. Rețeta build și lista exporturilor reconstruite; executantul raportează 50d01dad exact. Bonul reconstruirii și compilarea macOS independentă restante. |
+| SRC-01 | Lowerer Metal exact | Cinci surse istorice verificate. Compilarea independentă macOS reproduce exact 50d01dad. Bonul execuției istorice rămâne restant. |
 | SRC-02 | Definiții de orientare | Regenerare istorică independentă min/fam bit-identică: 2/2 digesturi unități și 2/2 definiții, familia concordă cu R4 publicat. Selecția ABI și bonurile fizice distincte. |
 | SRC-03 | Daemon NTFS și integrare | Sursa R3 și șablonul compilare/launchd extras publicate. Readback efectiv și identitatea dependenței MacPorts MBP restante. |
 | SRC-04 | Swift Build nativ Intel | Upstream 2d847030; 78bee270 este prefixul SHA-256 al binarului serviciului nativ. Migrările istorice C/D/E și sursele C-LD recuperate; build/lock exact și bonurile brute specificate restante. |
@@ -128,7 +128,7 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 
 ## 11 decembrie — arhivă MBP91 R1 extinsă
 
-**11 decembrie — delta surse MBP91:** 142/142 checksum-uri, 140/140 rânduri manifest; 120 materiale anterioare neschimbate, 20 suplimentare auditate. Cinci surse lowerer verificate față de payload-ul istoric; reconstruire binară exactă raportată de Claude, bon brut și build macOS independent restante. Swift Build 78bee270 este prefix digest binar, nu revizie Git. Sursele istorice migrare toolchain/LD recuperate. [Audit și limite](recovery-20261211-mbp91-r1-delta/README.ro.md). [Audit surse lowerer](recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json) · [Clasificare materiale](recovery-20261211-mbp91-r1-delta/INTAKE.json). Nu se mai solicită cele cinci surse lowerer sau un commit Swift inexistent.
+**11 decembrie — delta surse MBP91:** 142/142 checksum-uri, 140/140 rânduri manifest; 120 materiale anterioare neschimbate, 20 suplimentare auditate. Cinci surse lowerer verificate față de payload-ul istoric; reconstruire binară exactă raportată de Claude, bonul original de execuție era restant la acel checkpoint. Swift Build 78bee270 este prefix digest binar, nu revizie Git. Sursele istorice migrare toolchain/LD recuperate. [Audit și limite](recovery-20261211-mbp91-r1-delta/README.ro.md). [Audit surse lowerer](recovery-20261211-mbp91-r1-delta/lowerer/AUDIT.json) · [Clasificare materiale](recovery-20261211-mbp91-r1-delta/INTAKE.json). Nu se mai solicită cele cinci surse lowerer sau un commit Swift inexistent.
 
 ## 11 decembrie — recuperare surse Core 2 R4
 
@@ -161,3 +161,5 @@ Reproducere exclusiv sursă; fără modificări pe țintă sau calificare fizic�
 Arhiva workspace conservată a fost verificată integral după SHA-256 și inventariată la sursă. Step 2 are 14/14 identități confirmate din cele două arhive. Inventarul workspace păstrează rezultatul separat de 8/14. [Corespondențele Stage A](../etape-a/steps-2-4-recovered/INTAKE.json). Step 3 are 5/6 în arhivă și 6/6 cu ținta istorică deja publicată. Constructorul Step 5 coincide cu copia publicată. [Dovezi](recovery-20261211-tahoe-files/INTAKE.json) · [Contract istoric Step 3](../etape-a/steps-2-4-recovered/STEP3-BUILD-CONTRACT.json).
 
 Pentru fiecare predare tehnică, leagă delta publicabilă de intrările canonice și dovezile de retenție existente. În bon consemnează dependențele ACTIVE după cale și identitate, referințele ARCHIVE și motivul/condiția de ridicare pentru HOLD. Publicarea nu schimbă clasificarea locală. Curent Codex execută separat transferurile și verifică restaurarea.
+
+[Reproducere exactă lowerer 50d01dad](recovery-20261211-mbp91-r1-delta/lowerer/MACOS-REPLAY.json), cu [invocare documentată](recovery-20261211-mbp91-r1-delta/README.ro.md#reproducerea-macos-exactă). Bonul execuției istorice rămâne separat.

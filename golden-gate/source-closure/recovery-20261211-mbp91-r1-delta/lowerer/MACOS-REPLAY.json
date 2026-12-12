@@ -1,0 +1,89 @@
+{
+  "scope": "Independent exact binary replay from existing public Golden Gate sources; no deployment or runtime qualification",
+  "date": "2026-12-12",
+  "base_commit": "0f2e3dc946c88ffee5f44aede238932267d0c788",
+  "helper": "rebuild_lowerer.py",
+  "input_manifest": "AUDIT.json",
+  "toolchain": {
+    "distribution": "Apple Command Line Tools",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "target": "x86_64-apple-darwin25.6.0",
+    "macos_sdk": "26.5",
+    "linker": "ld-1267",
+    "deployment_target": "macOS 13.0",
+    "sdkroot_required_for_direct_clang_invocation": true
+  },
+  "input_files_verified": 6,
+  "commands": [
+    [
+      "clang",
+      "-arch",
+      "x86_64",
+      "-mmacosx-version-min=13.0",
+      "-O2",
+      "-fobjc-arc",
+      "-fblocks",
+      "-DFB_SYSTEM=1",
+      "-c",
+      "encoder.m",
+      "-o",
+      "encoder.o"
+    ],
+    [
+      "clang++",
+      "-arch",
+      "x86_64",
+      "-mmacosx-version-min=13.0",
+      "-O2",
+      "-fobjc-arc",
+      "-fblocks",
+      "-std=c++17",
+      "-dynamiclib",
+      "frontend.mm",
+      "lower.cpp",
+      "encoder.o",
+      "-framework",
+      "Foundation",
+      "-install_name",
+      "/usr/lib/libmetal-framebuffer.dylib",
+      "-Wl,-headerpad_max_install_names",
+      "-Wl,-exported_symbols_list,<scratch>/exports.txt",
+      "-o",
+      "libmetal-framebuffer.dylib"
+    ],
+    [
+      "codesign",
+      "--force",
+      "--sign",
+      "-",
+      "--timestamp=none",
+      "-i",
+      "ro.goldengate.metal-framebuffer",
+      "libmetal-framebuffer.dylib"
+    ],
+    [
+      "codesign",
+      "--verify",
+      "--strict",
+      "libmetal-framebuffer.dylib"
+    ]
+  ],
+  "library": {
+    "name": "libmetal-framebuffer.dylib",
+    "bytes": 326752,
+    "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
+    "exact_published_artifact": "golden-gate/build-e/s8-source/artifacts/libmetal-framebuffer.dylib",
+    "byte_comparison": "PASS",
+    "exports_match": true,
+    "export_count": 8,
+    "strict_signature_verification": "PASS",
+    "install_name": "/usr/lib/libmetal-framebuffer.dylib"
+  },
+  "followup": "Original historical execution receipt remains separate. Any new Core 2 evidence must come through the authorized handover.",
+  "retention": {
+    "canonical_inputs": "Existing public source files, export list and helper",
+    "archive_reference": "golden-gate/build-e/s8-source/artifacts/libmetal-framebuffer.dylib",
+    "new_duplicate_artifact_published": false,
+    "physical_changes": false
+  }
+}
