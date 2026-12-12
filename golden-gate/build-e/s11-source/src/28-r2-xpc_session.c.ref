@@ -1,0 +1,250 @@
+/*
+ * hao — root programs reach mach services of the console user's session
+ * (GG-HAO-XPC-USERSESSION r2, GG-ISS-068).
+ *
+ * A job of the system domain (root) that connects to a mach service only a
+ * user agent publishes must aim the connection at that user first. Native
+ * components that run in a root daemon under hao and do not, such as the
+ * macOS 27 WirelessProximity RPIdentity client in bluetoothd, get "failed to
+ * do a bootstrap look-up: xpc_error=[3: No such process]" from the system
+ * domain: bluetoothd then never has its own identity, its BLE adverts carry
+ * no auth tag, and the owner's other devices list the Mac a second time, as
+ * a person, in AirDrop. Other components of the same process
+ * (CBDaemonServer, CBUserController, BTRootCloudServicesClient) aim their
+ * connections themselves and reach the same service.
+ *
+ * Rule, for every process hao runs and every caller in it (C, Foundation's
+ * NSXPCConnection, Rapport's RPClient, Swift): a mach-service client
+ * connection created by a root process (uid and euid 0), for a name its own
+ * bootstrap does not know (BOOTSTRAP_UNKNOWN_SERVICE), is aimed at the
+ * console user (/dev/console owned by a uid >= 501) with
+ * xpc_connection_set_target_uid, the call NSXPCConnection's
+ * -_setTargetUserIdentifier: makes. (xpc_connection_set_target_user_session_uid
+ * is not used: on macOS it always stops the process, "Setting target user
+ * session is only supported on embedded"; r1, GG-L9-XUS-Root 12.12.)
+ *
+ * When: at the connection's activation (xpc_connection_activate, or the
+ * xpc_connection_resume that activates it: one not balancing an earlier
+ * xpc_connection_suspend), never at creation. libxpc stops a process that
+ * aims a live connection, or sets the privileged bit on an aimed one, and an
+ * aim cannot be taken back; at activation the caller has configured the
+ * connection. Between creation and activation the connection waits in a
+ * small table, retained, so its address cannot be reused by another object.
+ * Left as they are: names the bootstrap knows, listeners, privileged
+ * connections (flag at creation, or xpc_connection_set_privileged before
+ * activation), connections the caller aims itself
+ * (xpc_connection_set_target_uid), connections cancelled before activation,
+ * processes not root (also at activation), no console user, WindowServer
+ * (standing rule: not touched beyond its ingress), and new connections while
+ * the table is full. hao and hao-stub link libhao (src/process_identity.c),
+ * so dyld applies the tuples process-wide, shared-cache callers included;
+ * libhao's own calls below bind to the originals. Each aim is logged with
+ * the service name (the first 16 of a process, then every 1024th, with its
+ * count), so the system-wide list of redirected services can be read back.
+ */
+#include <mach/mach.h>
+#include <os/lock.h>
+#include <os/log.h>
+#include <servers/bootstrap.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <xpc/xpc.h>
+
+/* The calls interposed here are the ones callers make, whatever their status in the SDK. */
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+
+/* libxpc SPI, exported by libsystem_xpc and listed in the SDK's libxpc.tbd (conditions read from the
+ * macOS 27 26B131 x86_64 libxpc: GG-ISS068-XUSE, GG-ISS068-XUSF, 12.12) */
+extern void xpc_connection_set_target_uid(xpc_connection_t connection, uid_t uid);
+extern void xpc_connection_set_privileged(xpc_connection_t connection);
+
+#define US_SLOTS 64
+#define US_NAME 128 /* sizeof(name_t) */
+enum { US_DROP, US_SUSPEND, US_RESUME, US_ACTIVATE };
+
+static struct us_slot {
+    xpc_connection_t c;
+    unsigned suspended;
+    char name[US_NAME];
+} us_tab[US_SLOTS];
+static os_unfair_lock us_lock = OS_UNFAIR_LOCK_INIT;
+static unsigned us_live;        /* occupied slots: 0 = nothing waits, no lock taken */
+static unsigned long us_count;  /* aims in this process */
+static int us_full_logged;
+static int us_proc;             /* 0 not looked at, 1 may aim, 2 never (WindowServer) */
+
+static bool us_proc_ok(void)
+{
+    int s = __atomic_load_n(&us_proc, __ATOMIC_RELAXED);
+    if (!s) {
+        const char *pn = getprogname();
+        s = pn && !strcmp(pn, "WindowServer") ? 2 : 1;
+        __atomic_store_n(&us_proc, s, __ATOMIC_RELAXED);
+    }
+    return s == 1;
+}
+
+/* the console user, 0 when none: not root, _setup (248) or other system accounts, nor nobody (-2) or -1 */
+static uid_t us_console_uid(void)
+{
+    struct stat st;
+    if (stat("/dev/console", &st) != 0) return 0;
+    return st.st_uid >= 501 && st.st_uid < 0x80000000u ? st.st_uid : 0;
+}
+
+static void us_add(xpc_connection_t c, const char *name)
+{
+    bool added = false;
+    size_t n = strnlen(name, US_NAME - 1);
+    xpc_retain(c);
+    os_unfair_lock_lock(&us_lock);
+    for (int i = 0; i < US_SLOTS; i++)
+        if (!us_tab[i].c) {
+            us_tab[i].c = c;
+            us_tab[i].suspended = 0;
+            memcpy(us_tab[i].name, name, n);
+            us_tab[i].name[n] = 0;
+            __atomic_add_fetch(&us_live, 1, __ATOMIC_RELEASE);
+            added = true;
+            break;
+        }
+    os_unfair_lock_unlock(&us_lock);
+    if (added) return;
+    xpc_release(c);
+    if (!__atomic_exchange_n(&us_full_logged, 1, __ATOMIC_RELAXED))
+        os_log(OS_LOG_DEFAULT, "GG-HAO-XPC-USERSESSION: %{public}s left as is (%d connections wait for activation)", name, US_SLOTS);
+}
+
+/* OP on C if it waits: true when it leaves the table now (NAME, when given, gets its service name) */
+static bool us_take(xpc_connection_t c, int op, char *name)
+{
+    if (!c || !__atomic_load_n(&us_live, __ATOMIC_ACQUIRE)) return false;
+    bool out = false;
+    os_unfair_lock_lock(&us_lock);
+    for (int i = 0; i < US_SLOTS; i++) {
+        struct us_slot *s = &us_tab[i];
+        if (s->c != c) continue;
+        if (op == US_SUSPEND) s->suspended++;
+        else if (op == US_RESUME && s->suspended) s->suspended--;
+        else {
+            if (name) memcpy(name, s->name, US_NAME);
+            s->c = NULL;
+            __atomic_sub_fetch(&us_live, 1, __ATOMIC_RELEASE);
+            out = true;
+        }
+        break;
+    }
+    os_unfair_lock_unlock(&us_lock);
+    return out;
+}
+
+/* before the original activates C: the uid it was aimed at, 0 when left as is */
+static uid_t us_aim(xpc_connection_t c, const char *name)
+{
+    const char *cn = xpc_connection_get_name(c);
+    uid_t uid = us_console_uid();
+    if (!uid || !cn || strcmp(cn, name) || getuid() != 0 || geteuid() != 0) return 0;
+    xpc_connection_set_target_uid(c, uid);
+    return uid;
+}
+
+/* after the original activated C */
+static void us_done(xpc_connection_t c, const char *name, uid_t uid)
+{
+    if (uid) {
+        unsigned long n = __atomic_add_fetch(&us_count, 1, __ATOMIC_RELAXED);
+        if (n <= 16 || !(n & 1023))
+            os_log(OS_LOG_DEFAULT, "GG-HAO-XPC-USERSESSION: %{public}s -> user session %u (#%lu)", name, (unsigned)uid, n);
+    }
+    xpc_release(c);
+}
+
+static xpc_connection_t hao_xpc_us_create(const char *name, dispatch_queue_t q, uint64_t flags)
+{
+    xpc_connection_t c = xpc_connection_create_mach_service(name, q, flags);
+    if (!c || !name || getuid() != 0 || geteuid() != 0 ||
+        (flags & (XPC_CONNECTION_MACH_SERVICE_LISTENER | XPC_CONNECTION_MACH_SERVICE_PRIVILEGED)) ||
+        strnlen(name, US_NAME) >= US_NAME || !us_proc_ok() || !us_console_uid())
+        return c;
+    mach_port_t p = MACH_PORT_NULL;
+    kern_return_t kr = bootstrap_look_up(bootstrap_port, name, &p);
+    if (kr == KERN_SUCCESS && MACH_PORT_VALID(p)) mach_port_deallocate(mach_task_self(), p);
+    if (kr == BOOTSTRAP_UNKNOWN_SERVICE) us_add(c, name);
+    return c;
+}
+
+static void hao_xpc_us_activate(xpc_connection_t c)
+{
+    char name[US_NAME];
+    if (!us_take(c, US_ACTIVATE, name)) {
+        xpc_connection_activate(c);
+        return;
+    }
+    uid_t uid = us_aim(c, name);
+    xpc_connection_activate(c);
+    us_done(c, name, uid);
+}
+
+static void hao_xpc_us_resume(xpc_connection_t c)
+{
+    char name[US_NAME];
+    if (!us_take(c, US_RESUME, name)) {
+        xpc_connection_resume(c);
+        return;
+    }
+    uid_t uid = us_aim(c, name);
+    xpc_connection_resume(c);
+    us_done(c, name, uid);
+}
+
+static void hao_xpc_us_suspend(xpc_connection_t c)
+{
+    us_take(c, US_SUSPEND, NULL);
+    xpc_connection_suspend(c);
+}
+
+static void hao_xpc_us_cancel(xpc_connection_t c)
+{
+    bool was = us_take(c, US_DROP, NULL);
+    xpc_connection_cancel(c);
+    if (was) xpc_release(c);
+}
+
+static void hao_xpc_us_set_privileged(xpc_connection_t c)
+{
+    bool was = us_take(c, US_DROP, NULL);
+    xpc_connection_set_privileged(c);
+    if (was) xpc_release(c);
+}
+
+static void hao_xpc_us_set_target_uid(xpc_connection_t c, uid_t uid)
+{
+    bool was = us_take(c, US_DROP, NULL);
+    xpc_connection_set_target_uid(c, uid);
+    if (was) xpc_release(c);
+}
+
+__attribute__((used, section("__DATA,__interpose")))
+static const struct { const void *replacement, *original; } hao_xpc_us_interposers[] = {
+    {(const void *)hao_xpc_us_create, (const void *)xpc_connection_create_mach_service},
+    {(const void *)hao_xpc_us_activate, (const void *)xpc_connection_activate},
+    {(const void *)hao_xpc_us_resume, (const void *)xpc_connection_resume},
+    {(const void *)hao_xpc_us_suspend, (const void *)xpc_connection_suspend},
+    {(const void *)hao_xpc_us_cancel, (const void *)xpc_connection_cancel},
+    {(const void *)hao_xpc_us_set_privileged, (const void *)xpc_connection_set_privileged},
+    {(const void *)hao_xpc_us_set_target_uid, (const void *)xpc_connection_set_target_uid},
+};
+
+/* For the bridge (src/bridge.c typed_at): guest imports of the functions
+ * above bind to the interposers (dlsym returns them), which have the
+ * originals' types. Not exported. */
+__attribute__((visibility("hidden"))) const void *hao_xpc_us_original(const void *fn)
+{
+    for (size_t i = 0; i < sizeof hao_xpc_us_interposers / sizeof *hao_xpc_us_interposers; i++)
+        if (hao_xpc_us_interposers[i].replacement == fn) return hao_xpc_us_interposers[i].original;
+    return NULL;
+}

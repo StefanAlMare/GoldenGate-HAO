@@ -12,6 +12,6 @@
 | L7 | Rejected and never installed. The archived test ended at 42 PASS / 4 FAIL / 3 INFO. All four failures were in GENRES after removing GENRES-BARE. |
 | Rollback | The recorded plan restores S8 content from reference `77A5E856`, including K1h and r5h with L6 retained. Execution and post-rollback readback are pending. [S8 artifacts and checksums](../s8-source/artifacts/INDEX.json). |
 
-The original S9 receipt was recovered separately. The complete Delta S9 R1 archive and registry with prefix `27f66542` remain missing. [Exact K1m replay](../s10-source/BUILD.md) · [S9 receipt](evidence/POST-BOOT.json).
+The S9 Delta was recovered. All 42 manifest entries matched, including two encoded path aliases. The delivered redacted register confirms 53 counted recipes and records a separate declared original digest. [Intake](evidence/S9-DELTA-INTAKE.json) · [Eligible public archive](evidence/GG-S9-DELTA-R1-public.zip).
 
 For installer lifecycle status, see [Install, Update and Repair](../../installer/README.md). [Core 2](../../core2/README.md) maintains its own hardware evidence.

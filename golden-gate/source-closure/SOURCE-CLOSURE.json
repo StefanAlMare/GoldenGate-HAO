@@ -976,7 +976,7 @@
         },
         "required_file": "Selected clang branch or original wrapper fingerprint and exact binary replay",
         "identity": "r5i 68cacc08; original LC_BUILD_VERSION SDK 27.2, minos 27.0, LD 27106.1",
-        "provenance": "Original S9 constructor and matching PASS receipt recovered, including compiler flags and ordered link inputs",
+        "provenance": "Original S9 constructor and matching PASS receipt recovered in S9 Delta; compiler branch remains unidentified",
         "reason": {
           "en": "Bind the official toolchain to the exact original wrapper invocation",
           "ro": "Leagă toolchain-ul oficial de invocarea exactă a wrapperului original"
@@ -994,7 +994,8 @@
         "state": "missing",
         "references": [
           "golden-gate/build-e/s9-source/evidence/IDENTITY-BUILD.json",
-          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json",
+          "golden-gate/build-e/s9-source/evidence/S9-DELTA-INTAKE.json"
         ],
         "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
@@ -1037,28 +1038,29 @@
           "en": "S9 handover",
           "ro": "Predare S9"
         },
-        "required_file": "GG-HANDOVER-CHATGPT-S9-DELTA-R1.zip",
+        "required_file": "Original S9 Delta R1 ZIP recovered and verified",
         "identity": "SHA-256 prefix 06313ab5",
-        "provenance": "DOVEZI-R1 archive index",
+        "provenance": "Recovered intact as a nested archive in S11 R1. All 42 checksums match after resolving two encoded path aliases.",
         "reason": {
           "en": "Verify original member provenance and scope",
           "ro": "Verifică proveniența și domeniul membrilor originali"
         },
         "impact": {
-          "en": "S9 physical 52/0/0 is verified; the original delta inventory is incomplete",
-          "ro": "S9 fizic 52/0/0 este verificat; inventarul delta original rămâne incomplet"
+          "en": "Eligible public archive available and original kept at source",
+          "ro": "Ediția publică eligibilă este disponibilă, cu originalul păstrat la sursă"
         },
         "recovery": {
-          "en": "Request the original ZIP and its checksum from Claude through the Chief Architect",
-          "ro": "Cere arhiva originală și suma de la Claude prin proiectantul șef"
+          "en": "Use the verified public archive and scoped receipts",
+          "ro": "Folosește ediția publică verificată și bonurile delimitate"
         },
         "owner": "Chief Architect",
         "priority": "P0",
-        "state": "missing",
+        "state": "recovered",
         "references": [
-          "golden-gate/build-e/s9-source/CURRENT-STATE.json"
+          "golden-gate/build-e/s9-source/CURRENT-STATE.json",
+          "golden-gate/build-e/s9-source/evidence/S9-DELTA-INTAKE.json"
         ],
-        "kind": "MISSING_PROJECT_MATERIAL"
+        "kind": "RECOVERED_PROJECT_MATERIAL"
       },
       {
         "id": "GG-MBP91-S9-REGISTRY",
@@ -1067,26 +1069,27 @@
           "en": "S9 recipe lineage",
           "ro": "Filiația rețetelor S9"
         },
-        "required_file": "4-registru/GG-PATCH-REGISTRY-R1.json",
+        "required_file": "Exact unredacted S9 registry, declared SHA-256 27f66542",
         "identity": "SHA-256 prefix 27f66542",
-        "provenance": "Delta S9 R1; count export 53/70",
+        "provenance": "Nested S9 Delta contains the manifest-verified redacted counterpart and the declared original checksum",
         "reason": {
           "en": "Correlate per-ID versions and counted status",
           "ro": "Corelează reviziile și starea per ID"
         },
         "impact": {
-          "en": "S9 53/70 remains indexed; use verified S10 counts separately",
-          "ro": "S9 53/70 rămâne indexat; folosește totalurile S10 separat"
+          "en": "53 counted recipes verified from the delivered registry; original unredacted bytes remain unverified",
+          "ro": "53 de rețete contabilizate au fost verificate din registrul livrat; octeții originalului neredactat rămân neverificați"
         },
         "recovery": {
-          "en": "Recover with Delta S9; produce a public factual projection only",
-          "ro": "Recuperează cu Delta S9 și publică numai proiecția factuală"
+          "en": "Keep the delivered digest and original declared digest separate",
+          "ro": "Păstrează separat digestul livrat și digestul declarat al originalului"
         },
         "owner": "Chief Architect",
         "priority": "P1",
-        "state": "missing",
+        "state": "partial",
         "references": [
-          "golden-gate/build-e/s9-source/CURRENT-STATE.json"
+          "golden-gate/build-e/s9-source/CURRENT-STATE.json",
+          "golden-gate/build-e/s9-source/evidence/S9-DELTA-INTAKE.json"
         ],
         "kind": "MISSING_PROJECT_MATERIAL"
       },
@@ -1187,26 +1190,27 @@
           "en": "AirDrop duplicate discovery",
           "ro": "Dublură AirDrop"
         },
-        "required_file": "Matched-restart A/B/A readback and causal trace summary",
+        "required_file": "Accepted physical duplicate-discovery correction and readback",
         "identity": "Existing transitions 2/2/1/2; GG-ISS-068",
-        "provenance": "S10 follow-up",
+        "provenance": "S11 Dupa and Nativ receipts: the native bluetoothd client is outside libhao; XPC-USERSESSION r2 failed in this scope",
         "reason": {
           "en": "Localize duplicate source with equal controls",
           "ro": "Localizează sursa dublurii cu același control"
         },
         "impact": {
-          "en": "Transfer TX/RX passed; root cause remains open",
-          "ro": "TX/RX a trecut; cauza rămâne deschisă"
+          "en": "Duplicate discovery reproduced. One transfer failure was corrected separately as a test false negative",
+          "ro": "Dublura a fost reprodusă. Un eșec de transfer a fost corectat separat ca fals negativ al probei"
         },
         "recovery": {
-          "en": "Request equal windows and equally restarted services with anonymized counters",
-          "ro": "Cere ferestre egale și reporniri egale, cu numărători anonimizate"
+          "en": "Check other HAO callers before removing patch 28 r2; qualify the separate correction in the required discovery scope",
+          "ro": "Verifică ceilalți clienți HAO înainte de scoaterea patchului 28 r2 și califică remedierea separată în domeniul cerut"
         },
         "owner": "Chief Architect",
         "priority": "P1",
         "state": "missing",
         "references": [
-          "golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json"
+          "golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json",
+          "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
@@ -1218,7 +1222,7 @@
           "ro": "Presiune memorie Găsire"
         },
         "required_file": "Differential jetsam/probe projection and accepted fix receipt",
-        "identity": "S9 9; S10 29 terminations after AOT",
+        "identity": "S10 29 terminations after AOT; S11 8 after AOT and 39 since boot",
         "provenance": "S9/S10 post-boot receipts",
         "reason": {
           "en": "Separate workload and runtime factors before treating a mechanism",
@@ -1236,7 +1240,8 @@
         "priority": "P1",
         "state": "missing",
         "references": [
-          "golden-gate/build-e/s10-source/STATUS.md"
+          "golden-gate/build-e/s10-source/STATUS.md",
+          "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
@@ -1277,26 +1282,27 @@
           "en": "log stream qualification",
           "ro": "Calificare log stream"
         },
-        "required_file": "Executed S11/L8 r2 result, revised filter source and positive controls",
-        "identity": "L8 original FAIL 48/1/5; r2 unrun",
-        "provenance": "S10 handover S11 candidate",
+        "required_file": "S11 restart readback for MAINSTACK-KEEP r1 and full S11 acceptance",
+        "identity": "S11 L9 666f6f2a, scoped physical log stream PASS 12 s / 5,671 lines; L8 FAIL remains historical",
+        "provenance": "Original S11 post-boot and installation receipts in S11 R1",
         "reason": {
           "en": "Separate diagnostics output from filter false positives",
           "ro": "Separă fluxul de diagnostic de rezultatele fals pozitive ale filtrului"
         },
         "impact": {
-          "en": "S11/L8 remains failed/uninstalled",
-          "ro": "S11/L8 rămâne eșuat și neinstalat"
+          "en": "Physical test passed after first boot. Persistence after restart remains open",
+          "ro": "Proba fizică a trecut după prima pornire. Persistența după restart rămâne deschisă"
         },
         "recovery": {
-          "en": "Request r2 controlled test receipt and source only after it exists",
-          "ro": "Cere bonul controlat r2 și sursa după ce există"
+          "en": "Obtain the authorized GG-S11-Restart readback",
+          "ro": "Obține bonul autorizat GG-S11-Restart"
         },
         "owner": "Chief Architect",
         "priority": "P1",
         "state": "missing",
         "references": [
-          "golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json"
+          "golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json",
+          "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
@@ -1826,9 +1832,9 @@
           "en": "Native Swift Build",
           "ro": "Swift Build nativ"
         },
-        "required_file": "MBP9,1 original invocation and generated inputs; independent bit-exact Core 2 Swift Build rebuild",
+        "required_file": "MBP9,1 original project tree and generated/local inputs; independent bit-exact repeat builds",
         "identity": "swift-build 2d847030; MBP 78bee270; Core 2 a6ae5aa5",
-        "provenance": "Core 2 invocation, original toolchain, lock and original generated-input digests recovered from INCREMENT-01",
+        "provenance": "17 MBP9,1 historical invocation scripts recovered. Core 2 invocation, lock and original generated-input digests recovered separately.",
         "reason": {
           "en": "Bridge known lock/revision to build and applied result",
           "ro": "Leagă lock-ul și revizia de compilare și rezultat"
@@ -1847,7 +1853,8 @@
         "references": [
           "golden-gate/build-c/TOOLCHAIN-EVIDENCE.md",
           "golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json",
-          "golden-gate/core2/r6h-source/SWIFTBUILD-PROVENANCE.json"
+          "golden-gate/core2/r6h-source/SWIFTBUILD-PROVENANCE.json",
+          "golden-gate/build-e/s11-source/BUILD.md"
         ],
         "kind": "UNRECOVERED_PRODUCER_METADATA"
       },

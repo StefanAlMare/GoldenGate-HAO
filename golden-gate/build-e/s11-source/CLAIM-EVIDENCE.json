@@ -1,0 +1,77 @@
+{
+  "scope": "Factual projection of original MBP9,1 S11 receipts. Original verdict and later correction remain independent records.",
+  "source_index": "INTAKE.json",
+  "l9_isolated": {
+    "tree_prefix": "4195ee07",
+    "regression": {
+      "pass": 56,
+      "fail": 0,
+      "info": 5
+    },
+    "root": {
+      "pass": 27,
+      "fail": 0,
+      "info": 20
+    },
+    "artifact_sha256": "666f6f2a9cb33061160a19697bf7ff2e267a507808241d6f421d95cbc846fc0f"
+  },
+  "installed": {
+    "checkpoint": "S11",
+    "snapshot_prefix": "41290CA7",
+    "result": "PASS",
+    "acceptance": "NOT_ACCEPTED",
+    "only_changed_module": "libhao L9",
+    "retained": [
+      "K1n a9e66d03",
+      "r5i 68cacc08"
+    ],
+    "accepted_reference": "S10 84C69357"
+  },
+  "original_post_boot": {
+    "pass": 74,
+    "fail": 5,
+    "not_verified": 0,
+    "verdict": "FAIL",
+    "receipt": "Dupa-S11-20261212-165954.txt"
+  },
+  "separate_correction": {
+    "local_time": "2026-12-12T18:50:00+02:00",
+    "source": "Reconciled R1 registry, upd_s9z18",
+    "classification": "MacBook to iMac file arrived under a different name; exact-name lookup was a false negative",
+    "remaining_defect_failures": 4,
+    "receipt_recounted": false
+  },
+  "GG-ISS-071": {
+    "status": "SCOPED_PHYSICAL_PASS_RESTART_PENDING",
+    "seconds": 12,
+    "lines": 5671,
+    "failures": 0,
+    "note": "Stopped by test timer"
+  },
+  "GG-ISS-068": {
+    "status": "OPEN",
+    "post_login_fetch_failures": 12,
+    "observation": "Duplicate discovery reproduced in three scopes. Native bluetoothd outside libhao was not reached by patch 28 r2. User-session Rapport and system-domain client lookup differ in the observed setup.",
+    "operational_next_gate": "Determine effects in other HAO processes before considering removal; qualify a separate correction"
+  },
+  "GG-ISS-053": {
+    "terminations_after_AOT": 8,
+    "terminations_since_boot": 39,
+    "allocation_inventory": "OPEN"
+  },
+  "GG-ISS-057": {
+    "generator": "src/gg_dsc_uuidtext.py",
+    "source_file_digest_prefix": "5543606e",
+    "physical_readback": "PENDING"
+  },
+  "GG-ISS-066": {
+    "s11_since_boot_panic_files": 0,
+    "historical_S5_S11_readback": "PENDING"
+  },
+  "rollback": {
+    "state": "PLANNED_NOT_PHYSICALLY_EXECUTED",
+    "s11_to_s10_source": "B-ISS068-ISS071/9-revenire/REVENIRE-S11.md",
+    "source_sha256": "04a561f52d24b676b7c8ed87ffa8bb8ad1e1b5cbcf1dad27bfebadaebf0fda23",
+    "earlier": "S10→S9, S9→S8 and Data state remain open"
+  }
+}

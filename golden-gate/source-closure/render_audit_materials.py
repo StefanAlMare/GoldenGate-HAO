@@ -18,7 +18,7 @@ def render(doc, materials, language):
         raise ValueError(f"{MARKER} missing")
     if language == "ro":
         header = "| ID · prioritate · stare | Platformă și funcție | Material · identitate · proveniență | Motiv și impact | Recuperare · responsabil |"
-        localized = {"missing": "lipsă", "restricted": "restricționat", "shared": "comun",
+        localized = {"missing": "lipsă", "restricted": "restricționat", "recovered": "recuperat", "partial": "parțial", "shared": "comun",
                      "Chief Architect": "Proiectant șef", "Owner": "Proprietar"}
     else:
         header = "| ID · priority · state | Platform and function | Material · identity · provenance | Reason and impact | Recovery · owner |"

@@ -1,0 +1,24 @@
+--- K1h/KeplerHAO.m (5a062c14, din K1g)
++++ K1m/KeplerHAO.m (70ea9af6)
+@@ -1,4 +1,4 @@
+-// GG-METAL-KEPLER-R1 — HAO-owned ingress of libGGKeplerFramebuffer.dylib.
++// GG-METAL-KEPLER-R1 — HAO-owned ingress of libGGKeplerFramebuffer.dylib. K1m (11.12, GG-ISS-070): + gg_hao_menuguard_install().
+ // The encoder half (Encoder.m) is the validated R12/E source, byte for byte; it is compiled with the same
+ // flags as in the E A/B probe of 04.12 (FBFramebuffer* -> GGFramebuffer*). This file only replaces the
+ // probe's private resolver (ProbeInputs.m): the lowerer is the same D binary (sha256 50d01dad…), opened from
+@@ -38,6 +38,7 @@
+ extern int gg_bufcoh_install(void); // K1f (GG-R4): BufCoherence.m, coerența bufferelor Managed pe GPU fără memorie unificată (GG-ISS-035)
+ extern int gg_hao_dsguard_install(void); // K1f-ds (GG-VREME-R2): DSGuard.m, adâncime/stencil separate → combinat pe GPU fără familia Apple (GG-ISS-033)
+ extern int gg_hao_cpuguard_install(void); // K1f-ds4 (GG-VREME-R3): CpuGuard.m, accesul CPU la texturi fără mapare CPU (Private/purgeable golite) pe GPU fără memorie unificată
++extern int gg_hao_menuguard_install(void); // K1m (GG-ISS-070): MenuGuard.m, sesiunea de meniu fără fereastră pe ecran se închide (toate procesele AppKit armate)
+ extern unsigned gg_probe_bindings(void);
+ extern unsigned gg_probe_pipelines(void);
+ 
+@@ -138,6 +139,7 @@
+     gg_bufcoh_install(); // K1f: toate procesele armate, doar pe GPU fără memorie unificată; dacă modulul e deja în altă imagine (ingress), deleagă
+     gg_hao_dsguard_install(); // K1f-ds: toate procesele armate, doar descriptorii pe care Metal i-ar refuza pe GPU fără familia Apple
+     gg_hao_cpuguard_install(); // K1f-ds4: toate procesele armate, doar replaceRegion/getBytes pe texturi fără mapare CPU (altfel scriere/citire la adresa 0 în driver)
++    gg_hao_menuguard_install(); // K1m: toate procesele armate; doar AppKit; nu atinge niciodată un meniu vizibil
+     atomic_store(&ggArmState,result==0 ? 2 : -result);
+     return result;
+ }

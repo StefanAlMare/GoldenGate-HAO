@@ -12,6 +12,6 @@
 | L7 | Respins și neinstalat. Proba arhivată a consemnat 42 PASS / 4 FAIL / 3 INFO. Cele patru eșecuri GENRES au apărut după eliminarea GENRES-BARE. |
 | Revenire | Planul consemnat readuce conținutul S8 din referința `77A5E856`, inclusiv K1h și r5h, cu L6 păstrat. Execuția și citirea după revenire așteaptă bonul. [Artefactele S8 și sumele de control](../s8-source/artifacts/INDEX.json). |
 
-Bonul S9 a fost recuperat separat. Arhiva completă Delta S9 R1 și registrul cu prefixul `27f66542` rămân lipsă. [Compilare K1m identică](../s10-source/BUILD.ro.md) · [Bon S9](evidence/POST-BOOT.json).
+Delta S9 a fost recuperată. Manifestul a fost verificat pe 42 de intrări, inclusiv două nume cu codare diferită. Registrul redactat confirmă 53 de rețete. Digestul originalului neredactat este declarat separat. [Inventar](evidence/S9-DELTA-INTAKE.json) · [Arhivă publică eligibilă](evidence/GG-S9-DELTA-R1-public.zip).
 
 Pentru starea fluxurilor, consultă [Install, Update și Repair](../../installer/README.ro.md). [Core 2](../../core2/README.ro.md) are dovezi pentru propriul hardware.

@@ -135,7 +135,7 @@
     },
     {
       "claim": "S9_COUNTED_RECIPES_53",
-      "status": "INDEXED_PENDING_CANONICAL_REGISTRY",
+      "status": "VERIFIED_DELIVERED_REDACTED_REGISTRY",
       "evidence": [
         {
           "member": "numaratoare-53.txt",
@@ -146,10 +146,9 @@
           "sha256": "3396604d5a253a3d182c8e17606de989576852ce28e682535f8cdae8104ce910"
         }
       ],
-      "required": [
-        "4-registru/GG-PATCH-REGISTRY-R1.json SHA-256 prefix 27f66542"
-      ],
-      "public_scope": "Export reports 70 total and 53 counted, including distinct FAT and NTFS. Retain the verified S8 count of 51 until comparing the underlying registry."
+      "required": [],
+      "public_scope": "The manifest-verified redacted registry contains 53 counted recipes. The internal original checksum list declares 27f66542; the delivered redacted bytes have their own digest.",
+      "public_evidence": "evidence/S9-DELTA-INTAKE.json"
     },
     {
       "claim": "L7_REJECTED",

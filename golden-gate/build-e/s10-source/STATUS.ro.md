@@ -12,13 +12,13 @@ Bonul original după pornirea din 11 decembrie consemnează **68 PASS / 0 FAIL /
 | Dublură AirDrop · GG-ISS-068 | Proba ulterioară a măsurat 2 → 2 → 1 → 2 la trecerile Everyone / Everyone după restart pe observator / Contacts Only / Everyone. | Asociere cu modul de descoperire. Cauza rămâne deschisă. [Dovezi](evidence/ISS-068-FOLLOWUP.json). |
 | Găsire · GG-ISS-053 | 29 de opriri `findmylocateagent` după AOT. | Deschis. |
 | `modelmanagerd` | Dezactivare persistentă pe sistemul de probă, urmată de 0 opriri de memorie în fereastra observată. | Ocolire operațională. Cauza și reparația de sistem rămân nevalidate. |
-| `log stream` · GG-ISS-071 | S11/L8 este neinstalat. Proba izolată a produs 484 de linii în 12 secunde. Verdictul original L8 este **FAIL** (48 PASS / 1 FAIL / 5 INFO). | Expeditorul atribuie eșecul filtrului de avertismente. Revizia r2 așteaptă o probă nouă. |
+| `log stream` · GG-ISS-071 | Candidatul istoric S11/L8 nu a fost instalat. Proba izolată a produs 484 de linii în 12 secunde. Verdictul original L8 este **FAIL** (48 PASS / 1 FAIL / 5 INFO). | Expeditorul atribuie eșecul filtrului de avertismente. Revizia r2 așteaptă o probă nouă. |
 | Revenire | Există planul S10 → S9 `C717523B`. | Revenirea fizică rămâne neverificată. Starea daemonului pe Data se verifică separat după restaurare. |
 
 Intrările registrului S10 numără **73 de probleme, 72 de rețete și 54 contabilizate**, cu FAT-KEXT-MOUNT și NTFS-DA-GUARD distincte. Proiecția publică corectează antetul vechi și păstrează identitatea sursei.
 
-[S9 52/0/0](../s9-source/evidence/POST-BOOT.json) · [Core 2 R6H](../../core2/r6h-source/STATUS.ro.md). Arhiva integrală S9 și registrul său rămân lipsă. Proba R-DINAMIC-1 Core 2 acoperă aplicarea, fără promovare funcțională ori EFI.
+[S9 52/0/0](../s9-source/evidence/POST-BOOT.json) · [Core 2 R6H](../../core2/r6h-source/STATUS.ro.md). Delta S9 și registrul redactat au fost recuperate. Proba R-DINAMIC-1 Core 2 acoperă aplicarea, fără promovare funcțională ori EFI.
 
 [Descarcă K1n](artifacts/libGGKeplerFramebuffer-K1n.dylib) · [SHA-256 și proveniență](artifacts/INDEX.json) · [Dovezile S9 anterioare](../s9-source/STATUS.ro.md) · [Core 2](../../core2/README.ro.md)
 
-Raportul din 12 decembrie la 16:50 indică 73 de probleme, 54 de patch-uri active și patru candidați. Calificarea izolată L9/S11 r2 este raportată. Pentru publicare rămân de corelat registrul original, bonurile și acceptanța fizică. [Index tehnic pe ID](REGISTRY.json).
+[S11 instalat, neacceptat](../s11-source/STATUS.ro.md). S10 rămâne referința acceptată.
