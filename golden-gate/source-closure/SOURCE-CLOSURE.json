@@ -1008,6 +1008,15 @@
           ],
           "result": "The S9 constructor selects either an executable Golden Gate clang wrapper or xcrun. The successful receipt identifies the output and historical r5h match but does not record the selected branch. The local XCRUN-R1 copy lacks the executable at the constructor path; the SDKs available in the active Xcode and Command Line Tools trees do not include 27.2.",
           "resume_on": "A build-attributable compiler/wrapper record, or an authorized SDK 27.2 and candidate compiler for independent comparison of both r5h and r5i against the existing full digests."
+        },
+        "shared_replay_gate": {
+          "state": "SUSPENDED_PENDING_AUTHORIZED_SHARED_TOOLCHAIN",
+          "sdk": "27.2",
+          "xcode_build": "27B52",
+          "ld": "27106.1",
+          "clang_candidate_from_R24": "Apple clang 21.0.0 (clang-2100.4.1.1)",
+          "finding": "No usable matching toolchain located in the authorized resources examined. R24 does not bind this candidate to either historical invocation.",
+          "resume_on": "Designated handover of the matching toolchain or an attributable wrapper/compiler record. The original Core 2 full destination digest remains an independent readback gap."
         }
       },
       {
@@ -1040,7 +1049,16 @@
           "golden-gate/core2/r6h-source/READBACK.json",
           "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
         ],
-        "kind": "UNRECOVERED_PRODUCER_METADATA"
+        "kind": "UNRECOVERED_PRODUCER_METADATA",
+        "shared_replay_gate": {
+          "state": "SUSPENDED_PENDING_AUTHORIZED_SHARED_TOOLCHAIN",
+          "sdk": "27.2",
+          "xcode_build": "27B52",
+          "ld": "27106.1",
+          "clang_candidate_from_R24": "Apple clang 21.0.0 (clang-2100.4.1.1)",
+          "finding": "No usable matching toolchain located in the authorized resources examined. R24 does not bind this candidate to either historical invocation.",
+          "resume_on": "Designated handover of the matching toolchain or an attributable wrapper/compiler record. The original Core 2 full destination digest remains an independent readback gap."
+        }
       },
       {
         "id": "GG-MBP91-S9-DELTA-R1",
@@ -1293,27 +1311,28 @@
           "en": "log stream qualification",
           "ro": "Calificare log stream"
         },
-        "required_file": "S11 restart readback for MAINSTACK-KEEP r1 and full S11 acceptance",
-        "identity": "S11 L9 666f6f2a, scoped physical log stream PASS 12 s / 5,671 lines; L8 FAIL remains historical",
-        "provenance": "Original S11 post-boot and installation receipts in S11 R1",
+        "required_file": "Recovered S11 restart readback for MAINSTACK-KEEP r1",
+        "identity": "S11 L9 666f6f2a, scoped restart PASS with 1,807 timestamped messages",
+        "provenance": "Original local S11 restart receipt and historical registry corroboration",
         "reason": {
           "en": "Separate diagnostics output from filter false positives",
           "ro": "Separă fluxul de diagnostic de rezultatele fals pozitive ale filtrului"
         },
         "impact": {
-          "en": "Physical test passed after first boot. Persistence after restart remains open",
-          "ro": "Proba fizică a trecut după prima pornire. Persistența după restart rămâne deschisă"
+          "en": "GG-ISS-071 passed after restart. Overall S11 restart verdict FAIL 19/1/0, S10 remains accepted",
+          "ro": "GG-ISS-071 a trecut după restart. Verdictul global S11 după restart este FAIL 19/1/0, iar S10 rămâne acceptat"
         },
         "recovery": {
-          "en": "Obtain the authorized GG-S11-Restart readback",
-          "ro": "Obține bonul autorizat GG-S11-Restart"
+          "en": "Use the recovered readback for this scoped probe",
+          "ro": "Folosește bonul recuperat pentru această probă delimitată"
         },
         "owner": "Chief Architect",
         "priority": "P1",
-        "state": "missing",
+        "state": "recovered",
         "references": [
           "golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json",
-          "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json"
+          "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json",
+          "golden-gate/build-e/s11-source/RESTART-READBACK.json"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },

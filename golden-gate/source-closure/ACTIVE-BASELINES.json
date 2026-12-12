@@ -741,7 +741,7 @@
         "S11/L8: uninstalled; original build qualification FAIL 48/1/5; r2 not rerun."
       ],
       "open": [
-        "Find My GG-ISS-053; AirDrop duplicate GG-ISS-068; log stream GG-ISS-071; physical rollback and independent Data-state verification.",
+        "Find My GG-ISS-053; AirDrop duplicate GG-ISS-068; physical rollback and independent Data-state verification. Scoped log stream GG-ISS-071 passed after S11 restart; S11 remains unaccepted.",
         "Original S9 receipt and sources, independent full K1n binary replay, current recovery qualification and SwiftPM xcodebuild rc74."
       ],
       "functional_release_ready": false,
@@ -795,7 +795,8 @@
         "checkpoint": "S11 41290CA7",
         "status": "INSTALLED_NOT_ACCEPTED",
         "accepted_reference": "S10 84C69357",
-        "reference": "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json"
+        "reference": "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json",
+        "restart_readback": "golden-gate/build-e/s11-source/RESTART-READBACK.json"
       }
     },
     "Core2": {

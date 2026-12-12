@@ -2195,13 +2195,14 @@
     {
       "id": "GG-ISS-071",
       "symptom_label": "log stream (/usr/bin/log, prin HAO) cade la primul mesaj: SIGSEGV în libhao run_loop, într-un callback din LoggingSupport OSLogEventLiveStream",
-      "status": "OPEN_CANDIDATE_L8",
-      "result": "Isolated L8 log stream produced 484 lines in 12 seconds without host fault. Verdict FAIL (48 PASS, 1 FAIL, 5 INFO); revised regex not rerun.",
+      "status": "SCOPED_PHYSICAL_PASS_AFTER_S11_RESTART",
+      "result": "On S11 L9 666f6f2a, log stream emitted 1,807 timestamped messages after restart and stopped at the test timer. Zero log crash reports since this boot. Overall S11 restart verdict FAIL 19/1/0; S10 remains accepted.",
       "evidence_navigation": {
         "scope": "GROUP_DOSSIER",
-        "ro": "golden-gate/build-e/s10-source/STATUS.ro.md",
-        "en": "golden-gate/build-e/s10-source/STATUS.md",
-        "individual_chain": "OPEN"
+        "ro": "golden-gate/build-e/s11-source/STATUS.ro.md",
+        "en": "golden-gate/build-e/s11-source/STATUS.md",
+        "individual_chain": "SCOPED_RESTART_READBACK",
+        "restart_receipt": "golden-gate/build-e/s11-source/RESTART-READBACK.json"
       },
       "r1_reconciled_sheet": {
         "prima_observatie_data": "11.12 15:55",
@@ -2218,12 +2219,15 @@
             "id": "GG-HAO-MAINSTACK-KEEP",
             "rev": "r1 (12.12 00:30: GG-S11/libhao/27-HAO-MAINSTACK-KEEP-r1.patch b4b33ecd; L6 9c35a9bb + 27 = 42612d45, runtime.c 82878103)",
             "contabilizat": false,
-            "stare": "CANDIDAT INSTALAT în S11 41290CA7 (12.12 16:47, libhao L9 666f6f2a) — GG-S11-Dupa 17:50: GG-ISS-071 PASS după pornire (log stream 12 s, 5671 linii, 0 căderi log); confirmarea după restart (GG-S11-Restart) în curs; verdictul L8 (PASS 48 / FAIL 1, 12.12 00:40) rămâne neschimbat, ca istoric || califica",
+            "stare": "CANDIDAT INSTALAT în S11 41290CA7 (12.12 16:47, libhao L9 666f6f2a) — GG-S11-Dupa 17:50: GG-ISS-071 PASS după pornire (log stream 12 s, 5671 linii, 0 căderi log); confirmat delimitat după restart (1.807 mesaje cu dată, 0 rapoarte de cădere log; S11 rămâne neacceptat); verdictul L8 (PASS 48 / FAIL 1, 12.12 00:40) rămâne neschimbat, ca istoric || califica",
             "sursa": "patch 27 peste arborele L6 9c35a9bb",
-            "bon_test": "GG-ISS-071: rapoarte/L8-Construire-20261212-004031.txt (log stream pe L8 viu 12 s, 484 linii, fără host fault; pe L6 instalat moare înainte de 8 s)"
+            "bon_test": "GG-ISS-071: rapoarte/L8-Construire-20261212-004031.txt (log stream pe L8 viu 12 s, 484 linii, fără host fault; pe L6 instalat moare înainte de 8 s)",
+            "s11_restart_evidence": "golden-gate/build-e/s11-source/RESTART-READBACK.json"
           }
-        ]
-      }
+        ],
+        "s11_restart_evidence": "golden-gate/build-e/s11-source/RESTART-READBACK.json"
+      },
+      "historical_L8_result": "Isolated L8 log stream produced 484 lines in 12 seconds without host fault. Verdict FAIL (48 PASS, 1 FAIL, 5 INFO); revised regex not rerun."
     },
     {
       "id": "GG-ISS-072",

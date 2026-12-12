@@ -42,11 +42,12 @@
     "receipt_recounted": false
   },
   "GG-ISS-071": {
-    "status": "SCOPED_PHYSICAL_PASS_RESTART_PENDING",
+    "status": "SCOPED_PHYSICAL_PASS_AFTER_RESTART",
     "seconds": 12,
     "lines": 5671,
     "failures": 0,
-    "note": "Stopped by test timer"
+    "note": "Stopped by test timer",
+    "restart_evidence": "RESTART-READBACK.json"
   },
   "GG-ISS-068": {
     "status": "OPEN",
@@ -62,16 +63,19 @@
   "GG-ISS-057": {
     "generator": "src/gg_dsc_uuidtext.py",
     "source_file_digest_prefix": "5543606e",
-    "physical_readback": "PENDING"
+    "physical_readback": "ADAPTER_SCOPE_PASS_OVERALL_JOURNAL_FAIL",
+    "restart_evidence": "RESTART-READBACK.json"
   },
   "GG-ISS-066": {
     "s11_since_boot_panic_files": 0,
-    "historical_S5_S11_readback": "PENDING"
+    "historical_S5_S11_readback": "ZERO_NEW_PANICS_IN_RECORDED_WINDOW",
+    "restart_evidence": "RESTART-READBACK.json"
   },
   "rollback": {
     "state": "PLANNED_NOT_PHYSICALLY_EXECUTED",
     "s11_to_s10_source": "B-ISS068-ISS071/9-revenire/REVENIRE-S11.md",
     "source_sha256": "04a561f52d24b676b7c8ed87ffa8bb8ad1e1b5cbcf1dad27bfebadaebf0fda23",
     "earlier": "S10→S9, S9→S8 and Data state remain open"
-  }
+  },
+  "restart_readback": "RESTART-READBACK.json"
 }

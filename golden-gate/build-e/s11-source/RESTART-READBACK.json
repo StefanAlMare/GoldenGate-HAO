@@ -1,0 +1,66 @@
+{
+  "platform": "MBP9,1",
+  "checkpoint": "S11",
+  "date": "2026-12-12",
+  "snapshot_prefix": "41290CA7",
+  "libhao_L9_sha256_prefix": "666f6f2a",
+  "provenance": {
+    "receipt": {
+      "file": "S11-Restart-20261212-202215.txt",
+      "bytes": 8796,
+      "sha256": "c265c57bcf4840ffb7f8f05dbf0853ec8ee7f7d5b4bbc78317ec382169b3884f"
+    },
+    "producer": {
+      "file": "GG-S11-Restart.command",
+      "sha256": "aee38bec54d2ab5a6ff5eb4f9a3b7038fe493beaeff46bdb1f5bedb7beaf3227"
+    },
+    "registry_corroboration": {
+      "file": "upd_s9z23.py",
+      "sha256": "849ba58766bf66215295824b47d2334147ab372593b2f04b90fcef92e1de56ce"
+    },
+    "scope": "Redacted factual extract of the existing local original read-only test receipt. Producer and registry corroboration inspected as text."
+  },
+  "ran_after_original_S11_post_boot": true,
+  "restart_verdict": {
+    "pass": 19,
+    "fail": 1,
+    "not_verified": 0,
+    "verdict": "FAIL",
+    "failing_check": "GG-ISS-057 overall journal legibility"
+  },
+  "GG-ISS-071": {
+    "verdict": "PASS_SCOPED_AFTER_RESTART",
+    "configured_timer_seconds": 12,
+    "elapsed_seconds": 13,
+    "exit_status": 142,
+    "output_lines": 2040,
+    "real_timestamped_messages": 1807,
+    "log_crash_reports_since_boot": 0,
+    "termination": "Test timer"
+  },
+  "GG-ISS-057": {
+    "installed_cache_strings_match_reported": true,
+    "adapter_messages": 452,
+    "adapter_unreadable": 0,
+    "journal_window_minutes": 10,
+    "journal_messages": 269970,
+    "journal_unreadable": 551,
+    "classification": "Adapter decoding verified in this window; overall journal check failed."
+  },
+  "GG-ISS-066": {
+    "new_panics_since_S5": 0,
+    "classification": "Historical observation; bounded by the receipt."
+  },
+  "GG-ISS-063": {
+    "logd_reporter_crashes_since_restart": 0,
+    "logd_reporter_crashes_since_S11_install": 1,
+    "classification": "Observation only."
+  },
+  "GG-ISS-068": {
+    "discovery_status": "OPEN",
+    "synthetic_transfer_RX": "PASS_SHA256_MATCH",
+    "synthetic_transfer_TX": "PASS_SHA256_MATCH"
+  },
+  "acceptance": "INSTALLED_NOT_ACCEPTED",
+  "accepted_reference": "S10 84C69357"
+}
