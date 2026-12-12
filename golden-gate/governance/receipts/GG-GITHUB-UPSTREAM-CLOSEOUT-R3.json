@@ -1,0 +1,68 @@
+{
+  "id": "GG-GITHUB-UPSTREAM-CLOSEOUT-R3",
+  "authorized_by": "OWNER",
+  "designated_sender": "CURRENT_GOLDEN_TO_CHIEF_ARCHITECT",
+  "work_used": false,
+  "base": "3bf19f899d5d63030adb239a5fa49c4bd29d8d72",
+  "r2_acceptance_commit": "0f29f5f35c9ab3249727818440944a2ec6ecf3db",
+  "candidate_commit": "cfb2de60ce2487b83a9d71488e1cf978519be006",
+  "candidate_tree": "6788c26d1d33bdfd2518f335aba4db5ae3da94c8",
+  "remote_readback_blobs": {
+    "tools/upstream/SOURCES.json": "5b3968fc8a42a514ea3bb8016884597cca50b0dd",
+    "tools/upstream/UPSTREAM-CLEANUP.json": "19067d90d796f700ea38f7145533a61821d1f0e6",
+    "tools/upstream/README.md": "80ac89be490b6cd15a144287d202c5cd45e805a1",
+    "tools/upstream/README.ro.md": "5120792c67cbfb1e60678af3cefb23f022792b77",
+    "SECURITY.md": "3f541539e1697aaf094672d0cb67258a10bf3a2e",
+    "golden-gate/source-closure/SOURCE-CLOSURE.json": "a396dfc7feed60cdad4aa623290239f611dfabe0",
+    "golden-gate/governance/PUBLICATION-STATE.json": "4ecb24b8601a3e9756295490093275e90121a233"
+  },
+  "qualification": "Targeted closeout only. The accepted R2 offline/release qualification was not repeated.",
+  "resolved_questions": 23,
+  "removed_paths": 21,
+  "removed_gross_tree_bytes": 269903,
+  "retained_from_r2": 84,
+  "cumulative_removed_paths": 1261,
+  "cumulative_removed_gross_tree_bytes": 16349413,
+  "verification": [
+    "21/21 official blob, SHA-256, Git mode, prepared destination and ignore entries checked. The two Tahoe lock aliases equal their pinned 25G342 declarations.",
+    "The XNU APSL notice and empty local stock selector remain tracked with reasons.",
+    "SECURITY.md separates Golden Gate integration from original HAO. The GitHub API reported private reporting disabled on Golden Gate and enabled on upstream HAO.",
+    "Checks found no new local documentation link failures and no protected visual changes. Nothing was physically deployed or released."
+  ],
+  "inherited_mbp92_store_absence": {
+    "rows": 62,
+    "content_counts": {
+      "made-on-mac": 16,
+      "ours": 21,
+      "harvested": 4,
+      "download": 21
+    },
+    "reported_at": "0bf5b747aeb1667b1403659e452e6622330b371a",
+    "does_not_classify_as_missing_owned_work": true
+  },
+  "inventory": "tools/upstream/UPSTREAM-CLEANUP.json",
+  "source_manifest": "tools/upstream/SOURCES.json",
+  "security_policy": "SECURITY.md",
+  "instructions_ro": "tools/upstream/README.ro.md",
+  "instructions_en": "tools/upstream/README.md",
+  "status": "GENERAL_CLEANUP_COMPLETED",
+  "next_scope": {
+    "scope": "Golden Gate-owned recovery and platform technical reconciliation",
+    "work_register": "golden-gate/source-closure/SOURCE-CLOSURE.json",
+    "intake_resumed_read_only": [
+      {
+        "platform": "MBP9,1",
+        "original_name": "L9-Construire-20261212-035319.txt",
+        "observed_sha256": "67b02f94366e4987a37c99423afbd898276833808d03cc4abbb3d23e1f2b6d5c",
+        "boundary": "Candidate build/probes observed; original read lacked final verdict and post-boot acceptance."
+      },
+      {
+        "platform": "Core 2",
+        "original_name": "kepler153-d3-20261212-040356.txt",
+        "observed_sha256": "48b08e3aa74ec16a9754f9c300a2868adca8234524e95885c42ad68fa31df824",
+        "boundary": "D3 apply PASS; live acceptance for the selected snapshot requires separate functional readback."
+      }
+    ],
+    "active_physical_baselines": "Preserve published MBP9,1 and Core 2 physical baselines pending separate qualification."
+  }
+}
