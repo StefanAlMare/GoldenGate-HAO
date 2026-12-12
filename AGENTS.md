@@ -2,6 +2,8 @@
 
 > **Binding operational addendum — GG-PUB-1.0 (2026-12-11):** apply the [publication policy](golden-gate/governance/PUBLICATION-POLICY.md) and its persistent publication state before every handover or publication. The Chief Architect directs architecture and routing, independently audits technical publication, and writes, designs, publishes and verifies the exact owner-approved EN/RO homepage update. Current Golden publishes technical materials and is the sole role authorized to direct Work. Only the designated sender forwards a batch. This decision supersedes earlier conflicting operational assignments.
 
+> **Permanent owner rule — 12 December 2026:** [External dependencies by reference](golden-gate/governance/PUBLICATION-POLICY.md#41-external-dependencies-by-reference--gg-pub-10-addendum-owner-decision-of-12-december-2026). All roles must publish Golden Gate's own work and replace verified unchanged Internet-available third-party copies with authoritative pinned links and clear instructions. Preserve unique work, licenses, historical evidence and verified offline build inputs. Current Golden owns the cleanup.
+
 **Effective contract: GG-ARCH-2.3 (2026-12-02), retaining the permanent E0 rule.** [Română](AGENTS.ro.md)
 
 Scope: all project work, including ChatGPT conversations, Work, Codex, human contributors and experimental branches. This file is the entry point; the normative [architecture contract](golden-gate/governance/ARCHITECTURE.md) and [roadmap](golden-gate/governance/ROADMAP.md) are mandatory companion reads.

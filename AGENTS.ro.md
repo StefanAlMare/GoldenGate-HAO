@@ -2,6 +2,8 @@
 
 > **Addendum operațional obligatoriu — GG-PUB-1.0 (11.12.2026):** aplică [politica publicării](golden-gate/governance/PUBLICATION-POLICY.ro.md) și starea persistentă înaintea fiecărui handover sau publicări. Proiectantul șef conduce arhitectura și rutarea, auditează independent publicarea tehnică și redactează, proiectează, publică și verifică modificarea exactă EN/RO a homepage-ului, cu aprobarea proprietarului. Current Golden publică materialele tehnice și este singurul rol autorizat să coordoneze Work. Numai expeditorul desemnat transmite batch-ul. Decizia prevalează asupra atribuirilor operaționale anterioare.
 
+> **Regulă permanentă a proprietarului — 12 decembrie 2026:** [Dependențe externe prin referință](golden-gate/governance/PUBLICATION-POLICY.ro.md#41-dependențe-externe-prin-referință--completare-gg-pub-10-decizia-proprietarului-din-12-decembrie-2026). Toți participanții publică munca proprie Golden Gate și înlocuiesc copiile externe nemodificate și verificat disponibile pe internet cu legături oficiale versionate și instrucțiuni clare. Conservă munca unică, licențele, dovezile istorice și intrările verificate pentru compilarea offline. Current Golden răspunde de curățenie.
+
 **Contract în vigoare: GG-ARCH-2.3 (2026-12-02), cu păstrarea regulii permanente E0.** [English](AGENTS.md)
 
 Domeniu: întreaga activitate a proiectului, inclusiv conversații ChatGPT, Work, Codex, contributori umani și ramuri experimentale. Acest fișier este punctul de intrare; [contractul de arhitectură](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) sunt lecturi obligatorii.
