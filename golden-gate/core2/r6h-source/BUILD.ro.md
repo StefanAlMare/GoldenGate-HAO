@@ -38,7 +38,15 @@ Toți cei trei arbori Git coincid cu originalele. Compilarea independentă și v
 
 Comparația statică a izolat diferențele la metadatele de depanare, UUID și semnătură. Toate secțiunile de cod și date măsurate coincid. [Comparația binară](C2-L6-BINARY-COMPARISON.json).
 
-[Bonul de construire recuperat](../../source-closure/recovery-20261212/EVIDENCE.json) identifică SDK-ul original 26.5, editorul de legături 1267.0, compilatorul consemnat într-un obiect original și toate cele 65 de intrări de legare. Legarea izolată din acele intrări a trecut verificarea semnăturii și a reprodus secțiunile mapate și datele link-edit verificate. UUID-ul, semnătura și digestul integral diferă încă.
+## Verificarea legării din obiectele originale
+
+Pentru arhiva autorizată R8, indică directorul original `build-c2l6` și folosește toolchain-ul macOS documentat, cu SDK 26.5 și linker 1267.0. Verificatorul cere Python 3.11 sau ulterior.
+
+```bash
+python3 golden-gate/core2/r6h-source/verify-original-relink.py /path/to/build-c2l6
+```
+
+Verificatorul controlează 65 de intrări după SHA-256, normalizează marcajele de timp de depanare, leagă și verifică semnătura într-un director temporar. Digestul rezultat coincide cu cel al C2-L6 instalat. Proba de compilare integrală din surse rămâne separată. [R8](R8-COORDINATION.json).
 
 ## Compilare și verificare K1k
 

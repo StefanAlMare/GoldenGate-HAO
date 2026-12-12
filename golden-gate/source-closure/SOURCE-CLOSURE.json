@@ -1307,27 +1307,28 @@
           "en": "Exact installed C2-L6 artifact",
           "ro": "Artefactul C2-L6 instalat exact"
         },
-        "required_file": "Byte-exact relink, including debug-object metadata, UUID and signature",
+        "required_file": "Independent source-to-object replay under the original toolchain with matching debug paths, followed by exact link",
         "identity": "installed 58200944; audited rebuild 92c69c41",
-        "provenance": "Manifest-verified R8 build log and 65 original link operands, original SDK 26.5 and linker 1267.0",
+        "provenance": "R8 original-object relink reproduces the installed bytes from 65 verified inputs; earlier clean source rebuild differs",
         "reason": {
           "en": "Object debug names, UUID and signature differ",
           "ro": "Numele obiectelor de depanare, UUID-ul și semnătura diferă"
         },
         "impact": {
-          "en": "Code/data and export bytes match; full installed digest differs",
-          "ro": "Codul, datele și exporturile coincid; digestul instalat diferă"
+          "en": "Exact original-object relink closed. Full source-to-binary reproducibility remains open",
+          "ro": "Legarea exactă din obiectele originale este închisă. Reproducerea integrală din surse rămâne deschisă"
         },
         "recovery": {
-          "en": "Compare debug-object records in the authorized local archive against the isolated relink",
-          "ro": "Compară înregistrările obiectelor de depanare din arhiva locală autorizată cu rezultatul legării izolate"
+          "en": "Rebuild the 65 inputs from the pinned source under the identified toolchain and compare their hashes before relinking",
+          "ro": "Reconstruiește cele 65 de intrări din sursele fixate cu toolchain-ul identificat și compară digesturile înainte de legare"
         },
         "owner": "Installer Core2",
         "priority": "P0",
         "state": "missing",
         "references": [
           "golden-gate/core2/r6h-source/C2-L6-BINARY-COMPARISON.json",
-          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json",
+          "golden-gate/core2/r6h-source/R8-COORDINATION.json"
         ],
         "kind": "UNRECOVERED_PRODUCER_METADATA"
       },

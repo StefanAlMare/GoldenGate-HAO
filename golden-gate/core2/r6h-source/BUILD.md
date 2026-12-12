@@ -38,7 +38,15 @@ All three trees matched. The independent build completed and passed signature ve
 
 Static comparison isolated differences to debug-object metadata, UUID and signature. All measured code and data sections match. [Binary comparison](C2-L6-BINARY-COMPARISON.json).
 
-The [recovered build record](../../source-closure/recovery-20261212/EVIDENCE.json) identifies the original SDK 26.5, linker 1267.0, compiler recorded in an original object and all 65 link inputs. An isolated relink from those inputs verified the signature and matched the mapped sections and checked link-edit payloads. Its UUID, signature and full digest still differ.
+## Verify the relink from original objects
+
+Use the original `build-c2l6` directory from the authorized R8 archive and the documented macOS toolchain with SDK 26.5 and linker 1267.0. The verifier requires Python 3.11 or later.
+
+```bash
+python3 golden-gate/core2/r6h-source/verify-original-relink.py /path/to/build-c2l6
+```
+
+The verifier checks 65 input hashes, normalizes debug timestamps, relinks and checks the signature in a temporary directory. The resulting digest matches installed C2-L6. The full source-to-binary build remains a separate open check. [R8](R8-COORDINATION.json).
 
 ## Build and verify K1k
 

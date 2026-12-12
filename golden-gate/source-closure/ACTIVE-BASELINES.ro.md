@@ -7,7 +7,7 @@ Decizia permanentă a proprietarului din 11 decembrie 2026 prioritizează reprod
 | Platformă | Ultima stare documentată detaliat | Dovezi acceptate și lacuna curentă |
 |---|---|---|
 | MBP9,1 | [S10 84C69357](../build-e/s10-source/STATUS.ro.md), K1n / L6 / r5i, 54 de rețete contabilizate | 68 PASS / 0 FAIL / 0 NOT_VERIFIED. AIR-I16, meniurile Finder și transferurile AirDrop în ambele sensuri au trecut. Rămân dublura AirDrop, Găsire, log stream și revenirea. |
-| Core2 | [R6H C2-L6 / K1k / r5h](../core2/r6h-source/STATUS.ro.md) | Citire fizică limitată. R6G/C2-L1 rămâne referința 14/0. Revenirea și inventarul complet rămân deschise. |
+| Core2 | [R6H C2-L6 și probele R8](../core2/r6h-source/STATUS.ro.md) | C2-L6 instalat și calificat în proba Swift. AIR-I16 funcțional în proba Core 2. R6G/C2-L1 rămâne referința 14/0. Revenirea și inventarul complet rămân deschise. |
 
 [S8](../build-e/s8-source/STATUS.ro.md) · [S9 52/0/0](../build-e/s9-source/STATUS.ro.md). Registrul canonic S9 rămâne lipsă.
 

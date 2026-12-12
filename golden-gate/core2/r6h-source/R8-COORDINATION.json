@@ -1,0 +1,70 @@
+{
+  "scope": "Documentary reconciliation using the coordinated R8 handover and the previously published source recovery. Individual additional R8 claims await the Chief Architect's audited delta.",
+  "provenance": {
+    "batch": "20261212T025142Z-dvd533eeec-6372d708",
+    "accepted_recovery_commit": "85fadf96aba58cf65646e1e8ddadc878ed3bf46e",
+    "recovery_record": "../../source-closure/recovery-20261212/EVIDENCE.json",
+    "qualified_readback": "READBACK.json"
+  },
+  "technical_state": {
+    "c2_l6": {
+      "installed": true,
+      "sha256": "5820094417644cd4643e08838885f001cfcbeb4b0d8d1c5b761e54f4d76693a7",
+      "qualification": {
+        "scope": "Isolated Swift on Core 2",
+        "pass": 29,
+        "fail": 0,
+        "info": 2
+      }
+    },
+    "air_i16": {
+      "state": "FUNCTIONAL_SCOPED_CORE2",
+      "artifact": "K1j-pcq3",
+      "sha256": "9b02a9285f7081bf18a3d352e03fadec2e4d83f7e86adea4a0edbea1afc8ebec",
+      "qualification": {
+        "kit": "GG-C2-R8-P3-AIR-I16",
+        "receipt": "k1j110-20261211-133119.txt",
+        "control_failures": 17,
+        "enabled_failures": 0,
+        "transformations": 17,
+        "refusals": 0,
+        "installed_probe": "GG-C2-116 reports an installed K1j MPS probe PASS",
+        "receipt_sha256": "b5d40f89c6957160bfeb88a61e8a887a82ed40230c7d0c8a59648a6e07b934a4"
+      },
+      "source": "../../build-e/s10-source/src/AirI16.mm",
+      "build_pins": "KEPLER-INPUTS.json"
+    },
+    "k1k_d4": {
+      "state": "REPORTED_APPLIED_TEMPORARY_DIAGNOSTIC",
+      "sha256_prefix": "a2754edafc6c306d",
+      "receipt": "kepler155-d4-20261212-043206.txt",
+      "scope": "Apply and snapshot readback. The receipt ends before boot acceptance.",
+      "receipt_sha256": "cec40542c48ca3f52d3647ccdbc332aba5cb5b983079b494942e0e8187c6a0db"
+    },
+    "weather_minimap": "UNRESOLVED",
+    "excluded_from_qualified_configuration": {
+      "K1l": "REJECTED_UNINSTALLED",
+      "R-DINAMIC-1": "REPORTED_WITHDRAWN_IN_R8",
+      "USB11": "FUNCTIONAL_SUCCESS_NOT_ESTABLISHED; EXPERIMENT_REPORTED_WITHDRAWN"
+    },
+    "registry": {
+      "R163": "Historical scope",
+      "R255": "Recovered later original. Individual claims await coordinated audit."
+    }
+  },
+  "c2_l6_original_object_relink": {
+    "result": "BYTE_EXACT",
+    "inputs_sha256_verified": 65,
+    "distinct_origin_symbols": 83,
+    "original_symtab_records_matched": 13609,
+    "baseline_relink_difference": {
+      "changed_N_OSO_timestamp_slots": 64,
+      "changed_bytes_outside_uuid_and_signature": 256
+    },
+    "fix": "Use ZERO_AR_DATE=1 and the physical scratch source path for -oso_prefix",
+    "strict_signature_verified": true,
+    "sha256": "5820094417644cd4643e08838885f001cfcbeb4b0d8d1c5b761e54f4d76693a7",
+    "reproducer": "verify-original-relink.py",
+    "full_source_to_binary_reproduction": "OPEN"
+  }
+}

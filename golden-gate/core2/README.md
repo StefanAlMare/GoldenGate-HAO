@@ -52,7 +52,7 @@ P8: 52/52; P9: 58/58. These tests were performed on the physical Q9300 **under T
 
 **10 December — Core 2 R6/R6.1 (R122).** [Source and evidence dossier](archive/source-review/R6-R122/README.md) · [Claim-to-file matrix](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Historical checkpoint, supplemented by R6.2 recovery and R7/R163. No EFI or SimpleBCM implementation is distributed.
 
-**Current state — Core 2 R6H.** Live Golden 26B131 readback confirms C2-L6 and K1k. The transaction records r5h and selection of `F4193AEB`; this snapshot was not certified by the live readback. C2-L6 has 29 PASS / 0 FAIL / 2 INFO in Swift qualification. R6G/C2-L1/r5g and its 14/0 receipt remain the prior broader qualified reference. Camera, AirDrop, dynamic Weather and physical rollback remain open. [R6H](r6h-source/STATUS.md)
+**Current state — Core 2 R6H.** C2-L6 is installed, with 29 PASS / 0 FAIL / 2 INFO in isolated Swift qualification. AIR-I16 passed the Core 2 probe. K1k-d4 is a temporary diagnostic and the Weather mini-map remains unresolved. [Status and evidence](r6h-source/STATUS.md)
 
 **Not production-ready.** The original R3 registry contains stale historical top-level fields; [PROFILE.json](PROFILE.json) and the chronology are a reconciled editorial snapshot, not an installer manifest. Original evidence and source identity must be kept separately.
 
