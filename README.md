@@ -18,7 +18,7 @@ Golden Gate develops macOS 27.2.1 on real Intel hardware, preserving original ma
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>MacBookPro9,1 — Genuine Apple</strong><br/>Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/><strong>73 records · 50 closed</strong><br/>4 open, including 2 reported qualified repairs<br/><br/><a href="#mbp">Explore MacBook Pro progress</a></td>
+<td width="50%" valign="top"><strong>MacBookPro9,1 — Genuine Apple</strong><br/>Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/><strong>73 records · 50 closed</strong><br/>4 open, including 1 repair passed after boot; restart confirmation pending<br/><br/><a href="#mbp">Explore MacBook Pro progress</a></td>
 <td width="50%" valign="top"><strong>Core 2 Quad Q9300 — Hackintosh</strong><br/>ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti<br/><br/><strong>69 records · 42 closed</strong><br/>8 open · 6 awaiting confirmation<br/><br/><a href="#core">Explore Core 2 progress</a></td>
 </tr>
 </table>
@@ -39,9 +39,9 @@ Golden Gate develops macOS 27.2.1 on real Intel hardware, preserving original ma
 
 **Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX**
 
-S10 hardware reference: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. L9/S11 r2 is qualified according to Claude’s report (56/0, root 27/27), with post-boot acceptance still pending.
+Accepted S10 reference: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. S11/L9 is installed, not accepted: original post-boot verdict 74 PASS / 5 FAIL / 0 NOT_VERIFIED. A separate correction identifies one transfer-test false negative. L9 isolated qualification 56/0; root 27/27.
 
-[Hardware profile](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [S10 status and evidence](golden-gate/build-e/s10-source/STATUS.md) · [Build and recovery](golden-gate/build-e/s10-source/BUILD.md)
+[Hardware profile](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [Accepted S10](golden-gate/build-e/s10-source/STATUS.md) · [Installed S11 and evidence](golden-gate/build-e/s11-source/STATUS.md) · [S11 build and recovery](golden-gate/build-e/s11-source/BUILD.md) · [Recovered S9 evidence](golden-gate/build-e/s9-source/STATUS.md)
 
 ### Development timeline
 
@@ -56,7 +56,7 @@ S10 hardware reference: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. L9/S11 r2 is qualifie
 </tr>
 <tr>
 <td width="50%" valign="top"><sub>02–10.12.2026 · Build E · E0–S4</sub><br/><strong>Clean foundation, desktop and Metal</strong><br/>Login, icons, Control Center and graphics provider; differential testing.<br/><br/><a href="golden-gate/build-e/CHRONOLOGY.md">Timeline and evidence</a></td>
-<td width="50%" valign="top"><sub>11–12.12.2026 · S5–S11</sub><br/><strong>Consolidation and acceptance</strong><br/>S10 has 68/0/0; Weather and AirDrop transfers tested. S11/L9: reported qualified candidate, not installed.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.md">Timeline and evidence</a></td>
+<td width="50%" valign="top"><sub>11–12.12.2026 · S5–S11</sub><br/><strong>Consolidation and acceptance</strong><br/>S10 has 68/0/0; Weather and AirDrop transfers tested. S11/L9 installed; first-boot acceptance failed (74/5/0).<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.md">Timeline and evidence</a></td>
 </tr>
 </table>
 
@@ -204,7 +204,7 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 <td width="50%" valign="top"><a name="mbp-052"></a><strong>052 — Repeated MTLCompilerService crashes</strong><br/><strong>🟢 Closed</strong><br/><br/>Compiler guard accepted since S3; S9/S10 recorded no crashes in the tested window.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-053"></a><strong>053 — Find My and WallpaperAgent</strong><br/><strong>🔴 Open</strong><br/><br/>Private HAO footprint exceeds the Find My process budget; systemic reduction is being designed without raising jetsam.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-053"></a><strong>053 — Find My and WallpaperAgent</strong><br/><strong>🔴 Open</strong><br/><br/>S11 recorded 8 Find My agent terminations after AOT and 39 since boot. Systemic HAO memory reduction remains open, without raising jetsam.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-054"></a><strong>054 — Network missing from Finder</strong><br/><strong>🟢 Closed</strong><br/><br/>Network reappeared and was confirmed on hardware; no dedicated patch.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
@@ -212,7 +212,7 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 <td width="50%" valign="top"><a name="mbp-056"></a><strong>056 — sharingd receive crashes</strong><br/><strong>🟢 Closed</strong><br/><br/>Swift and runtime corrections retained; receive and send passed in S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-057"></a><strong>057 — Cache log decoding</strong><br/><strong>🟡 Confirmation pending</strong><br/><br/>Log metadata is partly documented; 38 S9 lines are positive evidence. Read-only confirmation is needed.<br/><br/><sub><a href="golden-gate/build-e/s9-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-057"></a><strong>057 — Cache log decoding</strong><br/><strong>🟡 Confirmation pending</strong><br/><br/>The S4 log-string generator and source provenance are recovered. Read-only installed-file and decoding verification remain open.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-058"></a><strong>058 — Unwanted Metal messages in stderr</strong><br/><strong>🟢 Closed</strong><br/><br/>DIAG-QUIET separates diagnostics from normal output; S3 integration accepted.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
@@ -224,23 +224,23 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 <td width="50%" valign="top"><a name="mbp-062"></a><strong>062 — symptomsd crash loop</strong><br/><strong>🟢 Closed</strong><br/><br/>Common ObjC layer provides the missing Wi-Fi profile selector; S4 result is recorded.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-063"></a><strong>063 — logd_reporter crashes</strong><br/><strong>🟡 Under observation</strong><br/><br/>No recurrence in the S9 report; reopen only with evidence of recurrence.<br/><br/><sub><a href="golden-gate/build-e/s9-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-063"></a><strong>063 — logd_reporter crashes</strong><br/><strong>🟡 Under observation</strong><br/><br/>One recurrence was recorded on S11. Under observation; no preventive patch.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-064"></a><strong>064 — Duplicate Xcode in Dock</strong><br/><strong>🟢 Closed</strong><br/><br/>Reversible relocation of the real app and links removed the duplicate.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-065"></a><strong>065 — Outstanding sources and documents</strong><br/><strong>⚪ Handled separately</strong><br/><br/>SOURCE-CLOSURE is the single register; recovery belongs to the coordinator and Current Golden.<br/><br/><sub><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-066"></a><strong>066 — IOHIDFamily panic</strong><br/><strong>🟡 Under observation</strong><br/><br/>Single reported event; read-only history check, no preventive patch.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-066"></a><strong>066 — IOHIDFamily panic</strong><br/><strong>🟡 Under observation</strong><br/><br/>No new panic file during the S11 boot observation; the S5–S11 history check remains open. No preventive patch.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-067"></a><strong>067 — Swift values contaminated by plan words</strong><br/><strong>🟢 Closed</strong><br/><br/>L6 reconciliation and S8 testing closed the symptom in scope; retain useful guards.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-068"></a><strong>068 — Duplicate AirDrop computer/person</strong><br/><strong>🔵 Reported qualified · not installed</strong><br/><br/>XPC-USERSESSION r2 in L9 is reported qualified, not installed. S11 hardware acceptance and Everyone mode are required.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json">Prior investigation</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-068"></a><strong>068 — Duplicate AirDrop computer/person</strong><br/><strong>🔴 Open</strong><br/><br/>XPC-USERSESSION r2 is installed in S11 but did not resolve duplicate discovery. Native bluetoothd was outside its scope. Keep Everyone mode.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json">Prior investigation</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-069"></a><strong>069 — MPS on Kepler GT 650M</strong><br/><strong>🟢 Closed</strong><br/><br/>AIR-I16, transferred from Core 2 research, legalized 6 functions with zero refusals in S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/src/AirI16.mm">AIR-I16 source</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-070"></a><strong>070 — Finder menu actions stalled</strong><br/><strong>🟢 Closed</strong><br/><br/>MenuGuard intervened once and no action failures were observed in the S10 test.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json">Evidence matrix</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-071"></a><strong>071 — log stream crashes on first message</strong><br/><strong>🔵 Reported qualified · not installed</strong><br/><br/>MAINSTACK-KEEP r1 in L9 is reported qualified, not installed; the old L8 FAIL remains historical.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-071"></a><strong>071 — log stream crashes on first message</strong><br/><strong>🟡 Restart confirmation pending</strong><br/><br/>MAINSTACK-KEEP r1 in L9 passed after boot: 5,671 real lines in 12 seconds. Restart confirmation remains open; L8 FAIL is historical.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-072"></a><strong>072 — Rigid EFI–KC binding</strong><br/><strong>🔴 Open</strong><br/><br/>DYN booted on Core 2 then was withdrawn; MBP awaits a separate mandate and its own qualification.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 </table>
@@ -253,11 +253,11 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>🔵 Reported qualified · not installed</strong><br/><strong>068 — Duplicate AirDrop computer/person</strong><br/>XPC-USERSESSION r2 in L9 is reported qualified, not installed. S11 hardware acceptance and Everyone mode are required.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.md">Latest public evidence</a></td>
-<td width="50%" valign="top"><strong>🔵 Reported qualified · not installed</strong><br/><strong>071 — log stream crashes on first message</strong><br/>MAINSTACK-KEEP r1 in L9 is reported qualified, not installed; the old L8 FAIL remains historical.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.md">Latest public evidence</a></td>
+<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>068 — Duplicate AirDrop computer/person</strong><br/>XPC-USERSESSION r2 is installed in S11 but did not resolve duplicate discovery. Native bluetoothd was outside its scope. Keep Everyone mode.<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.md">Latest public evidence</a></td>
+<td width="50%" valign="top"><strong>🟡 Restart confirmation pending</strong><br/><strong>071 — log stream crashes on first message</strong><br/>MAINSTACK-KEEP r1 in L9 passed after boot: 5,671 real lines in 12 seconds. Restart confirmation remains open; L8 FAIL is historical.<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.md">Latest public evidence</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>053 — Find My and WallpaperAgent</strong><br/>Private HAO footprint exceeds the Find My process budget; systemic reduction is being designed without raising jetsam.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.md">Latest public evidence</a></td>
+<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>053 — Find My and WallpaperAgent</strong><br/>S11 recorded 8 Find My agent terminations after AOT and 39 since boot. Systemic HAO memory reduction remains open, without raising jetsam.<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.md">Latest public evidence</a></td>
 <td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>072 — Rigid EFI–KC binding</strong><br/>DYN booted on Core 2 then was withdrawn; MBP awaits a separate mandate and its own qualification.<br/><br/><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Latest public evidence</a></td>
 </tr>
 </table>

@@ -18,7 +18,7 @@ Golden Gate dezvoltă macOS 27.2.1 pe hardware Intel real, păstrând macOS, OCL
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>MacBookPro9,1 — Apple original</strong><br/>Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/><strong>73 înregistrări · 50 închise</strong><br/>4 deschise, dintre care 2 cu reparații calificate raportate<br/><br/><a href="#mbp">Parcurge evoluția MacBook Pro</a></td>
+<td width="50%" valign="top"><strong>MacBookPro9,1 — Apple original</strong><br/>Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/><strong>73 înregistrări · 50 închise</strong><br/>4 deschise, dintre care 1 cu reparație probată după pornire; confirmare după restart restantă<br/><br/><a href="#mbp">Parcurge evoluția MacBook Pro</a></td>
 <td width="50%" valign="top"><strong>Core 2 Quad Q9300 — Hackintosh</strong><br/>ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti<br/><br/><strong>69 înregistrări · 42 închise</strong><br/>8 deschise · 6 de confirmat<br/><br/><a href="#core">Parcurge evoluția Core 2</a></td>
 </tr>
 </table>
@@ -39,9 +39,9 @@ Golden Gate dezvoltă macOS 27.2.1 pe hardware Intel real, păstrând macOS, OCL
 
 **Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX**
 
-Referință fizică S10: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. L9/S11 r2 este calificat conform raportului Claude (56/0, root 27/27), încă fără acceptanță post-boot.
+Referință acceptată S10: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. S11/L9 este instalat, neacceptat: verdict original după pornire 74 PASS / 5 FAIL / 0 NOT_VERIFIED. O corectură separată identifică un fals negativ al probei de transfer. Calificare izolată L9 56/0; root 27/27.
 
-[Profil hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Stare și dovezi S10](golden-gate/build-e/s10-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/build-e/s10-source/BUILD.ro.md)
+[Profil hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [S10 acceptat](golden-gate/build-e/s10-source/STATUS.ro.md) · [S11 instalat și dovezi](golden-gate/build-e/s11-source/STATUS.ro.md) · [Compilare și revenire S11](golden-gate/build-e/s11-source/BUILD.ro.md) · [Dovezi S9 recuperate](golden-gate/build-e/s9-source/STATUS.ro.md)
 
 ### Evoluția dezvoltării
 
@@ -56,7 +56,7 @@ Referință fizică S10: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. L9/S11 r2 este calif
 </tr>
 <tr>
 <td width="50%" valign="top"><sub>02–10.12.2026 · Build E · E0–S4</sub><br/><strong>Fundație curată, desktop și Metal</strong><br/>Login, pictograme, Control Center și provider grafic; testare diferențială.<br/><br/><a href="golden-gate/build-e/CHRONOLOGY.ro.md">Cronologie și dovezi</a></td>
-<td width="50%" valign="top"><sub>11–12.12.2026 · S5–S11</sub><br/><strong>Consolidare și acceptanță</strong><br/>S10 are 68/0/0; Weather și transferuri AirDrop probate. S11/L9: candidat calificat raportat, neinstalat.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Cronologie și dovezi</a></td>
+<td width="50%" valign="top"><sub>11–12.12.2026 · S5–S11</sub><br/><strong>Consolidare și acceptanță</strong><br/>S10 are 68/0/0; Weather și transferuri AirDrop probate. S11/L9 instalat; acceptanța după prima pornire a eșuat (74/5/0).<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Cronologie și dovezi</a></td>
 </tr>
 </table>
 
@@ -204,7 +204,7 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 <td width="50%" valign="top"><a name="mbp-052"></a><strong>052 — Căderi repetate MTLCompilerService</strong><br/><strong>🟢 Închis</strong><br/><br/>Garda de compilare este acceptată din S3; rapoartele S9/S10 nu au înregistrat căderi în intervalul probat.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-053"></a><strong>053 — Find My și WallpaperAgent</strong><br/><strong>🔴 Deschis</strong><br/><br/>Consumul privat HAO depășește bugetul procesului Find My; se proiectează reducerea sistemică, fără creșterea jetsam.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-053"></a><strong>053 — Find My și WallpaperAgent</strong><br/><strong>🔴 Deschis</strong><br/><br/>S11 consemnează 8 terminări ale agentului Find My după AOT și 39 de la pornire. Reducerea sistemică a memoriei HAO rămâne deschisă, fără creșterea jetsam.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-054"></a><strong>054 — Rețea lipsea din Finder</strong><br/><strong>🟢 Închis</strong><br/><br/>Intrarea Rețea a reapărut și a fost confirmată în probele fizice; fără patch dedicat.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
@@ -212,7 +212,7 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 <td width="50%" valign="top"><a name="mbp-056"></a><strong>056 — Căderi sharingd la recepție</strong><br/><strong>🟢 Închis</strong><br/><br/>Corecțiile Swift și runtime sunt păstrate; recepția și trimiterea au trecut în S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-057"></a><strong>057 — Decodificarea jurnalului cache-ului</strong><br/><strong>🟡 De confirmat</strong><br/><br/>Metadatele de jurnal sunt parțial documentate; 38 de linii S9 sunt indiciu pozitiv. Se cere citire de confirmare.<br/><br/><sub><a href="golden-gate/build-e/s9-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-057"></a><strong>057 — Decodificarea jurnalului cache-ului</strong><br/><strong>🟡 De confirmat</strong><br/><br/>Generatorul de șiruri al cache-ului S4 și proveniența sursei sunt recuperate. Verificarea fișierului instalat și a decodificării rămâne deschisă, doar prin citire.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-058"></a><strong>058 — Mesaje Metal nedorite în stderr</strong><br/><strong>🟢 Închis</strong><br/><br/>DIAG-QUIET separă diagnosticul de ieșirea normală; integrarea S3 a fost acceptată.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
@@ -224,23 +224,23 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 <td width="50%" valign="top"><a name="mbp-062"></a><strong>062 — symptomsd cădea în buclă</strong><br/><strong>🟢 Închis</strong><br/><br/>Stratul comun ObjC completează selectorul lipsă al profilului Wi-Fi; rezultatul S4 este consemnat.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-063"></a><strong>063 — Căderi logd_reporter</strong><br/><strong>🟡 În observare</strong><br/><br/>În raportul S9 nu au mai apărut; se redeschide numai cu dovadă de reapariție.<br/><br/><sub><a href="golden-gate/build-e/s9-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-063"></a><strong>063 — Căderi logd_reporter</strong><br/><strong>🟡 În observare</strong><br/><br/>O reapariție a fost consemnată pe S11. Problema rămâne în observare, fără patch preventiv.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-064"></a><strong>064 — Xcode apărea de două ori în Dock</strong><br/><strong>🟢 Închis</strong><br/><br/>Relocarea reversibilă a aplicației reale și legăturilor a eliminat dublura.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-065"></a><strong>065 — Surse și documente restante</strong><br/><strong>⚪ Predat separat</strong><br/><br/>SOURCE-CLOSURE este registrul unic; recuperarea revine coordonatorului și Current Golden.<br/><br/><sub><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-066"></a><strong>066 — Panică IOHIDFamily</strong><br/><strong>🟡 În observare</strong><br/><br/>Eveniment unic raportat; verificare READ-ONLY a istoricului, fără patch preventiv.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-066"></a><strong>066 — Panică IOHIDFamily</strong><br/><strong>🟡 În observare</strong><br/><br/>Niciun fișier panic nou în fereastra S11; verificarea istoricului S5–S11 rămâne deschisă. Fără patch preventiv.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-067"></a><strong>067 — Valori Swift contaminate de cuvinte de plan</strong><br/><strong>🟢 Închis</strong><br/><br/>Reconcilierea L6 și testul S8 au închis simptomul în domeniul urmărit; păstrăm gardele utile.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-068"></a><strong>068 — Dublura AirDrop calculator/persoană</strong><br/><strong>🔵 Calificat raportat · neinstalat</strong><br/><br/>XPC-USERSESSION r2 în L9 este raportat calificat, neinstalat. Acceptanța fizică S11 și păstrarea modului Everyone sunt obligatorii.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json">Investigația anterioară</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-068"></a><strong>068 — Dublura AirDrop calculator/persoană</strong><br/><strong>🔴 Deschis</strong><br/><br/>XPC-USERSESSION r2 este instalat în S11, dar nu a rezolvat dublura. Procesul nativ bluetoothd nu intră în domeniul său de acțiune. Păstrăm modul Toată lumea.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json">Investigația anterioară</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-069"></a><strong>069 — MPS pe Kepler GT 650M</strong><br/><strong>🟢 Închis</strong><br/><br/>AIR-I16, transferat din cercetarea Core 2, a legalizat 6 funcții cu zero refuzuri în S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/src/AirI16.mm">Sursă AIR-I16</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-070"></a><strong>070 — Meniurile Finder se blocau</strong><br/><strong>🟢 Închis</strong><br/><br/>MenuGuard a intervenit o dată și nu s-au observat eșecuri în proba S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json">Matricea dovezilor</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-071"></a><strong>071 — log stream cade la primul mesaj</strong><br/><strong>🔵 Calificat raportat · neinstalat</strong><br/><br/>MAINSTACK-KEEP r1 în L9 este raportat calificat, neinstalat; vechiul L8 FAIL rămâne istoric.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-071"></a><strong>071 — log stream cade la primul mesaj</strong><br/><strong>🟡 De confirmat după restart</strong><br/><br/>MAINSTACK-KEEP r1 în L9 a trecut proba după pornire: 5.671 de linii reale în 12 secunde. Confirmarea după restart rămâne deschisă; L8 FAIL este istoric.<br/><br/><sub><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-072"></a><strong>072 — Legarea rigidă EFI–KC</strong><br/><strong>🔴 Deschis</strong><br/><br/>DYN a pornit pe Core 2, apoi a fost retras; MBP așteaptă mandat separat și calificare proprie.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 </table>
@@ -253,11 +253,11 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>🔵 Calificat raportat · neinstalat</strong><br/><strong>068 — Dublura AirDrop calculator/persoană</strong><br/>XPC-USERSESSION r2 în L9 este raportat calificat, neinstalat. Acceptanța fizică S11 și păstrarea modului Everyone sunt obligatorii.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Ultima dovadă publică</a></td>
-<td width="50%" valign="top"><strong>🔵 Calificat raportat · neinstalat</strong><br/><strong>071 — log stream cade la primul mesaj</strong><br/>MAINSTACK-KEEP r1 în L9 este raportat calificat, neinstalat; vechiul L8 FAIL rămâne istoric.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Ultima dovadă publică</a></td>
+<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>068 — Dublura AirDrop calculator/persoană</strong><br/>XPC-USERSESSION r2 este instalat în S11, dar nu a rezolvat dublura. Procesul nativ bluetoothd nu intră în domeniul său de acțiune. Păstrăm modul Toată lumea.<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Ultima dovadă publică</a></td>
+<td width="50%" valign="top"><strong>🟡 De confirmat după restart</strong><br/><strong>071 — log stream cade la primul mesaj</strong><br/>MAINSTACK-KEEP r1 în L9 a trecut proba după pornire: 5.671 de linii reale în 12 secunde. Confirmarea după restart rămâne deschisă; L8 FAIL este istoric.<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Ultima dovadă publică</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>053 — Find My și WallpaperAgent</strong><br/>Consumul privat HAO depășește bugetul procesului Find My; se proiectează reducerea sistemică, fără creșterea jetsam.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Ultima dovadă publică</a></td>
+<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>053 — Find My și WallpaperAgent</strong><br/>S11 consemnează 8 terminări ale agentului Find My după AOT și 39 de la pornire. Reducerea sistemică a memoriei HAO rămâne deschisă, fără creșterea jetsam.<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Ultima dovadă publică</a></td>
 <td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>072 — Legarea rigidă EFI–KC</strong><br/>DYN a pornit pe Core 2, apoi a fost retras; MBP așteaptă mandat separat și calificare proprie.<br/><br/><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Ultima dovadă publică</a></td>
 </tr>
 </table>
