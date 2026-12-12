@@ -38,6 +38,27 @@ All three trees matched. The independent build completed and passed signature ve
 
 Static comparison isolated differences to debug-object metadata, UUID and signature. All measured code and data sections match. [Binary comparison](C2-L6-BINARY-COMPARISON.json).
 
+## Native compilation, Xcode 27.2 and Swift Build
+
+Use isolated CLT 26.6 obtained from Apple, with explicit compiler and SDK paths. The C, C++ and Objective-C examples use the [original inputs](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src). These commands build executables into a temporary directory.
+
+```bash
+CLT=/path/to/isolated/CommandLineTools
+SDK="$CLT/SDKs/MacOSX.sdk"
+FIX=golden-gate/core2/archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src
+OUT="$(mktemp -d)"
+"$CLT/usr/bin/clang" -arch x86_64 -march=penryn -isysroot "$SDK" "$FIX/hello.c" -o "$OUT/hello-c" &&
+"$CLT/usr/bin/clang++" -arch x86_64 -march=penryn -isysroot "$SDK" "$FIX/hello.cpp" -o "$OUT/hello-cxx" &&
+"$CLT/usr/bin/clang" -arch x86_64 -march=penryn -isysroot "$SDK" -framework Foundation "$FIX/hello.m" -o "$OUT/hello-objc" &&
+file "$OUT/"*
+```
+
+In Xcode 27.2 (27B52), use a local project with the isolated configuration described in the [GG-C2-83 receipt](../archive/source-review/R4-recovery-20261211/matrice-xcode/rapoarte/cmdb83-20261210-214816.txt). For the AppKit matrix, use the [GGXApp project](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src/xproj/GGXApp.xcodeproj/project.pbxproj) with its [recovered Swift file](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src/xproj/GGXApp/main.swift) and the native Intel Swift Build service as shown in the [GG-C2-81 recipe](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/matrice-81.sh.txt). Verify x86_64 Debug, universal Release and application launch. [Pinned Swift Build source](../BUILD.md) · [Dependency lock](../archive/source-review/R4-recovery-20261211/matrice-xcode/swb/Package.resolved) · [3/3 receipt](../archive/source-review/R4-recovery-20261211/matrice-xcode/rapoarte/xcodebuild81-20261210-211204.txt). The full historical service binary invocation remains open.
+
+## AWDL after Wi-Fi reinitialization
+
+The r1 guard is a LaunchDaemon for the P5Q/26B131 configuration. In an authorized test environment use the [script](awdl/gg-awdl-guard.sh) together with its [plist](awdl/com.goldengate.awdlguard.plist). The plist schedules the job every 30 seconds. Inspect `ifconfig awdl0` and time recovery after a Wi-Fi power cycle against the [GG-C2-117 receipt](R255-PUBLIC-STATE.json). To roll back, unload the job from the system domain and remove the files installed for that job, including its state file. DYN remains a historical boot result followed by withdrawal to E0.
+
 ## Verify the relink from original objects
 
 Use the original `build-c2l6` directory from the authorized R8 archive and the documented macOS toolchain with SDK 26.5 and linker 1267.0. The verifier requires Python 3.11 or later.

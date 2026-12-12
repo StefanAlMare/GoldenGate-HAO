@@ -1381,15 +1381,16 @@
           "ro": "Un registru original ulterior este disponibil. Numărătorile R255 descriu acel registru"
         },
         "recovery": {
-          "en": "Locate intermediate revisions and audit R255 claims independently through the designated Core 2 handover",
-          "ro": "Localizează reviziile intermediare și auditează independent afirmațiile R255 prin predarea Core 2 desemnată"
+          "en": "Locate intermediate revisions between R163 and the now published R255 projection if they survive",
+          "ro": "Localizează reviziile intermediare dintre R163 și proiecția R255 publicată, dacă s-au păstrat"
         },
         "owner": "Installer Core2",
         "priority": "P1",
         "state": "missing",
         "references": [
           "golden-gate/core2/CURRENT-STATUS.json",
-          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json",
+          "golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json"
         ],
         "kind": "MISSING_PROJECT_MATERIAL"
       },
@@ -1432,7 +1433,7 @@
         },
         "required_file": "Physical bidirectional synthetic transfers and discovery readback",
         "identity": "Core 2 GG-C2-ISS-056",
-        "provenance": "Core 2 current-status registry",
+        "provenance": "R8 confirms scoped AWDL recovery after Wi-Fi reinitialization. End-to-end physical AirDrop transfer evidence remains open.",
         "reason": {
           "en": "Distinguish Core 2 physical transfer from MBP9,1",
           "ro": "Separă transferul fizic Core 2 de MBP9,1"
@@ -1449,7 +1450,8 @@
         "priority": "P1",
         "state": "missing",
         "references": [
-          "golden-gate/core2/CURRENT-STATUS.json"
+          "golden-gate/core2/CURRENT-STATUS.json",
+          "golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
@@ -1521,7 +1523,7 @@
           "ro": "Revenire fizică Core 2"
         },
         "required_file": "Executed rollback, current and restored volume readback, affected smoke checks",
-        "identity": "R6G GG-C2-71 14/0; DYN-R1 only preflight",
+        "identity": "R6G GG-C2-71 14/0; DYN-R1 boot demonstrated and withdrawal recorded, available revert receipt preflight only",
         "provenance": "R6H and R6G receipts",
         "reason": {
           "en": "Confirm coherent boot and functionality on recovery path",
@@ -1539,7 +1541,8 @@
         "priority": "P0",
         "state": "missing",
         "references": [
-          "golden-gate/core2/r6h-source/BUILD.md"
+          "golden-gate/core2/r6h-source/BUILD.md",
+          "golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
@@ -1842,7 +1845,8 @@
         "priority": "P1",
         "state": "missing",
         "references": [
-          "golden-gate/build-c/TOOLCHAIN-EVIDENCE.md"
+          "golden-gate/build-c/TOOLCHAIN-EVIDENCE.md",
+          "golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json"
         ],
         "kind": "UNRECOVERED_PRODUCER_METADATA"
       },

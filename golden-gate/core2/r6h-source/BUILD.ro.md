@@ -38,6 +38,27 @@ Toți cei trei arbori Git coincid cu originalele. Compilarea independentă și v
 
 Comparația statică a izolat diferențele la metadatele de depanare, UUID și semnătură. Toate secțiunile de cod și date măsurate coincid. [Comparația binară](C2-L6-BINARY-COMPARISON.json).
 
+## Compilare nativă, Xcode 27.2 și Swift Build
+
+Folosește CLT 26.6 izolat, obținut de la Apple, și căile explicite către compilator și SDK. Exemplele C, C++ și Objective-C folosesc [intrările originale](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src). Comenzile de mai jos produc executabile într-un director temporar.
+
+```bash
+CLT=/path/to/isolated/CommandLineTools
+SDK="$CLT/SDKs/MacOSX.sdk"
+FIX=golden-gate/core2/archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src
+OUT="$(mktemp -d)"
+"$CLT/usr/bin/clang" -arch x86_64 -march=penryn -isysroot "$SDK" "$FIX/hello.c" -o "$OUT/hello-c" &&
+"$CLT/usr/bin/clang++" -arch x86_64 -march=penryn -isysroot "$SDK" "$FIX/hello.cpp" -o "$OUT/hello-cxx" &&
+"$CLT/usr/bin/clang" -arch x86_64 -march=penryn -isysroot "$SDK" -framework Foundation "$FIX/hello.m" -o "$OUT/hello-objc" &&
+file "$OUT/"*
+```
+
+În Xcode 27.2 (27B52), folosește un proiect local și configurația izolată din [fișa GG-C2-83](../archive/source-review/R4-recovery-20261211/matrice-xcode/rapoarte/cmdb83-20261210-214816.txt). Pentru matricea AppKit, folosește [proiectul GGXApp](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src/xproj/GGXApp.xcodeproj/project.pbxproj) cu [fișierul Swift recuperat](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src/xproj/GGXApp/main.swift) și serviciul Swift Build nativ Intel conform [rețetei GG-C2-81](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/matrice-81.sh.txt). Calificarea urmărește Debug x86_64, Release universal și deschiderea aplicației. [Sursa Swift Build fixată](../BUILD.ro.md) · [Blocarea dependențelor](../archive/source-review/R4-recovery-20261211/matrice-xcode/swb/Package.resolved) · [Bonul 3/3](../archive/source-review/R4-recovery-20261211/matrice-xcode/rapoarte/xcodebuild81-20261210-211204.txt). Invocarea istorică integrală pentru binarul serviciului rămâne deschisă.
+
+## AWDL după reinițializarea Wi-Fi
+
+Garda r1 este un LaunchDaemon pentru configurația P5Q/26B131. Într-un mediu de test autorizat, folosește împreună [scriptul](awdl/gg-awdl-guard.sh) și [plist-ul](awdl/com.goldengate.awdlguard.plist). Plist-ul declară lansarea la 30 s. Verifică ieșirea `ifconfig awdl0` și cronometrează revenirea după un ciclu Wi-Fi; compară cu [bonul GG-C2-117](R255-PUBLIC-STATE.json). Pentru revenire, descarcă jobul din domeniul system și înlătură fișierele instalate de acel job, inclusiv fișierul său de stare. DYN rămâne o probă istorică de pornire urmată de retragere la E0.
+
 ## Verificarea legării din obiectele originale
 
 Pentru arhiva autorizată R8, indică directorul original `build-c2l6` și folosește toolchain-ul macOS documentat, cu SDK 26.5 și linker 1267.0. Verificatorul cere Python 3.11 sau ulterior.

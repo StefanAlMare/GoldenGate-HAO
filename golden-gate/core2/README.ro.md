@@ -52,7 +52,7 @@ P8: 52/52; P9: 58/58. Aceste teste au fost efectuate pe Q9300 fizic **sub Tahoe 
 
 **10 decembrie — Core 2 R6/R6.1 (R122).** [Dosarul surselor și dovezilor](archive/source-review/R6-R122/README.ro.md) · [Matricea afirmație–fișiere](archive/source-review/R6-R122/CLAIM-EVIDENCE.json). Checkpoint istoric, completat de recuperarea R6.2 și de R7/R163. Nu publicăm EFI sau implementarea SimpleBCM.
 
-**Stare actuală — Core 2 R6H.** C2-L6 este instalat, cu 29 PASS / 0 FAIL / 2 INFO în calificarea Swift izolată. AIR-I16 a trecut proba Core 2. K1k-d4 este diagnostic temporar, iar mini-harta Vremea rămâne nerezolvată. [Stare și dovezi](r6h-source/STATUS.ro.md)
+**Stare actuală — Core 2 R6H.** C2-L6 este instalat, cu 29 PASS / 0 FAIL / 2 INFO în calificarea Swift izolată. AIR-I16 a trecut proba Core 2. K1k-d4 este diagnostic temporar, iar mini-harta Vremea rămâne nerezolvată. Compilarea nativă pe Penryn, Xcode 27.2, Swift Build nativ Intel și revenirea AWDL sunt documentate în proiecția R255/R6.6. [Stare și dovezi](r6h-source/STATUS.ro.md)
 
 **Nu este pregătit pentru producție.** Registrul R3 original conține câmpuri istorice de stare rămase în urmă; profilul public și cronologia sunt o reconciliere editorială, nu manifest de instalare. Sursele și dovezile originale se păstrează distinct.
 

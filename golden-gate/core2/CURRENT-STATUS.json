@@ -14,7 +14,7 @@
   },
   "automatic_activation": false,
   "deployable": false,
-  "scope": "R163 registry counts unchanged; recovered R4 original historical apply, verification, toolchain and build receipts. No new hardware test or deployment admission.",
+  "scope": "Historical R163 arrays are retained. The R255/R6.6 projection documents the later scoped technical results.",
   "issues": [
     {
       "id": "GG-C2-ISS-001",
@@ -285,7 +285,7 @@
   "claim_evidence": "archive/source-review/R6-R122/CLAIM-EVIDENCE.json",
   "recovery_requests": "CHECKPOINT-20261210-R4.md",
   "active_manifest_review": "archive/source-review/R6-R122/R122-PUBLIC-STATE.json",
-  "latest_registry": "archive/source-review/R6.2-R7-recovery/R163-PUBLIC-STATE.json",
+  "latest_registry": "r6h-source/R255-PUBLIC-STATE.json",
   "recovery_20261211": {
     "archive": "GG-C2-RECOVERY-R4.zip",
     "sha256": "620f74b745541b27852c26cdd4e47da6021e0cb48d73faedfbdc4ec63d5f7a46",
@@ -325,9 +325,15 @@
     "build": "golden-gate/core2/r6h-source/BUILD.md",
     "open": [
       "Complete installed carrier manifest and r5h producer",
-      "Exact C2-L6 binary replay",
+      "Full C2-L6 source-to-binary rebuild; original-object relink is byte-exact",
       "Physical rollback",
       "Physical camera/AirDrop/dynamic Weather/USB 1.1 qualification"
     ]
+  },
+  "r8_publication": {
+    "projection": "r6h-source/R255-PUBLIC-STATE.json",
+    "profile_revision": "R6.6",
+    "full_installed_inventory": "OPEN",
+    "deployable": false
   }
 }

@@ -2,7 +2,7 @@
   "id": "GG-PC-P5Q-Q9300-GTX780Ti",
   "as_of": "2026-12-12",
   "status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
-  "source": "R7 reported R6G installed; R163 later scoped register evidence; archive/source-review/R6.2-R7-recovery/README.md",
+  "source": "Historical Golden fields below are from R7/R163. The R8 projection carries the R6.6 profile and audited incremental results.",
   "board": "ASUS P5Q / P45 / ICH10R",
   "vt_d": false,
   "cpu": {
@@ -122,9 +122,20 @@
     "build": "golden-gate/core2/r6h-source/BUILD.md",
     "open": [
       "Complete installed carrier manifest and r5h producer",
-      "Exact C2-L6 binary replay",
+      "Full C2-L6 source-to-binary rebuild; original-object relink is byte-exact",
       "Physical rollback",
       "Physical camera/AirDrop/dynamic Weather/USB 1.1 qualification"
     ]
+  },
+  "r8_profile": {
+    "revision": "R6.6",
+    "source_sha256": "2520e851bf6c3d5dd2395aaaa4038853f53986ddebdef66ed9784b1e75302cf5",
+    "projection": "r6h-source/R255-PUBLIC-STATE.json",
+    "qualified_runtime": "C2-L6",
+    "air_i16": "FUNCTIONAL_SCOPED_CORE2",
+    "awdl": "RECOVERY_VERIFIED_SCOPED",
+    "temporary_diagnostic": "K1k-d4",
+    "weather_minimap": "OPEN",
+    "dyn": "BOOT_DEMONSTRATED_THEN_WITHDRAWN"
   }
 }
