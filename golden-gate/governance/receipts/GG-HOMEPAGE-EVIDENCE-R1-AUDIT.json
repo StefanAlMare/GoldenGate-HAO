@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "publication_id": "GG-HOMEPAGE-EVIDENCE-R1",
+  "parent_id": "GG-TECH-RECONCILIATION-20261212",
+  "batch": "20261212T154805Z-dvd533eeec-fd5eb461",
+  "publisher": "CURRENT_GOLDEN",
+  "reviewer": "CHIEF_ARCHITECT",
+  "base_commit": "8925fba91d5578191c6d1f87139eda9b15bf6641",
+  "verified_commit": "2b1cddb7331d76ea6a0377483b78807804786906",
+  "verified_tree": "cea37971cf2fe7ea96b70f5e3caa29ded43ede08",
+  "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+  "scope": {
+    "technical_delta_paths": 14,
+    "matrix_records": 142,
+    "mbp91": 73,
+    "core2": 69,
+    "unique_ids": 142,
+    "missing_destinations": 0,
+    "navigation_mismatches": 0,
+    "group_dossiers_marked": 142,
+    "individual_chains_open": 142,
+    "exact_evidence_added": [
+      "GG-ISS-069",
+      "GG-ISS-070",
+      "GG-C2-ISS-064",
+      "GG-C2-ISS-071"
+    ],
+    "approved_readme_blobs_unchanged": true,
+    "visual_assets_unchanged": true
+  },
+  "source_checks": {
+    "swiftbuild": "Recovered INCREMENT-01 transcript-extracted producer receipt and SHA256SUMS checked against published provenance, Xcode 26.6 (17F113), Apple Swift 6.3.3, x86_64 service from Swift Build 6.4.2, 434.60 s, rc=0. Independent rebuild not executed.",
+    "dyn": "INCREMENT-01 narrative distinguishes completed DYN→E0 restoration from unexecuted full R6H→R6G rollback. Published readback distinguishes preflight 5c334043… and terminal ee5e0a86…; private full terminal receipt not directly located by this reviewer."
+  },
+  "findings": [
+    {
+      "id": "DYN-RECEIPT-REFERENCE",
+      "scope": "R255-PUBLIC-STATE.json results.dyn",
+      "issue": "available_revert_receipt_sha256 points to ee5e0a86… although its scope labels the earlier preflight. READBACK.json identifies 5c334043… as earlier preflight and ee5e0a86… as complete. Reconcile labels/digests against the actual originals."
+    },
+    {
+      "id": "SWIFTBUILD-RECEIPT-PROVENANCE",
+      "scope": "SWIFTBUILD-PROVENANCE.json",
+      "issue": "The file GG-C2-SWB-BON.txt explicitly describes itself as extracted from transcript plus read-only inspection. Its hash is correct; label provenance as recovered/extracted evidence, not an original unmodified execution log."
+    }
+  ],
+  "limits": [
+    "Navigation and selected evidence links accepted; none of 142 individual evidence chains is closed by this audit.",
+    "No new hardware acceptance, independent rebuild or full rollback qualification.",
+    "R265 and S11/L9 original full receipts pending; S10 and qualified C2-L6 remain physical references.",
+    "Live homepage rendering and external links not certified by this audit."
+  ],
+  "next_action": "Current Golden corrects the two provenance labels in its next incremental publication, retains accepted technical links and recovers only missing current records/receipts. No parallel Claude mandate; preserve S11 and Weather work."
+}
