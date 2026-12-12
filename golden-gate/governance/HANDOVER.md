@@ -25,6 +25,7 @@ Use after every material task, before switching sessions or starting implementat
 | Evidence | Commands/test IDs, exact outputs/hashes and evidence links; redact private data |
 | Regression and limits | What passed, failed or was not tested; no unsupported PASS |
 | Installer / update / repair impact | Offline applicability, before-first-boot requirements, migration/rollback implications |
+| Incremental retention receipt (mandatory) | KEEP ON SSD / ARCHIVE / DELETE CANDIDATE / HOLD: only changed paths/identities, consumers, rationale, persistent restore contracts and release conditions; storage delta, eligible GitHub materials and SOURCE-CLOSURE gaps; “No retention changes” if none. Does not authorize deletion. |
 | Next concrete action (mandatory) | Prioritized technical recommendation; component, change/test or alternative, rationale, expected result and decision criterion; if blocked, specific missing evidence and how to obtain it |
 | Handover destination | Responsible session or person; deliverable to copy if no direct delivery |
 

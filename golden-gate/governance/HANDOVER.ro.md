@@ -25,6 +25,7 @@ Utilizează după fiecare sarcină semnificativă, înainte de schimbarea sesiun
 | Dovezi | Comenzi/ID teste, ieșiri/hash-uri exacte și linkuri; elimină datele private |
 | Regresii și limite | Ce a trecut, ce a eșuat sau nu a fost testat; fără PASS nefundamentat |
 | Impact installer / update / repair | Aplicabilitate offline, condiții înainte de primul boot, migrare/rollback |
+| Bon incremental de retenție (obligatoriu) | PĂSTREAZĂ PE SSD / ARHIVEAZĂ / CANDIDAT DELETE / HOLD: numai delta de căi/identități, consumatori, justificări, contracte de restaurare persistente și condiții de eliberare; delta de spațiu, materialele eligibile pentru GitHub și restanțele SOURCE-CLOSURE; «Fără modificări de retenție» dacă nu există delta. Nu autorizează ștergerea. |
 | Următoarea acțiune concretă (obligatorie) | Recomandare tehnică prioritară; componentă, modificare/test sau alternativă, argument, rezultat așteptat și criteriu de decizie; dacă e blocat, ce dovadă lipsește și cum se obține |
 | Destinația handover-ului | Sesiunea/persoana responsabilă; text de copiat dacă nu există livrare directă |
 
