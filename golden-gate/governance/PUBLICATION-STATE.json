@@ -150,7 +150,20 @@
       "candidate_tree": "0ec38cafb2037874a7419db16fac45e6fcdf86d9",
       "result_default_head": "4ea0c74227d128df000af61c9601ea7ed8866bb0",
       "receipt": "receipts/GG-TECH-RECONCILIATION-20261212.json",
-      "core2_forward": false
+      "core2_forward": false,
+      "prior_chief_review": {
+        "scope": "Initial reconciliation at db4a1a8a; 74 path identities and 18 link destinations checked; binary build receipts read, not rerun by reviewer.",
+        "source": "Chief Architect handover GG-GITHUB-GLOBAL-AUDIT-R1"
+      },
+      "technical_followups": [
+        {
+          "id": "GG-GITHUB-GLOBAL-AUDIT-R1",
+          "receipt": "receipts/GG-GITHUB-GLOBAL-AUDIT-R1.json",
+          "candidate_commit": "05569998622add8d76822acb4e63b9edb5b951f8",
+          "result_default_head": "05569998622add8d76822acb4e63b9edb5b951f8",
+          "status": "PUBLISHED_PENDING_INDEPENDENT_ACCEPTANCE"
+        }
+      ]
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
