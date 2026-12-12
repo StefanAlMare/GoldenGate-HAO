@@ -1,0 +1,60 @@
+{
+  "id": "GG-GITHUB-UPSTREAM-OVERLAY-R2",
+  "authorized_by": "OWNER",
+  "designated_sender": "CURRENT_GOLDEN_TO_CHIEF_ARCHITECT",
+  "base_commit": "5469b40f3971ea148174b965a831f690f7178b4f",
+  "r1_independent_acceptance_commit": "def2ae3674ecb4b626b5cb16a0cefc2ae0e57142",
+  "candidate_commit": "0bf5b747aeb1667b1403659e452e6622330b371a",
+  "candidate_tree": "9d018def965be4a09c67f43244fc0696d0e5e63e",
+  "status": "PUBLISHED_PENDING_INDEPENDENT_ACCEPTANCE",
+  "work_used": false,
+  "public_branch": "golden-gate/mbp91-stage-1",
+  "remote_readback_blobs": {
+    "tools/upstream/SOURCES.json": "7198647f724474fcd88ab8995d02289c3daccf16",
+    "tools/upstream/UPSTREAM-CLEANUP.json": "fd2a12a718c635fc9b53688de475e2c42ffe54a1",
+    "tools/upstream/README.md": "6838ca9564ba9df10b92bf2baaf68f8396c7ead2",
+    "tools/upstream/README.ro.md": "f06cef970322bd9e394e87436dda2b66a1dde853",
+    "pipeline/release-cut": "124c2d9054340c795fc3620d607accc9c9a54250",
+    "tools/hao/src/stick.py": "03911002126f64b57a22fa9cc03693c5fdec2c83",
+    "golden-gate/build-e/r4-source/source/storage/ntfs/GG-OC-KernelAdd-macfuse.plist": "2188e0abd4754425313aac1c12d0aba19d4f8448",
+    "golden-gate/build-e/r4-source/SOURCE-INVENTORY.json": "97e74fe538cc08ed24c693e4691b6c2540184941",
+    "golden-gate/governance/PUBLICATION-STATE.json": "4a503f96933080f1c4b69e2d488e9d5ebb624cf5"
+  },
+  "suspected_duplicates_reviewed": 916,
+  "removed_files": 811,
+  "removed_gross_tree_bytes": 4432576,
+  "retained_files": 105,
+  "retained_by_reason": {
+    "Must be present before Git archive.": 1,
+    "GitHub repository issue template.": 1,
+    "Required MIT license.": 1,
+    "Public security entry point.": 1,
+    "Graphics protected by mandate.": 11,
+    "Preserved historical or technical record; cross-path identity alone cannot establish that it is a replaced build copy.": 22,
+    "Blob identity can be verified; upstream path lineage is ambiguous.": 23,
+    "License or attribution retained.": 7,
+    "Producer enumerates committed sources for build.json.": 3,
+    "Standalone release validator/bootstrap source.": 5,
+    "Standalone CLI, git archive and USB bootstrap package source.": 30
+  },
+  "inventory": "tools/upstream/UPSTREAM-CLEANUP.json",
+  "manifest": "tools/upstream/SOURCES.json",
+  "instructions_en": "tools/upstream/README.md",
+  "instructions_ro": "tools/upstream/README.ro.md",
+  "official_repository": {
+    "url": "https://github.com/lythka/hao",
+    "id": 1453192224,
+    "commit": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+    "tree": "66d7bea0ebd1f918989b8c70849e12486d113214"
+  },
+  "qualification": {
+    "offline_preparation": "Clean Git clone, 11 dependency groups prepared from local verified upstream inputs and --check passed. All 811 restored paths match the pre-removal Git blob and executable mode. Git working tree clean after preparation.",
+    "usb_source_staging": "Local copy to a temporary directory only. 811/811 prepared overlay files present; development tree cache absent.",
+    "release_cut": "36 tests, 33 passed and 3 external-store skips. Dedicated regression passes exact prepared row and rejects changed bytes/manifest, lock mismatch and absence.",
+    "actual_dry_run": "MBP9,2 assembly: 63 rows, display_install_helper reproducible with committed upstream provenance, 62 vendor/store inputs missing. No release produced, staged as a release or published.",
+    "additional_tests": "31 release-signature/check tests and 34 contract tests passed.",
+    "r4": "62/62. Original GG-FSKIT-R2/MF fragment matches 801 bytes, SHA-256 227f5f716793675f78772d1af605a3e16a4e47ce45db2aebec32715d90c57b58 and historical Git blob 2188e0abd4754425313aac1c12d0aba19d4f8448. Restored as historical XML fragment only.",
+    "scope": "Offline source and tooling qualification. No physical deployment, full real installer build, final release or unsupported physical claim.",
+    "links_and_visuals": "No newly unresolved local documentation links versus base. Homepage and graphics unchanged; no Git history rewrite."
+  }
+}
