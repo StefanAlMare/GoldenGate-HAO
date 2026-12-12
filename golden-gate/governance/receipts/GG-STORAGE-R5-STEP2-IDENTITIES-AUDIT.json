@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "publication_id": "GG-STORAGE-R5-STEP2-IDENTITIES",
+  "parent_id": "GG-TECH-RECONCILIATION-20261212",
+  "publisher": "CURRENT_GOLDEN",
+  "reviewer": "CHIEF_ARCHITECT",
+  "base_commit": "5e706bd3621dc5c1f2c416d8e3c521e05bd293f9",
+  "verified_commit": "5f2d69e682fc47cc8d7823ac43892306f425816c",
+  "verified_tree": "66ca97f5e9fcc077292b36eea8fe7398332eb39e",
+  "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+  "scope": {
+    "technical_delta_paths": 8,
+    "protected_paths_changed": 0,
+    "nested_step2_archive_bytes": 17068,
+    "nested_step2_sha256": "98aff1a45cbfde3ca86a0a450e994c31e7afad1ca8e671ce06cd1efd84179961",
+    "nested_members_verified_sha256": 15,
+    "nested_members_total": 15,
+    "original_manifest_digest_count": 14,
+    "original_manifest_digests_found_in_members": 14,
+    "remaining_six_named_members_matched": 6,
+    "public_and_pinned_byte_checks": 4,
+    "workspace_only_prior_result": "8/14",
+    "physical_qualification_changed": false
+  },
+  "verification": "Direct Reader bounded retrieval of the 17,068-byte inner ZIP only; Reader does not traverse nested ZIP members. Parsed and decompressed the nested ZIP in memory and independently recalculated SHA-256 for the archive, all 15 members and original manifest. All 14 original manifest digest values present, all six named closure members match. Verified exact public target, two pinned references and JSON serialization replay using fetched Git bytes; complete parent/candidate tree delta contains eight technical files, no protected changes. Outer archive not transferred. Workspace TAR not independently rehashed in this audit.",
+  "limits": [
+    "Historical Step 2 planner exit 1 retained; no build, boot, deployment or new physical qualification.",
+    "Private profiles retained at source. Identity closure is not authorization to remove local files.",
+    "Prior workspace 8/14 result remains separate; no claim of independent complete TAR verification."
+  ],
+  "next_action": "Close the Step 2 identity-recovery subtask; reuse verified inputs without repetition. Current Golden continues only designated new technical deltas and outstanding source-closure work."
+}
