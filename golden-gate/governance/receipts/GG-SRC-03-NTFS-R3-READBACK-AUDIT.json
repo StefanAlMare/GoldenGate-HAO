@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "publication_id": "GG-SRC-03-NTFS-R3-READBACK",
+  "parent_id": "GG-TECH-RECONCILIATION-20261212",
+  "date": "2026-12-13",
+  "publisher": "CURRENT_GOLDEN",
+  "reviewer": "CHIEF_ARCHITECT",
+  "base_commit": "8776e3df8baf2e7626584e59e82f4889cfafc1a7",
+  "verified_commit": "31ec31aebb57e20babbaf1cd6ff6c4386bdbcc91",
+  "verified_tree": "168ecd109e697fc054d5ac951cc8b8c8e0e6ed47",
+  "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+  "scope": {
+    "technical_delta_paths": 6,
+    "protected_paths_changed": 0,
+    "archive_members_sha256_verified": 3,
+    "archive_members_expected": 3,
+    "source_archive": "GG-RECONSTRUIRE-MBP91-R1.zip",
+    "manifest_and_public_provenance_matches": 3,
+    "installed_digest_prefixes_confirmed_in_historical_receipts": 4,
+    "launchd_plist": {
+      "bytes": 588,
+      "sha256": "3be3209aade7d6ec988fc4cfa3708497a2bf068020f2f6ca506fbedb85be370b",
+      "matches_archived_and_public_template": true,
+      "installed_prefix_match": true
+    },
+    "carrier_plist": {
+      "bytes": 2704,
+      "sha256": "f30f33ac27b63f11fe4fc4f08ca3703460ef4331430e49f5ded45bdc7ffe5226",
+      "installed_prefix_match": true,
+      "media_types": 5,
+      "probe_order": 999,
+      "autodiskmount": false
+    },
+    "historical_install": {
+      "pass": 5,
+      "fail": 0,
+      "info": 5,
+      "not_verified": 0
+    },
+    "historical_verification": {
+      "pass": 3,
+      "fail": 2,
+      "info": 5,
+      "not_verified": 1
+    },
+    "physical_qualification_changed": false
+  },
+  "verification": "Independently read two historical receipt members and the launchd plist in the existing reconstruction archive. Recomputed SHA-256 for all three member byte streams, matching the archive SHA256SUMS and public provenance index and the published readback receipt. Reconstructed both XML plists by expanding only the public producer's XML templates in memory, without executing the installation script. The launchd output matches the archived file and public template byte for byte; the carrier output matches the published full generated digest and the historical installed prefix, with five media types, all at probe order 999 and autodiskmount false. The historical tests and four installed digest prefixes agree with the receipt. Six-file documentation-only technical delta; no protected changes.",
+  "limits": [
+    "Installed files are known only by recorded digest prefixes, not full installed readback identities. The generated full digests do not prove full installed identity.",
+    "Historical GPT and whole-disk probe failures, physical USB 4Kn and rollback remain open. No new build, installation or physical test performed.",
+    "Exact installed ntfs-3g and macFUSE package versions, revisions, variants and dependency digests are not established by these receipts. The original compiler receipt and signed artifact identities remain open. SOURCE-CLOSURE stays partial.",
+    "No retention change or deletion authorized."
+  ],
+  "next_action": "Reuse the verified receipts and generated plist identities. Recover only missing original compiler/dependency/installed readback and rollback evidence from authorized historical sources. Do not rerun historical installations or failed physical tests merely for document recovery."
+}
