@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "publication_id": "GG-SRC-01-LOWERER-MACOS-REPLAY",
+  "parent_id": "GG-TECH-RECONCILIATION-20261212",
+  "publisher": "CURRENT_GOLDEN",
+  "reviewer": "CHIEF_ARCHITECT",
+  "base_commit": "0f2e3dc946c88ffee5f44aede238932267d0c788",
+  "verified_commit": "8cdaf3fb9798b48d2c7665ff32a08a03cf7d0225",
+  "verified_tree": "c3888dc51382101689aa89adb9975c5ce1e16707",
+  "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+  "scope": {
+    "technical_delta_paths": 8,
+    "protected_paths_changed": 0,
+    "public_source_digests_matched": 5,
+    "export_list_digest_matched": true,
+    "canonical_binary_bytes": 326752,
+    "canonical_binary_sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
+    "mach_o_architecture": "x86_64",
+    "install_name": "/usr/lib/libmetal-framebuffer.dylib",
+    "export_symbols_matched": 8,
+    "export_symbols_expected": 8,
+    "adhoc_code_directory_sha256_pages_matched": 75,
+    "adhoc_code_directory_sha256_pages_total": 75,
+    "physical_qualification_changed": false
+  },
+  "verification": "Read the public macOS replay receipt, source audit, rebuild helper, bilingual instructions and SOURCE-CLOSURE entry. Independently fetched and recomputed byte digests of the five sources and export list, and recomputed SHA-256 of the existing canonical Mach-O. Parsed its Mach-O load commands and external defined symbol table: all eight expected exports and install name match. Recomputed SHA-256 for all 75 CodeDirectory code pages of the existing ad-hoc-signed binary. Eight-file technical delta, no protected changes. The macOS compile and strict codesign invocation remain executor evidence; the reviewer did not repeat compilation or run macOS codesign and did not receive the new output separately. The verified canonical artifact matches the digest and size in that receipt.",
+  "limits": [
+    "Original historical execution receipt remains open; SOURCE-CLOSURE retains partial state.",
+    "Verification of existing signature code pages does not constitute a fresh macOS strict codesign verification or runtime/physical qualification.",
+    "Historical lowerer is distinct from the Core2 NVIDIA-only variant. No deployment, new binary publication, or local deletion authorized."
+  ],
+  "next_action": "Reuse the macOS replay contract and verified artifact without recompilation; reconcile the original historical execution receipt only if recovered through the designated handover. Continue other active source-closure gaps."
+}
