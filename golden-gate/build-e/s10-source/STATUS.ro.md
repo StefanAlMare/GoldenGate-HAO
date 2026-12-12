@@ -20,3 +20,5 @@ Intrările registrului S10 numără **73 de probleme, 72 de rețete și 54 conta
 [S9 52/0/0](../s9-source/evidence/POST-BOOT.json) · [Core 2 R6H](../../core2/r6h-source/STATUS.ro.md). Arhiva integrală S9 și registrul său rămân lipsă. Proba R-DINAMIC-1 Core 2 acoperă aplicarea, fără promovare funcțională ori EFI.
 
 [Descarcă K1n](artifacts/libGGKeplerFramebuffer-K1n.dylib) · [SHA-256 și proveniență](artifacts/INDEX.json) · [Dovezile S9 anterioare](../s9-source/STATUS.ro.md) · [Core 2](../../core2/README.ro.md)
+
+Raportul din 12 decembrie la 16:50 indică 73 de probleme, 54 de patch-uri active și patru candidați. Calificarea izolată L9/S11 r2 este raportată. Pentru publicare rămân de corelat registrul original, bonurile și acceptanța fizică. [Index tehnic pe ID](REGISTRY.json).

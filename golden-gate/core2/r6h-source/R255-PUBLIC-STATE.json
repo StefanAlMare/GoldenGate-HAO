@@ -221,7 +221,8 @@
       "swift_cli_test": "PASS after providing Testing.framework per R8 handover",
       "upstream": "https://github.com/swiftlang/swift-build/tree/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
       "historical_bundle_sha256": "a6ae5aa50602abaefec4cfc2b37de23d31ba603d00894720dc10fa6c0d7e165c",
-      "reproducibility_limit": "The source pin, dependency lock and build log are available. The complete historical invocation and generated inputs remain open."
+      "reproducibility_limit": "Core 2 invocation, generated-input hashes and lock recovered. Exact independent binary replay remains open.",
+      "producer_record": "golden-gate/core2/r6h-source/SWIFTBUILD-PROVENANCE.json"
     },
     "c2_l6": {
       "installed": true,
@@ -273,7 +274,17 @@
       "withdrawal": "R255 records return to the E0 collection after USB 1.1 remained nonfunctional",
       "available_revert_receipt": "dyn144-20261212-023031.txt",
       "available_revert_receipt_sha256": "ee5e0a86b40dd4cc70c9e07b3f1430537dd0c8d166f7173e682cb82e6b57bbb8",
-      "revert_receipt_scope": "Preflight. Full physical rollback verification remains open."
+      "revert_receipt_scope": "Earlier preflight capture. A later complete version of the same original receipt is recorded below.",
+      "executed_revert": {
+        "method": "GG-C2-144; isolated DYN removal and restoration to E0",
+        "receipt": "dyn144-20261212-023031.txt",
+        "sha256": "ee5e0a86b40dd4cc70c9e07b3f1430537dd0c8d166f7173e682cb82e6b57bbb8",
+        "verdict": "GG_C2_144=REVERT",
+        "boot_collection": "867dfa5e886570b7",
+        "cryptex": "e2fee48c045f3b9f",
+        "verified_snapshot_prefix": "044D381E",
+        "scope": "System and Preboot DYN restoration verified by receipt. Full R6H→R6G rollback and formal post-rollback functional smoke checks remain open."
+      }
     }
   },
   "toolchain_receipts": {

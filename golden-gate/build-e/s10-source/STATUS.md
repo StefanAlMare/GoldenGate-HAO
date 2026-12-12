@@ -20,3 +20,5 @@ The S10 registry entries count **73 issues, 72 recipes and 54 counted recipes**,
 [S9 52/0/0](../s9-source/evidence/POST-BOOT.json) · [Core 2 R6H](../../core2/r6h-source/STATUS.md). The full S9 archive and canonical registry remain missing. The Core 2 R-DINAMIC-1 evidence covers apply only.
 
 [Download K1n](artifacts/libGGKeplerFramebuffer-K1n.dylib) · [SHA-256 and provenance](artifacts/INDEX.json) · [Prior S9 evidence](../s9-source/STATUS.md) · [Core 2](../../core2/README.md)
+
+The 12 December 16:50 report lists 73 issues, 54 active patches and four candidates. L9/S11 r2 isolated qualification is reported. Public reconciliation still requires binding the original register, receipts and physical acceptance. [Technical index by ID](REGISTRY.json).

@@ -19,3 +19,5 @@ Citirea Golden 26B131 confirmă C2-L6 `58200944` instalat. Calificarea Swift izo
 | Revenire | Referința anterioară este R6G. Harta completă a componentelor instalate și revenirea fizică rămân deschise. |
 
 R163 rămâne reperul istoric de 23 de intrări active sau integrate din 30. Proiecția R255 publică 69 de probleme și 39 de rețete. Cele 24 marcate active sau active în runtime sunt stări din registru. [Bonurile R6G](../archive/source-review/R4-recovery-20261211/README.ro.md)
+
+Raportul ulterior R265 păstrează totalul de 69 de probleme și descrie K1k-d6 ca diagnostic temporar. Reconcilierea versiunii cere registrul R265 original. [Index tehnic pe ID](../CURRENT-STATUS.json) · [Producător Swift Build](SWIFTBUILD-PROVENANCE.json).

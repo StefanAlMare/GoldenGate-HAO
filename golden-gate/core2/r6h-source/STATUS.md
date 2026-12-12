@@ -19,3 +19,5 @@ Golden 26B131 readback confirms installed C2-L6 `58200944`. Isolated Swift quali
 | Recovery | Earlier R6G remains the reference. A complete active carrier map and physical rollback are open. |
 
 R163 is the historical reference with 23 active or embedded entries out of 30. The published R255 projection records 69 issues and 39 recipes. The 24 active or active-in-runtime labels describe the register. [R6G evidence](../archive/source-review/R4-recovery-20261211/README.md)
+
+The later R265 situation report retains 69 issues and describes K1k-d6 as a temporary diagnostic. Revision reconciliation awaits the original R265 register. [Technical index by ID](../CURRENT-STATUS.json) · [Swift Build producer](SWIFTBUILD-PROVENANCE.json).

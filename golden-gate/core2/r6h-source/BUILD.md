@@ -53,11 +53,18 @@ OUT="$(mktemp -d)"
 file "$OUT/"*
 ```
 
-In Xcode 27.2 (27B52), use a local project with the isolated configuration described in the [GG-C2-83 receipt](../archive/source-review/R4-recovery-20261211/matrice-xcode/rapoarte/cmdb83-20261210-214816.txt). For the AppKit matrix, use the [GGXApp project](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src/xproj/GGXApp.xcodeproj/project.pbxproj) with its [recovered Swift file](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src/xproj/GGXApp/main.swift) and the native Intel Swift Build service as shown in the [GG-C2-81 recipe](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/matrice-81.sh.txt). Verify x86_64 Debug, universal Release and application launch. [Pinned Swift Build source](../BUILD.md) · [Dependency lock](../archive/source-review/R4-recovery-20261211/matrice-xcode/swb/Package.resolved) · [3/3 receipt](../archive/source-review/R4-recovery-20261211/matrice-xcode/rapoarte/xcodebuild81-20261210-211204.txt). The full historical service binary invocation remains open.
+In Xcode 27.2 (27B52), use a local project with the isolated configuration described in the [GG-C2-83 receipt](../archive/source-review/R4-recovery-20261211/matrice-xcode/rapoarte/cmdb83-20261210-214816.txt). For the AppKit matrix, use the [GGXApp project](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src/xproj/GGXApp.xcodeproj/project.pbxproj) with its [recovered Swift file](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/src/xproj/GGXApp/main.swift) and the native Intel Swift Build service as shown in the [GG-C2-81 recipe](../archive/source-review/R4-recovery-20261211/matrice-xcode/matrice/matrice-81.sh.txt). Verify x86_64 Debug, universal Release and application launch. [Pinned Swift Build source](../BUILD.md) · [Dependency lock](../archive/source-review/R4-recovery-20261211/matrice-xcode/swb/Package.resolved) · [3/3 receipt](../archive/source-review/R4-recovery-20261211/matrice-xcode/rapoarte/xcodebuild81-20261210-211204.txt).
+
+
+With the pinned Swift Build tree, Core 2 lock and Xcode 26.6 (17F113, Apple Swift 6.3.3), start the historical build in the Swift Build source directory. The [producer record](SWIFTBUILD-PROVENANCE.json) pins generated-input and binary hashes. An independent byte-exact rebuild remains open.
+
+```bash
+swift build -c release --arch x86_64 --product SWBBuildServiceBundle --scratch-path ../build > ../build.log 2>&1
+```
 
 ## AWDL after Wi-Fi reinitialization
 
-The r1 guard is a LaunchDaemon for the P5Q/26B131 configuration. In an authorized test environment use the [script](awdl/gg-awdl-guard.sh) together with its [plist](awdl/com.goldengate.awdlguard.plist). The plist schedules the job every 30 seconds. Inspect `ifconfig awdl0` and time recovery after a Wi-Fi power cycle against the [GG-C2-117 receipt](R255-PUBLIC-STATE.json). To roll back, unload the job from the system domain and remove the files installed for that job, including its state file. DYN remains a historical boot result followed by withdrawal to E0.
+The r1 guard is a LaunchDaemon for the P5Q/26B131 configuration. In an authorized test environment use the [script](awdl/gg-awdl-guard.sh) together with its [plist](awdl/com.goldengate.awdlguard.plist). The plist schedules the job every 30 seconds. Inspect `ifconfig awdl0` and time recovery after a Wi-Fi power cycle against the [GG-C2-117 receipt](R255-PUBLIC-STATE.json). To roll back, unload the job from the system domain and remove the files installed for that job, including its state file. The completed [DYN→E0 receipt](R255-PUBLIC-STATE.json) confirms System and Preboot restoration. Full R6H→R6G rollback requires separate execution evidence.
 
 ## Verify the relink from original objects
 

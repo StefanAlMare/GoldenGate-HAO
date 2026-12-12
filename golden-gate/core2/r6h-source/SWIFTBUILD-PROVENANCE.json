@@ -1,0 +1,94 @@
+{
+  "scope": "Core 2 service producer from INCREMENT-01; historical build and generated-input identity; no independent repeat build",
+  "upstream": "https://github.com/swiftlang/swift-build/tree/2d847030c63961cb1cf8cbb6ad2bc7245fdfeb09",
+  "source_tree": "bb993399bfcc4034a8e12d397c883143df244fa2",
+  "command": "swift build -c release --arch x86_64 --product SWBBuildServiceBundle --scratch-path ../build > ../build.log 2>&1",
+  "toolchain": {
+    "xcode": "26.6 (17F113)",
+    "swift": "Apple Swift 6.3.3, swiftlang-6.3.3.1.3, clang-2100.1.1.101",
+    "swift_driver": "1.148.6"
+  },
+  "lock": {
+    "path": "golden-gate/core2/archive/source-review/R4-recovery-20261211/matrice-xcode/swb/Package.resolved",
+    "sha256": "ec059cf16085c8c89ea40f120e6bf68ed4829a8c0633777392e448ddb9f91732",
+    "pins": [
+      {
+        "identity": "swift-argument-parser",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-argument-parser.git",
+        "state": {
+          "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+          "version": "1.8.2"
+        }
+      },
+      {
+        "identity": "swift-driver",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swiftlang/swift-driver.git",
+        "state": {
+          "branch": "release/6.4.x",
+          "revision": "174567a5681a9a949bcd52f821deb8fa65105434"
+        }
+      },
+      {
+        "identity": "swift-llbuild",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swiftlang/swift-llbuild.git",
+        "state": {
+          "branch": "release/6.4.x",
+          "revision": "ab6421207b9e4971c94e97c5832a3d8a4cae9092"
+        }
+      },
+      {
+        "identity": "swift-system",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-system.git",
+        "state": {
+          "revision": "97add3185a407c9c2a8b5a09578c49bda2706dba",
+          "version": "1.9.1"
+        }
+      },
+      {
+        "identity": "swift-toolchain-sqlite",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swiftlang/swift-toolchain-sqlite",
+        "state": {
+          "revision": "d9b11cb79071d5ab992ff47dfd2e8d6e19418d97",
+          "version": "1.0.13"
+        }
+      },
+      {
+        "identity": "swift-tools-protocols",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swiftlang/swift-tools-protocols.git",
+        "state": {
+          "branch": "release/6.4.x",
+          "revision": "4345e69c5572ec3d1f737fba90bca024b32da5cf"
+        }
+      },
+      {
+        "identity": "swift-tools-support-core",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swiftlang/swift-tools-support-core.git",
+        "state": {
+          "branch": "release/6.4.x",
+          "revision": "0496a15648b286a259356c534f3f26a57bbf48a5"
+        }
+      }
+    ]
+  },
+  "original_receipt_sha256": "698be07af87ff3a78505d4348e8a7322b43b53ebf94c284656f8c0734e70a774",
+  "generated_inputs": {
+    "workspace-state.json": "521abace5d82974ae679f31098bea1c10273fcf91efc859014cbfc3e89f17c94",
+    "release.yaml": "afcc32743561f11a0f0d6fc1b19c10dfb9723296ca4123823b214bd1c08ea459",
+    "release.yaml.gz": "2d1fcf65026e2fdcebcfca400bc93c3a02502e5c7a98cbd2f063830ed0f3f6e4",
+    "build.log": "2ac4a1f05a74b354205acbd41ead6296791bbaea569aa2240dbcbfcac37474c4"
+  },
+  "artifact": {
+    "arch": "x86_64",
+    "bytes": 43607312,
+    "historical_sha256": "a6ae5aa50602abaefec4cfc2b37de23d31ba603d00894720dc10fa6c0d7e165c",
+    "build_seconds": 434.6
+  },
+  "remaining": "Byte-identical repeat build; MBP9,1 producer evidence remains separate."
+}
