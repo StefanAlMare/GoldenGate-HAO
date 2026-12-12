@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "publication_id": "GG-STORAGE-R5-PUBLICATION",
+  "parent_id": "GG-TECH-RECONCILIATION-20261212",
+  "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+  "publisher": "CURRENT_GOLDEN",
+  "reviewer": "CHIEF_ARCHITECT",
+  "base_commit": "eed1086c1056f17d8fff1d8eba0954cd9e535a9e",
+  "verified_commit": "dd063350c257f2f08d5fe21e0302bdc1d86f7c79",
+  "verified_tree": "493867b391091a309f568071a62bddf45f3a257e",
+  "scope": {
+    "technical_delta_paths": 7,
+    "protected_paths_changed": 0,
+    "workspace_sha256": "9d1a74a53b1498c003d9c633e20adf5bcaeedc23ba70aef18124c43b127114c5",
+    "workspace_archive_bytes": 1931182080,
+    "inventory_reported": 9413,
+    "inventory_counts": {
+      "regular_files": 6960,
+      "directories": 2439,
+      "symlinks": 14
+    },
+    "step2_at_expected_paths": 8,
+    "step2_total": 14,
+    "step2_remaining": 6,
+    "step3_archive": 5,
+    "step3_combined": 6,
+    "step3_total": 6,
+    "step5_constructor": "MATCH_REPORTED_AND_DOCUMENTED",
+    "physical_qualification_changed": false
+  },
+  "verification": "Direct public commit and seven-file delta checked; published INTAKE, SOURCE-CLOSURE, ACTIVE-BASELINES and bilingual guide read. Workspace digest agrees with the independent local operator's supplied receipt. Reader independently confirms the matching nested TAR member name and byte length inside the retained historical archive; its uncompressed SHA-256 was not recomputed by the reviewer. Archive header enumeration and member digest tests are executor evidence, not repeated independently.",
+  "retention_limits": "R2/R3 retention verification is scoped; publication does not authorize removal. Six Step 2 identities remain unmatched at the required paths. No full worktree replay, hardware build replay or physical qualification. Keep deployable:false.",
+  "next_action": "Current Golden recovers only six remaining Step 2 identities using existing historical sources; canonical governance update is a separate owner-directed transaction."
+}
