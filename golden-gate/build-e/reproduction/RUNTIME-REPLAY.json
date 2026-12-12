@@ -220,5 +220,15 @@
       "tree_sha256_prefix": "e333f4da"
     }
   ],
-  "validation": "All 22 patch paths and archive part Git blobs checked against source revision and existing integrity manifests. Full local replay and binary build not executed in this intake."
+  "validation": "All 22 patch paths and archive part Git blobs checked against source revision and existing integrity manifests. Full local replay and binary build not executed in this intake.",
+  "independent_git_apply_verification": {
+    "scope": "Source-only. The Git apply path verifies each pinned patch and the documented intermediate and final SHA-256 values.",
+    "checkpoints": {
+      "5": "c8fca352a21aae9354fcf1e467a64e8424784d891e626fc353e5ce88752c4a6f",
+      "17": "6db41e1f923271cda663f1f3734eb77c32c2dcdeab9e1bea4d3f4dbbe53b736a",
+      "18": "e333f4dacf9297665c0594e5e712823d141d19b5a46ccff9fd6b45c8a8b298d7",
+      "21": "c3c1143584e4b32e069b23b253ad59e0787673cb5e4eec64a16ba6a0c8970bba",
+      "22": "63830ec8bc817cda8b7048f3a314fea5e155628acbfdd4e7a3f4a10b40bc1ca9"
+    }
+  }
 }

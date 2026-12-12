@@ -24,4 +24,10 @@ shasum -a 256 ./*.command
 
 K1m se reproduce bit cu bit cu [tutorialul comun](../s10-source/BUILD.ro.md). Verificarea istorică izolată MenuGuard a dat 5/5 și 3/3 blocări în control. Intrările de test originale lipsă, proveniența r5i și revenirea fizică rămân în [fișa S9](STATUS.ro.md).
 
-[Artefacte K1m/r5i](artifacts/SHA256SUMS.txt) · [Sursă r5i](src/native_bundle_identity-r5i.gg.c) · [Probă MenuGuard](src/menutest.m) · [Info.plist](src/Info.plist). Recompilarea identică r5i cere baza de identitate, patch-ul MODA, antetele și toolchain-ul original cu proveniența fixată.
+[Artefacte K1m/r5i](artifacts/SHA256SUMS.txt) · [Sursă r5i](src/native_bundle_identity-r5i.gg.c) · [Probă MenuGuard](src/menutest.m) · [Info.plist](src/Info.plist).
+
+## Compilarea producătorilor r5h și r5i recuperați
+
+Din rădăcina repository-ului, rulează `bash golden-gate/build-e/s9-source/build-identity.sh` cu Xcode/Command Line Tools, SDK macOS, Git, Python 3 și Bash. Scriptul verifică toate hash-urile sursă, aplică patch-ul MODA original, compilează pentru x86_64, semnează ad hoc și verifică bibliotecile într-un director temporar nou. Poți indica toolchain-ul original autorizat prin `SDKROOT` și `IDENTITY_CLANG`. Compară rezultatele cu [bonul](evidence/IDENTITY-BUILD.json).
+
+Delta a regenerat independent fișierul sursă r5i identic. Bonul S9 original consemnează reproducerea r5h și producerea r5i instalată. Compilarea comparativă cu SDK 26.5 a semnat și verificat ambele biblioteci, cu SHA-256 diferite. Producătorul original a folosit un SDK 27. Metadatele exacte ale SDK-ului și compilatorului rămân de recuperat.

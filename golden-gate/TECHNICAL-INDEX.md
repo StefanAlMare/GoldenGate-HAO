@@ -1,5 +1,7 @@
 # Golden Gate — technical documentation
 
+[Global audit and materials to recover](source-closure/GLOBAL-AUDIT.md)
+
 [Project homepage](../README.md) · [Română](TECHNICAL-INDEX.ro.md)
 
 This index separates detailed engineering records from the public introduction. Historical experiments and current physical evidence remain distinct. The live issue register is the canonical source for open and closed technical issues; no count is a general macOS compatibility percentage.

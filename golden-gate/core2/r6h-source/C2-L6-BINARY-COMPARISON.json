@@ -1,0 +1,40 @@
+{
+  "platform": "Core 2 Q9300/GTX 780 Ti",
+  "source_tree": "7c4feaf0db761e2a6b25fefe6149b5fc2847857a",
+  "historical_installed_original_sha256": "5820094417644cd4643e08838885f001cfcbeb4b0d8d1c5b761e54f4d76693a7",
+  "audit_rebuild_sha256": "92c69c41a30e2888a0b376e9793656068df7bca01dab7b6813d292b6c70bcd9b",
+  "format": "Mach-O x86_64",
+  "match": {
+    "layout": "All 14 mapped sections have equal addresses, sizes, flags and file-backed content; zero-fill sections compared by geometry.",
+    "file_backed_sections": "All 12 file-backed sections, including __TEXT/__text, constants and data, match.",
+    "linkedit_payloads": [
+      "LC_FUNCTION_STARTS",
+      "LC_DATA_IN_CODE",
+      "LC_DYLD_EXPORTS_TRIE",
+      "LC_DYLD_CHAINED_FIXUPS"
+    ],
+    "exports_nm_gUj_sorted_sha256": "e0bb504ee80c771037d2d32c7ee38265e0c33e13ec68883a48830e43861f8605",
+    "symbol_count": 13609
+  },
+  "difference": {
+    "load_commands": [
+      "LC_SEGMENT_64 (link-edit geometry)",
+      "LC_SYMTAB",
+      "LC_UUID",
+      "LC_CODE_SIGNATURE"
+    ],
+    "debug_object_names": 83,
+    "debug_symbol_type": "0x66 N_OSO; all 83 records differ by path name only, with identical other fields.",
+    "string_table_sizes": [
+      67776,
+      67112
+    ],
+    "uuid": [
+      "8EE8D522-E6A7-317E-BC0E-4117B5283B7A",
+      "FA89E6BB-AE77-3FC9-8BCB-6F1D661CD94E"
+    ],
+    "source_debug_paths": "Withheld."
+  },
+  "status": "SOURCE_TREE_REPRODUCED_BINARY_DIFFERENT_MATCHED_EXECUTABLE_AND_DATA_SECTIONS",
+  "functional_scope": "Static binary comparison. The rebuilt binary was not loaded. Installed physical readback is a separate receipt."
+}

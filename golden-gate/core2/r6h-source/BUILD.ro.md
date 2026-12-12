@@ -36,6 +36,8 @@ shasum -a 256 build/libhao.dylib
 
 Toți cei trei arbori Git coincid cu originalele. Compilarea independentă și verificarea semnăturii au trecut. SHA-256 diferă față de C2-L6 instalat. Compilarea originală include informații de depanare și o mapare a prefixului sursă. Mediul exact și echivalența binară rămân deschise. Dylib-ul original conține căi locale și nu este distribuit.
 
+Comparația statică a izolat diferențele la metadatele de depanare, UUID și semnătură. Toate secțiunile de cod și date măsurate coincid. [Comparația binară](C2-L6-BINARY-COMPARISON.json).
+
 ## Compilare și verificare K1k
 
 Din rădăcina repository-ului, cu același SDK, Bash și Python 3:

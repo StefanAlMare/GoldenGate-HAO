@@ -1,5 +1,7 @@
 # Completarea surselor — cod, proveniență și reproducibilitate
 
+[Audit global A–E și Core 2](GLOBAL-AUDIT.ro.md) · [Lista consolidată în SOURCE-CLOSURE](SOURCE-CLOSURE.json).
+
 [Construire pas cu pas](../BUILD-GUIDE.ro.md) — surse, cerințe, comenzi, rezultate și limite.
 
 [Sursele și artefactele MBP9,1 S8](../build-e/s8-source/STATUS.ro.md). Sunt disponibile cele șapte binare consemnate în S8 și verificarea independentă a arborelui sursă L6. Intrările producătorului Cryptex, recompilarea independentă a binarelor macOS și calificarea revenirii rămân deschise.

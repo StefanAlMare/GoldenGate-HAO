@@ -24,4 +24,10 @@ shasum -a 256 ./*.command
 
 K1m rebuilds byte for byte with the [shared tutorial](../s10-source/BUILD.md). Historical MenuGuard isolation passed 5/5 with 3/3 expected hangs in the control. Missing original test inputs, r5i provenance and physical rollback are tracked in the [S9 status](STATUS.md).
 
-[K1m/r5i artifacts](artifacts/SHA256SUMS.txt) · [r5i source](src/native_bundle_identity-r5i.gg.c) · [MenuGuard witness](src/menutest.m) · [Info.plist](src/Info.plist). Exact r5i replay still requires the pinned identity base, MODA patch, headers and original toolchain.
+[K1m/r5i artifacts](artifacts/SHA256SUMS.txt) · [r5i source](src/native_bundle_identity-r5i.gg.c) · [MenuGuard witness](src/menutest.m) · [Info.plist](src/Info.plist).
+
+## Build the recovered r5h and r5i identity producers
+
+From the repository root, run `bash golden-gate/build-e/s9-source/build-identity.sh` with Xcode/Command Line Tools, macOS SDK, Git, Python 3 and Bash. The tool checks all source hashes, applies the original MODA patch to the selected base, compiles for x86_64, ad hoc signs and verifies both libraries in a new temporary directory. Set `SDKROOT` and `IDENTITY_CLANG` to an authorized original toolchain when available. Compare the output hashes with the [receipt](evidence/IDENTITY-BUILD.json).
+
+The source delta independently regenerated the exact r5i translation unit. The original S9 receipt reports reproducing r5h and producing the installed r5i. The comparative SDK 26.5 build signed and verified both libraries with different SHA-256 values. The recorded producer used an SDK 27 installation; exact SDK and compiler metadata are still requested.

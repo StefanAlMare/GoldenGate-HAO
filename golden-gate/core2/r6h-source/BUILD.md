@@ -36,6 +36,8 @@ shasum -a 256 build/libhao.dylib
 
 All three trees matched. The independent build completed and passed signature verification. Its dylib hash differs from the original installed C2-L6. The original build used debug information and a source-prefix map. The exact build environment and byte equivalence remain open. The original dylib embeds local paths and is withheld. The rebuild is a source/compile witness for this pin.
 
+Static comparison isolated differences to debug-object metadata, UUID and signature. All measured code and data sections match. [Binary comparison](C2-L6-BINARY-COMPARISON.json).
+
 ## Build and verify K1k
 
 From the repository root, with the same SDK, Bash and Python 3:

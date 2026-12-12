@@ -8,7 +8,7 @@ This is the entry guide for anyone who wants to understand and compile project c
 
 ## 1. Prepare a development computer
 
-Use a macOS development host with Xcode or Command Line Tools, a legitimate Apple SDK, Git, Python 3.12+ and GNU patch (on macOS, `gpatch`, available as the MacPorts gpatch port). Do not change the toolchain on the Golden Gate target. Open Terminal. Start in a directory you can write to.
+Use a macOS development host with Xcode or Command Line Tools, a legitimate Apple SDK, Git and Python 3.12+. The separate S8 script also requires GNU patch and `sort -z`. Do not change the toolchain on the Golden Gate target. Open Terminal. Start in a directory you can write to.
 
 ```sh
 git clone --branch golden-gate/mbp91-stage-1 https://github.com/StefanAlMare/GoldenGate-HAO.git
@@ -17,7 +17,7 @@ ROOT="$(pwd -P)"
 xcrun --find clang
 xcrun --sdk macosx --show-sdk-path
 python3 --version
-gpatch --version
+git --version
 ```
 If a tool is missing, stop and install it on the development host. For historical rebuilds, each stage guide identifies the original SDK and contract; do not assume the latest Xcode produces the same bytes.
 

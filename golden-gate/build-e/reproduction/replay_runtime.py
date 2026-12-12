@@ -56,9 +56,6 @@ def main():
     output = args.output.resolve()
     if output.exists() or output.is_relative_to(REPO) or REPO.is_relative_to(output):
         raise SystemExit("Use a new directory outside the checkout.")
-    patch = shutil.which("gpatch") or shutil.which("patch")
-    if not patch or "GNU patch" not in subprocess.check_output([patch, "--version"], text=True):
-        raise SystemExit("GNU patch required (gpatch on macOS).")
     m = json.loads((HERE / "RUNTIME-REPLAY.json").read_text())
     target = m["checkpoints"][args.variant]
     entries = m["patches"][:target["through"]]
@@ -87,9 +84,9 @@ def main():
         checkpoints = {v["through"]: v for v in m["checkpoints"].values()}
         checkpoints.update({v["through"]: v for v in m["intermediate"]})
         for e in entries:
-            subprocess.run([patch, "-p1", "--batch", "--forward", "--fuzz=0",
-                            "--no-backup-if-mismatch", "-i", str(repo_path(e["path"]))],
-                           cwd=src, check=True, env={**os.environ, "LC_ALL": "C"})
+            changes = repo_path(e["path"])
+            subprocess.run(["git", "apply", "--check", "-p1", str(changes)], cwd=src, check=True)
+            subprocess.run(["git", "apply", "-p1", str(changes)], cwd=src, check=True)
             if e["order"] in checkpoints:
                 cp = checkpoints[e["order"]]
                 got = tree_hash(src)

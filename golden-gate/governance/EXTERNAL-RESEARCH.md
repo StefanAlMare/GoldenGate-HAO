@@ -34,7 +34,7 @@
 
 The K1c repair was accepted separately on MacBookPro9,1; none of these references is identified by the K1c handover as imported source. Do not attribute that original repair to the external authors. The X299 report informs the subsequent Control Center investigation.
 
-**Credit update, 5 December:** project owner StefanAlMare; original HAO foundation lythka and contributors; stock OCLP/OpenCore dependencies retain [their notices](../../NOTICE.md). AI project coordination: ChatGPT (OpenAI); AI implementation engineer: Claude (Anthropic), from 4 December 2026; prior Codex (OpenAI) implementation assistance. [Public contributor record](../../README.md#people-contributors-and-acknowledgements).
+**Credit update, 5 December:** project owner StefanAlMare; original HAO foundation lythka and contributors; stock OCLP/OpenCore dependencies retain [their notices](../../NOTICE.md). AI project coordination: ChatGPT (OpenAI); AI implementation engineer: Claude (Anthropic), from 4 December 2026; prior Codex (OpenAI) implementation assistance. [Public contributor record](../LEGAL.md).
 
 ## Review and admission protocol
 

@@ -1,5 +1,7 @@
 # Source closure — code, provenance and reproducibility
 
+[Global A–E and Core 2 audit](GLOBAL-AUDIT.md) · [Consolidated SOURCE-CLOSURE register](SOURCE-CLOSURE.json).
+
 [Step-by-step build](../BUILD-GUIDE.md) — sources, requirements, commands, outputs and limits.
 
 [MBP9,1 S8 source and artifacts](../build-e/s8-source/STATUS.md). The seven recorded S8 binaries and independent L6 source-tree replay are available. Cryptex producer inputs, independent macOS binary rebuilds and recovery qualification remain open.
@@ -23,7 +25,7 @@ The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recover
 | SRC-06 | Retained HAO identity | r5e–r5h ordered sources published; executor-reported r5g bit-identical. Independent build replay open. |
 | SRC-07 | Common update engine / OfflineKit | RT4–RT4.4 source-only replay verified 5/5 from one base and four deltas; Snapshot embedded privacy hold and separate OfflineKit contract, installer/update qualifications open. |
 | SRC-08 | IF data set and generator | 1,899 local unit digests verified; exact-set official release verifier published, not yet run on official bytes. Original upstream generator open. |
-| SRC-09 | R3/L1/L2 runtime source replay | 22 ordered patches and 10 upstream archive parts published. Independent replay and binary build open. |
+| SRC-09 | R3/L1/L2 runtime source replay | 22 ordered patches and 10 upstream archive parts published. Independent R3, L1 and L2 source replay passed. Exact binary builds remain separate. |
 | SRC-10 | K1f-ds4 / K1g framebuffer | Main sources, build contract and seven A1 manifests published. Historical inputs and independent replay open; K1g not accepted. |
 | SRC-11 | Core 2 Penryn and platform build | R4: apply/verification receipts, C2-L1 ordered series/build log, PCQ/Xgc link flags, original Swift lock/matrix recovered. GoldenGateStart original unavailable; exact replay and physical rollback open. |
 
@@ -79,7 +81,7 @@ The earlier seven-manifest omission is closed: 11/11 A1 checksums, 7/7 manifests
 
 ## 10 December — R1/R2 source recovery update
 
-R1 ZIP member access is now established. The exact ordered R3→L1→L2 source sequence is published (22 patches). The source replay helper has not yet been executed end-to-end. R1 root manifest audit: 90 direct paths, 22 digest references, 1,049 unreconciled entries (812 evidence entries). R2 accounting: 139 exact published files, 21 alias paths, 31 private holds and the original root checksum list retained with the archive. This is coverage accounting, not complete source or binary reproduction. Historical lowerer, Swift Build, IF generator, installed NTFS, SkyLight link-only and R7R6 remain open. No Core 2 changes.
+R1 ZIP member access is now established. The exact ordered R3→L1→L2 source sequence is published (22 patches). The 12 December independent replay verified all five source checkpoints through L2. R1 root manifest audit: 90 direct paths, 22 digest references, 1,049 unreconciled entries (812 evidence entries). R2 accounting: 139 exact published files, 21 alias paths, 31 private holds and the original root checksum list retained with the archive. This is coverage accounting, not complete source or binary reproduction. Historical lowerer, Swift Build, IF generator, installed NTFS, SkyLight link-only and R7R6 remain open. No Core 2 changes.
 
 [Runtime replay](../build-e/reproduction/RUNTIME-REPLAY.json) · [R2](../build-e/s4-source/README.md).
 

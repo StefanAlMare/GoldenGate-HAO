@@ -1,0 +1,65 @@
+--- /tmp/r5c/r5h.c	2026-12-11 17:25:33.175517872 +0000
++++ native_bundle_identity-r5i.gg.c	2026-12-11 17:25:23.931175000 +0000
+@@ -21,11 +21,25 @@
+ #include <unistd.h>
+ #include <stdint.h>
+ #include "gg_cache_provider.h"
+-#include "gg_archive_activation.h"
++#include <stdbool.h>
++#include <os/log.h>
++/* r5i (S9, 11.12): fără copia identității a gărzii Binary Archive (GG-LEGACY-METAL-ARCHIVE-GUARD r3 în identitate).
++ * Garda rămâne una singură, cea din adaptorul G5 (varianta 2), confirmată aici ca înainte; dacă nu e confirmată,
++ * identitatea doar o notează (GG_E_R5I_ARCHIVE unconfirmed), o dată pe proces, fără să instaleze o copie. */
++#include <stdarg.h>
++/* r5i r2: chiuveta liniilor GG_E_KEPLER, aceeași ca în gg_archive_activation.h (r5h), fără nimic din garda de arhive:
++ * cel mult 16 linii pe proces, os_log public, fără fișier, fără alocare. */
++static _Atomic unsigned gg_diag_count;
++static void gg_diag(const char *fmt,...) {
++    if (atomic_fetch_add_explicit(&gg_diag_count,1,memory_order_relaxed)>=16) return;
++    char line[256]; va_list ap; va_start(ap,fmt); vsnprintf(line,sizeof line,fmt,ap); va_end(ap);
++    os_log_with_type(OS_LOG_DEFAULT,OS_LOG_TYPE_DEFAULT,"%{public}s",line);
++}
+ #include "gg_kepler_activation.h"
+ /* No LC_LOAD_WEAK_DYLIB of Metal adapter: only the legitimate, successful
+  * graphics demand reaches the cached provider. Never use a disk fallback. */
+ static _Atomic(void *) gg_cache_handle;
++static atomic_bool gg_archive_checked, gg_archive_noprov;   /* r5i: confirmarea gărzii adaptorului / providerul neadmis, notate o dată pe proces */
+ 
+ static atomic_bool gg_graphics_ready;
+ static _Atomic(pid_t) gg_graphics_pid;
+@@ -70,7 +84,7 @@
+ static void gg_graphics_admit(void)
+ {
+     if (atomic_load_explicit(&gg_graphics_ready,memory_order_acquire) &&
+-        atomic_load_explicit(&gg_archive_ready,memory_order_acquire) &&
++        atomic_load_explicit(&gg_archive_checked,memory_order_acquire) &&
+         atomic_load_explicit(&gg_kepler_state,memory_order_acquire)!=0) return;
+     int saved_errno=errno;
+     pid_t pid=getpid(), owner=0;
+@@ -93,17 +107,15 @@
+     }
+     if (h && gg_cache_admit(h))
+         atomic_store_explicit(&gg_graphics_ready,true,memory_order_release);
+-    /* R3: the R2.1 Binary Archive guard, installed at this same boundary: after the provider opened and
+-     * the converter is admitted, under the same reentrancy key, once per process. */
+-    /* r5c (G5): exactly one archive guard, in every outcome. With the G5 adapter (variant 2) its prepare() above
+-     * installs it; the identity accepts that only after confirming it (the live IMPs of both guarded methods belong to
+-     * the admitted adapter image). In every other case (variant 1 = BAC8CC00 rollback, variant 2 without a confirmed
+-     * guard, or a provider that was not admitted at all) the identity installs its own copy, so a process that reached
+-     * this graphics boundary never ends with zero guards (GG-G5-R5G5b: provider refused -> 0 guards -> abort). */
+-    if (atomic_load_explicit(&gg_graphics_ready,memory_order_acquire) &&
+-        atomic_load_explicit(&gg_cache_variant,memory_order_acquire)==2 && gg_r5_adapter_guard_confirmed(h))
+-        atomic_store_explicit(&gg_archive_ready,true,memory_order_release);
+-    else gg_archive_admit();
++    /* r5i (S9): the identity no longer installs its own archive guard copy. The G5 adapter (variant 2) installs the single
++     * guard in its prepare(); the identity confirms it as in r5c and, if it is not confirmed, only records that once. */
++    if (atomic_load_explicit(&gg_graphics_ready,memory_order_acquire)) {
++        if (!atomic_exchange_explicit(&gg_archive_checked,true,memory_order_acq_rel) &&
++            !(atomic_load_explicit(&gg_cache_variant,memory_order_acquire)==2 && gg_r5_adapter_guard_confirmed(h)))
++            os_log_with_type(OS_LOG_DEFAULT,OS_LOG_TYPE_DEFAULT,"GG_E_R5I_ARCHIVE unconfirmed variant=%d",
++                             (int)atomic_load_explicit(&gg_cache_variant,memory_order_acquire));
++    } else if (!atomic_exchange_explicit(&gg_archive_noprov,true,memory_order_acq_rel))
++        os_log_with_type(OS_LOG_DEFAULT,OS_LOG_TYPE_DEFAULT,"GG_E_R5I_ARCHIVE provider_not_admitted");
+     /* KEPLER-R1: the validated framebuffer encoder, at this same boundary, after the converter and the
+      * guard, under the same reentrancy key, once per process, before any device exists here. */
+     if (atomic_load_explicit(&gg_graphics_ready,memory_order_acquire)) gg_kepler_admit();

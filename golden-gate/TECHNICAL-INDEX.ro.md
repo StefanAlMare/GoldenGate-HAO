@@ -1,5 +1,7 @@
 # Golden Gate — documentație tehnică
 
+[Audit global și materiale de recuperat](source-closure/GLOBAL-AUDIT.ro.md)
+
 [Pagina proiectului](../README.ro.md) · [English](TECHNICAL-INDEX.md)
 
 Acest index separă dosarele detaliate de inginerie de prezentarea publică. Experimentele istorice rămân distincte de dovezile fizice actuale. Registrul viu este sursa canonică pentru problemele tehnice deschise și închise; numărătoarea lor nu reprezintă un procent general al compatibilității macOS.

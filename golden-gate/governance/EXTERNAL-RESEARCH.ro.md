@@ -34,7 +34,7 @@
 
 K1c a fost acceptată separat pe MacBookPro9,1; handoverul K1c nu identifică aceste referințe drept sursă de cod importată. Reparația originală nu se atribuie autorilor externi. Raportul X299 orientează investigația ulterioară Control Center.
 
-**Creditare, 5 decembrie:** proprietar StefanAlMare; fundație HAO originală lythka și contributorii; dependențele OCLP/OpenCore originale păstrează [notificările lor](../../NOTICE.md). Coordonator AI de proiect: ChatGPT (OpenAI); inginer AI de implementare: Claude (Anthropic), din 4 decembrie 2026; asistență de implementare anterioară Codex (OpenAI). [Registru public al contributorilor](../../README.ro.md#autori-contributori-și-mulțumiri).
+**Creditare, 5 decembrie:** proprietar StefanAlMare; fundație HAO originală lythka și contributorii; dependențele OCLP/OpenCore originale păstrează [notificările lor](../../NOTICE.md). Coordonator AI de proiect: ChatGPT (OpenAI); inginer AI de implementare: Claude (Anthropic), din 4 decembrie 2026; asistență de implementare anterioară Codex (OpenAI). [Registru public al contributorilor](../LEGAL.ro.md).
 
 ## Protocol de evaluare și admitere
 

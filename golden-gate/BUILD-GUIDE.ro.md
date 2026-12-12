@@ -8,7 +8,7 @@ Acesta este ghidul de intrare pentru oricine dorește să înțeleagă și să c
 
 ## 1. Pregătește calculatorul
 
-Folosește un Mac gazdă de dezvoltare, cu Xcode sau Command Line Tools și SDK-ul macOS obținut legal de la Apple, Git, Python 3.12+ și GNU patch (comanda `gpatch` pe macOS, disponibilă prin MacPorts ca gpatch). Nu schimba toolchain-ul de pe sistemul Golden Gate țintă. Deschide Terminal. Comenzile pornesc dintr-un director în care ai drept de scriere.
+Folosește un Mac gazdă de dezvoltare, cu Xcode sau Command Line Tools și SDK-ul macOS obținut legal de la Apple, Git și Python 3.12+. Scriptul separat S8 cere și GNU patch și `sort -z`. Nu schimba toolchain-ul de pe sistemul Golden Gate țintă. Deschide Terminal. Comenzile pornesc dintr-un director în care ai drept de scriere.
 
 ```sh
 git clone --branch golden-gate/mbp91-stage-1 https://github.com/StefanAlMare/GoldenGate-HAO.git
@@ -17,7 +17,7 @@ ROOT="$(pwd -P)"
 xcrun --find clang
 xcrun --sdk macosx --show-sdk-path
 python3 --version
-gpatch --version
+git --version
 ```
 Dacă lipsește o unealtă, oprește-te și instaleaz-o pe gazda de dezvoltare. Pentru reproduceri istorice, ghidul fiecărei etape indică SDK-ul și contractul original; nu presupune că ultima versiune Xcode produce aceiași octeți.
 
