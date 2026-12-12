@@ -1,0 +1,57 @@
+{
+  "id": "GG-GITHUB-UPSTREAM-CLEANUP-R1",
+  "authorized_by": "OWNER",
+  "designated_sender": "CURRENT_GOLDEN_TO_CHIEF_ARCHITECT",
+  "work_used": false,
+  "governance_commit": "93c828325a4c0d9eaeee70814c30a23bc376c75e",
+  "governance_publication_commit": "ba9223622306d69ee367d2ed83895276b432a61b",
+  "technical_commit": "e0e64d2f1c7a5a8f22629b142170377ef6d21f7d",
+  "technical_tree": "b6db3765254de4fc365571d20512f56c169a7004",
+  "status": "PUBLISHED_PENDING_INDEPENDENT_ACCEPTANCE",
+  "remote_default_readback_blobs": {
+    "AGENTS.md": "1426ca6a8771a62711e7686a95deccb3cdc0fbb9",
+    "AGENTS.ro.md": "a6876b762a54e38f1344d1bb0a429ae7775f104c",
+    "golden-gate/governance/PUBLICATION-POLICY.md": "900dfe53ebdd52d0ebb5abf5e79ef16ba7a08d4f",
+    "golden-gate/governance/PUBLICATION-POLICY.ro.md": "3532ac702d53e83d2942b6ff0f904b16127b4b00",
+    "tools/upstream/SOURCES.json": "af89a197320930fec88af86ce8a8abc790fe7fcf",
+    "tools/upstream/UPSTREAM-CLEANUP.json": "030bce38fb29d2e6b874901ada2cd5b3508c81e4",
+    "tools/upstream/README.md": "ea1ef3504b54591fe19e65b1b6cb7c0441550a40",
+    "tools/upstream/README.ro.md": "0a28e2891ae8a312689328b981bbe1a072a52525",
+    "golden-gate/source-closure/SOURCE-CLOSURE.json": "d986d8d8a81ddfb70c5fa75da14c2cebdf16987f",
+    "golden-gate/build-e/reproduction/f3abab48-golden-gate.patch": "1c5b64d133fc7e6223497460dd3977b17ce3d1a8",
+    "golden-gate/build-e/s9-source/evidence/IDENTITY-BUILD.json": "0423cea240924de8b7bc8f5113079e9e92d0fb09",
+    "golden-gate/governance/receipts/GG-PUB-1.0-EXTERNAL-DEPENDENCIES.json": "c4337cd8d49bfcc2190fac18e792781f3a71a7d6"
+  },
+  "removed_path_count": 429,
+  "removed_content_bytes": 11646934,
+  "technical_tree_net_reduction_bytes": 11390343,
+  "file_inventory": "tools/upstream/UPSTREAM-CLEANUP.json",
+  "source_manifest": "tools/upstream/SOURCES.json",
+  "preparation_en": "tools/upstream/README.md",
+  "preparation_ro": "tools/upstream/README.ro.md",
+  "source_closure": {
+    "path": "golden-gate/source-closure/SOURCE-CLOSURE.json",
+    "revised_rows": 34,
+    "kinds": {
+      "UNRECOVERED_PRODUCER_METADATA": 6,
+      "MISSING_PROJECT_MATERIAL": 11,
+      "MISSING_OR_UNQUALIFIED_EVIDENCE": 12,
+      "AUTHORIZED_EXTERNAL_OR_OWNER_CONTROLLED": 4,
+      "UPSTREAM_GENERATOR_PROVENANCE_OPEN": 1
+    },
+    "official_sdk_counts_as_missing_project_work": false
+  },
+  "verified": [
+    "Ten pinned preparation groups completed in a clean Git export from local official inputs, then by --check offline.",
+    "R3 312/312 individual records plus both reconstructed input trees; R4 61/62, with one pre-existing historical macFUSE startup sample recorded by hash only.",
+    "R3/L1/L2 and L6 source tree checkpoints match their historic digests; f3abab48 1053/1053 paths and modes reproduced with the preserved two-file delta.",
+    "FAT/exFAT 4 tests, MacKernelSDK/Lilu checks and Swift reflection 7 tests pass. Staged Rich 80/80 and import pass without network.",
+    "r5h/r5i comparative clean build signatures and SHA-256 verified with SDK 26.5. Original binaries record SDK 27.2 and LD 27106.1; exact r5h/r5i build with the original project wrapper remains open.",
+    "The checked repository links have no new unresolved local rows compared with the authorized base. Git history, original archive and receipt evidence, original notices and protected visual files retained."
+  ],
+  "remaining_scope": {
+    "same_path_unchanged_inherited_integration": 376,
+    "crosspath_blob_leads": 540,
+    "condition": "Qualify offline release construction and source placement before removing inherited integration paths; retain protected graphics and attribution."
+  }
+}
