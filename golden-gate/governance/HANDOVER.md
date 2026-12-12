@@ -6,6 +6,10 @@
 
 Use after every material task, before switching sessions or starting implementation. An authorized checkpoint may be published in the repository as a bilingual, dated record; private logs and proprietary inputs stay outside the public repository. Do not mark this template itself as a result.
 
+## Mandatory copyable handover and receipt
+
+**GG-HANDOVER-FORMAT-PERMANENT — owner rule.** Every handover, mandate, addendum or return receipt intended for another participant must be complete inside one copyable text block (a writing block where available, otherwise a fenced plain-text block). Put title/stable ID, **Sender**, **Recipient** (exact role/conversation name), date, status and scope/authorization at the beginning. Include result or instruction, evidence references, limitations/HOLD, decision and next concrete action. Include the explicit publication-route decision where relevant. Do not leave required instructions outside the block. The owner must be able to copy the whole handover with one action. A document explicitly designated as an executable mandate is the task itself; do not require a separate "My request" field. A receipt, proposal or draft does not grant execution authority. No handover overrides separately required physical, EFI, destructive-operation, visual or governance approval. Distinguish prepared, sent, received and executed. Follow [permanent coordination and retention](PUBLICATION-POLICY.md#42-permanent-coordination-and-succession); each material technical handover adds the input/output and retention manifest, peak storage budget when relevant, canonical active dependencies, archive references and HOLD release conditions. Keep bulky data at source.
+
 | Field | Fill in |
 |:--|:--|
 | Contract / canonical commit | GG-ARCH-2.3 / exact SHA read from default branch |
@@ -52,11 +56,11 @@ Immediate priority: complete Build E and conserve E0 before experimental correct
 | macOS exception | Only if necessary: proof both layers are insufficient, separate explicit approval, minimal delta, original preimage, security/update impact and rollback; never OCLP/PSP |
 | Reconciliation | Ledger and active manifest for both layers, OpenCore/HAO/macOS/OCLP/PSP revisions, regenerated dependencies, retirement and regression verification |
 
-The receiving session must re-read current canonical rules and reconcile revisions, scope and evidence before executing. A handover is not automatic execution authorization. Preserve completed evidence and known-good snapshots. If nothing relevant changed, avoid repetitive alerts.
+The receiving session must re-read current canonical rules and reconcile revisions, scope and evidence before executing. Only an explicitly executable mandate is a task within its authorized scope; an informational handover is not automatic execution authorization. Preserve completed evidence and known-good snapshots. If nothing relevant changed, avoid repetitive alerts.
 
 Do not repeat checks without a technical reason; record reused evidence, necessary focused checks and independent work that can continue. A difference from historical identities is not in itself a security blocker.
 
-**Do not end with a report alone.** If the action is authorized, carry it out and record the actual result; otherwise provide a usable handover for Current Golden or Current Work according to responsibility. Avoid generic suggestions, repetitive tests and alerts without new value. Never invent causes or results.
+**Do not end with a report alone.** If the action is authorized, carry it out and record the actual result; otherwise provide a usable handover for the responsible role under the canonical publication and coordination policy. Avoid generic suggestions, repetitive tests and alerts without new value. Never invent causes or results.
 
 ## Permanent owner instruction — never stop at a development report (2026-12-03)
 

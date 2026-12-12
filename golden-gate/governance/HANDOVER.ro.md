@@ -6,6 +6,10 @@
 
 Utilizează după fiecare sarcină semnificativă, înainte de schimbarea sesiunii sau începerea implementării. Un checkpoint autorizat poate fi publicat în repository ca înregistrare bilingvă, datată; jurnalele private și intrările proprietare rămân în afara repository-ului public. Nu marca șablonul în sine drept rezultat.
 
+## Handover și bon obligatoriu copiabil
+
+**GG-HANDOVER-FORMAT-PERMANENT — regula proprietarului.** Orice handover, mandat, addendum sau bon de retur destinat altui participant trebuie să fie complet într-un singur bloc de text copiabil (writing block unde există, altfel bloc text delimitat). La început include titlul/ID-ul stabil, **Emitent**, **Destinatar** (denumirea exactă a rolului/conversației), data, starea și scopul/autorizarea. Include rezultatul sau instrucțiunile, referințele dovezilor, limitările/HOLD, decizia și următoarea acțiune concretă. Include decizia explicită de rutare a publicării când este relevantă. Nu lăsa instrucțiuni necesare în afara blocului. Proprietarul trebuie să poată copia întreaga predare printr-o singură acțiune. Documentul desemnat explicit ca mandat executabil reprezintă sarcina de lucru; nu cere un câmp separat „My request”. Un bon, o propunere sau un draft nu conferă autoritate de execuție. Niciun handover nu înlocuiește aprobarea separată obligatorie pentru intervenții fizice, EFI, operațiuni distructive, modificări vizuale ori de guvernanță. Distinge pregătit, transmis, recepționat și executat. Aplică [regulile permanente de coordonare și retenție](PUBLICATION-POLICY.ro.md#42-coordonare-permanentă-și-succesiune); la fiecare predare tehnică materială include manifestul intrări/ieșiri și retenție, bugetul maxim de stocare când este relevant, dependențele active canonice, referințele arhivate și condițiile de ridicare HOLD. Datele voluminoase rămân la sursă.
+
 | Câmp | Completează |
 |:--|:--|
 | Contract / commit canonic | GG-ARCH-2.3 / SHA exact citit de pe ramura implicită |
@@ -52,11 +56,11 @@ Prioritate imediată: finalizează Build E și conservă E0 înaintea corecțiil
 | Excepție macOS | Numai dacă este necesară: dovada insuficienței ambelor straturi, aprobarea separată explicită, delta minimă, preimagine, impact securitate/update și rollback; niciodată OCLP/PSP |
 | Reconciliere | Registru și manifest activ pentru ambele straturi, revizii OpenCore/HAO/macOS/OCLP/PSP, dependențe regenerate, retrageri și regresii verificate |
 
-Sesiunea destinatară trebuie să recitească regulile canonice actuale și să reconcilieze reviziile, scopul și dovezile înainte de execuție. Handover-ul nu autorizează automat execuția. Păstrează dovezile finalizate și snapshot-urile funcționale. Dacă nu există modificări relevante, evită alertele repetitive.
+Sesiunea destinatară trebuie să recitească regulile canonice actuale și să reconcilieze reviziile, scopul și dovezile înainte de execuție. Numai mandatul explicit executabil este o sarcină în limitele autorizate; handover-ul informativ nu autorizează automat execuția. Păstrează dovezile finalizate și snapshot-urile funcționale. Dacă nu există modificări relevante, evită alertele repetitive.
 
 Nu repeta verificări fără motiv tehnic; notează dovezile reutilizate, verificările punctuale necesare și lucrările independente care pot continua. O diferență față de valorile istorice nu este în sine un blocaj de securitate.
 
-**Nu încheia cu un simplu raport.** Dacă acțiunea este autorizată, execut-o și consemnează rezultatul real; altfel, furnizează handover-ul utilizabil pentru Current Golden sau Current Work, conform responsabilității. Evită propuneri generice, teste repetitive și alerte fără valoare nouă. Nu inventa cauze sau rezultate.
+**Nu încheia cu un simplu raport.** Dacă acțiunea este autorizată, execut-o și consemnează rezultatul real; altfel, furnizează handover-ul utilizabil pentru rolul responsabil, conform politicii canonice de publicare și coordonare. Evită propuneri generice, teste repetitive și alerte fără valoare nouă. Nu inventa cauze sau rezultate.
 
 ## Instrucțiune permanentă a proprietarului — nu te opri niciodată la un raport de dezvoltare (2026-12-03)
 
