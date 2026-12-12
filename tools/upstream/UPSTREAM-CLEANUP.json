@@ -11142,5 +11142,870 @@
     ],
     "source_manifest": "SOURCES.json#dependencies.hao-overlay",
     "release_rule": "A prepared in-checkout row must match the committed upstream pin, checkout bytes, executable mode and explicit lock digest when present."
+  },
+  "closeout_r3": {
+    "base": "3bf19f899d5d63030adb239a5fa49c4bd29d8d72",
+    "scope": "Final review of the 23 R2 positions previously held for ambiguous lineage.",
+    "confirmed_upstream_identities": 23,
+    "decisions": [
+      {
+        "destination": "patches/golden-gate-appstore-slices/build/slice_guard.c",
+        "mode": "100644",
+        "git_blob": "37cfbc803d14ef3fe6bba55ce8799ab255e8779c",
+        "sha256": "5b3f353e74058ee19146d69f5398af7f0bf59b437bc469742f968f35f5671d67",
+        "bytes": 14623,
+        "source_options": [
+          "src/shims/slice-guard/slice_guard.c"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/shims/slice-guard/slice_guard.c",
+        "recorded_golden_gate_path_introduction": "1ee6d4a840d5acb27635fbe8781e6cb7421403d8",
+        "upstream_path_commit": "299bbfc4b3a6d56884330e9b60c86964d3de9890",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/golden-gate-corespotlight-compat/build/component.json",
+        "mode": "100644",
+        "git_blob": "8d6d7e47267aa832b9a1bb21efa6b0e2277dfae9",
+        "sha256": "b7a4cbc82cf537e95fbb949105ef9c97fa2a010accdd5901f50f76d034152729",
+        "bytes": 1098,
+        "source_options": [
+          "src/shims/corespotlight/component.json"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/shims/corespotlight/component.json",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "299bbfc4b3a6d56884330e9b60c86964d3de9890",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/golden-gate-corespotlight-compat/src/corespotlight_compat.m",
+        "mode": "100644",
+        "git_blob": "ba66bad425ec4b59775b687efe8370b49babb0ff",
+        "sha256": "cde52df9945a5a9ca5bfdb65d7ae6a4a3a1eb9d02dbe85ffd3f87c37308a8131",
+        "bytes": 2148,
+        "source_options": [
+          "src/shims/corespotlight/corespotlight_compat.m"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/shims/corespotlight/corespotlight_compat.m",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "299bbfc4b3a6d56884330e9b60c86964d3de9890",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/golden-gate-hd4000-planes/build/hd4000_planes.m",
+        "mode": "100644",
+        "git_blob": "7901564ce0d28fbfb5ff6a2c4b03712d678c9264",
+        "sha256": "3030c66cd852c08eedfa3123109fcdcf581ccb55b5594bbf30ea223a733b0547",
+        "bytes": 9648,
+        "source_options": [
+          "src/shims/hd4000-planes/hd4000_planes.m"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/shims/hd4000-planes/hd4000_planes.m",
+        "recorded_golden_gate_path_introduction": "4ab3c4c812b36757c66655879cfb149b581aaebc",
+        "upstream_path_commit": "299bbfc4b3a6d56884330e9b60c86964d3de9890",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/golden-gate-hello/build/compare.py",
+        "mode": "100644",
+        "git_blob": "4e37cd0244b2cf3c246151e7e1dd944a24ce2e08",
+        "sha256": "1649daad4f80c893457f9a4b321946fabfcbf467bb62f6ff5a2d3e82dc8b5567",
+        "bytes": 3431,
+        "source_options": [
+          "src/shims/helloblur/compare.py"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/shims/helloblur/compare.py",
+        "recorded_golden_gate_path_introduction": "ff740d985db6eef9a4afe5cc63d09fc715ee597e",
+        "upstream_path_commit": "299bbfc4b3a6d56884330e9b60c86964d3de9890",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/golden-gate-hello/build/src/hello_blurcache.m",
+        "mode": "100644",
+        "git_blob": "ec3d7253ba43abe35765fe5a0ad347fe07f62746",
+        "sha256": "bfa78540caff14e85fbe0af0192605c883b5ea4dac44559608e1f57cb72267ce",
+        "bytes": 9173,
+        "source_options": [
+          "src/shims/helloblur/hello_blurcache.m"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/shims/helloblur/hello_blurcache.m",
+        "recorded_golden_gate_path_introduction": "ff740d985db6eef9a4afe5cc63d09fc715ee597e",
+        "upstream_path_commit": "299bbfc4b3a6d56884330e9b60c86964d3de9890",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/rec-bluetooth-input/src/bt.entitlements",
+        "mode": "100644",
+        "git_blob": "aefafb980bba1ba56ea733b2e32eaab1055403e3",
+        "sha256": "c198ad13a9d274ae9112769e1857e5c8c65405c7fa1063ea2ca43fe99fb62433",
+        "bytes": 328,
+        "source_options": [
+          "src/recovery/btpower/bt.entitlements"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/recovery/btpower/bt.entitlements",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "7b7ce205d13a90745f39652b475e1266b876fa03",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/rec-bluetooth-input/src/btpower.c",
+        "mode": "100644",
+        "git_blob": "bef359b443da472747c7e7c8ba677ffe9c470029",
+        "sha256": "23ff265bafe788438247ec29157587c8098d52e8bac0f6c1d4d9b77c1db4af12",
+        "bytes": 1079,
+        "source_options": [
+          "src/recovery/btpower/btpower.c"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/recovery/btpower/btpower.c",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "7b7ce205d13a90745f39652b475e1266b876fa03",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/rec-brightness-keys/src/brightkeys.entitlements",
+        "mode": "100644",
+        "git_blob": "25c715d7301c1184aaab88b0534a780f40dafdce",
+        "sha256": "66558fc2e1a39a15bf9e97e17f8ddc1d77391fff054bf01f1b348f2e269dc90e",
+        "bytes": 245,
+        "source_options": [
+          "src/recovery/brightkeys/brightkeys.entitlements"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/recovery/brightkeys/brightkeys.entitlements",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "7b7ce205d13a90745f39652b475e1266b876fa03",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/rec-brightness-keys/src/brightkeys.m",
+        "mode": "100644",
+        "git_blob": "04f5bae363fadb4ce0fccec0c5abd813b830f4ba",
+        "sha256": "e624139a26287dd3d90882edfec2c14fe6153389c47020e6fdfacc6ec1ee782a",
+        "bytes": 34206,
+        "source_options": [
+          "src/recovery/brightkeys/brightkeys.m"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/recovery/brightkeys/brightkeys.m",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "7b7ce205d13a90745f39652b475e1266b876fa03",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/rec-language-list/src/lcfast.m",
+        "mode": "100644",
+        "git_blob": "5987a4cbdbd9738880e6ce2cbcd7939ef8f64d1a",
+        "sha256": "ab8e5c5cc0ff3b184ce7ccad58989d56016c3731f6edb2128ba330956badbd0a",
+        "bytes": 4567,
+        "source_options": [
+          "src/recovery/language-list/lcfast.m"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/recovery/language-list/lcfast.m",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "7b7ce205d13a90745f39652b475e1266b876fa03",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/rec-language-list/src/lcwrap.c",
+        "mode": "100644",
+        "git_blob": "19fbd510131b3c7c823059cb27752150ca12e6d7",
+        "sha256": "4109a8c8da0b0a476e392e10c980546f476412fb18b7e26fb9604965f6cd22c8",
+        "bytes": 1015,
+        "source_options": [
+          "src/recovery/language-list/lcwrap.c"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/recovery/language-list/lcwrap.c",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "7b7ce205d13a90745f39652b475e1266b876fa03",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/rec-startup-guard/src/bootguard.c",
+        "mode": "100644",
+        "git_blob": "c110bbf73b73a269f234cf4650d114665d4ba170",
+        "sha256": "f40085383b05e408a6bce450c57d34472738b4044a6b16d9344aeba6adb06f0f",
+        "bytes": 8869,
+        "source_options": [
+          "src/recovery/bootguard/bootguard.c"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/recovery/bootguard/bootguard.c",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "7b7ce205d13a90745f39652b475e1266b876fa03",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "patches/rec-wifi-autojoin/src/wifijoin.m",
+        "mode": "100644",
+        "git_blob": "c9650f5ab48e8a99edd0073b15851211bcf968fb",
+        "sha256": "c00253fb9b4e12455829d8463c808d29f63109ccc48e76c2140e13f876fe070e",
+        "bytes": 3728,
+        "source_options": [
+          "src/recovery/wifijoin/wifijoin.m"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/recovery/wifijoin/wifijoin.m",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "7b7ce205d13a90745f39652b475e1266b876fa03",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "pipeline/inputs/25G342-tahoe/installer",
+        "mode": "100644",
+        "git_blob": "51daac6511c4a71bbf1bdf0e1c81ed37abcabf46",
+        "sha256": "bc2801c24723603c909ca9f4a60edc2b5667ba3b37c326d9c7ceb24e427ccd7b",
+        "bytes": 189,
+        "source_options": [
+          "pipeline/inputs/25G342/installer"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "pipeline/inputs/25G342/installer",
+        "recorded_golden_gate_path_introduction": "a9ae4032e5e43787f410cb2c1e9cba38623af8d1",
+        "upstream_path_commit": "4e8860e134930e0c33dd54b9a5a0a34f8afdd9c6",
+        "reason": "Exact original 25G342 vendor lock declaration. The Tahoe assembly keeps its local alias path through the pinned overlay."
+      },
+      {
+        "destination": "pipeline/inputs/25G342-tahoe/kdk",
+        "mode": "100644",
+        "git_blob": "c6eb890355f9161489ad0230f0d560ac9f3c1d28",
+        "sha256": "fed5e8a5c4857eac9c891874204b10e1c20d5449e2842c15c6b96e7045ff0a9a",
+        "bytes": 216,
+        "source_options": [
+          "pipeline/inputs/25G342/kdk"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "pipeline/inputs/25G342/kdk",
+        "recorded_golden_gate_path_introduction": "a9ae4032e5e43787f410cb2c1e9cba38623af8d1",
+        "upstream_path_commit": "4e8860e134930e0c33dd54b9a5a0a34f8afdd9c6",
+        "reason": "Exact original 25G342 vendor lock declaration. The Tahoe assembly keeps its local alias path through the pinned overlay."
+      },
+      {
+        "destination": "pipeline/sets/stock.txt",
+        "mode": "100644",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "source_options": [
+          "patches/dev-session/src/AppleSetupDone",
+          "src/installer/ssdimg/__init__.py",
+          "tools/hao/vendor/rich/py.typed"
+        ],
+        "disposition": "retained",
+        "reason": "Empty stock patch-set selector. Its three upstream blob matches have unrelated roles; the checkout path encodes the stock assembly behavior."
+      },
+      {
+        "destination": "pipeline/unpack/ripatch.c",
+        "mode": "100644",
+        "git_blob": "07e2384399a9e46904b1424d266ff88bb1cb3874",
+        "sha256": "9b8807a75c753d7ad015b1121f3ee34707dda2b38c89e2c541030ec9595e8ec1",
+        "bytes": 1503,
+        "source_options": [
+          "src/host-tools/ripatch/ripatch.c"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/host-tools/ripatch/ripatch.c",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "6d4215c08887af948b1168445fd7fd26ad77fb1a",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "tools/kernel-fixes/port_profile.py",
+        "mode": "100644",
+        "git_blob": "081cd350228b69bff0c127e829b8ac8f756f9f2e",
+        "sha256": "77598320af43711e0d08e6f7d493d130d01f0d42a9be01ff4a468e08f9eb04b4",
+        "bytes": 38330,
+        "source_options": [
+          "src/kernel/fixes/port_profile.py"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/kernel/fixes/port_profile.py",
+        "recorded_golden_gate_path_introduction": "207d5635eacb58a06897c4c3fa3872fe9eaf3b96",
+        "upstream_path_commit": "d25a8cc191aa971f5389c7fdcb62a11fb2773251",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "tools/kernel-fixes/vendor/XNU/APPLE_LICENSE",
+        "mode": "100644",
+        "git_blob": "fe81a60cae982c042a69f97623b427666c455093",
+        "sha256": "e5881019d8766c1e88a5fe1dbca4ba40c78011d41fcb18f6e9f50df60182685b",
+        "bytes": 19829,
+        "source_options": [
+          "src/kernel/foundation/licenses/XNU-APSL-2.0.txt"
+        ],
+        "disposition": "retained",
+        "reason": "Required Apple APSL license notice for the pinned XNU input."
+      },
+      {
+        "destination": "tools/kernel-foundation/pv_bootstrap.py",
+        "mode": "100644",
+        "git_blob": "12c0c1311cdd864af428488d991b74ccc8dac6ce",
+        "sha256": "492adf589f17b30d0aa73cea17996fdf2b7bf2edab4807f7e617e9978181375a",
+        "bytes": 2463,
+        "source_options": [
+          "src/kernel/foundation/pv_bootstrap.py"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/kernel/foundation/pv_bootstrap.py",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "d25a8cc191aa971f5389c7fdcb62a11fb2773251",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "tools/kernel-foundation/sse_codegen.py",
+        "mode": "100644",
+        "git_blob": "539fa9fc190f0e5e89e7d45e90c2258e56871a27",
+        "sha256": "2a6b51ee54d06d839040d5e609d6c9a8828076108800d952799f9ca399875fa3",
+        "bytes": 1736,
+        "source_options": [
+          "src/kernel/foundation/sse_codegen.py"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "src/kernel/foundation/sse_codegen.py",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "d25a8cc191aa971f5389c7fdcb62a11fb2773251",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      },
+      {
+        "destination": "tools/oclp-integration/target.patch",
+        "mode": "100644",
+        "git_blob": "4c98978c68175c51dcad7d98dfbb6cfcb8ec8f9b",
+        "sha256": "1fb026669cabee39a716f7450b7a099c51bddb7d49b5e4d06d361360a613e1bd",
+        "bytes": 131308,
+        "source_options": [
+          "third_party/patches/OpenCore-Legacy-Patcher/target.patch"
+        ],
+        "disposition": "prepared_from_upstream",
+        "source": "third_party/patches/OpenCore-Legacy-Patcher/target.patch",
+        "recorded_golden_gate_path_introduction": "d2f1c9d334b4b99e99787b54dea5e3d75c2bec39",
+        "upstream_path_commit": "934dbf9106b7a5a6bc284c50631589e8301c37a6",
+        "reason": "Unique equivalent upstream source, same filename, role, content and Git executable mode. Restore the checkout location from the pinned upstream tree."
+      }
+    ],
+    "deleted_paths": 21,
+    "deleted_gross_bytes": 269903,
+    "retained_from_r2": 84,
+    "status": "GENERAL_CLEANUP_COMPLETED",
+    "work_resumes": "Recover Golden Gate-owned materials and reconcile MBP9,1/Core 2 with SOURCE-CLOSURE.",
+    "inherited_mbp92_dry_run": {
+      "qualification_commit": "0bf5b747aeb1667b1403659e452e6622330b371a",
+      "assembly": "pipeline/assemblies/mbp92-26B131.json",
+      "capture": "Recorded R2 result; no rerun for closeout.",
+      "total_rows": 63,
+      "absent_rows": 62,
+      "content_counts": {
+        "made-on-mac": 16,
+        "ours": 21,
+        "harvested": 4,
+        "download": 21
+      },
+      "missing": [
+        {
+          "row": "darwin27_kernel",
+          "class": "missing",
+          "detail": "store/artifacts/kernel-foundation-26B131-20261111-3c9317518535/payload/kernel is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "tahoe_kmutil",
+          "class": "missing",
+          "detail": "store/inputs/25G342/donor-inputs/tree/usr/bin/kmutil is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "tahoe_kc_builder",
+          "class": "missing",
+          "detail": "store/artifacts/tahoe-kc-builder-25G342-93a3b5bc/libKernelCollectionBuilder.dylib is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "golden_gate_userspace",
+          "class": "missing",
+          "detail": "store/artifacts/golden-gate-userspace-26B131-20261111-233e85a09887/payload is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "display_state_shim",
+          "class": "missing",
+          "detail": "store/artifacts/dss-shim-26B131-20261111-187c53cd08ac/dss_shim.dylib is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "corewifi_compat",
+          "class": "missing",
+          "detail": "store/artifacts/corewifi-compat-26B131-20261111-ce944f715e31/corewifi_compat.dylib is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "codeid_carrier",
+          "class": "missing",
+          "detail": "store/artifacts/codeid-carrier-20261117-002baf5f2e03-ae09c83d is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "hao_runtime",
+          "class": "missing",
+          "detail": "store/artifacts/hao-runtime-26B131-20261119-1691020-stock/payload is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "io80211_compat",
+          "class": "missing",
+          "detail": "store/artifacts/io80211-compat-26B131-20261111-c0558983229b/io80211_compat.dylib is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "wifip2p_compat",
+          "class": "missing",
+          "detail": "store/artifacts/wifip2p-compat-26B131-20261113-20822cf11958/wifip2p_compat.dylib is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "metallib_repairs_golden_gate",
+          "class": "missing",
+          "detail": "store/artifacts/metallib-repairs-26B131-20261112-39a376aa56e7 is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "metal_quad_runtime_golden_gate",
+          "class": "missing",
+          "detail": "store/artifacts/metal-ballot-runtime-26A428-20261106-e22a06e77430 is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "hello_metallib_golden_gate",
+          "class": "missing",
+          "detail": "store/artifacts/hello-metallib-26B131-20261111-b4c0156d117e is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "libhelloblur",
+          "class": "missing",
+          "detail": "store/artifacts/libhelloblur-9c273f39/libhelloblur.dylib is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "windowserver_filter_shim",
+          "class": "missing",
+          "detail": "store/artifacts/windowserver-filter-26B131-20261111-6cc11d3b15a9/windowserver_filter.dylib is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "corespotlight_compat_shim",
+          "class": "missing",
+          "detail": "store/artifacts/corespotlight-compat-26A428-20261106-7f7f5fcc7a73/corespotlight_compat.dylib is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "metalold_selectors",
+          "class": "missing",
+          "detail": "store/artifacts/metalold-selectors-20261105-03d169d7ddae is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "metal_framebuffer",
+          "class": "missing",
+          "detail": "store/artifacts/metal-framebuffer-26B131-20261117-be8c1574 is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "metal_argbuf",
+          "class": "missing",
+          "detail": "store/artifacts/metal-argbuf-26B131-20261117-546fe915 is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "hd4000_planes",
+          "class": "missing",
+          "detail": "store/artifacts/hd4000-planes-20261114-3030c66cd852 is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "metal_compiler_compat",
+          "class": "missing",
+          "detail": "store/artifacts/live-text-26B131-20261118-46289f6d/compiler-service is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "live_text_framework",
+          "class": "missing",
+          "detail": "store/artifacts/live-text-26B131-20261117-ec5fe76b/framework is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "kernel_repair_efi",
+          "class": "missing",
+          "detail": "store/artifacts/kernel-repairs-26B131-r44 is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "kernel_repair_binding",
+          "class": "missing",
+          "detail": "store/artifacts/kernel-binding-26B131-r44 is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "intel_commpage_abi",
+          "class": "missing",
+          "detail": "store/artifacts/commpage-26B131-r42/build/commpage_abi.hpp is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "user_template_golden_gate",
+          "class": "missing",
+          "detail": "store/artifacts/user-template-26B131-20261113-96e70e178981 is not in the store",
+          "content": "harvested",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "font_registry_golden_gate",
+          "class": "missing",
+          "detail": "store/artifacts/font-registry-26B131-20261115-e09b952363a1 is not in the store",
+          "content": "harvested",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "shader_caches_golden_gate",
+          "class": "missing",
+          "detail": "store/artifacts/shader-caches-26B131-20261112-3834bc34ea70 is not in the store",
+          "content": "harvested",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "icon_caches_golden_gate",
+          "class": "missing",
+          "detail": "store/artifacts/icon-caches-26B131-20261111-de36690716f3 is not in the store",
+          "content": "harvested",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_x86_64",
+          "class": "missing",
+          "detail": "store/artifacts/python-x86_64-3.12.14-20261109-0d6a4a299908/cpython-3.12.14+20260924-x86_64-apple-darwin-install_only.tar.gz is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "tahoe_native_donors",
+          "class": "missing",
+          "detail": "store/artifacts/minimal-native-25G342-26B131-corewifi-awdl-r15 is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "tahoe_extensions_donors",
+          "class": "missing",
+          "detail": "store/artifacts/minimal-extensions-25G342-26B131-r15 is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "tahoe_boot_donors",
+          "class": "missing",
+          "detail": "store/artifacts/minimal-boot-25G342-26B131-r16 is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "tahoe_driverkit_donors",
+          "class": "missing",
+          "detail": "store/artifacts/minimal-driverkit-25G342-26B131-r15 is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "tahoe_recovery_donors",
+          "class": "missing",
+          "detail": "store/artifacts/minimal-recovery-25G342-26B131-r16 is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "oclp_hardware",
+          "class": "missing",
+          "detail": "store/artifacts/oclp-hardware-mbp92-psp2.0.5-20261109-157bf4246bcc is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "kdk",
+          "class": "missing",
+          "detail": "store/inputs/kdk-25G342/Kernel_Debug_Kit_26.7.3_build_25G342.dmg is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_arm64",
+          "class": "missing",
+          "detail": "store/cache/python/cpython-3.12.14+20260924-aarch64-apple-darwin-install_only.tar.gz is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site",
+          "class": "missing",
+          "detail": "store/artifacts/python-site-85b7269c/site is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "fl",
+          "class": "missing",
+          "detail": "store/artifacts/fl-53815151/fl is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "tahoe_basesystem",
+          "class": "missing",
+          "detail": "store/inputs/25G342/basesystem/BaseSystem-x86_64.dmg is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "oclp_source",
+          "class": "missing",
+          "detail": "store/artifacts/oclp-source-fd83bda09-9d111ed9/oclp-source.tar is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "opencore_release",
+          "class": "missing",
+          "detail": "store/inputs/opencore-release-1.0.5/OpenCore-1.0.5-RELEASE.zip is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "ipsw_27_0",
+          "class": "missing",
+          "detail": "store/inputs/ipsw-27.2.1-26B131/UniversalMac_27.2.1_26B131_Restore.ipsw is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "installer",
+          "class": "missing",
+          "detail": "store/installers/25G342/InstallAssistant.pkg is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "ripatch",
+          "class": "missing",
+          "detail": "store/artifacts/ripatch-9d111ed9/ripatch is not in the store",
+          "content": "ours",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "tahoe_os_cache_x86_64h",
+          "class": "missing",
+          "detail": "store/inputs/25G342/os-cryptex-x86_64h/dyld_shared_cache_x86_64h is not in the store",
+          "content": "made-on-mac",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "ipsw_tool",
+          "class": "missing",
+          "detail": "store/inputs/ipsw-tool-3.1.737/ipsw_3.1.737_macOS_universal.tar.gz is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "psp_2.0.5",
+          "class": "missing",
+          "detail": "store/inputs/psp-2.0.5/Universal-Binaries.dmg is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_certifi",
+          "class": "missing",
+          "detail": "store/packages/pypi/certifi-2026.10.18-py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_charset_normalizer",
+          "class": "missing",
+          "detail": "store/packages/pypi/charset_normalizer-3.5.2-cp312-cp312-macosx_10_13_universal2.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_idna",
+          "class": "missing",
+          "detail": "store/packages/pypi/idna-3.20-py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_markdown2",
+          "class": "missing",
+          "detail": "store/packages/pypi/markdown2-2.5.5-py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_packaging",
+          "class": "missing",
+          "detail": "store/packages/pypi/packaging-26.3-py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_py_applescript",
+          "class": "missing",
+          "detail": "store/packages/pypi/py_applescript-1.0.3-py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_py_sip_xnu",
+          "class": "missing",
+          "detail": "store/packages/pypi/py_sip_xnu-1.0.4-py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_pyobjc_core",
+          "class": "missing",
+          "detail": "store/packages/pypi/pyobjc_core-12.2.2-cp312-cp312-macosx_10_13_universal2.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_pyobjc_framework_applescriptkit",
+          "class": "missing",
+          "detail": "store/packages/pypi/pyobjc_framework_applescriptkit-12.2.2-py2.py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_pyobjc_framework_applescriptobjc",
+          "class": "missing",
+          "detail": "store/packages/pypi/pyobjc_framework_applescriptobjc-12.2.2-py2.py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_pyobjc_framework_cocoa",
+          "class": "missing",
+          "detail": "store/packages/pypi/pyobjc_framework_cocoa-12.2.2-cp312-cp312-macosx_10_13_universal2.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_requests",
+          "class": "missing",
+          "detail": "store/packages/pypi/requests-2.34.2-py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        },
+        {
+          "row": "python_site_urllib3",
+          "class": "missing",
+          "detail": "store/packages/pypi/urllib3-2.8.0-py3-none-any.whl is not in the store",
+          "content": "download",
+          "state": "ABSENT_FROM_INHERITED_DRY_RUN_STORE",
+          "golden_gate_work_missing": "NOT_ESTABLISHED_BY_THIS_RUN"
+        }
+      ],
+      "scope_note": "Missing on the local inherited MBP9,2 dry-run store. Content labels are inherited release-classes; none are automatically counted as lost Golden Gate work. This is separate from the MBP9,1 and Core 2 physical baselines."
+    }
   }
 }

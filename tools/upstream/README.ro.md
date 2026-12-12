@@ -52,3 +52,9 @@ python3 pipeline/release-cut --dry-run pipeline/assemblies/mbp92-26B131.json --j
 ```
 
 Intrarea `in_checkout` din release păstrează repository-ul, commitul, calea upstream și digestul fișierului pregătit. Release-cut citește manifestul din Git HEAD și verifică octeții locali, modul și digestul explicit din lock, dacă există. Pregătirea surselor pentru USB copiază intrările locale verificate împreună cu sursele urmărite și exclude cache-ul arborilor de dezvoltare. Pregătește toate dependențele de tip fișier înaintea pachetului USB.
+
+## Închiderea curățeniei generale
+
+[Inventarul de închidere](UPSTREAM-CLEANUP.json) consemnează decizia pentru toate cele 23 de poziții R2 cu filiație neclară. Același grup `hao-overlay` reface încă 21 de surse și declarații de intrare fixate. Notificarea XNU APSL rămâne urmărită. Selectorul gol al setului stock rămâne la calea proiectului, deoarece fișierele upstream de zero octeți au alte roluri. Inventarul consemnează motivul fiecărei poziții păstrate.
+
+Cele 62 de intrări absente din dry-run-ul MBP9,2 moștenit sunt consemnate separat, pe clase de conținut. Ele țin de depozitul local al acelei rulări și includ descărcări de la furnizori și intrări derivate. Recuperarea muncii proprii Golden Gate, dovezile fizice și reproducerea pe MBP9,1 și Core 2 rămân în [SOURCE-CLOSURE](../../golden-gate/source-closure/SOURCE-CLOSURE.json). [Politica de securitate](../../SECURITY.md) separă responsabilitățile proiectului de cele upstream HAO.

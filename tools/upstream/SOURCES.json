@@ -3096,6 +3096,12 @@
           "mode": "100644"
         },
         {
+          "source": "src/shims/slice-guard/slice_guard.c",
+          "destination": "patches/golden-gate-appstore-slices/build/slice_guard.c",
+          "sha256": "5b3f353e74058ee19146d69f5398af7f0bf59b437bc469742f968f35f5671d67",
+          "mode": "100644"
+        },
+        {
           "source": "patches/golden-gate-appstore-slices/src/org.hao.slice-guard.plist",
           "destination": "patches/golden-gate-appstore-slices/src/org.hao.slice-guard.plist",
           "sha256": "a53b4de746ac7bde88014686e3490c3a46a19918171475d4028aded0313b0c4a",
@@ -3105,6 +3111,12 @@
           "source": "patches/golden-gate-av1-encoder-x86/edits/av1-encoder-info.json",
           "destination": "patches/golden-gate-av1-encoder-x86/edits/av1-encoder-info.json",
           "sha256": "5490565d8b4a4911a3567f8b6de488830b647211ef1e59d7504a73d6329b72c6",
+          "mode": "100644"
+        },
+        {
+          "source": "src/shims/corespotlight/component.json",
+          "destination": "patches/golden-gate-corespotlight-compat/build/component.json",
+          "sha256": "b7a4cbc82cf537e95fbb949105ef9c97fa2a010accdd5901f50f76d034152729",
           "mode": "100644"
         },
         {
@@ -3126,15 +3138,39 @@
           "mode": "100644"
         },
         {
+          "source": "src/shims/corespotlight/corespotlight_compat.m",
+          "destination": "patches/golden-gate-corespotlight-compat/src/corespotlight_compat.m",
+          "sha256": "cde52df9945a5a9ca5bfdb65d7ae6a4a3a1eb9d02dbe85ffd3f87c37308a8131",
+          "mode": "100644"
+        },
+        {
           "source": "patches/golden-gate-deep-sleep-off/src/local.hao.deep-sleep-off.plist",
           "destination": "patches/golden-gate-deep-sleep-off/src/local.hao.deep-sleep-off.plist",
           "sha256": "836ff8509f1c2512a5d8011fbfca2b0e7040067380b253dc5e5d633925482a35",
           "mode": "100644"
         },
         {
+          "source": "src/shims/hd4000-planes/hd4000_planes.m",
+          "destination": "patches/golden-gate-hd4000-planes/build/hd4000_planes.m",
+          "sha256": "3030c66cd852c08eedfa3123109fcdcf581ccb55b5594bbf30ea223a733b0547",
+          "mode": "100644"
+        },
+        {
           "source": "patches/golden-gate-hd4000-planes/edits/driver.json",
           "destination": "patches/golden-gate-hd4000-planes/edits/driver.json",
           "sha256": "66b134c5247d38ca625b551262b3bebfda0fde906c16c512eec7ced6c094dc51",
+          "mode": "100644"
+        },
+        {
+          "source": "src/shims/helloblur/compare.py",
+          "destination": "patches/golden-gate-hello/build/compare.py",
+          "sha256": "1649daad4f80c893457f9a4b321946fabfcbf467bb62f6ff5a2d3e82dc8b5567",
+          "mode": "100644"
+        },
+        {
+          "source": "src/shims/helloblur/hello_blurcache.m",
+          "destination": "patches/golden-gate-hello/build/src/hello_blurcache.m",
+          "sha256": "bfa78540caff14e85fbe0af0192605c883b5ea4dac44559608e1f57cb72267ce",
           "mode": "100644"
         },
         {
@@ -4014,9 +4050,33 @@
           "mode": "100644"
         },
         {
+          "source": "src/recovery/btpower/bt.entitlements",
+          "destination": "patches/rec-bluetooth-input/src/bt.entitlements",
+          "sha256": "c198ad13a9d274ae9112769e1857e5c8c65405c7fa1063ea2ca43fe99fb62433",
+          "mode": "100644"
+        },
+        {
+          "source": "src/recovery/btpower/btpower.c",
+          "destination": "patches/rec-bluetooth-input/src/btpower.c",
+          "sha256": "23ff265bafe788438247ec29157587c8098d52e8bac0f6c1d4d9b77c1db4af12",
+          "mode": "100644"
+        },
+        {
           "source": "patches/rec-bluetooth-input/src/local.btpower.plist",
           "destination": "patches/rec-bluetooth-input/src/local.btpower.plist",
           "sha256": "f3f3e40490a86ad37d715e9fa61459deb3e45b4c6593e5ca01caace3afb2d18d",
+          "mode": "100644"
+        },
+        {
+          "source": "src/recovery/brightkeys/brightkeys.entitlements",
+          "destination": "patches/rec-brightness-keys/src/brightkeys.entitlements",
+          "sha256": "66558fc2e1a39a15bf9e97e17f8ddc1d77391fff054bf01f1b348f2e269dc90e",
+          "mode": "100644"
+        },
+        {
+          "source": "src/recovery/brightkeys/brightkeys.m",
+          "destination": "patches/rec-brightness-keys/src/brightkeys.m",
+          "sha256": "e624139a26287dd3d90882edfec2c14fe6153389c47020e6fdfacc6ec1ee782a",
           "mode": "100644"
         },
         {
@@ -4029,6 +4089,18 @@
           "source": "patches/rec-display-ethernet/kexts.txt",
           "destination": "patches/rec-display-ethernet/kexts.txt",
           "sha256": "7d49576d1057093b171888275e5b5f9ced7dccbd53ecb88e5fbd8ebf0ccafdc3",
+          "mode": "100644"
+        },
+        {
+          "source": "src/recovery/language-list/lcfast.m",
+          "destination": "patches/rec-language-list/src/lcfast.m",
+          "sha256": "ab8e5c5cc0ff3b184ce7ccad58989d56016c3731f6edb2128ba330956badbd0a",
+          "mode": "100644"
+        },
+        {
+          "source": "src/recovery/language-list/lcwrap.c",
+          "destination": "patches/rec-language-list/src/lcwrap.c",
+          "sha256": "4109a8c8da0b0a476e392e10c980546f476412fb18b7e26fb9604965f6cd22c8",
           "mode": "100644"
         },
         {
@@ -4062,6 +4134,12 @@
           "mode": "100755"
         },
         {
+          "source": "src/recovery/bootguard/bootguard.c",
+          "destination": "patches/rec-startup-guard/src/bootguard.c",
+          "sha256": "f40085383b05e408a6bce450c57d34472738b4044a6b16d9344aeba6adb06f0f",
+          "mode": "100644"
+        },
+        {
           "source": "patches/rec-startup-guard/src/internal-esp",
           "destination": "patches/rec-startup-guard/src/internal-esp",
           "sha256": "782338104674c0e4df96654816c6b59b8cb7a5006741d87de6b14b73d9fe4f95",
@@ -4077,6 +4155,12 @@
           "source": "patches/rec-wifi-autojoin/src/local.wifijoin.plist",
           "destination": "patches/rec-wifi-autojoin/src/local.wifijoin.plist",
           "sha256": "4199378acd60e71b10499fb164c7e1a18e1ef35d719af76cf4263e584e521e87",
+          "mode": "100644"
+        },
+        {
+          "source": "src/recovery/wifijoin/wifijoin.m",
+          "destination": "patches/rec-wifi-autojoin/src/wifijoin.m",
+          "sha256": "c00253fb9b4e12455829d8463c808d29f63109ccc48e76c2140e13f876fe070e",
           "mode": "100644"
         },
         {
@@ -4203,6 +4287,18 @@
           "source": "pipeline/inputs/25G332/unpack",
           "destination": "pipeline/inputs/25G332/unpack",
           "sha256": "9413a8fb05676df61d4234bd3fe6092debf1784ce37dbe2ba3ff75714537891e",
+          "mode": "100644"
+        },
+        {
+          "source": "pipeline/inputs/25G342/installer",
+          "destination": "pipeline/inputs/25G342-tahoe/installer",
+          "sha256": "bc2801c24723603c909ca9f4a60edc2b5667ba3b37c326d9c7ceb24e427ccd7b",
+          "mode": "100644"
+        },
+        {
+          "source": "pipeline/inputs/25G342/kdk",
+          "destination": "pipeline/inputs/25G342-tahoe/kdk",
+          "sha256": "fed5e8a5c4857eac9c891874204b10e1c20d5449e2842c15c6b96e7045ff0a9a",
           "mode": "100644"
         },
         {
@@ -4860,6 +4956,12 @@
           "mode": "100644"
         },
         {
+          "source": "src/host-tools/ripatch/ripatch.c",
+          "destination": "pipeline/unpack/ripatch.c",
+          "sha256": "9b8807a75c753d7ad015b1121f3ee34707dda2b38c89e2c541030ec9595e8ec1",
+          "mode": "100644"
+        },
+        {
           "source": "pipeline/unpack/tccheck.py",
           "destination": "pipeline/unpack/tccheck.py",
           "sha256": "f8324d7b7e12657c0f71aba4a89f62938a8fdcd2a63be356b1dfab051316f769",
@@ -5070,6 +5172,12 @@
           "mode": "100644"
         },
         {
+          "source": "src/kernel/fixes/port_profile.py",
+          "destination": "tools/kernel-fixes/port_profile.py",
+          "sha256": "77598320af43711e0d08e6f7d493d130d01f0d42a9be01ff4a468e08f9eb04b4",
+          "mode": "100644"
+        },
+        {
           "source": "src/kernel/fixes/profiles/26A428/amfi-layout.json",
           "destination": "tools/kernel-fixes/profiles/26A428/amfi-layout.json",
           "sha256": "c58c82091b362043c3b56d177181b7ab571209c08ecd128246beb9759b7aa451",
@@ -5190,6 +5298,12 @@
           "mode": "100644"
         },
         {
+          "source": "src/kernel/foundation/pv_bootstrap.py",
+          "destination": "tools/kernel-foundation/pv_bootstrap.py",
+          "sha256": "492adf589f17b30d0aa73cea17996fdf2b7bf2edab4807f7e617e9978181375a",
+          "mode": "100644"
+        },
+        {
           "source": "src/kernel/foundation/src/bootstrap_pv_alias.S",
           "destination": "tools/kernel-foundation/src/bootstrap_pv_alias.S",
           "sha256": "b8e19f613e82e284be309360678f0f9261af15240e5afb6a761563b551d90d2f",
@@ -5229,6 +5343,12 @@
           "source": "src/kernel/foundation/src/sse_ops.def",
           "destination": "tools/kernel-foundation/src/sse_ops.def",
           "sha256": "cd8cf8a6d919f045436db2e33a1433211b3f20f1964e06ffae68bd205a7bbfeb",
+          "mode": "100644"
+        },
+        {
+          "source": "src/kernel/foundation/sse_codegen.py",
+          "destination": "tools/kernel-foundation/sse_codegen.py",
+          "sha256": "2a6b51ee54d06d839040d5e609d6c9a8828076108800d952799f9ca399875fa3",
           "mode": "100644"
         },
         {
@@ -6075,6 +6195,12 @@
           "source": "src/host-tools/oclp-hardware/profiles/mbp92.json",
           "destination": "tools/oclp-hardware/profiles/mbp92.json",
           "sha256": "c990cc29b12a73689916dbe606e4a60606270217a063b13b4016fd0722f6ad0d",
+          "mode": "100644"
+        },
+        {
+          "source": "third_party/patches/OpenCore-Legacy-Patcher/target.patch",
+          "destination": "tools/oclp-integration/target.patch",
+          "sha256": "1fb026669cabee39a716f7450b7a099c51bddb7d49b5e4d06d361360a613e1bd",
           "mode": "100644"
         },
         {

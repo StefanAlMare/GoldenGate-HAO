@@ -52,3 +52,9 @@ python3 pipeline/release-cut --dry-run pipeline/assemblies/mbp92-26B131.json --j
 ```
 
 The `in_checkout` release record carries the prepared file's repository, commit, upstream path and digest. Release-cut reads the manifest from Git HEAD and checks local bytes and mode and any explicit input lock digest. USB source staging copies only the verified prepared file entries alongside tracked source; it does not include the development tree cache. Prepare all file dependencies before building a USB package.
+
+## General cleanup closeout
+
+The [closeout inventory](UPSTREAM-CLEANUP.json) records the disposition of all 23 R2 lineage questions. The same `hao-overlay` preparation now restores 21 additional pinned source files and lock declarations. The XNU APSL notice stays tracked. The empty stock patch-set selector stays at its project path because the upstream zero-byte matches have different roles. Current cleanup exceptions carry their reasons in the inventory.
+
+The 62 inputs absent from the inherited MBP9,2 dry-run are recorded separately by release content class in the inventory. They refer to that run's local store, including vendor downloads and derived inputs. Golden Gate-owned recovery, physical evidence and reproducibility on MBP9,1 and Core 2 remain in [SOURCE-CLOSURE](../../golden-gate/source-closure/SOURCE-CLOSURE.json). [Security reporting responsibilities](../../SECURITY.md) distinguish this project and upstream HAO.
