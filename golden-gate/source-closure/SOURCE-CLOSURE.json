@@ -92,9 +92,9 @@
       "id": "SRC-03",
       "name": "Installed NTFS daemon and integration",
       "owner": "GOLDEN_GATE",
-      "status": "R3_EXTRACTED_COMPILE_AND_LAUNCHD_TEMPLATE_PUBLISHED_INSTALLED_READBACK_OPEN",
+      "status": "R3_HISTORICAL_READBACK_PREFIXES_PUBLISHED_EXACT_INSTALLED_IDENTITIES_OPEN",
       "published": "../build-e/r4-source/source/storage/ntfs/gg-ntfsd.c",
-      "recovery": "Exact source already public; extracted compile command and launchd template now published. Need only actual MBP9,1 installed plist readback/hash, installed ntfs-3g/macFUSE version/revision/variants and exact installed binary build/readback if available; Core2 Portfile already recovered. Historical pre-R3 daemon lineage is historical only.",
+      "recovery": "R3 source and extracted compile/launchd template are public. Historical installation and verification receipts report four installed digest prefixes. Offline generation matches the public launchd template byte for byte and the historical carrier Info.plist prefix. Full installed readback digests, the original compile receipt and exact MBP9,1 ntfs-3g/macFUSE dependency identities remain open. Core2 Portfile is separately recovered.",
       "current_source": "../build-e/r6e-source/export/data/ntfs-guard-r3/gg-ntfsd.c",
       "contract_audit": "recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json",
       "mbp91_r1_intake": {
@@ -102,7 +102,8 @@
         "launchd_template": "recovery-20261211-mbp91-r1/SRC-03-ntfs/com.goldengate.ntfsd.plist",
         "installed_plist_readback": false,
         "receipt": "recovery-20261211-mbp91-r1/INTAKE.json"
-      }
+      },
+      "historical_deployment_readback": "recovery-20261211-mbp91-r1/SRC-03-ntfs/R3-DEPLOYMENT-READBACK.json"
     },
     {
       "id": "SRC-04",
@@ -1805,9 +1806,9 @@
           "en": "NTFS integration",
           "ro": "Integrare NTFS"
         },
-        "required_file": "Installed MacPorts port identity and r3 deployment readback",
+        "required_file": "Exact installed MacPorts dependency identities, full R3 readback digests and original compiler receipt",
         "identity": "NTFS-DA-GUARD r3; NTFS-3G 2022.10.3 is reference",
-        "provenance": "R3/R6E source and MacPorts contract",
+        "provenance": "R3/R6E source, launchd template and verified historical R5 receipt extracts",
         "reason": {
           "en": "Bind daemon source and dependencies to installed binaries",
           "ro": "Leagă sursa daemonului și dependențele de binarele instalate"
@@ -1817,14 +1818,15 @@
           "ro": "Proveniența instalată și configurarea reproductibilă rămân deschise"
         },
         "recovery": {
-          "en": "Request local port metadata, launchd and carrier digests without device identifiers",
-          "ro": "Cere metadatele portului, launchd și hash-urile fără identificatori"
+          "en": "Recover installed port/package metadata, full launchd and carrier digests and the original compiler receipt",
+          "ro": "Recuperează metadatele porturilor și pachetelor instalate, amprentele complete launchd și carrier și bonul original de compilare"
         },
         "owner": "Chief Architect",
         "priority": "P1",
-        "state": "missing",
+        "state": "partial",
         "references": [
-          "golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json"
+          "golden-gate/source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json",
+          "golden-gate/source-closure/recovery-20261211-mbp91-r1/SRC-03-ntfs/R3-DEPLOYMENT-READBACK.json"
         ],
         "kind": "UNRECOVERED_PRODUCER_METADATA"
       },

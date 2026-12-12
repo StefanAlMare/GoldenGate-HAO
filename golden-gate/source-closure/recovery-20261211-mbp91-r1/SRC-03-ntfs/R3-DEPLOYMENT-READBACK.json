@@ -1,0 +1,83 @@
+{
+  "platform": "MBP9,1",
+  "stage": "Historical NTFS-DA-GUARD R3",
+  "historical_date": "2026-12-08",
+  "reported_system_build": "26B131",
+  "scope": "Sanitized facts from two historical receipts and offline generation of Golden Gate plist documents",
+  "intake": {
+    "source": "GG-MBP91-R5-DELTA / SRC-03",
+    "public_provenance_index": "../../../build-e/s8-source/RECONSTRUIRE/PROVENIENTA.tsv",
+    "verification": "Three SHA-256 matches against R5 SHA256SUMS.txt and the public provenance index. The delivered plist also matches the public template byte for byte.",
+    "historical_receipts": [
+      {
+        "file": "NTFS-GUARD-R3--instaleaza-20261208-211034.txt",
+        "sha256": "d3f7d3bc55f0c2b37593204e15906f2aed6d6d9fffe690d18809f2667c5ba709",
+        "result": {
+          "pass": 5,
+          "fail": 0,
+          "info": 5,
+          "not_verified": 0
+        },
+        "observations": [
+          "Golden Gate daemon and carrier installed",
+          "launchd service running",
+          "Historical journal records a read-write remount through macFUSE"
+        ]
+      },
+      {
+        "file": "NTFS-GUARD-R3--verifica-20261208-211356.txt",
+        "sha256": "c542ac8cbbb779ec767a76b70622cdf0f162282ee17ee86ed3726dbc002d6400",
+        "result": {
+          "pass": 3,
+          "fail": 2,
+          "info": 5,
+          "not_verified": 1
+        },
+        "observations": [
+          "Carrier present",
+          "Golden Gate daemon running",
+          "No fskitd U state observed",
+          "GPT and whole-disk image checks failed the script's completion criterion although hdiutil returned zero",
+          "Physical USB 4Kn media unverified"
+        ]
+      }
+    ]
+  },
+  "readback_sha256_prefixes": {
+    "gg-ntfsd": "b32050d42a294042",
+    "com.goldengate.ntfsd.plist": "3be3209aade7d6ec",
+    "ggntfs.fs/Contents/Info.plist": "f30f33ac27b63f11",
+    "ggntfs.fs/Contents/Resources/ggntfs.util": "aa07490e2de90ea5"
+  },
+  "offline_generation": {
+    "producer": "../../../build-e/r6e-source/export/data/ntfs-guard-r3/GG-NTFS-GUARD-R3.command",
+    "launchd": {
+      "public_template": "com.goldengate.ntfsd.plist",
+      "method": "Expand only the PLIST heredoc with the producer's LBL, BIN and LOG values, retaining its final newline.",
+      "sha256": "3be3209aade7d6ec988fc4cfa3708497a2bf068020f2f6ca506fbedb85be370b",
+      "result": "Byte-identical to public template and delivered plist, with reported installed prefix"
+    },
+    "carrier": {
+      "method": "With o=999, run only the mt function and XML-emitting block inside scrie_bundle, directing its output to a scratch file. End the block before the output redirection and omit installation and permission commands.",
+      "bytes": 2704,
+      "sha256": "f30f33ac27b63f11fe4fc4f08ca3703460ef4331430e49f5ded45bdc7ffe5226",
+      "result": "Parsed plist, five media types, all use FSProbeOrder 999 and autodiskmount false. SHA-256 matches the historical installed prefix."
+    }
+  },
+  "dependency_state": {
+    "observed": "One macFUSE entry loaded and executable ntfs-3g present.",
+    "reported_elsewhere": "Registry lists MacPorts ntfs-3g 2026.11.30 and macFUSE 5.5.0. The historical R3 receipts establish presence only.",
+    "required": "Exact installed ports and packages, revisions and variants where applicable, plus the dependency checksums."
+  },
+  "unresolved": [
+    "Full installed daemon, utility and plist readback digests",
+    "Original successful compiler receipt with compiler and SDK identities and signed artifact digests",
+    "Exact installed MacPorts and macFUSE dependency identities",
+    "Resolution of the two historical image test failures and qualification on physical USB 4Kn",
+    "Physical rollback receipt"
+  ],
+  "new_build": false,
+  "new_install": false,
+  "new_physical_qualification": false,
+  "new_rollback": false
+}

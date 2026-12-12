@@ -19,7 +19,7 @@ The [machine-readable source-closure register](SOURCE-CLOSURE.json) is a recover
 |---|---|---|
 | SRC-01 | Exact Metal framebuffer lowerer | Five historical source literals verified. The independent macOS build reproduced 50d01dad exactly. The historical execution receipt remains open. |
 | SRC-02 | Orientation definitions | Independent historical min/fam regeneration bit-identical: 2/2 unit and 2/2 definition digests, family matches published R4. ABI selection and physical receipts separate. |
-| SRC-03 | NTFS daemon and integration | R3 source and extracted compile/launchd template published. Actual installed readback and MBP MacPorts dependency identity open. |
+| SRC-03 | NTFS daemon and integration | R3 source and extracted compile/launchd template published. [Historical R3 deployment readback](recovery-20261211-mbp91-r1/SRC-03-ntfs/R3-DEPLOYMENT-READBACK.json) records four installed digest prefixes. Full digests, the original compiler receipt and exact MBP dependency identities remain open. |
 | SRC-04 | Native Intel Swift Build | Upstream 2d847030; 78bee270 is native service binary SHA-256 prefix. Historical C/D/E migrations and C-LD sources recovered; exact build/lock and specified raw receipts open. |
 | SRC-05 | Metal ABI and Cryptex | Common producer, Login ABI/SkyLight link-only and historical partial contract recovered. R7R6 HOLD unchanged. Complete common inputs and coherent rollback open. |
 | SRC-06 | Retained HAO identity | r5e–r5h ordered sources published; executor-reported r5g bit-identical. Independent build replay open. |

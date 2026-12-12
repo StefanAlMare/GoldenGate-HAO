@@ -19,7 +19,7 @@
 |---|---|---|
 | SRC-01 | Lowerer Metal exact | Cinci surse istorice verificate. Compilarea independentă macOS reproduce exact 50d01dad. Bonul execuției istorice rămâne restant. |
 | SRC-02 | Definiții de orientare | Regenerare istorică independentă min/fam bit-identică: 2/2 digesturi unități și 2/2 definiții, familia concordă cu R4 publicat. Selecția ABI și bonurile fizice distincte. |
-| SRC-03 | Daemon NTFS și integrare | Sursa R3 și șablonul compilare/launchd extras publicate. Readback efectiv și identitatea dependenței MacPorts MBP restante. |
+| SRC-03 | Daemon NTFS și integrare | Sursa R3 și șablonul compilare/launchd extras publicate. [Bonurile istorice R3](recovery-20261211-mbp91-r1/SRC-03-ntfs/R3-DEPLOYMENT-READBACK.json) consemnează patru prefixe SHA-256 instalate. Rămân de recuperat amprentele complete, bonul original de compilare și identitățile exacte ale dependențelor MBP. |
 | SRC-04 | Swift Build nativ Intel | Upstream 2d847030; 78bee270 este prefixul SHA-256 al binarului serviciului nativ. Migrările istorice C/D/E și sursele C-LD recuperate; build/lock exact și bonurile brute specificate restante. |
 | SRC-05 | Metal ABI și Cryptex | Producer comun, Login ABI/SkyLight link-only și contract istoric parțial recuperate. HOLD R7R6 neschimbat. Intrări comune complete și rollback coerent deschise. |
 | SRC-06 | Identitatea HAO | Surse ordonate r5e–r5h publicate; r5g bit-identic raportat de executant. Reconstruire independentă restantă. |
