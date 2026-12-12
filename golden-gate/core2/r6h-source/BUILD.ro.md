@@ -38,6 +38,8 @@ Toți cei trei arbori Git coincid cu originalele. Compilarea independentă și v
 
 Comparația statică a izolat diferențele la metadatele de depanare, UUID și semnătură. Toate secțiunile de cod și date măsurate coincid. [Comparația binară](C2-L6-BINARY-COMPARISON.json).
 
+[Bonul de construire recuperat](../../source-closure/recovery-20261212/EVIDENCE.json) identifică SDK-ul original 26.5, editorul de legături 1267.0, compilatorul consemnat într-un obiect original și toate cele 65 de intrări de legare. Legarea izolată din acele intrări a trecut verificarea semnăturii și a reprodus secțiunile mapate și datele link-edit verificate. UUID-ul, semnătura și digestul integral diferă încă.
+
 ## Compilare și verificare K1k
 
 Din rădăcina repository-ului, cu același SDK, Bash și Python 3:

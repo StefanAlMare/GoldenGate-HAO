@@ -38,6 +38,8 @@ All three trees matched. The independent build completed and passed signature ve
 
 Static comparison isolated differences to debug-object metadata, UUID and signature. All measured code and data sections match. [Binary comparison](C2-L6-BINARY-COMPARISON.json).
 
+The [recovered build record](../../source-closure/recovery-20261212/EVIDENCE.json) identifies the original SDK 26.5, linker 1267.0, compiler recorded in an original object and all 65 link inputs. An isolated relink from those inputs verified the signature and matched the mapped sections and checked link-edit payloads. Its UUID, signature and full digest still differ.
+
 ## Build and verify K1k
 
 From the repository root, with the same SDK, Bash and Python 3:

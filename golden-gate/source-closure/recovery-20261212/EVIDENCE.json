@@ -1,0 +1,505 @@
+{
+  "scope": "Source recovery and receipt provenance. No platform promotion or new physical qualification.",
+  "mbp91_r5i": {
+    "original_build_script": "GG-S9-Identitate.command",
+    "original_build_script_sha256": "f5b235f5ea3461e1d5eec0a2801299feeafe2b6fb18670634f76d95793068bc5",
+    "pass_receipt": "S9-Identitate-20261211-200738.txt",
+    "pass_receipt_sha256": "0b26bd7c8e186ac768387afd2587145c425d58818487830b553a29710b48c8b2",
+    "original_sdk_selector": "Last /Library/Developer/CommandLineTools/SDKs/MacOSX27*.sdk in ls output",
+    "original_clang_selector": [
+      "Executable GoldenGate-XCRUN-R1/toolchain/clang with its bin prepended to PATH",
+      "Fallback: xcrun --sdk macosx clang"
+    ],
+    "compile_flags": [
+      "-arch",
+      "x86_64",
+      "-isysroot",
+      "$SDK",
+      "-mmacosx-version-min=27.0",
+      "-march=x86-64-v2",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-parameter",
+      "-Wno-missing-field-initializers",
+      "-I",
+      "$S0/include"
+    ],
+    "object_order": [
+      "process_identity.o",
+      "oslog.o",
+      "native_bundle_identity.gg.o"
+    ],
+    "compile_local_include": "The per-variant build directory from which the translation units and headers are compiled",
+    "link_flags_before_objects": [
+      "-dynamiclib",
+      "-install_name",
+      "@rpath/libhao_identity.dylib",
+      "-Wl,-not_for_dyld_shared_cache"
+    ],
+    "link_flags_after_objects": [
+      "-lobjc",
+      "-Wl,-U,_hao_cli_routed_start_version"
+    ],
+    "signing": "codesign -s - -f",
+    "limit": "Recovered flags and selection logic. The PASS receipt does not identify which clang branch ran or a hash for the local wrapper."
+  },
+  "core2_r5h_ingress": {
+    "kit": "GG-C2-85-S4-R6H.sh",
+    "kit_sha256": "3503960c6da80d38e2e5ede72acff34ece9dfc1b7fd59dbaf5757e03022d9add",
+    "original_receipt": "r6hs4-85-20261211-024215.txt",
+    "original_receipt_sha256": "0949785acd94aa2d0cd69118edf8a43477bd0038d2db63f28b6bc1ad514343f2",
+    "pinned_input_sha256": "3e5e48fdf658ff134e52de8f18eb6a7ab10d96c0b7af69f4d9ce5df0bbda540a",
+    "install_readback_sha256_prefix": "3e5e48fdf658ff13",
+    "scope": "Core 2 R6H-S4 source kit pins the exact MBP9,1 S4 artifact digest. The apply receipt reads the same digest prefix after the write and in the resulting snapshot. The receipt exposes no full Core 2 artifact digest."
+  },
+  "core2_r8": {
+    "archive": "GG-C2-HANDOVER-R8.zip",
+    "archive_sha256": "36089a5723390f09287c57ecb252b3e7f07b260686a04818d85d743e47c573a4",
+    "root_manifest": {
+      "verified": 368,
+      "listed": 368
+    },
+    "nested_manifests": {
+      "AIR-I16": {
+        "verified": 16,
+        "listed": 16
+      },
+      "USB11-R1": {
+        "verified": 13,
+        "listed": 14,
+        "restricted_omitted_member": "familie-delta/dyld_shared_cache_x86_64.04"
+      }
+    },
+    "registry": {
+      "member": "GG-C2-PATCH-REGISTRY.json",
+      "sha256": "fe000cfc67337e23449e02118caec71f6e6beb8bfb7bc9813a30312014b236fe",
+      "revision": "R255",
+      "issue_count": 69,
+      "recipe_count": 39,
+      "active": 20,
+      "active_in_runtime": 4,
+      "active_recipe_ids": [
+        "GG-C2-PATCH-001",
+        "GG-C2-PATCH-002",
+        "GG-C2-PATCH-003",
+        "GG-C2-PATCH-004",
+        "GG-C2-PATCH-006",
+        "GG-C2-PATCH-007",
+        "GG-C2-PATCH-008",
+        "GG-C2-PATCH-009",
+        "GG-C2-PATCH-010",
+        "GG-C2-PATCH-011",
+        "GG-C2-PATCH-012",
+        "GG-C2-PATCH-013",
+        "GG-C2-PATCH-014",
+        "GG-C2-PATCH-018",
+        "GG-C2-PATCH-019",
+        "GG-C2-PATCH-023",
+        "GG-C2-PATCH-024",
+        "GG-C2-PATCH-025",
+        "GG-C2-PATCH-026",
+        "GG-C2-PATCH-027",
+        "GG-C2-PATCH-028",
+        "GG-C2-PATCH-031",
+        "GG-C2-PATCH-033",
+        "GG-C2-PATCH-034"
+      ],
+      "scope": "Manifest-verified successor. Identity of the first revision after R163 and audit of individual R255 claims remain open."
+    },
+    "c2_l6": {
+      "build_log": "R6H/build-c2l6.log",
+      "build_log_sha256": "b0d2b10a23013274de77b7fbde1477ec95773afae1953c9da868fb4f0efdaa37",
+      "source_tree": "7c4feaf0db761e2a6b25fefe6149b5fc2847857a",
+      "original_sha256": "5820094417644cd4643e08838885f001cfcbeb4b0d8d1c5b761e54f4d76693a7",
+      "original_clang_object_dw_at_producer": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "original_lc_build_version": {
+        "sdk": "26.5",
+        "minimum_macos": "26.0",
+        "linker": "1267.0"
+      },
+      "link_argv": [
+        "clang",
+        "-include",
+        "../../C2-01/shim/gg_c2_sdk26_shim.h",
+        "-arch",
+        "x86_64",
+        "-mmacosx-version-min=26.0",
+        "-march=penryn",
+        "-dynamiclib",
+        "-install_name",
+        "@rpath/libhao.dylib",
+        "-Wl,-oso_prefix,<original-source-root>/",
+        "-o",
+        "../build-c2l6/libhao.dylib",
+        "../build-c2l6/ffi_bridge.o",
+        "../build-c2l6/spawn_pref.o",
+        "../build-c2l6/companions.o",
+        "../build-c2l6/bridge.o",
+        "../build-c2l6/macho.o",
+        "../build-c2l6/code.o",
+        "../build-c2l6/libval.o",
+        "../build-c2l6/dsc.o",
+        "../build-c2l6/commpage.o",
+        "../build-c2l6/runtime.o",
+        "../build-c2l6/interpose.o",
+        "../build-c2l6/varsniff.o",
+        "../build-c2l6/vafmt.o",
+        "../build-c2l6/syscall.o",
+        "../build-c2l6/signals.o",
+        "../build-c2l6/objc.o",
+        "../build-c2l6/regvar.o",
+        "../build-c2l6/abi.o",
+        "../build-c2l6/blocks.o",
+        "../build-c2l6/fnslots.o",
+        "../build-c2l6/swiftmeta.o",
+        "../build-c2l6/swiftobjects.o",
+        "../build-c2l6/callbacks.o",
+        "../build-c2l6/gss.o",
+        "../build-c2l6/cxxstr.o",
+        "../build-c2l6/thunks.o",
+        "../build-c2l6/libm.o",
+        "../build-c2l6/vecsig.o",
+        "../build-c2l6/swift.o",
+        "../build-c2l6/swiftcc.o",
+        "../build-c2l6/jit.o",
+        "../build-c2l6/trust.o",
+        "../build-c2l6/idlist.o",
+        "../build-c2l6/guest_sig.o",
+        "../build-c2l6/main.o",
+        "../build-c2l6/unwind.o",
+        "../build-c2l6/swiftresult.o",
+        "../build-c2l6/swiftvalue.o",
+        "../build-c2l6/swiftschema.o",
+        "../build-c2l6/swiftcall.o",
+        "../build-c2l6/async_contract.o",
+        "../build-c2l6/valist_builder.o",
+        "../build-c2l6/metacount.o",
+        "../build-c2l6/leaf.o",
+        "../build-c2l6/swmd_runtime.o",
+        "../build-c2l6/swmd_admit.o",
+        "../build-c2l6/swmd_region.o",
+        "../build-c2l6/aot_mapped_vm.o",
+        "../build-c2l6/ioreg.o",
+        "../build-c2l6/ids.o",
+        "../build-c2l6/aot_use.o",
+        "../build-c2l6/hostcpu.o",
+        "../build-c2l6/defs.o",
+        "../build-c2l6/machthread.o",
+        "../build-c2l6/apilayout.o",
+        "../build-c2l6/swiftvalue/Recipe.o",
+        "../build-c2l6/swiftvalue/Enum.o",
+        "../build-c2l6/swiftvalue/Common.o",
+        "../build-c2l6/swiftvalue/Aggregate.o",
+        "../build-c2l6/swiftvalue/NativeLeaf.o",
+        "../build-c2l6/swiftvalue/Tables.o",
+        "../build-c2l6/swiftvalue/Facts.o",
+        "../build-c2l6/gg_c2_penryn.o",
+        "../build-c2l6/bridge_x86_64.o",
+        "../build-c2l6/libhaocore.a",
+        "-lobjc",
+        "-lffi"
+      ],
+      "link_inputs": [
+        {
+          "name": "ffi_bridge.o",
+          "sha256": "dc1438f54ed3cbb1d3ea09b6c941f7f3202619d3e56c46b05b9ba8dc61fd7dd0"
+        },
+        {
+          "name": "spawn_pref.o",
+          "sha256": "84f40ecc8dddc6f677c6a05231cef99712b4ed99beca5d0add71060eab532a68"
+        },
+        {
+          "name": "companions.o",
+          "sha256": "776fc7ffc3d2ba620cc13bf98e5e1392afbf4600fd30ce51cad1541942879529"
+        },
+        {
+          "name": "bridge.o",
+          "sha256": "3dea1c7ff26370f3fce86b057e2add5c304cacf20470e2cb71839c343ac90513"
+        },
+        {
+          "name": "macho.o",
+          "sha256": "7fff8c320405b7370227b6153b83079781bdb221ce85f4c3d5e8f77fd5079c41"
+        },
+        {
+          "name": "code.o",
+          "sha256": "496cfe2cb84296dd782c27a0e4aae1ce4c0c627bca636eaecdb70fa60f8cc5dc"
+        },
+        {
+          "name": "libval.o",
+          "sha256": "f2497f7b32d5a5925d920b313e3e37ef2fa9a741326a6eb89ed720ff9d9ce82b"
+        },
+        {
+          "name": "dsc.o",
+          "sha256": "9f70cac8765a3acff3796ecf52779a79cefc7b0d5284ed012ecfa766218ba16a"
+        },
+        {
+          "name": "commpage.o",
+          "sha256": "46cc52668ec3614508a289bc641d71df69d88dca0893dc41b60b8c5971b1fa5b"
+        },
+        {
+          "name": "runtime.o",
+          "sha256": "389a7c697aaaacb71b45196004f4956ab8e9141395d504aea87a301455073b57"
+        },
+        {
+          "name": "interpose.o",
+          "sha256": "b9dae3f223f693da7847d0b5cba318406d357749a7125e8e7de703cd81b1080e"
+        },
+        {
+          "name": "varsniff.o",
+          "sha256": "47625c32eb7f429c338170c881b44b462a39723af6a47f16d675df75a219399c"
+        },
+        {
+          "name": "vafmt.o",
+          "sha256": "c4e1515649168c75acb20b0c7b6e7420f3581c0ca643e70c12c2b5e81021846e"
+        },
+        {
+          "name": "syscall.o",
+          "sha256": "ad3339f3100829b6237ade64a905a5849c9e4d0640f68a05d4822fa428bba487"
+        },
+        {
+          "name": "signals.o",
+          "sha256": "0d559111da3f02958f9ea8e2ce8b7a8bd4da7c9f1f53baa606483b333797b1cc"
+        },
+        {
+          "name": "objc.o",
+          "sha256": "e58b4fc5d76a63b0afd5a02b83f229d2e2586a1f07f994b072d8244c273a2f84"
+        },
+        {
+          "name": "regvar.o",
+          "sha256": "d84ca3b74592123de3bebfecfeab067a201ff503adf3f6f9e5b2cb5ef24b3b32"
+        },
+        {
+          "name": "abi.o",
+          "sha256": "3a05db648a81be54e540bcdf2959cdd53715141088420ab6976182af86cc243e"
+        },
+        {
+          "name": "blocks.o",
+          "sha256": "335306b5d0ce60b9fa312909e8f743aeaf2847b8e857223989626b47c6691219"
+        },
+        {
+          "name": "fnslots.o",
+          "sha256": "f50e387bc4315efd7997c31111daec1f24ed480779e17f690a55c554363f7060"
+        },
+        {
+          "name": "swiftmeta.o",
+          "sha256": "27cc34ec67a7c21648ce375e0e8cc15a925a3c4b03a00d70559727b50d5facd6"
+        },
+        {
+          "name": "swiftobjects.o",
+          "sha256": "2c46eea8ab0bc07d7c948cd042bc7953c6b8f8fb5c3fb8811880d115753e47e3"
+        },
+        {
+          "name": "callbacks.o",
+          "sha256": "7ab6833749ef864b2550c9559abeb06ecbc7a46285d2a22e0a3275311111f439"
+        },
+        {
+          "name": "gss.o",
+          "sha256": "9f3a9b30f8ad96e0fd95ebb6ad756c9ff0459722128ddf8c72a391300bb09680"
+        },
+        {
+          "name": "cxxstr.o",
+          "sha256": "6d5203d4121743b9f14f6c0ef9b2e9abad839df394653601062350fd638ada49"
+        },
+        {
+          "name": "thunks.o",
+          "sha256": "11f636a7ebdffaffa325bdb96a3ae4717d58f894f11b50d999fd592c56e2128d"
+        },
+        {
+          "name": "libm.o",
+          "sha256": "24143a6f94099bc4e9cf6907eb776dbb0bc04a5df561900399d0526ac60c8684"
+        },
+        {
+          "name": "vecsig.o",
+          "sha256": "7e5bf6e1a871e1ec0dac10610acb067bc71bd188b9b0eca1214b40b49deaf60f"
+        },
+        {
+          "name": "swift.o",
+          "sha256": "a9674d33aa3b078611533c0bfd78ee01b435486c216f747c37121ccead94a7f9"
+        },
+        {
+          "name": "swiftcc.o",
+          "sha256": "2ee8e1e539d26a83656d22aa18130c1dd15c122897a584d610631cc72216f8b3"
+        },
+        {
+          "name": "jit.o",
+          "sha256": "999df2d9300ca363ffc382840cda2da6a7e8b8df1996e0175f8b477a6e0b7a09"
+        },
+        {
+          "name": "trust.o",
+          "sha256": "f781af644afd4e0c801a140f704c37eba4025e9ce1c1d57e062725bf62cf6bbe"
+        },
+        {
+          "name": "idlist.o",
+          "sha256": "9b2459b2ea4c94c77364d73d0db345f76d6959b07563bfa785fb74f5790d02c6"
+        },
+        {
+          "name": "guest_sig.o",
+          "sha256": "339ef38b131f0ae8905e244d613ad2f7762d7c19cdfb27d63f06966131802646"
+        },
+        {
+          "name": "main.o",
+          "sha256": "636d7db17005c7d8e719f9e9e08488a2c2725c5d2b4f00fbfbd925df65722b0d"
+        },
+        {
+          "name": "unwind.o",
+          "sha256": "2ff0ea1992cbead01f8bce749a81cb30afba52062a92ce37feb835b35f6276e7"
+        },
+        {
+          "name": "swiftresult.o",
+          "sha256": "3c35b5fa32c23462ba137f46ae0e5dbd44930b45a97e4a0f975c32097f4f5d38"
+        },
+        {
+          "name": "swiftvalue.o",
+          "sha256": "fdd74372be46717fd7e4d261698f82a3698e4f1c1815c0ced19ee9acdd310ac3"
+        },
+        {
+          "name": "swiftschema.o",
+          "sha256": "c841c8f305a61a2fc6c9e71d3d213e82698405496b310a036bf39102547ec3c8"
+        },
+        {
+          "name": "swiftcall.o",
+          "sha256": "553081b5861daf88763f10ed03aa2541e59a58c48e0b957bf20b7b0388c1beb2"
+        },
+        {
+          "name": "async_contract.o",
+          "sha256": "413aff8d24a7994edca3be89a941f34a809c391d5e06adb5c1a97deda52db103"
+        },
+        {
+          "name": "valist_builder.o",
+          "sha256": "a59f6615e9554425b6764782e303011bfad7ebd4a7708fe779d1398186794795"
+        },
+        {
+          "name": "metacount.o",
+          "sha256": "59d8a11a33ce7dc6b2e82e372583822c39645e39920e1011366c735e9f726ae4"
+        },
+        {
+          "name": "leaf.o",
+          "sha256": "99e73d0c75f35a3e92b0499131e33f7d33f779bbe7894aa4a0624351da4c6f60"
+        },
+        {
+          "name": "swmd_runtime.o",
+          "sha256": "401ce688c4f6c6b6ffcbde2d702579615c69e2f30e96a480fd23d699e5080969"
+        },
+        {
+          "name": "swmd_admit.o",
+          "sha256": "7b3297f032d884897361640a7515ec7f41807310289b957feb9f49c6b610ae01"
+        },
+        {
+          "name": "swmd_region.o",
+          "sha256": "031d6117d2a7bdf2ea27950c741e598d44e37a3f42df8548b5980d7ebff2bc3d"
+        },
+        {
+          "name": "aot_mapped_vm.o",
+          "sha256": "9571a2201cb800a7ce27de3a2b628e4ae905359b775b2cd95ebd065151d94243"
+        },
+        {
+          "name": "ioreg.o",
+          "sha256": "5e94309692a0cc00919f2b66aeaaa4b88f54603c2f9c862b7abfb4834b44c386"
+        },
+        {
+          "name": "ids.o",
+          "sha256": "af1966a224f3c1d69437f72875d0430ca8e31b34e237f7f83e9ad2e0781db427"
+        },
+        {
+          "name": "aot_use.o",
+          "sha256": "e4f065c10c566488f9885dd27f2dc14a20e1ac049a3d19a849f85db5474d1ee7"
+        },
+        {
+          "name": "hostcpu.o",
+          "sha256": "4d9ba57b966a1a95b1f54f986999bc1ba0994ae8801ab624b67eda3d539da604"
+        },
+        {
+          "name": "defs.o",
+          "sha256": "e2c5e3e5faa3cc7df594532ce069438aaca10370dba617d00d5c275123dc6d2e"
+        },
+        {
+          "name": "machthread.o",
+          "sha256": "b09a581cf8a68663f6716d8a65b2ca67ce8242d7bee011021ba1e25a1b03198a"
+        },
+        {
+          "name": "apilayout.o",
+          "sha256": "cc8453da4dfcd2529692313e4998833797ab2c95ae52712555e7215660e76f4c"
+        },
+        {
+          "name": "swiftvalue/Recipe.o",
+          "sha256": "ee8e2561adc3d3c5f62a236d8a687f1d88e514d58a9f3399f78a1f1ec303af60"
+        },
+        {
+          "name": "swiftvalue/Enum.o",
+          "sha256": "9ab5e93c807fdc01fafaddf7beb83ac8aa2749474529a5967fa87b1e45891bb3"
+        },
+        {
+          "name": "swiftvalue/Common.o",
+          "sha256": "e58a6c31752e37bf09549b2931a6d80488d51bf33ae64aba306636aa4e7f1e97"
+        },
+        {
+          "name": "swiftvalue/Aggregate.o",
+          "sha256": "0f0fcc897f7814dc26865f85a22837cf6d467af52ed2c107a5bcd2d315aa20f4"
+        },
+        {
+          "name": "swiftvalue/NativeLeaf.o",
+          "sha256": "d4f0d5b6599a47658d9966144ed4907ff9dc357d99915e68cd0df29596e70cd1"
+        },
+        {
+          "name": "swiftvalue/Tables.o",
+          "sha256": "8c1f51da9f5dd27e58beee204fada2b887d4ad2c5e67ca341862a5315fc7fab2"
+        },
+        {
+          "name": "swiftvalue/Facts.o",
+          "sha256": "e99cca9f4308de5986ec36ad836a5a57f91f4c86a5a4d50a1976c64d310b9c34"
+        },
+        {
+          "name": "gg_c2_penryn.o",
+          "sha256": "dda1a67c6578f2bd61d013655d709735515c596b4018893953fbfc5ff82b9e74"
+        },
+        {
+          "name": "bridge_x86_64.o",
+          "sha256": "bb28b3db8b20f3901cfb854d9f6f45f928487471f36677841e9f978229ab5f55"
+        },
+        {
+          "name": "libhaocore.a",
+          "sha256": "f7d066ad6f431a80e77346785892bca94b94ff423f40cdf50118478f5d4eaa36"
+        }
+      ],
+      "static_relink": {
+        "inputs_matched_to_local_originals": 65,
+        "strict_signature_verified": true,
+        "sha256": "a0c599196d4ec76f046e6aaacbbfa437d560c8c11f7a60cd3e13755ca5f8d420",
+        "exact_match": false,
+        "matching": "All 14 mapped sections and four link-edit payloads checked match. The comparison did not compare every symbol-table record.",
+        "differences_observed": [
+          "UUID",
+          "signature"
+        ],
+        "scope": "Relink from original archived inputs. No rebuilt binary was loaded."
+      }
+    }
+  },
+  "mbp91_i01": {
+    "historical_payload_manifest": "golden-gate/core2/archive/source-review/R4-closure/xcrun/payload-manifest.json",
+    "payload_manifest_sha256": "f581d21fcac26dc3ceb3c580cad7e51e208bf24c361c635e2655d7c96584caba",
+    "files_matching_payload_manifest_and_s10_carried_reference": {
+      "trusted-cdhashes": "35c64c465537c73fbd9ec6fdd3b0ed04505531b27fd3a97b842094b8a72b6350",
+      "stub-identities": "0381ea87f1109845a9ae3e48be8ae398742a1081f69af99933537e91422c0c3f"
+    },
+    "historical_payload_constructor": "golden-gate/core2/archive/source-review/R4-closure-r2/02-XCRUN/GG-XCRUN-Payload-R1.sh",
+    "producer": "Historical constructor merges previous lists with outputs of hao-trust-list. Previous lists, exact historical producer checkout and input inventory remain open.",
+    "install_json": {
+      "historical_payload_installer_sha256": "1645386069d3ef173c661adcb33ec02c50b833014ce30d1b4154a2a6e22c7c2e",
+      "upstream_identical_at": "https://github.com/lythka/hao-runtime/blob/f3abab48c2a6022c2bd1a24aede6ba42fdb7076e/tools/hao-install.py",
+      "s10_carried_reference_sha256": "668d17cd5328cbfeb4d95469c210258cbb8062dd3cc77dc09f8d98293b5fea67",
+      "limit": "Historical payload installer matches upstream. Generation of this exact installed S10 JSON has not been traced.",
+      "upstream_git_blob": "4ed93dce9328dd9259f024a2024e6bca12860031"
+    }
+  },
+  "searched_scope": {
+    "local": "Accessible paths under Desktop, Downloads, ChatGPT and Codex workspaces and Claude project/session work directories, targeted local Git history, and ZIP/TAR members including bounded nested archives.",
+    "archive_limits": "Read-only enumeration. Permission-denied folders, unreadable packages and unmounted disk images are outside verified coverage.",
+    "nas": "Targeted names, manifests and ZIP indexes accessible through the TrueNAS ChatGPT-Inbox reader.",
+    "pending_originals": [
+      "S9 Delta R1 SHA-256 prefix 06313ab5",
+      "S9 patch register SHA-256 prefix 27f66542"
+    ]
+  }
+}

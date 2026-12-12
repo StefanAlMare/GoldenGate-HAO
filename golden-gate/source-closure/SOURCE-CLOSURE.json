@@ -974,9 +974,9 @@
           "en": "Native identity r5i",
           "ro": "Identitate nativă r5i"
         },
-        "required_file": "Exact original identity build invocation and GoldenGate-XCRUN-R1 selection or wrapper fingerprint",
+        "required_file": "Selected clang branch or original wrapper fingerprint and exact binary replay",
         "identity": "r5i 68cacc08; original LC_BUILD_VERSION SDK 27.2, minos 27.0, LD 27106.1",
-        "provenance": "Original r5h/r5i Mach-O, S4/S9 receipts and separate R24 clang-2100.4.1.1 observation",
+        "provenance": "Original S9 constructor and matching PASS receipt recovered, including compiler flags and ordered link inputs",
         "reason": {
           "en": "Bind the official toolchain to the exact original wrapper invocation",
           "ro": "Leagă toolchain-ul oficial de invocarea exactă a wrapperului original"
@@ -986,14 +986,15 @@
           "ro": "SDK-ul oficial este disponibil; reproducerea binară identică r5i rămâne deschisă"
         },
         "recovery": {
-          "en": "Obtain the SDK from Apple; ask for original wrapper source/hash or evidence it was unused",
-          "ro": "Obține SDK-ul de la Apple; cere sursa/hash-ul wrapperului ori dovada că nu a fost folosit"
+          "en": "Recover the executed clang identity or wrapper fingerprint and replay with the authorized SDK pin",
+          "ro": "Recuperează identitatea compilatorului executat sau amprenta wrapperului și repetă compilarea cu SDK-ul autorizat"
         },
         "owner": "Chief Architect",
         "priority": "P0",
         "state": "missing",
         "references": [
-          "golden-gate/build-e/s9-source/evidence/IDENTITY-BUILD.json"
+          "golden-gate/build-e/s9-source/evidence/IDENTITY-BUILD.json",
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
         ],
         "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
@@ -1004,27 +1005,28 @@
           "en": "Native identity r5h",
           "ro": "Identitate nativă r5h"
         },
-        "required_file": "Core 2 r5h ingress/readback and exact wrapper/producer metadata",
+        "required_file": "Full Core 2 destination digest and executed original wrapper identity",
         "identity": "r5h 3e5e48fd; original LC_BUILD_VERSION SDK 27.2, minos 27.0, LD 27106.1",
-        "provenance": "S4 and S9 identity receipts; Core 2 R6H transaction prefix",
+        "provenance": "Core 2 R6H-S4 kit pins the exact S4 r5h SHA-256, with matching 16-hex destination and snapshot readbacks",
         "reason": {
           "en": "The S4 artifact matches the Core 2 prefix; complete producer/transfer readback is needed",
           "ro": "Artefactul S4 corespunde prefixului Core 2; trebuie proveniența integrală a producerii și transferului"
         },
         "impact": {
-          "en": "Original recipe recovered and comparative build passes; exact Core 2 lineage and binary replay are open",
-          "ro": "Rețeta a fost recuperată și compilarea comparativă trece; filiația Core 2 și reproducerea identică rămân deschise"
+          "en": "Ingress and prefix readback are evidenced. Full destination hash and exact binary replay remain open",
+          "ro": "Traseul de intrare și prefixul recitit sunt documentate. Digestul complet la destinație și reproducerea identică rămân deschise"
         },
         "recovery": {
-          "en": "Verify Core 2 full digest and transfer; compare wrapper and compiler identification with S4 and official Apple inputs",
-          "ro": "Verifică digestul integral și transferul Core 2; compară wrapperul și compilatorul cu S4 și intrările oficiale Apple"
+          "en": "Obtain full Core 2 digest from the designated historical readback, and bind the selected wrapper to the installed build",
+          "ro": "Obține digestul complet Core 2 din bonul istoric desemnat și leagă wrapperul selectat de compilarea instalată"
         },
         "owner": "Installer Core2",
         "priority": "P0",
         "state": "missing",
         "references": [
           "golden-gate/build-e/s9-source/evidence/IDENTITY-BUILD.json",
-          "golden-gate/core2/r6h-source/READBACK.json"
+          "golden-gate/core2/r6h-source/READBACK.json",
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
         ],
         "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
@@ -1305,9 +1307,9 @@
           "en": "Exact installed C2-L6 artifact",
           "ro": "Artefactul C2-L6 instalat exact"
         },
-        "required_file": "Original linker environment and reproducible debug-object-name mapping",
+        "required_file": "Byte-exact relink, including debug-object metadata, UUID and signature",
         "identity": "installed 58200944; audited rebuild 92c69c41",
-        "provenance": "R6H build log, exact source replay and binary metadata audit",
+        "provenance": "Manifest-verified R8 build log and 65 original link operands, original SDK 26.5 and linker 1267.0",
         "reason": {
           "en": "Object debug names, UUID and signature differ",
           "ro": "Numele obiectelor de depanare, UUID-ul și semnătura diferă"
@@ -1317,14 +1319,15 @@
           "ro": "Codul, datele și exporturile coincid; digestul instalat diferă"
         },
         "recovery": {
-          "en": "Request sanitized provenance and verify isolated repeat without embedding private object paths",
-          "ro": "Cere proveniența redactată și verifică recompilarea fără a distribui căile private"
+          "en": "Compare debug-object records in the authorized local archive against the isolated relink",
+          "ro": "Compară înregistrările obiectelor de depanare din arhiva locală autorizată cu rezultatul legării izolate"
         },
         "owner": "Installer Core2",
         "priority": "P0",
         "state": "missing",
         "references": [
-          "golden-gate/core2/r6h-source/C2-L6-BINARY-COMPARISON.json"
+          "golden-gate/core2/r6h-source/C2-L6-BINARY-COMPARISON.json",
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
         ],
         "kind": "UNRECOVERED_PRODUCER_METADATA"
       },
@@ -1365,26 +1368,27 @@
           "en": "Current recipe ledger",
           "ro": "Registrul curent al rețetelor"
         },
-        "required_file": "First canonical full registry after R163, filename not recorded",
+        "required_file": "First full revision after R163 or evidence that R255 is the first surviving successor",
         "identity": "R163 historical 23/30",
-        "provenance": "R163 and separate R6H receipts",
+        "provenance": "Core 2 R8 includes manifest-verified R255. Its 69 issues and 39 recipes include 24 marked active or active in runtime",
         "reason": {
           "en": "Bind new C2-L6/K1k records to stable IDs",
           "ro": "Leagă C2-L6/K1k de ID-urile stabile"
         },
         "impact": {
-          "en": "Current active total cannot be recalculated",
-          "ro": "Totalul activ curent nu poate fi recalculat"
+          "en": "A later original register survives. R255 counts describe that register only",
+          "ro": "Un registru original ulterior este disponibil. Numărătorile R255 descriu acel registru"
         },
         "recovery": {
-          "en": "Request latest original ledger and compare per-ID statuses",
-          "ro": "Cere ultimul registru original și compară stările per ID"
+          "en": "Locate intermediate revisions and audit R255 claims independently through the designated Core 2 handover",
+          "ro": "Localizează reviziile intermediare și auditează independent afirmațiile R255 prin predarea Core 2 desemnată"
         },
         "owner": "Installer Core2",
         "priority": "P1",
         "state": "missing",
         "references": [
-          "golden-gate/core2/CURRENT-STATUS.json"
+          "golden-gate/core2/CURRENT-STATUS.json",
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
         ],
         "kind": "MISSING_PROJECT_MATERIAL"
       },
@@ -1545,26 +1549,27 @@
           "en": "Installer identity inputs",
           "ro": "Intrări de identitate instalator"
         },
-        "required_file": "stub-identities producer, version and pinned inputs",
-        "identity": "S10 installed manifest; generator not established",
-        "provenance": "S10 handover and Install/Update/Repair contract",
+        "required_file": "Original predecessor list, exact hao-trust-list version and pinned inputs for stub-identities",
+        "identity": "0381ea87f1109845a9ae3e48be8ae398742a1081f69af99933537e91422c0c3f",
+        "provenance": "Historical XCRUN payload file and manifest match the S10 carried SHA-256",
         "reason": {
           "en": "Rebuild trusted input per target and revision",
           "ro": "Reconstruiește intrarea verificată pe țintă și revizie"
         },
         "impact": {
-          "en": "Offline lifecycle input incomplete",
-          "ro": "Intrarea offline a fluxului rămâne incompletă"
+          "en": "Exact bytes recovered in the historical payload. End-to-end generation remains open",
+          "ro": "Octeții exacți au fost recuperați din pachetul istoric. Generarea completă rămâne deschisă"
         },
         "recovery": {
-          "en": "Retrieve original producer and sanitized input/output metadata from designated common-material sender",
-          "ro": "Recuperează producătorul și metadatele prin expeditorul comun desemnat"
+          "en": "Bind the historical constructor and recovered output to the exact predecessor inputs and verify isolated generation",
+          "ro": "Leagă constructorul istoric și rezultatul recuperat de intrările predecesoare exacte și verifică generarea izolată"
         },
         "owner": "Chief Architect",
         "priority": "P2",
         "state": "missing",
         "references": [
-          "golden-gate/installer/README.md"
+          "golden-gate/installer/README.md",
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
         ],
         "kind": "MISSING_PROJECT_MATERIAL"
       },
@@ -1575,26 +1580,27 @@
           "en": "Installer trust metadata",
           "ro": "Metadate de încredere instalator"
         },
-        "required_file": "trusted-cdhashes authorized producer, version and pinned evidence",
-        "identity": "S10 installed manifest; generator not established",
-        "provenance": "S10 handover and Install/Update/Repair contract",
+        "required_file": "Original predecessor list, exact hao-trust-list version and pinned inputs for trusted-cdhashes",
+        "identity": "35c64c465537c73fbd9ec6fdd3b0ed04505531b27fd3a97b842094b8a72b6350",
+        "provenance": "Historical XCRUN payload file and manifest match the S10 carried SHA-256",
         "reason": {
           "en": "Establish original signed provenance and ordering",
           "ro": "Stabilește proveniența semnată și ordinea originală"
         },
         "impact": {
-          "en": "Lifecycle reproducibility open",
-          "ro": "Reproducerea fluxului rămâne deschisă"
+          "en": "Exact bytes recovered in the historical payload. End-to-end generation remains open",
+          "ro": "Octeții exacți au fost recuperați din pachetul istoric. Generarea completă rămâne deschisă"
         },
         "recovery": {
-          "en": "Request producer provenance and authorized verification receipts, excluding private trust material",
-          "ro": "Cere proveniența producătorului și bonurile autorizate, fără material privat"
+          "en": "Bind the historical constructor and recovered output to the exact predecessor inputs and verify isolated generation",
+          "ro": "Leagă constructorul istoric și rezultatul recuperat de intrările predecesoare exacte și verifică generarea izolată"
         },
         "owner": "Chief Architect",
         "priority": "P2",
         "state": "missing",
         "references": [
-          "golden-gate/installer/README.md"
+          "golden-gate/installer/README.md",
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
         ],
         "kind": "MISSING_PROJECT_MATERIAL"
       },
@@ -1605,9 +1611,9 @@
           "en": "Installed lifecycle ledger",
           "ro": "Registrul fluxului instalat"
         },
-        "required_file": "install.json actual producer, schema and generation command",
+        "required_file": "Exact S10 install.json, invocation and pinned payload/state inputs",
         "identity": "The public fixture is test input only",
-        "provenance": "Install/Update/Repair contract",
+        "provenance": "The recovered XCRUN payload installer is byte-identical to pinned HAO upstream f3abab48",
         "reason": {
           "en": "Recover the production manifest contract",
           "ro": "Recuperează contractul manifestului de producție"
@@ -1617,14 +1623,15 @@
           "ro": "Fixture-ul nu permite reconstruirea instalării consemnate"
         },
         "recovery": {
-          "en": "Request sanitized generation provenance and evidence for each lifecycle route",
-          "ro": "Cere proveniența redactată și probele pe fiecare flux"
+          "en": "Locate a sanitized exact-digest S10 receipt and bind it to the installer and inputs",
+          "ro": "Localizează un bon S10 redactat cu digest exact și leagă-l de instalator și de intrări"
         },
         "owner": "Chief Architect",
         "priority": "P2",
         "state": "missing",
         "references": [
-          "golden-gate/installer/README.md"
+          "golden-gate/installer/README.md",
+          "golden-gate/source-closure/recovery-20261212/EVIDENCE.json"
         ],
         "kind": "MISSING_PROJECT_MATERIAL"
       },
