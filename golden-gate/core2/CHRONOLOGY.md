@@ -1,5 +1,7 @@
 # Core 2 chronology
 
+**Current installed reference — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 records scoped physical results. Full R2 acceptance remains open. [R9 status, evidence and build](r9-source/STATUS.md).
+
 Times are Romanian local time (EET). Events and statuses follow Claude R3/R2 and the owner confirmation; test execution is distinct from system acceptance.
 
 | Date/time | Stage | Result |

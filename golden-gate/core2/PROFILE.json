@@ -66,8 +66,8 @@
     },
     "not_full_golden_acceptance": true
   },
-  "registry_revision": "R163",
-  "hardware_profile_revision": "R6.3 reported R7; later private registry does not establish a newer physical profile",
+  "registry_revision": "R318",
+  "hardware_profile_revision": "R6.13",
   "automatic_activation": false,
   "deployable": false,
   "source_closure_complete": false,
@@ -137,5 +137,28 @@
     "temporary_diagnostic": "K1k-d4",
     "weather_minimap": "OPEN",
     "dyn": "BOOT_DEMONSTRATED_THEN_WITHDRAWN"
-  }
+  },
+  "current_installed_reference": {
+    "checkpoint": "C2N-B + R2",
+    "golden_build": "26B131",
+    "snapshot_prefix": "5F1B9AA3",
+    "cryptex_prefix": "415cc752",
+    "status": "INSTALLED_FUNCTIONAL_REFERENCE_SCOPED",
+    "full_acceptance": "OPEN",
+    "automatic_activation": false,
+    "deployable": false,
+    "register": "R318",
+    "hardware_profile": "R6.13",
+    "references": {
+      "status_en": "golden-gate/core2/r9-source/STATUS.md",
+      "status_ro": "golden-gate/core2/r9-source/STATUS.ro.md",
+      "registry": "golden-gate/core2/r9-source/R318-PUBLIC-STATE.json",
+      "profile": "golden-gate/core2/r9-source/R6.13-PROFILE.json",
+      "evidence": "golden-gate/core2/r9-source/EVIDENCE.json",
+      "build": "golden-gate/core2/r9-source/BUILD.md"
+    },
+    "historical_layout": "Earlier R6H, C2N-A and pre-R2 C2N-B checkpoints have independent evidence and are not the current installed state."
+  },
+  "historical_profile_revision": "R6.3 reported R7; later private registry does not establish a newer physical profile",
+  "historical_registry_revision": "R163"
 }

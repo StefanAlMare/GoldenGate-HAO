@@ -1,0 +1,888 @@
+{
+  "revision": "R318",
+  "original_sha256": "3caefc29a4ca7c760dceaa949efeccd8d7f696c0502a1c2d1f925cdee948ffb2",
+  "delta_base": "R271",
+  "projection_scope": "All issue, recipe, candidate and probe IDs retained. Historic status details and private observations remain in the source register; current R318 dispositions are projected separately.",
+  "counts": {
+    "issues": 84,
+    "recipe_rows": 41,
+    "historical_recipe_rows_with_source_counted_flag": 21,
+    "candidate_rows": 5,
+    "probe_rows": 137,
+    "verified_delta_list_entries": 85
+  },
+  "delta_list_sections": {
+    "probleme": {
+      "added": 14,
+      "changed": 1
+    },
+    "retete": {
+      "added": 1,
+      "changed": 5
+    },
+    "patch_candidati": {
+      "added": 4,
+      "changed": 0
+    },
+    "probe": {
+      "added": 24,
+      "changed": 1
+    },
+    "decizii_alex": {
+      "added": 15,
+      "changed": 1
+    },
+    "mandate": {
+      "added": 1,
+      "changed": 0
+    },
+    "studii": {
+      "added": 2,
+      "changed": 0
+    },
+    "reparatii_unelte": {
+      "added": 14,
+      "changed": 0
+    },
+    "backlog_consolidare": {
+      "added": 1,
+      "changed": 0
+    },
+    "exporturi": {
+      "added": 1,
+      "changed": 0
+    }
+  },
+  "issues": [
+    {
+      "id": "GG-C2-ISS-001",
+      "title": "Poarta CPU HAO refuză Penryn",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-002",
+      "title": "JIT emite CRC32 (SSE4.2)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-003",
+      "title": "JIT emite PCMPGTQ (SSE4.2)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-004",
+      "title": "Atomicitate 16 B prin movdqa fără garanție pe Penryn",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-005",
+      "title": "Cache-urile AOT nu înregistrează baza x86-64-v2",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-006",
+      "title": "libhao compilat cu -march=x86-64-v2",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-007",
+      "title": "Componentele native Build E (libhao_identity, GG-METAL-KEPLER) compilate v2",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-008",
+      "title": "SDK macOS 27 nelegabil pe Intel (tbd fără x86_64)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-009",
+      "title": "Colectorul R1 a lăsat rapoarte .ips pe țintă",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-010",
+      "title": "Reutilizarea reparațiilor Kepler R4 pe GK110B",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-011",
+      "title": "Donor Golden 25G342 vs Tahoe P5Q 25G422",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-012",
+      "title": "Kernel Darwin 27 / KC / HaoExec pe Penryn",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-013",
+      "title": "LDXP pe pagină read-only sub cmpxchg16b",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-014",
+      "title": "Defect latent P1: LDP/LDXP aliniat din memorie read-only cade sub cmpxchg16b",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-015",
+      "title": "Riscuri reziduale ale citirii 16 B pe Penryn",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-016",
+      "title": "Performanța JIT Penryn: perechile X (LDP/STP) prin helper",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-017",
+      "title": "Garda Penryn era punctuală (P2): marcaj pe pcmpgtq + refuz CRC32 într-un singur translator",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-018",
+      "title": "Testul upstream tests/aot/cpu_profile.c afirmă că CRC32C nu merge niciodată la helper",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-019",
+      "title": "Performanță: lowering-urile care folosesc pcmpgtq merg integral la interpretor pe Penryn",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-020",
+      "title": "Un test upstream (tests/host/jitlock.c, verificarea sigs) oprește intenționat un proces copil cu SIGABRT",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-021",
+      "title": "Statisticile Penryn (HAO_GG_C2_STATS) citeau mediul cu getenv, în afara instantaneului de pornire",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-022",
+      "title": "Cod compilat fără HAO_PROFILE_PENRYN și legat de libhao Penryn ar dimensiona xbuf fără câmpul need",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-023",
+      "title": "Calea temporară a probelor nu era canonică (TMPDIR se termină cu „/”, deci „//”)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-024",
+      "title": "Suita upstream AOT, cazul E3e (program setgid): pică pe iMac în laborator",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-025",
+      "title": "Două cazuri upstream ObjC pică pe iMac și cu runtime-ul upstream Ivy (nu țin de Penryn)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-026",
+      "title": "P6 pe P5Q 41/42: objcmeta linia 137 diferită; eroarea era în referința de pe iMac, nu pe Core 2",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-027",
+      "title": "Performanță (opțional): perechile pe SP rămân cu lock cmpxchg16b",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-028",
+      "title": null,
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-029",
+      "title": "Instalatorul complet Tahoe 26.7.4 (25G429) nu e publicat de Apple",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-030",
+      "title": "Un singur EFI pornește Tahoe și Golden: boot-args Golden (amfi_get_out_of_my_way=1, amfi_force_policy=8, auxKCAtBoot=false) sunt globale",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-031",
+      "title": "Kextul AppleFSCompressionTypeZlib din Golden 26B131 (a837f207) conține instrucțiuni AVX (ymm)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-032",
+      "title": "Verificarea post-instalare a comparat EFI-ul în două formate (fișiere vs partiție), după ce asr l-a demontat",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-033",
+      "title": null,
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-034",
+      "title": "Golden pe P5Q nu desenează login-ul: procesele non-root (iconservicesd, hidd, softwareupdated, nsurlsessiond, secinitd, appleh13camerad; probabil și WindowServer) mor la lansare: dyld 'Library not loaded: /usr/lib/hao/libhao.dylib (errno=13)'",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-035",
+      "title": "Golden pe P5Q: WindowServer cade la crearea dispozitivului Metal: -[_MTLFunctionInternal layouts] unrecognized selector în GeForceMTLDriver (CoreDisplay::CreateMetalDevice)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-036",
+      "title": "Golden pe P5Q: WindowServer oprit de watchdog (40 s fără checkin pe firul principal) cât așteaptă compilatorul Metal NVIDIA; buclă sigla+bară / verbose, fără repornire",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-037",
+      "title": "Golden pe P5Q: Wi-Fi nefuncțional (iconița cu bare tăiate); placa Fenvi BCM94360 14e4:43a0 în spatele punții 1E.0 → PLX PEX8112",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-038",
+      "title": "E0 CORE2 nu conține rezolvările MBP91 pentru sistemele de fișiere: exFAT/FAT (F-R1), NTFS read-write (gg-ntfsd r3 + ntfs-3g + macFUSE), garda NTFS (ggntfs.fs)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-039",
+      "title": "JIT JavaScriptCore emite AVX pe Penryn (fără AVX) → SIGILL",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-040",
+      "title": "Golden pe P5Q lent: lucru de primă pornire + bucle de crash",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-041",
+      "title": "Safari cade la deschiderea Configurărilor: MTLReportFailure în +[MTLLoader sliceIDForDevice:] la încărcarea unei arhive Metal (RenderBox CustomShader)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-042",
+      "title": "Terminal se blochează la pornire (cursor rotativ)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-043",
+      "title": "Golden pe P5Q fără unelte de dezvoltare (Xcode, CLT, MacPorts); necesare pentru ntfs-3g și lucrul local",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-044",
+      "title": "Aplicații doar-arm64 cu semnul interzis în Finder/LaunchServices (Xcode-27.2, unelte) pe P5Q",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-045",
+      "title": "xcrun/clang din CLT nu pornesc în Golden pe P5Q: /usr/bin/xcrun (x86_64) nu poate încărca libxcrun.dylib (doar arm64,arm64e)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-046",
+      "title": "dyld x86_64 scrie „open() failed due to 2” la fiecare proces",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-047",
+      "title": "Open Core Configurator (și probabil Terminal) se blochează la prima deschidere pe P5Q",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-048",
+      "title": "Camera USB conectată la P5Q nu e văzută în Golden",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-049",
+      "title": "Configurări > General > Elemente de conectare: pagina se deschide, apoi eroarea „extension process … exited” (pid 1374)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-050",
+      "title": "MTLCompilerService cade în serie (SIGSEGV GeForceAIRPlugin_real+0x42cc76, pointer cu partea de jos trunchiată) la cererile photolibraryd",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-051",
+      "title": "Clic în bara de meniu: întârziere mare (ca pe MBP91 în trecut)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-052",
+      "title": "MacPorts: port selfupdate „Unknown user given”",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-053",
+      "title": "Iconița Xcode din Aplicații nu pornește nimic",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-054",
+      "title": "Safari nu încarcă pagini (Google): „problemă la încărcarea paginii”",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-055",
+      "title": "Xcode real (Xcode-27.2.app) dublu în lista Aplicații din Dock lângă lansatorul Xcode",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-056",
+      "title": null,
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-057",
+      "title": "Preview cu un fișier USDZ (RealityKit, CoreRE) cade cu abort după ~75 s pe R6G",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-058",
+      "title": "Vremea: precipitațiile din miniatura hărții / masca radar (echivalent MBP91 ISS-061) și ghidajele Kepler mai noi (K1f-ds3/ds4, K1g, K1h) lipsesc pe Core 2",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-059",
+      "title": null,
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-060",
+      "title": "Find My / searchpartyd",
+      "r318_scope": "OPEN"
+    },
+    {
+      "id": "GG-C2-ISS-061",
+      "title": "Vremea: mini-harta fără precipitații pe Core 2 (statică)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-062",
+      "title": "Resetări GPU GK110 provocate de mediaanalysisd",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-063",
+      "title": "[CORE2] Aplicații care așteaptă minute întregi: compilatorul GeForce (MTLCompilerService) crește necontrolat la anumite shadere (IORegistryExplorer)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-064",
+      "title": null,
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-065",
+      "title": null,
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-066",
+      "title": null,
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-067",
+      "title": "USB 1.1 (UHCI) inactiv pe P5Q",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-068",
+      "title": null,
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-071",
+      "title": "Legare fixă EFI ↔ octeții colecției Boot (EXITBS:START după orice refacere a colecției)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-072",
+      "title": "Cod Intel GPU (HD4000) în lanțul Golden de pe P5Q, unde există o singură placă video (GTX 780 Ti, GK110)",
+      "scope": "R318 carries historical register entry"
+    },
+    {
+      "id": "GG-C2-ISS-073",
+      "title": "Flicker cleared",
+      "r318_scope": "SCOPED_PHYSICAL_PASS"
+    },
+    {
+      "id": "GG-C2-ISS-074",
+      "title": "Sound Input no longer crashed WindowServer",
+      "r318_scope": "SCOPED_PHYSICAL_PASS"
+    },
+    {
+      "id": "GG-C2-ISS-075",
+      "title": "Menu bar and Control Center Weather",
+      "r318_scope": "SCOPED_PHYSICAL_PASS"
+    },
+    {
+      "id": "GG-C2-ISS-076",
+      "title": "Dyld lookup fix installed; follow-up readback open",
+      "r318_scope": "INSTALLED_READBACK_OPEN"
+    },
+    {
+      "id": "GG-C2-ISS-077",
+      "title": "Camera picture including Continuity Camera; indicator tracked separately",
+      "r318_scope": "SCOPED_PHYSICAL_PASS"
+    },
+    {
+      "id": "GG-C2-ISS-078",
+      "title": "System load",
+      "r318_scope": "OPEN"
+    },
+    {
+      "id": "GG-C2-ISS-079",
+      "title": "Weather VFX crash",
+      "r318_scope": "OPEN"
+    },
+    {
+      "id": "GG-C2-ISS-080",
+      "title": "Safari Settings crash",
+      "r318_scope": "OPEN"
+    },
+    {
+      "id": "GG-C2-ISS-081",
+      "title": "Duplicate AirDrop discovery",
+      "r318_scope": "OPEN"
+    },
+    {
+      "id": "GG-C2-ISS-082",
+      "title": "No symptomsd crash reports since R2",
+      "r318_scope": "SCOPED_NO_REPORTS"
+    },
+    {
+      "id": "GG-C2-ISS-083",
+      "title": "No corespotlightd crash reports since R2",
+      "r318_scope": "SCOPED_NO_REPORTS"
+    },
+    {
+      "id": "GG-C2-ISS-084",
+      "title": "No softwareupdated crash reports since R2",
+      "r318_scope": "SCOPED_NO_REPORTS"
+    },
+    {
+      "id": "GG-C2-ISS-085",
+      "title": "Terminal stall and Metal compiler crashes",
+      "r318_scope": "OPEN"
+    },
+    {
+      "id": "GG-C2-ISS-086",
+      "title": "Camera indicator remains lit after Photo Booth",
+      "r318_scope": "OPEN"
+    }
+  ],
+  "historical_recipe_index": [
+    {
+      "id": "GG-C2-PATCH-001",
+      "title": "Profil HAO Penryn (hao-x86_64-penryn-cx16-v1): interpretor, JIT gardat la nivelul emițătorului x86, citiri 16 B sigure pe memorie read-only, cache-uri AOT Penryn",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-002",
+      "title": "Decodorul varsniff citește salvările XMM va_start codificate VEX (cache dyld x86_64h)",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-003",
+      "title": "JIT Penryn: comparația semnată pe 64 de biți (pcmpgtq) din SSE2",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-004",
+      "title": "JIT Penryn: perechile X LDP/STP inline cu lock cmpxchg16b, cu recuperare pe pagini read-only",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-005",
+      "title": "libhao-ul Golden (Build E) pe profilul Penryn: seria R3 01-05 + 06 GENRES-BARE r1 + 07 STUB-BINDER-QUIET r1 peste revizia 2",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-006",
+      "title": "Ingress WindowServer CORE2: planificatorul clasic al compilatorului Metal pe orice configurație de GPU (nu doar Intel+NVIDIA)",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-007",
+      "title": "Purtătorul WindowServer /usr/lib/dss_shim.dylib (MBP91 95be6e60 = R13 + un LC_LOAD_DYLIB spre libGGMetalABIIngress)",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-008",
+      "title": "Modurile directoarelor/fișierelor HAO aliniate la referința R4 MBP91 (dirs 755, dylib 755, date 644, root:wheel)",
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-009",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-010",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-011",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-012",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-013",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-014",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-015",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-016",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-017",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-018",
+      "title": "Cont de sistem macports în Golden (GG-C2-28)",
+      "source_counted_flag": null
+    },
+    {
+      "id": "GG-C2-PATCH-019",
+      "title": "Lansator Xcode: rețeta MBP91 (GG-C2-30)",
+      "source_counted_flag": null
+    },
+    {
+      "id": "GG-C2-PATCH-020",
+      "title": "Garda arhivelor Metal în adaptorul din cache (Cryptex R6E a7708f62 + identitate r5e 208e1ed1), ca MBP91 ISS-024",
+      "source_counted_flag": null
+    },
+    {
+      "id": "GG-C2-PATCH-021",
+      "title": null,
+      "source_counted_flag": null
+    },
+    {
+      "id": "GG-C2-PATCH-022",
+      "title": null,
+      "source_counted_flag": "False"
+    },
+    {
+      "id": "GG-C2-PATCH-023",
+      "title": "Agentul de precompilare Metal ro.goldengate.pcq (ISS-054, METAL-PRECOMPILE-R1, etapa 1)",
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-024",
+      "title": "libGGKeplerFramebuffer r3: coada de precompilare (orice pipeline >2 s, orice proces) în locul capturii r2",
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-025",
+      "title": "CoreWiFi compat: corewifi_compat.dylib devine CoreWiFi și re-exportă CoreWiFi Tahoe dad48f73 redenumit CoreWiFiTahoe.dylib (rețeta hao-patcher golden-gate-userspace, omisă în Build E)",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-026",
+      "title": "CoreSpotlight compat: usr/lib/corespotlight_compat.dylib + LC_LOAD_DYLIB în corespotlightd și managedcorespotlightd (rețeta golden-gate-corespotlight-compat)",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-027",
+      "title": "hybridsearchd oprit: launchctl disable gui/501/com.apple.hybridsearchd (refuz Apple pe Intel, buclă de repornire)",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-028",
+      "title": "JIT JavaScriptCore fără AVX pe Penryn: în collectCPUFeatures (JSC macOS + iOSSupport din cache-ul x86_64 al Cryptex-ului R6E) s_avxCheckState = CPUID.1:ECX[28] în loc de Set necondiționat pe Darwin (ramura WebKit non-Darwin); hash pagină actualizat în semnătura subcache-ului",
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-029",
+      "title": "libhao C2-L1: libhao Penryn 9518510 + seria L1 MBP91 08..21 (inclusiv 17 ERRBOX-XI) pe profilul hao-x86_64-penryn-cx16-v1",
+      "source_counted_flag": null
+    },
+    {
+      "id": "GG-C2-PATCH-030",
+      "title": "Cryptex R6G = familia S3 MBP91 (GLPIN r5, garda compilatorului Metal r1c, LIVE-LIBSYSTEM r2, DIAG-QUIET, adaptor F68F36C2) + etapa JSC-AVX; cu identitatea r5g dccce48d și libhao C2-L1, o tranzacție",
+      "source_counted_flag": null
+    },
+    {
+      "id": "GG-C2-PATCH-031",
+      "title": "GG-KEPLER-AIR-I16 r1 în libGGKeplerFramebuffer K1j-pcq3: coordonatele ushort (.i16) ale intrinsecilor AIR de textură legalizate la uint pentru Kepler, în orice proces, la crearea oricărui pipeline compute/render pe NVMTLDevice",
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-032",
+      "title": null,
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-033",
+      "title": null,
+      "source_counted_flag": true
+    },
+    {
+      "id": "GG-C2-PATCH-034",
+      "title": "libhao C2-L6 = C2-L1 d816081 + 26-HAO-STACKWORDS-L1-r1 (mandat R8 P1); fără PLANWORD-GUARD (C2 23/24) și fără LOWLIMIT-LAZY (C2 22)",
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-035",
+      "title": "Legacy USB 1.1 prin HAO (strat oclp-hardware CORE2: IOUSBHostFamily 12.6.2-23.4 + UHCI/OHCI 12.6.2-USB + AppleUSBAudio/CDC 14.5, din PSP 2.0.5), regulă strictă Kepler + UHCI/OHCI",
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-036",
+      "title": "GG-KEPLER-CPUGUARD-SHARED r4 (K1k-pcq3): texturile Shared pe GPU fără memorie unificată citite/scrise pe CPU prin GPU",
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-037",
+      "title": "Adaptor HAO IOUSBHost.framework pentru familia USB 12.6.2 (echivalentul OCLP „Legacy USB 1.1 Webcam”): cache x86_64 .04, 30 de selectoare remapate (≥10 → −2; 8,9 → 200), re-semnat 4 KiB",
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-038",
+      "title": null,
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-039",
+      "title": null,
+      "source_counted_flag": false
+    },
+    {
+      "id": "GG-C2-PATCH-041",
+      "title": "K1m: libGGKeplerFramebuffer Core 2 doar NVIDIA (fără nicio ramură Intel), compilată numai din fișiere GG-CORE2",
+      "source_counted_flag": null
+    },
+    {
+      "id": "GG-C2-PATCH-042",
+      "title": "GG-C2N-FARA-INTEL: identitatea HAO și adaptorul libGGMetalABI din Cryptex fără cod Intel (construcția nouă C2N)",
+      "source_counted_flag": null
+    }
+  ],
+  "candidate_ids": [
+    "GG-C2-PATCH-040",
+    "GG-C2-PATCH-043",
+    "GG-C2-PATCH-044",
+    "GG-C2-PATCH-045",
+    "GG-C2-PATCH-046"
+  ],
+  "probe_ids": [
+    "GG-C2-PROBE-P1",
+    "GG-C2-PROBE-P2",
+    "GG-C2-PROBE-P3",
+    "GG-C2-PROBE-P4",
+    "GG-C2-PROBE-P5",
+    "GG-C2-PROBE-P6",
+    "GG-C2-PROBE-P6D",
+    "GG-C2-PROBE-P7",
+    "GG-C2-PROBE-P8",
+    "GG-C2-PROBE-P9",
+    "GG-C2-PROBA-47",
+    "GG-C2-PROBA-49/50",
+    "GG-C2-PROBA-52",
+    "GG-C2-PROBA-53",
+    "GG-C2-PROBA-54",
+    "GG-C2-PROBA-57",
+    "GG-C2-PROBA-58",
+    "GG-C2-PROBA-59",
+    "GG-C2-PROBA-60",
+    "GG-C2-PROBA-61",
+    "GG-C2-PROBA-62",
+    "GG-C2-PROBA-64",
+    "GG-C2-PROBA-65",
+    "GG-C2-PROBA-69",
+    "GG-C2-PROBA-68",
+    "GG-C2-PROBA-51",
+    "GG-C2-PROBA-71",
+    "GG-C2-PROBA-72",
+    "GG-C2-PROBA-73",
+    "GG-C2-PROBA-74",
+    "GG-C2-PROBA-75",
+    "GG-C2-PROBA-75B",
+    "GG-C2-PROBA-75C",
+    "GG-C2-PROBA-75D",
+    "GG-C2-PROBA-76",
+    "GG-C2-PROBA-77",
+    "GG-C2-PROBA-78",
+    "GG-C2-PROBA-80",
+    "GG-C2-PROBA-74B",
+    "GG-C2-PROBA-79",
+    "GG-C2-PROBA-82",
+    "GG-C2-PROBA-81",
+    "GG-C2-PROBA-83",
+    "GG-C2-PROBA-84",
+    "GG-C2-R6H-PREGATIRE",
+    "GG-C2-PROBA-86",
+    "GG-C2-PROBA-87",
+    "GG-C2-R6H-S4-PREGATIRE",
+    "GG-C2-PROBA-89",
+    "GG-C2-PROBA-85-S4-r1",
+    "GG-C2-PROBA-85-S4-r2",
+    "GG-C2-PROBA-90",
+    "GG-C2-PROBA-91",
+    "GG-C2-PROBA-97",
+    "GG-C2-PROBA-109",
+    "GG-C2-PROBA-110",
+    "GG-C2-PROBA-111",
+    "GG-C2-PROBA-112",
+    "GG-C2-PROBA-113",
+    "GG-C2-PROBA-114",
+    "GG-C2-PROBA-114-r2",
+    "GG-C2-PROBA-115",
+    "GG-C2-PROBA-116",
+    "GG-C2-PROBA-117",
+    "GG-C2-PROBA-118",
+    "GG-C2-PROBA-119",
+    "GG-C2-PROBA-120",
+    "GG-C2-PROBA-121",
+    "GG-C2-PROBA-127",
+    "GG-C2-PROBA-128",
+    "GG-C2-PROBA-129",
+    "GG-C2-PROBA-122",
+    "GG-C2-PROBA-123",
+    "GG-C2-PROBA-124",
+    "GG-C2-PROBA-125",
+    "GG-C2-PROBA-126",
+    "GG-C2-PROBA-131",
+    "GG-C2-PROBA-132",
+    "GG-C2-PROBA-134",
+    "GG-C2-PROBA-133",
+    "GG-C2-PROBA-135",
+    "GG-C2-PROBA-136",
+    "GG-C2-PROBA-137",
+    "GG-C2-PROBA-140",
+    "GG-C2-PROBA-138",
+    "GG-C2-PROBA-139",
+    "GG-C2-PROBA-141",
+    "GG-C2-PROBA-141",
+    "GG-C2-PROBA-142",
+    "GG-C2-PROBA-143",
+    "GG-C2-PROBA-143-DYN",
+    "GG-C2-PROBA-144",
+    "GG-C2-PROBA-145",
+    "GG-C2-PROBA-146",
+    "GG-C2-PROBA-147",
+    "GG-C2-PROBA-148",
+    "GG-C2-PROBA-149",
+    "GG-C2-PROBA-150",
+    "GG-C2-PROBA-151",
+    "GG-C2-PROBA-152",
+    "GG-C2-PROBA-153",
+    "GG-C2-PROBA-154",
+    "GG-C2-PROBA-154-REZ",
+    "GG-C2-PROBA-155",
+    "GG-C2-PROBA-156",
+    "GG-C2-PROBA-157",
+    "GG-C2-PROBA-158",
+    "GG-C2-PROBA-159",
+    "GG-C2-PROBA-160",
+    "GG-C2-PROBA-161",
+    "GG-C2-PROBA-162",
+    "GG-C2-PROBA-163",
+    "GG-C2-PROBA-164",
+    "GG-C2-PROBA-165",
+    "GG-C2-PROBA-166",
+    "GG-C2-PROBA-167",
+    "GG-C2-PROBA-168",
+    "GG-C2-PROBA-169",
+    "GG-C2-PROBA-170",
+    "GG-C2-PROBA-171",
+    "GG-C2-PROBA-172",
+    "GG-C2-PROBA-173",
+    "GG-C2-PROBA-174",
+    "GG-C2-PROBA-175",
+    "GG-C2-PROBA-176",
+    "GG-C2-PROBA-177",
+    "GG-C2-PROBA-178",
+    "GG-C2-PROBA-179",
+    "GG-C2-PROBA-180",
+    "GG-C2-PROBA-181",
+    "GG-C2-PROBA-182",
+    "GG-C2-PROBA-183",
+    "GG-C2-PROBA-184",
+    "GG-C2-PROBA-185",
+    "GG-C2-PROBA-186",
+    "GG-C2-PROBA-187",
+    "GG-C2-PROBA-188"
+  ],
+  "r318_patch_states": [
+    {
+      "id": "GG-C2-PATCH-042",
+      "purpose": "HAO assembly without Intel GPU code",
+      "status": "INSTALLED_C2N_B",
+      "issues": []
+    },
+    {
+      "id": "GG-C2-PATCH-043",
+      "purpose": "Managed buffer coherence in N2 and K1nb",
+      "status": "INSTALLED_CANDIDATE_SCOPED_PASS",
+      "issues": [
+        "GG-C2-ISS-073"
+      ],
+      "counted_as_active": false
+    },
+    {
+      "id": "GG-C2-PATCH-044",
+      "purpose": "WindowServer display guard",
+      "status": "INSTALLED_CANDIDATE_SCOPED_PASS",
+      "issues": [
+        "GG-C2-ISS-074"
+      ],
+      "counted_as_active": false
+    },
+    {
+      "id": "GG-C2-PATCH-045",
+      "purpose": "Nine HAO interface units selected from E0",
+      "status": "INSTALLED_CANDIDATE_SCOPED_PASS",
+      "issues": [
+        "GG-C2-ISS-075",
+        "GG-C2-ISS-079"
+      ],
+      "counted_as_active": false
+    },
+    {
+      "id": "GG-C2-PATCH-046",
+      "purpose": "Camera image compatibility",
+      "status": "INSTALLED_CANDIDATE_SCOPED_PASS",
+      "issues": [
+        "GG-C2-ISS-077",
+        "GG-C2-ISS-086"
+      ],
+      "counted_as_active": false
+    }
+  ],
+  "reactivated_by_R2": [
+    "GG-C2-PATCH-013",
+    "GG-C2-PATCH-025",
+    "GG-C2-PATCH-026",
+    "GG-C2-PATCH-028"
+  ],
+  "not_installed": [
+    "GG-C2-PATCH-033",
+    "proposed R3"
+  ],
+  "full_R2_acceptance": "OPEN"
+}

@@ -1,5 +1,7 @@
 # ASUS P5Q — Core 2 Quad and Kepler
 
+**Current installed reference — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 records scoped physical results. Full R2 acceptance remains open. [R9 status, evidence and build](../../core2/r9-source/STATUS.md).
+
 [Română](ASUS-P5Q-Q9300-GTX780Ti.ro.md) · [Catalog](../README.md)
 
 **ASUS P5Q / Core 2 Quad Q9300 / GTX 780 Ti · 8 GB DDR2 · 26B131**
@@ -16,6 +18,6 @@ R4 reports recovered Wi-Fi, NTFS read-write, xcrun/clang and Xcode launcher, and
 
 **R122 status:** Wi-Fi recovered with SimpleBCM, implementation withheld; Safari navigation and JIT recovered in the reported scope; CoreWiFi/CoreSpotlight restored, C/C++/Objective-C reported working for three output types. Actual JIT tier proof and post-update NTFS write remain open. Camera USB, Weather/Metal compiler, Find My, native Intel Swift toolchain, remaining ARM64 apps, full filesystem/recovery acceptance and reproducible fresh install remain open. R6G/C2-L1 prepared, not installed. Raw R6 receipts remain to be recovered; no independent rerun. [Dossier](../../core2/archive/source-review/R6-R122/README.md).
 
-**Current state — Core 2 R6H.** Live Golden 26B131 readback confirms C2-L6 and K1k. The transaction records r5h and selection of `F4193AEB`; this snapshot was not certified by the live readback. C2-L6 has 29 PASS / 0 FAIL / 2 INFO in Swift qualification. R6G/C2-L1/r5g and its 14/0 receipt remain the prior broader qualified reference. Camera, AirDrop, dynamic Weather and physical rollback remain open. [R6H](../../core2/r6h-source/STATUS.md)
+**Historical checkpoint — Core 2 R6H.** Live Golden 26B131 readback confirms C2-L6 and K1k. The transaction records r5h and selection of `F4193AEB`; this snapshot was not certified by the live readback. C2-L6 has 29 PASS / 0 FAIL / 2 INFO in Swift qualification. R6G/C2-L1/r5g and its 14/0 receipt remain the prior broader qualified reference. Camera, AirDrop, dynamic Weather and physical rollback remain open. [R6H](../../core2/r6h-source/STATUS.md)
 
 [Current functional baseline](../../source-closure/ACTIVE-BASELINES.md) · [Recovered R6G evidence](../../core2/archive/source-review/R4-recovery-20261211/README.md).

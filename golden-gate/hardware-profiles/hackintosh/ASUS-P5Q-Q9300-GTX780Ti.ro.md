@@ -1,5 +1,7 @@
 # ASUS P5Q — Core 2 Quad și Kepler
-**Stare actuală — Core 2 R6H.** Citirea live Golden 26B131 confirmă C2-L6 și K1k. Bonul tranzacției indică r5h și selectarea `F4193AEB`; citirea live nu certifică acel snapshot. C2-L6 are 29 PASS / 0 FAIL / 2 INFO în calificarea Swift. R6G/C2-L1/r5g și bonul 14/0 rămân referința anterioară cu calificare mai largă. Camera, AirDrop, Vremea dinamică și revenirea fizică rămân deschise. [R6H](../../core2/r6h-source/STATUS.ro.md)
+
+**Referință instalată curentă — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 consemnează rezultate fizice delimitate. Acceptanța integrală R2 rămâne deschisă. [Stare, dovezi și compilare R9](../../core2/r9-source/STATUS.ro.md).
+**Checkpoint istoric — Core 2 R6H.** Citirea live Golden 26B131 confirmă C2-L6 și K1k. Bonul tranzacției indică r5h și selectarea `F4193AEB`; citirea live nu certifică acel snapshot. C2-L6 are 29 PASS / 0 FAIL / 2 INFO în calificarea Swift. R6G/C2-L1/r5g și bonul 14/0 rămân referința anterioară cu calificare mai largă. Camera, AirDrop, Vremea dinamică și revenirea fizică rămân deschise. [R6H](../../core2/r6h-source/STATUS.ro.md)
 
 
 [English](ASUS-P5Q-Q9300-GTX780Ti.md) · [Catalog](../README.ro.md)

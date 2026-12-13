@@ -1,0 +1,74 @@
+{
+  "scope": "Golden Gate projection of R9 shared handover and R318. Private target logs were not used for independent verification.",
+  "build": {
+    "C2N-A": {
+      "snapshot_prefix": "31B6E009",
+      "system_collection_sha256": "35621c2127c4093d0de60c4a0e9064ee46092f5308c0dd433132ed26876e6af3",
+      "status": "REPORTED_PASS"
+    },
+    "C2N-B": {
+      "snapshot_prefix": "790E855F",
+      "raw_image_sha256": "81693276b46ced807f28b777bf76fcde6ae27fab85daef0e56fbe0609679c1aa",
+      "transfer_image_sha256": "ad90f2de21d0f188d123238bc50680609703d001139eace6e4876d8321b0b015",
+      "cryptex_sha256": "be2d21b2c12f1e9d98e454a8855ea46013a00e3481cfdd49846a31517e2d513e",
+      "pre_R2_boot_snapshot_prefix": "881A7438"
+    },
+    "R2": {
+      "snapshot_prefix": "5F1B9AA3",
+      "cryptex_sha256": "415cc752056e88f4f585a34e244d9e0b765e322eb1528d05f6039da1673d7d12",
+      "kit_items": 21,
+      "ingress_prefix": "0cbcf312",
+      "kepler_prefix": "6f73106e"
+    }
+  },
+  "evidence": {
+    "PROBA-171": {
+      "scope": "Virtual disk only",
+      "install": "PASS",
+      "byte_identical_rollback": "PASS",
+      "independent_copy_recovery": "PASS",
+      "imac_negative": 10,
+      "simulator_negative": 30
+    },
+    "PROBA-174": {
+      "scope": "Reported physical write limited to the authorized Golden partition",
+      "install": "PASS",
+      "R271_physical_backup_omitted_under_historical_exception": true
+    },
+    "SCAN-R2": {
+      "lines": 502,
+      "reports": 64
+    },
+    "PROBA-185": {
+      "scope": "Historical simulation",
+      "bash_3_2_39": "29/29",
+      "bash_5": "29/29",
+      "resumed_equals_clean": true
+    },
+    "PROBA-186": {
+      "scope": "Reported physical R2 install",
+      "install": "PASS",
+      "physical_rollback": "UNVERIFIED"
+    },
+    "PROBA-188": {
+      "scope": "Reports since R2 installation across reboots",
+      "MTLCompilerService": 25,
+      "hybridsearchd": 12,
+      "searchpartyd": 3,
+      "Find_My_jetsam": 2,
+      "camera_service": 2,
+      "Weather": 1,
+      "Safari": 1,
+      "symptomsd": 0,
+      "corespotlightd": 0,
+      "softwareupdated": 0,
+      "WindowServer": 0
+    }
+  },
+  "acceptance": {
+    "current_installed": "C2N-B + R2",
+    "full_R2": "OPEN",
+    "R3": "PROPOSED_ONLY"
+  },
+  "provenance": "INTAKE.json"
+}

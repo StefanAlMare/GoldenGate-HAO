@@ -1,5 +1,7 @@
 # Cronologie Core 2
 
+**Referință instalată curentă — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 consemnează rezultate fizice delimitate. Acceptanța integrală R2 rămâne deschisă. [Stare, dovezi și compilare R9](r9-source/STATUS.ro.md).
+
 Orele sunt locale, România (EET). Evenimentele și stările urmează R3/R2 Claude și confirmarea proprietarului; execuția probelor este distinctă de acceptarea sistemului.
 
 | Dată/oră | Etapă | Rezultat |
