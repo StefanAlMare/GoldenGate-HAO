@@ -81,7 +81,7 @@
     "as_of": "2026-12-10T20:45:00+02:00",
     "source": "../../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json"
   },
-  "latest_checkpoint": "../../build-e/s10-source/STATUS.md",
+  "latest_checkpoint": "../../build-e/s14-source/STATUS.md",
   "current_functional_baseline": "../../source-closure/ACTIVE-BASELINES.json",
   "previous_checkpoint": {
     "status": "2026-12-10 17:55 EET — S3 scoped executor-reported acceptance; K1g installed, NOT_ACCEPTED",
@@ -95,8 +95,19 @@
     "evidence_ro": "S8 77A5E856: Vremea a trecut proba; recepția AirDrop a trecut cu SHA-256 identic. Transmiterea AirDrop a trecut ultima probă în S6. Finder GG-ISS-070 este singurul eșec consemnat în S8.",
     "latest_checkpoint": "../../build-e/s8-source/STATUS.md"
   },
-  "current_installed_manifest": "../../build-e/s10-source/INSTALLED-MANIFEST.json",
+  "current_installed_manifest": "../../build-e/s14-source/A-registru/GG-MANIFEST-MBP91-R1.json",
   "reconciled_current": {
+    "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+    "snapshot": "3DA267B4",
+    "components": "K1n / L10 / r5i",
+    "counts": {
+      "pass": 81,
+      "fail": 0,
+      "not_verified": 0
+    },
+    "evidence": "golden-gate/build-e/s14-source/EVIDENCE.json"
+  },
+  "previous_S10_reference": {
     "status": "PHYSICAL_ACCEPTANCE_SCOPED",
     "snapshot": "84C69357",
     "components": "K1n / L6 / r5i",
@@ -106,5 +117,12 @@
     "build": "golden-gate/build-e/s10-source/BUILD.md",
     "s9_live_receipt": "golden-gate/build-e/s9-source/evidence/POST-BOOT.json",
     "discovery": "GG-ISS-068 OPEN; mode association 2/2/1/2, mechanism unlocalized"
+  },
+  "latest_installed_observation": {
+    "checkpoint": "S14 60BE1E0E",
+    "status": "INSTALLED_NOT_FULLY_ACCEPTED",
+    "accepted_reference": "S12 3DA267B4",
+    "immediate_rollback_target": "S13 0B3BFE8B",
+    "reference": "golden-gate/build-e/s14-source/EVIDENCE.json"
   }
 }

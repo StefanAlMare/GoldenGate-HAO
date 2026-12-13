@@ -1,5 +1,7 @@
 # Build E — the update-oriented compatibility baseline
 
+**Current MBP9,1.** S12 `3DA267B4` is accepted (81/0/0). S14 `60BE1E0E` is installed (44/2/0), with full acceptance open. [Status and evidence](./s14-source/STATUS.md).
+
 [How to build the sources](../BUILD-GUIDE.md) — instructions, inputs, outputs, verification and limits.
 
 
@@ -9,7 +11,7 @@
 
 ## Current checkpoint
 
-**Current state — S10 `84C69357`.** Physical receipt 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX and RX passed with receiver SHA-256 matching. Duplicate discovery in Everyone mode (GG-ISS-068) remains open. Dynamic Weather passed in the earlier recorded scope. Find My and physical rollback remain open. [S10](s10-source/STATUS.md) · [S9 52/0/0](s9-source/STATUS.md)
+**Historical accepted checkpoint — S10 `84C69357`.** Physical receipt 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX and RX passed with receiver SHA-256 matching. Duplicate discovery in Everyone mode (GG-ISS-068) remains open. Dynamic Weather passed in the earlier recorded scope. Find My and physical rollback remain open. [S10](s10-source/STATUS.md) · [S9 52/0/0](s9-source/STATUS.md)
 
 ## Historical S3 / K1g checkpoint — 10 December
 

@@ -1,0 +1,31 @@
+# upd_s9z67.py — 13.12 21:40: manifestul MBP91 rămăsese pe S9 C717523B (K1m, L6). Îl aduc la starea măsurată S14 60BE1E0E,
+# aceeași sursă ca §0 (upd_s9z66): inventarul măsurat S14 + tranzacțiile S10–S14. Fișiere noi: libGGAVCGuard 83589c26, avconferenced 0761d373
+# (binar Apple modificat, nu se publică), /usr/lib/hao/aot (958 cache-uri, manifest 791127ab, necontabilizate).
+p = 'manifest.py'; s = open(p, encoding='utf-8').read()
+def rep(old, new):
+    global s
+    assert s.count(old) == 1, (old[:90], s.count(old)); s = s.replace(old, new)
+rep('SNAPSHOT = "C717523B-48D3-4BD6-8DCF-E851448E800C"', 'SNAPSHOT = "60BE1E0E-F680-436B-AFED-B491EA9ACEEF"')
+rep(' + STACKWORDS-L1 r1 (26)"', ' + STACKWORDS-L1 r1 (26) + MAINSTACK-KEEP r1 (27, necontabilizat) + XPC-USERSESSION r2 (28, necontabilizat) + SWIFT-ACFUNCS r1 (29)"')
+rep(''' ("/usr/lib/hao/libhao.dylib", 4865968, "1758a308c62bf8b0d0cae9be4a1139e7f1e98519d8fbf7480ef45d41df2c3910", L6, "L6, UUID C8A4CAEE-E893-3091-85F8-D02464790787; arbore 9c35a9bb; fără 22/23, 24, 25; GG-L6-Construire 16:45", "S8 77A5E856"),''',
+''' ("/usr/lib/hao/libhao.dylib", 4877152, "752866dd6884ae1005d9a7643127b3ab5053f2de4f7f3a83c35c0197e2e052e7", L6, "L10, UUID 0B960629-8BE2-3460-8C17-19E2DEC3E8D9 = L9 666f6f2a + 29; fără 22/23, 24, 25; GG-L10-Construire 13.12 01:00 (bon L10-Construire-20261213-010011)", "S12 3DA267B4"),''')
+rep(''' ("/usr/lib/hao/libGGKeplerFramebuffer.dylib", 239824, "a03a3876492778954115284347e2f41197b3487feba6e4feb06adec87a06d90c", "GG-KEPLER-ACTIVATION r1 + GG-LEGACY-METAL-WEATHER r2 (K1e) + GG-LEGACY-METAL-TEXGUARD r1 + GG-LEGACY-METAL-DSGUARD r3 + GG-LEGACY-METAL-CPUGUARD r2 + GG-LEGACY-METAL-BUFCOH r1 + GG-LEGACY-METAL-ASTC r3 + GG-LEGACY-METAL-TEXVIEW r1 (folosit: 6 vederi în S9) + GG-HAO-MENUGUARD r1", "K1m, UUID C5A139EC (GG-ISS070-Garda)", "S9 C717523B"),''',
+''' ("/usr/lib/hao/libGGKeplerFramebuffer.dylib", 309312, "a9e66d03e495d7615e69c308544c03ff3bc62c03607486d414b8dec5befa4865", "GG-KEPLER-ACTIVATION r1 + GG-LEGACY-METAL-WEATHER r2 (K1e) + GG-LEGACY-METAL-TEXGUARD r1 + GG-LEGACY-METAL-DSGUARD r3 + GG-LEGACY-METAL-CPUGUARD r2 + GG-LEGACY-METAL-BUFCOH r1 + GG-LEGACY-METAL-ASTC r3 + GG-LEGACY-METAL-TEXVIEW r1 + GG-HAO-MENUGUARD r1 + GG-KEPLER-AIR-I16 r1", "K1n, UUID ACA15A8C (înainte K1m a03a3876 în S9)", "S10 84C69357"),
+ ("/usr/lib/hao/libGGAVCGuard.dylib", 42752, "83589c2603617a0f19304c3b629fb83f7db7749d0908dffae23e1be24934d171", "GG-HAO-AVC-GROUPGUARD r2", "UUID 00A9B8D4-A5E2-304A-A3A0-99AA68280700, compatibilitate 1.0.0, sursa 512c2e68 (înainte r1 3ca93b44 în S13)", "S14 60BE1E0E"),
+ ("/usr/libexec/avconferenced (binar Apple)", 247664, "0761d37396ec4c447b17e3337e670004d37106f7e100b950ee9cc0368b87bc36", "GG-HAO-AVC-GROUPGUARD (încărcarea prin LC_LOAD_DYLIB doar în felia x86_64)", "original 3c6e0c08 (247728 B); semnătură ad hoc; NU se publică", "S13 0B3BFE8B"),
+ ("/usr/lib/hao/aot (958 cache-uri AOT)", 3862394407, "manifest 791127abc2814cab5ba2c95b4efe965ab00f2198b540eb81a7965d1777fc6a12", "— (cache-uri generate, necontabilizate; GG-HAO-AOT-SISTEM r1)", "generația libhao 0b960629; root:wheel 644; copie a celor din Data", "S14 60BE1E0E"),''')
+rep('"/private/var/db/hao: 958 cache-uri AOT refăcute pentru L6 la 17:49 (generate, necontabilizate)"',
+    '"/private/var/db/hao: 958 cache-uri AOT, generația L10 0b960629 (sursa copiei din /usr/lib/hao/aot; generate, necontabilizate; se șterg doar cu GO după acceptarea S14)"')
+rep('"R1 (regenerat 11.12 21:15 pe S9 C717523B = S8 77A5E856 + K1m + identitate r5i, acceptat Dupa-S9 52/0/0; înainte 18:30 pe S8; înlocuiește varianta K1g 46BA8228 din 10.12)"',
+    '"R1 (regenerat 13.12 21:40 pe S14 60BE1E0E = S13 + garda AVC r2 + /usr/lib/hao/aot; S13 = S12 + garda r1 + avconferenced 0761d373; S12 = S11 + libhao L10; S11 = S10 + libhao L9; S10 = S9 + K1n; înainte 11.12 21:15 pe S9 C717523B)"')
+rep('"77A5E856 (S8; GG-S9-Instalare --revenire, RTOKEN REDACTED) → B5383CCA (S7) → 45D942CC (S6) → 852213D1 (S5) → 79F146C4 (S4) → 46BA8228 (K1g) → CC484768 (S3) → …"',
+    '"0B3BFE8B (S13; GG-S14-Instalare --revenire, RTOKEN REDACTED) → 3DA267B4 (S12, referința acceptată; RTOKEN REDACTED) → 41290CA7 (S11; RTOKEN REDACTED) → 84C69357 (S10) → C717523B (S9) → 77A5E856 (S8) → …"')
+rep('"GG-SNAPSHOT-S9 aplicare (module K, I) + GG-S9-Dupa pas 0 (re-măsurat: K1m a03a3876, r5i 68cacc08, restul neschimbat) peste GG-SNAPSHOT-S8/GG-S8-inventar-activ-masurat.txt (B5383CCA, 15:07Z) + GG-S8-tranzactie.json (un modul: libhao 2b148d7e → 1758a308) + re-măsurarea GG-S8-Dupa r3 pas 0 (17:25, PASS)"',
+    '"GG-SNAPSHOT-S14/GG-S14-inventar-activ-masurat.txt (0B3BFE8B, 13.12 16:44Z) + GG-S14-tranzactie.json (garda 3ca93b44 → 83589c26; /usr/lib/hao/aot = 958 fișiere, manifest 791127ab) + GG-S13-tranzactie.json (avconferenced 3c6e0c08 → 0761d373) + GG-S12-tranzactie.json (libhao 666f6f2a → 752866dd) + GG-S14-Dupa pas 0"')
+rep('"# GG-MANIFEST-MBP91 R1 · fișierele GG/HAO active pe S9 C717523B (libhao L6, K1m, identitate r5i), regenerat 11.12.2026 21:15"',
+    '"# GG-MANIFEST-MBP91 R1 · fișierele GG/HAO active pe S14 60BE1E0E (libhao L10, K1n, identitate r5i, garda AVC r2, AOT în sistem), regenerat 13.12.2026 21:40"')
+rep('"Sursa: S9 = S8 + K1m + r5i (GG-SNAPSHOT-S9, re-măsurat de GG-S9-Dupa pas 0); baza: inventarul măsurat S8 (GG-S8-inventar-activ-masurat.txt, B5383CCA 15:07Z) + tranzacția S8 (un modul: libhao 2b148d7e → 1758a308) + re-măsurarea GG-S8-Dupa pas 0. Manifest de inventar, nu de instalare. Variantele K1g (10.12) și 90FEAB55 (07.12) sunt istoric."',
+    '"Sursa: inventarul măsurat S14 (GG-S14-inventar-activ-masurat.txt, conținutul S13 0B3BFE8B la 13.12 16:44Z) + tranzacțiile S12, S13, S14 (GG-S1x-tranzactie.json) + GG-S14-Dupa pas 0. S14 e instalat, NEACCEPTAT ca întreg (GG-S14-Dupa 44/2/0, cele 2 FAIL = GG-ISS-076); referința acceptată e S12 3DA267B4. Manifest de inventar, nu de instalare. Variantele S9 (11.12), K1g (10.12) și 90FEAB55 (07.12) sunt istoric."')
+rep('"Rollback: C717523B → 77A5E856 (S8) → B5383CCA (S7) → 45D942CC (S6) → 852213D1 (S5) → 79F146C4 (S4) → 46BA8228 (K1g) → CC484768 (S3) → … → BE08ECE5."',
+    '"Rollback: 60BE1E0E → 0B3BFE8B (S13) → 3DA267B4 (S12, referința acceptată) → 41290CA7 (S11) → 84C69357 (S10) → C717523B (S9) → 77A5E856 (S8) → … → BE08ECE5."')
+open(p, 'w', encoding='utf-8').write(s); print('ok manifest')

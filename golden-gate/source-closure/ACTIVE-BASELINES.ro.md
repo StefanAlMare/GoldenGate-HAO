@@ -8,10 +8,10 @@ Decizia permanentă a proprietarului din 11 decembrie 2026 prioritizează reprod
 
 | Platformă | Ultima stare documentată detaliat | Dovezi acceptate și lacuna curentă |
 |---|---|---|
-| MBP9,1 | [S10 84C69357](../build-e/s10-source/STATUS.ro.md), K1n / L6 / r5i, 54 de rețete contabilizate | 68 PASS / 0 FAIL / 0 NOT_VERIFIED. AIR-I16, meniurile Finder și transferurile AirDrop în ambele sensuri au trecut. Rămân dublura AirDrop, Găsire, log stream și revenirea. |
-| Core2 | [R6H C2-L6 și probele R8](../core2/r6h-source/STATUS.ro.md) | C2-L6 instalat și calificat în proba Swift. AIR-I16 funcțional în proba Core 2. R6G/C2-L1 rămâne referința 14/0. Revenirea și inventarul complet rămân deschise. |
+| MBP9,1 | [S12 acceptat / S14 instalat](../build-e/s14-source/STATUS.ro.md) | S12 81/0/0. S14 44/2/0, 56 rețete contabilizate local și 78 de probleme. Întârzierea ISS-076 și revenirea fizică rămân deschise. |
+| Core2 | [C2N-B + R2 instalat](../core2/r9-source/STATUS.ro.md) | R318 / R6.13. PATCH-043…046 instalați cu rezultate delimitate. Acceptanța integrală și revenirea fizică rămân deschise. |
 
-[S8](../build-e/s8-source/STATUS.ro.md) · [S9 52/0/0](../build-e/s9-source/STATUS.ro.md). Delta S9 și registrul redactat au fost recuperate. [S11 instalat, neacceptat](../build-e/s11-source/STATUS.ro.md). S10 rămâne referința acceptată.
+Checkpointuri istorice · [MBP9,1 S8](../build-e/s8-source/STATUS.ro.md) · [S9](../build-e/s9-source/STATUS.ro.md) · [S10](../build-e/s10-source/STATUS.ro.md) · [S11](../build-e/s11-source/STATUS.ro.md) · [Core 2 R6H](../core2/r6h-source/STATUS.ro.md).
 
 Numărătorile sunt înregistrări de inventar, nu reparații integral calificate. Indexul leagă familiile de surse de contractele existente de construire și lacunele SRC; nu afirmă reproductibilitatea tuturor rețetelor. Fără certificare de release instalabil.
 

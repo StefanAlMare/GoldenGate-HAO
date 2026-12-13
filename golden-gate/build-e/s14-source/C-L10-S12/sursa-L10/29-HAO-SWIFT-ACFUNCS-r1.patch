@@ -1,0 +1,191 @@
+GG-HAO-SWIFT-ACFUNCS r1 (patch 29, Build E, 13.12.2026) — după 28 r2 (arborele L9 4195ee07).
+Reparație SISTEMICĂ, pentru toate procesele traduse care au actori Swift distributed în cod oaspete (GG-ISS-068):
+runtime-ul Swift nativ găsește recordurile funcțiilor accesibile (__TEXT,__swift5_acfuncs = țintele actorilor distributed)
+numai în imaginile văzute de callback-ul dyld de adăugare a imaginii, iar libswiftCore nu exportă nicio funcție de
+înregistrare pentru ele (spre deosebire de protocoale, conformanțe și tipuri, pe care HAO le predă deja în swift.c).
+Efect: swift_findAccessibleFunction întorcea nul pentru orice țintă oaspete, iar libswiftDistributed arunca
+ExecuteDistributedTargetError la fiecare apel la distanță executat de un sistem de actori nativ pe un actor oaspete:
+rapportd RPPairingDistributedActor (PairVerify, identități, rezolvare Bonjour) ⇒ iMac-ul nu putea verifica anunțul de
+împerechere al MacBook-ului, iar AirDrop îl arăta de două ori (Sonda12 00:09:43; Sonda13: 13 ținte, toate fără izolare).
+Acum: secțiunea __swift5_acfuncs a fiecărei imagini oaspete intră într-un index doar-adăugare, iar slotul de import prin
+care codul nativ cheamă swift_findAccessibleFunction (stub-ul lui libswiftDistributed; în cache, slot GOT unificat) e
+legat la hao_find_accessible: întâi căutarea nativă, neschimbată, apoi indexul oaspete, cu aceeași comparație de nume
+ca runtime-ul (makeSymbolicMangledNameStringRef). Accesorul distributed intră deja în cod oaspete prin insula
+K_DISTRIBUTED din swiftmeta.c și puntea simplă (6 registre, 2 cuvinte de stivă → x6/x7, restul pe stiva oaspete,
+r14 → x22). Doar procesele cu acfuncs oaspete leagă slotul; fără privilegii, fără fișiere schimbate, fără jetsam.
+Fișiere: src/swift.c. patch -p1 după 28 r2.
+
+--- a/src/swift.c
++++ b/src/swift.c
+@@ -17,6 +17,9 @@
+ #include <sys/mman.h>
+ #include <unistd.h>
+ #include <limits.h>
++#include <mach-o/dyld.h>
++#include <mach-o/getsect.h>
++#include <pthread.h>
+ 
+ typedef void (*reg_fn)(const void *begin, const void *end);
+ 
+@@ -159,6 +162,153 @@
+     if (hao_verbose > 1) fprintf(stderr, "hao: Swift.Float16 metadata: 2-byte POD value witnesses\n");
+ }
+ 
++/*
++ * GG-HAO-SWIFT-ACFUNCS r1 (GG-ISS-068). The native Swift runtime finds an
++ * accessible function record (__TEXT,__swift5_acfuncs: the targets of
++ * distributed actors) only in the images its dyld add-image callback saw
++ * (ImageInspectionMachO.cpp, initializeAccessibleFunctionsLookup), and
++ * libswiftCore exports no registration entry for them, unlike protocols,
++ * conformances and type records. So swift_findAccessibleFunction returned
++ * NULL for every guest target, and libswiftDistributed
++ * (dispatchToDistributedAccessor) threw ExecuteDistributedTargetError for
++ * every remote call that a native actor system executes on a guest
++ * distributed actor: rapportd's RPPairingDistributedActor (PairVerify,
++ * identities, Bonjour resolution), so a Mac paired over Rapport could not be
++ * verified and AirDrop showed it twice. Now every guest image's acfuncs
++ * section joins an append-only index, and the import slot through which
++ * native code calls swift_findAccessibleFunction (libswiftDistributed's
++ * stub; in the shared cache a uniqued GOT slot that every importer shares)
++ * is bound to hao_find_accessible: the native lookup first, unchanged, then
++ * the guest index, compared as the runtime compares names
++ * (makeSymbolicMangledNameStringRef). Records are relative pointers, valid
++ * where the guest image is mapped, and guest images are never unloaded. The
++ * distributed accessor a record names already enters guest code through
++ * swiftmeta.c's island (K_DISTRIBUTED) and the plain bridge (rdi..r9 ->
++ * x0..x5, two stack words -> x6/x7, the rest to the guest stack, r14 ->
++ * x22). Only a process with guest acfuncs binds the slot; nothing else
++ * changes, and no permission or file is involved.
++ */
++typedef const void *(*findacc_fn)(const char *, size_t);
++enum { ACF_MAX = 4096 };
++static struct { uint64_t start, size; } acf_sect[ACF_MAX];
++static size_t acf_n;                 /* published with release, read with acquire */
++static findacc_fn acf_native;        /* libswiftCore's swift_findAccessibleFunction */
++static int acf_bound;                /* libswiftDistributed's slot bound to hao_find_accessible */
++static uint64_t acf_records, acf_hits, acf_dropped;
++static pthread_mutex_t acf_lock = PTHREAD_MUTEX_INITIALIZER;
++
++/* swift::Demangle::makeSymbolicMangledNameStringRef: a symbolic reference
++ * (\x01..\x17 + 4 bytes, \x18..\x1f + 8 bytes) may hold a zero byte. */
++static size_t acf_name_len(const char *p)
++{
++    const char *e = p;
++    while (*e) {
++        if (*e >= '\x01' && *e <= '\x17') e += 4;
++        else if (*e >= '\x18' && *e <= '\x1f') e += sizeof(void *);
++        e++;
++    }
++    return (size_t)(e - p);
++}
++
++static const void *hao_find_accessible(const char *name, size_t len)
++{
++    const void *r = acf_native ? acf_native(name, len) : NULL;
++    if (r || !name) return r;
++    size_t n = __atomic_load_n(&acf_n, __ATOMIC_ACQUIRE);
++    for (size_t s = 0; s < n; s++) {
++        uint64_t a = acf_sect[s].start, end = a + acf_sect[s].size;
++        for (; a + 20 <= end; a += 20) {
++            int32_t rel;
++            memcpy(&rel, (const void *)(uintptr_t)a, 4);
++            const char *nm = (const char *)(uintptr_t)(a + (uint64_t)(int64_t)rel);
++            if (acf_name_len(nm) == len && !memcmp(nm, name, len)) {
++                __atomic_add_fetch(&acf_hits, 1, __ATOMIC_RELAXED);
++                return (const void *)(uintptr_t)a;
++            }
++        }
++    }
++    return NULL;
++}
++
++/* Store v in an import slot whose page may be read-only (__DATA_CONST, at
++ * most read-write), then give the page its protection back. */
++static bool acf_set_slot(uint64_t *slot, uint64_t v)
++{
++    long pg = getpagesize();
++    uintptr_t lo = (uintptr_t)slot & ~(uintptr_t)(pg - 1);
++    mach_vm_address_t region = lo;
++    mach_vm_size_t bytes = 0;
++    vm_region_basic_info_data_64_t info;
++    mach_msg_type_number_t count = VM_REGION_BASIC_INFO_COUNT_64;
++    mach_port_t object = MACH_PORT_NULL;
++    kern_return_t kr = mach_vm_region(mach_task_self(), &region, &bytes, VM_REGION_BASIC_INFO_64, (vm_region_info_t)&info,
++                                      &count, &object);
++    if (object != MACH_PORT_NULL) mach_port_deallocate(mach_task_self(), object);
++    if (kr != KERN_SUCCESS || region > lo) return false;
++    bool writable = info.protection & VM_PROT_WRITE;
++    int prot = (info.protection & VM_PROT_READ ? PROT_READ : 0) | (writable ? PROT_WRITE : 0);
++    if (!writable && mprotect((void *)lo, (size_t)pg, PROT_READ | PROT_WRITE) &&
++        mach_vm_protect(mach_task_self(), lo, (mach_vm_size_t)pg, FALSE, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY) != KERN_SUCCESS)
++        return false;
++    __atomic_store_n(slot, v, __ATOMIC_RELEASE);
++    if (!writable) mprotect((void *)lo, (size_t)pg, prot);   /* as it was */
++    return __atomic_load_n(slot, __ATOMIC_ACQUIRE) == v;
++}
++
++/* x86_64 __TEXT,__stubs entries are jmp *disp32(%rip) (ff 25, 6 bytes); the
++ * slot a stub reads is the import's. A stub of another shape ends the walk,
++ * leaving the image as it was. Called with acf_lock held. */
++static void acf_bind(void)
++{
++    if (acf_bound || !acf_native) return;
++    void *h = dlopen("/usr/lib/swift/libswiftDistributed.dylib", RTLD_LAZY | RTLD_LOCAL | RTLD_NOLOAD);
++    if (!h) return;   /* not loaded yet: the next guest image retries */
++    Dl_info di;
++    void *any = dlsym(h, "swift_distributed_execute_target");
++    const struct mach_header_64 *mh = any && dladdr(any, &di) ? (const struct mach_header_64 *)di.dli_fbase : NULL;
++    dlclose(h);
++    if (!mh || mh->magic != MH_MAGIC_64) return;
++    unsigned long sz = 0;
++    uint8_t *stubs = getsectiondata(mh, "__TEXT", "__stubs", &sz);
++    int bound = 0;
++    for (unsigned long k = 0; stubs && k + 6 <= sz; k += 6) {
++        if (stubs[k] != 0xff || stubs[k + 1] != 0x25) break;
++        int32_t d;
++        memcpy(&d, stubs + k + 2, 4);
++        uint64_t *slot = (uint64_t *)(uintptr_t)((uint64_t)(uintptr_t)(stubs + k + 6) + (uint64_t)(int64_t)d);
++        if (*slot == (uint64_t)(uintptr_t)acf_native && acf_set_slot(slot, (uint64_t)(uintptr_t)hao_find_accessible)) bound++;
++    }
++    acf_bound = 1;   /* one attempt per process: a failed bind is reported, not repeated */
++    HAO_LOG(1, "swift acfuncs: %s libswiftDistributed's swift_findAccessibleFunction import (%d slot%s; %llu guest records)\n",
++            bound ? "bound" : "could not bind", bound, bound == 1 ? "" : "s", (unsigned long long)acf_records);
++}
++
++static void acf_register(hao_image *img)
++{
++    uint64_t n, a = hao_image_section(img, "__TEXT", "__swift5_acfuncs", &n);
++    pthread_mutex_lock(&acf_lock);
++    if (a && n >= 20) {
++        if (!acf_native) {
++            void *h = dlopen("/usr/lib/swift/libswiftCore.dylib", RTLD_LAZY | RTLD_LOCAL | RTLD_NOLOAD);
++            if (h) {
++                acf_native = (findacc_fn)dlsym(h, "swift_findAccessibleFunction");
++                dlclose(h);
++            }
++        }
++        size_t k = __atomic_load_n(&acf_n, __ATOMIC_RELAXED);
++        if (k < ACF_MAX) {
++            acf_sect[k].start = a;
++            acf_sect[k].size = n - n % 20;
++            __atomic_store_n(&acf_n, k + 1, __ATOMIC_RELEASE);
++            acf_records += n / 20;
++        } else acf_dropped += n / 20;
++        HAO_LOG(2, "swift __swift5_acfuncs: %llu records indexed (%s)%s\n", (unsigned long long)(n / 20), img->path,
++                acf_dropped ? "; index full, dropped" : "");
++    }
++    if (__atomic_load_n(&acf_n, __ATOMIC_RELAXED)) acf_bind();
++    pthread_mutex_unlock(&acf_lock);
++}
++
+ /* The registration entry points are looked up only for an image that has
+  * Swift metadata, and libswiftCore is opened RTLD_LOCAL: a program without
+  * Swift (launchd, C tools) must not get the Swift runtime loaded, initialized
+@@ -167,6 +317,7 @@
+ void hao_swift_register_image(hao_image *img)
+ {
+     if (hao_opt.no_swiftreg) return;
++    acf_register(img);   /* GG-HAO-SWIFT-ACFUNCS r1: independent of the records below */
+     /* before the image's code runs: once libswiftCore is loaded (a Swift
+      * guest's dependency on it loads it natively) */
+     static int f16;

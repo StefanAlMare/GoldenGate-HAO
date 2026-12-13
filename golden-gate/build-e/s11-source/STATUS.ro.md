@@ -2,7 +2,7 @@
 
 [English](STATUS.md) · [Compilare și revenire](BUILD.ro.md) · [Probe](CLAIM-EVIDENCE.json) · [Manifest](INSTALLED-MANIFEST.json)
 
-S11 a pornit din snapshotul `41290CA7`, cu L9 `666f6f2a`, K1n `a9e66d03` și r5i `68cacc08`. Instalarea are bon PASS. S10 `84C69357` rămâne referința acceptată.
+S11 a pornit din snapshotul `41290CA7`, cu L9 `666f6f2a`, K1n `a9e66d03` și r5i `68cacc08`. Instalarea are bon PASS. S10 `84C69357` era referința acceptată la S11. [Starea actuală S12–S14](../s14-source/STATUS.ro.md).
 
 | Dovadă | Rezultat și limită |
 | --- | --- |

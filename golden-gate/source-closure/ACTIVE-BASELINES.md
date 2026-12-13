@@ -8,10 +8,10 @@ The permanent owner decision of 11 December 2026 prioritizes reproducibility of 
 
 | Platform | Last detailed documented state | Accepted evidence and current gap |
 |---|---|---|
-| MBP9,1 | [S10 84C69357](../build-e/s10-source/STATUS.md), K1n / L6 / r5i, 54 counted recipes | 68 PASS / 0 FAIL / 0 NOT_VERIFIED. AIR-I16, Finder menus and both AirDrop transfer directions passed. Duplicate discovery, Find My, log stream and recovery are open. |
-| Core2 | [R6H C2-L6 and R8 evidence](../core2/r6h-source/STATUS.md) | Installed C2-L6 passed scoped Swift qualification. AIR-I16 passed the Core 2 probe. R6G/C2-L1 remains the 14/0 reference. Physical rollback and full inventory remain open. |
+| MBP9,1 | [S12 accepted / S14 installed](../build-e/s14-source/STATUS.md) | S12 81/0/0. S14 44/2/0, 56 locally counted recipes and 78 issues. Call latency ISS-076 and physical rollback open. |
+| Core2 | [C2N-B + R2 installed](../core2/r9-source/STATUS.md) | R318 / R6.13. Candidates PATCH-043…046 installed with scoped results. Full acceptance and physical rollback open. |
 
-[S8](../build-e/s8-source/STATUS.md) · [S9 52/0/0](../build-e/s9-source/STATUS.md). The S9 Delta and redacted registry were recovered. [S11 is installed, acceptance open](../build-e/s11-source/STATUS.md). S10 remains the accepted reference.
+Historical checkpoints · [MBP9,1 S8](../build-e/s8-source/STATUS.md) · [S9](../build-e/s9-source/STATUS.md) · [S10](../build-e/s10-source/STATUS.md) · [S11](../build-e/s11-source/STATUS.md) · [Core 2 R6H](../core2/r6h-source/STATUS.md).
 
 Counts are inventory records, not fully qualified repairs. The index links source groups to existing build contracts and SRC gaps; it does not assert every recipe is reproducible. No deployable release certification.
 

@@ -782,6 +782,24 @@
       "current_carrier_manifest": "golden-gate/build-e/s10-source/INSTALLED-MANIFEST.json",
       "reconciled_current": {
         "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+        "snapshot": "3DA267B4",
+        "components": "K1n / L10 / r5i",
+        "counts": {
+          "pass": 81,
+          "fail": 0,
+          "not_verified": 0
+        },
+        "evidence": "golden-gate/build-e/s14-source/EVIDENCE.json"
+      },
+      "latest_installed_observation": {
+        "checkpoint": "S14 60BE1E0E",
+        "status": "INSTALLED_NOT_FULLY_ACCEPTED",
+        "accepted_reference": "S12 3DA267B4",
+        "immediate_rollback_target": "S13 0B3BFE8B",
+        "reference": "golden-gate/build-e/s14-source/EVIDENCE.json"
+      },
+      "previous_S10_reference": {
+        "status": "PHYSICAL_ACCEPTANCE_SCOPED",
         "snapshot": "84C69357",
         "components": "K1n / L6 / r5i",
         "air_drop_rx": "PASS",
@@ -791,7 +809,7 @@
         "s9_live_receipt": "golden-gate/build-e/s9-source/evidence/POST-BOOT.json",
         "discovery": "GG-ISS-068 OPEN; mode association 2/2/1/2, mechanism unlocalized"
       },
-      "latest_installed_observation": {
+      "historical_installed_S11": {
         "checkpoint": "S11 41290CA7",
         "status": "INSTALLED_NOT_ACCEPTED",
         "accepted_reference": "S10 84C69357",
@@ -1146,6 +1164,15 @@
           "build": "golden-gate/core2/r9-source/BUILD.md"
         },
         "historical_layout": "Earlier R6H, C2N-A and pre-R2 C2N-B checkpoints have independent evidence and are not the current installed state."
+      },
+      "next_foundation_direction": {
+        "decision": "OWNER_SELECTED_FOUNDATION_UPDATE",
+        "scope": [
+          "OCLP",
+          "PSP",
+          "HAO"
+        ],
+        "historical_R3": "Not the immediate direction on the previous foundation"
       }
     }
   },

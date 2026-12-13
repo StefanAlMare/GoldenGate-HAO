@@ -1,0 +1,212 @@
+{
+  "scope": "Redacted factual extract of the historical S14 handover and receipts; no new installation or physical test",
+  "checkpoints": {
+    "S12": {
+      "snapshot_prefix": "3DA267B4",
+      "result": "ACCEPTED",
+      "pass": 81,
+      "fail": 0,
+      "not_verified": 0,
+      "receipt": {
+        "member": "C-L10-S12/executare-S12/Dupa-S12-20261213-014444.txt",
+        "bytes": 16098,
+        "delivered_sha256": "aaddb2d204a51a7bb13c3899185bcf931c17b024a592461e8aba975b859a57a6",
+        "verified_original_sha256": "2949d62d004c6766d920e21bc234959ed8670319992fe409c28d8f055fedd281"
+      },
+      "issues": {
+        "GG-ISS-068": "One discovery entry on each of two receivers in recorded test",
+        "GG-ISS-053": "One termination after AOT, observation only"
+      }
+    },
+    "S13": {
+      "snapshot_prefix": "0B3BFE8B",
+      "result": "FAILED_PHYSICAL_QUALIFICATION_INCOMPLETE_RECEIPT",
+      "immediate_rollback_target_from": "S14",
+      "cause": "AVC r1 matched an unsuitable group representation. The physical call checks failed. The Bash 3.2 and UTF-8 error terminated the final probe before a complete tally.",
+      "receipt": {
+        "member": "D-garda-AVC-S13/executare-S13/Dupa-S13-20261213-044916.txt",
+        "bytes": 3075,
+        "delivered_sha256": "c2c8f6db7a9c2baa9e63a6f82193db05bcd64e0dfeb58b16c219c68f02186b7b",
+        "verified_original_sha256": "191dae198ff6d9c05b67a9ba75ad465aca10bb2fec8c94a1445315cc022fcc64"
+      }
+    },
+    "S14": {
+      "snapshot_prefix": "60BE1E0E",
+      "result": "INSTALLED_NOT_FULLY_ACCEPTED",
+      "accepted_reference": "S12",
+      "pass": 44,
+      "fail": 2,
+      "not_verified": 0,
+      "receipt": {
+        "member": "E-S14-AOT/executare-S14/Dupa-S14-20261213-190743.txt",
+        "bytes": 8499,
+        "delivered_sha256": "008a52b731e4f8a64831006f5fb82e305eb4e2c3426bc57136c4656c351a0ab6",
+        "verified_original_sha256": "176fb8a5f953e3d47adca98c668e24ef8ed1113e4232a01d9fe3bc9472879fdf"
+      },
+      "install_receipt": {
+        "member": "E-S14-AOT/executare-S14/Instalare-S14-20261213-184214.txt",
+        "bytes": 38111,
+        "delivered_sha256": "0d7ddbc55cb4d137c9917ed55664eaae9a759cc1ca29c3d7c958654be55b2cd0",
+        "verified_original_sha256": "add12e2c7ab9a3368dbb1cb151538dc124eb1ffe45efb638e3d666ff60fd9c4a"
+      },
+      "compatibility_version": "1.0.0"
+    }
+  },
+  "l10": {
+    "artifact": {
+      "member": "C-L10-S12/artefact/libhao-L10-752866dd.dylib",
+      "bytes": 4877152,
+      "delivered_sha256": "752866dd6884ae1005d9a7643127b3ab5053f2de4f7f3a83c35c0197e2e052e7"
+    },
+    "patch": {
+      "member": "C-L10-S12/sursa-L10/29-HAO-SWIFT-ACFUNCS-r1.patch",
+      "bytes": 10413,
+      "delivered_sha256": "4a50cf88656f544f3ff9b3b9e220be783d0df42ec925d01bdc2909a0f19b972f"
+    },
+    "build_receipt": {
+      "member": "C-L10-S12/bon-L10/L10-Construire-20261213-010011.txt",
+      "bytes": 11813,
+      "delivered_sha256": "3b0335b1f25cc867e3f77da59e71cd760f6342f4595911c236967938f88573f0",
+      "verified_original_sha256": "950068ff625904579de55a70b6963d7adc40c30170059b75e3f87c9b2157a1f6"
+    },
+    "historical_build_counts": {
+      "pass": 65,
+      "fail": 0,
+      "info": 5
+    }
+  },
+  "GG-ISS-034": {
+    "status": "SCOPED_PHYSICAL_PASS_S14",
+    "facetime_video_and_audio_both_directions": true,
+    "mobile_call_audio": true,
+    "HEVC_qualification": false
+  },
+  "GG-ISS-076": {
+    "status": "OPEN",
+    "screen_seconds": {
+      "facetime": 15.0,
+      "mobile": 30.2
+    },
+    "previous_reported_comparators_seconds": {
+      "facetime": 10.7,
+      "mobile": 15.0
+    },
+    "probe4": "Sparse CPU sampling, approximately one sample/sec in the reported main-thread estimate. Native font/layout/SwiftUI work observed and no HAO frames sampled; not a controlled comparison.",
+    "probe5": {
+      "single_core_avg_mhz": 3095,
+      "max_mhz": 3112
+    },
+    "reported_cold_start_components_seconds": {
+      "native_main_thread_approx": 10,
+      "notification_extension_range": [
+        6,
+        7
+      ],
+      "notification_center_approx": 3,
+      "ICF_pause": 2
+    },
+    "limits": "Different observations, not additive or exclusive. Cold/warm contrast and causal contribution remain unqualified.",
+    "receipts": [
+      {
+        "member": "F-ISS076/rapoarte/ISS076-Sonda1-20261213-175952.txt",
+        "bytes": 7102,
+        "delivered_sha256": "379b13ee8817ff2b87f5029a270064cc837b1d391e8cae56eea390d9a1ee0f80",
+        "verified_original_sha256": "b658274795b34ee5e0ce9700ff6c54706d28f47a5fbe1df8c601ade99522ecfd"
+      },
+      {
+        "member": "F-ISS076/rapoarte/ISS076-Sonda2-20261213-193528.txt",
+        "bytes": 7131,
+        "delivered_sha256": "8181d8637f96f181892a5a00d413ea5b9df817251c7855596f4f379965b18185",
+        "verified_original_sha256": "4339ad7b3a86ba5b8c4735115cf467e3c088eb2636453b0cbc65b96cb1ec46fc"
+      },
+      {
+        "member": "F-ISS076/rapoarte/ISS076-Sonda3-20261213-195842.txt",
+        "bytes": 8096,
+        "delivered_sha256": "bd64d57216c979d7c917e04f649c53ee365b1d7364920ae6ca1a721fe27aa123",
+        "verified_original_sha256": "fce9f3dee3d8aa03ca4e1fa7a468fa2063ba69d87e1df850b28132c292761f49"
+      },
+      {
+        "member": "F-ISS076/rapoarte/ISS076-Sonda4-20261213-201737.txt",
+        "bytes": 19686,
+        "delivered_sha256": "47ee563785a1dc7ab87bdc9d9f19e04a6263dec20a119e76ee7e549080fe758c",
+        "verified_original_sha256": "7bbb6351771e92aed158dd79bd5edf5413b656ceb21324ae41d8e76f1bb3026c"
+      },
+      {
+        "member": "F-ISS076/rapoarte/ISS076-Sonda5-20261213-203709.txt",
+        "bytes": 4120,
+        "delivered_sha256": "14d12dd0f67e33da70b4f355c7898bb0eccd5b428157cd6872ec2cd491903ccc",
+        "verified_original_sha256": "0e00d08786af7a5dafcb3f71e18f7f31018e749c5d8370fd529407cf4adbfc28"
+      }
+    ]
+  },
+  "GG-ISS-077": {
+    "status": "STATIC_ANALYSIS_ONLY",
+    "reference_cache_prefix": "72c64d87",
+    "installed_identity_confirmed": false,
+    "images": 3946,
+    "conformance_descriptors": 852827,
+    "unresolved_type_references": 3,
+    "affected_classes": 4,
+    "constraint": "Blanket precomputed-table override is incorrect for conformances to classes from replaced wireless images.",
+    "source": {
+      "member": "G-ISS077/ANALIZA-ISS077.md",
+      "bytes": 3320,
+      "delivered_sha256": "ec1dca8ba4697f93f74518b743458702f3a98398a6688cf9942fdfdaeae7aa1b"
+    },
+    "measured_gain": false
+  },
+  "aot": {
+    "inventory": {
+      "entries": 958,
+      "bytes": 3862394407,
+      "manifest_sha256": "791127abc2814cab5ba2c95b4efe965ab00f2198b540eb81a7965d1777fc6a12",
+      "generation": "0b960629",
+      "cache_payload_published": false
+    },
+    "post_boot_observed_denials": 0,
+    "independent_regeneration": "OPEN",
+    "Data_copy": "HOLD"
+  },
+  "S11_restart_recovery": {
+    "size": 8796,
+    "sha256": "c265c57bcf4840ffb7f8f05dbf0853ec8ee7f7d5b4bbc78317ec382169b3884f",
+    "complete_original_verified_in_restricted_intake": true,
+    "public_extract": "../s11-source/RESTART-READBACK.json",
+    "overall": {
+      "pass": 19,
+      "fail": 1,
+      "not_verified": 0,
+      "verdict": "FAIL"
+    },
+    "GG-ISS-071": "SCOPED_PASS_AFTER_RESTART",
+    "GG-ISS-057": "ADAPTER_PASS_OVERALL_JOURNAL_FAIL"
+  },
+  "retention": {
+    "delta_operations": false,
+    "active": [
+      "S12/S13/S14 snapshots and producers",
+      "L10 source and generator",
+      "AOT manifest and authorized build inputs",
+      "independent recovery originals"
+    ],
+    "hold": [
+      "3.6 GiB AOT Data copy",
+      "transaction copies required by recovery contract"
+    ],
+    "archivable_candidates": [
+      "withdrawn AVC variants",
+      "failed builds",
+      "reports with verified recovery copies",
+      "regenerable intermediates without current consumers"
+    ],
+    "qualification": "owner authorization and verified restoration required; physical storage inventory handled separately"
+  },
+  "rollback": {
+    "chain": [
+      "S14",
+      "S13",
+      "S12"
+    ],
+    "execution_physically_verified": false
+  }
+}

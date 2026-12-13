@@ -1219,27 +1219,28 @@
           "en": "AirDrop duplicate discovery",
           "ro": "Dublură AirDrop"
         },
-        "required_file": "Accepted physical duplicate-discovery correction and readback",
-        "identity": "Existing transitions 2/2/1/2; GG-ISS-068",
-        "provenance": "S11 Dupa and Nativ receipts: the native bluetoothd client is outside libhao; XPC-USERSESSION r2 failed in this scope",
+        "required_file": "Accepted S12 duplicate-discovery correction and readback",
+        "identity": "MBP9,1 S12 L10 752866dd; one entry on each of two receivers",
+        "provenance": "Original S12 physical receipt 81/0/0 and PATCH-29 build record",
         "reason": {
           "en": "Localize duplicate source with equal controls",
           "ro": "Localizează sursa dublurii cu același control"
         },
         "impact": {
-          "en": "Duplicate discovery reproduced. One transfer failure was corrected separately as a test false negative",
-          "ro": "Dublura a fost reprodusă. Un eșec de transfer a fost corectat separat ca fals negativ al probei"
+          "en": "Discovery correction accepted on MBP9,1 in the S12 observation. Core 2 excluded from this evidence",
+          "ro": "Corecția descoperirii acceptată pe MBP9,1 în proba S12. Core 2 are circuit separat"
         },
         "recovery": {
-          "en": "Check other HAO callers before removing patch 28 r2; qualify the separate correction in the required discovery scope",
-          "ro": "Verifică ceilalți clienți HAO înainte de scoaterea patchului 28 r2 și califică remedierea separată în domeniul cerut"
+          "en": "Reuse the S12 witness and L10 contract",
+          "ro": "Reutilizează proba S12 și contractul L10"
         },
         "owner": "Chief Architect",
         "priority": "P1",
-        "state": "missing",
+        "state": "recovered",
         "references": [
           "golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json",
-          "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json"
+          "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json",
+          "golden-gate/build-e/s14-source/EVIDENCE.json"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
@@ -1314,14 +1315,14 @@
         },
         "required_file": "Recovered S11 restart readback for MAINSTACK-KEEP r1",
         "identity": "S11 L9 666f6f2a, scoped restart PASS with 1,807 timestamped messages",
-        "provenance": "Original local S11 restart receipt and historical registry corroboration",
+        "provenance": "The complete private S11 restart receipt is verified in the restricted S14 intake; public scoped extract retained",
         "reason": {
           "en": "Separate diagnostics output from filter false positives",
           "ro": "Separă fluxul de diagnostic de rezultatele fals pozitive ale filtrului"
         },
         "impact": {
-          "en": "GG-ISS-071 passed after restart. Overall S11 restart verdict FAIL 19/1/0, S10 remains accepted",
-          "ro": "GG-ISS-071 a trecut după restart. Verdictul global S11 după restart este FAIL 19/1/0, iar S10 rămâne acceptat"
+          "en": "S11 log stream passed after restart. Overall S11 restart FAIL 19/1/0. S12 is the later accepted checkpoint",
+          "ro": "Log stream S11 a trecut după restart. Verdict global S11 FAIL 19/1/0. S12 este checkpointul acceptat ulterior"
         },
         "recovery": {
           "en": "Use the recovered readback for this scoped probe",
@@ -1333,7 +1334,8 @@
         "references": [
           "golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json",
           "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json",
-          "golden-gate/build-e/s11-source/RESTART-READBACK.json"
+          "golden-gate/build-e/s11-source/RESTART-READBACK.json",
+          "golden-gate/build-e/s14-source/EVIDENCE.json"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       },
@@ -2082,6 +2084,99 @@
           "golden-gate/core2/r9-source/INTAKE.json",
           "golden-gate/core2/r9-source/BUILD.md",
           "golden-gate/core2/r9-source/EVIDENCE.json"
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
+      },
+      {
+        "id": "GG-ISS-076",
+        "platform": "MBP9,1",
+        "functionality": {
+          "en": "Call display delay",
+          "ro": "Întârzierea afișării apelurilor"
+        },
+        "required_file": "Controlled cold/warm timing and accepted latency correction",
+        "identity": "S14 +15.0 s FaceTime / +30.2 s mobile; both checks failed",
+        "provenance": "Original S14 handover with manifest-verified evidence",
+        "reason": {
+          "en": "Bind qualification to the installed MBP9,1 checkpoint",
+          "ro": "Leagă calificarea de checkpointul MBP9,1 instalat"
+        },
+        "impact": {
+          "en": "Full S14 acceptance and this scope remain open",
+          "ro": "Acceptanța integrală S14 și acest domeniu rămân deschise"
+        },
+        "recovery": {
+          "en": "Await additional authorized evidence and reuse the published contract",
+          "ro": "Reutilizează contractul public și integrează dovezile autorizate când sunt disponibile"
+        },
+        "owner": "Installer MBP9,1",
+        "priority": "P1",
+        "state": "partial",
+        "references": [
+          "golden-gate/build-e/s14-source/EVIDENCE.json",
+          "golden-gate/build-e/s14-source/BUILD.md"
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
+      },
+      {
+        "id": "GG-ISS-077",
+        "platform": "MBP9,1",
+        "functionality": {
+          "en": "Swift conformance lookup",
+          "ro": "Căutarea conformanțelor Swift"
+        },
+        "required_file": "Installed cache confirmation and measured correction",
+        "identity": "Static index 3946 images / 852827 descriptors; 4 affected classes",
+        "provenance": "Original S14 handover with manifest-verified evidence",
+        "reason": {
+          "en": "Bind qualification to the installed MBP9,1 checkpoint",
+          "ro": "Leagă calificarea de checkpointul MBP9,1 instalat"
+        },
+        "impact": {
+          "en": "Full S14 acceptance and this scope remain open",
+          "ro": "Acceptanța integrală S14 și acest domeniu rămân deschise"
+        },
+        "recovery": {
+          "en": "Await additional authorized evidence and reuse the published contract",
+          "ro": "Reutilizează contractul public și integrează dovezile autorizate când sunt disponibile"
+        },
+        "owner": "Installer MBP9,1",
+        "priority": "P1",
+        "state": "partial",
+        "references": [
+          "golden-gate/build-e/s14-source/EVIDENCE.json",
+          "golden-gate/build-e/s14-source/BUILD.md"
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
+      },
+      {
+        "id": "GG-MBP91-S14-REGEN",
+        "platform": "MBP9,1",
+        "functionality": {
+          "en": "AOT regeneration and rollback",
+          "ro": "Regenerare AOT și revenire"
+        },
+        "required_file": "Exact independent AOT regeneration and executed rollback receipt",
+        "identity": "958 entries / 3862394407 B; L10 generation 0b960629",
+        "provenance": "Original S14 handover with manifest-verified evidence",
+        "reason": {
+          "en": "Bind qualification to the installed MBP9,1 checkpoint",
+          "ro": "Leagă calificarea de checkpointul MBP9,1 instalat"
+        },
+        "impact": {
+          "en": "Full S14 acceptance and this scope remain open",
+          "ro": "Acceptanța integrală S14 și acest domeniu rămân deschise"
+        },
+        "recovery": {
+          "en": "Await additional authorized evidence and reuse the published contract",
+          "ro": "Reutilizează contractul public și integrează dovezile autorizate când sunt disponibile"
+        },
+        "owner": "Installer MBP9,1",
+        "priority": "P1",
+        "state": "partial",
+        "references": [
+          "golden-gate/build-e/s14-source/EVIDENCE.json",
+          "golden-gate/build-e/s14-source/BUILD.md"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       }

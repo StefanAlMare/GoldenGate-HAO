@@ -1,5 +1,7 @@
 # Build E — referința orientată către actualizări
 
+**Stare MBP9,1.** S12 `3DA267B4` este acceptat (81/0/0). S14 `60BE1E0E` este instalat (44/2/0), cu acceptanța integrală deschisă. [Stare și dovezi](./s14-source/STATUS.ro.md).
+
 [Cum construiești sursele](../BUILD-GUIDE.ro.md) — instrucțiuni, intrări, ieșiri, verificare și limite.
 
 
@@ -9,7 +11,7 @@
 
 ## Checkpoint curent
 
-**Stare actuală — S10 `84C69357`.** Bon fizic 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX și RX au trecut cu SHA-256 concordant la receptor. Dublura de descoperire în modul Everyone (GG-ISS-068) rămâne deschisă. Vremea dinamică a fost observată anterior, în domeniul consemnat. Find My și revenirea fizică rămân deschise. [S10](s10-source/STATUS.ro.md) · [S9 52/0/0](s9-source/STATUS.ro.md)
+**Checkpoint istoric acceptat — S10 `84C69357`.** Bon fizic 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX și RX au trecut cu SHA-256 concordant la receptor. Dublura de descoperire în modul Everyone (GG-ISS-068) rămâne deschisă. Vremea dinamică a fost observată anterior, în domeniul consemnat. Find My și revenirea fizică rămân deschise. [S10](s10-source/STATUS.ro.md) · [S9 52/0/0](s9-source/STATUS.ro.md)
 
 ## Checkpoint istoric S3 / K1g — 10 decembrie
 

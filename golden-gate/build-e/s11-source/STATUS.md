@@ -2,7 +2,7 @@
 
 [Română](STATUS.ro.md) · [Build and rollback](BUILD.md) · [Evidence](CLAIM-EVIDENCE.json) · [Manifest](INSTALLED-MANIFEST.json)
 
-S11 booted from snapshot `41290CA7` with L9 `666f6f2a`, K1n `a9e66d03`, and r5i `68cacc08`. The installation receipt passed. S10 `84C69357` remains the accepted reference.
+S11 booted from snapshot `41290CA7` with L9 `666f6f2a`, K1n `a9e66d03`, and r5i `68cacc08`. The installation receipt passed. S10 `84C69357` was the accepted reference at S11. [Current S12–S14 status](../s14-source/STATUS.md).
 
 | Evidence | Result and limit |
 | --- | --- |
