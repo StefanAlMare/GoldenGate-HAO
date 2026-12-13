@@ -4,7 +4,7 @@
 <img src="golden-gate/images/project/hero-en.svg" width="1200" alt="Golden Gate — HAO" />
 
 
-**An independent, hardware-driven compatibility project built on [lythka’s HAO](https://github.com/lythka/hao-patcher).**
+**An independent, hardware-driven compatibility project built on [lythka’s HAO](https://github.com/lythka/hao).**
 
 
 [Română](README.ro.md) · [Source code & evidence](golden-gate/TECHNICAL-INDEX.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [How to build the sources](golden-gate/BUILD-GUIDE.md)
@@ -14,19 +14,22 @@
 
 ## Two computers. One architecture.
 
-Golden Gate develops macOS 27.2.1 on real Intel hardware, preserving original macOS, OCLP and PSP as protected inputs. Compatibility work is in HAO and the separate, owner-controlled OpenCore/EFI layer. The goal is reproducible installation, updates and repair.
+**A second life for Intel computers.** Golden Gate aims to make modern macOS usable on hardware that is no longer officially supported. Booting is just the beginning: we test applications, graphics, communications and everyday use on real computers.
+
+The project develops compatibility on top of HAO, with original macOS, OCLP and PSP as protected inputs. Hardware-specific modules are designed for reproducible building, updating and repair.
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>MacBookPro9,1 — Genuine Apple</strong><br/>Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/><strong>73 records · 50 closed</strong><br/>4 open, including 2 reported qualified repairs<br/><br/><a href="#mbp">Explore MacBook Pro progress</a></td>
-<td width="50%" valign="top"><strong>Core 2 Quad Q9300 — Hackintosh</strong><br/>ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti<br/><br/><strong>69 records · 42 closed</strong><br/>8 open · 6 awaiting confirmation<br/><br/><a href="#core">Explore Core 2 progress</a></td>
+<td width="50%" valign="top"><strong>MacBookPro9,1 — Genuine Apple (2012)</strong><br/>Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/><strong>AirDrop, FaceTime and accelerated graphics</strong><br/>S12 accepted: 81/0/0. S14 confirms two-way video and sound; call latency remains open.<br/><br/>78 issue records · 56 locally counted recipes.<br/><br/><a href="#mbp">See what works on MacBook Pro →</a><br/><a href="golden-gate/build-e/s14-source/STATUS.md">Verified results and limits</a></td>
+<td width="50%" valign="top"><strong>Core 2 Quad Q9300 — Hackintosh</strong><br/>ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti<br/><br/><strong>A new NVIDIA-focused system</strong><br/>C2N-B + R2 boots into a usable desktop; stable picture, camera and Control Center in the reported tests.<br/><br/>84 issue records · full R2 acceptance open.<br/><br/><a href="#core">See what works on Core 2 →</a><br/><a href="golden-gate/core2/r9-source/STATUS.md">Verified results and limits</a></td>
 </tr>
 </table>
 
+**Updated: 13 December 2026.** Both platforms run Golden 27.2.1 (26B131). These numbers describe registers and tests, not a compatibility percentage. A tested feature does not mean the entire installation has been accepted.
 
-**Documentary checkpoint: 12 December 2026.** Counts are reported register states for each platform; they include merged, historical and no-patch records. They are not compatibility percentages or independent verification of every item. The latest reported results without public original receipts are explicitly marked.
+[Source code, evidence and instructions](#construieste) · [What remains on MacBook Pro](#mbp-next) · [What remains on Core 2](#core-next)
 
-🟢 Closed in reported scope · 🔵 Reported qualified, not installed · 🔴 Open · 🟡 Confirmation/observation · ⚪ Historical, limitation or decision.
+🟢 Confirmed in stated scope · 🟡 Candidate, observation or pending verification · 🔴 Open · 🔵 Qualified, not installed · ⚪ Historical, limitation or decision.
 
 
 ---
@@ -39,9 +42,13 @@ Golden Gate develops macOS 27.2.1 on real Intel hardware, preserving original ma
 
 **Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX**
 
-S10 hardware reference: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. L9/S11 r2 is qualified according to Claude’s report (56/0, root 27/27), with post-boot acceptance still pending.
+**What works:** S12 confirmed single-entry AirDrop discovery and two-way transfers, Weather maps and animated backgrounds, Control Center, Finder, Preview and Metal tests on both GPUs. S14 added confirmation of real two-way FaceTime video with picture and sound, plus audio in the mobile-call test.
 
-[Hardware profile](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [S10 status and evidence](golden-gate/build-e/s10-source/STATUS.md) · [Build and recovery](golden-gate/build-e/s10-source/BUILD.md)
+**Current state:** S12 remains the accepted reference (81 PASS / 0 FAIL / 0 NOT_VERIFIED). S14 is installed but has 44 PASS / 2 FAIL / 0 NOT_VERIFIED: both failures are call delays. The unqualified HEVC capability does not negate the observed video result.
+
+**Next direction:** stabilize calls and the remaining features, then update OCLP, PSP and HAO in a separate phase before migration to the internal SSD.
+
+[Hardware profile](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [S12–S14 status](golden-gate/build-e/s14-source/STATUS.md) · [Build and recovery](golden-gate/build-e/s14-source/BUILD.md) · [Complete register](golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json)
 
 ### Development timeline
 
@@ -56,16 +63,20 @@ S10 hardware reference: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. L9/S11 r2 is qualifie
 </tr>
 <tr>
 <td width="50%" valign="top"><sub>02–10.12.2026 · Build E · E0–S4</sub><br/><strong>Clean foundation, desktop and Metal</strong><br/>Login, icons, Control Center and graphics provider; differential testing.<br/><br/><a href="golden-gate/build-e/CHRONOLOGY.md">Timeline and evidence</a></td>
-<td width="50%" valign="top"><sub>11–12.12.2026 · S5–S11</sub><br/><strong>Consolidation and acceptance</strong><br/>S10 has 68/0/0; Weather and AirDrop transfers tested. S11/L9: reported qualified candidate, not installed.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.md">Timeline and evidence</a></td>
+<td width="50%" valign="top"><sub>11–12.12.2026 · S5–S11</sub><br/><strong>Desktop consolidation</strong><br/>S10 accepted 68/0/0; S11 installed without full acceptance. The log stream check passes after restart.<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.md">Timeline and evidence</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><sub>13.12.2026 · S12</sub><br/><strong>AirDrop recovered</strong><br/>Single-entry discovery, two-way transfers and 81/0/0 in acceptance.<br/><br/><a href="golden-gate/build-e/s14-source/STATUS.md">Timeline and evidence</a></td>
+<td width="50%" valign="top"><sub>13.12.2026 · S13–S14</sub><br/><strong>FaceTime and calls</strong><br/>Failed S13 followed by S14: picture and sound in real calls; latency remains the priority.<br/><br/><a href="golden-gate/build-e/s14-source/STATUS.md">Timeline and evidence</a></td>
 </tr>
 </table>
 
 
 ### Issues, in ascending register order
 
-Numbers are stable register IDs, not invented dates. Cards retain the reported mechanism and result even if later superseded. Group dossiers are not proof that every patch is reproducible; missing materials remain technical gaps.
+Cards preserve the chronological issues, mechanisms and results without renumbering. Check the stated stage: an earlier repair is not automatically qualified on the new foundation. Expand the details for source code and evidence.
 
-<details open>
+<details>
 <summary><strong>001–024 · 24 records</strong></summary>
 
 
@@ -149,7 +160,7 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-033"></a><strong>033 — Weather layer-switch crash</strong><br/><strong>🟢 Closed</strong><br/><br/>Texture and depth/stencil guards enabled layer switching and returning from the large map.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-034"></a><strong>034 — FaceTime video with iPhone</strong><br/><strong>⚪ Accepted limitation</strong><br/><br/>Audio works in the tested scope; video limitation accepted by decision, not described as fixed.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261208-R4.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-034"></a><strong>034 — FaceTime video and audio</strong><br/><strong>🟢 Confirmed in real calls</strong><br/><br/>S14: picture and sound in both directions, plus mobile-call audio. Video negotiation compatibility preserves observed quality; HEVC is not qualified, and call delay remains at 076.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/D-garda-AVC-S13/sursa/r2">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-035"></a><strong>035 — NVIDIA transparency flicker</strong><br/><strong>🟢 Closed</strong><br/><br/>BUFCOH handles discrete-GPU buffer coherence; R4 hardware test passed in the observed window.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261208-R4.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
@@ -173,7 +184,7 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-044"></a><strong>044 — HDMI through Thunderbolt hub</strong><br/><strong>⚪ Deferred</strong><br/><br/>Direct adapter works; hub deferred until after SSD migration.<br/><br/><sub><a href="golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-045"></a><strong>045 — Very slow first application launch</strong><br/><strong>🟡 Under observation</strong><br/><br/>Long Metal compilation was observed historically; symptom not reproduced on R6E, candidate in reserve.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-045"></a><strong>045 — Slow first launch</strong><br/><strong>🟡 Under investigation</strong><br/><br/>S14 measurements show no clear startup gain from AOT. Investigation continues under 076 and 077; no unproven speedup is claimed.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-046"></a><strong>046 — Spotlight crash loop</strong><br/><strong>⚪ Accepted limitation</strong><br/><br/>Native ObjC boundary was completed; hybridsearchd remains disabled by operational decision.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
@@ -189,7 +200,7 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 </details>
 
 
-<details open>
+<details>
 <summary><strong>049–072 · 24 records</strong></summary>
 
 
@@ -204,7 +215,7 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 <td width="50%" valign="top"><a name="mbp-052"></a><strong>052 — Repeated MTLCompilerService crashes</strong><br/><strong>🟢 Closed</strong><br/><br/>Compiler guard accepted since S3; S9/S10 recorded no crashes in the tested window.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-053"></a><strong>053 — Find My and WallpaperAgent</strong><br/><strong>🔴 Open</strong><br/><br/>Private HAO footprint exceeds the Find My process budget; systemic reduction is being designed without raising jetsam.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-053"></a><strong>053 — Find My and HAO memory</strong><br/><strong>🔴 Open</strong><br/><br/>Find My launched on S12; its agent had 13 terminations since boot, one after AOT preparation. Actual allocations remain under investigation without relaxing memory limits.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/ISS-053-DIFFERENTIAL.json">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-054"></a><strong>054 — Network missing from Finder</strong><br/><strong>🟢 Closed</strong><br/><br/>Network reappeared and was confirmed on hardware; no dedicated patch.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
@@ -212,7 +223,7 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 <td width="50%" valign="top"><a name="mbp-056"></a><strong>056 — sharingd receive crashes</strong><br/><strong>🟢 Closed</strong><br/><br/>Swift and runtime corrections retained; receive and send passed in S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-057"></a><strong>057 — Cache log decoding</strong><br/><strong>🟡 Confirmation pending</strong><br/><br/>Log metadata is partly documented; 38 S9 lines are positive evidence. Read-only confirmation is needed.<br/><br/><sub><a href="golden-gate/build-e/s9-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-057"></a><strong>057 — System log decoding</strong><br/><strong>🔴 Partially resolved</strong><br/><br/>At the S11 restart, adapter messages were readable, but the general log had 551 unreadable messages out of 269,970. This is separate from the successful log stream check (071).<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-058"></a><strong>058 — Unwanted Metal messages in stderr</strong><br/><strong>🟢 Closed</strong><br/><br/>DIAG-QUIET separates diagnostics from normal output; S3 integration accepted.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
@@ -224,23 +235,23 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 <td width="50%" valign="top"><a name="mbp-062"></a><strong>062 — symptomsd crash loop</strong><br/><strong>🟢 Closed</strong><br/><br/>Common ObjC layer provides the missing Wi-Fi profile selector; S4 result is recorded.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-063"></a><strong>063 — logd_reporter crashes</strong><br/><strong>🟡 Under observation</strong><br/><br/>No recurrence in the S9 report; reopen only with evidence of recurrence.<br/><br/><sub><a href="golden-gate/build-e/s9-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-063"></a><strong>063 — logd_reporter crashes</strong><br/><strong>🟡 Under observation</strong><br/><br/>The S11 receipt recorded one crash since installation and zero after restart. S12 reported no crashes in its test window. Root cause and longer-term behaviour remain to be checked.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-064"></a><strong>064 — Duplicate Xcode in Dock</strong><br/><strong>🟢 Closed</strong><br/><br/>Reversible relocation of the real app and links removed the duplicate.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-065"></a><strong>065 — Outstanding sources and documents</strong><br/><strong>⚪ Handled separately</strong><br/><br/>SOURCE-CLOSURE is the single register; recovery belongs to the coordinator and Current Golden.<br/><br/><sub><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-066"></a><strong>066 — IOHIDFamily panic</strong><br/><strong>🟡 Under observation</strong><br/><br/>Single reported event; read-only history check, no preventive patch.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-066"></a><strong>066 — IOHIDFamily panic</strong><br/><strong>⚪ Observation closed</strong><br/><br/>The S11 restart recorded no new panics since S5. No new repair is claimed; reopen if the issue recurs.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-067"></a><strong>067 — Swift values contaminated by plan words</strong><br/><strong>🟢 Closed</strong><br/><br/>L6 reconciliation and S8 testing closed the symptom in scope; retain useful guards.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-068"></a><strong>068 — Duplicate AirDrop computer/person</strong><br/><strong>🔵 Reported qualified · not installed</strong><br/><br/>XPC-USERSESSION r2 in L9 is reported qualified, not installed. S11 hardware acceptance and Everyone mode are required.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json">Prior investigation</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-068"></a><strong>068 — Duplicate AirDrop computer/person</strong><br/><strong>🟢 Closed in S12</strong><br/><br/>SWIFT-ACFUNCS completes HAO's registration of Swift accessible functions. The MacBook appeared once on both iMac and iPhone; files transferred in both directions matched their digests.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/C-L10-S12/sursa-L10/29-HAO-SWIFT-ACFUNCS-r1.patch">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-069"></a><strong>069 — MPS on Kepler GT 650M</strong><br/><strong>🟢 Closed</strong><br/><br/>AIR-I16, transferred from Core 2 research, legalized 6 functions with zero refusals in S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/src/AirI16.mm">AIR-I16 source</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-070"></a><strong>070 — Finder menu actions stalled</strong><br/><strong>🟢 Closed</strong><br/><br/>MenuGuard intervened once and no action failures were observed in the S10 test.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json">Evidence matrix</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-069"></a><strong>069 — MPS on Kepler GT 650M</strong><br/><strong>🟢 Confirmed in S12</strong><br/><br/>The AIR-I16 adaptation from Core2 research again passed the MPS checks on both GPUs: 10/10; six functions legalized, zero refusals.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s10-source/src/AirI16.mm">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-070"></a><strong>070 — Finder menus could stall</strong><br/><strong>🟢 Confirmed in S12</strong><br/><br/>The systemic guard closes stuck menu sessions without disturbing normal menus. In S12 it intervened once; no menu session remained stuck.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-071"></a><strong>071 — log stream crashes on first message</strong><br/><strong>🔵 Reported qualified · not installed</strong><br/><br/>MAINSTACK-KEEP r1 in L9 is reported qualified, not installed; the old L8 FAIL remains historical.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-071"></a><strong>071 — log stream crashes on first message</strong><br/><strong>🟢 Closed in test scope</strong><br/><br/>MAINSTACK-KEEP: log stream ran for 12 seconds after the S11 restart (1,807 timestamped messages) and again in S12. Full log decoding is a separate issue (057).<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-072"></a><strong>072 — Rigid EFI–KC binding</strong><br/><strong>🔴 Open</strong><br/><br/>DYN booted on Core 2 then was withdrawn; MBP awaits a separate mandate and its own qualification.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
 </tr>
 </table>
@@ -249,19 +260,51 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 </details>
 
 
+<details open>
+<summary><strong>073–077 · 5 records · Latest progress</strong></summary>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="mbp-073"></a><strong>073 — Application access to AOT caches</strong><br/><strong>🟢 Access confirmed in S14</strong><br/><br/>All 958 caches for the L10 generation are available on System. S14 recorded zero access denials; this repair does not demonstrate reduced call latency.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/E-S14-AOT/aot/GG-S14-AOT-manifest-791127ab.txt">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-074"></a><strong>074 — Sandbox compatibility</strong><br/><strong>🔴 Research</strong><br/><br/>The Tahoe compatibility layer differs from Golden's. Effects on services and apps remain under investigation while preserving normal authorization and isolation.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="mbp-075"></a><strong>075 — Apple Watch Unlock</strong><br/><strong>🔴 Open</strong><br/><br/>The feature is not yet verified on this MacBook. A diagnostic probe and an external X299 reference exist; no fix has been validated here.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-076"></a><strong>076 — Delayed incoming calls</strong><br/><strong>🔴 Top priority</strong><br/><br/>In S14, call display lagged by 15.0 s for FaceTime and 30.2 s for mobile calls. We are investigating app startup and notifications; no call should be missed.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="mbp-077"></a><strong>077 — Swift conformance lookup</strong><br/><strong>🔴 Under study</strong><br/><br/>Static analysis identifies a possible Swift runtime optimization. Conformance correctness must be preserved; performance gain has not been measured.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/G-ISS077/conf_index.py">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
+<td width="50%"></td>
+</tr>
+</table>
+
+</details>
+
+
+<a name="mbp-next"></a>
+
 ### Next items to close
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>🔵 Reported qualified · not installed</strong><br/><strong>068 — Duplicate AirDrop computer/person</strong><br/>XPC-USERSESSION r2 in L9 is reported qualified, not installed. S11 hardware acceptance and Everyone mode are required.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.md">Latest public evidence</a></td>
-<td width="50%" valign="top"><strong>🔵 Reported qualified · not installed</strong><br/><strong>071 — log stream crashes on first message</strong><br/>MAINSTACK-KEEP r1 in L9 is reported qualified, not installed; the old L8 FAIL remains historical.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.md">Latest public evidence</a></td>
+<td width="50%" valign="top"><strong>076 — Delayed incoming calls</strong><br/><strong>🔴 Top priority</strong><br/><br/>In S14, call display lagged by 15.0 s for FaceTime and 30.2 s for mobile calls. We are investigating app startup and notifications; no call should be missed.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><strong>077 — Swift conformance lookup</strong><br/><strong>🔴 Under study</strong><br/><br/>Static analysis identifies a possible Swift runtime optimization. Conformance correctness must be preserved; performance gain has not been measured.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/G-ISS077/conf_index.py">Source / details</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>053 — Find My and WallpaperAgent</strong><br/>Private HAO footprint exceeds the Find My process budget; systemic reduction is being designed without raising jetsam.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.md">Latest public evidence</a></td>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>072 — Rigid EFI–KC binding</strong><br/>DYN booted on Core 2 then was withdrawn; MBP awaits a separate mandate and its own qualification.<br/><br/><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Latest public evidence</a></td>
+<td width="50%" valign="top"><strong>075 — Apple Watch Unlock</strong><br/><strong>🔴 Open</strong><br/><br/>The feature is not yet verified on this MacBook. A diagnostic probe and an external X299 reference exist; no fix has been validated here.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><strong>053 — Find My and HAO memory</strong><br/><strong>🔴 Open</strong><br/><br/>Find My launched on S12; its agent had 13 terminations since boot, one after AOT preparation. Actual allocations remain under investigation without relaxing memory limits.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/ISS-053-DIFFERENTIAL.json">Source / details</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>057 — System log decoding</strong><br/><strong>🔴 Partially resolved</strong><br/><br/>At the S11 restart, adapter messages were readable, but the general log had 551 unreadable messages out of 269,970. This is separate from the successful log stream check (071).<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Source / details</a></sub></td>
+<td width="50%" valign="top"><strong>063 — logd_reporter crashes</strong><br/><strong>🟡 Under observation</strong><br/><br/>The S11 receipt recorded one crash since installation and zero after restart. S12 reported no crashes in its test window. Root cause and longer-term behaviour remain to be checked.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Source / details</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>074 — Sandbox compatibility</strong><br/><strong>🔴 Research</strong><br/><br/>The Tahoe compatibility layer differs from Golden's. Effects on services and apps remain under investigation while preserving normal authorization and isolation.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><strong>072 — Dynamic foundation updates</strong><br/><strong>🔴 Open</strong><br/><br/>The update and recovery mechanism needs qualification on this platform, without automatic EFI changes.<br/><br/><a href="#mbp-072">Details</a></td>
 </tr>
 </table>
 
+Goal: notifications and ringing without unnecessary delay, missed calls or reduced picture quality. The foundation update is a later phase, not a completed result.
 
 New issues receive new IDs; we do not renumber or erase history.
 
@@ -276,9 +319,13 @@ New issues receive new IDs; we do not renumber or erase history.
 
 **ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti**
 
-C2-L6/r5h/R6H-S4: 29 PASS / 0 FAIL / 2 INFO in isolated Swift qualification. AIR-I16 and AWDL are publicly documented. R265 and K1k-d6 were reported later; the thumbnail remains open.
+**What works on the new build:** C2N-B + R2 recovered login and a desktop with stable picture on two monitors. Flicker cleared, Sound > Input no longer crashed WindowServer, Control Center and menu bar Weather work, and both USB and iPhone cameras provide picture. CoreWiFi, CoreSpotlight and softwareupdated produced no new crash reports in the measured window.
 
-[Hardware profile](golden-gate/core2/PROFILE.json) · [R6H status and evidence](golden-gate/core2/r6h-source/STATUS.md) · [Build and recovery](golden-gate/core2/r6h-source/BUILD.md)
+**Current state:** HAO graphics adaptations were rebuilt for NVIDIA without inheriting the MacBook's Intel GPU branches. R2 is installed, but full acceptance remains open. The four installed candidates PATCH-043…046 are not included in the active count yet. Earlier R6H results are historical and do not automatically carry over to R2.
+
+**Next direction:** update the OCLP, PSP and HAO foundation now while preserving Penryn compatibility. Requalify necessary repairs on the new foundation instead of accumulating overlapping changes.
+
+[Hardware profile](golden-gate/core2/r9-source/R6.13-PROFILE.json) · [C2N-B + R2 status](golden-gate/core2/r9-source/STATUS.md) · [Build and recovery](golden-gate/core2/r9-source/BUILD.md) · [Complete register](golden-gate/core2/r9-source/R318-PUBLIC-STATE.json)
 
 ### Development timeline
 
@@ -293,16 +340,20 @@ C2-L6/r5h/R6H-S4: 29 PASS / 0 FAIL / 2 INFO in isolated Swift qualification. AIR
 </tr>
 <tr>
 <td width="50%" valign="top"><sub>11.12.2026 · K1j / AWDL</sub><br/><strong>Kepler MPS and discovery</strong><br/>AIR-I16 and AWDL recovery demonstrated; AirDrop transfers are separate.<br/><br/><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Timeline and evidence</a></td>
-<td width="50%" valign="top"><sub>12.12.2026 · R255–R265</sub><br/><strong>Weather investigation</strong><br/>DYN demonstrated at boot, withdrawn. K1k-d6 temporary diagnostics, probe 162 in progress per report.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Timeline and evidence</a></td>
+<td width="50%" valign="top"><sub>12.12.2026 · R255–R271</sub><br/><strong>Weather thumbnail research</strong><br/>The experimental R6H line was stopped in favour of a new foundation; thumbnail research remains open.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Timeline and evidence</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><sub>12–13.12.2026 · C2N-A / B</sub><br/><strong>NVIDIA-focused rebuild</strong><br/>OCLP Kepler selection and Penryn-adapted HAO without Intel GPU branches. Virtual installation qualified; first physical login succeeded.<br/><br/><a href="golden-gate/core2/r9-source/STATUS.md">Timeline and evidence</a></td>
+<td width="50%" valign="top"><sub>13.12.2026 · R2</sub><br/><strong>Stable desktop and camera</strong><br/>BUFCOH, WindowServer, Control Center, camera and background compatibility show scoped results; full acceptance remains open.<br/><br/><a href="golden-gate/core2/r9-source/STATUS.md">Timeline and evidence</a></td>
 </tr>
 </table>
 
 
 ### Issues, in ascending register order
 
-Numbers are stable register IDs, not invented dates. Cards retain the reported mechanism and result even if later superseded. Group dossiers are not proof that every patch is reproducible; missing materials remain technical gaps.
+Cards preserve the chronological issues, mechanisms and results without renumbering. Check the stated stage: an earlier repair is not automatically qualified on the new foundation. Expand the details for source code and evidence.
 
-<details open>
+<details>
 <summary><strong>001–023 · 23 records</strong></summary>
 
 
@@ -398,14 +449,14 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-038"></a><strong>038 — NTFS and exFAT mounting</strong><br/><strong>🟢 Closed</strong><br/><br/>Storage recipes and ntfs-3g/macFUSE integration recovered NTFS read-write; closed per R265.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="core-039"></a><strong>039 — JavaScriptCore JIT emitted AVX</strong><br/><strong>🟢 Closed</strong><br/><br/>JSC-AVX stage selects real capabilities; JIT re-enabled. Full DFG/FTL qualification is separate.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-039"></a><strong>039 — JavaScriptCore JIT emitted AVX</strong><br/><strong>🟡 Scoped R2 confirmation</strong><br/><br/>The Penryn adaptation respects actual CPU capabilities. Reinstalled in R2: zero softwareupdated reports in the observed window; complete JIT-tier qualification remains open (084).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-040"></a><strong>040 — Background services and Find My keychain</strong><br/><strong>🔴 Open</strong><br/><br/>CoreWiFi/CoreSpotlight recovered in scope; searchpartyd and findmylocateagent memory remain under investigation with 060.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="core-041"></a><strong>041 — Safari Settings crashed</strong><br/><strong>🟡 Confirmation pending</strong><br/><br/>Cached Metal provider fixed the symptom; residual R265 confirmations remain.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-040"></a><strong>040 — Background services and Find My</strong><br/><strong>🔴 Open</strong><br/><br/>CoreWiFi and CoreSpotlight show favourable scoped R2 results. hybridsearchd and searchpartyd still crash; Find My remains under investigation at 060.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-041"></a><strong>041 — Safari Settings crash</strong><br/><strong>🔴 Recurs in R2</strong><br/><br/>The earlier solution remains historical. The symptom recurred on the new foundation and will be rechecked after the OCLP and HAO update (080).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-042"></a><strong>042 — Terminal stalled on launch</strong><br/><strong>⚪ Lab · no visible symptom</strong><br/><br/>Not reproduced in the current test; reopen only on demonstrated recurrence.<br/><br/><sub><a href="golden-gate/core2/CHRONOLOGY.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-042"></a><strong>042 — Terminal stalled at launch</strong><br/><strong>🔴 Recurs in R2</strong><br/><br/>Terminal stalls again. Metal compiler crashes are a lead, not proof of causation; functional validation remains required (085).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="core-043"></a><strong>043 — Development tools missing</strong><br/><strong>🟢 Closed</strong><br/><br/>Toolchain, launcher and MacPorts brought to target; build qualification documented separately.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
 </tr>
 <tr>
@@ -413,7 +464,7 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 <td width="50%" valign="top"><a name="core-045"></a><strong>045 — xcrun and clang failed to start</strong><br/><strong>🟢 Closed</strong><br/><br/>Isolated native Intel toolchain and C/C++/Objective-C/Swift matrix; Xcode GUI tested separately.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-046"></a><strong>046 — dyld ENOENT on every process</strong><br/><strong>🟢 Closed</strong><br/><br/>Signature absent after the verified restart.<br/><br/><sub><a href="golden-gate/core2/CHRONOLOGY.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-046"></a><strong>046 — dyld ENOENT on every process</strong><br/><strong>🟡 Repair reinstalled</strong><br/><br/>PATCH-013 was reinstalled in R2. Post-install readback for this symptom remains open (076).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="core-047"></a><strong>047 — Open Core Configurator stalled</strong><br/><strong>🟢 Closed</strong><br/><br/>Navigation confirmed after JSC correction and shader reuse; initial JIT workaround retired.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
 </tr>
 </table>
@@ -422,18 +473,18 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 </details>
 
 
-<details open>
+<details>
 <summary><strong>048–071 · 22 records</strong></summary>
 
 
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="core-048"></a><strong>048 — USB camera not detected</strong><br/><strong>🔴 Open</strong><br/><br/>IOData also fails on Tahoe; VT-d is a hypothesis. Physical Photo Booth check next, no preventive install.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-048"></a><strong>048 — USB camera was not recognized</strong><br/><strong>🟡 Picture confirmed in R2</strong><br/><br/>Camera compatibility restored picture in Photo Booth and Continuity Camera. The persistent indicator is tracked separately at 086; the candidate awaits full R2 acceptance.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="core-049"></a><strong>049 — Login Items pane crashed</strong><br/><strong>🟡 Confirmation pending</strong><br/><br/>Zero reported crashes; visual confirmation remains.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-050"></a><strong>050 — MTLCompilerService crashes</strong><br/><strong>🟡 Confirmation pending</strong><br/><br/>Structural guard passed scoped observation; verify no new reports during use.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-050"></a><strong>050 — MTLCompilerService crashes</strong><br/><strong>🔴 Open in R2</strong><br/><br/>The earlier guard had scoped results. R2 recorded 25 Metal compiler crashes; the Kepler update will be checked before a new repair (085).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="core-051"></a><strong>051 — Menu-bar click latency</strong><br/><strong>⚪ On hold / decision</strong><br/><br/>Attributed to AppleMonitorCenter; owner chose no patch.<br/><br/><sub><a href="golden-gate/core2/CHRONOLOGY.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
 </tr>
 <tr>
@@ -450,18 +501,18 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-058"></a><strong>058 — Thumbnail and newer Kepler support</strong><br/><strong>⚪ Merged / superseded</strong><br/><br/>Superseded by issue 061; not counted as a separate repair.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="core-059"></a><strong>059 — Intermittent Bluetooth firmware</strong><br/><strong>🔴 Open</strong><br/><br/>Updated firmware observed, but sharingd messages and bluetoothd crashes remain; observe in collector.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-059"></a><strong>059 — Intermittent Bluetooth firmware</strong><br/><strong>🔴 Open</strong><br/><br/>The pre-R2 readback found AWDL active but limitations in the third-party Bluetooth module. Diagnosis and AirDrop transfers remain separate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-060"></a><strong>060 — Find My exceeds memory budget</strong><br/><strong>🔴 Open</strong><br/><br/>Private HAO memory reduction will be shared with MBP9,1 and separately qualified on Penryn; no jetsam changes.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="core-061"></a><strong>061 — Weather thumbnail lacks precipitation</strong><br/><strong>🔴 Open</strong><br/><br/>Probe 160 reports all tiles correct on GPU; K1k-d6 is temporary diagnostics and 162 seeks the first failing pass.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-060"></a><strong>060 — Find My exceeds memory budget</strong><br/><strong>🔴 Open</strong><br/><br/>R2: two memory events for findmylocateagent and three searchpartyd crashes. Systemic allocation reduction is under study without relaxing memory limits.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-061"></a><strong>061 — Weather thumbnail missing precipitation</strong><br/><strong>🔴 Open</strong><br/><br/>The R6H experimental line was stopped and archived, not resolved. Work on C2N-B resumes after stabilizing Weather and VFX (079).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-062"></a><strong>062 — GPU resets from mediaanalysisd</strong><br/><strong>🔴 Open</strong><br/><br/>Cause documented in monitored reports; verification of the EFI intervention remains with the owner.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="core-063"></a><strong>063 — Excessive GeForce compiler consumption</strong><br/><strong>🔴 Open</strong><br/><br/>Memory/time guard planned for next Cryptex rebuild; no false Metal results.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-062"></a><strong>062 — GPU resets from mediaanalysisd</strong><br/><strong>🟡 Under observation</strong><br/><br/>Historical cause remains documented. No GPU resets were observed on C2N-B + R2 since installation; longer-term qualification remains open.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-063"></a><strong>063 — Excessive GeForce compiler resource use</strong><br/><strong>🔴 Open</strong><br/><br/>Compiler time and resource use remain to be measured. The 25 MTLCompilerService crashes are a separate observation from excessive resource use.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-064"></a><strong>064 — AWDL failed to recover after Wi-Fi cycling</strong><br/><strong>🟢 Closed</strong><br/><br/>AWDL guard recovers the interface in 82 and 91 seconds in reported tests; transfers remain separate.<br/><br/><sub><a href="golden-gate/core2/r6h-source/awdl/gg-awdl-guard.sh">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/awdl/com.goldengate.awdlguard.plist">AWDL integration</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-064"></a><strong>064 — AWDL failed to return after Wi-Fi cycle</strong><br/><strong>⚪ Historical repair</strong><br/><br/>The AWDL guard worked on the earlier build. On C2N-B, pre-R2 readback found AWDL active and a peer; the guard was not reinstalled. Transfers are not implicitly qualified.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="core-065"></a><strong>065 — Bluetooth identity missing from account</strong><br/><strong>🟢 Closed</strong><br/><br/>Identity association reported recovered; duplicate discovery remains in 068.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
 </tr>
 <tr>
@@ -469,7 +520,7 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 <td width="50%" valign="top"><a name="core-067"></a><strong>067 — USB 1.1 inactive</strong><br/><strong>⚪ On hold / decision</strong><br/><br/>USB11 intervention did not produce functionality; suspended by decision, no automatic reopening.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-068"></a><strong>068 — Duplicate AirDrop computer/person</strong><br/><strong>🔴 Open</strong><br/><br/>Awaits transfer of the identity correction from MBP9,1 after S11 acceptance; Everyone mode retained.<br/><em>The new full receipt is not yet public.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
+<td width="50%" valign="top"><a name="core-068"></a><strong>068 — Duplicate AirDrop computer/person</strong><br/><strong>🔴 Open</strong><br/><br/>MBP9,1 resolved duplicate discovery through SWIFT-ACFUNCS in S12. Core2 will compare the cause and requalify source on Penryn; the MacBook binary is not imported (081).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/C-L10-S12/sursa-L10/29-HAO-SWIFT-ACFUNCS-r1.patch">Source / details</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
 <td width="50%" valign="top"><a name="core-071"></a><strong>071 — Rigid EFI–Boot collection binding</strong><br/><strong>⚪ On hold / decision</strong><br/><br/>DYN demonstrated boot but was withdrawn; E0 remains active by owner decision.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Technical dossier</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Public register</a></sub></td>
 </tr>
 </table>
@@ -478,40 +529,90 @@ Numbers are stable register IDs, not invented dates. Cards retain the reported m
 </details>
 
 
+<details open>
+<summary><strong>072–086 · 15 records · Latest progress</strong></summary>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="core-072"></a><strong>072 — NVIDIA-only graphics foundation</strong><br/><strong>🟢 Build installed</strong><br/><br/>C2N-A and C2N-B were rebuilt from E0 for Kepler. HAO graphics adaptations no longer inherit the MacBook's Intel GPU branches; first login succeeded.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/sources/c2n/02-hao-nvidia/GG-C2N-02-HAO-NVIDIA.command">Source / details</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-073"></a><strong>073 — NVIDIA display flicker</strong><br/><strong>🟡 R2 hardware result · candidate</strong><br/><br/>BUFCOH-N preserves buffer coherence; flicker cleared in the owner's test. PATCH-043 remains an installed candidate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/sources/c2n/07-trecerea-R2/kit-20261213-181253/surse/BufCoherence.m">Source / details</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-074"></a><strong>074 — Crash at Sound &gt; Input</strong><br/><strong>🟡 R2 hardware result · candidate</strong><br/><br/>The ingress display guard restored access to Sound Input settings without a WindowServer crash. PATCH-044 remains a candidate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/sources/c2n/07-trecerea-R2/GG-C2N-06-CONSTRUIRE.command">Source / details</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-075"></a><strong>075 — Menu bar Weather and Control Center</strong><br/><strong>🟡 R2 hardware result · candidate</strong><br/><br/>Nine HAO interface units were restored. Menu bar Weather and Control Center work in the R2 test; PATCH-045 awaits full acceptance.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/sources/c2n/07-trecerea-R2/GG-C2N-06-CONSTRUIRE.command">Source / details</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-076"></a><strong>076 — dyld lookup error</strong><br/><strong>🟡 Installed · readback pending</strong><br/><br/>The lookup-path repair was reinstalled. Its specific outcome needs post-boot verification; it is separate from the Terminal stall (085).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-077"></a><strong>077 — USB camera and Continuity Camera</strong><br/><strong>🟡 Picture confirmed · candidate</strong><br/><br/>Camera contract compatibility restored USB and iPhone camera picture. PATCH-046 remains a candidate; indicator behaviour is tracked at 086.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/sources/c2n/07-trecerea-R2/tools/gg_c2n_camera.py">Source / details</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-078"></a><strong>078 — System load</strong><br/><strong>🔴 Open</strong><br/><br/>High load after login declined, but indexing, service crashes and memory use need to be separated through comparable measurements.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-079"></a><strong>079 — Weather app crashes in VFX</strong><br/><strong>🔴 Open</strong><br/><br/>Weather launches after R2 but crashes in a Metal texture call. Graphics compatibility remains under study; full background functionality is not claimed.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-080"></a><strong>080 — Safari Settings</strong><br/><strong>🔴 Open</strong><br/><br/>The Metal archive crash is confirmed. Recheck after the OCLP/PSP/HAO update before reusing the earlier guard.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-081"></a><strong>081 — AirDrop discovery</strong><br/><strong>🔴 Open</strong><br/><br/>AWDL was observed active on C2N-B. Discovery and transfers are qualified separately, informed by the MBP9,1 SWIFT-ACFUNCS result.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-082"></a><strong>082 — symptomsd crash loops</strong><br/><strong>🟡 Favourable R2 observation</strong><br/><br/>CoreWiFi compatibility was reinstalled. No symptomsd reports during the observed post-R2 window; broader qualification remains open.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-083"></a><strong>083 — CoreSpotlight crash loops</strong><br/><strong>🟡 Favourable R2 observation</strong><br/><br/>CoreSpotlight compatibility was reinstalled. Zero corespotlightd reports during the observed post-install window.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-084"></a><strong>084 — JavaScriptCore on Penryn</strong><br/><strong>🟡 Favourable R2 observation</strong><br/><br/>The non-AVX JIT repair was reinstalled. Zero softwareupdated reports in the observed window; this does not certify every JIT tier.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%" valign="top"><a name="core-085"></a><strong>085 — Terminal and Metal compiler</strong><br/><strong>🔴 Open</strong><br/><br/>R2 recorded a Terminal stall and 25 MTLCompilerService crashes. The Kepler compiler and actual Terminal functionality will be checked separately after the update.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-086"></a><strong>086 — Camera indicator after Photo Booth</strong><br/><strong>🔴 Open</strong><br/><br/>Camera picture works, but the indicator can remain lit after closing the app. Camera service lifecycle is under investigation without masking the indicator.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Register</a></sub></td>
+<td width="50%"></td>
+</tr>
+</table>
+
+</details>
+
+
+<a name="core-next"></a>
+
 ### Next items to close
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>061 — Weather thumbnail lacks precipitation</strong><br/>Probe 160 reports all tiles correct on GPU; K1k-d6 is temporary diagnostics and 162 seeks the first failing pass.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Latest public evidence</a></td>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>060 — Find My exceeds memory budget</strong><br/>Private HAO memory reduction will be shared with MBP9,1 and separately qualified on Penryn; no jetsam changes.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Latest public evidence</a></td>
+<td width="50%" valign="top"><strong>080 — Safari Settings</strong><br/><strong>🔴 Open</strong><br/><br/>The Metal archive crash is confirmed. Recheck after the OCLP/PSP/HAO update before reusing the earlier guard.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><strong>085 — Terminal and Metal compiler</strong><br/><strong>🔴 Open</strong><br/><br/>R2 recorded a Terminal stall and 25 MTLCompilerService crashes. The Kepler compiler and actual Terminal functionality will be checked separately after the update.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>040 — Background services and Find My keychain</strong><br/>CoreWiFi/CoreSpotlight recovered in scope; searchpartyd and findmylocateagent memory remain under investigation with 060.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Latest public evidence</a></td>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>068 — Duplicate AirDrop computer/person</strong><br/>Awaits transfer of the identity correction from MBP9,1 after S11 acceptance; Everyone mode retained.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Latest public evidence</a></td>
+<td width="50%" valign="top"><strong>079 — Weather app crashes in VFX</strong><br/><strong>🔴 Open</strong><br/><br/>Weather launches after R2 but crashes in a Metal texture call. Graphics compatibility remains under study; full background functionality is not claimed.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><strong>086 — Camera indicator after Photo Booth</strong><br/><strong>🔴 Open</strong><br/><br/>Camera picture works, but the indicator can remain lit after closing the app. Camera service lifecycle is under investigation without masking the indicator.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>063 — Excessive GeForce compiler consumption</strong><br/>Memory/time guard planned for next Cryptex rebuild; no false Metal results.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Latest public evidence</a></td>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>048 — USB camera not detected</strong><br/>IOData also fails on Tahoe; VT-d is a hypothesis. Physical Photo Booth check next, no preventive install.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Latest public evidence</a></td>
+<td width="50%" valign="top"><strong>078 — System load</strong><br/><strong>🔴 Open</strong><br/><br/>High load after login declined, but indexing, service crashes and memory use need to be separated through comparable measurements.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><strong>060 — Find My exceeds memory budget</strong><br/><strong>🔴 Open</strong><br/><br/>R2: two memory events for findmylocateagent and three searchpartyd crashes. Systemic allocation reduction is under study without relaxing memory limits.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>059 — Intermittent Bluetooth firmware</strong><br/>Updated firmware observed, but sharingd messages and bluetoothd crashes remain; observe in collector.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Latest public evidence</a></td>
-<td width="50%" valign="top"><strong>🔴 Open</strong><br/><strong>062 — GPU resets from mediaanalysisd</strong><br/>Cause documented in monitored reports; verification of the EFI intervention remains with the owner.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.md">Latest public evidence</a></td>
+<td width="50%" valign="top"><strong>081 — AirDrop discovery</strong><br/><strong>🔴 Open</strong><br/><br/>AWDL was observed active on C2N-B. Discovery and transfers are qualified separately, informed by the MBP9,1 SWIFT-ACFUNCS result.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><strong>061 — Weather thumbnail missing precipitation</strong><br/><strong>🔴 Open</strong><br/><br/>The R6H experimental line was stopped and archived, not resolved. Work on C2N-B resumes after stabilizing Weather and VFX (079).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>059 — Intermittent Bluetooth firmware</strong><br/><strong>🔴 Open</strong><br/><br/>The pre-R2 readback found AWDL active but limitations in the third-party Bluetooth module. Diagnosis and AirDrop transfers remain separate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><strong>063 — Excessive GeForce compiler resource use</strong><br/><strong>🔴 Open</strong><br/><br/>Compiler time and resource use remain to be measured. The 25 MTLCompilerService crashes are a separate observation from excessive resource use.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></sub></td>
 </tr>
 </table>
 
+We also track hybridsearchd crashes and log decoding separately. Independent recovery of the R2 reference must be demonstrated before the next physical installation. The upstream update is being prepared, not installed.
 
 New issues receive new IDs; we do not renumber or erase history.
 
 
 ---
+<a name="construieste"></a>
+
 ## Build, verify and reproduce
 
-Packages and guides are organized by hardware profile and shared modules. Source code, eligible artifacts, instructions, hardware acceptance and rollback remain distinct. Universal installation and OTA are not claimed until fully qualified.
+Choose your hardware profile and consult its build guide, source code and evidence. We document real hardware results rather than distribute a prebuilt macOS image. Independent binary reproduction, physical rollback and the universal installer still require qualification.
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>MacBook Pro · sources and fixes</strong><br/><a href="golden-gate/build-e/s8-source/RECONSTRUIRE/CONTRACTE.md">Build contracts</a> · <a href="golden-gate/build-e/s10-source/BUILD.md">S10 build</a> · <a href="golden-gate/build-e/s10-source/INSTALLED-MANIFEST.json">Installed manifest</a> · <a href="golden-gate/build-e/s8-source/RECONSTRUIRE/35-rollback/ROLLBACK.md">Rollback</a></td>
-<td width="50%" valign="top"><strong>Core 2 · sources and fixes</strong><br/><a href="golden-gate/core2/BUILD.md">Build guide</a> · <a href="golden-gate/core2/r6h-source/BUILD.md">C2-L6 and integration</a> · <a href="golden-gate/core2/r6h-source/R8-COORDINATION.json">Evidence and reproduction</a></td>
+<td width="50%" valign="top"><strong>MacBook Pro · sources and fixes</strong><br/><a href="golden-gate/build-e/s14-source/BUILD.md">S12–S14 build and recovery</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-MANIFEST-MBP91-R1.json">Installed manifest</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a></td>
+<td width="50%" valign="top"><strong>Core 2 · sources and fixes</strong><br/><a href="golden-gate/core2/r9-source/BUILD.md">C2N-B + R2 build and recovery</a> · <a href="golden-gate/core2/r9-source/INTAKE.json">Provenance and sources</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Evidence</a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Installer, Update, Repair</strong><br/><a href="golden-gate/installer/README.md">Shared engine</a> · <a href="golden-gate/governance/ARCHITECTURE.md">Architecture</a></td>
@@ -537,7 +638,7 @@ Packages and guides are organized by hardware profile and shared modules. Source
 
 | Contributor | Role and contribution | Project / source |
 |:--|:--|:--|
-| **[lythka](https://github.com/lythka)** | Original HAO author and foundation | [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime) |
+| **[lythka](https://github.com/lythka)** | Original HAO author and foundation | [HAO Patcher](https://github.com/lythka/hao) · [HAO Runtime](https://github.com/lythka/hao-runtime) |
 | **[StefanAlMare](https://github.com/StefanAlMare)** | Golden Gate creator, project owner, strategy and physical hardware validation | [Official site](https://github.com/StefanAlMare) |
 | **[ChatGPT · OpenAI](https://openai.com)** | AI project coordination, architecture, technical research, audit and documentation | [Official site](https://openai.com) |
 | **[Claude · Anthropic](https://www.anthropic.com)** | AI implementation engineer, diagnostics, code and qualification | [Official site](https://www.anthropic.com) |

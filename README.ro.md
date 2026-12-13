@@ -4,7 +4,7 @@
 <img src="golden-gate/images/project/hero-ro.svg" width="1200" alt="Golden Gate — HAO" />
 
 
-**Un proiect independent de compatibilitate bazat pe hardware, construit peste [HAO al lui lythka](https://github.com/lythka/hao-patcher).**
+**Un proiect independent de compatibilitate bazat pe hardware, construit peste [HAO al lui lythka](https://github.com/lythka/hao).**
 
 
 [English](README.md) · [Surse și dovezi](golden-gate/TECHNICAL-INDEX.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Cum construiești sursele](golden-gate/BUILD-GUIDE.ro.md)
@@ -14,19 +14,22 @@
 
 ## Două calculatoare. O singură arhitectură.
 
-Golden Gate dezvoltă macOS 27.2.1 pe hardware Intel real, păstrând macOS, OCLP și PSP originale ca intrări protejate. Compatibilizarea se face în HAO și în stratul separat OpenCore/EFI, controlat de proprietar. Scopul este un sistem care să poată fi instalat, actualizat și reparat în mod reproductibil.
+**O a doua viață pentru calculatoarele Intel.** Golden Gate urmărește să facă utilizabil macOS modern pe hardware care nu mai este acceptat oficial. Nu ne oprim la pornirea sistemului: testăm aplicațiile, grafica, comunicațiile și folosirea zilnică, pe calculatoare reale.
+
+Proiectul dezvoltă compatibilitatea peste HAO, cu macOS, OCLP și PSP originale ca intrări protejate. Soluțiile sunt organizate pe profiluri hardware, pentru a putea construi, actualiza și repara sistemul în mod reproductibil.
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>MacBookPro9,1 — Apple original</strong><br/>Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/><strong>73 înregistrări · 50 închise</strong><br/>4 deschise, dintre care 2 cu reparații calificate raportate<br/><br/><a href="#mbp">Parcurge evoluția MacBook Pro</a></td>
-<td width="50%" valign="top"><strong>Core 2 Quad Q9300 — Hackintosh</strong><br/>ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti<br/><br/><strong>69 înregistrări · 42 închise</strong><br/>8 deschise · 6 de confirmat<br/><br/><a href="#core">Parcurge evoluția Core 2</a></td>
+<td width="50%" valign="top"><strong>MacBookPro9,1 — Apple original (2012)</strong><br/>Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX<br/><br/><strong>AirDrop, FaceTime și grafica accelerată</strong><br/>S12 acceptat: 81/0/0. În S14, video și sunet în ambele sensuri; latența apelurilor rămâne de rezolvat.<br/><br/>78 poziții în registru · 56 rețete contabilizate local.<br/><br/><a href="#mbp">Vezi ce funcționează pe MacBook Pro →</a><br/><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultate verificate și limite</a></td>
+<td width="50%" valign="top"><strong>Core 2 Quad Q9300 — Hackintosh</strong><br/>ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti<br/><br/><strong>Un nou sistem, adaptat NVIDIA</strong><br/>C2N-B + R2 pornește și permite utilizarea desktopului; imagine stabilă, camera și Control Center funcționale în probele raportate.<br/><br/>84 poziții în registru · acceptanța integrală R2 deschisă.<br/><br/><a href="#core">Vezi ce funcționează pe Core 2 →</a><br/><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultate verificate și limite</a></td>
 </tr>
 </table>
 
+**Actualizat: 13 decembrie 2026.** Ambele platforme rulează Golden 27.2.1 (26B131). Numerele de mai sus descriu registrele și probele, nu un procent de compatibilitate. O funcție probată nu înseamnă că întreaga instalație este acceptată.
 
-**Checkpoint documentar: 12 decembrie 2026.** Numărătorile sunt stările raportate de registrele celor două platforme; includ poziții absorbite, istorice și fără patch. Nu sunt procente de compatibilitate și nu implică validarea independentă a fiecărei poziții. Ultimele rezultate raportate, încă fără bon original publicat, sunt marcate explicit.
+[Surse, dovezi și instrucțiuni](#construieste) · [Ce mai trebuie rezolvat pe MacBook Pro](#mbp-next) · [Ce mai trebuie rezolvat pe Core 2](#core-next)
 
-🟢 Închis în domeniul raportat · 🔵 Calificat raportat, neinstalat · 🔴 Deschis · 🟡 Confirmare/observare · ⚪ Istoric, limitare sau decizie.
+🟢 Confirmat în domeniul indicat · 🟡 Candidat, observație sau verificare restantă · 🔴 Deschis · 🔵 Calificat, neinstalat · ⚪ Istoric, limitare sau decizie.
 
 
 ---
@@ -39,9 +42,13 @@ Golden Gate dezvoltă macOS 27.2.1 pe hardware Intel real, păstrând macOS, OCL
 
 **Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX**
 
-Referință fizică S10: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. L9/S11 r2 este calificat conform raportului Claude (56/0, root 27/27), încă fără acceptanță post-boot.
+**Ce funcționează:** în S12 au fost confirmate AirDrop cu descoperire unică și transferuri în ambele sensuri, Vremea cu hărți și fundal animat, Control Center, Finder, Preview și probele Metal pe ambele GPU-uri. S14 a adăugat confirmarea apelurilor FaceTime video cu imagine și sunet în ambele sensuri, precum și sunetul la apelul mobil de probă.
 
-[Profil hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Stare și dovezi S10](golden-gate/build-e/s10-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/build-e/s10-source/BUILD.ro.md)
+**Starea actuală:** S12 rămâne referința acceptată (81 PASS / 0 FAIL / 0 NOT_VERIFIED). S14 este instalat, dar are 44 PASS / 2 FAIL / 0 NOT_VERIFIED: ambele eșecuri sunt întârzieri ale apelurilor. Lipsa calificării HEVC nu anulează rezultatul video observat.
+
+**Direcția următoare:** stabilizăm apelurile și restul funcțiilor, apoi actualizăm OCLP, PSP și HAO într-o etapă distinctă, înainte de migrarea pe SSD-ul intern.
+
+[Profil hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Stare S12–S14](golden-gate/build-e/s14-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/build-e/s14-source/BUILD.ro.md) · [Registru complet](golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json)
 
 ### Evoluția dezvoltării
 
@@ -56,16 +63,20 @@ Referință fizică S10: 68 PASS / 0 FAIL / 0 NOT_VERIFIED. L9/S11 r2 este calif
 </tr>
 <tr>
 <td width="50%" valign="top"><sub>02–10.12.2026 · Build E · E0–S4</sub><br/><strong>Fundație curată, desktop și Metal</strong><br/>Login, pictograme, Control Center și provider grafic; testare diferențială.<br/><br/><a href="golden-gate/build-e/CHRONOLOGY.ro.md">Cronologie și dovezi</a></td>
-<td width="50%" valign="top"><sub>11–12.12.2026 · S5–S11</sub><br/><strong>Consolidare și acceptanță</strong><br/>S10 are 68/0/0; Weather și transferuri AirDrop probate. S11/L9: candidat calificat raportat, neinstalat.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Cronologie și dovezi</a></td>
+<td width="50%" valign="top"><sub>11–12.12.2026 · S5–S11</sub><br/><strong>Consolidarea desktopului</strong><br/>S10 acceptat 68/0/0; S11 instalat, fără acceptanță integrală. Proba log stream trece după restart.<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.ro.md">Cronologie și dovezi</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><sub>13.12.2026 · S12</sub><br/><strong>AirDrop recuperat</strong><br/>O singură identitate la descoperire, transferuri în ambele sensuri și 81/0/0 în acceptanță.<br/><br/><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Cronologie și dovezi</a></td>
+<td width="50%" valign="top"><sub>13.12.2026 · S13–S14</sub><br/><strong>FaceTime și apeluri</strong><br/>S13 nereușit, urmat de S14: video și sunet în apeluri reale; latența rămâne prioritară.<br/><br/><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Cronologie și dovezi</a></td>
 </tr>
 </table>
 
 
 ### Problemele, în ordine crescătoare
 
-Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele păstrează mecanismul și rezultatul raportat, chiar dacă ulterior sunt înlocuite. Dosarele de grup nu sunt dovadă a reproducerii fiecărui patch; unde lipsește materialul se menține restanța tehnică.
+Căsuțele păstrează cronologic problemele, mecanismele și rezultatele, fără renumerotare. Verifică etapa indicată: o reparație istorică nu este automat calificată pe noua fundație. Deschide detaliile pentru surse și dovezi.
 
-<details open>
+<details>
 <summary><strong>001–024 · 24 înregistrări</strong></summary>
 
 
@@ -149,7 +160,7 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-033"></a><strong>033 — Cădere la schimbarea straturilor Vremea</strong><br/><strong>🟢 Închis</strong><br/><br/>Protecțiile texturilor și depth/stencil au permis schimbarea stratului și revenirea din harta mare.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-034"></a><strong>034 — FaceTime video cu iPhone</strong><br/><strong>⚪ Limitare acceptată</strong><br/><br/>Audio funcțional în domeniul testat; limitarea video este acceptată prin decizie, nu declarată reparată.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261208-R4.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-034"></a><strong>034 — FaceTime video și audio</strong><br/><strong>🟢 Confirmat în apeluri reale</strong><br/><br/>S14: imagine și sunet în ambele sensuri, inclusiv sunet la apelul mobil. Compatibilizarea negocierii video păstrează calitatea observată; HEVC nu este calificat, iar întârzierea rămâne la 076.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/D-garda-AVC-S13/sursa/r2">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-035"></a><strong>035 — Pâlpâirea transparențelor NVIDIA</strong><br/><strong>🟢 Închis</strong><br/><br/>BUFCOH tratează coerența bufferelor pe GPU discret; testul fizic R4 a trecut în intervalul observat.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261208-R4.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
@@ -173,7 +184,7 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-044"></a><strong>044 — HDMI prin hub Thunderbolt</strong><br/><strong>⚪ Amânat</strong><br/><br/>Adaptorul direct funcționează; hubul rămâne amânat până după migrarea pe SSD.<br/><br/><sub><a href="golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-045"></a><strong>045 — Prima lansare foarte lentă</strong><br/><strong>🟡 În observare</strong><br/><br/>Compilarea Metal lungă a fost observată istoric; simptom nereprodus pe R6E, candidat în rezervă.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-045"></a><strong>045 — Prima lansare foarte lentă</strong><br/><strong>🟡 În investigație</strong><br/><br/>Măsurătorile S14 nu arată un câștig clar de pornire datorat AOT. Cercetarea continuă la 076 și 077, fără a declara o accelerare nedemonstrată.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-046"></a><strong>046 — Bucla de căderi Spotlight</strong><br/><strong>⚪ Limitare acceptată</strong><br/><br/>Frontiera ObjC nativă a fost completată; hybridsearchd rămâne dezactivat prin decizie operațională.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
@@ -189,7 +200,7 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 </details>
 
 
-<details open>
+<details>
 <summary><strong>049–072 · 24 înregistrări</strong></summary>
 
 
@@ -204,7 +215,7 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 <td width="50%" valign="top"><a name="mbp-052"></a><strong>052 — Căderi repetate MTLCompilerService</strong><br/><strong>🟢 Închis</strong><br/><br/>Garda de compilare este acceptată din S3; rapoartele S9/S10 nu au înregistrat căderi în intervalul probat.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-053"></a><strong>053 — Find My și WallpaperAgent</strong><br/><strong>🔴 Deschis</strong><br/><br/>Consumul privat HAO depășește bugetul procesului Find My; se proiectează reducerea sistemică, fără creșterea jetsam.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-053"></a><strong>053 — Memoria Find My și HAO</strong><br/><strong>🔴 Deschis</strong><br/><br/>În S12, Find My a pornit; agentul său a avut 13 opriri de la boot, dintre care una după pregătirea AOT. Se investighează alocările reale, fără relaxarea limitelor de memorie.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s11-source/ISS-053-DIFFERENTIAL.json">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-054"></a><strong>054 — Rețea lipsea din Finder</strong><br/><strong>🟢 Închis</strong><br/><br/>Intrarea Rețea a reapărut și a fost confirmată în probele fizice; fără patch dedicat.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
@@ -212,7 +223,7 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 <td width="50%" valign="top"><a name="mbp-056"></a><strong>056 — Căderi sharingd la recepție</strong><br/><strong>🟢 Închis</strong><br/><br/>Corecțiile Swift și runtime sunt păstrate; recepția și trimiterea au trecut în S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-057"></a><strong>057 — Decodificarea jurnalului cache-ului</strong><br/><strong>🟡 De confirmat</strong><br/><br/>Metadatele de jurnal sunt parțial documentate; 38 de linii S9 sunt indiciu pozitiv. Se cere citire de confirmare.<br/><br/><sub><a href="golden-gate/build-e/s9-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-057"></a><strong>057 — Decodificarea jurnalului</strong><br/><strong>🔴 Parțial rezolvat</strong><br/><br/>La restartul S11, mesajele adaptorului au fost lizibile, dar jurnalul general a avut 551 mesaje ilizibile din 269.970. Nu confundăm aceasta cu proba reușită log stream (071).<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-058"></a><strong>058 — Mesaje Metal nedorite în stderr</strong><br/><strong>🟢 Închis</strong><br/><br/>DIAG-QUIET separă diagnosticul de ieșirea normală; integrarea S3 a fost acceptată.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
@@ -224,23 +235,23 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 <td width="50%" valign="top"><a name="mbp-062"></a><strong>062 — symptomsd cădea în buclă</strong><br/><strong>🟢 Închis</strong><br/><br/>Stratul comun ObjC completează selectorul lipsă al profilului Wi-Fi; rezultatul S4 este consemnat.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-063"></a><strong>063 — Căderi logd_reporter</strong><br/><strong>🟡 În observare</strong><br/><br/>În raportul S9 nu au mai apărut; se redeschide numai cu dovadă de reapariție.<br/><br/><sub><a href="golden-gate/build-e/s9-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-063"></a><strong>063 — Căderi logd_reporter</strong><br/><strong>🟡 În observare</strong><br/><br/>Bonul S11 a consemnat o cădere de la instalare și zero după restart. S12 nu a raportat căderi în intervalul testat. Cauza și comportamentul pe termen lung rămân de verificat.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-064"></a><strong>064 — Xcode apărea de două ori în Dock</strong><br/><strong>🟢 Închis</strong><br/><br/>Relocarea reversibilă a aplicației reale și legăturilor a eliminat dublura.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-065"></a><strong>065 — Surse și documente restante</strong><br/><strong>⚪ Predat separat</strong><br/><br/>SOURCE-CLOSURE este registrul unic; recuperarea revine coordonatorului și Current Golden.<br/><br/><sub><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-066"></a><strong>066 — Panică IOHIDFamily</strong><br/><strong>🟡 În observare</strong><br/><br/>Eveniment unic raportat; verificare READ-ONLY a istoricului, fără patch preventiv.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-066"></a><strong>066 — Panica IOHIDFamily</strong><br/><strong>⚪ Observație închisă</strong><br/><br/>La restartul S11 nu au fost consemnate panici noi de la S5. Nu se declară o reparație nouă; investigația se redeschide la reapariție.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mbp-067"></a><strong>067 — Valori Swift contaminate de cuvinte de plan</strong><br/><strong>🟢 Închis</strong><br/><br/>Reconcilierea L6 și testul S8 au închis simptomul în domeniul urmărit; păstrăm gardele utile.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-068"></a><strong>068 — Dublura AirDrop calculator/persoană</strong><br/><strong>🔵 Calificat raportat · neinstalat</strong><br/><br/>XPC-USERSESSION r2 în L9 este raportat calificat, neinstalat. Acceptanța fizică S11 și păstrarea modului Everyone sunt obligatorii.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/evidence/ISS-068-FOLLOWUP.json">Investigația anterioară</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-068"></a><strong>068 — Dublura AirDrop calculator/persoană</strong><br/><strong>🟢 Închis în S12</strong><br/><br/>SWIFT-ACFUNCS completează în HAO înregistrarea funcțiilor Swift accesibile. MacBook-ul a apărut o singură dată pe iMac și iPhone, iar fișierele transferate în ambele sensuri au avut digest identic.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/C-L10-S12/sursa-L10/29-HAO-SWIFT-ACFUNCS-r1.patch">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-069"></a><strong>069 — MPS pe Kepler GT 650M</strong><br/><strong>🟢 Închis</strong><br/><br/>AIR-I16, transferat din cercetarea Core 2, a legalizat 6 funcții cu zero refuzuri în S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/src/AirI16.mm">Sursă AIR-I16</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-070"></a><strong>070 — Meniurile Finder se blocau</strong><br/><strong>🟢 Închis</strong><br/><br/>MenuGuard a intervenit o dată și nu s-au observat eșecuri în proba S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/CLAIM-EVIDENCE.json">Matricea dovezilor</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-069"></a><strong>069 — MPS pe Kepler GT 650M</strong><br/><strong>🟢 Confirmat în S12</strong><br/><br/>Adaptarea AIR-I16 preluată din cercetarea Core2 a trecut din nou probele MPS pe ambele GPU-uri: 10/10; șase funcții legalizate, zero refuzuri.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s10-source/src/AirI16.mm">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-070"></a><strong>070 — Meniurile Finder se blocau</strong><br/><strong>🟢 Confirmat în S12</strong><br/><br/>Garda sistemică închide sesiunile de meniu rămase blocate fără să afecteze meniurile normale. În S12 a intervenit o dată; nicio sesiune nu a rămas blocată.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-071"></a><strong>071 — log stream cade la primul mesaj</strong><br/><strong>🔵 Calificat raportat · neinstalat</strong><br/><br/>MAINSTACK-KEEP r1 în L9 este raportat calificat, neinstalat; vechiul L8 FAIL rămâne istoric.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-071"></a><strong>071 — log stream cade la primul mesaj</strong><br/><strong>🟢 Închis în domeniul probei</strong><br/><br/>MAINSTACK-KEEP: log stream a funcționat 12 secunde după restartul S11 (1.807 mesaje cu dată) și din nou în S12. Decodificarea integrală a jurnalului este o problemă separată (057).<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-072"></a><strong>072 — Legarea rigidă EFI–KC</strong><br/><strong>🔴 Deschis</strong><br/><br/>DYN a pornit pe Core 2, apoi a fost retras; MBP așteaptă mandat separat și calificare proprie.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Dosar tehnic</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Registru public</a></sub></td>
 </tr>
 </table>
@@ -249,19 +260,51 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 </details>
 
 
+<details open>
+<summary><strong>073–077 · 5 înregistrări · Ultimele progrese</strong></summary>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="mbp-073"></a><strong>073 — Accesul aplicațiilor la cache-urile AOT</strong><br/><strong>🟢 Acces confirmat în S14</strong><br/><br/>Cele 958 de cache-uri ale generației L10 sunt disponibile pe System. Proba S14 a înregistrat zero refuzuri de acces; această reparație nu dovedește o reducere a latenței.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/E-S14-AOT/aot/GG-S14-AOT-manifest-791127ab.txt">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-074"></a><strong>074 — Compatibilitatea stratului sandbox</strong><br/><strong>🔴 Cercetare</strong><br/><br/>Stratul de compatibilitate Tahoe diferă de cel Golden. Se cercetează efectele asupra serviciilor și aplicațiilor, păstrând autorizarea și izolarea normale.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="mbp-075"></a><strong>075 — Deblocarea cu Apple Watch</strong><br/><strong>🔴 Deschis</strong><br/><br/>Funcția nu este încă verificată pe acest MacBook. Există o sondă pregătită și o referință externă X299; nicio soluție nu a fost validată aici.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-076"></a><strong>076 — Apelurile apar cu întârziere</strong><br/><strong>🔴 Prioritatea 1</strong><br/><br/>În S14, apelurile s-au afișat cu 15,0 s întârziere pentru FaceTime și 30,2 s pentru mobil. Urmărim pornirea aplicației și notificările; niciun apel nu trebuie pierdut.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="mbp-077"></a><strong>077 — Căutarea conformanțelor Swift</strong><br/><strong>🔴 În studiu</strong><br/><br/>Analiza statică identifică o posibilă cale de optimizare a runtime-ului Swift. Corectitudinea conformanțelor trebuie păstrată; câștigul nu este încă măsurat.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/G-ISS077/conf_index.py">Sursă / detalii</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Registru</a></sub></td>
+<td width="50%"></td>
+</tr>
+</table>
+
+</details>
+
+
+<a name="mbp-next"></a>
+
 ### Următoarele căsuțe de închis
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>🔵 Calificat raportat · neinstalat</strong><br/><strong>068 — Dublura AirDrop calculator/persoană</strong><br/>XPC-USERSESSION r2 în L9 este raportat calificat, neinstalat. Acceptanța fizică S11 și păstrarea modului Everyone sunt obligatorii.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Ultima dovadă publică</a></td>
-<td width="50%" valign="top"><strong>🔵 Calificat raportat · neinstalat</strong><br/><strong>071 — log stream cade la primul mesaj</strong><br/>MAINSTACK-KEEP r1 în L9 este raportat calificat, neinstalat; vechiul L8 FAIL rămâne istoric.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Ultima dovadă publică</a></td>
+<td width="50%" valign="top"><strong>076 — Apelurile apar cu întârziere</strong><br/><strong>🔴 Prioritatea 1</strong><br/><br/>În S14, apelurile s-au afișat cu 15,0 s întârziere pentru FaceTime și 30,2 s pentru mobil. Urmărim pornirea aplicației și notificările; niciun apel nu trebuie pierdut.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><strong>077 — Căutarea conformanțelor Swift</strong><br/><strong>🔴 În studiu</strong><br/><br/>Analiza statică identifică o posibilă cale de optimizare a runtime-ului Swift. Corectitudinea conformanțelor trebuie păstrată; câștigul nu este încă măsurat.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/G-ISS077/conf_index.py">Sursă / detalii</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>053 — Find My și WallpaperAgent</strong><br/>Consumul privat HAO depășește bugetul procesului Find My; se proiectează reducerea sistemică, fără creșterea jetsam.<br/><br/><a href="golden-gate/build-e/s10-source/STATUS.ro.md">Ultima dovadă publică</a></td>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>072 — Legarea rigidă EFI–KC</strong><br/>DYN a pornit pe Core 2, apoi a fost retras; MBP așteaptă mandat separat și calificare proprie.<br/><br/><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Ultima dovadă publică</a></td>
+<td width="50%" valign="top"><strong>075 — Deblocarea cu Apple Watch</strong><br/><strong>🔴 Deschis</strong><br/><br/>Funcția nu este încă verificată pe acest MacBook. Există o sondă pregătită și o referință externă X299; nicio soluție nu a fost validată aici.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><strong>053 — Memoria Find My și HAO</strong><br/><strong>🔴 Deschis</strong><br/><br/>În S12, Find My a pornit; agentul său a avut 13 opriri de la boot, dintre care una după pregătirea AOT. Se investighează alocările reale, fără relaxarea limitelor de memorie.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s11-source/ISS-053-DIFFERENTIAL.json">Sursă / detalii</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>057 — Decodificarea jurnalului</strong><br/><strong>🔴 Parțial rezolvat</strong><br/><br/>La restartul S11, mesajele adaptorului au fost lizibile, dar jurnalul general a avut 551 mesaje ilizibile din 269.970. Nu confundăm aceasta cu proba reușită log stream (071).<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Sursă / detalii</a></sub></td>
+<td width="50%" valign="top"><strong>063 — Căderi logd_reporter</strong><br/><strong>🟡 În observare</strong><br/><br/>Bonul S11 a consemnat o cădere de la instalare și zero după restart. S12 nu a raportat căderi în intervalul testat. Cauza și comportamentul pe termen lung rămân de verificat.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Sursă / detalii</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>074 — Compatibilitatea stratului sandbox</strong><br/><strong>🔴 Cercetare</strong><br/><br/>Stratul de compatibilitate Tahoe diferă de cel Golden. Se cercetează efectele asupra serviciilor și aplicațiilor, păstrând autorizarea și izolarea normale.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><strong>072 — Actualizarea dinamică a fundației</strong><br/><strong>🔴 Deschis</strong><br/><br/>Mecanismul de actualizare și revenire trebuie calificat pe această platformă, fără intervenții EFI automate.<br/><br/><a href="#mbp-072">Detalii</a></td>
 </tr>
 </table>
 
+Obiectiv: notificarea și soneria fără întârziere inutilă, fără apeluri pierdute și fără degradarea imaginii. Actualizarea fundației este o etapă ulterioară, nu un rezultat deja obținut.
 
 Noile probleme primesc ID-uri noi; nu renumerotăm sau ștergem istoricul.
 
@@ -276,9 +319,13 @@ Noile probleme primesc ID-uri noi; nu renumerotăm sau ștergem istoricul.
 
 **ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti**
 
-C2-L6/r5h/R6H-S4: 29 PASS / 0 FAIL / 2 INFO în calificarea Swift izolată. AIR-I16 și AWDL documentate public. R265 și K1k-d6 sunt raportate ulterior; mini-harta rămâne deschisă.
+**Ce funcționează în noua construcție:** C2N-B + R2 a recuperat login-ul și un desktop cu imagine stabilă pe două monitoare. Pâlpâirea a dispărut, accesul la Sunet > Intrare nu mai provoacă închiderea WindowServer, Control Center și Vremea din bară funcționează, iar camera USB și camera iPhone oferă imagine. CoreWiFi, CoreSpotlight și softwareupdated nu au mai generat rapoarte de cădere în intervalul măsurat.
 
-[Profil hardware](golden-gate/core2/PROFILE.json) · [Stare și dovezi R6H](golden-gate/core2/r6h-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/core2/r6h-source/BUILD.ro.md)
+**Starea actuală:** adaptările grafice HAO au fost refăcute pentru NVIDIA, fără moștenirea ramurilor Intel GPU de pe MacBook. R2 este instalat, dar acceptanța integrală rămâne deschisă. Cele patru reparații candidate PATCH-043…046 nu sunt încă incluse în numărătoarea activă. Rezultatele vechii construcții R6H sunt istorice și nu se transferă automat la R2.
+
+**Direcția următoare:** actualizăm acum fundația OCLP, PSP și HAO, cu păstrarea compatibilității Penryn. Recalificăm reparațiile necesare pe noua bază, în loc să acumulăm intervenții peste cele vechi.
+
+[Profil hardware](golden-gate/core2/r9-source/R6.13-PROFILE.json) · [Stare C2N-B + R2](golden-gate/core2/r9-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/core2/r9-source/BUILD.ro.md) · [Registru complet](golden-gate/core2/r9-source/R318-PUBLIC-STATE.json)
 
 ### Evoluția dezvoltării
 
@@ -293,16 +340,20 @@ C2-L6/r5h/R6H-S4: 29 PASS / 0 FAIL / 2 INFO în calificarea Swift izolată. AIR-
 </tr>
 <tr>
 <td width="50%" valign="top"><sub>11.12.2026 · K1j / AWDL</sub><br/><strong>MPS Kepler și descoperire</strong><br/>AIR-I16 și recuperarea AWDL demonstrate; transferurile AirDrop distincte.<br/><br/><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Cronologie și dovezi</a></td>
-<td width="50%" valign="top"><sub>12.12.2026 · R255–R265</sub><br/><strong>Investigarea Weather</strong><br/>DYN demonstrat la boot, retras. K1k-d6 diagnostic temporar, proba 162 în lucru conform raportului.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Cronologie și dovezi</a></td>
+<td width="50%" valign="top"><sub>12.12.2026 · R255–R271</sub><br/><strong>Cercetarea mini-hărții</strong><br/>Linia experimentală R6H este oprită în favoarea unei fundații noi; investigația mini-hărții rămâne deschisă.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Cronologie și dovezi</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><sub>12–13.12.2026 · C2N-A / B</sub><br/><strong>Reconstrucție pentru NVIDIA</strong><br/>Selecție OCLP Kepler și HAO adaptat Penryn, fără ramurile Intel GPU. Instalare calificată virtual; primul login fizic reușit.<br/><br/><a href="golden-gate/core2/r9-source/STATUS.ro.md">Cronologie și dovezi</a></td>
+<td width="50%" valign="top"><sub>13.12.2026 · R2</sub><br/><strong>Desktop stabil și cameră</strong><br/>BUFCOH, WindowServer, Control Center, camera și compatibilitățile de fundal au rezultate delimitate; acceptanța integrală rămâne deschisă.<br/><br/><a href="golden-gate/core2/r9-source/STATUS.ro.md">Cronologie și dovezi</a></td>
 </tr>
 </table>
 
 
 ### Problemele, în ordine crescătoare
 
-Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele păstrează mecanismul și rezultatul raportat, chiar dacă ulterior sunt înlocuite. Dosarele de grup nu sunt dovadă a reproducerii fiecărui patch; unde lipsește materialul se menține restanța tehnică.
+Căsuțele păstrează cronologic problemele, mecanismele și rezultatele, fără renumerotare. Verifică etapa indicată: o reparație istorică nu este automat calificată pe noua fundație. Deschide detaliile pentru surse și dovezi.
 
-<details open>
+<details>
 <summary><strong>001–023 · 23 înregistrări</strong></summary>
 
 
@@ -398,14 +449,14 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-038"></a><strong>038 — Montare NTFS și exFAT</strong><br/><strong>🟢 Închis</strong><br/><br/>Integrarea rețetelor de stocare și ntfs-3g/macFUSE a recuperat NTFS read-write; închis conform R265.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="core-039"></a><strong>039 — JIT JavaScriptCore emitea AVX</strong><br/><strong>🟢 Închis</strong><br/><br/>Etapa JSC-AVX selectează capabilitățile reale; JIT reactivat. DFG/FTL integral este calificare distinctă.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-039"></a><strong>039 — JIT JavaScriptCore emitea AVX</strong><br/><strong>🟡 Confirmare delimitată R2</strong><br/><br/>Adaptarea Penryn respectă capabilitățile CPU. Reinstalată în R2: zero rapoarte softwareupdated în fereastra măsurată; execuția completă a nivelurilor JIT rămâne de calificat (084).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-040"></a><strong>040 — Servicii de fundal și keychain Find My</strong><br/><strong>🔴 Deschis</strong><br/><br/>CoreWiFi/CoreSpotlight recuperate delimitat; searchpartyd și memoria findmylocateagent rămân de investigat împreună cu 060.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="core-041"></a><strong>041 — Safari Configurări se închidea</strong><br/><strong>🟡 De confirmat</strong><br/><br/>Providerul Metal din cache a remediat simptomul; rămân confirmările reziduale din R265.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-040"></a><strong>040 — Servicii de fundal și Find My</strong><br/><strong>🔴 Deschis</strong><br/><br/>CoreWiFi și CoreSpotlight au rezultate favorabile delimitate în R2. hybridsearchd și searchpartyd încă au căderi; Find My rămâne în cercetare la 060.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-041"></a><strong>041 — Safari Configurări se închidea</strong><br/><strong>🔴 Reapărut în R2</strong><br/><br/>Soluția anterioară rămâne istorică. Simptomul a reapărut pe noua fundație; se va verifica după actualizarea OCLP și HAO (080).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-042"></a><strong>042 — Terminal se bloca la deschidere</strong><br/><strong>⚪ Laborator · fără simptom</strong><br/><br/>Nereprodus în proba actuală; se redeschide numai la reapariție demonstrată.<br/><br/><sub><a href="golden-gate/core2/CHRONOLOGY.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-042"></a><strong>042 — Terminal se bloca la deschidere</strong><br/><strong>🔴 Reapărut în R2</strong><br/><br/>Terminalul se blochează din nou. Căderile compilatorului Metal sunt o pistă, nu o demonstrație a cauzei; proba funcțională rămâne obligatorie (085).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="core-043"></a><strong>043 — Uneltele de dezvoltare lipseau</strong><br/><strong>🟢 Închis</strong><br/><br/>Toolchain-ul, lansatorul și MacPorts au fost aduse pe țintă; compilarea este documentată separat.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
@@ -413,7 +464,7 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 <td width="50%" valign="top"><a name="core-045"></a><strong>045 — xcrun și clang nu porneau</strong><br/><strong>🟢 Închis</strong><br/><br/>Toolchain nativ Intel izolat și matrice C/C++/Objective-C/Swift; Xcode GUI probat separat.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-046"></a><strong>046 — Mesaj dyld ENOENT la fiecare proces</strong><br/><strong>🟢 Închis</strong><br/><br/>Semnătura a dispărut după restartul verificat.<br/><br/><sub><a href="golden-gate/core2/CHRONOLOGY.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-046"></a><strong>046 — Mesaj dyld ENOENT la fiecare proces</strong><br/><strong>🟡 Reparație reinstalată</strong><br/><br/>PATCH-013 a fost reinstalat în R2. Citirea post-instalare pentru acest simptom rămâne deschisă (076).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="core-047"></a><strong>047 — Open Core Configurator se bloca</strong><br/><strong>🟢 Închis</strong><br/><br/>Navigarea a fost confirmată după corecția JSC și reutilizarea shaderelor; workaround-ul inițial JIT retras.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 </table>
@@ -422,18 +473,18 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 </details>
 
 
-<details open>
+<details>
 <summary><strong>048–071 · 22 înregistrări</strong></summary>
 
 
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="core-048"></a><strong>048 — Camera USB nu este văzută</strong><br/><strong>🔴 Deschis</strong><br/><br/>IOData eșuează și în Tahoe; VT-d este ipoteză. Urmează confirmarea fizică Photo Booth, fără instalare preventivă.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-048"></a><strong>048 — Camera USB nu era văzută</strong><br/><strong>🟡 Imagine confirmată în R2</strong><br/><br/>Compatibilizarea camerei a recuperat imaginea în Photo Booth și Continuity Camera. Indicatorul care rămâne aprins este urmărit separat la 086; candidatul nu are încă acceptanță integrală R2.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="core-049"></a><strong>049 — Elemente de conectare se închidea</strong><br/><strong>🟡 De confirmat</strong><br/><br/>Zero căderi raportate; confirmarea vizuală rămâne.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-050"></a><strong>050 — Căderi MTLCompilerService</strong><br/><strong>🟡 De confirmat</strong><br/><br/>Garda structurală a trecut observația delimitată; se verifică absența rapoartelor noi în utilizare.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-050"></a><strong>050 — Căderi MTLCompilerService</strong><br/><strong>🔴 Deschis în R2</strong><br/><br/>Garda anterioară a avut rezultate delimitate. R2 a consemnat 25 de căderi ale compilatorului Metal; actualizarea Kepler va fi verificată înaintea unui nou remediu (085).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="core-051"></a><strong>051 — Întârziere la clic în bara de meniu</strong><br/><strong>⚪ Suspendat / decizie</strong><br/><br/>Atribuită AppleMonitorCenter; proprietarul a decis fără patch.<br/><br/><sub><a href="golden-gate/core2/CHRONOLOGY.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
@@ -450,18 +501,18 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-058"></a><strong>058 — Mini-harta și ghidajele Kepler</strong><br/><strong>⚪ Absorbit / înlocuit</strong><br/><br/>Înlocuit de problema 061; nu se contabilizează drept remediere separată.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="core-059"></a><strong>059 — Firmware Bluetooth intermitent</strong><br/><strong>🔴 Deschis</strong><br/><br/>Firmware-ul actualizat a fost observat, dar rămân mesajele sharingd și căderile bluetoothd; observare în colector.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-059"></a><strong>059 — Firmware Bluetooth intermitent</strong><br/><strong>🔴 Deschis</strong><br/><br/>Citirea R2 anterioară instalării a găsit AWDL activ, dar limitări ale modulului Bluetooth terț. Diagnosticul și transferurile AirDrop rămân separate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-060"></a><strong>060 — Find My depășește bugetul de memorie</strong><br/><strong>🔴 Deschis</strong><br/><br/>Reducerea memoriei private HAO va fi comună cu MBP9,1 și calificată separat pe Penryn; fără modificări jetsam.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="core-061"></a><strong>061 — Mini-harta Weather fără precipitații</strong><br/><strong>🔴 Deschis</strong><br/><br/>Proba 160 raportează toate dalele corecte pe GPU; K1k-d6 este diagnostic temporar, iar 162 caută prima trecere defectă.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-060"></a><strong>060 — Find My depășește bugetul de memorie</strong><br/><strong>🔴 Deschis</strong><br/><br/>R2: două evenimente de memorie pentru findmylocateagent și trei căderi searchpartyd. Reducerea alocărilor se studiază sistemic, fără relaxarea limitelor de memorie.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-061"></a><strong>061 — Mini-harta Weather fără precipitații</strong><br/><strong>🔴 Deschis</strong><br/><br/>Linia experimentală R6H a fost oprită și arhivată, nu rezolvată. Pe C2N-B se reia după stabilizarea aplicației Weather și a VFX (079).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-062"></a><strong>062 — Resetări GPU de la mediaanalysisd</strong><br/><strong>🔴 Deschis</strong><br/><br/>Cauza este documentată în rapoartele urmărite; verificarea intervenției EFI rămâne la proprietar.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="core-063"></a><strong>063 — Compilatorul GeForce consumă excesiv</strong><br/><strong>🔴 Deschis</strong><br/><br/>Garda de memorie/timp este planificată la următoarea reconstrucție Cryptex; fără rezultate Metal false.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-062"></a><strong>062 — Resetări GPU de la mediaanalysisd</strong><br/><strong>🟡 În observare</strong><br/><br/>Cauza istorică rămâne documentată. Pe C2N-B + R2 nu s-au observat resetări GPU de la instalare; calificarea pe termen lung rămâne deschisă.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-063"></a><strong>063 — Compilatorul GeForce consumă excesiv</strong><br/><strong>🔴 Deschis</strong><br/><br/>Rămâne de măsurat consumul și timpul de compilare. Cele 25 de căderi MTLCompilerService sunt o observație separată de consumul excesiv.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-064"></a><strong>064 — AWDL nu revenea după ciclul Wi-Fi</strong><br/><strong>🟢 Închis</strong><br/><br/>Garda AWDL recuperează interfața în 82 și 91 secunde în probele raportate; transferurile rămân separate.<br/><br/><sub><a href="golden-gate/core2/r6h-source/awdl/gg-awdl-guard.sh">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/awdl/com.goldengate.awdlguard.plist">Integrare AWDL</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-064"></a><strong>064 — AWDL nu revenea după ciclul Wi-Fi</strong><br/><strong>⚪ Remediere istorică</strong><br/><br/>Garda AWDL a funcționat în construcția anterioară. Pe C2N-B, citirea înainte de R2 a găsit AWDL activ și un peer; garda nu a fost reinstalată. Transferurile nu sunt implicit calificate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="core-065"></a><strong>065 — Identitatea Bluetooth lipsea din cont</strong><br/><strong>🟢 Închis</strong><br/><br/>Asocierea identității a fost raportată recuperată; dublura descoperirii rămâne la 068.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
@@ -469,7 +520,7 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 <td width="50%" valign="top"><a name="core-067"></a><strong>067 — USB 1.1 inactiv</strong><br/><strong>⚪ Suspendat / decizie</strong><br/><br/>Intervenția USB11 nu a produs funcționare; suspendată prin decizie, fără reluare automată.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-068"></a><strong>068 — Dublura AirDrop calculator/persoană</strong><br/><strong>🔴 Deschis</strong><br/><br/>Așteaptă transferul corecției de identitate de pe MBP9,1 după acceptanța S11; mod Everyone păstrat.<br/><em>Bonul nou integral nu este încă publicat.</em><br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-068"></a><strong>068 — Dublura AirDrop calculator/persoană</strong><br/><strong>🔴 Deschis</strong><br/><br/>MBP9,1 a rezolvat descoperirea dublă prin SWIFT-ACFUNCS în S12. Core2 va compara cauza și va recalifica sursa pe Penryn; nu se importă binarul MacBook (081).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/build-e/s14-source/C-L10-S12/sursa-L10/29-HAO-SWIFT-ACFUNCS-r1.patch">Sursă / detalii</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
 <td width="50%" valign="top"><a name="core-071"></a><strong>071 — Legarea rigidă EFI–colecție Boot</strong><br/><strong>⚪ Suspendat / decizie</strong><br/><br/>DYN a demonstrat pornirea, dar a fost retras; E0 rămâne activ conform deciziei proprietarului.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 </table>
@@ -478,40 +529,90 @@ Numerele sunt ID-urile stabile ale registrului, nu date inventate. Căsuțele p�
 </details>
 
 
+<details open>
+<summary><strong>072–086 · 15 înregistrări · Ultimele progrese</strong></summary>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="core-072"></a><strong>072 — Fundație grafică exclusiv NVIDIA</strong><br/><strong>🟢 Construcție instalată</strong><br/><br/>C2N-A și C2N-B au fost refăcute de la fundația E0 pentru Kepler. Adaptările grafice HAO nu mai moștenesc ramurile Intel GPU de pe MacBook; primul login a reușit.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/sources/c2n/02-hao-nvidia/GG-C2N-02-HAO-NVIDIA.command">Sursă / detalii</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-073"></a><strong>073 — Pâlpâirea imaginii NVIDIA</strong><br/><strong>🟡 Rezultat fizic R2 · candidat</strong><br/><br/>BUFCOH-N asigură coerența bufferelor; pâlpâirea a dispărut în proba proprietarului. PATCH-043 rămâne candidat instalat.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/sources/c2n/07-trecerea-R2/kit-20261213-181253/surse/BufCoherence.m">Sursă / detalii</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-074"></a><strong>074 — Cădere la Sunet &gt; Intrare</strong><br/><strong>🟡 Rezultat fizic R2 · candidat</strong><br/><br/>Garda de afișaj din ingress a recuperat deschiderea configurării intrării audio fără căderea WindowServer. PATCH-044 rămâne candidat.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/sources/c2n/07-trecerea-R2/GG-C2N-06-CONSTRUIRE.command">Sursă / detalii</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-075"></a><strong>075 — Vremea din bară și Control Center</strong><br/><strong>🟡 Rezultat fizic R2 · candidat</strong><br/><br/>Cele nouă unități de interfață HAO au fost restabilite. Vremea din meniu și Control Center funcționează în proba R2; PATCH-045 așteaptă acceptanța integrală.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/sources/c2n/07-trecerea-R2/GG-C2N-06-CONSTRUIRE.command">Sursă / detalii</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-076"></a><strong>076 — Eroare de căutare dyld</strong><br/><strong>🟡 Instalat · verificare restantă</strong><br/><br/>Reparația căii de căutare a fost reinstalată. Rezultatul specific trebuie verificat după pornire; nu se confundă cu blocarea Terminalului (085).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-077"></a><strong>077 — Camera USB și Continuity Camera</strong><br/><strong>🟡 Imagine confirmată · candidat</strong><br/><br/>Adaptarea contractului de cameră a recuperat imaginea USB și cea furnizată de iPhone. PATCH-046 rămâne candidat; indicatorul este urmărit la 086.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/sources/c2n/07-trecerea-R2/tools/gg_c2n_camera.py">Sursă / detalii</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-078"></a><strong>078 — Încărcarea sistemului</strong><br/><strong>🔴 Deschis</strong><br/><br/>Încărcarea mare după login a scăzut, dar indexarea, căderile serviciilor și consumul de memorie trebuie separate prin măsurători comparabile.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-079"></a><strong>079 — Aplicația Weather cade în VFX</strong><br/><strong>🔴 Deschis</strong><br/><br/>Vremea pornește după R2, dar cade într-un apel Metal pentru texturi. Se cercetează contractul grafic; nu se declară fundalul complet funcțional.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-080"></a><strong>080 — Safari Configurări</strong><br/><strong>🔴 Deschis</strong><br/><br/>Căderea în lanțul arhivelor Metal este confirmată. Se reevaluează după actualizarea OCLP/PSP/HAO, înainte de reutilizarea gărzii anterioare.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-081"></a><strong>081 — Descoperirea AirDrop</strong><br/><strong>🔴 Deschis</strong><br/><br/>AWDL a fost observat activ pe C2N-B. Descoperirea și transferurile se califică separat, ținând cont de rezultatul SWIFT-ACFUNCS de pe MBP9,1.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-082"></a><strong>082 — Buclele symptomsd</strong><br/><strong>🟡 Observație favorabilă R2</strong><br/><br/>Compatibilitatea CoreWiFi a fost reinstalată. Niciun raport symptomsd în intervalul observat după R2; calificarea mai largă rămâne deschisă.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-083"></a><strong>083 — Buclele CoreSpotlight</strong><br/><strong>🟡 Observație favorabilă R2</strong><br/><br/>Compatibilitatea CoreSpotlight a fost reinstalată. Zero rapoarte corespotlightd după instalare în intervalul observat.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-084"></a><strong>084 — JavaScriptCore pe Penryn</strong><br/><strong>🟡 Observație favorabilă R2</strong><br/><br/>Reparația pentru JIT fără AVX a fost reinstalată. Zero rapoarte softwareupdated în intervalul observat; aceasta nu certifică toate nivelurile JIT.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-085"></a><strong>085 — Terminal și compilatorul Metal</strong><br/><strong>🔴 Deschis</strong><br/><br/>R2 a consemnat blocarea Terminalului și 25 de căderi MTLCompilerService. Se verifică separat compilerul Kepler și funcționarea Terminalului după actualizare.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-086"></a><strong>086 — Indicatorul camerei după Photo Booth</strong><br/><strong>🔴 Deschis</strong><br/><br/>Imaginea camerei funcționează, dar indicatorul poate rămâne aprins după închiderea aplicației. Se investighează ciclul de viață al serviciului camerei, fără mascarea indicatorului.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%"></td>
+</tr>
+</table>
+
+</details>
+
+
+<a name="core-next"></a>
+
 ### Următoarele căsuțe de închis
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>061 — Mini-harta Weather fără precipitații</strong><br/>Proba 160 raportează toate dalele corecte pe GPU; K1k-d6 este diagnostic temporar, iar 162 caută prima trecere defectă.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Ultima dovadă publică</a></td>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>060 — Find My depășește bugetul de memorie</strong><br/>Reducerea memoriei private HAO va fi comună cu MBP9,1 și calificată separat pe Penryn; fără modificări jetsam.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Ultima dovadă publică</a></td>
+<td width="50%" valign="top"><strong>080 — Safari Configurări</strong><br/><strong>🔴 Deschis</strong><br/><br/>Căderea în lanțul arhivelor Metal este confirmată. Se reevaluează după actualizarea OCLP/PSP/HAO, înainte de reutilizarea gărzii anterioare.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><strong>085 — Terminal și compilatorul Metal</strong><br/><strong>🔴 Deschis</strong><br/><br/>R2 a consemnat blocarea Terminalului și 25 de căderi MTLCompilerService. Se verifică separat compilerul Kepler și funcționarea Terminalului după actualizare.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>040 — Servicii de fundal și keychain Find My</strong><br/>CoreWiFi/CoreSpotlight recuperate delimitat; searchpartyd și memoria findmylocateagent rămân de investigat împreună cu 060.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Ultima dovadă publică</a></td>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>068 — Dublura AirDrop calculator/persoană</strong><br/>Așteaptă transferul corecției de identitate de pe MBP9,1 după acceptanța S11; mod Everyone păstrat.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Ultima dovadă publică</a></td>
+<td width="50%" valign="top"><strong>079 — Aplicația Weather cade în VFX</strong><br/><strong>🔴 Deschis</strong><br/><br/>Vremea pornește după R2, dar cade într-un apel Metal pentru texturi. Se cercetează contractul grafic; nu se declară fundalul complet funcțional.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><strong>086 — Indicatorul camerei după Photo Booth</strong><br/><strong>🔴 Deschis</strong><br/><br/>Imaginea camerei funcționează, dar indicatorul poate rămâne aprins după închiderea aplicației. Se investighează ciclul de viață al serviciului camerei, fără mascarea indicatorului.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>063 — Compilatorul GeForce consumă excesiv</strong><br/>Garda de memorie/timp este planificată la următoarea reconstrucție Cryptex; fără rezultate Metal false.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Ultima dovadă publică</a></td>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>048 — Camera USB nu este văzută</strong><br/>IOData eșuează și în Tahoe; VT-d este ipoteză. Urmează confirmarea fizică Photo Booth, fără instalare preventivă.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Ultima dovadă publică</a></td>
+<td width="50%" valign="top"><strong>078 — Încărcarea sistemului</strong><br/><strong>🔴 Deschis</strong><br/><br/>Încărcarea mare după login a scăzut, dar indexarea, căderile serviciilor și consumul de memorie trebuie separate prin măsurători comparabile.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><strong>060 — Find My depășește bugetul de memorie</strong><br/><strong>🔴 Deschis</strong><br/><br/>R2: două evenimente de memorie pentru findmylocateagent și trei căderi searchpartyd. Reducerea alocărilor se studiază sistemic, fără relaxarea limitelor de memorie.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>059 — Firmware Bluetooth intermitent</strong><br/>Firmware-ul actualizat a fost observat, dar rămân mesajele sharingd și căderile bluetoothd; observare în colector.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Ultima dovadă publică</a></td>
-<td width="50%" valign="top"><strong>🔴 Deschis</strong><br/><strong>062 — Resetări GPU de la mediaanalysisd</strong><br/>Cauza este documentată în rapoartele urmărite; verificarea intervenției EFI rămâne la proprietar.<br/><br/><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Ultima dovadă publică</a></td>
+<td width="50%" valign="top"><strong>081 — Descoperirea AirDrop</strong><br/><strong>🔴 Deschis</strong><br/><br/>AWDL a fost observat activ pe C2N-B. Descoperirea și transferurile se califică separat, ținând cont de rezultatul SWIFT-ACFUNCS de pe MBP9,1.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><strong>061 — Mini-harta Weather fără precipitații</strong><br/><strong>🔴 Deschis</strong><br/><br/>Linia experimentală R6H a fost oprită și arhivată, nu rezolvată. Pe C2N-B se reia după stabilizarea aplicației Weather și a VFX (079).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>059 — Firmware Bluetooth intermitent</strong><br/><strong>🔴 Deschis</strong><br/><br/>Citirea R2 anterioară instalării a găsit AWDL activ, dar limitări ale modulului Bluetooth terț. Diagnosticul și transferurile AirDrop rămân separate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><strong>063 — Compilatorul GeForce consumă excesiv</strong><br/><strong>🔴 Deschis</strong><br/><br/>Rămâne de măsurat consumul și timpul de compilare. Cele 25 de căderi MTLCompilerService sunt o observație separată de consumul excesiv.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></sub></td>
 </tr>
 </table>
 
+Mai urmărim separat căderile hybridsearchd și decodificarea jurnalului. Înainte de noua instalare fizică trebuie demonstrată recuperarea independentă a referinței R2. Actualizarea upstream este în pregătire, nu instalată.
 
 Noile probleme primesc ID-uri noi; nu renumerotăm sau ștergem istoricul.
 
 
 ---
+<a name="construieste"></a>
+
 ## Construiește, verifică și reproduce
 
-Pachetele și ghidurile sunt organizate pe profil hardware și module comune. Păstrăm distinct sursele, artefactele eligibile, instrucțiunile, acceptanța fizică și rollback-ul. Nu promitem instalarea universală sau OTA până la calificarea integrală.
+Alege profilul calculatorului și consultă ghidul lui de compilare, sursele și dovezile. Documentăm rezultatele pe hardware, nu distribuim o imagine macOS preconstruită. Reproducerea binară independentă, revenirea fizică și installerul universal rămân de calificat.
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>MacBook Pro · surse și reparații</strong><br/><a href="golden-gate/build-e/s8-source/RECONSTRUIRE/CONTRACTE.md">Contracte de construire</a> · <a href="golden-gate/build-e/s10-source/BUILD.ro.md">Compilare S10</a> · <a href="golden-gate/build-e/s10-source/INSTALLED-MANIFEST.json">Manifest instalat</a> · <a href="golden-gate/build-e/s8-source/RECONSTRUIRE/35-rollback/ROLLBACK.md">Rollback</a></td>
-<td width="50%" valign="top"><strong>Core 2 · surse și reparații</strong><br/><a href="golden-gate/core2/BUILD.ro.md">Ghid de construire</a> · <a href="golden-gate/core2/r6h-source/BUILD.ro.md">C2-L6 și integrare</a> · <a href="golden-gate/core2/r6h-source/R8-COORDINATION.json">Dovezi și reproducere</a></td>
+<td width="50%" valign="top"><strong>MacBook Pro · surse și reparații</strong><br/><a href="golden-gate/build-e/s14-source/BUILD.ro.md">Compilare S12–S14 și revenire</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-MANIFEST-MBP91-R1.json">Manifest instalat</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Dovezi</a></td>
+<td width="50%" valign="top"><strong>Core 2 · surse și reparații</strong><br/><a href="golden-gate/core2/r9-source/BUILD.ro.md">Compilare C2N-B + R2 și revenire</a> · <a href="golden-gate/core2/r9-source/INTAKE.json">Proveniență și surse</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Installer, Update, Repair</strong><br/><a href="golden-gate/installer/README.ro.md">Motor comun</a> · <a href="golden-gate/governance/ARCHITECTURE.ro.md">Arhitectură</a></td>
@@ -537,7 +638,7 @@ Pachetele și ghidurile sunt organizate pe profil hardware și module comune. P�
 
 | Contributor | Rol și contribuție | Proiect / sursă |
 |:--|:--|:--|
-| **[lythka](https://github.com/lythka)** | Autor HAO original și fundația proiectului | [HAO Patcher](https://github.com/lythka/hao-patcher) · [HAO Runtime](https://github.com/lythka/hao-runtime) |
+| **[lythka](https://github.com/lythka)** | Autor HAO original și fundația proiectului | [HAO Patcher](https://github.com/lythka/hao) · [HAO Runtime](https://github.com/lythka/hao-runtime) |
 | **[StefanAlMare](https://github.com/StefanAlMare)** | Creatorul Golden Gate, proprietar, strategie și validare hardware fizică | [Site oficial](https://github.com/StefanAlMare) |
 | **[ChatGPT · OpenAI](https://openai.com)** | Coordonare AI, arhitectură, cercetare tehnică, audit și documentare | [Site oficial](https://openai.com) |
 | **[Claude · Anthropic](https://www.anthropic.com)** | Inginer AI de implementare, diagnostic, cod și calificare | [Site oficial](https://www.anthropic.com) |
