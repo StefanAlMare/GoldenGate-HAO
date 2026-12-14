@@ -1,6 +1,6 @@
 # Bazele HAO funcționale actuale
 
-**Referință instalată curentă — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 consemnează rezultate fizice delimitate. Acceptanța integrală R2 rămâne deschisă. [Stare, dovezi și compilare R9](../core2/r9-source/STATUS.ro.md).
+**Referință Core 2 curentă — R348 / R6.28.** C2N-B + R2 cu UPSTREAM-R1 și pașii C2X aplicați. [R10](../core2/r10-source/STATUS.ro.md).
 
 [English](ACTIVE-BASELINES.md) · [Index prelucrabil automat](ACTIVE-BASELINES.json) · [Completarea surselor](README.ro.md) · [Ghid de construire](../BUILD-GUIDE.ro.md)
 
@@ -9,7 +9,7 @@ Decizia permanentă a proprietarului din 11 decembrie 2026 prioritizează reprod
 | Platformă | Ultima stare documentată detaliat | Dovezi acceptate și lacuna curentă |
 |---|---|---|
 | MBP9,1 | [S12 acceptat / S14 instalat](../build-e/s14-source/STATUS.ro.md) | S12 81/0/0. S14 44/2/0, 56 rețete contabilizate local și 78 de probleme. Întârzierea ISS-076 și revenirea fizică rămân deschise. |
-| Core2 | [C2N-B + R2 instalat](../core2/r9-source/STATUS.ro.md) | R318 / R6.13. PATCH-043…046 instalați cu rezultate delimitate. Acceptanța integrală și revenirea fizică rămân deschise. |
+| Core2 | [R348 / R6.28 instalat](../core2/r10-source/STATUS.ro.md) | Snapshot `C57D92A6`; instalare delimitată, acceptanță integrală și revenire fizică deschise. |
 
 Checkpointuri istorice · [MBP9,1 S8](../build-e/s8-source/STATUS.ro.md) · [S9](../build-e/s9-source/STATUS.ro.md) · [S10](../build-e/s10-source/STATUS.ro.md) · [S11](../build-e/s11-source/STATUS.ro.md) · [Core 2 R6H](../core2/r6h-source/STATUS.ro.md).
 

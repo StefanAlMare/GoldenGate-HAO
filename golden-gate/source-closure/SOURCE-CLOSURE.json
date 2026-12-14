@@ -2061,7 +2061,7 @@
           "en": "C2N-B + R2 source and recovery",
           "ro": "Surse și recuperare C2N-B + R2"
         },
-        "required_file": "Authorized donor/input identities, independent full R2 reproduction and physical recovery evidence",
+        "required_file": "Authorized E0/donor inputs, historical OCLP package equivalence, full R2 reproduction and physical recovery evidence",
         "identity": "R318 / R6.13; R2 5F1B9AA3 / Cryptex 415cc752",
         "provenance": "Core 2 R9 shared handover with verified member hashes",
         "reason": {
@@ -2073,8 +2073,8 @@
           "ro": "Pregătirea surselor și reconcilierea documentară sunt disponibile. Revenirea fizică și acceptanța integrală R2 rămân deschise"
         },
         "recovery": {
-          "en": "Obtain the authorized E0 and donor inputs, exact OCLP identity and independent recovery proof; reuse documented historical virtual and simulator results",
-          "ro": "Recuperează intrările E0 și donori autorizate, identitatea exactă OCLP și dovada recuperării independente. Reutilizează rezultatele istorice virtuale și din simulator"
+          "en": "Reuse the recovered OCLP source pin. Obtain authorized inputs and verify historical package equivalence, simulator replay and independent recovery",
+          "ro": "Reutilizează commitul sursă OCLP recuperat. Obține intrările autorizate și verifică pachetul istoric, simulatorul și recuperarea independentă"
         },
         "owner": "Installer Core2",
         "priority": "P0",
@@ -2083,9 +2083,15 @@
           "golden-gate/core2/r9-source/STATUS.md",
           "golden-gate/core2/r9-source/INTAKE.json",
           "golden-gate/core2/r9-source/BUILD.md",
-          "golden-gate/core2/r9-source/EVIDENCE.json"
+          "golden-gate/core2/r9-source/EVIDENCE.json",
+          "golden-gate/core2/r10-source/PSP-DIFFERENTIAL.json"
         ],
-        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE",
+        "historical_oclp_source_identity": {
+          "commit": "b36abba19ce8494ae0e3e036df23b960ed61e56c",
+          "official_repository": "https://github.com/dortania/OpenCore-Legacy-Patcher",
+          "package_reproduction": "OPEN"
+        }
       },
       {
         "id": "GG-ISS-076",
@@ -2177,6 +2183,38 @@
         "references": [
           "golden-gate/build-e/s14-source/EVIDENCE.json",
           "golden-gate/build-e/s14-source/BUILD.md"
+        ],
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
+      },
+      {
+        "id": "GG-C2-R10-REPLAY",
+        "platform": "Core 2",
+        "functionality": {
+          "en": "R348 foundation and C2X",
+          "ro": "Fundația R348 și C2X"
+        },
+        "required_file": "Independent runtime and K1v rebuild, public simulator replay, exact C2X package identities and physical recovery",
+        "identity": "R348 / R6.28; C57D92A6, HAO 09a74d68 and K1v a6e84d17",
+        "provenance": "R10 originals, verified bundles and authorized kit/preimage records",
+        "reason": {
+          "en": "Reproduce the installed Core 2 reference and recover it independently",
+          "ro": "Reproduce referința instalată Core 2 și recupereaz-o independent"
+        },
+        "impact": {
+          "en": "Scoped installation evidenced; independent full qualification open",
+          "ro": "Instalarea delimitată este documentată. Calificarea integrală independentă rămâne deschisă"
+        },
+        "recovery": {
+          "en": "Reuse exact source bundles and manifests, match external packages, qualify public simulation and verify a recovery receipt",
+          "ro": "Reutilizează bundle-urile și manifestele exacte, verifică pachetele externe, simulatorul public și bonul de revenire"
+        },
+        "owner": "Installer Core2",
+        "priority": "P0",
+        "state": "partial",
+        "references": [
+          "golden-gate/core2/r10-source/STATUS.md",
+          "golden-gate/core2/r10-source/BUILD.md",
+          "golden-gate/core2/r10-source/EVIDENCE.json"
         ],
         "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
       }

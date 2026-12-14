@@ -1,8 +1,10 @@
 # Core 2 R9 · C2N-B + R2 pe P5Q
 
+Consultă [starea curentă R348 / R6.28](../r10-source/STATUS.ro.md).
+
 [English](STATUS.md) · [Compilare, integrare și revenire](BUILD.ro.md) · [Registru R318](R318-PUBLIC-STATE.json) · [Profil R6.13](R6.13-PROFILE.json) · [Proveniență](INTAKE.json)
 
-R2 este referința funcțională instalată, cu snapshotul `5F1B9AA3` și Cryptex `415cc752`, pe Golden `26B131`. Autentificarea și stabilitatea imaginii au fost observate. Acceptanța integrală R2 rămâne deschisă. R6H, C2N-A și C2N-B anterior R2 sunt referințe istorice sau de recuperare.
+La R9, R2 era referința funcțională instalată, cu snapshotul `5F1B9AA3` și Cryptex `415cc752`, pe Golden `26B131`. Autentificarea și stabilitatea imaginii au fost observate. Acceptanța integrală R2 rămâne deschisă. R6H, C2N-A și C2N-B anterior R2 sunt referințe istorice sau de recuperare.
 
 | Etapă | Rezultat raportat |
 | --- | --- |

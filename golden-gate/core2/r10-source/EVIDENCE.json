@@ -1,0 +1,123 @@
+{
+  "checkpoint": "C57D92A6",
+  "previous_snapshot": "71CF5AEB",
+  "baseline_R2": "5F1B9AA3",
+  "scope": "Historical R10 handover facts, local authorized receipt and artifact verification, and offline source import. No target execution.",
+  "HAO": {
+    "upstream_commit": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+    "installed_source_commit": "aae5c19d2109e606311991bfcd621abcdf1a119d",
+    "changed_files": 27,
+    "added": 1311,
+    "removed": 28,
+    "export_counts": [
+      896,
+      921
+    ],
+    "bundle_imports_verified": 6
+  },
+  "K1v": {
+    "probe": "10/10 ASTC witness on GPU without hardware ASTC",
+    "bytes": 169200,
+    "sha256": "a6e84d17fba4a573a5e90f499a6a381133f3771c56401c80325bd86025b6f74f",
+    "retained_builds_match_kit": 2,
+    "original_probe": {
+      "file": "c2u-05-20261214-000710-proba.txt",
+      "bytes": 1039,
+      "original_sha256": "6ab0f33aa69936baf10b8a1156081aace6fad2c6aa0be7b322acf39dfcb1a31a"
+    },
+    "independent_new_build": false,
+    "weather": "Launch passed in observation; VFX, dynamic background and mini-map open"
+  },
+  "PSP": "PSP-DIFFERENTIAL.json",
+  "kits": {
+    "GG-C2U-06": {
+      "simulator": "34/0",
+      "physical": "INSTALLED",
+      "source": {
+        "file": "p5q-u06-instalare-20261214-004354.txt",
+        "bytes": 1213,
+        "original_sha256": "d54c7b0a71a6a7ce1668127fd7bf7791e561d0f926a93e600a6c70b1a5bb3b6e"
+      }
+    },
+    "GG-C2U-08": {
+      "simulator": "37/37",
+      "physical": "INSTALLED",
+      "source": {
+        "file": "p5q-u08-instalare-20261214-013210.txt",
+        "bytes": 1049,
+        "original_sha256": "2f69f34f25668bc5dc25f02f212852c08d6b25d4e13c885866cde1319a104979"
+      },
+      "ISS-086": "CLOSED_SCOPED_FACE_TIME_AND_PHOTO_BOOTH"
+    },
+    "GG-C2U-10": {
+      "simulator": "44/0",
+      "physical": "QUEUED"
+    },
+    "GG-C2U-11": {
+      "simulator": "21/0",
+      "physical": "QUEUED"
+    },
+    "GG-C2U-12 R4": {
+      "simulator": "39/0",
+      "physical": "INSTALLED",
+      "guard": "5/0",
+      "scope": "Read/write observed on the tested NTFS volume",
+      "source": {
+        "file": "p5q-u12r4-instalare-20261214-041257.txt",
+        "bytes": 6879,
+        "original_sha256": "2f5f827e0b7d3e84e2c0393d513b50b8d6ceea02fa28fc6b0209fb08c8f44107"
+      }
+    }
+  },
+  "C2X": {
+    "MacPorts": "2.12.7",
+    "initial_port_count": 69,
+    "Python": "3.14.10",
+    "Git": "2.56.1",
+    "Xcode": "27.2 (27B52)",
+    "CLT": "26.6",
+    "Swift": "6.4.2",
+    "native_toolchain": "7/0",
+    "Xcode_launch": "R2 PASS",
+    "R1_infrastructure_false_pass": {
+      "file": "c2x-02-lansator-20261214-041741.txt",
+      "bytes": 2663,
+      "original_sha256": "d7868d5e011d42dd4da4a0adc65b9d1f3eaaf99381ca8b042199d0e5a9605a71"
+    },
+    "R2_launch_receipt": {
+      "file": "c2x-02-lansator-20261214-042243.txt",
+      "bytes": 1597,
+      "original_sha256": "bfb60806c75c46927f6f64638ca211cf96563282592f3630f580689c1030c215"
+    },
+    "native_toolchain_receipt": {
+      "file": "c2x-02-toolchain-20261214-033626.txt",
+      "bytes": 2635,
+      "original_sha256": "82fbbf1fe6acaff5a2fc085855aa81c0aeea27fbe945efe29bc283d5e9f49fa4"
+    },
+    "MacPorts_receipt": {
+      "file": "c2x-01-aplica-20261214-025652.txt",
+      "bytes": 6092,
+      "original_sha256": "39e5fb9f0db7bb3e9570a6cc8546671ea8641ea7c83996fb9b7b1e0e830aafa8"
+    },
+    "pending": [
+      "C2X-05 icons",
+      "C2X-06 relocation",
+      "PATCH-014 xcrun"
+    ]
+  },
+  "NTFS": {
+    "ntfs_3g": "2026.9.28_0",
+    "macFUSE": "5.5.0",
+    "history": {
+      "R1": "FAILED_MACFUSE_PORT",
+      "R2": "WITHDRAWN_UNRUN",
+      "R3": "WITHDRAWN_UNRUN",
+      "R4": "INSTALLED_SCOPED_RW"
+    }
+  },
+  "qualification_limits": [
+    "Unintended CLT install closed after staged removal; first receipt-removal attempt failed without effect.",
+    "Historical simulator results are separate from physical qualification. No simulator from the public review copy was executed.",
+    "R348 full reproduction, complete physical recovery and the historical OCLP package reproduction remain open."
+  ]
+}

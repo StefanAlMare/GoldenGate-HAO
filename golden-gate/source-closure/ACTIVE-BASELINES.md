@@ -1,6 +1,6 @@
 # Current functional HAO baselines
 
-**Current installed reference — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 records scoped physical results. Full R2 acceptance remains open. [R9 status, evidence and build](../core2/r9-source/STATUS.md).
+**Current Core 2 reference — R348 / R6.28.** C2N-B + R2 with UPSTREAM-R1 and applied C2X. [R10](../core2/r10-source/STATUS.md).
 
 [Română](ACTIVE-BASELINES.ro.md) · [Machine-readable index](ACTIVE-BASELINES.json) · [Source closure](README.md) · [Build guide](../BUILD-GUIDE.md)
 
@@ -9,7 +9,7 @@ The permanent owner decision of 11 December 2026 prioritizes reproducibility of 
 | Platform | Last detailed documented state | Accepted evidence and current gap |
 |---|---|---|
 | MBP9,1 | [S12 accepted / S14 installed](../build-e/s14-source/STATUS.md) | S12 81/0/0. S14 44/2/0, 56 locally counted recipes and 78 issues. Call latency ISS-076 and physical rollback open. |
-| Core2 | [C2N-B + R2 installed](../core2/r9-source/STATUS.md) | R318 / R6.13. Candidates PATCH-043…046 installed with scoped results. Full acceptance and physical rollback open. |
+| Core2 | [R348 / R6.28 installed](../core2/r10-source/STATUS.md) | Snapshot `C57D92A6`; scoped installation, full acceptance and physical rollback open. |
 
 Historical checkpoints · [MBP9,1 S8](../build-e/s8-source/STATUS.md) · [S9](../build-e/s9-source/STATUS.md) · [S10](../build-e/s10-source/STATUS.md) · [S11](../build-e/s11-source/STATUS.md) · [Core 2 R6H](../core2/r6h-source/STATUS.md).
 

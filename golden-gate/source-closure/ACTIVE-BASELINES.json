@@ -1145,6 +1145,33 @@
         "r8_public_state": "golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json"
       },
       "current_installed_reference": {
+        "checkpoint": "C2N-B + R2 with UPSTREAM-R1 and applied C2X",
+        "golden_build": "26B131",
+        "snapshot_prefix": "C57D92A6",
+        "cryptex_prefix": "415cc752",
+        "status": "INSTALLED_FUNCTIONAL_REFERENCE_SCOPED",
+        "full_acceptance": "OPEN",
+        "register": "R348",
+        "hardware_profile": "R6.28",
+        "references": {
+          "status_en": "golden-gate/core2/r10-source/STATUS.md",
+          "status_ro": "golden-gate/core2/r10-source/STATUS.ro.md",
+          "registry": "golden-gate/core2/r10-source/R348-PUBLIC-STATE.json",
+          "profile": "golden-gate/core2/r10-source/R6.28-PROFILE.json",
+          "evidence": "golden-gate/core2/r10-source/EVIDENCE.json",
+          "build": "golden-gate/core2/r10-source/BUILD.md"
+        }
+      },
+      "next_foundation_direction": {
+        "decision": "OWNER_SELECTED_FOUNDATION_UPDATE",
+        "scope": [
+          "OCLP",
+          "PSP",
+          "HAO"
+        ],
+        "historical_R3": "Not the immediate direction on the previous foundation"
+      },
+      "previous_R318_installed_reference": {
         "checkpoint": "C2N-B + R2",
         "golden_build": "26B131",
         "snapshot_prefix": "5F1B9AA3",
@@ -1165,14 +1192,9 @@
         },
         "historical_layout": "Earlier R6H, C2N-A and pre-R2 C2N-B checkpoints have independent evidence and are not the current installed state."
       },
-      "next_foundation_direction": {
-        "decision": "OWNER_SELECTED_FOUNDATION_UPDATE",
-        "scope": [
-          "OCLP",
-          "PSP",
-          "HAO"
-        ],
-        "historical_R3": "Not the immediate direction on the previous foundation"
+      "foundation_update_R10": {
+        "status": "INSTALLED_WITH_SCOPED_QUALIFICATION",
+        "reference": "golden-gate/core2/r10-source/STATUS.md"
       }
     }
   },

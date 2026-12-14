@@ -1,8 +1,10 @@
 # Core 2 R9 · C2N-B + R2 on P5Q
 
+See the [current R348 / R6.28 state](../r10-source/STATUS.md).
+
 [Română](STATUS.ro.md) · [Build, integration and recovery](BUILD.md) · [R318 registry](R318-PUBLIC-STATE.json) · [R6.13 profile](R6.13-PROFILE.json) · [Provenance](INTAKE.json)
 
-R2 is the current installed functional reference, snapshot `5F1B9AA3`, Cryptex `415cc752`, on Golden build `26B131`. Login and display stability were observed. Full R2 acceptance is open. R6H, C2N-A and the pre-R2 C2N-B are historical or recovery references.
+At R9, R2 was the installed functional reference, snapshot `5F1B9AA3`, Cryptex `415cc752`, on Golden build `26B131`. Login and display stability were observed. Full R2 acceptance is open. R6H, C2N-A and the pre-R2 C2N-B are historical or recovery references.
 
 | Stage | Reported result |
 | --- | --- |

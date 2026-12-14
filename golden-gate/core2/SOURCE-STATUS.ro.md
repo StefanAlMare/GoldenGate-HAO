@@ -1,6 +1,8 @@
 # Starea surselor și publicării
 
-**Referință instalată curentă — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 consemnează rezultate fizice delimitate. Acceptanța integrală R2 rămâne deschisă. [Stare, dovezi și compilare R9](r9-source/STATUS.ro.md).
+**R348 / R6.28 instalat.** C2N-B + R2 cu UPSTREAM-R1 și pașii C2X aplicați, snapshot `C57D92A6`. [Stare tehnică R10](r10-source/STATUS.ro.md).
+
+**Referință instalată R9 — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 consemnează rezultate fizice delimitate. Acceptanța integrală R2 rămâne deschisă. [Stare, dovezi și compilare R9](r9-source/STATUS.ro.md).
 
 [Construire pas cu pas](BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
 

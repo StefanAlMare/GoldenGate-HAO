@@ -1,0 +1,832 @@
+{
+  "comparison": "Kepler selection from PatcherSupportPkg 2.0.9 and 2.0.10",
+  "source_sha256": "ee05e7e7ce8855daa2fd8334bf5581fd20762ee9d11d8173f8897db88b1d93af",
+  "raw_payload_files_verified": {
+    "2.0.9": 134,
+    "2.0.10": 134
+  },
+  "changed_raw_pairs_confirmed_by_normalized_macho": 18,
+  "counts": {
+    "identical": 116,
+    "signature_only": 17,
+    "code_changed": 1
+  },
+  "installed_selection": {
+    "changed_file": {
+      "vendor_relative_path": "12.0 Beta 6-3802/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin",
+      "sha256_2_0_9": "bcb45dc429a7632a0496b4d9f6f2d8df20f170ff1481a0a67979a9ad266d123e",
+      "sha256_2_0_10": "6adb9b581e1e1c8f2a223af2547ae42b72183397711de916038ac093ed7d6008",
+      "classification": "CODE_CHANGED"
+    },
+    "other_files_retained_2_0_9": 133
+  },
+  "historical_oclp_source_commit": "b36abba19ce8494ae0e3e036df23b960ed61e56c",
+  "reported_new_oclp_source_prefix": "410815b2",
+  "historical_oclp_package_reproduction": "OPEN",
+  "files": [
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceGLDriver.bundle/Contents/Info.plist",
+      "sha256_2_0_9": "bce07254c23e619437357d62c035e660ec3c9443467d6730fec0b361b65b0304",
+      "sha256_2_0_10": "bce07254c23e619437357d62c035e660ec3c9443467d6730fec0b361b65b0304",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceGLDriver.bundle/Contents/PkgInfo",
+      "sha256_2_0_9": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+      "sha256_2_0_10": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceGLDriver.bundle/Contents/version.plist",
+      "sha256_2_0_9": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "sha256_2_0_10": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/GeForceGLDriver",
+      "sha256_2_0_9": "1b126e4534450f08ec596e66b0f9cbc64cc339cb13b0a288eda2bdf3ca02db66",
+      "sha256_2_0_10": "a8ff39d0e70417d3f7b5fb46335555adb7ca5c61d0bb86b8cba3431dd2e75c82",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceGLDriver.bundle/Contents/MacOS/libclh.dylib",
+      "sha256_2_0_9": "ee25690ecfcffcc6c97a38b3501fca95e86abb542284b3c21d195d06a84147cd",
+      "sha256_2_0_10": "4a75dc8eb85b2a567f715552157be3047b3ae7fc2019c4e4aea370ea4f04ec03",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceGLDriver.bundle/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "4853557313f295f104ca4330bac6ef5f8c802ca3281b5258a9bed9c5364835ce",
+      "sha256_2_0_10": "4853557313f295f104ca4330bac6ef5f8c802ca3281b5258a9bed9c5364835ce",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceVADriver.bundle/Contents/Info.plist",
+      "sha256_2_0_9": "6b58b2b6cbd592092d3751e31e7b8dca5c4d069aaaf142f8ad8a919c46d60584",
+      "sha256_2_0_10": "6b58b2b6cbd592092d3751e31e7b8dca5c4d069aaaf142f8ad8a919c46d60584",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceVADriver.bundle/Contents/PkgInfo",
+      "sha256_2_0_9": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+      "sha256_2_0_10": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceVADriver.bundle/Contents/version.plist",
+      "sha256_2_0_9": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "sha256_2_0_10": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceVADriver.bundle/Contents/MacOS/GeForceVADriver",
+      "sha256_2_0_9": "2d3894048f5d61f6735955211bba28cb1e1a0ff9a7f556ebb6c144018388a865",
+      "sha256_2_0_10": "2d3894048f5d61f6735955211bba28cb1e1a0ff9a7f556ebb6c144018388a865",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/GeForceVADriver.bundle/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "54c07b4c0c0587dc53fa4b37dec98526993eb4eae392938164f42157b4e90378",
+      "sha256_2_0_10": "54c07b4c0c0587dc53fa4b37dec98526993eb4eae392938164f42157b4e90378",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGF100Hal.kext/Contents/Info.plist",
+      "sha256_2_0_9": "9cf67a2e5295c7b62e130f099a71320541173408ba77cba160aa71489e7a57cf",
+      "sha256_2_0_10": "9cf67a2e5295c7b62e130f099a71320541173408ba77cba160aa71489e7a57cf",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGF100Hal.kext/Contents/PkgInfo",
+      "sha256_2_0_9": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "sha256_2_0_10": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGF100Hal.kext/Contents/version.plist",
+      "sha256_2_0_9": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "sha256_2_0_10": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGF100Hal.kext/Contents/MacOS/NVDAGF100Hal",
+      "sha256_2_0_9": "6e2ad480ed92892c2264647d59c144b7c64796b51543a151a6fa5f1769c8d155",
+      "sha256_2_0_10": "6e2ad480ed92892c2264647d59c144b7c64796b51543a151a6fa5f1769c8d155",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGF100Hal.kext/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "32d34cac6cdb584d0eaa68b06a2b1a0179db168852d8916d67280d769547b134",
+      "sha256_2_0_10": "32d34cac6cdb584d0eaa68b06a2b1a0179db168852d8916d67280d769547b134",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGK100Hal.kext/Contents/Info.plist",
+      "sha256_2_0_9": "5fe9693e27ef4256c6ce0820bf5266674b2021e20ed7c3ae8631ab35fd7b9ad0",
+      "sha256_2_0_10": "5fe9693e27ef4256c6ce0820bf5266674b2021e20ed7c3ae8631ab35fd7b9ad0",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGK100Hal.kext/Contents/PkgInfo",
+      "sha256_2_0_9": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "sha256_2_0_10": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGK100Hal.kext/Contents/version.plist",
+      "sha256_2_0_9": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "sha256_2_0_10": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGK100Hal.kext/Contents/MacOS/NVDAGK100Hal",
+      "sha256_2_0_9": "74575453948c834dba5f18e936a58f611f01c598955ecc0f1ff79a501971c99e",
+      "sha256_2_0_10": "74575453948c834dba5f18e936a58f611f01c598955ecc0f1ff79a501971c99e",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAGK100Hal.kext/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "32d34cac6cdb584d0eaa68b06a2b1a0179db168852d8916d67280d769547b134",
+      "sha256_2_0_10": "32d34cac6cdb584d0eaa68b06a2b1a0179db168852d8916d67280d769547b134",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAResman.kext/Contents/Info.plist",
+      "sha256_2_0_9": "4caecf81802fc901f29488cc49ee00d82e3c027710c9f943e159772298f1fd42",
+      "sha256_2_0_10": "4caecf81802fc901f29488cc49ee00d82e3c027710c9f943e159772298f1fd42",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAResman.kext/Contents/PkgInfo",
+      "sha256_2_0_9": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "sha256_2_0_10": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAResman.kext/Contents/version.plist",
+      "sha256_2_0_9": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "sha256_2_0_10": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAResman.kext/Contents/MacOS/NVDAResman",
+      "sha256_2_0_9": "36396eaecd68ddbb0482f019f38ce55d01b10379ca829da7f19b3bd8f3e26808",
+      "sha256_2_0_10": "36396eaecd68ddbb0482f019f38ce55d01b10379ca829da7f19b3bd8f3e26808",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAResman.kext/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "32d34cac6cdb584d0eaa68b06a2b1a0179db168852d8916d67280d769547b134",
+      "sha256_2_0_10": "32d34cac6cdb584d0eaa68b06a2b1a0179db168852d8916d67280d769547b134",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAStartup.kext/Contents/Info.plist",
+      "sha256_2_0_9": "774e5b54b46d8a8e9269bfaee80a3e851b4cf35f186972289d5f5d5efaeccdd0",
+      "sha256_2_0_10": "774e5b54b46d8a8e9269bfaee80a3e851b4cf35f186972289d5f5d5efaeccdd0",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAStartup.kext/Contents/PkgInfo",
+      "sha256_2_0_9": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "sha256_2_0_10": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAStartup.kext/Contents/version.plist",
+      "sha256_2_0_9": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "sha256_2_0_10": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAStartup.kext/Contents/MacOS/NVDAStartup",
+      "sha256_2_0_9": "513fbf535b0e4918e38f6fe5edb3f748a2ea53f3d5a29c239591425f0448dc73",
+      "sha256_2_0_10": "513fbf535b0e4918e38f6fe5edb3f748a2ea53f3d5a29c239591425f0448dc73",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Extensions/NVDAStartup.kext/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "32d34cac6cdb584d0eaa68b06a2b1a0179db168852d8916d67280d769547b134",
+      "sha256_2_0_10": "32d34cac6cdb584d0eaa68b06a2b1a0179db168852d8916d67280d769547b134",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Frameworks/OpenCL.framework/Versions/A/Libraries/NVPTX.dylib",
+      "sha256_2_0_9": "88e92e00d9dafed554614f27f63d731952ffa7ca2fe104322db1f71289c4d154",
+      "sha256_2_0_10": "88e92e00d9dafed554614f27f63d731952ffa7ca2fe104322db1f71289c4d154",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Frameworks/OpenCL.framework/Versions/A/Libraries/libCLVMNVPTXPlugin.dylib",
+      "sha256_2_0_9": "d69b64f01937ead8c271aec3fa4d022ace7a0154af26fdf6259ed84c13a97c1d",
+      "sha256_2_0_10": "d69b64f01937ead8c271aec3fa4d022ace7a0154af26fdf6259ed84c13a97c1d",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/runtime.nvptx.sm2x.bc",
+      "sha256_2_0_9": "390bc4016b44a387f3e6f9256f9c8fd623284daea4d147f8567007fc55a2fb95",
+      "sha256_2_0_10": "390bc4016b44a387f3e6f9256f9c8fd623284daea4d147f8567007fc55a2fb95",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/runtime.nvptx.sm3x.bc",
+      "sha256_2_0_9": "4ac169e2b4f86f1439b4422e17c2fe7dada8ef9bb7ac157a267c4012e9c50d78",
+      "sha256_2_0_10": "4ac169e2b4f86f1439b4422e17c2fe7dada8ef9bb7ac157a267c4012e9c50d78",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/runtime.nvptx.sm5x.bc",
+      "sha256_2_0_9": "4ac169e2b4f86f1439b4422e17c2fe7dada8ef9bb7ac157a267c4012e9c50d78",
+      "sha256_2_0_10": "4ac169e2b4f86f1439b4422e17c2fe7dada8ef9bb7ac157a267c4012e9c50d78",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/runtime.nvptx.sm6x.bc",
+      "sha256_2_0_9": "4ac169e2b4f86f1439b4422e17c2fe7dada8ef9bb7ac157a267c4012e9c50d78",
+      "sha256_2_0_10": "4ac169e2b4f86f1439b4422e17c2fe7dada8ef9bb7ac157a267c4012e9c50d78",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/A/lib/clang/3.5/include/cl_kernel.nvptx64.fmath.pch",
+      "sha256_2_0_9": "02dbaa5a9a74c1c8091885ae8a22c47da6b25ee4b706e240623f239998b719c5",
+      "sha256_2_0_10": "02dbaa5a9a74c1c8091885ae8a22c47da6b25ee4b706e240623f239998b719c5",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/A/lib/clang/3.5/include/cl_kernel.nvptx64.pch",
+      "sha256_2_0_9": "0a8f3a735eb14d2d1cd91f82af6edfad2698c9d64fbd8fb8ade0310df1b8e6f1",
+      "sha256_2_0_10": "0a8f3a735eb14d2d1cd91f82af6edfad2698c9d64fbd8fb8ade0310df1b8e6f1",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-23.4/System/Library/Extensions/GeForce.kext/Contents/Info.plist",
+      "sha256_2_0_9": "994ef3f131f22c5b528e5a2b05b02c80567397026e8e4a83eb88b1715f52959b",
+      "sha256_2_0_10": "994ef3f131f22c5b528e5a2b05b02c80567397026e8e4a83eb88b1715f52959b",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-23.4/System/Library/Extensions/GeForce.kext/Contents/PkgInfo",
+      "sha256_2_0_9": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "sha256_2_0_10": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-23.4/System/Library/Extensions/GeForce.kext/Contents/version.plist",
+      "sha256_2_0_9": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "sha256_2_0_10": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-23.4/System/Library/Extensions/GeForce.kext/Contents/MacOS/GeForce",
+      "sha256_2_0_9": "d32fc3968d9b7f484383e79f97ee42f303746aaa2367f6263f4af498270ff92b",
+      "sha256_2_0_10": "233a98e464697d96a87d04a65dac5ad1230872ce1a220e9c05d0903cc3db886a",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-23.4/System/Library/Extensions/GeForce.kext/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "7cbbf5dba02967eb6205fe2fa5003c1ca8dde42f15eccc37ef1e8487b614ee2c",
+      "sha256_2_0_10": "7cbbf5dba02967eb6205fe2fa5003c1ca8dde42f15eccc37ef1e8487b614ee2c",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/Info.plist",
+      "sha256_2_0_9": "af96a456ec7fd87329f483c3caaedc18d2540a6d3afe93b4c415cb8ab1bb4953",
+      "sha256_2_0_10": "af96a456ec7fd87329f483c3caaedc18d2540a6d3afe93b4c415cb8ab1bb4953",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/PkgInfo",
+      "sha256_2_0_9": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+      "sha256_2_0_10": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/version.plist",
+      "sha256_2_0_9": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "sha256_2_0_10": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin",
+      "sha256_2_0_9": "bcb45dc429a7632a0496b4d9f6f2d8df20f170ff1481a0a67979a9ad266d123e",
+      "sha256_2_0_10": "6adb9b581e1e1c8f2a223af2547ae42b72183397711de916038ac093ed7d6008",
+      "classification": "CODE_CHANGED"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/MacOS/GeForceAIRPlugin_real.dylib",
+      "sha256_2_0_9": "062ce12e7f293136882eb98a50e450057d5d138d7d72410f0c568f793382cb62",
+      "sha256_2_0_10": "a8e5dcb453564dbca900cec4b30ce56c4b3b508b946651a411b884cf90b3292a",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/Resources/metal_runtime.metallib",
+      "sha256_2_0_9": "4cc5651969bc1d867c2246e324c5491ccd502d32fb4ba7c54af524286639514e",
+      "sha256_2_0_10": "4cc5651969bc1d867c2246e324c5491ccd502d32fb4ba7c54af524286639514e",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802/System/Library/Extensions/GeForceAIRPlugin.bundle/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "f168cec584b63ee611aaabca52998f6caa6ffb58426b85646fe856595d57ac52",
+      "sha256_2_0_10": "f168cec584b63ee611aaabca52998f6caa6ffb58426b85646fe856595d57ac52",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/Info.plist",
+      "sha256_2_0_9": "48ab200ce0aa40bba5737e145c2da6baccc65bcc57ebd74ffbd18f017a661822",
+      "sha256_2_0_10": "48ab200ce0aa40bba5737e145c2da6baccc65bcc57ebd74ffbd18f017a661822",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/PkgInfo",
+      "sha256_2_0_9": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+      "sha256_2_0_10": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/version.plist",
+      "sha256_2_0_9": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "sha256_2_0_10": "dba08af41d7ee11e25cc782a50c1bca7e361dd2685d5d9e16ecd704567fba997",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/GeForceMTLDriver",
+      "sha256_2_0_9": "ef7b365bd3e65e502b93b8bb87679bff38f60c46fd66f45c95c230b46008204d",
+      "sha256_2_0_10": "8b7875b51ce4a334ee2fee0ead8b90403ac680d00cafe53ddc30ad9e4a258611",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/MacOS/KeplerHeapCompat.dylib",
+      "sha256_2_0_9": "fed5244b4536f61871d538bea57b7e18e962732917c668afae3621e369e73fc5",
+      "sha256_2_0_10": "ff987588853901e8f2aaed965b4179345ebd3d9b31f8b62aae065c1ab5f18d03",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/Resources/GeForceStatistics-analysis.js",
+      "sha256_2_0_9": "31f71b9dd44faaea31f161385ff3fd312ed537b77f9e17159302359e1b5896aa",
+      "sha256_2_0_10": "31f71b9dd44faaea31f161385ff3fd312ed537b77f9e17159302359e1b5896aa",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/Resources/GeForceStatistics-counters.plist",
+      "sha256_2_0_9": "04c8a9401306169dcedb2f785dd111c7b33f1f5db9b0315e10d69aa9c51de0d2",
+      "sha256_2_0_10": "04c8a9401306169dcedb2f785dd111c7b33f1f5db9b0315e10d69aa9c51de0d2",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/Resources/GeForceStatistics-derived.js",
+      "sha256_2_0_9": "801e5409b7ce4fa3dbb5b6f4210c38085440d6517979044ff9acf94bd649b11e",
+      "sha256_2_0_10": "801e5409b7ce4fa3dbb5b6f4210c38085440d6517979044ff9acf94bd649b11e",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/Resources/internal.metallib",
+      "sha256_2_0_9": "7d767717d5b96a16180b37ffaf4860a89cb5e7afeef6323b72c6d0fa6efaab68",
+      "sha256_2_0_10": "7d767717d5b96a16180b37ffaf4860a89cb5e7afeef6323b72c6d0fa6efaab68",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.0 Beta 6-3802-25/System/Library/Extensions/GeForceMTLDriver.bundle/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "e4977d22991bc34e677d53a5f5a52889e0b797c6a66f4aec0d5d4c86c7baa290",
+      "sha256_2_0_10": "e4977d22991bc34e677d53a5f5a52889e0b797c6a66f4aec0d5d4c86c7baa290",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.5/System/Library/Frameworks/OpenCL.framework/Versions/A/Libraries/IGIL.dylib",
+      "sha256_2_0_9": "738d77249c6d054b2f27dc42d973f32ba715de4b2e0bdcd7e9420f61d5574e46",
+      "sha256_2_0_10": "738d77249c6d054b2f27dc42d973f32ba715de4b2e0bdcd7e9420f61d5574e46",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.5/System/Library/Frameworks/OpenCL.framework/Versions/A/Libraries/libCLVMIGCPlugin.dylib",
+      "sha256_2_0_9": "a87a9e826caee1cbc3e407ad5b8005594ee5a09568accc6431f9cc1bb8f68a56",
+      "sha256_2_0_10": "a87a9e826caee1cbc3e407ad5b8005594ee5a09568accc6431f9cc1bb8f68a56",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.5/System/Library/Frameworks/OpenCL.framework/Versions/A/Libraries/libCLVMIGILPlugin.dylib",
+      "sha256_2_0_9": "2f29907b960cbd6ed5045a7f8a42bbf704153a80bd1fd23cb812c0dc601c8c48",
+      "sha256_2_0_10": "2f29907b960cbd6ed5045a7f8a42bbf704153a80bd1fd23cb812c0dc601c8c48",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.5/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/cl_kernel.igil32.fmath.pch",
+      "sha256_2_0_9": "a47b5ad8e3ed8643fd653553de654a79e1e2f5e2827cc4f4b3fcd237bee64005",
+      "sha256_2_0_10": "a47b5ad8e3ed8643fd653553de654a79e1e2f5e2827cc4f4b3fcd237bee64005",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.5/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/cl_kernel.igil32.pch",
+      "sha256_2_0_9": "b0b7f7e8dba5744487b4ec68afe4f74dbd1f88f4543e4fb67ee2287930df05fa",
+      "sha256_2_0_10": "b0b7f7e8dba5744487b4ec68afe4f74dbd1f88f4543e4fb67ee2287930df05fa",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.5/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/cl_kernel.igil64.fmath.pch",
+      "sha256_2_0_9": "4c1b25736cb4757c39a427c5a7310c047b1ebf1729bd201b90e2e4ffcff8b69d",
+      "sha256_2_0_10": "4c1b25736cb4757c39a427c5a7310c047b1ebf1729bd201b90e2e4ffcff8b69d",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.5/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/cl_kernel.igil64.pch",
+      "sha256_2_0_9": "369b71589e7baa1671da81977b1ddb1c2ec36f67dd15a4ea36c0980fbb33e1e9",
+      "sha256_2_0_10": "369b71589e7baa1671da81977b1ddb1c2ec36f67dd15a4ea36c0980fbb33e1e9",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.5/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/runtime.igil32.bc",
+      "sha256_2_0_9": "d4360766a09cdfb69f3a480f39e4e75f90c0ddcedf4542197bc93081daffd6b7",
+      "sha256_2_0_10": "d4360766a09cdfb69f3a480f39e4e75f90c0ddcedf4542197bc93081daffd6b7",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.5/System/Library/Frameworks/OpenCL.framework/Versions/A/Resources/runtime.igil64.bc",
+      "sha256_2_0_9": "a23dfe01cddb3fd7fa20e3d25f07c83ba10e7c955fe365aac6c121ef71797e09",
+      "sha256_2_0_10": "a23dfe01cddb3fd7fa20e3d25f07c83ba10e7c955fe365aac6c121ef71797e09",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libComposeFilters.dylib",
+      "sha256_2_0_9": "e7e7484be802256f09c865693c34badb2dd90f5af2361fb1cfe2edf78b6e505c",
+      "sha256_2_0_10": "2dfb96e99dc4ea327e1e5cc43e177f415d5da7021fff12c4aa78ebdd58dfad7a",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libGPUCompiler.dylib",
+      "sha256_2_0_9": "28d3f29223414e1f6f3f942e947f3fbc71cdf5072e9741c2124a86eafab61e57",
+      "sha256_2_0_10": "b9812d5d73fa2dae7ca8cad886b243b126227c4b05900fb064130654f9f8b15b",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libGPUCompilerImpl.dylib",
+      "sha256_2_0_9": "102e2d3d747d1e7da23e64448a89ce4af19bea202e9047ff06eeafb8e0842d23",
+      "sha256_2_0_10": "2298be1c4d06c9b7e5f30f545ca8cd75570c7481e00e387be3cdb876a0574698",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libGPUCompilerImplLazy.dylib",
+      "sha256_2_0_9": "69bb6529898e700f9fefd8b54f3869c1981bf9a072b2fe4660b5578060d5d07c",
+      "sha256_2_0_10": "9d3f150c699a04f104724e876992bf6c657e1f74e0915ca695a605a5ae10e958",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libLLVM.dylib",
+      "sha256_2_0_9": "9f986da09e453c6666e597461fee09205452ee57fba9e07c9112aa9256d71a2d",
+      "sha256_2_0_10": "874f2601e6c57331f05c9de236b1fd664ecb014c2126254e3e2687a257369d64",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/libmetal_timestamp.dylib",
+      "sha256_2_0_9": "fffcc54c29c38acb70eed97a1e2228eaf3f4cc11f562472d47390b275e6e4918",
+      "sha256_2_0_10": "63c72fc28998ec93137cf15d4d338c985bc21ac44ff8d070536f13819a35e39c",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_array",
+      "sha256_2_0_9": "aa52be26af644cf52ce571143d4c1a8a490532a3985b0e7aa7a428f5e3c672c5",
+      "sha256_2_0_10": "aa52be26af644cf52ce571143d4c1a8a490532a3985b0e7aa7a428f5e3c672c5",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_assert",
+      "sha256_2_0_9": "7cbb647bacff5bca021b6a3bc6b46d03fdb5b2398ea0aafbd54c312671641a2d",
+      "sha256_2_0_10": "7cbb647bacff5bca021b6a3bc6b46d03fdb5b2398ea0aafbd54c312671641a2d",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_atomic",
+      "sha256_2_0_9": "266a47420bbc9ebe7d3424ff19ae05f060794771e287b555df749719a9b383a1",
+      "sha256_2_0_10": "266a47420bbc9ebe7d3424ff19ae05f060794771e287b555df749719a9b383a1",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_common",
+      "sha256_2_0_9": "77a2e4838162b371ae554885c256c1782ada6c0581453a286c308065806d98fd",
+      "sha256_2_0_10": "77a2e4838162b371ae554885c256c1782ada6c0581453a286c308065806d98fd",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_compute",
+      "sha256_2_0_9": "580cc87256bcdcbda091a90aaaa707714a70a95cb2ce2cd55363d084d40b64ed",
+      "sha256_2_0_10": "580cc87256bcdcbda091a90aaaa707714a70a95cb2ce2cd55363d084d40b64ed",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_config",
+      "sha256_2_0_9": "07164b7979919d2b53d25b865977e8441a992d4915c152b4170b5c28e81afa45",
+      "sha256_2_0_10": "07164b7979919d2b53d25b865977e8441a992d4915c152b4170b5c28e81afa45",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_extended_vector",
+      "sha256_2_0_9": "b6e08611f8c62972d079d7d3aa3a651d295b88c92a6ee1598438a5cc39c39b58",
+      "sha256_2_0_10": "b6e08611f8c62972d079d7d3aa3a651d295b88c92a6ee1598438a5cc39c39b58",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_functional",
+      "sha256_2_0_9": "c5a0c2e96553984aad54ee987159c1539b8fe260111574fe46c55704f7415187",
+      "sha256_2_0_10": "c5a0c2e96553984aad54ee987159c1539b8fe260111574fe46c55704f7415187",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_geometric",
+      "sha256_2_0_9": "e8b8b3e2f902d47c77c2fe9522756b3aec9923ab11e308477b6651c9cabf6a2e",
+      "sha256_2_0_10": "e8b8b3e2f902d47c77c2fe9522756b3aec9923ab11e308477b6651c9cabf6a2e",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_graphics",
+      "sha256_2_0_9": "03ab3e489265cee67a4951cb10017d37ea949d605a95ab1940bd19690c2e32a2",
+      "sha256_2_0_10": "03ab3e489265cee67a4951cb10017d37ea949d605a95ab1940bd19690c2e32a2",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_indirect_command_buffer",
+      "sha256_2_0_9": "3fac1cff489cb16d181511f95ff64a0938f46762f66311c473613e2c759ce98b",
+      "sha256_2_0_10": "3fac1cff489cb16d181511f95ff64a0938f46762f66311c473613e2c759ce98b",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_initializer_list",
+      "sha256_2_0_9": "97e05b6c2f1ae327a48bb39749bbb8e2f99a67d78f4cf40989dcd988c901667f",
+      "sha256_2_0_10": "97e05b6c2f1ae327a48bb39749bbb8e2f99a67d78f4cf40989dcd988c901667f",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_integer",
+      "sha256_2_0_9": "53e086fc39b2191c1f9ac659d31c4ea1d367374d482f78b1a4ddfc4f52eb4414",
+      "sha256_2_0_10": "53e086fc39b2191c1f9ac659d31c4ea1d367374d482f78b1a4ddfc4f52eb4414",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_integer_math",
+      "sha256_2_0_9": "5fb4f372fbf83a07c4ac5e21e0ef457f08aac3f2e3ae9341abc22bae3d308c32",
+      "sha256_2_0_10": "5fb4f372fbf83a07c4ac5e21e0ef457f08aac3f2e3ae9341abc22bae3d308c32",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_limits",
+      "sha256_2_0_9": "ccd0a57bf58efffc6bdf52b7c5ca4e55705f13c502357442b1467298bf74c84f",
+      "sha256_2_0_10": "ccd0a57bf58efffc6bdf52b7c5ca4e55705f13c502357442b1467298bf74c84f",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_math",
+      "sha256_2_0_9": "f62daa2d4be159343281f1d396b541f95ee2ae70e0e39e3b4fbcc2a10b789d42",
+      "sha256_2_0_10": "f62daa2d4be159343281f1d396b541f95ee2ae70e0e39e3b4fbcc2a10b789d42",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_math_utils",
+      "sha256_2_0_9": "301f70cf6b55f558fea057ce95ce093b7e3f2ec53c1bb9f17075d0ed8aae5218",
+      "sha256_2_0_10": "301f70cf6b55f558fea057ce95ce093b7e3f2ec53c1bb9f17075d0ed8aae5218",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_matrix",
+      "sha256_2_0_9": "29c39f1fdf52eed75e0e2f4cfe27db19efd334fe2bb187b20757339da2e5f5b5",
+      "sha256_2_0_10": "29c39f1fdf52eed75e0e2f4cfe27db19efd334fe2bb187b20757339da2e5f5b5",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_numeric",
+      "sha256_2_0_9": "ff4c66a515d492888835662c8d7e7590bb7c0abb278047dd5a45e8d244570645",
+      "sha256_2_0_10": "ff4c66a515d492888835662c8d7e7590bb7c0abb278047dd5a45e8d244570645",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_pack",
+      "sha256_2_0_9": "8e2decbbc1ab85b414a38502828d4278464ffc43304fca74dc62996a893627ba",
+      "sha256_2_0_10": "8e2decbbc1ab85b414a38502828d4278464ffc43304fca74dc62996a893627ba",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_packed_vector",
+      "sha256_2_0_9": "2644aaa379142eeab621c14fcfb606012ce1b19d87ded2817527d14c23a9d6a5",
+      "sha256_2_0_10": "2644aaa379142eeab621c14fcfb606012ce1b19d87ded2817527d14c23a9d6a5",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_quadgroup",
+      "sha256_2_0_9": "90ed5e2cdd2a5276172005be69a039c8ae56178cd28b3e565e8c1d4cff20f2d5",
+      "sha256_2_0_10": "90ed5e2cdd2a5276172005be69a039c8ae56178cd28b3e565e8c1d4cff20f2d5",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_relational",
+      "sha256_2_0_9": "8acf43d41bf01cd2597081d95ffc01d9c291e2bc5d33837e7fd5295b418c811e",
+      "sha256_2_0_10": "8acf43d41bf01cd2597081d95ffc01d9c291e2bc5d33837e7fd5295b418c811e",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_simdgroup",
+      "sha256_2_0_9": "fc8d58429f2919af8d4c46f3f9bc9dbea444c732420db193991cc7fdcdf006af",
+      "sha256_2_0_10": "fc8d58429f2919af8d4c46f3f9bc9dbea444c732420db193991cc7fdcdf006af",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib",
+      "sha256_2_0_9": "063d3d5e19faabaa21316738b795dd70b3de31bbaf313c86220264c4acba3384",
+      "sha256_2_0_10": "063d3d5e19faabaa21316738b795dd70b3de31bbaf313c86220264c4acba3384",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.1_1.fast-relaxed-math-64.pch",
+      "sha256_2_0_9": "ad6ffb81b514f8449462ceace5ef1bbd1276695f28fbb1499238225ca392b764",
+      "sha256_2_0_10": "ad6ffb81b514f8449462ceace5ef1bbd1276695f28fbb1499238225ca392b764",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.1_1.no-fast-math-64.pch",
+      "sha256_2_0_9": "f274f224c214bcbe1047d1d49b34df3119f4c095bdf634eef27061d0b82ca53b",
+      "sha256_2_0_10": "f274f224c214bcbe1047d1d49b34df3119f4c095bdf634eef27061d0b82ca53b",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.1_2.fast-relaxed-math-64.pch",
+      "sha256_2_0_9": "bfdc6dea7dc95137796a4fd1041b11e06dada5e10a4503b0d358a669f36ad74c",
+      "sha256_2_0_10": "bfdc6dea7dc95137796a4fd1041b11e06dada5e10a4503b0d358a669f36ad74c",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.1_2.no-fast-math-64.pch",
+      "sha256_2_0_9": "b6771d412b61a4a842797f9f358aeaf2a4033e1fdf9a7f4daaa9209fec879c7c",
+      "sha256_2_0_10": "b6771d412b61a4a842797f9f358aeaf2a4033e1fdf9a7f4daaa9209fec879c7c",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.2_0.fast-relaxed-math-64.pch",
+      "sha256_2_0_9": "ca0eca0d62914a46ed9e3fa5f7ec2f4ecbf9484e5fd3ab02eec55de099570450",
+      "sha256_2_0_10": "ca0eca0d62914a46ed9e3fa5f7ec2f4ecbf9484e5fd3ab02eec55de099570450",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.2_0.no-fast-math-64.pch",
+      "sha256_2_0_9": "023afc44f15fe2f767790451ac9c2dc554bc167213f94ce375959320e71b8c3a",
+      "sha256_2_0_10": "023afc44f15fe2f767790451ac9c2dc554bc167213f94ce375959320e71b8c3a",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.2_1.fast-relaxed-math-64.pch",
+      "sha256_2_0_9": "c0e18f98af8ae9c636fc2faa2ac290ef8b9be4ab7208cf6b740d97d16a359543",
+      "sha256_2_0_10": "c0e18f98af8ae9c636fc2faa2ac290ef8b9be4ab7208cf6b740d97d16a359543",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.2_1.no-fast-math-64.pch",
+      "sha256_2_0_9": "636a7cd782e641b18fc1887b00f9df401bf024a0f17b3b104831cc1558e596fa",
+      "sha256_2_0_10": "636a7cd782e641b18fc1887b00f9df401bf024a0f17b3b104831cc1558e596fa",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.2_2.fast-relaxed-math-64.pch",
+      "sha256_2_0_9": "260ebd6433a44fdf1b228a95ba5def113d4365a45795a02f5835fca1fe9a3c9c",
+      "sha256_2_0_10": "260ebd6433a44fdf1b228a95ba5def113d4365a45795a02f5835fca1fe9a3c9c",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.2_2.no-fast-math-64.pch",
+      "sha256_2_0_9": "a9ebd53d0d34379c0f45919d2e340e261cc45a6546790ca501ffd2dfa4d96557",
+      "sha256_2_0_10": "a9ebd53d0d34379c0f45919d2e340e261cc45a6546790ca501ffd2dfa4d96557",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.fast-relaxed-math-64.pch",
+      "sha256_2_0_9": "ad6ffb81b514f8449462ceace5ef1bbd1276695f28fbb1499238225ca392b764",
+      "sha256_2_0_10": "ad6ffb81b514f8449462ceace5ef1bbd1276695f28fbb1499238225ca392b764",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_stdlib.no-fast-math-64.pch",
+      "sha256_2_0_9": "f274f224c214bcbe1047d1d49b34df3119f4c095bdf634eef27061d0b82ca53b",
+      "sha256_2_0_10": "f274f224c214bcbe1047d1d49b34df3119f4c095bdf634eef27061d0b82ca53b",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_tessellation",
+      "sha256_2_0_9": "157efb71d00ecae779272e7925bc5ed874d7a6a2bc8b6e4505c90ac6f9f7301e",
+      "sha256_2_0_10": "157efb71d00ecae779272e7925bc5ed874d7a6a2bc8b6e4505c90ac6f9f7301e",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_texture",
+      "sha256_2_0_9": "ab2437bf20b3288d8370ae27af90948a9a0c5dd57d26b7a7af4537483c1b96f7",
+      "sha256_2_0_10": "ab2437bf20b3288d8370ae27af90948a9a0c5dd57d26b7a7af4537483c1b96f7",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_tracing",
+      "sha256_2_0_9": "418505d997e4c60bda2c1dbd7ea195378e2285ffa278b77e05a2f1812ff27856",
+      "sha256_2_0_10": "418505d997e4c60bda2c1dbd7ea195378e2285ffa278b77e05a2f1812ff27856",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_type_traits",
+      "sha256_2_0_9": "47b63aa5f04069a37b8e978c841a43cdbbb3ff7da207278034083ce229533de8",
+      "sha256_2_0_10": "47b63aa5f04069a37b8e978c841a43cdbbb3ff7da207278034083ce229533de8",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_types",
+      "sha256_2_0_9": "2e7f3ef2c3109c9dc5c536be80ef4418001c20d03b408491d843e8bb74a55cd1",
+      "sha256_2_0_10": "2e7f3ef2c3109c9dc5c536be80ef4418001c20d03b408491d843e8bb74a55cd1",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_types.h",
+      "sha256_2_0_9": "199e373f9c5c9f2a0284790117477d50907dc0757a1b1ae24cc410b6a1c9f9d7",
+      "sha256_2_0_10": "199e373f9c5c9f2a0284790117477d50907dc0757a1b1ae24cc410b6a1c9f9d7",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_uniform",
+      "sha256_2_0_9": "5f81b573ed44ff0deef114bcbe9b0d44a592c5988f2a9db42fa25f6be1cfb77a",
+      "sha256_2_0_10": "5f81b573ed44ff0deef114bcbe9b0d44a592c5988f2a9db42fa25f6be1cfb77a",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/metal_utility",
+      "sha256_2_0_9": "d036b5e032c7f8400a6debde3df636d60ed4d0295efbc96ed3e40847af12b45b",
+      "sha256_2_0_10": "d036b5e032c7f8400a6debde3df636d60ed4d0295efbc96ed3e40847af12b45b",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/simd/matrix_types.h",
+      "sha256_2_0_9": "2a89b0a561157b14394304c234b05e6bfe730cb5b131fd3c35c9dc6ca5def588",
+      "sha256_2_0_10": "2a89b0a561157b14394304c234b05e6bfe730cb5b131fd3c35c9dc6ca5def588",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/simd/packed.h",
+      "sha256_2_0_9": "bc14574ff472b197d7b815224c25acffd3ecac25db8eb012f5005bea1c36f3bf",
+      "sha256_2_0_10": "bc14574ff472b197d7b815224c25acffd3ecac25db8eb012f5005bea1c36f3bf",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/simd/simd.h",
+      "sha256_2_0_9": "975dfdbf03b11013878f8573e69d62b8f1dc2acc7cfc8b99351d51995cd185bb",
+      "sha256_2_0_10": "975dfdbf03b11013878f8573e69d62b8f1dc2acc7cfc8b99351d51995cd185bb",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/3802/Libraries/lib/clang/802.6/include/metal/simd/vector_types.h",
+      "sha256_2_0_9": "354e9045bcb048f7c4a6d81fb82344fd85210b65fbf24b0782ac2994e845d08f",
+      "sha256_2_0_10": "354e9045bcb048f7c4a6d81fb82344fd85210b65fbf24b0782ac2994e845d08f",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/MTLCompiler",
+      "sha256_2_0_9": "24f405e0226a27fd0d7cb54e1078a37a59158dfc4881ff65144ba30804ac61d3",
+      "sha256_2_0_10": "8dfe637ba13286e8a7b0816d42a00f4819cc7e0a7fbe255bd8f1af0b4a3961c3",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "12.7.6/System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTLCompilerHelper.dylib",
+      "sha256_2_0_9": "17b68764ee410b5b7f12c7d7b078492f01e87be477836504a1e83f72988b98cd",
+      "sha256_2_0_10": "788bfc8ea0c4d17b2283ca784ee752653e16396bc28cecb82ef52c3170e6cef4",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "26.0-25G229/System/Library/Sandbox/Profiles/nsattributedstringagent.sb",
+      "sha256_2_0_9": "0b823bd542ae8f99b951dbd316a75c19f3ac14fe527ed3a48c25790f03a7c264",
+      "sha256_2_0_10": "0b823bd542ae8f99b951dbd316a75c19f3ac14fe527ed3a48c25790f03a7c264",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "26.7.2-3802/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/Info.plist",
+      "sha256_2_0_9": "9a66607830d52173e3df7ae659bd0b9224c171e0552206c1e41c7f53a81fb304",
+      "sha256_2_0_10": "9a66607830d52173e3df7ae659bd0b9224c171e0552206c1e41c7f53a81fb304",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "26.7.2-3802/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/version.plist",
+      "sha256_2_0_9": "6e1e3f11ab066ea9c7a480e60212024672f78a34226df2e1e2f4bccd2b092c4d",
+      "sha256_2_0_10": "6e1e3f11ab066ea9c7a480e60212024672f78a34226df2e1e2f4bccd2b092c4d",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "26.7.2-3802/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService",
+      "sha256_2_0_9": "36d23920d5d70b2c10644eb985655d86539f3fb3571568bb5421da17b128ab70",
+      "sha256_2_0_10": "99d004a87a759525334472383920eeb630edc7689a87431b9c29a318ee9be829",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "26.7.2-3802/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/libMTLRestore.dylib",
+      "sha256_2_0_9": "b83b0bef4cdf36829aef44335de977975e4e95e36705473f0080dd4c8d92fa31",
+      "sha256_2_0_10": "ef7d211362925529ac4ee683ce55eac5186b9cb16cf299536487c465e18c5fd0",
+      "classification": "SIGNATURE_ONLY"
+    },
+    {
+      "vendor_relative_path": "26.7.2-3802/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/_CodeSignature/CodeResources",
+      "sha256_2_0_9": "44c929b34dc74e6132362840d58f1819e9d46e863126f71cc7fe4788e6e3be15",
+      "sha256_2_0_10": "44c929b34dc74e6132362840d58f1819e9d46e863126f71cc7fe4788e6e3be15",
+      "classification": "IDENTICAL"
+    },
+    {
+      "vendor_relative_path": "26.7.2-3802/System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/3802/Libraries/libMTL3802DriverCompat.dylib",
+      "sha256_2_0_9": "7414df0982cc32d0dd8451524f0363a624f803ec71cfd884807f0409665c199a",
+      "sha256_2_0_10": "75242440a2cb0dd4f135979442b6b36c99c060862b0336c1c9c44064fc65582f",
+      "classification": "SIGNATURE_ONLY"
+    }
+  ]
+}

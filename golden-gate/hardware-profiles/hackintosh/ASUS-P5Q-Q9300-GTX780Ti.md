@@ -1,6 +1,8 @@
 # ASUS P5Q — Core 2 Quad and Kepler
 
-**Current installed reference — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 records scoped physical results. Full R2 acceptance remains open. [R9 status, evidence and build](../../core2/r9-source/STATUS.md).
+**R348 / R6.28 installed.** C2N-B + R2 with UPSTREAM-R1 and applied C2X, snapshot `C57D92A6`. [R10 technical status](../../core2/r10-source/STATUS.md).
+
+**R9 installed reference — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 records scoped physical results. Full R2 acceptance remains open. [R9 status, evidence and build](../../core2/r9-source/STATUS.md).
 
 [Română](ASUS-P5Q-Q9300-GTX780Ti.ro.md) · [Catalog](../README.md)
 

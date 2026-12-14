@@ -1,0 +1,14 @@
+GG-C2U-12 R1 · CORE2 · gg-ntfsd r3 și ggntfs.util construite în cloud, fără Xcode (clang 18 + ld64.lld, SDK macOS 15.4), x86_64, macOS 12+.
+Surse: cele aplicate pe primul Golden CORE2 (PATCH-010, 09.12), aceleași octeți:
+  gg-ntfsd.c     b1fe256298029667858baa9d17a9d0cc3fa2743480e3ccb0bd3306bddcc4df11
+  ggntfs_core.h  b890e7a95ee7e0358989472de4ddb843f3bf54fa04dff12df60807f30b81bd8f
+  ggntfs_util.c  aae319c78b4066f8e7691609e44aa5f5c8c8974c9d8fe38177f9b286c580d924
+  gg-ntfs-guard.sh = GG-NTFS-GUARD-R3.command 8a96b0be4015a2d6d4be814cd604c6172893aaf709afbe161877b62a03a608c4 (rulat pe P5Q cu --instaleaza --local)
+Comenzi:
+  clang-18 -target x86_64-apple-macos12.0 -isysroot SDK -O2 -Wall -I. -c gg-ntfsd.c ; -c ggntfs_util.c
+  ld64.lld -arch x86_64 -platform_version macos 12.0 15.4 -syslibroot SDK -adhoc_codesign -no_fixup_chains
+     -o gg-ntfsd gg-ntfsd.o -lSystem -framework DiskArbitration -framework CoreFoundation
+     -o ggntfs.util ggntfs_util.o -lSystem
+Rezultat:
+  gg-ntfsd     a0d55f49f18ac6ce65273b98d9ef65f48bd7c6d1b2a2c9c199eacb5b90acaaf0
+  ggntfs.util  f685b3945e88b5769a8f93127d6cde5f96d02a1f809b57e7bc0fedea783e4361
