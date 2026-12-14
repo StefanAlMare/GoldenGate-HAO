@@ -1,0 +1,39 @@
+{
+  "scope": "Source fixtures and redacted plan outcomes; no VM or physical qualification.",
+  "examples": [
+    {
+      "profile_fixture": "plan/installplan/testdata/mbp91.json",
+      "selection_fixture": "plan/installplan/testdata/mbp91-selection.json",
+      "original_plan_sha256": "2434629f3acadb824ec6fac5f4ee4c493deb4a9901961c649cfb83ce9813689a",
+      "accepted": false,
+      "validation": {
+        "oclp-original": "PASS",
+        "selection-is-for-this-profile": "PASS",
+        "donor": "PASS",
+        "cpu-runtime": "PASS",
+        "hao-support": "PASS",
+        "smbios": "PASS",
+        "operator-validation": "PENDING",
+        "destination": "PASS"
+      },
+      "destination": "synthetic Image"
+    },
+    {
+      "profile_fixture": "plan/installplan/testdata/p5q.json",
+      "selection_fixture": "plan/installplan/testdata/p5q-selection.json",
+      "original_plan_sha256": "9cc62ad63c67a221df7fc2c332bcd2abba240d9db881441a9b95ea66d3eaf716",
+      "accepted": false,
+      "validation": {
+        "oclp-original": "PASS",
+        "selection-is-for-this-profile": "PASS",
+        "donor": "PASS",
+        "cpu-runtime": "FAIL",
+        "hao-support": "FAIL",
+        "smbios": "PASS",
+        "operator-validation": "PENDING",
+        "destination": "PENDING"
+      },
+      "destination": "pending"
+    }
+  ]
+}

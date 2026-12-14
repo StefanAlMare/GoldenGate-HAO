@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "label": "INSTALLER",
+  "registry": "GG-INSTALLER-REGISTRY-R2",
+  "date": "2026-12-14",
+  "mandate": "GG-INSTALLER-PRODUCT-ENGINE-R4.1",
+  "contract_commit": "721ad55c95839043bc4d6d86c71c02be405fd7a9",
+  "previous": "GG-INSTALLER-REGISTRY-R1",
+  "upstream": {
+    "hao": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+    "oclp": "410815b2efe6a3301652bc8b741b60dd5e09f387",
+    "psp": "694592c8 (nefolosit în R4.1)"
+  },
+  "counting_rule": "Candidați sursă; nu sunt patch-uri active pe nicio mașină și nu se contabilizează ca patch-uri active MBP91/CORE2.",
+  "pass_levels": {
+    "SOURCE": "PASS DELIMITAT",
+    "VM": "NOT EXECUTED",
+    "PHYSICAL": "NOT EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "GG-INST-ISS-001",
+      "title": "Finisher: record() alege primul volum Data al discului",
+      "cause": "volumeByRole cu hasRole(\"Data\") pe toate containerele de pe disc",
+      "status": "reparat la nivel sursă",
+      "fix": "GG-INST-SRC-001"
+    },
+    {
+      "id": "GG-INST-ISS-002",
+      "title": "openCoreDefault() alege primul volum System",
+      "cause": "volumeByRole cu hasRole(\"System\")",
+      "status": "reparat la nivel sursă",
+      "fix": "GG-INST-SRC-001"
+    },
+    {
+      "id": "GG-INST-ISS-003",
+      "title": "onDiskContainer() verifică doar apartenența la disc, nu asocierea System/Data",
+      "status": "reparat la nivel sursă",
+      "fix": "GG-INST-SRC-001"
+    },
+    {
+      "id": "GG-INST-ISS-004",
+      "title": "startupDisk() face bless --setBoot automat (NVRAM)",
+      "status": "reparat la nivel sursă: numai cu autorizare + aprobare",
+      "fix": "GG-INST-SRC-001"
+    },
+    {
+      "id": "GG-INST-ISS-005",
+      "title": "eșecul scrierii install-record rămânea avertisment (PASS fals)",
+      "status": "reparat la nivel sursă: pas obligatoriu, eroare propagată",
+      "fix": "GG-INST-SRC-001"
+    },
+    {
+      "id": "GG-INST-ISS-006",
+      "title": "boot-and-esp scrie OpenCore pe ESP-ul discului țintă fără autorizarea proprietarului",
+      "status": "închis la nivel sursă: fără autorizare EFI, ESP-ul se construiește în WORK/efi-staging/ESP; ESP-ul discului nu se montează și nu se scrie",
+      "fix": "GG-INST-SRC-003"
+    },
+    {
+      "id": "GG-INST-ISS-007",
+      "title": "Binding.Same cerea UUID de container nevid (găsit de rularea suitei)",
+      "status": "reparat la nivel sursă, cu test",
+      "fix": "GG-INST-SRC-001"
+    },
+    {
+      "id": "GG-INST-ISS-008",
+      "title": "layout fără Partition/VolumeGroup (container existent)",
+      "status": "deschis; refuz explicit înaintea scrierii; contractul (Mode new-group/attach-group, garda) este pregătit, layout-ul nu"
+    },
+    {
+      "id": "GG-INST-ISS-009",
+      "title": "create-installer scrie ESP-ul USB automat (disk/usb)",
+      "status": "Separare EFI USB și EFI destinație la nivel de contract. Testul verifică refuzul bazat pe etichetele de volum observate. Construirea și pornirea USB cu OCLP sau EFI importat rămân necalificate.",
+      "fix": "GG-INST-SRC-004"
+    },
+    {
+      "id": "GG-INST-ISS-010",
+      "title": "rollback-ul tranzacției pentru Data/Preboot/Cryptex/KC",
+      "status": "deschis; perimetru definit: System (snapshot), Data, Preboot (folderul grupului, inclusiv Cryptex), Recovery, KC; nicio reparație fără rollback calificat în VM"
+    },
+    {
+      "id": "GG-INST-ISS-011",
+      "title": "Binding.Same/Recheck ignorau Preboot, Recovery și VM (GG-INSTALLER-APFS-PREBOOT-VALIDATION-R1)",
+      "status": "închis la nivel sursă, cu testul negativ cerut (Preboot înlocuit, același dispozitiv sau altul, al doilea Preboot, Recovery înlocuit: oprire înaintea oricărei scrieri)",
+      "fix": "GG-INST-SRC-003"
+    },
+    {
+      "id": "GG-INST-ISS-012",
+      "title": "operațiile de fișiere pe volumele partajate nu erau limitate la folderul grupului",
+      "status": "închis la nivel sursă: garda refuză orice cale pe Preboot/Recovery/VM în afara <grup>/, inclusiv ../; rădăcina unui volum nu se șterge/mută",
+      "fix": "GG-INST-SRC-003"
+    },
+    {
+      "id": "GG-INST-ISS-013",
+      "title": "aprobarea era doar un nume (ApprovedBy), nelegată de tranzacție",
+      "status": "Legarea digestului de manifest verificată la nivel de sursă. Subiectul pentru discul întreg derivă din identitatea discului. Legarea de GG-Installation-Plan și autentificarea operatorului rămân deschise.",
+      "fix": "GG-INST-SRC-003"
+    },
+    {
+      "id": "GG-INST-ISS-014",
+      "title": "crearea unui grup nou și atașarea la unul existent nu erau separate; risc de ștergere a conținutului Data în Update/Repair (cleanup() OCLP ca regulă necondiționată)",
+      "status": "închis la nivel sursă: Mode attach-group refuză ștergeri/creări de volume și rm/mv pe Data",
+      "fix": "GG-INST-SRC-003"
+    },
+    {
+      "id": "GG-INST-ISS-015",
+      "title": "destinația se reverifica doar înaintea snapshot-ului",
+      "status": "închis la nivel sursă: reverificare înaintea fiecărui pas după legare",
+      "fix": "GG-INST-SRC-003"
+    },
+    {
+      "id": "GG-INST-ISS-016",
+      "title": "constructorul HAO (EFI+HAOBOOT+HAO) putea șterge un USB createinstallmedia/OCLP",
+      "status": "Refuzul ștergerii verificat la nivel de sursă pentru etichetele recunoscute ale mediului de instalare, când sunt vizibile la enumerare.",
+      "fix": "GG-INST-SRC-004"
+    },
+    {
+      "id": "GG-INST-ISS-017",
+      "title": "oclp-models folosea donorul fix 25G332 și OCLP integrat fd83bda (cu target.patch); models.json este depășit față de OCLP original 410815b2 (Ivy Bridge/Kepler pe Tahoe nu mai selectează 'Tahoe Graphics' și 'Metal 3802 .metallibs Tahoe')",
+      "status": "închis la nivel sursă: selecția vine din OCLP original fixat (pin pe arborele Python) cu donorul candidatului 25G342",
+      "fix": "GG-INST-SRC-005"
+    },
+    {
+      "id": "GG-INST-ISS-018",
+      "title": "plan/detect/compose.go trimite orice Hackintosh la ținta generică",
+      "status": "deschis: planul poartă deja selecția OCLP reală a PC-ului; compunerea HAO pentru PC (pachete după componentele reale) rămâne de făcut"
+    },
+    {
+      "id": "GG-INST-ISS-019",
+      "title": "P5Q (Penryn): runtime-ul HAO cere sse4.2 și popcnt",
+      "status": "deschis: planul P5Q este refuzat corect (cpu-runtime FAIL) până la calificarea profilului runtime Penryn (subproiectul CORE2)"
+    },
+    {
+      "id": "GG-INST-ISS-020",
+      "title": "P5Q: selecția offline din inventar include 'Modern Wireless Common', OCLP rulat pe mașină (25G422) nu a selectat-o",
+      "status": "Deschis. Diferența Modern Wireless Common este observată. Explicația prin vizibilitatea controlerului rămâne ipoteză."
+    },
+    {
+      "id": "GG-INST-ISS-021",
+      "title": "MBP9,1: HAO nu are pachet Nvidia Kepler; planul amână Kepler (HD4000 păstrat)",
+      "status": "deschis/informativ: primul demo acceptă afișaj neaccelerat; lucrul Kepler din MBP91 intră doar prin catalog"
+    },
+    {
+      "id": "GG-INST-ISS-022",
+      "title": "ansamblarea pe Image nu trece prin gardă (doar Disk)",
+      "status": "Deschis. Image nu trece prin garda de comenzi folosită de Disk."
+    },
+    {
+      "id": "GG-INST-ISS-023",
+      "title": "scripturile rețetelor rulate prin shell nu sunt văzute de verificarea de fișiere a gărzii",
+      "status": "Deschis. Garda nu observă scrierile proceselor secundare ale rețetelor shell. os.Root și reverificarea destinației acoperă alte părți ale traseului."
+    }
+  ],
+  "patches": [
+    {
+      "id": "GG-INST-SRC-001",
+      "kind": "sursă HAO (candidat)",
+      "files": [
+        "plan/dest/*",
+        "plan/assemble/finish.go",
+        "plan/target/*",
+        "cmd/hao-app/install.go"
+      ],
+      "commit": "77fec2d8a62d94f3da51b10059bf2122533fbc09",
+      "patch_sha256": "eda4647ea9450d5299d761ae29d6df1d7558c39e6c510594fdf4fb6255cf4649",
+      "validation": "SOURCE PASS (Linux dest; darwin build/vet; shim plan/... zero regresii)",
+      "active": false
+    },
+    {
+      "id": "GG-INST-SRC-002",
+      "kind": "sursă HAO (candidat)",
+      "files": [
+        "plan/assemble/destination.go",
+        "layers.go",
+        "layout.go",
+        "volumes.go",
+        "donors.go"
+      ],
+      "commit": "77fec2d8a62d94f3da51b10059bf2122533fbc09",
+      "validation": "SOURCE PASS (compilare/vet darwin, teste unitare shim)",
+      "active": false
+    },
+    {
+      "id": "GG-INST-SRC-003",
+      "kind": "sursă HAO (candidat)",
+      "files": [
+        "plan/dest/{dest,resolve,guard}.go",
+        "plan/assemble/{destination,layers,volumes}.go",
+        "plan/target/{install,bundle,server}.go",
+        "cmd/hao-app/install.go"
+      ],
+      "commit": "f4decd9b8e78cab10518472bcde8a70e4eb07fb8",
+      "validation": "SOURCE PASS: plan/dest 16/16 (Linux, -race, 85,0%), ESP staging, target suite (shim)",
+      "active": false
+    },
+    {
+      "id": "GG-INST-SRC-004",
+      "kind": "sursă HAO (candidat)",
+      "files": [
+        "disk/priv/medium.go",
+        "disk/priv/drive.go"
+      ],
+      "commit": "e9382a1a0fc25f238bdffb7e06cef959273a0420",
+      "validation": "SOURCE PASS (shim): TestAnInstallerMadeByOCLPIsNeverErased",
+      "active": false
+    },
+    {
+      "id": "GG-INST-SRC-005",
+      "kind": "sursă HAO (candidat) + unealtă",
+      "files": [
+        "release/host-tools/gg-installer/*",
+        "plan/installplan/*",
+        "plan/detect/profile.go (WithSelection)"
+      ],
+      "commit": "ec8c9ba00b99f5828738400662aa7e24aa9338d1",
+      "validation": "SOURCE PASS: gg-oclp-select 4/4, installplan 4/4 (shim)",
+      "active": false
+    }
+  ],
+  "candidate": "ec8c9ba00b99f5828738400662aa7e24aa9338d1",
+  "original_sha256": "9d6e8de5c1da689251507ad7e55478831f6c7bb701303a72e1f7499594eb2973",
+  "publication_audit": "Integrarea obligatorie a planului reconfirmat în punctul de scriere rămâne deschisă. Vezi STATUS.ro.md."
+}

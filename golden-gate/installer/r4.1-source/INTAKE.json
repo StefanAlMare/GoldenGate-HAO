@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "mandate": "GG-INSTALLER-R4.1-PUBLICATION-STORAGE-R1",
+  "checkpoint": "GG-INSTALLER-PRODUCT-ENGINE-R4.1",
+  "designated_sender": "CHIEF_ARCHITECT",
+  "publisher": "CURRENT_GOLDEN",
+  "audit": "PENDING_INDEPENDENT_REVIEW",
+  "publication_base": "721ad55c95839043bc4d6d86c71c02be405fd7a9",
+  "intake": {
+    "batch": "20261214T153128Z-dvd533eeec-f9d2fb54",
+    "name": "GG-INSTALLER-R4.1.zip",
+    "bytes": 191653,
+    "sha256": "51981dc02a022e5f7bdecb330ee65860074d1b9813f7c3a9be2636b765e93923",
+    "publication": "RETAINED_NONPUBLIC",
+    "manifest": "SHA256SUMS.txt",
+    "manifest_sha256": "751716c0c87f9d5e0f6fc4b1d09dc8ae304c95423846b1d794f11f8ece5c7480",
+    "member_digests_verified": 16
+  },
+  "upstream": {
+    "hao": {
+      "repository": "https://github.com/lythka/hao",
+      "commit": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+      "license": "MIT"
+    },
+    "oclp": {
+      "repository": "https://github.com/dortania/OpenCore-Legacy-Patcher",
+      "commit": "410815b2efe6a3301652bc8b741b60dd5e09f387",
+      "license": "BSD-3-Clause",
+      "python_files": 138,
+      "python_tree_sha256": "274124acb26832d8055047284868bc793a4d605496d54fa4b9c78e262cf94b88"
+    }
+  },
+  "bundle_history_in_order": [
+    {
+      "commit": "77fec2d8a62d94f3da51b10059bf2122533fbc09",
+      "scope": "R1 destination, assembly and finish"
+    },
+    {
+      "commit": "f4decd9b8e78cab10518472bcde8a70e4eb07fb8",
+      "scope": "C: Preboot and destination enforcement"
+    },
+    {
+      "commit": "e9382a1a0fc25f238bdffb7e06cef959273a0420",
+      "scope": "A: USB installer-medium protection"
+    },
+    {
+      "commit": "ec8c9ba00b99f5828738400662aa7e24aa9338d1",
+      "scope": "B: OCLP selection, profiles and plan"
+    }
+  ],
+  "candidate_tree": "95f9126922ea8f8eac63269449c82ca0bc9998eb",
+  "original_members": {
+    "GG-INSTALLER-R4.1-RAPORT.md": {
+      "bytes": 13792,
+      "original_sha256": "451c52c79ab10542db9106b631a6bfc43ab9556bfb82152cf7be84a8ca41f7f5",
+      "public_path": "STATUS.md",
+      "public_path_ro": "STATUS.ro.md",
+      "publication": "SCOPED_EXTRACT"
+    },
+    "GG-INSTALLER-REGISTRY-R2.json": {
+      "bytes": 9174,
+      "original_sha256": "9d6e8de5c1da689251507ad7e55478831f6c7bb701303a72e1f7499594eb2973",
+      "public_path": "GG-INSTALLER-REGISTRY-R2.json",
+      "publication": "REDACTED_PROJECTION"
+    },
+    "dovezi/01-plan-dest.txt": {
+      "bytes": 1131,
+      "original_sha256": "3aaa62085bd99a2a6fa1ab88c94d38cdfc16a7b300be16794c40f83f95365077",
+      "public_path": "EVIDENCE.json",
+      "publication": "SCOPED_EXTRACT"
+    },
+    "dovezi/02-darwin-build-vet.txt": {
+      "bytes": 143,
+      "original_sha256": "14415271b36d613bfb0017830a7217ab08745932220385f6445647287b059a4c",
+      "public_path": "EVIDENCE.json",
+      "publication": "SCOPED_EXTRACT"
+    },
+    "dovezi/03-shim-tests.txt": {
+      "bytes": 1904,
+      "original_sha256": "962caae417f25cfaa3362c3cdb12c2e984ff8aae1afa971d2f6b9419f64448f4",
+      "public_path": "EVIDENCE.json",
+      "publication": "SCOPED_EXTRACT"
+    },
+    "dovezi/04-shim-baseline-vs-candidate.txt": {
+      "bytes": 3477,
+      "original_sha256": "8411fba9a87448379c578b7c1ffd97168894a962d955464b3ca7ebe1edb3a8b2",
+      "public_path": "EVIDENCE.json",
+      "publication": "SCOPED_EXTRACT"
+    },
+    "dovezi/05-gg-oclp-select.txt": {
+      "bytes": 1507,
+      "original_sha256": "530116eda9a24622ec0688a3e8ab7cb4777042e6ffe3b0600b492f6d3c4761be",
+      "public_path": "EVIDENCE.json",
+      "publication": "SCOPED_EXTRACT"
+    },
+    "exemple/GG-Installation-Plan-mbp91.json": {
+      "bytes": 6084,
+      "original_sha256": "2434629f3acadb824ec6fac5f4ee4c493deb4a9901961c649cfb83ce9813689a",
+      "public_path": "EXAMPLES.json",
+      "publication": "REDACTED_PROJECTION"
+    },
+    "exemple/GG-Installation-Plan-p5q.json": {
+      "bytes": 5834,
+      "original_sha256": "9cc62ad63c67a221df7fc2c332bcd2abba240d9db881441a9b95ea66d3eaf716",
+      "public_path": "EXAMPLES.json",
+      "publication": "REDACTED_PROJECTION"
+    },
+    "exemple/mbp91-selection.json": {
+      "bytes": 4679,
+      "original_sha256": "33a69ab4b8e1a07a93b0bd5726da23ac3100be338f549d1df531270653eb8434",
+      "public_path": "sources/hao-63b057bd-installer-r4.1.patch",
+      "candidate_path": "plan/installplan/testdata/mbp91-selection.json",
+      "publication": "EXACT_FIXTURE_IN_PATCH"
+    },
+    "exemple/mbp91.json": {
+      "bytes": 1930,
+      "original_sha256": "1a4553e4f684198fe13e93caa462eddeb58a61be2f776c6d455f99a43c991e40",
+      "public_path": "sources/hao-63b057bd-installer-r4.1.patch",
+      "candidate_path": "plan/installplan/testdata/mbp91.json",
+      "publication": "EXACT_FIXTURE_IN_PATCH"
+    },
+    "exemple/p5q-selection.json": {
+      "bytes": 4411,
+      "original_sha256": "9c4f7e10a051a9527fe50ffe42b478969b8a6efa4adb7b1d20dc4c07751a364f",
+      "public_path": "sources/hao-63b057bd-installer-r4.1.patch",
+      "candidate_path": "plan/installplan/testdata/p5q-selection.json",
+      "publication": "EXACT_FIXTURE_IN_PATCH"
+    },
+    "exemple/p5q.json": {
+      "bytes": 2558,
+      "original_sha256": "a4f0ecb653214218cd0ee54ab1345753aa483a69e44ac2acee62ff2c2693af47",
+      "public_path": "sources/hao-63b057bd-installer-r4.1.patch",
+      "candidate_path": "plan/installplan/testdata/p5q.json",
+      "publication": "EXACT_FIXTURE_IN_PATCH"
+    },
+    "surse/hao-63b057bd-installer-r4.1.patch": {
+      "bytes": 256156,
+      "original_sha256": "7005288f89b3fcd47f292231ac7ea959d37a13669b4032b5a05bd37733410827",
+      "public_path": "sources/hao-63b057bd-installer-r4.1.patch",
+      "publication": "EXACT"
+    },
+    "surse/hao-77fec2d8-r4.1-delta.patch": {
+      "bytes": 121781,
+      "original_sha256": "a48273d220d921f0fa5a78763c2dd90b38154d0edca5ca37fce4bf2b77f90768",
+      "publication": "RETAINED_SOURCE_HISTORY",
+      "reason": "Public cumulative patch reconstructs the exact candidate tree."
+    },
+    "surse/hao-installer-r4.1.bundle": {
+      "bytes": 66634,
+      "original_sha256": "3013dafa4c37343cb20bfed69b8d71ac6244f7ff329cdc8c3fd53680ff7b4fb4",
+      "publication": "RETAINED_SOURCE_HISTORY",
+      "reason": "Public cumulative patch reconstructs the exact candidate tree."
+    }
+  },
+  "public_files": {
+    "GG-INSTALLER-REGISTRY-R2.json": {
+      "bytes": 10010,
+      "sha256": "fbc78f5d2663a66463de03fadd072df0fa4fd99bd1d0180735a14ecd7543ddcf"
+    },
+    "EXAMPLES.json": {
+      "bytes": 1335,
+      "sha256": "a63b567110bbcc07fd267a8f4eabcff3543f1ec73a4c0fe8ec32e483ea777d74"
+    },
+    "EVIDENCE.json": {
+      "bytes": 2249,
+      "sha256": "f4900ffc3d51221cf138ac012b5dfd9f19e1636344535fc759005dddc156bb6e"
+    },
+    "BUILD.md": {
+      "bytes": 4023,
+      "sha256": "37a33fb79d75af0b38e7b7c2da4ad878d987413a017bf95f42ebc54b7313a59c"
+    },
+    "BUILD.ro.md": {
+      "bytes": 4342,
+      "sha256": "133c7e2f999946a86ef0ab68044e29f6a131948d9abd8740bbd5254dca8d09ac"
+    },
+    "STATUS.md": {
+      "bytes": 3559,
+      "sha256": "ae8ce38ea249525937f22aa76dd41317fcc0d65207b9db78fbf0fa661b836f39"
+    },
+    "STATUS.ro.md": {
+      "bytes": 3918,
+      "sha256": "cf46d77999686baaf64a8e7f6892bc7c87a75fcf98e477d510449e7df92ddb70"
+    },
+    "sources/hao-63b057bd-installer-r4.1.patch": {
+      "bytes": 256156,
+      "sha256": "7005288f89b3fcd47f292231ac7ea959d37a13669b4032b5a05bd37733410827"
+    }
+  },
+  "retention": "No retention changes"
+}

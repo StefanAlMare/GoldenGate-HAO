@@ -1,0 +1,66 @@
+{
+  "qualification": {
+    "SOURCE": "PASS DELIMITAT",
+    "VM": "NOT EXECUTED",
+    "PHYSICAL": "NOT EXECUTED"
+  },
+  "source_verification_by_current_golden": {
+    "archive_member_digests": "16/16",
+    "bundle": "Verified and imported against the official prerequisite. Candidate and three predecessor commits checked.",
+    "tree_reconstructions": "2/2 exact to 95f9126922ea8f8eac63269449c82ca0bc9998eb",
+    "native_darwin_amd64_go_1_27_5": {
+      "plan/dest": "16/16, 85.0% statement coverage",
+      "plan/installplan": "4/4",
+      "module_cache": "Both test packages rerun with GOPROXY=off after preparing the pinned modules."
+    },
+    "darwin_builds_offline": [
+      "amd64: PASS",
+      "arm64: PASS"
+    ],
+    "go_vet_offline": "PASS for plan/dest, plan/installplan, plan/assemble, plan/target, plan/detect, disk/priv and cmd/hao-app."
+  },
+  "producer_evidence": {
+    "linux_plan_dest": {
+      "member": "dovezi/01-plan-dest.txt",
+      "result": "16/16, race enabled, 85.0% coverage"
+    },
+    "darwin_build_and_vet": {
+      "member": "dovezi/02-darwin-build-vet.txt",
+      "result": "amd64 and arm64 build ./..., vet of touched packages PASS"
+    },
+    "selected_linux_shim": {
+      "member": "dovezi/03-shim-tests.txt",
+      "result": "29 listed PASS, 1 Image erase test skipped"
+    },
+    "linux_shim_comparison": {
+      "member": "dovezi/04-shim-baseline-vs-candidate.txt",
+      "result": "Baseline failure set retained; plan/dest and plan/installplan newly pass. Exact shim was not supplied in the handover."
+    },
+    "oclp_selector": {
+      "member": "dovezi/05-gg-oclp-select.txt",
+      "result": "4/4 with import stubs outside Recovery"
+    }
+  },
+  "audit_source_anchors": {
+    "plan_and_validation": [
+      "plan/installplan/plan.go",
+      "plan/installplan/plan_test.go",
+      "release/host-tools/gg-installer/gg-oclp-select"
+    ],
+    "approval_and_actual_entry": [
+      "plan/dest/dest.go",
+      "plan/target/install.go",
+      "cmd/hao-app/install.go"
+    ],
+    "usb": [
+      "disk/priv/medium.go",
+      "disk/priv/drive.go",
+      "disk/priv/drive_test.go"
+    ],
+    "guards": [
+      "plan/dest/guard.go",
+      "plan/assemble/layers.go",
+      "plan/assemble/destination.go"
+    ]
+  }
+}
