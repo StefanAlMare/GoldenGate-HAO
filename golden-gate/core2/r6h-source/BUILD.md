@@ -1,5 +1,7 @@
 # Core 2 R6H build, verification and recovery
 
+This contract preserves the R6H checkpoint. [Current R348 build and recovery contract](../r10-source/BUILD.md).
+
 [Română](BUILD.ro.md) · [Hardware status](STATUS.md) · [Core 2 prerequisites](../BUILD.md)
 
 ## Reproduce the C2-L6 source tree and compile

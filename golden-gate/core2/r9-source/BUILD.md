@@ -1,5 +1,7 @@
 # Core 2 R9 build, integration and recovery
 
+This contract preserves the R9 checkpoint. [Current R348 build and recovery contract](../r10-source/BUILD.md).
+
 [Română](BUILD.ro.md) · [Status](STATUS.md) · [Evidence and output digests](EVIDENCE.json) · [File-level identities](INTAKE.json)
 
 ## Identity and preparation

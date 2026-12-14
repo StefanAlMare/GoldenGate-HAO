@@ -1,5 +1,7 @@
 # Core 2 — build the Penryn profile and R6 components
 
+This contract preserves the R6 checkpoint. [Current R348 build and recovery contract](r10-source/BUILD.md).
+
 [Română](BUILD.ro.md) · [Core 2 dossier](README.md) · [Getting started](../BUILD-GUIDE.md)
 
 Q9300 has no AVX, SSE4.2 or POPCNT. Do not compile the Ivy profile or spoof CPUID. Work on a macOS host in new directories. P1–P9 are runtime checks under Tahoe, not full Golden acceptance.

@@ -1,5 +1,7 @@
 # Core 2 — cum construiești profilul Penryn și componentele R6
 
+Acest contract păstrează checkpointul R6. [Contractul curent R348 de compilare și revenire](r10-source/BUILD.ro.md).
+
 [English](BUILD.md) · [Dosar Core 2](README.ro.md) · [Pregătire](../BUILD-GUIDE.ro.md)
 
 Q9300 nu are AVX, SSE4.2 sau POPCNT. Nu compila cu profilul Ivy și nu falsifica CPUID. Lucrează pe o gazdă macOS, în directoare noi. P1–P9 sunt probe runtime sub Tahoe, nu acceptanță completă Golden.

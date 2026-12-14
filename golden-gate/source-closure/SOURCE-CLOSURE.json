@@ -2214,9 +2214,14 @@
         "references": [
           "golden-gate/core2/r10-source/STATUS.md",
           "golden-gate/core2/r10-source/BUILD.md",
-          "golden-gate/core2/r10-source/EVIDENCE.json"
+          "golden-gate/core2/r10-source/EVIDENCE.json",
+          "golden-gate/core2/r10-source/RUNTIME-QUALIFICATION.json"
         ],
-        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE"
+        "kind": "MISSING_OR_UNQUALIFIED_EVIDENCE",
+        "runtime_qualification_open": [
+          "AOT E3e and spawn-pref require an authorized host with the required x86_64 cache",
+          "Native ARM64 reference tests require a compatible environment"
+        ]
       }
     ],
     "recovered_materials": [

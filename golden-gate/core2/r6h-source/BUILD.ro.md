@@ -1,5 +1,7 @@
 # Core 2 R6H · compilare, verificare și revenire
 
+Acest contract păstrează checkpointul R6H. [Contractul curent R348 de compilare și revenire](../r10-source/BUILD.ro.md).
+
 [English](BUILD.md) · [Stare hardware](STATUS.ro.md) · [Cerințe Core 2](../BUILD.ro.md)
 
 ## Reproducerea arborelui sursă C2-L6 și compilare

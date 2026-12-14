@@ -1,0 +1,118 @@
+{
+  "scope": "Historical iMac macOS 26.7.3 qualification as recorded in original summaries and logs. No tests were rerun for this publication correction.",
+  "GG-C2U-01": {
+    "receipt": {
+      "file": "c2u-01-20261213-215223.log",
+      "bytes": 4616,
+      "sha256": "210782686253b8101a17a7629f7864685f036b3a3994b9af685c137eade9e6f4"
+    },
+    "ivy": {
+      "original_result": "FAIL: two artifacts differ against bare upstream 63b057bd",
+      "explanation": "The branch also carries varsniff VEX and the Golden series. The normalized function review recorded 2306 identical, 15 new and 10 changed, attributable to those planned contributions. These are historical analysis findings from R323."
+    },
+    "isa": {
+      "original_result": "FAIL: nine mnemonics matched an overbroad filter",
+      "review": "The review distinguished permitted SSE instructions, compatible encodings and runtime-guarded vector paths. The qualified P5 function/mnemonic baseline was retained in the historical review."
+    },
+    "host_tests": "Tests invoking absent timeout(1) did not execute (rc 127). Companion and async-contract passed, latter 10 cases; other tests retain their separate environment limits.",
+    "PSP": "134/134 against the retained file manifest"
+  },
+  "GG-C2U-02": {
+    "receipt": {
+      "file": "c2u-02-20261213-221909.log",
+      "bytes": 7275,
+      "sha256": "ab6d7cff728b1bfe04cf8fea6963ad233aa8b7d1139dd9dce925702ff09e0401"
+    },
+    "ivy": {
+      "reference": "74f91ea9323b7114eaec872ad1d1cae3f93d8141",
+      "exact_artifacts": 6,
+      "remaining_artifact": "libhaocore.a",
+      "original_result": "FAIL: one artifact differs",
+      "historical_analysis": "Eight objects differed in debug sections. Their code and data sections matched. Archive byte equality remains unachieved."
+    },
+    "passed": [
+      "forktest",
+      "jitlocktest",
+      "wx-cow-test",
+      "stub-follow-test",
+      "oracle-atomic",
+      "check_x86"
+    ],
+    "corrections": [
+      "Added local timeout. The nested AOT call still failed because its sanitized PATH omitted that helper.",
+      "Bridge nilring used a fixture compiled without the Penryn define. AOT policy fixtures likewise used Ivy layout or expectations.",
+      "AOT J2, C15b and K1 needed host/profile-aware test expectations."
+    ],
+    "failed_or_blocked_in_original_run": [
+      "unit (arm64 fixture on Intel)",
+      "aot (including sanitized PATH)",
+      "bridgetest (nilring fixture ABI)",
+      "ioregtest (arm64 guest fixture execution)",
+      "jit-arena-test (native arm64 async comparison unavailable; tested arena stages passed)",
+      "ISS-086 live readback (SSH did not connect)"
+    ]
+  },
+  "GG-C2U-03": {
+    "receipts": [
+      {
+        "file": "c2u-03-20261213-223928.log",
+        "bytes": 1785,
+        "sha256": "d972d58f55779c962231386dc221b7d58c8c89f304aa1d8047004d70989c99ae"
+      },
+      {
+        "file": "c2u-03-20261213-223928-unit-x86.txt",
+        "bytes": 1228,
+        "sha256": "51b930b6bb5d95a23fc11f375e8156398be1c23f5b56809cca6763e54086fae9"
+      },
+      {
+        "file": "c2u-03-20261213-223928-t-aot.log",
+        "bytes": 10049,
+        "sha256": "776b71490feec0c8821e2eb654bc27c010319a2adcac4ea6f2d8179e29369526"
+      },
+      {
+        "file": "c2u-03-20261213-223928-t-bridgetest.log",
+        "bytes": 2556,
+        "sha256": "5961cce90dd91b3176afe9c50f322515809cde86b339ee8c556d853f384bb95a"
+      }
+    ],
+    "harness_commit": "571dd198236b26c94ad58ace5cb4309ac8ebac70",
+    "change_scope": "Makefile/test harness only. Historical producer recorded equal runtime code identity to the prior test build.",
+    "corrections": [
+      "Propagated the Penryn define to fixture compilation",
+      "Aligned AOT policy and host-profile expectations",
+      "Fixed the nested timeout lookup and updated the test's getenv checks"
+    ],
+    "bridge": {
+      "result": "PASS",
+      "nilring": "PASS"
+    },
+    "unit_x86_64": {
+      "result": "PASS",
+      "commands": 23,
+      "failures": 0
+    },
+    "aot": {
+      "suite_result": "FAIL",
+      "suite_exit": 2,
+      "passes": 112,
+      "failures": 1,
+      "policy_checks_passed": 462,
+      "policy_checks_failed": 0,
+      "E3e": "UNQUALIFIED. The recorded host lacked the exact x86_64 shared-cache family required by the fixture and the executable was unavailable; the test's intended behavior remains unverified."
+    }
+  },
+  "different_execution_environment": {
+    "native_arm64": [
+      "oracle-native",
+      "legacy-dyld-test",
+      "indexed-mulhigh-test",
+      "arm64 unit and ioreg fixtures",
+      "async-2 and async-14 native comparison"
+    ],
+    "host_with_matching_x86_64_cache": [
+      "AOT E3e",
+      "spawn-pref-test"
+    ],
+    "limit": "These entries remain unqualified in the reported Intel iMac session."
+  }
+}

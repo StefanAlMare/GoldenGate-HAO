@@ -1,8 +1,8 @@
 # Golden Gate — Core 2 / Penryn / Kepler
 
-**Current installed reference — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 records scoped physical results. Full R2 acceptance remains open. [R9 status, evidence and build](r9-source/STATUS.md).
+**Current installed reference — R348 / R6.28.** C2N-B + R2 with UPSTREAM-R1 and applied C2X, snapshot `C57D92A6`. Full acceptance remains open. [R10 status](r10-source/STATUS.md) · [Current build and recovery](r10-source/BUILD.md).
 
-[Step-by-step build](BUILD.md) — sources, requirements, commands, outputs and limits.
+[Historical build contracts](BUILD.md) · [R9 historical checkpoint](r9-source/STATUS.md).
 
 
 **Physical boot milestone — 2026-12-09.** Experimental research, not a release or a universal compatibility claim.

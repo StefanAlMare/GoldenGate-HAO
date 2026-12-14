@@ -7,6 +7,12 @@
 3. **C2X și NTFS.** Folosește [MacPorts 2.12.7](https://github.com/macports/macports-base/releases/tag/v2.12.7), identitățile porturilor din arhivă, [Xcode și CLT de la Apple](https://developer.apple.com/download/all/) (Xcode 27.2/27B52, CLT 26.6), [distribuția Swift](https://www.swift.org/download/) (6.4.2), [portul ntfs-3g](https://ports.macports.org/port/ntfs-3g/) la `2026.9.28_0` și [macFUSE 5.5.0](https://github.com/macfuse/macfuse/releases/tag/macfuse-5.5.0). Verifică pachetele și dependențele exacte față de identitățile de sursă. Copia istorică de 69 de porturi și dependențele fiecărui port așteaptă o verificare independentă. C2X folosește explicit uneltele native, după ce intrările CLT au produs un PASS fals la lansatorul R1. Kitul NTFS R4 folosește dependența macFUSE deja instalată și modifică doar Data.
 4. **Pregătirea kitului și simularea.** `INTAKE.json` listează digesturile originale ale fiecărui kit, inclusiv fișierele păstrate extern. Reutilizează sursele publice după căile din inventar. Copiile redactate conțin identificatori sintetici. Leagă destinația și intrările operatorului autorizat într-un spațiu local, verifică intrările originale și regenerează manifestul pentru orice ieșire nouă. Folosește un simulator izolat de unică folosință pentru -06/08/10/11/12. Rezultatele arhivate acoperă intrările istorice. Consultă [condițiile simulatorului R9](../r9-source/BUILD.ro.md). Calificarea fizică este distinctă.
 
+## Calificarea istorică a runtime-ului
+
+GG-C2U-01 a comparat cu upstream pur și a consemnat două artefacte Ivy diferite. GG-C2U-02 a folosit referința Golden echivalentă: șase artefacte au fost identice octet cu octet. Comparația istorică a codului și datelor a atribuit diferența rămasă din arhivă secțiunilor de depanare din opt obiecte. Eșecurile inițiale de infrastructură și corecțiile harness-ului sunt consemnate.
+
+GG-C2U-03 a trecut bridge, inclusiv nilring, și cele 23 de comenzi unit x86_64. Suita AOT a consemnat 112 PASS și un eșec, E3e, cu cod de ieșire 2. E3e și spawn-pref cer o gazdă cu familia de cache partajat x86_64 necesară. Probele și referințele arm64 native cer un mediu compatibil. [Dovezi pe etape și limite](RUNTIME-QUALIFICATION.json).
+
 ## Recuperare
 
 - GG-C2U-08 restaurează dyld r1 salvat și snapshotul de pornire precedent. GG-C2U-06 restaurează cele patru fișiere System originale și snapshotul anterior. Identifică destinația din Tahoe și reverifică volumele în afara tranzacției înaintea oricărei operații aprobate.

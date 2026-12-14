@@ -1,5 +1,7 @@
 # Core 2 R9 · compilare, integrare și revenire
 
+Acest contract păstrează checkpointul R9. [Contractul curent R348 de compilare și revenire](../r10-source/BUILD.ro.md).
+
 [English](BUILD.md) · [Stare](STATUS.ro.md) · [Dovezi și digesturi rezultate](EVIDENCE.json) · [Identitatea fiecărui fișier](INTAKE.json)
 
 ## Identitate și pregătire

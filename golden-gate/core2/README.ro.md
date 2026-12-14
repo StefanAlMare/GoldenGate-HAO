@@ -1,8 +1,8 @@
 # Golden Gate — Core 2 / Penryn / Kepler
 
-**Referință instalată curentă — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 consemnează rezultate fizice delimitate. Acceptanța integrală R2 rămâne deschisă. [Stare, dovezi și compilare R9](r9-source/STATUS.ro.md).
+**Referință instalată curentă — R348 / R6.28.** C2N-B + R2 cu UPSTREAM-R1 și pașii C2X aplicați, snapshot `C57D92A6`. Acceptanța integrală rămâne deschisă. [Stare R10](r10-source/STATUS.ro.md) · [Compilare și revenire curente](r10-source/BUILD.ro.md).
 
-[Construire pas cu pas](BUILD.ro.md) — surse, cerințe, comenzi, rezultate și limite.
+[Contracte istorice de compilare](BUILD.ro.md) · [Checkpoint istoric R9](r9-source/STATUS.ro.md).
 
 
 **Etapă: pornire fizică, 9 decembrie 2026.** Cercetare experimentală, nu release și nu afirmație de compatibilitate universală.

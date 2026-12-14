@@ -7,6 +7,12 @@
 3. **C2X and NTFS.** Use [MacPorts 2.12.7](https://github.com/macports/macports-base/releases/tag/v2.12.7), archive-matched port identities, [Xcode and CLT from Apple](https://developer.apple.com/download/all/) (Xcode 27.2/27B52, CLT 26.6), [Swift distribution](https://www.swift.org/download/) (6.4.2), the [MacPorts ntfs-3g port](https://ports.macports.org/port/ntfs-3g/) at `2026.9.28_0`, and [macFUSE 5.5.0](https://github.com/macfuse/macfuse/releases/tag/macfuse-5.5.0). Their vendor pages identify acquisition routes; compare the exact packages and dependency closure with the source pins before use. The original 69-port snapshot and its per-port closure still need an independent match. C2X verification invokes explicit native tooling because the target CLT shims produced a false PASS in launcher R1. The R4 NTFS kit uses the installed macFUSE dependency and changes Data only.
 4. **Kit preparation and simulation.** Use `INTAKE.json` for every original kit pin, including the externally retained files. Reuse matching sources by its public paths. Redacted review sources contain synthetic destination identifiers. Bind authorized target identities and operator inputs in a local workspace, verify every original input and regenerate the manifest for any new outputs. Use a disposable isolated simulator for -06/08/10/11/12. The archived results apply to the historical test inputs. See [R9 projected simulator constraints](../r9-source/BUILD.md). Real hardware qualification remains separate.
 
+## Historical runtime qualification
+
+GG-C2U-01 compared with bare upstream and recorded two different Ivy artifacts. GG-C2U-02 used the matching Golden reference: six artifacts were byte-identical and the historical code/data comparison attributed the residual archive difference to debug sections in eight objects. Original infrastructure failures and the test harness corrections are retained.
+
+GG-C2U-03 passed bridge (including nilring) and 23 x86_64 unit commands. Its AOT suite recorded 112 PASS and one failure, E3e, with exit status 2. E3e and spawn-pref need a host with the required x86_64 shared cache. The native arm64 oracles and fixtures require a compatible environment. [Stage evidence and limits](RUNTIME-QUALIFICATION.json).
+
 ## Recovery
 
 - GG-C2U-08 restores the saved dyld r1 and preceding boot snapshot. GG-C2U-06 restores the saved four-file System preimage and prior snapshot. Verify the untouched volumes and resolve the target in Tahoe before any approved operation.
