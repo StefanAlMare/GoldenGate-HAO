@@ -52,4 +52,6 @@ Example profiles and selection fixtures are in the patch. [EXAMPLES.json](EXAMPL
 
 ## License and credit
 
-HAO is by lythka under MIT. Installer changes and tests in the public patch are Golden Gate work over that source. OCLP is by Dortania under BSD-3-Clause and is used by reference. Anathema PR #122 (`5f1b4604`) informed Preboot semantics. Its APFS builder was not imported. [HAO license](../../../LICENSE) · [Pinned HAO notices](https://github.com/lythka/hao/blob/63b057bdd84307c0dba9582d0945977cafe4d1f2/NOTICE.md) · [Pinned OCLP license](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/410815b2efe6a3301652bc8b741b60dd5e09f387/LICENSE.txt).
+HAO is by lythka under MIT. Installer changes and tests in the public patch are Golden Gate work over that source. OCLP is by Dortania under BSD-4-Clause and is used by reference. Anathema PR #122 (`5f1b4604`) informed Preboot semantics. Its APFS builder was not imported. [HAO license](../../../LICENSE) · [Pinned HAO notices](https://github.com/lythka/hao/blob/63b057bdd84307c0dba9582d0945977cafe4d1f2/NOTICE.md) · [Pinned OCLP license](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/410815b2efe6a3301652bc8b741b60dd5e09f387/LICENSE.txt).
+
+The original cumulative patch preserves a historical BSD-3-Clause label. The pinned OCLP LICENSE.txt is authoritative and contains four conditions (BSD-4-Clause). The patch is preserved byte for byte. Its source documentation will be corrected in the next Claude delta.
