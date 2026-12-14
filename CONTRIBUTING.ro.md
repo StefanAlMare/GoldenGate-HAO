@@ -1,8 +1,10 @@
 # Contribuții la Golden Gate — HAO
 
+> **Regulă canonică obligatorie — 14.12.2026:** [GG-ARCH-COMUN-3.0-R2](golden-gate/governance/ARCHITECTURE.ro.md#gg-arch-comun-3-0-r2) și [GG-GOV-INSTALLER-USB-R1](golden-gate/governance/PUBLICATION-POLICY.ro.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy este direcție activă sub proiectantul șef, fără Work/Codex. Instalarea directă cu imagine utilizabilă, inclusiv neaccelerată, precedă cercetarea MetalPluginName. R2 înlocuiește R1; GG-ARCH-2.3, E0 și GG-PUB-1.0 rămân obligatorii.
+
 [English](CONTRIBUTING.md)
 
-**Citește mai întâi:** [AGENTS.ro.md](AGENTS.ro.md), [GG-ARCH-2.2](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) de pe ramura implicită actuală. Regulile de proiect aprobate de proprietar guvernează adaptarea noastră, inclusiv modificări de compatibilitate exclusiv în HAO, intrări OCLP originale imuabile, fără scrieri EFI automate, operațiuni autorizate exclusiv pe destinație și validare independentă. Respectă [protocolul checkpoint](golden-gate/governance/HANDOVER.ro.md) și menține documentația proiectului bilingvă.
+**Citește mai întâi:** [AGENTS.ro.md](AGENTS.ro.md), [GG-ARCH-2.3](golden-gate/governance/ARCHITECTURE.ro.md) și [foaia de parcurs](golden-gate/governance/ROADMAP.ro.md) de pe ramura implicită actuală. Regulile de proiect aprobate de proprietar guvernează adaptarea noastră, inclusiv compatibilizare prin HAO și OpenCore/EFI conform contractului, intrări OCLP originale imuabile, fără scrieri EFI automate, operațiuni autorizate exclusiv pe destinație și validare independentă. Respectă [protocolul checkpoint](golden-gate/governance/HANDOVER.ro.md) și menține documentația proiectului bilingvă.
 
 **Regulă obligatorie de dezvoltare:** detectează și reconciliază dinamic ținta și versiunile autorizate. Nu folosi UID/GID, UUID, hash-uri sau revizii istorice drept blocaje permanente. Reutilizează dovezile și testează proporțional cu riscul; continuă lucrările independente sigure. Respectă verificările reale de autorizare, integritate și compatibilitate conform contractului.
 

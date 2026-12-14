@@ -1,5 +1,7 @@
 # Installer universal Intel — direcția proiectului
 
+> **Regulă canonică obligatorie — 14.12.2026:** [GG-ARCH-COMUN-3.0-R2](../governance/ARCHITECTURE.ro.md#gg-arch-comun-3-0-r2) și [GG-GOV-INSTALLER-USB-R1](../governance/PUBLICATION-POLICY.ro.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy este direcție activă sub proiectantul șef, fără Work/Codex. Instalarea directă cu imagine utilizabilă, inclusiv neaccelerată, precedă cercetarea MetalPluginName. R2 înlocuiește R1; GG-ARCH-2.3, E0 și GG-PUB-1.0 rămân obligatorii.
+
 [Construire pas cu pas](../BUILD-GUIDE.ro.md) — surse, cerințe, comenzi, rezultate și limite.
 
 
@@ -37,3 +39,7 @@ Criteriile de acceptanță sunt în [foaia de parcurs canonică](../governance/R
 [Catalogul de pachete hardware](../hardware-profiles/packages/README.ro.md) oferă profile MBP9,1 și Core 2 cu module distincte CPU/GPU, platformă, conectivitate, audio, USB, stocare și toolchain. Folosește [manifestul structurat](../hardware-profiles/packages/PACKAGES.json) ca intrare pentru calificarea motorului comun. Verifică sursele, ABI-ul real, dependențele și conflictele înainte de asamblare. Nu combina variante runtime sau provideri incompatibili. Aceste pachete nu sunt instalatoare binare calificate.
 
 [Trasee tehnice și lacune pe platformă](../source-closure/FUNCTIONAL-REPRODUCTION.ro.md).
+
+## Contract activ de dezvoltare
+
+Reutilizează Assembler/HAO pentru DiskTarget, ImageTarget, destinația partiție autorizată și APFSVolumeTarget. System/Data asociate prin grupul autorizat, fără selectarea primului Data/System. Preflight și erori obligatorii de finalizare fail-closed, fără scrieri EFI/NVRAM neautorizate; calificare semantică KC/Setup Assistant și recuperare. Golden-over-Golden cu Data păstrată este prima funcție Update; Upgrade și OTA distincte. Califică virtual pe imagini dispensabile înaintea fizicului. Predă proiectantului șef deltele, sursele, testele, blocajele și acțiunea executabilă următoare; nu emite mandate direct Claude și nu utilizează Work/Codex. Modulele platformelor se primesc prin proiectantul șef; publicarea tehnică Current Golden, retenția Curent Codex. Nu declara installer universal calificat fără dovezi.

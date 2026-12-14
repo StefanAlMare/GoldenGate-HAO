@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Contract de arhitectură
 
+> **Regulă canonică obligatorie — 14.12.2026:** [GG-ARCH-COMUN-3.0-R2](ARCHITECTURE.ro.md#gg-arch-comun-3-0-r2) și [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.ro.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy este direcție activă sub proiectantul șef, fără Work/Codex. Instalarea directă cu imagine utilizabilă, inclusiv neaccelerată, precedă cercetarea MetalPluginName. R2 înlocuiește R1; GG-ARCH-2.3, E0 și GG-PUB-1.0 rămân obligatorii.
+
 > **Addendum operațional obligatoriu — GG-PUB-1.0 (11.12.2026):** aplică [politica publicării](PUBLICATION-POLICY.ro.md) și starea persistentă înaintea fiecărui handover sau publicări. Proiectantul șef conduce arhitectura și rutarea, auditează independent publicarea tehnică și redactează, proiectează, publică și verifică modificarea exactă EN/RO a homepage-ului, cu aprobarea proprietarului. Current Golden publică materialele tehnice și este singurul rol autorizat să coordoneze Work. Numai expeditorul desemnat transmite batch-ul. Decizia prevalează asupra atribuirilor operaționale anterioare.
 
 **GG-ARCH-2.3 · în vigoare din 2026-12-02 · regula E0 păstrată** · [English](ARCHITECTURE.md) · [Instrucțiuni agenți](../../AGENTS.ro.md) · [Foaie de parcurs](ROADMAP.ro.md)
@@ -188,3 +190,43 @@ Menține [indexul bazelor active](../source-closure/ACTIVE-BASELINES.json) cu SO
 ## Ciclul permanent al materialelor și continuitatea
 
 Aplică [GG-STORAGE-LIFECYCLE-R1 și regulile permanente de coordonare](PUBLICATION-POLICY.ro.md#42-coordonare-permanentă-și-succesiune) la fiecare checkpoint material. Conservă închiderea dependențelor active, intrările originale autentice, sursele/bonurile de construire și recuperarea; separă intrările comune, staging-ul privat și ieșirile. Nicio operațiune de retenție nu schimbă contractul arhitectural, protecția originalelor, referințele acceptate ori autoritatea EFI/de instalare.
+
+## 13. Arhitectura comună și prioritatea installerului USB — 14.12.2026
+
+<a name="gg-arch-comun-3-0-r2"></a>
+
+**GG-ARCH-COMUN-3.0-R2 — regulă permanentă obligatorie, decizia proprietarului.** Înlocuiește integral mandatul R1 cu același obiect, inclusiv condiționarea dezvoltării de cercetarea prealabilă MetalPluginName. Completează GG-ARCH-2.3, E0 și GG-PUB-1.0, fără eliminarea garanțiilor anterioare. Numai proprietarul aprobă modificări canonice.
+
+### 13.1. Instalare înaintea accelerării
+
+Installer USB & Update — Strategy este direcție activă, paralelă cu MBP9,1 și Core2, sub proiectantul șef. Obiectiv imediat: USB bootabil, instalare directă pe calculatorul țintă, inclusiv disc gol autorizat, fără Golden preinstalat sau dependență de al doilea calculator prin SSH. Reutilizează HAO/Assembler și Recovery Intel prin OpenCore, nu clonarea unui sistem finalizat. Prag minim: boot USB, detecție reală hardware și destinație, runtime/infrastructură Intel compatibile, stocare, tastatură/mouse, imagine utilizabilă **chiar neaccelerată**, instalare, Setup Assistant, desktop, restart și recuperare independentă. Calificare virtuală înaintea calificării fizice; separă SOURCE PASS, VM PASS și PHYSICAL PASS.
+
+Metal accelerat integral, OpenGL avansat, Continuity, Apple Watch, AirDrop, Weather și Xcode sunt module suplimentare, nu criterii de primă instalare. Reutilizează modulele calificate compatibile; nu dezactiva arbitrar funcții validate. **MetalPluginName / MetalPluginClassName este cercetare ulterioară, nu blocaj de installer sau precondiție generală pentru dezvoltare.** Proba 0 doar când o problemă concretă o justifică, pe platforma relevantă, fără scrieri. Încărcarea driverului nu dovedește acoperirea tuturor proceselor native, OpenGL, MTLCompilerService, WindowServer sau GMUX.
+
+Strategie permisivă pentru cercetarea Mac-urilor Intel originale și Hackintosh-urilor noi, strictă pentru operațiuni: fără refuz artificial după model/SMBIOS, fără falsificarea capabilităților sau promovarea unui profil necalificat. MBP9,1 și Core2 sunt primele referințe, nu instalări USB deja calificate.
+
+### 13.2. Motor unic, destinație și interfață
+
+Un singur motor Install/Update/Upgrade/Repair/Recovery pentru USB și instalarea asistată. Reutilizează producătorii, detecția, aplicabilitatea și conflictele rețetelor HAO; califică succesorul Assembler înaintea înlocuirii constructorului existent, fără două motoare permanente. Separă dezvoltarea/CI, simulatorul și ținta: artefacte verificate și producători HAO necesari intrărilor locale, fără Xcode/CLT sau mediu complet de dezvoltare impus utilizatorului.
+
+Distinge ImageTarget (laborator), DiskTarget (disc integral gol autorizat), partiție autorizată cu container propriu și APFSVolumeTarget (grup Golden separat într-un container existent). Detectează System/Data prin identitatea grupului APFS autorizat, niciodată primul volum cu rol Data sau System ori doar numele volumului. Verifică store/container/grup/roluri înaintea scrierii și finalizării. Fără rută DiskTarget pentru autorizare de partiție/grup, ștergere container comun, traversarea firmlink-urilor către volume neautorizate sau atingerea Tahoe/Windows/Linux ori a altor instalații. Delimitează Preboot/Recovery și dovedește conservarea sistemelor vecine.
+
+EFI numai generare/verificare în staging; aplicarea, inclusiv pe USB, rămâne proprietarului. Fără scrieri EFI/NVRAM automate sau operațiuni distructive neautorizate. Preflight read-only: identitate, capabilități, spațiu, integritate, dependențe și completitudine semantică KC/Preboot/Setup Assistant. Exit 0, mărimea și existența fișierelor nu dovedesc completitudinea. Refuz înaintea scrierii la neconformitate; erorile obligatorii de finalizare se propagă, fără PASS fals.
+
+GUI este etapa a doua, peste același motor: interfață Intel nativă, utilizabilă fără Metal accelerat, cu hardware, discuri/volume, instalații existente, operațiune, spațiu, confirmări, progres și rezultat. Prototipul inițial se califică fără scrieri.
+
+### 13.3. Update și mentenanță
+
+Prima funcție Update este Golden-over-Golden cu păstrarea Data, conturilor, aplicațiilor, documentelor și configurărilor. Separă actualizarea HAO/OCLP/PSP de schimbarea buildului macOS. Clasifică dinamic modulele reutilizabile, regenerabile, absorbite upstream, incompatibile sau retrase. Upgrade macOS și OTA nativ au praguri proprii. USB incremental: manifest candidat, staging, verificare înaintea promovării, candidat activ recuperabil, fără reformatare inutilă sau rescriere automată EFI.
+
+Verifică întreruperea, spațiul insuficient, corupția cu aceeași dimensiune, symlink-uri și reaplicarea. Reconciliere coerentă System/Data, Preboot, Cryptex, KC, runtime și dependențe înaintea primei porniri normale. Snapshotul System singur nu garantează rollback integral; demonstrează reluarea, revenirea și recuperarea inclusiv după migrarea Data. Nu promovează kituri, propuneri sau simulări drept instalări fizice.
+
+### 13.4. Arhitectură comună, originale și securitate
+
+HAO rămâne fundația comună; OCLP, PSP și payload-urile lor originale sunt imuabile. Componentele Apple originale sunt intrări protejate; preferă soluția fără modificarea lor. Inventariază intervențiile aprobate existente și reevaluează la stabilizarea finală pentru mentenanță minimă; păstrează până la înlocuire calificată. Excepția istorică nu autorizează altele. Dacă HAO original necesită Cryptex și altfel nu este fezabil, folosește producătorul reproductibil HAO. Pentru intervenții inevitabile suplimentare compară HAO/Cryptex după acoperire, performanță, securitate, update și recuperare, în limitele §11 și aprobărilor separate. Fără editări manuale ulterioare ale cache-ului ca metodă de producție.
+
+Identitatea și libhao rămân punctele de intrare pentru procese HAO. Companionii/rețetele HAO și pachetul-driver separat sunt opțiuni condiționate de dovezi; mutarea gărzilor native și redirecționarea apelanților din afara cache-ului necesită demonstrație. Kext nou doar justificat și calificat separat, fără mecanism preventiv generalizat de patch în memorie sau extinderea politicii de securitate. Nu relaxa admiterea AOT sau autentificarea pentru compatibilitate. Surse comune unde mecanismul este identic, artefacte și probe distincte pentru Penryn/Ivy Bridge, Intel/Kepler/GMUX. Fără import binar automat între profiluri. Detectează capabilitățile reale și contractele ABI/build/donor/CPU/GPU/firmware. Păstrează integritatea, proveniența și ABI; UUID/hash identifică artefacte, nu fixează permanent o mașină, iar calea și root singure nu sunt suficiente pentru încredere.
+
+### 13.5. Coordonare obligatorie
+
+Aplică [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.ro.md#gg-gov-installer-usb-r1), [strategia installerului](../installer/README.ro.md) și [handover](HANDOVER.ro.md). Installer USB consumă incremental profilurile, dependențele minime, modulele suplimentare, sursele/producătorii, contractele de integritate, dovezile și recuperarea platformelor, prin proiectantul șef. Nu dublează HAO sau cercetările încheiate. Nicio nouă autorizare fizică/EFI/ștergere și nicio funcționalitate declarată calificată prin această regulă.

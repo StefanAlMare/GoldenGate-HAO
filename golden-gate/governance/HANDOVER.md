@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Checkpoint / handover template
 
+> **Binding canonical rule — 2026-12-14:** [GG-ARCH-COMUN-3.0-R2](ARCHITECTURE.md#gg-arch-comun-3-0-r2) and [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy is active under the Chief Architect, without Work/Codex. Direct installation with usable video, including unaccelerated video, precedes MetalPluginName research. R2 supersedes R1; GG-ARCH-2.3, E0 and GG-PUB-1.0 remain binding.
+
 > **Binding operational addendum — GG-PUB-1.0 (2026-12-11):** apply the [publication policy](PUBLICATION-POLICY.md) and its persistent publication state before every handover or publication. The Chief Architect directs architecture and routing, independently audits technical publication, and writes, designs, publishes and verifies the exact owner-approved EN/RO homepage update. Current Golden publishes technical materials and is the sole role authorized to direct Work. Only the designated sender forwards a batch. This decision supersedes earlier conflicting operational assignments.
 
 [Română](HANDOVER.ro.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
@@ -113,3 +115,12 @@ Follow the permanent 10 December rule in [Architecture](ARCHITECTURE.md). Public
 ## Required functional delta with every Installer handover (11 December 2026)
 
 Extend this existing handover, not a second reporting ritual. For each changed active recipe/carrier include actual old/new revision and installed readback, exact ordered source/delta and dependencies or lawful derivation, compiler/SDK/build command/result, scoped functional/regression evidence and limits, integration and rollback. Reference passing unchanged evidence; list withdrawn/superseded candidates and any unqualified installed changes separately. Current Golden immediately reconciles [ACTIVE-BASELINES](../source-closure/ACTIVE-BASELINES.json), SOURCE-CLOSURE and affected public build/use instructions and verifies the commit. Advance the accepted reference only after qualification. Do not recollect historical originals unless required by an active producer.
+
+## Mandatory batch protocol and fields — all workstreams
+
+Current contract: GG-ARCH-2.3 + GG-ARCH-COMUN-3.0-R2 + GG-PUB-1.0, current default-branch commit. Before a Claude mandate: external checkpoints actually read, verified revisions, access gaps, decisions and acceptance tests. MBP9,1/Core2/Installer USB workstream; minimum boot dependencies vs supplementary modules; routing and explicit authorization, evidence and retention.
+
+- LOCATE FIRST: Reader/MCP immediately; if unavailable, direct traversal of Google Drive ChatGPT Project Bridge/<category>/<date>/<batch> where authorized access exists. Strip only ChatGPT-Live/. Identify name, BYTES and available SHA-256; empty search does not prove absence.
+- LOCATE RETRY: same traversal/relisting every 30 s for at most 900 s; global search only as fallback. If the environment cannot retry, disclose the actual limitation; no claim of background waiting. On stopping report the exact failure.
+- ANALYZE AT SOURCE: list/find/member-info/chunk/range/read only required fragments and ZIP members at source. FULL TRANSFER only if source-side format analysis is impossible, with justification. READ CONTENT, NOT METADATA: read relevant content before responding; distinguish declared digest from actual recomputation.
+- Respect DO NOT FORWARD TO CURRENT GOLDEN. Publish only authorized eligible projections; no raw private exports.

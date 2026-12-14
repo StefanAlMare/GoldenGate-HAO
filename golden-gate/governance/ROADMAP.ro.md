@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Foaie de parcurs și criterii de validare
 
+> **Regulă canonică obligatorie — 14.12.2026:** [GG-ARCH-COMUN-3.0-R2](ARCHITECTURE.ro.md#gg-arch-comun-3-0-r2) și [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.ro.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy este direcție activă sub proiectantul șef, fără Work/Codex. Instalarea directă cu imagine utilizabilă, inclusiv neaccelerată, precedă cercetarea MetalPluginName. R2 înlocuiește R1; GG-ARCH-2.3, E0 și GG-PUB-1.0 rămân obligatorii.
+
 > **Addendum operațional obligatoriu — GG-PUB-1.0 (11.12.2026):** aplică [politica publicării](PUBLICATION-POLICY.ro.md) și starea persistentă înaintea fiecărui handover sau publicări. Proiectantul șef conduce arhitectura și rutarea, auditează independent publicarea tehnică și redactează, proiectează, publică și verifică modificarea exactă EN/RO a homepage-ului, cu aprobarea proprietarului. Current Golden publică materialele tehnice și este singurul rol autorizat să coordoneze Work. Numai expeditorul desemnat transmite batch-ul. Decizia prevalează asupra atribuirilor operaționale anterioare.
 
 [English](ROADMAP.md) · [GG-ARCH-2.3](ARCHITECTURE.ro.md) · [Instrucțiuni agenți](../../AGENTS.ro.md)
@@ -89,3 +91,7 @@ Core 2: boot fizic confirmat, profil Penryn comun; calificarea perifericelor, JI
 **11 decembrie — completare surse, nu admitere installer:** [Reproducere ORIENT min/fam](../source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json) verifică definițiile istorice exacte. [Audit Swift Build și NTFS](../source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json) reutilizează bonuri și surse publicate. Proveniența binarelor instalate, rollback-ul și calificarea fizică rămân deschise.
 
 **11 decembrie — recuperare bonuri Core 2 R4:** [Surse și bonuri originale auditate](../core2/archive/source-review/R4-recovery-20261211/README.ro.md). GG-C2-70 PASS, 71 14/0, 14 patch-uri C2-L1 ordonate și log compilare, flag-uri PCQ/Xgc, lock/log Swift original și matrice Xcode recuperate. AppKit xcodebuild final 3/0; SwiftPM xcodebuild rc74 deschis. GG-C2-68 oprit fără rezultate; rollback neexecutat. Fără calificare fizică sau installer/update nouă.
+
+## 14.12.2026 — Installer USB activ, prag minim înaintea accelerării
+
+Aplică [GG-ARCH-COMUN-3.0-R2](ARCHITECTURE.ro.md#gg-arch-comun-3-0-r2) și [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.ro.md#gg-gov-installer-usb-r1). Ordinea produsului, cu lucrări paralele permise: 1) instalare USB directă, boot, imagine chiar neaccelerată, input, Setup Assistant, desktop/restart și recuperare; 2) GUI peste motor; 3) module hardware suplimentare; 4) Golden-over-Golden cu Data păstrată; 5) upgrade macOS; 6) mentenanță/Repair/Recovery și OTA separat calificat. Calificare virtuală înaintea celei fizice. Niciun prag tehnic nu se închide prin decizia de strategie; GG-I01–I10 și dovezile istorice se păstrează. MetalPluginName nu blochează prima etapă. Installer USB & Update — Strategy răspunde de această direcție activă sub proiectantul șef, fără Work/Codex.

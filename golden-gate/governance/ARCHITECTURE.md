@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Architecture contract
 
+> **Binding canonical rule — 2026-12-14:** [GG-ARCH-COMUN-3.0-R2](ARCHITECTURE.md#gg-arch-comun-3-0-r2) and [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy is active under the Chief Architect, without Work/Codex. Direct installation with usable video, including unaccelerated video, precedes MetalPluginName research. R2 supersedes R1; GG-ARCH-2.3, E0 and GG-PUB-1.0 remain binding.
+
 > **Binding operational addendum — GG-PUB-1.0 (2026-12-11):** apply the [publication policy](PUBLICATION-POLICY.md) and its persistent publication state before every handover or publication. The Chief Architect directs architecture and routing, independently audits technical publication, and writes, designs, publishes and verifies the exact owner-approved EN/RO homepage update. Current Golden publishes technical materials and is the sole role authorized to direct Work. Only the designated sender forwards a batch. This decision supersedes earlier conflicting operational assignments.
 
 **GG-ARCH-2.3 · effective 2026-12-02 · E0 rule retained** · [Română](ARCHITECTURE.ro.md) · [Agent entry point](../../AGENTS.md) · [Roadmap](ROADMAP.md)
@@ -188,3 +190,43 @@ Maintain the [active baseline index](../source-closure/ACTIVE-BASELINES.json) wi
 ## Permanent material lifecycle and continuity
 
 Apply [GG-STORAGE-LIFECYCLE-R1 and the permanent coordination rules](PUBLICATION-POLICY.md#42-permanent-coordination-and-succession) at each material checkpoint. Preserve active dependency closure, authentic original inputs, source/build evidence and recovery; separate shared inputs, private staging and outputs. No retention operation changes the architecture contract, original-file protection, accepted baselines or EFI/deployment authority.
+
+## 13. Common architecture and USB-first installer — 2026-12-14
+
+<a name="gg-arch-comun-3-0-r2"></a>
+
+**GG-ARCH-COMUN-3.0-R2 — binding permanent owner decision.** Fully supersedes mandate R1 of the same subject, including any requirement to complete MetalPluginName research first. Supplements GG-ARCH-2.3, E0 and GG-PUB-1.0 without removing previous safeguards. Only the owner approves canonical amendments.
+
+### 13.1. Installation before acceleration
+
+Installer USB & Update — Strategy is an active workstream parallel to MBP9,1 and Core2 under the Chief Architect. Immediate objective: bootable USB, installation directly on the target, including an authorized empty drive, without preinstalled Golden or dependency on a second computer via SSH. Reuse HAO/Assembler and Intel Recovery through OpenCore, not a finished-system clone. Minimum gate: USB boot, actual hardware and destination discovery, compatible runtime/Intel foundation, storage, keyboard/mouse, usable video **including unaccelerated video**, installation, Setup Assistant, desktop, restart and independent recovery. Virtual before hardware qualification; separate SOURCE PASS, VM PASS and PHYSICAL PASS.
+
+Full accelerated Metal, advanced OpenGL, Continuity, Apple Watch, AirDrop, Weather and Xcode are supplementary modules, not first-install gates. Reuse compatible qualified modules; do not arbitrarily disable verified features. **MetalPluginName / MetalPluginClassName is deferred research, not an installer blocker or general development prerequisite.** Probe 0 only when justified by a concrete issue, on the relevant platform, read-only. Driver loading does not prove coverage of every native process, OpenGL, MTLCompilerService, WindowServer or GMUX.
+
+Research is permissive for new genuine Intel Macs and Hackintoshes, while operations are strict: no artificial rejection by model/SMBIOS, no spoofing of capabilities or promotion of unqualified profiles. MBP9,1 and Core2 are the first references, not already qualified USB installations.
+
+### 13.2. One engine, destination and interface
+
+One Install/Update/Upgrade/Repair/Recovery engine for USB and assisted installation. Reuse HAO producers, detection, recipe applicability and conflicts; qualify the Assembler successor before replacing the existing builder, no two permanent engines. Separate development/CI, simulator and target: verified artifacts and HAO producers needed for local inputs, without imposing Xcode/CLT or a full development environment on the user.
+
+Distinguish ImageTarget (laboratory), DiskTarget (authorized empty whole drive), authorized partition with its own container, and APFSVolumeTarget (separate Golden volume group in an existing container). Resolve System/Data by authorized APFS volume-group identity, never the first volume with Data or System role or by name alone. Verify store/container/group/roles before writes and finalization. No DiskTarget for partition/group-only authorization, shared-container erase, firmlink traversal into unauthorized volumes, or touching Tahoe/Windows/Linux or other installations. Scope Preboot/Recovery and prove preservation of neighbouring systems.
+
+EFI generation/verification in staging only; application, including on USB, remains with the owner. No automatic EFI/NVRAM writes or unauthorized destructive operations. Read-only preflight: identity, capabilities, space, integrity, dependencies and semantic KC/Preboot/Setup Assistant completeness. Exit 0, file size and presence do not prove completeness. Refuse before writing on nonconformity; propagate mandatory finalization errors without false PASS.
+
+GUI is phase two on the same engine: native Intel interface usable without accelerated Metal, displaying hardware, disks/volumes, existing installations, operation, space, confirmations, progress and result. Qualify initial prototype without writes.
+
+### 13.3. Update and maintenance
+
+The first Update function is Golden-over-Golden preserving Data, accounts, applications, documents and settings. Separate HAO/OCLP/PSP updates from changing the macOS build. Dynamically classify reusable, regenerable, upstream-absorbed, incompatible and withdrawn modules. macOS Upgrade and native OTA have their own gates. Incremental USB update: candidate manifest, staging, verification before promotion, recoverable active candidate, no unnecessary reformatting or automatic EFI rewrite.
+
+Verify interruption, insufficient space, same-size corruption, symlinks and repeated application. Coherently reconcile System/Data, Preboot, Cryptex, KCs, runtime and dependencies before first normal boot. A System snapshot alone does not guarantee complete rollback; demonstrate resume, rollback and recovery including Data migration. Do not promote kits, proposals or simulations to physical installations.
+
+### 13.4. Common architecture, originals and security
+
+HAO remains the common foundation; OCLP, PSP and their original payloads are immutable. Original Apple components are protected inputs; prefer solutions without changing them. Inventory existing approved interventions and reevaluate at final stabilization for minimal maintenance; preserve until qualified replacement. Historical exceptions do not authorize new ones. If original HAO requires Cryptex and no feasible alternative exists, use its reproducible producer. For unavoidable additional interventions compare HAO/Cryptex by coverage, performance, security, update and recovery within §11 and separate approval boundaries. No manual post-build cache editing as a production mechanism.
+
+Identity and libhao remain HAO-process entry points. HAO companions/recipes and a separate driver package are evidence-gated options; moving native guards and redirecting out-of-cache callers require demonstration. New kexts only with justification and separate qualification, no preventive generalized memory-patching mechanism or expanded security policy. Do not relax AOT admission or authentication protections for compatibility. Common source where mechanisms are identical, separate artifacts and tests for Penryn/Ivy Bridge, Intel/Kepler/GMUX. No automatic binary import across profiles. Detect actual capabilities and ABI/build/donor/CPU/GPU/firmware contracts. Preserve integrity, provenance and ABI; UUIDs/hashes identify artifacts, not permanently pin a machine, and path and root ownership alone are insufficient trust.
+
+### 13.5. Mandatory coordination
+
+Apply [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.md#gg-gov-installer-usb-r1), [installer strategy](../installer/README.md) and [handover](HANDOVER.md). Installer USB consumes incremental platform profiles, minimum dependencies, supplementary modules, sources/producers, integrity contracts, evidence and recovery through the Chief Architect. Do not duplicate HAO or completed research. No new physical/EFI/deletion authorization and no newly qualified feature claimed by this rule.

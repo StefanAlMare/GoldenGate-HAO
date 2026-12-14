@@ -1,8 +1,10 @@
 # Contributing to Golden Gate — HAO
 
+> **Binding canonical rule — 2026-12-14:** [GG-ARCH-COMUN-3.0-R2](golden-gate/governance/ARCHITECTURE.md#gg-arch-comun-3-0-r2) and [GG-GOV-INSTALLER-USB-R1](golden-gate/governance/PUBLICATION-POLICY.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy is active under the Chief Architect, without Work/Codex. Direct installation with usable video, including unaccelerated video, precedes MetalPluginName research. R2 supersedes R1; GG-ARCH-2.3, E0 and GG-PUB-1.0 remain binding.
+
 [Română](CONTRIBUTING.ro.md)
 
-**Read first:** [AGENTS.md](AGENTS.md), [GG-ARCH-2.2](golden-gate/governance/ARCHITECTURE.md) and the [roadmap](golden-gate/governance/ROADMAP.md) from the current default branch. These owner-approved project rules govern our adaptation, including HAO-only compatibility changes, immutable original OCLP inputs, no automatic EFI writes, authorized target-only operations, and independent validation. Follow the [checkpoint protocol](golden-gate/governance/HANDOVER.md) and maintain bilingual project documentation.
+**Read first:** [AGENTS.md](AGENTS.md), [GG-ARCH-2.3](golden-gate/governance/ARCHITECTURE.md) and the [roadmap](golden-gate/governance/ROADMAP.md) from the current default branch. These owner-approved project rules govern our adaptation, including compatibility through HAO and OpenCore/EFI under the contract, immutable original OCLP inputs, no automatic EFI writes, authorized target-only operations, and independent validation. Follow the [checkpoint protocol](golden-gate/governance/HANDOVER.md) and maintain bilingual project documentation.
 
 **Mandatory development rule:** dynamically discover and reconcile the authorized target and versions. Do not use historical UID/GID, UUID, hashes or revisions as permanent blockers. Reuse evidence and test proportionately to risk; keep safe independent work moving. Preserve actual authorization, integrity and compatibility checks under the contract.
 

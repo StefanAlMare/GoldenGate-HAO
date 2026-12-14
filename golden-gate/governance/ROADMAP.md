@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Roadmap and evidence gates
 
+> **Binding canonical rule — 2026-12-14:** [GG-ARCH-COMUN-3.0-R2](ARCHITECTURE.md#gg-arch-comun-3-0-r2) and [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy is active under the Chief Architect, without Work/Codex. Direct installation with usable video, including unaccelerated video, precedes MetalPluginName research. R2 supersedes R1; GG-ARCH-2.3, E0 and GG-PUB-1.0 remain binding.
+
 > **Binding operational addendum — GG-PUB-1.0 (2026-12-11):** apply the [publication policy](PUBLICATION-POLICY.md) and its persistent publication state before every handover or publication. The Chief Architect directs architecture and routing, independently audits technical publication, and writes, designs, publishes and verifies the exact owner-approved EN/RO homepage update. Current Golden publishes technical materials and is the sole role authorized to direct Work. Only the designated sender forwards a batch. This decision supersedes earlier conflicting operational assignments.
 
 [Română](ROADMAP.ro.md) · [GG-ARCH-2.3](ARCHITECTURE.md) · [Agent instructions](../../AGENTS.md)
@@ -89,3 +91,7 @@ Core 2: physical boot confirmed, common Penryn profile; peripheral, native JIT, 
 **11 December — source closure, not installer admission:** [ORIENT min/fam replay](../source-closure/recovery-20261210/orient-replay/REPLAY-AUDIT.json) verifies exact historical definitions. [Swift Build and NTFS audit](../source-closure/recovery-20261210/MBP91-SWIFTBUILD-NTFS-CONTRACT-AUDIT.json) reuses already published receipts and sources. Remaining installed source-to-binary proof, rollback and physical qualification gates stay open.
 
 **11 December — Core 2 R4 receipt recovery:** [Reviewed sources and original receipts](../core2/archive/source-review/R4-recovery-20261211/README.md). GG-C2-70 PASS, 71 14/0, 14 ordered C2-L1 patches and build log, PCQ/Xgc link flags, original Swift lock/build log and Xcode matrices recovered. AppKit xcodebuild final 3/0; SwiftPM xcodebuild rc74 open. GG-C2-68 aborted with no results; rollback never executed. No new physical or installer/update qualification.
+
+## 2026-12-14 — Active USB installer, minimum gate before acceleration
+
+Apply [GG-ARCH-COMUN-3.0-R2](ARCHITECTURE.md#gg-arch-comun-3-0-r2) and [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.md#gg-gov-installer-usb-r1). Product order, with parallel work permitted: 1) direct USB install, boot, usable video even unaccelerated, input, Setup Assistant, desktop/restart and recovery; 2) GUI over the engine; 3) supplementary hardware modules; 4) Golden-over-Golden preserving Data; 5) macOS upgrade; 6) maintenance/Repair/Recovery and separately qualified OTA. Virtual before hardware qualification. No technical gate closes through this strategy decision; retain GG-I01–I10 and historical evidence. MetalPluginName does not block the first phase. Installer USB & Update — Strategy owns this active workstream under the Chief Architect, without Work/Codex.

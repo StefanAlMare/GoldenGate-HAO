@@ -405,6 +405,44 @@
         "public_commit",
         "explicit_gaps"
       ]
+    },
+    "installer_usb": {
+      "status": "ACTIVE",
+      "conversation": "Installer USB & Update — Strategy",
+      "coordinator": "CHIEF_ARCHITECT",
+      "mandate": "GG-GOV-INSTALLER-USB-R1",
+      "architecture": "GG-ARCH-COMUN-3.0-R2",
+      "work_or_codex": false,
+      "priority": "DIRECT_TARGET_USB_INSTALL_WITH_USABLE_VIDEO_ACCELERATION_OPTIONAL",
+      "metalpluginname": "DEFERRED_RESEARCH_NOT_BLOCKER",
+      "route": [
+        "INSTALLER_USB",
+        "CHIEF_ARCHITECT",
+        "OWNER",
+        "CLAUDE"
+      ],
+      "technical_return": [
+        "CLAUDE",
+        "OWNER",
+        "CHIEF_ARCHITECT",
+        "INSTALLER_USB"
+      ],
+      "technical_publisher": "CURRENT_GOLDEN",
+      "retention": "CURENT_CODEX",
+      "physical_efi_destructive_approval": "OWNER"
+    },
+    "chief_architect": {
+      "role": "INSTALLER_MBP91",
+      "workstreams": [
+        "INSTALLER_MBP91",
+        "INSTALLER_CORE2",
+        "INSTALLER_USB"
+      ],
+      "mandatory_external_review_before_every_claude_handover": true,
+      "monitoring_read_only": true,
+      "canonical_governance_maintenance": "EXPLICIT_OWNER_APPROVED_SEPARATE_TRANSACTION",
+      "policy_section": "PUBLICATION-POLICY.md#gg-gov-installer-usb-r1",
+      "architecture_section": "ARCHITECTURE.md#gg-arch-comun-3-0-r2"
     }
   },
   "policy_amendments": [
@@ -438,6 +476,15 @@
       "status": "VERIFIED_EXACT_BILINGUAL_AMENDMENT",
       "approved_commit": "d0c5569eabf60805bc281a8b9992e7f1f67ed80f",
       "receipt": "receipts/GG-HOMEPAGE-R1-VISUAL.json"
+    },
+    {
+      "id": "GG-GOV-INSTALLER-USB-20261214-R1",
+      "scope": "Permanent bilingual Chief Architect duties, third active USB workstream, USB-first minimum gate, R2 supersedes R1",
+      "authorized_by": "OWNER",
+      "designated_sender": "CHIEF_ARCHITECT",
+      "status": "OWNER_AUTHORIZED_GOVERNANCE_TRANSACTION",
+      "base_commit": "f649028af35d7baeb957ad59f7a501f51887e5b5",
+      "receipt": "receipts/GG-GOV-INSTALLER-USB-20261214-R1.json"
     }
   ]
 }

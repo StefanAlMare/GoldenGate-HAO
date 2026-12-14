@@ -1,5 +1,7 @@
 # Universal Intel installer — project direction
 
+> **Binding canonical rule — 2026-12-14:** [GG-ARCH-COMUN-3.0-R2](../governance/ARCHITECTURE.md#gg-arch-comun-3-0-r2) and [GG-GOV-INSTALLER-USB-R1](../governance/PUBLICATION-POLICY.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy is active under the Chief Architect, without Work/Codex. Direct installation with usable video, including unaccelerated video, precedes MetalPluginName research. R2 supersedes R1; GG-ARCH-2.3, E0 and GG-PUB-1.0 remain binding.
+
 [Step-by-step build](../BUILD-GUIDE.md) — sources, requirements, commands, outputs and limits.
 
 
@@ -37,3 +39,7 @@ The acceptance gates are the [canonical roadmap](../governance/ROADMAP.md). No d
 The [hardware source package catalog](../hardware-profiles/packages/README.md) provides separate MBP9,1 and Core 2 profiles with CPU/GPU, platform, connectivity, audio, USB, storage and toolchain modules. Use the [structured index](../hardware-profiles/packages/PACKAGES.json) as input to common-engine qualification. Reconcile source closure, actual ABI, dependencies and conflicts before assembly; do not combine incompatible runtime/provider variants. These source packages are not qualified binary installers.
 
 [Technical reproduction routes and platform gaps](../source-closure/FUNCTIONAL-REPRODUCTION.md).
+
+## Active development contract
+
+Reuse Assembler/HAO for DiskTarget, ImageTarget, authorized partition destination and APFSVolumeTarget. Associate System/Data with the authorized group, not first Data/System. Fail-closed preflight and mandatory finalization errors, no unauthorized EFI/NVRAM writes; semantic KC/Setup Assistant qualification and recovery. Golden-over-Golden preserving Data is the first Update function; Upgrade and OTA are distinct. Qualify virtually on disposable images before hardware. Return deltas, sources, tests, blockers and next executable action to the Chief Architect; no direct Claude mandates or Work/Codex. Platform modules are supplied through the Chief Architect; technical publication Current Golden, retention Curent Codex. Do not claim a qualified universal installer without evidence.

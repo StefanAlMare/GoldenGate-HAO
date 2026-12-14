@@ -1,5 +1,7 @@
 # Golden Gate — HAO | Șablon checkpoint / handover
 
+> **Regulă canonică obligatorie — 14.12.2026:** [GG-ARCH-COMUN-3.0-R2](ARCHITECTURE.ro.md#gg-arch-comun-3-0-r2) și [GG-GOV-INSTALLER-USB-R1](PUBLICATION-POLICY.ro.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy este direcție activă sub proiectantul șef, fără Work/Codex. Instalarea directă cu imagine utilizabilă, inclusiv neaccelerată, precedă cercetarea MetalPluginName. R2 înlocuiește R1; GG-ARCH-2.3, E0 și GG-PUB-1.0 rămân obligatorii.
+
 > **Addendum operațional obligatoriu — GG-PUB-1.0 (11.12.2026):** aplică [politica publicării](PUBLICATION-POLICY.ro.md) și starea persistentă înaintea fiecărui handover sau publicări. Proiectantul șef conduce arhitectura și rutarea, auditează independent publicarea tehnică și redactează, proiectează, publică și verifică modificarea exactă EN/RO a homepage-ului, cu aprobarea proprietarului. Current Golden publică materialele tehnice și este singurul rol autorizat să coordoneze Work. Numai expeditorul desemnat transmite batch-ul. Decizia prevalează asupra atribuirilor operaționale anterioare.
 
 [English](HANDOVER.md) · [Arhitectură](ARCHITECTURE.ro.md) · [Foaie de parcurs](ROADMAP.ro.md)
@@ -113,3 +115,12 @@ Aplică regula permanentă din 10 decembrie din [Arhitectură](ARCHITECTURE.ro.m
 ## Delta funcțională obligatorie la fiecare handover Installer (11 decembrie 2026)
 
 Completează acest handover existent, fără ritual suplimentar. Pentru fiecare rețetă/purtător activ schimbat: revizia efectivă veche/nouă și readback instalat, sursa/delta ordonată și dependențele sau derivarea legală, compilator/SDK/comandă/rezultat, dovezi funcționale/de regresie delimitate și limite, integrare și revenire. Referă dovezile PASS neschimbate; listează separat candidații retrași/înlocuiți și schimbările instalate necalificate. Current Golden reconciliază imediat [ACTIVE-BASELINES](../source-closure/ACTIVE-BASELINES.json), SOURCE-CLOSURE și instrucțiunile publice de construire/utilizare afectate, verificând commitul. Avansează referința acceptată doar după calificare. Nu recolta originale istorice decât dacă sunt necesare unui producător activ.
+
+## Protocol batch și câmpuri obligatorii — toate direcțiile
+
+Contractul curent: GG-ARCH-2.3 + GG-ARCH-COMUN-3.0-R2 + GG-PUB-1.0, commitul actual al ramurii implicite. Înaintea mandatului Claude: checkpointuri externe efectiv citite, revizii verificate, lacune de acces, decizii și probe de acceptanță. Direcție MBP9,1/Core2/Installer USB; dependențe minime de boot vs module suplimentare; circuit și autorizare explicită, dovezi și retenție.
+
+- LOCATE FIRST: Reader/MCP imediat; dacă indisponibil, traversare directă Google Drive ChatGPT Project Bridge/<categorie>/<data>/<batch> dacă există acces autorizat. Elimină numai prefixul ChatGPT-Live/. Identifică nume, BYTES și SHA-256 disponibil; search gol nu dovedește lipsa.
+- LOCATE RETRY: aceeași traversare/relistare la 30 s, maximum 900 s; search global doar fallback. Dacă mediul nu permite retry-ul, declară limita reală; nu pretinde așteptare în fundal. La oprire indică exact eșecul.
+- ANALYZE AT SOURCE: list/find/member-info/chunk/range/read, numai fragmente necesare și membrii ZIP la sursă. FULL TRANSFER doar când analiza formatului la sursă nu este posibilă, cu justificare. READ CONTENT, NOT METADATA: citește conținutul relevant înaintea răspunsului; separă digestul declarat de recalcularea efectivă.
+- Respectă NU TRANSMITE CĂTRE CURRENT GOLDEN. Publică numai proiecții eligibile autorizate; niciun export brut privat.
