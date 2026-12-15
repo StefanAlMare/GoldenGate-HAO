@@ -1,0 +1,712 @@
+diff -ru a/include/hao/runtime.h b/include/hao/runtime.h
+--- a/include/hao/runtime.h
++++ b/include/hao/runtime.h
+@@ -641,6 +641,9 @@
+ bool hao_guest_vm_guarded(uint64_t a, uint64_t n, int prot, bool map);
+ void *hao_wx_begin(void *x, size_t n, hao_wx_win *win);
+ void hao_wx_end(hao_wx_win *win, size_t written);
++/* Before hao_wx_end: do the n bytes at x, just written through win, read the same through the executable
++ * mapping? A writer publishes nothing of a write that does not, and writes nothing more there (jit.c, W^X). */
++__attribute__((visibility("hidden"))) bool hao_wx_same(const hao_wx_win *win, const void *x, size_t n);
+ bool hao_wx_write(void *x, const void *src, size_t n);
+ /* A fork child that could not take its executable memory again (an Intel Mac): nothing written before
+  * the fork runs; guest code is interpreted. hao_wx_stub_follow runs an entry stub there (the fault handler) */
+diff -ru a/src/jit.c b/src/jit.c
+--- a/src/jit.c
++++ b/src/jit.c
+@@ -300,10 +300,25 @@
+ /* ------------------------------------------------------- code cache
+  * All of these need jit_lock (and so hao_crit). */
+ 
++static bool wx_split_at(uintptr_t a);
++
++/* cache_ptr past the code cache's refused pages (wx_split_at: a write there did not read back
++ * through the executable mapping): nothing more is written on them */
++static void cache_skip_refused(void)
++{
++    for (;;) {
++        uintptr_t p = ((uintptr_t)cache_ptr + 15) & ~(uintptr_t)15;
++        if (p >= (uintptr_t)cache_end || !wx_split_at(p)) return;
++        cache_ptr = (uint8_t *)((p | 4095) + 1);
++        if (cache_ptr > cache_end) cache_ptr = cache_end;
++    }
++}
++
+ /* n bytes, 16-aligned, or NULL if the code space cannot hold them */
+ static uint8_t *cache_space(size_t n)
+ {
+     if (hao_crit_depth() <= 0) { hao_diag_prefix(HAO_DIAG); fprintf(HAO_DIAG, "cache_alloc outside a hao critical section\n"); abort(); }
++    cache_skip_refused();
+     uint8_t *p = (uint8_t *)(((uintptr_t)cache_ptr + 15) & ~(uintptr_t)15);
+     if (p > cache_end || (size_t)(cache_end - p) < n) return NULL;
+     return p;
+@@ -318,10 +333,24 @@
+     return p;
+ }
+ 
++/* n bytes in whole pages of their own (page aligned; the rest of the last page stays unused), or NULL:
++ * an AOT blob, each of whose pages is written once, whole (no JIT block shares one; GG-ISS-080) */
++static void *cache_alloc_pages(size_t n)
++{
++    if (hao_crit_depth() <= 0) { hao_diag_prefix(HAO_DIAG); fprintf(HAO_DIAG, "cache_alloc outside a hao critical section\n"); abort(); }
++    cache_skip_refused();
++    uint8_t *p = (uint8_t *)(((uintptr_t)cache_ptr + 4095) & ~(uintptr_t)4095);
++    size_t m = (n + 4095) & ~(size_t)4095;
++    if (m < n || p > cache_end || (size_t)(cache_end - p) < m) return NULL;
++    cache_ptr = p + m;
++    return p;
++}
++
+ /* Where the next block goes, or NULL if fewer than MAX_BLOCK_BYTES remain.
+  * The block may use all the remaining space; block_commit claims it. */
+ static uint8_t *block_open(size_t *avail)
+ {
++    cache_skip_refused();
+     uint8_t *p = (uint8_t *)(((uintptr_t)cache_ptr + 15) & ~(uintptr_t)15);
+     if (p > cache_end || (size_t)(cache_end - p) < MAX_BLOCK_BYTES) return NULL;
+     *avail = (size_t)(cache_end - p);
+@@ -386,7 +415,23 @@
+  * containment.vm.cow-defeatured: WebKit's content processes) may not take a
+  * memory entry of its private memory: xnu answers with a fatal EXC_GUARD
+  * (GUARD_EXC_COW_DEFEATURED_EXTRACT_DENIED), not an error. There every region
+- * is refused before the memory entry is asked for. */
++ * is refused before the memory entry is asked for.
++ *
++ * Read back. Each write is compared, through the executable mapping, with
++ * what it wrote, before hao_wx_end and before anything it wrote is
++ * published (hao_wx_same; only bytes just written are read, so no page is
++ * faulted in that nothing has written). On a MacBookPro9,1 (macOS 26, an
++ * Intel kernel) findmylocateagent faulted in translated code 20 times, 15
++ * of them on bytes hao had written that its executable mapping did not
++ * show: zeros from a page boundary on, the page's other blocks there
++ * (GG-ISS-080). A refused write publishes nothing of what it wrote and
++ * nothing more is written on its pages: a JIT burst is made again past them
++ * (cache_skip_refused), an AOT block of a lazy blob runs from the JIT, a
++ * chain stays unchained, an island entry keeps the NX-fault path, a thunk
++ * page is not handed out. Each refusal counts (wx_refused in the stats) and
++ * the first is logged (hao_refusal_record kind=wx, after jit_lock). The code
++ * cache's refused pages are kept (WX_SPLIT_MAX; past that the cache is
++ * taken as full). */
+ #define WX_PAGE 4096u
+ #define WX_REGIONS 8192
+ typedef struct { uintptr_t x, size; mach_port_t entry; } wx_region;
+@@ -577,15 +622,16 @@
+     win->map = 0;
+ }
+ 
+-/* n bytes of src to executable memory at x; false when frozen */
++/* n bytes of src to executable memory at x; false when frozen or when they do not read back (hao_wx_same) */
+ bool hao_wx_write(void *x, const void *src, size_t n)
+ {
+     hao_wx_win win;
+     void *w = hao_wx_begin(x, n, &win);
+     if (!w) return false;
+     memcpy(w, src, n);
++    bool same = hao_wx_same(&win, x, n);
+     hao_wx_end(&win, n);
+-    return true;
++    return same;
+ }
+ 
+ /* fork child: the memory entries were not inherited (another thread's write mapping was not either).
+@@ -696,7 +742,7 @@
+ }
+ 
+ /* Warnings are noted under the lock and printed after it (no I/O inside). */
+-enum { WARN_FULL = 1, WARN_OVERFLOW = 2, WARN_SIGS = 4, WARN_RMAP = 8 };
++enum { WARN_FULL = 1, WARN_OVERFLOW = 2, WARN_SIGS = 4, WARN_RMAP = 8, WARN_WX = 16 };
+ static int warn_pending, warn_done;
+ 
+ static void cache_exhausted(void)
+@@ -705,6 +751,56 @@
+     __atomic_fetch_or(&warn_pending, WARN_FULL, __ATOMIC_RELAXED);
+ }
+ 
++/* W^X read back (see W^X). Writers hold different locks: the set is lock-free. */
++#define WX_SPLIT_MAX 64
++static uintptr_t wx_split_pg[WX_SPLIT_MAX];   /* code cache pages a write was refused on; 0: being written */
++static uint32_t wx_split_n;                    /* slots claimed (may pass WX_SPLIT_MAX: those were not kept) */
++static uint64_t st_wx_refused;
++#ifdef HAO_TEST_SWITCHES
++static unsigned wx_refuse_every;               /* HAO_WX_REFUSE=N (tests): every Nth read back is refused */
++static unsigned wx_refuse_n;
++#endif
++
++static bool wx_split_at(uintptr_t a)
++{
++    uint32_t n = __atomic_load_n(&wx_split_n, __ATOMIC_ACQUIRE);
++    if (!n) return false;
++    if (n > WX_SPLIT_MAX) n = WX_SPLIT_MAX;
++    uintptr_t pg = a & ~(uintptr_t)(WX_PAGE - 1);
++    for (uint32_t i = 0; i < n; i++)
++        if (__atomic_load_n(&wx_split_pg[i], __ATOMIC_ACQUIRE) == pg) return true;
++    return false;
++}
++
++/* Do the n bytes at x, just written through win, read the same through the executable mapping? (Not exported.) */
++__attribute__((visibility("hidden"))) bool hao_wx_same(const hao_wx_win *win, const void *x, size_t n)
++{
++    uintptr_t a = (uintptr_t)x, lo = win->x & ~(uintptr_t)(WX_PAGE - 1);
++    bool same = !n || !memcmp(x, (const void *)(win->map + (a - lo)), n);
++#ifdef HAO_TEST_SWITCHES
++    if (same && n && wx_refuse_every && __atomic_add_fetch(&wx_refuse_n, 1, __ATOMIC_RELAXED) % wx_refuse_every == 0) same = false;
++#endif
++    if (same) return true;
++    __atomic_fetch_add(&st_wx_refused, 1, __ATOMIC_RELAXED);
++    __atomic_fetch_or(&warn_pending, WARN_WX, __ATOMIC_RELAXED);
++    return false;
++}
++
++/* A write to the code cache at [a, a+n) was refused: nothing more is written on its pages. With no room
++ * left to keep them, nothing more is written in the cache at all (new blocks are interpreted). */
++static void cache_refused(const void *a, size_t n)
++{
++    bool kept = true;
++    uintptr_t b = (uintptr_t)a;
++    for (uintptr_t pg = b & ~(uintptr_t)(WX_PAGE - 1); pg < b + n; pg += WX_PAGE) {
++        if (wx_split_at(pg)) continue;
++        uint32_t i = __atomic_fetch_add(&wx_split_n, 1, __ATOMIC_ACQ_REL);
++        if (i < WX_SPLIT_MAX) __atomic_store_n(&wx_split_pg[i], pg, __ATOMIC_RELEASE);
++        else kept = false;
++    }
++    if (!kept) cache_exhausted();
++}
++
+ static void jit_warn(void)
+ {
+     int w = __atomic_exchange_n(&warn_pending, 0, __ATOMIC_ACQ_REL);
+@@ -718,6 +814,9 @@
+     if (w & WARN_OVERFLOW) { hao_diag_prefix(f); fprintf(f, "a block's translation overflowed: it runs in the interpreter\n"); }
+     if (w & WARN_SIGS) { hao_diag_prefix(f); fprintf(f, "signature thunk area full: typed callbacks get no new signature thunks (signatures go to the callback path)\n"); }
+     if (w & WARN_RMAP) { hao_diag_prefix(f); fprintf(f, "translated-block map incomplete: a signal in a later block reports its block's start, not the exact instruction\n"); }
++    if (w & WARN_WX)   /* GG-ISS-080 */
++        hao_refusal_record("wx", "read-back", "bytes written to executable memory did not read back through the executable mapping: "
++                           "that write was not run (the code was made elsewhere or interpreted)");
+ }
+ 
+ /* Blocks by code address, for hao_jit_locate. The code cache is carved
+@@ -5597,7 +5696,10 @@
+         /* fill and claim the slot before publishing it (see jit_lock) */
+         uint8_t *slot = cache_alloc(16);
+         if (!slot) { cache_exhausted(); return NULL; }
+-        if (!hao_wx_write(slot, &im->base, 8)) return NULL;   /* frozen: interpreted */
++        if (!hao_wx_write(slot, &im->base, 8)) {   /* frozen, or refused: interpreted */
++            if (!wx_frozen) cache_refused(slot, 8);
++            return NULL;
++        }
+         __atomic_store_n(&im->jit_slot, slot, __ATOMIC_RELEASE);
+     }
+     size_t avail;
+@@ -5653,7 +5755,13 @@
+         memcpy(w + (site - (uintptr_t)start), &rel, 4);
+         st_links++;
+     }
+-    hao_wx_end(&win, made ? (size_t)(cache_ptr - start) : 0);
++    size_t wrote = made ? (size_t)(cache_ptr - start) : 0;
++    bool same = hao_wx_same(&win, start, wrote);
++    hao_wx_end(&win, wrote);
++    if (!same) {   /* none of the burst runs: made again past its pages when next needed */
++        cache_refused(start, wrote);
++        return NULL;
++    }
+     /* published only now: no write view of their code is left */
+     return burst_publish(made_blk, made);
+ }
+@@ -6281,17 +6389,19 @@
+     hao_crit_enter();
+     pthread_mutex_lock(&jit_lock);
+     uint8_t *code = NULL;
+-    if (!wx_frozen && !__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE) && table_room(nb)) code = cache_alloc((size_t)cs);
+-    if (code) {
+-        for (uint64_t off = 0; off < cs;) {   /* a slot of the write window at a time */
+-            uint64_t len = cs - off < (2u << 20) ? cs - off : (2u << 20);
+-            hao_wx_win win;
+-            uint8_t *w = hao_wx_begin(code + off, (size_t)len, &win);   /* not frozen: not NULL */
+-            memcpy(w, v->code + off, (size_t)len);
+-            if (!off) memcpy(w, &im->base, 8);   /* the base slot */
+-            hao_wx_end(&win, (size_t)len);
+-            off += len;
+-        }
++    bool same = true;
++    if (!wx_frozen && !__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE) && table_room(nb)) code = cache_alloc_pages((size_t)cs);
++    for (uint64_t off = 0; code && off < cs && same;) {   /* a slot of the write window at a time */
++        uint64_t len = cs - off < (2u << 20) ? cs - off : (2u << 20);
++        hao_wx_win win;
++        uint8_t *w = hao_wx_begin(code + off, (size_t)len, &win);   /* not frozen: not NULL */
++        memcpy(w, v->code + off, (size_t)len);
++        if (!off) memcpy(w, &im->base, 8);   /* the base slot */
++        same = hao_wx_same(&win, code + off, (size_t)len);
++        hao_wx_end(&win, (size_t)len);
++        off += len;
++    }
++    if (code && same) {
+         __atomic_store_n(&im->jit_slot, code, __ATOMIC_RELEASE);
+         /* the profile before any block is visible: a block run and faulted in
+          * before it was published would be re-emitted under the JIT's */
+@@ -6307,7 +6417,8 @@
+     free(order);
+     if (__atomic_load_n(&warn_pending, __ATOMIC_RELAXED)) jit_warn();
+     if (!code) snprintf(why, n, "needs %llu KB and %u table entries, code cache has %zu KB free", (unsigned long long)(cs >> 10), nb, avail >> 10);
+-    return code != NULL;
++    else if (!same) snprintf(why, n, "its code did not read back through the executable mapping (not run)");
++    return code && same;
+ }
+ 
+ /* Lazy install. Copying a whole blob in costs about twice the file however
+@@ -6322,18 +6433,31 @@
+  * unchained form), and the dispatcher chains it once the target is in, as
+  * for JIT blocks. hao_jit_locate finds a copied block through its record
+  * (the reverse map is append-only by address). Writers hold jit_lock;
+- * hao_jit_locate reads the records without it. */
++ * hao_jit_locate reads the records without it.
++ *
++ * Pages, not blocks, are what is copied in (lazy_write): the blob has whole
++ * pages of its own, each written once, whole, and read back through the
++ * executable mapping before any block on it is entered; a block is entered
++ * once all its pages are in. Only a chain's aligned 4-byte store
++ * (aot_lazy_chain) writes a page again. On the MacBookPro9,1 a later write
++ * into a page that had already run did not always reach the executable
++ * mapping (GG-ISS-080: findmylocateagent ran into zeros from a page
++ * boundary on, inside a block whose start was there). */
+ typedef struct {
+     hao_image *im;
+-    uint8_t *dst;              /* the blob's reserved place in the code cache */
++    uint8_t *dst;              /* the blob's reserved place in the code cache: whole pages of its own */
+     uint64_t cs;
+     const uint8_t *file;       /* the mapped file, kept */
+     uint64_t file_size;
+     hao_aot_view v;
+-    uint32_t nb, nl;
++    uint32_t nb, nl, np;
+     uint32_t *by_guest;        /* block indices by guest_off */
+     uint8_t *filled;           /* per block: copied in (atomic: hao_jit_locate reads it) */
++    uint8_t *page;             /* per page of the blob: LZ_EMPTY, LZ_DONE or LZ_SPLIT (jit_lock) */
+ } aot_lazy;
++/* A page of a lazy blob: not written; written and read back; or refused (hao_wx_same): never written
++ * again, its blocks run from the JIT */
++enum { LZ_EMPTY, LZ_DONE, LZ_SPLIT };
+ #define AOT_LAZY_MAX 4096
+ static aot_lazy *lazy_recs[AOT_LAZY_MAX];
+ static uint32_t lazy_n;        /* published with release */
+@@ -6346,9 +6470,12 @@
+     return x < y ? -1 : x > y;
+ }
+ 
+-/* A lazy install's memory: the index, the fill bytes and the table entries
+- * its blocks will take (the code copied in grows with use, as the JIT's). */
+-static uint64_t aot_lazy_cost(uint32_t nb) { return (uint64_t)nb * (sizeof(uint32_t) + 1 + sizeof(tentry)); }
++/* A lazy install's memory: the index, the fill bytes, the page states and the table
++ * entries its blocks will take (the code copied in grows with use, as the JIT's). */
++static uint64_t aot_lazy_cost(uint32_t nb, uint64_t cs)
++{
++    return (uint64_t)nb * (sizeof(uint32_t) + 1 + sizeof(tentry)) + (cs + WX_PAGE - 1) / WX_PAGE;
++}
+ 
+ /* Can v be installed lazily: blocks start past the base slot, links are in
+  * site order, each link's site and target lie in the blob. */
+@@ -6366,42 +6493,52 @@
+ }
+ 
+ /* Reserve and record. Called with the file mapped; on success the mapping
+- * belongs to the record. */
++ * belongs to the record. Page 0, which holds the base slot that the JIT's
++ * blocks of im use from now on, is written at once. */
++static bool lazy_write(aot_lazy *z, uint32_t p0, uint32_t p1);
+ static bool aot_lazy_install(hao_image *im, const hao_aot_view *v, const uint8_t *file, uint64_t file_size, char *why, size_t n)
+ {
+     uint32_t nb = v->hdr->nblocks;
++    uint32_t np = (uint32_t)((v->hdr->code_size + WX_PAGE - 1) / WX_PAGE);
+     aot_lazy *z = calloc(1, sizeof *z);
+     uint32_t *by = malloc((size_t)nb * sizeof *by);
+-    uint8_t *filled = calloc(nb, 1);
+-    if (!z || !by || !filled) { free(z); free(by); free(filled); snprintf(why, n, "out of memory for its index"); return false; }
++    uint8_t *filled = calloc(nb, 1), *page = calloc(np, 1);
++    if (!z || !by || !filled || !page) {
++        free(z); free(by); free(filled); free(page);
++        snprintf(why, n, "out of memory for its index");
++        return false;
++    }
+     for (uint32_t k = 0; k < nb; k++) by[k] = k;
+     qsort_r(by, nb, sizeof *by, (void *)v->ents, aot_cmp_guest);
+-    *z = (aot_lazy){im, NULL, v->hdr->code_size, file, file_size, *v, nb, v->hdr->nlinks, by, filled};
+-    bool ok = false;
++    *z = (aot_lazy){im, NULL, v->hdr->code_size, file, file_size, *v, nb, v->hdr->nlinks, np, by, filled, page};
++    bool ok = false, refused = false;
+     size_t avail = 0;
+     hao_crit_enter();
+     pthread_mutex_lock(&jit_lock);
+     uint32_t i = lazy_n;
+     uint8_t *code = NULL;
+-    if (i < AOT_LAZY_MAX && !wx_frozen && !__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE)) code = cache_alloc((size_t)z->cs);
++    if (i < AOT_LAZY_MAX && !wx_frozen && !__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE)) code = cache_alloc_pages((size_t)z->cs);
+     if (code) {
+-        hao_wx_write(code, &im->base, 8);  /* the base slot (not frozen) */
+         z->dst = code;
+-        __atomic_store_n(&im->jit_slot, code, __ATOMIC_RELEASE);
+-        aot_publish(im, code, z->cs, v->hdr->cpu_profile);
+-        lazy_recs[i] = z;
+-        __atomic_store_n(&lazy_n, i + 1, __ATOMIC_RELEASE);
+-        __atomic_store_n(&im->aot_lazy, z, __ATOMIC_RELEASE);
+-        st_aot_lazy_blobs++;
+-        ok = true;
++        if (lazy_write(z, 0, 1) && z->page[0] == LZ_DONE) {   /* not frozen; refused: LZ_SPLIT */
++            __atomic_store_n(&im->jit_slot, code, __ATOMIC_RELEASE);
++            aot_publish(im, code, z->cs, v->hdr->cpu_profile);
++            lazy_recs[i] = z;
++            __atomic_store_n(&lazy_n, i + 1, __ATOMIC_RELEASE);
++            __atomic_store_n(&im->aot_lazy, z, __ATOMIC_RELEASE);
++            st_aot_lazy_blobs++;
++            ok = true;
++        } else
++            refused = true;
+     } else
+         avail = cache_ptr < cache_end ? (size_t)(cache_end - cache_ptr) : 0;
+     pthread_mutex_unlock(&jit_lock);
+     hao_crit_leave();
+     if (!ok) {
+-        if (i >= AOT_LAZY_MAX) snprintf(why, n, "more than %u lazily installed caches", AOT_LAZY_MAX);
++        if (refused) snprintf(why, n, "its first page did not read back through the executable mapping (not run)");
++        else if (i >= AOT_LAZY_MAX) snprintf(why, n, "more than %u lazily installed caches", AOT_LAZY_MAX);
+         else snprintf(why, n, "needs %llu KB of code space, code cache has %zu KB free", (unsigned long long)(z->cs >> 10), avail >> 10);
+-        free(by); free(filled); free(z);
++        free(by); free(filled); free(page); free(z);
+     }
+     return ok;
+ }
+@@ -6444,67 +6581,127 @@
+         if ((uint64_t)z->v.links[k].site + 4 > wend) wend = (uint64_t)z->v.links[k].site + 4;
+     return wend;
+ }
+-/* Whether block J is copied in by the burst that writes [lo, hi) of the blob. */
+-static bool lazy_in_burst(const aot_lazy *z, uint32_t j, uint64_t lo, uint64_t hi)
++static uint32_t lz_page(uint64_t off) { return (uint32_t)(off / WX_PAGE); }
++
++/* The block holding blob offset off: the last that starts at or before it (0 before the first). */
++static uint32_t lazy_block_at(const aot_lazy *z, uint64_t off)
++{
++    uint32_t lo = 0, hi = z->nb;
++    while (hi - lo > 1) {
++        uint32_t m = lo + (hi - lo) / 2;
++        if (z->v.ents[m].code_off <= off) lo = m; else hi = m;
++    }
++    return lo;
++}
++
++/* Whether all the pages of block J's writes (lazy_block) are written; empty pages in [p0, p1) count as
++ * written (lazy_write, about to write them). */
++static bool lazy_ready(const aot_lazy *z, uint32_t j, uint32_t p0, uint32_t p1)
+ {
+     uint32_t a, e, link;
+-    if (z->filled[j] || z->v.ents[j].code_off < lo || z->v.ents[j].code_off >= hi) return false;
+-    return lazy_block(z, j, &a, &e, &link) <= hi;
++    uint64_t wend = lazy_block(z, j, &a, &e, &link);
++    for (uint32_t p = lz_page(a); p <= lz_page(wend - 1); p++)
++        if (z->page[p] != LZ_DONE && !(p >= p0 && p < p1 && z->page[p] == LZ_EMPTY)) return false;
++    return true;
++}
++
++/* Mark copied in, in order, each block with a byte in pages [p0, p1) whose pages are all written. A
++ * block's writes reach at most 3 bytes past its code, so the first that can is the one holding the
++ * byte 3 before. */
++static void lazy_complete(aot_lazy *z, uint32_t p0, uint32_t p1)
++{
++    uint64_t lo = (uint64_t)p0 * WX_PAGE, hi = (uint64_t)p1 * WX_PAGE;
++    for (uint32_t j = lazy_block_at(z, lo >= 3 ? lo - 3 : 0); j < z->nb && z->v.ents[j].code_off < hi; j++)
++        if (!z->filled[j] && lazy_ready(z, j, 0, 0)) {
++            __atomic_store_n(&z->filled[j], 1, __ATOMIC_RELEASE);
++            st_aot_blocks++;
++        }
+ }
++
++/* jit_lock held. Write the empty pages of [p0, p1) of the blob, each whole, through one alias: the
++ * file's bytes, the base slot on page 0, and each link with a byte there cut back to its exit stub
++ * (rel32 0) unless its target's pages are all written once these are, or it is a link to its own
++ * block. A site across two pages is always cut, in each page as it is written: it is not 4-aligned,
++ * so it is never chained in place, and a cut decided once holds for both halves. The pages are read
++ * back through the executable mapping before the alias is closed: then they are written and the
++ * blocks they complete are copied in, or, if any page differs, all of them are refused (LZ_SPLIT)
++ * and none of their blocks is ever entered. False when frozen. */
++static bool lazy_write(aot_lazy *z, uint32_t p0, uint32_t p1)
++{
++    uint64_t lo = (uint64_t)p0 * WX_PAGE, hi = (uint64_t)p1 * WX_PAGE;
++    hao_wx_win win;
++    uint8_t *w = hao_wx_begin(z->dst + lo, (size_t)(hi - lo), &win);
++    if (!w) return false;
++#define LZ_NEW(p) ((p) >= p0 && (p) < p1 && z->page[p] == LZ_EMPTY)
++    uint64_t bytes = 0;
++    for (uint32_t p = p0; p < p1; p++) {
++        if (!LZ_NEW(p)) continue;
++        uint64_t o = (uint64_t)p * WX_PAGE, e = o + WX_PAGE < z->cs ? o + WX_PAGE : z->cs;
++        memcpy(w + (o - lo), z->v.code + o, (size_t)(e - o));
++        if (!p) memcpy(w, &z->im->base, 8);   /* the base slot */
++        bytes += e - o;
++    }
++    uint64_t from = lo >= 3 ? lo - 3 : 0;   /* the first link with a byte at lo or later */
++    uint32_t k = 0, top = z->nl;
++    while (k < top) {
++        uint32_t m = k + (top - k) / 2;
++        if (z->v.links[m].site < from) k = m + 1; else top = m;
++    }
++    for (; k < z->nl && z->v.links[k].site < hi; k++) {
++        const hao_aot_link *l = &z->v.links[k];
++        uint32_t ps = lz_page(l->site), pl = lz_page((uint64_t)l->site + 3);
++        if (!LZ_NEW(ps) && !LZ_NEW(pl)) continue;
++        if (ps == pl && (l->target == lazy_block_at(z, l->site) || lazy_ready(z, l->target, p0, p1))) continue;
++        for (uint64_t s = l->site; s < (uint64_t)l->site + 4; s++)
++            if (LZ_NEW(lz_page(s))) w[s - lo] = 0;
++    }
++    bool same = true;   /* read back: the pages written now only */
++    for (uint32_t p = p0; p < p1 && same; p++) {
++        if (!LZ_NEW(p)) continue;
++        uint64_t o = (uint64_t)p * WX_PAGE, e = o + WX_PAGE < z->cs ? o + WX_PAGE : z->cs;
++        same = hao_wx_same(&win, z->dst + o, (size_t)(e - o));
++    }
++    hao_wx_end(&win, (size_t)(hi - lo));
++    for (uint32_t p = p0; p < p1; p++)
++        if (LZ_NEW(p)) z->page[p] = same ? LZ_DONE : LZ_SPLIT;
++#undef LZ_NEW
++    /* copied in only now: a fork child that sees a block filled gets it whole, its links cut */
++    if (same) lazy_complete(z, p0, p1);
++    st_aot_lazy_bytes += bytes;
++    st_aot_lazy_bursts++;
++    return true;
++}
++
+ /* Each write to executable memory maps and unmaps a write alias (hao_wx_begin,
+  * hao_wx_end): two mach_vm_map calls, slow on an Intel kernel, and a launch
+  * copies in thousands of blocks one by one (most of a cold app launch on a
+- * MacBookPro9,2). So block I is copied in with every block not yet copied
+- * that lies wholly in I's AOT_LAZY_BURST-aligned stretch of the blob, through
+- * one alias. This bounds speculative copying to one stretch beyond the
+- * requested block, without allocating an index. Links between blocks
+- * of one burst stay as the file has them; a link to a block not copied is
+- * cut back to its exit stub. The alias is closed before this returns, so no
+- * code it wrote runs while it is open. jit_lock held. False when frozen. */
++ * MacBookPro9,2). So block I comes in with every page not yet written of
++ * I's AOT_LAZY_BURST-aligned stretch of the blob (and of I's own pages past
++ * it), through one alias (lazy_write). This bounds speculative copying to one
++ * stretch beyond the requested block, without allocating an index. The alias
++ * is closed before this returns, so no code it wrote runs while it is open.
++ * jit_lock held. True when I is copied in; false when frozen, or when a page
++ * of I was refused (I then runs from the JIT). */
+ #define AOT_LAZY_BURST (64u << 10)
+ static bool aot_lazy_fill(aot_lazy *z, uint32_t i)
+ {
+     uint32_t a, e, link;
+     uint64_t wend = lazy_block(z, i, &a, &e, &link);
+-    uint64_t lo = a & ~(uint64_t)(AOT_LAZY_BURST - 1), hi = lo + AOT_LAZY_BURST;
+-    if (hi < wend) hi = wend;
+-    if (hi > z->cs) hi = z->cs;
+-    if (hi < wend) hi = wend;
+-    /* the burst's first block: the first whose code starts at lo or later */
+-    uint32_t j0 = 0, top = z->nb;
+-    while (j0 < top) {
+-        uint32_t m = j0 + (top - j0) / 2;
+-        if (z->v.ents[m].code_off < lo) j0 = m + 1; else top = m;
+-    }
+-    hao_wx_win win;
+-    uint8_t *w = hao_wx_begin(z->dst + lo, hi - lo, &win);
+-    if (!w) return false;
+-    uint32_t n = 0;
+-    uint64_t bytes = 0;
+-    for (uint32_t j = j0; j < z->nb && z->v.ents[j].code_off < hi; j++) {
+-        if (!lazy_in_burst(z, j, lo, hi)) continue;
+-        uint32_t ja, je, jl;
+-        (void)lazy_block(z, j, &ja, &je, &jl);
+-        memcpy(w + (ja - lo), z->v.code + ja, je - ja);
+-        for (uint32_t k = jl; k < z->nl && z->v.links[k].site < je; k++) {
+-            uint32_t t = z->v.links[k].target;
+-            if (t != j && !z->filled[t] && !lazy_in_burst(z, t, lo, hi)) {   /* a link to itself stays */
+-                int32_t unlinked = 0;
+-                memcpy(w + (z->v.links[k].site - lo), &unlinked, 4);
+-            }
+-        }
+-        n++;
+-        bytes += je - ja;
+-    }
+-    hao_wx_end(&win, hi - lo);
+-    /* complete only now: a fork child that sees a block filled gets it with its links cut. Each
+-     * block's membership depends on its own filled flag alone, so marking in order is exact. */
+-    for (uint32_t j = j0; j < z->nb && z->v.ents[j].code_off < hi; j++)
+-        if (lazy_in_burst(z, j, lo, hi)) __atomic_store_n(&z->filled[j], 1, __ATOMIC_RELEASE);
+-    st_aot_blocks += n;
+-    st_aot_lazy_bytes += bytes;
+-    st_aot_lazy_bursts++;
+-    return true;
++    uint32_t pa = lz_page(a), pe = lz_page(wend - 1) + 1;
++    for (uint32_t p = pa; p < pe; p++)
++        if (z->page[p] == LZ_SPLIT) return false;
++    uint32_t p0 = lz_page(a & ~(uint64_t)(AOT_LAZY_BURST - 1)), p1 = p0 + AOT_LAZY_BURST / WX_PAGE;
++    if (p1 > z->np) p1 = z->np;
++    if (p1 < pe) p1 = pe;
++    while (p0 < pa && z->page[p0] != LZ_EMPTY) p0++;   /* the alias spans only as far as there is to write */
++    while (p1 > pe && z->page[p1 - 1] != LZ_EMPTY) p1--;
++    bool any = false;
++    for (uint32_t p = p0; p < p1 && !any; p++) any = z->page[p] == LZ_EMPTY;
++    if (any) {
++        if (!lazy_write(z, p0, p1)) return false;
++    } else
++        lazy_complete(z, pa, pe);
++    return __atomic_load_n(&z->filled[i], __ATOMIC_ACQUIRE);
+ }
+ 
+ /* A cut exit can become ready long after its source burst was copied. On
+@@ -6555,13 +6752,14 @@
+             const hao_aot_link *l = &z->v.links[k];
+             if (l->site < lo || ((base + l->site) & 3)) continue;
+             while (j + 1 < z->nb && z->v.ents[j + 1].code_off <= l->site) j++;
+-            if (!z->filled[j] || !z->filled[l->target]) continue;
++            if (!z->filled[j] || !z->filled[l->target] || wx_split_at(base + l->site)) continue;
+             int32_t *dst = (int32_t *)(void *)(w + l->site - lo);
+             if (__atomic_load_n(dst, __ATOMIC_ACQUIRE)) continue;
+             int32_t rel;
+             memcpy(&rel, z->v.code + l->site, 4);
+             __atomic_store_n(dst, rel, __ATOMIC_RELEASE);
+-            __atomic_fetch_add(&st_links, 1, __ATOMIC_RELAXED);
++            if (hao_wx_same(&win, z->dst + l->site, 4)) __atomic_fetch_add(&st_links, 1, __ATOMIC_RELAXED);
++            else cache_refused(z->dst + l->site, 4);   /* left unchained; its page is not written again */
+         }
+         hao_wx_end(&win, hi - lo);
+     } while (0);
+@@ -6837,7 +7035,7 @@
+         bool lazy = mapped && aot_lazy_ok(&v);
+         /* the memory check, then the install: a cache that does not fit is
+          * not tried from another directory (the next would cost the same) */
+-        if (!aot_fits(lazy ? aot_lazy_cost(nb) : 2 * fsz + fsz / 4, why, sizeof why)) {
++        if (!aot_fits(lazy ? aot_lazy_cost(nb, cs) : 2 * fsz + fsz / 4, why, sizeof why)) {
+             aot_free_all(buf, fsz);
+             __atomic_fetch_add(&st_aot_rejected, 1, __ATOMIC_RELAXED);
+             hao_diag_prefix(HAO_DIAG);
+@@ -7859,6 +8057,12 @@
+ static void jit_init_once(void)
+ {
+     init_estimates();
++#ifdef HAO_TEST_SWITCHES
++    {   /* the refusal paths of the W^X read back, run on purpose (tests/guest/wxrefuse.sh) */
++        const char *r = getenv("HAO_WX_REFUSE");
++        wx_refuse_every = r ? (unsigned)strtoul(r, NULL, 10) : 0;
++    }
++#endif
+     hao_opts_init(NULL);   /* already done by the front ends; host tests call this first */
+     pthread_once(&jit_cpu_once, jit_cpu_init);
+     if (hao_opt.jit_helpers_only) jit_disabled_native = 1;
+@@ -8133,13 +8337,15 @@
+         int32_t rel = (int32_t)((intptr_t)next - (intptr_t)(site + 4));
+         hao_wx_win win;
+         hao_crit_enter();
+-        if (__atomic_load_n((int32_t *)(uintptr_t)site, __ATOMIC_ACQUIRE) != rel &&
++        if (__atomic_load_n((int32_t *)(uintptr_t)site, __ATOMIC_ACQUIRE) != rel && !wx_split_at(site) &&
+             !aot_lazy_chain(site, next)) {
+             int32_t *w = hao_wx_begin((void *)(uintptr_t)site, 4, &win);
+             if (w) {   /* frozen: left unchained */
+                 __atomic_store_n(w, rel, __ATOMIC_RELEASE);
++                bool same = hao_wx_same(&win, (void *)(uintptr_t)site, 4);
+                 hao_wx_end(&win, 4);
+-                __atomic_fetch_add(&st_links, 1, __ATOMIC_RELAXED);
++                if (same) __atomic_fetch_add(&st_links, 1, __ATOMIC_RELAXED);
++                else cache_refused((void *)(uintptr_t)site, 4);   /* left unchained; its page is not written again */
+             }
+         }
+         hao_crit_leave();
+@@ -8224,7 +8430,7 @@
+     hao_gmap_totals(&maps_mapped, &maps_grows);   /* hao's growable maps (hao/gmap.h) */
+     fprintf(stderr, "hao-jit: aot_blocks=%llu aot_rejected=%llu jit_blocks=%llu guest_insns=%llu native=%llu helper=%llu (%.1f%% native) links=%llu code=%lluKB"
+             " sites=%llu sites_unaligned=%llu link_skips=%llu table=%u/%u table_kb=%llu maps_kb=%llu map_grows=%u fused=%llu"
+-            " flag_exits=%llu flag_exits_unsaved=%llu helper_calls=%llu aot_lazy_blobs=%llu aot_lazy_kb=%llu aot_lazy_bursts=%llu mapped_full=%llu mapped_lookups=%llu wx_writes=%llu wx_frozen=%d mapped_locates=%llu"
++            " flag_exits=%llu flag_exits_unsaved=%llu helper_calls=%llu aot_lazy_blobs=%llu aot_lazy_kb=%llu aot_lazy_bursts=%llu mapped_full=%llu mapped_lookups=%llu wx_writes=%llu wx_frozen=%d wx_refused=%llu mapped_locates=%llu"
+             " regcache_hits=%llu regcache_fills=%llu regcache_copies=%llu import_calls=%llu cached_tests=%llu\n",
+             (unsigned long long)st_aot_blocks, (unsigned long long)st_aot_rejected, (unsigned long long)st_blocks, (unsigned long long)st_insns, (unsigned long long)st_native,
+             (unsigned long long)st_helper, st_native + st_helper ? 100.0 * st_native / (st_native + st_helper) : 0,
+@@ -8236,6 +8442,7 @@
+             (unsigned long long)__atomic_load_n(&st_helper_calls, __ATOMIC_RELAXED), (unsigned long long)st_aot_lazy_blobs,
+             (unsigned long long)(st_aot_lazy_bytes >> 10), (unsigned long long)st_aot_lazy_bursts, (unsigned long long)__atomic_load_n(&st_mapped_full, __ATOMIC_RELAXED),
+             (unsigned long long)__atomic_load_n(&st_mapped_lookups, __ATOMIC_RELAXED), (unsigned long long)st_wx, wx_frozen,
++            (unsigned long long)__atomic_load_n(&st_wx_refused, __ATOMIC_RELAXED),
+             (unsigned long long)__atomic_load_n(&st_mapped_locates, __ATOMIC_RELAXED), (unsigned long long)st_rc_hits,
+             (unsigned long long)st_rc_fills, (unsigned long long)st_rc_copies, (unsigned long long)st_fused_calls,
+             (unsigned long long)st_cached_tests);
+@@ -8326,8 +8533,9 @@
+             if (!w) return -4;
+             xb_init(&t.b, w, SCRATCH_SIZE);
+             emit_block(&t, pc, code + k, m);
++            bool same = t.b.overflow || t.b.bad || hao_wx_same(&win, tscratch, xb_len(&t.b));
+             hao_wx_end(&win, t.b.overflow || t.b.bad ? 0 : xb_len(&t.b));
+-            if (t.b.overflow || t.b.bad) { es->last_m = 0; return -4; }
++            if (t.b.overflow || t.b.bad || !same) { es->last_m = 0; return -4; }
+             es->last_pc = pc; es->last_m = m; es->last_base = base; es->last_n = n;
+             if (n <= 2 * MAX_BLOCK_INSNS) memcpy(es->last_code, code, 4u * (unsigned)n);
+         }
+@@ -8381,7 +8589,9 @@
+         q[n++] = 0xe9; memcpy(q + n, &d, 4); n += 4;                                         /* jmp thunk_entry */
+         memset(q + n, 0xcc, slot - n);
+     }
++    bool same = hao_wx_same(&win, p, 4096);
+     hao_wx_end(&win, 4096);
++    if (!same) return false;   /* none of its slots is handed out (the fault path) */
+     *gen = p + 4096;
+     return true;
+ }
+@@ -8412,7 +8622,9 @@
+     int32_t jump = (int32_t)(thunk_entry - (entry + 25));
+     memcpy(w + 21, &jump, sizeof jump);
+     memset(w + 25, 0xcc, 7);
++    bool same = hao_wx_same(&win, entry, 32);
+     hao_wx_end(&win, 32);
++    if (!same) { cache_refused(entry, 32); goto failed; }
+     block_commit(entry, 32);
+     pthread_mutex_unlock(&jit_lock);
+     record[1] = guest;
+diff -ru a/src/swiftmeta.c b/src/swiftmeta.c
+--- a/src/swiftmeta.c
++++ b/src/swiftmeta.c
+@@ -1077,10 +1077,14 @@
+     return w;
+ }
+ 
+-static void island_close(hao_wx_win *win, size_t n)
++/* False when the n bytes written do not read back through the executable mapping (hao_wx_same): then
++ * nothing written is published and the island takes no more entries */
++static bool island_close(hao_wx_win *win, size_t n)
+ {
++    bool same = hao_wx_same(win, (const void *)win->x, n);
+     hao_wx_end(win, n);
+     hao_crit_leave();
++    return same;
+ }
+ 
+ /* movabs r11, guest; r10 = HAO_CB_SWIFTCC (an entry for hao_callback: a Swift function, whose indirect
+@@ -1442,7 +1446,12 @@
+         w.e[k].target = (uint64_t)(uintptr_t)(isl + t * ISLAND_SLOT);   /* now: the entry */
+     }
+     memset(iw + nt * ISLAND_SLOT, 0xcc, size - nt * ISLAND_SLOT);
+-    island_close(&win, size);
++    if (!island_close(&win, size)) {   /* not published: the NX-fault path */
++        st_unplaced += w.n;
++        st_isl_failed++;
++        free(w.e);
++        return;
++    }
+     /* publish the island before any field points at it */
+     islands[slot].lo = (uint64_t)(uintptr_t)isl;
+     islands[slot].hi = (uint64_t)(uintptr_t)isl + nt * ISLAND_SLOT;
+@@ -1734,7 +1743,7 @@
+         uint8_t *iw = island_open(isl, size, &win);
+         if (!iw) return 0;
+         memset(iw, 0xcc, size);
+-        island_close(&win, size);
++        if (!island_close(&win, size)) { st_isl_failed++; return 0; }
+         islands[n].lo = islands[n].hi = (uint64_t)(uintptr_t)isl;
+         islands[n].cap = (uint64_t)(uintptr_t)isl + size;
+         islands[n].img = img;
+@@ -1754,7 +1763,10 @@
+     uint8_t *iw = island_open((void *)(uintptr_t)e, ISLAND_SLOT, &win);
+     if (!iw) return 0;
+     emit_entry(iw, g, 0);
+-    island_close(&win, ISLAND_SLOT);
++    if (!island_close(&win, ISLAND_SLOT)) {
++        islands[k].cap = islands[k].hi;   /* no more entries here */
++        return 0;
++    }
+     __atomic_store_n(&islands[k].hi, e + ISLAND_SLOT, __ATOMIC_RELEASE);
+     st_entries++;
+     return e;

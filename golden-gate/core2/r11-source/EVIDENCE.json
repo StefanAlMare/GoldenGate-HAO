@@ -76,8 +76,38 @@
   "candidate_count_is_active_count": false,
   "gaps": [
     "Accepted post-boot readback for R9 and per-feature qualification PATCH-066–069",
-    "Complete authorized R8/R9 base aae5c19d replay, launcher and simulator, exact K1za producer and signed output checks",
+    "Public derivation of the exact aae5c19d base, eligible producer/simulator projections and K1za build and signed output checks",
     "USB 1.1, Bluetooth/AirDrop reception and duplicate discovery, Find My, Core2 Xcode normalization",
     "OCLP historical package reproduction, authorized E0/donor, independent R2 recovery"
-  ]
+  ],
+  "r434_audit_addendum": "R434-ISSUE-CARDS.json",
+  "reconstruction": {
+    "base_identity": "aae5c19d",
+    "authorized_base_archive_sha256": "6eff0c137bcaa57b1c381706a6f38c1ff9fcc05957bbede453e7a848e7e37e7d",
+    "R8": {
+      "ordered_patches": [
+        "064"
+      ],
+      "result_git_tree": "1a8149c3794f5d2a4370df0ad0bc7c4c5b338dc0"
+    },
+    "R9": {
+      "ordered_patches": [
+        "064",
+        "066",
+        "067",
+        "068",
+        "069"
+      ],
+      "result_git_tree": "0594f57cac35e6a1eb06d8fdab6896bf53c703df"
+    },
+    "status": "SOURCE_APPLICATION_VERIFIED_FROM_AUTHORIZED_TAR",
+    "binary_rebuild": "OPEN",
+    "independent_rollback": "OPEN",
+    "producers_verified_against_R11_manifest": {
+      "GG-C2U-18-P5Q-IMAC.sh": "b97d3df35c44a08525fe23026730ad2a36ac9e07769f85186219547b7ca3687a",
+      "GG-C2U-18-P5Q.sh": "73576486da9c1af66ee5461f0fc813d562928b45d0a6e6813ca98cd2c231db9e",
+      "GG-C2U-19-P5Q-IMAC.sh": "20319f37ba6d2802c26e306ad67c87607ea11cf8f8d859179cca4910284436c3",
+      "GG-C2U-19-P5Q.sh": "58e5b2cbeadc2a9a3dd00bd7c5d862aa7b599cede8f31ae0ac7074a93df13bb4"
+    }
+  }
 }

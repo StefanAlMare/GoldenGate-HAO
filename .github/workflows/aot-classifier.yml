@@ -1,0 +1,24 @@
+name: AOT classifier
+
+on:
+  push:
+    paths:
+      - '.github/workflows/aot-classifier.yml'
+      - 'golden-gate/build-e/s19-source/sources/06-unelte-AOT/**'
+  pull_request:
+    paths:
+      - '.github/workflows/aot-classifier.yml'
+      - 'golden-gate/build-e/s19-source/sources/06-unelte-AOT/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exit-status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash golden-gate/build-e/s19-source/sources/06-unelte-AOT/check-exit-status.sh

@@ -5,19 +5,21 @@
   "vm": {
     "status": "PASS_DELIMITED_REPORTED",
     "route": "build-image",
-    "local_branch": "vm-qual-26B131",
+    "local_branch": "gg-installer-vm-qual",
     "blocks_expected": 144798,
     "blocks_verified": 144798,
     "firmlinks_verified": 18,
     "sequence": [
-      "Recovery",
-      "Virtual disk install",
+      "Host build-image",
+      "Write virtual disk",
+      "Finalize in Recovery",
       "Setup Assistant",
       "Desktop",
       "Restart",
-      "Recovery return",
+      "Recovery",
       "Login"
-    ]
+    ],
+    "build_profile": "vm-qual-26B131"
   },
   "autonomous_usb": "NOT_EXECUTED",
   "physical": "NOT_EXECUTED_NOT_AUTHORIZED",
@@ -29,10 +31,57 @@
     "GG-INST-ISS-042"
   ],
   "gaps": [
-    "36 exact VM-branch commit identities and ordered public deltas",
-    "Eligible bundle or equivalent Git series, producers, exact dependencies, tests and fixtures",
-    "Digest chain from the qualified executable to a replayable source and build",
-    "ISS-027 and ISS-042, autonomous USB and separately authorized physical qualification"
+    "Authorized public projection of the retained source series, bundle or equivalent, producers, dependencies and VM fixtures.",
+    "Digest linkage from the qualified executable to a replayable build of the audited tree.",
+    "ISS-027, ISS-042, autonomous USB and separately authorized physical qualification."
   ],
-  "provenance": "Chief Architect authorized summary, GG-PUBLICATION-CONSOLIDATED-20261215-R1. Original D and private annexes excluded."
+  "provenance": "Chief Architect authorized summary, GG-PUBLICATION-CONSOLIDATED-20261215-R1. Original D and private annexes excluded.",
+  "local_source_audit": {
+    "bundle_sha256": "b9696111ef026e67be13daaac00f69b7bbc0f5be69a2eba09db05cf5c7b8cdca",
+    "bundle_verify": "PASS",
+    "base_commit": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+    "patch_manifest_verified": "36/36",
+    "ordered_commits": [
+      "77fec2d8a62d94f3da51b10059bf2122533fbc09",
+      "f4decd9b8e78cab10518472bcde8a70e4eb07fb8",
+      "e9382a1a0fc25f238bdffb7e06cef959273a0420",
+      "ec8c9ba00b99f5828738400662aa7e24aa9338d1",
+      "3021f3b1c461151481dafcf70c404b94a754fd97",
+      "1c9e6e199ab74e8745fb7e65031b42efb7235f48",
+      "9bc4c74ae5e88622f2edc4d458895cff6166df64",
+      "2e7aa9c7fe0431d518e6006b056c340942822771",
+      "24a9e72c4926973d3862d8e77ad557605bb12e29",
+      "ec711c331ed59bef955568906eea24eacbe97cfa",
+      "e5da9f9440327496f670c72ffacf624c3ade75a5",
+      "474c233d46c99e23cd467e7b803066c57b7ee5fe",
+      "0ada06669619c5510279947c527069cbc7d75af8",
+      "1c6ee6bb85c5c07ce628f4c0dfaa9bd5e9fedb3b",
+      "aadd0d8483574d1f88ccf6ca529e50e69cfa3411",
+      "db6cc0408cea7d4e00eccfeb38f2a75a61568856",
+      "aae9d0defca04f1e0b84f58d5ed4ec6092fbb50a",
+      "ce834c68c164cb7e6a1f795bdbbcdac254af235e",
+      "f2d09707f82c473eb0c861242f4847e3ff8d7600",
+      "c67d56c7281c62bdc197b5f80615f7be7c76f73d",
+      "ae921ade1ea5d267366907cb2ade82aa40626519",
+      "33dabcf7b1d51494b033ee9801f25a4d2008bbd9",
+      "480d1662d526be39356aeaf8f3df3153a775b32a",
+      "98087b686dff91711f52ef9272468fa1d4fb747c",
+      "42d6ca034a0299873ebf8e9b1e09465494629750",
+      "63850a02fa7e34cdbc3db26126d4ad416009bca3",
+      "ae345993ab1fde83560a1e9c7c950d6f8a93c2ae",
+      "6a6899dcac6e2e4076acd9ac8286e3afc39b482d",
+      "6013665d3bb9ab1697bf5aec530d45fbfc36cc62",
+      "887cb586a65157e7d3aefea32772b28cfda56848",
+      "4eb96ae961ec70b6c80733defebc25be1551f92e",
+      "58b0bee5e7c2e05e2067f767921013a550f85a95",
+      "fbc0877d4dde11e4f8a5d07cd4593d2d9f5d8b21",
+      "6312a5f47c44d2101d139ae39915d3650a8ce949",
+      "d9bcbc25204a18e112afc4525cfa09fdc08e721f",
+      "c12687cf732fc734e5d91c8474bf704cfaeaef6d"
+    ],
+    "patched_tree": "1557f13a1c3bb529761224020418a398836fdd6f",
+    "matches_bundle_tip_tree": true,
+    "originals": "HOLD",
+    "executable_to_source": "OPEN"
+  }
 }

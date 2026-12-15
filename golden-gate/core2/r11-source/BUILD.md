@@ -10,3 +10,7 @@
 MacPorts, Apple tools, OCLP, PSP and firmware are obtained through their upstream or authorized local inputs under the R10 contract. Golden Gate sources in this increment supplement that foundation.
 
 The [ordered PATCH-064/066–069 source files](sources/hao) retain their code. Their intake records the original archive hashes and the published hashes after removal of private session references.
+
+## Verified replay of the source tree
+
+Check the authorized `hao-aae5c19d-runtime-swift.tar` base against the digest in the evidence. In a separate Git directory, stage the extracted tree and apply the series with `git apply --cached`. After the first patch, `git write-tree` should match R8. After all five it should match R9. The producer uses the Penryn profile and SDK 26.5 with ISA checks. For K1za verify the Managed-texture synchronization and the Weather-map witness. Qualify integration and independent rollback in an authorized copy, with target and digest confirmation, before promoting a candidate. [Evidence](EVIDENCE.json) · [R434 issue cards](R434-ISSUE-CARDS.json).

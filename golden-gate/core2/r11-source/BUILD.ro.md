@@ -10,3 +10,7 @@
 MacPorts, uneltele Apple, OCLP, PSP și firmware-ul se obțin din sursele upstream sau din intrări locale autorizate conform contractului R10. Sursele Golden Gate din această deltă completează fundația.
 
 [Fișierele sursă PATCH-064/066–069 în ordine](sources/hao) păstrează codul. Indexul de proveniență consemnează digesturile din arhivă și digesturile publice după eliminarea referințelor private la sesiuni.
+
+## Reproducerea verificată a arborelui
+
+Verifică digestul arhivei de bază autorizate `hao-aae5c19d-runtime-swift.tar` din dovezi. Într-un Git separat, indexează arborele extras și aplică seria prin `git apply --cached`. După primul patch, `git write-tree` trebuie să dea arborele R8. După toate cele cinci, trebuie să dea arborele R9. Producătorii consemnați folosesc profilul Penryn și SDK 26.5, cu verificări ISA. Pentru K1za verifică sincronizarea texturilor Managed și martorul hărții Vremea. Califică integrarea și revenirea independentă pe copia autorizată, cu confirmarea țintei și a digesturilor, înainte să promovezi un candidat. [Dovezi](EVIDENCE.json) · [Fișe R434](R434-ISSUE-CARDS.json).

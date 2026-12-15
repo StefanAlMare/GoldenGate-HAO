@@ -784,10 +784,10 @@
           "sources": "golden-gate/build-e/s19-source/INTAKE.json"
         },
         "gaps": [
-          "S16-L12-R1 not located; complete continuity of L11, K1o, r5j and S15–S16",
-          "Standalone K1q qualification receipt and exact complete K1o inputs",
-          "Public preflight/install/rollback producers with valid local inputs; full S17/S18 acceptance regeneration remains open",
-          "Updated Installer contract for S19, per-route lifecycle qualification and physical rollback"
+          "Original S16-L12-R1 batch and complete S15–S16 provenance remain open; recovered PATCH-31/32, L11 generator, K1o sources and K1q receipt are indexed.",
+          "Full r5j history and binary replay remain open; r5j source is reproducible.",
+          "S15/S16 target-bound transactions and complete local report chain, standalone L11/K1o builds, and full S17/S18 replay remain open.",
+          "Updated S19 Installer contract, per-route lifecycle qualification and physical rollback remain open."
         ]
       },
       "Core2": {
@@ -802,7 +802,7 @@
         },
         "gaps": [
           "Accepted post-boot readback for R9 and per-feature qualification PATCH-066–069",
-          "Complete authorized R8/R9 base aae5c19d replay, launcher and simulator, exact K1za producer and signed output checks",
+          "Public derivation of the exact aae5c19d base, eligible producer/simulator projections and K1za build and signed output checks",
           "USB 1.1, Bluetooth/AirDrop reception and duplicate discovery, Find My, Core2 Xcode normalization",
           "OCLP historical package reproduction, authorized E0/donor, independent R2 recovery"
         ]
@@ -811,11 +811,23 @@
         "checkpoint": "R4.1-D/R3",
         "material": "golden-gate/installer/r4.1-d-vm/EVIDENCE.json",
         "gaps": [
-          "36 exact VM-branch commit identities and ordered public deltas",
-          "Eligible bundle or equivalent Git series, producers, exact dependencies, tests and fixtures",
-          "Digest chain from the qualified executable to a replayable source and build",
-          "ISS-027 and ISS-042, autonomous USB and separately authorized physical qualification"
+          "Authorized public projection of the retained source series, bundle or equivalent, producers, dependencies and VM fixtures.",
+          "Digest linkage from the qualified executable to a replayable build of the audited tree.",
+          "ISS-027, ISS-042, autonomous USB and separately authorized physical qualification."
         ]
+      },
+      "audit_increment": {
+        "audited_commit": "16b9829ed275a32c9dc4be251f3df4a88a58a70b",
+        "MBP91_r5j": {
+          "status": "RECONSTRUCTIBLE_SOURCE_BYTE_IDENTICAL",
+          "size": 15257,
+          "sha256": "fbf5cf87e33f3d54121ccedee3d99b1552ae377ee4d2b5dbeae5dba0d21f9ae6",
+          "method": "Reverse r5j-la-r5k.diff against native_bundle_identity-r5k.gg.c; forward application reproduces r5k",
+          "complete_history": "OPEN",
+          "binary_rebuild": "OPEN"
+        },
+        "Installer_local_patch_replay": "36/36; exact source tree; qualified executable linkage open",
+        "Core2_local_patch_replay": "R8/R9 source application PASS; binary and independent rollback open"
       }
     }
   },

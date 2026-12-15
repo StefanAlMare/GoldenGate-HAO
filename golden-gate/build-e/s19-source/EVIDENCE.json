@@ -133,9 +133,56 @@
     "physical_execution_this_stage": false
   },
   "gaps": [
-    "S16-L12-R1 not located; complete continuity of L11, K1o, r5j and S15–S16",
-    "Standalone K1q qualification receipt and exact complete K1o inputs",
-    "Public preflight/install/rollback producers with valid local inputs; full S17/S18 acceptance regeneration remains open",
-    "Updated Installer contract for S19, per-route lifecycle qualification and physical rollback"
-  ]
+    "Original S16-L12-R1 batch and complete S15–S16 provenance remain open; recovered PATCH-31/32, L11 generator, K1o sources and K1q receipt are indexed.",
+    "Full r5j history and binary replay remain open; r5j source is reproducible.",
+    "S15/S16 target-bound transactions and complete local report chain, standalone L11/K1o builds, and full S17/S18 replay remain open.",
+    "Updated S19 Installer contract, per-route lifecycle qualification and physical rollback remain open."
+  ],
+  "audit_increment": {
+    "audited_commit": "16b9829ed275a32c9dc4be251f3df4a88a58a70b",
+    "architect_audit": "PARTIAL_DOCUMENTARY_ACCEPTANCE",
+    "aot_exit_status": {
+      "original_normal": 0,
+      "original_negative": 0,
+      "corrected_normal": 0,
+      "corrected_negative": 1,
+      "positive_checks": "5/5",
+      "negative_control": "One ORFAN output label changed in a temporary classifier; only the name/orphan case fails."
+    },
+    "identity_r5j": {
+      "status": "RECONSTRUCTIBLE_SOURCE_BYTE_IDENTICAL",
+      "size": 15257,
+      "sha256": "fbf5cf87e33f3d54121ccedee3d99b1552ae377ee4d2b5dbeae5dba0d21f9ae6",
+      "method": "Reverse r5j-la-r5k.diff against native_bundle_identity-r5k.gg.c; forward application reproduces r5k",
+      "complete_history": "OPEN",
+      "binary_rebuild": "OPEN"
+    },
+    "l12_producer_replay": {
+      "verified_local_input": "GG-L11-AOT.command",
+      "input_sha256": "19c5b16bd61773ca3ff134ced3ad55aac4b90bd4d9dc0e34320c8b68a472c4f1",
+      "output_sha256": "f1facb68da02257be0100fa5d3f31bd36edb2c33fd65b21259a42a5912c844fc",
+      "reproduced": "BYTE_IDENTICAL_ORIGINAL",
+      "executed": false
+    },
+    "k1q_receipt": {
+      "name": "K1q-Construire-20261215-033207.txt",
+      "original_sha256": "b98b73792905adeb6abe7a0bf629e23986bc0693ae60df54b6e278912cc0eaec",
+      "guard_pass": 6,
+      "guard_fail": 0,
+      "restoration_pass": 4,
+      "restoration_fail": 0,
+      "restoration_info": 1,
+      "control_hung": 3,
+      "control_total": 3,
+      "binary_sha256": "288fa15869a13d84211b7088af14bf27f27aa1788b0ece9f971df90ade97dadd",
+      "scope": "Isolated producer qualification read from original receipt; not a new physical run."
+    },
+    "local_continuity_hold": {
+      "S15": "Snapshot producer, transaction record and receipts located",
+      "S16": "Preparation, transaction and post-boot producers located",
+      "L11": "Source delta, producer and build reports located",
+      "K1o": "Sources, producer and receipt located",
+      "inventory": "Existing R2 read-only inventory did not list these later exact names; reconciled against current local files."
+    }
+  }
 }
