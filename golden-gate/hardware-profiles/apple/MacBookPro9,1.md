@@ -1,6 +1,6 @@
 # MacBookPro9,1 — first Golden Gate reference Mac
 
-**Current MBP9,1.** S12 `3DA267B4` is accepted (81/0/0). S14 `60BE1E0E` is installed (44/2/0), with full acceptance open. [Status and evidence](../../build-e/s14-source/STATUS.md).
+**Current MBP9,1.** S19 installed, scoped acceptance 52/0/0. Xcode NORMAL 18/0 and Locations 22/0. [Status and evidence](../../build-e/s19-source/STATUS.md).
 
 [Română](MacBookPro9,1.ro.md) · [Catalog](../README.md)
 
@@ -8,7 +8,7 @@
 
 S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camera indicator and Metal compiler recovered in observed window; Finder Network reappeared without patch. K1g installed but not accepted: dynamic Weather background missing at 17:15, reported AIR metadata rejection in legacy GeForce compiler.
 
-The USDZ placement-heap limit, specific authentication and service checks, SwiftPM xcodebuild rc74 and coherent recovery remain open.
+The USDZ placement-heap limit, service and authentication checks and coherent recovery remain open. The earlier SwiftPM xcodebuild rc74 is historical. S19 verified the SwiftPM and xcodebuild path.
 
 [Physical checkpoint](../../build-e/CHECKPOINT-20261210-S3-K1g.md) · [Sources and evidence](../../build-e/s3-k1g-source/README.md) · [Journey](../../PROJECT-JOURNEY.md) · [JSON](MacBookPro9,1.json).
 

@@ -1,0 +1,150 @@
+#!/bin/bash
+# GG-L13-DSC2 r1 (15.12.2026; GG-ISS-053; regula Alex „reparații sistemice”) — PROBĂ PRIVATĂ PE MACBOOK, NIMIC INSTALAT, FĂRĂ SUDO.
+# Generată de mk-L13-DSC2.py din GG-L13-Construire r1 (3f08642f): bucățile verificate se copiază verbatim (t, lung, dig, mo.pl,
+#   toolchain-ul, verificarea L12 instalat, arborele 6a73b999 cu aceleași 27 de patch-uri, conexiunea SSH, martorul OpenUSD r5).
+# DE CE: GG-L13-Construire r1 (15.12 09:44, raportul L13-Construire-20261215-094406.txt) = PASS 140, FAIL 1. Singurul FAIL a fost
+#   criteriul blocului 12 DSC, scris pentru patch-ul 32: liniile de diagnostic ale cache-ului arm64e (HAO_VERBOSE=2) identice 1:1 cu L12.
+#   Patch-ul 36 schimbă intenționat acel text: un proces fără lumea USD nu mai construiește tabelele complete ale închiderii USD, deci nu
+#   mai afișează lista lor (1112 linii „hao: dsc: USD closure: …”). Diferența din raport = exact acele linii șterse, nicio linie adăugată;
+#   programul = oracolul; memoria: Malloc viu −526 KB.
+# CRITERIUL CORECT (și pentru derivările viitoare L14+, în locul blocului 12 din L13-Construire r1):
+#   A. proces fără lumea USD (errnil -Onone, HAO_NO_AOT=1, HAO_VERBOSE=2; L12 instalat de două ori, L13 o dată):
+#      celelalte linii DSC pe L13 = pe L12; pe L13 nicio decizie „USD world: on” și nicio linie a listei (36); programul = oracolul nativ.
+#   B. proces cu lumea USD (martorul OpenUSD r5, testul alias, HAO_NO_AOT=1, HAO_VERBOSE=1 ca în blocul 6; L12 de două ori, L13 o dată):
+#      martorul PASS; decizia „USD world: on” identică cu L12; lista închiderii USD (toate liniile și rezumatul) identică cu L12, scrisă
+#      o singură dată (tabelele complete, construite din nou după eliberarea din decizie, dau aceeași închidere); celelalte linii DSC ca la A;
+#      „watching N member paths” identic.
+# ACELAȘI BINAR: GG-ETAPA2/build/libhao-L13.dylib sha256 e057a23e… (= L13-candidat.txt = raportul L13). libhao NU se recompilează:
+#   lansatorul privat hao-r (cu __RESTRICT, ca în L13-Construire) se leagă din arborele verificat 6a73b999 cu make -o build/libhao.dylib,
+#   apoi se verifică faptul că build/libhao.dylib a rămas e057a23e și că niciun obiect nu s-a compilat.
+# Durată: circa 5–8 minute. MacBook: ~/Developer/GG-L13D, șters la sfârșit (ZERO LEFTOVERS). iMac: fixture-urile mutate în _to_delete.
+# Raport: GG-ETAPA2/rapoarte/L13-DSC2-<ora>.txt. Linia finală: GG_L13_DSC2=PASS|FAIL.
+# Rulare: bash ~/Desktop/Golden/GG-S18/L13/GG-L13-DSC2.command
+set -u
+G="$HOME/Desktop/Golden"; D="$G/GG-ETAPA2"; L="$D/libhao"; U="$D/usdz"; AD="$G/GG-AIRDROP-R1"; GB="$AD/GENRES-BARE-r1"; EB="$AD/ERRBOX-XI-r1"
+S=$(date +%Y%m%d-%H%M%S); mkdir -p "$D/rapoarte" "$D/l13" "$D/_to_delete"; OUT="$D/rapoarte/L13-DSC2-$S.txt"; CP="/tmp/gg-l13d-%C"; FB="$D/l13/dsc2-$S"
+@@VARS29@@
+@@PATCHES@@
+RL="$D/rapoarte/L13-Construire-20261215-094406.txt"; RLSHA=f8b87e3579c655340df96413e3be0f5c3884841fe4a17ed0e0149ac7279a82fb
+LB="$D/build/libhao-L13.dylib"; LC="$D/build/L13-candidat.txt"; LSHA=e057a23e7d3b697bc3aba7fb95ae6d87f60fa1c8fa1f0d8ae0bc11430be0ea10
+pgrep -f "GG-L13-Construire\.command" > /dev/null && { echo "STOP: GG-L13-Construire încă rulează pe iMac; pornește GG-L13-DSC2 după ce se termină"; exit 1; }
+{
+echo "GG_L13_DSC2 start $(date '+%F %T')"
+echo "=== 0: intrări"
+[ "$(shasum -a 256 "$RL" 2>/dev/null | cut -d' ' -f1)" = "$RLSHA" ] || { echo "STOP: raportul L13 (L13-Construire-20261215-094406.txt) lipsește sau nu are sha256 ${RLSHA:0:16}…"; exit 1; }
+grep -q -x 'REZULTAT L13: PASS=140 FAIL=1 INFO=7' "$RL" && [ "$(grep -c '^  FAIL  ' "$RL")" = 1 ] && grep -q -E '^  FAIL  DSC: L12 [0-9]+ linii, L13 [0-9]+, [0-9]+ diferite$' "$RL" \
+  || { echo "STOP: raportul L13 nu are forma așteptată (PASS=140 FAIL=1, singurul FAIL = criteriul DSC)"; exit 1; }
+echo "  raportul L13: L13-Construire-20261215-094406.txt sha256 $RLSHA: PASS=140 FAIL=1 INFO=7, singurul FAIL = criteriul DSC ($(grep -m1 '^  FAIL  DSC: L12 ' "$RL" | sed 's/^  FAIL  //'))"
+grep -q "^  candidat L13: sha256 $LSHA, " "$RL" && grep -q -x 'ZERO LEFTOVERS pe MacBook' "$RL" && [ "$(shasum -a 256 "$LB" 2>/dev/null | cut -d' ' -f1)" = "$LSHA" ] && grep -q -x "GG_L13_LIBHAO_SHA256=$LSHA" "$LC" \
+  || { echo "STOP: build/libhao-L13.dylib, L13-candidat.txt și raportul L13 nu numesc același binar e057a23e"; exit 1; }
+echo "  candidat L13: sha256 $LSHA (build/libhao-L13.dylib = L13-candidat.txt = raportul L13)"
+mkdir -p "$FB/in" "$FB/mc" "$FB/b" || { echo "STOP: $FB"; exit 1; }
+for e in $PATCHES; do n=${e%%=*}; r=${e#*=}; f=${r%=*}; h=${r##*=}
+  [ "$(shasum -a 256 "$f" 2>/dev/null | cut -c1-8)" = "$h" ] || { echo "STOP: $n ($f) lipsește sau nu are sha256 ${h}…"; exit 1; }
+  cp "$f" "$FB/in/$n.patch" || { echo "STOP: copierea $n"; exit 1; }; done
+echo "  aceleași 27 de patch-uri ca L13-Construire (sha256 fixate), pentru arborele 6a73b999 din care se leagă doar lansatorul"
+[ "$(shasum -a 256 "$EB/fixture/errnil.swift" 2>/dev/null | cut -c1-8)" = ba76f3a2 ] && cp "$EB/fixture/errnil.swift" "$FB/" || { echo "STOP: errnil.swift lipsește sau nu are sha256 ba76f3a2 (cel din L13-Construire)"; exit 1; }
+@@PMCHK@@
+SWI=$(xcrun --find swiftc 2>/dev/null); SDKI=$(xcrun --sdk macosx --show-sdk-path 2>/dev/null)
+( cd "$FB" && F=(-sdk "$SDKI" -swift-version 5 -module-cache-path "$FB/mc") &&
+  "$SWI" -target x86_64-apple-macos14.0 "${F[@]}" -Onone -parse-as-library errnil.swift -o e-x86_64 &&
+  "$SWI" -target arm64-apple-macos14.0 "${F[@]}" -Onone -parse-as-library errnil.swift -o e-arm64-Onone ) > "$FB/sw.log" 2>&1 \
+  && echo "  errnil compilat pe iMac ca în L13-Construire (x86_64 = oracolul, arm64 -Onone = procesul fără lumea USD)" || { grep -m6 error "$FB/sw.log"; echo "STOP: errnil nu s-a compilat"; exit 1; }
+@@MARTOR@@
+echo "  martorul OpenUSD r5 compilat ca în L13-Construire (arm64 oaspete = procesul cu lumea USD; x86_64 nativ)"
+@@SSH@@
+echo "  fără sudo, fără compilarea lui libhao: circa 5–8 minute"
+"${SSH[@]}" 'rm -rf "${HOME:?}/Developer/GG-L13D"; mkdir -p "${HOME:?}/Developer/GG-L13D/in/fx"' && \
+"${SCP[@]}" "$FB/in/"*.patch "$TARGET:Developer/GG-L13D/in/" && \
+"${SCP[@]}" "$FB/e-x86_64" "$FB/e-arm64-Onone" "$B/martor-arm64" "$B/martor-x86_64" "$TARGET:Developer/GG-L13D/in/fx/" && \
+"${SCP[@]}" "$LB" "$TARGET:Developer/GG-L13D/in/libhao-L13.dylib" || { echo "STOP: copierea pe MacBook"; exit 1; }
+perl -e 'alarm 3600; exec @ARGV' "${SSH[@]}" 'bash -s' <<'REMOTE'
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+exec 3>&1
+M="$HOME/Developer/GG-L13D"; R3="$HOME/Developer/GG-R3"; A="$M/arbore/hao-runtime-e0422273"; PV="$M/priv"; W="$M/t"; HL=/usr/lib/hao
+LSHA=e057a23e7d3b697bc3aba7fb95ae6d87f60fa1c8fa1f0d8ae0bc11430be0ea10
+@@NOU@@
+caffeinate -ims -w $$ &
+@@TSIG@@
+fin(){ pkill -f "$M/t/" 2>/dev/null; cd "$HOME" && rm -rf "${HOME:?}/Developer/GG-L13D"
+  echo; echo "REZULTAT L13-DSC2: PASS=$PASS FAIL=$FAIL INFO=$INFO"; echo "GG_L13_DSC2_VERDICT=$([ $FAIL = 0 ] && [ $PASS -gt 0 ] && echo PASS || echo FAIL)"; echo GG_L13_DSC2_REMOTE_END; exit 0; }
+stop(){ ko "STOP: $1"; fin; }
+@@MOPL@@
+@@CC@@
+@@L0@@
+@@TREE@@
+echo "=== 2: lansatorul privat hao-r, legat de L13 e057a23e (libhao nu se recompilează)"
+N="$M/in/libhao-L13.dylib"
+[ "$(shasum -a 256 "$N" | cut -d' ' -f1)" = "$LSHA" ] && ok "libhao L13 copiat pe MacBook: sha256 e057a23e (= L13-candidat.txt = raportul L13)" || stop "libhao L13 pe MacBook nu are sha256 e057a23e"
+mkdir -p build && rm -f build/libhao.dylib build/hao && cp "$N" build/libhao.dylib || stop "build/libhao.dylib"
+touch "$M/.premake"; lung 600 "legarea lui hao-r (doar lansatorul)" make -o build/libhao.dylib CC="$CC" B=build HAO_LIBDIR="$PV" FRONT_LD="-Wl,-rpath,$PV -Wl,-sectcreate,__RESTRICT,__restrict,/dev/null" build/hao > "$M/make-hao.log" 2>&1 && cp build/hao "$M/hao-r" \
+  || { grep -E 'error' "$M/make-hao.log" | head -5; stop "hao-r nu s-a legat"; }
+nro=$(find build -name '*.o' -newer "$M/.premake" | wc -l | tr -d ' ')
+[ "$(shasum -a 256 build/libhao.dylib | cut -d' ' -f1)" = "$LSHA" ] && [ "$nro" = 0 ] && ok "make nu a recompilat libhao: build/libhao.dylib a rămas e057a23e, 0 obiecte compilate" || stop "make a atins libhao ($nro obiecte, sha256 $(shasum -a 256 build/libhao.dylib | cut -c1-8))"
+[ "$(mo sect __restrict "$M/hao-r")" -ge 1 ] && ok "hao-r are __RESTRICT (ca lansatorul de bază și ca hao-r din L13-Construire)" || stop "hao-r fără __RESTRICT"
+echo "=== mediul privat = oglinda /usr/lib/hao instalat (fără aot: rulările sunt cu HAO_NO_AOT=1), apoi doar libhao.dylib = L13"
+mkdir -p "$PV" && for e in "$HL"/*; do [ "${e##*/}" = aot ] && continue; cp -Rp "$e" "$PV/" || stop "oglinda /usr/lib/hao"; done
+nou "$N" "$PV/libhao.dylib" && [ "$(shasum -a 256 "$PV/libhao.dylib" | cut -d' ' -f1)" = "$LSHA" ] || stop "libhao L13 în priv"
+dif=0; while IFS= read -r f; do r=${f#$HL/}; [ "$r" = libhao.dylib ] && continue; [ "$(shasum -a 256 "$f" | cut -c1-64)" = "$(shasum -a 256 "$PV/$r" 2>/dev/null | cut -c1-64)" ] || dif=$((dif+1)); done < <(find "$HL" -path "$HL/aot" -prune -o -type f -print)
+[ $dif = 0 ] && ok "oglinda priv = /usr/lib/hao (fără aot și fără libhao.dylib), libhao.dylib = L13" || stop "oglinda priv diferă în $dif fișiere"
+chmod -R go-w "$PV"; H="$M/hao-r"; sleep 1
+rm -rf "$W"; mkdir -p "$W" && cd "$W" || stop "nu pot crea $W"
+cp "$M/in/fx/"* . && codesign -s - -f e-x86_64 e-arm64-Onone martor-arm64 martor-x86_64 >/dev/null 2>&1 && chmod +x e-x86_64 e-arm64-Onone martor-arm64 martor-x86_64 || stop "fixture"
+nd(){ grep -E '^hao: (arm64e shared cache|dsc|mapped .* from the arm64e shared cache)' "$1" | sed -E 's/0x[0-9a-f]+/0x?/g' | LC_ALL=C sort; }
+ul(){ grep '^hao: dsc: USD closure: ' "$1"; }
+rest(){ grep -v '^hao: dsc: USD closure: ' "$1"; }
+nl0(){ grep -c . "$1"; }
+cmpr(){ local p=$1 w=$2 n; n=$(nl0 $p-c.txt)
+  if [ "$(nl0 $p-i.txt)" -lt 1 ]; then ko "$w: L12 instalat nu a scris nicio linie a cache-ului arm64e"
+  elif ! cmp -s $p-i.txt $p-i2.txt; then
+    if cmp -s $p-i.txt $p-c.txt || cmp -s $p-i2.txt $p-c.txt; then ok "$w: celelalte $n linii DSC identice cu una din cele două rulări L12 (L12 diferă de el însuși în $(diff $p-i.txt $p-i2.txt | grep -c '^[<>]') linii)"
+    else inf "$w: L12 diferă de el însuși în $(diff $p-i.txt $p-i2.txt | grep -c '^[<>]') linii, L13 diferă de L12 în $(diff $p-i.txt $p-c.txt | grep -c '^[<>]'); comparația exactă nu e posibilă"; diff $p-i.txt $p-c.txt | head -4 | cut -c1-200 | sed 's/^/    /'; fi
+  elif cmp -s $p-i.txt $p-c.txt; then ok "$w: celelalte $n linii DSC (cache-ul arm64e, imaginile, legăturile, selectorii, metadatele Swift) identice cu L12"
+  else ko "$w: celelalte linii DSC diferă: L12 $(nl0 $p-i.txt), L13 $n, $(diff $p-i.txt $p-c.txt | grep -c '^[<>]') diferite"; diff $p-i.txt $p-c.txt | head -6 | cut -c1-200 | sed 's/^/    /'; fi; }
+echo "=== 3: A — proces fără lumea USD: errnil -Onone, HAO_NO_AOT=1, HAO_VERBOSE=2; L12 instalat de două ori, L13 o dată"
+t 180 ./e-x86_64 < /dev/null > e-oracol.raw 2>&1; echo $? > e-oracol.rc; grep '^REZ' e-oracol.raw > e-oracol.txt
+[ "$(cat e-oracol.rc)" = 0 ] && grep -q 'REZ gata viu=.* SFARSIT' e-oracol.txt && ok "oracolul nativ x86_64 errnil: $(nl0 e-oracol.txt) linii REZ, încheiat curat" || stop "oracolul nativ errnil nu s-a încheiat curat"
+for k in i i2 c; do case $k in c) hh="$H";; *) hh=/usr/libexec/hao;; esac
+  t 300 env HAO_NO_AOT=1 HAO_VERBOSE=2 "$hh" -- "$W/e-arm64-Onone" < /dev/null > dv-$k.out 2> dv-$k.err; echo $? > dv-$k.rc
+  nd dv-$k.err > dv-$k.txt; ul dv-$k.txt > dl-$k.txt; rest dv-$k.txt > dr-$k.txt; done
+grep -m1 '^hao: arm64e shared cache' dv-c.err | sed -E 's/ at 0x.*//' | cut -c1-160 | sed 's/^/    /'
+n12=$(nl0 dl-i.txt); n13=$(nl0 dl-c.txt)
+echo "    L12: $(nl0 dv-i.txt) linii DSC, din care $n12 ale listei închiderii USD; L13: $(nl0 dv-c.txt), din care $n13 ale listei"
+cmpr dr "A"
+won=$(grep -c '^hao: USD world: on ' dv-c.err); woff=$(grep -c '^hao: USD world: off ' dv-c.err)
+if [ "$won" = 0 ] && [ "$n13" = 0 ]; then ok "A (36): pe L13 fără lumea USD (decizia: $([ "$woff" -ge 1 ] && echo off || echo neluată)) și 0 linii ale listei: tabelele complete nu se mai construiesc (L12 le construia: $n12 linii)"
+elif [ "$won" = 0 ] && cmp -s dl-i.txt dl-c.txt; then inf "A (36): pe L13 tabelele complete s-au construit totuși (un motiv HAO_VERBOSE); lista = L12 ($n13 linii)"
+else ko "A (36): pe L13 lumea USD on=$won, lista $n13 linii față de L12 $n12 (diferite)"; fi
+[ "$(cat dv-c.rc)" = 0 ] && cmp -s e-oracol.txt <(grep '^REZ' dv-c.out) && ok "A: programul pe L13 cu HAO_VERBOSE=2 = oracolul ($(nl0 e-oracol.txt) linii REZ)" || ko "A: programul pe L13 cu HAO_VERBOSE=2: $(sig "$(cat dv-c.rc)"), $(diff e-oracol.txt <(grep '^REZ' dv-c.out) | grep -c '^[<>]') linii diferite"
+[ "$(cat dv-i.rc)" = 0 ] && cmp -s e-oracol.txt <(grep '^REZ' dv-i.out) && ok "A: programul pe L12 instalat cu HAO_VERBOSE=2 = oracolul (martorul comparației)" || inf "A: programul pe L12 instalat: $(sig "$(cat dv-i.rc)"), $(diff e-oracol.txt <(grep '^REZ' dv-i.out) | grep -c '^[<>]') linii diferite"
+echo "=== 4: B — proces cu lumea USD: martorul OpenUSD r5 (alias), HAO_NO_AOT=1, HAO_VERBOSE=1 (ca blocul 6); L12 instalat de două ori, L13 o dată"
+for k in i i2 c; do case $k in c) hh="$H";; *) hh=/usr/libexec/hao;; esac
+  t 300 env HAO_NO_AOT=1 HAO_VERBOSE=1 "$hh" -- "$W/martor-arm64" alias < /dev/null > mv-$k.out 2> mv-$k.err; echo $? > mv-$k.rc
+  nd mv-$k.err > mv-$k.txt; ul mv-$k.txt | LC_ALL=C sort -u > ml-$k.txt; rest mv-$k.txt > mr-$k.txt
+  grep -m1 '^hao: USD world: on ' mv-$k.err | sed -E 's/0x[0-9a-f]+/0x?/g' > mw-$k.txt
+  grep -m1 -o 'watching [0-9]* member paths' mv-$k.err > mm-$k.txt; done
+for k in i c; do r=$(grep -m1 -o '^GG_M END .*' mv-$k.out | awk '{print $4}'); dup=$(grep -c 'USD world: NATIVE copy of' mv-$k.err)
+  case $k in i) w="L12 instalat";; c) w=L13;; esac
+  [ "$r" = PASS ] && [ "$dup" = 0 ] && ok "B: martorul alias pe $w: PASS, 0 copii native după decizie ($(sig "$(cat mv-$k.rc)"))" || ko "B: martorul alias pe ${w}: ${r:-fără rezultat} ($(sig "$(cat mv-$k.rc)")), copii native $dup"; done
+grep -m1 '^GG_M alias rezumat' mv-c.out | cut -c1-200 | sed 's/^/    /'
+[ -s mw-c.txt ] && cmp -s mw-i.txt mw-c.txt && ok "B: decizia lumii USD identică cu L12 (on, prin $(sed -n 's/.* reaches \(.*\), an arm64e-only.*/\1/p' mw-c.txt | sed 's|.*/||'))" \
+  || ko "B: decizia lumii USD: L12 [$(cut -c1-120 mw-i.txt)] față de L13 [$(cut -c1-120 mw-c.txt)]"
+m12=$(nl0 ml-i.txt); m13=$(nl0 ml-c.txt); s13=$(grep -c 'images reach /usr/lib/usd/' mv-c.err)
+sed -n 's/^hao: dsc: USD closure: \([0-9]* images reach .*\)/    L13: \1/p' ml-c.txt | cut -c1-200
+[ "$s13" = 1 ] || inf "B: pe L13 lista închiderii a fost scrisă de $s13 ori (doar sub HAO_VERBOSE; se compară liniile distincte)"
+if [ "$m12" -ge 1 ] && [ "$s13" -ge 1 ] && { cmp -s ml-i.txt ml-c.txt || cmp -s ml-i2.txt ml-c.txt; }; then ok "B (36): lista închiderii USD pe L13 = pe L12 ($m13 linii distincte, rezumatul inclus): tabelele complete construite din nou după decizie dau aceeași închidere"
+elif [ "$m12" -ge 1 ] && ! cmp -s ml-i.txt ml-i2.txt; then inf "B (36): lista L12 diferă de ea însăși ($(diff ml-i.txt ml-i2.txt | grep -c '^[<>]') linii); L13 $m13 linii, rezumate $s13"
+else ko "B (36): lista închiderii USD: L12 $m12 linii, L13 $m13, rezumate pe L13 $s13, $(diff ml-i.txt ml-c.txt | grep -c '^[<>]') diferite"; diff ml-i.txt ml-c.txt | head -6 | cut -c1-200 | sed 's/^/    /'; fi
+cmpr mr "B"
+[ -s mm-c.txt ] && cmp -s mm-i.txt mm-c.txt && ok "B: membrii publicați identici cu L12 ($(cat mm-c.txt))" || ko "B: membrii publicați: L12 [$(cat mm-i.txt)] față de L13 [$(cat mm-c.txt)]"
+echo "GG_L13_DSC2=$([ $FAIL = 0 ] && echo PASS || echo FAIL)"
+fin
+REMOTE
+"${SSH[@]}" 'rm -rf "${HOME:?}/Developer/GG-L13D"; [ -e "$HOME/Developer/GG-L13D" ] && echo "ATENȚIE: a rămas GG-L13D" || echo "ZERO LEFTOVERS pe MacBook"'
+ssh -O exit -o ControlPath="$CP" "$TARGET" >/dev/null 2>&1
+mkdir -p "$D/_to_delete" && mv "$FB" "$D/_to_delete/l13-dsc2-$S" 2>/dev/null; echo "  fixture-urile iMac mutate în GG-ETAPA2/_to_delete/l13-dsc2-$S (nimic șters pe iMac)"
+echo "GG_L13_DSC2_END $(date '+%F %T')"
+} 2>&1 | tee "$OUT"
+V=$(grep -m1 -o 'GG_L13_DSC2_VERDICT=[A-Z]*' "$OUT" | cut -d= -f2); DS=$(grep -m1 -o '^GG_L13_DSC2=[A-Z]*' "$OUT" | cut -d= -f2)
+F=FAIL; [ "${V:-}" = PASS ] && [ "${DS:-}" = PASS ] && grep -q -x 'ZERO LEFTOVERS pe MacBook' "$OUT" && F=PASS
+echo; echo "Raport: $OUT"; echo "Probă privată: DSC corectat (A fără lumea USD, B cu lumea USD) ${DS:-FAIL}; verdict ${V:-FAIL}"; echo "GG_L13_DSC2=$F"; echo "Spune-mi „gata DSC2”."

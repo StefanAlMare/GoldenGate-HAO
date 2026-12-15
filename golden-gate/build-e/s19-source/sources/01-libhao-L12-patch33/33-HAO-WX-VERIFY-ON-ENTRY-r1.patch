@@ -1,0 +1,239 @@
+diff -ru a/src/jit.c b/src/jit.c
+--- a/src/jit.c	2026-12-14 20:53:05.955989059 +0000
++++ b/src/jit.c	2026-12-14 21:18:03.387576215 +0000
+@@ -6442,7 +6442,17 @@
+  * (aot_lazy_chain) writes a page again. On the MacBookPro9,1 a later write
+  * into a page that had already run did not always reach the executable
+  * mapping (GG-ISS-080: findmylocateagent ran into zeros from a page
+- * boundary on, inside a block whose start was there). */
++ * boundary on, inside a block whose start was there).
++ *
++ * A page is read back when a block on it is first entered, not when it is
++ * written (GG-HAO-WX-VERIFY-ON-ENTRY): the pages of the block asked for at
++ * once (lazy_write, through the alias as before), the rest of its stretch
++ * later, against the file (lazy_verify). An Intel kernel counts a page in the
++ * process's footprint for each mapping of it (osfmk/i386 pmap_enter), so a
++ * read back maps and counts a page that may never run: findmylocateagent's
++ * 37 MB blob made it ~10 MB heavier under its 15 MB jetsam limit
++ * (GG-ISS-053). A page written and not yet read back is LZ_WRITTEN: no block
++ * on it is filled, and no link written elsewhere goes there uncut. */
+ typedef struct {
+     hao_image *im;
+     uint8_t *dst;              /* the blob's reserved place in the code cache: whole pages of its own */
+@@ -6453,15 +6463,16 @@
+     uint32_t nb, nl, np;
+     uint32_t *by_guest;        /* block indices by guest_off */
+     uint8_t *filled;           /* per block: copied in (atomic: hao_jit_locate reads it) */
+-    uint8_t *page;             /* per page of the blob: LZ_EMPTY, LZ_DONE or LZ_SPLIT (jit_lock) */
++    uint8_t *page;             /* per page of the blob: LZ_EMPTY, LZ_WRITTEN, LZ_DONE or LZ_SPLIT (jit_lock) */
+ } aot_lazy;
+-/* A page of a lazy blob: not written; written and read back; or refused (hao_wx_same): never written
+- * again, its blocks run from the JIT */
+-enum { LZ_EMPTY, LZ_DONE, LZ_SPLIT };
++/* A page of a lazy blob: not written; written and read back; refused (hao_wx_same, lazy_verify): never
++ * written again, its blocks run from the JIT; or written, not yet read back (no block on it entered) */
++enum { LZ_EMPTY, LZ_DONE, LZ_SPLIT, LZ_WRITTEN };
+ #define AOT_LAZY_MAX 4096
+ static aot_lazy *lazy_recs[AOT_LAZY_MAX];
+ static uint32_t lazy_n;        /* published with release */
+ static uint64_t st_aot_lazy_bytes, st_aot_lazy_blobs, st_aot_lazy_bursts;
++static uint64_t st_aot_lazy_late, st_aot_lazy_late_refused;   /* pages read back on entry (lazy_verify) */
+ 
+ static int aot_cmp_guest(void *ents, const void *a, const void *b)
+ {
+@@ -6495,7 +6506,7 @@
+ /* Reserve and record. Called with the file mapped; on success the mapping
+  * belongs to the record. Page 0, which holds the base slot that the JIT's
+  * blocks of im use from now on, is written at once. */
+-static bool lazy_write(aot_lazy *z, uint32_t p0, uint32_t p1);
++static bool lazy_write(aot_lazy *z, uint32_t p0, uint32_t p1, uint32_t v0, uint32_t v1);
+ static bool aot_lazy_install(hao_image *im, const hao_aot_view *v, const uint8_t *file, uint64_t file_size, char *why, size_t n)
+ {
+     uint32_t nb = v->hdr->nblocks;
+@@ -6520,7 +6531,7 @@
+     if (i < AOT_LAZY_MAX && !wx_frozen && !__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE)) code = cache_alloc_pages((size_t)z->cs);
+     if (code) {
+         z->dst = code;
+-        if (lazy_write(z, 0, 1) && z->page[0] == LZ_DONE) {   /* not frozen; refused: LZ_SPLIT */
++        if (lazy_write(z, 0, 1, 0, 1) && z->page[0] == LZ_DONE) {   /* not frozen; refused: LZ_SPLIT */
+             __atomic_store_n(&im->jit_slot, code, __ATOMIC_RELEASE);
+             aot_publish(im, code, z->cs, v->hdr->cpu_profile);
+             lazy_recs[i] = z;
+@@ -6594,14 +6605,14 @@
+     return lo;
+ }
+ 
+-/* Whether all the pages of block J's writes (lazy_block) are written; empty pages in [p0, p1) count as
+- * written (lazy_write, about to write them). */
+-static bool lazy_ready(const aot_lazy *z, uint32_t j, uint32_t p0, uint32_t p1)
++/* Whether all the pages of block J's writes (lazy_block) are written and read back; empty pages in
++ * [v0, v1) count as read back (lazy_write, about to write them and read them back). */
++static bool lazy_ready(const aot_lazy *z, uint32_t j, uint32_t v0, uint32_t v1)
+ {
+     uint32_t a, e, link;
+     uint64_t wend = lazy_block(z, j, &a, &e, &link);
+     for (uint32_t p = lz_page(a); p <= lz_page(wend - 1); p++)
+-        if (z->page[p] != LZ_DONE && !(p >= p0 && p < p1 && z->page[p] == LZ_EMPTY)) return false;
++        if (z->page[p] != LZ_DONE && !(p >= v0 && p < v1 && z->page[p] == LZ_EMPTY)) return false;
+     return true;
+ }
+ 
+@@ -6620,13 +6631,15 @@
+ 
+ /* jit_lock held. Write the empty pages of [p0, p1) of the blob, each whole, through one alias: the
+  * file's bytes, the base slot on page 0, and each link with a byte there cut back to its exit stub
+- * (rel32 0) unless its target's pages are all written once these are, or it is a link to its own
++ * (rel32 0) unless its target's pages are all read back once these are, or it is a link to its own
+  * block. A site across two pages is always cut, in each page as it is written: it is not 4-aligned,
+- * so it is never chained in place, and a cut decided once holds for both halves. The pages are read
+- * back through the executable mapping before the alias is closed: then they are written and the
+- * blocks they complete are copied in, or, if any page differs, all of them are refused (LZ_SPLIT)
+- * and none of their blocks is ever entered. False when frozen. */
+-static bool lazy_write(aot_lazy *z, uint32_t p0, uint32_t p1)
++ * so it is never chained in place, and a cut decided once holds for both halves. The pages in
++ * [v0, v1) (the block about to be entered) are read back through the executable mapping before the
++ * alias is closed; the others are LZ_WRITTEN, read back when a block on them is entered
++ * (lazy_verify). Then the blocks the pages complete are copied in, or, if any page read back
++ * differs, all the pages written are refused (LZ_SPLIT) and none of their blocks is ever entered.
++ * False when frozen. */
++static bool lazy_write(aot_lazy *z, uint32_t p0, uint32_t p1, uint32_t v0, uint32_t v1)
+ {
+     uint64_t lo = (uint64_t)p0 * WX_PAGE, hi = (uint64_t)p1 * WX_PAGE;
+     hao_wx_win win;
+@@ -6651,19 +6664,19 @@
+         const hao_aot_link *l = &z->v.links[k];
+         uint32_t ps = lz_page(l->site), pl = lz_page((uint64_t)l->site + 3);
+         if (!LZ_NEW(ps) && !LZ_NEW(pl)) continue;
+-        if (ps == pl && (l->target == lazy_block_at(z, l->site) || lazy_ready(z, l->target, p0, p1))) continue;
++        if (ps == pl && (l->target == lazy_block_at(z, l->site) || lazy_ready(z, l->target, v0, v1))) continue;
+         for (uint64_t s = l->site; s < (uint64_t)l->site + 4; s++)
+             if (LZ_NEW(lz_page(s))) w[s - lo] = 0;
+     }
+-    bool same = true;   /* read back: the pages written now only */
++    bool same = true;   /* read back: the pages written now of the block about to be entered only */
+     for (uint32_t p = p0; p < p1 && same; p++) {
+-        if (!LZ_NEW(p)) continue;
++        if (!LZ_NEW(p) || p < v0 || p >= v1) continue;
+         uint64_t o = (uint64_t)p * WX_PAGE, e = o + WX_PAGE < z->cs ? o + WX_PAGE : z->cs;
+         same = hao_wx_same(&win, z->dst + o, (size_t)(e - o));
+     }
+     hao_wx_end(&win, (size_t)(hi - lo));
+     for (uint32_t p = p0; p < p1; p++)
+-        if (LZ_NEW(p)) z->page[p] = same ? LZ_DONE : LZ_SPLIT;
++        if (LZ_NEW(p)) z->page[p] = !same ? LZ_SPLIT : p >= v0 && p < v1 ? LZ_DONE : LZ_WRITTEN;
+ #undef LZ_NEW
+     /* copied in only now: a fork child that sees a block filled gets it whole, its links cut */
+     if (same) lazy_complete(z, p0, p1);
+@@ -6672,6 +6685,68 @@
+     return true;
+ }
+ 
++/* jit_lock held. Does page P (LZ_WRITTEN) read, through the executable mapping, what lazy_write wrote
++ * there: the file's bytes, each link site's bytes on the page either all as the file has them or all 0
++ * (cut), and on page 0 the base slot? Checked against the file, not against another view of the same
++ * memory. A chain stores only into a filled block (all its pages read back), so none has been made
++ * on P. */
++static bool lz_source_same(const aot_lazy *z, uint32_t p)
++{
++    uint64_t o = (uint64_t)p * WX_PAGE, e = o + WX_PAGE < z->cs ? o + WX_PAGE : z->cs, at = o;
++    const uint8_t *x = z->dst, *f = z->v.code;
++    if (!p) {
++        if (memcmp(x, &z->im->base, 8)) return false;
++        at = 8;
++    }
++    uint64_t from = o >= 3 ? o - 3 : 0;   /* the first link with a byte at o or later */
++    uint32_t k = 0, top = z->nl;
++    while (k < top) {
++        uint32_t m = k + (top - k) / 2;
++        if (z->v.links[m].site < from) k = m + 1; else top = m;
++    }
++    for (; k < z->nl && z->v.links[k].site < e; k++) {
++        uint64_t s = z->v.links[k].site, s0 = s > at ? s : at, s1 = s + 4 < e ? s + 4 : e;
++        if (s0 >= s1) continue;
++        if (s0 > at && memcmp(x + at, f + at, (size_t)(s0 - at))) return false;
++        bool zero = true;
++        for (uint64_t b = s0; b < s1; b++) zero = zero && x[b] == 0;
++        if (!zero && memcmp(x + s0, f + s0, (size_t)(s1 - s0))) return false;
++        at = s1;
++    }
++    return at >= e || !memcmp(x + at, f + at, (size_t)(e - at));
++}
++
++/* jit_lock held. Read back the LZ_WRITTEN pages of [v0, v1) (a block on them is about to be entered):
++ * each becomes LZ_DONE, or LZ_SPLIT if it does not read as written (counted and logged as a W^X
++ * refusal: its blocks run from the JIT); the blocks the pages read back complete are copied in.
++ * False if any page of [v0, v1) is refused, or when frozen. */
++static bool lazy_verify(aot_lazy *z, uint32_t v0, uint32_t v1)
++{
++    if (__atomic_load_n(&wx_frozen, __ATOMIC_RELAXED)) return false;   /* a fork child: interpreted (wx_fork_child) */
++    bool all = true, done = false;
++    for (uint32_t p = v0; p < v1; p++) {
++        if (z->page[p] != LZ_WRITTEN) {
++            all = all && z->page[p] != LZ_SPLIT;
++            continue;
++        }
++        bool same = lz_source_same(z, p);
++#ifdef HAO_TEST_SWITCHES
++        if (same && wx_refuse_every && __atomic_add_fetch(&wx_refuse_n, 1, __ATOMIC_RELAXED) % wx_refuse_every == 0) same = false;
++#endif
++        z->page[p] = same ? LZ_DONE : LZ_SPLIT;
++        st_aot_lazy_late++;
++        done = done || same;
++        if (!same) {
++            st_aot_lazy_late_refused++;
++            __atomic_fetch_add(&st_wx_refused, 1, __ATOMIC_RELAXED);
++            __atomic_fetch_or(&warn_pending, WARN_WX, __ATOMIC_RELAXED);
++            all = false;
++        }
++    }
++    if (done) lazy_complete(z, v0, v1);
++    return all;
++}
++
+ /* Each write to executable memory maps and unmaps a write alias (hao_wx_begin,
+  * hao_wx_end): two mach_vm_map calls, slow on an Intel kernel, and a launch
+  * copies in thousands of blocks one by one (most of a cold app launch on a
+@@ -6680,6 +6755,8 @@
+  * it), through one alias (lazy_write). This bounds speculative copying to one
+  * stretch beyond the requested block, without allocating an index. The alias
+  * is closed before this returns, so no code it wrote runs while it is open.
++ * Only I's pages are read back now (lazy_verify for those written before);
++ * the stretch's other pages wait for a block on them to be entered.
+  * jit_lock held. True when I is copied in; false when frozen, or when a page
+  * of I was refused (I then runs from the JIT). */
+ #define AOT_LAZY_BURST (64u << 10)
+@@ -6690,6 +6767,7 @@
+     uint32_t pa = lz_page(a), pe = lz_page(wend - 1) + 1;
+     for (uint32_t p = pa; p < pe; p++)
+         if (z->page[p] == LZ_SPLIT) return false;
++    if (!lazy_verify(z, pa, pe)) return false;   /* I's pages written before: read back now */
+     uint32_t p0 = lz_page(a & ~(uint64_t)(AOT_LAZY_BURST - 1)), p1 = p0 + AOT_LAZY_BURST / WX_PAGE;
+     if (p1 > z->np) p1 = z->np;
+     if (p1 < pe) p1 = pe;
+@@ -6698,7 +6776,7 @@
+     bool any = false;
+     for (uint32_t p = p0; p < p1 && !any; p++) any = z->page[p] == LZ_EMPTY;
+     if (any) {
+-        if (!lazy_write(z, p0, p1)) return false;
++        if (!lazy_write(z, p0, p1, pa, pe)) return false;
+     } else
+         lazy_complete(z, pa, pe);
+     return __atomic_load_n(&z->filled[i], __ATOMIC_ACQUIRE);
+@@ -8431,7 +8509,7 @@
+     fprintf(stderr, "hao-jit: aot_blocks=%llu aot_rejected=%llu jit_blocks=%llu guest_insns=%llu native=%llu helper=%llu (%.1f%% native) links=%llu code=%lluKB"
+             " sites=%llu sites_unaligned=%llu link_skips=%llu table=%u/%u table_kb=%llu maps_kb=%llu map_grows=%u fused=%llu"
+             " flag_exits=%llu flag_exits_unsaved=%llu helper_calls=%llu aot_lazy_blobs=%llu aot_lazy_kb=%llu aot_lazy_bursts=%llu mapped_full=%llu mapped_lookups=%llu wx_writes=%llu wx_frozen=%d wx_refused=%llu mapped_locates=%llu"
+-            " regcache_hits=%llu regcache_fills=%llu regcache_copies=%llu import_calls=%llu cached_tests=%llu\n",
++            " regcache_hits=%llu regcache_fills=%llu regcache_copies=%llu import_calls=%llu cached_tests=%llu aot_lazy_late=%llu aot_lazy_late_refused=%llu\n",
+             (unsigned long long)st_aot_blocks, (unsigned long long)st_aot_rejected, (unsigned long long)st_blocks, (unsigned long long)st_insns, (unsigned long long)st_native,
+             (unsigned long long)st_helper, st_native + st_helper ? 100.0 * st_native / (st_native + st_helper) : 0,
+             (unsigned long long)st_links, (unsigned long long)(st_bytes >> 10), (unsigned long long)st_sites,
+@@ -8445,7 +8523,7 @@
+             (unsigned long long)__atomic_load_n(&st_wx_refused, __ATOMIC_RELAXED),
+             (unsigned long long)__atomic_load_n(&st_mapped_locates, __ATOMIC_RELAXED), (unsigned long long)st_rc_hits,
+             (unsigned long long)st_rc_fills, (unsigned long long)st_rc_copies, (unsigned long long)st_fused_calls,
+-            (unsigned long long)st_cached_tests);
++            (unsigned long long)st_cached_tests, (unsigned long long)st_aot_lazy_late, (unsigned long long)st_aot_lazy_late_refused);
+     uint64_t counts[HG_COUNT][2];
+     for (unsigned g = 0; g < HG_COUNT; g++)
+         for (unsigned k = 0; k < 2; k++)

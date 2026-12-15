@@ -1,6 +1,6 @@
 # Build E — the update-oriented compatibility baseline
 
-**Current MBP9,1.** S12 `3DA267B4` is accepted (81/0/0). S14 `60BE1E0E` is installed (44/2/0), with full acceptance open. [Status and evidence](./s14-source/STATUS.md).
+**Current MBP9,1.** S19 installed, scoped acceptance 52/0/0. Xcode NORMAL 18/0 and Locations 22/0. [Status and evidence](s19-source/STATUS.md).
 
 [How to build the sources](../BUILD-GUIDE.md) — instructions, inputs, outputs, verification and limits.
 

@@ -1,5 +1,7 @@
 # Golden Gate — registrul viu al problemelor
 
+[MBP9,1 S19](../build-e/s19-source/STATUS.ro.md) · [Core2 R11](../core2/r11-source/STATUS.ro.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.ro.md)
+
 [English](ISSUES.md) · [JSON](ISSUES.json) · [Patch-uri](../patch-registry/PATCHES.ro.md) · [R6E](../build-e/CHECKPOINT-20261209-R6E.ro.md)
 
 [Registrul MBP9,1 S10](../build-e/s10-source/REGISTRY.json) consemnează 73 de probleme. AIR-I16 și meniurile Finder au trecut în proba S10. Găsire, dublura AirDrop și log stream rămân deschise.

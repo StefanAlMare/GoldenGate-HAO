@@ -1,5 +1,7 @@
 # Core 2 chronology
 
+**Confirmed Core2 reference — R434 / R6.73.** R8 boots with the previous USB map. R9 was reinstalled and awaits post-boot acceptance. [R11 status](r11-source/STATUS.md) · [Build and recovery](r11-source/BUILD.md).
+
 **R348 / R6.28 installed.** C2N-B + R2 with UPSTREAM-R1 and applied C2X, snapshot `C57D92A6`. [R10 technical status](r10-source/STATUS.md).
 
 **R9 installed reference — C2N-B + R2.** Snapshot `5F1B9AA3`, Cryptex `415cc752`. R318 / R6.13 records scoped physical results. Full R2 acceptance remains open. [R9 status, evidence and build](r9-source/STATUS.md).

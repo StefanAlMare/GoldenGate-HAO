@@ -1,6 +1,6 @@
 # MacBookPro9,1 — primul Mac Golden Gate de referință
 
-**Stare MBP9,1.** S12 `3DA267B4` este acceptat (81/0/0). S14 `60BE1E0E` este instalat (44/2/0), cu acceptanța integrală deschisă. [Stare și dovezi](../../build-e/s14-source/STATUS.ro.md).
+**Stare MBP9,1.** S19 instalat, acceptat delimitat 52/0/0. Xcode NORMAL 18/0 și Locations 22/0. [Stare și dovezi](../../build-e/s19-source/STATUS.ro.md).
 
 [English](MacBookPro9,1.md) · [Catalog](../README.ro.md)
 
@@ -8,7 +8,7 @@
 
 S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicator verde și compilator Metal recuperate în fereastra observată; Finder Rețea reapărut fără patch. K1g instalat, dar neacceptat: fundal dinamic Vremea absent la 17:15, refuz raportat al metadatei AIR în compilatorul GeForce vechi.
 
-Limită hardware Placement heap USDZ, verificări punctuale de autentificare și servicii, SwiftPM xcodebuild rc74 și recuperare coerentă rămase deschise.
+Limita de plasare USDZ, verificările de servicii și autentificare și recuperarea coerentă rămân deschise. Eroarea SwiftPM xcodebuild rc74 este istorică. S19 a verificat traseul SwiftPM și xcodebuild.
 
 [Checkpoint fizic](../../build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Surse și dovezi](../../build-e/s3-k1g-source/README.ro.md) · [Evoluție](../../PROJECT-JOURNEY.ro.md) · [JSON](MacBookPro9,1.json).
 

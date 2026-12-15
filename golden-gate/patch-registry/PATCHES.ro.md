@@ -1,5 +1,7 @@
 # Registrul patch-urilor Golden Gate
 
+[MBP9,1 S19](../build-e/s19-source/STATUS.ro.md) · [Core2 R11](../core2/r11-source/STATUS.ro.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.ro.md)
+
 [English](PATCHES.md) · [JSON](PATCHES.json) · [Probleme](../governance/ISSUES.ro.md)
 
 **9 decembrie 2026 — R6E.** 47 familii logice MBP9,1/comune; inventar local 24 intervenții contabilizate. Nu manifest instalabil.

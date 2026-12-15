@@ -1,0 +1,83 @@
+{
+  "scope": "R434/R6.73 public projection after R348, excluding historical duplicate and private exports",
+  "platform": {
+    "board": "ASUS P5Q",
+    "cpu": "Intel Core 2 Quad Q9300 Penryn",
+    "gpu": "NVIDIA GTX 780 Ti",
+    "build": "26B131"
+  },
+  "confirmed_reference": {
+    "checkpoint": "R8 runtime on C2N-B + R2, UPSTREAM-R1/C2X",
+    "golden_build": "26B131",
+    "libhao_prefix": "e52e2f03",
+    "status": "PHYSICAL_BOOT_AND_FUNCTIONAL_SCOPE_CONFIRMED",
+    "usb_map": "previous map",
+    "full_acceptance": "OPEN",
+    "register": "R434",
+    "hardware_profile": "R6.73",
+    "references": {
+      "status_en": "golden-gate/core2/r11-source/STATUS.md",
+      "status_ro": "golden-gate/core2/r11-source/STATUS.ro.md",
+      "build_en": "golden-gate/core2/r11-source/BUILD.md",
+      "build_ro": "golden-gate/core2/r11-source/BUILD.ro.md",
+      "evidence": "golden-gate/core2/r11-source/EVIDENCE.json",
+      "sources": "golden-gate/core2/r11-source/INTAKE.json"
+    }
+  },
+  "latest_installed_observation": {
+    "checkpoint": "R9 runtime",
+    "libhao_prefix": "3e577cbd",
+    "state": "REINSTALLED_PENDING_POST_BOOT_ACCEPTANCE",
+    "time_local": "21:15",
+    "candidates": [
+      "PATCH-066",
+      "PATCH-067",
+      "PATCH-068",
+      "PATCH-069"
+    ],
+    "accepted_reference": "R8",
+    "evidence": "golden-gate/core2/r11-source/EVIDENCE.json"
+  },
+  "register": "R434",
+  "profile": "R6.73",
+  "patches": {
+    "PATCH-051": "FAT/exFAT upstream HAO scope PASS",
+    "PATCH-052": "MacPorts active",
+    "PATCH-053": "Xcode workflow with R11 workarounds, normalization open",
+    "PATCH-054": "NTFS read/write scope PASS",
+    "PATCH-055": "WITHDRAWN, 18/21 regressions",
+    "PATCH-056": "Metal compiler guard log readability",
+    "PATCH-057": "Texture guards",
+    "PATCH-058": "Shader precompilation",
+    "PATCH-059": "Native Intel CLT",
+    "PATCH-060": "Revision of PATCH-058; no separate count",
+    "PATCH-061": "pcq capture quarantine",
+    "PATCH-062": "WITHDRAWN, exception storm persisted",
+    "PATCH-063": "MANAGED-SYNC, scoped dynamic Weather map",
+    "PATCH-064": "EXCPORT-NATIVE, scoped R8 Spotlight witness",
+    "PATCH-065": "NTFS daemon r5, restart witnessed",
+    "PATCH-066": "SWIFT-ACFUNCS, installed candidate",
+    "PATCH-067": "XPC-USERSESSION, installed candidate",
+    "PATCH-068": "MAINSTACK-KEEP, installed candidate",
+    "PATCH-069": "AKS57, installed candidate"
+  },
+  "issues": {
+    "GG-C2-ISS-061": "Weather dynamic map confirmed in reported scope",
+    "GG-C2-ISS-067": "USB 1.1 open",
+    "GG-C2-ISS-068": "AirDrop reception and duplicate discovery open",
+    "GG-C2-ISS-060": "Find My open on R9",
+    "GG-C2-ISS-089": "NTFS and FAT/exFAT reported PASS in bounded scope",
+    "GG-C2-ISS-090": "Xcode workaround state, normal flow open",
+    "GG-C2-ISS-097": "mds alive and zero Mach exceptions in R8 witness",
+    "GG-C2-ISS-098": "Normal restart observed with NTFS r5",
+    "GG-C2-ISS-104": "Boot recovered on R8 and previous map; exclusive mapping cause unproven"
+  },
+  "source_closure_complete": false,
+  "candidate_count_is_active_count": false,
+  "gaps": [
+    "Accepted post-boot readback for R9 and per-feature qualification PATCH-066–069",
+    "Complete authorized R8/R9 base aae5c19d replay, launcher and simulator, exact K1za producer and signed output checks",
+    "USB 1.1, Bluetooth/AirDrop reception and duplicate discovery, Find My, Core2 Xcode normalization",
+    "OCLP historical package reproduction, authorized E0/donor, independent R2 recovery"
+  ]
+}

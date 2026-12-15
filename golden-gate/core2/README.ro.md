@@ -1,6 +1,6 @@
 # Golden Gate — Core 2 / Penryn / Kepler
 
-**Referință instalată curentă — R348 / R6.28.** C2N-B + R2 cu UPSTREAM-R1 și pașii C2X aplicați, snapshot `C57D92A6`. Acceptanța integrală rămâne deschisă. [Stare R10](r10-source/STATUS.ro.md) · [Compilare și revenire curente](r10-source/BUILD.ro.md).
+**Referință Core2 confirmată — R434 / R6.73.** R8 pornește cu harta USB anterioară. R9 a fost reinstalat și așteaptă acceptanța după pornire. [Stare R11](r11-source/STATUS.ro.md) · [Compilare și revenire](r11-source/BUILD.ro.md).
 
 [Contracte istorice de compilare](BUILD.ro.md) · [Checkpoint istoric R9](r9-source/STATUS.ro.md).
 

@@ -1,6 +1,6 @@
 # Core 2 — build the Penryn profile and R6 components
 
-This contract preserves the R6 checkpoint. [Current R348 build and recovery contract](r10-source/BUILD.md).
+Historical R6 contract. [R11 build and recovery](r11-source/BUILD.md) · [R348 foundation](r10-source/BUILD.md).
 
 [Română](BUILD.ro.md) · [Core 2 dossier](README.md) · [Getting started](../BUILD-GUIDE.md)
 

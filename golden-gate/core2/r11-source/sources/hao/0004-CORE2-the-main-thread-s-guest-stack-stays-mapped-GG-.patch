@@ -1,0 +1,131 @@
+From 2b7dc902b4a90b57358c412141fb5fe4476a5bd7 Mon Sep 17 00:00:00 2001
+From: Golden Gate CORE2 <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 15:18:19 +0000
+Subject: [PATCH 4/5] CORE2: the main thread's guest stack stays mapped
+ (GG-C2-PATCH-068, MAINSTACK-KEEP)
+
+A daemon that ends its main thread with pthread_exit (dispatch_main) kept
+running with the main thread's guest stack unmapped, while blocks and
+other threads may still hold pointers into main's frames: log stream's event
+handler read a local of main through a captured pointer and faulted. Darwin
+keeps the main thread's native stack after pthread_exit; hao now keeps its
+guest stack too. Other threads' stacks are released as before.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ runtime/src/loader/runtime.c                  |  7 ++++
+ runtime/tests/check.list                      |  1 +
+ .../tests/guest/gap/mainstack_dispatch_main.c | 31 ++++++++++++++++++
+ .../tests/guest/mainstack_dispatch_main.sh    | 32 +++++++++++++++++++
+ 4 files changed, 71 insertions(+)
+ create mode 100644 runtime/tests/guest/gap/mainstack_dispatch_main.c
+ create mode 100755 runtime/tests/guest/mainstack_dispatch_main.sh
+
+diff --git a/runtime/src/loader/runtime.c b/runtime/src/loader/runtime.c
+index 0b67710e..be3e0fc0 100644
+--- a/runtime/src/loader/runtime.c
++++ b/runtime/src/loader/runtime.c
+@@ -132,6 +132,13 @@ static void thread_hook(unsigned int ev, pthread_t th, void *addr, size_t size)
+     if (t->cpu_saves) munmap(t->cpu_saves, CPU_SAVES * sizeof(hao_cpu));
+     if (t->leaf_cpu) munmap(t->leaf_cpu, (sizeof(hao_cpu) + 4095) & ~(size_t)4095);
+     if (t->noret) munmap(t->noret, NORET_SIZE);
++    /* CORE2 (GG-C2-PATCH-068, MAINSTACK-KEEP): the main thread's guest stack
++     * stays mapped for the life of the process, as Darwin keeps the main
++     * thread's native stack after pthread_exit (dispatch_main). Blocks and
++     * other threads may still point at locals of main's frames (log stream's
++     * event handler read one through a captured pointer and faulted once the
++     * stack was unmapped). Other threads' stacks are released as before. */
++    if (pthread_main_np() == 1) return;
+     /* Safe with guest frames still on this stack (pthread_exit from guest
+      * code): Darwin's pthread_exit never returns into them. The mapping
+      * holds t itself, so nothing reads t after this. */
+diff --git a/runtime/tests/check.list b/runtime/tests/check.list
+index 69f44494..3d951fb9 100644
+--- a/runtime/tests/check.list
++++ b/runtime/tests/check.list
+@@ -237,6 +237,7 @@ guest/gap-excport	300	par	tests/guest/gapfixture.sh excport
+ guest/gap-excport_hardened	300	par	tests/guest/gapfixture.sh excport_hardened
+ guest/excport-native	300	par	tests/guest/excport_native.sh
+ guest/acfuncs-distributed	300	par	tests/guest/acfuncs_distributed.sh
++guest/mainstack-dispatch-main	120	par	tests/guest/mainstack_dispatch_main.sh
+ guest/gap-midipacket	300	par	tests/guest/gapfixture.sh midipacket
+ guest/gap-nannative	300	par	tests/guest/gapfixture.sh nannative
+ guest/gap-pagealign	300	par	tests/guest/gapfixture.sh pagealign
+diff --git a/runtime/tests/guest/gap/mainstack_dispatch_main.c b/runtime/tests/guest/gap/mainstack_dispatch_main.c
+new file mode 100644
+index 00000000..a86957e6
+--- /dev/null
++++ b/runtime/tests/guest/gap/mainstack_dispatch_main.c
+@@ -0,0 +1,31 @@
++/* mainstack_dispatch_main (CORE2, GG-C2-PATCH-068): the main thread leaves through
++ * dispatch_main() (pthread_exit) while a block that runs later still uses a buffer
++ * on main's stack through a pointer, as `log stream` does with its event handler's
++ * state. Darwin keeps the main thread's stack after pthread_exit, so natively the
++ * block reads and writes it. Prints "mainstack: <sum> ok" (exit 0); with the guest
++ * stack of the main thread unmapped the block faults (SIGSEGV/SIGBUS). */
++#include <dispatch/dispatch.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#define BUF (64 * 1024)
++static volatile char *shared;
++
++int main(void)
++{
++    char buf[BUF];   /* several pages of main's guest stack */
++    memset(buf, 'm', sizeof buf);
++    shared = buf;
++    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 300 * NSEC_PER_MSEC), dispatch_get_global_queue(0, 0), ^{
++        unsigned long sum = 0;
++        for (size_t i = 0; i < BUF; i += 4096) {
++            sum += (unsigned char)shared[i];
++            shared[i] = 'x';
++        }
++        printf("mainstack: %lu ok\n", sum);
++        fflush(stdout);
++        exit(0);
++    });
++    dispatch_main();
++}
+diff --git a/runtime/tests/guest/mainstack_dispatch_main.sh b/runtime/tests/guest/mainstack_dispatch_main.sh
+new file mode 100755
+index 00000000..ba87b54c
+--- /dev/null
++++ b/runtime/tests/guest/mainstack_dispatch_main.sh
+@@ -0,0 +1,32 @@
++#!/bin/sh
++# The main thread's guest stack after dispatch_main() (GG-C2-PATCH-068, MAINSTACK-KEEP): the arm64e program
++# tests/guest/gap/mainstack_dispatch_main.c leaves main through dispatch_main() and reads and writes, from a block that
++# runs 300 ms later, a 64 KB buffer on main's stack. Natively (and with the stack kept) it prints the sum of the 16
++# bytes it read ('m' = 109 each); with main's guest stack unmapped at pthread_exit the block faults.
++#   OUT=dir HAO=build/hao [T=60] tests/guest/mainstack_dispatch_main.sh     exit 1 on any difference
++set -u
++here=$(cd "$(dirname "$0")" && pwd)
++repo=$(cd "$here/../.." && pwd)
++OUT=${OUT:-$(mktemp -d -t hao-mainstack)}
++HAO=${HAO:-$repo/build/hao}
++T=${T:-60}
++mkdir -p "$OUT"
++clang -arch arm64e -O1 -o "$OUT/mainstack_dispatch_main.arm64e" "$here/gap/mainstack_dispatch_main.c" 2>"$OUT/build.log" \
++    || { cat "$OUT/build.log"; exit 2; }
++codesign -s - -f "$OUT/mainstack_dispatch_main.arm64e" 2>/dev/null
++echo 'mainstack: 1744 ok' > "$OUT/expected.out"
++fail=0
++for mode in jit interp; do
++    case $mode in
++    jit) set -- env HAO_NO_AOT=1 "$HAO" ;;
++    interp) set -- env HAO_NO_AOT=1 "$HAO" --interp ;;
++    esac
++    (cd /tmp && timeout -s KILL "$T" "$@" "$OUT/mainstack_dispatch_main.arm64e" >"$OUT/$mode.out" 2>"$OUT/$mode.err"); rc=$?
++    if [ $rc = 0 ] && cmp -s "$OUT/expected.out" "$OUT/$mode.out"; then
++        echo "SAME mainstack_dispatch_main $mode"
++    else
++        echo "DIFF mainstack_dispatch_main $mode (rc $rc)"; fail=1
++        diff "$OUT/expected.out" "$OUT/$mode.out" | head -4
++    fi
++done
++exit $fail
+-- 
+2.43.0
+

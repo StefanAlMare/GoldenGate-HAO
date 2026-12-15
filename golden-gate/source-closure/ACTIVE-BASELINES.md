@@ -1,6 +1,6 @@
 # Current functional HAO baselines
 
-**Current Core 2 reference — R348 / R6.28.** C2N-B + R2 with UPSTREAM-R1 and applied C2X. [R10](../core2/r10-source/STATUS.md).
+**Confirmed Core2 reference — R434 / R6.73.** R8 boots with the previous USB map. R9 was reinstalled and awaits post-boot acceptance. [R11 status](../core2/r11-source/STATUS.md) · [Build and recovery](../core2/r11-source/BUILD.md).
 
 [Română](ACTIVE-BASELINES.ro.md) · [Machine-readable index](ACTIVE-BASELINES.json) · [Source closure](README.md) · [Build guide](../BUILD-GUIDE.md)
 
@@ -8,8 +8,8 @@ The permanent owner decision of 11 December 2026 prioritizes reproducibility of 
 
 | Platform | Last detailed documented state | Accepted evidence and current gap |
 |---|---|---|
-| MBP9,1 | [S12 accepted / S14 installed](../build-e/s14-source/STATUS.md) | S12 81/0/0. S14 44/2/0, 56 locally counted recipes and 78 issues. Call latency ISS-076 and physical rollback open. |
-| Core2 | [R348 / R6.28 installed](../core2/r10-source/STATUS.md) | Snapshot `C57D92A6`; scoped installation, full acceptance and physical rollback open. |
+| MBP9,1 | [S19 installed and accepted within scope](../build-e/s19-source/STATUS.md) | 52/0/0. Find My and physical rollback remain open. |
+| Core2 | [R434 / R6.73](../core2/r11-source/STATUS.md) | R8 confirmed. R9 reinstalled and awaiting post-boot acceptance. |
 
 Historical checkpoints · [MBP9,1 S8](../build-e/s8-source/STATUS.md) · [S9](../build-e/s9-source/STATUS.md) · [S10](../build-e/s10-source/STATUS.md) · [S11](../build-e/s11-source/STATUS.md) · [Core 2 R6H](../core2/r6h-source/STATUS.md).
 

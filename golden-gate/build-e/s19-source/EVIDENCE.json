@@ -1,0 +1,141 @@
+{
+  "scope": "Current public projection of the 15 December MBP9,1 handover",
+  "platform": "MacBookPro9,1",
+  "measured": {
+    "engine": "Golden 26B131",
+    "checkpoint": "S19",
+    "snapshot_prefix": "64E1EF68",
+    "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+    "components": {
+      "libhao": "L13 e057a23e",
+      "kepler": "K1q 288fa158",
+      "identity": "r5k 08257ea8",
+      "aot": "v11, 959 caches, manifest 74aa279e"
+    },
+    "counts": {
+      "pass": 52,
+      "fail": 0,
+      "not_verified": 0
+    },
+    "xcode_data_followup": {
+      "normal": [
+        18,
+        0
+      ],
+      "locations": [
+        22,
+        0
+      ]
+    },
+    "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
+    "deployment_qualified": false
+  },
+  "historical_chain": [
+    {
+      "id": "S17",
+      "runtime": "L12 ddf1cae9",
+      "counts": [
+        38,
+        0,
+        0
+      ],
+      "AOT": 958
+    },
+    {
+      "id": "S18",
+      "runtime": "L13 e057a23e",
+      "counts": [
+        44,
+        0,
+        0
+      ],
+      "AOT": 959,
+      "K1q": "288fa158"
+    },
+    {
+      "id": "S19",
+      "runtime": "L13 e057a23e",
+      "counts": [
+        52,
+        0,
+        0
+      ],
+      "identity": "r5k 08257ea8"
+    }
+  ],
+  "producer_register": {
+    "active_reported": 60,
+    "candidates_reported": 4,
+    "issues_reported": 84,
+    "update": "upd_s9z171"
+  },
+  "patches": {
+    "33": "W^X verification on entry",
+    "34": "Code budget",
+    "35": "AOT guest index v11",
+    "36": "USD table release",
+    "37": "AOT guest-id naming",
+    "CF-IDENTITY": "r3 in r5k",
+    "MENUGUARD": "r3 in K1q",
+    "PATCH-30": "CANDIDATE_NOT_APPROVED",
+    "GG-TOOLCHAIN-DATA r2": "SUPERSEDED",
+    "GG-XCODE-REAL-LOCATION r1": "SUPERSEDED"
+  },
+  "issues": {
+    "GG-ISS-053": {
+      "state": "OPEN",
+      "jetsam_findmylocateagent": {
+        "S17": 11,
+        "S18": 31,
+        "S19": 7
+      },
+      "mean_mb": {
+        "S17": 20.1,
+        "S18": 15.6,
+        "S19": 15.6
+      },
+      "limit": "Different observation windows; no rate conclusion."
+    },
+    "GG-ISS-055": "OPEN_DEFERRED",
+    "GG-ISS-070": "OPEN_OBSERVATION",
+    "GG-ISS-072": "OPEN_BOOT_FOUNDATION",
+    "GG-ISS-076": "OPEN_DEFERRED",
+    "GG-ISS-077": "OPEN_DEFERRED",
+    "GG-ISS-078": "OPEN_NO_QUEUE_READBACK",
+    "GG-ISS-083": "OPEN_CLIENT_SIGNATURE",
+    "GG-ISS-009": "PHYSICAL_SCOPED_PASS",
+    "GG-ISS-010": "PHYSICAL_SCOPED_PASS",
+    "GG-ISS-011": "PHYSICAL_SCOPED_PASS",
+    "GG-ISS-082": "CLI_CONFIGURATION_PASS_UI_SIGNATURE_STILL_OPEN"
+  },
+  "aot_readback": {
+    "cache_files": 959,
+    "valid_program_checks": 963,
+    "collisions": 0
+  },
+  "independent_local_checks": {
+    "synthetic_aot_classifier": "5/5 PASS",
+    "synthetic_cf_identity": "10/10 PASS",
+    "script_and_generator_syntax": "PASS",
+    "S19_Dupa_generation": {
+      "status": "BYTE_IDENTICAL",
+      "source_S18_Dupa_sha256": "2747ea667adf9d3661ae3a522b43ab491438097d04830c179f028b6bcc6a8c31",
+      "output_sha256": "1a970ad570fba723464b3cfb6f08662596ecebca8f9759c912e94bf913c0187e",
+      "script_executed": false
+    }
+  },
+  "rollback": {
+    "targets": [
+      "S18",
+      "S17",
+      "S16"
+    ],
+    "physical_execution_this_stage": false
+  },
+  "gaps": [
+    "S16-L12-R1 not located; complete continuity of L11, K1o, r5j and S15–S16",
+    "Standalone K1q qualification receipt and exact complete K1o inputs",
+    "Public preflight/install/rollback producers with valid local inputs; full S17/S18 acceptance regeneration remains open",
+    "Updated Installer contract for S19, per-route lifecycle qualification and physical rollback"
+  ]
+}

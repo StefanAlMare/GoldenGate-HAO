@@ -1,0 +1,395 @@
+From 00ad767682814c15bb45c01cf4d046dd9b852ce2 Mon Sep 17 00:00:00 2001
+From: Golden Gate CORE2 <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 15:14:55 +0000
+Subject: [PATCH 2/5] CORE2: guest accessible functions for native distributed
+ calls (GG-C2-PATCH-066, SWIFT-ACFUNCS)
+
+The native Swift runtime finds an accessible function record
+(__swift5_acfuncs, the targets of distributed actors) only in images its own
+dyld callback saw, and libswiftCore exports no registration entry for them.
+So swift_findAccessibleFunction was NULL for every guest target and
+libswiftDistributed threw ExecuteDistributedTargetError for each call a
+native actor system executed on a guest distributed actor (rapportd's
+pairing actors: PairVerify, a Mac's place among the owner's devices,
+AirDrop). Each guest image's acfuncs section now joins an append-only list
+(no count limit), and libswiftDistributed's import slot of
+swift_findAccessibleFunction is bound to a lookup that asks the native
+runtime first, unchanged, then the guest records, compared as the runtime
+compares names. The accessor already enters guest code through swiftmeta.c's
+K_DISTRIBUTED island. One public unified-log line per process when it binds
+and per guest target found (first 8): "hao-acfuncs ...".
+Test: guest/acfuncs_distributed (loopback actor system, every call through
+executeDistributedTarget; same line as native).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ runtime/src/bridge/swift/swift.c              | 158 ++++++++++++++++++
+ runtime/tests/check.list                      |   1 +
+ runtime/tests/guest/acfuncs_distributed.sh    |  33 ++++
+ .../tests/guest/gap/acfuncs_distributed.swift | 119 +++++++++++++
+ 4 files changed, 311 insertions(+)
+ create mode 100755 runtime/tests/guest/acfuncs_distributed.sh
+ create mode 100644 runtime/tests/guest/gap/acfuncs_distributed.swift
+
+diff --git a/runtime/src/bridge/swift/swift.c b/runtime/src/bridge/swift/swift.c
+index ac027be7..966ef0e2 100644
+--- a/runtime/src/bridge/swift/swift.c
++++ b/runtime/src/bridge/swift/swift.c
+@@ -10,6 +10,10 @@
+ #include <dlfcn.h>
+ #include <mach/mach.h>
+ #include <mach/mach_vm.h>
++#include <mach-o/getsect.h>
++#include <mach-o/loader.h>
++#include <os/log.h>
++#include <pthread.h>
+ #include <stdint.h>
+ #include <string.h>
+ #include <stdio.h>
+@@ -159,6 +163,159 @@ static void float16_layout(void *h)
+     if (hao_verbose > 1) fprintf(stderr, "hao: Swift.Float16 metadata: 2-byte POD value witnesses\n");
+ }
+ 
++/*
++ * Accessible functions of guest images (CORE2, GG-C2-PATCH-066). The native
++ * Swift runtime finds an accessible function record (__TEXT,__swift5_acfuncs,
++ * the targets of distributed actors) only in the images its own dyld
++ * add-image callback saw (initializeAccessibleFunctionsLookup), and
++ * libswiftCore exports no registration entry for them, unlike protocols,
++ * conformances and type records (registered below). So
++ * swift_findAccessibleFunction is NULL for every guest target and
++ * libswiftDistributed throws ExecuteDistributedTargetError for each remote
++ * call a native actor system executes on a guest distributed actor: rapportd's
++ * pairing actors (PairVerify), on which a Mac's identity among the owner's
++ * devices and AirDrop depend. Here each guest image's acfuncs section joins an
++ * append-only list, and the import slot through which libswiftDistributed
++ * calls swift_findAccessibleFunction (its __stubs; in the shared cache a
++ * uniqued slot) is bound to acf_find: the native lookup first, unchanged, then
++ * the guest records, compared as the runtime compares names
++ * (makeSymbolicMangledNameStringRef). A record's distributed accessor already
++ * enters guest code through swiftmeta.c's island (K_DISTRIBUTED). Records are
++ * relative pointers into guest images, which are never unloaded. No count
++ * limit: the list grows with the images that have records. Only a process
++ * with guest records binds; each process writes one public line to the unified
++ * log when it binds ("hao-acfuncs ...") and one per guest target found, at
++ * most ACF_LOG_HITS, so a reading counts them.
++ */
++typedef const void *(*acf_find_fn)(const char *name, size_t len);
++typedef struct acf_sect { uint64_t start, size; struct acf_sect *next; } acf_sect;
++static acf_sect *acf_list;        /* newest first; published with release, read with acquire */
++static acf_find_fn acf_native;    /* libswiftCore's swift_findAccessibleFunction */
++static bool acf_bound;            /* a bind was attempted with libswiftDistributed loaded */
++static uint64_t acf_records, acf_images, acf_hits;
++static pthread_mutex_t acf_lock = PTHREAD_MUTEX_INITIALIZER;
++enum { ACF_LOG_HITS = 8 };
++
++/* makeSymbolicMangledNameStringRef: a symbolic reference (\x01..\x17 and 4
++ * bytes, \x18..\x1f and pointer-size bytes) may hold a zero byte. */
++static size_t acf_name_len(const char *p)
++{
++    const char *e = p;
++    while (*e) {
++        if (*e >= '\x01' && *e <= '\x17') e += 4;
++        else if (*e >= '\x18' && *e <= '\x1f') e += sizeof(void *);
++        e++;
++    }
++    return (size_t)(e - p);
++}
++
++static const void *acf_find(const char *name, size_t len)
++{
++    const void *r = acf_native ? acf_native(name, len) : NULL;
++    if (r || !name) return r;
++    for (const acf_sect *s = __atomic_load_n(&acf_list, __ATOMIC_ACQUIRE); s; s = s->next)
++        for (uint64_t a = s->start; a + 20 <= s->start + s->size; a += 20) {
++            int32_t rel;
++            memcpy(&rel, (const void *)(uintptr_t)a, 4);
++            const char *nm = (const char *)(uintptr_t)(a + (uint64_t)(int64_t)rel);
++            if (rel && acf_name_len(nm) == len && !memcmp(nm, name, len)) {
++                uint64_t k = __atomic_add_fetch(&acf_hits, 1, __ATOMIC_RELAXED);
++                if (k <= ACF_LOG_HITS && getpid() != 1)
++                    os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_ERROR, "hao-acfuncs guest target found (#%llu, name %zu bytes)",
++                                     (unsigned long long)k, len);
++                return (const void *)(uintptr_t)a;
++            }
++        }
++    return NULL;
++}
++
++/* Store v in an import slot whose page may be read-only (__DATA_CONST, the
++ * cache's uniqued slots), then give the page its protection back. */
++static bool acf_set_slot(uint64_t *slot, uint64_t v)
++{
++    long pg = getpagesize();
++    uintptr_t lo = (uintptr_t)slot & ~(uintptr_t)(pg - 1);
++    mach_vm_address_t region = lo;
++    mach_vm_size_t bytes = 0;
++    vm_region_basic_info_data_64_t info;
++    mach_msg_type_number_t count = VM_REGION_BASIC_INFO_COUNT_64;
++    mach_port_t object = MACH_PORT_NULL;
++    kern_return_t kr = mach_vm_region(mach_task_self(), &region, &bytes, VM_REGION_BASIC_INFO_64, (vm_region_info_t)&info,
++                                      &count, &object);
++    if (object != MACH_PORT_NULL) mach_port_deallocate(mach_task_self(), object);
++    if (kr != KERN_SUCCESS || region > lo) return false;
++    bool writable = info.protection & VM_PROT_WRITE;
++    int prot = (info.protection & VM_PROT_READ ? PROT_READ : 0) | (writable ? PROT_WRITE : 0);
++    if (!writable && mprotect((void *)lo, (size_t)pg, PROT_READ | PROT_WRITE) &&
++        mach_vm_protect(mach_task_self(), lo, (mach_vm_size_t)pg, FALSE, VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY) != KERN_SUCCESS)
++        return false;
++    __atomic_store_n(slot, v, __ATOMIC_RELEASE);
++    if (!writable) mprotect((void *)lo, (size_t)pg, prot);   /* as it was */
++    return __atomic_load_n(slot, __ATOMIC_ACQUIRE) == v;
++}
++
++/* (acf_lock held) x86_64 __TEXT,__stubs entries are jmp *disp32(%rip) (ff 25,
++ * 6 bytes); the slot a stub reads is its import's. A stub of another shape ends
++ * the walk and leaves the image as it was. Not loaded yet: the next guest image
++ * retries (a guest that imports Distributed has it loaded before it registers). */
++static void acf_bind(void)
++{
++    if (acf_bound) return;
++    if (!acf_native) {   /* libswiftCore: loaded natively by any Swift guest before its images register */
++        void *c = dlopen("/usr/lib/swift/libswiftCore.dylib", RTLD_LAZY | RTLD_LOCAL | RTLD_NOLOAD);
++        if (c) {
++            acf_native = (acf_find_fn)dlsym(c, "swift_findAccessibleFunction");
++            dlclose(c);
++        }
++        if (!acf_native) return;
++    }
++    void *h = dlopen("/usr/lib/swift/libswiftDistributed.dylib", RTLD_LAZY | RTLD_LOCAL | RTLD_NOLOAD);
++    if (!h) return;
++    Dl_info di;
++    void *any = dlsym(h, "swift_distributed_execute_target");
++    const struct mach_header_64 *mh = any && dladdr(any, &di) ? (const struct mach_header_64 *)di.dli_fbase : NULL;
++    dlclose(h);
++    if (!mh || mh->magic != MH_MAGIC_64) return;
++    unsigned long sz = 0;
++    const uint8_t *stubs = getsectiondata(mh, "__TEXT", "__stubs", &sz);
++    int bound = 0, seen = 0;
++    for (unsigned long k = 0; stubs && k + 6 <= sz; k += 6) {
++        if (stubs[k] != 0xff || stubs[k + 1] != 0x25) break;
++        int32_t d;
++        memcpy(&d, stubs + k + 2, 4);
++        uint64_t *slot = (uint64_t *)(uintptr_t)((uint64_t)(uintptr_t)(stubs + k + 6) + (uint64_t)(int64_t)d);
++        if (*slot != (uint64_t)(uintptr_t)acf_native) continue;
++        seen++;
++        if (acf_set_slot(slot, (uint64_t)(uintptr_t)acf_find)) bound++;
++    }
++    acf_bound = true;   /* one attempt per process: a failed bind is logged, not repeated */
++    if (getpid() != 1)
++        os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_ERROR, "hao-acfuncs %{public}s libswiftDistributed swift_findAccessibleFunction: "
++                         "%d of %d slot(s); guest records %llu in %llu image(s)", bound ? "bound" : "could not bind", bound, seen,
++                         (unsigned long long)acf_records, (unsigned long long)acf_images);
++    HAO_LOG(1, "acfuncs: %s libswiftDistributed's swift_findAccessibleFunction import (%d of %d slots; %llu guest records)\n",
++            bound ? "bound" : "could not bind", bound, seen, (unsigned long long)acf_records);
++}
++
++static void acf_register(hao_image *img)
++{
++    uint64_t n, a = hao_image_section(img, "__TEXT", "__swift5_acfuncs", &n);
++    if ((!a || n < 20) && !__atomic_load_n(&acf_list, __ATOMIC_ACQUIRE)) return;   /* no guest records yet: nothing to do */
++    pthread_mutex_lock(&acf_lock);
++    if (a && n >= 20) {
++        acf_sect *s = malloc(sizeof *s);
++        if (s) {
++            *s = (acf_sect){a, n - n % 20, acf_list};
++            __atomic_store_n(&acf_list, s, __ATOMIC_RELEASE);
++            acf_records += n / 20;
++            acf_images++;
++            HAO_LOG(2, "acfuncs: %llu records of %s\n", (unsigned long long)(n / 20), img->path);
++        }
++    }
++    acf_bind();
++    pthread_mutex_unlock(&acf_lock);
++}
++
+ /* The registration entry points are looked up only for an image that has
+  * Swift metadata, and libswiftCore is opened RTLD_LOCAL: a program without
+  * Swift (launchd, C tools) must not get the Swift runtime loaded, initialized
+@@ -167,6 +324,7 @@ static void float16_layout(void *h)
+ void hao_swift_register_image(hao_image *img)
+ {
+     if (hao_opt.no_swiftreg) return;
++    acf_register(img);   /* GG-C2-PATCH-066: guest accessible functions, apart from the records below */
+     /* before the image's code runs: once libswiftCore is loaded (a Swift
+      * guest's dependency on it loads it natively) */
+     static int f16;
+diff --git a/runtime/tests/check.list b/runtime/tests/check.list
+index 0c181df3..69f44494 100644
+--- a/runtime/tests/check.list
++++ b/runtime/tests/check.list
+@@ -236,6 +236,7 @@ guest/gap-encodeld	300	par	tests/guest/gapfixture.sh encodeld
+ guest/gap-excport	300	par	tests/guest/gapfixture.sh excport
+ guest/gap-excport_hardened	300	par	tests/guest/gapfixture.sh excport_hardened
+ guest/excport-native	300	par	tests/guest/excport_native.sh
++guest/acfuncs-distributed	300	par	tests/guest/acfuncs_distributed.sh
+ guest/gap-midipacket	300	par	tests/guest/gapfixture.sh midipacket
+ guest/gap-nannative	300	par	tests/guest/gapfixture.sh nannative
+ guest/gap-pagealign	300	par	tests/guest/gapfixture.sh pagealign
+diff --git a/runtime/tests/guest/acfuncs_distributed.sh b/runtime/tests/guest/acfuncs_distributed.sh
+new file mode 100755
+index 00000000..4911c69c
+--- /dev/null
++++ b/runtime/tests/guest/acfuncs_distributed.sh
+@@ -0,0 +1,33 @@
++#!/bin/sh
++# Guest distributed actors whose targets the native libswiftDistributed executes (GG-C2-PATCH-066): the arm64e
++# program tests/guest/gap/acfuncs_distributed.swift resolves its actor as remote, so each call goes through
++# executeDistributedTarget and swift_findAccessibleFunction, which must find the guest's __swift5_acfuncs record.
++# Natively (arm64e under the host's own runtime) the line is the same; without the guest records the program prints
++# "acfuncs: eroare ... ExecuteDistributedTargetError".
++#   OUT=dir HAO=build/hao [T=60] tests/guest/acfuncs_distributed.sh     exit 1 on any difference
++set -u
++here=$(cd "$(dirname "$0")" && pwd)
++repo=$(cd "$here/../.." && pwd)
++OUT=${OUT:-$(mktemp -d -t hao-acfuncs)}
++HAO=${HAO:-$repo/build/hao}
++T=${T:-60}
++mkdir -p "$OUT"
++xcrun swiftc -target arm64e-apple-macos26.0 -swift-version 5 -parse-as-library -O -o "$OUT/acfuncs_distributed.arm64e" \
++    "$here/gap/acfuncs_distributed.swift" 2>"$OUT/build.log" || { cat "$OUT/build.log"; exit 2; }
++codesign -s - -f "$OUT/acfuncs_distributed.arm64e" 2>/dev/null
++echo 'acfuncs: rez 42 void ok' > "$OUT/expected.out"
++fail=0
++for mode in jit interp; do
++    case $mode in
++    jit) set -- env HAO_NO_AOT=1 "$HAO" ;;
++    interp) set -- env HAO_NO_AOT=1 "$HAO" --interp ;;
++    esac
++    (cd /tmp && timeout -s KILL "$T" "$@" "$OUT/acfuncs_distributed.arm64e" >"$OUT/$mode.out" 2>"$OUT/$mode.err"); rc=$?
++    if [ $rc = 0 ] && cmp -s "$OUT/expected.out" "$OUT/$mode.out"; then
++        echo "SAME acfuncs_distributed $mode"
++    else
++        echo "DIFF acfuncs_distributed $mode (rc $rc)"; fail=1
++        diff "$OUT/expected.out" "$OUT/$mode.out" | head -4
++    fi
++done
++exit $fail
+diff --git a/runtime/tests/guest/gap/acfuncs_distributed.swift b/runtime/tests/guest/gap/acfuncs_distributed.swift
+new file mode 100644
+index 00000000..a0fe47fb
+--- /dev/null
++++ b/runtime/tests/guest/gap/acfuncs_distributed.swift
+@@ -0,0 +1,119 @@
++// acfuncs_distributed (CORE2, GG-C2-PATCH-066): a guest distributed actor whose
++// target the native libswiftDistributed executes. The actor system resolves every
++// actor as remote, so each call goes through remoteCall and executeDistributedTarget,
++// which looks the target up with swift_findAccessibleFunction: without the guest
++// accessible functions it throws ExecuteDistributedTargetError (rapportd's PairVerify
++// on Golden). Prints one line: "acfuncs: rez 42 void ok" (exit 0) or
++// "acfuncs: eroare <type> <error>" (exit 1).
++import Distributed
++import Foundation
++
++struct LoopID: Hashable, Codable, Sendable { let n: Int }
++
++enum LoopError: Error { case noActor, noResult }
++
++struct LoopEncoder: DistributedTargetInvocationEncoder {
++    typealias SerializationRequirement = Codable
++    var args: [Data] = []
++    mutating func recordGenericSubstitution<T>(_ type: T.Type) throws {}
++    mutating func recordArgument<Value: Codable>(_ argument: RemoteCallArgument<Value>) throws {
++        args.append(try JSONEncoder().encode(argument.value))
++    }
++    mutating func recordErrorType<E: Error>(_ type: E.Type) throws {}
++    mutating func recordReturnType<R: Codable>(_ type: R.Type) throws {}
++    mutating func doneRecording() throws {}
++}
++
++struct LoopDecoder: DistributedTargetInvocationDecoder {
++    typealias SerializationRequirement = Codable
++    let args: [Data]
++    var next = 0
++    init(args: [Data]) { self.args = args }
++    mutating func decodeGenericSubstitutions() throws -> [Any.Type] { [] }
++    mutating func decodeNextArgument<Argument: Codable>() throws -> Argument {
++        defer { next += 1 }
++        return try JSONDecoder().decode(Argument.self, from: args[next])
++    }
++    mutating func decodeErrorType() throws -> Any.Type? { nil }
++    mutating func decodeReturnType() throws -> Any.Type? { nil }
++}
++
++final class LoopHandler: DistributedTargetInvocationResultHandler, @unchecked Sendable {
++    typealias SerializationRequirement = Codable
++    var data: Data?
++    var error: Error?
++    func onReturn<Success: Codable>(value: Success) async throws { data = try JSONEncoder().encode(value) }
++    func onReturnVoid() async throws { data = Data() }
++    func onThrow<Err: Error>(error: Err) async throws { self.error = error }
++}
++
++final class LoopSystem: DistributedActorSystem, @unchecked Sendable {
++    typealias ActorID = LoopID
++    typealias InvocationEncoder = LoopEncoder
++    typealias InvocationDecoder = LoopDecoder
++    typealias ResultHandler = LoopHandler
++    typealias SerializationRequirement = Codable
++
++    private let lock = NSLock()
++    private var last = 0
++    private var actors: [LoopID: any DistributedActor] = [:]
++
++    // nil: the runtime makes a remote proxy, even for an actor of this process
++    func resolve<Act>(id: LoopID, as actorType: Act.Type) throws -> Act? where Act: DistributedActor, Act.ID == LoopID { nil }
++    func assignID<Act>(_ actorType: Act.Type) -> LoopID where Act: DistributedActor, Act.ID == LoopID {
++        lock.withLock { last += 1; return LoopID(n: last) }
++    }
++    func actorReady<Act>(_ actor: Act) where Act: DistributedActor, Act.ID == LoopID {
++        lock.withLock { actors[actor.id] = actor }
++    }
++    func resignID(_ id: LoopID) { lock.withLock { actors[id] = nil } }
++    func makeInvocationEncoder() -> LoopEncoder { LoopEncoder() }
++
++    func remoteCall<Act, Err, Res>(on actor: Act, target: RemoteCallTarget, invocation: inout LoopEncoder,
++                                   throwing: Err.Type, returning: Res.Type) async throws -> Res
++        where Act: DistributedActor, Act.ID == LoopID, Err: Error, Res: Codable {
++        let data = try await execute(actor.id, target, invocation.args)
++        return try JSONDecoder().decode(Res.self, from: data)
++    }
++    func remoteCallVoid<Act, Err>(on actor: Act, target: RemoteCallTarget, invocation: inout LoopEncoder,
++                                  throwing: Err.Type) async throws
++        where Act: DistributedActor, Act.ID == LoopID, Err: Error {
++        _ = try await execute(actor.id, target, invocation.args)
++    }
++
++    // the "remote" side: the call runs on the local actor through executeDistributedTarget
++    private func execute(_ id: LoopID, _ target: RemoteCallTarget, _ args: [Data]) async throws -> Data {
++        guard let local = lock.withLock({ actors[id] }) else { throw LoopError.noActor }
++        var decoder = LoopDecoder(args: args)
++        let handler = LoopHandler()
++        try await executeDistributedTarget(on: local, target: target, invocationDecoder: &decoder, handler: handler)
++        if let e = handler.error { throw e }
++        guard let d = handler.data else { throw LoopError.noResult }
++        return d
++    }
++}
++
++distributed actor Calc {
++    typealias ActorSystem = LoopSystem
++    var seen = 0
++    distributed func add(_ a: Int, _ b: Int) -> Int { a + b }
++    distributed func note(_ s: String) { seen += s.count }
++}
++
++@main
++struct Main {
++    static func main() async {
++        let system = LoopSystem()
++        let calc = Calc(actorSystem: system)
++        do {
++            let remote = try Calc.resolve(id: calc.id, using: system)
++            let r = try await remote.add(40, 2)
++            try await remote.note("ok")
++            print("acfuncs: rez \(r) void ok")
++            exit(r == 42 ? 0 : 1)
++        } catch {
++            print("acfuncs: eroare \(type(of: error)) \(error)")
++            exit(1)
++        }
++    }
++}
+-- 
+2.43.0
+

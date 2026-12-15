@@ -1,5 +1,7 @@
 # Universal Intel installer — project direction
 
+**R4.1-D/R3.** Scoped VM PASS for build-image. Autonomous USB and physical qualification were not executed. [Status and evidence](r4.1-d-vm/STATUS.md).
+
 > **Binding canonical rule — 2026-12-14:** [GG-ARCH-COMUN-3.0-R2](../governance/ARCHITECTURE.md#gg-arch-comun-3-0-r2) and [GG-GOV-INSTALLER-USB-R1](../governance/PUBLICATION-POLICY.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy is active under the Chief Architect, without Work/Codex. Direct installation with usable video, including unaccelerated video, precedes MetalPluginName research. R2 supersedes R1; GG-ARCH-2.3, E0 and GG-PUB-1.0 remain binding.
 
 [Installer R4.1 source checkpoint](r4.1-source/STATUS.md) · [Source reconstruction](r4.1-source/BUILD.md) — **SOURCE PASS DELIMITED · VM NOT EXECUTED · PHYSICAL NOT EXECUTED**.

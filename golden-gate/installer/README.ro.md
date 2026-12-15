@@ -1,5 +1,7 @@
 # Installer universal Intel — direcția proiectului
 
+**R4.1-D/R3.** PASS VM delimitat pentru build-image. USB autonom și calificarea fizică rămân neexecutate. [Stare și dovezi](r4.1-d-vm/STATUS.ro.md).
+
 > **Regulă canonică obligatorie — 14.12.2026:** [GG-ARCH-COMUN-3.0-R2](../governance/ARCHITECTURE.ro.md#gg-arch-comun-3-0-r2) și [GG-GOV-INSTALLER-USB-R1](../governance/PUBLICATION-POLICY.ro.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy este direcție activă sub proiectantul șef, fără Work/Codex. Instalarea directă cu imagine utilizabilă, inclusiv neaccelerată, precedă cercetarea MetalPluginName. R2 înlocuiește R1; GG-ARCH-2.3, E0 și GG-PUB-1.0 rămân obligatorii.
 
 [Checkpoint de sursă Installer R4.1](r4.1-source/STATUS.ro.md) · [Reconstrucția sursei](r4.1-source/BUILD.ro.md) — **SOURCE PASS DELIMITAT · VM NOT EXECUTED · PHYSICAL NOT EXECUTED**.

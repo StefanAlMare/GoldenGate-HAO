@@ -1,5 +1,7 @@
 # Build E — development and evidence chronology
 
+**15 December 2026.** S17 38/0/0, S18 44/0/0, S19 52/0/0. Xcode normalization on Data has separate receipts. [S19](s19-source/STATUS.md).
+
 [How to build the sources](../BUILD-GUIDE.md) — this stage is a historical reference; a complete build kit is not demonstrated.
 
 

@@ -1,0 +1,190 @@
+diff -ruN c35/src/dsc.c c/src/dsc.c
+--- c35/src/dsc.c	2026-12-14 20:53:05.967224777 +0000
++++ c/src/dsc.c	2026-12-15 01:40:34.288604178 +0000
+@@ -2133,6 +2133,13 @@
+  * OpenUSD). Decided once per image and closure (dsc_lock) by Tarjan's strongly connected components,
+  * iteratively: one visit per image, one look per dependency, cycles included (an image and its cycle are
+  * in the closure together). Paths are found through sorted indexes built once.
++ * GG-HAO-USD-TABLES-RELEASE: the tables live in their own anonymous mappings (usd_map) and only as long as
++ * they are needed. The world decision (hao_dsc_usd_world, once per process) needs only the arm64e side:
++ * USD_ARM follows the arm64e load commands, a root is told by its path and a native-only node is a leaf
++ * that is never in USD_ARM, so the native cache's tables are not built for it (usd_tables(false)), and
++ * every table is unmapped once it has answered. The full tables are built when the closure itself is
++ * asked (hao_dsc_usd_closure, hao_dsc_usd_members: a process whose world is on, or HAO_VERBOSE's reasons).
++ * Every other process (findmylocateagent and the rest of the 958) no longer keeps ~0.5 MB of them dirty.
+  * Declared here and in runtime.c, not in a header (an edited header recompiles every object of libhao). */
+ enum { USD_ARM, USD_FULL };
+ typedef struct { const char *path; uint32_t idx; } usd_ix_ent;
+@@ -2148,6 +2155,26 @@
+ static uint8_t *usd_acc[2];                        /* a root, or an edge to a node in the closure, met so far */
+ static uint32_t *usd_index, *usd_low, *usd_stk, usd_counter;
+ static usd_frame *usd_frames;
++static bool usd_full;                              /* the tables include the native cache's (USD_FULL can be asked) */
++
++/* a zeroed table in its own anonymous mapping, so that usd_release gives its pages back to the system
++ * (a freed malloc block can stay in the process's footprint); the mapping's size sits in front of it */
++static void *usd_map(size_t n, size_t size, const char *what)
++{
++    size_t bytes;
++    if (__builtin_mul_overflow(n ? n : 1, size, &bytes) || __builtin_add_overflow(bytes, (size_t)16, &bytes)) hao_oom(what);
++    void *m = mmap(NULL, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    if (m == MAP_FAILED) hao_oom(what);
++    *(size_t *)m = bytes;
++    return (uint8_t *)m + 16;
++}
++
++static void usd_unmap(void *p)
++{
++    if (!p) return;
++    uint8_t *m = (uint8_t *)p - 16;
++    munmap(m, *(size_t *)m);
++}
+ 
+ extern const void *_dyld_get_shared_cache_range(size_t *length);   /* libdyld (dyld_priv.h) */
+ 
+@@ -2206,7 +2233,7 @@
+     uint32_t io = moff >= 0x1c8 ? u32(base + 0x1c0) : 0, ic = moff >= 0x1c8 ? u32(base + 0x1c4) : 0;
+     if (!ic) { io = u32(base + 0x18); ic = u32(base + 0x1c); }
+     if (!ic || ic > 200000 || io < 0x20 || (uint64_t)io + 32ull * ic > first_size) return;
+-    usd_nat = hao_alloc_check(calloc(ic, sizeof *usd_nat), "shared cache tables");
++    usd_nat = usd_map(ic, sizeof *usd_nat, "shared cache tables");
+     for (uint32_t k = 0; k < ic; k++) {
+         const uint8_t *e = base + io + 32ull * k;
+         uint64_t a = u64(e) + slide, po = u32(e + 24);
+@@ -2221,7 +2248,7 @@
+     usd_nat_ent **byh = hao_alloc_check(calloc(usd_nnat ? usd_nnat : 1, sizeof *byh), "shared cache tables");
+     for (uint32_t k = 0; k < usd_nnat; k++) byh[k] = &usd_nat[k];
+     qsort(byh, usd_nnat, sizeof *byh, usd_nat_mh_cmp);
+-    usd_nat_only_path = hao_alloc_check(calloc(usd_nnat ? usd_nnat : 1, sizeof *usd_nat_only_path), "shared cache tables");
++    usd_nat_only_path = usd_map(usd_nnat, sizeof *usd_nat_only_path, "shared cache tables");
+     for (uint32_t k = 0, j; k < usd_nnat; k = j) {
+         int arm = -1;
+         for (j = k; j < usd_nnat && byh[j]->mh == byh[k]->mh; j++) if (arm < 0) arm = usd_find(byh[j]->path);
+@@ -2307,30 +2334,47 @@
+     return reach[s] == 2;
+ }
+ 
+-/* the closures' tables and path indexes, built once (dsc_lock held, the cache open) */
+-static bool usd_tables(void)
++/* every table unmapped and forgotten (dsc_lock held); usd_tables builds them again if asked */
++static void usd_release(void)
+ {
+-    if (usd_ix) return true;
+-    usd_ix = hao_alloc_check(calloc(D.nimages, sizeof *usd_ix), "shared cache tables");
++    usd_unmap(usd_ix); usd_unmap(usd_nat); usd_unmap(usd_nat_mh); usd_unmap(usd_nat_only_path);
++    for (int m = 0; m < 2; m++) { usd_unmap(usd_reach[m]); usd_unmap(usd_acc[m]); usd_reach[m] = usd_acc[m] = NULL; }
++    usd_unmap(usd_index); usd_unmap(usd_low); usd_unmap(usd_stk); usd_unmap(usd_frames);
++    usd_ix = NULL; usd_nat = NULL; usd_nat_mh = NULL; usd_nat_only_path = NULL;
++    usd_index = usd_low = usd_stk = NULL; usd_frames = NULL;
++    usd_nix = usd_nnodes = usd_nnat = usd_nnat_only = usd_counter = 0;
++    usd_full = false;
++}
++
++/* the closures' tables and path indexes (dsc_lock held, the cache open): the arm64e side, and with FULL
++ * the native cache's too; kept until usd_release */
++static bool usd_tables(bool full)
++{
++    if (usd_ix && (usd_full || !full)) return true;
++    if (usd_ix) usd_release();   /* built for the world decision only: again, with the native side */
++    usd_ix = usd_map(D.nimages, sizeof *usd_ix, "shared cache tables");
+     for (uint32_t k = 0; k < D.nimages; k++) {
+         uint32_t j = k;   /* alias entries share the address of the real image (find_image) */
+         while (j > 0 && D.images[j - 1].addr == D.images[k].addr) j--;
+         usd_ix[usd_nix++] = (usd_ix_ent){D.images[k].path, j};
+     }
+     qsort(usd_ix, usd_nix, sizeof *usd_ix, usd_ix_cmp);
+-    usd_native_tables();
++    if (full) usd_native_tables();
++    usd_full = full;
+     usd_nnodes = D.nimages + usd_nnat_only;
+-    usd_nat_mh = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_nat_mh), "shared cache tables");
+-    for (uint32_t k = 0; k < usd_nnat; k++) if (!usd_nat_mh[usd_nat[k].node]) usd_nat_mh[usd_nat[k].node] = usd_nat[k].mh;
++    if (full) {   /* read only in USD_FULL (usd_visit) */
++        usd_nat_mh = usd_map(usd_nnodes, sizeof *usd_nat_mh, "shared cache tables");
++        for (uint32_t k = 0; k < usd_nnat; k++) if (!usd_nat_mh[usd_nat[k].node]) usd_nat_mh[usd_nat[k].node] = usd_nat[k].mh;
++    }
+     for (int m = 0; m < 2; m++) {
+-        usd_reach[m] = hao_alloc_check(calloc(usd_nnodes, 1), "shared cache tables");
+-        usd_acc[m] = hao_alloc_check(calloc(usd_nnodes, 1), "shared cache tables");
++        usd_reach[m] = usd_map(usd_nnodes, 1, "shared cache tables");
++        usd_acc[m] = usd_map(usd_nnodes, 1, "shared cache tables");
+     }
+-    usd_index = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_index), "shared cache tables");
+-    usd_low = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_low), "shared cache tables");
+-    usd_stk = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_stk), "shared cache tables");
+-    usd_frames = hao_alloc_check(calloc(usd_nnodes, sizeof *usd_frames), "shared cache tables");
+-    if (hao_verbose) {   /* the whole closure, once: what GG-CORE-USD-GUEST can move to guest code */
++    usd_index = usd_map(usd_nnodes, sizeof *usd_index, "shared cache tables");
++    usd_low = usd_map(usd_nnodes, sizeof *usd_low, "shared cache tables");
++    usd_stk = usd_map(usd_nnodes, sizeof *usd_stk, "shared cache tables");
++    usd_frames = usd_map(usd_nnodes, sizeof *usd_frames, "shared cache tables");
++    if (hao_verbose && full) {   /* the whole closure, once: what GG-CORE-USD-GUEST can move to guest code */
+         uint32_t n = 0, narm = 0, nonly = 0;
+         for (uint32_t k = 0; k < usd_nnodes; k++) {
+             if (k < D.nimages && k && D.images[k - 1].addr == D.images[k].addr) continue;
+@@ -2357,7 +2401,7 @@
+     hao_crit_enter();
+     pthread_mutex_lock(&dsc_lock);
+     int r = -1;
+-    if (!dsc_open() || !D.nimages || !usd_tables()) goto out;
++    if (!dsc_open() || !D.nimages || !usd_tables(true)) goto out;
+     int idx = usd_find(path);
+     if (idx >= 0) r = usd_reaches(USD_FULL, (uint32_t)idx) ? 1 : 0;
+ out:
+@@ -2376,7 +2420,7 @@
+     pthread_mutex_lock(&dsc_lock);
+     int n = -1;
+     *out = NULL;
+-    if (!dsc_open() || !D.nimages || !usd_tables()) goto out;
++    if (!dsc_open() || !D.nimages || !usd_tables(true)) goto out;
+     const char **a = hao_alloc_check(calloc(usd_nix + usd_nnat + 1, sizeof *a), "shared cache tables");
+     n = 0;
+     for (uint32_t k = 0; k < usd_nix; k++) if (usd_reaches(USD_FULL, usd_ix[k].idx)) a[n++] = usd_ix[k].path;
+@@ -2396,7 +2440,7 @@
+  * strings and type_info only a guest OpenUSD reads right. Only then does the closure run as guest code in it; a
+  * process that reaches none keeps every native copy (Safari, Notes, Mail: the closure lists their
+  * frameworks, they use no arm64e-only USD client). 1 yes (*WHY: the member met first, breadth first),
+- * 0 no, -1 no arm64e cache. One visit per image. */
++ * 0 no, -1 no arm64e cache. One visit per image. Only the arm64e tables, unmapped before it returns. */
+ int hao_dsc_usd_world(const char *const *roots, int nroots, bool (*guest_only)(const char *path), const char **why);
+ int hao_dsc_usd_world(const char *const *roots, int nroots, bool (*guest_only)(const char *path), const char **why)
+ {
+@@ -2405,9 +2449,9 @@
+     int r = -1;
+     uint32_t *queue = NULL;
+     uint8_t *seen = NULL;
+-    if (!dsc_open() || !D.nimages || !usd_tables()) goto out;
+-    queue = hao_alloc_check(calloc(D.nimages, sizeof *queue), "shared cache tables");
+-    seen = hao_alloc_check(calloc(D.nimages, 1), "shared cache tables");
++    if (!dsc_open() || !D.nimages || !usd_tables(false)) goto out;
++    queue = usd_map(D.nimages, sizeof *queue, "shared cache tables");
++    seen = usd_map(D.nimages, 1, "shared cache tables");
+     uint32_t head = 0, tail = 0;
+     r = 0;
+     for (int k = 0; k < nroots; k++) {
+@@ -2441,8 +2485,9 @@
+         }
+     }
+ out:
+-    free(queue);
+-    free(seen);
++    usd_unmap(queue);
++    usd_unmap(seen);
++    usd_release();   /* decided once per process: nothing here asks again (GG-HAO-USD-TABLES-RELEASE) */
+     pthread_mutex_unlock(&dsc_lock);
+     hao_crit_leave();
+     return r;
+diff -ruN c35/src/runtime.c c/src/runtime.c
+--- c35/src/runtime.c	2026-12-14 20:53:05.957725590 +0000
++++ c/src/runtime.c	2026-12-15 01:40:19.298752298 +0000
+@@ -5016,7 +5016,9 @@
+     if (off < 0) { const char *e = getenv("GG_USD_GUEST_DISABLE"); off = e && *e && strcmp(e, "0"); }
+     /* guest OpenUSD needs guest libc++ (its strings are inline arm64 code) */
+     if (off || !os || cand[0] != '/' || !strcmp(cand, LIBCXX) || hao_opt.native_libcxx || libcxx_state < 0) return NULL;
+-    if (hao_dsc_usd_closure(cand) != 1 || !usd_world()) return NULL;
++    /* the world first: decided once, from the arm64e side only, and every closure table is unmapped after it
++     * (GG-HAO-USD-TABLES-RELEASE); the closure itself is asked only where the world is on */
++    if (!usd_world() || hao_dsc_usd_closure(cand) != 1) return NULL;
+     if (glib_known(cand)) return glib_find(cand);
+     if (access(cand, F_OK) == 0) return NULL;   /* a file on disk: guest_cxx_library's rule */
+     void *h = runtime_dlopen(cand, RTLD_LAZY | RTLD_NOLOAD);

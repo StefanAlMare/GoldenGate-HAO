@@ -770,33 +770,75 @@
         "manifest": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-MANIFEST-MBP91-R1.json"
       },
       "latest_scoped_checkpoint": {
-        "state": "S10_PHYSICAL_ACCEPTANCE_SCOPED",
-        "ref": "golden-gate/build-e/s10-source/CURRENT-STATE.json",
-        "counts": {
-          "issues": 73,
-          "recipes": 72,
-          "counted_recipes": 54
-        }
+        "state": "S19_PHYSICAL_ACCEPTANCE_SCOPED",
+        "ref": "golden-gate/build-e/s19-source/EVIDENCE.json",
+        "reported_active": 60,
+        "reported_candidates": 4,
+        "reported_issues": 84
       },
       "prior_recorded_recipe_reference": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json",
-      "current_carrier_manifest": "golden-gate/build-e/s10-source/INSTALLED-MANIFEST.json",
+      "current_carrier_manifest": {
+        "status": "SCOPED_CARRIER_PROJECTION",
+        "reference": "golden-gate/build-e/s19-source/EVIDENCE.json",
+        "full_S19_manifest": "PENDING"
+      },
       "reconciled_current": {
+        "engine": "Golden 26B131",
+        "checkpoint": "S19",
+        "snapshot_prefix": "64E1EF68",
         "status": "PHYSICAL_ACCEPTANCE_SCOPED",
-        "snapshot": "3DA267B4",
-        "components": "K1n / L10 / r5i",
+        "components": {
+          "libhao": "L13 e057a23e",
+          "kepler": "K1q 288fa158",
+          "identity": "r5k 08257ea8",
+          "aot": "v11, 959 caches, manifest 74aa279e"
+        },
         "counts": {
-          "pass": 81,
+          "pass": 52,
           "fail": 0,
           "not_verified": 0
         },
-        "evidence": "golden-gate/build-e/s14-source/EVIDENCE.json"
+        "xcode_data_followup": {
+          "normal": [
+            18,
+            0
+          ],
+          "locations": [
+            22,
+            0
+          ]
+        },
+        "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
+        "deployment_qualified": false
       },
       "latest_installed_observation": {
-        "checkpoint": "S14 60BE1E0E",
-        "status": "INSTALLED_NOT_FULLY_ACCEPTED",
-        "accepted_reference": "S12 3DA267B4",
-        "immediate_rollback_target": "S13 0B3BFE8B",
-        "reference": "golden-gate/build-e/s14-source/EVIDENCE.json"
+        "engine": "Golden 26B131",
+        "checkpoint": "S19",
+        "snapshot_prefix": "64E1EF68",
+        "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+        "components": {
+          "libhao": "L13 e057a23e",
+          "kepler": "K1q 288fa158",
+          "identity": "r5k 08257ea8",
+          "aot": "v11, 959 caches, manifest 74aa279e"
+        },
+        "counts": {
+          "pass": 52,
+          "fail": 0,
+          "not_verified": 0
+        },
+        "xcode_data_followup": {
+          "normal": [
+            18,
+            0
+          ],
+          "locations": [
+            22,
+            0
+          ]
+        },
+        "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
+        "deployment_qualified": false
       },
       "previous_S10_reference": {
         "status": "PHYSICAL_ACCEPTANCE_SCOPED",
@@ -815,6 +857,52 @@
         "accepted_reference": "S10 84C69357",
         "reference": "golden-gate/build-e/s11-source/CLAIM-EVIDENCE.json",
         "restart_readback": "golden-gate/build-e/s11-source/RESTART-READBACK.json"
+      },
+      "previous_s12_s14": {
+        "reconciled_current": {
+          "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+          "snapshot": "3DA267B4",
+          "components": "K1n / L10 / r5i",
+          "counts": {
+            "pass": 81,
+            "fail": 0,
+            "not_verified": 0
+          },
+          "evidence": "golden-gate/build-e/s14-source/EVIDENCE.json"
+        },
+        "latest_installed_observation": {
+          "checkpoint": "S14 60BE1E0E",
+          "status": "INSTALLED_NOT_FULLY_ACCEPTED",
+          "accepted_reference": "S12 3DA267B4",
+          "immediate_rollback_target": "S13 0B3BFE8B",
+          "reference": "golden-gate/build-e/s14-source/EVIDENCE.json"
+        },
+        "current_carrier_manifest": "golden-gate/build-e/s10-source/INSTALLED-MANIFEST.json"
+      },
+      "historical_s10_scoped_checkpoint": {
+        "state": "S10_PHYSICAL_ACCEPTANCE_SCOPED",
+        "ref": "golden-gate/build-e/s10-source/CURRENT-STATE.json",
+        "counts": {
+          "issues": 73,
+          "recipes": 72,
+          "counted_recipes": 54
+        }
+      },
+      "s19_sources_and_gaps": {
+        "references": {
+          "status_en": "golden-gate/build-e/s19-source/STATUS.md",
+          "status_ro": "golden-gate/build-e/s19-source/STATUS.ro.md",
+          "build_en": "golden-gate/build-e/s19-source/BUILD.md",
+          "build_ro": "golden-gate/build-e/s19-source/BUILD.ro.md",
+          "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
+          "sources": "golden-gate/build-e/s19-source/INTAKE.json"
+        },
+        "open": [
+          "S16-L12-R1 not located; complete continuity of L11, K1o, r5j and S15–S16",
+          "Standalone K1q qualification receipt and exact complete K1o inputs",
+          "Public preflight/install/rollback producers with valid local inputs; full S17/S18 acceptance regeneration remains open",
+          "Updated Installer contract for S19, per-route lifecycle qualification and physical rollback"
+        ]
       }
     },
     "Core2": {
@@ -1119,7 +1207,10 @@
         }
       },
       "candidates_at_recorded_checkpoint": [
-        "R6H / C2-L3"
+        "PATCH-066",
+        "PATCH-067",
+        "PATCH-068",
+        "PATCH-069"
       ],
       "restrictions": [
         "SimpleBCM implementation withheld; owner-controlled EFI; authorized original inputs local."
@@ -1145,21 +1236,21 @@
         "r8_public_state": "golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json"
       },
       "current_installed_reference": {
-        "checkpoint": "C2N-B + R2 with UPSTREAM-R1 and applied C2X",
+        "checkpoint": "R8 runtime on C2N-B + R2, UPSTREAM-R1/C2X",
         "golden_build": "26B131",
-        "snapshot_prefix": "C57D92A6",
-        "cryptex_prefix": "415cc752",
-        "status": "INSTALLED_FUNCTIONAL_REFERENCE_SCOPED",
+        "libhao_prefix": "e52e2f03",
+        "status": "PHYSICAL_BOOT_AND_FUNCTIONAL_SCOPE_CONFIRMED",
+        "usb_map": "previous map",
         "full_acceptance": "OPEN",
-        "register": "R348",
-        "hardware_profile": "R6.28",
+        "register": "R434",
+        "hardware_profile": "R6.73",
         "references": {
-          "status_en": "golden-gate/core2/r10-source/STATUS.md",
-          "status_ro": "golden-gate/core2/r10-source/STATUS.ro.md",
-          "registry": "golden-gate/core2/r10-source/R348-PUBLIC-STATE.json",
-          "profile": "golden-gate/core2/r10-source/R6.28-PROFILE.json",
-          "evidence": "golden-gate/core2/r10-source/EVIDENCE.json",
-          "build": "golden-gate/core2/r10-source/BUILD.md"
+          "status_en": "golden-gate/core2/r11-source/STATUS.md",
+          "status_ro": "golden-gate/core2/r11-source/STATUS.ro.md",
+          "build_en": "golden-gate/core2/r11-source/BUILD.md",
+          "build_ro": "golden-gate/core2/r11-source/BUILD.ro.md",
+          "evidence": "golden-gate/core2/r11-source/EVIDENCE.json",
+          "sources": "golden-gate/core2/r11-source/INTAKE.json"
         }
       },
       "next_foundation_direction": {
@@ -1195,6 +1286,54 @@
       "foundation_update_R10": {
         "status": "INSTALLED_WITH_SCOPED_QUALIFICATION",
         "reference": "golden-gate/core2/r10-source/STATUS.md"
+      },
+      "previous_R348_installed_reference": {
+        "checkpoint": "C2N-B + R2 with UPSTREAM-R1 and applied C2X",
+        "golden_build": "26B131",
+        "snapshot_prefix": "C57D92A6",
+        "cryptex_prefix": "415cc752",
+        "status": "INSTALLED_FUNCTIONAL_REFERENCE_SCOPED",
+        "full_acceptance": "OPEN",
+        "register": "R348",
+        "hardware_profile": "R6.28",
+        "references": {
+          "status_en": "golden-gate/core2/r10-source/STATUS.md",
+          "status_ro": "golden-gate/core2/r10-source/STATUS.ro.md",
+          "registry": "golden-gate/core2/r10-source/R348-PUBLIC-STATE.json",
+          "profile": "golden-gate/core2/r10-source/R6.28-PROFILE.json",
+          "evidence": "golden-gate/core2/r10-source/EVIDENCE.json",
+          "build": "golden-gate/core2/r10-source/BUILD.md"
+        }
+      },
+      "latest_installed_observation": {
+        "checkpoint": "R9 runtime",
+        "libhao_prefix": "3e577cbd",
+        "state": "REINSTALLED_PENDING_POST_BOOT_ACCEPTANCE",
+        "time_local": "21:15",
+        "candidates": [
+          "PATCH-066",
+          "PATCH-067",
+          "PATCH-068",
+          "PATCH-069"
+        ],
+        "accepted_reference": "R8",
+        "evidence": "golden-gate/core2/r11-source/EVIDENCE.json"
+      },
+      "r434_sources_and_gaps": {
+        "references": {
+          "status_en": "golden-gate/core2/r11-source/STATUS.md",
+          "status_ro": "golden-gate/core2/r11-source/STATUS.ro.md",
+          "build_en": "golden-gate/core2/r11-source/BUILD.md",
+          "build_ro": "golden-gate/core2/r11-source/BUILD.ro.md",
+          "evidence": "golden-gate/core2/r11-source/EVIDENCE.json",
+          "sources": "golden-gate/core2/r11-source/INTAKE.json"
+        },
+        "open": [
+          "Accepted post-boot readback for R9 and per-feature qualification PATCH-066–069",
+          "Complete authorized R8/R9 base aae5c19d replay, launcher and simulator, exact K1za producer and signed output checks",
+          "USB 1.1, Bluetooth/AirDrop reception and duplicate discovery, Find My, Core2 Xcode normalization",
+          "OCLP historical package reproduction, authorized E0/donor, independent R2 recovery"
+        ]
       }
     }
   },
@@ -1236,5 +1375,15 @@
     ],
     "promotion": "No promotion on compilation, publication or installation alone."
   },
-  "functional_reproduction": "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.md"
+  "functional_reproduction": "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.md",
+  "installer_scoped_vm_qualification": {
+    "ref": "golden-gate/installer/r4.1-d-vm/EVIDENCE.json",
+    "status": "PASS_DELIMITED_REPORTED",
+    "gaps": [
+      "36 exact VM-branch commit identities and ordered public deltas",
+      "Eligible bundle or equivalent Git series, producers, exact dependencies, tests and fixtures",
+      "Digest chain from the qualified executable to a replayable source and build",
+      "ISS-027 and ISS-042, autonomous USB and separately authorized physical qualification"
+    ]
+  }
 }

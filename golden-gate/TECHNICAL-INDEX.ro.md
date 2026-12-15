@@ -1,5 +1,7 @@
 # Golden Gate — documentație tehnică
 
+[MBP9,1 S19](build-e/s19-source/STATUS.ro.md) · [Core2 R11](core2/r11-source/STATUS.ro.md) · [Installer R4.1-D/R3](installer/r4.1-d-vm/STATUS.ro.md)
+
 [Audit global și materiale de recuperat](source-closure/GLOBAL-AUDIT.ro.md)
 
 [Pagina proiectului](../README.ro.md) · [English](TECHNICAL-INDEX.md)

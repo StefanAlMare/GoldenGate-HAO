@@ -1,0 +1,132 @@
+--- a/src/jit.c	2026-12-14 21:30:11.725714315 +0000
++++ c/src/jit.c	2026-12-15 00:46:55.397738652 +0000
+@@ -48,6 +48,7 @@
+ #include <mach-o/loader.h>
+ #include <mach-o/getsect.h>
+ #include <crt_externs.h>
++#include <os/log.h>
+ 
+ #define BITS(x, hi, lo) (((x) >> (lo)) & ((1u << ((hi) - (lo) + 1)) - 1))
+ #define BIT(x, n) (((x) >> (n)) & 1u)
+@@ -742,8 +743,11 @@
+ }
+ 
+ /* Warnings are noted under the lock and printed after it (no I/O inside). */
+-enum { WARN_FULL = 1, WARN_OVERFLOW = 2, WARN_SIGS = 4, WARN_RMAP = 8, WARN_WX = 16 };
++enum { WARN_FULL = 1, WARN_OVERFLOW = 2, WARN_SIGS = 4, WARN_RMAP = 8, WARN_WX = 16, WARN_BUDGET = 32 };
+ static int warn_pending, warn_done;
++/* GG-HAO-CODE-BUDGET (code_budget_ok): what the footprint and the limit were when new code stopped */
++static uint64_t st_budget_reads, st_budget_fp, st_budget_limit, st_budget_reserve;
++static bool code_budget_ok(bool force);
+ 
+ static void cache_exhausted(void)
+ {
+@@ -814,6 +818,14 @@
+     if (w & WARN_OVERFLOW) { hao_diag_prefix(f); fprintf(f, "a block's translation overflowed: it runs in the interpreter\n"); }
+     if (w & WARN_SIGS) { hao_diag_prefix(f); fprintf(f, "signature thunk area full: typed callbacks get no new signature thunks (signatures go to the callback path)\n"); }
+     if (w & WARN_RMAP) { hao_diag_prefix(f); fprintf(f, "translated-block map incomplete: a signal in a later block reports its block's start, not the exact instruction\n"); }
++    if (w & WARN_BUDGET) {   /* GG-HAO-CODE-BUDGET */
++        hao_diag_prefix(f);
++        fprintf(f, "code budget: footprint %llu KB within %llu KB of the memory limit %llu KB: new blocks run in the interpreter\n",
++                (unsigned long long)(st_budget_fp >> 10), (unsigned long long)(st_budget_reserve >> 10), (unsigned long long)(st_budget_limit >> 10));
++        os_log(OS_LOG_DEFAULT, "GG_HAO_CODE_BUDGET r1 stop footprint_kb=%llu limit_kb=%llu reserve_kb=%llu blocks=%u reads=%llu",
++               (unsigned long long)(st_budget_fp >> 10), (unsigned long long)(st_budget_limit >> 10), (unsigned long long)(st_budget_reserve >> 10),
++               __atomic_load_n(&table_used, __ATOMIC_RELAXED), (unsigned long long)st_budget_reads);
++    }
+     if (w & WARN_WX)   /* GG-ISS-080 */
+         hao_refusal_record("wx", "read-back", "bytes written to executable memory did not read back through the executable mapping: "
+                            "that write was not run (the code was made elsewhere or interpreted)");
+@@ -5691,6 +5703,7 @@
+ {
+     if (__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE)) return NULL;
+     if (table_used >= TABLE_MAX) { cache_exhausted(); return NULL; }
++    if (!code_budget_ok(false)) return NULL;   /* GG-HAO-CODE-BUDGET: interpreted */
+     hao_image *im = hao_image_for_code(pc);
+     if (im && !im->jit_slot) {
+         /* fill and claim the slot before publishing it (see jit_lock) */
+@@ -6570,6 +6583,7 @@
+     if (lo == z->nb || z->v.ents[z->by_guest[lo]].guest_off != go) return NULL;
+     uint32_t i = z->by_guest[lo];
+     uint8_t *code = z->dst + z->v.ents[i].code_off;
++    if (!z->filled[i] && !code_budget_ok(true)) return NULL;   /* GG-HAO-CODE-BUDGET: interpreted */
+     if (!z->filled[i] && !aot_lazy_fill(z, i)) return NULL;   /* frozen: interpreted */
+     if (!insert(pc, code)) { cache_exhausted(); return NULL; }
+     return code;
+@@ -6901,6 +6915,77 @@
+     return footprint_ledger(footprint, limit) && *limit < (uint64_t)INT64_MAX;
+ }
+ 
++/* GG-HAO-CODE-BUDGET r1 (GG-ISS-053). Under a memory limit the code a
++ * process translates or copies in counts against that limit like any other
++ * memory, and on an Intel kernel every page of it counts (pmap_enter credits
++ * phys_footprint per mapping). A daemon whose jetsam limit is close to what
++ * the program and hao need without any translated code (findmylocateagent,
++ * InactiveHard 15 MB: ~14.6 MB at 4 s on L10, of which 6.4 MB code) is
++ * killed while it still copies in or translates code it may never run
++ * again. So once the footprint comes within a reserve of the limit (an
++ * eighth of it, at least 1.5 MB), new code stops for the life of the
++ * process, as when the code cache is full: blocks translated or copied in
++ * before stay, every other block runs in the interpreter, slower, but
++ * inside the limit. Read every CODE_BUDGET_STEP of new JIT code
++ * (cache_ptr) and every CODE_BUDGET_FILLS lazy AOT fills (force), from the
++ * phys_footprint ledger (footprint_ledger), whose limit is the one the
++ * kernel kills at; with no limit (most programs) nothing changes, and the
++ * limit is read again later (a daemon's limit can change with its state).
++ * A ledger that cannot be read (a sandbox may refuse it) turns the budget
++ * off. HAO_AOT_LIMIT_KB (tests, open tier) stands in for the limit, as for
++ * aot_fits. jit_lock held. */
++#define CODE_BUDGET_STEP (16u << 10)
++#define CODE_BUDGET_FILLS 8u
++#define CODE_BUDGET_MIN_RESERVE (1536ull << 10)
++static uintptr_t budget_next;        /* jit_lock: cache_ptr at which the footprint is read again */
++static uint32_t budget_fills;        /* jit_lock: lazy fills since the last read */
++static int budget_off;               /* jit_lock: the ledger could not be read */
++static int budget_ix = -1;           /* jit_lock: phys_footprint's entry in the ledger template */
++/* footprint_ledger with its buffers in static memory (jit_lock), not on the
++ * stack: a block is translated on whatever thread meets it, and the
++ * template alone is 15 KB (translate keeps its burst tables static too).
++ * The template is read once: its order is the kernel's, fixed. */
++static bool budget_ledger(uint64_t *footprint, uint64_t *limit)
++{
++    enum { LEDGER_ENTRY_INFO = 1, LEDGER_TEMPLATE_INFO = 2, NMAX = 160 };
++    static struct { char name[32], group[32], units[32]; } tmpl[NMAX];
++    static struct { int64_t balance, credit, debit; uint64_t limit, refill_period, last_refill; } ent[NMAX];
++    if (budget_ix < 0) {
++        int nt = NMAX;
++        if (ledger(LEDGER_TEMPLATE_INFO, (caddr_t)tmpl, (caddr_t)&nt, NULL) != 0 || nt <= 0 || nt > NMAX) return false;
++        for (int k = 0; k < nt && budget_ix < 0; k++)
++            if (!strncmp(tmpl[k].name, "phys_footprint", sizeof tmpl[k].name)) budget_ix = k;
++        if (budget_ix < 0) return false;
++    }
++    int ne = NMAX;
++    if (ledger(LEDGER_ENTRY_INFO, (caddr_t)(intptr_t)getpid(), (caddr_t)ent, (caddr_t)&ne) != 0 || ne <= budget_ix || ne > NMAX) return false;
++    if (ent[budget_ix].balance < 0) return false;
++    *footprint = (uint64_t)ent[budget_ix].balance;
++    *limit = ent[budget_ix].limit;
++    return true;
++}
++static bool code_budget_ok(bool force)
++{
++    if (__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE)) return false;
++    if (budget_off) return true;
++    if (force ? ++budget_fills < CODE_BUDGET_FILLS : (uintptr_t)cache_ptr < budget_next) return true;
++    budget_fills = 0;
++    budget_next = (uintptr_t)cache_ptr + CODE_BUDGET_STEP;
++    uint64_t fp, limit;
++    if (!budget_ledger(&fp, &limit)) { budget_off = 1; return true; }
++    if (hao_opt.aot_limit_kb) limit = (uint64_t)hao_opt.aot_limit_kb << 10;
++    if (limit >= (uint64_t)INT64_MAX) return true;
++    st_budget_reads++;
++    uint64_t reserve = limit / 8 > CODE_BUDGET_MIN_RESERVE ? limit / 8 : CODE_BUDGET_MIN_RESERVE;
++    if (fp < limit && limit - fp > reserve) return true;
++    st_budget_fp = fp;
++    st_budget_limit = limit;
++    st_budget_reserve = reserve;
++    __atomic_store_n(&cache_full, 1, __ATOMIC_RELEASE);
++    __atomic_fetch_or(&warn_pending, WARN_BUDGET, __ATOMIC_RELAXED);
++    return false;
++}
++
+ /* Under a memory limit a cache is loaded only when what it costs fits in
+  * half of what the limit leaves; otherwise the program is translated as it
+  * runs (the JIT's memory grows with use). A lazy install costs its index and

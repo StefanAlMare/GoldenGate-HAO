@@ -81,7 +81,7 @@
     "as_of": "2026-12-10T20:45:00+02:00",
     "source": "../../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json"
   },
-  "latest_checkpoint": "../../build-e/s14-source/STATUS.md",
+  "latest_checkpoint": "../../build-e/s19-source/STATUS.md",
   "current_functional_baseline": "../../source-closure/ACTIVE-BASELINES.json",
   "previous_checkpoint": {
     "status": "2026-12-10 17:55 EET — S3 scoped executor-reported acceptance; K1g installed, NOT_ACCEPTED",
@@ -95,17 +95,39 @@
     "evidence_ro": "S8 77A5E856: Vremea a trecut proba; recepția AirDrop a trecut cu SHA-256 identic. Transmiterea AirDrop a trecut ultima probă în S6. Finder GG-ISS-070 este singurul eșec consemnat în S8.",
     "latest_checkpoint": "../../build-e/s8-source/STATUS.md"
   },
-  "current_installed_manifest": "../../build-e/s14-source/A-registru/GG-MANIFEST-MBP91-R1.json",
+  "current_installed_manifest": {
+    "reference": "../../build-e/s19-source/EVIDENCE.json",
+    "status": "SCOPED_CARRIER_PROJECTION",
+    "full_S19_manifest": "PENDING"
+  },
   "reconciled_current": {
+    "engine": "Golden 26B131",
+    "checkpoint": "S19",
+    "snapshot_prefix": "64E1EF68",
     "status": "PHYSICAL_ACCEPTANCE_SCOPED",
-    "snapshot": "3DA267B4",
-    "components": "K1n / L10 / r5i",
+    "components": {
+      "libhao": "L13 e057a23e",
+      "kepler": "K1q 288fa158",
+      "identity": "r5k 08257ea8",
+      "aot": "v11, 959 caches, manifest 74aa279e"
+    },
     "counts": {
-      "pass": 81,
+      "pass": 52,
       "fail": 0,
       "not_verified": 0
     },
-    "evidence": "golden-gate/build-e/s14-source/EVIDENCE.json"
+    "xcode_data_followup": {
+      "normal": [
+        18,
+        0
+      ],
+      "locations": [
+        22,
+        0
+      ]
+    },
+    "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
+    "deployment_qualified": false
   },
   "previous_S10_reference": {
     "status": "PHYSICAL_ACCEPTANCE_SCOPED",
@@ -119,10 +141,55 @@
     "discovery": "GG-ISS-068 OPEN; mode association 2/2/1/2, mechanism unlocalized"
   },
   "latest_installed_observation": {
-    "checkpoint": "S14 60BE1E0E",
-    "status": "INSTALLED_NOT_FULLY_ACCEPTED",
-    "accepted_reference": "S12 3DA267B4",
-    "immediate_rollback_target": "S13 0B3BFE8B",
-    "reference": "golden-gate/build-e/s14-source/EVIDENCE.json"
-  }
+    "engine": "Golden 26B131",
+    "checkpoint": "S19",
+    "snapshot_prefix": "64E1EF68",
+    "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+    "components": {
+      "libhao": "L13 e057a23e",
+      "kepler": "K1q 288fa158",
+      "identity": "r5k 08257ea8",
+      "aot": "v11, 959 caches, manifest 74aa279e"
+    },
+    "counts": {
+      "pass": 52,
+      "fail": 0,
+      "not_verified": 0
+    },
+    "xcode_data_followup": {
+      "normal": [
+        18,
+        0
+      ],
+      "locations": [
+        22,
+        0
+      ]
+    },
+    "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
+    "deployment_qualified": false
+  },
+  "previous_s12_s14": {
+    "latest_checkpoint": "../../build-e/s14-source/STATUS.md",
+    "reconciled_current": {
+      "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+      "snapshot": "3DA267B4",
+      "components": "K1n / L10 / r5i",
+      "counts": {
+        "pass": 81,
+        "fail": 0,
+        "not_verified": 0
+      },
+      "evidence": "golden-gate/build-e/s14-source/EVIDENCE.json"
+    },
+    "latest_installed_observation": {
+      "checkpoint": "S14 60BE1E0E",
+      "status": "INSTALLED_NOT_FULLY_ACCEPTED",
+      "accepted_reference": "S12 3DA267B4",
+      "immediate_rollback_target": "S13 0B3BFE8B",
+      "reference": "golden-gate/build-e/s14-source/EVIDENCE.json"
+    },
+    "current_installed_manifest": "../../build-e/s14-source/A-registru/GG-MANIFEST-MBP91-R1.json"
+  },
+  "latest_recipe_projection": "../../build-e/s19-source/EVIDENCE.json"
 }

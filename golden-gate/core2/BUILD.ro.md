@@ -1,6 +1,6 @@
 # Core 2 — cum construiești profilul Penryn și componentele R6
 
-Acest contract păstrează checkpointul R6. [Contractul curent R348 de compilare și revenire](r10-source/BUILD.ro.md).
+Contract istoric R6. [Compilare și revenire R11](r11-source/BUILD.ro.md) · [Fundația R348](r10-source/BUILD.ro.md).
 
 [English](BUILD.md) · [Dosar Core 2](README.ro.md) · [Pregătire](../BUILD-GUIDE.ro.md)
 

@@ -1,6 +1,6 @@
 # Golden Gate — Core 2 / Penryn / Kepler
 
-**Current installed reference — R348 / R6.28.** C2N-B + R2 with UPSTREAM-R1 and applied C2X, snapshot `C57D92A6`. Full acceptance remains open. [R10 status](r10-source/STATUS.md) · [Current build and recovery](r10-source/BUILD.md).
+**Confirmed Core2 reference — R434 / R6.73.** R8 boots with the previous USB map. R9 was reinstalled and awaits post-boot acceptance. [R11 status](r11-source/STATUS.md) · [Build and recovery](r11-source/BUILD.md).
 
 [Historical build contracts](BUILD.md) · [R9 historical checkpoint](r9-source/STATUS.md).
 

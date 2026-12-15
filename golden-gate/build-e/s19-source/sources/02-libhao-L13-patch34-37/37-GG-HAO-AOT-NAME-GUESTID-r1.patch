@@ -1,0 +1,475 @@
+diff -ruN a/docs/security-model.md b/docs/security-model.md
+--- a/docs/security-model.md	2026-12-15 01:42:16.828063996 +0000
++++ b/docs/security-model.md	2026-12-15 01:53:18.609104716 +0000
+@@ -491,6 +491,15 @@
+ hao copies into its code cache and runs in place of translating the guest. hao
+ uses one only if both of the following hold.
+ 
++A program that shares its LC_UUID with another program of other load commands (another
++`hao_aot_guest_id`) gets `<LC_UUID>-<guest_id>.aot` (16 lower-case hex digits) instead, so that
++each keeps its own cache (GG-HAO-AOT-NAME-GUESTID). The generator writes that name only when
++`<LC_UUID>.aot` already holds this hao build's cache of the other program, or when the program
++already has a file of that name; it chooses the name under the cache directory's lock. The
++loader and `hao --aot --check` look for the program's own name first, then for `<LC_UUID>.aot`.
++The name grants nothing: both files pass the same directory, file, header and code identity
++checks below. Mapped (`.aot9`) caches keep the LC_UUID name.
++
+ ### Who could write it
+ 
+ | Directory | Read by | Must be owned by |
+diff -ruN a/src/jit.c b/src/jit.c
+--- a/src/jit.c	2026-12-15 01:42:16.828855602 +0000
++++ b/src/jit.c	2026-12-15 01:50:05.046381761 +0000
+@@ -31,7 +31,9 @@
+ #include <pthread.h>
+ #include <unistd.h>
+ #include <sys/stat.h>
++#include <sys/file.h>
+ #include <sys/sysctl.h>
++#include <time.h>
+ #include <mach/mach.h>
+ #include <mach/mach_vm.h>
+ #include "hao/a64_imm.h"
+@@ -6149,6 +6151,24 @@
+     snprintf(out, n, "%s.%s", u, ext);
+ }
+ 
++/* GG-HAO-AOT-NAME-GUESTID (GG-ISS-080): <uuid>-<guest_id>.<ext>, for a program that shares its LC_UUID
++ * with another program of other load commands. One <uuid>.aot could hold only one of them, the one
++ * generated last (VoiceOver Utility and the copy inside VoiceOverUtilityCacheBuilder.app, d91748a9:
++ * the other was rejected, "guest load commands differ"). guest_id is what the header check compares
++ * after the UUID (hao_aot_guest_id, as aot_expect computes it). The loader and hao --aot --check look
++ * for this name first, then for <uuid>.<ext>; the generator writes it only when <uuid>.<ext> already
++ * holds this hao build's cache of the other program (aot_name_for_output), so every other program
++ * keeps the one name every tool knows. Ordinary caches only: the mapped (aot9) names are unchanged.
++ * Trust is unchanged: the same directory and file checks, the same header and code identity check. */
++static uint64_t aot_hdr_avail(const hao_image *im);
++static void aot_name_guest(hao_image *im, char *out, size_t n, const char *ext)
++{
++    char u[33];
++    for (int k = 0; k < 16; k++) snprintf(u + 2 * k, 3, "%02x", im->uuid[k]);
++    snprintf(out, n, "%s-%016llx.%s", u,
++             (unsigned long long)hao_aot_guest_id((const void *)(uintptr_t)im->base, aot_hdr_avail(im), im->slice_size), ext);
++}
++
+ static bool fd_acl_allows(int fd)
+ {
+     errno = 0;
+@@ -7126,10 +7146,11 @@
+     im->aot_state = HAO_AOT_STATE_NONE;
+     hao_aot_dir dirs[HAO_AOT_MAX_DIRS];
+     int w;
+-    char why[512], name[64];
++    char why[512], names[2][64];
+     int nd = aot_dirs(dirs, &w, why, sizeof why);
+     if (!nd && why[0] && hao_verbose) fprintf(HAO_DIAG, "hao: %s\n", why);
+-    aot_name(im, name, sizeof name, "aot");
++    aot_name_guest(im, names[0], sizeof names[0], "aot");   /* GG-HAO-AOT-NAME-GUESTID: this program's own name first */
++    aot_name(im, names[1], sizeof names[1], "aot");
+     uint64_t lo[HAO_MAX_RANGES], hi[HAO_MAX_RANGES];
+     hao_aot_expect x;
+     aot_expect(im, gen, lo, hi, &x);
+@@ -7140,61 +7161,64 @@
+             if (hao_verbose) fprintf(HAO_DIAG, "hao: mapped AOT text loaded for %s\n", im->path);
+             return true;
+         }
+-        struct stat st;
+-        int fd = hao_aot_open_trusted(&dirs[d], name, &st, why, sizeof why);
+-        if (fd < 0) {
+-            if (why[0]) { aot_reject(dirs[d].path, name, why); im->aot_state = HAO_AOT_STATE_REJECTED; }
+-            continue;
+-        }
+-        im->aot_state = HAO_AOT_STATE_REJECTED;   /* a file: LOADED below once one installs */
+-        if (x.id_kind == HAO_AOT_ID_CODE && aot_dir_system(&dirs[d], dirs[d].path, -1)) {
++        for (int nk = 0; nk < 2; nk++) {
++            const char *name = names[nk];
++            struct stat st;
++            int fd = hao_aot_open_trusted(&dirs[d], name, &st, why, sizeof why);
++            if (fd < 0) {
++                if (why[0]) { aot_reject(dirs[d].path, name, why); im->aot_state = HAO_AOT_STATE_REJECTED; }
++                continue;
++            }
++            im->aot_state = HAO_AOT_STATE_REJECTED;   /* a file: LOADED below once one installs */
++            if (x.id_kind == HAO_AOT_ID_CODE && aot_dir_system(&dirs[d], dirs[d].path, -1)) {
++                close(fd);
++                aot_reject(dirs[d].path, name, "this image is not code signed; a system cache directory serves signed code only");
++                continue;
++            }
++            uint64_t fsz = (uint64_t)st.st_size;
++            bool mapped = true;
++            uint8_t *buf = aot_map_file(fd, fsz);
++            if (!buf) { mapped = false; buf = aot_read_all(fd, fsz); }
+             close(fd);
+-            aot_reject(dirs[d].path, name, "this image is not code signed; a system cache directory serves signed code only");
+-            continue;
+-        }
+-        uint64_t fsz = (uint64_t)st.st_size;
+-        bool mapped = true;
+-        uint8_t *buf = aot_map_file(fd, fsz);
+-        if (!buf) { mapped = false; buf = aot_read_all(fd, fsz); }
+-        close(fd);
+-        if (!buf) { aot_reject(dirs[d].path, name, st.st_size > (off_t)HAO_AOT_MAX_FILE ? "too large" : "cannot read it"); continue; }
+-        hao_aot_view v;
+-        int r = hao_aot_check(buf, (uint64_t)st.st_size, &x, &v, why, sizeof why);
+-        if (r == HAO_AOT_NEED_ID) {
+-            /* the file names this guest and this build: now the image's code
+-             * identity, which every later directory's file is checked against too */
+-            r = -1;
+-            if (aot_image_id(im, &id, why, sizeof why)) {
+-                if (id.kind != x.id_kind) snprintf(why, sizeof why, "this image's load commands changed while it was loaded");
+-                else {
+-                    x.id_hash = id.hash;
+-                    x.code_id = id.id;
+-                    r = hao_aot_check(buf, (uint64_t)st.st_size, &x, &v, why, sizeof why);
++            if (!buf) { aot_reject(dirs[d].path, name, st.st_size > (off_t)HAO_AOT_MAX_FILE ? "too large" : "cannot read it"); continue; }
++            hao_aot_view v;
++            int r = hao_aot_check(buf, (uint64_t)st.st_size, &x, &v, why, sizeof why);
++            if (r == HAO_AOT_NEED_ID) {
++                /* the file names this guest and this build: now the image's code
++                 * identity, which every later directory's file is checked against too */
++                r = -1;
++                if (aot_image_id(im, &id, why, sizeof why)) {
++                    if (id.kind != x.id_kind) snprintf(why, sizeof why, "this image's load commands changed while it was loaded");
++                    else {
++                        x.id_hash = id.hash;
++                        x.code_id = id.id;
++                        r = hao_aot_check(buf, (uint64_t)st.st_size, &x, &v, why, sizeof why);
++                    }
+                 }
+             }
++            if (r != 0) { aot_free_all(buf, fsz); aot_reject(dirs[d].path, name, why); continue; }
++            uint32_t nb = v.hdr->nblocks;
++            uint64_t cs = v.hdr->code_size;
++            bool lazy = mapped && aot_lazy_ok(&v);
++            /* the memory check, then the install: a cache that does not fit is
++             * not tried from another directory (the next would cost the same) */
++            if (!aot_fits(lazy ? aot_lazy_cost(nb, cs) : 2 * fsz + fsz / 4, why, sizeof why)) {
++                aot_free_all(buf, fsz);
++                __atomic_fetch_add(&st_aot_rejected, 1, __ATOMIC_RELAXED);
++                hao_diag_prefix(HAO_DIAG);
++                fprintf(HAO_DIAG, "AOT cache %s/%s %s\n", dirs[d].path, name, why);
++                im->aot_state = HAO_AOT_STATE_UNFIT;
++                return false;
++            }
++            bool ok = lazy ? aot_lazy_install(im, &v, buf, fsz, why, sizeof why) : aot_install(im, &v, why, sizeof why);
++            if (!(ok && lazy)) aot_free_all(buf, fsz);   /* a lazy install keeps the mapping */
++            if (!ok) { aot_reject(dirs[d].path, name, why); continue; }
++            im->aot_state = HAO_AOT_STATE_LOADED;
++            if (hao_verbose)
++                fprintf(HAO_DIAG, "hao: AOT cache %s/%s loaded: %u blocks, %llu KB%s\n", dirs[d].path, name, nb, (unsigned long long)(cs >> 10),
++                        lazy ? ", each block copied in when it first runs" : "");
++            return true;
+         }
+-        if (r != 0) { aot_free_all(buf, fsz); aot_reject(dirs[d].path, name, why); continue; }
+-        uint32_t nb = v.hdr->nblocks;
+-        uint64_t cs = v.hdr->code_size;
+-        bool lazy = mapped && aot_lazy_ok(&v);
+-        /* the memory check, then the install: a cache that does not fit is
+-         * not tried from another directory (the next would cost the same) */
+-        if (!aot_fits(lazy ? aot_lazy_cost(nb, cs) : 2 * fsz + fsz / 4, why, sizeof why)) {
+-            aot_free_all(buf, fsz);
+-            __atomic_fetch_add(&st_aot_rejected, 1, __ATOMIC_RELAXED);
+-            hao_diag_prefix(HAO_DIAG);
+-            fprintf(HAO_DIAG, "AOT cache %s/%s %s\n", dirs[d].path, name, why);
+-            im->aot_state = HAO_AOT_STATE_UNFIT;
+-            return false;
+-        }
+-        bool ok = lazy ? aot_lazy_install(im, &v, buf, fsz, why, sizeof why) : aot_install(im, &v, why, sizeof why);
+-        if (!(ok && lazy)) aot_free_all(buf, fsz);   /* a lazy install keeps the mapping */
+-        if (!ok) { aot_reject(dirs[d].path, name, why); continue; }
+-        im->aot_state = HAO_AOT_STATE_LOADED;
+-        if (hao_verbose)
+-            fprintf(HAO_DIAG, "hao: AOT cache %s/%s loaded: %u blocks, %llu KB%s\n", dirs[d].path, name, nb, (unsigned long long)(cs >> 10),
+-                    lazy ? ", each block copied in when it first runs" : "");
+-        return true;
+     }
+     return false;
+ }
+@@ -7207,8 +7231,9 @@
+ {
+     const uint8_t *gen = aot_gen();
+     if (!gen) { snprintf(why, n, "this hao build has no LC_UUID"); return 2; }
+-    char name[64], w[512];
+-    aot_name(im, name, sizeof name, "aot");
++    char names[2][64], w[512];
++    aot_name_guest(im, names[0], sizeof names[0], "aot");   /* GG-HAO-AOT-NAME-GUESTID: as hao_aot_load, this program's own name first */
++    aot_name(im, names[1], sizeof names[1], "aot");
+     uint64_t lo[HAO_MAX_RANGES], hi[HAO_MAX_RANGES];
+     hao_aot_expect x;
+     aot_expect(im, gen, lo, hi, &x);
+@@ -7217,45 +7242,49 @@
+     bool seen = false;
+     why[0] = 0;
+     for (int d = 0; d < nd; d++) {
+-        struct stat st;
+-        int fd = hao_aot_open_trusted(&dirs[d], name, &st, w, sizeof w);
+-        if (fd < 0) {
+-            if (w[0]) { seen = true; snprintf(why, n, "%s/%s: %s", dirs[d].path, name, w); }
+-            else if (!seen) {
+-                char companion[64];
+-                aot_name(im, companion, sizeof companion, "aot9");
+-                int candidate = hao_aot_open_trusted(&dirs[d], companion, &st, w, sizeof w);
+-                if (candidate >= 0) {
+-                    close(candidate);
+-                    seen = true;
+-                    snprintf(why, n, "%s/%s: mapped trial requires executable admission at run time", dirs[d].path, companion);
+-                } else if (w[0]) { seen = true; snprintf(why, n, "%s/%s: %s", dirs[d].path, companion, w); }
++        for (int nk = 0; nk < 2; nk++) {
++            const char *name = names[nk];
++            struct stat st;
++            int fd = hao_aot_open_trusted(&dirs[d], name, &st, w, sizeof w);
++            if (fd < 0) {
++                if (w[0]) { seen = true; snprintf(why, n, "%s/%s: %s", dirs[d].path, name, w); }
++                else if (!nk) continue;   /* no file of this program's own name: the UUID name next */
++                else if (!seen) {
++                    char companion[64];
++                    aot_name(im, companion, sizeof companion, "aot9");
++                    int candidate = hao_aot_open_trusted(&dirs[d], companion, &st, w, sizeof w);
++                    if (candidate >= 0) {
++                        close(candidate);
++                        seen = true;
++                        snprintf(why, n, "%s/%s: mapped trial requires executable admission at run time", dirs[d].path, companion);
++                    } else if (w[0]) { seen = true; snprintf(why, n, "%s/%s: %s", dirs[d].path, companion, w); }
++                }
++                continue;
+             }
+-            continue;
+-        }
+-        seen = true;
+-        if (x.id_kind == HAO_AOT_ID_CODE && aot_dir_system(&dirs[d], dirs[d].path, -1)) {
++            seen = true;
++            if (x.id_kind == HAO_AOT_ID_CODE && aot_dir_system(&dirs[d], dirs[d].path, -1)) {
++                close(fd);
++                snprintf(why, n, "%s/%s: not code signed, in a system directory", dirs[d].path, name);
++                continue;
++            }
++            uint64_t fsz = (uint64_t)st.st_size;
++            uint8_t *buf = aot_read_all(fd, fsz);
+             close(fd);
+-            snprintf(why, n, "%s/%s: not code signed, in a system directory", dirs[d].path, name);
+-            continue;
+-        }
+-        uint64_t fsz = (uint64_t)st.st_size;
+-        uint8_t *buf = aot_read_all(fd, fsz);
+-        close(fd);
+-        if (!buf) { snprintf(why, n, "%s/%s: cannot read it", dirs[d].path, name); continue; }
+-        hao_aot_view v;
+-        int r = hao_aot_check(buf, fsz, &x, &v, w, sizeof w);
+-        if (r == HAO_AOT_NEED_ID) {
+-            r = -1;
+-            if (aot_image_id(im, &id, w, sizeof w) && id.kind == x.id_kind) {
+-                x.id_hash = id.hash;
+-                x.code_id = id.id;
+-                r = hao_aot_check(buf, fsz, &x, &v, w, sizeof w);
++            if (!buf) { snprintf(why, n, "%s/%s: cannot read it", dirs[d].path, name); continue; }
++            hao_aot_view v;
++            int r = hao_aot_check(buf, fsz, &x, &v, w, sizeof w);
++            if (r == HAO_AOT_NEED_ID) {
++                r = -1;
++                if (aot_image_id(im, &id, w, sizeof w) && id.kind == x.id_kind) {
++                    x.id_hash = id.hash;
++                    x.code_id = id.id;
++                    r = hao_aot_check(buf, fsz, &x, &v, w, sizeof w);
++                }
+             }
++            aot_free_all(buf, fsz);
++            if (r == 0) { snprintf(where, wn, "%s/%s", dirs[d].path, name); return 0; }
++            snprintf(why, n, "%s/%s: %s", dirs[d].path, name, w);
+         }
+-        aot_free_all(buf, fsz);
+-        if (r == 0) { snprintf(where, wn, "%s/%s", dirs[d].path, name); return 0; }
+-        snprintf(why, n, "%s/%s: %s", dirs[d].path, name, w);
+     }
+     return seen ? 2 : 1;
+ }
+@@ -7402,15 +7431,54 @@
+     return true;
+ }
+ 
++/* the name aot_generate writes (GG-HAO-AOT-NAME-GUESTID): <uuid>.aot, unless this program already has
++ * its own <uuid>-<guest_id>.aot there (regenerated in place), or <uuid>.aot already holds this hao
++ * build's cache of another program with this LC_UUID (another guest_id): then <uuid>-<guest_id>.aot.
++ * Only the header is read, and only to choose a name: what loads is decided by the loader's checks.
++ * Mapped output keeps <uuid>.aot9.unsigned. */
++static void aot_name_for_output(hao_image *im, int dfd, const uint8_t *gen, char *out, size_t n, bool mapped)
++{
++    if (mapped) { aot_name(im, out, n, "aot9.unsigned"); return; }
++    char own[64];
++    aot_name_guest(im, own, sizeof own, "aot");
++    struct stat st;
++    if (fstatat(dfd, own, &st, AT_SYMLINK_NOFOLLOW) == 0) { snprintf(out, n, "%s", own); return; }
++    aot_name(im, out, n, "aot");
++    int fd = openat(dfd, out, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_NOCTTY | O_CLOEXEC);
++    if (fd < 0) return;
++    hao_aot_hdr h;
++    bool other = pread(fd, &h, sizeof h, 0) == (ssize_t)sizeof h && !memcmp(h.magic, HAO_AOT_MAGIC, 8) &&
++                 h.version == HAO_AOT_VERSION && !memcmp(h.uuid, im->uuid, 16) && !memcmp(h.gen, gen, 16) &&
++                 h.guest_id != hao_aot_guest_id((const void *)(uintptr_t)im->base, aot_hdr_avail(im), im->slice_size);
++    close(fd);
++    if (other) snprintf(out, n, "%s", own);
++}
++
++/* GG-HAO-AOT-NAME-GUESTID: the finished cache goes in under the cache directory's lock, and an ordinary
++ * cache's name is chosen again there (aot_name_for_output), so two generators of one LC_UUID that run at
++ * once (hao --aot runs up to 4 programs at a time) cannot both take <uuid>.aot: the later one sees the
++ * earlier one's cache and takes its own name. The lock is held only for that choice and the rename; if it
++ * cannot be had within about 2 s, the name chosen at the start is used, as before this patch. */
++static int aot_put_file(hao_image *im, int dfd, const uint8_t *gen, const char *tmp, char *name, size_t n, bool mapped)
++{
++    bool locked = false;
++    for (int k = 0; k < 2000 && !(locked = flock(dfd, LOCK_EX | LOCK_NB) == 0); k++) nanosleep(&(struct timespec){0, 1000000}, NULL);
++    if (locked && !mapped) aot_name_for_output(im, dfd, gen, name, n, false);
++    int r = renameat(dfd, tmp, dfd, name), e = errno;
++    if (locked) flock(dfd, LOCK_UN);
++    errno = e;
++    return r;
++}
++
+ /* Translate every reachable block of `im` into one position-independent
+- * blob and write it to dfd/<uuid>.aot. */
++ * blob and write it to dfd/<uuid>.aot (or <uuid>-<guest_id>.aot: aot_name_for_output). */
+ static int aot_generate(hao_image *im, const uint8_t *gen, int dfd, const hao_aot_dir *d, const char *dir, const aot_id *id,
+                         uint64_t cpu, bool verbose, bool mapped)
+ {
+     int rc = -1, ofd = -1;
+     bool oom = false;
+     char name[64], tmp[96] = "", why[512];
+-    aot_name(im, name, sizeof name, mapped ? "aot9.unsigned" : "aot");
++    aot_name_for_output(im, dfd, gen, name, sizeof name, mapped);
+     hao_jit_init();   /* translator options; the output goes to a heap buffer, so a refused cache is fine */
+     /* leaders: function starts, entry, initializers, hints */
+     size_t cap = 4096, nwork = 0, nents = 0, capents = 0, nl = 0;
+@@ -7618,7 +7686,7 @@
+                  : write_all(ofd, file, (size_t)h.file_size)) || fsync(ofd) != 0) cr = -1;
+     if (close(ofd) != 0) cr = -1;
+     ofd = -1;
+-    if (cr != 0 || renameat(dfd, tmp, dfd, name) != 0) { fprintf(stderr, "hao-aot: %s/%s: %s\n", dir, name, strerror(errno)); goto out; }
++    if (cr != 0 || aot_put_file(im, dfd, gen, tmp, name, sizeof name, mapped) != 0) { fprintf(stderr, "hao-aot: %s/%s: %s\n", dir, name, strerror(errno)); goto out; }
+     tmp[0] = 0;
+     if (verbose) {
+         char idx[2 * HAO_AOT_ID_LEN + 1];
+diff -ruN a/tests/tools/test_install.py b/tests/tools/test_install.py
+--- a/tests/tools/test_install.py	2026-12-15 01:52:17.258038214 +0000
++++ b/tests/tools/test_install.py	2026-12-15 01:52:48.463596986 +0000
+@@ -155,6 +155,32 @@
+         self.assertEqual(record['caches'], 3)
+         self.assertEqual(record['removed_stale'], names[3:])
+ 
++    def test_aot_guest_id_names(self):
++        """GG-HAO-AOT-NAME-GUESTID: <uuid>-<guest_id>.aot is kept when its header names that UUID and that guest_id."""
++        version = next(int(line.split()[-1]) for line in
++                       (TOOLS.parent / 'include/hao/aot.h').read_text().splitlines()
++                       if line.startswith('#define HAO_AOT_VERSION '))
++        cache = self.payload / 'root/usr/lib/hao/aot'
++        cache.mkdir()
++        guest = bytes.fromhex('d91748a9' + '0' * 24)
++        def put(name, gid):
++            h = bytearray(144); h[:8] = b'HAOAOT2\0'
++            struct.pack_into('<II', h, 8, version, 144)
++            h[16:32] = guest; h[32:48] = bytes.fromhex('1' * 32)
++            struct.pack_into('<Q', h, 56, gid); struct.pack_into('<I', h, 96, 1)
++            (cache / name).write_bytes(h)
++        put(guest.hex() + '.aot', 0x1111)                      # the program that has the UUID name
++        put(guest.hex() + '-0000000000002222.aot', 0x2222)     # the other program of this UUID
++        put(guest.hex() + '-0000000000003333.aot', 0x4444)     # its header names another guest_id: stale
++        rc, out = self.run_install()
++        self.assertEqual(rc, 0, out)
++        installed = self.system / 'usr/lib/hao/aot'
++        self.assertEqual(sorted(p.name for p in installed.iterdir()),
++                         [guest.hex() + '-0000000000002222.aot', guest.hex() + '.aot'])
++        record = json.loads((self.system / 'usr/lib/hao/install.json').read_text())['aot_caches']
++        self.assertEqual(record['caches'], 2)
++        self.assertEqual(record['removed_stale'], [guest.hex() + '-0000000000003333.aot'])
++
+     def test_retired_metadata_companion_removed(self):
+         # Prebuilt Swift metadata comes only from the cache family's guest region: an installed
+         # UUID.swmd left by an older install is reported, then removed; the AOT cache stays.
+diff -ruN a/tools/hao-aot-extend b/tools/hao-aot-extend
+--- a/tools/hao-aot-extend	2026-12-15 01:52:17.268801785 +0000
++++ b/tools/hao-aot-extend	2026-12-15 01:52:38.941020723 +0000
+@@ -120,7 +120,7 @@
+ for entry in aot['programs']:
+     if entry['status'] != 'ok':
+         continue
+-    cache = out / 'root/usr/lib/hao/aot' / (entry['uuid'] + '.aot')
++    cache = out / 'root/usr/lib/hao/aot' / (entry.get('stem', entry['uuid']) + '.aot')   # <uuid>[-<guest_id>].aot
+     with cache.open('rb') as f:
+         header = f.read(144)   # hao_aot_hdr, format v11 (include/hao/aot.h)
+     assert header[:8] == b'HAOAOT2\0' and struct.unpack_from('<II', header, 8) == (11, 144), cache
+diff -ruN a/tools/hao-image-payload b/tools/hao-image-payload
+--- a/tools/hao-image-payload	2026-12-15 01:52:17.265520765 +0000
++++ b/tools/hao-image-payload	2026-12-15 01:52:17.277344859 +0000
+@@ -442,7 +442,7 @@
+     sys.exit('hao-image-payload: --aot-list: ' + '; '.join(bad[:10]))
+ env = {'PATH': '/usr/bin:/bin'}
+ cache = os.path.realpath(aotdir)
+-LINE = re.compile(r'^hao-aot: .*: (\d+) blocks, (\d+) insns .* -> .*/([0-9a-f]{32})\.aot$')
++LINE = re.compile(r'^hao-aot: .*: (\d+) blocks, (\d+) insns .* -> .*/([0-9a-f]{32})(-[0-9a-f]{16})?\.aot$')   # <uuid>[-<guest_id>].aot
+ # The generator's outcomes that are not errors: the program has no code hao can reach,
+ # its translation does not fit hao --aot's output buffer (src/jit.c), or hao cannot load
+ # the image at all (so the JIT never runs it either). Anything else fails the build.
+@@ -466,7 +466,8 @@
+     lines = err.splitlines()
+     m = LINE.match(lines[-1]) if rc == 0 and lines else None
+     if m:
+-        name = os.path.join(aotdir, m[3] + '.aot')
++        stem = m[3] + (m[4] or '')
++        name = os.path.join(aotdir, stem + '.aot')
+         h = open(name, 'rb').read(AOT_HDR) if os.path.isfile(name) else b''
+         nblocks = struct.unpack_from('<I', h, 64)[0] if len(h) == AOT_HDR else -1
+         cpu = struct.unpack_from('<Q', h, 136)[0] if len(h) == AOT_HDR else -1
+@@ -481,9 +482,11 @@
+         elif nblocks == 0:
+             os.unlink(name)
+             p.update(status='skipped', why='nothing to translate', uuid=m[3])
++        elif m[4] and '%016x' % struct.unpack_from('<Q', h, 56)[0] != m[4][1:]:
++            p.update(status='error', why='%s: the header names another guest_id' % name)
+         else:
+-            p.update(status='ok', uuid=m[3], blocks=int(m[1]), insns=int(m[2]), bytes=os.path.getsize(name), cpu_profile='%#x' % cpu)
+-        if mapped_trial and p['status'] == 'ok':
++            p.update(status='ok', uuid=m[3], stem=stem, blocks=int(m[1]), insns=int(m[2]), bytes=os.path.getsize(name), cpu_profile='%#x' % cpu)
++        if mapped_trial and p['status'] == 'ok' and not m[4]:   # mapped code keeps <uuid>.aot9 (one per LC_UUID)
+             try:
+                 # Distinct source files may have the same UUID. Keep their
+                 # generator and signing files private until both are complete.
+@@ -531,11 +534,11 @@
+ ok = [p for p in progs if p['status'] == 'ok']
+ files = sorted(n for n in os.listdir(aotdir))
+ suffixes = ('.aot', '.aot9', '.aot9.sha256') if mapped_trial else ('.aot',)
+-expect = sorted({p['uuid'] + s for p in ok for s in suffixes})
++expect = sorted({p['stem'] + '.aot' for p in ok} | {p['uuid'] + s for p in ok if p['stem'] == p['uuid'] for s in suffixes if s != '.aot'})
+ if files != expect:
+     errors.append({'paths': ['-'], 'why': 'cache directory holds %s, expected %s' % (sorted(set(files) - set(expect))[:5], sorted(set(expect) - set(files))[:5])})
+ summary = {'source': source, 'list_sha256': hashlib.sha256(open(alist, 'rb').read()).hexdigest() if alist else None,
+-           'programs': len(want), 'files': len(progs), 'caches': len({p['uuid'] for p in ok}),
++           'programs': len(want), 'files': len(progs), 'caches': len({p['stem'] for p in ok}),
+            'bytes': sum(os.path.getsize(os.path.join(aotdir, n)) for n in files),
+            'blocks': sum(p['blocks'] for p in ok), 'guest_insns': sum(p['insns'] for p in ok),
+            'libhao_uuid': gen, 'jobs': njobs, 'format_version': AOT_VERSION,
+diff -ruN a/tools/hao-install.py b/tools/hao-install.py
+--- a/tools/hao-install.py	2026-12-15 01:42:16.829945081 +0000
++++ b/tools/hao-install.py	2026-12-15 01:51:19.829376631 +0000
+@@ -615,7 +615,10 @@
+         return rec
+     valid = set()
+     for name in sorted(os.listdir(d)):
+-        if len(name) != 36 or not name.endswith(".aot") or any(c not in "0123456789abcdef" for c in name[:32]):
++        # <uuid>.aot, or <uuid>-<guest_id>.aot for a program that shares its LC_UUID with another (GG-HAO-AOT-NAME-GUESTID)
++        guest = len(name) == 53 and name[32] == "-" and all(c in "0123456789abcdef" for c in name[33:49])
++        if len(name) not in (36, 53) or (len(name) == 53 and not guest) or not name.endswith(".aot") or \
++                any(c not in "0123456789abcdef" for c in name[:32]):
+             continue
+         f = os.path.join(d, name)
+         if os.path.islink(f) or not os.path.isfile(f):
+@@ -625,8 +628,9 @@
+         if len(h) == 144 and h[:8] == b"HAOAOT2\0" and int.from_bytes(h[8:12], "little") == 11 and \
+                 int.from_bytes(h[12:16], "little") == 144 and int.from_bytes(h[96:100], "little") == 1 and \
+                 int.from_bytes(h[136:144], "little") & ~AOT_CPU_BASELINE == 0 and \
+-                h[16:32].hex() == name[:32] and gen is not None and h[32:48].hex() == gen:
+-            valid.add(name[:32])
++                h[16:32].hex() == name[:32] and gen is not None and h[32:48].hex() == gen and \
++                (not guest or "%016x" % int.from_bytes(h[56:64], "little") == name[33:49]):
++            if not guest: valid.add(name[:32])   # the mapped companions pair with <uuid>.aot only
+             rec["caches"] += 1
+             rec["bytes"] += os.path.getsize(f)
+         else:

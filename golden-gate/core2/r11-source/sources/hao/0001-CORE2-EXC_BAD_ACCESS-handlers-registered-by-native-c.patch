@@ -1,0 +1,813 @@
+From 0adaa391c207f1c50fdba4a91c837dd55396f8f6 Mon Sep 17 00:00:00 2001
+From: Golden Gate CORE2 <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 12:20:55 +0000
+Subject: [PATCH] CORE2: EXC_BAD_ACCESS handlers registered by native code stay
+ in hao too (GG-C2-ISS-097 r2, PATCH-064)
+
+mds's ContentIndex adopts its hardened EXC_BAD_ACCESS handler from native
+code (SpotlightIndex, x86_64 from the native shared cache), out of reach of
+the guest traps: the kernel sent it every fault of hao's own, 267,4xx per mds
+process on P5Q, after which the process ended. libhao, linked by hao and
+hao-stub like libhao_identity, now interposes the native task_/thread_
+set/swap/get_exception_ports and thread_adopt_exception_handler process-wide;
+behaviors without thread state are kept and raised as the guest's are, state
+behaviors go to the kernel. Consolidates the guest adopt trap and the
+EXCEPTION_IDENTITY_PROTECTED raise (retracted PATCH-062) from aae5c19d.
+Each registration is recorded once per process (kind excport, hao-excport).
+Tests: gap/excport_hardened (guest path), excport_native (native path).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ runtime/src/loader/machthread.c              | 275 ++++++++++++++++++-
+ runtime/tests/check.list                     |   2 +
+ runtime/tests/guest/excport_native.sh        |  45 +++
+ runtime/tests/guest/gap/excport_hardened.c   | 132 +++++++++
+ runtime/tests/guest/gap/excport_native.c     |  61 ++++
+ runtime/tests/guest/gap/excport_native_pre.c | 111 ++++++++
+ 6 files changed, 617 insertions(+), 9 deletions(-)
+ create mode 100755 runtime/tests/guest/excport_native.sh
+ create mode 100644 runtime/tests/guest/gap/excport_hardened.c
+ create mode 100644 runtime/tests/guest/gap/excport_native.c
+ create mode 100644 runtime/tests/guest/gap/excport_native_pre.c
+
+diff --git a/runtime/src/loader/machthread.c b/runtime/src/loader/machthread.c
+index 3764ac87..a8bfca17 100644
+--- a/runtime/src/loader/machthread.c
++++ b/runtime/src/loader/machthread.c
+@@ -62,8 +62,10 @@
+  */
+ #include "hao/runtime.h"
+ #include "hao/bridge.h"
++#include <dlfcn.h>
+ #include <errno.h>
+ #include <mach/mach.h>
++#include <os/log.h>
+ #include <pthread.h>
+ #include <signal.h>
+ #include <stddef.h>
+@@ -391,6 +393,8 @@ static uint64_t task_h;
+ #define THR_SLOTS 256
+ static struct { uint32_t port; uint64_t h; } thr[THR_SLOTS];
+ static uint32_t exc_used;   /* a guest handler was set: on_fault asks */
++#define EXCPORT_SEEN 256
++static uint64_t excport_seen[EXCPORT_SEEN];   /* excport_first: the registrations recorded */
+ 
+ static uint64_t h_pack(mach_port_t port, exception_behavior_t b, thread_state_flavor_t f)
+ {
+@@ -466,6 +470,14 @@ static bool h_store(bool thread, mach_port_t target, mach_port_t port, exception
+     return true;
+ }
+ 
++/* The kernel holds EXC_BAD_ACCESS's handler again (a native caller's state behavior, below): the one kept here is gone. */
++static void h_clear(bool thread, mach_port_t target)
++{
++    long k = thread ? thr_slot(target, false) : 0;
++    if (k < 0) return;
++    h_release(__atomic_exchange_n(thread ? &thr[k].h : &task_h, 0, __ATOMIC_ACQ_REL));
++}
++
+ /* A thread's handlers end with it (runtime.c thread_hook, on the exiting thread). */
+ void hao_machexc_thread_exit(void)
+ {
+@@ -481,6 +493,7 @@ void hao_machexc_fork_child(void)
+     memset(thr, 0, sizeof thr);
+     task_h = 0;
+     exc_used = 0;
++    memset(excport_seen, 0, sizeof excport_seen);   /* a process of its own: its registrations are recorded */
+     memset(live, 0, sizeof live);
+ }
+ 
+@@ -529,6 +542,13 @@ static kern_return_t k_get(bool thread, mach_port_t target, exception_mask_t mas
+     return thread ? thread_get_exception_ports(target, mask, k->m, &k->n, k->p, k->b, k->f)
+                   : task_get_exception_ports(target, mask, k->m, &k->n, k->p, k->b, k->f);
+ }
++static kern_return_t k_swap(bool thread, mach_port_t target, exception_mask_t mask, mach_port_t port, exception_behavior_t b,
++                            thread_state_flavor_t f, exception_mask_t *masks, mach_msg_type_number_t *cnt, mach_port_t *ports,
++                            exception_behavior_t *behs, thread_state_flavor_t *fls)
++{
++    return thread ? thread_swap_exception_ports(target, mask, port, b, f, masks, cnt, ports, behs, fls)
++                  : task_swap_exception_ports(target, mask, port, b, f, masks, cnt, ports, behs, fls);
++}
+ 
+ static bool virtual_target(bool thread, mach_port_t target, exception_mask_t mask)
+ {
+@@ -546,6 +566,24 @@ static kern_return_t exc_set(bool thread, mach_port_t target, exception_mask_t m
+     return KERN_SUCCESS;
+ }
+ 
++/* thread_adopt_exception_handler (macOS 15+): a thread of this task takes the task's hardened handler (registered once by
++ * task_register_hardened_exception_handler, which goes to the kernel as it is: it only stashes the handler). Sent to the
++ * kernel as it is, the thread's EXC_BAD_ACCESS would reach that handler before on_fault: every fault of hao's own (the NX
++ * entries into guest code, probe reads, GG-C2 ld128 faults) as the guest's. ContentIndex in mds logged each one as
++ * "CI exception: crashing" (GG-C2-ISS-097, ~57 a second, 65.317 in 19 min on P5Q). As for _set_: the kernel checks the
++ * arguments and sets the other types; EXC_BAD_ACCESS's handler is kept here and raised (hao_machexc_raise) only for a
++ * fault that is not hao's own, with the behavior the caller adopted (guest code through the trap below, native code
++ * through nat_adopt). */
++static kern_return_t exc_adopt(mach_port_t target, mach_port_t port, exception_mask_t mask, exception_behavior_t b,
++                               thread_state_flavor_t f)
++{
++    if (!virtual_target(true, target, mask) || (uint32_t)f > H_FLAVOR_MAX) return thread_adopt_exception_handler(target, port, mask, b, f);
++    kern_return_t kr = thread_adopt_exception_handler(target, port, mask & ~EXCB, b, f);
++    if (kr != KERN_SUCCESS) return kr;
++    if (!h_store(true, target, port, b, f)) return thread_adopt_exception_handler(target, port, mask, b, f);   /* no room: as before */
++    return KERN_SUCCESS;
++}
++
+ static kern_return_t exc_get(bool thread, mach_port_t target, exception_mask_t mask, exception_mask_t *masks,
+                              mach_msg_type_number_t *cnt, mach_port_t *ports, exception_behavior_t *behs,
+                              thread_state_flavor_t *fls)
+@@ -592,6 +630,184 @@ static kern_return_t exc_swap(bool thread, mach_port_t target, exception_mask_t
+     return KERN_SUCCESS;
+ }
+ 
++/* -- native callers (GG-C2-ISS-097 r2)
++ *
++ * The traps below serve guest code. Native code in a translated process (the system frameworks run as x86_64 from
++ * the native shared cache) calls libsystem_kernel itself, out of their reach: SpotlightIndex's ContentIndex in mds
++ * adopts a hardened EXC_BAD_ACCESS handler (task_register_hardened_exception_handler, thread_adopt_exception_handler,
++ * EXCEPTION_IDENTITY_PROTECTED | MACH_EXCEPTION_CODES) from native code, so the kernel sent it every fault of hao's
++ * own on those threads (the NX entries into guest code, probe reads): "CI exception: crashing", 267,427 to 267,449
++ * of them per mds process on P5Q, after which the process ended and launchd started another (R6, R7: its port
++ * names had reached index 0x3cbab by then). libhao is linked by hao and hao-stub, as libhao_identity is, so dyld
++ * applies the tuples below process-wide, shared-cache callers included, and not to libhao itself: k_set, k_get,
++ * k_swap and thread_adopt_exception_handler here reach the kernel's functions.
++ *
++ * A native caller's EXC_BAD_ACCESS handler for its own task or one of its threads is kept here, as the guest's is,
++ * for the behaviors that carry no thread state (EXCEPTION_DEFAULT, EXCEPTION_IDENTITY_PROTECTED with
++ * MACH_EXCEPTION_CODES): hao_machexc_raise gives it the faults that are not hao's own, with the codes the kernel
++ * gives (KERN_INVALID_ADDRESS or KERN_PROTECTION_FAILURE and the address), and none of hao's. A native state
++ * behavior names x86 flavors, which raise_one does not make (it makes the guest's arm64 ones): it goes to the
++ * kernel as before, and a handler kept here for the same task or thread is dropped, as the kernel's set replaces
++ * it (a swap returns it as the old one). Each distinct registration is recorded once per process
++ * (hao_refusal_record, kind excport: a public record in the unified log) with the calling image and where the
++ * handler went, so a reading shows who registers which behavior. Not covered: a handler set by a raw mach_msg to
++ * the task or thread port, or inherited (posix_spawnattr_setexceptionports_np, exec); those stay the kernel's. */
++static bool nat_kept(exception_behavior_t b)
++{
++    int base = b & ~MACH_EXCEPTION_MASK;
++    return base == EXCEPTION_DEFAULT || (base == EXCEPTION_IDENTITY_PROTECTED && (b & MACH_EXCEPTION_CODES));
++}
++
++/* The registrations recorded in this process (excport_seen), by a hash of the record's key: each one once. A full
++ * table records on (a repeat, not a loss). */
++static bool excport_first(const char *key)
++{
++    uint64_t h = 14695981039346656037ull;
++    for (const char *p = key; *p; p++) h = (h ^ (uint8_t)*p) * 1099511628211ull;
++    if (!h) h = 1;
++    for (unsigned i = 0; i < EXCPORT_SEEN; i++) {
++        uint64_t *slot = &excport_seen[(h + i) % EXCPORT_SEEN], cur = __atomic_load_n(slot, __ATOMIC_ACQUIRE);
++        if (cur == h) return false;
++        if (cur) continue;
++        if (__atomic_compare_exchange_n(slot, &cur, h, false, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) return true;
++        if (cur == h) return false;
++    }
++    return true;
++}
++
++/* Not from a signal handler (a registration's own thread): the record goes to hao's diagnostics and, from this thread,
++ * to the unified log as a public line ("hao-excport ..."): a native thread has no hao_thread, and
++ * hao_refusal_record starts its unified-log writer only from a guest thread. PID 1 keeps the diagnostics only. */
++static void excport_record(const char *who, const char *fn, exception_mask_t mask, exception_behavior_t b, bool kept)
++{
++    char key[320];
++    snprintf(key, sizeof key, "%s from %s behavior %#x mask %#x %s", fn, who, (unsigned)b, (unsigned)mask,
++             kept ? "kept" : "kernel");
++    if (!excport_first(key)) return;
++    int e = errno;
++    hao_refusal_record("excport", key, kept ? "EXC_BAD_ACCESS kept in hao: raised only for faults that are not hao's own"
++                                            : "EXC_BAD_ACCESS with a state behavior goes to the kernel: hao's own faults "
++                                              "reach this handler first");
++    if (getpid() != 1) os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_ERROR, "hao-excport %{public}s", key);
++    errno = e;
++}
++
++static void nat_record(const void *ra, const char *fn, exception_mask_t mask, exception_behavior_t b, bool kept)
++{
++    Dl_info d;
++    const char *img = "?";
++    if (ra && dladdr(ra, &d) && d.dli_fname) img = strrchr(d.dli_fname, '/') ? strrchr(d.dli_fname, '/') + 1 : d.dli_fname;
++    excport_record(img, fn, mask, b, kept);
++}
++
++static kern_return_t nat_set(bool thread, mach_port_t target, exception_mask_t mask, mach_port_t port,
++                             exception_behavior_t b, thread_state_flavor_t f, const char *fn, const void *ra)
++{
++    if (!virtual_target(thread, target, mask)) return k_set(thread, target, mask, port, b, f);
++    bool kept = nat_kept(b);
++    nat_record(ra, fn, mask, b, kept);
++    if (kept) return exc_set(thread, target, mask, port, b, f);
++    kern_return_t kr = k_set(thread, target, mask, port, b, f);
++    if (kr == KERN_SUCCESS) h_clear(thread, target);
++    return kr;
++}
++
++static kern_return_t nat_adopt(thread_act_t th, mach_port_t port, exception_mask_t mask, exception_behavior_t b,
++                               thread_state_flavor_t f, const void *ra)
++{
++    if (!virtual_target(true, th, mask)) return thread_adopt_exception_handler(th, port, mask, b, f);
++    bool kept = nat_kept(b);
++    nat_record(ra, "thread_adopt_exception_handler", mask, b, kept);
++    if (kept) return exc_adopt(th, port, mask, b, f);
++    kern_return_t kr = thread_adopt_exception_handler(th, port, mask, b, f);
++    if (kr == KERN_SUCCESS) h_clear(true, th);
++    return kr;
++}
++
++static kern_return_t nat_swap(bool thread, mach_port_t target, exception_mask_t mask, mach_port_t port,
++                              exception_behavior_t b, thread_state_flavor_t f, exception_mask_t *masks,
++                              mach_msg_type_number_t *cnt, mach_port_t *ports, exception_behavior_t *behs,
++                              thread_state_flavor_t *fls, const char *fn, const void *ra)
++{
++    if (!virtual_target(thread, target, mask)) return k_swap(thread, target, mask, port, b, f, masks, cnt, ports, behs, fls);
++    bool kept = nat_kept(b);
++    nat_record(ra, fn, mask, b, kept);
++    if (kept) return exc_swap(thread, target, mask, port, b, f, masks, cnt, ports, behs, fls);
++    uint64_t old = h_load(thread, target);
++    if (!(old & H_SET)) return k_swap(thread, target, mask, port, b, f, masks, cnt, ports, behs, fls);
++    /* the handler kept here is the old one the caller gets back; the kernel takes the new one for every type */
++    exc_list k;
++    k.n = EXC_TYPES_COUNT;
++    kern_return_t kr = k_swap(thread, target, mask & ~EXCB, port, b, f, k.m, &k.n, k.p, k.b, k.f);
++    if (kr != KERN_SUCCESS) return kr;
++    mach_port_t p0 = h_port(old);
++    bool ref0 = false;
++    if (MACH_PORT_VALID(p0)) {
++        p0 = h_retain(p0);   /* before h_clear drops ours */
++        ref0 = true;
++    }
++    if (k_set(thread, target, EXCB, port, b, f) == KERN_SUCCESS) h_clear(thread, target);
++    compose(p0, h_beh(old), h_flavor(old), ref0, &k, masks, cnt, ports, behs, fls);
++    return KERN_SUCCESS;
++}
++
++static kern_return_t hao_nat_task_set_exception_ports(task_t task, exception_mask_t mask, mach_port_t port,
++                                                      exception_behavior_t b, thread_state_flavor_t f)
++{
++    return nat_set(false, task, mask, port, b, f, "task_set_exception_ports", __builtin_return_address(0));
++}
++static kern_return_t hao_nat_thread_set_exception_ports(thread_act_t th, exception_mask_t mask, mach_port_t port,
++                                                        exception_behavior_t b, thread_state_flavor_t f)
++{
++    return nat_set(true, th, mask, port, b, f, "thread_set_exception_ports", __builtin_return_address(0));
++}
++static kern_return_t hao_nat_task_swap_exception_ports(task_t task, exception_mask_t mask, mach_port_t port,
++                                                       exception_behavior_t b, thread_state_flavor_t f,
++                                                       exception_mask_array_t masks, mach_msg_type_number_t *cnt,
++                                                       exception_handler_array_t ports, exception_behavior_array_t behs,
++                                                       exception_flavor_array_t fls)
++{
++    return nat_swap(false, task, mask, port, b, f, masks, cnt, ports, behs, fls, "task_swap_exception_ports",
++                    __builtin_return_address(0));
++}
++static kern_return_t hao_nat_thread_swap_exception_ports(thread_act_t th, exception_mask_t mask, mach_port_t port,
++                                                         exception_behavior_t b, thread_state_flavor_t f,
++                                                         exception_mask_array_t masks, mach_msg_type_number_t *cnt,
++                                                         exception_handler_array_t ports, exception_behavior_array_t behs,
++                                                         exception_flavor_array_t fls)
++{
++    return nat_swap(true, th, mask, port, b, f, masks, cnt, ports, behs, fls, "thread_swap_exception_ports",
++                    __builtin_return_address(0));
++}
++static kern_return_t hao_nat_task_get_exception_ports(task_t task, exception_mask_t mask, exception_mask_array_t masks,
++                                                      mach_msg_type_number_t *cnt, exception_handler_array_t ports,
++                                                      exception_behavior_array_t behs, exception_flavor_array_t fls)
++{
++    return exc_get(false, task, mask, masks, cnt, ports, behs, fls);
++}
++static kern_return_t hao_nat_thread_get_exception_ports(thread_act_t th, exception_mask_t mask, exception_mask_array_t masks,
++                                                        mach_msg_type_number_t *cnt, exception_handler_array_t ports,
++                                                        exception_behavior_array_t behs, exception_flavor_array_t fls)
++{
++    return exc_get(true, th, mask, masks, cnt, ports, behs, fls);
++}
++static kern_return_t hao_nat_thread_adopt_exception_handler(thread_t th, mach_port_t port, exception_mask_t mask,
++                                                            exception_behavior_t b, thread_state_flavor_t f)
++{
++    return nat_adopt(th, port, mask, b, f, __builtin_return_address(0));
++}
++
++__attribute__((used, section("__DATA,__interpose")))
++static const struct { const void *replacement, *original; } hao_machthread_interposers[] = {
++    {(const void *)hao_nat_task_set_exception_ports, (const void *)task_set_exception_ports},
++    {(const void *)hao_nat_thread_set_exception_ports, (const void *)thread_set_exception_ports},
++    {(const void *)hao_nat_task_swap_exception_ports, (const void *)task_swap_exception_ports},
++    {(const void *)hao_nat_thread_swap_exception_ports, (const void *)thread_swap_exception_ports},
++    {(const void *)hao_nat_task_get_exception_ports, (const void *)task_get_exception_ports},
++    {(const void *)hao_nat_thread_get_exception_ports, (const void *)thread_get_exception_ports},
++    {(const void *)hao_nat_thread_adopt_exception_handler, (const void *)thread_adopt_exception_handler},
++};
++
+ /* -- raising */
+ 
+ #pragma pack(push, 4)
+@@ -605,12 +821,31 @@ static kern_return_t raise_one(uint64_t h, int64_t code0, int64_t code1, exc_rec
+     mach_port_t port = h_port(h);
+     exception_behavior_t b = h_beh(h);
+     int base = b & ~MACH_EXCEPTION_MASK, flavor = h_flavor(h);
+-    bool c64 = (b & MACH_EXCEPTION_CODES) != 0, ident = base != EXCEPTION_STATE, state = base != EXCEPTION_DEFAULT;
+-    if (!MACH_PORT_VALID(port) || base < EXCEPTION_DEFAULT || base > EXCEPTION_STATE_IDENTITY)
+-        return KERN_FAILURE;   /* the protected behaviors need an identity token hao does not make */
++    bool c64 = (b & MACH_EXCEPTION_CODES) != 0, prot = base == EXCEPTION_IDENTITY_PROTECTED;
++    bool ident = !prot && base != EXCEPTION_STATE, state = !prot && base != EXCEPTION_DEFAULT;
++    /* EXCEPTION_IDENTITY_PROTECTED (a hardened handler's, mach_exc only): the thread's id and a task identity token, as
++     * the kernel sends them; EXCEPTION_STATE_IDENTITY_PROTECTED is not raised (the guest's signal handler gets the fault) */
++    if (!MACH_PORT_VALID(port) || base < EXCEPTION_DEFAULT || base > EXCEPTION_IDENTITY_PROTECTED || (prot && !c64))
++        return KERN_FAILURE;
+     union { mach_msg_header_t h; uint32_t w[64 + EXC_STATE_MAX]; } m;
+     uint32_t *w = m.w + sizeof(mach_msg_header_t) / 4;
+-    if (ident) {
++    mach_port_t tok = MACH_PORT_NULL;
++    if (prot) {
++        thread_identifier_info_data_t ti;
++        mach_msg_type_number_t tn = THREAD_IDENTIFIER_INFO_COUNT;
++        if (thread_info(self_port(), THREAD_IDENTIFIER_INFO, (thread_info_t)&ti, &tn) != KERN_SUCCESS) return KERN_FAILURE;
++        if (task_create_identity_token(mach_task_self(), &tok) != KERN_SUCCESS) return KERN_FAILURE;
++        *w++ = 1;   /* mach_msg_body_t: the task identity token */
++        mach_msg_port_descriptor_t d;
++        memset(&d, 0, sizeof d);
++        d.name = tok, d.disposition = MACH_MSG_TYPE_COPY_SEND, d.type = MACH_MSG_PORT_DESCRIPTOR;
++        memcpy(w, &d, sizeof d);
++        w += sizeof d / 4;
++        memcpy(w, &NDR_record, sizeof NDR_record);
++        w += sizeof NDR_record / 4;
++        memcpy(w, &ti.thread_id, 8);
++        w += 2;
++    } else if (ident) {
+         *w++ = 2;   /* mach_msg_body_t: the thread and the task */
+         mach_msg_port_descriptor_t d[2];
+         memset(d, 0, sizeof d);
+@@ -619,8 +854,10 @@ static kern_return_t raise_one(uint64_t h, int64_t code0, int64_t code1, exc_rec
+         memcpy(w, d, sizeof d);
+         w += sizeof d / 4;
+     }
+-    memcpy(w, &NDR_record, sizeof NDR_record);
+-    w += sizeof NDR_record / 4;
++    if (!prot) {
++        memcpy(w, &NDR_record, sizeof NDR_record);
++        w += sizeof NDR_record / 4;
++    }
+     *w++ = EXC_BAD_ACCESS;
+     *w++ = 2;
+     if (c64) {
+@@ -636,9 +873,12 @@ static kern_return_t raise_one(uint64_t h, int64_t code0, int64_t code1, exc_rec
+         w += 2 + n;
+     }
+     mach_port_t reply = MACH_PORT_NULL;   /* a port of its own (a trap): not the thread's MIG reply port */
+-    if (mach_port_allocate(mach_task_self(), MACH_PORT_RIGHT_RECEIVE, &reply) != KERN_SUCCESS) return KERN_FAILURE;
++    if (mach_port_allocate(mach_task_self(), MACH_PORT_RIGHT_RECEIVE, &reply) != KERN_SUCCESS) {
++        if (MACH_PORT_VALID(tok)) mach_port_deallocate(mach_task_self(), tok);
++        return KERN_FAILURE;
++    }
+     int id = (c64 ? 2405 : 2401) + base - EXCEPTION_DEFAULT;
+-    m.h.msgh_bits = MACH_MSGH_BITS(MACH_MSG_TYPE_COPY_SEND, MACH_MSG_TYPE_MAKE_SEND_ONCE) | (ident ? MACH_MSGH_BITS_COMPLEX : 0);
++    m.h.msgh_bits = MACH_MSGH_BITS(MACH_MSG_TYPE_COPY_SEND, MACH_MSG_TYPE_MAKE_SEND_ONCE) | (ident || prot ? MACH_MSGH_BITS_COMPLEX : 0);
+     m.h.msgh_size = (mach_msg_size_t)((char *)w - (char *)m.w);
+     m.h.msgh_remote_port = port;
+     m.h.msgh_local_port = reply;
+@@ -660,6 +900,7 @@ static kern_return_t raise_one(uint64_t h, int64_t code0, int64_t code1, exc_rec
+         mach_msg_destroy(&m.h);
+     }
+     mach_port_mod_refs(mach_task_self(), reply, MACH_PORT_RIGHT_RECEIVE, -1);
++    if (MACH_PORT_VALID(tok)) mach_port_deallocate(mach_task_self(), tok);
+     return kr;
+ }
+ 
+@@ -727,7 +968,7 @@ bool hao_machexc_raise(int sig, const siginfo_t *si, ucontext_t *uc, int fe)
+ }
+ 
+ enum { MT_GET_STATE, MT_SET_STATE, MT_STACKADDR, MT_STACKSIZE, MT_TASK_SET, MT_TASK_GET, MT_TASK_SWAP, MT_THREAD_SET,
+-       MT_THREAD_GET, MT_THREAD_SWAP, MT_SUSPEND };
++       MT_THREAD_GET, MT_THREAD_SWAP, MT_SUSPEND, MT_THREAD_ADOPT };
+ 
+ /* ---- thread_suspend by guest code
+  *
+@@ -777,9 +1018,20 @@ static void trap_machthread(hao_thread *t, uint64_t which)
+         x[0] = (uint32_t)set_state((mach_port_t)x[0], (int)x[1], (const uint32_t *)(uintptr_t)x[2], (mach_msg_type_number_t)x[3]);
+         return;
+     case MT_TASK_SET: case MT_THREAD_SET:
++        if ((exception_mask_t)x[1] & EXCB)
++            excport_record("guest", which == MT_THREAD_SET ? "thread_set_exception_ports" : "task_set_exception_ports",
++                           (exception_mask_t)x[1], (exception_behavior_t)x[3],
++                           virtual_target(which == MT_THREAD_SET, (mach_port_t)x[0], (exception_mask_t)x[1]));
+         x[0] = (uint32_t)exc_set(which == MT_THREAD_SET, (mach_port_t)x[0], (exception_mask_t)x[1], (mach_port_t)x[2],
+                                  (exception_behavior_t)x[3], (thread_state_flavor_t)x[4]);
+         return;
++    case MT_THREAD_ADOPT:
++        if ((exception_mask_t)x[2] & EXCB)
++            excport_record("guest", "thread_adopt_exception_handler", (exception_mask_t)x[2], (exception_behavior_t)x[3],
++                           virtual_target(true, (mach_port_t)x[0], (exception_mask_t)x[2]));
++        x[0] = (uint32_t)exc_adopt((mach_port_t)x[0], (mach_port_t)x[1], (exception_mask_t)x[2], (exception_behavior_t)x[3],
++                                   (thread_state_flavor_t)x[4]);
++        return;
+     case MT_TASK_GET: case MT_THREAD_GET:
+         x[0] = (uint32_t)exc_get(which == MT_THREAD_GET, (mach_port_t)x[0], (exception_mask_t)x[1],
+                                  (exception_mask_t *)(uintptr_t)x[2], (mach_msg_type_number_t *)(uintptr_t)x[3],
+@@ -788,6 +1040,10 @@ static void trap_machthread(hao_thread *t, uint64_t which)
+         return;
+     case MT_TASK_SWAP: case MT_THREAD_SWAP: {
+         const uint64_t *sp = (const uint64_t *)(uintptr_t)x[31];   /* arguments 9 and 10 */
++        if ((exception_mask_t)x[1] & EXCB)
++            excport_record("guest", which == MT_THREAD_SWAP ? "thread_swap_exception_ports" : "task_swap_exception_ports",
++                           (exception_mask_t)x[1], (exception_behavior_t)x[3],
++                           virtual_target(which == MT_THREAD_SWAP, (mach_port_t)x[0], (exception_mask_t)x[1]));
+         x[0] = (uint32_t)exc_swap(which == MT_THREAD_SWAP, (mach_port_t)x[0], (exception_mask_t)x[1], (mach_port_t)x[2],
+                                   (exception_behavior_t)x[3], (thread_state_flavor_t)x[4],
+                                   (exception_mask_t *)(uintptr_t)x[5], (mach_msg_type_number_t *)(uintptr_t)x[6],
+@@ -807,6 +1063,7 @@ static const struct { const char *name; uint64_t which; } traps[] = {
+     {"_task_get_exception_ports", MT_TASK_GET},
+     {"_task_set_exception_ports", MT_TASK_SET},
+     {"_task_swap_exception_ports", MT_TASK_SWAP},
++    {"_thread_adopt_exception_handler", MT_THREAD_ADOPT},
+     {"_thread_get_exception_ports", MT_THREAD_GET},
+     {"_thread_get_state", MT_GET_STATE},
+     {"_thread_set_exception_ports", MT_THREAD_SET},
+diff --git a/runtime/tests/check.list b/runtime/tests/check.list
+index 178cd6ba..0c181df3 100644
+--- a/runtime/tests/check.list
++++ b/runtime/tests/check.list
+@@ -234,6 +234,8 @@ guest/generated-vm	120	par	tests/guest/generated-vm.sh
+ guest/gap-complexf	300	par	tests/guest/gapfixture.sh complexf
+ guest/gap-encodeld	300	par	tests/guest/gapfixture.sh encodeld
+ guest/gap-excport	300	par	tests/guest/gapfixture.sh excport
++guest/gap-excport_hardened	300	par	tests/guest/gapfixture.sh excport_hardened
++guest/excport-native	300	par	tests/guest/excport_native.sh
+ guest/gap-midipacket	300	par	tests/guest/gapfixture.sh midipacket
+ guest/gap-nannative	300	par	tests/guest/gapfixture.sh nannative
+ guest/gap-pagealign	300	par	tests/guest/gapfixture.sh pagealign
+diff --git a/runtime/tests/guest/excport_native.sh b/runtime/tests/guest/excport_native.sh
+new file mode 100755
+index 00000000..069b10fc
+--- /dev/null
++++ b/runtime/tests/guest/excport_native.sh
+@@ -0,0 +1,45 @@
++#!/bin/sh
++# EXC_BAD_ACCESS handlers registered by native code in a translated process (GG-C2-ISS-097 r2): the x86_64 dylib
++# tests/guest/gap/excport_native_pre.c, inserted into hao, registers a hardened handler on the main thread and a
++# handler on the task from its initializer; the arm64e program tests/guest/gap/excport_native.c then makes native->guest
++# calls and one fault of its own. The handlers must see only that fault (thread's, then task's), as natively; hao's own
++# faults (the NX entries, probe reads) must not reach them. No arm64 reference run: the dylib is x86_64, so the
++# expected lines are fixed here.
++#   OUT=dir HAO=build/hao [T=60] tests/guest/excport_native.sh     exit 1 on any difference
++set -u
++here=$(cd "$(dirname "$0")" && pwd)
++repo=$(cd "$here/../.." && pwd)
++OUT=${OUT:-$(mktemp -d -t hao-excport-native)}
++HAO=${HAO:-$repo/build/hao}
++T=${T:-60}
++mkdir -p "$OUT"
++sdk=$(xcrun --show-sdk-path)
++clang -arch x86_64 -O1 -dynamiclib -o "$OUT/excport_native_pre.dylib" "$here/gap/excport_native_pre.c" 2>"$OUT/build.pre.log" \
++    || { cat "$OUT/build.pre.log"; exit 2; }
++clang -arch arm64e -O1 -o "$OUT/excport_native.arm64e" "$here/gap/excport_native.c" -framework CoreFoundation 2>"$OUT/build.log" \
++    || { cat "$OUT/build.log"; exit 2; }
++codesign -s - -f "$OUT/excport_native_pre.dylib" "$OUT/excport_native.arm64e" 2>/dev/null
++cat > "$OUT/expected.out" <<'EXP'
++native: ports 1 register 0 adopt 0 set 0 get 0 n 1 same 1 behavior 0x80000001
++guest start
++qsort 0 63 CF 0 31 thread 42
++after callbacks
++native-handler: [id 2408 exc 1 codes 2 0x1 0x18 thread main token valid]
++native-handler: [id 2405 exc 1 codes 2 0x1 0x18 thread valid task self]
++fault: signal 11 value -1
++EXP
++fail=0
++for mode in jit interp; do
++    case $mode in
++    jit) set -- env HAO_NO_AOT=1 DYLD_INSERT_LIBRARIES="$OUT/excport_native_pre.dylib" "$HAO" ;;
++    interp) set -- env HAO_NO_AOT=1 DYLD_INSERT_LIBRARIES="$OUT/excport_native_pre.dylib" "$HAO" --interp ;;
++    esac
++    (cd /tmp && timeout -s KILL "$T" "$@" "$OUT/excport_native.arm64e" >"$OUT/$mode.out" 2>"$OUT/$mode.err"); rc=$?
++    if [ $rc = 0 ] && cmp -s "$OUT/expected.out" "$OUT/$mode.out"; then
++        echo "SAME excport_native $mode"
++    else
++        echo "DIFF excport_native $mode (rc $rc)"; fail=1
++        diff "$OUT/expected.out" "$OUT/$mode.out" | head -8
++    fi
++done
++exit $fail
+diff --git a/runtime/tests/guest/gap/excport_hardened.c b/runtime/tests/guest/gap/excport_hardened.c
+new file mode 100644
+index 00000000..e9d07207
+--- /dev/null
++++ b/runtime/tests/guest/gap/excport_hardened.c
+@@ -0,0 +1,132 @@
++// A hardened exception handler for EXC_BAD_ACCESS (macOS 15+: task_register_hardened_exception_handler, then
++// thread_adopt_exception_handler on the thread), EXCEPTION_IDENTITY_PROTECTED, as ContentIndex in mds registers it
++// (GG-C2-ISS-097: under hao it logged each of hao's own faults as "CI exception: crashing", ~57 a second). hao enters
++// guest code from native code by faulting on non-executable guest pages; natively the handler sees only the program's
++// own faults:
++//   - qsort, a CFArray sort and a new thread (native->guest calls) send no message;
++//   - a load from an unmapped address: one message, mach_exception_raise_identity_protected (id 2408) with the
++//     faulting thread's id, a task identity token, EXC_BAD_ACCESS and the arm64 codes; the handler declines
++//     (KERN_FAILURE) and the signal handler runs.
++// build: -framework CoreFoundation
++#include <stdio.h>
++#include <stddef.h>
++#include <stdlib.h>
++#include <string.h>
++#include <setjmp.h>
++#include <signal.h>
++#include <pthread.h>
++#include <unistd.h>
++#include <mach/mach.h>
++#include <CoreFoundation/CoreFoundation.h>
++
++#pragma pack(push, 4)
++typedef struct { mach_msg_header_t h; mach_msg_body_t b; mach_msg_port_descriptor_t token; NDR_record_t ndr;
++                 uint64_t thread_id; exception_type_t exc; mach_msg_type_number_t ncode; int64_t code[2]; } prot_msg;
++typedef struct { mach_msg_header_t h; NDR_record_t ndr; kern_return_t rc; } prot_reply;
++#pragma pack(pop)
++
++__attribute__((noinline)) static long fault_load(long *p)
++{
++    register long x0 __asm__("x0") = (long)p;
++    __asm__ volatile("ldr x0, [x0]" : "+r"(x0) : : "memory");
++    return x0;
++}
++
++static volatile int nmsg;
++static char logbuf[2048];
++static int loglen;
++static pthread_mutex_t loglock = PTHREAD_MUTEX_INITIALIZER;
++static uint64_t main_tid;
++
++static void *server(void *arg)
++{
++    mach_port_t port = (mach_port_t)(uintptr_t)arg;
++    for (;;) {
++        union { mach_msg_header_t h; prot_msg p; char buf[4096]; } in;
++        if (mach_msg(&in.h, MACH_RCV_MSG, 0, sizeof in, port, MACH_MSG_TIMEOUT_NONE, MACH_PORT_NULL)) continue;
++        pthread_mutex_lock(&loglock);
++        if (in.h.msgh_id == 2408) {
++            loglen += snprintf(logbuf + loglen, sizeof logbuf - loglen, " [id 2408 exc %d codes %u %#llx %#llx thread %s token %s]",
++                               in.p.exc, in.p.ncode, (unsigned long long)in.p.code[0], (unsigned long long)in.p.code[1],
++                               in.p.thread_id == main_tid ? "the faulting one" : "other",
++                               MACH_PORT_VALID(in.p.token.name) ? "valid" : "none");
++            if (MACH_PORT_VALID(in.p.token.name)) mach_port_deallocate(mach_task_self(), in.p.token.name);
++        } else {
++            loglen += snprintf(logbuf + loglen, sizeof logbuf - loglen, " [id %d]", in.h.msgh_id);
++        }
++        nmsg++;
++        pthread_mutex_unlock(&loglock);
++        prot_reply r;
++        memset(&r, 0, sizeof r);
++        r.h.msgh_bits = MACH_MSGH_BITS(MACH_MSGH_BITS_REMOTE(in.h.msgh_bits), 0);
++        r.h.msgh_remote_port = in.h.msgh_remote_port;
++        r.h.msgh_size = sizeof r;
++        r.h.msgh_id = in.h.msgh_id + 100;
++        r.ndr = NDR_record;
++        r.rc = KERN_FAILURE;   /* declined: the signal handler gets the fault */
++        mach_msg(&r.h, MACH_SEND_MSG, sizeof r, 0, MACH_PORT_NULL, MACH_MSG_TIMEOUT_NONE, MACH_PORT_NULL);
++    }
++    return NULL;
++}
++static void logflush(const char *what)
++{
++    pthread_mutex_lock(&loglock);
++    printf("%s:%s (%d)\n", what, logbuf, nmsg);
++    loglen = 0, logbuf[0] = 0, nmsg = 0;
++    pthread_mutex_unlock(&loglock);
++}
++
++static sigjmp_buf jb;
++static volatile int caught;
++static void on_sig(int s) { caught = s; siglongjmp(jb, 1); }
++static int cmp(const void *a, const void *b) { return *(const int *)a - *(const int *)b; }
++static CFComparisonResult cfcmp(const void *a, const void *b, void *c)
++{
++    return (long)a < (long)b ? kCFCompareLessThan : (long)a > (long)b ? kCFCompareGreaterThan : kCFCompareEqualTo;
++}
++static void *worker(void *arg) { return (void *)((long)arg * 3); }
++
++int main(void)
++{
++    setvbuf(stdout, 0, _IOLBF, 0);
++    signal(SIGSEGV, on_sig);
++    signal(SIGBUS, on_sig);
++    thread_identifier_info_data_t ti;
++    mach_msg_type_number_t tn = THREAD_IDENTIFIER_INFO_COUNT;
++    thread_act_t self = mach_thread_self();
++    thread_info(self, THREAD_IDENTIFIER_INFO, (thread_info_t)&ti, &tn);
++    main_tid = ti.thread_id;
++    mach_port_options_t o = {.flags = MPO_INSERT_SEND_RIGHT | MPO_EXCEPTION_PORT};
++    mach_port_t port = MACH_PORT_NULL;
++    printf("construct %d\n", mach_port_construct(mach_task_self(), &o, 0, &port));
++    pthread_t srv;
++    pthread_create(&srv, 0, server, (void *)(uintptr_t)port);
++    exception_behavior_t b = EXCEPTION_IDENTITY_PROTECTED | MACH_EXCEPTION_CODES;
++    printf("register %d\n", task_register_hardened_exception_handler(mach_task_self(), 0x4747, EXC_MASK_BAD_ACCESS, b,
++                                                                      THREAD_STATE_NONE, port));
++    printf("adopt %d\n", thread_adopt_exception_handler(self, port, EXC_MASK_BAD_ACCESS, b, THREAD_STATE_NONE));
++
++    int a[64];
++    for (int i = 0; i < 64; i++) a[i] = (i * 37) % 64;
++    qsort(a, 64, sizeof(int), cmp);
++    CFMutableArrayRef arr = CFArrayCreateMutable(0, 0, NULL);
++    for (long i = 0; i < 32; i++) CFArrayAppendValue(arr, (void *)((i * 7) % 32));
++    CFArraySortValues(arr, CFRangeMake(0, 32), cfcmp, NULL);
++    pthread_t w;
++    void *wr = 0;
++    pthread_create(&w, 0, worker, (void *)14);
++    pthread_join(w, &wr);
++    usleep(20000);
++    printf("qsort %d %d CF %ld %ld thread %ld\n", a[0], a[63], (long)CFArrayGetValueAtIndex(arr, 0),
++           (long)CFArrayGetValueAtIndex(arr, 31), (long)wr);
++    logflush("after callbacks");
++
++    long v = -1;
++    caught = 0;
++    if (!sigsetjmp(jb, 1)) v = fault_load((long *)24);
++    usleep(20000);
++    printf("fault: signal %d value %ld\n", caught, v);
++    logflush("fault");
++    mach_port_deallocate(mach_task_self(), self);
++    return 0;
++}
+diff --git a/runtime/tests/guest/gap/excport_native.c b/runtime/tests/guest/gap/excport_native.c
+new file mode 100644
+index 00000000..e14cdb80
+--- /dev/null
++++ b/runtime/tests/guest/gap/excport_native.c
+@@ -0,0 +1,61 @@
++// The guest half of excport_native (tests/guest/excport_native.sh, with excport_native_pre.dylib inserted): EXC_BAD_ACCESS
++// handlers registered from native code (the inserted dylib's initializer, on this main thread and on the task) see
++// only the program's own faults, as they do natively (GG-C2-ISS-097: mds's ContentIndex, a native hardened handler,
++// was sent each of hao's own faults: 267,4xx per mds process, then the process ended):
++//   - qsort, a CFArray sort and a new thread send no message;
++//   - a load from an unmapped address: the thread's hardened handler (id 2408, the main thread's id, a task identity
++//     token), then the task's (id 2405, the thread and task ports), each with KERN_INVALID_ADDRESS and the address;
++//     both decline and the signal handler runs.
++// build: -framework CoreFoundation
++#include <stdio.h>
++#include <stdlib.h>
++#include <setjmp.h>
++#include <signal.h>
++#include <pthread.h>
++#include <unistd.h>
++#include <CoreFoundation/CoreFoundation.h>
++
++__attribute__((noinline)) static long fault_load(long *p)
++{
++    register long x0 __asm__("x0") = (long)p;
++    __asm__ volatile("ldr x0, [x0]" : "+r"(x0) : : "memory");
++    return x0;
++}
++
++static sigjmp_buf jb;
++static volatile int caught;
++static void on_sig(int s) { caught = s; siglongjmp(jb, 1); }
++static int cmp(const void *a, const void *b) { return *(const int *)a - *(const int *)b; }
++static CFComparisonResult cfcmp(const void *a, const void *b, void *c)
++{
++    return (long)a < (long)b ? kCFCompareLessThan : (long)a > (long)b ? kCFCompareGreaterThan : kCFCompareEqualTo;
++}
++static void *worker(void *arg) { return (void *)((long)arg * 3); }
++
++int main(void)
++{
++    setvbuf(stdout, 0, _IOLBF, 0);
++    signal(SIGSEGV, on_sig);
++    signal(SIGBUS, on_sig);
++    printf("guest start\n");
++    int a[64];
++    for (int i = 0; i < 64; i++) a[i] = (i * 37) % 64;
++    qsort(a, 64, sizeof(int), cmp);
++    CFMutableArrayRef arr = CFArrayCreateMutable(0, 0, NULL);
++    for (long i = 0; i < 32; i++) CFArrayAppendValue(arr, (void *)((i * 7) % 32));
++    CFArraySortValues(arr, CFRangeMake(0, 32), cfcmp, NULL);
++    pthread_t w;
++    void *wr = 0;
++    pthread_create(&w, 0, worker, (void *)14);
++    pthread_join(w, &wr);
++    usleep(20000);
++    printf("qsort %d %d CF %ld %ld thread %ld\n", a[0], a[63], (long)CFArrayGetValueAtIndex(arr, 0),
++           (long)CFArrayGetValueAtIndex(arr, 31), (long)wr);
++    printf("after callbacks\n");
++    long v = -1;
++    caught = 0;
++    if (!sigsetjmp(jb, 1)) v = fault_load((long *)24);
++    usleep(20000);
++    printf("fault: signal %d value %ld\n", caught, v);
++    return 0;
++}
+diff --git a/runtime/tests/guest/gap/excport_native_pre.c b/runtime/tests/guest/gap/excport_native_pre.c
+new file mode 100644
+index 00000000..927dc11c
+--- /dev/null
++++ b/runtime/tests/guest/gap/excport_native_pre.c
+@@ -0,0 +1,111 @@
++// The native half of excport_native (tests/guest/excport_native.sh): an x86_64 dylib inserted into hao
++// (DYLD_INSERT_LIBRARIES) whose initializer registers EXC_BAD_ACCESS handlers from native code, as the system
++// frameworks of a translated process do (GG-C2-ISS-097: SpotlightIndex's ContentIndex in mds adopts a hardened
++// handler natively, out of reach of hao's guest traps):
++//   - on the main thread, which then runs the guest's main: a hardened handler, task_register_hardened_exception_handler
++//     then thread_adopt_exception_handler, EXCEPTION_IDENTITY_PROTECTED | MACH_EXCEPTION_CODES;
++//   - on the task: task_set_exception_ports, EXCEPTION_DEFAULT | MACH_EXCEPTION_CODES, read back with
++//     task_get_exception_ports.
++// Each message is written (one write) before the handler declines it (KERN_FAILURE), so its line stands before the
++// guest's next one. Natively the handlers see only the program's own faults; under hao they must not see hao's.
++// build: clang -arch x86_64 -dynamiclib -o excport_native_pre.dylib excport_native_pre.c
++#include <mach/mach.h>
++#include <pthread.h>
++#include <stdio.h>
++#include <string.h>
++#include <unistd.h>
++
++#pragma pack(push, 4)
++typedef struct { mach_msg_header_t h; mach_msg_body_t b; mach_msg_port_descriptor_t token; NDR_record_t ndr;
++                 uint64_t thread_id; exception_type_t exc; mach_msg_type_number_t ncode; int64_t code[2]; } prot_msg;
++typedef struct { mach_msg_header_t h; mach_msg_body_t b; mach_msg_port_descriptor_t thread, task; NDR_record_t ndr;
++                 exception_type_t exc; mach_msg_type_number_t ncode; int64_t code[2]; } def_msg;
++typedef struct { mach_msg_header_t h; NDR_record_t ndr; kern_return_t rc; } exc_reply;
++#pragma pack(pop)
++
++static uint64_t main_tid;
++
++static void say(const char *s)
++{
++    size_t n = strlen(s);
++    while (n) {
++        ssize_t k = write(1, s, n);
++        if (k <= 0) return;
++        s += k, n -= (size_t)k;
++    }
++}
++
++static void *server(void *arg)
++{
++    mach_port_t port = (mach_port_t)(uintptr_t)arg;
++    for (;;) {
++        union { mach_msg_header_t h; prot_msg p; def_msg d; char buf[4096]; } in;
++        if (mach_msg(&in.h, MACH_RCV_MSG, 0, sizeof in, port, MACH_MSG_TIMEOUT_NONE, MACH_PORT_NULL)) continue;
++        char line[256];
++        if (in.h.msgh_id == 2408)
++            snprintf(line, sizeof line, "native-handler: [id 2408 exc %d codes %u %#llx %#llx thread %s token %s]\n", in.p.exc,
++                     in.p.ncode, (unsigned long long)in.p.code[0], (unsigned long long)in.p.code[1],
++                     in.p.thread_id == main_tid ? "main" : "other", MACH_PORT_VALID(in.p.token.name) ? "valid" : "none");
++        else if (in.h.msgh_id == 2405)
++            snprintf(line, sizeof line, "native-handler: [id 2405 exc %d codes %u %#llx %#llx thread %s task %s]\n", in.d.exc,
++                     in.d.ncode, (unsigned long long)in.d.code[0], (unsigned long long)in.d.code[1],
++                     MACH_PORT_VALID(in.d.thread.name) ? "valid" : "none",
++                     in.d.task.name == mach_task_self() ? "self" : MACH_PORT_VALID(in.d.task.name) ? "valid" : "none");
++        else
++            snprintf(line, sizeof line, "native-handler: [id %d]\n", in.h.msgh_id);
++        say(line);
++        exc_reply r;
++        memset(&r, 0, sizeof r);
++        r.h.msgh_bits = MACH_MSGH_BITS(MACH_MSGH_BITS_REMOTE(in.h.msgh_bits), 0);
++        r.h.msgh_remote_port = in.h.msgh_remote_port;
++        r.h.msgh_size = sizeof r;
++        r.h.msgh_id = in.h.msgh_id + 100;
++        r.ndr = NDR_record;
++        r.rc = KERN_FAILURE;   /* declined: the next handler, then the signal handler, gets the fault */
++        mach_msg(&r.h, MACH_SEND_MSG, sizeof r, 0, MACH_PORT_NULL, MACH_MSG_TIMEOUT_NONE, MACH_PORT_NULL);
++        in.h.msgh_remote_port = MACH_PORT_NULL;   /* replied: only the body's rights are left to release */
++        in.h.msgh_bits &= ~MACH_MSGH_BITS_REMOTE_MASK;
++        mach_msg_destroy(&in.h);
++    }
++    return NULL;
++}
++
++static mach_port_t serve(void)
++{
++    mach_port_options_t o = {.flags = MPO_INSERT_SEND_RIGHT | MPO_EXCEPTION_PORT};
++    mach_port_t port = MACH_PORT_NULL;
++    if (mach_port_construct(mach_task_self(), &o, 0, &port) != KERN_SUCCESS) return MACH_PORT_NULL;
++    pthread_t t;
++    pthread_create(&t, 0, server, (void *)(uintptr_t)port);
++    pthread_detach(t);
++    return port;
++}
++
++__attribute__((constructor)) static void excport_native_pre(void)
++{
++    thread_identifier_info_data_t ti;
++    mach_msg_type_number_t tn = THREAD_IDENTIFIER_INFO_COUNT;
++    thread_act_t self = mach_thread_self();
++    thread_info(self, THREAD_IDENTIFIER_INFO, (thread_info_t)&ti, &tn);
++    main_tid = ti.thread_id;
++    mach_port_t hp = serve(), tp = serve();
++    exception_behavior_t hb = EXCEPTION_IDENTITY_PROTECTED | MACH_EXCEPTION_CODES, tb = EXCEPTION_DEFAULT | MACH_EXCEPTION_CODES;
++    kern_return_t reg = task_register_hardened_exception_handler(mach_task_self(), 0x4747, EXC_MASK_BAD_ACCESS, hb,
++                                                                 THREAD_STATE_NONE, hp);
++    kern_return_t adopt = thread_adopt_exception_handler(self, hp, EXC_MASK_BAD_ACCESS, hb, THREAD_STATE_NONE);
++    kern_return_t set = task_set_exception_ports(mach_task_self(), EXC_MASK_BAD_ACCESS, tp, tb, THREAD_STATE_NONE);
++    exception_mask_t m[EXC_TYPES_COUNT];
++    mach_port_t p[EXC_TYPES_COUNT];
++    exception_behavior_t b[EXC_TYPES_COUNT];
++    thread_state_flavor_t f[EXC_TYPES_COUNT];
++    mach_msg_type_number_t n = EXC_TYPES_COUNT;
++    kern_return_t get = task_get_exception_ports(mach_task_self(), EXC_MASK_BAD_ACCESS, m, &n, p, b, f);
++    char line[256];
++    snprintf(line, sizeof line, "native: ports %d register %d adopt %d set %d get %d n %u same %d behavior %#x\n",
++             MACH_PORT_VALID(hp) && MACH_PORT_VALID(tp), reg, adopt, set, get, n, get == KERN_SUCCESS && n == 1 && p[0] == tp,
++             get == KERN_SUCCESS && n >= 1 ? (unsigned)b[0] : 0u);
++    say(line);
++    for (mach_msg_type_number_t i = 0; get == KERN_SUCCESS && i < n; i++)
++        if (MACH_PORT_VALID(p[i])) mach_port_deallocate(mach_task_self(), p[i]);
++    mach_port_deallocate(mach_task_self(), self);
++}
+-- 
+2.43.0
+

@@ -1,5 +1,7 @@
 # Golden Gate — living issue register
 
+[MBP9,1 S19](../build-e/s19-source/STATUS.md) · [Core2 R11](../core2/r11-source/STATUS.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.md)
+
 [Română](ISSUES.ro.md) · [JSON](ISSUES.json) · [Patch registry](../patch-registry/PATCHES.md) · [R6E](../build-e/CHECKPOINT-20261209-R6E.md)
 
 The [MBP9,1 S10 registry](../build-e/s10-source/REGISTRY.json) records 73 issues. AIR-I16 and Finder menus passed in the S10 scope. Find My, duplicate AirDrop discovery and log stream remain open.

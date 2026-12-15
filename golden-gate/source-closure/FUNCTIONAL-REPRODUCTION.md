@@ -1,5 +1,7 @@
 # Functional verification and reproduction
 
+[MBP9,1 S19](../build-e/s19-source/STATUS.md) · [Core2 R11](../core2/r11-source/STATUS.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.md)
+
 [Română](FUNCTIONAL-REPRODUCTION.ro.md) · [Current baselines](ACTIVE-BASELINES.md)
 
 Use the tested model and Golden build. Verify the input hashes and record a recoverable System/Data/Preboot reference. Build, transaction and physical observations have separate scope for each platform.

@@ -1,0 +1,474 @@
+diff -ruN b34/docs/releases.md c35/docs/releases.md
+--- b34/docs/releases.md	2026-12-14 20:53:05.946673902 +0000
++++ c35/docs/releases.md	2026-12-15 01:42:16.827871073 +0000
+@@ -12,7 +12,7 @@
+ | AOT recipe | runtime-bound AOT caches and how to generate them | runtime, compatibility |
+ | build record | the original build record and logs | |
+ 
+-The runtime consumes interface v2 and AOT v10. An AOT v10 cache names the
++The runtime consumes interface v2 and AOT v11. An AOT v11 cache names the
+ runtime that generated it (its plain LC_UUID), the cdhash of the guest it was
+ translated from and the optional CPU features its code may use
+ (`include/hao/aot.h`, `include/hao/cpufeat.h`); the AOT recipe's
+diff -ruN b34/docs/security-model.md c35/docs/security-model.md
+--- b34/docs/security-model.md	2026-12-14 20:53:05.946745333 +0000
++++ c35/docs/security-model.md	2026-12-15 01:42:16.828063996 +0000
+@@ -480,7 +480,7 @@
+ are final. Other exits return to dispatch. Old caches remain independent
+ candidates. The artifact is generated offline with hao --aot --mapped-input
+ --cache DIR FILE, then signed with tools/hao-aot-mapped. The optional
+-hao-image-payload --aot-mapped uses the normal runtime and emits both v10
++hao-image-payload --aot-mapped uses the normal runtime and emits both v11
+ and v9 with that same generator UUID for each eligible
+ guest and records both companions in the payload manifest. Separate release
+ approval remains necessary before distributing mapped-cache images.
+@@ -524,7 +524,7 @@
+ Ownership says who wrote a cache, not which code it stands for. The LC_UUID,
+ vmsize and load-command hash in its header only name a guest: a file that
+ copies a program's mach header and load commands and carries other
+-instructions has all three. So the header (format v10) also carries the
++instructions has all three. So the header (format v11) also carries the
+ identity of the code it was translated from, and the loader accepts a cache
+ only for an image whose own code gives the same identity.
+ 
+diff -ruN b34/include/hao/aot.h c35/include/hao/aot.h
+--- b34/include/hao/aot.h	2026-12-14 20:53:05.948178429 +0000
++++ c35/include/hao/aot.h	2026-12-15 01:42:16.828224501 +0000
+@@ -46,17 +46,26 @@
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ 
+-/* ------------------------------------------------------------ format v10
+- * file = hdr | ents[nblocks] | links[nlinks] | code[code_size]
++/* ------------------------------------------------------------ format v11
++ * file = hdr | ents[nblocks] | gidx[nblocks] (+ zero pad to 8 bytes) | links[nlinks] | code[code_size]
+  * code[0..15] is the base slot (the image base, patched at load).
++ * gidx is the blocks' index in guest order: ents[gidx[k]].guest_off strictly
++ * increases with k (so gidx is a permutation of 0..nblocks-1 and no two
++ * blocks share a guest offset). A lazy install looks blocks up through it in
++ * the mapped file instead of building and sorting its own copy
++ * (GG-HAO-AOT-GUEST-INDEX: 4 bytes per block of dirty memory and a sort at
++ * every launch, ~870 KB in findmylocateagent under its 15 MB limit).
+  * payload_hash = hao_aot_file_hash(): the header (payload_hash read as
+  * zero, so cpu_profile and every other field are covered), then ents..end
+- * of code. It is an integrity check only; trust comes from ownership and from the code identity. */
++ * of code, gidx included. It is an integrity check only; trust comes from ownership and from the code identity. */
+ #define HAO_AOT_MAGIC "HAOAOT2"
+-/* v10 binds generated code to the hao_cpu layout containing rt_fused.
++/* v10 binds generated code to the hao_cpu layout containing rt_fused; v11
++ * adds gidx (same code, one more table).
+  * v9 identifies the separate mapped Mach-O wrapper, whose embedded cache
+  * must independently pass this format and generator check. */
+-#define HAO_AOT_VERSION 10
++#define HAO_AOT_VERSION 11
++/* bytes of gidx with its pad: links stay 8-aligned */
++#define HAO_AOT_GIDX_SIZE(nblocks) (((uint64_t)(nblocks) * 4u + 7u) & ~(uint64_t)7)
+ #define HAO_AOT_MAX_FILE (1024ull << 20)
+ 
+ /* What code_id holds. */
+@@ -111,6 +120,7 @@
+ typedef struct {
+     const hao_aot_hdr *hdr;
+     const hao_aot_ent *ents;
++    const uint32_t *gidx;      /* block indices in guest_off order (checked) */
+     const hao_aot_link *links;
+     const uint8_t *code;
+ } hao_aot_view;
+diff -ruN b34/src/aot_policy.c c35/src/aot_policy.c
+--- b34/src/aot_policy.c	2026-12-14 20:53:05.960034780 +0000
++++ c35/src/aot_policy.c	2026-12-15 01:42:16.828346526 +0000
+@@ -129,9 +129,10 @@
+     }
+     if (h.nblocks > x->vmsize / 4) REJ("%u blocks for %llu guest instructions", h.nblocks, (unsigned long long)(x->vmsize / 4));
+     uint64_t ents_sz = (uint64_t)h.nblocks * sizeof(hao_aot_ent), links_sz = (uint64_t)h.nlinks * sizeof(hao_aot_link);
++    uint64_t gidx_sz = HAO_AOT_GIDX_SIZE(h.nblocks);
+     uint64_t total;
+-    if (__builtin_add_overflow((uint64_t)sizeof h, ents_sz, &total) || __builtin_add_overflow(total, links_sz, &total) ||
+-        __builtin_add_overflow(total, h.code_size, &total) || total != size)
++    if (__builtin_add_overflow((uint64_t)sizeof h, ents_sz, &total) || __builtin_add_overflow(total, gidx_sz, &total) ||
++        __builtin_add_overflow(total, links_sz, &total) || __builtin_add_overflow(total, h.code_size, &total) || total != size)
+         REJ("sizes do not add up (%u blocks, %u links, %llu code bytes, %llu-byte file)", h.nblocks, h.nlinks,
+             (unsigned long long)h.code_size, (unsigned long long)size);
+     if (h.code_size < 16) REJ("code area of %llu bytes", (unsigned long long)h.code_size);
+@@ -139,8 +140,9 @@
+     const uint8_t *payload = b + sizeof h;
+     if (hao_aot_file_hash(b, size) != h.payload_hash) REJ("payload hash mismatch");
+     const hao_aot_ent *ents = (const hao_aot_ent *)(const void *)payload;
+-    const hao_aot_link *links = (const hao_aot_link *)(const void *)(payload + ents_sz);
+-    const uint8_t *code = payload + ents_sz + links_sz;
++    const uint32_t *gidx = (const uint32_t *)(const void *)(payload + ents_sz);
++    const hao_aot_link *links = (const hao_aot_link *)(const void *)(payload + ents_sz + gidx_sz);
++    const uint8_t *code = payload + ents_sz + gidx_sz + links_sz;
+     for (uint32_t k = 0; k < h.nblocks; k++) {
+         uint64_t g = ents[k].guest_off, c = ents[k].code_off;
+         if (g & 3) REJ("block %u: guest offset %#llx not 4-aligned", k, (unsigned long long)g);
+@@ -151,6 +153,14 @@
+         if (c < 16 || c >= h.code_size) REJ("block %u: code offset %#llx outside the code area", k, (unsigned long long)c);
+         if (k && c <= ents[k - 1].code_off) REJ("block %u: code offsets not increasing", k);
+     }
++    /* the guest-order index: in range and strictly increasing in guest
++     * offset, which makes it a permutation; the pad is zero */
++    for (uint32_t k = 0; k < h.nblocks; k++) {
++        if (gidx[k] >= h.nblocks) REJ("guest index %u: block %u of %u", k, gidx[k], h.nblocks);
++        if (k && ents[gidx[k]].guest_off <= ents[gidx[k - 1]].guest_off) REJ("guest index %u: guest offsets not increasing", k);
++    }
++    for (uint64_t k = (uint64_t)h.nblocks * 4u; k < gidx_sz; k++)
++        if (((const uint8_t *)gidx)[k]) REJ("guest index padding not zero");
+     for (uint32_t k = 0; k < h.nlinks; k++) {
+         uint64_t s = links[k].site;
+         if (s < 16 || s + 4 > h.code_size) REJ("link %u: site %#llx outside the code area", k, (unsigned long long)s);
+@@ -159,7 +169,7 @@
+         memcpy(&rel, code + s, 4);
+         if ((int64_t)s + 4 + rel != (int64_t)ents[links[k].target].code_off) REJ("link %u does not reach its block", k);
+     }
+-    if (v) { v->hdr = (const hao_aot_hdr *)buf; v->ents = ents; v->links = links; v->code = code; }
++    if (v) { v->hdr = (const hao_aot_hdr *)buf; v->ents = ents; v->gidx = gidx; v->links = links; v->code = code; }
+     return 0;
+ }
+ 
+diff -ruN b34/src/jit.c c35/src/jit.c
+--- b34/src/jit.c	2026-12-15 01:33:30.854917024 +0000
++++ c35/src/jit.c	2026-12-15 01:42:16.828855602 +0000
+@@ -6354,13 +6354,6 @@
+     if (hao_verbose) fprintf(HAO_DIAG, "hao: AOT cache %s/%s rejected: %s\n", dir, name, why);
+ }
+ 
+-static int aot_cmp_code(void *ents, const void *a, const void *b)
+-{
+-    const hao_aot_ent *e = ents;
+-    uint32_t x = e[*(const uint32_t *)a].code_off, y = e[*(const uint32_t *)b].code_off;
+-    return x < y ? -1 : x > y;
+-}
+-
+ /* Where an image's cache lies in the code cache and the profile it was
+  * translated under, for hao_jit_locate: published (release) before any of
+  * its blocks is inserted, entered in the reverse map or recorded for lazy
+@@ -6391,12 +6384,6 @@
+ {
+     uint64_t cs = v->hdr->code_size;
+     uint32_t nb = v->hdr->nblocks;
+-    /* blocks by code offset, for hao_jit_locate */
+-    uint32_t *order = malloc((size_t)nb * sizeof *order + 4);
+-    if (order) {
+-        for (uint32_t k = 0; k < nb; k++) order[k] = k;
+-        qsort_r(order, nb, sizeof *order, (void *)v->ents, aot_cmp_code);
+-    }
+     size_t avail = 0;
+     uint32_t k = 0;
+     hao_crit_enter();
+@@ -6421,13 +6408,14 @@
+         aot_publish(im, code, cs, v->hdr->cpu_profile);
+         for (; k < nb; k++)
+             if (!insert(im->base + v->ents[k].guest_off, code + v->ents[k].code_off)) { cache_exhausted(); break; }
+-        for (uint32_t j = 0; order && j < nb; j++) rmap_add(code + v->ents[order[j]].code_off, im->base + v->ents[order[j]].guest_off);
++        /* the reverse map in address order: ents are in code order (hao_aot_check
++         * requires strictly increasing code_off), so no sorted copy is needed */
++        for (uint32_t j = 0; j < nb; j++) rmap_add(code + v->ents[j].code_off, im->base + v->ents[j].guest_off);
+         st_aot_blocks += k;
+     } else
+         avail = cache_ptr < cache_end ? (size_t)(cache_end - cache_ptr) : 0;
+     pthread_mutex_unlock(&jit_lock);
+     hao_crit_leave();
+-    free(order);
+     if (__atomic_load_n(&warn_pending, __ATOMIC_RELAXED)) jit_warn();
+     if (!code) snprintf(why, n, "needs %llu KB and %u table entries, code cache has %zu KB free", (unsigned long long)(cs >> 10), nb, avail >> 10);
+     else if (!same) snprintf(why, n, "its code did not read back through the executable mapping (not run)");
+@@ -6474,7 +6462,7 @@
+     uint64_t file_size;
+     hao_aot_view v;
+     uint32_t nb, nl, np;
+-    uint32_t *by_guest;        /* block indices by guest_off */
++    const uint32_t *by_guest;  /* block indices by guest_off: the file's own index (v->gidx, mapped, clean pages) */
+     uint8_t *filled;           /* per block: copied in (atomic: hao_jit_locate reads it) */
+     uint8_t *page;             /* per page of the blob: LZ_EMPTY, LZ_WRITTEN, LZ_DONE or LZ_SPLIT (jit_lock) */
+ } aot_lazy;
+@@ -6487,18 +6475,12 @@
+ static uint64_t st_aot_lazy_bytes, st_aot_lazy_blobs, st_aot_lazy_bursts;
+ static uint64_t st_aot_lazy_late, st_aot_lazy_late_refused;   /* pages read back on entry (lazy_verify) */
+ 
+-static int aot_cmp_guest(void *ents, const void *a, const void *b)
+-{
+-    const hao_aot_ent *e = ents;
+-    uint32_t x = e[*(const uint32_t *)a].guest_off, y = e[*(const uint32_t *)b].guest_off;
+-    return x < y ? -1 : x > y;
+-}
+-
+-/* A lazy install's memory: the index, the fill bytes, the page states and the table
+- * entries its blocks will take (the code copied in grows with use, as the JIT's). */
++/* A lazy install's memory: the fill bytes, the page states and the table entries its
++ * blocks will take (the code copied in grows with use, as the JIT's). The guest-order
++ * index is the file's (format v11), in the mapping: no copy (GG-HAO-AOT-GUEST-INDEX). */
+ static uint64_t aot_lazy_cost(uint32_t nb, uint64_t cs)
+ {
+-    return (uint64_t)nb * (sizeof(uint32_t) + 1 + sizeof(tentry)) + (cs + WX_PAGE - 1) / WX_PAGE;
++    return (uint64_t)nb * (1 + sizeof(tentry)) + (cs + WX_PAGE - 1) / WX_PAGE;
+ }
+ 
+ /* Can v be installed lazily: blocks start past the base slot, links are in
+@@ -6525,16 +6507,15 @@
+     uint32_t nb = v->hdr->nblocks;
+     uint32_t np = (uint32_t)((v->hdr->code_size + WX_PAGE - 1) / WX_PAGE);
+     aot_lazy *z = calloc(1, sizeof *z);
+-    uint32_t *by = malloc((size_t)nb * sizeof *by);
+     uint8_t *filled = calloc(nb, 1), *page = calloc(np, 1);
+-    if (!z || !by || !filled || !page) {
+-        free(z); free(by); free(filled); free(page);
++    if (!z || !filled || !page) {
++        free(z); free(filled); free(page);
+         snprintf(why, n, "out of memory for its index");
+         return false;
+     }
+-    for (uint32_t k = 0; k < nb; k++) by[k] = k;
+-    qsort_r(by, nb, sizeof *by, (void *)v->ents, aot_cmp_guest);
+-    *z = (aot_lazy){im, NULL, v->hdr->code_size, file, file_size, *v, nb, v->hdr->nlinks, np, by, filled, page};
++    /* the lookup index is the file's own, checked by hao_aot_check (GG-HAO-AOT-GUEST-INDEX):
++     * no copy, no sort at launch */
++    *z = (aot_lazy){im, NULL, v->hdr->code_size, file, file_size, *v, nb, v->hdr->nlinks, np, v->gidx, filled, page};
+     bool ok = false, refused = false;
+     size_t avail = 0;
+     hao_crit_enter();
+@@ -6562,7 +6543,7 @@
+         if (refused) snprintf(why, n, "its first page did not read back through the executable mapping (not run)");
+         else if (i >= AOT_LAZY_MAX) snprintf(why, n, "more than %u lazily installed caches", AOT_LAZY_MAX);
+         else snprintf(why, n, "needs %llu KB of code space, code cache has %zu KB free", (unsigned long long)(z->cs >> 10), avail >> 10);
+-        free(by); free(filled); free(page); free(z);
++        free(filled); free(page); free(z);
+     }
+     return ok;
+ }
+@@ -7603,11 +7584,17 @@
+     h.nblocks = (uint32_t)nents;
+     h.nlinks = (uint32_t)nl;
+     h.code_size = xb_len(&t.b);
+-    h.file_size = sizeof h + nents * sizeof *ents + nl * sizeof *links + h.code_size;
++    uint64_t gidx_sz = HAO_AOT_GIDX_SIZE(nents);
++    h.file_size = sizeof h + nents * sizeof *ents + gidx_sz + nl * sizeof *links + h.code_size;
+     file = malloc((size_t)h.file_size);
+     if (!file) goto oom;
+     uint8_t *q = file + sizeof h;
+     memcpy(q, ents, nents * sizeof *ents); q += nents * sizeof *ents;
++    /* gidx: the block indices in guest order, which sorted[] already holds
++     * (guest_off << 32 | index); the pad is zero */
++    memset(q, 0, (size_t)gidx_sz);
++    for (size_t e = 0; e < nents; e++) { uint32_t ix = (uint32_t)sorted[e]; memcpy(q + 4 * e, &ix, 4); }
++    q += gidx_sz;
+     memcpy(q, links, nl * sizeof *links); q += nl * sizeof *links;
+     memcpy(q, buf, (size_t)h.code_size);
+     /* The base slot holds this run's (ASLR) image base, which aot_install
+diff -ruN b34/tests/aot/patch.py c35/tests/aot/patch.py
+--- b34/tests/aot/patch.py	2026-12-14 20:53:05.975868409 +0000
++++ c35/tests/aot/patch.py	2026-12-15 01:42:16.829449056 +0000
+@@ -1,4 +1,4 @@
+-"""patch.py IN OUT EDIT...: copy an AOT v10 cache (include/hao/aot.h) with edits.
++"""patch.py IN OUT EDIT...: copy an AOT v11 cache (include/hao/aot.h) with edits.
+ 
+ After the edits the payload hash is recomputed (unless an edit says
+ nohash), so each loader check can be tested on its own. Edits:
+@@ -52,7 +52,7 @@
+     h = dict(zip(FIELDS, HDR.unpack_from(data, 0)))
+     # layout comes from the original header, so edits to it do not move anything
+     ents_at = HDR.size
+-    links_at = ents_at + 8 * h["nblocks"]
++    links_at = ents_at + 8 * h["nblocks"] + ((4 * h["nblocks"] + 7) & ~7)   # v11: the guest-order index (gidx) and its pad
+     code_at = links_at + 8 * h["nlinks"]
+     rehash, truncate = True, None
+     for e in edits:
+diff -ruN b34/tests/aot/policy.c c35/tests/aot/policy.c
+--- b34/tests/aot/policy.c	2026-12-14 20:53:05.975926775 +0000
++++ c35/tests/aot/policy.c	2026-12-15 01:42:16.829515365 +0000
+@@ -334,7 +334,7 @@
+ /* the guest's code identity: a cdhash (20 bytes, the rest zero) of hash type 2 (SHA-256) */
+ static uint8_t cdhash[HAO_AOT_ID_LEN] = {0xc0, 0xde, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
+ 
+-/* A valid file: 3 blocks at code 16/32/48, one link from block 0 to block 2. */
++/* A valid file: 3 blocks at code 16/32/48 (already in guest order: index 0, 1, 2), one link from block 0 to block 2. */
+ static size_t build(uint8_t *f, hao_aot_expect *x)
+ {
+     hao_aot_hdr h;
+@@ -358,9 +358,11 @@
+     memset(code, 0x90, sizeof code);
+     int32_t rel = 48 - (20 + 4);
+     memcpy(code + 20, &rel, 4);
+-    h.file_size = sizeof h + sizeof e + sizeof l + sizeof code;
++    uint32_t gi[4] = {0, 1, 2, 0};   /* the guest-order index and its zero pad (HAO_AOT_GIDX_SIZE(3) == 16) */
++    h.file_size = sizeof h + sizeof e + sizeof gi + sizeof l + sizeof code;
+     uint8_t *q = f + sizeof h;
+     memcpy(q, e, sizeof e); q += sizeof e;
++    memcpy(q, gi, sizeof gi); q += sizeof gi;
+     memcpy(q, &l, sizeof l); q += sizeof l;
+     memcpy(q, code, sizeof code);
+     memcpy(f, &h, sizeof h);
+@@ -398,7 +400,8 @@
+     CHECK(hao_aot_check(f, n, &x, &v, why, sizeof why) == 0, "valid cache accepted (%s)", why);
+     hao_aot_hdr *h = (hao_aot_hdr *)f;
+     hao_aot_ent *e = (hao_aot_ent *)(f + sizeof *h);
+-    hao_aot_link *l = (hao_aot_link *)(f + sizeof *h + 3 * sizeof *e);
++    uint32_t *gi = (uint32_t *)(f + sizeof *h + 3 * sizeof *e);
++    hao_aot_link *l = (hao_aot_link *)(f + sizeof *h + 3 * sizeof *e + HAO_AOT_GIDX_SIZE(3));
+ #define MUT(what, stmt, hash, needle) do { n = build(f, &x); stmt; if (hash) rehash(f, n); \
+         int r_ = hao_aot_check(f, n, &x, &v, why, sizeof why); \
+         CHECK(r_ != 0 && strstr(why, needle), "%s rejected (%s)", what, r_ ? why : "accepted"); } while (0)
+@@ -477,6 +480,12 @@
+     MUT("guest_off outside code ranges", e[1].guest_off = 0x100, 1, "outside the image");
+     MUT("guest_off at the end of the code range", e[1].guest_off = 0x8000, 1, "outside the image");
+     MUT("guest_off misaligned", e[1].guest_off = 0x4012, 1, "not 4-aligned");
++    MUT("guest index entry out of range", gi[1] = 3, 1, "guest index");
++    MUT("guest index not in guest order", (gi[0] = 1, gi[1] = 0), 1, "not increasing");
++    MUT("guest index entry repeated", gi[2] = 1, 1, "not increasing");
++    MUT("two blocks at one guest offset", e[1].guest_off = 0x4000, 1, "not increasing");
++    MUT("guest index pad not zero", gi[3] = 1, 1, "padding");
++    MUT("version 10 layout read as 11 (no index), rehashed", h->version = 10, 1, "format version");
+     MUT("link target out of range", l->target = 3, 1, "target block");
+     MUT("link site past the end", l->site = 62, 1, "outside the code area");
+     MUT("link site in the base slot", l->site = 4, 1, "outside the code area");
+@@ -684,8 +693,8 @@
+ {
+     if (argc != 2) { fprintf(stderr, "usage: policy TMPDIR\n"); return 2; }
+     CHECK(sizeof(hao_aot_hdr) == 144 && __builtin_offsetof(hao_aot_hdr, id_kind) == 96 && __builtin_offsetof(hao_aot_hdr, code_id) == 104 &&
+-          __builtin_offsetof(hao_aot_hdr, nblocks) == 64 && __builtin_offsetof(hao_aot_hdr, cpu_profile) == 136 && HAO_AOT_VERSION == 10,
+-          "format v10 header: 144 bytes, id_kind at 96, code_id at 104, cpu_profile at 136 (the tools read these offsets)");
++          __builtin_offsetof(hao_aot_hdr, nblocks) == 64 && __builtin_offsetof(hao_aot_hdr, cpu_profile) == 136 && HAO_AOT_VERSION == 11,
++          "format v11 header: 144 bytes, id_kind at 96, code_id at 104, cpu_profile at 136 (the tools read these offsets)");
+     test_cpu_decode();
+     test_code_id();
+     test_system_dirs();
+diff -ruN b34/tests/tools/aotpayload.sh c35/tests/tools/aotpayload.sh
+--- b34/tests/tools/aotpayload.sh	2026-12-14 20:53:06.017713369 +0000
++++ c35/tests/tools/aotpayload.sh	2026-12-15 01:52:17.261180323 +0000
+@@ -104,7 +104,7 @@
+ for n in os.listdir(d):
+     h = open(os.path.join(d, n), 'rb').read(144)
+     assert h[:8] == b'HAOAOT2\0' and h[16:32].hex() == n[:32] and h[32:48].hex() == gen, n
+-    assert int.from_bytes(h[8:12], 'little') == 10 and int.from_bytes(h[12:16], 'little') == 144, 'format of ' + n
++    assert int.from_bytes(h[8:12], 'little') == 11 and int.from_bytes(h[12:16], 'little') == 144, 'format of ' + n
+     assert int.from_bytes(h[96:100], 'little') == 1 and not any(h[124:136]), 'code identity kind of ' + n
+     cpu = int.from_bytes(h[136:144], 'little'); profiles |= cpu
+     assert cpu & ~0x1F == 0, 'CPU profile of %s: %#x is beyond the baseline' % (n, cpu)
+diff -ruN b34/tests/tools/test_install.py c35/tests/tools/test_install.py
+--- b34/tests/tools/test_install.py	2026-12-14 20:53:06.018846303 +0000
++++ c35/tests/tools/test_install.py	2026-12-15 01:52:17.258038214 +0000
+@@ -136,7 +136,7 @@
+         cases = ((15, 0, 0, version, 144), (15, 0, 0x3, version, 144), (15, 0, 0x1F, version, 144),
+                  (15, 1, 0, version, 144),       # the format-7 AES-NI identity: another build now
+                  (0, 1, 0, version, 144), (15, 0, 0x80, version, 144), (15, 0, 0x20, version, 144),   # avx2, fma
+-                 (15, 0, 0, 7, 136), (15, 0, 0, 8, 144), (15, 0, 0, 9, 144))
++                 (15, 0, 0, 7, 136), (15, 0, 0, 8, 144), (15, 0, 0, 9, 144), (15, 0, 0, 10, 144))
+         for i, (byte, flip, cpu, v, size) in enumerate(cases):
+             guest = bytes.fromhex(f'{i + 10:032x}')
+             h = bytearray(size); h[:8] = b'HAOAOT2\0'
+@@ -160,7 +160,7 @@
+         # UUID.swmd left by an older install is reported, then removed; the AOT cache stays.
+         cache = self.payload / 'root/usr/lib/hao/aot'; cache.mkdir()
+         ordinary = bytearray(144); ordinary[:8] = b'HAOAOT2\0'
+-        struct.pack_into('<II', ordinary, 8, 10, 144)
++        struct.pack_into('<II', ordinary, 8, 11, 144)
+         ordinary[16:32] = bytes.fromhex('2' * 32); ordinary[32:48] = bytes.fromhex('1' * 32)
+         struct.pack_into('<II', ordinary, 96, 1, 2); ordinary[104:124] = bytes.fromhex('c0' * 20)
+         (cache / ('2' * 32 + '.aot')).write_bytes(ordinary)
+diff -ruN b34/tests/tools/test_install_live.py c35/tests/tools/test_install_live.py
+--- b34/tests/tools/test_install_live.py	2026-12-14 20:53:06.018900866 +0000
++++ c35/tests/tools/test_install_live.py	2026-12-15 01:42:16.829660393 +0000
+@@ -47,10 +47,10 @@
+ 
+ 
+ def aot_cache(guest, gen):
+-    """A v10 AOT cache header for GUEST (hex) made by the libhao whose LC_UUID is GEN (hex), bound to a cdhash."""
++    """A v11 AOT cache header for GUEST (hex) made by the libhao whose LC_UUID is GEN (hex), bound to a cdhash."""
+     h = bytearray(144)
+     h[:8] = b'HAOAOT2\0'
+-    struct.pack_into('<II', h, 8, 10, 144)
++    struct.pack_into('<II', h, 8, 11, 144)
+     h[16:32], h[32:48] = bytes.fromhex(guest), bytes.fromhex(gen)
+     struct.pack_into('<I', h, 96, 1)
+     return bytes(h)
+diff -ruN b34/tests/tools/test_release.py c35/tests/tools/test_release.py
+--- b34/tests/tools/test_release.py	2026-12-14 20:53:06.019413448 +0000
++++ c35/tests/tools/test_release.py	2026-12-15 01:42:16.829795398 +0000
+@@ -62,7 +62,7 @@
+         self.save()
+ 
+     def aot_file(self, identity, code, version=r.AOT_VERSION, kind=1, hash_type=2, code_id=bytes.fromhex('c0' * 20) + bytes(12), cpu=0x3):
+-        """An AOT cache of the fixture guest: format v10, bound to a (made up) SHA-256 cdhash, translated for aes,pclmul."""
++        """An AOT cache of the fixture guest: format v11, bound to a (made up) SHA-256 cdhash, translated for aes,pclmul."""
+         return r.AOT.pack(b'HAOAOT2\0', version, r.AOT.size, bytes.fromhex('2' * 32), bytes.fromhex('1' * 32), 4096,
+                           identity['guest_id'], 0, 0, len(code), r.AOT.size + len(code), r.hao_ifunit.hash64(code),
+                           kind, hash_type, code_id, cpu) + code
+diff -ruN b34/tools/hao-aot-extend c35/tools/hao-aot-extend
+--- b34/tools/hao-aot-extend	2026-12-14 20:53:06.021594460 +0000
++++ c35/tools/hao-aot-extend	2026-12-15 01:52:17.268801785 +0000
+@@ -122,8 +122,8 @@
+         continue
+     cache = out / 'root/usr/lib/hao/aot' / (entry['uuid'] + '.aot')
+     with cache.open('rb') as f:
+-        header = f.read(144)   # hao_aot_hdr, format v10 (include/hao/aot.h)
+-    assert header[:8] == b'HAOAOT2\0' and struct.unpack_from('<II', header, 8) == (10, 144), cache
++        header = f.read(144)   # hao_aot_hdr, format v11 (include/hao/aot.h)
++    assert header[:8] == b'HAOAOT2\0' and struct.unpack_from('<II', header, 8) == (11, 144), cache
+     # the CPU profile: nothing beyond include/hao/cpufeat.h HAO_CPU_BASELINE (the generator's --cpu=baseline)
+     assert struct.unpack_from('<Q', header, 136)[0] & ~0x1f == 0, 'needs CPU features beyond the baseline: ' + str(cache)
+     assert struct.unpack_from('<I', header, 96)[0] == 1, 'not bound to a signed guest (cdhash): ' + str(cache)
+diff -ruN b34/tools/hao-image-payload c35/tools/hao-image-payload
+--- b34/tools/hao-image-payload	2026-12-14 20:53:06.021975213 +0000
++++ c35/tools/hao-image-payload	2026-12-15 01:52:17.265520765 +0000
+@@ -399,7 +399,7 @@
+ mapped_trial = os.environ.get("HAO_PAYLOAD_MAPPED_TRIAL") == "1"
+ # hao_aot_hdr (include/hao/aot.h), format 8: 144 bytes; nblocks at 64, the kind of code
+ # identity at 96, the CPU profile (include/hao/cpufeat.h bits) at 136.
+-AOT_VERSION, AOT_HDR = 10, 144
++AOT_VERSION, AOT_HDR = 11, 144
+ # The release profile: what `hao --aot --cpu=baseline` may use, HAO_CPU_BASELINE (aes,
+ # pclmul, avx, f16c, rdrand). A cache must not need any other feature.
+ CPU = 'baseline'
+diff -ruN b34/tools/hao-install.py c35/tools/hao-install.py
+--- b34/tools/hao-install.py	2026-12-14 20:53:06.022054664 +0000
++++ c35/tools/hao-install.py	2026-12-15 01:42:16.829945081 +0000
+@@ -599,7 +599,7 @@
+ 
+ 
+ def check_aot_caches(system, errors, gen=None, remove=True):
+-    """The caches in usr/lib/hao/aot (include/hao/aot.h: magic, version 10, the
++    """The caches in usr/lib/hao/aot (include/hao/aot.h: magic, version 11, the
+     guest UUID at 16, the generating libhao at 32, the kind of code identity at
+     96 and the CPU profile at 136, in a 144-byte header): keep those of the
+     installed libhao that are bound to a signed guest's cdhash (kind 1; hao
+@@ -622,7 +622,7 @@
+             continue   # ensure_aot_dirs reported it
+         with open(f, "rb") as fh:
+             h = fh.read(144)
+-        if len(h) == 144 and h[:8] == b"HAOAOT2\0" and int.from_bytes(h[8:12], "little") == 10 and \
++        if len(h) == 144 and h[:8] == b"HAOAOT2\0" and int.from_bytes(h[8:12], "little") == 11 and \
+                 int.from_bytes(h[12:16], "little") == 144 and int.from_bytes(h[96:100], "little") == 1 and \
+                 int.from_bytes(h[136:144], "little") & ~AOT_CPU_BASELINE == 0 and \
+                 h[16:32].hex() == name[:32] and gen is not None and h[32:48].hex() == gen:
+diff -ruN b34/tools/hao_release.py c35/tools/hao_release.py
+--- b34/tools/hao_release.py	2026-12-14 20:53:06.022853923 +0000
++++ c35/tools/hao_release.py	2026-12-15 01:42:16.830091402 +0000
+@@ -26,8 +26,8 @@
+ HELPERS = {'hao-install.py', 'hao_fat.py', 'hao_codesig.py', 'stamp_identity.py'}
+ HEX = re.compile(r'[0-9a-f]{64}')
+ UUID = re.compile(r'[0-9a-f]{32}')
+-AOT = struct.Struct('<8sII16s16sQQIIQQQII32sQ')  # include/hao/aot.h hao_aot_hdr, format v10 (144 bytes)
+-AOT_VERSION = 10
++AOT = struct.Struct('<8sII16s16sQQIIQQQII32sQ')  # include/hao/aot.h hao_aot_hdr, format v11 (144 bytes)
++AOT_VERSION = 11
+ AOT_ID_CDHASH = 1
+ # include/hao/cpufeat.h: the optional CPU features a cache may record, by bit, and the baseline every
+ # supported Mac has (HAO_CPU_BASELINE), the most a shipped cache may need
+@@ -146,7 +146,7 @@
+     require(len(header) == AOT.size, 'truncated AOT header')
+     magic, version, hs, uuid, gen, vm, gid, nb, nl, cs, fs, ph, kind, hash_type, code_id, cpu = AOT.unpack(header)
+     require(magic == b'HAOAOT2\0' and version == AOT_VERSION and hs == AOT.size, 'unsupported AOT format')
+-    require(fs == size and fs == hs + nb * 8 + nl * 8 + cs and cs >= 16, 'AOT size mismatch')
++    require(fs == size and fs == hs + nb * 8 + ((nb * 4 + 7) & ~7) + nl * 8 + cs and cs >= 16, 'AOT size mismatch')   # v11: + gidx
+     # The code identity the runtime checks: for a signed guest (kind 1) the 20-byte cdhash of the slice.
+     require(kind != AOT_ID_CDHASH or not any(code_id[20:]), 'AOT cdhash padding is not zero')
+     return dict(uuid=uuid.hex(), runtime_uuid=gen.hex(), guest_id=gid, blocks=nb,
+@@ -179,7 +179,7 @@
+     with open(path, 'rb') as f:
+         f.seek(lo); h = AOT.unpack(f.read(AOT.size))
+     require(identity['blocks'] == blocks and h[9] == ts + 16
+-            and lo + AOT.size + blocks * 8 + h[8] * 8 + 16 == text,
++            and lo + AOT.size + blocks * 8 + ((blocks * 4 + 7) & ~7) + h[8] * 8 + 16 == text,   # v11: + gidx
+             'mapped AOT translation metadata mismatch')
+     return identity
+ 

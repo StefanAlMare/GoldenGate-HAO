@@ -1,0 +1,43 @@
+--- native_bundle_identity-r5j.gg.c
++++ native_bundle_identity-r5k.gg.c
+@@ -214,20 +214,20 @@
+     atomic_store_explicit(&enabled, true, memory_order_release);
+     return gg_native_open;
+ }
+-static void *bundle_dlopen(const char *path, int mode)
++static void *bundle_dlopen_from(const char *path, int mode, const void *ra)
+ {
+     if (!atomic_load_explicit(&enabled, memory_order_acquire)) return dlopen(path, mode);
+     principal_install_if_available();
+     /* dyld expands @rpath, @loader_path and @executable_path against its caller, which is this image: for a
+      * guest caller the runtime expands them against the guest image that called (dyld's rules) */
+     char expanded[1024];
+-    if (path && path[0] == '@' && guest_expand && guest_expand(path, __builtin_return_address(0), expanded, sizeof expanded) > 0)
++    if (path && path[0] == '@' && guest_expand && guest_expand(path, ra, expanded, sizeof expanded) > 0)
+         path = expanded;
+     set_error(NULL);
+     /* The runtime selects guest-owned ARM libraries before dyld can open their native slice.
+      * An error from a selected guest image is final, including signature/library-validation failure. */
+     char early[1024] = "";
+-    void *h = guest_open2 ? guest_open2(path, mode, __builtin_return_address(0), early, sizeof early) : NULL;
++    void *h = guest_open2 ? guest_open2(path, mode, ra, early, sizeof early) : NULL;
+     if (h || early[0]) {
+         if (!h) set_error(early);
+         return h;
+@@ -242,6 +242,16 @@
+     else (void)dlerror();
+     return h;
+ }
++/* GG-HAO-CF-IDENTITY r3: a CoreFoundation that this dlopen loaded gets the guest's process path and name
++ * before the caller uses it (process_identity.c, hao_identity_cf_late; one atomic load once done).
++ * The caller's return address is taken here and passed on, as bundle_dlopen took it before. */
++void hao_identity_cf_late(void) __attribute__((visibility("hidden")));
++static void *bundle_dlopen(const char *path, int mode)
++{
++    void *h = bundle_dlopen_from(path, mode, __builtin_return_address(0));
++    if (h) hao_identity_cf_late();
++    return h;
++}
+ static void *bundle_dlsym(void *handle, const char *name)
+ {
+     if (!atomic_load_explicit(&enabled, memory_order_acquire)) return dlsym(handle, name);

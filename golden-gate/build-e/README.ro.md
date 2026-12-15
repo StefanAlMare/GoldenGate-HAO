@@ -1,6 +1,6 @@
 # Build E — referința orientată către actualizări
 
-**Stare MBP9,1.** S12 `3DA267B4` este acceptat (81/0/0). S14 `60BE1E0E` este instalat (44/2/0), cu acceptanța integrală deschisă. [Stare și dovezi](./s14-source/STATUS.ro.md).
+**Stare MBP9,1.** S19 instalat, acceptat delimitat 52/0/0. Xcode NORMAL 18/0 și Locations 22/0. [Stare și dovezi](s19-source/STATUS.ro.md).
 
 [Cum construiești sursele](../BUILD-GUIDE.ro.md) — instrucțiuni, intrări, ieșiri, verificare și limite.
 

@@ -1,5 +1,7 @@
 # Verificare și reproducere pe funcții
 
+[MBP9,1 S19](../build-e/s19-source/STATUS.ro.md) · [Core2 R11](../core2/r11-source/STATUS.ro.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.ro.md)
+
 [English](FUNCTIONAL-REPRODUCTION.md) · [Baze actuale](ACTIVE-BASELINES.ro.md)
 
 Folosește modelul și build-ul Golden testate. Verifică hash-urile și consemnează o referință System/Data/Preboot recuperabilă. Compilarea, tranzacția și proba fizică au domenii separate pentru fiecare platformă.

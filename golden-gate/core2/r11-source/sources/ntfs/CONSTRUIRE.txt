@@ -1,0 +1,15 @@
+GG-C2U-18 · CORE2 · gg-ntfsd r5 (GG-C2-ISS-098) construit în cloud, fără Xcode, cu aceeași rețetă ca r4 (kit-src/ntfs-src/CONSTRUIRE.txt).
+Poarta: r4 refăcut în cloud cu rețeta de mai jos = a0d55f49f18ac6ce65273b98d9ef65f48bd7c6d1b2a2c9c199eacb5b90acaaf0 (octet cu octet = gg-ntfsd
+instalat pe Golden C2N-B de GG-C2U-12 R4), deci același toolchain construiește r5.
+Surse r5 (r4 + demontarea volumelor ntfs-3g la SIGTERM; restul neschimbat):
+  gg-ntfsd.c     4bc1e2ea9b5f39f94fa8b4f0c7a3ed1f06a0b6e7a0edfe1272453b6c5662ea9d
+  ggntfs_core.h  b890e7a95ee7e0358989472de4ddb843f3bf54fa04dff12df60807f30b81bd8f   (neschimbat)
+  ggntfs_util.c  aae319c78b4066f8e7691609e44aa5f5c8c8974c9d8fe38177f9b286c580d924   (neschimbat; ggntfs.util nu se reinstalează)
+Comenzi (clang 18 + ld64.lld 18, SDK macOS 15.4):
+  clang-18 -target x86_64-apple-macos12.0 -isysroot SDK -O2 -Wall -I. -c gg-ntfsd.c
+  ld64.lld-18 -arch x86_64 -platform_version macos 12.0 15.4 -syslibroot SDK -adhoc_codesign -no_fixup_chains
+     -o gg-ntfsd gg-ntfsd.o -lSystem -framework DiskArbitration -framework CoreFoundation
+Rezultat:
+  gg-ntfsd     69a258301b9d632c52c989e03244cf10ee7bac54eb421eb0909ad5cead9c4201   (30.944 B, x86_64, ISA Penryn: pinsrb ×3 ca r4)
+Instalare: GG-C2U-18-P5Q.sh (din Tahoe, Data Golden montat privat): Library/Application Support/GoldenGate/gg-ntfsd r4 -> r5,
+  fișier temporar + rename, cu proprietarul, modul și flagurile fișierului înlocuit; plist-ul com.goldengate.ntfsd rămâne neatins.

@@ -769,6 +769,54 @@
         "Core 2 R-DINAMIC-1/PATCH-031 separate receipt",
         "Install/Update/Repair provenance: stub-identities, trusted-cdhashes, install.json"
       ]
+    },
+    "consolidated_20261215": {
+      "status": "PARTIAL_SOURCE_CLOSURE",
+      "source_base": "c315efac01d41606d1750a6de1deb9da1162e944",
+      "MBP9,1": {
+        "checkpoint": "S19",
+        "material": {
+          "status_en": "golden-gate/build-e/s19-source/STATUS.md",
+          "status_ro": "golden-gate/build-e/s19-source/STATUS.ro.md",
+          "build_en": "golden-gate/build-e/s19-source/BUILD.md",
+          "build_ro": "golden-gate/build-e/s19-source/BUILD.ro.md",
+          "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
+          "sources": "golden-gate/build-e/s19-source/INTAKE.json"
+        },
+        "gaps": [
+          "S16-L12-R1 not located; complete continuity of L11, K1o, r5j and S15–S16",
+          "Standalone K1q qualification receipt and exact complete K1o inputs",
+          "Public preflight/install/rollback producers with valid local inputs; full S17/S18 acceptance regeneration remains open",
+          "Updated Installer contract for S19, per-route lifecycle qualification and physical rollback"
+        ]
+      },
+      "Core2": {
+        "checkpoint": "R434/R6.73",
+        "material": {
+          "status_en": "golden-gate/core2/r11-source/STATUS.md",
+          "status_ro": "golden-gate/core2/r11-source/STATUS.ro.md",
+          "build_en": "golden-gate/core2/r11-source/BUILD.md",
+          "build_ro": "golden-gate/core2/r11-source/BUILD.ro.md",
+          "evidence": "golden-gate/core2/r11-source/EVIDENCE.json",
+          "sources": "golden-gate/core2/r11-source/INTAKE.json"
+        },
+        "gaps": [
+          "Accepted post-boot readback for R9 and per-feature qualification PATCH-066–069",
+          "Complete authorized R8/R9 base aae5c19d replay, launcher and simulator, exact K1za producer and signed output checks",
+          "USB 1.1, Bluetooth/AirDrop reception and duplicate discovery, Find My, Core2 Xcode normalization",
+          "OCLP historical package reproduction, authorized E0/donor, independent R2 recovery"
+        ]
+      },
+      "Installer": {
+        "checkpoint": "R4.1-D/R3",
+        "material": "golden-gate/installer/r4.1-d-vm/EVIDENCE.json",
+        "gaps": [
+          "36 exact VM-branch commit identities and ordered public deltas",
+          "Eligible bundle or equivalent Git series, producers, exact dependencies, tests and fixtures",
+          "Digest chain from the qualified executable to a replayable source and build",
+          "ISS-027 and ISS-042, autonomous USB and separately authorized physical qualification"
+        ]
+      }
     }
   },
   "mbp91_archive_reconciliation": {

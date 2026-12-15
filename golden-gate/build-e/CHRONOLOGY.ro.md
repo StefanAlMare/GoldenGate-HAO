@@ -1,5 +1,7 @@
 # Build E — cronologia dezvoltării și a dovezilor
 
+**15 decembrie 2026.** S17 38/0/0, S18 44/0/0, S19 52/0/0. Normalizarea Xcode pe Data are bonuri separate. [S19](s19-source/STATUS.ro.md).
+
 [Cum construiești sursele](../BUILD-GUIDE.ro.md) — această etapă este o referință istorică; kitul complet nu este demonstrat.
 
 

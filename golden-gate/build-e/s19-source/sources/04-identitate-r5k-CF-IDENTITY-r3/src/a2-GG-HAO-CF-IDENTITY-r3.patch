@@ -1,0 +1,55 @@
+--- a/src/process_identity.c
++++ b/src/process_identity.c
+@@ -367,8 +367,52 @@
+ typedef struct { struct segment_command_64 **cmd; uint32_t n; } mapped_t;
+ static mapped_t *_Atomic mapped;
+ 
++/* GG-HAO-CF-IDENTITY r3 (GG-ISS-009, GG-ISS-010, GG-ISS-011). CoreFoundation's
++ * process path and name (CFBundleGetMainBundle, NSBundle.mainBundle,
++ * NSProcessInfo.processName, and through them swift-driver's tool directory
++ * and xcodebuild's toolchain) come from _NSGetExecutablePath called inside the
++ * shared cache, so hao_NSGetExecutablePath above does not see the call, and
++ * CoreFoundation ignores CFProcessPath in the CLI launcher, which dyld treats
++ * as restricted (__RESTRICT; GG-SPM-R4, GG-SPM-R5): a guest of this route saw
++ * /usr/libexec/hao and "hao". CoreFoundation keeps the two in variables whose
++ * addresses it exports (_CFGetProcessPath, _CFGetProgname; CFPlatform.c).
++ * They get the guest's path, the one hao_NSGetExecutablePath gives, and its
++ * last component, as dyld's main executable would have given them:
++ *  - libhao calls hao_identity_image once the guest's images are loaded,
++ *    before the guest's initializers and main, so before the guest first asks
++ *    for the main bundle (GG-SPM-R5: written there, Bundle.main is the guest);
++ *  - every dlopen that returns (native_bundle_identity.gg.c, bundle_dlopen)
++ *    calls hao_identity_cf_late, for a CoreFoundation that a guest or native
++ *    framework loads only later.
++ * Only where this image knows a guest path (the CLI launcher; an embedded stub
++ * is the program's own path already), once, and only once CoreFoundation is
++ * loaded and exports both; afterwards one atomic load. */
++static atomic_bool cf_done;
++static void cf_identity(void)
++{
++    const char *g = guest();
++    if (!g || g[0] != '/' || atomic_load(&cf_done)) return;
++    void *c = dlopen("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation", RTLD_LAZY | RTLD_LOCAL | RTLD_NOLOAD);
++    if (!c) return;
++    if (atomic_exchange(&cf_done, true)) { dlclose(c); return; }
++    const char **(*process_path)(void) = (const char **(*)(void))dlsym(c, "_CFGetProcessPath");
++    const char **(*progname)(void) = (const char **(*)(void))dlsym(c, "_CFGetProgname");
++    const char **pp = process_path ? process_path() : NULL, **pn = progname ? progname() : NULL;
++    char *s = pp && pn ? strdup(g) : NULL;   /* process lifetime, as CoreFoundation's own copy */
++    if (s) {
++        *pp = s;
++        *pn = strrchr(s, '/') + 1;
++    }
++    dlclose(c);
++}
++__attribute__((visibility("hidden"))) void hao_identity_cf_late(void)
++{
++    if (!atomic_load_explicit(&cf_done, memory_order_relaxed)) cf_identity();
++}
++
+ void hao_identity_image(const void *base)
+ {
++    cf_identity();
+     const struct mach_header_64 *gh = base;
+     if (!gh || gh->magic != MH_MAGIC_64 || atomic_load(&mapped)) return;
+     intptr_t delta = slide_of(gh) - slide_of(main_header());

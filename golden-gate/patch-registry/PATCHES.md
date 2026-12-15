@@ -1,5 +1,7 @@
 # Golden Gate patch registry
 
+[MBP9,1 S19](../build-e/s19-source/STATUS.md) · [Core2 R11](../core2/r11-source/STATUS.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.md)
+
 [Română](PATCHES.ro.md) · [JSON](PATCHES.json) · [Issues](../governance/ISSUES.md)
 
 **9 December 2026 — R6E.** 47 MBP9,1/common logical families; local inventory reports 24 counted interventions. Not a deployment manifest.

@@ -1,6 +1,6 @@
 {
   "id": "GG-PC-P5Q-Q9300-GTX780Ti",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-15",
   "status": "PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL",
   "source": "Historical Golden fields below are from R7/R163. The R8 projection carries the R6.6 profile and audited incremental results.",
   "board": "ASUS P5Q / P45 / ICH10R",
@@ -66,8 +66,8 @@
     },
     "not_full_golden_acceptance": true
   },
-  "registry_revision": "R348",
-  "hardware_profile_revision": "R6.28",
+  "registry_revision": "R434",
+  "hardware_profile_revision": "R6.73",
   "automatic_activation": false,
   "deployable": false,
   "source_closure_complete": false,
@@ -139,21 +139,21 @@
     "dyn": "BOOT_DEMONSTRATED_THEN_WITHDRAWN"
   },
   "current_installed_reference": {
-    "checkpoint": "C2N-B + R2 with UPSTREAM-R1 and applied C2X",
+    "checkpoint": "R8 runtime on C2N-B + R2, UPSTREAM-R1/C2X",
     "golden_build": "26B131",
-    "snapshot_prefix": "C57D92A6",
-    "cryptex_prefix": "415cc752",
-    "status": "INSTALLED_FUNCTIONAL_REFERENCE_SCOPED",
+    "libhao_prefix": "e52e2f03",
+    "status": "PHYSICAL_BOOT_AND_FUNCTIONAL_SCOPE_CONFIRMED",
+    "usb_map": "previous map",
     "full_acceptance": "OPEN",
-    "register": "R348",
-    "hardware_profile": "R6.28",
+    "register": "R434",
+    "hardware_profile": "R6.73",
     "references": {
-      "status_en": "golden-gate/core2/r10-source/STATUS.md",
-      "status_ro": "golden-gate/core2/r10-source/STATUS.ro.md",
-      "registry": "golden-gate/core2/r10-source/R348-PUBLIC-STATE.json",
-      "profile": "golden-gate/core2/r10-source/R6.28-PROFILE.json",
-      "evidence": "golden-gate/core2/r10-source/EVIDENCE.json",
-      "build": "golden-gate/core2/r10-source/BUILD.md"
+      "status_en": "golden-gate/core2/r11-source/STATUS.md",
+      "status_ro": "golden-gate/core2/r11-source/STATUS.ro.md",
+      "build_en": "golden-gate/core2/r11-source/BUILD.md",
+      "build_ro": "golden-gate/core2/r11-source/BUILD.ro.md",
+      "evidence": "golden-gate/core2/r11-source/EVIDENCE.json",
+      "sources": "golden-gate/core2/r11-source/INTAKE.json"
     }
   },
   "historical_profile_revision": "R6.3 reported R7; later private registry does not establish a newer physical profile",
@@ -178,5 +178,38 @@
       "build": "golden-gate/core2/r9-source/BUILD.md"
     },
     "historical_layout": "Earlier R6H, C2N-A and pre-R2 C2N-B checkpoints have independent evidence and are not the current installed state."
-  }
+  },
+  "previous_R348_installed_reference": {
+    "checkpoint": "C2N-B + R2 with UPSTREAM-R1 and applied C2X",
+    "golden_build": "26B131",
+    "snapshot_prefix": "C57D92A6",
+    "cryptex_prefix": "415cc752",
+    "status": "INSTALLED_FUNCTIONAL_REFERENCE_SCOPED",
+    "full_acceptance": "OPEN",
+    "register": "R348",
+    "hardware_profile": "R6.28",
+    "references": {
+      "status_en": "golden-gate/core2/r10-source/STATUS.md",
+      "status_ro": "golden-gate/core2/r10-source/STATUS.ro.md",
+      "registry": "golden-gate/core2/r10-source/R348-PUBLIC-STATE.json",
+      "profile": "golden-gate/core2/r10-source/R6.28-PROFILE.json",
+      "evidence": "golden-gate/core2/r10-source/EVIDENCE.json",
+      "build": "golden-gate/core2/r10-source/BUILD.md"
+    }
+  },
+  "latest_installed_observation": {
+    "checkpoint": "R9 runtime",
+    "libhao_prefix": "3e577cbd",
+    "state": "REINSTALLED_PENDING_POST_BOOT_ACCEPTANCE",
+    "time_local": "21:15",
+    "candidates": [
+      "PATCH-066",
+      "PATCH-067",
+      "PATCH-068",
+      "PATCH-069"
+    ],
+    "accepted_reference": "R8",
+    "evidence": "golden-gate/core2/r11-source/EVIDENCE.json"
+  },
+  "current_r434_projection": "r11-source/EVIDENCE.json"
 }
