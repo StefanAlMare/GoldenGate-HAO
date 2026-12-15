@@ -309,16 +309,16 @@ Deschide un grup pentru a vedea ce s-a întâmplat și ce am testat. Numerele id
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Apelurile apar cu întârziere</strong><br/>Vrem să vedem apelul din timp ca să putem răspunde. Vom măsura din nou după mutarea pe SSD.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#mbp-076">Fișa problemei</a></sub></td>
-<td width="50%" valign="top"><strong>Găsire se oprește în fundal</strong><br/>Sistemul a oprit serviciul de localizare de șapte ori în timpul observației S19. Verificăm de ce are nevoie de atâta memorie.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#mbp-053">Fișa problemei</a></sub></td>
+<td width="50%" valign="top"><strong>Apelurile apar cu întârziere</strong><br/>Vrem să vedem apelul din timp ca să putem răspunde. Vom măsura din nou după mutarea pe SSD.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#user-content-mbp-076">Fișa problemei</a></sub></td>
+<td width="50%" valign="top"><strong>Găsire se oprește în fundal</strong><br/>Sistemul a oprit serviciul de localizare de șapte ori în timpul observației S19. Verificăm de ce are nevoie de atâta memorie.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#user-content-mbp-053">Fișa problemei</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Sincronizarea mesajelor</strong><br/>Verificăm dacă mesajele șterse pe un dispozitiv dispar și de pe celelalte dispozitive conectate la iCloud.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#mbp-078">Fișa problemei</a></sub></td>
-<td width="50%" valign="top"><strong>Selectarea uneltelor în Xcode</strong><br/>Fereastra de configurări refuză schimbarea când verifică semnătura aplicației. Din Terminal putem face selecția.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#mbp-083">Fișa problemei</a></sub></td>
+<td width="50%" valign="top"><strong>Sincronizarea mesajelor</strong><br/>Verificăm dacă mesajele șterse pe un dispozitiv dispar și de pe celelalte dispozitive conectate la iCloud.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#user-content-mbp-078">Fișa problemei</a></sub></td>
+<td width="50%" valign="top"><strong>Selectarea uneltelor în Xcode</strong><br/>Fereastra de configurări refuză schimbarea când verifică semnătura aplicației. Din Terminal putem face selecția.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#user-content-mbp-083">Fișa problemei</a></sub></td>
 </tr>
 </table>
 
-Mai urmărim [meniurile din Finder](#mbp-070), [pornirea după actualizări](#mbp-072) și [afișarea obiectelor 3D](#mbp-055).
+Mai urmărim [meniurile din Finder](#user-content-mbp-070), [pornirea după actualizări](#user-content-mbp-072) și [afișarea obiectelor 3D](#user-content-mbp-055).
 
 ---
 
@@ -330,7 +330,7 @@ Mai urmărim [meniurile din Finder](#mbp-070), [pornirea după actualizări](#mb
 
 **ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti**
 
-**Conexiune și cameră.** Am conectat calculatorul la [Wi-Fi](#core-037). Am obținut imagine de la camera USB, iar indicatorul verde s-a stins după ce am închis FaceTime și Photo Booth.
+**Conexiune și cameră.** Am conectat calculatorul la [Wi-Fi](#user-content-core-037). Am obținut imagine de la camera USB, iar indicatorul verde s-a stins după ce am închis FaceTime și Photo Booth.
 
 **Vremea și discurile externe.** Harta mică din Vremea se actualizează. Am citit și am scris fișiere pe discul Windows testat (NTFS). Au funcționat și discurile FAT și exFAT testate.
 
@@ -631,16 +631,16 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Pornirea cu versiunea nouă</strong><br/>Verificăm ce versiune rulează după repornire și dacă funcțiile deja confirmate pe R8 s-au păstrat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#core-104">Fișa problemei</a></sub></td>
-<td width="50%" valign="top"><strong>Primirea fișierelor prin AirDrop</strong><br/>Verificăm separat dacă dispozitivul apare o singură dată în listă și dacă primește un fișier întreg.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#core-068">Fișa problemei</a></sub></td>
+<td width="50%" valign="top"><strong>Pornirea cu versiunea nouă</strong><br/>Verificăm ce versiune rulează după repornire și dacă funcțiile deja confirmate pe R8 s-au păstrat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#user-content-core-104">Fișa problemei</a></sub></td>
+<td width="50%" valign="top"><strong>Primirea fișierelor prin AirDrop</strong><br/>Verificăm separat dacă dispozitivul apare o singură dată în listă și dacă primește un fișier întreg.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#user-content-core-068">Fișa problemei</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Accesorii USB mai vechi</strong><br/>Unele accesorii folosesc USB 1.1. Mai avem de rezolvat funcționarea lor pe această placă de bază.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#core-067">Fișa problemei</a></sub></td>
-<td width="50%" valign="top"><strong>Pornirea Xcode fără pași în plus</strong><br/>Vrem să verificăm dacă Xcode poate folosi direct propriile unelte și pe acest calculator.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#core-090">Fișa problemei</a></sub></td>
+<td width="50%" valign="top"><strong>Accesorii USB mai vechi</strong><br/>Unele accesorii folosesc USB 1.1. Mai avem de rezolvat funcționarea lor pe această placă de bază.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#user-content-core-067">Fișa problemei</a></sub></td>
+<td width="50%" valign="top"><strong>Pornirea Xcode fără pași în plus</strong><br/>Vrem să verificăm dacă Xcode poate folosi direct propriile unelte și pe acest calculator.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Vezi rezultatele</a> · <a href="#user-content-core-090">Fișa problemei</a></sub></td>
 </tr>
 </table>
 
-Mai urmărim [Găsire](#core-060), [Bluetooth](#core-081) și [efectele grafice din Vremea](#core-088).
+Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-081) și [efectele grafice din Vremea](#user-content-core-088).
 
 ---
 <a name="construieste"></a>

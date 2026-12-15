@@ -309,16 +309,16 @@ Open a group to see what happened and what we tested. Numbers identify issues in
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Incoming calls appear late</strong><br/>We want the alert to appear in time to answer. We will measure the delay again after moving to SSD.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">View results</a> · <a href="#mbp-076">Issue details</a></sub></td>
-<td width="50%" valign="top"><strong>Find My stops in the background</strong><br/>The system stopped the location service seven times during the S19 observation. We are checking why it needs so much memory.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">View results</a> · <a href="#mbp-053">Issue details</a></sub></td>
+<td width="50%" valign="top"><strong>Incoming calls appear late</strong><br/>We want the alert to appear in time to answer. We will measure the delay again after moving to SSD.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">View results</a> · <a href="#user-content-mbp-076">Issue details</a></sub></td>
+<td width="50%" valign="top"><strong>Find My stops in the background</strong><br/>The system stopped the location service seven times during the S19 observation. We are checking why it needs so much memory.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">View results</a> · <a href="#user-content-mbp-053">Issue details</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Message syncing</strong><br/>We need to check whether deleting a message on one device removes it from the other devices connected to iCloud.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">View results</a> · <a href="#mbp-078">Issue details</a></sub></td>
-<td width="50%" valign="top"><strong>Choosing tools in Xcode</strong><br/>The settings window rejects the change during an app signature check. We can make the selection in Terminal.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">View results</a> · <a href="#mbp-083">Issue details</a></sub></td>
+<td width="50%" valign="top"><strong>Message syncing</strong><br/>We need to check whether deleting a message on one device removes it from the other devices connected to iCloud.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">View results</a> · <a href="#user-content-mbp-078">Issue details</a></sub></td>
+<td width="50%" valign="top"><strong>Choosing tools in Xcode</strong><br/>The settings window rejects the change during an app signature check. We can make the selection in Terminal.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">View results</a> · <a href="#user-content-mbp-083">Issue details</a></sub></td>
 </tr>
 </table>
 
-We are also tracking [Finder menus](#mbp-070), [startup after updates](#mbp-072) and [3D object placement](#mbp-055).
+We are also tracking [Finder menus](#user-content-mbp-070), [startup after updates](#user-content-mbp-072) and [3D object placement](#user-content-mbp-055).
 
 ---
 
@@ -330,7 +330,7 @@ We are also tracking [Finder menus](#mbp-070), [startup after updates](#mbp-072)
 
 **ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti**
 
-**Wi-Fi and camera.** We connected the computer to [Wi-Fi](#core-037). The USB camera produced a picture and its green light turned off after we closed FaceTime and Photo Booth.
+**Wi-Fi and camera.** We connected the computer to [Wi-Fi](#user-content-core-037). The USB camera produced a picture and its green light turned off after we closed FaceTime and Photo Booth.
 
 **Weather and external drives.** The small Weather map updates. We read and wrote files on the Windows drive in our test (NTFS). The FAT and exFAT drives we tested also worked.
 
@@ -631,16 +631,16 @@ Only entries with public material appear here. We have kept the original numbers
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>Startup with the new version</strong><br/>We need to confirm which version is running after restart and whether the features tested on R8 still work.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.md">View results</a> · <a href="#core-104">Issue details</a></sub></td>
-<td width="50%" valign="top"><strong>Receiving files with AirDrop</strong><br/>We need to check whether the device appears only once and whether it receives a complete file.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.md">View results</a> · <a href="#core-068">Issue details</a></sub></td>
+<td width="50%" valign="top"><strong>Startup with the new version</strong><br/>We need to confirm which version is running after restart and whether the features tested on R8 still work.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.md">View results</a> · <a href="#user-content-core-104">Issue details</a></sub></td>
+<td width="50%" valign="top"><strong>Receiving files with AirDrop</strong><br/>We need to check whether the device appears only once and whether it receives a complete file.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.md">View results</a> · <a href="#user-content-core-068">Issue details</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Older USB accessories</strong><br/>Some accessories use USB 1.1. Making them work on this motherboard is still an open issue.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.md">View results</a> · <a href="#core-067">Issue details</a></sub></td>
-<td width="50%" valign="top"><strong>Starting Xcode without extra steps</strong><br/>We need to check whether Xcode can also use its own tools directly on this computer.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.md">View results</a> · <a href="#core-090">Issue details</a></sub></td>
+<td width="50%" valign="top"><strong>Older USB accessories</strong><br/>Some accessories use USB 1.1. Making them work on this motherboard is still an open issue.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.md">View results</a> · <a href="#user-content-core-067">Issue details</a></sub></td>
+<td width="50%" valign="top"><strong>Starting Xcode without extra steps</strong><br/>We need to check whether Xcode can also use its own tools directly on this computer.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.md">View results</a> · <a href="#user-content-core-090">Issue details</a></sub></td>
 </tr>
 </table>
 
-We are also tracking [Find My](#core-060), [Bluetooth](#core-081) and [Weather graphics](#core-088).
+We are also tracking [Find My](#user-content-core-060), [Bluetooth](#user-content-core-081) and [Weather graphics](#user-content-core-088).
 
 ---
 <a name="construieste"></a>
