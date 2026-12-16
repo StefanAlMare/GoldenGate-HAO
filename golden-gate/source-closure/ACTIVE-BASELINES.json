@@ -901,7 +901,8 @@
           "Original S16-L12-R1 batch and complete S15–S16 provenance remain open; recovered PATCH-31/32, L11 generator, K1o sources and K1q receipt are indexed.",
           "Full r5j history and binary replay remain open; r5j source is reproducible.",
           "S15/S16 target-bound transactions and complete local report chain, standalone L11/K1o builds, and full S17/S18 replay remain open.",
-          "Updated S19 Installer contract, per-route lifecycle qualification and physical rollback remain open."
+          "Updated S19 Installer contract, per-route lifecycle qualification and physical rollback remain open.",
+          "The L11 generator needs the original L10 script. The L11-AOT input and unredacted L12/L13 producer chain remain outside the public source set."
         ]
       }
     },
@@ -1330,10 +1331,15 @@
         },
         "open": [
           "Accepted post-boot readback for R9 and per-feature qualification PATCH-066–069",
-          "Public derivation of the exact aae5c19d base, eligible producer/simulator projections and K1za build and signed output checks",
+          "Eligible producer and simulator projections, R8/R9 binary replay, K1za build and signed output checks",
           "USB 1.1, Bluetooth/AirDrop reception and duplicate discovery, Find My, Core2 Xcode normalization",
           "OCLP historical package reproduction, authorized E0/donor, independent R2 recovery"
-        ]
+        ],
+        "public_replay": {
+          "status": "PUBLIC_SOURCE_TREES_VERIFIED",
+          "evidence": "golden-gate/core2/r11-source/EVIDENCE.json",
+          "section": "reconstruction.public_replay"
+        }
       }
     }
   },

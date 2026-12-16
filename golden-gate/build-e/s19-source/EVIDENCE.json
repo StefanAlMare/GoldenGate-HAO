@@ -136,7 +136,8 @@
     "Original S16-L12-R1 batch and complete S15–S16 provenance remain open; recovered PATCH-31/32, L11 generator, K1o sources and K1q receipt are indexed.",
     "Full r5j history and binary replay remain open; r5j source is reproducible.",
     "S15/S16 target-bound transactions and complete local report chain, standalone L11/K1o builds, and full S17/S18 replay remain open.",
-    "Updated S19 Installer contract, per-route lifecycle qualification and physical rollback remain open."
+    "Updated S19 Installer contract, per-route lifecycle qualification and physical rollback remain open.",
+    "The L11 generator needs the original L10 script. The L11-AOT input and unredacted L12/L13 producer chain remain outside the public source set."
   ],
   "audit_increment": {
     "audited_commit": "16b9829ed275a32c9dc4be251f3df4a88a58a70b",
@@ -183,6 +184,19 @@
       "L11": "Source delta, producer and build reports located",
       "K1o": "Sources, producer and receipt located",
       "inventory": "Existing R2 read-only inventory did not list these later exact names; reconciled against current local files."
+    },
+    "l11_producer_replay": {
+      "input_ref": "golden-gate/build-e/s14-source/INTAKE.json",
+      "input_member": "C-L10-S12/sursa-L10/GG-L10-Construire.command",
+      "original_sha256": "793c1381cb7d38a462f64d98fd2a723e508163c45c6c4e5eb112e526425e1aa4",
+      "generator": "sources/continuity-s16/libhao/L11/mk-L11.py",
+      "output": "GG-L11-Construire.command",
+      "bytes": 74013,
+      "sha256": "d7e147f5cac522859abb2ac11b7d497f2ca9922a96075b1b1b5708006e29ab70",
+      "status": "GENERATED_IN_MEMORY_WITH_RESTRICTED_INPUT",
+      "historical_output_match": "UNVERIFIED",
+      "output_executed": false,
+      "scope": "Generator logic with in-memory streams. The generated script and GG-L11-AOT.command are distinct inputs. No build or hardware test."
     }
   }
 }

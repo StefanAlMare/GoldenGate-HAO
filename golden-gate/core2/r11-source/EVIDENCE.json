@@ -76,7 +76,7 @@
   "candidate_count_is_active_count": false,
   "gaps": [
     "Accepted post-boot readback for R9 and per-feature qualification PATCH-066–069",
-    "Public derivation of the exact aae5c19d base, eligible producer/simulator projections and K1za build and signed output checks",
+    "Eligible producer and simulator projections, R8/R9 binary replay, K1za build and signed output checks",
     "USB 1.1, Bluetooth/AirDrop reception and duplicate discovery, Find My, Core2 Xcode normalization",
     "OCLP historical package reproduction, authorized E0/donor, independent R2 recovery"
   ],
@@ -108,6 +108,30 @@
       "GG-C2U-18-P5Q.sh": "73576486da9c1af66ee5461f0fc813d562928b45d0a6e6813ca98cd2c231db9e",
       "GG-C2U-19-P5Q-IMAC.sh": "20319f37ba6d2802c26e306ad67c87607ea11cf8f8d859179cca4910284436c3",
       "GG-C2U-19-P5Q.sh": "58e5b2cbeadc2a9a3dd00bd7c5d862aa7b599cede8f31ae0ac7074a93df13bb4"
+    },
+    "public_replay": {
+      "status": "PUBLIC_SOURCE_TREES_VERIFIED",
+      "verified_at": "5ff9596d391c1b7b4d9484f0caa13fee8ed37573",
+      "upstream": "https://github.com/lythka/hao",
+      "prerequisite": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+      "bundle": "golden-gate/core2/r10-source/sources/upstream-r1/surse/hao-63b057bd-c2u-penryn.bundle",
+      "bundle_sha256": "51200b02ef8a102b7cc585ce47c29c0bfda4a6c5d5522f7038171d0723fddcf3",
+      "tip": "aae5c19d2109e606311991bfcd621abcdf1a119d",
+      "tip_tree": "6ada63a55f5d0c4b4e0a27f5fa09958133ae838c",
+      "paths": [
+        "runtime",
+        "cryptex/swift"
+      ],
+      "base_tree": "ac10c2946944704ae8a85b6d9147800533523fac",
+      "trees_after_patch": {
+        "PATCH-064": "1a8149c3794f5d2a4370df0ad0bc7c4c5b338dc0",
+        "PATCH-066": "d2ac151135e4399134e33e017b5a18c4780c60a2",
+        "PATCH-067": "66739e6255fe14f55c84ffc2be327ac9b1888dfb",
+        "PATCH-068": "f3dd32216202f8cebe1334325d26100f1aa813eb",
+        "PATCH-069": "0594f57cac35e6a1eb06d8fdab6896bf53c703df"
+      },
+      "method": "Verified the bundle and its Git objects against pinned HAO inputs in memory. Applied the five public patch bodies in sequence and recomputed Git tree IDs including file modes. Both checkpoints match the previous archive-based replay.",
+      "scope": "Source identities only. Archive serialization, binary builds, activation and rollback were outside this check."
     }
   }
 }

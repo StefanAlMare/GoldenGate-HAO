@@ -26,3 +26,11 @@ cmp native_bundle_identity-r5k.gg.c "$work/r5k.c"
 ```
 
 Sursa r5j de 15.257 B este reproductibilă. Istoricul și binarul r5j rămân deschise. Pentru L11, aplică 31 → 32 peste L10 `c29c81e2`. Pentru L12, `mk-L12.py` a regenerat octet cu octet producătorul original din intrarea locală verificată `GG-L11-AOT.command` și `burst.pl`. [Surse S16](sources/continuity-s16) · [Digesturi și bon K1q](EVIDENCE.json).
+
+## Ce intrări permit regenerarea scripturilor?
+
+[Inventarul S14](../s14-source/INTAKE.json) consemnează trei identități pentru producătorul L10. [Generatorul L11](sources/continuity-s16/libhao/L11/mk-L11.py) cere originalul `793c1381…` sub numele `L10.command`. Copia publică anonimizată începe cu `efe53c7b…` și este respinsă la verificarea intrării. Păstrează verificarea intactă.
+
+Dacă ai acces autorizat la original, verifică SHA-256 integral în inventar. Într-o copie izolată a directorului L11, pune intrarea verificată lângă `mo.pl`, `mem.swift`, `burst.pl` și `steps_new.sh`. Rulează `python3 -B mk-L11.py .` doar pentru a genera scriptul. Regenerarea în memorie a produs 74.013 octeți cu SHA-256 `d7e147f5cac522859abb2ac11b7d497f2ca9922a96075b1b1b5708006e29ab70`. Comparația cu rezultatul istoric rămâne deschisă. Scriptul rezultat nu a fost rulat în această verificare.
+
+Următoarea intrare pentru `mk-L12.py` este scriptul distinct `GG-L11-AOT.command` (`19c5b16b…`). Generatoarele L13 și DSC2 cer originalele L12 (`f1facb68…`), respectiv L13 (`3f08642f…`). Verifică separat digesturile originale și cele publice în [INTAKE.json](INTAKE.json). [Reproducerea anterioară](EVIDENCE.json) a folosit intrări cu acces restricționat. Reproducerea publică a întregului lanț rămâne deschisă.

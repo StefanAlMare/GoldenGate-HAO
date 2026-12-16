@@ -26,3 +26,11 @@ cmp native_bundle_identity-r5k.gg.c "$work/r5k.c"
 ```
 
 The 15,257-byte r5j source is reproducible. Its history and binary replay remain open. For L11 apply 31 → 32 over L10 `c29c81e2`. For L12, `mk-L12.py` reproduced the original producer byte for byte from the verified local `GG-L11-AOT.command` and `burst.pl` inputs. [S16 sources](sources/continuity-s16) · [Digests and K1q receipt](EVIDENCE.json).
+
+## Which inputs can regenerate the scripts?
+
+The [S14 intake](../s14-source/INTAKE.json) records three identities for the L10 producer. The [L11 generator](sources/continuity-s16/libhao/L11/mk-L11.py) expects the original `793c1381…` as `L10.command`. The public redacted copy starts with `efe53c7b…` and fails the input check. Keep that check intact.
+
+With authorized access to the original, verify its full SHA-256 against the intake. In an isolated working copy of the L11 directory, place the verified input beside `mo.pl`, `mem.swift`, `burst.pl` and `steps_new.sh`. Run `python3 -B mk-L11.py .` to generate the script only. The in-memory replay produced 74,013 bytes with SHA-256 `d7e147f5cac522859abb2ac11b7d497f2ca9922a96075b1b1b5708006e29ab70`. Comparison with the historical output remains open. The script was never run in this check.
+
+The next input for `mk-L12.py` is the separate `GG-L11-AOT.command` (`19c5b16b…`). The L13 and DSC2 generators require original L12 (`f1facb68…`) and L13 (`3f08642f…`) respectively. Check the original and public digests separately in [INTAKE.json](INTAKE.json). The [earlier replay](EVIDENCE.json) used restricted inputs. Public reproduction of the complete chain remains open.

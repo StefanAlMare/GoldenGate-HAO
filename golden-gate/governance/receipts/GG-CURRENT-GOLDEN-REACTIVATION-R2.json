@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "publication_id": "GG-PUBLICATION-CONSOLIDATED-20261215-R1",
+  "increment": "GG-CURRENT-GOLDEN-REACTIVATION-R2",
+  "date": "2026-12-16",
+  "designated_sender": "CHIEF_ARCHITECT",
+  "publisher": "CURRENT_GOLDEN",
+  "work_used": true,
+  "work_scope": "Technical reconciliation through the GitHub connector, selective at-source checks and isolated in-memory source verification.",
+  "base_commit": "5ff9596d391c1b7b4d9484f0caa13fee8ed37573",
+  "base_tree": "5fbdfeb7c3b05618664a17ae22f865d1f8545fd3",
+  "default_branch": "golden-gate/mbp91-stage-1",
+  "status": "PUBLISHED_PENDING_AUDIT",
+  "technical_audit": "PARTIAL_DOCUMENTARY_ACCEPTANCE",
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PENDING_FOR_THIS_INCREMENT",
+    "prior_audited_commit": "16b9829ed275a32c9dc4be251f3df4a88a58a70b",
+    "source_closure": "PARTIAL"
+  },
+  "visual_readback": {
+    "verification": "Chief Architect confirmed published R2. Current Golden checked Git identities and source anchors only.",
+    "before": {
+      "README.md": "eab7e9e777f200b90e0079a2a5e17cbf165e26b4",
+      "README.ro.md": "c7b567885a2d20b91e589054745cbe0c3713caa0"
+    },
+    "after": {
+      "README.md": "49e667495cdd2c5676f902642e34badc907a398d",
+      "README.ro.md": "6cce496fadccbf6eab92b6afc7256af8416563e9"
+    },
+    "unchanged_image_blobs": 42,
+    "identical_issue_id_sets": true,
+    "corrected_links_resolved": 30,
+    "only_anchor_prefixes_changed_in_final_correction": true
+  },
+  "inputs": [
+    "golden-gate/build-e/s19-source/INTAKE.json",
+    "golden-gate/core2/r11-source/INTAKE.json",
+    "golden-gate/installer/r4.1-source/INTAKE.json",
+    "golden-gate/installer/r4.1-d-vm/EVIDENCE.json"
+  ],
+  "source_build_evidence": [
+    "golden-gate/build-e/s19-source/EVIDENCE.json",
+    "golden-gate/core2/r11-source/EVIDENCE.json",
+    "golden-gate/installer/r4.1-d-vm/EVIDENCE.json"
+  ],
+  "verification_scope": {
+    "basis": "Base commit content against the published SHA-256 values. Archive member references checked against the two handover manifests. No whole-archive rehash.",
+    "public_sha256": {
+      "s19": 61,
+      "core2_r11": 22,
+      "installer_r4_1": 8
+    },
+    "archive_manifest_source_mappings": {
+      "s19": 46,
+      "core2_r11": 22
+    },
+    "mbp91": "L11 producer generated from the original L10 input with in-memory streams. Historical output equality remains open. S19 acceptance remains limited to the recorded matrix.",
+    "core2": "R10 Penryn bundle plus pinned HAO and five R11 patches reproduce both source trees. R8 remains the booted reference. R9 remains pending post-boot acceptance.",
+    "installer": "Replayed the public four-commit prefix. The remaining 32 commits and the executable-to-source proof remain outside the public patch. The D result remains VM-only.",
+    "receipt_hashes": "SHA-256 of all changed files except this receipt. Commit and tree identities are recorded in the Git history."
+  },
+  "bilingual_parity": "Paired S19 and R11 build guides and R4.1-D status pages. The two languages share the same machine-readable evidence.",
+  "changed_paths": [
+    "golden-gate/build-e/s19-source/BUILD.md",
+    "golden-gate/build-e/s19-source/BUILD.ro.md",
+    "golden-gate/build-e/s19-source/EVIDENCE.json",
+    "golden-gate/build-e/s19-source/INTAKE.json",
+    "golden-gate/core2/r11-source/BUILD.md",
+    "golden-gate/core2/r11-source/BUILD.ro.md",
+    "golden-gate/core2/r11-source/EVIDENCE.json",
+    "golden-gate/core2/r11-source/INTAKE.json",
+    "golden-gate/governance/PUBLICATION-STATE.json",
+    "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-REACTIVATION-R2.json",
+    "golden-gate/installer/r4.1-d-vm/EVIDENCE.json",
+    "golden-gate/installer/r4.1-d-vm/STATUS.md",
+    "golden-gate/installer/r4.1-d-vm/STATUS.ro.md",
+    "golden-gate/source-closure/ACTIVE-BASELINES.json",
+    "golden-gate/source-closure/SOURCE-CLOSURE.json"
+  ],
+  "technical_sha256": {
+    "golden-gate/build-e/s19-source/BUILD.md": "72c8af86e1efa3f0b93e42f824c356c07fff80188e82fecc710229378e5813f5",
+    "golden-gate/build-e/s19-source/BUILD.ro.md": "266749f86a7ffb454c6d80003100b9349e746308d0e31465cf070f10bb3c2802",
+    "golden-gate/build-e/s19-source/EVIDENCE.json": "24422343d574e237bbbd59d5b2ea7a82fb443b2f71c08c65033868f3724f5939",
+    "golden-gate/build-e/s19-source/INTAKE.json": "bc4af14ddead497c36f23374d9ce1184cbf433fa3dd7c5a57ed248e1054a8f25",
+    "golden-gate/core2/r11-source/BUILD.md": "6e7adcd83a889cf02d23fafdfa7d62c46e074b8030d4c3254a5686fe8a1e4d48",
+    "golden-gate/core2/r11-source/BUILD.ro.md": "22ebbdd7b304eee4711ce724cf5ab3d4b4b7e9d6d19d0ce832eda306a7950403",
+    "golden-gate/core2/r11-source/EVIDENCE.json": "46ac2bc6cc5e71358d5620902b7979417d8e789a90e2c37274420b617bbd86ad",
+    "golden-gate/core2/r11-source/INTAKE.json": "37f93d1a498409a40acc09580389cf9ccceec36a92a12945215689296368aa4a",
+    "golden-gate/governance/PUBLICATION-STATE.json": "7007a91155f55a9beff55d529feefbee31538f2b39124a378d73f188c2413df8",
+    "golden-gate/installer/r4.1-d-vm/EVIDENCE.json": "494f2667d23516567ea917d89b62df8e105357df30ff480c0081b714b1ab28ef",
+    "golden-gate/installer/r4.1-d-vm/STATUS.md": "bb4cb0b0a95f80513206242b993c6d758beb8c4b63c3010b0e55f7e149859b0d",
+    "golden-gate/installer/r4.1-d-vm/STATUS.ro.md": "e2f3ab8f40892332e6ad5663cea45bf642e853b2a255cacd5abbf01279698f14",
+    "golden-gate/source-closure/ACTIVE-BASELINES.json": "44f748fb95413e8c40ca899785172d7e007c46f68e8c97842fc607713d99f75d",
+    "golden-gate/source-closure/SOURCE-CLOSURE.json": "e9e340313cf691cbe430057adc053ca755503cb22283d7e230d307e6c07da7ff"
+  },
+  "incremental_retention": {
+    "change": "NONE",
+    "originals": "HOLD"
+  },
+  "withheld_or_missing": [
+    "Original transactions, private inputs and retained producer material remain HOLD pending independent reconciliation and explicit release.",
+    "No binary replay, deployment, USB test, physical test or rollback in this increment."
+  ],
+  "next_action": "Independent review of the public tree reconstruction and unresolved producer inputs. No change to physical or deployment qualification."
+}

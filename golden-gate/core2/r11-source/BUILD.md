@@ -13,4 +13,58 @@ The [ordered PATCH-064/066–069 source files](sources/hao) retain their code. T
 
 ## Verified replay of the source tree
 
-Check the authorized `hao-aae5c19d-runtime-swift.tar` base against the digest in the evidence. In a separate Git directory, stage the extracted tree and apply the series with `git apply --cached`. After the first patch, `git write-tree` should match R8. After all five it should match R9. The producer uses the Penryn profile and SDK 26.5 with ISA checks. For K1za verify the Managed-texture synchronization and the Weather-map witness. Qualify integration and independent rollback in an authorized copy, with target and digest confirmation, before promoting a candidate. [Evidence](EVIDENCE.json) · [R434 issue cards](R434-ISSUE-CARDS.json).
+The public procedure below starts from pinned HAO and the R10 bundle. For an independent check with an authorized `hao-aae5c19d-runtime-swift.tar`, verify the archive digest in the evidence, stage its extracted tree in a separate Git directory and apply the series with `git apply --cached`. After the first patch, `git write-tree` should match R8. After all five it should match R9. The producer uses the Penryn profile and SDK 26.5 with ISA checks. For K1za verify the Managed-texture synchronization and the Weather-map witness. Qualify integration and independent rollback in an authorized copy, with target and digest confirmation, before promoting a candidate. [Evidence](EVIDENCE.json) · [R434 issue cards](R434-ISSUE-CARDS.json).
+
+### Public inputs for R8 and R9
+
+The [R10 Penryn bundle](../r10-source/sources/upstream-r1/surse/hao-63b057bd-c2u-penryn.bundle) contains commit `aae5c19d`. Its prerequisite is [HAO 63b057bd](https://github.com/lythka/hao/tree/63b057bdd84307c0dba9582d0945977cafe4d1f2). Use only the first entry in [BUNDLES.json](../r10-source/BUNDLES.json). The kit takes only `runtime` and `cryptex/swift` from that commit. Using the full repository changes the tree identity.
+
+Run from `golden-gate/core2/r11-source` in Bash with Git, Python 3 and shasum. Set `GG_WORK` to an absolute path on approved scratch storage. The commands create an isolated HAO object database and index there. They fetch upstream during preparation and leave the working installation untouched. Existing authorized archives remain a separate recovery route.
+
+```bash
+(
+  set -euo pipefail
+  : "${GG_WORK:?Set GG_WORK to an authorized absolute scratch directory}"
+  [[ "$GG_WORK" = /* && -d "$GG_WORK" ]]
+  export TMPDIR="$GG_WORK"
+  src="$PWD"
+  bundle="$src/../r10-source/sources/upstream-r1/surse/hao-63b057bd-c2u-penryn.bundle"
+  printf '%s  %s\n' 51200b02ef8a102b7cc585ce47c29c0bfda4a6c5d5522f7038171d0723fddcf3 "$bundle" | shasum -a 256 -c -
+  python3 -B - <<'PY'
+import hashlib, json, pathlib
+entries = json.loads(pathlib.Path("INTAKE.json").read_text(encoding="utf-8"))["sources"]
+files = {e["path"]: e["public_sha256"] for e in entries if e["path"].startswith("sources/hao/")}
+paths = sorted(pathlib.Path("sources/hao").glob("*.patch"))
+if len(paths) != 5 or set(map(str, paths)) != set(files):
+    raise SystemExit("Unexpected patch set")
+for path in paths:
+    if hashlib.sha256(path.read_bytes()).hexdigest() != files[str(path)]:
+        raise SystemExit(str(path))
+PY
+  repo=$(mktemp -d "$GG_WORK/penryn.XXXXXXXX")
+  printf '%s\n' "$repo"
+  git init --bare --object-format=sha1 "$repo"
+  cd "$repo"
+  upstream=63b057bdd84307c0dba9582d0945977cafe4d1f2
+  tip=aae5c19d2109e606311991bfcd621abcdf1a119d
+  git fetch --no-tags https://github.com/lythka/hao.git "$upstream:refs/heads/input"
+  git bundle verify "$bundle"
+  git bundle unbundle "$bundle"
+  test "$(git rev-parse "$tip^{tree}")" = 6ada63a55f5d0c4b4e0a27f5fa09958133ae838c
+  git ls-tree -r -z "$tip" -- runtime cryptex/swift | git update-index -z --index-info
+  test "$(git write-tree)" = ac10c2946944704ae8a85b6d9147800533523fac
+  set -- "$src"/sources/hao/*.patch
+  test "$#" -eq 5
+  git apply --cached "$1"
+  test "$(git write-tree)" = 1a8149c3794f5d2a4370df0ad0bc7c4c5b338dc0
+  shift
+  for patch in "$@"
+  do
+    git apply --cached "$patch"
+  done
+  test "$(git write-tree)" = 0594f57cac35e6a1eb06d8fdab6896bf53c703df
+  printf '%s\n' 'R8 + R9 source trees PASS'
+)
+```
+
+The [source evidence](EVIDENCE.json) records the intermediate tree after each patch. Independent reconstruction in memory matched the earlier archive-based R8 and R9 trees, including executable modes. The shell sequence above describes the equivalent Git procedure. If a check fails, keep the scratch path for diagnosis and stop before building. Binary reproduction, K1za qualification, R9 post-boot acceptance and independent rollback remain open.

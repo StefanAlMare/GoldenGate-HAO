@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "f8689bf2bff15e87a022cb9ff85b677018ea073e",
+  "observed_default_head_at_preparation": "5ff9596d391c1b7b4d9484f0caa13fee8ed37573",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -12,7 +12,7 @@
   "direct_work_role": "CURRENT_GOLDEN",
   "sole_technical_publisher": "CURRENT_GOLDEN",
   "chief_auditor": "CHIEF_ARCHITECT",
-  "inflight_publication_id": "GG-TECH-RECONCILIATION-20261212",
+  "inflight_publication_id": "GG-PUBLICATION-CONSOLIDATED-20261215-R1",
   "publications": [
     {
       "id": "GG-MBP91-R8-S8",
@@ -364,7 +364,7 @@
       "base_commit": "c315efac01d41606d1750a6de1deb9da1162e944",
       "publisher": "CURRENT_GOLDEN",
       "designated_sender": "CHIEF_ARCHITECT",
-      "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+      "status": "PUBLISHED_PENDING_AUDIT",
       "technical_audit": "PARTIAL_DOCUMENTARY_ACCEPTANCE",
       "references": [
         "golden-gate/build-e/s19-source/EVIDENCE.json",
@@ -381,7 +381,37 @@
         "increment": "20261216",
         "source_closure": "PARTIAL",
         "originals": "HOLD"
-      }
+      },
+      "candidate_commit": "16b9829ed275a32c9dc4be251f3df4a88a58a70b",
+      "candidate_tree": "c05f486ad8218c5741841d15063724897661e763",
+      "technical_audit_reconciliation": {
+        "commit": "8c920bd551185880fbed9a43c182309e02deca5f",
+        "tree": "5d62e21c21536b0484c25c1c41c97c047963f9e5"
+      },
+      "visual_publication": {
+        "id": "HOMEPAGE-R2",
+        "publisher": "CHIEF_ARCHITECT",
+        "status": "PUBLISHED_VERIFIED",
+        "verification_reference": "GG-CURRENT-GOLDEN-REACTIVATION-R2",
+        "base_commit": "8c920bd551185880fbed9a43c182309e02deca5f",
+        "candidate_commit": "857c635780949ef02b0db0087b022fdb12b6e7b8",
+        "candidate_tree": "090bc60ba72bdeb475e9d0e57a7de5827be38339",
+        "link_correction_commit": "5ff9596d391c1b7b4d9484f0caa13fee8ed37573",
+        "result_default_head": "5ff9596d391c1b7b4d9484f0caa13fee8ed37573",
+        "result_tree": "5fbdfeb7c3b05618664a17ae22f865d1f8545fd3",
+        "issue_cards_per_language": 179,
+        "corrected_links_per_language": 15,
+        "graphics_changed": false
+      },
+      "technical_followups": [
+        {
+          "id": "GG-CURRENT-GOLDEN-REACTIVATION-R2",
+          "base_commit": "5ff9596d391c1b7b4d9484f0caa13fee8ed37573",
+          "receipt": "receipts/GG-CURRENT-GOLDEN-REACTIVATION-R2.json",
+          "status": "PUBLISHED_PENDING_AUDIT",
+          "scope": "Ledger reconciliation and scoped source replay. The Chief Architect retains independent acceptance and closure."
+        }
+      ]
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
