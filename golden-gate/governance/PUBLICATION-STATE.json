@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "99711d0037362239f759b9fefc18530468a5a654",
+  "observed_default_head_at_preparation": "c3ded7f552d6325f4a8621edd80f0a96c99988d5",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -481,6 +481,47 @@
             "change": "NONE",
             "originals": "HOLD"
           }
+        }
+      ],
+      "visual_followups": [
+        {
+          "id": "GG-HOMEPAGE-HEADING-20261220",
+          "publisher": "CHIEF_ARCHITECT",
+          "status": "PUBLISHED_VERIFIED",
+          "base_commit": "9430bbb4c88101f8a4b9648c1316405c470bb9f1",
+          "candidate_commit": "c3ded7f552d6325f4a8621edd80f0a96c99988d5",
+          "candidate_tree": "1767331064f31c23b6c5be9bb4a6b5b27ee98c9b",
+          "approval_reference": "Owner instruction of 2026-12-20 to select and publish a new heading below the banner about macOS for Apple silicon on Intel computers. Wording delegated to the Chief Architect. Scope limited to this heading in English and Romanian.",
+          "paths": [
+            {
+              "path": "README.md",
+              "before": [
+                "100644",
+                "blob",
+                "d2169fdecc63eae431bc832dc24f1d9fa2795c51"
+              ],
+              "after": [
+                "100644",
+                "blob",
+                "bd0b3c784be0099a2dd17f4916a5f3f601884aaf"
+              ]
+            },
+            {
+              "path": "README.ro.md",
+              "before": [
+                "100644",
+                "blob",
+                "45556e3681c1754f61c54ee8f457378a39f6e324"
+              ],
+              "after": [
+                "100644",
+                "blob",
+                "7027cc29b3e3cc1c605bf256e207248c0d954fea"
+              ]
+            }
+          ],
+          "graphics_changed": false,
+          "verification": "The trusted base gate passed before and after the fast-forward. Read back both files from the default branch. Only line 15 changed in each language. The first heading aligns with the original banner and fits on one line at 1280 px and two at 390 px. The mobile margins remain 33 px on each side."
         }
       ]
     }
