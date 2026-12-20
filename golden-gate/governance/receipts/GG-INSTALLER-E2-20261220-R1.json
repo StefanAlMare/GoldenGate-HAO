@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "publication_id": "GG-PUBLICATION-CONSOLIDATED-20261215-R1",
+  "increment": "GG-INSTALLER-E2-20261220-R1",
+  "date": "2026-12-20",
+  "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+  "designated_sender": "CHIEF_ARCHITECT via OWNER",
+  "publisher": "CURRENT_GOLDEN",
+  "work_used": true,
+  "work_scope": "One incremental technical publication. Reader member verification, isolated unprivileged source lab and GitHub. No deployment.",
+  "base_commit": "596d08a98fe5fcdda1512d7674e7e47050a7e3bd",
+  "base_tree": "35b65f0cb9933bf1c9cd058986b3386de638fba3",
+  "default_branch": "golden-gate/mbp91-stage-1",
+  "contract": [
+    "GG-ARCH-2.3",
+    "E0",
+    "GG-ARCH-COMUN-3.0-R2",
+    "GG-INSTALLER-PRODUCT-ENGINE-R4",
+    "GG-PUB-1.0",
+    "GG-STORAGE-LIFECYCLE-R1"
+  ],
+  "inputs": [
+    {
+      "name": "GG-INSTALLER-E2-20261220.zip",
+      "bytes": 2656072,
+      "sha256": "4a4df96af532af6410599f2450e7c5d4f349f0391420176e503b185dbe7d81d1"
+    },
+    {
+      "name": "GG-INSTALLER-HANDOVER-E2-R1.md",
+      "bytes": 13379,
+      "sha256": "ec9ddc171ac04921d33a6cf634620a8e18f204738478e54f278268773893f608"
+    },
+    {
+      "name": "GG-INSTALLER-HANDOVER-E2-ANEXE.md",
+      "bytes": 45762,
+      "sha256": "ee4386691f4f1950a85697ba3785fb442f9f2447b45d4efb1dbb382d35582230"
+    },
+    {
+      "name": "GG-INSTALLER-REGISTRY-R4.json",
+      "bytes": 196847,
+      "sha256": "19e13ae5e12d436d303ba9f4bc7773c0d882a01eef77c5804d2d602352715a9b"
+    }
+  ],
+  "source_build_evidence": [
+    "golden-gate/installer/e2-source/STATUS.md",
+    "golden-gate/installer/e2-source/STATUS.ro.md",
+    "golden-gate/installer/e2-source/BUILD.md",
+    "golden-gate/installer/e2-source/BUILD.ro.md",
+    "golden-gate/installer/e2-source/ORDER.json",
+    "golden-gate/installer/e2-source/EVIDENCE.json",
+    "golden-gate/installer/e2-source/sources/r41-to-e2.patch"
+  ],
+  "source": "Both private paths verified independently. All 168 trees match the export order. Public replay and reverse verified on a separate index.",
+  "export_commit": "03f5ec985e99dc3145ee04d7a8ca400b6fb36f0d",
+  "export_tree": "6b5ce6ebd9c278f2943f8cfd03959a87e0a913b9",
+  "public_source_tree": "ea43e597eaa0cc6b300e3aac1e413889e11f2b60",
+  "public_source_sha256": "63f7299b6df5b1ffa43c5033dd9f5d026b5128675828c7a8470f48366f7a27d8",
+  "verification_scope": "Each source tree passed 57 Go tests, vet on 9 packages, 19 Python license and comparison tests and two Darwin builds. HTTP handler 10/10 via memory transport only. Full historical failures and safety exceptions retained.",
+  "exceptions": [
+    "Two failing simulated device ownership cases on export and projection. No device clearance.",
+    "Historical signing and kit failures. Region case skipped without store and failed with empty fixture. Seven native socket bind errors.",
+    "Derived OCLP reference in .914. No certification of original OCLP and PSP in that trial."
+  ],
+  "trial": "Only reported E7 run-13 in VM. Verified the retained image hash, four cut files and three packaged members. No boot repeated.",
+  "image_sha256": "014891230e7cb4d91ea28a4d3df0484a94bf167834982718a6b69878b2c0292d",
+  "automatic_activation": false,
+  "deployable": false,
+  "source_closure_complete": false,
+  "visual_grant_reference": null,
+  "hero_blobs": {
+    "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+    "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+  },
+  "visual_gate_result": "Verify the exact Git commit before and after ref update using the trusted base. Commit, tree and readback are returned to the owner separately.",
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PENDING"
+  },
+  "next_action": "Independently verify the increment, then reconcile editorial links. Require safe cleanup refusals before any device trial.",
+  "retention": {
+    "keep_on_ssd": "No new deployed dependencies. Preserve active system, installer toolchain, original HAO and immediate recovery media in place.",
+    "active": [
+      "golden-gate/installer/r4.1-source/sources/hao-63b057bd-installer-r4.1.patch",
+      "golden-gate/installer/e2-source/sources/r41-to-e2.patch",
+      "golden-gate/installer/e2-source/BUILD.md",
+      "golden-gate/installer/e2-source/EVIDENCE.json",
+      "golden-gate/installer/e2-source/ORDER.json"
+    ],
+    "archive": "Keep the four originals at source by their names, sizes and digests. Check internal SHA256SUMS and CRC, then replay either original route from the pinned HAO tree. For public recovery follow BUILD in a fresh clone.",
+    "hold": "All originals, source history, alpha.914, E7 run-13, retained states, recovery, active dependencies and isolated review outputs remain on hold until independent audit, verified restoration, shared dependency review and separate owner release.",
+    "delete_candidates": [],
+    "inventory_modified": false,
+    "deleted_bytes": 0,
+    "logical_git_blob_delta_excluding_this_receipt": 1025788,
+    "workspace_observation": "About 3.6 GiB directory allocation including caches and review clones during validation. No physical APFS delta or reclaimed capacity inferred. Reserve 5 GiB plus history and toolchains for isolated replay."
+  },
+  "changed_paths": [
+    "golden-gate/BUILD-GUIDE.md",
+    "golden-gate/BUILD-GUIDE.ro.md",
+    "golden-gate/TECHNICAL-INDEX.md",
+    "golden-gate/TECHNICAL-INDEX.ro.md",
+    "golden-gate/governance/ISSUES.json",
+    "golden-gate/governance/ISSUES.md",
+    "golden-gate/governance/ISSUES.ro.md",
+    "golden-gate/governance/PUBLICATION-STATE.json",
+    "golden-gate/governance/receipts/GG-INSTALLER-E2-20261220-R1.json",
+    "golden-gate/installer/CHRONOLOGY.md",
+    "golden-gate/installer/CHRONOLOGY.ro.md",
+    "golden-gate/installer/README.md",
+    "golden-gate/installer/README.ro.md",
+    "golden-gate/installer/e2-source/BUILD.md",
+    "golden-gate/installer/e2-source/BUILD.ro.md",
+    "golden-gate/installer/e2-source/EVIDENCE.json",
+    "golden-gate/installer/e2-source/ORDER.json",
+    "golden-gate/installer/e2-source/STATUS.md",
+    "golden-gate/installer/e2-source/STATUS.ro.md",
+    "golden-gate/installer/e2-source/sources/r41-to-e2.patch",
+    "golden-gate/installer/e2-source/tests/offline_http.py",
+    "golden-gate/installer/e2-source/tests/ownership_test.go",
+    "golden-gate/patch-registry/PATCHES.json",
+    "golden-gate/patch-registry/PATCHES.md",
+    "golden-gate/patch-registry/PATCHES.ro.md",
+    "golden-gate/source-closure/ACTIVE-BASELINES.json",
+    "golden-gate/source-closure/ACTIVE-BASELINES.md",
+    "golden-gate/source-closure/ACTIVE-BASELINES.ro.md",
+    "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.md",
+    "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.ro.md",
+    "golden-gate/source-closure/README.md",
+    "golden-gate/source-closure/README.ro.md",
+    "golden-gate/source-closure/SOURCE-CLOSURE.json"
+  ],
+  "path_identities_excluding_self": {
+    "golden-gate/BUILD-GUIDE.md": {
+      "bytes": 4903,
+      "sha256": "84834c39f10b6e0a5189be5b9d3ebe930d8255488d2d66412fd6c08800783dbc",
+      "git_blob": "53f44510ccea159d60176165f1cb39d0e3efac55"
+    },
+    "golden-gate/BUILD-GUIDE.ro.md": {
+      "bytes": 5351,
+      "sha256": "7f771b03b5d98b452052cc8652c461b3914e21516e93db09dec14faa1a7ab9dd",
+      "git_blob": "4c959f45acec55b156c02528c5ac207a205ac19c"
+    },
+    "golden-gate/TECHNICAL-INDEX.md": {
+      "bytes": 8334,
+      "sha256": "eb1c2e17fd0a7af6dc9c5cb0f6d0a8a57092a2a0c9234cc6e3c66f4a59611cc8",
+      "git_blob": "6f4c8cd754b765377579662af37ca8b46562372f"
+    },
+    "golden-gate/TECHNICAL-INDEX.ro.md": {
+      "bytes": 8779,
+      "sha256": "ee0d7a0e638775f9ea7a856021040d54c4f18509838eeefc1534c46815903ec8",
+      "git_blob": "c71f81d199d21854a84d0e2c22435d56055c652b"
+    },
+    "golden-gate/governance/ISSUES.json": {
+      "bytes": 97774,
+      "sha256": "e441f0f5c9712b0831367c01d8af2383688385175849978e606c544e81836d0b",
+      "git_blob": "14b898efeb0d545f78985d8e535437b81b42c6c1"
+    },
+    "golden-gate/governance/ISSUES.md": {
+      "bytes": 33222,
+      "sha256": "abe799787418f9fe55dabe09e15ae7c46b97bb04c35abbe5d21c67db42101470",
+      "git_blob": "6f1187061bc1e27ce37f09dffae6dc60eb88aeeb"
+    },
+    "golden-gate/governance/ISSUES.ro.md": {
+      "bytes": 33831,
+      "sha256": "21b7ee996f4f94592613f81b11cfe7ad7df34f0e6eb26536164aac342b1a03b6",
+      "git_blob": "24394c6232a4a1fb13699d2553a9b89168de6c59"
+    },
+    "golden-gate/governance/PUBLICATION-STATE.json": {
+      "bytes": 29766,
+      "sha256": "f92517a8114d2fef20e2383131b2aaad27eccb19494bd1ebc684222abfb5eeeb",
+      "git_blob": "c8222b7d3632ce704ae0c5ff934b459fcc33a263"
+    },
+    "golden-gate/installer/CHRONOLOGY.md": {
+      "bytes": 1062,
+      "sha256": "81ac8dba7171b4727f5aa7e0dc98c267f828fcc99990752a59c4996a9c8f5355",
+      "git_blob": "49966de18d3068b1a6f17b8fedfca626e5b8967f"
+    },
+    "golden-gate/installer/CHRONOLOGY.ro.md": {
+      "bytes": 1177,
+      "sha256": "8ee5e7c8c7e5453620916d6e501bef6f0ac666f922cb18f7ae249e193aa37ef7",
+      "git_blob": "785e956ca6ea6d1cd283f5831aca913bed1b3c5c"
+    },
+    "golden-gate/installer/README.md": {
+      "bytes": 7870,
+      "sha256": "965facf85d7a971c3033fdd9db6421e314687543f2f8fb5a843c63b996a53502",
+      "git_blob": "325732570c43413e9ba5656b7ea9acb0047b4377"
+    },
+    "golden-gate/installer/README.ro.md": {
+      "bytes": 8395,
+      "sha256": "7d82e5e774b4a771bf267acdc788e15c8c43071e01431c2bb6d70cfd0daca393",
+      "git_blob": "949af5d32fcceb2969ecd2dd52293ad45a48fffa"
+    },
+    "golden-gate/installer/e2-source/BUILD.md": {
+      "bytes": 7975,
+      "sha256": "c759753f71ca4d2ec28c9357a6cdd5455b28452bcb55defff92e25a266662f2a",
+      "git_blob": "aaa6795e57e5915ac90b7b31635f133fbe99aedc"
+    },
+    "golden-gate/installer/e2-source/BUILD.ro.md": {
+      "bytes": 8868,
+      "sha256": "200139962532024e7c4c6d5213bf51f6066928429e5026e765f4575c52602a15",
+      "git_blob": "2300e11f6d917d6ff2c36a0795e1afb65df176fc"
+    },
+    "golden-gate/installer/e2-source/EVIDENCE.json": {
+      "bytes": 19412,
+      "sha256": "9b15e428cd87eaf44e1b2c24c954c6104386aeea24c9f07d1f8724dbe6704e11",
+      "git_blob": "fac8a406b601047c683c23909870fe8f462376ae"
+    },
+    "golden-gate/installer/e2-source/ORDER.json": {
+      "bytes": 58902,
+      "sha256": "eee66df5ee7ab10ef471703f7d581fa83b6b36768e727c68a036e9b32903d935",
+      "git_blob": "9f28ae548f55d7aba0ab43d2061addde23b21e2a"
+    },
+    "golden-gate/installer/e2-source/STATUS.md": {
+      "bytes": 6272,
+      "sha256": "c2b30451c3614ced9536df8e58ed2f6fbf4293e931d60a1a97f1bcfc2d8b0917",
+      "git_blob": "91310cd8d3f556aa1c59d230c45fbcc96c239fde"
+    },
+    "golden-gate/installer/e2-source/STATUS.ro.md": {
+      "bytes": 6988,
+      "sha256": "0e4c09e9e6c10c8d88d5246cdce4259f5038b3040c65e68d0006e21370d03328",
+      "git_blob": "becee4d7c5f6aa14da955c962680879fd96ab1d2"
+    },
+    "golden-gate/installer/e2-source/sources/r41-to-e2.patch": {
+      "bytes": 902835,
+      "sha256": "63f7299b6df5b1ffa43c5033dd9f5d026b5128675828c7a8470f48366f7a27d8",
+      "git_blob": "a537552c7dca10e3e3c373e7e15d2e6307406a9d"
+    },
+    "golden-gate/installer/e2-source/tests/offline_http.py": {
+      "bytes": 1340,
+      "sha256": "1a155de6d9c5cf4aa6f9882ca5f5eda8eab0dc969b66370ba5f093f761343c9e",
+      "git_blob": "3b2f640557e77f88480fad27f056ea5aaafabcbe"
+    },
+    "golden-gate/installer/e2-source/tests/ownership_test.go": {
+      "bytes": 947,
+      "sha256": "327e45fc3527275b5cede3bc9827de08f071f787ffb7ab808352151b0ba566b4",
+      "git_blob": "0cf75ffb4d9757dd87add247d49df7e44eaacd92"
+    },
+    "golden-gate/patch-registry/PATCHES.json": {
+      "bytes": 40861,
+      "sha256": "929ae2578533df0bd64a7779ad52cdcde7dcc43a86b01a91b1741e5f1bfbd2d2",
+      "git_blob": "a0674137dc68d6b8ffe33817fedeac2fa5855da8"
+    },
+    "golden-gate/patch-registry/PATCHES.md": {
+      "bytes": 10945,
+      "sha256": "178d1fabce9742419161474aba6af716bdcab1bb336c3f3e8dde0ae63db35e0f",
+      "git_blob": "81f83a7a6c09fd13acf07dc8f4cd0739cb93fc8f"
+    },
+    "golden-gate/patch-registry/PATCHES.ro.md": {
+      "bytes": 11335,
+      "sha256": "0e0b1dec2200bb987c472aa2ccf6db750f00c372ee7b4c6a89c91c515dfb8b60",
+      "git_blob": "ac82a64d1acfb8dae50124838d73c89918460bf5"
+    },
+    "golden-gate/source-closure/ACTIVE-BASELINES.json": {
+      "bytes": 83533,
+      "sha256": "45fc4f766c3a8f40ec1f9f1ac26d73f1b6a6e749b2c830c51a16eb31ed91390d",
+      "git_blob": "8d558e8aeceb65c8b282edc240d65cb7fe702913"
+    },
+    "golden-gate/source-closure/ACTIVE-BASELINES.md": {
+      "bytes": 2854,
+      "sha256": "0c2cded1cbd16bf7c0c20a0bccdea668bb72d91fea9bde3d912eb04d7c1ce806",
+      "git_blob": "1fa6589bfb77aa70646787b625fef3a128a7b230"
+    },
+    "golden-gate/source-closure/ACTIVE-BASELINES.ro.md": {
+      "bytes": 3167,
+      "sha256": "a1cf62f8d98afb0c753c3b83f217849ab4d5ec08e9f933db41580ce18209a3f6",
+      "git_blob": "069b2f448784e69425df63f11888019843bcbae3"
+    },
+    "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.md": {
+      "bytes": 5197,
+      "sha256": "5a0dd93a4e127daae63e08be62ebe19ff0d06a4ec3e1733a53a69f18d197915c",
+      "git_blob": "376b36bdd453cae146f3b05d84e46540f809db71"
+    },
+    "golden-gate/source-closure/FUNCTIONAL-REPRODUCTION.ro.md": {
+      "bytes": 5537,
+      "sha256": "eb8305ca896204478e67c771c9c0055fe568282f7415ba7c17bd746c8fc0e090",
+      "git_blob": "c0812ad0bcf25f113a9d057cfcfbacf4b340ec0d"
+    },
+    "golden-gate/source-closure/README.md": {
+      "bytes": 23452,
+      "sha256": "4b97c1ed5387cc9fcd8a786cd73f8a7e5f18a2c0ea814f1180186b4b56475c25",
+      "git_blob": "e6dd9b80e24271d3fe721bfaeddf1afed64e6273"
+    },
+    "golden-gate/source-closure/README.ro.md": {
+      "bytes": 24391,
+      "sha256": "281e3b6f000da1afa0f71bc221c78d0b1b030f5c2d7f561487d44896bca70970",
+      "git_blob": "4cccfe94fdf7b470456e1027aca9325557f9a7c6"
+    },
+    "golden-gate/source-closure/SOURCE-CLOSURE.json": {
+      "bytes": 129983,
+      "sha256": "a68d99df26f408c2acea37b2f6def8237737776e325113445befabc36e3cc175",
+      "git_blob": "81eb5d74246550c7bb4dcd6e2fb6a7ec12d9ba1f"
+    }
+  },
+  "identity_rule": "Use the containing commit and its tree for final Git identifiers. The receipt digest is supplied separately to avoid self-reference."
+}

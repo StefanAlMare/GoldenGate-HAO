@@ -1,5 +1,9 @@
 # Golden Gate — cum construiești sursele, pas cu pas
 
+[Installer E2 · De la USB virtual la desktop](installer/e2-source/STATUS.ro.md) · [Compilare, testare și revenire](installer/e2-source/BUILD.ro.md) · [Cronologie](installer/CHRONOLOGY.ro.md) · [Dovezi](installer/e2-source/EVIDENCE.json)
+
+Exclusiv VM. Au fost necesare OpenCore separat și o repornire. Eliberarea dispozitivelor a eșuat la două verificări simulate de siguranță.
+
 [MBP9,1 S24 · SATA intern](build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](build-e/s23-source/BUILD.ro.md)
 
 S24 · Sursa L17 a fost reprodusă. Biblioteca Wi-Fi x86_64 coincide octet cu octet. SDK 26.5 nu poate compila întregul L17, iar r5k compilat local diferă de exemplarul raportat.
@@ -42,7 +46,7 @@ Dacă lipsește o unealtă, oprește-te și instaleaz-o pe gazda de dezvoltare. 
 | E/S3, K1g | L1, adaptor și Kepler; S3 acceptat delimitat, K1g neacceptat | [S3/K1g](build-e/s3-k1g-source/BUILD.ro.md) |
 | E/S4 | L2 și adaptor candidat; neinstalat | [S4](build-e/s4-source/BUILD.ro.md) |
 | Core 2 | R6H / C2-L6 / K1k | [R6H](core2/r6h-source/BUILD.ro.md) |
-| Installer / Update | Contracte și prototipuri; fără installer universal sau OTA calificat | [Installer](installer/README.ro.md) · [Arhitectură](governance/ARCHITECTURE.ro.md) |
+| Installer / Update | Reconstrucția surselor E2 și instalare virtuală. Update și OTA rămân necalificate. | [Installer](installer/README.ro.md) · [Arhitectură](governance/ARCHITECTURE.ro.md) |
 
 ## 3. Verifică sursele, apoi compilează
 

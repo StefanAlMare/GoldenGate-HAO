@@ -992,6 +992,31 @@
       ],
       "automatic_activation": false,
       "deployable": false
+    },
+    "installer_e2": {
+      "ref": "../installer/e2-source/EVIDENCE.json",
+      "source": "PASS_REDACTED_TREE",
+      "vm": "REPORTED_E7_RUN_13_ALPHA_914_ONLY",
+      "physical": "NOT_EXECUTED",
+      "deployable": false,
+      "automatic_activation": false,
+      "order": [
+        {
+          "path": "../r4.1-source/sources/hao-63b057bd-installer-r4.1.patch",
+          "bytes": 256156,
+          "sha256": "7005288f89b3fcd47f292231ac7ea959d37a13669b4032b5a05bd37733410827",
+          "result": "95f9126922ea8f8eac63269449c82ca0bc9998eb"
+        },
+        {
+          "path": "sources/r41-to-e2.patch",
+          "bytes": 902835,
+          "sha256": "63f7299b6df5b1ffa43c5033dd9f5d026b5128675828c7a8470f48366f7a27d8",
+          "result": "ea43e597eaa0cc6b300e3aac1e413889e11f2b60"
+        }
+      ],
+      "relative_to": "installer/e2-source",
+      "history": "../installer/e2-source/ORDER.json",
+      "active_platform_patches_added": 0
     }
   },
   "current_functional_baseline_index": "../source-closure/ACTIVE-BASELINES.json"

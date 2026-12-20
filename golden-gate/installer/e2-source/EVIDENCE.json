@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "id": "GG-INSTALLER-E2-20261220-R1",
+  "as_of": "2026-12-20",
+  "publication_base": "596d08a98fe5fcdda1512d7674e7e47050a7e3bd",
+  "workstream": "Installer USB & Update",
+  "source_closure_complete": false,
+  "deployable": false,
+  "automatic_activation": false,
+  "intake": {
+    "files": [
+      {
+        "name": "GG-INSTALLER-E2-20261220.zip",
+        "bytes": 2656072,
+        "sha256": "4a4df96af532af6410599f2450e7c5d4f349f0391420176e503b185dbe7d81d1"
+      },
+      {
+        "name": "GG-INSTALLER-HANDOVER-E2-R1.md",
+        "bytes": 13379,
+        "sha256": "ec9ddc171ac04921d33a6cf634620a8e18f204738478e54f278268773893f608"
+      },
+      {
+        "name": "GG-INSTALLER-HANDOVER-E2-ANEXE.md",
+        "bytes": 45762,
+        "sha256": "ee4386691f4f1950a85697ba3785fb442f9f2447b45d4efb1dbb382d35582230"
+      },
+      {
+        "name": "GG-INSTALLER-REGISTRY-R4.json",
+        "bytes": 196847,
+        "sha256": "19e13ae5e12d436d303ba9f4bc7773c0d882a01eef77c5804d2d602352715a9b"
+      }
+    ],
+    "zip_files_crc": 176,
+    "manifest_rows_verified": 175,
+    "empty_uncommitted_diff": true,
+    "sha256": {
+      "SHA256SUMS": "8121614f0199977ca367d656dd8ed68507cc8434142100d08eb3bc270578630f",
+      "commits.tsv": "1831ed3c8d2a1f57665ebb55aa2d171133c23f8909c87cefaf1083be1c1002d0",
+      "gg-installer-e2.bundle": "dfc40fdb68afddd1dc03b3186812ca6f51a82060a5235cd3611f245749fc1093",
+      "uncommitted.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "original": {
+    "url": "https://github.com/lythka/hao",
+    "license": "MIT",
+    "commit": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+    "tree": "0933c16d8d12fea59da67b2afe56c21c2c76a037"
+  },
+  "private_reconstruction": {
+    "bundle": "PASS, verified prerequisite and fsck",
+    "ordered_patches": "PASS, 43 + 125 in independent index on original HAO",
+    "matching_export_trees": 168,
+    "workspace_commits_matched_in_order": 168,
+    "work_vs_export": "Different Git IDs. Overlay paths differ in 72 intermediate trees at positions 6 through 77. Final trees match.",
+    "order": "ORDER.json",
+    "checkpoints": {
+      "R4.1": {
+        "position": 4,
+        "series": "base",
+        "number": 4,
+        "workspace_commit": "ec8c9ba00b99f5828738400662aa7e24aa9338d1",
+        "workspace_tree": "95f9126922ea8f8eac63269449c82ca0bc9998eb",
+        "export_commit": "cfdd5b1c4b77d6501c043222c4c6889d1c51fb4c",
+        "replayed_tree": "95f9126922ea8f8eac63269449c82ca0bc9998eb"
+      },
+      "D": {
+        "position": 36,
+        "series": "base",
+        "number": 36,
+        "workspace_commit": "c12687cf732fc734e5d91c8474bf704cfaeaef6d",
+        "workspace_tree": "1557f13a1c3bb529761224020418a398836fdd6f",
+        "export_commit": "f245e21462c00630db31abb1a198986eae05b715",
+        "replayed_tree": "4a60d9e7501dc1b7a9ad714ac3299bc7d6dc488d"
+      },
+      "e-r1-end": {
+        "position": 43,
+        "series": "base",
+        "number": 43,
+        "workspace_commit": "8aa00b06713592e999a926a54591a291c923bd5e",
+        "workspace_tree": "868a025abfb06621d7741b68206f4018bd424f9c",
+        "export_commit": "d3735c7618852090861ee0aee4cc633ccf6faaf2",
+        "replayed_tree": "068b7df33b5eb0fa94ffba2a34988a422dd9e1e9"
+      },
+      "hao_app_source": {
+        "position": 165,
+        "series": "new",
+        "number": 122,
+        "workspace_commit": "34f9451420ceebbf341fb22bda6b51d8ae492969",
+        "workspace_tree": "a94a282b20d77c947eacf9800e4b787bdfc7725d",
+        "export_commit": "4a5eb1c50b3fea4100505ae7bb3322626eeae1e6",
+        "replayed_tree": "a94a282b20d77c947eacf9800e4b787bdfc7725d"
+      },
+      "alpha.914_release": {
+        "position": 167,
+        "series": "new",
+        "number": 124,
+        "workspace_commit": "e307214a44faa0d6575bcc9ac2f24fca4e9beb5f",
+        "workspace_tree": "6477625e354b3d998b77d4f2bd82d527b74b0267",
+        "export_commit": "e6de45d66035a634e197b7a171ae50b900f98ab8",
+        "replayed_tree": "6477625e354b3d998b77d4f2bd82d527b74b0267"
+      },
+      "ISS-126": {
+        "position": 168,
+        "series": "new",
+        "number": 125,
+        "workspace_commit": "51c4b6e5bee1a539145779871ed6b3500f888ccb",
+        "workspace_tree": "6b5ce6ebd9c278f2943f8cfd03959a87e0a913b9",
+        "export_commit": "03f5ec985e99dc3145ee04d7a8ca400b6fb36f0d",
+        "replayed_tree": "6b5ce6ebd9c278f2943f8cfd03959a87e0a913b9"
+      }
+    }
+  },
+  "public_reconstruction": {
+    "status": "PASS_REDACTED_SOURCE_ONLY",
+    "order": [
+      {
+        "path": "../r4.1-source/sources/hao-63b057bd-installer-r4.1.patch",
+        "bytes": 256156,
+        "sha256": "7005288f89b3fcd47f292231ac7ea959d37a13669b4032b5a05bd37733410827",
+        "result": "95f9126922ea8f8eac63269449c82ca0bc9998eb"
+      },
+      {
+        "path": "sources/r41-to-e2.patch",
+        "bytes": 902835,
+        "sha256": "63f7299b6df5b1ffa43c5033dd9f5d026b5128675828c7a8470f48366f7a27d8",
+        "result": "ea43e597eaa0cc6b300e3aac1e413889e11f2b60"
+      }
+    ],
+    "changed_paths_no_rename_detection": 243,
+    "test_paths": 100,
+    "excluded_paths_count": 49,
+    "reviewed_substitutions": [
+      "cmd/hao-app/target_test.go",
+      "cmd/hao-app/temp_test.go",
+      "core/artifact/rowstore.go",
+      "core/producer/ops.go",
+      "disk/scratch/scratch_test.go",
+      "internal/register/stamps_gen.go",
+      "plan/assemble/destination_test.go",
+      "plan/dest/transaction_test.go",
+      "plan/installplan/plan_test.go",
+      "plan/job/job.go",
+      "plan/place/place_test.go",
+      "plan/place/rows.go",
+      "plan/target/consent_test.go",
+      "release/lock.py",
+      "release/tests/test_lock.py"
+    ],
+    "exclusions": [
+      "Local overlays, release waivers, image and build pins, input rows, private profile and inventory",
+      "Host harness, device comparison wrapper, EFI capture helper and local release reproduction records",
+      "Key cache, identity carrier, runtime hooks and unchanged external source copies"
+    ],
+    "producer_stamps": "Regenerated from the projected tree with internal/genstamp. Rechecked byte for byte.",
+    "rollback": "Reverse E2 to R4.1. Reverse the four individual R4.1 messages newest first to HAO. Both tree IDs verified.",
+    "scope": "Only use a fresh source index. The patch also retires obsolete recipe source paths inside that disposable index."
+  },
+  "dependencies": [
+    {
+      "ref": "b36abba1",
+      "commit": "b36abba19ce8494ae0e3e036df23b960ed61e56c",
+      "constants_blob": "a40e8d7c42cda25fc436fa77a0066fef3e9c0ab4",
+      "source": "https://github.com/dortania/OpenCore-Legacy-Patcher/blob/b36abba19ce8494ae0e3e036df23b960ed61e56c/opencore_legacy_patcher/constants.py",
+      "psp": "2.0.9",
+      "release": "https://github.com/dortania/PatcherSupportPkg/releases/tag/2.0.9",
+      "release_metadata_universal_binaries_digest": "sha256:daf61d26539b074c8e0478b564b964eca76d580f685ec0bb5e14ed6ed1b28897"
+    },
+    {
+      "ref": "410815b2",
+      "commit": "410815b2efe6a3301652bc8b741b60dd5e09f387",
+      "constants_blob": "eec5894ad6c33536a67473bcd25384b2124ce79c",
+      "source": "https://github.com/dortania/OpenCore-Legacy-Patcher/blob/410815b2efe6a3301652bc8b741b60dd5e09f387/opencore_legacy_patcher/constants.py",
+      "psp": "2.0.10",
+      "release": "https://github.com/dortania/PatcherSupportPkg/releases/tag/2.0.10",
+      "release_metadata_universal_binaries_digest": "sha256:cef51169fc22f3311227f06513edec87b78f5616c07bb84ca94a74639f585f16"
+    },
+    {
+      "ref": "3.0.0-rc.5",
+      "commit": "e2107e05d9ce574e9ac3fd8b223e20a2edb7ba53",
+      "constants_blob": "520d4181987f1ce9c33d8e8bdfb160ea96ac8bdd",
+      "source": "https://github.com/dortania/OpenCore-Legacy-Patcher/blob/e2107e05d9ce574e9ac3fd8b223e20a2edb7ba53/opencore_legacy_patcher/constants.py",
+      "psp": "2.0.5",
+      "release": "https://github.com/dortania/PatcherSupportPkg/releases/tag/2.0.5",
+      "release_metadata_universal_binaries_digest": "sha256:1c290781bc726759ff37a110ffcb7182a6c6fd3d8ebce112d134d482c8de52a3"
+    }
+  ],
+  "oclp_scope": "Verified official constants and PSP release metadata only. HAO fd83bda09 is a derived integration reference with target.patch. It cannot certify original OCLP or the PSP used in this VM.",
+  "cut": {
+    "golden_build": "26B131",
+    "donor_build": "25G342",
+    "oclp": "fd83bda09",
+    "hao_patcher": "e307214a44faa0d6575bcc9ac2f24fca4e9beb5f",
+    "unsigned": true,
+    "hao_runtime": "7332c3b873320dc99e4e42ffeaf727eb9ae24c9c",
+    "assembly": "vm-qual-26B131",
+    "target": "generic",
+    "version": "v0.0.1-alpha.914",
+    "verified_tar_members": {
+      "hao_runtime": "d02609bc70f1cf6de260209f2d8542bc164cb3ca02b4d75dc014cb7f4b4d9615",
+      "hao_app": "54626d703295e2b6319f88cbad5f41fac8cbf31f0e289d7c4e15d6435dee9b1a",
+      "aot_worker": "7ef7959f0c279eee7a0c0ddf8502e7a2c081e6b2d922da4c94156c3a3deb25a5"
+    }
+  },
+  "retained_artifacts": {
+    "cut": {
+      "hao": "d87f4141761026b6d80e1935a20a57901ab1668ad513678909cdd34299da5d8f",
+      "hao-v0.0.1-alpha.914.tar": "f033beeebe09534975cab233d9d133f34a20d45f27f1a1df20c99106c93e5098",
+      "ipxe-v2.0.0-source.tar": "9a8f85ac8a9da3e9e354150f0af6b21d813855c02218310d38a7e63aaccdf353",
+      "release.json": "753840a209bc5c3931d14c1506ebf867bc6126c111cf1049e370b636d4cab61c"
+    },
+    "report_image": "014891230e7cb4d91ea28a4d3df0484a94bf167834982718a6b69878b2c0292d",
+    "retained_image": "014891230e7cb4d91ea28a4d3df0484a94bf167834982718a6b69878b2c0292d",
+    "bytes": 64000000000,
+    "reported_seconds": 1812,
+    "reported_rc": 0
+  },
+  "cut_limit": "Four files and three packaged members hashed locally. No signed source-to-binary attestation. No image creation, mount, boot or installation repeated.",
+  "reported_vm": {
+    "date": "2026-12-19",
+    "trial": "E7 run-13",
+    "scope": "Unsigned local alpha.914, empty whole virtual disk only",
+    "route": [
+      "virtual USB",
+      "OpenCore",
+      "media Recovery",
+      "Golden Gate button",
+      "26B131 installed",
+      "separate OpenCore, empty target ESP",
+      "Setup Assistant stalled",
+      "manual restart",
+      "login and desktop",
+      "stock Tahoe 26.7.3 disk Recovery",
+      "login"
+    ],
+    "disk_reinstall": "Tahoe",
+    "unqualified": [
+      "physical USB",
+      "MBP9,1",
+      "Core2",
+      "partition",
+      "APFSVolumeTarget",
+      "Update",
+      "Upgrade",
+      "OTA",
+      "independent Golden Recovery",
+      "next release"
+    ]
+  },
+  "tests": {
+    "environment": "macOS Intel, Go 1.27.4, Python 3.14, offline module cache. Unprivileged.",
+    "both_trees": [
+      "export",
+      "projection"
+    ],
+    "local_hao_app_sha256": {
+      "export": {
+        "darwin/amd64": "b2aeda8b0cf0090c8869eb201e6170ed3ebce98d177c199a4bf7b479d39ed120",
+        "darwin/arm64": "b00127c2d6a9e8ae43aa6b27de4bd4ded20654f57527f7cc6adabf4e37fbd47b"
+      },
+      "projection": {
+        "darwin/amd64": "eab57a79c94e0ba1d21a91e5fb0df76eb0d1a85c0cb74c94af31d20aaaf053a3",
+        "darwin/arm64": "487f8799ad7ef47e508d33dcaece14996f1593ace16e83760045298584a87aae"
+      }
+    },
+    "go_top_level_pass": 57,
+    "go_cases": {
+      "cmd/hao-app": [
+        "TestTemporaryFilesGoInTheHaoFolder",
+        "TestTheConsentScreenShowsTheTransactionAndReadsTheName",
+        "TestTheInstallationPlanIsMadeAndReconfirmed"
+      ],
+      "disk/scratch": [
+        "TestARAMDiskInUseIsNotForced",
+        "TestARAMDiskIsMadeMountedPrivateAndLetGoOf",
+        "TestARAMDiskThatCannotBeMadeIsARefusal",
+        "TestCloseGoesOnAfterACancel",
+        "TestOnlyASizeInWholeMiBIsAsked",
+        "TestRootsWorkNamesNoFolderOfTheMacsOwnDisk",
+        "TestTheMountpointIsMadeOnlyWhereNobodyElseCanChangeIt"
+      ],
+      "disk/usb": [
+        "TestABigFileIsReadAgainOnlyWhenItChanged"
+      ],
+      "plan/assemble": [
+        "TestACrashedDittoCopiesAgainFromNothing",
+        "TestTheInstallNamesTheKitsPrebuiltCryptexes",
+        "TestTheStickAndTheInstallNameThePrebuiltCryptexesAlike"
+      ],
+      "plan/dest": [
+        "TestADataVolumeOfAnotherGroupIsNotTaken",
+        "TestADestinationThatChangesBeforeTheFinishIsNotWritten",
+        "TestAFinishRunAgainSkipsWhatIsDone",
+        "TestAPrebootReplacedUnderTheTransactionStopsBeforeAnyWrite",
+        "TestAnAttachedGroupIsNeverErasedNorItsDataRemoved",
+        "TestAuthorizationsAreComplete",
+        "TestConsentFitsOnlyItsTransaction",
+        "TestDuplicateNamesAndReversedOrderDoNotChooseTheVolume",
+        "TestFinishErrorsArePropagatedAndNeverPass",
+        "TestFinishJournalIsNeverALink",
+        "TestFinishJournalRecordsEveryCommandBeforeAndAfter",
+        "TestIncompleteOrAmbiguousGroupsAreRefused",
+        "TestInterruptedIsTheCommandThatNeverEnded",
+        "TestRecheckWithoutAContainerUUID",
+        "TestSeveralContainersOnOneDisk",
+        "TestSharedVolumesAreWrittenOnlyInsideTheGroupsFolder",
+        "TestStartupSelectionIsOptionalAndAuthorized",
+        "TestTheBindingIsTheTransactionManifest",
+        "TestTheGuardRefusesWhatWasNotAuthorized",
+        "TestTheKitsKmutilLinksOnlyInsideTheDestination",
+        "TestTheLenientGuardFollowsTheAssembly",
+        "TestTransactionDigestSeparatesPlanAndDestination",
+        "TestTransactionValidate",
+        "TestTwoGroupsInOneContainerFinishOnlyTheAuthorizedGroup"
+      ],
+      "plan/installplan": [
+        "TestAWellFormedPlanIsNotAcceptedByItsShape",
+        "TestRecoveryReconfirmsTheHardwareAndTheSelection",
+        "TestTheMacBookPro91PlanIsAccepted",
+        "TestTheP5QIsSelectedFromItsRealHardwareAndRefusedForItsProcessor",
+        "TestTheTechnicalDigestIsApartFromTheTransaction"
+      ],
+      "plan/sys": [
+        "TestOnDriveCountsThePrebuiltCryptexes",
+        "TestPlanSpace"
+      ],
+      "plan/target": [
+        "TestADryRunShowsThePlanAndTWithoutConsent",
+        "TestCheckStickChangedDriveStops",
+        "TestCheckStickKeepsAnEarlierTrace",
+        "TestCheckStickNeverWritesOffTheDrive",
+        "TestCheckStickSaysHowFarItIs",
+        "TestCheckStickWritesNothingBeforeTheVerdict",
+        "TestPreWriteNeedsConsentToThisTransaction",
+        "TestTechnicalDigestIsTheInputsOnly",
+        "TestTheConsentScreenTakesTheOwnersNameForThisT"
+      ],
+      "producers/cryptex/seal": [
+        "TestPrebuildRefusals",
+        "TestPrebuiltCryptexesThatDoNotMatchAreBuiltAgain",
+        "TestTheInstallCopiesThePrebuiltCryptexes"
+      ]
+    },
+    "go_vet_packages_pass": [
+      "cmd/hao-app",
+      "disk/scratch",
+      "disk/usb",
+      "plan/assemble",
+      "plan/dest",
+      "plan/installplan",
+      "plan/sys",
+      "plan/target",
+      "producers/cryptex/seal"
+    ],
+    "python_compare": 15,
+    "python_license": 4,
+    "release_test_native": {
+      "pass_count": 3,
+      "errors": 7,
+      "reason": "Socket bind unavailable"
+    },
+    "release_test_memory_transport": "10/10 with original HTTP handler, no socket. No end-to-end network result.",
+    "historical_on": [
+      "HAO original",
+      "E2 export",
+      "public projection"
+    ],
+    "historical": {
+      "TestSignAsPythonDoes": "FAIL, 0 vs 18000 extra bytes and strict trust error",
+      "TestRealKitRecords": "FAIL, all three cases missing release/kit.py",
+      "region_ships_for_the_9_2": "SKIP without store. FAIL on an empty synthetic store, expected one harvested file and found none. Real artifact store untested."
+    },
+    "private_img_py": {
+      "sha256": "376dcf7dd2730fdebce044760931b3d0ce74e21cc11e1d5b42bb159a26e1e438",
+      "mock_only": "8/8 in-memory checks, no device process. Private utility absent from E2. Persistent map does not prove same-run ownership."
+    },
+    "TestCloseRequiresLiveOwnership": "FAIL both cases on both trees. A substituted mount produced simulated unmount and detach requests. Failed initial image check also requested detach.",
+    "supplemental": {
+      "offline_http.py": {
+        "bytes": 1340,
+        "sha256": "1a155de6d9c5cf4aa6f9882ca5f5eda8eab0dc969b66370ba5f093f761343c9e"
+      },
+      "ownership_test.go": {
+        "bytes": 947,
+        "sha256": "327e45fc3527275b5cede3bc9827de08f071f787ffb7ab808352151b0ba566b4"
+      }
+    }
+  },
+  "issues": {
+    "GG-INST-ISS-027": {
+      "status": "HISTORICAL_SCOPED",
+      "scope": "Two alpha.906 builds were compared semantically. No repeatability claim for alpha.914 or byte equality."
+    },
+    "GG-INST-ISS-042": {
+      "status": "OPEN",
+      "scope": "Private intermediate D Boot KC. Rebuild and verify from the actual candidate, with matched bindings."
+    },
+    "GG-INST-ISS-107": {
+      "status": "PARTIAL",
+      "scope": "0077 creates and reconfirms the installation plan. Enforce it at every write entry, bind its digest into the live transaction and reject changed hardware or selections."
+    },
+    "GG-INST-ISS-118": {
+      "status": "INCIDENT_OPEN",
+      "scope": "R1 corrects the earlier refusal account. Real System, Data and Preboot volumes were unmounted. Later USB timeouts lack causal attribution. Private guard tested separately. The exported scratch cleanup failed both safety cases."
+    },
+    "GG-INST-ISS-121": {
+      "status": "SOURCE_TESTED",
+      "scope": "Manifest and filesystem metadata can avoid repeat reads at 64 MiB and above. This cannot attest to media health. Require an independent full read."
+    },
+    "GG-INST-ISS-123": {
+      "status": "OPEN",
+      "scope": "Only generic and mbp92 targets. Missing a validated MBP9,1 definition, dual GPU and GMUX evidence."
+    },
+    "GG-INST-ISS-125": {
+      "status": "SOURCE_TESTED_VM_REPORTED",
+      "scope": "Retry a crashed ditto on a fresh destination only. Overlays stop. Fault test passed. The .914 cut includes the recorded app pin."
+    },
+    "GG-INST-ISS-126": {
+      "status": "AFTER_914",
+      "scope": "Progress for post-image checks only in the later sources. A new cut must qualify independently."
+    },
+    "GG-INST-ISS-127": {
+      "status": "OPEN",
+      "scope": "USB boot priority returned to Recovery. Explain which medium to remove and how to select the next boot."
+    },
+    "GG-INST-ISS-128": {
+      "status": "OPEN",
+      "scope": "Target ESP empty. State the separate OpenCore requirement at completion."
+    },
+    "GG-INST-ISS-129": {
+      "status": "OPEN",
+      "scope": "Stock disk Recovery reinstalls Tahoe. Independent Golden recovery and a verified return path are missing."
+    },
+    "GG-INST-ISS-130": {
+      "status": "OPEN",
+      "scope": "Widget permission prompt and setup-account password request reported. Application launch denials also recorded. No common cause established."
+    },
+    "GG-INST-ISS-131": {
+      "status": "OPEN",
+      "scope": "Setup stalled at Liquid Glass. Restart reached login. Reproduce on a disposable copy before attributing cause."
+    },
+    "GG-INST-ISS-132": {
+      "status": "OPEN",
+      "scope": "Picker keyboard input missed once. Check focus separately from input delivery."
+    }
+  },
+  "missing": [
+    "Live ownership checks before each cleanup and negative cases passing",
+    "Enforced hardware plan at install, dynamic Boot KC and common cache producer with S4 comparison",
+    "Original OCLP and PSP evidence for the actual build, private runtime and exact input locks, reproducible artifact store, independent replay and recovery proof",
+    "New image and own machine evidence for any subsequent release or target"
+  ]
+}

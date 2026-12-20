@@ -1,5 +1,9 @@
 # Golden Gate — living issue register
 
+[Installer E2 · Virtual USB to desktop](../installer/e2-source/STATUS.md) · [Build, test and recover](../installer/e2-source/BUILD.md) · [Timeline](../installer/CHRONOLOGY.md) · [Evidence](../installer/e2-source/EVIDENCE.json)
+
+Installer keeps its own `GG-INST-ISS-` IDs. Follow 027, 042, 107, 118, 121, 123 and 125–132 in the linked register. The main sequence is unchanged.
+
 [MBP9,1 S24 · internal SATA](../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../build-e/s23-source/BUILD.md)
 
 **20 December 2026.** [MBP9,1 changes](../build-e/s23-source/README.md#issues) · 86 platform issues. The owner closed ISS-066 after their own EFI change. There was no independent EFI readback. ISS-085 remains open. The common register has 87 entries with 34 scoped resolutions.

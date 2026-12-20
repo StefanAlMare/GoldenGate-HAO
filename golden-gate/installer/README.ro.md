@@ -1,6 +1,10 @@
 # Installer universal Intel — direcția proiectului
 
-**R4.1-D/R3.** PASS VM delimitat pentru build-image. USB autonom și calificarea fizică rămân neexecutate. [Stare și dovezi](r4.1-d-vm/STATUS.ro.md).
+[Installer E2 · De la USB virtual la desktop](e2-source/STATUS.ro.md) · [Compilare, testare și revenire](e2-source/BUILD.ro.md) · [Cronologie](CHRONOLOGY.ro.md) · [Dovezi](e2-source/EVIDENCE.json)
+
+**E7 run-13 · alpha.914** — Exclusiv VM. Au fost necesare OpenCore separat și o repornire. Eliberarea dispozitivelor a eșuat la două verificări simulate de siguranță.
+
+Etapă anterioară · **R4.1-D/R3.** PASS VM delimitat pentru build-image. USB autonom și calificarea fizică rămân neexecutate. [Stare și dovezi](r4.1-d-vm/STATUS.ro.md).
 
 > **Regulă canonică obligatorie — 14.12.2026:** [GG-ARCH-COMUN-3.0-R2](../governance/ARCHITECTURE.ro.md#gg-arch-comun-3-0-r2) și [GG-GOV-INSTALLER-USB-R1](../governance/PUBLICATION-POLICY.ro.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy este direcție activă sub proiectantul șef, fără Work/Codex. Instalarea directă cu imagine utilizabilă, inclusiv neaccelerată, precedă cercetarea MetalPluginName. R2 înlocuiește R1; GG-ARCH-2.3, E0 și GG-PUB-1.0 rămân obligatorii.
 
@@ -17,7 +21,7 @@ Obiectivul este **un singur ciclu de instalare, actualizare și reparare bazat p
 |---|---|---|
 | Detectare hardware | Identifică instrucțiunile CPU, topologia GPU, stocarea, rețeaua și driverele; selectează intrările autorizate compatibile | Catalog și dovezi; calificare generală deschisă |
 | Rețete comune | Ordine deterministă a dependențelor și motor HAO reutilizabil, cu profiluri EFI autorizate separat | Reparații R4 delimitate fizic; inventarul nu este instalabil |
-| USB bootabil | Recuperare Intel independentă, asamblare directă offline pe disc sau grup de volume APFS | Strategia constructorului existent; destinație în container comun în proiectare |
+| USB bootabil | Recuperare Intel independentă, asamblare directă offline pe disc sau grup de volume APFS | E2 a ajuns la desktop pe un disc virtual întreg gol. Containerele partajate și USB-ul fizic rămân deschise. |
 | Coexistență Tahoe | Grup System/Data Golden Gate separat în containerul autorizat existent; protejează Tahoe și auxiliarele comune | Necalificată fizic |
 | Verificare și recuperare | Validare înaintea primei porniri normale; păstrează System/Data/Preboot recuperabile și recuperare independentă | Referințe R4 delimitate; recuperare integrală deschisă |
 | Actualizare HAO | Descoperă versiunile reale, reconciliază rețetele și dependențele; regenerează doar artefactele afectate | Actualizare runtime R3 delimitată; recuperare completă deschisă |
@@ -33,6 +37,8 @@ Integrările FAT/exFAT și macFUSE/NTFS trebuie exprimate prin rețete versionat
 Criteriile de acceptanță sunt în [foaia de parcurs canonică](../governance/ROADMAP.ro.md). Un desktop funcțional nu înlocuiește proba unei instalări curate, recuperării independente ori actualizării native macOS.
 
 ## Milestone fizic: destinație la nivel de partiție
+
+Rezultatul anterior Core 2 folosește o rută diferită și nu califică instalarea E2 pe partiție.
 
 **Un disc. Un OpenCore. Mai multe sisteme de operare.** Golden Gate a fost instalat exclusiv pe fosta partiție Backup, în containerul APFS propriu, lângă macOS Tahoe existent pe același disc fizic. Verificările R3 raportează conservarea celorlalte partiții; proprietarul confirmă mediul de pornire OpenCore comun. Nu este o restaurare a întregului disc. Un grup de volume separat într-un container APFS existent rămâne o destinație distinctă, necalificată încă.
 

@@ -1,6 +1,10 @@
 # Universal Intel installer — project direction
 
-**R4.1-D/R3.** Scoped VM PASS for build-image. Autonomous USB and physical qualification were not executed. [Status and evidence](r4.1-d-vm/STATUS.md).
+[Installer E2 · Virtual USB to desktop](e2-source/STATUS.md) · [Build, test and recover](e2-source/BUILD.md) · [Timeline](CHRONOLOGY.md) · [Evidence](e2-source/EVIDENCE.json)
+
+**E7 run-13 · alpha.914** — VM only. Separate OpenCore and a restart were required. Device cleanup failed two simulated safety checks.
+
+Earlier checkpoint · **R4.1-D/R3.** Scoped VM PASS for build-image. Autonomous USB and physical qualification were not executed. [Status and evidence](r4.1-d-vm/STATUS.md).
 
 > **Binding canonical rule — 2026-12-14:** [GG-ARCH-COMUN-3.0-R2](../governance/ARCHITECTURE.md#gg-arch-comun-3-0-r2) and [GG-GOV-INSTALLER-USB-R1](../governance/PUBLICATION-POLICY.md#gg-gov-installer-usb-r1). Installer USB & Update — Strategy is active under the Chief Architect, without Work/Codex. Direct installation with usable video, including unaccelerated video, precedes MetalPluginName research. R2 supersedes R1; GG-ARCH-2.3, E0 and GG-PUB-1.0 remain binding.
 
@@ -17,7 +21,7 @@ The objective is a **single hardware-driven installer, update and repair lifecyc
 |---|---|---|
 | Hardware discovery | Detect actual CPU instructions, GPU topology, storage, network and driver requirements; choose compatible authorized inputs | Profile catalog and evidence; general qualification open |
 | Shared recipes | Deterministic dependency order and one reusable HAO engine, with separate owner-approved EFI profiles | R4 repairs physically scoped; integration inventory not deployable |
-| Bootable USB | Independent Intel recovery, offline direct assembly to disk or APFS volume group | Existing assembler strategy; shared-container target under design |
+| Bootable USB | Independent Intel recovery, offline direct assembly to disk or APFS volume group | E2 reached desktop on a blank whole virtual disk. Shared containers and physical USB remain open. |
 | Coexist with Tahoe | Create separate Golden Gate System/Data group inside an authorized existing container; preserve the Tahoe group and shared auxiliaries | Not physically qualified |
 | Verify and recover | Validate before first normal boot; retain recoverable System/Data/Preboot and independently usable recovery | Scoped R4 recovery references, full recovery gate open |
 | Update HAO | Discover actual versions, reconcile recipes and derived dependencies; regenerate only affected artifacts | Scoped R3 runtime update; complete recovery still open |
@@ -33,6 +37,8 @@ FAT/exFAT and macFUSE/NTFS integrations must be expressed as versioned recipes w
 The acceptance gates are the [canonical roadmap](../governance/ROADMAP.md). No desktop milestone substitutes for a clean install, independent recovery or actual native macOS update.
 
 ## Physical milestone: partition-scoped destination
+
+This earlier Core 2 result uses a different route and grants no partition support to E2.
 
 **One drive. One OpenCore. Multiple operating systems.** Golden Gate was installed exclusively on the former Backup partition in its own APFS container, beside existing macOS Tahoe on the same physical drive. The R3 installation checks report that the other partitions were retained; the owner confirms the shared OpenCore boot environment. This is not a full-disk restore. A separate volume group inside an existing shared APFS container is still a distinct, unqualified installer target.
 

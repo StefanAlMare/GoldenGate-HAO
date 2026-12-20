@@ -1,5 +1,9 @@
 # Registrul patch-urilor Golden Gate
 
+[Installer E2 · De la USB virtual la desktop](../installer/e2-source/STATUS.ro.md) · [Compilare, testare și revenire](../installer/e2-source/BUILD.ro.md) · [Cronologie](../installer/CHRONOLOGY.ro.md) · [Dovezi](../installer/e2-source/EVIDENCE.json)
+
+Aplicați patch-ul incremental E2 o singură dată peste arborele verificat R4.1. Cele 168 de commituri private documentează proveniența. Nu se adaugă patch-uri active de platformă.
+
 [MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
 
 [Registrul S24](../build-e/s23-source/REGISTRY.json) leagă 69 de înregistrări de 68 de căi distincte. G5 și G6 au roluri diferite. Cele două propuneri rămân inactive.

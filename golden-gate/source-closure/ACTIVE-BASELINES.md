@@ -1,5 +1,9 @@
 # Current functional HAO baselines
 
+[Installer E2 · Virtual USB to desktop](../installer/e2-source/STATUS.md) · [Build, test and recover](../installer/e2-source/BUILD.md) · [Timeline](../installer/CHRONOLOGY.md) · [Evidence](../installer/e2-source/EVIDENCE.json)
+
+VM only. Separate OpenCore and a restart were required. Device cleanup failed two simulated safety checks.
+
 [MBP9,1 S24 · internal SATA](../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../build-e/s23-source/BUILD.md)
 
 **Confirmed Core2 reference — R434 / R6.73.** R8 boots with the previous USB map. R9 was reinstalled and awaits post-boot acceptance. [R11 status](../core2/r11-source/STATUS.md) · [Build and recovery](../core2/r11-source/BUILD.md).

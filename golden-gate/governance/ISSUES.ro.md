@@ -1,5 +1,9 @@
 # Golden Gate — registrul viu al problemelor
 
+[Installer E2 · De la USB virtual la desktop](../installer/e2-source/STATUS.ro.md) · [Compilare, testare și revenire](../installer/e2-source/BUILD.ro.md) · [Cronologie](../installer/CHRONOLOGY.ro.md) · [Dovezi](../installer/e2-source/EVIDENCE.json)
+
+Installer își păstrează identificatorii `GG-INST-ISS-`. Urmăriți 027, 042, 107, 118, 121, 123 și 125–132 în registrul indicat. Numerotarea principală rămâne neschimbată.
+
 [MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
 
 **20.12.2026.** [Modificări pentru MBP9,1](../build-e/s23-source/README.ro.md#issues) · 86 de probleme locale. Proprietarul a închis ISS-066 după propria schimbare EFI. Nu există recitire EFI independentă. ISS-085 rămâne deschis. Registrul comun are 87 de intrări și 34 de rezolvări delimitate.

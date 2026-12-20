@@ -1,5 +1,9 @@
 # Golden Gate patch registry
 
+[Installer E2 · Virtual USB to desktop](../installer/e2-source/STATUS.md) · [Build, test and recover](../installer/e2-source/BUILD.md) · [Timeline](../installer/CHRONOLOGY.md) · [Evidence](../installer/e2-source/EVIDENCE.json)
+
+Apply the incremental E2 patch once on the verified R4.1 tree. The 168 private commits are provenance only. No active platform patch was added.
+
 [MBP9,1 S24 · internal SATA](../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../build-e/s23-source/BUILD.md)
 
 [S24 registry](../build-e/s23-source/REGISTRY.json) maps 69 records to 68 distinct paths. G5 and G6 serve separate roles. Both candidates remain inactive.
