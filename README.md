@@ -16,7 +16,87 @@
 
 **Golden Gate brings recent versions of macOS to Intel computers without official support.** We test everyday tasks on real hardware, from making a video call to saving a file on a Windows drive.
 
-We adapt HAO to each computer and are developing a shared method for installation, updates and repair. We keep OCLP and PSP in their original form and document changes to individual macOS components on the test system.
+We adapt HAO to each computer and are developing a shared method for installation, updates and repair. Our installer design requires original OCLP and PSP releases. We document changes to individual macOS components on the test system.
+
+[USB installer](#installer) · [Mac and Hackintosh development](#development) · [Guides and sources](#construieste)
+
+**20 December 2026** · Golden 27.2.1 (26B131). Results come from several stages. Each test covers the task and computer described.
+
+🟢 Confirmed in the test · 🟡 Under review · 🔴 Unresolved · 🔵 Source or separate test · ⚪ Historical or deferred
+
+---
+
+<a name="installer"></a>
+
+## USB installer, updates and upgrades
+
+### Can I install Golden Gate from a USB stick?
+
+**So far, only in a virtual machine on a blank disk.** The first startup required a separate copy of OpenCore. We reached the desktop after a manual restart.
+
+**Do not use this version on a physical drive.** Two safety tests failed. The source is available for review. We don’t yet offer an image ready to install on a Mac or Hackintosh.
+
+[Installer timeline](golden-gate/installer/CHRONOLOGY.md) · [What we tested](golden-gate/installer/e2-source/STATUS.md) · [Build and verification](golden-gate/installer/e2-source/BUILD.md)
+
+### From the first tests to a virtual USB installation
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-001"></a><strong>Choosing the right disk</strong> <sub>· 001 · R4.1</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>We simulated two systems sharing one drive. The installer identified the volumes belonging to the selected system and rejected operations that would affect the others.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.md">Source tests</a> · <a href="golden-gate/installer/r4.1-source/BUILD.md">Build guide</a></sub></td>
+<td width="50%" valign="top"><a name="installer-002"></a><strong>Preparing the disk on the host</strong> <sub>· 002 · R4.1-D</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>In the first trial we prepared the virtual disk on the host computer. We finished the installation in Recovery and reached the desktop.<br/><br/><sub><a href="golden-gate/installer/r4.1-d-vm/STATUS.md">Earlier test</a> · <a href="golden-gate/installer/r4.1-d-vm/EVIDENCE.json">Evidence</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-003"></a><strong>Preparing the USB stick</strong> <sub>· 003 · E2</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>The code prepares separate images for the system and apps. We couldn’t verify that the virtual trial used an original, matching pair of OCLP and PSP releases.<br/><br/><sub><a href="golden-gate/installer/e2-source/BUILD.md">Build and test</a> · <a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a></sub></td>
+<td width="50%" valign="top"><a name="installer-004"></a><strong>Installing from virtual USB</strong> <sub>· 004 · E2 · alpha.914</sub><br/><strong>🟢 Confirmed in the test</strong><br/><br/>We booted from the virtual stick using OpenCore. In Recovery we chose Golden Gate and installed macOS 27.2.1 on an entire blank virtual disk.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a></sub></td>
+</tr>
+</table>
+
+### First startup, recovery and disk safety
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-005"></a><strong>First startup and setup</strong> <sub>· 005 · E2 · alpha.914</sub><br/><strong>🔴 Unresolved</strong><br/><br/>We needed a separate copy of OpenCore to start the installed system. Setup stalled at Liquid Glass. After a manual restart we could sign in and reach the desktop.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><a name="installer-006"></a><strong>Recovering the system</strong> <sub>· 006 · E2 · alpha.914</sub><br/><strong>🔴 Unresolved</strong><br/><br/>We opened Recovery on the virtual disk and returned to the login screen. Its reinstall option offers macOS Tahoe. Golden Gate recovery still depends on the installer stick.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-007"></a><strong>Protecting other drives</strong> <sub>· 007</sub><br/><strong>🔴 Unresolved</strong><br/><br/>An earlier tool unmounted real volumes outside the test. In two simulations the installer asked to detach a drive without confirming that it belonged to the test.<br/><br/><sub><a href="golden-gate/installer/e2-source/tests/ownership_test.go">Safety test</a> · <a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a></sub></td>
+<td width="50%" valign="top"><a name="installer-008"></a><strong>Checking the plan</strong> <sub>· 008</sub><br/><strong>🟡 Under review</strong><br/><br/>We can compare the configuration with the approved plan. We still need to ensure that installation stops before the first write if a file or the selected drive changes.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a> · <a href="golden-gate/installer/r4.1-source/STATUS.md">Source tests</a></sub></td>
+</tr>
+</table>
+
+### What each computer needs
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-009"></a><strong>15-inch MacBook Pro</strong> <sub>· 009</sub><br/><strong>🟡 Under review</strong><br/><br/>The simulated plan includes both Intel and NVIDIA graphics. We still need to verify what Recovery detects on the Mac and how the installer selects components for both GPUs.<br/><br/><sub><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.md">Hardware profile</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><a name="installer-010"></a><strong>Core 2 Hackintosh</strong> <sub>· 010</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>In simulation the installer identified the ASUS P5Q and rejected the plan. The processor lacks instructions required by the standard HAO runtime. The Core 2 version needs its own installer test.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.md">Source tests</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-011"></a><strong>Startup files</strong> <sub>· 011</sub><br/><strong>🟡 Under review</strong><br/><br/>Each computer needs its own startup files and shared library cache. We’ll compare two independent builds for the same configuration.<br/><br/><sub><a href="golden-gate/installer/e2-source/BUILD.md">Build and test</a> · <a href="golden-gate/build-e/s4-source/BUILD.md">Earlier build</a></sub></td>
+<td width="50%" valign="top"><a name="installer-012"></a><strong>Physical USB and a blank drive</strong> <sub>· 012</sub><br/><strong>🔴 Unresolved</strong><br/><br/>This test is on hold until we can protect the other drives. On a separate blank drive we’ll check that the display and keyboard work from Recovery through to the desktop.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a></sub></td>
+</tr>
+</table>
+
+### Installing alongside another system, updates and upgrades
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-013"></a><strong>Dedicated partition</strong> <sub>· 013</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>On Core 2 we installed Golden Gate alongside Tahoe using a different method. We’ll test whether the USB installer can use just the selected partition with its own APFS container.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.md">Core 2 test</a> · <a href="golden-gate/installer/README.md">Installer design</a></sub></td>
+<td width="50%" valign="top"><a name="installer-014"></a><strong>Shared APFS container</strong> <sub>· 014</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>We’ll test installation into a new volume group alongside an existing system. We’ll check that the original system still boots and its data stays intact.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer design</a> · <a href="golden-gate/governance/ARCHITECTURE.md">Architecture</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-015"></a><strong>Updating Golden Gate</strong> <sub>· 015</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>The macOS version stays the same. We’ll check that apps, accounts, documents and settings survive the update and a return to the previous version.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer design</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a></sub></td>
+<td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrading macOS</strong> <sub>· 016</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>We’ll test a newer version of macOS on the same drive, starting with a separate copy of the data. The built-in Software Update feature needs its own test.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer design</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a></sub></td>
+</tr>
+</table>
+
+---
+
+<a name="development"></a>
+
+## Development on genuine Macs and Hackintosh systems
+
+We moved the MacBook Pro system to its internal drive. On the Hackintosh, Golden Gate shares a drive with macOS Tahoe. The results below come from development on these two computers. The USB installer trial took place separately in a virtual machine.
 
 <table>
 <tr>
@@ -25,17 +105,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 </tr>
 </table>
 
-### Can I install Golden Gate from a USB stick?
-
-**Installation from a self-contained USB stick is still untested.** In the virtual test, we prepared the disk on the host computer and finished the installation in Recovery. We reached Setup Assistant and the desktop. After restarting, we returned to Recovery and then to the login screen. Installation on a physical computer is still untested.
-
-[What we tested on the virtual disk](golden-gate/installer/r4.1-d-vm/STATUS.md) · [Test results](golden-gate/installer/r4.1-d-vm/EVIDENCE.json) · [Build the public version](golden-gate/installer/r4.1-source/BUILD.md)
-
-**20 December 2026** · Golden 27.2.1 (26B131). Results come from several stages. Each test covers the task and computer described.
-
 [Guides and sources](#construieste) · [What’s left on MacBook Pro](#mbp-next) · [What’s left on Core 2](#core-next)
-
-🟢 Confirmed in the test · 🟡 Under review · 🔴 Unresolved · 🔵 Source or separate test · ⚪ Historical or deferred
 
 ---
 
@@ -665,7 +735,7 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 <td width="50%" valign="top"><strong>Core 2 · R11</strong><br/><a href="golden-gate/core2/r11-source/BUILD.md">Build, verification and recovery</a><br/><a href="golden-gate/core2/r11-source/STATUS.md">Results</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r11-source/INTAKE.json">Source files</a><br/><br/><a href="golden-gate/core2/CHRONOLOGY.md">Earlier stages</a> · <a href="golden-gate/core2/r10-source/BUNDLES.json">R10 source files</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Install, update and repair</strong><br/><a href="golden-gate/installer/r4.1-source/BUILD.md">Build the public R4.1 sources</a><br/><a href="golden-gate/installer/README.md">How the installer works</a><br/><br/><a href="golden-gate/installer/r4.1-d-vm/STATUS.md">Separate virtual disk test</a> · <a href="golden-gate/installer/r4.1-d-vm/EVIDENCE.json">Evidence</a></td>
+<td width="50%" valign="top"><strong>Installation, updates and repair</strong><br/><a href="golden-gate/installer/e2-source/BUILD.md">E2 build and verification guide</a><br/><a href="golden-gate/installer/e2-source/STATUS.md">Virtual USB test</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a><br/><br/><a href="golden-gate/installer/r4.1-source/BUILD.md">R4.1 sources</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.md">Earlier virtual test</a><br/><a href="golden-gate/installer/README.md">How the installer works</a></td>
 <td width="50%" valign="top"><strong>What is still missing</strong><br/><a href="golden-gate/source-closure/ACTIVE-BASELINES.md">Tested versions</a><br/><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Missing sources and pending checks</a><br/><br/><a href="golden-gate/governance/ARCHITECTURE.md">Project strategy</a></td>
 </tr>
 </table>

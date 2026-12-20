@@ -16,7 +16,87 @@
 
 **Golden Gate aduce versiuni noi de macOS pe calculatoare Intel care nu mai au suport oficial.** Testăm pe calculatoare reale ce poți face zi de zi, de la un apel video până la copierea unui fișier pe un disc Windows.
 
-Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de instalare, actualizare și reparare. Păstrăm OCLP și PSP în forma originală. Documentăm separat modificările aduse unor componente macOS pe sistemul de test.
+Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de instalare, actualizare și reparare. Pentru instalator cerem versiunile originale OCLP și PSP. Documentăm separat modificările aduse unor componente macOS pe sistemul de test.
+
+[Instalator USB](#installer) · [Dezvoltare pe Mac și Hackintosh](#development) · [Ghiduri și surse](#construieste)
+
+**20 decembrie 2026** · Golden 27.2.1 (26B131). Rezultatele provin din etape diferite. Fiecare test spune ce am verificat pe calculatorul respectiv.
+
+🟢 Confirmat în test · 🟡 În verificare · 🔴 Nerezolvat · 🔵 Cod sau test separat · ⚪ Istoric sau amânat
+
+---
+
+<a name="installer"></a>
+
+## Instalare de pe USB, actualizări și upgrade
+
+### Pot instala Golden Gate de pe un stick USB?
+
+**Până acum, doar într-o mașină virtuală, pe un disc gol.** Pentru prima pornire am folosit OpenCore separat. Am ajuns la desktop după o repornire manuală.
+
+**Nu folosiți această versiune pe un disc real.** Două teste de siguranță au eșuat. Publicăm sursele pentru verificare. Nu există încă o imagine pregătită pentru instalare pe un Mac sau pe un Hackintosh.
+
+[Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Ce am testat](golden-gate/installer/e2-source/STATUS.ro.md) · [Compilare și verificare](golden-gate/installer/e2-source/BUILD.ro.md)
+
+### De la primele teste la instalarea de pe USB virtual
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-001"></a><strong>Alegerea discului</strong> <sub>· 001 · R4.1</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>Am simulat două sisteme pe același disc. Instalatorul a identificat volumele sistemului ales și a refuzat operațiile care le-ar fi afectat pe celelalte.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.ro.md">Teste pe surse</a> · <a href="golden-gate/installer/r4.1-source/BUILD.ro.md">Ghid de compilare</a></sub></td>
+<td width="50%" valign="top"><a name="installer-002"></a><strong>Discul pregătit pe gazdă</strong> <sub>· 002 · R4.1-D</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>În prima probă am pregătit discul virtual pe calculatorul gazdă. Am încheiat instalarea în Recovery și am ajuns la desktop.<br/><br/><sub><a href="golden-gate/installer/r4.1-d-vm/STATUS.ro.md">Testul anterior</a> · <a href="golden-gate/installer/r4.1-d-vm/EVIDENCE.json">Dovezi</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-003"></a><strong>Pregătirea stickului</strong> <sub>· 003 · E2</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>Codul pregătește imagini separate pentru sistem și aplicații. Nu am putut confirma că proba virtuală a folosit împreună versiunile originale OCLP și PSP.<br/><br/><sub><a href="golden-gate/installer/e2-source/BUILD.ro.md">Compilare și teste</a> · <a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a></sub></td>
+<td width="50%" valign="top"><a name="installer-004"></a><strong>Instalarea de pe USB virtual</strong> <sub>· 004 · E2 · alpha.914</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am pornit de pe stickul virtual prin OpenCore. În Recovery am ales Golden Gate și am instalat macOS 27.2.1 pe întregul disc virtual gol.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
+</tr>
+</table>
+
+### Prima pornire, recuperarea și siguranța discurilor
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-005"></a><strong>Prima pornire și configurarea</strong> <sub>· 005 · E2 · alpha.914</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Am pornit sistemul instalat cu o copie separată de OpenCore. Configurarea s-a blocat la Liquid Glass. După o repornire manuală am putut intra pe desktop.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-006"></a><strong>Recuperarea sistemului</strong> <sub>· 006 · E2 · alpha.914</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Am pornit în Recovery de pe discul virtual și am revenit la autentificare. Opțiunea de reinstalare oferă macOS Tahoe. Pentru Golden Gate încă depindem de stick.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-007"></a><strong>Protejarea celorlalte discuri</strong> <sub>· 007</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Într-o probă anterioară, o unealtă a demontat volume reale din afara testului. În două simulări, instalatorul a cerut detașarea unui disc fără să îi confirme identitatea.<br/><br/><sub><a href="golden-gate/installer/e2-source/tests/ownership_test.go">Testul de siguranță</a> · <a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a></sub></td>
+<td width="50%" valign="top"><a name="installer-008"></a><strong>Verificarea planului</strong> <sub>· 008</sub><br/><strong>🟡 În verificare</strong><br/><br/>Putem compara configurația cu planul aprobat. Mai trebuie să ne asigurăm că instalarea se oprește înainte de prima scriere dacă s-a schimbat discul sau un fișier.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/r4.1-source/STATUS.ro.md">Teste pe surse</a></sub></td>
+</tr>
+</table>
+
+### Ce trebuie verificat pe fiecare calculator
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-009"></a><strong>MacBook Pro de 15″</strong> <sub>· 009</sub><br/><strong>🟡 În verificare</strong><br/><br/>În simulare, planul include grafica Intel și NVIDIA. Mai avem de verificat ce detectează Recovery pe Mac-ul real și cum alege instalatorul componentele pentru ambele plăci.<br/><br/><sub><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md">Profil hardware</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-010"></a><strong>Hackintosh cu Core 2</strong> <sub>· 010</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În simulare, instalatorul a recunoscut placa de bază ASUS P5Q și a respins planul. Procesorul nu acceptă toate instrucțiunile cerute de versiunea standard HAO. Varianta Core 2 cere o probă separată.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.ro.md">Teste pe surse</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-011"></a><strong>Fișierele de pornire</strong> <sub>· 011</sub><br/><strong>🟡 În verificare</strong><br/><br/>Pentru fiecare calculator trebuie să generăm fișierele de pornire și cache-ul comun al bibliotecilor. Vom compara două construcții independente pentru aceeași configurație.<br/><br/><sub><a href="golden-gate/installer/e2-source/BUILD.ro.md">Compilare și teste</a> · <a href="golden-gate/build-e/s4-source/BUILD.ro.md">Construcția anterioară</a></sub></td>
+<td width="50%" valign="top"><a name="installer-012"></a><strong>Stick fizic și disc gol</strong> <sub>· 012</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Proba rămâne blocată până când putem proteja celelalte discuri. Vom verifica pe un disc gol separat că ecranul și tastatura funcționează din Recovery până la desktop.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
+</tr>
+</table>
+
+### Instalarea lângă alt sistem și actualizările
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-013"></a><strong>Partiție dedicată</strong> <sub>· 013</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Pe Core 2 am instalat deja Golden Gate lângă Tahoe prin altă metodă. Vom testa dacă instalatorul USB poate folosi doar partiția aleasă, cu propriul container APFS.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Proba Core 2</a> · <a href="golden-gate/installer/README.ro.md">Instalatorul</a></sub></td>
+<td width="50%" valign="top"><a name="installer-014"></a><strong>Container APFS comun</strong> <sub>· 014</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Vom testa instalarea într-un grup nou de volume, lângă sistemul existent. Vom verifica dacă acesta pornește în continuare și dacă datele lui rămân intacte.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ARCHITECTURE.ro.md">Arhitectură</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-015"></a><strong>Actualizare Golden Gate</strong> <sub>· 015</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Versiunea macOS rămâne aceeași. Vom verifica dacă aplicațiile, conturile, documentele și setările se păstrează la actualizare și la revenirea la versiunea anterioară.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
+<td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrade la o versiune nouă de macOS</strong> <sub>· 016</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Vom testa trecerea la noua versiune pe același disc, mai întâi cu o copie separată a datelor. Funcția Actualizare software din macOS va avea propria probă.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
+</tr>
+</table>
+
+---
+
+<a name="development"></a>
+
+## Dezvoltare pe Mac-uri originale și pe Hackintosh
+
+Pe MacBook Pro am mutat sistemul pe discul intern. Pe Hackintosh, Golden Gate și macOS Tahoe împart același disc. Rezultatele de mai jos provin din dezvoltarea pe aceste două calculatoare. Proba cu stickul USB a avut loc separat, în mașina virtuală.
 
 <table>
 <tr>
@@ -25,17 +105,7 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 </tr>
 </table>
 
-### Pot instala Golden Gate de pe un stick USB?
-
-**Instalarea de pe un stick USB autonom nu a fost încă testată.** În proba virtuală am pregătit discul pe calculatorul de lucru și am finalizat instalarea în Recovery. Am ajuns la configurare și la desktop. După repornire am revenit în Recovery, apoi la ecranul de autentificare. Mai avem de testat instalarea pe un calculator fizic.
-
-[Ce am verificat pe discul virtual](golden-gate/installer/r4.1-d-vm/STATUS.ro.md) · [Rezultatele testului](golden-gate/installer/r4.1-d-vm/EVIDENCE.json) · [Cum construiești versiunea publică](golden-gate/installer/r4.1-source/BUILD.ro.md)
-
-**20 decembrie 2026** · Golden 27.2.1 (26B131). Rezultatele provin din etape diferite. Fiecare test spune ce am verificat pe calculatorul respectiv.
-
 [Ghiduri și surse](#construieste) · [Ce mai lipsește pe MacBook Pro](#mbp-next) · [Ce mai lipsește pe Core 2](#core-next)
-
-🟢 Confirmat în test · 🟡 În verificare · 🔴 Nerezolvat · 🔵 Cod sau test separat · ⚪ Istoric sau amânat
 
 ---
 
@@ -665,7 +735,7 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 <td width="50%" valign="top"><strong>Core 2 · R11</strong><br/><a href="golden-gate/core2/r11-source/BUILD.ro.md">Compilare, verificare și revenire</a><br/><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/INTAKE.json">Surse</a><br/><br/><a href="golden-gate/core2/CHRONOLOGY.ro.md">Etapele anterioare</a> · <a href="golden-gate/core2/r10-source/BUNDLES.json">Sursele etapei R10</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Instalare, actualizare și reparare</strong><br/><a href="golden-gate/installer/r4.1-source/BUILD.ro.md">Cum se construiește versiunea publică R4.1</a><br/><a href="golden-gate/installer/README.ro.md">Cum funcționează instalatorul</a><br/><br/><a href="golden-gate/installer/r4.1-d-vm/STATUS.ro.md">Testul separat pe disc virtual</a> · <a href="golden-gate/installer/r4.1-d-vm/EVIDENCE.json">Dovezi</a></td>
+<td width="50%" valign="top"><strong>Instalare, actualizări și reparare</strong><br/><a href="golden-gate/installer/e2-source/BUILD.ro.md">Ghid de compilare și verificare E2</a><br/><a href="golden-gate/installer/e2-source/STATUS.ro.md">Testul cu stick USB virtual</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a><br/><br/><a href="golden-gate/installer/r4.1-source/BUILD.ro.md">Surse R4.1</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.ro.md">Testul virtual anterior</a><br/><a href="golden-gate/installer/README.ro.md">Cum funcționează instalatorul</a></td>
 <td width="50%" valign="top"><strong>Ce mai lipsește</strong><br/><a href="golden-gate/source-closure/ACTIVE-BASELINES.ro.md">Versiunile testate</a><br/><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Surse și verificări restante</a><br/><br/><a href="golden-gate/governance/ARCHITECTURE.ro.md">Strategia proiectului</a></td>
 </tr>
 </table>
