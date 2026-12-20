@@ -12,7 +12,7 @@
 </div>
 
 
-## Două calculatoare. O singură arhitectură.
+## macOS pentru Apple silicon pe calculatoare Intel
 
 **Golden Gate aduce versiuni noi de macOS pe calculatoare Intel care nu mai au suport oficial.** Testăm pe calculatoare reale ce poți face zi de zi, de la un apel video până la copierea unui fișier pe un disc Windows.
 

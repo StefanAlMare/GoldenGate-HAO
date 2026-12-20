@@ -12,7 +12,7 @@
 </div>
 
 
-## Two computers. One architecture.
+## macOS for Apple silicon on Intel computers
 
 **Golden Gate brings recent versions of macOS to Intel computers without official support.** We test everyday tasks on real hardware, from making a video call to saving a file on a Windows drive.
 
