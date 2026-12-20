@@ -1,5 +1,9 @@
 # Source closure — code, provenance and reproducibility
 
+[MBP9,1 S24 · internal SATA](../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../build-e/s23-source/BUILD.md)
+
+S24 · L17 source replay succeeded. The x86_64 Wi-Fi helper matches byte for byte. SDK 26.5 cannot build all of L17 and the local r5k binary differs from the reported one.
+
 [Global A–E and Core 2 audit](GLOBAL-AUDIT.md) · [Consolidated SOURCE-CLOSURE register](SOURCE-CLOSURE.json).
 
 [Step-by-step build](../BUILD-GUIDE.md) — sources, requirements, commands, outputs and limits.

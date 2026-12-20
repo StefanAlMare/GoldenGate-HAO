@@ -1,5 +1,7 @@
 # Bazele HAO funcționale actuale
 
+[MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
+
 **Referință Core2 confirmată — R434 / R6.73.** R8 pornește cu harta USB anterioară. R9 a fost reinstalat și așteaptă acceptanța după pornire. [Stare R11](../core2/r11-source/STATUS.ro.md) · [Compilare și revenire](../core2/r11-source/BUILD.ro.md).
 
 [English](ACTIVE-BASELINES.md) · [Index prelucrabil automat](ACTIVE-BASELINES.json) · [Completarea surselor](README.ro.md) · [Ghid de construire](../BUILD-GUIDE.ro.md)
@@ -8,7 +10,7 @@ Decizia permanentă a proprietarului din 11 decembrie 2026 prioritizează reprod
 
 | Platformă | Ultima stare documentată detaliat | Dovezi acceptate și lacuna curentă |
 |---|---|---|
-| MBP9,1 | [S19 instalat și acceptat delimitat](../build-e/s19-source/STATUS.ro.md) | 52/0/0. Find My și revenirea fizică rămân deschise. |
+| MBP9,1 | [S24](../build-e/s23-source/README.ro.md) · [S23](../build-e/s23-source/EVIDENCE.json) | 17/0/0 după pornire. 39/0/17 la integritate. Revenirea fizică rămâne nevalidată. |
 | Core2 | [R434 / R6.73](../core2/r11-source/STATUS.ro.md) | R8 confirmat. R9 reinstalat, fără acceptanță după pornire. |
 
 Checkpointuri istorice · [MBP9,1 S8](../build-e/s8-source/STATUS.ro.md) · [S9](../build-e/s9-source/STATUS.ro.md) · [S10](../build-e/s10-source/STATUS.ro.md) · [S11](../build-e/s11-source/STATUS.ro.md) · [Core 2 R6H](../core2/r6h-source/STATUS.ro.md).

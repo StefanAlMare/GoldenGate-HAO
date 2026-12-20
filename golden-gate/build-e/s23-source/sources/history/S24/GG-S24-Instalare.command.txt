@@ -1,0 +1,36 @@
+#!/bin/bash
+# Archival source only. No target is bound. Execution disabled.
+exit 78
+# MBP91 GG-S24-Instalare r2 - symptomsd inapoi la originalul Apple, direct pe MacBook, prin SSH. Se ruleaza pe Mac Pro; MacBook-ul e pornit din Golden.
+#   Parola MacBook-ului o singura data. Ce scrie: usr/libexec/symptomsd (Apple 9be3af59) si scoaterea legaturii libGGGap.dylib, in snapshot nou.
+#   S23 si snapshoturile vechi raman. Revenire la S23: aceeasi comanda cu --revenire (din Golden sau din Tahoe).
+# Raport: S24/rapoarte/<mod>-<ora>.txt. Ultima linie: GG_S24_INSTALARE=PASS|FAIL.
+set -u; export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+G="/CALE/MBP91/S24"; H=UTILIZATOR@IP-MACBOOK
+MSHA=0c415df5bc1d7420b040f016615125bd37bee8b0c1c44fcd76ab0dcb1fbfb3d7; LSHA=1bae3ed9b14ad30e94d92189334ea81be20a17aa17afc2b2bde703b40b2b80dd; PSHA=9be3af59b733afa74eea7f4efa1424ed19fd1e736aa5d1882800383f430d1f23
+case "${1:-}" in "") MOD=--aplica; NUME=Instalare;; --revenire) MOD=--revenire; NUME=Revenire;; *) echo "folosire: GG-S24-Instalare.command [--revenire]"; exit 2;; esac
+R="$G/rapoarte/$NUME-$(date +%Y%m%d-%H%M%S).txt"; T=""; D=""
+sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
+legat() { ssh -S "$T/s" -o ControlMaster=no "$H" "$@"; }
+curat() {
+  [ -n "$T" ] || return 0
+  case "$D" in /private/tmp/gg-s24.??????) legat "rm -f $D/GG-S24-motor.sh $D/symptomsd-apple $D/S23-lista.gz; rmdir $D" 2>/dev/null </dev/null;; esac
+  ssh -S "$T/s" -O exit "$H" 2>/dev/null; rm -f "${T:?}/ask" "${T:?}/s"; rmdir "$T" 2>/dev/null; T=""; }
+fin() { echo "$1" | tee -a "$R"; curat; echo "GG_S24_INSTALARE=$2" | tee -a "$R"; echo "Raport: $R"; [ "$2" = PASS ]; exit $?; }
+trap 'P=""; curat' EXIT; trap 'echo; echo "Intrerupt."; exit 130' INT
+mkdir -p "$G/rapoarte" || exit 1
+[ "$(sha "$G/GG-S24-motor.sh")" = $MSHA ] && [ "$(sha "$G/symptomsd-apple")" = $PSHA ] && [ "$(sha "$G/S23-lista.gz")" = $LSHA ] || fin "STOP: fisierele din S24 s-au schimbat; nimic trimis" FAIL
+printf 'Parola MacBook-ului: ' > /dev/tty; IFS= read -rs P < /dev/tty; echo > /dev/tty; [ -n "$P" ] || fin "STOP: fara parola" FAIL
+T=$(mktemp -d /private/tmp/ggm.XXXXXX) || exit 1
+printf '#!/bin/bash\nprintf "%%s\\n" "$GG_PAROLA"\n' > "$T/ask"; chmod 700 "$T/ask"
+GG_PAROLA="$P" SSH_ASKPASS="$T/ask" SSH_ASKPASS_REQUIRE=force ssh -M -S "$T/s" -fN -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=20 \
+  -o NumberOfPasswordPrompts=1 -o StrictHostKeyChecking=yes "$H" < /dev/null || fin "STOP: nu ma pot conecta la MacBook (parola, retea sau MacBook oprit); nimic schimbat" FAIL
+D=$(COPYFILE_DISABLE=1 tar -C "$G" -cf - GG-S24-motor.sh symptomsd-apple S23-lista.gz | legat 'D=$(mktemp -d /private/tmp/gg-s24.XXXXXX) && tar -xf - -C "$D" && echo "$D"')
+case "$D" in /private/tmp/gg-s24.??????) ;; *) D=""; fin "STOP: fisierele nu au ajuns pe MacBook; nimic schimbat" FAIL;; esac
+[ "$(legat "shasum -a 256 $D/GG-S24-motor.sh" </dev/null | cut -d' ' -f1)" = $MSHA ] || fin "STOP: copia de pe MacBook difera; nimic schimbat" FAIL
+echo "Lucrez pe MacBook, 2-6 minute. Nu-l opri si nu-l lasa sa adoarma."
+printf '%s\n' "$P" | legat "sudo -S -p '' /usr/bin/caffeinate -ims /bin/bash $D/GG-S24-motor.sh $MOD" 2>&1 | tee -a "$R"; P=""
+NS=$(sed -n 's/^SNAPSHOT_NOU=//p' "$R")
+grep -qx 'GG_S24_MOTOR=PASS' "$R" && [ -n "$NS" ] || { grep -q '^GG_S24_MOTOR=' "$R" && fin "STOP: vezi mesajul OPRIT de mai sus" FAIL; fin "STOP: legatura s-a intrerupt sau parola sudo a fost refuzata; trimite raportul inainte de repornire" FAIL; }
+if [ $MOD = --aplica ]; then echo "$NS" > "$G/rapoarte/snapshot-S24.txt"; fin "Gata. Reporneste MacBook-ul in Golden, apoi ruleaza GG-S24-Dupa.command." PASS
+else fin "Gata. Reporneste MacBook-ul: porneste cu fisierele din S23." PASS; fi

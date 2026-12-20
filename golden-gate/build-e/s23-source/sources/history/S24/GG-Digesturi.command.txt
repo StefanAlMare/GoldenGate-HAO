@@ -1,0 +1,74 @@
+#!/bin/bash
+# Archival source only. No target is bound. Execution disabled.
+exit 78
+# MBP91 GG-Digesturi r1 - SHA-256 integral si marimea componentelor GG de pe MacBook, pornit din Golden S24. DOAR CITIRE, fara sudo.
+#   Se ruleaza pe Mac Pro; parola MacBook-ului o singura data (ssh). Pe MacBook nu scrie nimic. Ce nu se poate citi fara root = NOT_VERIFIED.
+#   Raport: SUPLIMENT-S23-R1/rapoarte/Digesturi-<ora>.txt. Ultima linie: GG_DIGESTURI=PASS|DIFERENTE|FAIL.
+#   --proba RADACINA PREBOOT : aceeasi citire pe un volum montat pe Mac Pro (pentru probe). --analiza BRUT : doar compara o citire salvata.
+set -u; export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+G="$(cd "$(dirname "$0")" && pwd)"; H=UTILIZATOR@IP-MACBOOK; A="$G/asteptat.txt"; M="$G/GG-S22-AOT-manifest-64e909d8.txt"
+ASHA=e9fafe41a40e38b1556b92c936accaebd84fae5f733ae101892bc8fd10f3f59f; MSHA=64e909d8841baa9eafacec000f77bb78a52579d331ca0c65ae21d77e23c9dadb
+SNAP="GG_UNBOUND_S24 S24 pornit;GG_UNBOUND_S23 S23;GG_UNBOUND_S22 S22;GG_UNBOUND_S21 S21"
+mkdir -p "$G/rapoarte" || exit 1; TS=$(date +%Y%m%d-%H%M%S); R="$G/rapoarte/Digesturi-$TS.txt"; B="$G/rapoarte/Digesturi-$TS.brut.txt"
+sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
+[ "$(sha "$A")" = "$ASHA" ] && [ "$(sha "$M")" = "$MSHA" ] || { echo "STOP: listele asteptate s-au schimbat"; echo "GG_DIGESTURI=FAIL"; exit 1; }
+citire() { cat <<'REMOTE'
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+exec 2>/dev/null; X="${GG_R:-}"; P="${GG_P:-}"
+um() { while IFS='|' read -r n f; do if [ -L "$f" ]; then echo "L|$n|$(readlink "$f")"; elif [ -f "$f" ]; then h=$(shasum -a 256 "$f" 2>/dev/null | cut -d' ' -f1); echo "F|$n|${h:-NECITIT}|$(stat -f %z "$f")|$(stat -f %m "$f")"; elif [ -e "$f" ]; then echo "N|$n"; else echo "X|$n"; fi; done; }
+echo "I|build|$(sw_vers -buildVersion)"
+if [ -z "$X" ]; then echo "I|snapshot|$(diskutil info -plist / | plutil -extract APFSSnapshotUUID raw -)"
+  diskutil apfs listSnapshots / 2>/dev/null | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}' | sort -u | sed 's/^/S|/'; fi
+for f in "$X"/usr/lib/hao/*; do echo "D|${f##*/}"; done
+echo "I|pas|fisierele sistemului" ; S=System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support
+{ for f in usr/libexec/hao usr/libexec/avconferenced usr/libexec/symptomsd usr/lib/dyld usr/lib/dss_shim.dylib $S/corespotlightd $S/managedcorespotlightd System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi; do echo "$f|$X/$f"; done
+  for f in "$X"/usr/lib/hao/* "$X"/usr/lib/hao/if/*; do [ -d "$f" ] || echo "${f#"$X"/}|$f"; done; } | um
+if [ -z "$X" ]; then T="/Library/Application Support/hao/definitions"; [ -r "$T" ] && [ -x "$T" ] && for f in "$T"/*.haodefs; do echo "DEFINITII/${f##*/}|$f"; done | um || echo "N|DEFINITII"; fi
+echo "I|pas|setul AOT, 9,7 GB, si Cryptex-ul, 14,8 GB (cateva minute)"
+cripta() { [ -n "$P" ] || P=$(ls -d /System/Volumes/Preboot/*/cryptex1/current 2>/dev/null | head -2); [ -n "$P" ] && [ "$(echo "$P" | grep -c .)" = 1 ] && [ -r "$P" ] || { echo "N|PREBOOT"; return; }
+  for f in "$P"/*; do case "$f" in */os.clone.dmg) echo "C|PREBOOT/os.clone.dmg|$(stat -f '%z|%m' "$f")";; *) echo "PREBOOT/${f##*/}|$f" | um;; esac; done; }
+aot() { cd "$X/usr/lib/hao/aot" 2>/dev/null || { echo "N|AOT"; return; }; find . -maxdepth 1 -type f -print0 | xargs -0 -n 40 -P 3 sh -c 'for f; do h=$(shasum -a 256 "$f" 2>/dev/null); printf "A|%s|%s|%s\n" "${f#./}" "${h%% *}" "$(stat -f %z "$f")"; done' sh
+  echo "I|aot_altele|$(find . -mindepth 1 ! -type f | grep -c .)"; }
+cripta & aot & wait
+echo "GATA_CITIRE"
+REMOTE
+}
+pasi() { tee "$B" | while IFS='|' read -r t a b; do [ "$t" != I ] || [ "$a" != pas ] || echo "[$(date +%T)] citesc $b"; done; }
+if [ "${1:-}" = --proba ]; then { printf 'GG_R=%q; GG_P=%q\n' "$2" "$3"; citire; } | /bin/bash -s 2>/dev/null | pasi
+elif [ "${1:-}" = --analiza ]; then cp "$2" "$B" || exit 1
+elif [ $# = 0 ]; then echo "Parola MacBook-ului (o singura data), apoi 2-6 minute. Nu lasa MacBook-ul sa adoarma."
+  citire | ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o StrictHostKeyChecking=yes "$H" /bin/bash -s | pasi
+else echo "folosire: GG-Digesturi.command"; exit 2; fi
+grep -qx GATA_CITIRE "$B" || { echo "STOP: citirea nu s-a terminat (parola, retea sau MacBook oprit)" | tee "$R"; echo "GG_DIGESTURI=FAIL" | tee -a "$R"; exit 1; }
+{ echo "GG_DIGESTURI r1 $(date '+%F %T') | stare | sha256 masurat | marime | componenta"
+PB=""; [ "${1:-}" != --proba ] || PB=da
+awk -v proba="$PB" -v snaps="$SNAP" '
+function iese(s,h,z,n,x){ print s " | " h " | " z " | " n (x==""?"":" | " x); c[s]++ }
+FILENAME==ARGV[1]{ split($0,q,"  "); w[q[3]]=q[1]; wz[q[3]]=q[2]; ord[++k]=q[3]; next }
+{ split($0,q,"|") }
+q[1]=="I"{ if(q[2]!="pas") inf[q[2]]=q[3] }
+q[1]=="F"{ m[q[2]]=q[3]; z[q[2]]=q[4]; t[q[2]]=q[5]; if(!(q[2] in w)) ex[++e]=q[2] }
+q[1]=="L"{ lg[++l]=q[2] " -> " q[3] }
+q[1]=="N"{ nv[q[2]]=1 }  q[1]=="S"{ sn[q[2]]=1; nsn++ }  q[1]=="C"{ cz=q[3]; ct=q[4] }
+END{
+  for(i=1;i<=k;i++){ n=ord[i]; p=n; sub(/\/.*/,"",p)
+    if(n in m){ if(m[n]=="NECITIT") iese("NOT_VERIFIED","-",z[n],n,"fara drept de citire")
+      else if(m[n]==w[n] && (wz[n]=="-"||wz[n]==z[n])) iese("PASS",m[n],z[n],n); else iese("DIFERIT",m[n],z[n],n,"asteptat " w[n]) }
+    else if(nv[n]||((p=="PREBOOT"||p=="DEFINITII")&&(nv[p]||proba!=""))) iese("NOT_VERIFIED","-","-",n,"nu se poate citi fara root"); else iese("LIPSA","-","-",n,"asteptat " w[n]) }
+  for(i=1;i<=e;i++){ n=ex[i]; if(n ~ /^DEFINITII\//||n ~ /^PREBOOT\//) iese("INFO",m[n],z[n],n,"fara valoare de referinta"); else iese("DIFERIT",m[n],z[n],n,"fisier neasteptat") }
+  for(i=1;i<=l;i++) iese("DIFERIT","-","-",lg[i],"legatura neasteptata")
+  if(cz!=""){ same=(cz==z["PREBOOT/os.dmg"]&&ct==t["PREBOOT/os.dmg"]); iese(same?"INFO":"DIFERIT","(nemasurat)",cz,"PREBOOT/os.clone.dmg",(same?"marime si ora identice cu os.dmg":"marime sau ora diferite de os.dmg")) }
+  if(proba==""){ ns=split(snaps,y,";"); for(i=1;i<=ns;i++){ split(y[i],u," "); if(i==1) iese(inf["snapshot"]==u[1]?"PASS":"DIFERIT","-","-","snapshot pornit " inf["snapshot"],"asteptat " u[1] " (S24)"); if(!nsn) iese("NOT_VERIFIED","-","-","snapshot " u[1],u[2]); else iese((u[1] in sn)?"PASS":"LIPSA","-","-","snapshot " u[1],u[2]); delete sn[u[1]] }
+    for(x in sn) iese("INFO","-","-","snapshot " x,"in plus fata de S21-S24") }
+  iese(inf["build"]=="26B131"||proba!=""?"PASS":"DIFERIT","-","-","build " inf["build"],"") }' "$A" "$B"
+# setul AOT: refac manifestul din valorile masurate, in ordinea originala; suma lui trebuie sa fie 64e909d8...
+if grep -q '^N|AOT' "$B"; then echo "NOT_VERIFIED | - | - | setul AOT"; else
+  grep '^#' "$M"; awk -F'|' 'NR==FNR{if($1=="A"){h[$2]=$3;z[$2]=$4};next} !/^#/{n=$0;sub(/^.*  /,"",n); if(n in h){print h[n] "  " z[n] "  " n}}' "$B" "$M"; fi > "$B.man"
+if [ -s "$B.man" ] && ! grep -q '^NOT_VERIFIED' "$B.man"; then N=$(grep -c '^A|' "$B"); S=$(sha "$B.man"); AL=$(sed -n 's/^I|aot_altele|//p' "$B")
+  if [ "$S" = "$MSHA" ] && [ "$N" = 2875 ] && [ "$AL" = 0 ]; then echo "PASS | $S | $(awk -F'|' '$1=="A"{s+=$4}END{printf "%.0f",s}' "$B") | manifestul AOT refacut din $N fisiere masurate"
+  else echo "DIFERIT | $S | - | manifestul AOT refacut ($N fisiere, $AL alte intrari) | asteptat $MSHA, 2875 fisiere"
+    awk -F'|' 'NR==FNR{if($1=="A"){h[$2]=$3};next} !/^#/{n=$0;sub(/^.*  /,"",n);a=substr($0,1,64);w[n]=1;if(!(n in h))print "  lipsa " n;else if(h[n]!=a)print "  diferit " n} END{for(n in h)if(!(n in w))print "  in plus " n}' "$B" "$M" | head -20; fi; else cat "$B.man"; fi
+} > "$R"; rm -f "$B.man"
+P=$(grep -c '^PASS' "$R"); X=$(grep -c -E '^(DIFERIT|LIPSA)' "$R"); N=$(grep -c '^NOT_VERIFIED' "$R")
+grep -E '^(DIFERIT|LIPSA|NOT_VERIFIED|  )' "$R"; echo "=== PASS $P / DIFERIT sau LIPSA $X / NOT_VERIFIED $N" | tee -a "$R"
+T=$(grep -c . "$A"); if [ "$((P+X+N))" -lt $((T+2)) ]; then F="FAIL (analiza incompleta: $((P+X+N)) randuri din cel putin $((T+2)))"; elif [ "$X" = 0 ]; then F=PASS; [ "$N" = 0 ] || F="PASS ($N necitite fara root)"; else F=DIFERENTE; fi; echo "GG_DIGESTURI=$F" | tee -a "$R"; echo "Raport: $R"

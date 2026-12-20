@@ -1,0 +1,116 @@
+#!/bin/bash
+# Archival source only. No target is bound. Execution disabled.
+exit 78
+# GG-S23-Instalare r1 — instalarea S23, pe Mac Pro, din contul obișnuit, cu MacBook-ul OPRIT și discul lui de pornire (discul E) atașat la Mac Pro.
+#   Parola Mac Pro-ului O DATĂ. Pornirea comenzii = GO-ul fizic unic. O tranzacție GG-SNAPSHOT-S23 (--selftest fără disc, --preflight, apoi
+#   NUMAI la PASS --apply cu TOKEN-ul lui), snapshot nou peste S22 GG_UNBOUND_S22:
+#   - usr/lib/hao/libGGCWFGap.dylib NOU 966b7d38 (GG-ISS-062: metoda isConnectivityAssistEnabled, doar dacă lipsește);
+#   - CoreWiFi.framework/Versions/A/CoreWiFi 7d8694dd -> 2b21aace (încarcă slab biblioteca de mai sus).
+#   libhao L17, setul AOT L17, K1q, identitatea r5k, garda AVC r2, avconferenced, symptomsd, OBJC-GAP, libGGGap, Cryptex, KC, ingress, definițiile:
+#   neatinse, doar verificate.
+# Scrie doar în /CALE/MBP91/S23/tranzactie (rapoarte, temporare); citește S23/corewifi/build și S22/build.
+# NU atinge: Cryptex, Data (doar citit), KC, OCLP, PSP, EFI (necitit); niciun snapshot nu se șterge (lista se citește înainte și se verifică după).
+# Revenire la S22 (disc tot la Mac Pro): bash "/CALE/MBP91/S23/tranzactie/out/GG-S23-Instalare.command" --revenire
+#   (GG-SNAPSHOT-S23 --rollback: snapshot nou cu conținutul S22 GG_UNBOUND_S22, selectat pentru pornire). Sau: pornire din S22 (snapshotul rămâne).
+# După pornire: GG-S23-Dupa (Wi-Fi, CoreWiFi, biblioteca, jurnalul, căderile).
+# Raport: S23/tranzactie/rapoarte/Instalare-S23-<ora>.txt. Linia finală: GG_S23_INSTALARE=PASS|FAIL. Derivat de mk23.py din GG-S22-Instalare r1 (2a65637c).
+set -u
+B="/CALE/MBP91"; GC="$B/USB-GG-MBP91/GG-MBP91-DE-LUAT-20261216-1046"; G="$B/S23/tranzactie"; R="$G"; TS=$(date +%Y%m%d-%H%M%S); MODE=${1:-}
+OUT="$R/rapoarte/Instalare-S23-$TS.txt"; PY=/opt/local/bin/python3.14
+S="$G/out/GG-SNAPSHOT-S23.command"; SSHA=509a26c6f92dfae4cd15194bb457f8b3713ec86d7180bc306c93911f3bb2b5d8
+WF="$B/S23/corewifi/build/CoreWiFi"; WSHA=2b21aace642d01a36c0c54c294d94a3473cdcf3e0dbddc8375efc020b71684fe
+NF="$B/S23/corewifi/build/a/libGGCWFGap.dylib"; NSHA=966b7d385198fc04d2b77ae0f567691e4189beafd102c295a489130b273d8a71
+MF="$B/S22/build/GG-S22-AOT-manifest-64e909d8.txt"; MSHA=64e909d8841baa9eafacec000f77bb78a52579d331ca0c65ae21d77e23c9dadb
+SYS_UUID=UUID-VOLUM
+REF_SNAP=GG_UNBOUND_S22
+case "$MODE" in ''|--revenire) ;; *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 2;; esac
+[[ $EUID == 0 ]] && { echo 'Pornește comanda din contul obișnuit (fără sudo); parola se cere o singură dată.'; exit 2; }
+mkdir -p "$R/rapoarte" "$G/tmp" || exit 1
+exec > >(while IFS= read -r l; do printf '[%s] %s\n' "$(date +%T)" "$l"; done | tee "$OUT") 2>&1
+KA=""; T0=$(date +%s)
+curat() { [[ -n $KA ]] && kill "$KA" 2>/dev/null; KA=""; rm -f "$G/tmp/gg-s23-ultim-$$.txt" "$G/tmp/gg-s23-snaps-$$.txt" "$G/tmp/gg-s23-dupa-$$.txt"; }   # S23: fără resturi în tmp, și la oprire
+trap curat EXIT
+fin() { curat; echo "durata: $(( ($(date +%s)-T0)/60 )) min"; echo "GG_S23_INSTALARE=$1"; echo "Raport: $OUT"; echo "Spune-mi „Gata”."
+  [[ $1 == PASS* ]] && exit 0; exit 1; }
+stop() { echo "STOP: $*"; fin "FAIL $*"; }
+sha() { /usr/bin/shasum -a 256 "$1" | /usr/bin/cut -d' ' -f1; }
+snapl() {  # DEV -> „UUID|RootTo” pentru fiecare snapshot
+  sudo -n /usr/sbin/diskutil apfs listSnapshots -plist "$1" | "$PY" -I -c 'import plistlib,sys
+for s in plistlib.loads(sys.stdin.buffer.read()).get("Snapshots", []): print(s.get("SnapshotUUID","").upper() + "|" + str(bool(s.get("RootTo", False))).lower())'; }
+scurt() { cut -c1-8 "$1" | tr '\n' ' ' | sed 's/ *$//; s/ /, /g'; }   # lista reală, pe scurt
+monteaza() { /usr/sbin/diskutil info "$DEV" | /usr/bin/grep -q 'Mounted: *Yes' || { sudo -n /usr/sbin/diskutil mount "$@" "$DEV" >/dev/null 2>&1 && MONT=1; }; }   # lista snapshoturilor cere volumul montat
+lant_inainte() {  # citește lista snapshoturilor ÎNAINTE de orice scriere
+  monteaza || stop "nu pot monta volumul de sistem /dev/$DEV (lista snapshoturilor cere volumul montat); nimic schimbat"
+  snapl "$DEV" > "$G/tmp/gg-s23-snaps-$$.txt" && [[ -s $G/tmp/gg-s23-snaps-$$.txt ]] || stop "nu pot citi snapshoturile de pe /dev/$DEV; nu schimb nimic"
+  grep -q "^$REF_SNAP|" "$G/tmp/gg-s23-snaps-$$.txt" || stop "referința ${REF_SNAP:0:8} (S22) nu e între snapshoturi; nu schimb nimic"; }
+lant_dupa() {  # verifică DUPĂ că toate cele citite înainte sunt încă acolo
+  local lip; MONT=0; DEV=$(/usr/sbin/diskutil info "$SYS_UUID" 2>/dev/null | /usr/bin/awk -F': *' '/Device Identifier/{print $2; exit}')
+  if [[ -z $DEV ]] || ! monteaza readOnly || ! snapl "$DEV" > "$G/tmp/gg-s23-dupa-$$.txt" || [[ ! -s $G/tmp/gg-s23-dupa-$$.txt ]]; then
+    echo "  lista snapshoturilor nu s-a putut reciti aici (informativ: motorul a verificat-o deja în raportul lui)"; return 0; fi
+  [[ $MONT == 1 ]] && sudo -n /usr/sbin/diskutil unmount "$DEV" >/dev/null 2>&1
+  lip=$(comm -23 <(cut -d'|' -f1 "$G/tmp/gg-s23-snaps-$$.txt" | sort) <(cut -d'|' -f1 "$G/tmp/gg-s23-dupa-$$.txt" | sort) | cut -c1-8 | tr '\n' ' ')
+  [[ -z $lip ]] || stop "au dispărut snapshoturi de dinainte: $lip; NU porni MacBook-ul; trimite raportul"
+  echo "  snapshoturi: $(grep -c . "$G/tmp/gg-s23-dupa-$$.txt") ($(scurt "$G/tmp/gg-s23-dupa-$$.txt")); toate cele $(grep -c . "$G/tmp/gg-s23-snaps-$$.txt") de dinainte sunt prezente; selectat pentru pornire $(grep '|true$' "$G/tmp/gg-s23-dupa-$$.txt" | cut -c1-8) ✓"; }
+parola() { sudo -v -p '  Parola de administrator (Mac Pro), o singură dată: ' || stop "parola nu a fost acceptată"
+  ( while kill -0 $$ 2>/dev/null; do sudo -n -v 2>/dev/null; sleep 50; done ) & KA=$!; disown "$KA" 2>/dev/null; }   # disown: fără mesajul „Terminated” la final
+motor() {  # MOD [ARGUMENTE] -> raportul motorului (calea), după rulare
+  local m=$1; shift
+  bash "$S" "$m" "$@" 2>&1 | LC_ALL=C /usr/bin/sed '/Spune-mi/d; s/^/  /'   # r2: filtru pe octeți; în UTF-8 un caracter tăiat de pulsul motorului (LC_ALL=C, cut -c) oprea sed-ul și, prin SIGPIPE, supraveghetorul (14.12 16:47)
+  ls -t "$G"/out/rapoarte/Snap-S23"$m"-*.txt 2>/dev/null | head -1 > "$G/tmp/gg-s23-ultim-$$.txt"; }
+ultim() { cat "$G/tmp/gg-s23-ultim-$$.txt" 2>/dev/null; }
+echo "GG_S23_INSTALARE start $(date '+%F %T') ${MODE:-(instalare)}"
+
+echo "=== 0. intrări (doar citire)"
+[[ -x $PY ]] || stop "lipsește $PY"
+[[ -f $S && $(sha "$S") == "$SSHA" ]] || stop "motorul GG-SNAPSHOT-S23 lipsește sau diferă (așteptat ${SSHA:0:8})"
+/usr/sbin/diskutil info "$SYS_UUID" >/dev/null 2>&1 || stop "discul E nu e atașat la Mac Pro (volumul GoldenGate-E-R6 nu e găsit); oprește MacBook-ul și atașează discul la Mac Pro"
+DEV=$(/usr/sbin/diskutil info "$SYS_UUID" | /usr/bin/awk -F': *' '/Device Identifier/{print $2; exit}')
+echo "  disc E: volumul de sistem /dev/$DEV; motorul ${SSHA:0:8} ✓"
+[[ $(printf 'a\304\n' | LC_ALL=C /usr/bin/sed '/Spune-mi/d; s/^/  /' 2>/dev/null | LC_ALL=C /usr/bin/wc -c | /usr/bin/tr -d ' ') == 5 ]] \
+  && echo "  filtrul ieșirii motorului trece și un octet UTF-8 incomplet (LC_ALL=C) ✓" || stop "filtrul ieșirii motorului nu trece octeții UTF-8 incompleți; nu pornesc nimic"
+
+if [[ $MODE == --revenire ]]; then
+  parola
+  echo "=== revenire: GG-SNAPSHOT-S23 --rollback (CoreWiFi ca în S22 GG_UNBOUND_S22, libGGCWFGap scoasă, snapshot nou)"
+  RT=$(sed -n 's/^RTOKEN=//p' "$(cat "$G/out/rapoarte/ultima-tranzactie.txt" 2>/dev/null)/ref.env" 2>/dev/null | tail -1)
+  [[ -n $RT ]] || stop "nu găsesc tranzacția S23 înregistrată; nimic de revenit (MacBook-ul e pe S22)"
+  lant_inainte
+  motor --rollback --approve "$RT"
+  RB=$(ultim); [[ -n $RB ]] && grep -q 'GG_SNAP_S23_ROLLBACK=PASS' "$RB" || stop "revenirea nu e PASS (vezi ${RB:-fără raport}); NU porni MacBook-ul; trimite raportul"
+  lant_dupa
+  fin "PASS revenire: snapshot nou cu conținutul S22 GG_UNBOUND_S22 (CoreWiFi 7d8694dd, fără libGGCWFGap), selectat pentru pornire"
+fi
+
+# precondițiile: fișierele de instalat și manifestul AOT al referinței, fixate prin sha
+for p in "CoreWiFi|$WF|$WSHA" "libGGCWFGap|$NF|$NSHA" "manifestul AOT L17 (S22)|$MF|$MSHA"; do IFS='|' read -r pn pf ps <<< "$p"
+  [[ -f $pf && $(sha "$pf") == "$ps" ]] && echo "  $pn ${ps:0:8} ✓" || stop "$pn: $pf lipsește sau diferă de ${ps:0:8}; nu instalez nimic"; done
+parola
+lant_inainte
+RT=$(grep '|true$' "$G/tmp/gg-s23-snaps-$$.txt" | cut -d'|' -f1)
+[[ $RT == "$REF_SNAP" ]] || stop "snapshotul selectat pentru pornire e ${RT:-niciunul}, nu ${REF_SNAP:0:8} (S22); nu schimb nimic"
+echo "  snapshoturi: $(grep -c . "$G/tmp/gg-s23-snaps-$$.txt") ($(scurt "$G/tmp/gg-s23-snaps-$$.txt")); selectat pentru pornire ${REF_SNAP:0:8} (S22) ✓"
+
+echo "=== 1. verificarea pachetului, fără disc (~1 min)"
+motor --selftest
+ST=$(ultim); [[ -n $ST ]] && grep -q 'GG_SNAP_S23_SELFTEST=PASS (' "$ST" || stop "verificarea pachetului nu e PASS (${ST:-fără raport}); nimic scris pe disc"
+echo "=== 2. verificarea discului (~4 min, doar citire)"
+motor --preflight
+PF=$(ultim); [[ -n $PF ]] && grep -q 'GG_SNAP_S23_PREFLIGHT=PASS' "$PF" || stop "verificarea discului nu e PASS (${PF:-fără raport}); nimic scris pe disc, MacBook-ul pornește ca înainte (S22)"
+TK=$(sed -n 's/.*TOKEN aplicare : \([0-9a-f]\{10\}\).*/\1/p' "$PF" | tail -1)
+RTK=$(sed -n 's/.*TOKEN rollback : \([0-9a-f]\{10\}\).*/\1/p' "$PF" | tail -1)
+[[ -n $TK ]] || stop "TOKEN-ul lipsește din $PF; nimic aplicat"
+echo "=== 3. aplicarea (~5 min): libGGCWFGap și CoreWiFi, în snapshotul nou"
+motor --apply --approve "$TK"
+AP=$(ultim)
+if ! { [[ -n $AP ]] && grep -q 'GG_SNAP_S23_APLICARE=PASS' "$AP"; }; then
+  grep -q 'GG_SNAP_S23_STARE_FINALA=REFERINTA_RESTAURATA' "${AP:-/dev/null}" \
+    && stop "aplicarea nu e PASS, referința restaurată. MacBook-ul pornește ca înainte (S22)" \
+    || stop "aplicarea nu e PASS (vezi ${AP:-fără raport}). NU porni MacBook-ul; trimite raportul"
+fi
+rm -f "$G/tmp/gg-s23-ultim-$$.txt"
+echo "=== gata"
+lant_dupa
+echo "  Snapshot nou: CoreWiFi ${WSHA:0:8} și libGGCWFGap ${NSHA:0:8}; libhao L17, cache-urile, K1q, identitatea r5k, garda AVC r2, avconferenced, symptomsd, Cryptex, KC: neatinse; Data doar citit."
+echo "  Revenire: bash \"$G/out/GG-S23-Instalare.command\" --revenire   (RTOKEN $RTK)"
+echo "  Pasul următor: ejectează discul, pune-l în MacBook, pornește-l, apoi spune-i lui Claude „gata S23” (urmează GG-S23-Dupa)"
+fin "PASS"

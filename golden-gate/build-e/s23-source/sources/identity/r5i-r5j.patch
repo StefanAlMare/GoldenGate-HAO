@@ -1,0 +1,19 @@
+--- a/native_bundle_identity-r5i.gg.c
++++ b/native_bundle_identity-r5j.gg.c
+@@ -36,6 +36,8 @@
+     os_log_with_type(OS_LOG_DEFAULT,OS_LOG_TYPE_DEFAULT,"%{public}s",line);
+ }
+ #include "gg_kepler_activation.h"
++/* r5j (14.12): GG-HAO-IDENTITY-AKS57 r1 — AppleKeyStore selector 57 (Apple Watch Unlock, GG-ISS-075); credit KGP / HAO-X299. */
++#include "gg_aks57.h"
+ /* No LC_LOAD_WEAK_DYLIB of Metal adapter: only the legitimate, successful
+  * graphics demand reaches the cached provider. Never use a disk fallback. */
+ static _Atomic(void *) gg_cache_handle;
+@@ -288,6 +290,7 @@
+     {(void *)bundle_dlopen, (void *)dlopen}, {(void *)bundle_dlsym, (void *)dlsym},
+     {(void *)bundle_class_getImageName, (void *)class_getImageName},
+     {(void *)bundle_dlclose, (void *)dlclose}, {(void *)bundle_dlerror, (void *)dlerror},
++    {(void *)gg_aks_IOConnectCallMethod, (void *)IOConnectCallMethod},
+ };
+ const void *hao_bundle_original(const void *fn)
+ {

@@ -1,5 +1,11 @@
 # Build E — cronologia dezvoltării și a dovezilor
 
+**20.12.2026 · S24.** Proprietarul a acceptat S24 pe un MacBookPro9,1 cu SATA intern. S23 este reperul anterior. După pornire au trecut 17 probe. Separat, 39 de verificări de integritate au trecut, 0 diferențe și 17 intrări Preboot necitite. **AMFI este oprit pe sistemul testat.**
+
+S20 L14 a înregistrat 57/1/0. Echipa a retras 34 r3. S21 L16 cu 38 r5 a obținut 59/0/1. S22 L17 cu 30 r1 a obținut 61/1/1. Cele 13 probe S23 fac parte din cele 20 SATA. S24 r1 s-a oprit înainte de scriere. S24 r2 a restaurat symptomsd semnat de Apple și a eliminat legătura libGGGap.
+
+[MBP9,1 S24 · SATA intern](s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](s23-source/BUILD.ro.md)
+
 **15 decembrie 2026.** S17 38/0/0, S18 44/0/0, S19 52/0/0. Normalizarea Xcode pe Data are bonuri separate. [S19](s19-source/STATUS.ro.md).
 
 [Cum construiești sursele](../BUILD-GUIDE.ro.md) — această etapă este o referință istorică; kitul complet nu este demonstrat.

@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "platform": "MacBookPro9,1",
+  "build": "26B131",
+  "as_of": "2026-12-20",
+  "accepted_reference": "S24",
+  "previous_reference": "S23",
+  "scope": "One owner-tested Mac. Physical acceptance of S24 is distinct from public build, deployment and independent recovery.",
+  "reported": {
+    "current": {
+      "engine": "Golden 26B131",
+      "checkpoint": "S24",
+      "medium": "internal SATA",
+      "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+      "accepted_reference": "S24",
+      "components": {
+        "libhao": "L17 768b313b",
+        "kepler": "K1q 288fa158",
+        "identity": "r5k 08257ea8",
+        "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
+        "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
+        "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
+        "libGGGap link": "removed"
+      },
+      "counts": {
+        "pass": 17,
+        "fail": 0,
+        "not_verified": 0
+      },
+      "digests": {
+        "pass": 39,
+        "mismatch_or_missing": 0,
+        "not_verified": 17
+      },
+      "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+      "deployment_qualified": false,
+      "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+    },
+    "previous": {
+      "engine": "Golden 26B131",
+      "checkpoint": "S23",
+      "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+      "medium": "internal SATA",
+      "source": "reported tests and subsequent owner acceptance on one MacBookPro9,1",
+      "components": {
+        "libhao": "L17 768b313b",
+        "kepler": "K1q 288fa158",
+        "identity": "r5k 08257ea8",
+        "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
+        "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38"
+      },
+      "counts": {
+        "pass": 13,
+        "fail": 0,
+        "not_verified": 0
+      },
+      "sata_counts": {
+        "pass": 20,
+        "fail": 0,
+        "not_verified": 0
+      },
+      "overlapping_tests": true,
+      "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+    },
+    "chronology": [
+      {
+        "checkpoint": "S19",
+        "runtime": "L13",
+        "test": [
+          52,
+          0,
+          0
+        ],
+        "status": "prior accepted scope",
+        "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json"
+      },
+      {
+        "checkpoint": "S20",
+        "runtime": "L14",
+        "test": [
+          57,
+          1,
+          0
+        ],
+        "status": "historical negative result, code budget r3 not retained"
+      },
+      {
+        "checkpoint": "S21",
+        "runtime": "L16",
+        "test": [
+          59,
+          0,
+          1
+        ],
+        "status": "owner accepted, second test with Safari closed, issue 084 scoped"
+      },
+      {
+        "checkpoint": "S22",
+        "runtime": "L17",
+        "test": [
+          61,
+          1,
+          1
+        ],
+        "status": "owner accepted with residual 053, Safari unverified"
+      },
+      {
+        "checkpoint": "S23",
+        "runtime": "L17",
+        "test": [
+          13,
+          0,
+          0
+        ],
+        "status": "owner accepted after the original report"
+      },
+      {
+        "checkpoint": "S23 SATA",
+        "runtime": "L17",
+        "test": [
+          20,
+          0,
+          0
+        ],
+        "status": "includes the S23 checks, 43 seconds to WindowServer in one observation"
+      },
+      {
+        "checkpoint": "S24",
+        "runtime": "L17",
+        "test": [
+          17,
+          0,
+          0
+        ],
+        "status": "r1 stopped before any write. r2 installed. S24 accepted by owner on 20 December following technical review on this machine."
+      }
+    ],
+    "issue_changes": {
+      "GG-ISS-028": "camera_owner_confirmed",
+      "GG-ISS-035": "flicker_closed_by_owner",
+      "GG-ISS-041": "temporary_directory_cleanup_open",
+      "GG-ISS-043": "camera_indicator_owner_confirmed",
+      "GG-ISS-047": "owner_controls_efi",
+      "GG-ISS-053": "residual_accepted_monitor_in_use",
+      "GG-ISS-055": "known_limit_patch_39_withdrawn",
+      "GG-ISS-060": "weather_owner_confirmed",
+      "GG-ISS-061": "weather_owner_confirmed",
+      "GG-ISS-062": "compatibility_method_observed_on_S23_and_S24_only",
+      "GG-ISS-066": "closed_by_owner_after_owner_EFI_change_no_independent_EFI_readback",
+      "GG-ISS-070": "monitoring_closed_by_owner",
+      "GG-ISS-072": "owner_controls_efi",
+      "GG-ISS-076": "new_measurement_pending",
+      "GG-ISS-077": "monitoring_closed_by_owner",
+      "GG-ISS-078": "unresolved_no_demonstrated_link_to_083",
+      "GG-ISS-080": "mapped_name_followup_deferred",
+      "GG-ISS-082": "command_line_only",
+      "GG-ISS-083": "settings_client_identity_open",
+      "GG-ISS-084": "S21_scoped_acceptance",
+      "GG-ISS-085": "system_wide_AMFI_disabled_review_open"
+    },
+    "carriers": {
+      "libhao L17": {
+        "sha256": "768b313b10413751c6afe2133660ecd98da6de2e49cfe3f4f3dba4b109d37e91"
+      },
+      "identity r5k": {
+        "sha256": "08257ea817fdbb5d480a190768dfb8336f42978680be3390fda73dad64fcc9fc"
+      },
+      "framebuffer K1q": {
+        "sha256": "288fa15869a13d84211b7088af14bf27f27aa1788b0ece9f971df90ade97dadd"
+      },
+      "ingress R4": {
+        "sha256": "c79544cf09074d2bfcfc50bd21d9f7d2eaa4f0d7f7f3906e1882703172e6e701"
+      },
+      "lowerer": {
+        "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b"
+      },
+      "AVC guard r2": {
+        "sha256": "83589c2603617a0f19304c3b629fb83f7db7749d0908dffae23e1be24934d171"
+      },
+      "ObjC gap": {
+        "sha256": "e047a436ef162c13d9b6a9f1b4e2b08f460b179e4ebf6d7e5e21ed97ed2599fd"
+      },
+      "S4 os.dmg": {
+        "sha256": "7cf929cb32590363c9b71cf1b93b07f4dc2f4d4c85e3ec2636389cfd07d002a9",
+        "scope": "historic reference only, no S24 readback",
+        "bytes": 14772338688
+      },
+      "AOT manifest": {
+        "sha256": "64e909d8841baa9eafacec000f77bb78a52579d331ca0c65ae21d77e23c9dadb"
+      },
+      "CoreWiFi before": {
+        "sha256": "7d8694dd20f714e2f182afbd06296053d220fa6183355b2380dd557a0e64ef08"
+      },
+      "CoreWiFi after": {
+        "sha256": "2b21aace642d01a36c0c54c294d94a3473cdcf3e0dbddc8375efc020b71684fe"
+      },
+      "libGGCWFGap": {
+        "sha256": "966b7d385198fc04d2b77ae0f567691e4189beafd102c295a489130b273d8a71"
+      },
+      "symptomsd through S23": {
+        "sha256": "6acdb231595c2061adb3878fd0490faa4681deea1d303dfa90f03c37441f76d0"
+      },
+      "symptomsd S24": {
+        "sha256": "9be3af59b733afa74eea7f4efa1424ed19fd1e736aa5d1882800383f430d1f23"
+      },
+      "avconferenced S24": {
+        "sha256": "0761d37396ec4c447b17e3337e670004d37106f7e100b950ee9cc0368b87bc36"
+      }
+    },
+    "integrity_checks": [
+      {
+        "path": "usr/libexec/hao",
+        "sha256": "d838eee06c923edbd3324c2569c726928dd29b0d128573a4ceaa3154b1ca5dbb",
+        "bytes": 9504
+      },
+      {
+        "path": "usr/lib/hao/libGGAVCGuard.dylib",
+        "sha256": "83589c2603617a0f19304c3b629fb83f7db7749d0908dffae23e1be24934d171",
+        "bytes": 42752
+      },
+      {
+        "path": "usr/lib/hao/libGGCWFGap.dylib",
+        "sha256": "966b7d385198fc04d2b77ae0f567691e4189beafd102c295a489130b273d8a71",
+        "bytes": 28016
+      },
+      {
+        "path": "usr/lib/hao/libGGKeplerFramebuffer.dylib",
+        "sha256": "288fa15869a13d84211b7088af14bf27f27aa1788b0ece9f971df90ade97dadd",
+        "bytes": 330112
+      },
+      {
+        "path": "usr/lib/hao/libGGMetalABIIngress.dylib",
+        "sha256": "c79544cf09074d2bfcfc50bd21d9f7d2eaa4f0d7f7f3906e1882703172e6e701",
+        "bytes": 81936
+      },
+      {
+        "path": "usr/lib/hao/libGGX86ObjCGap.dylib",
+        "sha256": "e047a436ef162c13d9b6a9f1b4e2b08f460b179e4ebf6d7e5e21ed97ed2599fd",
+        "bytes": 32848
+      },
+      {
+        "path": "usr/lib/hao/libhao.dylib",
+        "sha256": "768b313b10413751c6afe2133660ecd98da6de2e49cfe3f4f3dba4b109d37e91",
+        "bytes": 4893760
+      },
+      {
+        "path": "usr/lib/hao/libhao_identity.dylib",
+        "sha256": "08257ea817fdbb5d480a190768dfb8336f42978680be3390fda73dad64fcc9fc",
+        "bytes": 61552
+      },
+      {
+        "path": "usr/lib/hao/libhao_swift_compat.dylib",
+        "sha256": "0d40a6c4ad52dc988d44d3c13876ea26d720c47da4574244dc770bf811a0bfb4",
+        "bytes": 33648
+      },
+      {
+        "path": "usr/lib/hao/libmetal-framebuffer.dylib",
+        "sha256": "50d01dadc4be156fc109619c913acb5031f0d39a5e42cb4b90a488e0ddf34c7b",
+        "bytes": 326752
+      },
+      {
+        "path": "usr/lib/hao/stub-identities",
+        "sha256": "0381ea87f1109845a9ae3e48be8ae398742a1081f69af99933537e91422c0c3f",
+        "bytes": 167571
+      },
+      {
+        "path": "usr/lib/hao/trusted-cdhashes",
+        "sha256": "35c64c465537c73fbd9ec6fdd3b0ed04505531b27fd3a97b842094b8a72b6350",
+        "bytes": 152757
+      },
+      {
+        "path": "usr/lib/hao/install.json",
+        "sha256": "668d17cd5328cbfeb4d95469c210258cbb8062dd3cc77dc09f8d98293b5fea67",
+        "bytes": 954
+      },
+      {
+        "path": "usr/lib/hao/if/0ce597f8a4db3f90a7248147a168bd48",
+        "sha256": "62820710be17de9720ac14ae123edd7f6ea1bdc58e1162f62b57e0e2a815819a",
+        "bytes": 16423
+      },
+      {
+        "path": "usr/lib/hao/if/3825ddec72013b968fe9ab77c58742cf",
+        "sha256": "6b44bd768c101bd05d669c2642e434cf8cba620d0bdb4afef36522a07eab63b2",
+        "bytes": 77259
+      },
+      {
+        "path": "usr/lib/hao/if/49108603ba403392aba48e7815296603",
+        "sha256": "5b92e3a3373a3fede98b171e01a7c0a6569bb4a0fb6f0734b43ffe705f0a1875",
+        "bytes": 68099
+      },
+      {
+        "path": "usr/lib/hao/if/54f671eeb22d3f02930c2cc027116e14",
+        "sha256": "c0b2cc8db6845973d4807a830493a96cb7ef3dfde8ce310550ee5bdbe9828e81",
+        "bytes": 222119
+      },
+      {
+        "path": "usr/lib/hao/if/710e7a8a45ae3a1ead5fbaac223c3dee",
+        "sha256": "1761838cc0b3ddf1884f21d4716510fd09902cfd749dc35fee203c5159720b1a",
+        "bytes": 12677
+      },
+      {
+        "path": "usr/lib/hao/if/a56d71461c963bb99fe47fa8b6a66c69",
+        "sha256": "50bad45f0647f19e77ea3d5c95592acc656c3f9a3c98900f1e0ffd4a8df5851d",
+        "bytes": 1880
+      },
+      {
+        "path": "usr/lib/hao/if/e6ffda98360b399e801cfb42cba208d6",
+        "sha256": "1848ef4ed10a402e3328d9d3407d9f3094951f8a35eb84bb1731ff3f4d34d1be",
+        "bytes": 4799
+      },
+      {
+        "path": "usr/lib/hao/if/e87ba82e89d6375fa93b64bde904a68d",
+        "sha256": "c1d7ccf983d239d054af26138a8052ea27670717a16af0755b023b5ff0ec9572",
+        "bytes": 2800
+      },
+      {
+        "path": "usr/lib/hao/if/swift.thunks",
+        "sha256": "de64ffaaa10d1de075bcd8960f3b61c98e0caa7ab4119eb8cabde84d8ae58e76",
+        "bytes": 131520
+      },
+      {
+        "path": "usr/lib/dss_shim.dylib",
+        "sha256": "95be6e60f42873f4e666d6c75dbc1db02524efd17d6c6462ea0ec2f18f46c80d",
+        "bytes": 32288
+      },
+      {
+        "path": "usr/lib/dyld",
+        "sha256": "2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04",
+        "bytes": 4129088
+      },
+      {
+        "path": "System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer",
+        "sha256": "2914fa4b03a5d35bf2790a4f479cbe07f8eaf9786796ff5ea2026ed9d9e1b932",
+        "bytes": 158112
+      },
+      {
+        "path": "usr/libexec/avconferenced",
+        "sha256": "0761d37396ec4c447b17e3337e670004d37106f7e100b950ee9cc0368b87bc36",
+        "bytes": 247664
+      },
+      {
+        "path": "System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi",
+        "sha256": "2b21aace642d01a36c0c54c294d94a3473cdcf3e0dbddc8375efc020b71684fe",
+        "bytes": 5926288
+      },
+      {
+        "path": "System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+        "sha256": "3857afa5c024e2d1d72e4bd9820bda15d49bf290980e9f8c8aeeefbe28433da4",
+        "bytes": 472480
+      },
+      {
+        "path": "System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/managedcorespotlightd",
+        "sha256": "f9915e296d8590f768b919eb6fdad42d2b6e705649bf560d68d41072efb3a2f8",
+        "bytes": 325760
+      },
+      {
+        "path": "usr/libexec/symptomsd",
+        "sha256": "9be3af59b733afa74eea7f4efa1424ed19fd1e736aa5d1882800383f430d1f23",
+        "bytes": 189856
+      },
+      {
+        "path": "DEFINITII/26B131-4.haodefs",
+        "sha256": "577094c7008fdd429da77a6952b00655cb2acfcb1cbed6c0f14077163e101e36",
+        "bytes": 4589
+      },
+      {
+        "path": "DEFINITII/26B131-3.haodefs",
+        "sha256": "9560842e132c516cab270c17540f289b64e0e36984241c1db9dda0942468b9a7",
+        "bytes": 1481
+      }
+    ],
+    "integrity_scope": "32 named file checks, active snapshot, 4 retained snapshots, build and AOT manifest. The 17 unverified records are Preboot. Four additional labels refer to bless names, not four extra snapshots. The last two name pairings are inferred.",
+    "AOT": {
+      "entries": 2875,
+      "bytes": 9690987555,
+      "aot": 959,
+      "aot9": 958,
+      "sidecars": 958,
+      "manifest_sha256": "64e909d8841baa9eafacec000f77bb78a52579d331ca0c65ae21d77e23c9dadb"
+    },
+    "metadata_replay": {
+      "input": {
+        "compressed_bytes": 3462669,
+        "compressed_sha256": "bb4606f5a31a07bb7b86ceda9ceeecd2aaaa42850c6282818c97352ca6271f90",
+        "content_bytes": 82063968,
+        "content_sha256": "5c103c8a39591773cb4574f97e41c1f09582d11efd4c435aa7a1edec20d833e7",
+        "rows": 523492,
+        "recomputed_s23_sha256": "d3153dfa394c3663fa13ed082131ff3179bced30f9e3a4b094950fa64066460b"
+      },
+      "output": {
+        "compressed_bytes": 2589886,
+        "compressed_sha256": "1bae3ed9b14ad30e94d92189334ea81be20a17aa17afc2b2bde703b40b2b80dd",
+        "content_bytes": 56876028,
+        "content_sha256": "d3153dfa394c3663fa13ed082131ff3179bced30f9e3a4b094950fa64066460b",
+        "rows": 335159
+      },
+      "method": "Independent replay of the supplied filtering, field substitutions and byte ordering using the two documented rows. The compressed input and result were each hashed as received. Only the decompressed listing was regenerated. The distribution contains no Apple filesystem inventory.",
+      "scope": "Metadata of system files and symbolic links. No claim that all file contents were compared."
+    },
+    "additional_results": {
+      "wifi": "Cases A through D reported. A separate universal binary trial ended without its expected output. No universal binary pass.",
+      "s24": "17/0/0 including a signed Apple symptomsd and absence of the old libGGGap link. This does not restore all Apple components.",
+      "comparator": "44/44 reported comparator r2 fixtures, separate historical symptomsd comparison. No independent binary retest.",
+      "cryptex": "83/83 producer files and 8/9 cache inputs reported by the producer. Main input differs. No reconstructed image match."
+    },
+    "dependencies": {
+      "OCLP": "b36abba, reported original",
+      "PSP": "2.0.9, reported original",
+      "runtime_base": "e0422273b6c78d35b065c903c2342cb3205b5286",
+      "hardware": "Apple MacBookPro9,1, i7-3615QM. PCI and USB matching are required before reuse.",
+      "wifi_toolchain": "Xcode 26.6 (17F113), Apple clang 21.0.0, macOS 26.5 SDK, x86_64 deployment target 13.0. Toolchain inventory from day after build.",
+      "identity_toolchain": "MacOSX27 SDK, x86-64-v2, minimum macOS 27.0, Xcode-compatible clang. Exact version parity unverified."
+    },
+    "rollback": {
+      "documented_order": [
+        "S24",
+        "S23",
+        "S22",
+        "S21"
+      ],
+      "independently_exercised": false,
+      "scope": "S24 to S23 was simulated. No physical rollback was exercised. The older transaction requires an externally attached disk. The S20 snapshot is absent. Never attach both APFS copies for a boot test."
+    }
+  },
+  "independent_checks": {
+    "source_trees": {
+      "L13": "6a73b9990af64a3010359f784219ab516498dce8bb642ac24fa71bd175f833fd",
+      "L16": "ae12fea500a85ae20f878c002b1ba50e0ec0a859292042faac0d698a8014886c",
+      "L17": "b7500a0ab5fc02b26ba3263ebdec1cbb26296537bb3a617d2367a527bde47257"
+    },
+    "patches_in_application_order": 34,
+    "intermediate_and_final_digests": 17,
+    "inherited_S19_sources": 61,
+    "additional_pinned_paths": 25,
+    "L17_supplied_input_checks": 29,
+    "reference_checks": 69,
+    "reversal": "L16 exact. L13 content digest exact after excluding only four checked empty test paths in an isolated view. See REPLAY.json.",
+    "builder": "Intel macOS, Xcode 26.6 (17F113), clang 21.0.0, SDK 26.5",
+    "runtime": "SOURCE_PASS / BUILD_BLOCKED. O_CLOFORK and _dyld_get_dlopen_image_header absent from SDK headers. bridge, jit, signals and machthread objects compiled.",
+    "identity": {
+      "source_chain": "r5i -> r5j -> r5k exact. MODA-R1 + CF r3 exact.",
+      "local_sha256": "ecd8ea224e6638af35957e41643b1639f21ab872baf786f1417c41242f94b72f",
+      "status": "COMPILED_DIFFERENT_FROM_REPORTED",
+      "scalar_abi": "11/11 offline only"
+    },
+    "wifi": {
+      "local_sha256": "966b7d385198fc04d2b77ae0f567691e4189beafd102c295a489130b273d8a71",
+      "status": "EXACT_X86_64",
+      "synthetic": "4/4 including weak dependency on mock, duplicate refused",
+      "limit": "Loading a separate mock after the helper leaves the selector absent until the next image notification in this test."
+    },
+    "comparator": "6/6 synthetic thin-image controls. Historical 44/44 reported separately.",
+    "mapadmit": "native x86_64 n=4000 sum=1575827304. arm64e compiled only. No mapped execution result.",
+    "L11": "AOT text generated from guarded public fixture, byte match. No historical execution.",
+    "AOT": "Manifest SHA-256, 2875 unique names, sizes total and mapped sidecar pairing checked. No device cache read.",
+    "S23_list": "Synthetic filter only. Private metadata unavailable here.",
+    "device_retested": false,
+    "physical_rollback": false
+  },
+  "remaining": [
+    "17 unread Preboot entries. Cryptex S4 not rebuilt identically.",
+    "Clean installation, USB, upgrade and physical rollback unqualified.",
+    "AMFI disabled on this host. Operational security remains open.",
+    "Apple binaries, EFI, private transcripts and filesystem inventories withheld.",
+    "CoreWiFi retains a modification. No claim that all Apple files are unchanged."
+  ],
+  "automatic_activation": false,
+  "deployable": false
+}

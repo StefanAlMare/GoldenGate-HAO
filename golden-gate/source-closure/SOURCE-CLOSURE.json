@@ -247,6 +247,10 @@
         "partial_contract": "recovery-20261211-mbp91-r1-delta/cryptex/CONTRACT-CRYPTEX-as-received.md",
         "status": "DERIVED_PARTIAL_NOT_EXECUTED",
         "limit": "Existing R7R6 command sequence and ingress/SkyLight contract summarized; no additional successful transaction or unified rollback."
+      },
+      "mbp91_s24": {
+        "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json",
+        "result": "S4 Cryptex: 83/83 producers and 8/9 cache inputs reported. Main cache differs. 17 Preboot entries unread."
       }
     },
     {
@@ -270,7 +274,16 @@
           "../build-e/s4-source/patches/etapa2/build/r5h/"
         ]
       },
-      "global_audit_reference": "golden-gate/build-e/s9-source/evidence/IDENTITY-BUILD.json"
+      "global_audit_reference": "golden-gate/build-e/s9-source/evidence/IDENTITY-BUILD.json",
+      "mbp91_s24": {
+        "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json",
+        "result": {
+          "source_chain": "r5i -> r5j -> r5k exact. MODA-R1 + CF r3 exact.",
+          "local_sha256": "ecd8ea224e6638af35957e41643b1639f21ab872baf786f1417c41242f94b72f",
+          "status": "COMPILED_DIFFERENT_FROM_REPORTED",
+          "scalar_abi": "11/11 offline only"
+        }
+      }
     },
     {
       "id": "SRC-07",
@@ -362,7 +375,11 @@
           "../build-e/reproduction/replay_runtime.py"
         ]
       },
-      "global_audit_status": "Independent R3, L1 and L2 source-tree replay passed. Hosted binary compilation and hardware validation remain separate."
+      "global_audit_status": "Independent R3, L1 and L2 source-tree replay passed. Hosted binary compilation and hardware validation remain separate.",
+      "mbp91_s24": {
+        "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json",
+        "result": "SOURCE_PASS / BUILD_BLOCKED. O_CLOFORK and _dyld_get_dlopen_image_header absent from SDK headers. bridge, jit, signals and machthread objects compiled."
+      }
     },
     {
       "id": "SRC-10",
@@ -671,7 +688,7 @@
       "preparation_manifest": "tools/upstream/SOURCES.json"
     }
   ],
-  "current_checkpoint": "2026-12-11",
+  "current_checkpoint": "2026-12-20",
   "publication_addenda": {
     "r6e": {
       "source": "../build-e/r6e-source/README.md",
@@ -835,6 +852,32 @@
         "Installer_local_patch_replay": "36/36; exact source tree; qualified executable linkage open",
         "Core2_local_patch_replay": "R8/R9 source application PASS; binary and independent rollback open"
       }
+    },
+    "mbp91_s20_s24_r3": {
+      "id": "GG-MBP91-S20-S24-R3",
+      "base_commit": "8edaba7a9b511327e43ab2a2ffdce5a8f74fb7e3",
+      "accepted": "S24",
+      "previous": "S23",
+      "references": {
+        "README.md": "golden-gate/build-e/s23-source/README.md",
+        "README.ro.md": "golden-gate/build-e/s23-source/README.ro.md",
+        "BUILD.md": "golden-gate/build-e/s23-source/BUILD.md",
+        "BUILD.ro.md": "golden-gate/build-e/s23-source/BUILD.ro.md",
+        "SOURCES.json": "golden-gate/build-e/s23-source/SOURCES.json",
+        "EVIDENCE.json": "golden-gate/build-e/s23-source/EVIDENCE.json",
+        "REPLAY.json": "golden-gate/build-e/s23-source/REPLAY.json",
+        "REGISTRY.json": "golden-gate/build-e/s23-source/REGISTRY.json"
+      },
+      "complete": false,
+      "device_retested": false,
+      "scope": "L17 source exact, incomplete binary build. r5k source exact, local binary differs. libGGCWFGap x86_64 exact.",
+      "gaps": [
+        "17 unread Preboot entries. Cryptex S4 not rebuilt identically.",
+        "Clean installation, USB, upgrade and physical rollback unqualified.",
+        "AMFI disabled on this host. Operational security remains open.",
+        "Apple binaries, EFI, private transcripts and filesystem inventories withheld.",
+        "CoreWiFi retains a modification. No claim that all Apple files are unchanged."
+      ]
     }
   },
   "mbp91_archive_reconciliation": {
@@ -988,14 +1031,17 @@
     "policy_date": "2026-12-11",
     "index": "ACTIVE-BASELINES.json",
     "priority": "Current active source and qualification closure; historical-only gaps nonblocking unless required by active producer",
-    "mbp91_recorded_counted_recipes": 54,
+    "mbp91_recorded_counted_recipes": 69,
     "core2_recorded_active_or_embedded_ids": 23,
     "latest_mbp91_installed_delta_open": false,
     "core2_current_per_id_map_open": true,
     "complete": false,
     "automatic_activation": false,
     "mbp91_r8_s8_checkpoint": "golden-gate/build-e/s8-source/CURRENT-STATE.json",
-    "mbp91_s10_checkpoint": "golden-gate/build-e/s10-source/CURRENT-STATE.json"
+    "mbp91_s10_checkpoint": "golden-gate/build-e/s10-source/CURRENT-STATE.json",
+    "mbp91_s24_checkpoint": "golden-gate/build-e/s23-source/EVIDENCE.json",
+    "mbp91_s24_registry": "golden-gate/build-e/s23-source/REGISTRY.json",
+    "mbp91_distinct_ids": 68
   },
   "reconciliation_20261212": {
     "mbp91": {

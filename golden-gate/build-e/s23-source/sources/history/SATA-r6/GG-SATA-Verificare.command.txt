@@ -1,0 +1,175 @@
+#!/bin/bash
+# Archival source only. No target is bound. Execution disabled.
+exit 78
+# MBP91 GG-SATA-Verificare r1 - Golden pornit din SATA. Se ruleaza pe Mac Pro. Doar citire, fara sudo, o singura parola SSH; pe MacBook nu scrie nimic.
+set -u
+B="/CALE/MBP91"; G="$B/SATA"; PY=/opt/local/bin/python3.14; [ -x "$PY" ] || PY=/usr/bin/python3
+WANT=GG_UNBOUND_S23; S=$(date +%Y%m%d-%H%M%S); mkdir -p "$G/rapoarte" || exit 1
+OUT="$G/rapoarte/Verificare-$S.txt"; RAW="$G/rapoarte/Verificare-$S.brut.txt"
+citire=$(cat <<'REMOTE'
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=en_US.UTF-8
+k(){ printf '@%s %s\n' "$1" "$2"; }
+s(){ shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1; }
+k GAZDA "$(scutil --get LocalHostName 2>/dev/null)"; k BUILD "$(sw_vers -buildVersion)"
+k SNAP "$(diskutil info / 2>/dev/null | awk -F': *' '/Snapshot UUID/{print $2; exit}')"
+BT=$(sysctl -n kern.boottime | sed -E 's/^[{] sec = ([0-9]+),.*/\1/'); ACUM=$(date +%s)
+k BOOT "$BT"; k ACUM "$ACUM"; k BOOTTXT "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')"
+W=/System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi
+k CWF "$(s $W)"; k CWFFLAG "$(stat -f '%Sf %Sp %u:%g' $W 2>/dev/null)"
+k GAP "$(s /usr/lib/hao/libGGCWFGap.dylib)"; k GAPFLAG "$(stat -f '%Sf %Sp %u:%g' /usr/lib/hao/libGGCWFGap.dylib 2>/dev/null)"
+k HAO "$(s /usr/lib/hao/libhao.dylib)"; k OBJC "$(s /usr/lib/hao/libGGX86ObjCGap.dylib)"; k LEG "$(readlink /usr/lib/hao/libGGGap.dylib)"
+k SYMPT "$(s /usr/libexec/symptomsd)"; k AVC "$(s /usr/libexec/avconferenced)"
+IF=$(networksetup -listallhardwareports 2>/dev/null | awk '/^Hardware Port: (Wi-Fi|AirPort)/{g=1; next} g && /^Device:/{print $2; exit}'); IF=${IF:-en1}
+k IF "$IF"; k PUTERE "$(networksetup -getairportpower "$IF" 2>/dev/null | sed 's/.*: *//')"
+SUM=$(ipconfig getsummary "$IF" 2>/dev/null)
+k SSID "$(printf '%s\n' "$SUM" | grep -c -E '^ *SSID : ')"   # doar dacă există (numele rețelei nu se scrie în raport)
+k LEGATURA "$(printf '%s\n' "$SUM" | awk -F' : ' '/LinkStatusActive/{print $2; exit}')"
+k STARE "$(ifconfig "$IF" 2>/dev/null | awk '/status:/{print $2; exit}')"; k IP "$(ipconfig getifaddr "$IF" >/dev/null 2>&1 && echo da || echo nu)"
+for p in symptomsd airportd wifid sharingd ControlCenter; do k "PROC" "$p $(ps -axo pid=,etime=,comm= | awk -v p="$p" '{c=$3; for(i=4;i<=NF;i++) c=c" "$i; sub(/.*\//,"",c); if(c==p) printf "%s(%s) ", $1, $2}')"; done
+for d in /Library/Logs/DiagnosticReports "$HOME/Library/Logs/DiagnosticReports"; do
+  [ -d "$d" ] || continue; ls "$d" >/dev/null 2>&1 && k RDOK "$d" || { k RDNU "$d"; continue; }
+  find "$d" -maxdepth 2 -type f \( -name '*.ips' -o -name '*.crash' \) 2>/dev/null | while IFS= read -r f; do m=$(stat -f %m "$f" 2>/dev/null); [ -n "$m" ] && [ "$m" -ge "$BT" ] && k RAP "$m ${f##*/}"; done
+done
+k LOGDELA "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')"
+echo '@LOGSTART'
+/usr/bin/log show --start "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')" --style ndjson --predicate 'subsystem == "ro.goldengate.hao" AND category == "x86-objc-gap" AND eventMessage CONTAINS "CWFNetworkProfile"' 2>/dev/null
+echo "@LOGSTOP $?"
+
+L=/usr/bin/log; ST=$(date -r "$BT" '+%Y-%m-%d %H:%M:%S'); EN=$(date -r $((BT+1200)) '+%Y-%m-%d %H:%M:%S')
+P=$(diskutil info -plist / | plutil -extract APFSPhysicalStores.0.APFSPhysicalStore raw - 2>/dev/null); k PART "$P"
+W=$(diskutil info -plist "$P" | plutil -extract ParentWholeDisk raw - 2>/dev/null)
+k BUS "$(diskutil info -plist "$W" | plutil -extract BusProtocol raw - 2>/dev/null)"; k INTERN "$(diskutil info -plist "$W" | plutil -extract Internal raw - 2>/dev/null)"
+k MARIME "$(diskutil info -plist "$P" | plutil -extract TotalSize raw - 2>/dev/null)"; k MAXIM "$(diskutil apfs resizeContainer "$P" limits -plist 2>/dev/null | plutil -extract MaximumSize raw - 2>/dev/null)"
+k LIBER "$(df -k /System/Volumes/Data | awk 'END{print $4}')"; k EXTAPFS "$(diskutil list external physical 2>/dev/null | grep -c Apple_APFS)"
+k INCARCARE "$(uptime | sed 's/.*load averages*: *//')"; k SWAP "$(sysctl -n vm.swapusage)"
+for p in opendirectoryd WindowServer loginwindow Dock Finder; do
+  k REPER "$p $($L show --start "$ST" --end "$EN" --style compact --predicate "process == \"$p\"" 2>/dev/null | grep -m1 -E '^20[0-9][0-9]-' | cut -c1-19)"
+done
+$L show --start "$ST" --style compact --predicate 'process == "kernel" AND (eventMessage CONTAINS "0x152d/0583" OR eventMessage CONTAINS "Previous shutdown cause" OR eventMessage CONTAINS[c] "I/O error" OR eventMessage CONTAINS[c] "media error" OR (eventMessage CONTAINS "apfs" AND eventMessage CONTAINS[c] "corrupt"))' 2>/dev/null | grep -E '^20[0-9][0-9]-' | cut -c1-260 | head -60 | while IFS= read -r l; do k KERN "$l"; done
+for p in WindowServer bluetoothd Dock Finder corespotlightd; do k VIU "$p $(pgrep -x "$p" | wc -l | tr -d ' ')"; done
+find /Library/Logs/DiagnosticReports "$HOME/Library/Logs/DiagnosticReports" -maxdepth 2 -type f -name '*.panic' 2>/dev/null | while IFS= read -r f; do m=$(stat -f %m "$f"); [ "$m" -ge "$BT" ] && k PANICA "$(date -r "$m" '+%H:%M:%S') ${f##*/}"; done
+k INODE "$(stat -f '%Sp %z %N' "/.vol/$(stat -f %d /System/Volumes/Data)/1839736" 2>/dev/null)"
+k SFARSIT da
+REMOTE
+)
+analiza=$(cat <<'PYEOF'
+import json, re, sys, time
+raw = open(sys.argv[1], encoding='utf-8', errors='replace').read().split('\n'); want = sys.argv[2]
+d = {}; rap = []; proc = {}; rdok = []; rdnu = []; log = []; inlog = False; logrc = None
+for l in raw:
+    if l == '@LOGSTART': inlog = True; continue
+    if l.startswith('@LOGSTOP'): inlog = False; logrc = l.split()[1]; continue
+    if inlog:
+        if l.startswith('{'):
+            try: j = json.loads(l)
+            except ValueError: continue
+            if 'eventMessage' in j: log.append(j)
+        continue
+    m = re.match(r'@([A-Z0-9]+) ?(.*)', l)
+    if not m: continue
+    k, v = m[1], m[2].strip()
+    if k == 'RAP': rap.append(v.split(' ', 1))
+    elif k == 'PROC': a = v.split(' ', 1); proc[a[0]] = a[1].strip() if len(a) > 1 else ''
+    elif k == 'RDOK': rdok.append(v)
+    elif k == 'RDNU': rdnu.append(v)
+    else: d[k] = v
+P = F = N = 0
+def ok(t):
+    global P; P += 1; print('PASS  ' + t)
+def ko(t):
+    global F; F += 1; print('FAIL  ' + t)
+def nv(t):
+    global N; N += 1; print('NOT_VERIFIED  ' + t)
+def t(c, a, b): ok(a) if c else ko(b)
+g = d.get
+if g('SFARSIT') != 'da': ko('citirea de pe MacBook s-a întrerupt înainte de final (conexiunea SSH?)')
+print(f"INFO  {g('GAZDA','?')}, build {g('BUILD','?')}")
+bt, ac = g('BOOT', ''), g('ACUM', '')
+if bt.isdigit() and ac.isdigit() and 0 < int(ac) - int(bt) < 400 * 86400: print(f"INFO  pornit la {g('BOOTTXT')}, de {(int(ac) - int(bt)) // 60} min"); bt = int(bt)
+else: ko(f'ora pornirii nu se poate citi ({bt!r})'); bt = 0
+t(want and g('SNAP', '').upper() == want.upper(), f'pornit din snapshotul S23 ({want[:8]})', f"snapshotul de pornire e {g('SNAP') or '?'}, nu S23 ({want[:8] or 'tranzacția S23 nu e înregistrată'})")
+def s(k, w, nume): v = g(k, ''); t(v.startswith(w), f'{nume} = {w}', f"{nume}: {v[:8] or 'lipsă'}, așteptat {w}")
+s('CWF', '2b21aace', 'CoreWiFi'); s('GAP', '966b7d38', 'libGGCWFGap')
+print(f"INFO  CoreWiFi: {g('CWFFLAG','?')}; libGGCWFGap: {g('GAPFLAG','?')}")
+s('HAO', '768b313b', 'libhao L17 (neschimbat)'); s('SYMPT', '6acdb231', 'symptomsd (neschimbat)'); s('AVC', '0761d373', 'avconferenced (neschimbat)'); s('OBJC', 'e047a436', 'libGGX86ObjCGap (neschimbat)')
+t(g('LEG') == 'libGGX86ObjCGap.dylib', 'legătura libGGGap neschimbată', f"legătura libGGGap: {g('LEG') or 'lipsă'}")
+w = f"Wi-Fi {g('IF','?')}: pornit={g('PUTERE','?')}, rețea={'da' if g('SSID','0') not in ('0','') else 'nu'}, legătură={g('LEGATURA') or g('STARE') or '?'}, adresă IP={g('IP','?')}"
+if g('PUTERE') == 'Off': nv(w + ' — Wi-Fi e oprit: pornește-l și rulează din nou')
+else: t(g('SSID', '0') not in ('0', '') and g('STARE') == 'active' and g('IP') == 'da', w, w)
+# jurnalul: dovada că biblioteca NOUĂ lucrează = mesajul e trimis de imaginea libGGCWFGap.dylib
+noi = [j for j in log if j.get('senderImagePath', '').endswith('/libGGCWFGap.dylib')]; vechi = [j for j in log if j not in noi]
+def lista(js):
+    r = {}
+    for j in js:
+        st = re.search(r'GG_X86_OBJC_GAP (ADDED|NATIVE|FAILED)', j['eventMessage']); q = (j.get('processImagePath', '?').rsplit('/', 1)[-1], st[1] if st else '?'); r[q] = r.get(q, 0) + 1
+    return ', '.join(f'{p} {x}×{n}' for (p, x), n in sorted(r.items())[:25]) or 'niciunul'
+if logrc != '0': nv(f'jurnalul nu s-a putut citi (cod {logrc})')
+else:
+    t(noi, f'libGGCWFGap lucrează: {len(noi)} mesaje de la pornire ({lista(noi)})', 'niciun mesaj GG_X86_OBJC_GAP pentru CWFNetworkProfile trimis de libGGCWFGap de la pornire')
+    t(not any('FAILED' in j['eventMessage'] for j in log), 'niciun FAILED', 'FAILED în jurnal: ' + lista([j for j in log if 'FAILED' in j['eventMessage']]))
+    print(f'INFO  mesaje trimise de biblioteca veche (normal doar în symptomsd și Spotlight): {lista(vechi)}')
+t(proc.get('symptomsd'), f"symptomsd rulează: {proc.get('symptomsd')}", 'symptomsd nu rulează')
+for p in ('airportd', 'sharingd', 'ControlCenter', 'wifid'): print(f"INFO  {p}: {proc.get(p) or 'nu rulează acum'}")
+rx = re.compile(r'^(symptomsd|airportd|wifid|sharingd|Control ?Center)[-_]')
+tinta = [f"{time.strftime('%H:%M:%S', time.localtime(int(m)))} {f}" for m, f in rap if rx.match(f)]
+if not rdok: nv('folderele cu rapoarte de cădere nu se pot citi')
+else: t(not tinta, f'0 rapoarte de cădere symptomsd/airportd/wifid/sharingd/ControlCenter de la pornire ({len(rdok)} foldere citite)', 'căderi de la pornire: ' + '; '.join(tinta[:10]))
+for x in rdnu: nv('nu pot citi ' + x)
+alte = sorted({f for m, f in rap if not rx.match(f)})
+if alte: print('INFO  alte rapoarte de la pornire: ' + ', '.join(alte[:8]))
+print(f'=== rezumat: PASS {P} / FAIL {F} / NOT_VERIFIED {N}')
+print('PARTEA_S23=' + ('FAIL' if F else 'NECONCLUDENT' if N else 'PASS'))
+# ---- partea SATA
+import datetime
+print('--- discul SATA, pornirea, starea generala')
+L = [l for l in raw if l.startswith('@')]
+def many(k): return [l[len(k)+2:].strip() for l in L if l.startswith('@'+k+' ')]
+print(f"INFO  partitia {g('PART','?')}, {g('BUS','?')}, intern={g('INTERN','?')}")
+t(g('BUS') == 'SATA' and g('INTERN') == 'true' and g('PART') == 'disk0s6' or g('BUS') == 'SATA' and g('INTERN') == 'true', 'sistemul ruleaza din discul SATA intern', 'sistemul NU ruleaza din discul SATA intern')
+t(g('EXTAPFS') == '0', 'niciun disc extern APFS legat', 'e legat un disc extern APFS (' + str(g('EXTAPFS')) + ')')
+z, x = g('MARIME', ''), g('MAXIM', '')
+if z.isdigit() and x.isdigit(): t(int(z) > 400e9 and int(x) - int(z) < 1e9, f'partitia are {int(z)/1e9:.1f} GB si e la maxim', f'partitia are {int(z)/1e9:.1f} GB, maximul e {int(x)/1e9:.1f} GB')
+else: nv('marimea partitiei nu s-a putut citi')
+if g('LIBER', '').isdigit(): t(int(g('LIBER')) > 20e6, f"liber {int(g('LIBER'))/1e6*1.024:.0f} GB", f"liber doar {int(g('LIBER'))/1e6*1.024:.0f} GB")
+rep = {}
+for r in many('REPER'):
+    a = r.split(' ', 1)
+    if len(a) == 2 and bt:
+        try: rep[a[0]] = int(datetime.datetime.strptime(a[1].strip(), '%Y-%m-%d %H:%M:%S').timestamp()) - bt
+        except ValueError: pass
+ws = rep.get('WindowServer')
+if ws is None: nv('durata pornirii: WindowServer nu apare in jurnalul primelor 20 min')
+else:
+    m = f'WindowServer la {ws} s de la pornirea nucleului (USB 3: 46 s; USB 2: 136, 188, 274 s)'
+    if ws < 136: ok(m)
+    else: nv(m + ' - nu e mai rapid decat pe USB 2')
+print('INFO  repere, secunde de la pornire: ' + ', '.join(f'{p} {n}' for p, n in rep.items()) + ' (Dock si Finder includ timpul de scris parola)')
+kern = many('KERN'); er = [l for l in kern if re.search(r'I/O error|media error|corrupt', l, re.I)]
+t(not er, '0 erori de disc in jurnalul nucleului', f'{len(er)} linii cu erori de disc: ' + ' | '.join(er[:4]))
+us = [l for l in kern if '152d/0583' in l]
+print('INFO  discul USB Golden in aceasta pornire: ' + (' | '.join(l[11:19] + ' ' + l[-70:] for l in us[:6]) or 'nu a aparut deloc'))
+for l in kern:
+    if 'shutdown cause' in l: print('INFO  ' + l[11:19] + ' ' + l[l.find('Previous'):])
+viu = dict((v.split(' ') + ['0'])[:2] for v in many('VIU')); lips = [p for p, n in viu.items() if n == '0' and p != 'corespotlightd']
+t(viu and not lips, 'WindowServer, bluetoothd, Dock, Finder ruleaza', 'nu ruleaza: ' + ', '.join(lips or ['?']))
+pan = sorted(set(many('PANICA')) | {time.strftime('%H:%M:%S', time.localtime(int(m))) + ' ' + f for m, f in rap if 'panic' in f.lower()})
+print('INFO  rapoarte de panica scrise dupa pornire (pot fi ale opririi precedente): ' + ('; '.join(pan) or 'niciunul'))
+cad = {}
+for m, f in rap:
+    q = re.sub(r'[-_]20\d\d-.*', '', f); cad[q] = cad.get(q, 0) + 1
+print('INFO  toate rapoartele de la pornire: ' + (', '.join(f'{a} x{n}' for a, n in sorted(cad.items())) or 'niciunul'))
+print(f"INFO  incarcare {g('INCARCARE','?')}; swap {g('SWAP','?')}; fisierul cu avertisment: {g('INODE') or 'nu mai exista sau nu se poate citi'}")
+print(f'=== total: PASS {P} / FAIL {F} / NOT_VERIFIED {N}')
+print('GG_SATA_VERIF=' + ('FAIL' if F else 'PASS') + f' ({P} PASS, {F} FAIL, {N} NOT_VERIFIED)')
+PYEOF
+)
+
+case "${1:-}" in
+  --proba-locala) OUT="$G/rapoarte/Proba-$S.txt"; RAW="$G/rapoarte/Proba-$S.brut.txt"; /bin/bash -s <<< "$citire" > "$RAW" 2>/dev/null;;
+  --brut) RAW="$2"; OUT="$G/rapoarte/Proba-brut-$S.txt";;
+  *) echo "Parola MacBook-ului (o singura data), apoi asteapta 1-3 minute:"
+     ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o StrictHostKeyChecking=yes UTILIZATOR@IP-MACBOOK '/bin/bash -s' <<< "$citire" > "$RAW";;
+esac
+grep -q '^@BOOT ' "$RAW" || { echo "STOP: MacBook-ul nu a raspuns sau parola nu a fost acceptata"; echo "GG_SATA_VERIF=NECITIT"; exit 1; }
+"$PY" -I -c "$analiza" "$RAW" "$WANT" 2>&1 | tee "$OUT"
+echo "Raport: $OUT"

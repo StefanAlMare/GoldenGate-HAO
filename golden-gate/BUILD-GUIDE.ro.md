@@ -1,5 +1,9 @@
 # Golden Gate — cum construiești sursele, pas cu pas
 
+[MBP9,1 S24 · SATA intern](build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](build-e/s23-source/BUILD.ro.md)
+
+S24 · Sursa L17 a fost reprodusă. Biblioteca Wi-Fi x86_64 coincide octet cu octet. SDK 26.5 nu poate compila întregul L17, iar r5k compilat local diferă de exemplarul raportat.
+
 [English](BUILD-GUIDE.md) · [Acasă](../README.ro.md)
 
 [S10 · compilare, verificare și folosire](build-e/s10-source/BUILD.ro.md) · [Construirea și verificarea artefactelor MBP9,1 S8](build-e/s8-source/STATUS.ro.md#fișiere-și-verificare) · [Reproducerea offline a scripturilor S9 MBP9,1](build-e/s9-source/BUILD.ro.md)

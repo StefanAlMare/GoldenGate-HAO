@@ -1,5 +1,11 @@
 # Build E — development and evidence chronology
 
+**20 December 2026 · S24.** The owner accepted S24 on one MacBookPro9,1 with internal SATA. S23 is the previous reference. All 17 post-boot checks passed. Separately, 39 integrity checks passed with 0 differences and 17 unread Preboot entries. **AMFI is disabled on the tested system.**
+
+S20 L14 recorded 57/1/0. The team withdrew 34 r3. S21 L16 with 38 r5 recorded 59/0/1. S22 L17 with 30 r1 recorded 61/1/1. The 20 SATA checks include all 13 S23 checks. S24 r1 stopped before writing. S24 r2 restored Apple-signed symptomsd and removed the libGGGap link.
+
+[MBP9,1 S24 · internal SATA](s23-source/README.md) · [Build, integration, verification and recovery](s23-source/BUILD.md)
+
 **15 December 2026.** S17 38/0/0, S18 44/0/0, S19 52/0/0. Xcode normalization on Data has separate receipts. [S19](s19-source/STATUS.md).
 
 [How to build the sources](../BUILD-GUIDE.md) — this stage is a historical reference; a complete build kit is not demonstrated.

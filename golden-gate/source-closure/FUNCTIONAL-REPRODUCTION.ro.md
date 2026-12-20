@@ -1,6 +1,10 @@
 # Verificare și reproducere pe funcții
 
-[MBP9,1 S19](../build-e/s19-source/STATUS.ro.md) · [Core2 R11](../core2/r11-source/STATUS.ro.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.ro.md)
+[MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
+
+S24 · Sursa L17 a fost reprodusă. Biblioteca Wi-Fi x86_64 coincide octet cu octet. SDK 26.5 nu poate compila întregul L17, iar r5k compilat local diferă de exemplarul raportat.
+
+[S19 · istoric](../build-e/s19-source/STATUS.ro.md) · [Core2 R11](../core2/r11-source/STATUS.ro.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.ro.md)
 
 [English](FUNCTIONAL-REPRODUCTION.md) · [Baze actuale](ACTIVE-BASELINES.ro.md)
 

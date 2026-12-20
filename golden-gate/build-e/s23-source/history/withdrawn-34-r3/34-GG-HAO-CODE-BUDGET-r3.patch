@@ -1,0 +1,547 @@
+diff -ruN a/include/hao/gmap.h b/include/hao/gmap.h
+--- a/include/hao/gmap.h	2026-12-14 20:53:05.948820922 +0000
++++ b/include/hao/gmap.h	2026-12-16 01:06:50.034267547 +0000
+@@ -104,9 +104,26 @@
+ /* the largest number of entries the map can hold */
+ uint32_t hao_gmap_capacity(const hao_gmap *m);
+ 
++/* GG-HAO-CODE-BUDGET r2 (GG-ISS-053): a claim for an answer the caller can
++ * compute again (a memo: on NULL it only does not remember). The same as
++ * hao_gmap_claim, except that once hao_gmap_memo_stop has been called (the
++ * process came within its memory limit's reserve and new code stopped:
++ * code_budget_ok in jit.c) the table no longer grows for it: an entry
++ * already kept, or a free slot of the current table, is still returned;
++ * otherwise NULL, as for a table at max_bits. Tables that hand out
++ * identities (thunks, signatures, traps, objects, plans) keep using
++ * hao_gmap_claim and grow as before. Hidden: used only inside libhao, so the
++ * library's exports stay those of L13. */
++__attribute__((visibility("hidden"))) uint64_t *hao_gmap_claim_memo(hao_gmap *m, const uint64_t *key, bool *fresh);
++/* for the life of the process; any thread */
++__attribute__((visibility("hidden"))) void hao_gmap_memo_stop(void);
++/* memo claims refused a new table or a growth since the stop (--stats) */
++__attribute__((visibility("hidden"))) uint32_t hao_gmap_memo_refused(void);
++
+ /* one-word-key convenience forms */
+ static inline uint64_t *hao_gmap_claim1(hao_gmap *m, uint64_t key, bool *fresh) { return hao_gmap_claim(m, &key, fresh); }
+ static inline void hao_gmap_publish1(hao_gmap *m, uint64_t *slot, uint64_t key) { hao_gmap_publish(m, slot, &key); }
++static inline uint64_t *hao_gmap_claim_memo1(hao_gmap *m, uint64_t key, bool *fresh) { return hao_gmap_claim_memo(m, &key, fresh); }
+ 
+ /* bytes mapped by every map's tables and the number of growths, for --stats */
+ void hao_gmap_totals(uint64_t *mapped, uint32_t *grows);
+diff -ruN a/src/bridge.c b/src/bridge.c
+--- a/src/bridge.c	2026-12-14 20:53:05.956467610 +0000
++++ b/src/bridge.c	2026-12-16 01:03:31.520181271 +0000
+@@ -773,7 +773,7 @@
+     dlclose(handle);
+     L();
+     bool fresh;
+-    uint64_t *slot = hao_gmap_claim(&swift_requirements, key, &fresh);
++    uint64_t *slot = hao_gmap_claim_memo(&swift_requirements, key, &fresh);
+     if (slot && fresh) {
+         slot[2] = (uint64_t)(uintptr_t)reverse;
+         slot[3] = (uint64_t)(uintptr_t)semantic;
+diff -ruN a/src/gmap.c b/src/gmap.c
+--- a/src/gmap.c	2026-12-14 20:53:05.964164165 +0000
++++ b/src/gmap.c	2026-12-16 01:03:31.520496541 +0000
+@@ -72,15 +72,29 @@
+     return n;
+ }
+ 
+-uint64_t *hao_gmap_claim(hao_gmap *m, const uint64_t *key, bool *fresh)
++/* GG-HAO-CODE-BUDGET r2: set once, never cleared (hao_gmap_memo_stop) */
++static int memo_stopped;
++static uint32_t memo_refused;
++
++void hao_gmap_memo_stop(void) { __atomic_store_n(&memo_stopped, 1, __ATOMIC_RELEASE); }
++uint32_t hao_gmap_memo_refused(void) { return __atomic_load_n(&memo_refused, __ATOMIC_RELAXED); }
++
++/* MEMO: the caller only remembers an answer it can compute again; after
++ * hao_gmap_memo_stop its table is not created or grown for it. */
++static uint64_t *claim(hao_gmap *m, const uint64_t *key, bool *fresh, bool memo)
+ {
+     *fresh = false;
+     if (!key[0]) return NULL;
+     hao_gmap_tab *t = m->tab;
+-    if (!t && !(t = grow(m, NULL))) return NULL;
++    bool stopped = memo && __atomic_load_n(&memo_stopped, __ATOMIC_ACQUIRE);
++    if (!t) {
++        if (stopped) { __atomic_fetch_add(&memo_refused, 1, __ATOMIC_RELAXED); return NULL; }
++        if (!(t = grow(m, NULL))) return NULL;
++    }
+     uint64_t *e = tab_find(m, t, key);
+     if (e[0]) return e;
+     if (t->used >= t->limit) {
++        if (stopped) { __atomic_fetch_add(&memo_refused, 1, __ATOMIC_RELAXED); return NULL; }
+         if (!(t = grow(m, t))) return NULL;
+         e = tab_find(m, t, key);
+     }
+@@ -88,6 +102,9 @@
+     return e;
+ }
+ 
++uint64_t *hao_gmap_claim(hao_gmap *m, const uint64_t *key, bool *fresh) { return claim(m, key, fresh, false); }
++uint64_t *hao_gmap_claim_memo(hao_gmap *m, const uint64_t *key, bool *fresh) { return claim(m, key, fresh, true); }
++
+ void hao_gmap_publish(hao_gmap *m, uint64_t *slot, const uint64_t *key)
+ {
+     hao_gmap_tab *t = m->tab;
+diff -ruN a/src/jit.c b/src/jit.c
+--- a/src/jit.c	2026-12-14 21:30:11.725714315 +0000
++++ b/src/jit.c	2026-12-16 01:08:48.117554253 +0000
+@@ -48,6 +48,8 @@
+ #include <mach-o/loader.h>
+ #include <mach-o/getsect.h>
+ #include <crt_externs.h>
++#include <os/log.h>
++#include <mach/mach_time.h>
+ 
+ #define BITS(x, hi, lo) (((x) >> (lo)) & ((1u << ((hi) - (lo) + 1)) - 1))
+ #define BIT(x, n) (((x) >> (n)) & 1u)
+@@ -742,8 +744,11 @@
+ }
+ 
+ /* Warnings are noted under the lock and printed after it (no I/O inside). */
+-enum { WARN_FULL = 1, WARN_OVERFLOW = 2, WARN_SIGS = 4, WARN_RMAP = 8, WARN_WX = 16 };
++enum { WARN_FULL = 1, WARN_OVERFLOW = 2, WARN_SIGS = 4, WARN_RMAP = 8, WARN_WX = 16, WARN_BUDGET = 32 };
+ static int warn_pending, warn_done;
++/* GG-HAO-CODE-BUDGET (code_budget_ok): what the footprint and the limit were when new code stopped */
++static uint64_t st_budget_reads, st_budget_fp, st_budget_limit, st_budget_reserve;
++static bool code_budget_ok(bool force);
+ 
+ static void cache_exhausted(void)
+ {
+@@ -814,6 +819,14 @@
+     if (w & WARN_OVERFLOW) { hao_diag_prefix(f); fprintf(f, "a block's translation overflowed: it runs in the interpreter\n"); }
+     if (w & WARN_SIGS) { hao_diag_prefix(f); fprintf(f, "signature thunk area full: typed callbacks get no new signature thunks (signatures go to the callback path)\n"); }
+     if (w & WARN_RMAP) { hao_diag_prefix(f); fprintf(f, "translated-block map incomplete: a signal in a later block reports its block's start, not the exact instruction\n"); }
++    if (w & WARN_BUDGET) {   /* GG-HAO-CODE-BUDGET */
++        hao_diag_prefix(f);
++        fprintf(f, "code budget: footprint %llu KB within %llu KB of the memory limit %llu KB: new blocks run in the interpreter\n",
++                (unsigned long long)(st_budget_fp >> 10), (unsigned long long)(st_budget_reserve >> 10), (unsigned long long)(st_budget_limit >> 10));
++        os_log(OS_LOG_DEFAULT, "GG_HAO_CODE_BUDGET r1 stop footprint_kb=%llu limit_kb=%llu reserve_kb=%llu blocks=%u reads=%llu memo_stop=1",
++               (unsigned long long)(st_budget_fp >> 10), (unsigned long long)(st_budget_limit >> 10), (unsigned long long)(st_budget_reserve >> 10),
++               __atomic_load_n(&table_used, __ATOMIC_RELAXED), (unsigned long long)st_budget_reads);
++    }
+     if (w & WARN_WX)   /* GG-ISS-080 */
+         hao_refusal_record("wx", "read-back", "bytes written to executable memory did not read back through the executable mapping: "
+                            "that write was not run (the code was made elsewhere or interpreted)");
+@@ -5691,6 +5704,7 @@
+ {
+     if (__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE)) return NULL;
+     if (table_used >= TABLE_MAX) { cache_exhausted(); return NULL; }
++    if (!code_budget_ok(false)) return NULL;   /* GG-HAO-CODE-BUDGET: interpreted */
+     hao_image *im = hao_image_for_code(pc);
+     if (im && !im->jit_slot) {
+         /* fill and claim the slot before publishing it (see jit_lock) */
+@@ -6570,6 +6584,7 @@
+     if (lo == z->nb || z->v.ents[z->by_guest[lo]].guest_off != go) return NULL;
+     uint32_t i = z->by_guest[lo];
+     uint8_t *code = z->dst + z->v.ents[i].code_off;
++    if (!z->filled[i] && !code_budget_ok(true)) return NULL;   /* GG-HAO-CODE-BUDGET: interpreted */
+     if (!z->filled[i] && !aot_lazy_fill(z, i)) return NULL;   /* frozen: interpreted */
+     if (!insert(pc, code)) { cache_exhausted(); return NULL; }
+     return code;
+@@ -6901,6 +6916,166 @@
+     return footprint_ledger(footprint, limit) && *limit < (uint64_t)INT64_MAX;
+ }
+ 
++/* GG-HAO-CODE-BUDGET r1 (GG-ISS-053). Under a memory limit the code a
++ * process translates or copies in counts against that limit like any other
++ * memory, and on an Intel kernel every page of it counts (pmap_enter credits
++ * phys_footprint per mapping). A daemon whose jetsam limit is close to what
++ * the program and hao need without any translated code (findmylocateagent,
++ * InactiveHard 15 MB: ~14.6 MB at 4 s on L10, of which 6.4 MB code) is
++ * killed while it still copies in or translates code it may never run
++ * again. So once the footprint comes within a reserve of the limit (an
++ * eighth of it, at least 1.5 MB), new code stops for the life of the
++ * process, as when the code cache is full: blocks translated or copied in
++ * before stay, every other block runs in the interpreter, slower, but
++ * inside the limit. Read every CODE_BUDGET_STEP of new JIT code
++ * (cache_ptr) and every CODE_BUDGET_FILLS lazy AOT fills (force), from the
++ * phys_footprint ledger (footprint_ledger), whose limit is the one the
++ * kernel kills at; with no limit (most programs) nothing changes, and the
++ * limit is read again later (a daemon's limit can change with its state).
++ * A ledger that cannot be read (a sandbox may refuse it) turns the budget
++ * off. HAO_AOT_LIMIT_KB (tests, open tier) stands in for the limit, as for
++ * aot_fits. r2: at the same moment hao's memo tables stop growing
++ * (hao_gmap_memo_stop): after the stop the interpreter and the bridges
++ * keep asking the same questions, and a remembered answer table that
++ * doubles (the old copy stays mapped for lock-free readers) would spend
++ * the reserve the stop kept. jit_lock held. */
++#define CODE_BUDGET_STEP (16u << 10)
++#define CODE_BUDGET_FILLS 8u
++#define CODE_BUDGET_MIN_RESERVE (1536ull << 10)
++static uintptr_t budget_next;        /* jit_lock: cache_ptr at which the footprint is read again */
++static uint32_t budget_fills;        /* jit_lock: lazy fills since the last read */
++static int budget_off;               /* jit_lock: the ledger could not be read */
++static int budget_ix = -1;           /* jit_lock: phys_footprint's entry in the ledger template */
++/* GG-HAO-CODE-BUDGET r2, after-stop lines (budget_after): the kernel's own
++ * split of phys_footprint, by ledger entry name; an index is -1 when this
++ * kernel's ledger has no such entry. Set with budget_ix (jit_lock), read
++ * after budget_stop_t (release/acquire). */
++static const char *const budget_led_names[] = {"phys_footprint", "internal", "internal_compressed", "page_table",
++                                               "iokit_mapped", "alternate_accounting", "purgeable_nonvolatile", "tagged_footprint"};
++#define BUDGET_LED_N (sizeof budget_led_names / sizeof *budget_led_names)
++#define BUDGET_LED_MAX 160           /* budget_ledger's NMAX */
++typedef struct { int64_t balance, credit, debit; uint64_t limit, refill_period, last_refill; } budget_led_ent;
++static int budget_led_ix[BUDGET_LED_N];
++static uint64_t budget_stop_t;       /* atomic: mach_absolute_time() | 1 when the budget stopped new code; 0 before */
++/* footprint_ledger with its buffers in static memory (jit_lock), not on the
++ * stack: a block is translated on whatever thread meets it, and the
++ * template alone is 15 KB (translate keeps its burst tables static too).
++ * The template is read once: its order is the kernel's, fixed. */
++static bool budget_ledger(uint64_t *footprint, uint64_t *limit)
++{
++    enum { LEDGER_ENTRY_INFO = 1, LEDGER_TEMPLATE_INFO = 2, NMAX = 160 };
++    static struct { char name[32], group[32], units[32]; } tmpl[NMAX];
++    static budget_led_ent ent[NMAX];
++    if (budget_ix < 0) {
++        int nt = NMAX;
++        if (ledger(LEDGER_TEMPLATE_INFO, (caddr_t)tmpl, (caddr_t)&nt, NULL) != 0 || nt <= 0 || nt > NMAX) return false;
++        for (int k = 0; k < nt && budget_ix < 0; k++)
++            if (!strncmp(tmpl[k].name, "phys_footprint", sizeof tmpl[k].name)) budget_ix = k;
++        if (budget_ix < 0) return false;
++        for (unsigned j = 0; j < BUDGET_LED_N; j++) {
++            budget_led_ix[j] = -1;
++            for (int k = 0; k < nt; k++)
++                if (!strncmp(tmpl[k].name, budget_led_names[j], sizeof tmpl[k].name)) { budget_led_ix[j] = k; break; }
++        }
++    }
++    int ne = NMAX;
++    if (ledger(LEDGER_ENTRY_INFO, (caddr_t)(intptr_t)getpid(), (caddr_t)ent, (caddr_t)&ne) != 0 || ne <= budget_ix || ne > NMAX) return false;
++    if (ent[budget_ix].balance < 0) return false;
++    *footprint = (uint64_t)ent[budget_ix].balance;
++    *limit = ent[budget_ix].limit;
++    return true;
++}
++static bool code_budget_ok(bool force)
++{
++    if (__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE)) return false;
++    if (budget_off) return true;
++    if (force ? ++budget_fills < CODE_BUDGET_FILLS : (uintptr_t)cache_ptr < budget_next) return true;
++    budget_fills = 0;
++    budget_next = (uintptr_t)cache_ptr + CODE_BUDGET_STEP;
++    uint64_t fp, limit;
++    if (!budget_ledger(&fp, &limit)) { budget_off = 1; return true; }
++    if (hao_opt.aot_limit_kb) limit = (uint64_t)hao_opt.aot_limit_kb << 10;
++    if (limit >= (uint64_t)INT64_MAX) return true;
++    st_budget_reads++;
++    uint64_t reserve = limit / 8 > CODE_BUDGET_MIN_RESERVE ? limit / 8 : CODE_BUDGET_MIN_RESERVE;
++    if (fp < limit && limit - fp > reserve) return true;
++    st_budget_fp = fp;
++    st_budget_limit = limit;
++    st_budget_reserve = reserve;
++    __atomic_store_n(&cache_full, 1, __ATOMIC_RELEASE);
++    /* GG-HAO-CODE-BUDGET r2: the remembered answers (memo tables, whose
++     * entries can be computed again) stop growing with the code, in every
++     * hao map of the process; identity maps keep growing (hao/gmap.h) */
++    hao_gmap_memo_stop();
++    __atomic_store_n(&budget_stop_t, mach_absolute_time() | 1, __ATOMIC_RELEASE);
++    __atomic_fetch_or(&warn_pending, WARN_BUDGET, __ATOMIC_RELAXED);
++    return false;
++}
++
++/* GG-HAO-CODE-BUDGET r2, diagnostic only (nothing is decided from it): what
++ * grows after the stop. Outside tools cannot say: on the MacBookPro9,1 the
++ * process passes its 15 MB limit 0.1-0.6 s after the stop and footprint(1)
++ * needs 0.7-2 s a reading, and its readings after the stop fail
++ * (mach_vm_page_range_query) as the map changes. On the interpreter's miss
++ * path (hao_jit_run_block), at most every BUDGET_DIAG_MS and one thread at a
++ * time, the ledger entries budget_led_names and hao's own memory (its maps,
++ * old copies included, hao_gmap_totals; the code written) go to the log:
++ * the first line at the first miss after the stop, then each time the
++ * footprint grew BUDGET_DIAG_STEP_KB, at most BUDGET_DIAG_LINES a process.
++ * No lock is taken and nothing is allocated; the ledger buffer is static. */
++#define BUDGET_DIAG_MS 100u
++#define BUDGET_DIAG_STEP_KB 256u
++#define BUDGET_DIAG_LINES 24
++static uint64_t budget_diag_next;    /* atomic: no line before this mach_absolute_time() */
++static uint64_t budget_diag_fp;      /* budget_diag_busy: the footprint at the last line */
++static int budget_diag_busy;         /* atomic: one thread in budget_after */
++static int budget_diag_lines;        /* atomic: lines written (BUDGET_DIAG_LINES: no more) */
++
++static uint64_t budget_ticks_per_ms(void)
++{
++    static mach_timebase_info_data_t tb;   /* budget_diag_busy */
++    if (!tb.denom && mach_timebase_info(&tb) != KERN_SUCCESS) return 0;
++    uint64_t t = 1000000ull * tb.denom / (tb.numer ? tb.numer : 1);
++    return t ? t : 1;
++}
++
++static void budget_after(void)
++{
++    uint64_t t0 = __atomic_load_n(&budget_stop_t, __ATOMIC_ACQUIRE);
++    if (!t0 || __atomic_load_n(&budget_diag_lines, __ATOMIC_RELAXED) >= BUDGET_DIAG_LINES) return;
++    uint64_t now = mach_absolute_time();
++    if (now < __atomic_load_n(&budget_diag_next, __ATOMIC_RELAXED)) return;
++    if (__atomic_exchange_n(&budget_diag_busy, 1, __ATOMIC_ACQUIRE)) return;
++    static budget_led_ent ent[BUDGET_LED_MAX];   /* budget_diag_busy */
++    uint64_t tpm = budget_ticks_per_ms();
++    int ne = BUDGET_LED_MAX, n = __atomic_load_n(&budget_diag_lines, __ATOMIC_RELAXED);
++    if (!tpm || budget_ix < 0 || ledger(1 /* LEDGER_ENTRY_INFO */, (caddr_t)(intptr_t)getpid(), (caddr_t)ent, (caddr_t)&ne) != 0 || ne <= budget_ix) {
++        __atomic_store_n(&budget_diag_lines, BUDGET_DIAG_LINES, __ATOMIC_RELAXED);   /* unreadable: no more tries */
++    } else {
++        __atomic_store_n(&budget_diag_next, now + BUDGET_DIAG_MS * tpm, __ATOMIC_RELAXED);
++        long long kb[BUDGET_LED_N];
++        for (unsigned j = 0; j < BUDGET_LED_N; j++) {
++            int k = budget_led_ix[j];
++            kb[j] = k >= 0 && k < ne && ent[k].balance >= 0 ? (long long)(ent[k].balance >> 10) : -1;
++        }
++        uint64_t fp = (uint64_t)ent[budget_ix].balance;
++        if (!n || fp >= budget_diag_fp + ((uint64_t)BUDGET_DIAG_STEP_KB << 10)) {
++            uint64_t maps;
++            uint32_t grows;
++            hao_gmap_totals(&maps, &grows);
++            budget_diag_fp = fp;
++            __atomic_store_n(&budget_diag_lines, n + 1, __ATOMIC_RELAXED);
++            os_log(OS_LOG_DEFAULT, "GG_HAO_CODE_BUDGET r2 after ms=%llu footprint_kb=%llu internal_kb=%lld compressed_kb=%lld page_table_kb=%lld "
++                   "iokit_kb=%lld alternate_kb=%lld purgeable_kb=%lld tagged_kb=%lld hao_maps_kb=%llu hao_map_grows=%u memo_refused=%u code_kb=%llu blocks=%u",
++                   (unsigned long long)((now - t0) / tpm), (unsigned long long)(fp >> 10), kb[1], kb[2], kb[3], kb[4], kb[5], kb[6], kb[7],
++                   (unsigned long long)(maps >> 10), grows, hao_gmap_memo_refused(),
++                   (unsigned long long)(((uintptr_t)__atomic_load_n(&cache_ptr, __ATOMIC_RELAXED) - (uintptr_t)cache) >> 10),
++                   __atomic_load_n(&table_used, __ATOMIC_RELAXED));
++        }
++    }
++    __atomic_store_n(&budget_diag_busy, 0, __ATOMIC_RELEASE);
++}
++
+ /* Under a memory limit a cache is loaded only when what it costs fits in
+  * half of what the limit leaves; otherwise the program is translated as it
+  * runs (the JIT's memory grows with use). A lazy install costs its index and
+@@ -8460,6 +8635,7 @@
+         }
+     }
+     if (!code) {
++        budget_after();   /* GG-HAO-CODE-BUDGET r2: diagnostic lines after the stop (one load until then) */
+         /* Once the cache is full, a miss is interpreted without the lock:
+          * JIT exits leave NZCV materialised in hao_cpu, as a64_exec expects. */
+         if (!__atomic_load_n(&cache_full, __ATOMIC_ACQUIRE) || mapped_count()) code = find_or_translate(c->pc);
+@@ -8509,7 +8685,7 @@
+     fprintf(stderr, "hao-jit: aot_blocks=%llu aot_rejected=%llu jit_blocks=%llu guest_insns=%llu native=%llu helper=%llu (%.1f%% native) links=%llu code=%lluKB"
+             " sites=%llu sites_unaligned=%llu link_skips=%llu table=%u/%u table_kb=%llu maps_kb=%llu map_grows=%u fused=%llu"
+             " flag_exits=%llu flag_exits_unsaved=%llu helper_calls=%llu aot_lazy_blobs=%llu aot_lazy_kb=%llu aot_lazy_bursts=%llu mapped_full=%llu mapped_lookups=%llu wx_writes=%llu wx_frozen=%d wx_refused=%llu mapped_locates=%llu"
+-            " regcache_hits=%llu regcache_fills=%llu regcache_copies=%llu import_calls=%llu cached_tests=%llu aot_lazy_late=%llu aot_lazy_late_refused=%llu\n",
++            " regcache_hits=%llu regcache_fills=%llu regcache_copies=%llu import_calls=%llu cached_tests=%llu aot_lazy_late=%llu aot_lazy_late_refused=%llu maps_memo_refused=%u\n",
+             (unsigned long long)st_aot_blocks, (unsigned long long)st_aot_rejected, (unsigned long long)st_blocks, (unsigned long long)st_insns, (unsigned long long)st_native,
+             (unsigned long long)st_helper, st_native + st_helper ? 100.0 * st_native / (st_native + st_helper) : 0,
+             (unsigned long long)st_links, (unsigned long long)(st_bytes >> 10), (unsigned long long)st_sites,
+@@ -8523,7 +8699,8 @@
+             (unsigned long long)__atomic_load_n(&st_wx_refused, __ATOMIC_RELAXED),
+             (unsigned long long)__atomic_load_n(&st_mapped_locates, __ATOMIC_RELAXED), (unsigned long long)st_rc_hits,
+             (unsigned long long)st_rc_fills, (unsigned long long)st_rc_copies, (unsigned long long)st_fused_calls,
+-            (unsigned long long)st_cached_tests, (unsigned long long)st_aot_lazy_late, (unsigned long long)st_aot_lazy_late_refused);
++            (unsigned long long)st_cached_tests, (unsigned long long)st_aot_lazy_late, (unsigned long long)st_aot_lazy_late_refused,
++            hao_gmap_memo_refused());
+     uint64_t counts[HG_COUNT][2];
+     for (unsigned g = 0; g < HG_COUNT; g++)
+         for (unsigned k = 0; k < 2; k++)
+diff -ruN a/src/leaf.c b/src/leaf.c
+--- a/src/leaf.c	2026-12-14 20:53:05.964851437 +0000
++++ b/src/leaf.c	2026-12-16 01:03:31.522040079 +0000
+@@ -176,7 +176,7 @@
+     bool ok = analyze(pc);
+     hao_crit_enter(); pthread_mutex_lock(&lock);
+     bool fresh = false;
+-    uint64_t *slot = hao_gmap_claim1(&verdicts, pc, &fresh);
++    uint64_t *slot = hao_gmap_claim_memo1(&verdicts, pc, &fresh);
+     if (slot && fresh) { slot[1] = ok ? 1 : 2; hao_gmap_publish1(&verdicts, slot, pc); }
+     pthread_mutex_unlock(&lock); hao_crit_leave();
+     __atomic_fetch_add(ok ? &st_leaf : &st_not, 1, __ATOMIC_RELAXED);
+diff -ruN a/src/objc.c b/src/objc.c
+--- a/src/objc.c	2026-12-14 20:53:05.957054219 +0000
++++ b/src/objc.c	2026-12-16 01:03:31.522299635 +0000
+@@ -2350,7 +2350,7 @@
+ {
+     hao_crit_enter(); pthread_mutex_lock(&memo_lock);
+     bool fresh;
+-    uint64_t *slot = hao_gmap_claim(m, key, &fresh);
++    uint64_t *slot = hao_gmap_claim_memo(m, key, &fresh);
+     if (slot && fresh) {
+         for (unsigned i = 0; i < n; i++) slot[m->keys + i] = value[i];
+         hao_gmap_publish(m, slot, key);
+diff -ruN a/src/runtime.c b/src/runtime.c
+--- a/src/runtime.c	2026-12-14 20:53:05.957725590 +0000
++++ b/src/runtime.c	2026-12-16 01:03:31.522934052 +0000
+@@ -657,7 +657,7 @@
+     if (!keep) return v;
+     hao_crit_enter(); pthread_mutex_lock(&callback_facts_lock);
+     bool fresh = false;
+-    uint64_t *slot = key[1] == hao_image_generation() ? hao_gmap_claim(&callback_facts, key, &fresh) : NULL;
++    uint64_t *slot = key[1] == hao_image_generation() ? hao_gmap_claim_memo(&callback_facts, key, &fresh) : NULL;
+     if (slot && fresh) { slot[2] = v; hao_gmap_publish(&callback_facts, slot, key); }
+     pthread_mutex_unlock(&callback_facts_lock); hao_crit_leave();
+     return v;
+diff -ruN a/src/swiftcall.c b/src/swiftcall.c
+--- a/src/swiftcall.c	2026-12-14 20:53:05.966969383 +0000
++++ b/src/swiftcall.c	2026-12-16 01:03:31.523578987 +0000
+@@ -438,7 +438,7 @@
+     hao_crit_enter(); pthread_mutex_lock(&lock);
+     if (!e) {
+         bool fresh;
+-        uint64_t *s = hao_gmap_claim1(&libs, (uint64_t)(uintptr_t)h, &fresh);
++        uint64_t *s = hao_gmap_claim_memo1(&libs, (uint64_t)(uintptr_t)h, &fresh);
+         if (s && fresh) { s[1] = any ? 2 : 1; hao_gmap_publish1(&libs, s, (uint64_t)(uintptr_t)h); }
+     }
+     if (any) {
+diff -ruN a/src/swiftcc.c b/src/swiftcc.c
+--- a/src/swiftcc.c	2026-12-14 20:53:05.962110960 +0000
++++ b/src/swiftcc.c	2026-12-16 01:03:31.523753319 +0000
+@@ -3071,7 +3071,7 @@
+     uint64_t key = untag(native);
+     hao_crit_enter();
+     pthread_mutex_lock(&sitepack_lock);
+-    uint64_t *s = hao_gmap_claim(&callee_slots, &key, &fresh);
++    uint64_t *s = hao_gmap_claim_memo(&callee_slots, &key, &fresh);
+     if (s && fresh) {
+         s[1] = 1 | (uint64_t)shown << 1 | (uint64_t)u->nslots << 8;
+         memcpy(&s[2], u->width, sizeof u->width);
+@@ -3459,7 +3459,7 @@
+         bool fresh;
+         hao_crit_enter();
+         pthread_mutex_lock(&sitepack_lock);
+-        uint64_t *s = hao_gmap_claim(&sitepacks, key, &fresh);
++        uint64_t *s = hao_gmap_claim_memo(&sitepacks, key, &fresh);
+         if (s && fresh) {
+             unsigned li = 0;
+             bool plain = sitepack_plain(o, w, n);   /* GG-HAO-STACKWORDS r5: kept as a flag, no layout slot */
+diff -ruN a/src/swiftvalue/Common.c b/src/swiftvalue/Common.c
+--- a/src/swiftvalue/Common.c	2026-12-14 20:53:05.968636649 +0000
++++ b/src/swiftvalue/Common.c	2026-12-16 01:03:31.524024320 +0000
+@@ -62,7 +62,7 @@
+     if (!type || !key[1] || gen != hao_image_generation()) return type;
+     hao_crit_enter(); pthread_mutex_lock(&names_lock);
+     bool fresh;
+-    uint64_t *slot = hao_gmap_claim(&resolved_names, key, &fresh);
++    uint64_t *slot = hao_gmap_claim_memo(&resolved_names, key, &fresh);
+     if (slot) {
+         __atomic_store_n(&slot[3], 0, __ATOMIC_RELAXED);   /* no generation while the type changes */
+         __atomic_thread_fence(__ATOMIC_RELEASE);
+@@ -304,7 +304,7 @@
+     if (!e && desc && type_name && gen == hao_image_generation()) {
+         hao_crit_enter(); pthread_mutex_lock(&names_lock);
+         bool fresh;
+-        uint64_t *slot = hao_gmap_claim(&spare_bits_answers, key, &fresh);
++        uint64_t *slot = hao_gmap_claim_memo(&spare_bits_answers, key, &fresh);
+         if (slot && fresh) {
+             slot[2] = layout; slot[3] = extra; slot[4] = gen << 1 | ok;
+             hao_gmap_publish(&spare_bits_answers, slot, key);
+diff -ruN a/src/swiftvalue/Facts.c b/src/swiftvalue/Facts.c
+--- a/src/swiftvalue/Facts.c	2026-12-14 20:53:05.968875897 +0000
++++ b/src/swiftvalue/Facts.c	2026-12-16 01:03:31.524157630 +0000
+@@ -233,7 +233,7 @@
+     if (epoch != walk_facts_epoch()) return false;
+     hao_crit_enter(); pthread_mutex_lock(&lock);
+     bool fresh;
+-    uint64_t *slot = epoch == walk_facts_epoch() ? hao_gmap_claim1(&libraries_matched, epoch, &fresh) : NULL;
++    uint64_t *slot = epoch == walk_facts_epoch() ? hao_gmap_claim_memo1(&libraries_matched, epoch, &fresh) : NULL;
+     if (slot && fresh) { slot[1] = matched; hao_gmap_publish1(&libraries_matched, slot, epoch); }
+     pthread_mutex_unlock(&lock); hao_crit_leave();
+     return !(mask & ~matched);
+@@ -815,7 +815,7 @@
+     if (epoch != walk_facts_epoch()) return false;   /* images changed meanwhile: decided again next time */
+     hao_crit_enter(); pthread_mutex_lock(&lock);
+     bool fresh = false;
+-    uint64_t *slot = hao_gmap_claim(&provenance, key, &fresh);
++    uint64_t *slot = hao_gmap_claim_memo(&provenance, key, &fresh);
+     if (slot && fresh) { slot[2] = ok ? 1 : 2; hao_gmap_publish(&provenance, slot, key); }
+     pthread_mutex_unlock(&lock); hao_crit_leave();
+     return ok;
+@@ -1428,7 +1428,7 @@
+         *keep = false;
+         hao_crit_enter(); pthread_mutex_lock(&lock);
+         bool fresh;
+-        uint64_t *slot = hao_gmap_claim1(&by_type, (uint64_t)(uintptr_t)type, &fresh);
++        uint64_t *slot = hao_gmap_claim_memo1(&by_type, (uint64_t)(uintptr_t)type, &fresh);
+         if (slot && fresh) { slot[1] = found; hao_gmap_publish1(&by_type, slot, (uint64_t)(uintptr_t)type); }
+         pthread_mutex_unlock(&lock); hao_crit_leave();
+     }
+@@ -1463,7 +1463,7 @@
+     if (keep && gen && gen == facts_generation()) {
+         hao_crit_enter(); pthread_mutex_lock(&lock);
+         bool fresh = false;
+-        uint64_t *slot = hao_gmap_claim(&fact_answers, key, &fresh);
++        uint64_t *slot = hao_gmap_claim_memo(&fact_answers, key, &fresh);
+         if (slot && fresh) {
+             memset(&slot[3], 0, 24);
+             if (ok) memcpy(&slot[3], &f, sizeof f);
+@@ -1497,7 +1497,7 @@
+                 hao_crit_enter(); pthread_mutex_lock(&lock);
+                 if (gen == facts_generation()) {   /* nothing changed meanwhile */
+                     bool fresh;
+-                    uint64_t *slot = hao_gmap_claim1(&by_type_gen, t, &fresh);
++                    uint64_t *slot = hao_gmap_claim_memo1(&by_type_gen, t, &fresh);
+                     if (slot) {
+                         __atomic_store_n(&slot[1], found | gen << FACTS_GEN_SHIFT, __ATOMIC_RELEASE);
+                         if (fresh) hao_gmap_publish1(&by_type_gen, slot, t);
+diff -ruN a/src/swiftvalue/Recipe.c b/src/swiftvalue/Recipe.c
+--- a/src/swiftvalue/Recipe.c	2026-12-14 20:53:05.968327113 +0000
++++ b/src/swiftvalue/Recipe.c	2026-12-16 01:03:31.524443373 +0000
+@@ -1796,7 +1796,7 @@
+     if (m->keys + n > m->words) abort();   /* a table narrower than what it keeps: would overwrite the next entry */
+     hao_crit_enter(); pthread_mutex_lock(&reflect_lock);
+     bool fresh;
+-    uint64_t *slot = hao_gmap_claim(m,key,&fresh);
++    uint64_t *slot = hao_gmap_claim_memo(m,key,&fresh);
+     if (slot && fresh) {
+         memcpy(slot + m->keys,value,8 * (size_t)n);
+         hao_gmap_publish(m,slot,key);
+diff -ruN a/src/swiftvalue/Tables.c b/src/swiftvalue/Tables.c
+--- a/src/swiftvalue/Tables.c	2026-12-14 20:53:05.969145830 +0000
++++ b/src/swiftvalue/Tables.c	2026-12-16 01:03:31.524740792 +0000
+@@ -126,7 +126,7 @@
+     }
+     hao_crit_enter(); pthread_mutex_lock(&lock);
+     bool fresh;
+-    uint64_t *slot = hao_gmap_claim1(&rows_by_descriptor, desc, &fresh);
++    uint64_t *slot = hao_gmap_claim_memo1(&rows_by_descriptor, desc, &fresh);
+     if (slot && fresh) { slot[1] = word; hao_gmap_publish1(&rows_by_descriptor, slot, desc); }
+     pthread_mutex_unlock(&lock); hao_crit_leave();
+     return word;
+@@ -170,7 +170,7 @@
+     if (!type) return;
+     hao_crit_enter(); pthread_mutex_lock(&lock);
+     bool fresh;
+-    uint64_t *slot = hao_gmap_claim1(&holds, (uint64_t)(uintptr_t)type, &fresh);
++    uint64_t *slot = hao_gmap_claim_memo1(&holds, (uint64_t)(uintptr_t)type, &fresh);
+     if (slot && fresh) { slot[1] = (uint64_t)listed + 1; hao_gmap_publish1(&holds, slot, (uint64_t)(uintptr_t)type); }
+     pthread_mutex_unlock(&lock); hao_crit_leave();
+ }
+@@ -188,7 +188,7 @@
+     uint64_t key[2] = {(uint64_t)(uintptr_t)type, mode};
+     hao_crit_enter(); pthread_mutex_lock(&lock);
+     bool fresh;
+-    uint64_t *slot = hao_gmap_claim(&plains, key, &fresh);
++    uint64_t *slot = hao_gmap_claim_memo(&plains, key, &fresh);
+     if (slot && fresh) { slot[2] = (uint64_t)plain + 1; hao_gmap_publish(&plains, slot, key); }
+     pthread_mutex_unlock(&lock); hao_crit_leave();
+ }
+diff -ruN a/src/swiftvalue.c b/src/swiftvalue.c
+--- a/src/swiftvalue.c	2026-12-14 20:53:05.967811021 +0000
++++ b/src/swiftvalue.c	2026-12-16 01:03:31.524970400 +0000
+@@ -1578,7 +1578,7 @@
+     if (key[1] != walk_facts_epoch()) {
+         pthread_mutex_unlock(&lock); hao_crit_leave(); goto retry;
+     }
+-    uint64_t *slot = hao_gmap_claim(&witness_types,key,&fresh);
++    uint64_t *slot = hao_gmap_claim_memo(&witness_types,key,&fresh);
+     if (slot && fresh) { slot[2] = (uint64_t)state; hao_gmap_publish(&witness_types,slot,key); }
+     pthread_mutex_unlock(&lock); hao_crit_leave();
+     return state;
+@@ -1813,7 +1813,7 @@
+     }
+     hao_crit_enter(); pthread_mutex_lock(&lock);
+     bool fresh;
+-    uint64_t *slot = hao_gmap_claim1(&frozen_types,desc,&fresh);
++    uint64_t *slot = hao_gmap_claim_memo1(&frozen_types,desc,&fresh);
+     if (slot && fresh) { slot[1] = frozen ? 1 : 2; hao_gmap_publish1(&frozen_types,slot,desc); }
+     pthread_mutex_unlock(&lock); hao_crit_leave();
+     return frozen;
+@@ -1852,7 +1852,7 @@
+     bool resilient = covered && !listed && !native_frozen(type);
+     hao_crit_enter(); pthread_mutex_lock(&lock);
+     bool fresh;
+-    uint64_t *slot = hao_gmap_claim1(&resilient_types,desc,&fresh);
++    uint64_t *slot = hao_gmap_claim_memo1(&resilient_types,desc,&fresh);
+     if (slot && fresh) { slot[1] = resilient ? 1 : 2; hao_gmap_publish1(&resilient_types,slot,desc); }
+     pthread_mutex_unlock(&lock); hao_crit_leave();
+     return resilient;

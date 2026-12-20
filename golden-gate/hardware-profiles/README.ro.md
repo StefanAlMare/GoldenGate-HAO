@@ -1,5 +1,9 @@
 # Catalogul hardware Golden Gate
 
+**20.12.2026 · S24.** Proprietarul a acceptat S24 pe un MacBookPro9,1 cu SATA intern. S23 este reperul anterior. După pornire au trecut 17 probe. Separat, 39 de verificări de integritate au trecut, 0 diferențe și 17 intrări Preboot necitite. **AMFI este oprit pe sistemul testat.**
+
+[MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
+
 **2026-12-09 — inventar de dovezi, NU pachete instalabile.**
 
 [English](README.md) · [Date structurate](CATALOG.json) · [Registrul patch-urilor](../patch-registry/PATCHES.ro.md) · [Arhitectură](../governance/ARCHITECTURE.ro.md)
@@ -18,7 +22,7 @@ S3 23 PASS/0 FAIL/2 NOT_VERIFIED acceptanță fizică raportată: CMIO, indicato
 
 [S3/K1g](../build-e/CHECKPOINT-20261210-S3-K1g.ro.md) · [Predare surse](../build-e/s3-k1g-source/README.ro.md) · [JSON](apple/MacBookPro9,1.json).
 
-**Stare actuală — S10 `84C69357`.** Bon fizic 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX și RX au trecut cu SHA-256 concordant la receptor. Dublura de descoperire în modul Everyone (GG-ISS-068) rămâne deschisă. Vremea dinamică a fost observată anterior, în domeniul consemnat. Find My și revenirea fizică rămân deschise. [S10](../build-e/s10-source/STATUS.ro.md)
+**S10 · 11.12.2026.** Bon fizic 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX și RX au trecut cu SHA-256 concordant la receptor. Dublura de descoperire în modul Everyone (GG-ISS-068) rămâne deschisă. Vremea dinamică a fost observată anterior, în domeniul consemnat. Find My și revenirea fizică rămân deschise. [S10](../build-e/s10-source/STATUS.ro.md)
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 

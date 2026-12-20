@@ -1,0 +1,114 @@
+#!/bin/bash
+# Archival source only. No target is bound. Execution disabled.
+exit 78
+# MBP91 GG-SATA r6 - copiaza discul Golden (USB) peste partitia "Backup" (ExFAT) sau "golden" (APFS gol) de pe SATA.
+# Se ruleaza PE MACBOOK, pornit din macOS "2012":  sudo bash /GG_UNBOUND_HOME/GG-SATA.command
+# Sterge DOAR partitia "Backup". Discul USB este doar citit.
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+SRCVOL="GoldenGate-E-R6"; DSTVOL="Backup"; PROBA=0; ONLY=""
+[ "$1" = "--proba" ] && { PROBA=1; ONLY="$2 $3"; }   # doar imagini de proba: --proba diskSURSA diskTINTA
+T=$(mktemp -d /tmp/gg-sata.XXXXXX); trap 'rm -rf "$T"' EXIT
+die() { echo; echo "OPRIT: $*"; echo "GG_SATA=FAIL"; exit 1; }
+k() { diskutil info -plist "$1" > "$T/i.plist" 2>/dev/null || return 1; /usr/libexec/PlistBuddy -c "Print :$2" "$T/i.plist" 2>/dev/null; }
+[ $PROBA = 1 ] || [ "$(id -u)" = 0 ] || die "ruleaza cu sudo"
+
+# 1. sursa: containerul APFS cu volumul GoldenGate-E-R6
+SV=""; DV=""
+for d in $(diskutil list | awk '{print $NF}' | grep -E '^disk[0-9]+s[0-9]+$' | sort -u); do
+  n=$(k "$d" VolumeName)
+  if [ "$n" = "$SRCVOL" ]; then
+    if [ $PROBA = 1 ]; then p=$(k "$d" "APFSPhysicalStores:0:APFSPhysicalStore"); case " $ONLY " in *" ${p%s*} "*) ;; *) continue;; esac; fi
+    [ -z "$SV" ] || die "doua volume $SRCVOL"; SV=$d
+  elif [ "$n" = Backup ] || [ "$(echo "$n" | tr A-Z a-z)" = golden ]; then
+    if [ $PROBA = 1 ]; then p=$(k "$d" "APFSPhysicalStores:0:APFSPhysicalStore"); p=${p:-$d}; case " $ONLY " in *" ${p%s*} "*) ;; *) continue;; esac
+    else [ "$(k "$d" Internal)" = true ] || continue; fi
+    [ -z "$DV" ] || die "doua partitii Backup/golden"; DV=$d; DSTVOL=$n
+  fi
+done
+[ -n "$SV" ] || die "nu gasesc discul Golden (e conectat?)"
+[ -n "$DV" ] || die "nu gasesc partitia Backup sau golden"
+SC=$(k "$SV" APFSContainerReference); SP=$(k "$SV" "APFSPhysicalStores:0:APFSPhysicalStore")
+[ -n "$SC" ] && [ -n "$SP" ] || die "nu pot citi containerul Golden"
+DF=$(k "$DV" FilesystemType); M=$(k "$DV" MountPoint); DC=""
+if [ "$DF" = apfs ]; then   # formatata deja de proprietarul: lucrez cu partitia fizica, doar daca e goala
+  DC=$(k "$DV" APFSContainerReference); [ "$(diskutil list "$DC" | grep -c 'APFS Volume')" = 1 ] || die "$DSTVOL mai are si alte volume APFS"
+  U=$(du -sk "$M" 2>/dev/null | awk '{print $1}'); [ "${U:-0}" -lt 1048576 ] || die "$DSTVOL nu e gol"
+  DV=$(k "$DV" "APFSPhysicalStores:0:APFSPhysicalStore"); [ -n "$DV" ] || die "nu pot citi containerul $DSTVOL"
+fi
+DW=$(k "$DV" ParentWholeDisk); SS=$(k "$SP" TotalSize); [ -n "$SS" ] || SS=$(k "$SP" Size); DS=$(k "$DV" TotalSize);
+[ "${SP%s*}" != "$DW" ] || die "sursa si tinta sunt pe acelasi disc"
+[ "$DF" = exfat ] || [ "$DF" = apfs ] || die "$DSTVOL nu e ExFAT sau APFS ($DF)"
+RC=$(k / APFSContainerReference); [ "$RC" != "$SC" ] || die "MacBook-ul e pornit din Golden. Porneste-l din macOS 2012 si ruleaza din nou."
+[ "$DS" -gt $((SS + 8388608)) ] || die "$DSTVOL e prea mica"
+if [ $PROBA = 0 ]; then
+  command -v caffeinate >/dev/null && caffeinate -dims -w $$ &
+  [ "$(k "$DV" BusProtocol)" = SATA ] || die "$DSTVOL nu e pe SATA"
+  [ "$(k "$SP" BusProtocol)" = USB ] || die "Golden nu e pe USB"
+  [ "$DS" -gt 400000000000 ] && [ "$DS" -lt 420000000000 ] || die "$DSTVOL nu are ~409 GB"
+fi
+echo "CITESC din : $SP ($SRCVOL, USB), $((SS/1000000000)) GB"
+echo "STERG      : $DV ($DSTVOL), $((DS/1000000000)) GB. Restul discului $DW ramane neatins."
+if [ -n "$M" ]; then echo "Acum pe $DSTVOL: $(df -h "$M" | awk 'NR==2{print $3}') ocupati:"; ls "$M" | head -30; fi
+echo; echo "Tot ce e pe $DSTVOL se sterge definitiv. Scrie exact: STERGE BACKUP"
+read -r A; [ "$A" = "STERGE BACKUP" ] || die "neconfirmat; nimic schimbat"
+
+# 2. demontez; verific ca Golden chiar nu mai e folosit
+diskutil unmountDisk "$SC" >/dev/null || die "nu pot demonta Golden (inchide ferestrele Finder de pe el); nimic schimbat"
+mount | grep -qE "^/dev/${SC}s" && die "Golden e inca montat; nimic schimbat"
+
+# proba de acces, inainte de orice stergere: citesc Golden; citesc si scriu la loc acelasi bloc pe Backup
+if [ -n "$DC" ]; then diskutil unmountDisk "$DC" >/dev/null || die "nu pot demonta $DSTVOL; nimic schimbat"; else diskutil unmount "$DV" >/dev/null 2>&1; fi
+dd if="/dev/r$SP" of=/dev/null bs=4194304 count=1 2>"$T/dd" || { cat "$T/dd"; die "macOS nu lasa citirea discului Golden; nimic schimbat"; }
+dd if="/dev/r$DV" of="$T/b0" bs=4096 count=1 2>"$T/dd" && { [ -n "$DC" ] || dd if="$T/b0" of="/dev/r$DV" bs=4096 count=1 conv=notrunc 2>"$T/dd"; } || { cat "$T/dd"; die "macOS nu lasa scrierea pe $DSTVOL; nimic schimbat"; }
+
+# 3. partitia Backup devine de tip APFS, fara formatare (copia aduce formatul)
+diskutil list "$DW" | grep -oE "${DW}s[0-9]+$" | sort > "$T/a"
+PREV="${DW}s$(( ${DV##*s} - 1 ))"; grep -qx "$PREV" "$T/a" || die "nu gasesc partitia dinaintea lui $DSTVOL; nimic schimbat"
+if [ -n "$DC" ]; then diskutil apfs deleteContainer "$DC" >/dev/null || die "nu pot sterge containerul $DSTVOL"; DV2=$(diskutil list "$DW" | grep -oE "${DW}s[0-9]+$" | grep -x "$DV"); else DV2=$DV; fi
+[ -z "$DV2" ] || diskutil eraseVolume free none "$DV" || die "nu pot elibera $DSTVOL"
+diskutil list "$DW" | grep -oE "${DW}s[0-9]+$" | sort > "$T/b"
+diskutil addPartition "$PREV" %7C3457EF-0000-11AA-AA11-00306543ECAC% %noformat% ${SS}B || die "nu pot crea partitia APFS"
+diskutil list "$DW" | grep -oE "${DW}s[0-9]+$" | sort > "$T/c"
+NP=$(comm -13 "$T/b" "$T/c"); [ "$(echo "$NP" | wc -w | tr -d ' ')" = 1 ] || die "nu pot identifica partitia noua"
+NS=$(k "$NP" TotalSize); [ -n "$NS" ] || NS=$(k "$NP" Size); [ "$NS" -ge "$SS" ] || die "partitia noua e prea mica"
+echo "partitia noua: $NP, $((NS/1000000000)) GB"
+
+# 4. copia; bucata 0 (antetul APFS) se scrie ULTIMA, ca macOS sa nu ia in folosinta o copie neterminata
+CH=1024; [ $PROBA = 1 ] && CH=16
+TOT=$(( (SS + 4194303) / 4194304 )); T0=$(date +%s); G=0
+bucata() { # start numar
+  dd if="/dev/r$SP" of="/dev/r$NP" bs=4194304 skip=$1 seek=$1 count=$2 conv=notrunc 2>"$T/dd" || { cat "$T/dd"; die "copia s-a oprit la $((G*100/TOT))%. Discul USB e intact."; }
+  G=$((G+$2)); E=$(( $(date +%s) - T0 )); [ $E -gt 0 ] || E=1
+  printf '%s  %d%%  %d MB/s  ramas ~%d min\n' "$(date +%H:%M)" $((G*100/TOT)) $((G*4/E)) $(( (TOT-G)*E/G/60 ))
+}
+I=$CH
+while [ $I -lt $TOT ]; do N=$CH; [ $((I+N)) -gt $TOT ] && N=$((TOT-I)); bucata $I $N; I=$((I+N)); done
+N=$CH; [ $N -gt $TOT ] && N=$TOT; bucata 0 $N
+sync
+
+# 5. verificarea copiei
+echo "verific copia..."
+fsck_apfs -n "/dev/r$NP" > "$T/f" 2>&1; R=$?; tail -3 "$T/f"
+echo
+if [ $R != 0 ]; then cp "$T/f" /GG_UNBOUND_HOME/GG-SATA-verificare.txt; echo "GG_SATA=COPIAT, dar verificarea a dat rc $R (poate fi doar macOS 2012 mai vechi decat formatul). Trimite liniile de mai sus inainte de pornire."; exit 2; fi
+
+# 6. marirea pana la marimea initiala a partitiei, nu mai mult; intai scot logic discul USB
+#    (are aceleasi UUID-uri), ca sa nu poata fi atins
+harta() { diskutil list "$DW" | grep -E "${DW}s[0-9]+$" | grep -vE " $NP$" | while read -r L; do x=${L##* }; echo "$x $(k "$x" PartitionMapPartitionOffset) $(k "$x" TotalSize) $(k "$x" DiskUUID)"; done; }
+harta > "$T/v1"; OF=$(k "$NP" PartitionMapPartitionOffset); TD=$((DS / 4096 * 4096)); MOT=""
+if diskutil eject "${SP%s*}" >/dev/null 2>&1 && { for w in 1 2 3 4 5 6 7 8 9 10; do diskutil info "$SP" >/dev/null 2>&1 || break; sleep 1; done; ! diskutil info "$SP" >/dev/null 2>&1; }; then
+  echo "discul USB e scos logic; maresc Golden la toata partitia..."
+  if diskutil apfs resizeContainer "$NP" "${TD}B" > "$T/m" 2>&1; then
+    FS=$(k "$NP" TotalSize); NC=$(k "$NP" APFSContainerReference); CS=$(k "$NC" TotalSize)
+    [ "$FS" -le "$DS" ] && [ "$FS" -gt $((DS - 16777216)) ] || MOT="partitia are $FS octeti, asteptat ~$DS"
+    [ -n "$CS" ] && [ "$CS" -gt $((DS - 16777216)) ] || MOT="containerul are ${CS:-?} octeti, asteptat ~$DS"
+    [ "$(k "$NP" PartitionMapPartitionOffset)" = "$OF" ] || MOT="inceputul partitiei s-a schimbat"
+    harta > "$T/v2"; cmp -s "$T/v1" "$T/v2" || MOT="alta partitie apare schimbata"
+    diskutil unmountDisk "$NC" >/dev/null 2>&1
+    echo "verific din nou dupa marire..."; fsck_apfs -n "/dev/r$NP" > "$T/f" 2>&1 || MOT="verificarea de dupa marire a gasit probleme"; tail -1 "$T/f"
+  else tail -3 "$T/m"; MOT="diskutil a refuzat marirea; copia e buna, la marimea initiala"; fi
+else MOT="discul USB nu s-a putut scoate logic, deci n-am marit; copia e buna"; fi
+diskutil list "$DW"; echo
+if [ -z "$MOT" ]; then echo "GG_SATA=PASS (copiat si marit la $((FS/1000000000)) GB)"
+else echo "GG_SATA=PASS_FARA_MARIRE: $MOT"; echo "Reluare, cu discul USB deconectat:  sudo diskutil apfs resizeContainer $NP ${TD}B"; fi
+echo "Acum: opreste MacBook-ul, SCOATE discul USB, porneste si alege Golden."

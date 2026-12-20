@@ -1,0 +1,139 @@
+#!/bin/bash
+# Archival source only. No target is bound. Execution disabled.
+exit 78
+# MBP91 GG-S24-Dupa r1 - verificarea dupa prima pornire din S24 (symptomsd original Apple). Se ruleaza pe Mac Pro, cu MacBook-ul pornit.
+#   Doar citire, fara sudo, parola MacBook-ului o singura data; pe MacBook nu se scrie nimic. ~1-3 min.
+# Raport: S24/rapoarte/Dupa-S24-<ora>.txt. Linia finala: GG_S24_DUPA=PASS|FAIL|NECONCLUDENT.
+set -u
+B="/CALE/MBP91"; G="$B/S24"; PY=/opt/local/bin/python3.14; [ -x "$PY" ] || PY=/usr/bin/python3
+T="${1:-UTILIZATOR@IP-MACBOOK}"; LOCAL=0
+case "$T" in --proba-locala) LOCAL=1;; -*) sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//'; exit 2;; *@*) ;; *) T="UTILIZATOR@$T";; esac
+[ -d "$G" ] || { echo "STOP: lipsește $G (discul DISC-EXTERN nu e montat?)"; exit 1; }
+mkdir -p "$G/rapoarte" || exit 1
+S=$(date +%Y%m%d-%H%M%S); N=Dupa-S24; [ $LOCAL = 1 ] && N=Proba-Dupa-S24
+OUT="$G/rapoarte/$N-$S.txt"; RAW="$G/rapoarte/$N-$S.brut.txt"
+
+# ---- partea de pe MacBook (bash 3.2, doar citire): scrie linii „@CHEIE valoare” și blocuri „@LOG”
+citire=$(cat <<'REMOTE'
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=en_US.UTF-8
+k(){ printf '@%s %s\n' "$1" "$2"; }
+s(){ shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1; }
+k GAZDA "$(scutil --get LocalHostName 2>/dev/null)"; k BUILD "$(sw_vers -buildVersion)"
+k SNAP "$(diskutil info / 2>/dev/null | awk -F': *' '/Snapshot UUID/{print $2; exit}')"
+BT=$(sysctl -n kern.boottime | sed -E 's/^[{] sec = ([0-9]+),.*/\1/'); ACUM=$(date +%s)
+k BOOT "$BT"; k ACUM "$ACUM"; k BOOTTXT "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')"
+W=/System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi
+k CWF "$(s $W)"; k CWFFLAG "$(stat -f '%Sf %Sp %u:%g' $W 2>/dev/null)"
+k GAP "$(s /usr/lib/hao/libGGCWFGap.dylib)"; k GAPFLAG "$(stat -f '%Sf %Sp %u:%g' /usr/lib/hao/libGGCWFGap.dylib 2>/dev/null)"
+k HAO "$(s /usr/lib/hao/libhao.dylib)"; k OBJC "$(s /usr/lib/hao/libGGX86ObjCGap.dylib)"; k LEG "$(readlink /usr/lib/hao/libGGGap.dylib)"
+k SYMPT "$(s /usr/libexec/symptomsd)"; k AVC "$(s /usr/libexec/avconferenced)"
+codesign --verify -R="anchor apple" /usr/libexec/symptomsd 2>/dev/null && k SEMN apple || k SEMN nu
+if [ -L /usr/lib/hao/libGGGap.dylib ] || [ -e /usr/lib/hao/libGGGap.dylib ]; then k LEGGAP da; else k LEGGAP nu; fi
+k ALTII "$(grep -la libGGGap /usr/libexec/symptomsd /usr/libexec/avconferenced /usr/libexec/hao /usr/lib/hao/*.dylib /usr/lib/hao/if/* /System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi $(ps -axo comm= | grep -E "/(managed)?corespotlightd$" | sort -u) 2>/dev/null | tr "\n" " ")"
+k TEMP "$(ls -d /private/tmp/gg-s24* 2>/dev/null | tr "\n" " ")"
+k MONT "$(mount | grep -c "/gg-s24")"
+IF=$(networksetup -listallhardwareports 2>/dev/null | awk '/^Hardware Port: (Wi-Fi|AirPort)/{g=1; next} g && /^Device:/{print $2; exit}'); IF=${IF:-en1}
+k IF "$IF"; k PUTERE "$(networksetup -getairportpower "$IF" 2>/dev/null | sed 's/.*: *//')"
+SUM=$(ipconfig getsummary "$IF" 2>/dev/null)
+k SSID "$(printf '%s\n' "$SUM" | grep -c -E '^ *SSID : ')"   # doar dacă există (numele rețelei nu se scrie în raport)
+k LEGATURA "$(printf '%s\n' "$SUM" | awk -F' : ' '/LinkStatusActive/{print $2; exit}')"
+k STARE "$(ifconfig "$IF" 2>/dev/null | awk '/status:/{print $2; exit}')"; k IP "$(ipconfig getifaddr "$IF" >/dev/null 2>&1 && echo da || echo nu)"
+for p in symptomsd airportd wifid sharingd ControlCenter; do k "PROC" "$p $(ps -axo pid=,etime=,comm= | awk -v p="$p" '{c=$3; for(i=4;i<=NF;i++) c=c" "$i; sub(/.*\//,"",c); if(c==p) printf "%s(%s) ", $1, $2}')"; done
+for d in /Library/Logs/DiagnosticReports "$HOME/Library/Logs/DiagnosticReports"; do
+  [ -d "$d" ] || continue; ls "$d" >/dev/null 2>&1 && k RDOK "$d" || { k RDNU "$d"; continue; }
+  find "$d" -maxdepth 2 -type f \( -name '*.ips' -o -name '*.crash' \) 2>/dev/null | while IFS= read -r f; do m=$(stat -f %m "$f" 2>/dev/null); [ -n "$m" ] && [ "$m" -ge "$BT" ] && k RAP "$m ${f##*/}"; done
+done
+k LOGDELA "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')"
+echo '@LOGSTART'
+/usr/bin/log show --start "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')" --style ndjson --predicate 'subsystem == "ro.goldengate.hao" AND category == "x86-objc-gap" AND eventMessage CONTAINS "CWFNetworkProfile"' 2>/dev/null
+echo "@LOGSTOP $?"
+k SFARSIT da
+REMOTE
+)
+
+# ---- analiza, pe Mac Pro
+analiza=$(cat <<'PYEOF'
+import json, re, sys, time
+raw = open(sys.argv[1], encoding='utf-8', errors='replace').read().split('\n'); want = sys.argv[2]
+d = {}; rap = []; proc = {}; rdok = []; rdnu = []; log = []; inlog = False; logrc = None
+for l in raw:
+    if l == '@LOGSTART': inlog = True; continue
+    if l.startswith('@LOGSTOP'): inlog = False; logrc = l.split()[1]; continue
+    if inlog:
+        if l.startswith('{'):
+            try: j = json.loads(l)
+            except ValueError: continue
+            if 'eventMessage' in j: log.append(j)
+        continue
+    m = re.match(r'@([A-Z0-9]+) ?(.*)', l)
+    if not m: continue
+    k, v = m[1], m[2].strip()
+    if k == 'RAP': rap.append(v.split(' ', 1))
+    elif k == 'PROC': a = v.split(' ', 1); proc[a[0]] = a[1].strip() if len(a) > 1 else ''
+    elif k == 'RDOK': rdok.append(v)
+    elif k == 'RDNU': rdnu.append(v)
+    else: d[k] = v
+P = F = N = 0
+def ok(t):
+    global P; P += 1; print('PASS  ' + t)
+def ko(t):
+    global F; F += 1; print('FAIL  ' + t)
+def nv(t):
+    global N; N += 1; print('NOT_VERIFIED  ' + t)
+def t(c, a, b): ok(a) if c else ko(b)
+g = d.get
+if g('SFARSIT') != 'da': ko('citirea de pe MacBook s-a întrerupt înainte de final (conexiunea SSH?)')
+print(f"INFO  {g('GAZDA','?')}, build {g('BUILD','?')}")
+bt, ac = g('BOOT', ''), g('ACUM', '')
+if bt.isdigit() and ac.isdigit() and 0 < int(ac) - int(bt) < 400 * 86400: print(f"INFO  pornit la {g('BOOTTXT')}, de {(int(ac) - int(bt)) // 60} min"); bt = int(bt)
+else: ko(f'ora pornirii nu se poate citi ({bt!r})'); bt = 0
+t(want and g('SNAP', '').upper() == want.upper(), f'pornit din snapshotul S24 ({want[:8]})', f"snapshotul de pornire e {g('SNAP') or '?'}, nu S24 ({want[:8]})")
+def s(k, w, nume): v = g(k, ''); t(v.startswith(w), f'{nume} = {w}', f"{nume}: {v[:8] or 'lipsă'}, așteptat {w}")
+s('CWF', '2b21aace', 'CoreWiFi'); s('GAP', '966b7d38', 'libGGCWFGap')
+print(f"INFO  CoreWiFi: {g('CWFFLAG','?')}; libGGCWFGap: {g('GAPFLAG','?')}")
+s('HAO', '768b313b', 'libhao L17 (neschimbat)'); s('SYMPT', '9be3af59', 'symptomsd original Apple'); t(g('SEMN') == 'apple', 'symptomsd are semnătura Apple', 'symptomsd nu are semnătura Apple'); s('AVC', '0761d373', 'avconferenced (neschimbat)'); s('OBJC', 'e047a436', 'libGGX86ObjCGap (neschimbat)')
+t(g('LEGGAP') == 'nu', 'legătura libGGGap e scoasă', 'legătura libGGGap încă există')
+t(not g('ALTII').strip(), 'niciun program verificat nu mai cere libGGGap', 'încă cer libGGGap: ' + g('ALTII'))
+t(not g('TEMP').strip() and g('MONT') == '0', 'nimic temporar rămas de la S24 pe MacBook', 'a rămas temporar: ' + g('TEMP') + ' montări: ' + g('MONT'))
+w = f"Wi-Fi {g('IF','?')}: pornit={g('PUTERE','?')}, rețea={'da' if g('SSID','0') not in ('0','') else 'nu'}, legătură={g('LEGATURA') or g('STARE') or '?'}, adresă IP={g('IP','?')}"
+if g('PUTERE') == 'Off': nv(w + ' — Wi-Fi e oprit: pornește-l și rulează din nou')
+else: t(g('SSID', '0') not in ('0', '') and g('STARE') == 'active' and g('IP') == 'da', w, w)
+# jurnalul: dovada că biblioteca NOUĂ lucrează = mesajul e trimis de imaginea libGGCWFGap.dylib
+noi = [j for j in log if j.get('senderImagePath', '').endswith('/libGGCWFGap.dylib')]; vechi = [j for j in log if j not in noi]
+def lista(js):
+    r = {}
+    for j in js:
+        st = re.search(r'GG_X86_OBJC_GAP (ADDED|NATIVE|FAILED)', j['eventMessage']); q = (j.get('processImagePath', '?').rsplit('/', 1)[-1], st[1] if st else '?'); r[q] = r.get(q, 0) + 1
+    return ', '.join(f'{p} {x}×{n}' for (p, x), n in sorted(r.items())[:25]) or 'niciunul'
+if logrc != '0': nv(f'jurnalul nu s-a putut citi (cod {logrc})')
+else:
+    t(noi, f'libGGCWFGap lucrează: {len(noi)} mesaje de la pornire ({lista(noi)})', 'niciun mesaj GG_X86_OBJC_GAP pentru CWFNetworkProfile trimis de libGGCWFGap de la pornire')
+    t(not any('FAILED' in j['eventMessage'] for j in log), 'niciun FAILED', 'FAILED în jurnal: ' + lista([j for j in log if 'FAILED' in j['eventMessage']]))
+    t(any(j.get('processImagePath', '').endswith('/symptomsd') for j in noi), 'în symptomsd original metoda vine din CoreWiFi (libGGCWFGap)', 'libGGCWFGap nu a scris nimic din symptomsd')
+    print(f'INFO  mesaje trimise de biblioteca veche (normal doar în Spotlight): {lista(vechi)}')
+t(proc.get('symptomsd'), f"symptomsd rulează: {proc.get('symptomsd')}", 'symptomsd nu rulează')
+for p in ('airportd', 'sharingd', 'ControlCenter', 'wifid'): print(f"INFO  {p}: {proc.get(p) or 'nu rulează acum'}")
+rx = re.compile(r'^(symptomsd|airportd|wifid|sharingd|Control ?Center)[-_]')
+tinta = [f"{time.strftime('%H:%M:%S', time.localtime(int(m)))} {f}" for m, f in rap if rx.match(f)]
+if not rdok: nv('folderele cu rapoarte de cădere nu se pot citi')
+else: t(not tinta, f'0 rapoarte de cădere symptomsd/airportd/wifid/sharingd/ControlCenter de la pornire ({len(rdok)} foldere citite)', 'căderi de la pornire: ' + '; '.join(tinta[:10]))
+for x in rdnu: nv('nu pot citi ' + x)
+alte = sorted({f for m, f in rap if not rx.match(f)})
+if alte: print('INFO  alte rapoarte de la pornire: ' + ', '.join(alte[:8]))
+print(f'=== rezumat: PASS {P} / FAIL {F} / NOT_VERIFIED {N}')
+print('GG_S24_DUPA=' + ('FAIL' if F else 'NECONCLUDENT' if N else 'PASS'))
+PYEOF
+)
+
+WANT=$(cat "$G/rapoarte/snapshot-S24.txt" 2>/dev/null)
+echo "GG_S24_DUPA r1 start $(date '+%F %T')" | tee "$OUT"
+if [ $LOCAL = 1 ]; then echo "probă locală, pe Mac Pro (FAIL-urile despre S24 sunt normale aici)" | tee -a "$OUT"; /bin/bash -s <<< "$citire" > "$RAW" 2>/dev/null; rc=$?
+else
+  [ -n "$WANT" ] || { echo "STOP: GG-S24-Instalare n-a ajuns la capăt" | tee -a "$OUT"; exit 1; }
+  echo "Parola MacBook-ului (o singură dată), apoi ~1–3 min fără mesaje:"
+  ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=20 -o StrictHostKeyChecking=yes "$T" '/bin/bash -s' <<< "$citire" > "$RAW"; rc=$?
+fi
+if [ $rc != 0 ] && ! grep -q '^@BOOT ' "$RAW"; then echo "STOP: conectarea la $T nu a reușit (cod $rc); MacBook-ul e pornit și în rețea?" | tee -a "$OUT"; exit 1; fi
+"$PY" -I -c "$analiza" "$RAW" "$WANT" 2>&1 | tee -a "$OUT"
+echo "Raport: $OUT"
+grep -q '^GG_S24_DUPA=PASS' "$OUT"

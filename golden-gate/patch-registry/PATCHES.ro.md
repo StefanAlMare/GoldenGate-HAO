@@ -1,6 +1,10 @@
 # Registrul patch-urilor Golden Gate
 
-[MBP9,1 S19](../build-e/s19-source/STATUS.ro.md) · [Core2 R11](../core2/r11-source/STATUS.ro.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.ro.md)
+[MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
+
+[Registrul S24](../build-e/s23-source/REGISTRY.json) leagă 69 de înregistrări de 68 de căi distincte. G5 și G6 au roluri diferite. Cele două propuneri rămân inactive.
+
+[S19 · istoric](../build-e/s19-source/STATUS.ro.md) · [Core2 R11](../core2/r11-source/STATUS.ro.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.ro.md)
 
 [English](PATCHES.md) · [JSON](PATCHES.json) · [Probleme](../governance/ISSUES.ro.md)
 

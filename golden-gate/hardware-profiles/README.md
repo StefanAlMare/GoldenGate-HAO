@@ -1,5 +1,9 @@
 # Golden Gate hardware catalog
 
+**20 December 2026 · S24.** The owner accepted S24 on one MacBookPro9,1 with internal SATA. S23 is the previous reference. All 17 post-boot checks passed. Separately, 39 integrity checks passed with 0 differences and 17 unread Preboot entries. **AMFI is disabled on the tested system.**
+
+[MBP9,1 S24 · internal SATA](../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../build-e/s23-source/BUILD.md)
+
 **2026-12-09 — evidence inventory, NOT installable packages.**
 
 [Română](README.ro.md) · [Structured data](CATALOG.json) · [Patch registry](../patch-registry/PATCHES.md) · [Architecture](../governance/ARCHITECTURE.md)
@@ -18,7 +22,7 @@ S3 23 PASS/0 FAIL/2 NOT_VERIFIED reported physical acceptance: CMIO, green camer
 
 [S3/K1g](../build-e/CHECKPOINT-20261210-S3-K1g.md) · [Source intake](../build-e/s3-k1g-source/README.md) · [JSON](apple/MacBookPro9,1.json).
 
-**Current state — S10 `84C69357`.** Physical receipt 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX and RX passed with receiver SHA-256 matching. Duplicate discovery in Everyone mode (GG-ISS-068) remains open. Dynamic Weather passed in the earlier recorded scope. Find My and physical rollback remain open. [S10](../build-e/s10-source/STATUS.md)
+**S10 · 11.12.2026.** Physical receipt 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX and RX passed with receiver SHA-256 matching. Duplicate discovery in Everyone mode (GG-ISS-068) remains open. Dynamic Weather passed in the earlier recorded scope. Find My and physical rollback remain open. [S10](../build-e/s10-source/STATUS.md)
 
 ### [MacBookPro9,2](apple/MacBookPro9,2.json)
 

@@ -1,5 +1,9 @@
 # Golden Gate — build the sources, step by step
 
+[MBP9,1 S24 · internal SATA](build-e/s23-source/README.md) · [Build, integration, verification and recovery](build-e/s23-source/BUILD.md)
+
+S24 · L17 source replay succeeded. The x86_64 Wi-Fi helper matches byte for byte. SDK 26.5 cannot build all of L17 and the local r5k binary differs from the reported one.
+
 [Română](BUILD-GUIDE.ro.md) · [Home](../README.md)
 
 [S10 · build, verify and use](build-e/s10-source/BUILD.md) · [MBP9,1 S8 build and artifact verification](build-e/s8-source/STATUS.md#files-and-verification) · [Offline reproduction of MBP9,1 S9 scripts](build-e/s9-source/BUILD.md)

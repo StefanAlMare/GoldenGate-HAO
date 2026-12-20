@@ -16,11 +16,11 @@
     "requires_driver_revision": true
   },
   "dependencies": [],
-  "source_state": "OWNER_WITHHELD_OUTCOME_ONLY",
+  "source_state": "MBP91_HELPER_EXACT_CORE2_IMPLEMENTATION_WITHHELD",
   "source_refs": [
     {
       "path": "golden-gate/hardware-profiles/CATALOG.json",
-      "git_sha": "0b39fb576140723ff1ea8ea7e962e0d899c388df",
+      "git_sha": "878bb5f0c4bd699461a8398f80b235956646d5ab",
       "type": "blob",
       "role": "source or engineering reference"
     },
@@ -41,11 +41,17 @@
       "git_sha": "509e53c693a5b3213353194c2ab45893f490be4b",
       "type": "blob",
       "role": "R122 scoped claim/source/evidence and remaining recovery"
+    },
+    {
+      "path": "golden-gate/build-e/s23-source/sources/wifi/gg_cwf_gap.c",
+      "git_sha": "abab7f35919a2b84ded6828bcf2da6a29ae52849",
+      "type": "blob",
+      "role": "MBP9,1 S23/S24 CoreWiFi compatibility only"
     }
   ],
   "scope": {
-    "en": "Core 2 BCM94360 Wi-Fi recovered with SimpleBCM (owner confirmed); implementation and startup configuration withheld. MBP9,1 evidence retained; no public reproduction claim for withheld implementation.",
-    "ro": "Wi-Fi Core 2 BCM94360 recuperat cu SimpleBCM (confirmat de proprietar); implementarea și configurația de pornire nepublicate. Dovezi MBP9,1 păstrate; fără afirmație de reproducere publică pentru implementarea nepublicată."
+    "en": "Core 2 BCM94360 Wi-Fi recovered with SimpleBCM (owner confirmed); implementation and startup configuration withheld. MBP9,1 evidence retained; no public reproduction claim for withheld implementation. MBP9,1 only: x86_64 method helper reproduced. Auto-join and wake remain separate.",
+    "ro": "Wi-Fi Core 2 BCM94360 recuperat cu SimpleBCM (confirmat de proprietar); implementarea și configurația de pornire nepublicate. Dovezi MBP9,1 păstrate; fără afirmație de reproducere publică pentru implementarea nepublicată. Doar MBP9,1: biblioteca x86_64 pentru metoda lipsă a fost reprodusă. Reconectarea la pornire și la trezire se verifică separat."
   },
   "engine": "GG-I01/GG-I07",
   "automatic_activation": false,

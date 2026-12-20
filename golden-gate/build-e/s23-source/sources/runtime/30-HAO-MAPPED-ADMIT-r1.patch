@@ -1,0 +1,24 @@
+--- a/src/jit.c
++++ b/src/jit.c
+@@ -6180,10 +6180,17 @@
+         snprintf(why, sizeof why, "mapped file size or header unreadable"); goto done;
+     }
+     /* Signed-file page checks stream over clean mappings. Budget a private
+-     * base page, descriptor, hashing scratch, PTEs for both file views and
+-     * worst-case hot table growth including prior generations. */
+-    uint64_t private_cost = 32768 + 16 * (((uint64_t)st.st_size + 4095) / 4096) +
+-                            (uint64_t)mh.block_count * 8 * sizeof(tentry);
++     * base page, descriptor, hashing scratch and PTEs for both file views:
++     * what mapping adds over running the image translated. Hot table entries
++     * are made only for blocks that run (mapped_take), the same entries the
++     * JIT makes for them, and mapped_take still dispatches a block when the
++     * table is saturated. Charging every block's worst case sent large
++     * images to the JIT, which pays those entries too plus its code in
++     * anonymous memory counted against the limit (GG-ISS-053 on
++     * MacBookPro9,1: findmylocateagent's mapped cache, 222836 blocks, would
++     * be refused at 28 MB under its 15 MB limit; running translated it holds
++     * 11.6 MB of private code 3 s after launch and is killed). */
++    uint64_t private_cost = 32768 + 16 * (((uint64_t)st.st_size + 4095) / 4096);
+     if (!aot_fits(private_cost, why, sizeof why)) { im->aot_state = HAO_AOT_STATE_UNFIT; goto done; }
+     r = calloc(1, sizeof *r);
+     if (!r) { snprintf(why, sizeof why, "mapped descriptor allocation failed"); goto done; }

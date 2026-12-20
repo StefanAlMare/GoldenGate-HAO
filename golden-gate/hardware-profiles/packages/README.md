@@ -1,5 +1,7 @@
 # Hardware source packages for the common Golden Gate engine
 
+[MBP9,1 S24 · internal SATA](../../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../../build-e/s23-source/BUILD.md)
+
 [Română](README.ro.md) · [Hardware catalog](../README.md) · [Universal installer](../../installer/README.md)
 
 These **source packages and manifests** organize published code and evidence without duplicating the runtime or donor files. They are not installable kits. Each descriptor records Git source identities, hardware predicates, dependencies and limits. Historical identities establish provenance, not permanent eligibility. GG-I01/GG-I07 must reconcile capabilities, ABI, dependencies and conflicts, generate artifacts and qualify recovery before owner authorization. No automatic activation or EFI writes.
@@ -16,7 +18,7 @@ These **source packages and manifests** organize published code and evidence wit
 | Component | Manifest | Scope and limitations |
 |---|---|---|
 | Original HAO foundation | [JSON](foundation/hao-original/PACKAGE.json) | Shared upstream base; preserve MIT notices and actual ABI. Select exactly one compatible runtime variant below. |
-| Intel Ivy Bridge / AVX runtime | [JSON](cpu/ivy-bridge-avx/PACKAGE.json) | Historical R6E source chain verified; current S3 L1 installation reported, R1 ordered source intake pending. Do not copy AOT or Ivy Bridge binaries to Penryn. |
+| Intel Ivy Bridge / AVX runtime | [JSON](cpu/ivy-bridge-avx/PACKAGE.json) | MBP9,1 S24. L17 source reproduced. Full binary needs the matching SDK. Keep Ivy Bridge AOT separate from Penryn. |
 | Intel Penryn / non-AVX runtime | [JSON](cpu/penryn-nonavx/PACKAGE.json) | 36 changed-file pre/postimages verified; ordered deltas, no cumulative P1–P3 stacking. Runtime qualified under Tahoe, Golden boot observed; R6F JSC JIT re-enabled as reported, DFG/FTL tier proof and complete rebuild open. |
 | Intel HD 4000 / Ivy Bridge | [JSON](graphics/intel-hd4000/PACKAGE.json) | Five historical lowerer sources verified 5/5 against embedded ZIP; source-only guarded rebuild provided. Exact installed binary rebuild reported, independent verification and raw build receipt pending. |
 | NVIDIA Kepler — shared Metal repair sources | [JSON](graphics/kepler-common/PACKAGE.json) | Reusable source families, not a single combined binary. Select a topology-specific coherent provider and runtime revision; R6E and Core 2 versions differ. |
@@ -24,7 +26,7 @@ These **source packages and manifests** organize published code and evidence wit
 | Kepler GTX 780 Ti / single GPU | [JSON](graphics/kepler-single-gpu/PACKAGE.json) | Classic scheduler and ingress/carrier integration reported; R6 PCQ/Kepler r3 Safari navigation, 96/96 pipelines reported. No GMUX import. Raw receipts and generalized cache reuse open; historical carrier adaptation requires explicit owner exception. |
 | P45 / ICH10R without VT-d — USB 2 | [JSON](platform/p45-ich10-ehci/PACKAGE.json) | Owner-confirmed USB 2 on Darwin 27.2.0. Build-specific EFI proposal, never automatic EFI writes or blind patch reuse. |
 | FL1100 USB 3 controller | [JSON](usb/fl1100/PACKAGE.json) | Runtime USB 3 reported. Preboot controller and boot-media path remain independently unqualified. |
-| Broadcom Wi-Fi family | [JSON](network/broadcom-wifi/PACKAGE.json) | Core 2 BCM94360 Wi-Fi recovered with SimpleBCM (owner confirmed); implementation and startup configuration withheld. MBP9,1 evidence retained; no public reproduction claim for withheld implementation. |
+| Broadcom Wi-Fi family | [JSON](network/broadcom-wifi/PACKAGE.json) | Core 2 BCM94360 Wi-Fi recovered with SimpleBCM (owner confirmed); implementation and startup configuration withheld. MBP9,1 evidence retained; no public reproduction claim for withheld implementation. MBP9,1 only: x86_64 method helper reproduced. Auto-join and wake remain separate. |
 | Wired network controllers | [JSON](network/ethernet/PACKAGE.json) | Core 2 Ethernet and SSH reported; exact controller/driver must be discovered. External X550/RTL8168 references remain separate. |
 | Bluetooth controller modules | [JSON](bluetooth/controllers/PACKAGE.json) | Discover actual controller and separate Wi-Fi, pairing, sleep and firmware evidence. No untested driver selection. |
 | Audio codec modules | [JSON](audio/codecs/PACKAGE.json) | Exact codec/layout and original provider required; no copied AppleHDA or automatic SimpleHDA selection. |

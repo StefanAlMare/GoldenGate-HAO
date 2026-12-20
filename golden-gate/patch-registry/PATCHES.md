@@ -1,6 +1,10 @@
 # Golden Gate patch registry
 
-[MBP9,1 S19](../build-e/s19-source/STATUS.md) · [Core2 R11](../core2/r11-source/STATUS.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.md)
+[MBP9,1 S24 · internal SATA](../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../build-e/s23-source/BUILD.md)
+
+[S24 registry](../build-e/s23-source/REGISTRY.json) maps 69 records to 68 distinct paths. G5 and G6 serve separate roles. Both candidates remain inactive.
+
+[S19 · history](../build-e/s19-source/STATUS.md) · [Core2 R11](../core2/r11-source/STATUS.md) · [Installer R4.1-D/R3](../installer/r4.1-d-vm/STATUS.md)
 
 [Română](PATCHES.ro.md) · [JSON](PATCHES.json) · [Issues](../governance/ISSUES.md)
 

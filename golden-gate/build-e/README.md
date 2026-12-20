@@ -1,6 +1,10 @@
 # Build E — the update-oriented compatibility baseline
 
-**Current MBP9,1.** S19 installed, scoped acceptance 52/0/0. Xcode NORMAL 18/0 and Locations 22/0. [Status and evidence](s19-source/STATUS.md).
+**20 December 2026 · S24.** The owner accepted S24 on one MacBookPro9,1 with internal SATA. S23 is the previous reference. All 17 post-boot checks passed. Separately, 39 integrity checks passed with 0 differences and 17 unread Preboot entries. **AMFI is disabled on the tested system.**
+
+[MBP9,1 S24 · internal SATA](s23-source/README.md) · [Build, integration, verification and recovery](s23-source/BUILD.md)
+
+**15 December 2026.** S19 installed, scoped acceptance 52/0/0. Xcode NORMAL 18/0 and Locations 22/0. [Status and evidence](s19-source/STATUS.md).
 
 [How to build the sources](../BUILD-GUIDE.md) — instructions, inputs, outputs, verification and limits.
 
@@ -9,9 +13,9 @@
 
 [Română](README.ro.md) · [Chronology](CHRONOLOGY.md) · [Issue register](../governance/ISSUES.md) · [Home](../../README.md)
 
-## Current checkpoint
+## Previous checkpoints
 
-**Historical accepted checkpoint — S10 `84C69357`.** Physical receipt 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX and RX passed with receiver SHA-256 matching. Duplicate discovery in Everyone mode (GG-ISS-068) remains open. Dynamic Weather passed in the earlier recorded scope. Find My and physical rollback remain open. [S10](s10-source/STATUS.md) · [S9 52/0/0](s9-source/STATUS.md)
+**S10 · 11.12.2026.** Physical receipt 68 PASS / 0 FAIL / 0 NOT_VERIFIED, K1n/L6/r5i. AirDrop TX and RX passed with receiver SHA-256 matching. Duplicate discovery in Everyone mode (GG-ISS-068) remains open. Dynamic Weather passed in the earlier recorded scope. Find My and physical rollback remain open. [S10](s10-source/STATUS.md) · [S9 52/0/0](s9-source/STATUS.md)
 
 ## Historical S3 / K1g checkpoint — 10 December
 

@@ -964,6 +964,34 @@
       "source_build": "../build-e/s10-source/BUILD.md",
       "s9_recovered_receipt": "../build-e/s9-source/evidence/POST-BOOT.json",
       "discovery_issue": "../build-e/s10-source/evidence/ISS-068-FOLLOWUP.json"
+    },
+    "mbp91_s24": {
+      "checkpoint": "S24",
+      "reference": "../build-e/s23-source/REGISTRY.json",
+      "evidence": "../build-e/s23-source/EVIDENCE.json",
+      "counts": {
+        "recipes": 96,
+        "active_records": 69,
+        "distinct_active_ids": 68,
+        "candidates": 2,
+        "issues": 86,
+        "replaced_or_withdrawn_entries": 26,
+        "excluded_entries": 9,
+        "scope": "S24 supplement. The reconciled count includes CWF-GAP. S23 first report had 68 entries. Counts cover distinct sections and are not additive."
+      },
+      "active_order": "../build-e/s23-source/REPLAY.json",
+      "withdrawn": [
+        "34 r3 (L14)",
+        "38 r4",
+        "39",
+        "symptomsd + libGGGap (through S23)"
+      ],
+      "candidates": [
+        "GG-CORE-IF-MENUBARAGENT",
+        "GG-METAL-LOWPOWER-ROUTE"
+      ],
+      "automatic_activation": false,
+      "deployable": false
     }
   },
   "current_functional_baseline_index": "../source-closure/ACTIVE-BASELINES.json"

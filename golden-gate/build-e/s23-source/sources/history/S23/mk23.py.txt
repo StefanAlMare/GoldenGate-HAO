@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+raise SystemExit(78)  # Archival source only
+# mk23.py — MBP91: derivă tranzacția S23 (pasul 1 din GG-ISS-062: CoreWiFi + libGGCWFGap) din motorul S22 c82e3b7b și instalatorul S22 2a65637c.
+# Folosire: python3 -I mk23.py <motor S22> <instalator S22> <dosar S23/corewifi> <manifest AOT S22 64e909d8> <dosar ieșire>
+# Ordinea: 1) intrările prin sha; 2) deplasarea versiunilor într-o singură trecere (S21->S22 = referința, S22->S23 = tranzacția), numărată;
+#   3) înlocuiri țintite, fiecare verificată la număr; 4) controale finale pe rezultat. Ieșirea e deterministă (fără oră, fără căi de intrare).
+import hashlib, os, re, sys
+ENG22 = 'c82e3b7b679e74da3727ab736490564d30472f41dc2a243b24ee020832a42d06'
+INS22 = '2a65637cbbed6f40c521076729f76731cdde4c77447566215ce9e7f30f7d8846'
+REF = 'GG_UNBOUND_S22'
+L17 = '768b313b10413751c6afe2133660ecd98da6de2e49cfe3f4f3dba4b109d37e91'; L17U = '30222B1A-C560-3742-BDCE-587CB5013922'
+W0 = '7d8694dd20f714e2f182afbd06296053d220fa6183355b2380dd557a0e64ef08'
+W1 = '2b21aace642d01a36c0c54c294d94a3473cdcf3e0dbddc8375efc020b71684fe'
+N1 = '966b7d385198fc04d2b77ae0f567691e4189beafd102c295a489130b273d8a71'; N1U = '200D07FD-76D7-38AE-B8B9-6699C918BDE6'
+MAN = '64e909d8841baa9eafacec000f77bb78a52579d331ca0c65ae21d77e23c9dadb'
+WREL = 'System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi'
+NREL = 'usr/lib/hao/libGGCWFGap.dylib'
+def sha(b): return hashlib.sha256(b).hexdigest()
+def rd(p, want):
+    b = open(p, 'rb').read(); assert sha(b) == want, f'{p}: {sha(b)[:8]} în loc de {want[:8]}'; return b
+ENGP, INSP, CWF, MANP, OUTD = sys.argv[1:6]
+eng = rd(ENGP, ENG22).decode('utf-8'); ins = rd(INSP, INS22).decode('utf-8')
+rd(f'{CWF}/build/CoreWiFi', W1); rd(f'{CWF}/build/a/libGGCWFGap.dylib', N1); rd(MANP, MAN)
+
+def shift(t, n):
+    t, k = re.subn(r'([SsG])2([12])(?!\d)', lambda m: f'{m[1]}2{int(m[2]) + 1}', t); assert k == n, f'deplasare: {k}, așteptat {n}'; return t
+class Doc:
+    def __init__(s, t): s.t = t; s.n = 0
+    def r(s, old, new, n=1):                       # înlocuire exactă, la număr
+        k = s.t.count(old); assert k == n, f'{k} potriviri (așteptat {n}): {old[:110]!r}'
+        s.t = s.t.replace(old, new); s.n += 1
+    def seg(s, a, b, new):                         # de la marcajul a (inclusiv) până la marcajul b (exclusiv); ambele unice
+        assert s.t.count(a) == 1 and s.t.count(b) == 1, f'segment: {s.t.count(a)}/{s.t.count(b)}: {a[:80]!r} … {b[:80]!r}'
+        i, j = s.t.index(a), s.t.index(b); assert i < j, f'segment inversat: {a[:80]!r}'
+        s.t = s.t[:i] + new + s.t[j:]; s.n += 1
+    def ln(s, a, new):                             # linia întreagă care conține marcajul unic a ('' = scoasă)
+        assert s.t.count(a) == 1, f'linie: {s.t.count(a)} potriviri: {a[:110]!r}'
+        i = s.t.rfind('\n', 0, s.t.index(a)) + 1; j = s.t.index('\n', s.t.index(a)) + 1
+        s.t = s.t[:i] + (new + '\n' if new else '') + s.t[j:]; s.n += 1
+
+# ================================================================ motorul
+E = Doc(shift(eng, 135))
+E.seg('# GG-SNAPSHOT-S23 r1 — ', 'set -u\nexport PATH=', '''# GG-SNAPSHOT-S23 r1 — tranzacția de sistem a S23 [GG-ISS-062, pasul 1: metoda isConnectivityAssistEnabled lipsă în CWFNetworkProfile, completată în
+#   CoreWiFi pentru toate programele], pentru Golden Gate E (MacBook Pro 9,1), pe discul E atașat la Mac Pro (MacBook oprit). Motorul S8–S22 (r3).
+#   1. referința = snapshotul S22 GG_UNBOUND_S22 (RootTo), fixat aici. Lanțul de snapshoturi NU e scris de mână: se citește înainte de scriere și se
+#      verifică după ea că toate cele citite sunt încă acolo; mesajele enumeră lista reală.
+#   2. module: N  usr/lib/hao/libGGCWFGap.dylib  NOU 966b7d38 (UUID 200D07FD; proprietar și drepturi ca libGGX86ObjCGap.dylib)
+#              W  System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi  7d8694dd -> 2b21aace (o singură comandă de încărcare
+#                 nouă, slabă, spre N; proprietar, drepturi păstrate, flagul restricted repus)
+#      libhao L17 768b313b, setul AOT L17 (manifestul 64e909d8, 2875 fișiere), K1q 288fa158, identitatea r5k 08257ea8, garda AVC r2 83589c26,
+#      avconferenced 0761d373, OBJC-GAP r1, symptomsd 6acdb231, libGGGap, Spotlight, ingress, definițiile, if/, lansatorul, trusted-cdhashes,
+#      stub-identities: neschimbate, doar verificate.
+#   3. rootul usr/lib/hao/libGGMetalABI.dylib trebuie să LIPSEASCĂ; 4. Cryptex-ul NU se atinge (perechea S4 7cf929cb, adaptorul 4DEF3949).
+# NU atinge: Data (doar citit), OCLP, PSP, EFI (necitit, al proprietarului), KC, Cryptex, macOS în afara căii W.
+#   Moduri (pe Mac Pro): --selftest (fără disc) · --preflight (citire, dă TOKEN) · --apply --approve TOKEN · --verify
+#   · --rollback --approve RTOKEN (W ca în GG_UNBOUND_S22, N scos; snapshot nou). Niciun snapshot nu se șterge.
+# Gazda: Mac Pro; motorul scrie doar în /CALE/MBP91/S23/tranzactie; citește S23/corewifi/build și S22/build.
+# Credit: HAO: lythka și contributorii; Apple Watch (din S15): KGP / HAO-X299. Derivat de S23/tranzactie/mk23.py din motorul S22 r1 (c82e3b7b).
+# Rapoarte Snap-S23--<mod>-<oră>.txt în S23/tranzactie/out/rapoarte/. Apelat de S23/tranzactie/out/GG-S23-Instalare.command.
+''')
+E.r("sed -n '2,22p'", "sed -n '2,23p'")
+E.ln('G23="/CALE/MBP91/S23"; G22=', 'B91="/CALE/MBP91"; G23="$B91/S23/tranzactie"; G22="$B91/S22"; CWF="$B91/S23/corewifi/build"; GC="$B91/USB-GG-MBP91/GG-MBP91-DE-LUAT-20261216-1046"; TB="$G23/tmp"   # S23: se scrie doar în $G23; se citesc $CWF și $G22/build')
+E.r('GD="$G23/GG-SNAPSHOT-S23"', 'GD="$G23/out"', 2)
+E.r('$G23/GG-SNAPSHOT-S23/GG-SNAPSHOT-S23.command', '$G23/out/GG-SNAPSHOT-S23.command', 3)
+E.ln('GG-SNAPSHOT-S23 $MODE (libhao L16 -> L17', '  echo "[$(ts)] GG-SNAPSHOT-S23 $MODE (CoreWiFi 7d8694dd -> 2b21aace și libGGCWFGap 966b7d38 nouă; libhao L17, setul AOT L17, K1q, identitatea r5k, garda AVC r2, avconferenced, symptomsd, OBJC-GAP, ingress, definiții, Cryptex neatinse; referința GG_UNBOUND_S22 = S22; Data doar citit)"')
+E.seg('    --selftest)  echo "[$(ts)] etape:', '    --verify)    echo "[$(ts)] etape:', '''    --selftest)  echo "[$(ts)] etape: 0 payload (hash, Mach-O, codesign, biblioteci, UUID, manifestul AOT al referinței, autotestul atributelor) · fără disc, nimic scris pe disc";;
+    --preflight) echo "[$(ts)] etape: 0 payload · A disc · B referința GG_UNBOUND_S22 + volum viu + Data (doar citire), setul AOT L17 față de manifest, listele HAO, flagul restricted · TOKEN (nimic scris pe disc)";;
+    --apply)     echo "[$(ts)] etape: 0 payload · A disc · B referință + precondiții · C sistem (libGGCWFGap, apoi CoreWiFi) · D updatePreboot + bless · E verificare + dovadă";;
+    --rollback)  echo "[$(ts)] etape: A disc · B referință · C CoreWiFi ca în GG_UNBOUND_S22, libGGCWFGap scoasă · D updatePreboot + bless · E verificare";;
+''')
+# --- referința și modulele
+E.ln('REF_UUID=GG_UNBOUND_S21', f'REF_UUID={REF}     # snapshotul S22 (GG-S22-Instalare 19.12 00:33; acceptat 19.12), RootTo acum')
+E.ln('KEEP_SNAPS="', '')
+E.ln('CUR_LIBHAO=fcb5ee00', f'CUR_LIBHAO={L17}; CUR_LIB_UUID={L17U}   # L17, instalat în S22')
+E.ln('CUR_LIB_COPY="$G22/build/', 'CUR_LIB_COPY="$G22/build/libhao-L17-768b313b.dylib"   # copia L17 fixată de GG-S22-Instalare (folosită doar dacă L e modul)')
+E.seg('# --- L: libhao L16 fcb5ee00', "L_ID='@rpath/libhao.dylib'", '''# --- L: libhao L17 768b313b (din S22) RĂMÂNE: doar verificat
+L_REL=usr/lib/hao/libhao.dylib; L_OLD=$CUR_LIBHAO
+L_NEW=""
+L_SRC=""
+L_UUID_NEW=""
+''')
+E.r('A_LIBADD=""; V_LIBADD=""\n', '''A_LIBADD=""; V_LIBADD=""
+# --- N: libGGCWFGap.dylib (GG-ISS-062, pasul 1): fișier NOU; adaugă isConnectivityAssistEnabled în CWFNetworkProfile doar dacă lipsește
+N_REL=%s; N_OLD=""   # absent în referință
+N_NEW=%s
+N_SRC="$CWF/a/libGGCWFGap.dylib"
+N_UUID_NEW=%s; N_ID=/usr/lib/hao/libGGCWFGap.dylib; N_NAME=libGGCWFGap; N_FT=6; N_LIBADD=""
+# --- W: CoreWiFi de pe disc + o comandă LC_LOAD_WEAK_DYLIB spre N (fără N pe disc, CoreWiFi se încarcă la fel)
+W_REL=%s; W_OLD=%s
+W_NEW=%s
+W_SRC="$CWF/CoreWiFi"
+W_ID=/%s; W_NAME=CoreWiFi+gap; W_FT=6; W_LIBADD="> lib $N_ID "
+# --- identități care NU au voie să fie în trusted-cdhashes / stub-identities (altfel HAO ar ține la vechile semnături)
+LISTE_NU='symptomsd|avconferenced|corespotlightd|CoreWiFi|6a81581d4f865ecc|01a59a7af617d322|893bc0e290d9d908|4cb561a076d60bd7|49f1fb87eef7dc5e|cb0b18f01392d3fb|47fb9289be088293'
+''' % (NREL, N1, N1U, WREL, W0, W1, WREL))
+E.r('ALLX="K I M X C D L S Y A V"', 'ALLX="K I M X C D L S Y A V N W"')
+E.r('                                        # S23: libhao L17', '                                        # S23: nu (libhao L17 rămâne)')
+E.r('MODS="${MODS:+$MODS }X S"                          # S8: nu\n', 'MODS="${MODS:+$MODS }X S"                          # S8: nu\n[[ -n $N_NEW && -n $W_NEW ]] && MODS="${MODS:+$MODS }N W"                          # S23: întâi biblioteca, apoi CoreWiFi\n')
+E.seg('# --- O: copia de sistem a cache-urilor HAO', '# --- neschimbate, verificate: ingress R4', '''# --- O: copia de sistem a cache-urilor HAO în usr/lib/hao/aot = setul L17 din S22 (manifestul 64e909d8) RĂMÂNE: doar verificată
+O_DIR=usr/lib/hao/aot
+O_MAN_SHA=%s
+O_MAN="$G22/build/GG-S22-AOT-manifest-64e909d8.txt"   # copia fixată de GG-S22-Instalare
+O_N=2875; O_BYTES=9690987555; O_GEN=30222b1ac5603742bdce587cb5013922   # 959 cache-uri .aot + 958 mapate .aot9 + 958 amprente; generația = LC_UUID libhao L17
+''' % MAN)
+E.r('else echo "$sm/$L_REL"; fi; }   # fișier nou: atribute ca libhao.dylib', 'else echo "$sm/$X_REL"; fi; }   # fișier nou: atribute ca libGGX86ObjCGap.dylib')
+# --- lanțul de snapshoturi, citit (nu scris de mână)
+E.r("up() { printf '%s' \"$1\"", '''chain() { /usr/bin/cut -d'|' -f1 "$1" | /usr/bin/cut -c1-8 | /usr/bin/tr '\\n' ' ' | /usr/bin/sed 's/ *$//; s/ /, /g'; }   # FIȘIER „UUID|…” -> „GG_UNBOUND_S22, …”
+chain_lost() { /usr/bin/comm -23 <(/usr/bin/cut -d'|' -f1 "$1" | /usr/bin/sort) <(/usr/bin/cut -d'|' -f1 "$2" | /usr/bin/sort); }   # ÎNAINTE DUPĂ -> UUID-urile dispărute
+liste_curate() {  # RĂDĂCINĂ ETICHETĂ: 0 dacă trusted-cdhashes și stub-identities există și nu conțin nicio identitate din LISTE_NU
+  local l rc
+  for l in trusted-cdhashes stub-identities; do
+    [[ -s $1/usr/lib/hao/$l ]] || { log "  $2: usr/lib/hao/$l lipsește sau e gol ✗"; return 1; }
+    /usr/bin/grep -nE "$LISTE_NU" "$1/usr/lib/hao/$l" > "$TMPD/liste.txt" 2>/dev/null; rc=$?
+    [[ $rc == 1 ]] || { log "  $2: $l: $(/usr/bin/grep -c . "$TMPD/liste.txt") potriviri (grep rc=$rc), așteptat 0 ✗"; /usr/bin/head -5 "$TMPD/liste.txt" | /usr/bin/cut -c1-200 | logf; return 1; }
+  done
+  log "  $2: trusted-cdhashes și stub-identities: 0 potriviri pentru CoreWiFi, symptomsd, avconferenced, Spotlight și semnăturile lor ✓"
+}
+aot_meta() { ( cd "$1/$O_DIR" && /bin/ls -A | /usr/bin/tr '\\n' '\\0' | /usr/bin/xargs -0 /usr/bin/stat -f '%N|%HT|%z|%m|%Mp%Lp|%u:%g|%Sf' 2>/dev/null ) | /usr/bin/sort; }   # metadatele setului AOT
+up() { printf '%s' "$1"''')
+# --- funcțiile AOT de scriere, copiere și cache mapat: nefolosite în S23, scoase
+E.r('# ---- O: cache-urile HAO în usr/lib/hao/aot = exact setul manifestului (fără resturi); sursa: Data (doar citit), printr-o copie temporară pe Mac Pro ----', '# ---- O: cache-urile HAO din usr/lib/hao/aot = exact setul manifestului (doar verificare) ----')
+E.seg('aot_src_check() {', 'restore_all() {', '')
+E.ln('aot_restore "$1/$O_DIR" "$2/$O_DIR"', '')
+E.r('# ---- sistem: 2 fișiere în /usr/lib/hao ----', '# ---- sistem: libGGCWFGap în /usr/lib/hao și CoreWiFi ----')
+E.r('(L17: exporturi identice cu L16) ✓', '✓')
+E.r('''die() { log "OPRIT: $*"
+''', '''die() { log "OPRIT: $*"
+  [[ -z ${DEV:-} ]] || /usr/sbin/diskutil info "$DEV" >/dev/null 2>&1 || log "CAUZA PROBABILĂ: discul E (/dev/$DEV) nu mai e conectat la Mac Pro (deconectare USB), nu conținutul lui."
+''')
+E.r('libhao: $([[ -n $L_NEW ]] && echo "$L_NAME ${L_NEW:0:8}" || echo "neschimbat ${CUR_LIBHAO:0:8}")', 'libhao: neschimbat ${CUR_LIBHAO:0:8}')
+# --- [0] payload
+E.ln('log "module în S23: ${MODS:-niciunul}', 'log "module în S23: ${MODS:-niciunul}; referința = snapshotul S22 $REF_SHORT; legătura Y ($Y_REL -> $Y_LINK) rămâne; rootul adaptorului trebuie să lipsească"')
+E.r('''  log 'autotest mecanisme (atribute pe fișiere sintetice)...\'''', '''  un=$(/usr/bin/sed -n '1s/.* uuid=\\([^ ]*\\) .*/\\1/p' "$TMPD/mo-libGGCWFGap.dylib.txt")
+  [[ $un == "$N_UUID_NEW" ]] && log "  $N_NAME: LC_UUID $un = cea probată ✓" || die "$N_NAME: LC_UUID ${un:-lipsă} ≠ cea probată ($N_UUID_NEW)."
+  [[ $(/usr/bin/grep -c -x -F "lib $N_ID" "$TMPD/mo-CoreWiFi.txt") == 1 ]] && log "  $W_NAME: încarcă $N_ID o singură dată ✓" || die "$W_NAME nu încarcă exact o dată $N_ID."
+  log 'autotest mecanisme (atribute pe fișiere sintetice)...\'''')
+E.seg('if [[ -n $O_MAN_SHA ]]; then\n  if [[ -f $O_MAN && ', 'log "Mac Pro SIP: ', '''if [[ -f $O_MAN && $(sha "$O_MAN") == "$O_MAN_SHA" ]] && aot_man_parse "$O_MAN" "$TMPD/aot-man.txt"; then
+  log "AOT: manifestul referinței ${O_MAN_SHA:0:12} ($(/usr/bin/basename "$O_MAN")): $O_N fișiere ale L17, $((O_BYTES / 1048576)) MB, generația libhao $O_GEN ✓"
+elif [[ $MODE == --rollback || $MODE == --verify ]]; then log "AOT: manifestul lipsește sau diferă (informativ la $MODE)"
+else die "manifestul AOT $O_MAN lipsește, diferă de ${O_MAN_SHA:0:8} sau nu e valid."; fi
+[[ $(printf '%s' "$CUR_LIB_UUID" | /usr/bin/tr -d '-' | /usr/bin/tr 'A-F' 'a-f') == "$O_GEN" ]] || die "generația manifestului ($O_GEN) nu e LC_UUID-ul libhao instalat $CUR_LIB_UUID."
+''')
+E.r('if [[ $x == X ]] && /usr/bin/nm -gU "$(pay_of "$X_REL")" >/dev/null 2>&1; then log "  $(mv_ $x NAME): 0 exporturi, ca r0 ✓"; continue; fi',
+    'if [[ $x == X || $x == N ]] && /usr/bin/nm -gU "$(pay_of "$(mv_ $x REL)")" >/dev/null 2>&1; then log "  $(mv_ $x NAME): 0 exporturi, cum trebuie ✓"; continue; fi')
+E.r('exps "$(pay_of "$(mv_ $x REL)")" > "$TMPD/ex-${x}1"; [[ -s $TMPD/ex-${x}1 ]] && continue', 'exps "$(pay_of "$(mv_ $x REL)")" > "$TMPD/ex-${x}1"; [[ -s $TMPD/ex-${x}1 ]] && { log "  $(mv_ $x NAME): $(/usr/bin/grep -c . "$TMPD/ex-${x}1") exporturi (comparația cu referința se face în --preflight)"; continue; }')
+# --- [B] referința
+E.seg('# absențe cerute de studiu', 'if [[ $MODE == --preflight || $MODE == --apply ]]; then\n  LH=', '''# absențe cerute de studiu (metadate precompilate inactive); cache-urile mapate .aot9 sunt permise doar în usr/lib/hao/aot (setul L17 din S22)
+bad=$( { [[ -e $sm/System/Library/dyld/hao-cache-provider ]] && echo 'System/Library/dyld/hao-cache-provider'
+        /usr/bin/find "$sm/usr/lib/hao" "$sm/System/Library/dyld" -path "$sm/$O_DIR" -prune -o \\( -name '*.region' -o -name '*.swmd' -o -name '*.aot9' -o -name '*.aot9.sha256' -o -name 'hao-cache-provider' \\) -print 2>/dev/null | /usr/bin/sed "s|^$sm/||"
+        [[ -n $PBG ]] && /usr/bin/find "$PBG" -name 'hao-cache-provider' 2>/dev/null; } | /usr/bin/head -5)
+[[ -z $bad ]] && log "absențe în referință: hao-cache-provider, *.region, *.swmd și *.aot9 în afara $O_DIR — niciunul ✓" || { printf '%s\\n' "$bad" | /usr/bin/sed 's/^/    /' | logf; die 'găsit sidecar / regiune / AOT mapat în locul greșit în referință: nu e starea S22.'; }
+[[ -d $sm/$O_DIR && $(/usr/bin/stat -f '%u:%g %Lp' "$sm/$O_DIR") == '0:0 755' && $(nfiles "$sm/$O_DIR") == "$O_N" && -z $(/bin/ls -lde "$sm/$O_DIR" | /usr/bin/grep -E '^ [0-9]+: ') ]] \\
+  && log "$O_DIR în referință: root:wheel 755, fără ACL, $O_N fișiere ✓" || die "$O_DIR din referință nu e root:wheel 755 fără ACL cu $O_N fișiere."
+if [[ $MODE == --preflight ]]; then step 1200 "$O_DIR din referință față de manifestul L17" aot_check "$sm/$O_DIR" "$TMPD/aot-man.txt" \\
+  && log "$O_DIR în referință: exact cele $O_N fișiere din manifestul ${O_MAN_SHA:0:8} (sha256, root:wheel 644, fără flags, ACL, xattr) ✓" || die "$O_DIR din referință nu corespunde manifestului ${O_MAN_SHA:0:8}."; fi   # la --apply nu se repetă: snapshotul e doar-citire
+
+''')
+E.seg('  if [[ -n $O_MAN_SHA ]]; then\n    [[ -d $mpt/$O_DIR && ', '  # --- Data: doar citire (faza 1 nu scrie pe Data)', '''  aot_meta "$sm" > "$TMPD/aot-m0.txt"; aot_meta "$mpt" > "$TMPD/aot-m1.txt"
+  [[ $(/usr/bin/grep -c . "$TMPD/aot-m0.txt") == "$O_N" ]] && /usr/bin/cmp -s "$TMPD/aot-m0.txt" "$TMPD/aot-m1.txt" && log "  $O_DIR pe volumul viu: aceleași $O_N fișiere ca în referință (nume, mărime, oră, drepturi) ✓" || die "$O_DIR pe volumul viu nu e ca în referință."
+  liste_curate "$sm" referința && liste_curate "$mpt" 'volumul viu' || die 'listele HAO conțin identități ale fișierelor schimbate: S23 ar cere și actualizarea lor; nu se instalează așa.'
+  for d in "$sm" "$mpt"; do /usr/bin/stat -f '%Sf' "$d/$W_REL" 2>/dev/null | /usr/bin/grep -qw restricted || die "CoreWiFi din $d nu are flagul restricted (${W_OLD:0:8} îl avea pe MacBook)."; done
+  log "  CoreWiFi în referință și pe volumul viu: ${W_OLD:0:12}, flag restricted ✓"
+  /bin/cat "$sm/$W_REL" > "$TMPD/proba-atribute" && copy_attrs "$sm/$W_REL" "$TMPD/proba-atribute" && [[ "$(attr_sig "$TMPD/proba-atribute")" == "$(attr_sig "$sm/$W_REL")" ]] \\
+    && log '  atributele CoreWiFi se pot copia exact (probă pe un fișier temporar de pe Mac Pro) ✓' || die 'atributele CoreWiFi nu se pot copia exact; nimic scris.'
+  /usr/bin/chflags 0 "$TMPD/proba-atribute" 2>/dev/null; /bin/rm -f "$TMPD/proba-atribute"
+''')
+E.seg('  if [[ -n $O_MAN_SHA ]]; then\n    AD="$DMP/$O_SRC_REL"', '  # handover Installer §13', '')
+E.seg("    if step 1800 'binarele sistemului care încarcă", '    { echo "# inventar activ masurat:', '')
+E.seg("      echo '## sistem: binarele care incarca din /usr/lib/hao", '    } > "$CK/inventar-activ.txt"', '')
+E.seg('    if [[ $HC == 1 ]]; then\n      kn=""', '    log "  inventarul activ măsurat:', '')
+E.r('→ GG-SNAPSHOT-S23/GG-S23-inventar', '→ out/GG-S23-inventar')
+E.r('(referința de rollback rămâne snapshotul GG_UNBOUND_S21)', '(referința de rollback rămâne snapshotul GG_UNBOUND_S22)')
+E.seg('  if [[ " $MODS " == *" L "* ]]; then\n    ul=', '  if [[ " $MODS " == *" K "* ]]; then\n    uk=', '''  log "L: libhao neschimbat ${CUR_LIBHAO:0:12} (UUID $CUR_LIB_UUID); cache-urile AOT rămân valabile (aceeași generație $O_GEN)"
+''')
+E.ln('''[[ -n $O_MAN_SHA ]] && { /usr/bin/awk -v d="/$O_DIR"''', '')
+E.seg('  for k in $KEEP_SNAPS; do kk=', '  pb_mp; [[ -n $PBMP && -d $PBMP ]] ||', '''  # lanțul: lista reală de acum (două citiri independente), salvată; după scriere se cere ca toate să fie încă acolo
+  /usr/bin/cut -d'|' -f1 "$CK/rootto-inainte.txt" | /usr/bin/sort > "$TMPD/ch.a"; /usr/bin/cut -d'|' -f1 "$CK/snapshots-inainte.txt" | /usr/bin/sort > "$TMPD/ch.b"
+  [[ -s $TMPD/ch.a ]] && /usr/bin/cmp -s "$TMPD/ch.a" "$TMPD/ch.b" && /usr/bin/grep -qx "$REFSNAP" "$TMPD/ch.a" || die 'lista snapshoturilor nu se poate citi sigur (două citiri diferite, goală sau fără referință).'
+  log "lanțul citit acum: $(/usr/bin/grep -c . "$TMPD/ch.a") snapshoturi ($(chain "$CK/rootto-inainte.txt")); referința $REF_SHORT e între ele ✓"
+''')
+E.r('  /usr/bin/cat "$3.other" >> "$3.bad"', '  /bin/cat "$3.other" >> "$3.bad"')   # greșeală moștenită din S8–S22: /usr/bin/cat nu există, deci equiv_ref nu vedea diferențele din afara setului
+E.ln('GG_SNAP_S23_PREFLIGHT=PASS (S23:', '''  log ''; log "GG_SNAP_S23_PREFLIGHT=PASS (S23: module $MODS ($N_NAME ${N_NEW:0:8} nouă; $W_NAME ${W_OLD:0:8} -> ${W_NEW:0:8}); libhao L17 ${CUR_LIBHAO:0:8}, setul AOT ${O_MAN_SHA:0:8}, K1q ${K_OLD:0:8}, identitatea r5k ${I_OLD:0:8}, garda AVC r2 ${A_OLD:0:8}, avconferenced ${V_OLD:0:8}, OBJC-GAP, symptomsd ${S_OLD:0:8}, libGGGap, Spotlight, ingress, definiții, Cryptex neatinse; nimic scris pe discul E; referințe în $CK)"''')
+# --- [C] scrierea
+E.seg('  if [[ -n $O_MAN_SHA ]]; then SYS_TOUCHED=1\n', '  if [[ " $MODS " == *" S "* ]]; then put_link ||', '')
+E.seg('  if [[ -n $O_MAN_SHA ]]; then step 1200 "$O_DIR față de manifest"', "  step 1200 'diferența completă față de referință'", '''  aot_meta "$mpt" > "$TMPD/aot-m1.txt"; /usr/bin/cmp -s "$TMPD/aot-m0.txt" "$TMPD/aot-m1.txt" && log "    $O_DIR: cele $O_N fișiere neatinse ✓" || die "$O_DIR s-a schimbat."
+''')
+# --- [E] verificarea
+E.seg('/usr/bin/comm -23 <(/usr/bin/cut -d\'|\' -f1 "$REF/rootto-inainte.txt"', 'rname=$(snaps "$DEV"', '''CHB="$REF/rootto-inainte.txt"; [[ $MODE == --apply ]] || CHB="$TMPD/rt.now"   # lista de dinaintea scrierii: la --apply cea salvată; la --rollback/--verify cea de la începutul rulării
+chain_lost "$CHB" "$TMPD/rt.after" > "$TMPD/lipsa.txt"
+if [[ -s $CHB && ! -s $TMPD/lipsa.txt ]]; then log "  niciun snapshot de dinainte șters: toate cele $(/usr/bin/grep -c . "$CHB") prezente ($(chain "$CHB")) ✓"
+else log "  lipsesc snapshoturi de dinainte: $(chain "$TMPD/lipsa.txt") ✗"; ok=0; fi
+log "  lanțul de acum: $(chain "$TMPD/rt.after")"
+if [[ $MODE != --apply ]]; then chain_lost "$REF/rootto-inainte.txt" "$TMPD/rt.after" > "$TMPD/lipsa0.txt"
+  [[ ! -s $TMPD/lipsa0.txt ]] || log "  față de ziua instalării S23 lipsesc $(chain "$TMPD/lipsa0.txt") (informativ: curățenie ulterioară)"; fi
+''')
+E.ln('[[ -z $O_MAN_SHA || "$(aot_list "$ns/$O_DIR")"', '''    aot_meta "$sm" > "$TMPD/aot-m0.txt"; aot_meta "$ns" > "$TMPD/aot-m2.txt"; /usr/bin/cmp -s "$TMPD/aot-m0.txt" "$TMPD/aot-m2.txt" && log "  $O_DIR = $REF_SHORT ($(/usr/bin/grep -c . "$TMPD/aot-m2.txt") fișiere) ✓" || { log "  $O_DIR ≠ $REF_SHORT ✗"; ok=0; }''')
+E.ln('if [[ " $MODS " != *" V "* ]]; then [[ $(sha "$ns/$V_REL")', '''    nes=""; for x in $ALLX; do [[ " $MODS " == *" $x "* ]] && continue; [[ $(sha "$ns/$(mv_ $x REL)") == "$(mv_ $x OLD)" ]] && nes="$nes $(mv_ $x NAME)" || { log "  $(mv_ $x NAME) s-a schimbat ✗"; ok=0; }; done; log "  neschimbate (sha):$nes ✓"
+    [[ -L $ns/$Y_REL && $(/usr/bin/readlink "$ns/$Y_REL") == "$Y_LINK" ]] && log "  $Y_REL -> $Y_LINK ✓" || { log "  legătura $Y_REL s-a schimbat ✗"; ok=0; }
+    /usr/bin/stat -f '%Sf' "$ns/$W_REL" | /usr/bin/grep -qw restricted && log '  CoreWiFi: flagul restricted pus ✓' || log '  CoreWiFi: flagul restricted lipsește (informativ: refuzat de Mac Pro; sistemul pornește din snapshot doar-citire)\'''')
+E.seg('    if [[ -n $O_MAN_SHA ]]; then\n      if [[ -s $TMPD/aot-man.txt ]]', "  step 600 'hash OCLP/PSP/patcher' oc_hash \"$ns\"", '''    aot_meta "$sm" > "$TMPD/aot-m0.txt"; aot_meta "$ns" > "$TMPD/aot-m2.txt"; [[ -s $TMPD/aot-m2.txt ]] && /usr/bin/cmp -s "$TMPD/aot-m0.txt" "$TMPD/aot-m2.txt" && log "  $O_DIR: cele $(/usr/bin/grep -c . "$TMPD/aot-m2.txt") fișiere ca în referință (nume, mărime, oră, drepturi) ✓" || { log "  $O_DIR ≠ referință ✗"; ok=0; }
+  fi
+''')
+E.r('$(nfiles "$sm/$O_DIR") == "$O_REF_N" ]]', '$(sha "$sm/$W_REL") == "$W_OLD" && ! -e $sm/$N_REL && $(nfiles "$sm/$O_DIR") == "$O_N" ]]')
+E.seg('        if [[ " $MODS " == *" L "* ]]; then LJ=', "        printf '  \"neschimbate\": {", '''        LJ=$CUR_LIBHAO; AJ="Data neatinsa; copia de sistem: vezi aot_sistem"
+''')
+E.ln("printf '  \"aot_sistem\": {", '''        printf '  "aot_sistem": {"cale": "/%s", "manifest": "%s", "fisiere": %s, "octeti": %s, "generatie_libhao": "%s", "stare": "neschimbat din S22, doar verificat"},\\n' "$O_DIR" "$O_MAN_SHA" "$O_N" "$O_BYTES" "$O_GEN"
+        printf '  "snapshoturi_inainte": "%s",\\n  "snapshoturi_dupa": "%s",\\n' "$(chain "$CHB")" "$(chain "$TMPD/rt.after")"''')
+E.r('(GG-SNAPSHOT-S23 --rollback: libhao L16 si cele 959 cache-uri L16 din GG_UNBOUND_S21, snapshot nou cu continutul S22)', '(GG-SNAPSHOT-S23 --rollback: CoreWiFi din GG_UNBOUND_S22, libGGCWFGap scoasa, snapshot nou cu continutul S22)')
+E.ln('GG_SNAP_S23_APLICARE=PASS (S23;', '''      log "GG_SNAP_S23_APLICARE=PASS (S23; snapshot nou $rt selectat pentru pornire; module $MODS ($N_NAME ${N_NEW:0:8} nouă; $W_NAME ${W_OLD:0:8} -> ${W_NEW:0:8}); libhao L17, setul AOT L17, K1q, identitatea r5k, garda AVC r2, avconferenced, OBJC-GAP r1, symptomsd, libGGGap, Spotlight, ingress, definiții, Data și Cryptex neatinse; snapshoturile de dinainte păstrate toate: $(chain "$CHB"); OCLP/PSP neschimbate)."''')
+eo = E.t
+
+# ================================================================ instalatorul
+I = Doc(shift(ins, 71))
+I.seg('# GG-S23-Instalare r1 — ', 'set -u\nB=', '''# GG-S23-Instalare r1 — instalarea S23, pe Mac Pro, din contul obișnuit, cu MacBook-ul OPRIT și discul lui de pornire (discul E) atașat la Mac Pro.
+#   Parola Mac Pro-ului O DATĂ. Pornirea comenzii = GO-ul fizic unic. O tranzacție GG-SNAPSHOT-S23 (--selftest fără disc, --preflight, apoi
+#   NUMAI la PASS --apply cu TOKEN-ul lui), snapshot nou peste S22 GG_UNBOUND_S22:
+#   - usr/lib/hao/libGGCWFGap.dylib NOU 966b7d38 (GG-ISS-062: metoda isConnectivityAssistEnabled, doar dacă lipsește);
+#   - CoreWiFi.framework/Versions/A/CoreWiFi 7d8694dd -> 2b21aace (încarcă slab biblioteca de mai sus).
+#   libhao L17, setul AOT L17, K1q, identitatea r5k, garda AVC r2, avconferenced, symptomsd, OBJC-GAP, libGGGap, Cryptex, KC, ingress, definițiile:
+#   neatinse, doar verificate.
+# Scrie doar în /CALE/MBP91/S23/tranzactie (rapoarte, temporare); citește S23/corewifi/build și S22/build.
+# NU atinge: Cryptex, Data (doar citit), KC, OCLP, PSP, EFI (necitit); niciun snapshot nu se șterge (lista se citește înainte și se verifică după).
+# Revenire la S22 (disc tot la Mac Pro): bash "/CALE/MBP91/S23/tranzactie/out/GG-S23-Instalare.command" --revenire
+#   (GG-SNAPSHOT-S23 --rollback: snapshot nou cu conținutul S22 GG_UNBOUND_S22, selectat pentru pornire). Sau: pornire din S22 (snapshotul rămâne).
+# După pornire: GG-S23-Dupa (Wi-Fi, CoreWiFi, biblioteca, jurnalul, căderile).
+# Raport: S23/tranzactie/rapoarte/Instalare-S23-<ora>.txt. Linia finală: GG_S23_INSTALARE=PASS|FAIL. Derivat de mk23.py din GG-S22-Instalare r1 (2a65637c).
+''')
+I.r('G="$B/S23"; R="$G"', 'G="$B/S23/tranzactie"; R="$G"')
+I.ln('S="$G/GG-SNAPSHOT-S23/', f'S="$G/out/GG-SNAPSHOT-S23.command"; SSHA={sha(eo.encode())}')
+I.seg('RL="$B/L17/', 'SYS_UUID=', f'''WF="$B/S23/corewifi/build/CoreWiFi"; WSHA={W1}
+NF="$B/S23/corewifi/build/a/libGGCWFGap.dylib"; NSHA={N1}
+MF="$B/S22/build/GG-S22-AOT-manifest-64e909d8.txt"; MSHA={MAN}
+''')
+I.ln('REF_SNAP=GG_UNBOUND_S21', f'REF_SNAP={REF}')
+I.ln('KEEP="GG_UNBOUND_S21', '')
+I.r('mkdir -p "$R/rapoarte" "$G/build" "$G/tmp"', 'mkdir -p "$R/rapoarte" "$G/tmp"')
+I.r('curat() { [[ -n $KA ]] && kill "$KA" 2>/dev/null; KA=""; rm -f "$G/tmp/gg-s23-ultim-$$.txt" "$G/tmp/gg-s23-snaps-$$.txt"; }', 'curat() { [[ -n $KA ]] && kill "$KA" 2>/dev/null; KA=""; rm -f "$G/tmp/gg-s23-ultim-$$.txt" "$G/tmp/gg-s23-snaps-$$.txt" "$G/tmp/gg-s23-dupa-$$.txt"; }')
+I.r('for s in plistlib.loads(sys.stdin.buffer.read()).get("Snapshots", []): print(s.get("SnapshotUUID","").upper() + "|" + str(bool(s.get("RootTo", False))).lower())\'; }\n',
+'''for s in plistlib.loads(sys.stdin.buffer.read()).get("Snapshots", []): print(s.get("SnapshotUUID","").upper() + "|" + str(bool(s.get("RootTo", False))).lower())'; }
+scurt() { cut -c1-8 "$1" | tr '\\n' ' ' | sed 's/ *$//; s/ /, /g'; }   # lista reală, pe scurt
+monteaza() { /usr/sbin/diskutil info "$DEV" | /usr/bin/grep -q 'Mounted: *Yes' || { sudo -n /usr/sbin/diskutil mount "$@" "$DEV" >/dev/null 2>&1 && MONT=1; }; }   # lista snapshoturilor cere volumul montat
+lant_inainte() {  # citește lista snapshoturilor ÎNAINTE de orice scriere
+  monteaza || stop "nu pot monta volumul de sistem /dev/$DEV (lista snapshoturilor cere volumul montat); nimic schimbat"
+  snapl "$DEV" > "$G/tmp/gg-s23-snaps-$$.txt" && [[ -s $G/tmp/gg-s23-snaps-$$.txt ]] || stop "nu pot citi snapshoturile de pe /dev/$DEV; nu schimb nimic"
+  grep -q "^$REF_SNAP|" "$G/tmp/gg-s23-snaps-$$.txt" || stop "referința ${REF_SNAP:0:8} (S22) nu e între snapshoturi; nu schimb nimic"; }
+lant_dupa() {  # verifică DUPĂ că toate cele citite înainte sunt încă acolo
+  local lip; MONT=0; DEV=$(/usr/sbin/diskutil info "$SYS_UUID" 2>/dev/null | /usr/bin/awk -F': *' '/Device Identifier/{print $2; exit}')
+  if [[ -z $DEV ]] || ! monteaza readOnly || ! snapl "$DEV" > "$G/tmp/gg-s23-dupa-$$.txt" || [[ ! -s $G/tmp/gg-s23-dupa-$$.txt ]]; then
+    echo "  lista snapshoturilor nu s-a putut reciti aici (informativ: motorul a verificat-o deja în raportul lui)"; return 0; fi
+  [[ $MONT == 1 ]] && sudo -n /usr/sbin/diskutil unmount "$DEV" >/dev/null 2>&1
+  lip=$(comm -23 <(cut -d'|' -f1 "$G/tmp/gg-s23-snaps-$$.txt" | sort) <(cut -d'|' -f1 "$G/tmp/gg-s23-dupa-$$.txt" | sort) | cut -c1-8 | tr '\\n' ' ')
+  [[ -z $lip ]] || stop "au dispărut snapshoturi de dinainte: $lip; NU porni MacBook-ul; trimite raportul"
+  echo "  snapshoturi: $(grep -c . "$G/tmp/gg-s23-dupa-$$.txt") ($(scurt "$G/tmp/gg-s23-dupa-$$.txt")); toate cele $(grep -c . "$G/tmp/gg-s23-snaps-$$.txt") de dinainte sunt prezente; selectat pentru pornire $(grep '|true$' "$G/tmp/gg-s23-dupa-$$.txt" | cut -c1-8) ✓"; }
+''')
+I.r('"$G"/GG-SNAPSHOT-S23/rapoarte/Snap-S23', '"$G"/out/rapoarte/Snap-S23')
+I.r('"$G/GG-SNAPSHOT-S23/rapoarte/ultima-tranzactie.txt"', '"$G/out/rapoarte/ultima-tranzactie.txt"')
+I.ln('echo "=== revenire: GG-SNAPSHOT-S23 --rollback', '  echo "=== revenire: GG-SNAPSHOT-S23 --rollback (CoreWiFi ca în S22 GG_UNBOUND_S22, libGGCWFGap scoasă, snapshot nou)"')
+I.r('  motor --rollback --approve "$RT"\n', '  lant_inainte\n  motor --rollback --approve "$RT"\n')
+I.ln('fin "PASS revenire: snapshot nou cu conținutul S22', '''  lant_dupa
+  fin "PASS revenire: snapshot nou cu conținutul S22 GG_UNBOUND_S22 (CoreWiFi 7d8694dd, fără libGGCWFGap), selectat pentru pornire"''')
+I.seg('# precondițiile: calificarea L17', 'parola\n/usr/sbin/diskutil info "$DEV" |', '''# precondițiile: fișierele de instalat și manifestul AOT al referinței, fixate prin sha
+for p in "CoreWiFi|$WF|$WSHA" "libGGCWFGap|$NF|$NSHA" "manifestul AOT L17 (S22)|$MF|$MSHA"; do IFS='|' read -r pn pf ps <<< "$p"
+  [[ -f $pf && $(sha "$pf") == "$ps" ]] && echo "  $pn ${ps:0:8} ✓" || stop "$pn: $pf lipsește sau diferă de ${ps:0:8}; nu instalez nimic"; done
+''')
+I.seg('/usr/sbin/diskutil info "$DEV" | /usr/bin/grep -q \'Mounted: *Yes\' \\\n', "RT=$(grep '|true$'", 'lant_inainte\n')
+I.r('nu GG_UNBOUND_S21 (S22)', 'nu ${REF_SNAP:0:8} (S22)')
+I.seg('for k in $KEEP; do', 'echo "=== 1. verificarea pachetului', '''echo "  snapshoturi: $(grep -c . "$G/tmp/gg-s23-snaps-$$.txt") ($(scurt "$G/tmp/gg-s23-snaps-$$.txt")); selectat pentru pornire ${REF_SNAP:0:8} (S22) ✓"
+
+''')
+I.ln('echo "=== 2. verificarea discului', 'echo "=== 2. verificarea discului (~4 min, doar citire)"')
+I.ln('echo "=== 3. aplicarea', 'echo "=== 3. aplicarea (~5 min): libGGCWFGap și CoreWiFi, în snapshotul nou"')
+I.r('rm -f "$G/tmp/gg-s23-ultim-$$.txt"\necho "=== gata"', 'rm -f "$G/tmp/gg-s23-ultim-$$.txt"\necho "=== gata"\nlant_dupa')
+I.ln('echo "  Snapshot nou: libhao L17', 'echo "  Snapshot nou: CoreWiFi ${WSHA:0:8} și libGGCWFGap ${NSHA:0:8}; libhao L17, cache-urile, K1q, identitatea r5k, garda AVC r2, avconferenced, symptomsd, Cryptex, KC: neatinse; Data doar citit."')
+I.r('$G/GG-S23-Instalare.command', '$G/out/GG-S23-Instalare.command')
+io = I.t
+
+# ================================================================ controale pe rezultat
+for nm, t in (('motor', eo), ('instalator', io)):
+    for bad in ('KEEP', 'GG_UNBOUND_S21', 'fcb5ee00', 'a8b633da', 'GG_UNBOUND_S20', 'gg-s22-aot', 'gg-s23-aot', 'O_SRC_REL', 'O_REF_N', 'O_OLD', 'O_N9', 'aot_put', 'aot_restore', 'aot_src_check', 'mech_aot', 'aot_list "$ns', 'hao_clients', 'L16', 'GG-SNAPSHOT-S23/'):
+        assert bad not in t, f'{nm}: a rămas {bad!r}: ' + next(l for l in t.split('\n') if bad in l)[:160]
+    for c in sorted(set(re.findall(r'(?<![A-Za-z0-9_$}./~"])/(?:usr/s?bin|s?bin)/[A-Za-z0-9_.-]+', t))):
+        assert os.access(c, os.X_OK), f'{nm}: unealta {c} nu există pe Mac Pro'
+    m = re.search(r'\$[A-Za-z_][A-Za-z0-9_]*(?=[^\x00-\x7f])', t); assert not m, f'{nm}: {m[0]} lipit de un caracter non-ASCII'
+    assert not re.search(r'(?<!\d)[Ss]21(?!\d)', t), f'{nm}: a rămas S21'
+for f in re.findall(r'^([a-z_0-9]+)\(\) *\{', eo, re.M):
+    assert len(re.findall(r'(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])' % f, eo)) > 1, f'motor: funcție nefolosită {f}'
+for n, t in (('GG-SNAPSHOT-S23.command', eo), ('GG-S23-Instalare.command', io)):
+    p = os.path.join(OUTD, n); assert not os.path.exists(p), f'{p} există deja'
+    with open(p, 'w', encoding='utf-8') as f: f.write(t)
+    os.chmod(p, 0o755); print(f'{n} {sha(t.encode())} {len(t.encode())} B')
+print(f'GG_MK23=PASS (înlocuiri: motor {E.n}, instalator {I.n})')

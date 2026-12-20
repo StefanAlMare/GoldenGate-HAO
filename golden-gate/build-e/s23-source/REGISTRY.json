@@ -1,0 +1,1096 @@
+{
+  "schema": 1,
+  "platform": "MacBookPro9,1",
+  "checkpoint": "S24",
+  "kind": "Current counted revisions reconstructed from the S24 supplement. Source evidence only.",
+  "eligibility": "69 counted records from 96 recipes. Classification is a project assessment. The registry revision and active classification label are retained separately. A verified file reference is not qualification of a binary.",
+  "families": {
+    "runtime": [
+      "golden-gate/build-e/reproduction/replay_runtime.py",
+      "golden-gate/build-e/s3-k1g-source/build-contracts/L1-LIBHAO-BUILD.md"
+    ],
+    "identity": [
+      "golden-gate/build-e/s3-k1g-source/sources/etapa2/GG-S3-Adaptor.command",
+      "golden-gate/build-e/s4-source/BUILD.md"
+    ],
+    "definitions": [
+      "golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py",
+      "golden-gate/build-e/r4-source/BUILD.md",
+      "golden-gate/source-closure/recovery-20261210/IF-WRITER-UPSTREAM-REFERENCE.json"
+    ],
+    "framebuffer": [
+      "golden-gate/build-e/reproduction/build_kepler_reference.sh",
+      "golden-gate/build-e/s3-k1g-source/build-contracts/K1F-DS4-K1G-KEPLER-BUILD.md",
+      "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/rebuild_lowerer.py",
+      "golden-gate/build-e/s10-source/BUILD-INPUTS.json"
+    ],
+    "ingress": [
+      "golden-gate/build-e/r4-source/BUILD.md",
+      "golden-gate/build-e/r6e-source/BUILD.md"
+    ],
+    "cache": [
+      "golden-gate/build-e/s3-k1g-source/BUILD.md",
+      "golden-gate/build-e/s3-k1g-source/build-contracts/etapa2/GG-S3-Construire-r2.command",
+      "golden-gate/build-e/s3-k1g-source/install-recipes/etapa2/GG-S3-Instalare.command"
+    ],
+    "objc": [
+      "golden-gate/build-e/r6e-source/BUILD.md",
+      "golden-gate/build-e/s4-source/BUILD.md"
+    ],
+    "toolchain": [
+      "golden-gate/build-e/s4-source/BUILD.md",
+      "golden-gate/build-e/r6e-source/export/scripts/xcode/GG-HAO-ARM64-LS-SLICE-R2.command",
+      "golden-gate/build-e/s4-source/CLAIM-EVIDENCE.json"
+    ],
+    "storage": [
+      "golden-gate/build-e/r6e-source/export/data/ntfs-guard-r3/gg-ntfsd.c",
+      "golden-gate/build-e/r6e-source/export/data/ntfs-guard-r3/GG-NTFS-GUARD-R3.command",
+      "golden-gate/source-closure/recovery-20261211-mbp91-r1/SRC-03-ntfs/com.goldengate.ntfsd.plist"
+    ]
+  },
+  "candidates": [
+    "GG-CORE-IF-MENUBARAGENT",
+    "GG-METAL-LOWPOWER-ROUTE"
+  ],
+  "deployable": false,
+  "automatic_activation": false,
+  "accepted_reference": "S24",
+  "classification_key": {
+    "A": "HAO core",
+    "B": "Graphics",
+    "C": "Feature-specific",
+    "D": "Resource use",
+    "E": "Cleanup",
+    "F": "Hardware or workflow-specific",
+    "G": "Outside usual path"
+  },
+  "inventory": {
+    "recipes": 96,
+    "active_records": 69,
+    "distinct_active_ids": 68,
+    "candidates": 2,
+    "issues": 86,
+    "replaced_or_withdrawn_entries": 26,
+    "excluded_entries": 9,
+    "scope": "S24 supplement. The reconciled count includes CWF-GAP. S23 first report had 68 entries. Counts cover distinct sections and are not additive."
+  },
+  "active_records": [
+    {
+      "index": 3,
+      "id": "GG-CORE-XCRUN-MAIN",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+      "git_blob": "1af9998d9fe51e43d912fd9c52f6a7a7352569e8",
+      "sequence": 1,
+      "reference_sha256": "22212cb29089b197df299d2a5d0bf7707e2ac191bde3a20da2411b733903c446",
+      "category": "G",
+      "classification_label": "GG-CORE-XCRUN-MAIN r1"
+    },
+    {
+      "index": 4,
+      "id": "GG-CORE-DYLD-IMAGE-VERSIONS",
+      "revision": "r2",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+      "git_blob": "1af9998d9fe51e43d912fd9c52f6a7a7352569e8",
+      "sequence": 1,
+      "reference_sha256": "22212cb29089b197df299d2a5d0bf7707e2ac191bde3a20da2411b733903c446",
+      "category": "A",
+      "classification_label": "GG-CORE-DYLD-IMAGE-VERSIONS r2"
+    },
+    {
+      "index": 6,
+      "id": "GG-CORE-ROUTED-DYLD",
+      "revision": "r2",
+      "families": [
+        "runtime",
+        "identity"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/02-MODA-R1R2-ROUTED-DYLD.patch",
+      "git_blob": "fc7f50ca263b0e099418cb8594773b5c355c1b81",
+      "sequence": 2,
+      "reference_sha256": "64bd83ffc58ba75043036d8bc31bf95f0c0837911bca52178fb05a761c03cf3d",
+      "category": "A",
+      "classification_label": "GG-CORE-ROUTED-DYLD r2"
+    },
+    {
+      "index": 7,
+      "id": "GG-CORE-AGGSPI-ORDER",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/03-AGGSPI-ORDER-r1.patch",
+      "git_blob": "2ced5d975baf009ef3e3b30f740bd703b25832af",
+      "sequence": 3,
+      "reference_sha256": "64ec82fb093fca1ed47130d040b7b5e31f75b22f4d70d002ee52718e7d544376",
+      "category": "C",
+      "classification_label": "GG-CORE-AGGSPI-ORDER r1"
+    },
+    {
+      "index": 8,
+      "id": "GG-CORE-UNRESOLVED-DATA",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/04-UNRESOLVED-DATA-r1.patch",
+      "git_blob": "0ca7df91dd9bedb2c9fc0e2ce5c1e88903af4bc2",
+      "sequence": 4,
+      "reference_sha256": "60bfdd2301fbf0556754911f96ec174188ecc1c76de4214b0b77258d96f0c00a",
+      "category": "A",
+      "classification_label": "GG-CORE-UNRESOLVED-DATA r1"
+    },
+    {
+      "index": 9,
+      "id": "GG-CORE-SPAWN-ARMPREF",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/05-SPAWN-ARMPREF-r1.patch",
+      "git_blob": "c64ccec0b3707c3ce5e57ddba1c0323205096d72",
+      "sequence": 5,
+      "reference_sha256": "4d7b10f836aa1e2e8a2fff72fc4a83927c706b2a81b06f2e6f1ae7eb6ab6633e",
+      "category": "A",
+      "classification_label": "GG-CORE-SPAWN-ARMPREF r1"
+    },
+    {
+      "index": 10,
+      "id": "GG-WS-CA-DISPLAY-GUARD",
+      "revision": "r2",
+      "families": [
+        "ingress"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/source/ws_display_guard.c",
+      "git_blob": "935da7ee417fa8b165eab1770c276d01de97ea1e",
+      "reference_sha256": "ee7715ee346936af42d210d34807908b31c0d3dc5d1757fb346013660f6927cf",
+      "category": "C",
+      "classification_label": "GG-WS-CA-DISPLAY-GUARD r2"
+    },
+    {
+      "index": 12,
+      "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "revision": "G5-adapter-r1",
+      "families": [
+        "identity",
+        "cache"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r6e-source/export/adapter/S2-calificat/archive_guard.h",
+      "git_blob": "ae7d2cb73cb54296c647fdc6809569fe99e1b926",
+      "note": "G5 in the cache adapter is distinct from G6 in the framebuffer component.",
+      "reference_sha256": "7d8860d807c5ecdd08a673954ee29bf2d2e51fe2739b6a405412246665c311cc",
+      "category": "B",
+      "classification_label": "GG-LEGACY-METAL-ARCHIVE-GUARD G5"
+    },
+    {
+      "index": 13,
+      "id": "GG-CORE-IF-SWIFTUI-CC",
+      "revision": "r1",
+      "families": [
+        "definitions"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/02-swift-if/units/0ce597f8a4db3f90a7248147a168bd48",
+      "git_blob": "4502f0efd3134bced21c6beb27c0243a051e4990",
+      "note": "One unit in the set. Consult the full historical inventory for coverage.",
+      "reference_sha256": "62820710be17de9720ac14ae123edd7f6ea1bdc58e1162f62b57e0e2a815819a",
+      "category": "C",
+      "classification_label": "GG-CORE-IF-SWIFTUI-CC r1"
+    },
+    {
+      "index": 14,
+      "id": "GG-CORE-IF-WEATHERKIT-STACKPACK",
+      "revision": "r1",
+      "families": [
+        "definitions"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/02-swift-if/weatherkit/GoldenGate-D-WeatherKit.py",
+      "git_blob": "1f87ccf2ae20f5114578093293730c56f1e211d6",
+      "reference_sha256": "b3dee730006024a77254e9d38e0da822c637e5aa0991968830aca4ecf647d689",
+      "category": "C",
+      "classification_label": "GG-CORE-IF-WEATHERKIT-STACKPACK r1"
+    },
+    {
+      "index": 15,
+      "id": "GG-UI-RTL-NARROWRET",
+      "revision": "r1",
+      "families": [
+        "definitions"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/orient-r2/sursa/mkunit.py",
+      "git_blob": "2413b50ae4d82a1ea942b6b23c1eda14db9a0aba",
+      "reference_sha256": "44fec89322535184bb87a65e4fff7e3e51d735fcf6893678ed7d2e93e268afb9",
+      "category": "C",
+      "classification_label": "GG-UI-RTL-NARROWRET r1"
+    },
+    {
+      "index": 18,
+      "id": "GG-CORE-GENRES-BARE",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/instalat/06-GENRES-BARE-r1.patch",
+      "git_blob": "b78b4b1a0b4cca59eeec49eb20ae81c4d7c8f21c",
+      "sequence": 6,
+      "reference_sha256": "62e038eb05bc1229f10f4205071ebf5f89a55a491aeda3b5b48725474414dee0",
+      "category": "C",
+      "classification_label": "GG-CORE-GENRES-BARE r1"
+    },
+    {
+      "index": 19,
+      "id": "GG-CORE-ERRBOX-XI",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-airdrop/08-ERRBOX-XI-r1.patch",
+      "git_blob": "827300bb7fbdb8d244f69a840345dbe9ebf06ad2",
+      "sequence": 17,
+      "reference_sha256": "597a63fb50b62756c6b7998a0d0fb23421ddba0a6977e76e647d5e82db1aecac",
+      "category": "C",
+      "classification_label": "GG-CORE-ERRBOX-XI r1"
+    },
+    {
+      "index": 22,
+      "id": "GG-I01-HAO-DEFINITIONS",
+      "revision": "r4",
+      "families": [
+        "definitions"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py",
+      "git_blob": "bea5202dc6898fc45edd913cb52e2c789a281770",
+      "reference_sha256": "0ddd6d174f5b2a7b591f067b38a6556b79d7daa5a1d09607d8a2f75816e47c3a",
+      "category": "A",
+      "classification_label": "GG-I01-HAO-DEFINITIONS r4"
+    },
+    {
+      "index": 24,
+      "id": "GG-METAL-ABI-INGRESS",
+      "revision": "Scheduler-HAO",
+      "families": [
+        "ingress"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/Scheduler-HAO-src/source/gate4.c",
+      "git_blob": "fb5ff5e70c09b726eeaedecfc82b8621984bca6c",
+      "reference_sha256": "a4ab19ee6f709959738f5c9be2c9fd46fc26e8e48750357a7b462bf65d9ea104",
+      "category": "B",
+      "classification_label": "GG-METAL-ABI-INGRESS"
+    },
+    {
+      "index": 25,
+      "id": "GG-LEGACY-METAL-WEATHER",
+      "revision": "r2",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1e-active-src/WeatherRamp.m",
+      "git_blob": "044d1e149feabd10798a06fd6d9198787e06e4bd",
+      "reference_sha256": "a51040008a806b69df52b7187d218a835f7f674e135f2424553733865c74f251",
+      "category": "C",
+      "classification_label": "GG-LEGACY-METAL-WEATHER r2"
+    },
+    {
+      "index": 26,
+      "id": "GG-LEGACY-METAL-TEXGUARD",
+      "revision": "r1",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r4-source/source/graphics/K1f-tg/TexGuard.m",
+      "git_blob": "0a5153ddb5c7615880fb8f85ed0cf1464c88ef07",
+      "reference_sha256": "bca114e42b4d3c59c28c61ee2e472b92fa421c143e9e7a89d3c113d24d41c24d",
+      "category": "B",
+      "classification_label": "GG-LEGACY-METAL-TEXGUARD r1"
+    },
+    {
+      "index": 27,
+      "id": "GG-LEGACY-GL-TSD-PIN",
+      "revision": "r5",
+      "families": [
+        "cache"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/gl_tsd_pin.h",
+      "git_blob": "feab3c2bc6caf761cc60343312d1870908da53b6",
+      "reference_sha256": "4e82d23ef6eb3b0a7ad39ccdd14720c8400f7a93c58234a4fd24960a00e73395",
+      "category": "C",
+      "classification_label": "GG-LEGACY-GL-TSD-PIN r5"
+    },
+    {
+      "index": 28,
+      "id": "GG-LEGACY-METAL-DSGUARD",
+      "revision": "r3",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r2-dsguard/DSGUARD/DSGuard-r2.m",
+      "git_blob": "63278caf05df600eb345fe43a653ef04fa086828",
+      "reference_sha256": "42db0a05e4f877b5f07bc8eb2cb1f6e22f42d8977acb6148fcc2f0c68b2c5b9a",
+      "category": "B",
+      "classification_label": "GG-LEGACY-METAL-DSGUARD r3"
+    },
+    {
+      "index": 29,
+      "id": "GG-LEGACY-METAL-CPUGUARD",
+      "revision": "r1",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/CpuGuard.m",
+      "git_blob": "aecda8cff8a62df5f3d9eef85a4b8e1ae599c948",
+      "reference_sha256": "7f50fa2fd71d063659e768b1b1ee35979b23a05ec5be2e624d45ebb5582dd934",
+      "category": "B",
+      "classification_label": "GG-LEGACY-METAL-CPUGUARD r2"
+    },
+    {
+      "index": 30,
+      "id": "GG-HAO-X86-OBJC-GAP",
+      "revision": "r0",
+      "families": [
+        "objc"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s4-source/sources/etapa2/objcgap-r1/gg_x86_objc_gap.c",
+      "git_blob": "98c7ef2f886d44684897f9cbc615f2a653495903",
+      "note": "r0 labels the historical register row. Active r1 applies to corespotlightd and managedcorespotlightd only. S24 restored Apple symptomsd and removed the libGGGap link.",
+      "reference_sha256": "0ec2731968a4f9920947c906c8ec7c6f7ddaf7f1d949bd3ddd1a0b5296aeedfb",
+      "category": "C",
+      "classification_label": "GG-HAO-X86-OBJC-GAP r1"
+    },
+    {
+      "index": 31,
+      "id": "GG-LEGACY-METAL-BUFCOH",
+      "revision": "r1",
+      "families": [
+        "framebuffer",
+        "ingress"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r4-source/source/graphics/K1f-bc/BufCoherence.m",
+      "git_blob": "d6c9d20635dac021dc4412593f43538353beab7f",
+      "reference_sha256": "f70297905b240e020d93de2f3bea592ce3fa267c1d1458f63bb53859bfe202fd",
+      "category": "B",
+      "classification_label": "GG-LEGACY-METAL-BUFCOH r1"
+    },
+    {
+      "index": 32,
+      "id": "GG-KEPLER-ACTIVATION",
+      "revision": "r1",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/kepler-activation-K1/source/gg_kepler_activation.h",
+      "git_blob": "1adbc07696cab7f95b55194064b848f6064b156b",
+      "reference_sha256": "7ec79bc97e00fe092a5d8060a120b070f9872f3a94d0ffce7af3f0019f5525c5",
+      "category": "B",
+      "classification_label": "GG-KEPLER-ACTIVATION r1"
+    },
+    {
+      "index": 34,
+      "id": "GG-GFX-FB-LOWERER",
+      "revision": "r1",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "HISTORICAL_SOURCE_STATUS",
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/05-gfx-fb-lowerer/SOURCE-STATUS.md",
+      "git_blob": "883ef717f85ceff94c72f3d60bb5a0b3c2f9e198",
+      "reference_sha256": "be5a1ef29adefbacc37db0f5d238d9be781f1a83ba8f6ef4cb96aebc5a2f5f4d",
+      "category": "B",
+      "classification_label": "GG-GFX-FB-LOWERER r1"
+    },
+    {
+      "index": 36,
+      "id": "GG-HAO-ARM64-LS-SLICE",
+      "revision": "r2",
+      "families": [
+        "toolchain"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r6e-source/export/scripts/xcode/GG-HAO-ARM64-LS-SLICE-R2.command",
+      "git_blob": "b1f4da793a487de810a2cc7c3e9620230ecf6e27",
+      "reference_sha256": "d6d62be4b275ac2b2a11ddbfd48b4bc004ef9e708cbec656a54a9ac1936a3be0",
+      "category": "C",
+      "classification_label": "GG-HAO-ARM64-LS-SLICE r2"
+    },
+    {
+      "index": 37,
+      "id": "GG-DATA-FAT-KEXT-MOUNT",
+      "revision": "r1",
+      "families": [
+        "storage"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r4-source/historical/scripts/GG-FSKIT-F-R1.command.txt",
+      "git_blob": "a40a21d5132e9c38bc5e4b0a99b3d50a784f5190",
+      "note": "Historic text for review only. Never run as an installer.",
+      "reference_sha256": "e34e26a4b95f287b6471b2887683572cb15b76dad8a18806fb9756c326066fa2",
+      "category": "F",
+      "classification_label": "GG-DATA-FAT-KEXT-MOUNT r1"
+    },
+    {
+      "index": 38,
+      "id": "GG-DATA-NTFS-DA-GUARD",
+      "revision": "r1",
+      "families": [
+        "storage"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r6e-source/export/data/ntfs-guard-r3/ggntfs_util.c",
+      "git_blob": "72f871d59d04062c7c7b61b2ea0aeef88682ebf1",
+      "note": "Historical recipe label and later NTFS source differ. Reconcile before activation.",
+      "reference_sha256": "aae319c78b4066f8e7691609e44aa5f5c8c8974c9d8fe38177f9b286c580d924",
+      "category": "F",
+      "classification_label": "GG-DATA-NTFS-DA-GUARD r3"
+    },
+    {
+      "index": 39,
+      "id": "GG-METAL-ABI-NATIVE-EXPORTS",
+      "revision": "r1",
+      "families": [
+        "cache"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r6e-source/export/tools/iss042/gg_iss042_exports.py",
+      "git_blob": "040f255bcaf6bedd3ceffb108554a27ecbf1f99f",
+      "reference_sha256": "1b8a8dc543e66f7fd3097bd640dc11626182af610a0bfade80e2926069982d7e",
+      "category": "B",
+      "classification_label": "GG-METAL-ABI-NATIVE-EXPORTS r1"
+    },
+    {
+      "index": 40,
+      "id": "GG-KEPLER-NATIVE-ADMIT",
+      "revision": "r1",
+      "families": [
+        "cache"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/r6e-source/export/adapter/R6C-instalat/kepler_native_admit.h",
+      "git_blob": "59711a22bebb5ba20c779ee5779c043a8ed1e60f",
+      "reference_sha256": "f91033b8b8b562e1ce1b7de28fe966afc43d4fb778a9eca722eb9c9c50da3706",
+      "category": "B",
+      "classification_label": "GG-KEPLER-NATIVE-ADMIT r1"
+    },
+    {
+      "index": 42,
+      "id": "GG-CORE-STUB-BINDER-QUIET",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/candidati/07-STUB-BINDER-QUIET-r1.patch",
+      "git_blob": "5a5ec17f078274799a7c6b0ff9a8b70bee9d2171",
+      "sequence": 7,
+      "reference_sha256": "44704b34272aee4da8c7c71edd16b4be39fe3eb820cb98317e705797e41835a0",
+      "category": "E",
+      "classification_label": "GG-CORE-STUB-BINDER-QUIET r1"
+    },
+    {
+      "index": 43,
+      "id": "GG-CORE-CXXSTR-VEC",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/08-CXXSTR-VEC-r1.patch",
+      "git_blob": "e338ad3ff9e814d05613c311ee5d8ae893559d8c",
+      "sequence": 8,
+      "reference_sha256": "14ca3a53b1112f0c02c3a56196751403f49ffea4904dde243115af0994738a4d",
+      "category": "A",
+      "classification_label": "GG-CORE-CXXSTR-VEC r1"
+    },
+    {
+      "index": 44,
+      "id": "GG-CORE-CXX-TYPEINFO",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/09-CXX-TYPEINFO-r1.patch",
+      "git_blob": "41a3e4593bc36a488a3bba3313262ee0b05375fc",
+      "sequence": 9,
+      "reference_sha256": "d5cf2fddaa60c1704f40c26226b368a5b5a97ac8f074c7f6cda212276126ee59",
+      "category": "A",
+      "classification_label": "GG-CORE-CXX-TYPEINFO r1"
+    },
+    {
+      "index": 45,
+      "id": "GG-CORE-SWIFT-LAYOUT-STATE",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/11-SWIFT-LAYOUT-STATE-r1.patch",
+      "git_blob": "95957621be7fd90005448779d5eb155b9237b8d7",
+      "sequence": 11,
+      "reference_sha256": "56a6c23677ed7d6d1ca8b9c98230cb58eaca0a84173b7766a731e2d5c9345127",
+      "category": "A",
+      "classification_label": "GG-CORE-SWIFT-LAYOUT-STATE r1"
+    },
+    {
+      "index": 46,
+      "id": "GG-CORE-USD-GUEST",
+      "revision": "r4",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/10-USD-GUEST-r4.patch",
+      "git_blob": "14efe30f1cea941b4d93010b51892609609345d7",
+      "sequence": 10,
+      "reference_sha256": "1e4488cd78ba7d9bed5ec34192e86af9cfb133f7711b115239c5a70ef414ab9c",
+      "category": "C",
+      "classification_label": "GG-CORE-USD-GUEST r4"
+    },
+    {
+      "index": 47,
+      "id": "GG-CORE-OBJC-DATA-MASK",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/12-OBJC-DATA-MASK-r1.patch",
+      "git_blob": "aa1c67c8bfe13248d540506df3a08bc1e9a9c37f",
+      "sequence": 12,
+      "reference_sha256": "cedcc8363844c7326332204f53372123641854a107d554e7a5fb5e36fd0c14ea",
+      "category": "A",
+      "classification_label": "GG-CORE-OBJC-DATA-MASK r1"
+    },
+    {
+      "index": 48,
+      "id": "GG-CORE-DYLD-IMAGE-NOTIFY",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/13-DYLD-IMAGE-NOTIFY-r1.patch",
+      "git_blob": "198dbc9179cef277d76c49b53d0da6a08c663e77",
+      "sequence": 13,
+      "reference_sha256": "4a4519664afc6b4b243d9a1ed6e523339897644095a98e379876c9c65d37bfec",
+      "category": "A",
+      "classification_label": "GG-CORE-DYLD-IMAGE-NOTIFY r1"
+    },
+    {
+      "index": 49,
+      "id": "GG-CORE-OBJC-BATCH-PREPARE",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/14-OBJC-BATCH-PREPARE-r1.patch",
+      "git_blob": "cd8e8e764e198dfff1b80c8878713af0edb60ea0",
+      "sequence": 14,
+      "reference_sha256": "063f1b6f20ec5b304d81f7585d7f8ce39ee1b316b56150b871185fa49b647298",
+      "category": "A",
+      "classification_label": "GG-CORE-OBJC-BATCH-PREPARE r1"
+    },
+    {
+      "index": 50,
+      "id": "GG-CORE-DSC-TLV-TEMPLATE",
+      "revision": "r2",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/15-DSC-TLV-TEMPLATE-r2.patch",
+      "git_blob": "aa8ee0b64151af131a6df428d8e4dd0c5d3d61ca",
+      "sequence": 15,
+      "reference_sha256": "f24f92db71b40126d5d0dd3ee0e19549ff7c34482d0200b73c8ae7aed57b1872",
+      "category": "A",
+      "classification_label": "GG-CORE-DSC-TLV-TEMPLATE r2"
+    },
+    {
+      "index": 51,
+      "id": "GG-CORE-GUEST-DLOPEN-PLACEMENT",
+      "revision": "r2",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/16-GUEST-DLOPEN-PLACEMENT-r2.patch",
+      "git_blob": "490846ddaddd55059ca88d5c8c9b323036553717",
+      "sequence": 16,
+      "reference_sha256": "1d8d7acc842ac6d584959f32baf988e4e0f8a878bc3a568ef8275f61de572beb",
+      "category": "A",
+      "classification_label": "GG-CORE-GUEST-DLOPEN-PLACEMENT r2"
+    },
+    {
+      "index": 52,
+      "id": "GG-CORE-GUEST-DLSYM-DEPENDENTS",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/18-GUEST-DLSYM-DEPENDENTS-r1.patch",
+      "git_blob": "bf4b0e3adf012acbd5e17363ff2715e019a32397",
+      "sequence": 18,
+      "reference_sha256": "e491740ac96d3816443ef2e895fa34c560d6cf4ecce4f11ba8f011608809effa",
+      "category": "A",
+      "classification_label": "GG-CORE-GUEST-DLSYM-DEPENDENTS r1"
+    },
+    {
+      "index": 53,
+      "id": "GG-CORE-DSC-A64-PAC-DECODE",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/19-DSC-A64-PAC-DECODE-r1.patch",
+      "git_blob": "9c357ae746ec34301bbfde88d8a8f35cd02260f5",
+      "sequence": 19,
+      "reference_sha256": "62c550ec62592b8ac78fe2bb9fb8c4cd80441d7027331fdf89ff9330bc870e92",
+      "category": "A",
+      "classification_label": "GG-CORE-DSC-A64-PAC-DECODE r1"
+    },
+    {
+      "index": 54,
+      "id": "GG-CORE-OBJC-SEL-BOUNDARY",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/20-OBJC-SEL-BOUNDARY-r1.patch",
+      "git_blob": "3dfdf1f38b2213ecdc15d7a7a20002458dcc5ab5",
+      "sequence": 20,
+      "reference_sha256": "01768c084bcd471c2fec65f577b747573d462201a5ab3f1e8c1bee46c33b1509",
+      "category": "A",
+      "classification_label": "GG-CORE-OBJC-SEL-BOUNDARY r1"
+    },
+    {
+      "index": 55,
+      "id": "GG-CORE-OBJC-IMP-EMPTY-TYPES",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/21-OBJC-IMP-EMPTY-TYPES-r1.patch",
+      "git_blob": "5456569f27c46235c90d5c78c15d7255e6cf7f38",
+      "sequence": 21,
+      "reference_sha256": "f8466977746cdd698ae459d64624c68bd474f47d8ae8d28e8cda783133d76a26",
+      "category": "A",
+      "classification_label": "GG-CORE-OBJC-IMP-EMPTY-TYPES r1"
+    },
+    {
+      "index": 56,
+      "id": "GG-METAL-COMPILER-GUARD",
+      "revision": "r1",
+      "families": [
+        "cache"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/compiler_guard.h",
+      "git_blob": "4a687fa5a2c010cf9c152daee870b4a513c84229",
+      "reference_sha256": "cef6f0922822a0542abea1a753bfbaf5bf463405e69c5aa43d3411adaeeeb180",
+      "category": "B",
+      "classification_label": "GG-METAL-COMPILER-GUARD r1"
+    },
+    {
+      "index": 57,
+      "id": "GG-LIVE-LIBSYSTEM",
+      "revision": "r2",
+      "families": [
+        "cache"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/live_libsystem.h",
+      "git_blob": "b80b0f02107bb2d6157b87142eef2963db06c602",
+      "reference_sha256": "ff858fff1315ec5ede697c1a2a8af8b523391f81df6689bdd8951e3f7611c2ee",
+      "category": "B",
+      "classification_label": "GG-LIVE-LIBSYSTEM r2"
+    },
+    {
+      "index": 58,
+      "id": "GG-METAL-ABI-DIAG-QUIET",
+      "revision": "r1",
+      "families": [
+        "cache"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/diag.h",
+      "git_blob": "ebd46e0f60a834a669a7f36c42a8c168512c5d7d",
+      "reference_sha256": "508f1f46c323b5bfa9b93ebcaec6b616249a165b13da79526a768237f4f909b7",
+      "category": "E",
+      "classification_label": "GG-METAL-ABI-DIAG-QUIET r1"
+    },
+    {
+      "index": 61,
+      "id": "GG-LEGACY-METAL-TEXVIEW",
+      "revision": "r1",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r4-k1g/K1g/WeatherRamp.m",
+      "git_blob": "aaf90bfcedf61801f7a79e9c34225ae739dd0110",
+      "reference_sha256": "9bd04032e239672aa001fc5da016ffdcca185c4cb582c101eaa6a408e7201a1c",
+      "category": "C",
+      "classification_label": "GG-LEGACY-METAL-TEXVIEW r1"
+    },
+    {
+      "index": 62,
+      "id": "GG-LEGACY-METAL-ASTC",
+      "revision": "r2",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/WeatherASTC.m",
+      "git_blob": "9d34ea8200d897375c6ba62103c98c503663fdd1",
+      "reference_sha256": "b0ccd97f9c31f1a02fb86387da15cfd1f799593dc1159412d82f802587c91955",
+      "category": "C",
+      "classification_label": "GG-LEGACY-METAL-ASTC r3"
+    },
+    {
+      "index": 66,
+      "id": "GG-HAO-MENUGUARD",
+      "revision": "r3",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s19-source/sources/03-K1q-garda-meniuri-r3/src/MenuGuard.m",
+      "git_blob": "56a3bcb2d1096093f58a90429006343e741e444e",
+      "reference_sha256": "0473b0bbb7be2f89c0ba9d5564f813e34a2758c8257efd28aefab024076ec41f",
+      "category": "C",
+      "classification_label": "GG-HAO-MENUGUARD r3"
+    },
+    {
+      "index": 67,
+      "id": "GG-KEPLER-AIR-I16",
+      "revision": "r1",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s10-source/src/AirI16.mm",
+      "git_blob": "ff896bb3e7e00cde35b579a66c16be4e4abb7ba5",
+      "reference_sha256": "a72cdaa57ec9ac66965c4b9c4a39150d1a4f87aeb47ef53a7946955165b604c0",
+      "category": "B",
+      "classification_label": "GG-KEPLER-AIR-I16 r1"
+    },
+    {
+      "index": 69,
+      "id": "GG-HAO-STACKWORDS-L1",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s8-source/MBP91/patches/libhao/26-HAO-STACKWORDS-L1-r1.patch",
+      "git_blob": "0a5bb3c9efb888aa59ad3d35c17fb50376fd54b8",
+      "sequence": 26,
+      "reference_sha256": "59b5d58fd209b61212a766cc92381066b9d2f4ec1af223db7982921ec26c9f97",
+      "category": "C",
+      "classification_label": "GG-HAO-STACKWORDS-L1 r1"
+    },
+    {
+      "index": 70,
+      "id": "GG-HAO-MAINSTACK-KEEP",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s10-source/candidate-s11/27-HAO-MAINSTACK-KEEP-r1.patch",
+      "git_blob": "dc74434386d57567d3793f614a15311d5581afac",
+      "sequence": 27,
+      "reference_sha256": "b4b33ecd401698f8036d90d652fef5bfef897cdd2afa5c3b0c4a3bd953bfffc4",
+      "category": "C",
+      "classification_label": "GG-HAO-MAINSTACK-KEEP r1"
+    },
+    {
+      "index": 72,
+      "id": "GG-HAO-XPC-USERSESSION",
+      "revision": "r2",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s11-source/src/28-HAO-XPC-USERSESSION-r2.patch",
+      "git_blob": "d28654e66a818c2b97e9f1267f12051c550424c5",
+      "sequence": 28,
+      "reference_sha256": "c801dd0daf573914c19e09dabd70a55f5e156427fe3437811624153ed3fea85b",
+      "category": "F",
+      "classification_label": "GG-HAO-XPC-USERSESSION r2"
+    },
+    {
+      "index": 73,
+      "id": "GG-HAO-SWIFT-ACFUNCS",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s14-source/C-L10-S12/sursa-L10/29-HAO-SWIFT-ACFUNCS-r1.patch",
+      "git_blob": "589a763764aac50c2ea12e8044e0da5ecc17b94e",
+      "sequence": 29,
+      "reference_sha256": "4a50cf88656f544f3ff9b3b9e220be783d0df42ec925d01bdc2909a0f19b972f",
+      "category": "C",
+      "classification_label": "GG-HAO-SWIFT-ACFUNCS r1"
+    },
+    {
+      "index": 74,
+      "id": "GG-HAO-AVC-GROUPGUARD",
+      "revision": "r2",
+      "families": [
+        "objc"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s14-source/D-garda-AVC-S13/sursa/r2/gg_avc_groupguard.c",
+      "git_blob": "afba12fa2405831c7081df857d675a530f8e5d3f",
+      "reference_sha256": "512c2e687caeee6b7bd2fd1e8463888a58d876aa39ab67c4db4a2329416641b2",
+      "category": "C",
+      "classification_label": "GG-HAO-AVC-GROUPGUARD r2"
+    },
+    {
+      "index": 78,
+      "id": "GG-LEGACY-METAL-AIR-AMPLIFICATION",
+      "revision": "r1",
+      "families": [],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/air_amplification.h",
+      "git_blob": "48299a0fc3b69883346a7744ff42af2f2f00e5d5",
+      "reference_sha256": "6f8f7015034edaa6b835a00ab145c1f62e97d0d1550f690260f4c4f08cc7a08e",
+      "category": "C",
+      "classification_label": "GG-LEGACY-METAL-AIR-AMPLIFICATION r1"
+    },
+    {
+      "index": 82,
+      "id": "GG-HAO-WX-VERIFY-ON-ENTRY",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s19-source/sources/01-libhao-L12-patch33/33-HAO-WX-VERIFY-ON-ENTRY-r1.patch",
+      "git_blob": "40b550eb09ec6eb752aab90ffeb936713c86b4dc",
+      "sequence": 33,
+      "reference_sha256": "bc16e3565c1a8514d8f8c822e8f9ff5e14f1767fe89cd2c59942e831ab14e336",
+      "category": "D",
+      "classification_label": "GG-HAO-WX-VERIFY-ON-ENTRY r1"
+    },
+    {
+      "index": 83,
+      "id": "GG-HAO-CODE-BUDGET",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/34-GG-HAO-CODE-BUDGET-r1.patch",
+      "git_blob": "966d8955c30554d9d544717802d119079232f57c",
+      "sequence": 34,
+      "note": "r1 is present at L13. The S20 r3 experiment was superseded.",
+      "reference_sha256": "8662d157fcb851dbc0eec783c02932268a73ad0d03f976cb99f7120996815110",
+      "category": "D",
+      "classification_label": "GG-HAO-CODE-BUDGET r1"
+    },
+    {
+      "index": 84,
+      "id": "GG-HAO-EXCPORT-NATIVE",
+      "revision": "r5",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L17_SOURCE_REPLAY",
+      "note": "Source verified. Native binary not independently reproduced.",
+      "sequence": 38,
+      "category": "A",
+      "classification_label": "GG-HAO-EXCPORT-NATIVE r5",
+      "reference": "golden-gate/build-e/s23-source/sources/runtime/38-GG-HAO-EXCPORT-NATIVE-r5.patch",
+      "reference_sha256": "c5f43d06078b6a5d4f36417e690fef8d57580eb24e095ce2553593bd416fae7c",
+      "git_blob": "2c6eaf5bfaeec5e46c0f0847892c521258213d06"
+    },
+    {
+      "index": 85,
+      "id": "GG-HAO-AOT-GUEST-INDEX",
+      "revision": "r2",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/35-GG-HAO-AOT-GUEST-INDEX-r2.patch",
+      "git_blob": "7958d6120f4ef6d75d60fa0e6c05be866a27d2c7",
+      "sequence": 35,
+      "reference_sha256": "4aedf2879caeab75174260ad4d55bcceffb0b03f2cdee30a8720eee56d93be7b",
+      "category": "D",
+      "classification_label": "GG-HAO-AOT-GUEST-INDEX r2"
+    },
+    {
+      "index": 86,
+      "id": "GG-HAO-USD-TABLES-RELEASE",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/36-GG-HAO-USD-TABLES-RELEASE-r1.patch",
+      "git_blob": "6a93f3724e1637fa019668d66b27d9396730c0a2",
+      "sequence": 36,
+      "reference_sha256": "b0aabacd2ce84b749f9215a890235c16f9c62a66d5e10605a27635d6b8a38768",
+      "category": "D",
+      "classification_label": "GG-HAO-USD-TABLES-RELEASE r1"
+    },
+    {
+      "index": 87,
+      "id": "GG-HAO-AOT-NAME-GUESTID",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/37-GG-HAO-AOT-NAME-GUESTID-r1.patch",
+      "git_blob": "6e72c4617be2bd10c88d4ce8d7e098b52861bc30",
+      "sequence": 37,
+      "reference_sha256": "7167ac8e55ac281ce107a505e93d42f73606661b96772fa8c22d8342fc07363b",
+      "category": "A",
+      "classification_label": "GG-HAO-AOT-NAME-GUESTID r1"
+    },
+    {
+      "index": 88,
+      "id": "GG-HAO-MAPPED-ADMIT",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L17_SOURCE_REPLAY",
+      "note": "Source verified. Native binary not independently reproduced.",
+      "sequence": 30,
+      "category": "D",
+      "classification_label": "GG-HAO-MAPPED-ADMIT r1 (PATCH-30)",
+      "reference": "golden-gate/build-e/s23-source/sources/runtime/30-HAO-MAPPED-ADMIT-r1.patch",
+      "reference_sha256": "f7aaf03b41bfc7ff35d0112563ec217eeed9847f0da46b4d2a4dfb9a5b4013dd",
+      "git_blob": "d678322108349748f4ec0a15d062ebdff64d0e83"
+    },
+    {
+      "index": 89,
+      "id": "GG-HAO-IDENTITY-AKS57",
+      "revision": "r2",
+      "families": [
+        "identity"
+      ],
+      "public_scope": "IDENTITY_INPUTS_VERIFIED",
+      "reference": "golden-gate/build-e/s23-source/sources/identity/src/gg_aks57.h",
+      "reference_sha256": "792dbcaa5c63c3520f1d8399b91c65007485fcad307feea44d826d06e29ea71d",
+      "git_blob": "bca6875a04fe6db0808c54c3baadb4b00a772f15",
+      "category": "F",
+      "classification_label": "GG-HAO-IDENTITY-AKS57 r2"
+    },
+    {
+      "index": 90,
+      "id": "GG-HAO-CF-IDENTITY",
+      "revision": "r3",
+      "families": [
+        "identity"
+      ],
+      "public_scope": "IDENTITY_C_REPLAY",
+      "reference": "golden-gate/build-e/s19-source/sources/04-identitate-r5k-CF-IDENTITY-r3/src/a2-GG-HAO-CF-IDENTITY-r3.patch",
+      "git_blob": "1a8464d60687084d441959d15ffbc41bfa900b36",
+      "reference_sha256": "2d2ead91e653d1ea1440bc2d55c7176b08dbaf8e594fcba7b5dfe461222a5e6b",
+      "category": "C",
+      "classification_label": "GG-HAO-CF-IDENTITY r3"
+    },
+    {
+      "index": 91,
+      "id": "GG-HAO-WX-PAGEONCE",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s19-source/sources/continuity-s16/libhao/31-HAO-WX-PAGEONCE-r1.patch",
+      "git_blob": "e68cb80874cb72b576de7dd197855682d9593eac",
+      "sequence": 31,
+      "reference_sha256": "ead91ab7a89112b651551e3cfd257dd49720229b3a935259baf4f56f62cd9010",
+      "category": "A",
+      "classification_label": "GG-HAO-WX-PAGEONCE r1"
+    },
+    {
+      "index": 92,
+      "id": "GG-HAO-DSC-TABLES",
+      "revision": "r1",
+      "families": [
+        "runtime"
+      ],
+      "public_scope": "L13_SOURCE_REPLAY",
+      "reference": "golden-gate/build-e/s19-source/sources/continuity-s16/libhao/32-HAO-DSC-TABLES-r1.patch",
+      "git_blob": "09065a8f0c8c78520601f44c9674ece45d105bce",
+      "sequence": 32,
+      "reference_sha256": "b3771928da146797152711c97c2941c2887abd3b5477187fa581a6365a08f856",
+      "category": "D",
+      "classification_label": "GG-HAO-DSC-TABLES r1"
+    },
+    {
+      "index": 94,
+      "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "revision": "G6-K1o-r1",
+      "families": [
+        "framebuffer"
+      ],
+      "public_scope": "REFERENCE_FILE",
+      "reference": "golden-gate/build-e/s19-source/sources/continuity-s16/K1o/src/ArchiveGuard.m",
+      "git_blob": "59e14d9cde512600cda1112cf32a5a100750ad01",
+      "reference_sha256": "68a96d22c31ff96dcacc9fb3905f7e09473052286e7a673e0ae3db252f1a445f",
+      "category": "B",
+      "classification_label": "GG-LEGACY-METAL-ARCHIVE-GUARD G6"
+    },
+    {
+      "index": 96,
+      "id": "GG-HAO-CWF-GAP",
+      "revision": "r1",
+      "families": [
+        "objc"
+      ],
+      "reference": "golden-gate/build-e/s23-source/sources/wifi/gg_cwf_gap.c",
+      "reference_sha256": "a95cec78f14d9ec72dc9374fb71a0e79d0ebea8cc22c80d8f3e6f68a70543e33",
+      "git_blob": "abab7f35919a2b84ded6828bcf2da6a29ae52849",
+      "public_scope": "SOURCE_AND_REPORTED_MAC_TESTS",
+      "category": "C",
+      "classification_label": "GG-HAO-CWF-GAP r1"
+    }
+  ],
+  "historical_only": [
+    "34 r3 (L14)",
+    "38 r4",
+    "39",
+    "symptomsd + libGGGap (through S23)"
+  ],
+  "scope": "S24 source correspondence. Separate row labels, current classification and measured carrier hashes. No automatic application."
+}

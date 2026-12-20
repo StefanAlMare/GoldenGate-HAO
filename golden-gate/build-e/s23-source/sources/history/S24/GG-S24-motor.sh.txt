@@ -1,0 +1,125 @@
+#!/bin/bash
+# Archival source only. No target is bound. Execution disabled.
+exit 78
+# MBP91 GG-S24-motor r2 - ruleaza ca root pe MacBook, trimis de GG-S24-Instalare.command. Nu se porneste singur.
+#   --aplica   : din Golden pornit din S23: symptomsd = originalul Apple 9be3af59, legatura libGGGap.dylib scoasa, snapshot nou.
+#   --revenire : cele doua fisiere ca in S23 (citite din snapshotul S23), snapshot nou. Merge din Golden sau din Tahoe.
+# Orice nepotrivire inainte de scriere = oprire, nimic scris. Esec dupa scriere, inainte de snapshot = volumul se repune ca in S23.
+# Nu atinge: EFI, Preboot, Cryptex, Data, kexturi, OCLP, alte fisiere; nu sterge niciun snapshot.
+set -u; trap '' HUP PIPE; export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C; umask 022
+MOD="${1:-}"; AICI="$(cd "$(dirname "$0")" && pwd)"
+REF=GG_UNBOUND_S23; VOL=UUID-VOLUM; BLD=26B131
+S=usr/libexec/symptomsd; Y=usr/lib/hao/libGGGap.dylib; YL=libGGX86ObjCGap.dylib
+VECHI=6acdb231595c2061adb3878fd0490faa4681deea1d303dfa90f03c37441f76d0; NOU=9be3af59b733afa74eea7f4efa1424ed19fd1e736aa5d1882800383f430d1f23
+FIXE="usr/lib/hao/libGGX86ObjCGap.dylib e047a436ef162c13d9b6a9f1b4e2b08f460b179e4ebf6d7e5e21ed97ed2599fd
+usr/lib/hao/libGGCWFGap.dylib 966b7d385198fc04d2b77ae0f567691e4189beafd102c295a489130b273d8a71
+System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi 2b21aace642d01a36c0c54c294d94a3473cdcf3e0dbddc8375efc020b71684fe
+usr/lib/hao/libhao.dylib 768b313b10413751c6afe2133660ecd98da6de2e49cfe3f4f3dba4b109d37e91"
+LISTA=1bae3ed9b14ad30e94d92189334ea81be20a17aa17afc2b2bde703b40b2b80dd
+RAD=/; W=""; LIVE=""; RM=""; NM=""; SCRIS=0; BLESS=0
+zi() { echo "[$(date +%T)] $*"; }
+sha() { shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1; }
+info() { diskutil info -plist "$1" 2>/dev/null | plutil -extract "$2" raw - 2>/dev/null; }
+jos() { umount "$1" 2>/dev/null || diskutil unmount "$1" >/dev/null 2>&1; rmdir "$1" 2>/dev/null; }
+curat() {
+  local m; sync
+  for m in "$NM" "$RM" "$LIVE"; do [ -z "$m" ] || [ "$m" = "$RAD" ] || jos "$m" || zi "nu pot demonta $m (dispare la repornire)"; done
+  [ -z "$W" ] || { rm -f "${W:?}"/*.txt "${W:?}"/*.plist "${W:?}"/*.log; rmdir "$W" 2>/dev/null; }
+}
+stop() {
+  zi "OPRIT: $*"
+  if [ $SCRIS = 1 ] && [ $BLESS = 0 ]; then
+    if [ "$MOD" = --aplica ]; then pune_ref && zi "volumul e din nou ca in S23" || zi "ATENTIE: volumul de lucru nu s-a putut repune; pornirea ramane pe snapshotul de dinainte"
+    else zi "revenirea s-a oprit inainte de snapshot; pornirea ramane pe snapshotul de dinainte"; fi
+  fi
+  [ $BLESS = 1 ] || zi "Pornirea MacBook-ului NU s-a schimbat."
+  curat; echo "GG_S24_MOTOR=FAIL"; exit 1; }
+# cale|tip|marime|ora|drepturi|proprietar, fara dosare; fara fisierele pe care bless le rescrie singur.
+# Numai pe volumul montat separat, niciodata pe /: acolo find intra in volumul Data si pierde dosare (esecul r1 din 20.12).
+inventar() { ( cd "$1" && find . -xdev \( -type f -o -type l \) -print0 2>"$W/find.log" | xargs -0 stat -f '%N|%HT|%z|%m|%Mp%Lp|%u:%g' 2>>"$W/find.log"; [ "${PIPESTATUS[*]}" = "0 0" ] ) > "$W/brut.txt" || { head -5 "$W/find.log"; return 1; }
+  grep -v -E '^\./\.(fseventsd|Spotlight-V100|Trashes|DS_Store|DocumentRevisions-V100)|^\./System/Library/CoreServices/(boot\.efi|[^|]*\.im4m|[^|]*\.efires|PlatformSupport\.plist|bootbase)' "$W/brut.txt" | sort > "$2"; [ -s "$2" ]; }
+dif() { comm -3 "$1" "$2" | sed 's/^	//' | cut -d'|' -f1 | sort -u; }
+lista() {  # punct de montare -> UUID|RootTo|nume
+  local i=0 u; diskutil apfs listSnapshots -plist "$1" > "$W/ls.plist" 2>/dev/null || return 1
+  while u=$(plutil -extract "Snapshots.$i.SnapshotUUID" raw "$W/ls.plist" 2>/dev/null); do
+    echo "$u|$(plutil -extract "Snapshots.$i.RootTo" raw "$W/ls.plist" 2>/dev/null)|$(plutil -extract "Snapshots.$i.SnapshotName" raw "$W/ls.plist" 2>/dev/null)"; i=$((i+1)); done
+  [ $i -gt 0 ]; }
+inloc() {  # SURSA TINTA: inlocuire atomica, root:wheel 755, ora sursei, restricted ca inainte
+  local t="$2.gg-s24" r=0; stat -f %Sf "$2" | grep -q restricted && r=1
+  cat "$1" > "$t" && xattr -c "$t" && chown 0:0 "$t" && chmod 755 "$t" && touch -r "$1" "$t" && [ "$(sha "$t")" = "$(sha "$1")" ] || { rm -f "${t:?}"; return 1; }
+  chflags norestricted "$2" 2>/dev/null; mv -f "$t" "$2" || { rm -f "${t:?}"; return 1; }
+  [ $r = 0 ] || chflags restricted "$2" 2>/dev/null || zi "  restricted nu s-a putut repune (informativ)"; sync; }
+pune_ref() {  # symptomsd si legatura, exact ca in snapshotul S23
+  [ "$(sha "$LIVE/$S")" = $VECHI ] || inloc "$RM/$S" "$LIVE/$S" || return 1
+  if [ ! -L "$LIVE/$Y" ]; then ln -s "$YL" "$LIVE/$Y" && chown -h 0:0 "$LIVE/$Y" && touch -h -t "$(stat -f %Sm -t %Y%m%d%H%M.%S "$RM/$Y")" "$LIVE/$Y" || return 1; fi
+  sync; [ "$(sha "$LIVE/$S")" = $VECHI ] && [ "$(readlink "$LIVE/$Y")" = "$YL" ]; }
+
+case "$MOD" in --aplica|--revenire) ;; *) echo "se porneste din GG-S24-Instalare.command"; exit 2;; esac
+[ "$(id -u)" = 0 ] || stop "trebuie root"
+W=$(mktemp -d /private/tmp/gg-s24w.XXXXXX) || { W=""; stop "nu pot face dosarul temporar"; }
+
+zi "1/5 verific sistemul si discul"
+DEV=$(info $VOL DeviceIdentifier); [ -n "$DEV" ] || stop "nu gasesc volumul Golden"
+[ "$(info "$DEV" Internal)" = true ] || stop "volumul Golden gasit nu e pe discul intern; deconecteaza discul USB"
+[ "$(diskutil apfs list 2>/dev/null | grep -c "$VOL")" = 1 ] || stop "volumul Golden apare de mai multe ori; deconecteaza discul USB"
+RD=$(info / DeviceIdentifier); SB=$(info / APFSSnapshotUUID)
+if [ "$MOD" = --aplica ]; then
+  [ "$(sw_vers -buildVersion)" = $BLD ] && [ "${RD%s*}" = "$DEV" ] || stop "MacBook-ul nu e pornit din Golden"
+  [ "$SB" = $REF ] || stop "Golden nu e pornit din S23 (snapshotul pornit: ${SB:-necunoscut})"
+  [ "$(sha "$AICI/symptomsd-apple")" = $NOU ] && codesign --verify -R='anchor apple' "$AICI/symptomsd-apple" 2>/dev/null || stop "symptomsd trimis nu e originalul Apple"
+fi
+M=$(info "$DEV" MountPoint)
+[ -z "$M" ] || { [ "$MOD" = --revenire ] && [ "${RD%s*}" != "$DEV" ] && diskutil unmount "$DEV" >/dev/null 2>&1; } || stop "volumul de sistem e deja montat in $M; reporneste MacBook-ul si reia"
+LIVE=$(mktemp -d /private/tmp/gg-s24v.XXXXXX) && mount_apfs -o nobrowse "/dev/$DEV" "$LIVE" 2>"$W/m.log" || { cat "$W/m.log"; stop "nu pot monta volumul de sistem pentru scriere"; }
+[ "$(plutil -extract ProductBuildVersion raw "$LIVE/System/Library/CoreServices/SystemVersion.plist" 2>/dev/null)" = $BLD ] || stop "volumul montat nu e Golden $BLD"
+lista "$LIVE" > "$W/inainte.txt" || stop "nu pot citi snapshoturile"
+RN=$(grep "^$REF|" "$W/inainte.txt" | cut -d'|' -f3); [ -n "$RN" ] || stop "snapshotul S23 lipseste"
+SEL=$(grep '|true|' "$W/inainte.txt" | cut -d'|' -f1)
+if [ "$MOD" = --aplica ]; then [ -z "$SEL" ] || [ "$SEL" = $REF ] || stop "e deja pregatit alt snapshot pentru pornire ($SEL); reporneste mai intai"
+else [ "$SEL" != $REF ] || stop "pornirea e deja pe S23; nimic de facut"; fi
+# continutul S23 (pentru repunere): sistemul pornit daca e chiar S23, altfel snapshotul montat doar-citire
+if [ "$SB" = $REF ] && [ "${RD%s*}" = "$DEV" ]; then RM="$RAD"
+else RM=$(mktemp -d /private/tmp/gg-s24r.XXXXXX) && mount_apfs -o rdonly,nobrowse -s "$RN" "/dev/$DEV" "$RM" 2>"$W/m.log" || { cat "$W/m.log"; stop "nu pot deschide snapshotul S23"; }; fi
+[ "$(sha "$AICI/S23-lista.gz")" = $LISTA ] && gunzip -c "$AICI/S23-lista.gz" > "$W/ref.txt" || stop "lista S23 trimisa nu e cea asteptata"
+L=$(df -k "$LIVE" | awk 'END{print $4}'); [ "${L:-0}" -gt 5000000 ] || stop "prea putin spatiu liber"
+[ "$(sha "$RM/$S")" = $VECHI ] && [ "$(readlink "$RM/$Y")" = "$YL" ] || stop "S23 nu are fisierele asteptate"
+while read -r f h; do [ "$(sha "$LIVE/$f")" = "$h" ] || stop "$f nu e cel asteptat"; done <<< "$FIXE"
+zi "    disc intern $DEV, $(grep -c . "$W/inainte.txt") snapshoturi, S23 prezent, $((L/1048576)) GB liberi: OK"
+
+zi "2/5 compar tot volumul cu lista S23"
+inventar "$LIVE" "$W/viu.txt" || stop "inventarul volumului a esuat"
+dif "$W/ref.txt" "$W/viu.txt" > "$W/d0.txt"; printf './%s\n./%s\n' "$Y" "$S" > "$W/voie.txt"
+if [ "$MOD" = --aplica ]; then [ ! -s "$W/d0.txt" ] || { head -10 "$W/d0.txt"; stop "volumul difera de S23 in $(grep -c . "$W/d0.txt") fisiere (volum $(grep -c . "$W/viu.txt"), lista $(grep -c . "$W/ref.txt"))"; }
+else grep -v -x -F -f "$W/voie.txt" "$W/d0.txt" > "$W/d1.txt"; [ ! -s "$W/d1.txt" ] || { head -10 "$W/d1.txt"; stop "volumul difera de S23 si in alte fisiere decat cele doua"; }; fi
+zi "    $(grep -c . "$W/ref.txt") fisiere comparate: OK"
+
+zi "3/5 scriu"
+SCRIS=1
+if [ "$MOD" = --aplica ]; then
+  inloc "$AICI/symptomsd-apple" "$LIVE/$S" && [ "$(sha "$LIVE/$S")" = $NOU ] || stop "symptomsd nu s-a putut scrie"
+  chflags -h norestricted "$LIVE/$Y" 2>/dev/null; rm -f "${LIVE:?}/usr/lib/hao/libGGGap.dylib"; [ ! -L "$LIVE/$Y" ] || stop "legatura libGGGap nu s-a putut scoate"
+else pune_ref || stop "fisierele S23 nu s-au putut repune"; fi
+inventar "$LIVE" "$W/viu.txt" || stop "inventarul de dupa scriere a esuat"; dif "$W/ref.txt" "$W/viu.txt" > "$W/d2.txt"
+if [ "$MOD" = --aplica ]; then cmp -s "$W/d2.txt" "$W/voie.txt" || { head -10 "$W/d2.txt"; stop "s-au schimbat alte fisiere decat cele doua"; }
+  [ "$(stat -f '%u:%g %Lp' "$LIVE/$S")" = "0:0 755" ] && codesign --verify -R='anchor apple' "$LIVE/$S" 2>/dev/null || stop "symptomsd scris nu are semnatura sau drepturile corecte"
+else [ ! -s "$W/d2.txt" ] || { head -10 "$W/d2.txt"; stop "volumul nu e identic cu S23"; }; fi
+zi "    doar cele doua fisiere s-au schimbat: OK"
+
+zi "4/5 fac snapshotul nou"
+bless --folder "$LIVE/System/Library/CoreServices" --bootefi --create-snapshot > "$W/bless.log" 2>&1; RC=$?
+lista "$LIVE" > "$W/dupa.txt" || { [ $RC = 0 ] && BLESS=1; stop "nu pot reciti snapshoturile (bless cod $RC)"; }
+cut -d'|' -f1 "$W/inainte.txt" | sort > "$W/a.txt"; cut -d'|' -f1 "$W/dupa.txt" | sort > "$W/b.txt"; NS=$(comm -13 "$W/a.txt" "$W/b.txt")
+[ -z "$NS" ] || BLESS=1
+[ $RC = 0 ] && [ "$(printf '%s\n' "$NS" | grep -c .)" = 1 ] || { tail -5 "$W/bless.log"; stop "bless nu a facut snapshotul (cod $RC)"; }
+[ -z "$(comm -23 "$W/a.txt" "$W/b.txt")" ] || stop "a disparut un snapshot vechi"
+
+zi "5/5 verific snapshotul nou"
+NN=$(grep "^$NS|" "$W/dupa.txt" | cut -d'|' -f3); SEL=$(grep '|true|' "$W/dupa.txt" | cut -d'|' -f1)
+[ "$SEL" = "$NS" ] || stop "snapshotul nou $NS nu e selectat pentru pornire (selectat: ${SEL:-niciunul}); trimite raportul inainte de repornire"
+NM=$(mktemp -d /private/tmp/gg-s24n.XXXXXX) && mount_apfs -o rdonly,nobrowse -s "$NN" "/dev/$DEV" "$NM" 2>"$W/m.log" || stop "nu pot deschide snapshotul nou; trimite raportul inainte de repornire"
+H=$VECHI; [ "$MOD" = --aplica ] && H=$NOU
+[ "$(sha "$NM/$S")" = $H ] || stop "symptomsd din snapshotul nou nu e cel asteptat; trimite raportul inainte de repornire"
+if [ "$MOD" = --aplica ]; then [ ! -L "$NM/$Y" ] || stop "legatura a ramas in snapshotul nou"; else [ "$(readlink "$NM/$Y")" = "$YL" ] || stop "legatura lipseste din snapshotul nou"; fi
+while read -r f h; do [ "$(sha "$NM/$f")" = "$h" ] || stop "$f s-a schimbat in snapshotul nou"; done <<< "$FIXE"
+zi "    snapshotul nou $NS e selectat pentru pornire; cele $(grep -c . "$W/a.txt") vechi sunt pastrate"
+curat; echo "SNAPSHOT_NOU=$NS"; echo "GG_S24_MOTOR=PASS"

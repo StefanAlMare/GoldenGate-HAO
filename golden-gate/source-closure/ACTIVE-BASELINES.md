@@ -1,5 +1,7 @@
 # Current functional HAO baselines
 
+[MBP9,1 S24 · internal SATA](../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../build-e/s23-source/BUILD.md)
+
 **Confirmed Core2 reference — R434 / R6.73.** R8 boots with the previous USB map. R9 was reinstalled and awaits post-boot acceptance. [R11 status](../core2/r11-source/STATUS.md) · [Build and recovery](../core2/r11-source/BUILD.md).
 
 [Română](ACTIVE-BASELINES.ro.md) · [Machine-readable index](ACTIVE-BASELINES.json) · [Source closure](README.md) · [Build guide](../BUILD-GUIDE.md)
@@ -8,7 +10,7 @@ The permanent owner decision of 11 December 2026 prioritizes reproducibility of 
 
 | Platform | Last detailed documented state | Accepted evidence and current gap |
 |---|---|---|
-| MBP9,1 | [S19 installed and accepted within scope](../build-e/s19-source/STATUS.md) | 52/0/0. Find My and physical rollback remain open. |
+| MBP9,1 | [S24](../build-e/s23-source/README.md) · [S23](../build-e/s23-source/EVIDENCE.json) | 17/0/0 post-boot. 39/0/17 integrity. Physical recovery remains unqualified. |
 | Core2 | [R434 / R6.73](../core2/r11-source/STATUS.md) | R8 confirmed. R9 reinstalled and awaiting post-boot acceptance. |
 
 Historical checkpoints · [MBP9,1 S8](../build-e/s8-source/STATUS.md) · [S9](../build-e/s9-source/STATUS.md) · [S10](../build-e/s10-source/STATUS.md) · [S11](../build-e/s11-source/STATUS.md) · [Core 2 R6H](../core2/r6h-source/STATUS.md).

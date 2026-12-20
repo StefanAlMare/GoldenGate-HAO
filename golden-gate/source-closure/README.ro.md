@@ -1,5 +1,9 @@
 # Completarea surselor — cod, proveniență și reproducibilitate
 
+[MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
+
+S24 · Sursa L17 a fost reprodusă. Biblioteca Wi-Fi x86_64 coincide octet cu octet. SDK 26.5 nu poate compila întregul L17, iar r5k compilat local diferă de exemplarul raportat.
+
 [Audit global A–E și Core 2](GLOBAL-AUDIT.ro.md) · [Lista consolidată în SOURCE-CLOSURE](SOURCE-CLOSURE.json).
 
 [Construire pas cu pas](../BUILD-GUIDE.ro.md) — surse, cerințe, comenzi, rezultate și limite.

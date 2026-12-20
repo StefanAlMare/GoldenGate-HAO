@@ -17,7 +17,7 @@
   },
   "evidence_status": "OWN_REPORTED_PHYSICAL_SCOPED",
   "admission": "OWN_PROFILE_DRAFT",
-  "source": "../../build-e/CHECKPOINT-20261210-S3-K1g.md",
+  "source": "../../build-e/s23-source/README.md",
   "sources": [
     "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
     "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/governance/ISSUES.json",
@@ -29,14 +29,12 @@
     "../../build-e/s8-source/CURRENT-STATE.json",
     "../../build-e/s8-source/MBP91/registry-current/GG-HW-PROFILE-APPLE-MacBookPro9,1-R1.json",
     "../../build-e/s10-source/HARDWARE-PROFILE.json",
-    "../../build-e/s10-source/INSTALLED-MANIFEST.json"
+    "../../build-e/s10-source/INSTALLED-MANIFEST.json",
+    "../../build-e/s23-source/EVIDENCE.json",
+    "../../build-e/s23-source/REGISTRY.json",
+    "../../build-e/s23-source/REPLAY.json"
   ],
   "build": "26B131 / macOS 27.2.1",
-  "tested": "2026-12-11 — S10 84C69357; original post-boot scope, 68 PASS / 0 FAIL / 0 NOT_VERIFIED",
-  "evidence_en": "K1n AIR-I16, Finder menus and both AirDrop transfer directions passed in the MBP9,1 S10 window.",
-  "evidence_ro": "K1n AIR-I16, meniurile Finder și ambele sensuri de transfer AirDrop au trecut în fereastra S10 pe MBP9,1.",
-  "limits_en": "AirDrop duplicate discovery, Find My, log stream L8 qualification and physical recovery plus Data readback remain open.",
-  "limits_ro": "Dublura AirDrop, Găsire, calificarea log stream L8 și revenirea fizică împreună cu verificarea Data rămân deschise.",
   "rights_en": "Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.",
   "rights_ro": "Material propriu; notificările MIT upstream păstrate. Intrările Apple/OCLP/PSP originale au proveniență separată.",
   "recipe_registry": "../../patch-registry/PATCHES.json",
@@ -51,37 +49,6 @@
     "Recovery and no unnecessary residuals"
   ],
   "engine": "GG-I01/GG-I07",
-  "reported_state": {
-    "model": "MacBookPro9,1",
-    "os_build": "26B131",
-    "reported_snapshot_prefix": "46BA8228",
-    "rollback_reference": "CC484768 with Cryptex 5e52428f",
-    "reported_runtime": "fbafeff5",
-    "reported_identity": "dccce48d",
-    "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
-    "reported_if_files": 9,
-    "secondary_rollback_reference": "90FEAB55",
-    "reported_runtime_uuid_prefix": "E1F74400",
-    "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
-    "reported_definitions": "26B131-4.haodefs / 577094c7",
-    "reported_kepler_framebuffer": "275d24e9",
-    "reported_ingress": "c79544cf",
-    "reported_aot": {
-      "historical_r4_count": 958,
-      "current": "958 REPORTED; generation compatibility open"
-    },
-    "reported_cache_family": "CFA34DA5",
-    "physical_acceptance": "S3_SCOPED_REPORTED_PHYSICAL; K1G_NOT_ACCEPTED",
-    "additional_rollback_reference": "BE08ECE5",
-    "reported_cryptex": "S3 / 5e52428f"
-  },
-  "reported_active_interventions": {
-    "total": 49,
-    "scope": "49 counted recipe records in the 10 December 20:45 R2 registry; not independently qualified repairs or a newer physical readback",
-    "as_of": "2026-12-10T20:45:00+02:00",
-    "source": "../../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json"
-  },
-  "latest_checkpoint": "../../build-e/s19-source/STATUS.md",
   "current_functional_baseline": "../../source-closure/ACTIVE-BASELINES.json",
   "previous_checkpoint": {
     "status": "2026-12-10 17:55 EET — S3 scoped executor-reported acceptance; K1g installed, NOT_ACCEPTED",
@@ -94,40 +61,6 @@
     "evidence_en": "S8 77A5E856: Weather passed; AirDrop RX passed with equal file SHA-256. AirDrop TX last passed in S6. Finder GG-ISS-070 is the single logged S8 failure.",
     "evidence_ro": "S8 77A5E856: Vremea a trecut proba; recepția AirDrop a trecut cu SHA-256 identic. Transmiterea AirDrop a trecut ultima probă în S6. Finder GG-ISS-070 este singurul eșec consemnat în S8.",
     "latest_checkpoint": "../../build-e/s8-source/STATUS.md"
-  },
-  "current_installed_manifest": {
-    "reference": "../../build-e/s19-source/EVIDENCE.json",
-    "status": "SCOPED_CARRIER_PROJECTION",
-    "full_S19_manifest": "PENDING"
-  },
-  "reconciled_current": {
-    "engine": "Golden 26B131",
-    "checkpoint": "S19",
-    "snapshot_prefix": "64E1EF68",
-    "status": "PHYSICAL_ACCEPTANCE_SCOPED",
-    "components": {
-      "libhao": "L13 e057a23e",
-      "kepler": "K1q 288fa158",
-      "identity": "r5k 08257ea8",
-      "aot": "v11, 959 caches, manifest 74aa279e"
-    },
-    "counts": {
-      "pass": 52,
-      "fail": 0,
-      "not_verified": 0
-    },
-    "xcode_data_followup": {
-      "normal": [
-        18,
-        0
-      ],
-      "locations": [
-        22,
-        0
-      ]
-    },
-    "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
-    "deployment_qualified": false
   },
   "previous_S10_reference": {
     "status": "PHYSICAL_ACCEPTANCE_SCOPED",
@@ -142,32 +75,32 @@
   },
   "latest_installed_observation": {
     "engine": "Golden 26B131",
-    "checkpoint": "S19",
-    "snapshot_prefix": "64E1EF68",
+    "checkpoint": "S24",
+    "medium": "internal SATA",
     "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+    "accepted_reference": "S24",
     "components": {
-      "libhao": "L13 e057a23e",
+      "libhao": "L17 768b313b",
       "kepler": "K1q 288fa158",
       "identity": "r5k 08257ea8",
-      "aot": "v11, 959 caches, manifest 74aa279e"
+      "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
+      "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
+      "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
+      "libGGGap link": "removed"
     },
     "counts": {
-      "pass": 52,
+      "pass": 17,
       "fail": 0,
       "not_verified": 0
     },
-    "xcode_data_followup": {
-      "normal": [
-        18,
-        0
-      ],
-      "locations": [
-        22,
-        0
-      ]
+    "digests": {
+      "pass": 39,
+      "mismatch_or_missing": 0,
+      "not_verified": 17
     },
-    "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
-    "deployment_qualified": false
+    "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+    "deployment_qualified": false,
+    "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
   },
   "previous_s12_s14": {
     "latest_checkpoint": "../../build-e/s14-source/STATUS.md",
@@ -191,5 +124,179 @@
     },
     "current_installed_manifest": "../../build-e/s14-source/A-registru/GG-MANIFEST-MBP91-R1.json"
   },
-  "latest_recipe_projection": "../../build-e/s19-source/EVIDENCE.json"
+  "history_before_s24": {
+    "tested": "2026-12-11 — S10 84C69357; original post-boot scope, 68 PASS / 0 FAIL / 0 NOT_VERIFIED",
+    "evidence_en": "K1n AIR-I16, Finder menus and both AirDrop transfer directions passed in the MBP9,1 S10 window.",
+    "evidence_ro": "K1n AIR-I16, meniurile Finder și ambele sensuri de transfer AirDrop au trecut în fereastra S10 pe MBP9,1.",
+    "limits_en": "AirDrop duplicate discovery, Find My, log stream L8 qualification and physical recovery plus Data readback remain open.",
+    "limits_ro": "Dublura AirDrop, Găsire, calificarea log stream L8 și revenirea fizică împreună cu verificarea Data rămân deschise.",
+    "reported_active_interventions": {
+      "total": 49,
+      "scope": "49 counted recipe records in the 10 December 20:45 R2 registry; not independently qualified repairs or a newer physical readback",
+      "as_of": "2026-12-10T20:45:00+02:00",
+      "source": "../../build-e/s4-source/evidence/registry/GG-PATCH-REGISTRY-R1.json"
+    },
+    "reported_state": {
+      "model": "MacBookPro9,1",
+      "os_build": "26B131",
+      "reported_snapshot_prefix": "46BA8228",
+      "rollback_reference": "CC484768 with Cryptex 5e52428f",
+      "reported_runtime": "fbafeff5",
+      "reported_identity": "dccce48d",
+      "upstream_runtime": "e0422273b6c78d35b065c903c2342cb3205b5286",
+      "reported_if_files": 9,
+      "secondary_rollback_reference": "90FEAB55",
+      "reported_runtime_uuid_prefix": "E1F74400",
+      "upstream_patcher": "eb2beab7d468c1d9b96c7e028fb09da503cbbec5",
+      "reported_definitions": "26B131-4.haodefs / 577094c7",
+      "reported_kepler_framebuffer": "275d24e9",
+      "reported_ingress": "c79544cf",
+      "reported_aot": {
+        "historical_r4_count": 958,
+        "current": "958 REPORTED; generation compatibility open"
+      },
+      "reported_cache_family": "CFA34DA5",
+      "physical_acceptance": "S3_SCOPED_REPORTED_PHYSICAL; K1G_NOT_ACCEPTED",
+      "additional_rollback_reference": "BE08ECE5",
+      "reported_cryptex": "S3 / 5e52428f"
+    },
+    "latest_checkpoint": "../../build-e/s19-source/STATUS.md",
+    "reconciled_current": {
+      "engine": "Golden 26B131",
+      "checkpoint": "S19",
+      "snapshot_prefix": "64E1EF68",
+      "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+      "components": {
+        "libhao": "L13 e057a23e",
+        "kepler": "K1q 288fa158",
+        "identity": "r5k 08257ea8",
+        "aot": "v11, 959 caches, manifest 74aa279e"
+      },
+      "counts": {
+        "pass": 52,
+        "fail": 0,
+        "not_verified": 0
+      },
+      "xcode_data_followup": {
+        "normal": [
+          18,
+          0
+        ],
+        "locations": [
+          22,
+          0
+        ]
+      },
+      "evidence": "golden-gate/build-e/s19-source/EVIDENCE.json",
+      "deployment_qualified": false
+    },
+    "current_installed_manifest": {
+      "reference": "../../build-e/s19-source/EVIDENCE.json",
+      "status": "SCOPED_CARRIER_PROJECTION",
+      "full_S19_manifest": "PENDING"
+    },
+    "latest_recipe_projection": "../../build-e/s19-source/EVIDENCE.json"
+  },
+  "latest_checkpoint": "../../build-e/s23-source/README.md",
+  "tested": "2026-12-20 · S24 · internal SATA · 17/0/0 post-boot · 39/0/17 integrity",
+  "evidence_en": "Owner accepted S24 after S23. Apple-signed symptomsd restored. Modified CoreWiFi and libGGCWFGap retained.",
+  "evidence_ro": "Proprietarul a acceptat S24 după S23. symptomsd are din nou semnătura Apple. CoreWiFi modificat și libGGCWFGap sunt păstrate.",
+  "limits_en": "17 Preboot entries unread. AMFI disabled. Recovery and clean install unqualified.",
+  "limits_ro": "17 intrări Preboot necitite. AMFI oprit. Revenirea și instalarea curată rămân nevalidate.",
+  "reported_active_interventions": {
+    "total": 69,
+    "distinct_ids": 68,
+    "scope": "S24 source classification only"
+  },
+  "reported_state": {
+    "engine": "Golden 26B131",
+    "checkpoint": "S24",
+    "medium": "internal SATA",
+    "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+    "accepted_reference": "S24",
+    "components": {
+      "libhao": "L17 768b313b",
+      "kepler": "K1q 288fa158",
+      "identity": "r5k 08257ea8",
+      "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
+      "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
+      "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
+      "libGGGap link": "removed"
+    },
+    "counts": {
+      "pass": 17,
+      "fail": 0,
+      "not_verified": 0
+    },
+    "digests": {
+      "pass": 39,
+      "mismatch_or_missing": 0,
+      "not_verified": 17
+    },
+    "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+    "deployment_qualified": false,
+    "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+  },
+  "current_installed_manifest": {
+    "reference": "../../build-e/s23-source/EVIDENCE.json",
+    "status": "SCOPED_CARRIER_PROJECTION",
+    "inventory": "32 file checks, no unread Preboot entries counted as passed",
+    "full_manifest": false
+  },
+  "reconciled_current": {
+    "engine": "Golden 26B131",
+    "checkpoint": "S24",
+    "medium": "internal SATA",
+    "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+    "accepted_reference": "S24",
+    "components": {
+      "libhao": "L17 768b313b",
+      "kepler": "K1q 288fa158",
+      "identity": "r5k 08257ea8",
+      "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
+      "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
+      "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
+      "libGGGap link": "removed"
+    },
+    "counts": {
+      "pass": 17,
+      "fail": 0,
+      "not_verified": 0
+    },
+    "digests": {
+      "pass": 39,
+      "mismatch_or_missing": 0,
+      "not_verified": 17
+    },
+    "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+    "deployment_qualified": false,
+    "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+  },
+  "previous_s23": {
+    "engine": "Golden 26B131",
+    "checkpoint": "S23",
+    "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+    "medium": "internal SATA",
+    "source": "reported tests and subsequent owner acceptance on one MacBookPro9,1",
+    "components": {
+      "libhao": "L17 768b313b",
+      "kepler": "K1q 288fa158",
+      "identity": "r5k 08257ea8",
+      "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
+      "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38"
+    },
+    "counts": {
+      "pass": 13,
+      "fail": 0,
+      "not_verified": 0
+    },
+    "sata_counts": {
+      "pass": 20,
+      "fail": 0,
+      "not_verified": 0
+    },
+    "overlapping_tests": true,
+    "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+  },
+  "latest_recipe_projection": "../../build-e/s23-source/REGISTRY.json"
 }

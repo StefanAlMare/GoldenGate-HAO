@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checkpoint": "2026-12-10T17:55:00+02:00",
+  "checkpoint": "2026-12-20",
   "build": "26B131",
-  "reference": "Build E / S3 CC484768 accepted in reported scope; K1g 46BA8228 not accepted",
+  "reference": "MBP9,1 S24 internal SATA, S23 previous",
   "hardware": "MacBookPro9,1",
-  "evidence_level": "Executor-reported physical scope; original R1 source and receipts not directly ingested",
+  "evidence_level": "Owner scoped acceptance on one Mac. Platform delta and common register counts separate.",
   "next_issue": "GG-ISSUE-49",
   "status_policy": {
     "resolved": "Scope-specific current physical or owner-confirmed visual evidence only; reopen stable ID on regression.",
@@ -16,15 +16,15 @@
     "main": 48,
     "sub": 39,
     "closed": 13,
-    "closedSub": 19,
+    "closedSub": 21,
     "total": 87,
     "closed_without_patch": 2,
     "by_status": {
-      "RESOLVED_SCOPED": 32,
+      "RESOLVED_SCOPED": 34,
       "PARTIAL": 29,
-      "APPLIED_UNVERIFIED": 6,
+      "APPLIED_UNVERIFIED": 5,
       "HISTORICAL_PASS": 4,
-      "OPEN": 9,
+      "OPEN": 8,
       "CLOSED_NO_PATCH": 2,
       "IN_PROGRESS": 2,
       "PLANNED": 3
@@ -250,10 +250,10 @@
       "first_documented": "2026-12-07",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "CMIO recovered within S3 physical acceptance window; K1g retest pending.",
-        "ro": "CMIO recuperat în fereastra acceptanței fizice S3; reverificare K1g restantă."
+        "en": "Owner confirmed camera service operation. Phone calls have separate criteria.",
+        "ro": "Proprietarul a confirmat funcționarea serviciului camerei. Apelurile au criterii separate."
       },
-      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
+      "evidence": "2026-12-20 · MBP9,1 S24 owner report",
       "dependencies": [
         "GG-ISSUE-45",
         "GG-ISSUE-03"
@@ -263,13 +263,22 @@
       ],
       "evidence_links": [
         "../build-e/CHECKPOINT-20261210-S3-K1g.md",
-        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
+        "../build-e/s23-source/EVIDENCE.json"
       ],
       "previous_scope": {
         "en": "Camera detection recovered; CMIO still crashes. S2 GL r4 privately qualified, not built or installed.",
         "ro": "Detectare cameră recuperată; CMIO încă se închide. S2 GL r4 calificat privat, neconstruit și neinstalat."
       },
-      "previous_status": "IN_PROGRESS"
+      "previous_status": "IN_PROGRESS",
+      "before_s24": {
+        "scope": {
+          "en": "CMIO recovered within S3 physical acceptance window; K1g retest pending.",
+          "ro": "CMIO recuperat în fereastra acceptanței fizice S3; reverificare K1g restantă."
+        },
+        "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
+        "status": "RESOLVED_SCOPED"
+      }
     },
     {
       "id": "GG-ISSUE-07",
@@ -581,10 +590,10 @@
       "first_documented": "2026-11-20",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "GT650M: 80 seconds of Weather map without visible flicker; 0/59 temporal frame differences, external direct monitor stable, Intel zero conversions. Static Intel/NVIDIA comparison is not pixel-identical. No general discrete-GPU claim.",
-        "ro": "GT650M: 80 secunde de hartă Vremea fără pâlpâire vizibilă; 0/59 diferențe temporale între cadre, monitor extern direct stabil, Intel zero conversii. Comparația statică Intel/NVIDIA nu este identică pixel cu pixel. Fără generalizare la toate GPU-urile discrete."
+        "en": "Owner closed the flicker issue on this configuration.",
+        "ro": "Proprietarul a închis problema pâlpâirii pe această configurație."
       },
-      "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+      "evidence": "2026-12-20 · MBP9,1 S24 owner report",
       "dependencies": [
         "GG-ISSUE-14",
         "GG-ISSUE-15"
@@ -594,8 +603,17 @@
       ],
       "evidence_links": [
         "../build-e/CHECKPOINT-20261208-R4.md",
-        "../build-e/r4-source/README.md"
-      ]
+        "../build-e/r4-source/README.md",
+        "../build-e/s23-source/EVIDENCE.json"
+      ],
+      "before_s24": {
+        "scope": {
+          "en": "GT650M: 80 seconds of Weather map without visible flicker; 0/59 temporal frame differences, external direct monitor stable, Intel zero conversions. Static Intel/NVIDIA comparison is not pixel-identical. No general discrete-GPU claim.",
+          "ro": "GT650M: 80 secunde de hartă Vremea fără pâlpâire vizibilă; 0/59 diferențe temporale între cadre, monitor extern direct stabil, Intel zero conversii. Comparația statică Intel/NVIDIA nu este identică pixel cu pixel. Fără generalizare la toate GPU-urile discrete."
+        },
+        "evidence": "8 December 2026 — R4 physical checkpoint, executor receipts and Installer review",
+        "status": "RESOLVED_SCOPED"
+      }
     },
     {
       "id": "GG-ISSUE-18",
@@ -1799,13 +1817,14 @@
       "first_documented": "2026-12-08",
       "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Green camera indicator recovered in S3 reported scope.",
-        "ro": "Indicatorul verde al camerei recuperat în domeniul raportat S3."
+        "en": "Owner confirmed the camera indicator behavior.",
+        "ro": "Proprietarul a confirmat funcționarea indicatorului camerei."
       },
-      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
+      "evidence": "2026-12-20 · MBP9,1 S24 owner report",
       "evidence_links": [
         "../build-e/CHECKPOINT-20261210-S3-K1g.md",
-        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
+        "../build-e/s23-source/EVIDENCE.json"
       ],
       "dependencies": [
         "GG-ISSUE-45A"
@@ -1817,7 +1836,15 @@
       "previous_status": "IN_PROGRESS",
       "local_work_ids": [
         "GG-ISS-043"
-      ]
+      ],
+      "before_s24": {
+        "scope": {
+          "en": "Green camera indicator recovered in S3 reported scope.",
+          "ro": "Indicatorul verde al camerei recuperat în domeniul raportat S3."
+        },
+        "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
+        "status": "RESOLVED_SCOPED"
+      }
     },
     {
       "id": "GG-ISSUE-45D",
@@ -1996,13 +2023,14 @@
       },
       "first_documented": "2026-12-09",
       "scope": {
-        "en": "WallpaperAgent zero crashes in S3 window; Find My and broader service checks open.",
-        "ro": "Zero căderi WallpaperAgent în fereastra S3; Find My și verificări extinse deschise."
+        "en": "Find My residual accepted for observation. L17 changes mapped AOT admission. No general closure.",
+        "ro": "Problema reziduală Găsire rămâne sub observație. L17 schimbă admiterea AOT mapat. Închiderea generală rămâne deschisă."
       },
-      "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
+      "evidence": "2026-12-20 · MBP9,1 S24 owner report",
       "evidence_links": [
         "../build-e/CHECKPOINT-20261210-S3-K1g.md",
-        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
+        "../build-e/s23-source/EVIDENCE.json"
       ],
       "local_work_ids": [
         "GG-ISS-053"
@@ -2015,6 +2043,14 @@
       "previous_scope": {
         "en": "Guest Swift Concurrency failures remain, separate from wallpaper/camera recovery.",
         "ro": "Erorile guest Swift Concurrency rămân, distincte de recuperarea fundalului/camerei."
+      },
+      "before_s24": {
+        "scope": {
+          "en": "WallpaperAgent zero crashes in S3 window; Find My and broader service checks open.",
+          "ro": "Zero căderi WallpaperAgent în fereastra S3; Find My și verificări extinse deschise."
+        },
+        "evidence": "10 December 2026 — executor documents; archive audit pending, S3 scoped report",
+        "status": "PARTIAL"
       }
     },
     {
@@ -2102,10 +2138,10 @@
         "ro": "Fundal dinamic Vremea — metadată AIR amplification"
       },
       "first_documented": "2026-12-10",
-      "status": "OPEN",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "Owner observation 17:15: no dynamic background. Executor reports GeForce compiler rejection of air.amplification_id; compiler-path candidate not built. TEXVIEW 6/0 and ramp OK as reported, not acceptance.",
-        "ro": "Observație proprietar 17:15: fundal dinamic absent. Executantul raportează refuzul air.amplification_id în compilatorul GeForce; candidat pe traseul compilatorului neconstruit. TEXVIEW 6/0 și rampă OK raportate, nu acceptanță."
+        "en": "Owner confirmed the Weather dynamic background on this Mac.",
+        "ro": "Proprietarul a confirmat fundalul dinamic în Vremea pe acest Mac."
       },
       "dependencies": [
         "GG-ISSUE-27",
@@ -2114,11 +2150,20 @@
       "local_work_ids": [
         "GG-ISS-060"
       ],
-      "evidence": "10 December 2026 17:55 EET — A1 acceptance report, checked as received; no independent hardware test",
+      "evidence": "2026-12-20 · MBP9,1 S24 owner report",
       "evidence_links": [
         "../build-e/CHECKPOINT-20261210-S3-K1g.md",
-        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
-      ]
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
+        "../build-e/s23-source/EVIDENCE.json"
+      ],
+      "before_s24": {
+        "scope": {
+          "en": "Owner observation 17:15: no dynamic background. Executor reports GeForce compiler rejection of air.amplification_id; compiler-path candidate not built. TEXVIEW 6/0 and ramp OK as reported, not acceptance.",
+          "ro": "Observație proprietar 17:15: fundal dinamic absent. Executantul raportează refuzul air.amplification_id în compilatorul GeForce; candidat pe traseul compilatorului neconstruit. TEXVIEW 6/0 și rampă OK raportate, nu acceptanță."
+        },
+        "evidence": "10 December 2026 17:55 EET — A1 acceptance report, checked as received; no independent hardware test",
+        "status": "OPEN"
+      }
     },
     {
       "id": "GG-ISSUE-28A",
@@ -2128,10 +2173,10 @@
         "ro": "Miniatura precipitațiilor Vremea — K1g"
       },
       "first_documented": "2026-12-10",
-      "status": "APPLIED_UNVERIFIED",
+      "status": "RESOLVED_SCOPED",
       "scope": {
-        "en": "ASTC r2 installed in K1g; no feature-specific physical acceptance supplied in A1. Historical overview-map acceptance is distinct.",
-        "ro": "ASTC r2 instalat în K1g; A1 nu furnizează acceptanță fizică specifică. Acceptanța istorică a mini-hărții generale este distinctă."
+        "en": "Owner confirmed the precipitation preview on this Mac.",
+        "ro": "Proprietarul a confirmat miniatura precipitațiilor pe acest Mac."
       },
       "dependencies": [
         "GG-ISSUE-28",
@@ -2140,11 +2185,20 @@
       "local_work_ids": [
         "GG-ISS-061"
       ],
-      "evidence": "10 December 2026 17:55 EET — A1 acceptance report, checked as received; no independent hardware test",
+      "evidence": "2026-12-20 · MBP9,1 S24 owner report",
       "evidence_links": [
         "../build-e/CHECKPOINT-20261210-S3-K1g.md",
-        "../build-e/s3-k1g-source/INTAKE-AUDIT.json"
-      ]
+        "../build-e/s3-k1g-source/INTAKE-AUDIT.json",
+        "../build-e/s23-source/EVIDENCE.json"
+      ],
+      "before_s24": {
+        "scope": {
+          "en": "ASTC r2 installed in K1g; no feature-specific physical acceptance supplied in A1. Historical overview-map acceptance is distinct.",
+          "ro": "ASTC r2 instalat în K1g; A1 nu furnizează acceptanță fizică specifică. Acceptanța istorică a mini-hărții generale este distinctă."
+        },
+        "evidence": "10 December 2026 17:55 EET — A1 acceptance report, checked as received; no independent hardware test",
+        "status": "APPLIED_UNVERIFIED"
+      }
     }
   ],
   "local_checkpoint": {
@@ -2269,6 +2323,42 @@
         "GG-INST-ISS-027",
         "GG-INST-ISS-042"
       ]
+    },
+    "mbp91_s24": {
+      "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+      "current": "../build-e/s23-source/EVIDENCE.json",
+      "issues": 86,
+      "reported_active": 69,
+      "reported_candidates": 2,
+      "issue_deltas": {
+        "GG-ISS-028": "camera_owner_confirmed",
+        "GG-ISS-035": "flicker_closed_by_owner",
+        "GG-ISS-041": "temporary_directory_cleanup_open",
+        "GG-ISS-043": "camera_indicator_owner_confirmed",
+        "GG-ISS-047": "owner_controls_efi",
+        "GG-ISS-053": "residual_accepted_monitor_in_use",
+        "GG-ISS-055": "known_limit_patch_39_withdrawn",
+        "GG-ISS-060": "weather_owner_confirmed",
+        "GG-ISS-061": "weather_owner_confirmed",
+        "GG-ISS-062": "compatibility_method_observed_on_S23_and_S24_only",
+        "GG-ISS-066": "closed_by_owner_after_owner_EFI_change_no_independent_EFI_readback",
+        "GG-ISS-070": "monitoring_closed_by_owner",
+        "GG-ISS-072": "owner_controls_efi",
+        "GG-ISS-076": "new_measurement_pending",
+        "GG-ISS-077": "monitoring_closed_by_owner",
+        "GG-ISS-078": "unresolved_no_demonstrated_link_to_083",
+        "GG-ISS-080": "mapped_name_followup_deferred",
+        "GG-ISS-082": "command_line_only",
+        "GG-ISS-083": "settings_client_identity_open",
+        "GG-ISS-084": "S21_scoped_acceptance",
+        "GG-ISS-085": "system_wide_AMFI_disabled_review_open"
+      },
+      "notice": "Platform GG-ISS numbers and common GG-ISSUE numbers have separate namespaces."
     }
+  },
+  "previous_register_header": {
+    "checkpoint": "2026-12-10T17:55:00+02:00",
+    "reference": "Build E / S3 CC484768 accepted in reported scope; K1g 46BA8228 not accepted",
+    "evidence_level": "Executor-reported physical scope; original R1 source and receipts not directly ingested"
   }
 }

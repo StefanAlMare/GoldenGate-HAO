@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-20",
   "engine": "GG-I01/GG-I07",
   "status": "SOURCE_BUNDLES_NOT_INSTALLABLE",
   "automatic_activation": false,
@@ -22,7 +22,7 @@
       "id": "cpu/ivy-bridge-avx",
       "path": "cpu/ivy-bridge-avx/PACKAGE.json",
       "category": "cpu",
-      "source_state": "PARTIAL",
+      "source_state": "SOURCE_REPLAY_VERIFIED_BINARY_OPEN",
       "profiles": [
         "GG-APPLE-MBP91"
       ]
@@ -95,7 +95,7 @@
       "id": "network/broadcom-wifi",
       "path": "network/broadcom-wifi/PACKAGE.json",
       "category": "wifi",
-      "source_state": "OWNER_WITHHELD_OUTCOME_ONLY",
+      "source_state": "MBP91_HELPER_EXACT_CORE2_IMPLEMENTATION_WITHHELD",
       "profiles": [
         "GG-APPLE-MBP91",
         "GG-PC-P5Q-Q9300-GTX780Ti"
@@ -203,5 +203,6 @@
     "missing_profile_dependencies": 0,
     "all_source_refs_present": true,
     "reference_check_note": "68 source-reference paths exist in the reconciled tree; two new immutable source/evidence references added. Existing historical Git SHA provenance retained, not a claim of independent rebuild. Module/platform graph unchanged."
-  }
+  },
+  "mbp91_s24_base": "8edaba7a9b511327e43ab2a2ffdce5a8f74fb7e3"
 }
