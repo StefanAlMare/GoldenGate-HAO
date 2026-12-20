@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "596d08a98fe5fcdda1512d7674e7e47050a7e3bd",
+  "observed_default_head_at_preparation": "fc3331b28c40ca2eebc90f37e4c8d38eee085308",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -455,7 +455,25 @@
           "base_commit": "596d08a98fe5fcdda1512d7674e7e47050a7e3bd",
           "receipt": "receipts/GG-INSTALLER-E2-20261220-R1.json",
           "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
-          "scope": "Installer E2 only. Independent review and editorial reconciliation pending. All originals HOLD."
+          "scope": "Installer E2 only. The source replay and recorded VM limits have been reviewed. Device use is blocked by GG-INST-ISS-118. EN/RO homepage approval pending.",
+          "candidate_commit": "fc3331b28c40ca2eebc90f37e4c8d38eee085308",
+          "candidate_tree": "4fb57ab744e849e5dbf4ea0b82138a57f0f722b6",
+          "independent_audit": {
+            "reviewer": "CHIEF_ARCHITECT",
+            "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+            "verification_reference": "receipts/GG-INSTALLER-E2-20261220-R1-AUDIT.json",
+            "source_closure": "PARTIAL",
+            "scope": "Publication integrity, source reconstruction and reversal, validation records and cleanup safety. No deployment clearance."
+          },
+          "visual_publication": {
+            "publisher": "CHIEF_ARCHITECT",
+            "status": "PENDING_OWNER_APPROVAL",
+            "graphics_changed": false
+          },
+          "incremental_retention": {
+            "change": "NONE",
+            "originals": "HOLD"
+          }
         }
       ]
     }

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "publication_id": "GG-PUBLICATION-CONSOLIDATED-20261215-R1",
+  "increment": "GG-INSTALLER-E2-20261220-R1",
+  "date": "2026-12-20",
+  "reviewer": "CHIEF_ARCHITECT",
+  "technical_publisher": "CURRENT_GOLDEN",
+  "default_branch": "golden-gate/mbp91-stage-1",
+  "technical_review": {
+    "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+    "decision": {
+      "en": "The source publication and its stated limits are verified. The installer remains on hold for device use.",
+      "ro": "Am verificat publicarea surselor și limitele declarate. Probele pe dispozitive rămân oprite."
+    },
+    "receipt": "receipts/GG-INSTALLER-E2-20261220-R1.json",
+    "receipt_sha256": "3622248062e722d66df759c735d6745cf8cac5089cc9d97be198f0ba230f71ec",
+    "base_commit": "596d08a98fe5fcdda1512d7674e7e47050a7e3bd",
+    "verified_commit": "fc3331b28c40ca2eebc90f37e4c8d38eee085308",
+    "verified_tree": "4fb57ab744e849e5dbf4ea0b82138a57f0f722b6",
+    "changes": {
+      "added": 12,
+      "modified": 21,
+      "deleted": 0,
+      "logical_byte_delta": 1040076
+    },
+    "checks": {
+      "git": "Matched both recursive GitHub trees to the corresponding Git objects by path, mode, kind and identity. The direct parent has 3775 files and the technical commit has 3787. Git fsck and the trusted base gate passed. No protected files changed.",
+      "readback": "All 33 changed files matched GitHub byte for byte. Verified all 32 receipt entries and the separate receipt digest. Eleven EN/RO document pairs. The six command blocks in both build guides are identical.",
+      "intake": "Four authorized input identities matched the source listing. Recalculated SHA-256 for 175 retained members and CRC for 176 including the manifest. No full archive transfer or rehash by the reviewer.",
+      "source": {
+        "method": "Independent in-memory application of patch hunks to the pinned HAO tree, verifying blob identities, modes and recursive tree hashes. Compared the 168 results with the linked export commit chain, ORDER.json and the retained commit map.",
+        "original": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+        "original_tree": "0933c16d8d12fea59da67b2afe56c21c2c76a037",
+        "r41_tree": "95f9126922ea8f8eac63269449c82ca0bc9998eb",
+        "export_commit": "03f5ec985e99dc3145ee04d7a8ca400b6fb36f0d",
+        "export_tree": "6b5ce6ebd9c278f2943f8cfd03959a87e0a913b9",
+        "ordered_export_steps": 168,
+        "workspace_comparison": "The reported workspace trees differ from the export at positions 6 through 77 inclusive. Final trees agree. The workspace history was not built again.",
+        "public_source_tree": "ea43e597eaa0cc6b300e3aac1e413889e11f2b60",
+        "public_patch_sha256": "63f7299b6df5b1ffa43c5033dd9f5d026b5128675828c7a8470f48366f7a27d8",
+        "public_path_changes_without_rename_detection": 243,
+        "export_exclusions": {
+          "absent_in_public": 31,
+          "retained_r41_version": 18,
+          "other_reviewed_substitutions": 15
+        },
+        "reverse": "Reversing the public delta returned the R4.1 tree. Reversing R4.1 messages 4, 3, 2 and 1 restored the original HAO tree, including modes and submodule identities."
+      },
+      "registers": "All 14 listed installer issue states agree with the evidence. Checked patch order and source closure. No active platform change.",
+      "producer_records": "Verified the retained test records for all 57 selected Go tests in nine packages per tree, four license tests, 15 comparison tests and ten in-memory HTTP tests. Verified all four preserved Darwin executable digests across both trees. No new builds or Go test runs by the reviewer.",
+      "external_inputs": "Verified three OCLP constants blobs and the corresponding Universal-Binaries.dmg release metadata for PSP 2.0.9, 2.0.10 and 2.0.5. The HAO integration notes describe fd83bda09 as a derivative of e2107e05 with target.patch. The original pair used by the virtual trial remains unverified."
+    }
+  },
+  "functional_scope": {
+    "reported_vm": "E7 run-13, local unsigned alpha.914 only. Generic target, 26B131, whole empty virtual disk. Separate OpenCore required. Setup stalled and a manual restart led to the desktop. Stock disk Recovery reinstalls Tahoe.",
+    "app_source_position": 165,
+    "cut_position": 167,
+    "post_trial_progress_position": 168,
+    "source_closure_complete": false,
+    "deployable": false,
+    "automatic_activation": false,
+    "physical": "NOT_EXECUTED",
+    "limits": "No new image, boot, mount, unmount or physical qualification. No qualification transfer to the public tree, later builds, platform profiles, partition, shared container, update, upgrade, OTA or independent Golden recovery."
+  },
+  "safety": {
+    "id": "GG-INST-ISS-118",
+    "status": "HOLD_DEVICE_OPERATIONS",
+    "test": "../../installer/e2-source/tests/ownership_test.go",
+    "scratch_go_blob": "52c32522fe17b8ec11c4d5cac6649b17bcbf9791",
+    "confirmed": "Both retained negative scenarios fail on both trees. A substituted mount prompted simulated unmount and detach requests. The failed initial identity check also prompted a detach request. The source and test logs agree.",
+    "review": "RAMWith registers cleanup before checking the attachment. Space.Close accepts any nonempty mount device and retries against stored names. TestARAMDiskThatCannotBeMadeIsARefusal expects detach even on an image mismatch. Preserve the negative control and reconcile that expectation.",
+    "additional_review": "Check Recovery and AOT callers, including retries, forced fallback and incomplete attachments. These are source review findings, not new device incidents. The cause of the earlier physical incident is not attributed to this code.",
+    "acceptance": "Require live ownership for each operation and retry, zero unauthorized requests on ambiguity, normal cleanup of an unchanged owned image and explicit handling of retained resources."
+  },
+  "repository_audit": {
+    "tool": "golden-gate/source-closure/audit_repository.py",
+    "before": 52,
+    "after_technical": 52,
+    "identical_rows": true,
+    "fragment_flags": 30,
+    "unresolved_relative_links": 10,
+    "checksum_mismatches": 12,
+    "new_findings": 0
+  },
+  "open_limits": [
+    "Mandatory consumption of the approved hardware plan, profile qualification and dynamic KC and shared-cache production.",
+    "Native HTTP transport and the historical signature, kit and store-dependent region checks remain open."
+  ],
+  "retention": {
+    "change": "No retention changes",
+    "archive": "Preserve verified inputs at source and the restore procedure in the E2 build guides.",
+    "hold": "Keep the originals, toolchains, artifacts, prior references and recovery materials. Any release requires verified recovery, dependency review and separate owner authorization.",
+    "delete_candidates": [],
+    "deleted_bytes": 0,
+    "private_inventory_modified": false
+  },
+  "next_action": "Reconcile GG-INST-ISS-118 using isolated tests in the existing installer workstream. Preserve the virtual trial as separate evidence.",
+  "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+  "visual_publication": {
+    "status": "PENDING_OWNER_APPROVAL",
+    "homepage_files_modified": false,
+    "graphics_changed": false
+  },
+  "recording": {
+    "base_commit": "fc3331b28c40ca2eebc90f37e4c8d38eee085308",
+    "changed_paths": [
+      "golden-gate/governance/PUBLICATION-STATE.json",
+      "golden-gate/governance/receipts/GG-INSTALLER-E2-20261220-R1-AUDIT.json"
+    ],
+    "ledger_git_blob": "1088a04be1a87869c527c7fdacac2b11fea2cea0",
+    "ledger_sha256": "91dc88c6c452bfd4a53bb13c97b7bd5980ad096075be66746f0d370e32e149e4",
+    "ledger_logical_delta_bytes": 919,
+    "identity_rule": "The recording commit and receipt identity are available in Git history."
+  }
+}
