@@ -95,21 +95,98 @@
     "private_inventory_modified": false
   },
   "next_action": "Reconcile GG-INST-ISS-118 using isolated tests in the existing installer workstream. Preserve the virtual trial as separate evidence.",
-  "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+  "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
   "visual_publication": {
-    "status": "PENDING_OWNER_APPROVAL",
-    "homepage_files_modified": false,
-    "graphics_changed": false
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "PUBLISHED_VERIFIED",
+    "base_commit": "f13149f01f655a925ec52e3836716cf76bcfca52",
+    "candidate_commit": "99711d0037362239f759b9fefc18530468a5a654",
+    "candidate_tree": "d20fc3dfc1859932871766cde6b1e5dcd190e0ef",
+    "result_default_head": "99711d0037362239f759b9fefc18530468a5a654",
+    "approval_reference": "Owner approval in the project conversation on 2026-12-20 for the exact bilingual Installer E2 homepage R2, after the independent technical audit.",
+    "paths": [
+      {
+        "path": "README.md",
+        "before": [
+          "100644",
+          "blob",
+          "7320e8a01b853d1748237ed94da551e641cebe84"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "d2169fdecc63eae431bc832dc24f1d9fa2795c51"
+        ],
+        "after_sha256": "e6271838bc8b8d3b154bffd607bb76ca8cd5ae4b6deb318a5acd9438b4a8ba37",
+        "after_bytes": 123225
+      },
+      {
+        "path": "README.ro.md",
+        "before": [
+          "100644",
+          "blob",
+          "ba7112ac6c5707f812f3da789cba980a9ca9be3b"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "45556e3681c1754f61c54ee8f457378a39f6e324"
+        ],
+        "after_sha256": "cd1f6f7cd8594c768246e98d6adb7b06b311de76c2ce047df38207c7e3e405a4",
+        "after_bytes": 128804
+      }
+    ],
+    "hero_blobs": {
+      "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+      "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+    },
+    "homepage_files_modified": true,
+    "graphics_changed": false,
+    "logical_git_blob_delta": 18268,
+    "verification": {
+      "before": "PASS",
+      "after": "PASS",
+      "method": "Ran the trusted base check_publication.py with a read-only GitHub data adapter. Verified the parent, merge base, complete recursive tree hashes and the exact two-file grant. Fast-forward only. Both default-branch files matched the approved bytes.",
+      "parity": {
+        "cards_per_language": 197,
+        "installer_cards_added_per_language": 16,
+        "unchanged_hardware_cards_per_language": {
+          "macbook_pro": 86,
+          "core_2": 95
+        },
+        "internal_link_occurrences_per_language": 587,
+        "local_anchors_per_language": 23,
+        "links": "All repository paths and local anchor targets resolved. Both languages link directly to the installer, development and guides. The four installer tables show the same status sequence."
+      },
+      "rendered_review": {
+        "environment": "GitHub repository view in English and file preview in Romanian. Compared both with their previous layouts at the same viewport widths.",
+        "desktop_viewport_px": 1280,
+        "desktop_content_width_px": {
+          "en": 838,
+          "ro": 861
+        },
+        "mobile_viewport_px": 390,
+        "mobile_content_width_px": 324,
+        "mobile_outer_margin_each_side_px": 33,
+        "result": "Both banners, outer edges and equal columns are unchanged. Tested the installer and development links in each language. The device warning precedes the first four cards. No article overflow. All four new tables fit at both widths. Two older MacBook Pro tables and two contributor tables retain their internal scrolling on narrow screens."
+      },
+      "repository_audit": {
+        "after_visual": 52,
+        "identical_rows": true,
+        "new_findings": 0,
+        "note": "The 30 fragment flags refer to GitHub-prefixed targets present in the rendered pages. Ten historical relative links and twelve historical checksum discrepancies remain."
+      }
+    }
   },
   "recording": {
-    "base_commit": "fc3331b28c40ca2eebc90f37e4c8d38eee085308",
+    "base_commit": "99711d0037362239f759b9fefc18530468a5a654",
     "changed_paths": [
       "golden-gate/governance/PUBLICATION-STATE.json",
       "golden-gate/governance/receipts/GG-INSTALLER-E2-20261220-R1-AUDIT.json"
     ],
-    "ledger_git_blob": "1088a04be1a87869c527c7fdacac2b11fea2cea0",
-    "ledger_sha256": "91dc88c6c452bfd4a53bb13c97b7bd5980ad096075be66746f0d370e32e149e4",
-    "ledger_logical_delta_bytes": 919,
+    "ledger_git_blob": "d3d2f1660fabe69f97a7d86acc6ad2514383dad1",
+    "ledger_sha256": "b36d04ff96d85a130bc13310f113a4e6b6b0a9aabcfaac39b4474b1682814804",
+    "ledger_logical_delta_bytes": 449,
     "identity_rule": "The recording commit and receipt identity are available in Git history."
   }
 }
