@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "8edaba7a9b511327e43ab2a2ffdce5a8f74fb7e3",
+  "observed_default_head_at_preparation": "0ffdade82c5e05b1909902363fca476458223c64",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -408,15 +408,47 @@
           "id": "GG-CURRENT-GOLDEN-REACTIVATION-R2",
           "base_commit": "5ff9596d391c1b7b4d9484f0caa13fee8ed37573",
           "receipt": "receipts/GG-CURRENT-GOLDEN-REACTIVATION-R2.json",
-          "status": "PUBLISHED_PENDING_AUDIT",
-          "scope": "Ledger reconciliation and scoped source replay. The Chief Architect retains independent acceptance and closure."
+          "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+          "scope": "Ledger reconciliation and scoped source replay. The Chief Architect retains independent acceptance and closure.",
+          "candidate_commit": "8edaba7a9b511327e43ab2a2ffdce5a8f74fb7e3",
+          "candidate_tree": "4d6c3432e831f776afc3c74d8c9e745fc068dba7",
+          "independent_audit": {
+            "reviewer": "CHIEF_ARCHITECT",
+            "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+            "verification_reference": "receipts/GG-MBP91-S20-S24-R3-AUDIT.json",
+            "source_closure": "PARTIAL",
+            "scope": "Ledger, technical receipt and pinned source identities. Runtime and platform replays remain publisher evidence."
+          }
         },
         {
           "id": "GG-MBP91-S20-S24-R3",
           "base_commit": "8edaba7a9b511327e43ab2a2ffdce5a8f74fb7e3",
           "receipt": "receipts/GG-MBP91-S20-S24-R3.json",
-          "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
-          "scope": "MBP9,1 S20–S24. Owner accepted S24. Independent audit and editorial work pending."
+          "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+          "scope": "MBP9,1 S20–S24. Owner accepted S24 on internal SATA. Source and documentary audit complete within the recorded scope. EN/RO homepages published and verified.",
+          "candidate_commit": "ac20ba3749fae15c189e313437fb4c707b774ec6",
+          "candidate_tree": "8bcd0667538ddb936b0510d08da0ef5cee6b7d99",
+          "independent_audit": {
+            "reviewer": "CHIEF_ARCHITECT",
+            "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+            "verification_reference": "receipts/GG-MBP91-S20-S24-R3-AUDIT.json",
+            "source_closure": "PARTIAL",
+            "scope": "Publication integrity, evidence, source reconstruction and reversal. Binary reproduction and physical recovery remain open."
+          },
+          "visual_publication": {
+            "publisher": "CHIEF_ARCHITECT",
+            "status": "PUBLISHED_VERIFIED",
+            "base_commit": "ac20ba3749fae15c189e313437fb4c707b774ec6",
+            "candidate_commit": "0ffdade82c5e05b1909902363fca476458223c64",
+            "candidate_tree": "e58abe626c484786ceac83d17dba565873ca3ad9",
+            "verification_reference": "receipts/GG-MBP91-S20-S24-R3-AUDIT.json",
+            "issue_cards_per_language": 181,
+            "graphics_changed": false
+          },
+          "incremental_retention": {
+            "change": "NONE",
+            "originals": "HOLD"
+          }
         }
       ]
     }

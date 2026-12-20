@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "publication_id": "GG-PUBLICATION-CONSOLIDATED-20261215-R1",
+  "increment": "GG-MBP91-S20-S24-R3",
+  "date": "2026-12-20",
+  "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+  "reviewer": "CHIEF_ARCHITECT",
+  "technical_publisher": "CURRENT_GOLDEN",
+  "default_branch": "golden-gate/mbp91-stage-1",
+  "decision": {
+    "en": "The S24 publication is accepted for the documented source and evidence checks. Both approved homepages are live. Full binary reproduction, physical recovery and the parent publication remain open.",
+    "ro": "Publicarea S24 este acceptată în limitele verificărilor de surse și dovezi. Ambele versiuni aprobate ale primei pagini sunt publice. Reproducerea integrală a binarelor, revenirea fizică și închiderea lotului părinte rămân deschise."
+  },
+  "technical_review": {
+    "receipt": "receipts/GG-MBP91-S20-S24-R3.json",
+    "receipt_sha256": "29bc0f454ba0f480228f192f61534f5c78f85818180108512aa6c1b7fec2eb5c",
+    "base_commit": "8edaba7a9b511327e43ab2a2ffdce5a8f74fb7e3",
+    "verified_commit": "ac20ba3749fae15c189e313437fb4c707b774ec6",
+    "verified_tree": "8bcd0667538ddb936b0510d08da0ef5cee6b7d99",
+    "changes": {
+      "added": 43,
+      "modified": 35,
+      "deleted": 0,
+      "logical_byte_delta": 750144
+    },
+    "checks": {
+      "gate_from_base": "PASS",
+      "tree": "3774 tracked files matched the public GitHub tree by path, mode and blob identity.",
+      "changed_files": "78 Git objects verified, including all 77 receipt entries with lengths and SHA-256. The receipt itself is hashed separately.",
+      "source_build_evidence": [
+        "golden-gate/build-e/s23-source/README.md",
+        "golden-gate/build-e/s23-source/README.ro.md",
+        "golden-gate/build-e/s23-source/BUILD.md",
+        "golden-gate/build-e/s23-source/BUILD.ro.md",
+        "golden-gate/build-e/s23-source/EVIDENCE.json",
+        "golden-gate/build-e/s23-source/SOURCES.json",
+        "golden-gate/build-e/s23-source/REPLAY.json",
+        "golden-gate/build-e/s23-source/REGISTRY.json"
+      ],
+      "handover": {
+        "archive_bytes": 394999,
+        "archive_sha256": "5135f9f5a49c6dd9b1584732626b1dcbb8e85de1bb5fac0f9aba8167a1947ece",
+        "scope": "Archive identity from the at-source listing. Rechecked selected members using retained inputs and at-source reads. No independent full ZIP rehash.",
+        "sha256_entries": 38,
+        "crc_including_manifest": 39
+      },
+      "source": {
+        "prior_s19": 61,
+        "additional_pins": 25,
+        "active_records": 69,
+        "checks": "Source references and input digests matched. Recipe 34 r1 retained. 34 r3, 38 r4 and 39 excluded from the active chain.",
+        "source_trees": {
+          "L13": "6a73b9990af64a3010359f784219ab516498dce8bb642ac24fa71bd175f833fd",
+          "L16": "ae12fea500a85ae20f878c002b1ba50e0ec0a859292042faac0d698a8014886c",
+          "L17": "b7500a0ab5fc02b26ba3263ebdec1cbb26296537bb3a617d2367a527bde47257"
+        },
+        "forward": "L13 + 38 r5 → L16, then 30 r1 → L17. Exact contexts with a unique line offset for the final hunk.",
+        "reverse": "Verified both source deltas in reverse. The L13 digest accounts separately for the four empty test paths in REPLAY.json.",
+        "identity": "r5i → r5j → r5k source digests matched."
+      },
+      "evidence": {
+        "issue_deltas": 21,
+        "reported_file_rows": 32,
+        "aot_manifest_entries": 2875,
+        "scope": "Compared chronology, facts, rollback, registry, file records, AOT manifest and pairings with the handover. No device cache read."
+      },
+      "binaries": "Rehashed retained x86_64 Wi-Fi helper and local r5k output. Wi-Fi helper matched. r5k differed from the reported device build. A separate SDK 26.5 declaration probe confirmed missing O_CLOFORK and _dyld_get_dlopen_image_header. No new full build, synthetic suite or hardware test."
+    },
+    "previous_increment": {
+      "increment": "GG-CURRENT-GOLDEN-REACTIVATION-R2",
+      "receipt": "receipts/GG-CURRENT-GOLDEN-REACTIVATION-R2.json",
+      "receipt_sha256": "57d212ff4a00da12ab21fbb983c4874fb8c341b398d7bf0a15a5abad253369f3",
+      "base_commit": "5ff9596d391c1b7b4d9484f0caa13fee8ed37573",
+      "verified_commit": "8edaba7a9b511327e43ab2a2ffdce5a8f74fb7e3",
+      "verified_tree": "4d6c3432e831f776afc3c74d8c9e745fc068dba7",
+      "changes": {
+        "added": 1,
+        "modified": 14,
+        "deleted": 0,
+        "logical_byte_delta": 21304
+      },
+      "gate_from_base": "PASS",
+      "scope": "Verified receipt paths, all 14 listed hashes and pinned public source identities for S19, Core 2 R11 and installer R4.1. The earlier Core 2 and installer replays remain publisher evidence.",
+      "public_sha256": {
+        "s19": 61,
+        "core2_r11": 22,
+        "installer_r4_1": 8
+      }
+    }
+  },
+  "reported_device": {
+    "model": "MacBookPro9,1",
+    "build": "26B131",
+    "medium": "internal SATA",
+    "accepted_by_owner": "S24",
+    "previous": "S23",
+    "post_boot": {
+      "pass": 17,
+      "fail": 0,
+      "not_verified": 0
+    },
+    "integrity": {
+      "pass": 39,
+      "mismatch_or_missing": 0,
+      "not_verified": 17
+    },
+    "notes": "The owner confirmed shutdown (GG-ISS-066). Apple-signed symptomsd restored. CoreWiFi remains modified. GG-ISS-053 under observation. GG-ISS-085 open with system-wide AMFI disabled on the test host. No EFI read or write."
+  },
+  "visual_publication": {
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "PUBLISHED_VERIFIED",
+    "base_commit": "ac20ba3749fae15c189e313437fb4c707b774ec6",
+    "candidate_commit": "0ffdade82c5e05b1909902363fca476458223c64",
+    "candidate_tree": "e58abe626c484786ceac83d17dba565873ca3ad9",
+    "result_default_head": "0ffdade82c5e05b1909902363fca476458223c64",
+    "approval_reference": "Owner approval in the project conversation on 2026-12-20 for the exact S24 EN and RO versions, conditional on preserving the existing page structure and margins.",
+    "paths": [
+      {
+        "path": "README.md",
+        "before": [
+          "100644",
+          "blob",
+          "49e667495cdd2c5676f902642e34badc907a398d"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "7320e8a01b853d1748237ed94da551e641cebe84"
+        ],
+        "after_sha256": "fdb41d01a83b33dfbc7ba806941c116b303063cb667f38af629b8463a5595454",
+        "after_bytes": 114241
+      },
+      {
+        "path": "README.ro.md",
+        "before": [
+          "100644",
+          "blob",
+          "6cce496fadccbf6eab92b6afc7256af8416563e9"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "ba7112ac6c5707f812f3da789cba980a9ca9be3b"
+        ],
+        "after_sha256": "2c3e168ed16f097af785544ba8a8972f4390a23de3585143e920fb0f354377dd",
+        "after_bytes": 119520
+      }
+    ],
+    "hero_blobs": {
+      "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+      "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+    },
+    "graphics_changed": false,
+    "logical_git_blob_delta": 4302,
+    "verification": {
+      "before": "PASS",
+      "after": "PASS",
+      "method": "Trusted check_publication.py with a read-only GitHub data adapter. Verified full Git tree hashes, Compare API merge base and parent, exact grant, both blobs and default branch readback. Fast-forward only.",
+      "parity": {
+        "cards_per_language": 181,
+        "updated_per_language": 17,
+        "added": [
+          "mbp-084",
+          "mbp-085"
+        ],
+        "internal_link_occurrences_per_language": 550,
+        "local_anchors_per_language": 20
+      },
+      "rendered_review": {
+        "environment": "Public GitHub, English repository view and Romanian file view. Compared each with its pre-update view at identical viewport widths.",
+        "unchanged": "Both hero images and first references, 16 headings, 19 tables, 9 expandable groups, order, outer edges and two-column layout. One row added to each of the MacBook Pro timeline and latest issue group.",
+        "desktop_viewport_px": 1280,
+        "desktop_content_width_px": {
+          "en": 838,
+          "ro": 861
+        },
+        "mobile_viewport_px": 390,
+        "mobile_content_width_px": 324,
+        "mobile_outer_margin_each_side_px": 33,
+        "result": "No article overflow. On narrow screens the two historical MacBook Pro groups 001–024 and 025–048 retain internal horizontal scrolling. The recent group and timeline fit. Both links to 085 opened the closed group and reached the card."
+      }
+    }
+  },
+  "repository_audit": {
+    "tool": "golden-gate/source-closure/audit_repository.py",
+    "raw_findings_before": 52,
+    "raw_findings_after": 52,
+    "github_anchor_flags": 30,
+    "anchor_review": "All 30 have matching targets under GitHub's user-content prefix. The two flags for 070 were replaced by flags for 085. The destination was tested in both languages.",
+    "unchanged_historical_findings": {
+      "relative_links": 10,
+      "checksum_mismatches": 12
+    },
+    "new_unresolved_items": 0,
+    "follow_up": "Current Golden should reconcile S14 BUILD.md and BUILD.ro.md with INTAKE.json. The two listed historical L10 and AVC artifacts are absent from this tree. Preserve historical manifests and check provenance and redistribution before any correction."
+  },
+  "open_limits": [
+    "L17 full build and r5k binary identity",
+    "Wi-Fi load order",
+    "17 unread Preboot entries and Cryptex S4 identity",
+    "Physical clean installation, autonomous USB, update, upgrade and rollback",
+    "Operational security on the reported host"
+  ],
+  "retention": {
+    "change": "No retention changes",
+    "keep_on_ssd": "Active system, toolchain and recovery inputs in place.",
+    "archive": "R3 remains at source. Verify archive and member digests before restoration and replay.",
+    "hold": "Keep originals and recovery materials until independent recovery and dependency checks and separate release approval.",
+    "delete_candidates": [],
+    "deleted_bytes": 0,
+    "inventory_modified": false
+  },
+  "recording": {
+    "base_commit": "0ffdade82c5e05b1909902363fca476458223c64",
+    "changed_paths": [
+      "golden-gate/governance/PUBLICATION-STATE.json",
+      "golden-gate/governance/receipts/GG-MBP91-S20-S24-R3-AUDIT.json"
+    ],
+    "ledger_git_blob": "5874c5597d9e959997dbfbe007fdd0646ad54c78",
+    "ledger_sha256": "e6dc96d0e4c64fa3e2490044970778c21ad86b3582c2636431ae7d56a42afc66",
+    "ledger_logical_delta_bytes": 1835,
+    "identity_rule": "The recording commit and this receipt's identity and length are available in Git history."
+  },
+  "next_action": "Identify the original toolchain for L17 and r5k and reconcile the 17 Preboot entries using authorized evidence. Preserve the accepted S24 reference."
+}
