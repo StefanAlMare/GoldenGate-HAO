@@ -20,7 +20,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 
 [USB installer](#installer) · [Mac and Hackintosh development](#development) · [Guides and sources](#construieste)
 
-**20 December 2026** · Golden 27.2.1 (26B131). Results come from several stages. Each test covers the task and computer described.
+**21 December 2026** · Golden 27.2.1 (26B131). Results come from several stages. Each test covers the task and computer described.
 
 🟢 Confirmed in the test · 🟡 Under review · 🔴 Unresolved · 🔵 Source or separate test · ⚪ Historical or deferred
 
@@ -100,12 +100,12 @@ We moved the MacBook Pro system to its internal drive. On the Hackintosh, Golden
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>15-inch MacBook Pro from 2012</strong><br/><sub>Apple · Intel HD 4000 · GeForce GT 650M</sub><br/><br/><strong>Video calls and file transfers</strong><br/>Both callers could see and hear each other in FaceTime. We sent and received files with AirDrop. Incoming calls still take time to appear.<br/><br/><a href="#mbp">Explore MacBook Pro tests →</a></td>
+<td width="50%" valign="top"><strong>15-inch MacBook Pro from 2012</strong><br/><sub>Apple · Intel HD 4000 · GeForce GT 650M</sub><br/><br/><strong>Investigation complete</strong><br/>69 active patches on the system running from the internal SATA drive.<br/><br/><a href="#mbp">Explore the patches →</a></td>
 <td width="50%" valign="top"><strong>Core 2 Quad Q9300</strong><br/><sub>Hackintosh · ASUS P5Q · GeForce GTX 780 Ti</sub><br/><br/><strong>Wi-Fi, maps and Windows drives</strong><br/>Wi-Fi worked. The small map in Weather updated. We read and wrote files on the Windows drive we tested. AirDrop reception still needs testing.<br/><br/><a href="#core">Explore Core 2 tests →</a></td>
 </tr>
 </table>
 
-[Guides and sources](#construieste) · [What’s left on MacBook Pro](#mbp-next) · [What’s left on Core 2](#core-next)
+[Guides and sources](#construieste) · [Next MacBook Pro test](#mbp-next) · [What’s left on Core 2](#core-next)
 
 ---
 
@@ -113,292 +113,180 @@ We moved the MacBook Pro system to its internal drive. On the Hackintosh, Golden
 <a name="mbp"></a>
 
 
-## 2012 MacBook Pro
+## 15-inch MacBook Pro (2012) · Investigation complete
 
-**MacBookPro9,1 · Intel HD 4000 · NVIDIA GeForce GT 650M · GMUX**
+**MacBookPro9,1 · macOS Golden 27.2.1 (26B131) · HAO L18 (e0422273) · OCLP 3.0.0 (b36abba) · PSP 2.0.9**
 
-**Graphics and apps.** We tested accelerated graphics on both graphics processors. We worked with files in Finder and saw maps and animated backgrounds in Weather.
+### 69 active patches
 
-**Calls and files.** The MacBook appeared once in AirDrop and transferred files both ways. FaceTime video and audio worked, but the incoming call took 15 seconds to appear in the 13 December test. A mobile call took 30.2 seconds.
-
-**Development.** Xcode opens directly and uses its own build service. We built and ran a Swift program. We can select the tools in Terminal. Xcode still rejects the same change in its settings window.
-
-**The MacBook Pro boots from its internal SATA drive.** We moved the existing installation and checked how it behaved after a restart. All 17 S24 checks passed. The original Apple-signed `symptomsd` network service is running again. The owner also confirmed that the Mac shuts down normally.
-
-**Test limits.** CoreWiFi remains modified. AMFI was disabled across the entire test Mac. This configuration is experimental. A clean install and a return to the previous version on this Mac still need testing.
-
-[Hardware profile](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [Results](golden-gate/build-e/s23-source/README.md) · [Build and recovery](golden-gate/build-e/s23-source/BUILD.md) · [Tests and limits](golden-gate/build-e/s23-source/EVIDENCE.json) · [Recipe register](golden-gate/build-e/s23-source/REGISTRY.json) · [Calls and AirDrop](golden-gate/build-e/s14-source/STATUS.md)
-
-### Development timeline
-
-<table>
-<tr>
-<td width="50%" valign="top"><sub>18–20.11.2026 · Build A</sub><br/><strong>First startup</strong><br/>We completed setup and reached the desktop on the MacBook Pro.<br/><br/><a href="golden-gate/ISTORIC-A-B.en.md">Timeline and evidence</a></td>
-<td width="50%" valign="top"><sub>18–20.11.2026 · Build B</sub><br/><strong>Windows, icons and battery</strong><br/>We tested Finder, the Dock, the battery and both graphics processors.<br/><br/><a href="golden-gate/REGISTRU-TEHNIC-B.en.md">Timeline and evidence</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><sub>21–25.11.2026 · Build C</sub><br/><strong>Apps and developer tools</strong><br/>We tested Xcode, MacPorts and the full-size Weather map.<br/><br/><a href="golden-gate/build-c/README.md">Timeline and evidence</a></td>
-<td width="50%" valign="top"><sub>30.11–01.12.2026 · Build D</sub><br/><strong>Graphics on the NVIDIA card</strong><br/>We explored how an older graphics card could display newer effects.<br/><br/><a href="golden-gate/build-e/CHRONOLOGY.md">Timeline and evidence</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><sub>02–10.12.2026 · Build E · E0–S4</sub><br/><strong>Icons return</strong><br/>We restored icons and Control Center after a clean installation.<br/><br/><a href="golden-gate/build-e/CHRONOLOGY.md">Timeline and evidence</a></td>
-<td width="50%" valign="top"><sub>11–12.12.2026 · S5–S11</sub><br/><strong>Desktop after restart</strong><br/>S10 passed 68 tests. In S11 we checked the live log again after restarting.<br/><br/><a href="golden-gate/build-e/s11-source/STATUS.md">Timeline and evidence</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><sub>13.12.2026 · S12</sub><br/><strong>AirDrop both ways</strong><br/>We removed the duplicate device and tested sending and receiving files.<br/><br/><a href="golden-gate/build-e/s14-source/STATUS.md">Timeline and evidence</a></td>
-<td width="50%" valign="top"><sub>13.12.2026 · S13–S14</sub><br/><strong>Video and audio calls</strong><br/>After an unsuccessful S13 test, calls worked in S14. The delay remained.<br/><br/><a href="golden-gate/build-e/s14-source/STATUS.md">Timeline and evidence</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><sub>15.12.2026 · S17–S18</sub><br/><strong>Preparing apps</strong><br/>S17 passed 38 tests and S18 passed 44. Each copy of VoiceOver Utility can use its own prepared data.<br/><br/><a href="golden-gate/build-e/s19-source/STATUS.md">Results and limits</a></td>
-<td width="50%" valign="top"><sub>15.12.2026 · S19 · Xcode</sub><br/><strong>Xcode and a Swift program</strong><br/>All 52 S19 checks passed, along with 18 Xcode startup checks and 22 checks for tool selection in Terminal.<br/><br/><a href="golden-gate/build-e/s19-source/STATUS.md">Results and limits</a></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><sub>17–19.12.2026 · S20–S22</sub><br/><strong>Spotlight and Find My</strong><br/>We withdrew the change that failed in S20. In S21, Spotlight passed the second test with Safari closed. In S22, the Find My memory issue remained under observation.<br/><br/><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></td>
-<td width="50%" valign="top"><sub>19–20.12.2026 · S23–S24</sub><br/><strong>Moving to the internal drive</strong><br/>S23 passed 20 SATA checks, including its 13 version checks. S24 passed 39 integrity checks. Another 17 Preboot entries remained unread.<br/><br/><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></td>
-</tr>
-</table>
-
-### Issues and fixes over time
-
-Open a group to see what happened and what we tested. Numbers identify issues in the project register. Earlier results apply to the stage shown.
+[Full history](golden-gate/build-e/s26-source/HISTORY.md) · [Build and verify](golden-gate/build-e/s26-source/BUILD.md) · [Sources and evidence](golden-gate/build-e/s26-source/PATCHES.md)
 
 <details>
-<summary><strong>001–024 · 24 records</strong></summary>
-
-
+<summary><strong>01–24 · Launching Xcode tools → Metal feature translation</strong></summary>
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="mbp-001"></a><strong>Building apps</strong> <sub>· 001</sub><br/><strong>🟢 Closed</strong><br/><br/>Routed-process DYLD policy was reconciled; genuine ARM64 LTO passed the R3 hardware test.<br/><br/><sub><a href="golden-gate/build-c/TOOLCHAIN-EVIDENCE.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-002"></a><strong>Opening apps made for Apple silicon</strong> <sub>· 002</sub><br/><strong>🟢 Closed</strong><br/><br/>ROUTED-DYLD r2 restored native behavior in scoped security tests.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p01">Launching Xcode tools</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Lets xcrun start Xcode tools on Intel.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p02">Library versions</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Reports the versions of libraries loaded by dyld to apps that request them.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-003"></a><strong>Control Center</strong> <sub>· 003</sub><br/><strong>🟢 Closed</strong><br/><br/>SwiftUI ABI definitions reconcile ARM and Intel Optional representations; controls worked in the tests.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-004"></a><strong>Reversed sliders and icons</strong> <sub>· 004</sub><br/><strong>🟢 Closed</strong><br/><br/>SkyLight narrow-return extension corrects RTL direction; hardware acceptance on 8 December, register later reconciled.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261208-R4.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p03">DYLD environment variables</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Applies the native build tools’ DYLD rules to translated processes.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p04">Share menu</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Corrects the argument order so the shortcut menu can display sharing options.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-005"></a><strong>Weather in the menu bar</strong> <sub>· 005</sub><br/><strong>🟢 Closed</strong><br/><br/>WeatherKit STACKPACK definitions correct narrow ARM stack arguments; menu access was confirmed.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-006"></a><strong>Opening Weather</strong> <sub>· 006</sub><br/><strong>🟢 Closed</strong><br/><br/>The same STACKPACK family corrects the ABI boundary; the app launches and remains usable.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p05">Missing optional classes</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Returns a null value for classes missing on Intel so background downloads can continue.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p06">Starting ARM programs</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Routes ARM launch requests through HAO for tools such as Python and system diagnostics.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-007"></a><strong>Weather animations</strong> <sub>· 007</sub><br/><strong>🟢 Closed</strong><br/><br/>Legacy Metal Weather contract adaptation recovered the background; the later regression is tracked separately in 060.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-008"></a><strong>The small map in Weather</strong> <sub>· 008</sub><br/><strong>🟢 Closed</strong><br/><br/>Metal Weather adaptation recovered the thumbnail in R3; precipitation is tracked separately in 061.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p07">Camera in FaceTime and Photo Booth</a></strong><br/><sub>HAO · Metal ingress</sub><br/><br/>Protects WindowServer when the camera starts so the display stays active.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p08">Metal archives for other GPUs</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Lets Dock and Safari reject an archive built for another GPU without quitting.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-009"></a><strong>Resolving project dependencies in Xcode</strong> <sub>· 009</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>Xcode found the packages required by the test project. The xcodebuild command completed without an error.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/sources/07-xcode-normal/GG-XCODE-NORMAL-Proba.command">Details</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-010"></a><strong>How apps find their own files</strong> <sub>· 010</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>The S19 fix lets the app identify its own files. The Swift compiler found the libraries in Xcode.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/sources/04-identitate-r5k-CF-IDENTITY-r3/src/native_bundle_identity-r5k.gg.c">Details</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p09">Control Center</a></strong><br/><sub>HAO · definitions on the Data volume</sub><br/><br/>Provides the interface descriptions for sliders and function keys.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p10">Opening Weather</a></strong><br/><sub>HAO · definitions on the Data volume</sub><br/><br/>Describes the WeatherKit data layout the app needs at launch.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-011"></a><strong>Building and running a Swift program</strong> <sub>· 011</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>Swift Package Manager built a program for the Intel processor. The program ran on the MacBook Pro.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-012"></a><strong>On-screen feedback for Fn keys</strong> <sub>· 012</sub><br/><strong>⚪ Closed without patch</strong><br/><br/>Behavior was verified with Control Center; no separate MenuBarAgent patch is needed.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261208-R4.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p11">Interface direction</a></strong><br/><sub>HAO · definitions on the Data volume</sub><br/><br/>Corrects reversed sliders and misplaced menu bar icons.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p12">Swift asynchronous results</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Converts generic results used by AirDrop and the sharing service.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-013"></a><strong>Dots under open apps in the Dock</strong> <sub>· 013</sub><br/><strong>🟢 Closed</strong><br/><br/>Correcting the SkyLight Boolean return recovered running indicators and Cmd+Tab in hardware tests.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-014"></a><strong>The network icon with and without Ethernet</strong> <sub>· 014</sub><br/><strong>⚪ Closed without patch</strong><br/><br/>The primary-Ethernet interface behavior is native; the owner chose no patch.<br/><br/><sub><a href="golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p13">Empty Swift errors</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Preserves a null error value across ARM and Intel calls made by AirDrop.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p14">Dock interface definitions</a></strong><br/><sub>HAO · definitions on the Data volume</sub><br/><br/>Connects Dock and SkyLight to the interface definitions prepared for this macOS build.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-015"></a><strong>Blank icons after a restart</strong> <sub>· 015</sub><br/><strong>🟢 Closed</strong><br/><br/>K1c reconciled Intel/Kepler initialization and lowering; restart and cold boot were confirmed.<br/><br/><sub><a href="golden-gate/build-e/ICON-PERSISTENCE-K1c.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-016"></a><strong>Graphics acceleration on the NVIDIA card</strong> <sub>· 016</sub><br/><strong>🟢 Closed</strong><br/><br/>Identity-driven Kepler lowering and framebuffer activation passed attachment/glyph tests.<br/><br/><sub><a href="golden-gate/build-e/ICON-PERSISTENCE-K1c.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p15">Metal calls from translated apps</a></strong><br/><sub>HAO · Metal ingress</sub><br/><br/>Adapts graphics requests for the Intel HD 4000 and NVIDIA GT 650M drivers.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p16">Weather animations</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Prepares textures and weather effects for the MacBook’s two GPUs.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-017"></a><strong>Reusing prepared graphics effects</strong> <sub>· 017</sub><br/><strong>🟢 Closed</strong><br/><br/>A compatibility guard handles the sliceIDForDevice contract on legacy GPUs; scoped verification.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-018"></a><strong>Menu responsiveness</strong> <sub>· 018</sub><br/><strong>⚪ Closed / historical stage</strong><br/><br/>Upstream Swift metadata memoization reduced latency; redundant local patches were retired.<br/><br/><sub><a href="golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p17">Texture creation</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Converts unsupported texture requests into a form the older drivers can create.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p18">OpenGL and OpenCL drivers</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Keeps graphics drivers loaded so closing a window does not terminate the app.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-019"></a><strong>Finding developer tools</strong> <sub>· 019</sub><br/><strong>🟢 Closed</strong><br/><br/>Typed xcrun and dyld_get_image_versions boundaries were adapted in the runtime.<br/><br/><sub><a href="golden-gate/build-c/TOOLCHAIN-EVIDENCE.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-020"></a><strong>Opening projects in Xcode</strong> <sub>· 020</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>Xcode now starts directly and uses its own Swift Build service. Tool selection in the settings window remains open in 083.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p19">Depth and stencil buffers</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Combines two rendering formats so the GPU can draw the Weather map.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p20">CPU access to textures</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Uses the GPU for transfers when the CPU cannot read or write a texture directly.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-021"></a><strong>Repeated restarts during startup</strong> <sub>· 021</sub><br/><strong>⚪ Accepted limitation</strong><br/><br/>Missing thunk pairs cause aborts; only the required minimal IF set is installed.<br/><br/><sub><a href="golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-022"></a><strong>Icons in Finder</strong> <sub>· 022</sub><br/><strong>🟢 Closed</strong><br/><br/>HAOIF definitions correct the narrow root-identity return; the agent listener worked in the verified scope.<br/><br/><sub><a href="golden-gate/build-e/ICON-PERSISTENCE-K1c.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p21">Spotlight search</a></strong><br/><sub>Cryptex S5 · dyld cache</sub><br/><br/>Handles a missing Objective-C value on Intel so the search service can keep running.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p22">Graphics memory synchronization</a></strong><br/><sub>HAO · K1 and Metal ingress</sub><br/><br/>Keeps the CPU and discrete GPU copies of graphics data in sync.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-023"></a><strong>Authentication prompts</strong> <sub>· 023</sub><br/><strong>🟡 Under observation</strong><br/><br/>The password dialog works; a new specific Metal compilation was not observed in the test window.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-024"></a><strong>Opening Safari settings</strong> <sub>· 024</sub><br/><strong>🟢 Closed</strong><br/><br/>The correct cached Metal provider (R5B) removed the crash; Safari Settings hardware test accepted.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-</table>
-
-
-</details>
-
-
-<details>
-<summary><strong>025–048 · 25 records</strong></summary>
-
-
-
-<table>
-<tr>
-<td width="50%" valign="top"><a name="mbp-025"></a><strong>The display when the camera starts</strong> <sub>· 025</sub><br/><strong>🟢 Closed</strong><br/><br/>The QuartzCore/WindowServer guard addresses the filter boundary; Photo Booth and FaceTime were tested.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-026"></a><strong>Options in the Share menu</strong> <sub>· 026</sub><br/><strong>🟢 Closed</strong><br/><br/>AGGSPI-ORDER corrects native-boundary ordering; the Share menu recovered on hardware.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-027"></a><strong>Background transfers</strong> <sub>· 027</sub><br/><strong>🟢 Closed</strong><br/><br/>A common unresolved-import rule also covers lazy binding; the second boot confirmed scoped stability.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261208-R4.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-028"></a><strong>Camera reliability</strong> <sub>· 028</sub><br/><strong>🟢 Confirmed by the owner</strong><br/><br/>The camera worked in video tests after the S3 fix. The owner confirmed it was usable.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/STATUS.md">History</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-029"></a><strong>Starting Python with Apple’s tools</strong> <sub>· 029</sub><br/><strong>🟢 Closed</strong><br/><br/>Launch policy and architecture preference were corrected; CLT Python worked in the S3 inventory.<br/><br/><sub><a href="golden-gate/build-c/TOOLCHAIN-EVIDENCE.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-030"></a><strong>Diagnosing Python startup errors</strong> <sub>· 030</sub><br/><strong>🟢 Closed</strong><br/><br/>The S3 inventory no longer shows the prior messages; no uninstalled candidate is separately promoted.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-031"></a><strong>Updating the compatibility software</strong> <sub>· 031</sub><br/><strong>🟢 Closed</strong><br/><br/>The e0422273 base was integrated with local deltas retained and accepted on R3 hardware.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261207-R3.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-032"></a><strong>Previewing 3D models</strong> <sub>· 032</sub><br/><strong>⚪ Accepted limitation</strong><br/><br/>L1 repaired the HAO loading boundary; the GT 650M Placement Heap limit remains.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-033"></a><strong>Switching weather map layers</strong> <sub>· 033</sub><br/><strong>🟢 Closed</strong><br/><br/>Texture and depth/stencil guards enabled layer switching and returning from the large map.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-034"></a><strong>Picture and sound in FaceTime</strong> <sub>· 034</sub><br/><strong>🟢 Confirmed in real calls</strong><br/><br/>S14: picture and sound in both directions, plus mobile-call audio. Video negotiation compatibility preserves observed quality; HEVC is not qualified, and call delay remains at 076.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/D-garda-AVC-S13/sursa/r2">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-035"></a><strong>Flicker in transparent areas</strong> <sub>· 035</sub><br/><strong>🟢 Closed</strong><br/><br/>The owner confirmed that the flicker has stopped on the GeForce GT 650M.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-036"></a><strong>Sharing files between devices</strong> <sub>· 036</sub><br/><strong>🟢 Closed</strong><br/><br/>Swift-boundary corrections were integrated progressively; S10 two-way transfers provide the functional witness.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-037"></a><strong>Using disks and USB sticks</strong> <sub>· 037</sub><br/><strong>🟢 Closed</strong><br/><br/>FAT/exFAT native-driver routing and NTFS guard; read/write accepted without claiming every layout.<br/><br/><sub><a href="golden-gate/build-e/s8-source/GG-RECONCILIERE-S8-R1.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-037b"></a><strong>Accessing the startup partition</strong> <sub>· 037B</sub><br/><strong>🟢 Closed</strong><br/><br/>FAT filesystem routing recovered mounting in the hardware test; does not authorize EFI writes.<br/><br/><sub><a href="golden-gate/build-e/s8-source/GG-RECONCILIERE-S8-R1.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-038"></a><strong>Resetting Control Center</strong> <sub>· 038</sub><br/><strong>⚪ Closed without patch</strong><br/><br/>XPC verification confirmed native panel reset, not menu-bar icon reset.<br/><br/><sub><a href="golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-039"></a><strong>Sending files with AirDrop</strong> <sub>· 039</sub><br/><strong>🟢 Closed</strong><br/><br/>ABI and runtime corrections enabled transfer; both S10 directions had matching digests.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-040"></a><strong>Using Windows disks</strong> <sub>· 040</sub><br/><strong>🟢 Closed</strong><br/><br/>BOOTCAMP read-write mounting is confirmed through authorized macFUSE/ntfs-3g integration; not universal AuxKC support.<br/><br/><sub><a href="golden-gate/build-e/s8-source/GG-RECONCILIERE-S8-R1.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-041"></a><strong>Checks before installation</strong> <sub>· 041</sub><br/><strong>🟡 Follow-up needed</strong><br/><br/>We check the selected drive and recovery options before installation. Cleanup of temporary directories still needs verification.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/installer/README.md">Installation</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-042"></a><strong>Graphics processing on GeForce</strong> <sub>· 042</sub><br/><strong>🟡 Under observation</strong><br/><br/>The layouts signature did not recur in the monitored interval; reopen only on regression.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-043"></a><strong>Green camera light</strong> <sub>· 043</sub><br/><strong>🟢 Confirmed by the owner</strong><br/><br/>The owner confirmed that the green light goes out after the app using the camera closes.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-044"></a><strong>External display through a Thunderbolt hub</strong> <sub>· 044</sub><br/><strong>⚪ Deferred</strong><br/><br/>Direct adapter works; hub deferred until after SSD migration.<br/><br/><sub><a href="golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-045"></a><strong>How long apps take to open the first time</strong> <sub>· 045</sub><br/><strong>⚪ Earlier result</strong><br/><br/>S14 tests showed no clear improvement in launch times. Monitoring of Swift apps has ended. Incoming call delays are measured separately.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/STATUS.md">History</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-046"></a><strong>Finding files with Spotlight</strong> <sub>· 046</sub><br/><strong>⚪ Accepted limitation</strong><br/><br/>Native ObjC boundary was completed; hybridsearchd remains disabled by operational decision.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-047"></a><strong>Checking startup settings</strong> <sub>· 047</sub><br/><strong>⚪ Handled separately</strong><br/><br/>Provenance verification belongs to the owner and coordinator; no agent EFI modification.<br/><br/><sub><a href="golden-gate/governance/ARCHITECTURE.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-048"></a><strong>Overlapping desktop icons</strong> <sub>· 048</sub><br/><strong>⚪ Closed without patch</strong><br/><br/>Finder behavior handled without a patch; manual workaround documented, not automated.<br/><br/><sub><a href="golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%"></td>
-</tr>
-</table>
-
-
-</details>
-
-
-<details>
-<summary><strong>049–072 · 24 records</strong></summary>
-
-
-
-<table>
-<tr>
-<td width="50%" valign="top"><a name="mbp-049"></a><strong>Prohibition symbol on Xcode tools</strong> <sub>· 049</sub><br/><strong>🟢 Closed</strong><br/><br/>LaunchServices association and launcher slices recovered icons in the tested scope.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-050"></a><strong>Icons, widgets and Safari after an update</strong> <sub>· 050</sub><br/><strong>🟢 Closed</strong><br/><br/>Duplicate on-disk provider was retired; the single R5B cached route recovered the interface.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-051"></a><strong>Desktop wallpaper and camera</strong> <sub>· 051</sub><br/><strong>🟢 Closed</strong><br/><br/>R6E removed problematic WithObserver redirects; wallpaper and camera were confirmed.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261209-R6E.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-052"></a><strong>Repeated failures while preparing graphics</strong> <sub>· 052</sub><br/><strong>🟢 Closed</strong><br/><br/>Compiler guard accepted since S3; S9/S10 recorded no crashes in the tested window.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-053"></a><strong>Find My in the background</strong> <sub>· 053</sub><br/><strong>🟡 Monitoring</strong><br/><br/>In S22, the Find My service could still exceed its memory limit. We are watching for further stops during everyday use.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">History</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-054"></a><strong>Network computers in Finder</strong> <sub>· 054</sub><br/><strong>🟢 Closed</strong><br/><br/>Network reappeared and was confirmed on hardware; no dedicated patch.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-055"></a><strong>3D files in Preview</strong> <sub>· 055</sub><br/><strong>🔴 Known limitation</strong><br/><br/>We withdrew the change for USDZ files. Positioning 3D objects in Preview remains a problem.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">History</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-056"></a><strong>Receiving files with AirDrop</strong> <sub>· 056</sub><br/><strong>🟢 Closed</strong><br/><br/>Swift and runtime corrections retained; receive and send passed in S10.<br/><br/><sub><a href="golden-gate/build-e/s10-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-057"></a><strong>Readable diagnostic messages</strong> <sub>· 057</sub><br/><strong>🔴 Partially resolved</strong><br/><br/>At the S11 restart, adapter messages were readable, but the general log had 551 unreadable messages out of 269,970. This is separate from the successful log stream check (071).<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-058"></a><strong>Graphics messages in Terminal</strong> <sub>· 058</sub><br/><strong>🟢 Closed</strong><br/><br/>DIAG-QUIET separates diagnostics from normal output; S3 integration accepted.<br/><br/><sub><a href="golden-gate/build-e/CHECKPOINT-20261210-S3-K1g.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-059"></a><strong>Approving remote commands</strong> <sub>· 059</sub><br/><strong>⚪ Engineering rule</strong><br/><br/>Scripts use the established authorization route; workflow rule, no HAO patch.<br/><br/><sub><a href="golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-060"></a><strong>Animated background in Weather</strong> <sub>· 060</sub><br/><strong>🟢 Confirmed by the owner</strong><br/><br/>We restored the animation in S4. The owner confirmed that Weather displays its animated background.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-061"></a><strong>Precipitation on the small map</strong> <sub>· 061</sub><br/><strong>🟢 Confirmed by the owner</strong><br/><br/>After the S5 graphics change, the small map in Weather displays precipitation again on this Mac.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-062"></a><strong>Network service stability</strong> <sub>· 062</sub><br/><strong>🟢 Confirmed in S24</strong><br/><br/>CoreWiFi loads a helper for the missing function. The original Apple-signed symptomsd service runs again. Wi-Fi reconnection after wake still needs testing.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s23-source/sources/wifi/gg_cwf_gap.c">Code</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-063"></a><strong>Error reporting reliability</strong> <sub>· 063</sub><br/><strong>🟡 Under observation</strong><br/><br/>The S11 receipt recorded one crash since installation and zero after restart. S12 reported no crashes in its test window. Root cause and longer-term behaviour remain to be checked.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-064"></a><strong>Xcode appeared twice in the Dock</strong> <sub>· 064</sub><br/><strong>⚪ Earlier result</strong><br/><br/>The previous fix for the duplicate icon has been retired. Xcode now opens from its usual location.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s8-source/STATUS.md">History</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-065"></a><strong>Files needed to repeat the tests</strong> <sub>· 065</sub><br/><strong>⚪ Handled separately</strong><br/><br/>SOURCE-CLOSURE is the single register; recovery belongs to the coordinator and Current Golden.<br/><br/><sub><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-066"></a><strong>The MacBook restarted at shutdown</strong> <sub>· 066</sub><br/><strong>🟢 Closed by the owner</strong><br/><br/>The owner confirmed normal shutdown after adjusting the EFI configuration. The exact cause was not independently established. The S11 input-device observation remains in the history.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">History</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-067"></a><strong>Reliability of Swift apps</strong> <sub>· 067</sub><br/><strong>🟢 Closed</strong><br/><br/>L6 reconciliation and S8 testing closed the symptom in scope; retain useful guards.<br/><br/><sub><a href="golden-gate/build-e/s8-source/STATUS.md">Technical dossier</a> · <a href="golden-gate/build-e/s10-source/REGISTRY.json">Public register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-068"></a><strong>Duplicate devices in AirDrop</strong> <sub>· 068</sub><br/><strong>🟢 Closed in S12</strong><br/><br/>SWIFT-ACFUNCS completes HAO's registration of Swift accessible functions. The MacBook appeared once on both iMac and iPhone; files transferred in both directions matched their digests.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/C-L10-S12/sursa-L10/29-HAO-SWIFT-ACFUNCS-r1.patch">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-069"></a><strong>Graphics calculations on GeForce GT 650M</strong> <sub>· 069</sub><br/><strong>🟢 Confirmed in S12</strong><br/><br/>The AIR-I16 adaptation from Core2 research again passed the MPS checks on both GPUs: 10/10; six functions legalized, zero refusals.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s10-source/src/AirI16.mm">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-070"></a><strong>Finder menus</strong> <sub>· 070</sub><br/><strong>⚪ Monitoring ended</strong><br/><br/>The menu safeguard did not need to intervene during the S19 test. The owner ended monitoring.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-071"></a><strong>Viewing live system logs</strong> <sub>· 071</sub><br/><strong>🟢 Closed in test scope</strong><br/><br/>MAINSTACK-KEEP: log stream ran for 12 seconds after the S11 restart (1,807 timestamped messages) and again in S12. Full log decoding is a separate issue (057).<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s11-source/RESTART-READBACK.json">Source / details</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-072"></a><strong>Starting up after updates</strong> <sub>· 072</sub><br/><strong>🔴 Open</strong><br/><br/>After an update, the startup configuration must match the installed system version. This still needs testing on this Mac.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a></sub></td>
-</tr>
-</table>
-
-
-</details>
-
-
-<details>
-<summary><strong>073–085 · 13 entries · Latest results</strong></summary>
-
-<table>
-<tr>
-<td width="50%" valign="top"><a name="mbp-073"></a><strong>Precompiled application code</strong> <sub>· 073</sub><br/><strong>🟢 Manifest verified</strong><br/><br/>We checked all 2,875 entries in the AOT manifest. The publication review did not reread each file on the Mac.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">History</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-074"></a><strong>App access to system features</strong> <sub>· 074</sub><br/><strong>🔴 Research</strong><br/><br/>The Tahoe compatibility layer differs from Golden's. Effects on services and apps remain under investigation while preserving normal authorization and isolation.<br/><br/><sub><a href="golden-gate/build-e/s14-source/STATUS.md">Result and explanation</a> · <a href="golden-gate/build-e/s14-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-PATCH-REGISTRY-R1.json">Register</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-075"></a><strong>Unlocking with Apple Watch</strong> <sub>· 075</sub><br/><strong>⚪ No public confirmation</strong><br/><br/>The code includes an adaptation. Unlocking this Mac with the watch has no public confirmation test.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/sources/04-identitate-r5k-CF-IDENTITY-r3/src/native_bundle_identity-r5k.gg.c">Details</a> · <a href="golden-gate/build-e/s14-source/STATUS.md">History</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-076"></a><strong>Incoming call delay</strong> <sub>· 076</sub><br/><strong>🟡 Retest pending</strong><br/><br/>In S14, FaceTime calls appeared after 15 seconds and mobile calls after 30.2 seconds. We still need to measure these delays on internal SATA.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-077"></a><strong>Response times in Swift apps</strong> <sub>· 077</sub><br/><strong>⚪ Monitoring ended</strong><br/><br/>The owner ended monitoring. We have not established a link to delayed incoming calls.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-078"></a><strong>Messages in iCloud</strong> <sub>· 078</sub><br/><strong>🔴 Open</strong><br/><br/>Deletion syncing across devices still needs testing. No link to the client identity issue in Settings has been demonstrated.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-079"></a><strong>Reading older graphics files</strong> <sub>· 079</sub><br/><strong>🔵 Documented in source</strong><br/><br/>The test code checks for a safeguard used when reading Metal graphics archives. Each app still needs its own functional test.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/sources/05-tranzactii-S17-S18-S19/S18/dupa/mkdupa18.py">Details</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-080"></a><strong>Two copies of VoiceOver Utility</strong> <sub>· 080</sub><br/><strong>🟢 Confirmed in S19</strong><br/><br/>The two copies used separate files in S19. A further check of mapped filenames was deferred.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">History</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-081"></a><strong>Xcode opens directly</strong> <sub>· 081</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>All 18 checks passed with the original app and its own build service. The old launcher and helper service were archived.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/sources/07-xcode-normal/GG-XCODE-NORMAL-Proba.command">Details</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-082"></a><strong>Choosing Xcode tools in Terminal</strong> <sub>· 082</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>All 22 checks of command-line selection and the selected tools passed. Choosing tools in the Xcode window is a separate test.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/sources/07-xcode-normal/locations/GG-XCODE-Locations-Proba.command">Details</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-083"></a><strong>Switching versions in Xcode settings</strong> <sub>· 083</sub><br/><strong>🔴 Open</strong><br/><br/>In Settings → Locations, the service rejects the change when checking the signature of the requesting program. Selection in Terminal works.<br/><br/><sub><a href="golden-gate/build-e/s19-source/STATUS.md">Results</a> · <a href="golden-gate/build-e/s19-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s19-source/sources/07-xcode-normal/locations/GG-XCODE-Locations-Diag.command">Details</a></sub></td>
-<td width="50%" valign="top"><a name="mbp-084"></a><strong>Spotlight</strong> <sub>· 084</sub><br/><strong>🟢 Confirmed in the S21 test</strong><br/><br/>The indexing service passed the second test with Safari closed. Operation with Safari open requires a separate test.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a name="mbp-085"></a><strong>Application security</strong> <sub>· 085</sub><br/><strong>🔴 Open</strong><br/><br/>AMFI is disabled system-wide on the test MacBook. We do not recommend this configuration for everyday use.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a></sub></td>
-<td width="50%"></td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p23">NVIDIA acceleration in translated apps</a></strong><br/><sub>HAO · identity and K1</sub><br/><br/>Lets processes running through HAO use Metal on the GT 650M.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p24">Metal feature translation</a></strong><br/><sub>HAO · Metal lowerer</sub><br/><br/>Converts newer Metal operations into instructions the older drivers understand.</td>
 </tr>
 </table>
 
 </details>
 
+<details>
+<summary><strong>25–48 · ARM-only Xcode apps → ASTC textures</strong></summary>
+
+<table>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p25">ARM-only Xcode apps</a></strong><br/><sub>Data · Xcode apps</sub><br/><br/>Adds an Intel launch component so Finder can open the affected apps.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p26">FAT32 and exFAT mounting</a></strong><br/><sub>Data · mount settings</sub><br/><br/>Selects the compatible system driver for FAT and exFAT drives and partitions.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p27">NTFS and BOOTCAMP volumes</a></strong><br/><sub>Data · NTFS service and ntfs-3g</sub><br/><br/>Uses ntfs-3g and keeps a volume read-only when Windows has cached pending changes.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p28">Metal in native Intel apps</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Exposes the functions Safari and other Intel apps use to find the GPUs.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p29">NVIDIA in native processes</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Lets Safari and login services use the GT 650M directly.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p30">Optional import logging</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Suppresses repetitive messages for symbols that are optional by design.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p31">C++ strings and vectors</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Converts strings and vectors when ARM apps call Intel libraries.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p32">C++ type identity</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Lets exceptions and dynamic casts recognize a shared type across libraries.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p33">Swift data layouts</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Corrects how Swift types are initialized to prevent startup hangs.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p34">3D model previews</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Keeps OpenUSD components together under HAO. Some USDZ files remain unsupported.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p35">Reading Objective-C classes</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Uses the runtime’s address mask to locate class data correctly.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p36">Library load notifications</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Sends one notification for each ARM library tracked through dyld.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p37">Objective-C class order</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Prepares classes in each group of libraries in the order macOS expects.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p38">Thread-local variables</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Initializes each thread’s local data for ARM system libraries.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p39">Dynamic library placement</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Places libraries requested by ARM code where dyld expects them.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p40">Symbol lookup</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Searches dependent libraries in the order used by dyld.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p41">Reading ARM instructions</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Recognizes pointer authentication instructions while processing cached selectors.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p42">Objective-C selectors across ARM and Intel</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Translates only selector arguments, preserving the numeric values used by logd_reporter.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p43">Objective-C methods without type information</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Inherits the existing method’s types when an app omits a type description.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p44">Metal compiler errors</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Returns a compilation error so the calling app can keep running.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p45">System services for the graphics adapter</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Uses the threads and data initialized by the process that loaded the graphics adapter.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p46">Metal adapter messages</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Sends diagnostics to the log and keeps Terminal output clear.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p47">Texture views</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Adapts the five-argument texture view operation for older GPUs.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p48">ASTC textures</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Decodes ASTC textures for GPUs that lack native support.</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>49–69 · Finder menus → Wi-Fi compatibility</strong></summary>
+
+<table>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p49">Finder menus</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Closes an orphaned menu so Finder can accept input again.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p50">NVIDIA texture coordinates</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Adapts shaders that use 16-bit coordinates for the GT 650M.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p51">Stack arguments</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Transfers arguments that do not fit in CPU registers between ARM and Intel.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p52">Main thread stack</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Preserves the stack for tools such as log stream that keep running after the main function returns.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p53">User session services</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Lets system processes locate the signed-in user’s AirDrop and Rapport services.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p54">Swift distributed actors</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Makes Swift functions available for device pairing and AirDrop transfers.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p55">FaceTime video negotiation</a></strong><br/><sub>Cryptex S5 · AVConference in the dyld cache</sub><br/><br/>Lets a call proceed when the Mac cannot decode one of the proposed video streams.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p56">Weather visual effects</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Adapts effects that use shader amplification for the Intel HD 4000 and GT 650M.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p57">Precompiled code checks</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Checks an AOT code block on first execution, avoiding repeated checks when copying it.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p58">Memory for translated code</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Limits memory reserved for translated code in processes with tight memory budgets.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p59">Protected exception handling</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Routes exceptions to the native handlers expected by protected processes.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p60">Precompiled code index</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Stores the index in the AOT file so startup can reuse it.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p61">OpenUSD memory use</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Releases temporary tables when the 3D library finishes using them.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p62">Separate caches for each app</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Gives each copy of VoiceOver Utility its own AOT files even when their identifiers match.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p63">Loading an AOT cache</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Uses the actual memory cost to decide whether a cache can be loaded.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p64">Unlocking with Apple Watch</a></strong><br/><sub>HAO · libhao_identity</sub><br/><br/>Adapts AppleKeyStore calls used to unlock the Mac from the watch.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p65">App name and location</a></strong><br/><sub>HAO · libhao_identity</sub><br/><br/>Lets apps launched through HAO find their own name and location in CoreFoundation.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p66">Writing code pages</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Completes and checks each page before execution to prevent crashes in the Find My service.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p67">ARM cache tables</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Reduces the memory each translated process uses for ARM library tables.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p68">Metal archives in the graphics module</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Lets K1 report an incompatible archive without terminating the process that opened it.</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p69">Wi-Fi compatibility</a></strong><br/><sub>Cryptex S5 · dyld cache</sub><br/><br/>Handles a missing Intel function used by the network service and Wi-Fi settings.</td>
+</tr>
+</table>
+
+</details>
 
 <a name="mbp-next"></a>
 
-### What still needs work on MacBook Pro
-
-<table>
-<tr>
-<td width="50%" valign="top"><strong>Incoming calls appear late</strong><br/>The system now runs on internal SATA. We still need to measure how long it takes incoming calls to appear.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">View results</a> · <a href="#user-content-mbp-076">Issue details</a></sub></td>
-<td width="50%" valign="top"><strong>Find My reliability</strong><br/>We are checking whether memory use causes the location service to stop during everyday use.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">View results</a> · <a href="#user-content-mbp-053">Issue details</a></sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><strong>Message syncing</strong><br/>We need to check whether deleting a message on one device removes it from the other devices connected to iCloud.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">View results</a> · <a href="#user-content-mbp-078">Issue details</a></sub></td>
-<td width="50%" valign="top"><strong>Choosing tools in Xcode</strong><br/>The settings window rejects the change during an app signature check. We can make the selection in Terminal.<br/><br/><sub><a href="golden-gate/build-e/s23-source/README.md">View results</a> · <a href="#user-content-mbp-083">Issue details</a></sub></td>
-</tr>
-</table>
-
-We are also tracking [application security](#user-content-mbp-085), [startup after updates](#user-content-mbp-072) and [3D files in Preview](#user-content-mbp-055).
+**Next step** · Once the installer is complete, we will test updating this Mac to the next version of macOS.
 
 ---
 
@@ -731,7 +619,7 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>MacBook Pro · S24</strong><br/><a href="golden-gate/build-e/s23-source/BUILD.md">Build, verification and recovery</a><br/><a href="golden-gate/build-e/s23-source/README.md">Results</a> · <a href="golden-gate/build-e/s23-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/build-e/s23-source/SOURCES.json">Source files</a><br/><br/>We reconstructed the source code. With the tools we tested, the main library failed to build and the identity library differed from the one on the Mac.<br/><br/><a href="golden-gate/build-e/CHRONOLOGY.md">Earlier stages</a> · <a href="golden-gate/build-e/s14-source/A-registru/GG-MANIFEST-MBP91-R1.json">S14 archive</a></td>
+<td width="50%" valign="top"><strong>MacBook Pro · S26</strong><br/><a href="golden-gate/build-e/s26-source/README.md">Investigation results</a><br/><a href="golden-gate/build-e/s26-source/BUILD.md">Build, verification and recovery</a><br/><a href="golden-gate/build-e/s26-source/PATCHES.md">Sources for all 69 patches</a> · <a href="golden-gate/build-e/s26-source/EVIDENCE.json">Evidence</a><br/><br/><a href="golden-gate/build-e/s26-source/HISTORY.md">Full history and test limits</a></td>
 <td width="50%" valign="top"><strong>Core 2 · R11</strong><br/><a href="golden-gate/core2/r11-source/BUILD.md">Build, verification and recovery</a><br/><a href="golden-gate/core2/r11-source/STATUS.md">Results</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r11-source/INTAKE.json">Source files</a><br/><br/><a href="golden-gate/core2/CHRONOLOGY.md">Earlier stages</a> · <a href="golden-gate/core2/r10-source/BUNDLES.json">R10 source files</a></td>
 </tr>
 <tr>
