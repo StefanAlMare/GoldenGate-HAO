@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "publication_id": "GG-PUBLICATION-CONSOLIDATED-20261215-R1",
+  "increment": "GG-MBP91-S26-DOC-FIX-R1",
+  "parent_checkpoint": "GG-MBP91-S26-20261221-R1",
+  "date": "2026-12-21",
+  "reviewer": "CHIEF_ARCHITECT",
+  "technical_publisher": "CURRENT_GOLDEN",
+  "default_branch": "golden-gate/mbp91-stage-1",
+  "contract": [
+    "GG-ARCH-2.3",
+    "GG-ARCH-COMUN-3.0-R2",
+    "GG-PUB-1.0"
+  ],
+  "status": "CLOSED_BY_CHIEF_ARCHITECT",
+  "decision": "Accepted the five documentation corrections and the build path guidance. This closes the MacBookPro9,1 S26 publication and its editorial follow-up.",
+  "technical_review": {
+    "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+    "scope": "Verified all five corrections, both build guides, references, source replay and publication integrity. The MacBookPro9,1 investigation remains complete. Source closure remains partial.",
+    "parent_audit": "GG-MBP91-S26-AUDIT-INDEPENDENT-R1",
+    "original_verdict": "ACCEPTED_WITH_DOCUMENTATION_CORRECTIONS",
+    "base_commit": "ab572cacbe1be7b613dd395526463abd449b1551",
+    "base_tree": "e4946b6f30cec0390f78c90a2e0418ebaa715e59",
+    "technical_commit": "1011f29cd8b336d260064d4a9e228da4dd587162",
+    "technical_tree": "1965ea19097e165a872f2a0edb65bd9808f50ee7",
+    "recording_commit": "c0502d46f2d8ee9cf71df303b750855735155289",
+    "recording_tree": "11e2143d20aa7366c3aecf5e2285dc22dcb5f5c0",
+    "receipt": "receipts/GG-MBP91-S26-DOC-FIX-R1.json",
+    "receipt_sha256": "7ba114ca823093d37b9d07a1b1b857351d1f17794bbc7ef3e8bc0c01aa054cc0",
+    "ledger_at_recording_sha256": "f0c594eba86a5a7e491b689577822fb8a65aa9b1c6def00141f3cbccbe75609f",
+    "integrity": {
+      "files_read_back": 10,
+      "modified": 9,
+      "added": 1,
+      "deleted": 0,
+      "logical_delta_bytes": 20288,
+      "original_receipts_verified": 2,
+      "checks": "Compared GitHub content, Git blobs and SHA-256 with the published technical tree and the original handover. Verified both original S26 receipts."
+    },
+    "corrections": [
+      {
+        "position": 18,
+        "revision": "r5",
+        "result": "Driver cleanup after unload. The identifier is historical. The libSystem.B routing is documented separately."
+      },
+      {
+        "position": 19,
+        "revision": "r3",
+        "source": "golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/DSGuard.m",
+        "sha256": "42b99d7b87c54e483be3442b6e2ebdad54fae6ad1eeaee8f845091481f2e6463"
+      },
+      {
+        "position": 20,
+        "historical": "r1",
+        "qualified": "r2",
+        "source": "golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/CpuGuard.m",
+        "sha256": "94ca898f0eb7fada78463c765d0aee89294f37c6056af761bcfd9c1f91fdd637"
+      },
+      {
+        "position": 44,
+        "historical": "r1",
+        "qualified": "r1c"
+      },
+      {
+        "position": 48,
+        "historical": "r2",
+        "qualified": "r3"
+      }
+    ],
+    "build_guides": "Verified the absolute, space-free build path in both guides, the four matching shell blocks with bash -n, and the original Makefile prefix-map expression in a dry run.",
+    "verification": {
+      "manifest_files": 61,
+      "references": 79,
+      "active_records": 69,
+      "distinct_identifiers": 68,
+      "layers": {
+        "HAO": 55,
+        "Cryptex": 11,
+        "Data": 3
+      },
+      "coverage": {
+        "exact_source_replay": 35,
+        "source_and_reported_readback": 3,
+        "published_component_reference": 31
+      },
+      "technical_relative_links_checked": 664,
+      "history_relative_links_checked": 568,
+      "patch_cards_per_language": 69,
+      "source_replay": {
+        "base": "e0422273b6c78d35b065c903c2342cb3205b5286",
+        "patches": 37,
+        "hunks": 353,
+        "files": 1094,
+        "tree_sha256": "2ee279e04df434e6f2c441f78bfa8c651934d69bff01d03684dcd0199e2d9314",
+        "result": "The public S26 verifier reproduced all intermediate source trees in memory. No binary compilation or device test."
+      }
+    }
+  },
+  "visual_publication": {
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "PUBLISHED_VERIFIED",
+    "base_commit": "c0502d46f2d8ee9cf71df303b750855735155289",
+    "base_tree": "11e2143d20aa7366c3aecf5e2285dc22dcb5f5c0",
+    "candidate_commit": "25db439cd90a1d79086303fddd1e11b99e876ba5",
+    "candidate_tree": "7410ad3c6724dfa05604f33fb6685178a6135aef",
+    "approval_reference": "GG-MBP91-S26-DOC-FIX-R1, owner approval of 2026-12-21 for the exact EN and RO card 018 sentences, conditional on independent verification of Current Golden’s documentation correction. No other visual changes.",
+    "approved_text": {
+      "en": "Prevents calls to the graphics driver’s cleanup routines after the driver has been unloaded.",
+      "ro": "Împiedică apelarea funcțiilor de curățare ale driverului grafic după ce acesta a fost scos din memorie."
+    },
+    "paths": [
+      {
+        "path": "README.md",
+        "before_git_blob": "05b380d3b594eeb9cf1d2b1c890412801900a417",
+        "after_git_blob": "fc1e19a66f22097855a08c31c2d4b441792db81f",
+        "before_sha256": "18a74bce5746920b6cf8f7f3e73167e498c15fb9304ef8bb038a5552eede7747",
+        "after_sha256": "63239512baf34bdfc5bbb94de4058ab32a15cc479bc0bda67f12088cca6958b2",
+        "logical_delta_bytes": 17
+      },
+      {
+        "path": "README.ro.md",
+        "before_git_blob": "73db6d639b623f6214f72c06fa450335a54079c2",
+        "after_git_blob": "8bbe03c4c1d114182e478bdbb58a5592fdf743fe",
+        "before_sha256": "58dfef9423430dabe60a9427effc97ee2e5c23cede850163c21e11b78d256882",
+        "after_sha256": "254bb196c8f3dc09f92d703fc9e9804d034c0f9f7c8b0933e3c83315f6385e17",
+        "logical_delta_bytes": 11
+      }
+    ],
+    "logical_delta_bytes": 28,
+    "verification": "Read both files back from the default branch. Each differs by one sentence on one line. Both links to #p18 opened the correct technical entry on GitHub.",
+    "gate": "The trusted GG-PUB-1.0 gate passed before and after the fast-forward. A read-only adapter supplied the verified GitHub objects in memory. Commit and tree identities were recomputed. The gate rejected missing approval and reversed ancestry.",
+    "layout": "Compared the table in WebKit at 390, 768 and 1280 pixels. Inspected both GitHub pages at desktop and mobile widths. At 390 pixels the two columns retain their margins and the updated row takes one extra line in each language. The text fits without clipping.",
+    "relative_links_per_homepage": 424,
+    "patch_cards_per_language": 69,
+    "unchanged_installer_cards_per_language": 16,
+    "unchanged_core2_cards_per_language": 95,
+    "unchanged_image_files": 42,
+    "hero_blobs": {
+      "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+      "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+    },
+    "graphics_changed": false
+  },
+  "repository_audit": {
+    "before_corrections": 38,
+    "after_technical_review": 38,
+    "after_homepage_publication": 38,
+    "same_findings": true,
+    "new_findings": 0,
+    "fragment": 16,
+    "relative_link": 10,
+    "sha256": 12
+  },
+  "source_closure": "PARTIAL",
+  "open_limits": [
+    "Independent binary reproduction of L18 and a full Cryptex S5 rebuild remain unverified.",
+    "Physical recovery, a clean installation and a macOS update need separate qualification. The owner’s hardware results apply to the tested Mac only."
+  ],
+  "retention": {
+    "change": "No retention changes",
+    "active": "Published homepages, S26 documentation and verification records.",
+    "archive": "The original publications and their receipts remain in Git. The previous homepages are available at the visual base commit.",
+    "hold": "Keep original inputs and recovery materials until independent recovery checks and separate owner authorization.",
+    "delete_candidates": [],
+    "deleted": 0,
+    "private_inventory_modified": false
+  },
+  "next_action": "After the installer is complete, the owner decides when to test USB installation and then an update to the next macOS release. Device operations remain on hold under GG-INST-ISS-118.",
+  "recording": {
+    "base_commit": "25db439cd90a1d79086303fddd1e11b99e876ba5",
+    "changed_paths": [
+      "golden-gate/governance/PUBLICATION-STATE.json",
+      "golden-gate/governance/receipts/GG-MBP91-S26-DOC-FIX-R1-AUDIT.json"
+    ],
+    "ledger_git_blob": "cf673ffc13c87df8a30dcc790b6969e8e5e32f80",
+    "ledger_sha256": "fedba67dfc4061accb605af69069eb98c09659889d77efb85af12d45520b37a6",
+    "ledger_logical_delta_bytes": 2236,
+    "identity_rule": "The child commit records the ledger and this review. Its Git history provides the recording commit, tree and receipt identities."
+  }
+}

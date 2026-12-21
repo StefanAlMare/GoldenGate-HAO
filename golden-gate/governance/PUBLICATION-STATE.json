@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "ab572cacbe1be7b613dd395526463abd449b1551",
+  "observed_default_head_at_preparation": "25db439cd90a1d79086303fddd1e11b99e876ba5",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -486,7 +486,7 @@
           "id": "GG-MBP91-S26-20261221-R1",
           "base_commit": "10f4aced3e1c7aa4a5d170b74bc11787557b5573",
           "receipt": "receipts/GG-MBP91-S26-20261221-R1.json",
-          "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+          "status": "CLOSED_BY_CHIEF_ARCHITECT",
           "publisher": "CHIEF_ARCHITECT",
           "scope": "The owner concluded the MacBookPro9,1 investigation at S26. Both homepages and the technical files are published. Independent acceptance and private inventory reconciliation are separate.",
           "incremental_retention": {
@@ -518,7 +518,7 @@
             "graphics_changed": false
           },
           "coordination": {
-            "technical": "The one-time publication exception is consumed. The original S26 publications are preserved. See GG-MBP91-S26-DOC-FIX-R1 for the documentation changes and the remaining homepage correction.",
+            "technical": "Current Golden completed the five corrections in GG-MBP91-S26-DOC-FIX-R1. The Chief Architect verified the increment and the bilingual homepages. The one-time publishing mandate is consumed.",
             "inventory": "Curent Codex handles incremental local inventory reconciliation. No retention change, deletion or device operation is authorized by this record."
           },
           "independent_audit": {
@@ -532,6 +532,13 @@
             "decision": "The Chief Architect accepted all five findings and the build path recommendation in GG-MBP91-S26-DOC-FIX-R1.",
             "followup": "GG-MBP91-S26-DOC-FIX-R1",
             "verification_reference": "receipts/GG-MBP91-S26-DOC-FIX-R1.json"
+          },
+          "closure": {
+            "date": "2026-12-21",
+            "by": "CHIEF_ARCHITECT",
+            "increment": "GG-MBP91-S26-DOC-FIX-R1",
+            "verification_reference": "receipts/GG-MBP91-S26-DOC-FIX-R1-AUDIT.json",
+            "scope": "S26 publication for MacBookPro9,1 only. The earlier audit verdict and original receipts are preserved."
           }
         },
         {
@@ -544,19 +551,57 @@
           "receipt": "receipts/GG-MBP91-S26-DOC-FIX-R1.json",
           "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
           "publisher": "CURRENT_GOLDEN",
-          "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+          "status": "CLOSED_BY_CHIEF_ARCHITECT",
           "scope": "S26 technical documentation only. Entries 018, 019, 020, 044 and 048 and the EN/RO build path. The investigation remains complete.",
           "resolves_audit": "GG-MBP91-S26-AUDIT-INDEPENDENT-R1",
           "source_closure": "PARTIAL",
           "independent_audit": {
             "reviewer": "CHIEF_ARCHITECT",
-            "status": "PENDING",
-            "scope": "Verify the documentation delta and record final acceptance."
+            "date": "2026-12-21",
+            "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+            "verified_commit": "c0502d46f2d8ee9cf71df303b750855735155289",
+            "verified_tree": "11e2143d20aa7366c3aecf5e2285dc22dcb5f5c0",
+            "verification_reference": "receipts/GG-MBP91-S26-DOC-FIX-R1-AUDIT.json",
+            "scope": "Verified all five corrections, both build guides, references, source replay and publication integrity. The MacBookPro9,1 investigation remains complete. Source closure remains partial."
           },
           "visual_publication": {
             "publisher": "CHIEF_ARCHITECT",
-            "status": "PENDING",
-            "scope": "Owner-approved wording for card 018 on the EN/RO homepages only."
+            "status": "PUBLISHED_VERIFIED",
+            "scope": "Only the owner-approved explanation in card 018 on the two homepages changed.",
+            "base_commit": "c0502d46f2d8ee9cf71df303b750855735155289",
+            "candidate_commit": "25db439cd90a1d79086303fddd1e11b99e876ba5",
+            "candidate_tree": "7410ad3c6724dfa05604f33fb6685178a6135aef",
+            "verification_reference": "receipts/GG-MBP91-S26-DOC-FIX-R1-AUDIT.json",
+            "approval_reference": "GG-MBP91-S26-DOC-FIX-R1, owner approval of 2026-12-21 for the exact EN and RO card 018 sentences, conditional on independent verification of Current Golden’s documentation correction. No other visual changes.",
+            "paths": [
+              {
+                "path": "README.md",
+                "before": [
+                  "100644",
+                  "blob",
+                  "05b380d3b594eeb9cf1d2b1c890412801900a417"
+                ],
+                "after": [
+                  "100644",
+                  "blob",
+                  "fc1e19a66f22097855a08c31c2d4b441792db81f"
+                ]
+              },
+              {
+                "path": "README.ro.md",
+                "before": [
+                  "100644",
+                  "blob",
+                  "73db6d639b623f6214f72c06fa450335a54079c2"
+                ],
+                "after": [
+                  "100644",
+                  "blob",
+                  "8bbe03c4c1d114182e478bdbb58a5592fdf743fe"
+                ]
+              }
+            ],
+            "graphics_changed": false
           },
           "incremental_retention": {
             "change": "NONE",
@@ -564,7 +609,7 @@
             "recovery": "HOLD",
             "delete_candidates": []
           },
-          "next_action": "The Chief Architect independently checks this increment, publishes only the approved EN/RO text for homepage card 018, verifies both pages and records closure."
+          "next_action": "After the installer is complete, the owner decides when to test USB installation and then an update to the next macOS release. Device operations remain on hold under GG-INST-ISS-118."
         }
       ],
       "visual_followups": [
