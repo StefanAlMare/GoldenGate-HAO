@@ -159,7 +159,7 @@ Pe MacBook Pro am mutat sistemul pe discul intern. Pe Hackintosh, Golden Gate ș
 </tr>
 <tr>
 <td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p17">Crearea texturilor</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Adaptează cererile pentru texturi pe care driverele vechi nu le pot crea în forma solicitată.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p18">Driverele OpenGL și OpenCL</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Păstrează driverele încărcate pentru a evita oprirea aplicației la închiderea unei ferestre.</td>
+<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p18">Driverele OpenGL și OpenCL</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Împiedică apelarea funcțiilor de curățare ale driverului grafic după ce acesta a fost scos din memorie.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p19">Adâncime și șablon grafic</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Combină două formate de randare pentru ca placa să poată desena harta din Vremea.</td>
