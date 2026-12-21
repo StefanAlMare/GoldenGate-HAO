@@ -1,0 +1,100 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 - GG-S5-Construire r1 (20.12.2026): construieste Cryptex-ul S5 pe Mac Pro, din datele MBP91_WORK.
+#   S5 = S4 (aceleasi unelte, acelasi adaptor, aceeasi identitate) + modificarile care azi stau pe sistem, mutate in cache:
+#   Wi-Fi (GG-ISS-062, 5 apeluri), Spotlight (GG-ISS-046, 1 loc), FaceTime (GG-ISS-034, libGGAVCGuard, 2 metode).
+# Nu instaleaza nimic, nu se conecteaza la MacBook, nu atinge EFI, setarile macOS, INSTALLER sau ChatGPT.
+# Scrie numai in MBP91/CRYPTEX-S5/run-<ora>. Parola Mac Pro-ului: o singura data, numai pentru pasul 5 (impachetarea ca root).
+# Folosire:  --verifica  = doar pasul 1 (citire, fara parola) | fara argumente = tot | --reia = pasii 4-5 pe ultima familie construita
+set -u
+AICI="$(cd "$(dirname "$0")" && pwd -P)" || exit 1
+MBP="$(cd "$AICI/../.." && pwd -P)" || exit 1
+PY=/opt/local/bin/python3.14; MOD="${1:-}"; TS=$(date +%Y%m%d-%H%M%S)
+IES="$MBP/CRYPTEX-S5"; S4="$MBP/USB-GG-MBP91/GG-MBP91-DE-LUAT-20261216-1046/UTIL/run-s4-20261210-213909"
+E2="$MBP/USB-GG-MBP91/GG-MBP91-DE-LUAT-20261216-1046/GG-ETAPA2"; C4="$MBP/CRYPTEX-S4"; PROD="$C4/producer-r7r4"
+EXP="$C4/repo/golden-gate/build-e/r6e-source/export/tools"; R5="$EXP/r5b"; X42="$EXP/iss042"; U="$AICI/unelte"
+ADAPT="$E2/build/libGGMetalABI-S4-candidat.dylib"; ADSHA=6fb542f64670210f50acfe7621fe878200fce26fa86ee6da754cacdb69dc4a92; ADUUID=4DEF3949-BEF5-3069-9BE1-4CAF83C95737
+GARDA="$AICI/build/libGGAVCGuard.dylib"; GSHA=2442a65fb15ab2766581ed9ca4fffd08227f83a1db1104feeabd3ad5d8906fec; GUUID=8C562993-0611-3C95-BFDD-B06C5B21D0D8
+PINI="$AICI/PINI.txt"; PINISHA=2ff46d96f2d362747ed322f5bc65a142bef81e0cbe4f5a32ae804ca07b90baeb
+export PYTHONDONTWRITEBYTECODE=1
+case "$MOD" in ''|--verifica|--reia) ;; *) echo "Argument necunoscut: $MOD"; exit 2 ;; esac
+[[ $EUID != 0 ]] || { echo "Porneste comanda din contul obisnuit, fara sudo."; exit 2; }
+KA=""; T0=$(date +%s); RUN=""
+curat() { [[ -n $KA ]] && kill "$KA" 2>/dev/null; KA=""; }
+trap curat EXIT
+fin() { curat; echo "durata: $(( ($(date +%s)-T0)/60 )) min"; [[ -n $RUN ]] && echo "dosar: $RUN"; echo "GG_S5_CONSTRUIRE=$1"; [[ $1 == PASS* ]] && exit 0; exit 1; }
+stop() { echo "STOP: $*"; fin "FAIL $*"; }
+sha() { /usr/bin/shasum -a 256 "$1" | /usr/bin/cut -d' ' -f1; }
+
+if [[ $MOD == --reia ]]; then
+  for d in "$IES"/run-*; do [[ -f $d/family/build.json && ! -f $d/os.dmg ]] && RUN="$d"; done
+  [[ -n $RUN ]] || stop "nu exista o familie S5 construita si neimpachetata"
+elif [[ -z $MOD ]]; then
+  RUN="$IES/run-$TS"; mkdir -p "$IES" && mkdir "$RUN" || stop "nu pot crea $RUN"
+fi
+[[ -n $RUN ]] && exec > >(tee -a "$RUN/raport.txt") 2>&1
+echo "GG_S5_CONSTRUIRE ${MOD:-complet} $(date '+%F %T')"
+
+echo "=== 1. intrari (doar citire)"
+[[ -x $PY ]] || stop "lipseste $PY"
+[[ -d /Applications/Xcode.app/Contents/Developer ]] || stop "lipseste Xcode"
+[[ $(sha "$PINI") == "$PINISHA" ]] || stop "PINI.txt difera"
+"$PY" -I -B "$U/gg_s5_pini.py" "$MBP" "$PINI" "$PROD" "$C4/producer-sha-inregistrate.json" || stop "o intrare sau o unealta difera"
+/usr/bin/codesign --verify --strict "$GARDA" && /usr/bin/codesign --verify --strict "$ADAPT" || stop "semnatura garzii sau a adaptorului"
+[[ $(/usr/bin/dwarfdump --uuid "$GARDA" | /usr/bin/awk '{print $2; exit}') == "$GUUID" ]] || stop "UUID-ul garzii"
+[[ $(/usr/bin/dwarfdump --uuid "$ADAPT" | /usr/bin/awk '{print $2; exit}') == "$ADUUID" ]] || stop "UUID-ul adaptorului"
+LIBER=$(/bin/df -g "$MBP" | /usr/bin/awk 'NR==2{print $4}'); [[ ${LIBER:-0} -ge 130 ]] || stop "spatiu liber $LIBER GB, sunt necesari 130 GB"
+echo "  liber: $LIBER GB"
+[[ $MOD == --verifica ]] && fin "PASS (doar verificarea intrarilor)"
+
+echo "  parola Mac Pro-ului (o singura data; folosita numai la impachetare):"
+sudo -v || stop "parola nu a fost acceptata"
+( while kill -0 $$ 2>/dev/null; do sudo -n -v 2>/dev/null; sleep 50; done ) & KA=$!
+/usr/bin/caffeinate -i -w $$ &
+INTR="$RUN/intrare/System/Library/dyld"
+
+if [[ $MOD != --reia ]]; then
+echo "=== 2. cache-ul de intrare, identic cu cel al lui S4"
+"$PY" -I -B "$U/gg_s5_intrare.py" "$PROD" "$C4/intrare/System/Library/dyld" "$S4/family" "$INTR" || stop "intrarea nu e identica cu cea a lui S4"
+
+echo "=== 3. construirea familiei (la S4, pe iMac, a durat in jur de 20 min)"
+mkdir -p "$RUN/host-tools/dyld-toolchain" || stop "nu pot crea dosarul de unelte"
+echo "Dosar gol, cerut de gg_r5b_make.py. Toolchain-ul dyld nu e pe Mac Pro si nu se foloseste: uneltele gazda sunt deja construite (SHA verificat)." > "$RUN/host-tools/CITESTE.txt"
+cat > "$RUN/feature-s5.json" <<J
+{"providers": {"gg-metal-abi": "/usr/lib/hao/libGGMetalABI.dylib", "gg-video-guard": "/usr/lib/hao/libGGAVCGuard.dylib"},
+ "sources": {"gg-metal-abi": {"path": "$ADAPT", "sha256": "$ADSHA"}, "gg-video-guard": {"path": "$GARDA", "sha256": "$GSHA"}}}
+J
+"$PY" -I -B -u "$U/gg_s5_make.py" "$E2/tools" "$GUUID" "$RUN/editari-s5.json" "$X42" "$ADUUID" "$R5/gg_r5b_make.py" "$PROD" "$RUN/host-tools" "$RUN/make-adaptari.json" -- \
+  --system "$E2/inputs/system-view-26B131" --os "$RUN/intrare" --features "$RUN/feature-s5.json" --no-swift-catalog --no-prebuilt-loaders \
+  --work "$RUN/work" --output "$RUN/family" --keep-work --developer-build > "$RUN/build.log" 2>&1 &
+BP=$!
+while kill -0 "$BP" 2>/dev/null; do sleep 30; kill -0 "$BP" 2>/dev/null && echo "  $(( ($(date +%s)-T0)/60 )) min: $(/usr/bin/tail -1 "$RUN/build.log" | /usr/bin/cut -c1-110)"; done
+wait "$BP"; RC=$?
+/usr/bin/grep -E '^GG (S3|S5|R5B)' "$RUN/build.log" | /usr/bin/cut -c1-200 | /usr/bin/sed 's/^/  /'
+for x in 'GG S5: GG-S5-EDITS r1: 10 editari' 'GG S5: recitirea editarilor: PASS' 'GG S3: interpunerea _MTLCopyAllDevicesWithObserver'; do
+  /usr/bin/grep -q "^$x" "$RUN/build.log" || { [[ $RC == 0 ]] && RC=90; echo "  lipseste din build.log: $x"; }; done
+[[ $RC == 0 && -f $RUN/family/build.json ]] || { /usr/bin/tail -25 "$RUN/build.log"; stop "construirea a esuat (rc=$RC), vezi $RUN/build.log"; }
+fi
+
+echo "=== 4. verificarea familiei fata de S4 instalat"
+"$PY" -I -B "$U/gg_s5_readback.py" "$R5/gg_r5b_readback.py" "$X42" "$PROD" "$GUUID" "$GARDA" "$RUN/family" "$S4/family" \
+  "$RUN/work/build/patch/patch/pointer-edits.json" "$S4/work/build/patch/patch/pointer-edits.json" "$RUN/readback.json" || stop "verificarea familiei, vezi $RUN/readback.json"
+CUN=$("$PY" -I -c 'import sys; print(open(sys.argv[1], "rb").read(104)[88:104].hex().upper())' "$RUN/family/dyld_shared_cache_x86_64")
+mkdir -p "$RUN/dsc" && "$PY" -I -B "$E2/jurnal/gg_dsc_uuidtext.py" gen "$RUN/family/dyld_shared_cache_x86_64" "$RUN/dsc/$CUN" > "$RUN/dsc/gen.txt" 2>&1 \
+  && "$PY" -I -B "$E2/jurnal/gg_dsc_uuidtext.py" verify "$RUN/family/dyld_shared_cache_x86_64" "$RUN/dsc/$CUN" > "$RUN/dsc/verify.txt" 2>&1 \
+  && /usr/bin/grep -q 'verify .*: PASS' "$RUN/dsc/verify.txt" || stop "fisierul de siruri al jurnalului, vezi $RUN/dsc"
+echo "  cache UUID $CUN; fisierul de siruri al jurnalului verificat"
+
+echo "=== 5. os.dmg nou, sigilat (root)"
+sudo -n true 2>/dev/null || sudo -v || stop "parola nu a fost acceptata"
+STAGE="$RUN/impachetare-$TS"
+sudo -n "$PY" -I -B -u "$U/gg_s5_pack.py" "$R5/gg_r5b_pack.py" "$INTR" "$PROD" "$S4/os.dmg" "$RUN/family" "$STAGE" "$RUN/pack.json"
+[[ $? == 0 ]] && /usr/bin/grep -q '"verdict": "PASS"' "$RUN/pack.json" || stop "impachetarea, vezi $RUN/pack.json"
+sudo -n /bin/mv "$STAGE/os.dmg" "$RUN/os.dmg" && sudo -n /usr/sbin/chown "$(id -u):$(id -g)" "$RUN/os.dmg" "$RUN/pack.json" || stop "nu pot muta os.dmg"
+D=$("$PY" -I -c 'import json,sys; d=json.load(open(sys.argv[1]))["os_dmg"]; print(d["sha256"], d["bytes"])' "$RUN/pack.json")
+[[ $(/usr/bin/stat -f %z "$RUN/os.dmg") == "${D#* }" ]] || stop "marimea os.dmg"
+printf '%s  os.dmg\n' "${D% *}" > "$RUN/SHA256SUMS"
+echo "  os.dmg ${D#* } B  sha256 ${D% *}"
+echo "Nimic nu a fost instalat."
+fin "PASS uuid=$CUN os.dmg=${D% *}"

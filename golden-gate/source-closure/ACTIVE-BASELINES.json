@@ -14,7 +14,9 @@
           "refs": [
             "golden-gate/build-e/reproduction/replay_runtime.py",
             "golden-gate/build-e/s3-k1g-source/build-contracts/L1-LIBHAO-BUILD.md",
-            "golden-gate/build-e/s23-source/replay.py"
+            "golden-gate/build-e/s23-source/replay.py",
+            "golden-gate/build-e/s26-source/REPLAY.json",
+            "golden-gate/build-e/s26-source/verify.py"
           ],
           "src": [
             "SRC-09"
@@ -66,7 +68,10 @@
           "refs": [
             "golden-gate/build-e/s3-k1g-source/BUILD.md",
             "golden-gate/build-e/s3-k1g-source/build-contracts/etapa2/GG-S3-Construire-r2.command",
-            "golden-gate/build-e/s3-k1g-source/install-recipes/etapa2/GG-S3-Instalare.command"
+            "golden-gate/build-e/s3-k1g-source/install-recipes/etapa2/GG-S3-Instalare.command",
+            "golden-gate/build-e/s26-source/cryptex/unelte/gg_s5_edits.py",
+            "golden-gate/build-e/s26-source/cryptex/src/gg_avc_groupguard_cache.c",
+            "golden-gate/build-e/s26-source/evidence/S5.json"
           ],
           "src": [
             "SRC-05",
@@ -88,7 +93,9 @@
           "refs": [
             "golden-gate/build-e/s4-source/BUILD.md",
             "golden-gate/build-e/r6e-source/export/scripts/xcode/GG-HAO-ARM64-LS-SLICE-R2.command",
-            "golden-gate/build-e/s4-source/CLAIM-EVIDENCE.json"
+            "golden-gate/build-e/s4-source/CLAIM-EVIDENCE.json",
+            "golden-gate/build-e/s26-source/BUILD.md",
+            "golden-gate/build-e/s26-source/evidence/L18-calificare.txt"
           ],
           "src": [
             "SRC-04"
@@ -131,76 +138,76 @@
         "manifest": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-MANIFEST-MBP91-R1.json"
       },
       "latest_scoped_checkpoint": {
-        "state": "S24_PHYSICAL_ACCEPTANCE_SCOPED",
-        "ref": "golden-gate/build-e/s23-source/EVIDENCE.json",
+        "state": "S26_INVESTIGATION_COMPLETE",
+        "ref": "golden-gate/build-e/s26-source/EVIDENCE.json",
         "reported_active": 69,
         "reported_candidates": 2,
-        "reported_issues": 86
+        "reported_issues": 88
       },
       "prior_recorded_recipe_reference": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-PATCH-REGISTRY-R1.json",
       "current_carrier_manifest": {
-        "reference": "golden-gate/build-e/s23-source/EVIDENCE.json",
+        "reference": "golden-gate/build-e/s26-source/EVIDENCE.json",
         "status": "SCOPED_CARRIER_PROJECTION",
-        "inventory": "32 file checks, no unread Preboot entries counted as passed",
+        "inventory": "Reported S26 post-boot and closing protocols. No fresh full disk readback.",
         "full_manifest": false
       },
       "reconciled_current": {
         "engine": "Golden 26B131",
-        "checkpoint": "S24",
+        "checkpoint": "S26",
         "medium": "internal SATA",
         "status": "PHYSICAL_ACCEPTANCE_SCOPED",
-        "accepted_reference": "S24",
+        "investigation": "COMPLETE",
+        "accepted_reference": "S26",
         "components": {
-          "libhao": "L17 768b313b",
-          "kepler": "K1q 288fa158",
+          "libhao": "L18 f1c5dadb",
           "identity": "r5k 08257ea8",
-          "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
-          "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
-          "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
-          "libGGGap link": "removed"
+          "kepler": "K1q 288fa158",
+          "cryptex": "S5 2026-12-20 b4b918b1",
+          "wifi": "CoreWiFi 7d8694dd, CWF-GAP r3 in shared cache",
+          "aot": "959 triplets, manifest 492cccf5"
         },
         "counts": {
-          "pass": 17,
+          "pass": 42,
           "fail": 0,
           "not_verified": 0
         },
-        "digests": {
-          "pass": 39,
-          "mismatch_or_missing": 0,
-          "not_verified": 17
+        "closing_check": {
+          "pass": 41,
+          "fail": 0,
+          "not_verified": 0
         },
-        "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+        "scope": "Reported checks on one machine. Security limits accepted. No installer or physical rollback qualification.",
         "deployment_qualified": false,
-        "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+        "evidence": "golden-gate/build-e/s26-source/EVIDENCE.json"
       },
       "latest_installed_observation": {
         "engine": "Golden 26B131",
-        "checkpoint": "S24",
+        "checkpoint": "S26",
         "medium": "internal SATA",
         "status": "PHYSICAL_ACCEPTANCE_SCOPED",
-        "accepted_reference": "S24",
+        "investigation": "COMPLETE",
+        "accepted_reference": "S26",
         "components": {
-          "libhao": "L17 768b313b",
-          "kepler": "K1q 288fa158",
+          "libhao": "L18 f1c5dadb",
           "identity": "r5k 08257ea8",
-          "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
-          "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
-          "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
-          "libGGGap link": "removed"
+          "kepler": "K1q 288fa158",
+          "cryptex": "S5 2026-12-20 b4b918b1",
+          "wifi": "CoreWiFi 7d8694dd, CWF-GAP r3 in shared cache",
+          "aot": "959 triplets, manifest 492cccf5"
         },
         "counts": {
-          "pass": 17,
+          "pass": 42,
           "fail": 0,
           "not_verified": 0
         },
-        "digests": {
-          "pass": 39,
-          "mismatch_or_missing": 0,
-          "not_verified": 17
+        "closing_check": {
+          "pass": 41,
+          "fail": 0,
+          "not_verified": 0
         },
-        "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+        "scope": "Reported checks on one machine. Security limits accepted. No installer or physical rollback qualification.",
         "deployment_qualified": false,
-        "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+        "evidence": "golden-gate/build-e/s26-source/EVIDENCE.json"
       },
       "previous_S10_reference": {
         "status": "PHYSICAL_ACCEPTANCE_SCOPED",
@@ -990,8 +997,8 @@
         "as_of": "2026-12-20",
         "reported_installed": "S24 / L17 / K1q / r5k",
         "scoped_reference": "17 PASS / 0 FAIL / 0 NOT_VERIFIED",
-        "latest_readback": true,
-        "scope": "Post-boot only. 17 separate Preboot checks unread."
+        "latest_readback": false,
+        "scope": "Historical S24 detailed inventory. See latest_scoped_checkpoint for S26."
       },
       "counted_recipe_records": [
         {
@@ -1002,7 +1009,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff"
         },
         {
           "record_index": 4,
@@ -1012,7 +1020,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff"
         },
         {
           "record_index": 6,
@@ -1023,7 +1032,8 @@
             "runtime",
             "identity"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/02-MODA-R1R2-ROUTED-DYLD.patch"
         },
         {
           "record_index": 7,
@@ -1033,7 +1043,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/03-AGGSPI-ORDER-r1.patch"
         },
         {
           "record_index": 8,
@@ -1043,7 +1054,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/04-UNRESOLVED-DATA-r1.patch"
         },
         {
           "record_index": 9,
@@ -1053,7 +1065,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/05-SPAWN-ARMPREF-r1.patch"
         },
         {
           "record_index": 10,
@@ -1063,18 +1076,20 @@
           "source_groups": [
             "ingress"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/source/ws_display_guard.c"
         },
         {
           "record_index": 12,
           "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
           "revision_label": "G5-adapter-r1",
-          "classification_label": "GG-LEGACY-METAL-ARCHIVE-GUARD G5",
+          "classification_label": "GG-LEGACY-METAL-ARCHIVE-GUARD G5-adapter-r1",
           "source_groups": [
             "identity",
             "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/adapter/S2-calificat/archive_guard.h"
         },
         {
           "record_index": 13,
@@ -1084,7 +1099,8 @@
           "source_groups": [
             "definitions"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r3-source/export/R3-active/02-swift-if/units/0ce597f8a4db3f90a7248147a168bd48"
         },
         {
           "record_index": 14,
@@ -1094,7 +1110,8 @@
           "source_groups": [
             "definitions"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r3-source/export/R3-active/02-swift-if/weatherkit/GoldenGate-D-WeatherKit.py"
         },
         {
           "record_index": 15,
@@ -1104,7 +1121,8 @@
           "source_groups": [
             "definitions"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/sources/orient-r2/sursa/mkunit.py"
         },
         {
           "record_index": 18,
@@ -1114,7 +1132,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/instalat/06-GENRES-BARE-r1.patch"
         },
         {
           "record_index": 19,
@@ -1124,7 +1143,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-airdrop/08-ERRBOX-XI-r1.patch"
         },
         {
           "record_index": 22,
@@ -1134,17 +1154,19 @@
           "source_groups": [
             "definitions"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py"
         },
         {
           "record_index": 24,
           "id": "GG-METAL-ABI-INGRESS",
           "revision_label": "Scheduler-HAO",
-          "classification_label": "GG-METAL-ABI-INGRESS",
+          "classification_label": "GG-METAL-ABI-INGRESS Scheduler-HAO",
           "source_groups": [
             "ingress"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/Scheduler-HAO-src/source/gate4.c"
         },
         {
           "record_index": 25,
@@ -1154,7 +1176,8 @@
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1e-active-src/WeatherRamp.m"
         },
         {
           "record_index": 26,
@@ -1164,7 +1187,8 @@
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r4-source/source/graphics/K1f-tg/TexGuard.m"
         },
         {
           "record_index": 27,
@@ -1174,7 +1198,8 @@
           "source_groups": [
             "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/gl_tsd_pin.h"
         },
         {
           "record_index": 28,
@@ -1184,27 +1209,30 @@
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r2-dsguard/DSGUARD/DSGuard-r2.m"
         },
         {
           "record_index": 29,
           "id": "GG-LEGACY-METAL-CPUGUARD",
           "revision_label": "r1",
-          "classification_label": "GG-LEGACY-METAL-CPUGUARD r2",
+          "classification_label": "GG-LEGACY-METAL-CPUGUARD r1",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/CpuGuard.m"
         },
         {
           "record_index": 30,
           "id": "GG-HAO-X86-OBJC-GAP",
           "revision_label": "r0",
-          "classification_label": "GG-HAO-X86-OBJC-GAP r1",
+          "classification_label": "GG-HAO-X86-OBJC-GAP r0",
           "source_groups": [
-            "objc"
+            "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s26-source/cryptex/unelte/gg_s5_edits.py"
         },
         {
           "record_index": 31,
@@ -1215,7 +1243,8 @@
             "framebuffer",
             "ingress"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r4-source/source/graphics/K1f-bc/BufCoherence.m"
         },
         {
           "record_index": 32,
@@ -1225,7 +1254,8 @@
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/kepler-activation-K1/source/gg_kepler_activation.h"
         },
         {
           "record_index": 34,
@@ -1235,7 +1265,8 @@
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/rebuild_lowerer.py"
         },
         {
           "record_index": 36,
@@ -1245,7 +1276,8 @@
           "source_groups": [
             "toolchain"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/scripts/xcode/GG-HAO-ARM64-LS-SLICE-R2.command"
         },
         {
           "record_index": 37,
@@ -1255,17 +1287,19 @@
           "source_groups": [
             "storage"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r4-source/historical/scripts/GG-FSKIT-F-R1.command.txt"
         },
         {
           "record_index": 38,
           "id": "GG-DATA-NTFS-DA-GUARD",
           "revision_label": "r1",
-          "classification_label": "GG-DATA-NTFS-DA-GUARD r3",
+          "classification_label": "GG-DATA-NTFS-DA-GUARD r1",
           "source_groups": [
             "storage"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/data/ntfs-guard-r3/ggntfs_util.c"
         },
         {
           "record_index": 39,
@@ -1275,7 +1309,8 @@
           "source_groups": [
             "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/tools/iss042/gg_iss042_exports.py"
         },
         {
           "record_index": 40,
@@ -1285,7 +1320,8 @@
           "source_groups": [
             "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/adapter/R6C-instalat/kepler_native_admit.h"
         },
         {
           "record_index": 42,
@@ -1295,7 +1331,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/candidati/07-STUB-BINDER-QUIET-r1.patch"
         },
         {
           "record_index": 43,
@@ -1305,7 +1342,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/08-CXXSTR-VEC-r1.patch"
         },
         {
           "record_index": 44,
@@ -1315,7 +1353,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/09-CXX-TYPEINFO-r1.patch"
         },
         {
           "record_index": 45,
@@ -1325,7 +1364,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/11-SWIFT-LAYOUT-STATE-r1.patch"
         },
         {
           "record_index": 46,
@@ -1335,7 +1375,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/10-USD-GUEST-r4.patch"
         },
         {
           "record_index": 47,
@@ -1345,7 +1386,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/12-OBJC-DATA-MASK-r1.patch"
         },
         {
           "record_index": 48,
@@ -1355,7 +1397,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/13-DYLD-IMAGE-NOTIFY-r1.patch"
         },
         {
           "record_index": 49,
@@ -1365,7 +1408,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/14-OBJC-BATCH-PREPARE-r1.patch"
         },
         {
           "record_index": 50,
@@ -1375,7 +1419,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/15-DSC-TLV-TEMPLATE-r2.patch"
         },
         {
           "record_index": 51,
@@ -1385,7 +1430,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/16-GUEST-DLOPEN-PLACEMENT-r2.patch"
         },
         {
           "record_index": 52,
@@ -1395,7 +1441,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/18-GUEST-DLSYM-DEPENDENTS-r1.patch"
         },
         {
           "record_index": 53,
@@ -1405,17 +1452,19 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/19-DSC-A64-PAC-DECODE-r1.patch"
         },
         {
           "record_index": 54,
           "id": "GG-CORE-OBJC-SEL-BOUNDARY",
-          "revision_label": "r1",
-          "classification_label": "GG-CORE-OBJC-SEL-BOUNDARY r1",
+          "revision_label": "r2",
+          "classification_label": "GG-CORE-OBJC-SEL-BOUNDARY r2",
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s26-source/runtime/41-GG-HAO-SEL-BOUNDARY-TYPED-r1.patch"
         },
         {
           "record_index": 55,
@@ -1425,7 +1474,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/21-OBJC-IMP-EMPTY-TYPES-r1.patch"
         },
         {
           "record_index": 56,
@@ -1435,7 +1485,8 @@
           "source_groups": [
             "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/compiler_guard.h"
         },
         {
           "record_index": 57,
@@ -1445,7 +1496,8 @@
           "source_groups": [
             "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/live_libsystem.h"
         },
         {
           "record_index": 58,
@@ -1455,7 +1507,8 @@
           "source_groups": [
             "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/diag.h"
         },
         {
           "record_index": 61,
@@ -1465,17 +1518,19 @@
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r4-k1g/K1g/WeatherRamp.m"
         },
         {
           "record_index": 62,
           "id": "GG-LEGACY-METAL-ASTC",
           "revision_label": "r2",
-          "classification_label": "GG-LEGACY-METAL-ASTC r3",
+          "classification_label": "GG-LEGACY-METAL-ASTC r2",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/WeatherASTC.m"
         },
         {
           "record_index": 66,
@@ -1485,7 +1540,8 @@
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s19-source/sources/03-K1q-garda-meniuri-r3/src/MenuGuard.m"
         },
         {
           "record_index": 67,
@@ -1495,7 +1551,8 @@
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s10-source/src/AirI16.mm"
         },
         {
           "record_index": 69,
@@ -1505,7 +1562,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s8-source/MBP91/patches/libhao/26-HAO-STACKWORDS-L1-r1.patch"
         },
         {
           "record_index": 70,
@@ -1515,7 +1573,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s10-source/candidate-s11/27-HAO-MAINSTACK-KEEP-r1.patch"
         },
         {
           "record_index": 72,
@@ -1525,7 +1584,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s11-source/src/28-HAO-XPC-USERSESSION-r2.patch"
         },
         {
           "record_index": 73,
@@ -1535,17 +1595,19 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s14-source/C-L10-S12/sursa-L10/29-HAO-SWIFT-ACFUNCS-r1.patch"
         },
         {
           "record_index": 74,
           "id": "GG-HAO-AVC-GROUPGUARD",
-          "revision_label": "r2",
-          "classification_label": "GG-HAO-AVC-GROUPGUARD r2",
+          "revision_label": "r4",
+          "classification_label": "GG-HAO-AVC-GROUPGUARD r4",
           "source_groups": [
-            "objc"
+            "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s26-source/cryptex/src/gg_avc_groupguard_cache.c"
         },
         {
           "record_index": 78,
@@ -1553,7 +1615,8 @@
           "revision_label": "r1",
           "classification_label": "GG-LEGACY-METAL-AIR-AMPLIFICATION r1",
           "source_groups": [],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/air_amplification.h"
         },
         {
           "record_index": 82,
@@ -1563,7 +1626,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s19-source/sources/01-libhao-L12-patch33/33-HAO-WX-VERIFY-ON-ENTRY-r1.patch"
         },
         {
           "record_index": 83,
@@ -1573,7 +1637,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/34-GG-HAO-CODE-BUDGET-r1.patch"
         },
         {
           "record_index": 84,
@@ -1583,7 +1648,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s23-source/sources/runtime/38-GG-HAO-EXCPORT-NATIVE-r5.patch"
         },
         {
           "record_index": 85,
@@ -1593,7 +1659,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/35-GG-HAO-AOT-GUEST-INDEX-r2.patch"
         },
         {
           "record_index": 86,
@@ -1603,7 +1670,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/36-GG-HAO-USD-TABLES-RELEASE-r1.patch"
         },
         {
           "record_index": 87,
@@ -1613,17 +1681,19 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s26-source/runtime/40-GG-HAO-AOT9-NAME-GUESTID-r1.patch"
         },
         {
           "record_index": 88,
           "id": "GG-HAO-MAPPED-ADMIT",
           "revision_label": "r1",
-          "classification_label": "GG-HAO-MAPPED-ADMIT r1 (PATCH-30)",
+          "classification_label": "GG-HAO-MAPPED-ADMIT r1",
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s23-source/sources/runtime/30-HAO-MAPPED-ADMIT-r1.patch"
         },
         {
           "record_index": 89,
@@ -1633,7 +1703,8 @@
           "source_groups": [
             "identity"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s23-source/sources/identity/src/gg_aks57.h"
         },
         {
           "record_index": 90,
@@ -1643,7 +1714,8 @@
           "source_groups": [
             "identity"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s19-source/sources/04-identitate-r5k-CF-IDENTITY-r3/src/a2-GG-HAO-CF-IDENTITY-r3.patch"
         },
         {
           "record_index": 91,
@@ -1653,7 +1725,8 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s19-source/sources/continuity-s16/libhao/31-HAO-WX-PAGEONCE-r1.patch"
         },
         {
           "record_index": 92,
@@ -1663,27 +1736,30 @@
           "source_groups": [
             "runtime"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s19-source/sources/continuity-s16/libhao/32-HAO-DSC-TABLES-r1.patch"
         },
         {
           "record_index": 94,
           "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
           "revision_label": "G6-K1o-r1",
-          "classification_label": "GG-LEGACY-METAL-ARCHIVE-GUARD G6",
+          "classification_label": "GG-LEGACY-METAL-ARCHIVE-GUARD G6-K1o-r1",
           "source_groups": [
             "framebuffer"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s19-source/sources/continuity-s16/K1o/src/ArchiveGuard.m"
         },
         {
           "record_index": 96,
           "id": "GG-HAO-CWF-GAP",
-          "revision_label": "r1",
-          "classification_label": "GG-HAO-CWF-GAP r1",
+          "revision_label": "r3",
+          "classification_label": "GG-HAO-CWF-GAP r3",
           "source_groups": [
-            "objc"
+            "cache"
           ],
-          "status": "COUNTED_IN_RECONCILED_S24_INVENTORY"
+          "status": "COUNTED_IN_RECONCILED_S26_INVENTORY",
+          "reference": "golden-gate/build-e/s26-source/cryptex/unelte/gg_s5_edits.py"
         }
       ],
       "recorded_system_data_entries": [
@@ -1854,12 +1930,10 @@
         "GG-METAL-LOWPOWER-ROUTE"
       ],
       "open": [
-        "17 unread Preboot entries. Cryptex S4 not rebuilt identically.",
-        "Clean installation, USB, upgrade and physical rollback unqualified.",
-        "AMFI disabled on this host. Operational security remains open.",
-        "Apple binaries, EFI, private transcripts and filesystem inventories withheld.",
-        "CoreWiFi retains a modification. No claim that all Apple files are unchanged.",
-        "GG-ISS-053 residual accepted under observation. See the platform issue delta."
+        "Independent bit-identical L18/identity rebuild not claimed. Source replay for L18 verified.",
+        "S5 producer requires original inputs, pins and the S4 reference family. The S25 r2 intermediate producer is historical and not in this release.",
+        "AMFI disabled globally. Reduced SIP and Authenticated Root off. Known USDZ, sandbox AOT, speaker and RestrictEvents limits.",
+        "Clean installation, USB, update and physical rollback unqualified. Owner controls EFI."
       ],
       "previous_s23": {
         "engine": "Golden 26B131",
@@ -1886,7 +1960,37 @@
         },
         "overlapping_tests": true,
         "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
-      }
+      },
+      "previous_s24": {
+        "engine": "Golden 26B131",
+        "checkpoint": "S24",
+        "medium": "internal SATA",
+        "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+        "accepted_reference": "S24",
+        "components": {
+          "libhao": "L17 768b313b",
+          "kepler": "K1q 288fa158",
+          "identity": "r5k 08257ea8",
+          "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
+          "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
+          "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
+          "libGGGap link": "removed"
+        },
+        "counts": {
+          "pass": 17,
+          "fail": 0,
+          "not_verified": 0
+        },
+        "digests": {
+          "pass": 39,
+          "mismatch_or_missing": 0,
+          "not_verified": 17
+        },
+        "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+        "deployment_qualified": false,
+        "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+      },
+      "current_recipe_projection": "golden-gate/build-e/s26-source/REGISTRY.json"
     },
     "Core2": {
       "last_detailed_inventory": {

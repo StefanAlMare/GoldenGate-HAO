@@ -17,7 +17,7 @@
   },
   "evidence_status": "OWN_REPORTED_PHYSICAL_SCOPED",
   "admission": "OWN_PROFILE_DRAFT",
-  "source": "../../build-e/s23-source/README.md",
+  "source": "../../build-e/s26-source/README.md",
   "sources": [
     "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/build-e/ICON-PERSISTENCE-K1c.md",
     "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6fdefe056a8e47332669ed74200aba6c1d4d7df4/golden-gate/governance/ISSUES.json",
@@ -32,7 +32,8 @@
     "../../build-e/s10-source/INSTALLED-MANIFEST.json",
     "../../build-e/s23-source/EVIDENCE.json",
     "../../build-e/s23-source/REGISTRY.json",
-    "../../build-e/s23-source/REPLAY.json"
+    "../../build-e/s23-source/REPLAY.json",
+    "../../build-e/s26-source/README.md"
   ],
   "build": "26B131 / macOS 27.2.1",
   "rights_en": "Own project material; upstream MIT notices preserved. Apple/OCLP/PSP original inputs separately sourced.",
@@ -75,32 +76,32 @@
   },
   "latest_installed_observation": {
     "engine": "Golden 26B131",
-    "checkpoint": "S24",
+    "checkpoint": "S26",
     "medium": "internal SATA",
     "status": "PHYSICAL_ACCEPTANCE_SCOPED",
-    "accepted_reference": "S24",
+    "investigation": "COMPLETE",
+    "accepted_reference": "S26",
     "components": {
-      "libhao": "L17 768b313b",
-      "kepler": "K1q 288fa158",
+      "libhao": "L18 f1c5dadb",
       "identity": "r5k 08257ea8",
-      "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
-      "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
-      "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
-      "libGGGap link": "removed"
+      "kepler": "K1q 288fa158",
+      "cryptex": "S5 2026-12-20 b4b918b1",
+      "wifi": "CoreWiFi 7d8694dd, CWF-GAP r3 in shared cache",
+      "aot": "959 triplets, manifest 492cccf5"
     },
     "counts": {
-      "pass": 17,
+      "pass": 42,
       "fail": 0,
       "not_verified": 0
     },
-    "digests": {
-      "pass": 39,
-      "mismatch_or_missing": 0,
-      "not_verified": 17
+    "closing_check": {
+      "pass": 41,
+      "fail": 0,
+      "not_verified": 0
     },
-    "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+    "scope": "Reported checks on one machine. Security limits accepted. No installer or physical rollback qualification.",
     "deployment_qualified": false,
-    "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+    "evidence": "golden-gate/build-e/s26-source/EVIDENCE.json"
   },
   "previous_s12_s14": {
     "latest_checkpoint": "../../build-e/s14-source/STATUS.md",
@@ -197,80 +198,80 @@
     },
     "latest_recipe_projection": "../../build-e/s19-source/EVIDENCE.json"
   },
-  "latest_checkpoint": "../../build-e/s23-source/README.md",
-  "tested": "2026-12-20 · S24 · internal SATA · 17/0/0 post-boot · 39/0/17 integrity",
-  "evidence_en": "Owner accepted S24 after S23. Apple-signed symptomsd restored. Modified CoreWiFi and libGGCWFGap retained.",
-  "evidence_ro": "Proprietarul a acceptat S24 după S23. symptomsd are din nou semnătura Apple. CoreWiFi modificat și libGGCWFGap sunt păstrate.",
-  "limits_en": "17 Preboot entries unread. AMFI disabled. Recovery and clean install unqualified.",
-  "limits_ro": "17 intrări Preboot necitite. AMFI oprit. Revenirea și instalarea curată rămân nevalidate.",
+  "latest_checkpoint": "../../build-e/s26-source/README.md",
+  "tested": "2026-12-21 · S26 · internal SATA · 42/0/0 post-boot · 41/0/0 closure",
+  "evidence_en": "Investigation complete on one Mac. Original Build E CoreWiFi restored. HAO L18 and Cryptex S5 accepted.",
+  "evidence_ro": "Investigație încheiată pe un Mac. CoreWiFi original Build E restaurat. HAO L18 și Cryptex S5 acceptate.",
+  "limits_en": "Experimental configuration. AMFI disabled. Physical rollback, clean install and updating unqualified.",
+  "limits_ro": "Configurație experimentală. AMFI dezactivat. Revenirea fizică, instalarea curată și actualizarea rămân necalificate.",
   "reported_active_interventions": {
     "total": 69,
     "distinct_ids": 68,
-    "scope": "S24 source classification only"
+    "scope": "S26, 55 HAO / 11 Cryptex / 3 Data"
   },
   "reported_state": {
     "engine": "Golden 26B131",
-    "checkpoint": "S24",
+    "checkpoint": "S26",
     "medium": "internal SATA",
     "status": "PHYSICAL_ACCEPTANCE_SCOPED",
-    "accepted_reference": "S24",
+    "investigation": "COMPLETE",
+    "accepted_reference": "S26",
     "components": {
-      "libhao": "L17 768b313b",
-      "kepler": "K1q 288fa158",
+      "libhao": "L18 f1c5dadb",
       "identity": "r5k 08257ea8",
-      "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
-      "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
-      "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
-      "libGGGap link": "removed"
+      "kepler": "K1q 288fa158",
+      "cryptex": "S5 2026-12-20 b4b918b1",
+      "wifi": "CoreWiFi 7d8694dd, CWF-GAP r3 in shared cache",
+      "aot": "959 triplets, manifest 492cccf5"
     },
     "counts": {
-      "pass": 17,
+      "pass": 42,
       "fail": 0,
       "not_verified": 0
     },
-    "digests": {
-      "pass": 39,
-      "mismatch_or_missing": 0,
-      "not_verified": 17
+    "closing_check": {
+      "pass": 41,
+      "fail": 0,
+      "not_verified": 0
     },
-    "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+    "scope": "Reported checks on one machine. Security limits accepted. No installer or physical rollback qualification.",
     "deployment_qualified": false,
-    "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+    "evidence": "golden-gate/build-e/s26-source/EVIDENCE.json"
   },
   "current_installed_manifest": {
-    "reference": "../../build-e/s23-source/EVIDENCE.json",
+    "reference": "../../build-e/s26-source/EVIDENCE.json",
     "status": "SCOPED_CARRIER_PROJECTION",
-    "inventory": "32 file checks, no unread Preboot entries counted as passed",
+    "inventory": "Reported S26 post-boot and closing protocols. No fresh full disk readback.",
     "full_manifest": false
   },
   "reconciled_current": {
     "engine": "Golden 26B131",
-    "checkpoint": "S24",
+    "checkpoint": "S26",
     "medium": "internal SATA",
     "status": "PHYSICAL_ACCEPTANCE_SCOPED",
-    "accepted_reference": "S24",
+    "investigation": "COMPLETE",
+    "accepted_reference": "S26",
     "components": {
-      "libhao": "L17 768b313b",
-      "kepler": "K1q 288fa158",
+      "libhao": "L18 f1c5dadb",
       "identity": "r5k 08257ea8",
-      "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
-      "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
-      "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
-      "libGGGap link": "removed"
+      "kepler": "K1q 288fa158",
+      "cryptex": "S5 2026-12-20 b4b918b1",
+      "wifi": "CoreWiFi 7d8694dd, CWF-GAP r3 in shared cache",
+      "aot": "959 triplets, manifest 492cccf5"
     },
     "counts": {
-      "pass": 17,
+      "pass": 42,
       "fail": 0,
       "not_verified": 0
     },
-    "digests": {
-      "pass": 39,
-      "mismatch_or_missing": 0,
-      "not_verified": 17
+    "closing_check": {
+      "pass": 41,
+      "fail": 0,
+      "not_verified": 0
     },
-    "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+    "scope": "Reported checks on one machine. Security limits accepted. No installer or physical rollback qualification.",
     "deployment_qualified": false,
-    "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+    "evidence": "golden-gate/build-e/s26-source/EVIDENCE.json"
   },
   "previous_s23": {
     "engine": "Golden 26B131",
@@ -298,5 +299,34 @@
     "overlapping_tests": true,
     "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
   },
-  "latest_recipe_projection": "../../build-e/s23-source/REGISTRY.json"
+  "latest_recipe_projection": "../../build-e/s26-source/REGISTRY.json",
+  "previous_s24": {
+    "engine": "Golden 26B131",
+    "checkpoint": "S24",
+    "medium": "internal SATA",
+    "status": "PHYSICAL_ACCEPTANCE_SCOPED",
+    "accepted_reference": "S24",
+    "components": {
+      "libhao": "L17 768b313b",
+      "kepler": "K1q 288fa158",
+      "identity": "r5k 08257ea8",
+      "aot": "959 .aot, 958 .aot9, 958 fingerprints, manifest 64e909d8",
+      "wifi": "CoreWiFi 2b21aace + libGGCWFGap 966b7d38",
+      "symptomsd": "Apple original 9be3af59, Apple signature verified by the reported post-boot test. The libGGGap link was removed.",
+      "libGGGap link": "removed"
+    },
+    "counts": {
+      "pass": 17,
+      "fail": 0,
+      "not_verified": 0
+    },
+    "digests": {
+      "pass": 39,
+      "mismatch_or_missing": 0,
+      "not_verified": 17
+    },
+    "scope": "Installation and post-boot reports. 17 Cryptex entries were not reread in Preboot. The 39 successes do not cover those entries.",
+    "deployment_qualified": false,
+    "evidence": "golden-gate/build-e/s23-source/EVIDENCE.json"
+  }
 }

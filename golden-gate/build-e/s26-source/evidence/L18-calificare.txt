@@ -1,0 +1,24 @@
+# MBP91 calificarea L18 (2026-12-21 01:07:21, gg-l18-calificare.sh 452fba01)
+  PASS  binarul: rezultat/libhao-L18.dylib = candidatul A = B f1c5dadbdf9c7b7e6e52b4eccfc152a6d04f806daf03f6d899312985fc881457
+  PASS  raportul: A = B, L17 reprodus, 42 în sursă, rundele paralele 10/10, ZERO LEFTOVERS, 37 PASS
+  PASS  raportul: exact cele 2 FAIL ale testelor greșite (avertismente, etichete), nimic altceva
+  PASS  avertismente: A 2, L17 refăcut 2, noi 0; B la fel ca A
+  PASS  proba P9: libhao f1c5dadb pe MacBook (macOS 27), oaspetele L18 încarcă L18, martorul L17 încarcă libhao instalat, ZERO LEFTOVERS
+  PASS  martorul nativ: cele 5 etichete 240–244 apar ca „App-Specific Tag 1..5” (formatul vmmap din macOS 27)
+  PASS  42: oaspetele sub L18 are 5 etichete (10×240 8×241 4×242 44×243 11×244 ), și cu gg-dorm original 5; sub L17: 0
+# dovezi (sha256):
+DOVADA rezultat/libhao-L18.dylib f1c5dadbdf9c7b7e6e52b4eccfc152a6d04f806daf03f6d899312985fc881457
+DOVADA rezultat/L18-candidat.txt 0799fcf15cdff1b24353a584dbfa8bc8818e3f31ca5071edb130ee0a53715d43
+DOVADA rapoarte/L18-Construire-20261220-231703.txt 66a779f88233d4a651ccbe846e2c0029ebd15be1f631be4363b6cad83c0ff299
+DOVADA rapoarte/jurnale-20261220-231703/make-A.log 174d76e7776996ac8a9d26977e724560849ce78674493039de7aadf0357068bd
+DOVADA rapoarte/jurnale-20261220-231703/make-B.log 59cc3f5d33e60f48b44246da93ab8472d5bfbfb0a19268a2eb405cbd38371c8a
+DOVADA rapoarte/jurnale-20261220-231703/make-L17.log 493556137b4527eb8d8b4defb0109e33a5d598560937bbc1dd92f67002bb1f21
+DOVADA rapoarte/Proba-P9-20261221-001011.txt e512baaab1f57c393125477cda7ae45737ff8180d3bf5b4bff1334fa70a414a1
+DOVADA proba-p9/20261221-001011/brut.txt 541c88028cc0cec5654df429514368b60cb18fc77c965f35f49de7c1a89536a3
+DOVADA proba-p9/20261221-001011/vmmap-nativ.txt 8cc55b68d36b88ad4ff72cd30c54b3f6af7b73826294e133f83a778a1f94abc9
+DOVADA proba-p9/20261221-001011/vmmap-l18.txt 0861e4ee62df662114967d1b19abca498d406a12f4d8e71dbe45259359c03bbd
+DOVADA proba-p9/20261221-001011/vmmap-l17.txt 24be30c0f8c1f24316b2d21771c80b293bf08b27fe74bebce1f98c4f72f4137b
+DOVADA proba-p9/20261221-001011/vmmap-l18scurt.txt 1db1f642e179da579e0d1017aa2b7ab0154a1d469c404559c0f07610d8a9faa8
+DOVADA corp-L18.sh bd7a623aacff39d4ea7a23cf4c54c7b6d43f6a32d44fcd58b73ed1e90b52a397
+GG_L18_CALIFICARE_LIBHAO_SHA256=f1c5dadbdf9c7b7e6e52b4eccfc152a6d04f806daf03f6d899312985fc881457
+GG_L18_CALIFICARE=PASS

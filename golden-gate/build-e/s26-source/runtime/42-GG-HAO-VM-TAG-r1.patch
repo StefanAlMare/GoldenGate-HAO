@@ -1,0 +1,535 @@
+diff -ruN L18c/include/hao/vmtag.h L18d/include/hao/vmtag.h
+--- pre42/include/hao/vmtag.h	1970-01-01 02:00:00
++++ r1/include/hao/vmtag.h	2026-12-20 22:59:37
+@@ -0,0 +1,20 @@
++/* GG-HAO-VM-TAG r1: the VM tags of hao's own anonymous memory, one per part of hao, so that vmmap,
++ * footprint and leaks show it apart from the guest's and the native libraries' memory ("Memory Tag
++ * 240" ... "Memory Tag 244"). An mmap of MAP_ANON takes the tag in its fd argument (HAO_VM_FD), a
++ * mach_vm_allocate or mach_vm_map of no memory object in its flags (HAO_VM_FLAGS). Memory hao maps on
++ * the guest's behalf (its mmap and mach_vm_* calls, interpose.c and process_identity.c) keeps the
++ * guest's own tag. */
++#ifndef HAO_VMTAG_H
++#define HAO_VMTAG_H
++#include <mach/vm_statistics.h>
++
++enum {
++    HAO_VM_TAG_RUNTIME = VM_MEMORY_APPLICATION_SPECIFIC_1,  /* 240: threads' guest stacks, CPU saves, traps, signals, diagnostics */
++    HAO_VM_TAG_JIT,                                         /* 241: translated code, its arenas, windows and tables */
++    HAO_VM_TAG_IMAGE,                                       /* 242: guest images (reservations, segments, copies), mapped AOT */
++    HAO_VM_TAG_DSC,                                         /* 243: the arm64e shared cache's reservation, tables and slot pages */
++    HAO_VM_TAG_TABLES,                                      /* 244: hash maps, bridge plans, ObjC records, variadic tables */
++};
++#define HAO_VM_FD(tag) ((int)VM_MAKE_TAG(tag))
++#define HAO_VM_FLAGS(tag) ((int)VM_MAKE_TAG(tag))
++#endif
+diff -ruN L18c/src/aot_mapped_vm.c L18d/src/aot_mapped_vm.c
+--- pre42/src/aot_mapped_vm.c	2026-12-07 08:00:55
++++ r1/src/aot_mapped_vm.c	2026-12-20 22:59:37
+@@ -1,6 +1,7 @@
+ /* Install only a checked v9 descriptor. The caller owns the storage and
+  * provenance policy. No region is published until all protections succeed. */
+ #include "hao/aot_mapped_vm.h"
++#include "hao/vmtag.h"
+ #include "hao/macho.h"
+ #include <CommonCrypto/CommonDigest.h>
+ #include <errno.h>
+@@ -45,7 +46,7 @@
+     const size_t page = 4096;
+     size_t code_pages = v.signature_offset - v.header->text_offset;
+     reserved = page + code_pages;
+-    reservation = mmap(NULL, reserved, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    reservation = mmap(NULL, reserved, PROT_NONE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0);
+     if (reservation == MAP_FAILED || mprotect(reservation, page, PROT_READ | PROT_WRITE)) goto vm_fail;
+     uint8_t *slot = reservation + page - 16;
+     memcpy(slot, &base, sizeof base);
+diff -ruN L18c/src/bridge.c L18d/src/bridge.c
+--- pre42/src/bridge.c	2026-12-20 22:56:16
++++ r1/src/bridge.c	2026-12-20 22:59:37
+@@ -14,6 +14,7 @@
+  * as long as the process lives.
+  */
+ #include "hao/runtime.h"
++#include "hao/vmtag.h"
+ #include "hao/bridge.h"
+ #include "hao/defs.h"
+ #include "hao/swiftvalue.h"
+@@ -67,7 +68,7 @@
+ 
+ static void *map_zero(size_t n)
+ {
+-    void *p = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    void *p = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_TABLES), 0);
+     return p == MAP_FAILED ? NULL : p;
+ }
+ 
+diff -ruN L18c/src/code.c L18d/src/code.c
+--- pre42/src/code.c	2026-12-07 08:00:55
++++ r1/src/code.c	2026-12-20 22:59:37
+@@ -22,6 +22,7 @@
+  * opened it is not caught: guest loads of code are rare (jump tables).
+  */
+ #include "hao/code.h"
++#include "hao/vmtag.h"
+ #include <mach-o/loader.h>
+ #include <mach/mach.h>
+ #include <mach/mach_vm.h>
+@@ -194,7 +195,7 @@
+ 
+ bool hao_code_alias_reserve(hao_image *img)
+ {
+-    void *r = mmap(NULL, img->vmsize, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    void *r = mmap(NULL, img->vmsize, PROT_NONE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0);
+     if (r == MAP_FAILED) return false;
+     img->code_alias = (uint64_t)(uintptr_t)r;
+     img->code_alias_size = img->vmsize;
+@@ -210,7 +211,7 @@
+     if (filesize) {
+         /* the loader's own source: the file, or the copy it checked (a file somebody else may write) */
+         void *m = mmap((void *)(uintptr_t)at, bytes ? fpage : filesize, PROT_READ | PROT_WRITE,
+-                       MAP_PRIVATE | MAP_FIXED | (bytes ? MAP_ANON : 0), bytes ? -1 : fd, bytes ? 0 : off);
++                       MAP_PRIVATE | MAP_FIXED | (bytes ? MAP_ANON : 0), bytes ? HAO_VM_FD(HAO_VM_TAG_IMAGE) : fd, bytes ? 0 : off);
+         if (m == MAP_FAILED) return false;
+         if (bytes) memcpy(m, bytes, filesize);
+         uint64_t end = fpage < vmsize ? fpage : vmsize;
+@@ -218,7 +219,7 @@
+         mprotect((void *)(uintptr_t)at, fpage, PROT_READ);
+     }
+     if (vmsize > fpage &&
+-        mmap((void *)(uintptr_t)(at + fpage), vmsize - fpage, PROT_READ, MAP_PRIVATE | MAP_FIXED | MAP_ANON, -1, 0) == MAP_FAILED)
++        mmap((void *)(uintptr_t)(at + fpage), vmsize - fpage, PROT_READ, MAP_PRIVATE | MAP_FIXED | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0) == MAP_FAILED)
+         return false;
+     return true;
+ }
+@@ -241,7 +242,7 @@
+         if (hi <= lo || hao_image_for_code(lo) != img || hao_image_for_code(hi - 1) != img) continue;
+         unsigned k = __atomic_load_n(&npoison, __ATOMIC_RELAXED);
+         if (k >= POISON_MAX) break;
+-        uint8_t *open = mmap(NULL, (hi - lo) / PG, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        uint8_t *open = mmap(NULL, (hi - lo) / PG, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0);
+         if (open == MAP_FAILED) continue;
+         if (mprotect((void *)(uintptr_t)lo, hi - lo, PROT_NONE)) { munmap(open, (hi - lo) / PG); continue; }
+         poison[k] = (poison_t){lo, hi, img, open, 0};
+diff -ruN L18c/src/commpage.c L18d/src/commpage.c
+--- pre42/src/commpage.c	2026-12-07 08:00:55
++++ r1/src/commpage.c	2026-12-20 22:59:37
+@@ -12,6 +12,7 @@
+  * take its syscall or generic path.
+  */
+ #include "hao/runtime.h"
++#include "hao/vmtag.h"
+ #include <mach/mach.h>
+ #include <mach/mach_vm.h>
+ #include <stdint.h>
+@@ -83,7 +84,7 @@
+ {
+     mach_vm_address_t a = at[k];
+     /* VM_FLAGS_FIXED without OVERWRITE: fails if anything is mapped there */
+-    if (mach_vm_allocate(mach_task_self(), &a, CP_SIZE, VM_FLAGS_FIXED) != KERN_SUCCESS || a != at[k]) return false;
++    if (mach_vm_allocate(mach_task_self(), &a, CP_SIZE, VM_FLAGS_FIXED | HAO_VM_FLAGS(HAO_VM_TAG_RUNTIME)) != KERN_SUCCESS || a != at[k]) return false;
+     memcpy((void *)(uintptr_t)a, tmpl, sizeof tmpl);
+     if (mprotect((void *)(uintptr_t)a, CP_SIZE, PROT_READ) != 0) {   /* never leave it writable */
+         mach_vm_deallocate(mach_task_self(), a, CP_SIZE);
+@@ -99,7 +100,7 @@
+     for (int k = 0; k < 2; k++) {
+         if (map_page(k)) { st[k].state = 1; continue; }
+         /* never replace something already mapped there: report where a hint would have gone */
+-        void *p = mmap((void *)(uintptr_t)at[k], CP_SIZE, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        void *p = mmap((void *)(uintptr_t)at[k], CP_SIZE, PROT_NONE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_RUNTIME), 0);
+         st[k].state = p == MAP_FAILED ? -2 : -1;
+         st[k].got = p == MAP_FAILED ? 0 : (uint64_t)(uintptr_t)p;
+         if (p != MAP_FAILED) munmap(p, CP_SIZE);
+diff -ruN L18c/src/dsc.c L18d/src/dsc.c
+--- pre42/src/dsc.c	2026-12-20 22:56:16
++++ r1/src/dsc.c	2026-12-20 22:59:37
+@@ -55,6 +55,7 @@
+  * hao reads, scans or rewrites them.
+  */
+ #include "hao/runtime.h"
++#include "hao/vmtag.h"
+ #include "hao/bridge.h"
+ #include "near_map.h"
+ #include <dlfcn.h>
+@@ -201,11 +202,11 @@
+         D.start = start;
+         D.size = size;
+         void *want = (void *)(uintptr_t)D.start;
+-        void *r = mmap(want, D.size, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        void *r = mmap(want, D.size, PROT_NONE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_DSC), 0);
+         if (r == MAP_FAILED) { close(fd); return false; }
+         D.slide = (int64_t)((uint64_t)(uintptr_t)r - D.start);
+         if (hao_code_alias_wanted()) {
+-            void *a = mmap(NULL, D.size, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
++            void *a = mmap(NULL, D.size, PROT_NONE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_DSC), 0);
+             if (a == MAP_FAILED) { munmap(r, D.size); close(fd); return false; }
+             D.code_delta = (int64_t)((uint64_t)(uintptr_t)a - (uint64_t)(uintptr_t)r);
+         }
+@@ -1060,7 +1061,7 @@
+         if (!best || !adrp_reach(pclo, best) || !adrp_reach(pclo, best + PG) || !adrp_reach(pchi, best) ||
+             !adrp_reach(pchi, best + PG))
+             return 0;
+-        if (mmap(at(best), PG, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_PRIVATE | MAP_ANON, -1, 0) == MAP_FAILED) return 0;
++        if (mmap(at(best), PG, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_DSC), 0) == MAP_FAILED) return 0;
+         pool[npool].page = best;
+         pool[npool].used = 0;
+         k = npool++;
+@@ -2273,7 +2274,7 @@
+ {
+     size_t bytes;
+     if (__builtin_mul_overflow(n ? n : 1, size, &bytes) || __builtin_add_overflow(bytes, (size_t)16, &bytes)) hao_oom(what);
+-    void *m = mmap(NULL, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    void *m = mmap(NULL, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_DSC), 0);
+     if (m == MAP_FAILED) hao_oom(what);
+     *(size_t *)m = bytes;
+     return (uint8_t *)m + 16;
+@@ -3217,7 +3218,7 @@
+             if (!hao_near_range(a, lo, hi, size)) continue;
+             munmap((void *)(uintptr_t)a, size);
+             /* read/write, not executable: the caller makes it a W^X region (jit.c hao_wx_region) */
+-            void *p = mmap((void *)(uintptr_t)a, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_JIT, -1, 0);
++            void *p = mmap((void *)(uintptr_t)a, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_JIT, HAO_VM_FD(HAO_VM_TAG_DSC), 0);
+             if (p == (void *)(uintptr_t)a) {
+                 carved[ncarved].lo = cand[c];
+                 carved[ncarved++].hi = cand[c] + size;
+@@ -3227,7 +3228,7 @@
+             if (p != MAP_FAILED) munmap(p, size);
+             /* the reservation back, if nobody took the range */
+             mach_vm_address_t r = a;
+-            if (mach_vm_allocate(mach_task_self(), &r, size, VM_FLAGS_FIXED) == KERN_SUCCESS)
++            if (mach_vm_allocate(mach_task_self(), &r, size, VM_FLAGS_FIXED | HAO_VM_FLAGS(HAO_VM_TAG_DSC)) == KERN_SUCCESS)
+                 mprotect((void *)(uintptr_t)r, size, PROT_NONE);
+         }
+     }
+diff -ruN L18c/src/gmap.c L18d/src/gmap.c
+--- pre42/src/gmap.c	2026-12-07 08:00:55
++++ r1/src/gmap.c	2026-12-20 22:59:37
+@@ -3,6 +3,7 @@
+  * small and grow by replacement into mmap'd memory, with lock-free reads.
+  */
+ #include "hao/gmap.h"
++#include "hao/vmtag.h"
+ #include <string.h>
+ #include <sys/mman.h>
+ 
+@@ -26,7 +27,7 @@
+ static hao_gmap_tab *tab_new(hao_gmap *m, unsigned bits)
+ {
+     size_t n = tab_bytes(m, bits);
+-    void *p = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    void *p = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_TABLES), 0);
+     if (p == MAP_FAILED) return NULL;
+     hao_gmap_tab *t = p;
+     t->bits = bits;
+diff -ruN L18c/src/jit.c L18d/src/jit.c
+--- pre42/src/jit.c	2026-12-20 21:31:05
++++ r1/src/jit.c	2026-12-20 22:59:37
+@@ -19,6 +19,7 @@
+  * checked interpreter) as a helper on the in-memory state.
+  */
+ #include "hao/runtime.h"
++#include "hao/vmtag.h"
+ #include <errno.h>
+ #include <libkern/OSByteOrder.h>
+ #include "hao/cpufeat.h"
+@@ -224,7 +225,7 @@
+ static jtab *jtab_new(unsigned bits)
+ {
+     size_t n = sizeof(jtab) + ((size_t)1 << bits) * sizeof(tentry);
+-    void *p = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    void *p = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_JIT), 0);
+     if (p == MAP_FAILED) return NULL;
+     jtab *t = p;
+     t->bits = bits;
+@@ -474,7 +475,7 @@
+         if (len == 0) continue;                 /* none of this form */
+         if (len <= 8) return false;
+         if (len > (64u << 20)) return true;
+-        void *buf = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        void *buf = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_JIT), 0);
+         if (buf == MAP_FAILED) return true;
+         bool on = true;
+         if (csops(getpid(), op, buf, len) == 0) {
+@@ -533,7 +534,7 @@
+         size_t n = sizeof tr;
+         wx_rosetta = sysctlbyname("sysctl.proc_translated", &tr, &n, NULL, 0) == 0 && tr == 1;
+         mach_vm_address_t win = 0;   /* reserved at a random address, kept: write mappings go in its slots */
+-        if (mach_vm_map(mach_task_self(), &win, WX_WINDOW, 0, VM_FLAGS_ANYWHERE | VM_FLAGS_RANDOM_ADDR, MEMORY_OBJECT_NULL, 0, FALSE,
++        if (mach_vm_map(mach_task_self(), &win, WX_WINDOW, 0, VM_FLAGS_ANYWHERE | VM_FLAGS_RANDOM_ADDR | HAO_VM_FLAGS(HAO_VM_TAG_JIT), MEMORY_OBJECT_NULL, 0, FALSE,
+                         VM_PROT_NONE, VM_PROT_NONE, VM_INHERIT_COPY) == KERN_SUCCESS)
+             wx_window = (uintptr_t)win;
+         wx_rand = ((uint64_t)arc4random() << 32 | arc4random()) | 1;
+@@ -613,7 +614,7 @@
+ {
+     /* the slot back to the reservation (no access), then free */
+     mach_vm_address_t w = win->map;
+-    kern_return_t kr = mach_vm_map(mach_task_self(), &w, win->len, 0, VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE, MEMORY_OBJECT_NULL, 0, FALSE,
++    kern_return_t kr = mach_vm_map(mach_task_self(), &w, win->len, 0, VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE | HAO_VM_FLAGS(HAO_VM_TAG_JIT), MEMORY_OBJECT_NULL, 0, FALSE,
+                                    VM_PROT_NONE, VM_PROT_NONE, VM_INHERIT_COPY);
+     if (kr != KERN_SUCCESS) wx_fail("W^X: a write mapping cannot be removed; range, error:", win->x, win->x + written, kr);
+     __atomic_fetch_and(&wx_busy, ~(1ull << ((win->map - wx_window) / WX_SLOT)), __ATOMIC_RELEASE);
+@@ -651,7 +652,7 @@
+     /* another thread's write mapping was not inherited: its slot is a hole now; the whole window reserved again */
+     if (wx_window) {
+         mach_vm_address_t w = wx_window;
+-        if (mach_vm_map(mach_task_self(), &w, WX_WINDOW, 0, VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE, MEMORY_OBJECT_NULL, 0, FALSE,
++        if (mach_vm_map(mach_task_self(), &w, WX_WINDOW, 0, VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE | HAO_VM_FLAGS(HAO_VM_TAG_JIT), MEMORY_OBJECT_NULL, 0, FALSE,
+                         VM_PROT_NONE, VM_PROT_NONE, VM_INHERIT_COPY) != KERN_SUCCESS)
+             __atomic_store_n(&wx_frozen, 1, __ATOMIC_RELAXED);
+     }
+@@ -6211,7 +6212,7 @@
+ static uint8_t *aot_read_all(int fd, uint64_t size)
+ {
+     if (size > HAO_AOT_MAX_FILE) return NULL;
+-    void *m = mmap(NULL, size ? (size_t)size : 1, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    void *m = mmap(NULL, size ? (size_t)size : 1, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_JIT), 0);
+     if (m == MAP_FAILED) return NULL;
+     uint8_t *buf = m;
+     for (uint64_t off = 0; off < size;) {
+@@ -8343,7 +8344,7 @@
+      * becomes a W^X region; the page-aligned data tail never becomes executable. */
+     size_t arena_size = size + ARENA_DATA;
+     cache = hao_opt.no_jit_memory ? MAP_FAILED :
+-            mmap(NULL, arena_size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_JIT, -1, 0);
++            mmap(NULL, arena_size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_JIT, HAO_VM_FD(HAO_VM_TAG_JIT), 0);
+     if (cache == MAP_FAILED) {
+         int e = errno;
+         cache = NULL;
+@@ -8377,7 +8378,7 @@
+     table = jtab_new(TABLE_MIN_BITS);
+     if (!table) { perror("hao: translation table"); abort(); }
+     rmap_cap = (uint32_t)(size / 16);
+-    rmap = mmap(NULL, (size_t)rmap_cap * sizeof *rmap, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    rmap = mmap(NULL, (size_t)rmap_cap * sizeof *rmap, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_JIT), 0);
+     if (rmap == MAP_FAILED) rmap = NULL;   /* rmap_add warns once */
+     jit_count_dispatch = hao_opt.stats && hao_opt.no_aot;
+     build_stubs();
+@@ -8530,7 +8531,7 @@
+     hao_cpu *s = th->leaf_cpu;
+     if (!s) {
+         size_t n = (sizeof *s + 4095) & ~(size_t)4095;
+-        void *m = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        void *m = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_JIT), 0);
+         if (m == MAP_FAILED) return NULL;
+         s = m;
+         s->thread = th;
+diff -ruN L18c/src/macho.c L18d/src/macho.c
+--- pre42/src/macho.c	2026-12-20 21:27:05
++++ r1/src/macho.c	2026-12-20 22:59:37
+@@ -8,6 +8,7 @@
+  * cannot wrap, before anything is read, mapped or written. Any violation
+  * rejects the whole image with a message naming the field. */
+ #include "hao/macho.h"
++#include "hao/vmtag.h"
+ #include "hao/identity.h"
+ #include <errno.h>
+ #include "hao/code.h"
+@@ -1248,7 +1249,7 @@
+     uint64_t at = img->base + img->vmsize;
+     if (reserved) munmap((void *)(uintptr_t)at, room);
+     /* read/write, not executable, until its first entry makes it a W^X region (jit.c hao_wx_region) */
+-    void *p = mmap((void *)(uintptr_t)at, room, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_JIT, -1, 0);
++    void *p = mmap((void *)(uintptr_t)at, room, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_JIT, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0);
+     if (p == MAP_FAILED) return;
+     if (!island_reach((uint64_t)(uintptr_t)p, room, img->base, img->base + img->vmsize)) { munmap(p, room); return; }
+     img->isl_lo = img->isl_next = (uint64_t)(uintptr_t)p;
+@@ -1260,7 +1261,7 @@
+ static void *reserve_fixed(uint64_t addr, uint64_t size)
+ {
+     mach_vm_address_t a = addr;
+-    if (mach_vm_allocate(mach_task_self(), &a, size, VM_FLAGS_FIXED) != KERN_SUCCESS || a != addr) return MAP_FAILED;
++    if (mach_vm_allocate(mach_task_self(), &a, size, VM_FLAGS_FIXED | HAO_VM_FLAGS(HAO_VM_TAG_IMAGE)) != KERN_SUCCESS || a != addr) return MAP_FAILED;
+     if (mprotect((void *)(uintptr_t)a, size, PROT_NONE) != 0) { mach_vm_deallocate(mach_task_self(), a, size); return MAP_FAILED; }
+     return (void *)(uintptr_t)a;
+ }
+@@ -1375,7 +1376,7 @@
+     sl->size = size;
+     sl->copied = true;
+     size_t len = (size + PAGE - 1) & ~(PAGE - 1);
+-    void *copy = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    void *copy = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0);
+     if (copy == MAP_FAILED) { snprintf(why, n, "no memory for mapped main"); free(sl); return NULL; }
+     memcpy(copy, bytes, size);
+     sl->bytes = copy;
+@@ -1412,7 +1413,7 @@
+         sl->bytes = m;
+     } else {
+         /* read once; what is read is what is checked and what runs */
+-        uint8_t *m = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        uint8_t *m = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0);
+         if (m == MAP_FAILED) SERR("no memory for a copy of the slice (%#llx bytes)", (unsigned long long)sl->size);
+         sl->bytes = m;
+         sl->copied = true;
+@@ -1655,10 +1656,10 @@
+     img->identity_ranges = calloc((size_t)nseg, sizeof *img->identity_ranges);
+     if (!img->identity_ranges) ERR("%s: no memory for mapped segment ranges", path);
+     uint64_t room = hao_island_reserve && swift && !map_only ? hao_island_room(fstarts_bound) : 0;
+-    void *region = img->is_pie ? mmap(NULL, img->vmsize + room, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0) : MAP_FAILED;
++    void *region = img->is_pie ? mmap(NULL, img->vmsize + room, PROT_NONE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0) : MAP_FAILED;
+     if (region == MAP_FAILED && img->is_pie && room) {
+         room = 0;
+-        region = mmap(NULL, img->vmsize, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        region = mmap(NULL, img->vmsize, PROT_NONE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0);
+     }
+     if (!img->is_pie) region = reserve_fixed(lo, img->vmsize);
+     if (region == MAP_FAILED)
+@@ -1697,7 +1698,7 @@
+                 /* The checked copy's bytes, in memory of the image's own. Whole pages are taken from the
+                  * copy without copying them (the kernel shares them until one side writes; the slice is
+                  * closed when the load ends), so the image does not cost its size twice while it loads. */
+-                void *m = mmap((void *)(uintptr_t)addr, sg->vmsize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANON, -1, 0);
++                void *m = mmap((void *)(uintptr_t)addr, sg->vmsize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0);
+                 if (m == MAP_FAILED) ERR("%s: map %.16s: %s", path, sg->segname, strerror(errno));
+                 uint64_t whole = sg->filesize & ~(PAGE - 1);
+                 if (whole && mach_vm_copy(mach_task_self(), (mach_vm_address_t)(uintptr_t)(sl->bytes + sg->fileoff), whole,
+@@ -1712,7 +1713,7 @@
+                 }
+                 if (sg->vmsize > fpage) {
+                     void *m = mmap((void *)(uintptr_t)(addr + fpage), sg->vmsize - fpage, PROT_READ | PROT_WRITE,
+-                                   MAP_PRIVATE | MAP_FIXED | MAP_ANON, -1, 0);
++                                   MAP_PRIVATE | MAP_FIXED | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_IMAGE), 0);
+                     if (m == MAP_FAILED) ERR("%s: zero-fill %.16s: %s", path, sg->segname, strerror(errno));
+                 }
+                 if (sg->filesize & (PAGE - 1)) {
+diff -ruN L18c/src/near_map.h L18d/src/near_map.h
+--- pre42/src/near_map.h	2026-12-07 08:00:55
++++ r1/src/near_map.h	2026-12-20 22:59:37
+@@ -8,6 +8,7 @@
+ #ifndef HAO_NEAR_MAP_H
+ #define HAO_NEAR_MAP_H
+ #include <mach/mach.h>
++#include "hao/vmtag.h"
+ #include <mach/mach_vm.h>
+ #include <stdint.h>
+ #include <sys/mman.h>
+@@ -26,7 +27,7 @@
+ static void *hao_near_try_prot(uint64_t at, uint64_t lo, uint64_t hi, uint64_t size, int prot, int flags)
+ {
+     void *p = mmap((void *)(uintptr_t)at, size, prot,
+-                   MAP_PRIVATE | MAP_ANON | flags, -1, 0);
++                   MAP_PRIVATE | MAP_ANON | flags, HAO_VM_FD(HAO_VM_TAG_JIT), 0);
+     if (p == MAP_FAILED) return NULL;
+     if (hao_near_range((uint64_t)(uintptr_t)p, lo, hi, size)) return p;
+     munmap(p, size);
+diff -ruN L18c/src/objc.c L18d/src/objc.c
+--- pre42/src/objc.c	2026-12-20 21:27:05
++++ r1/src/objc.c	2026-12-20 22:59:37
+@@ -8,6 +8,7 @@
+  * them through the non-executable-page callback path.
+  */
+ #include "hao/bridge.h"
++#include "hao/vmtag.h"
+ #include "hao/runtime.h"
+ #include "hao/vafmt.h"
+ #include "hao/defs.h"
+@@ -1887,7 +1888,7 @@
+     }
+     msg_record *chunk = __atomic_load_n(&msg_rec_chunk[i / MSG_REC_CHUNK], __ATOMIC_ACQUIRE);
+     if (!chunk) {
+-        void *m = mmap(NULL, MSG_REC_CHUNK * sizeof *chunk, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        void *m = mmap(NULL, MSG_REC_CHUNK * sizeof *chunk, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_TABLES), 0);
+         if (m == MAP_FAILED) return NULL;
+         msg_record *none = NULL;
+         if (__atomic_compare_exchange_n(&msg_rec_chunk[i / MSG_REC_CHUNK], &none, (msg_record *)m, false, __ATOMIC_ACQ_REL,
+diff -ruN L18c/src/runtime.c L18d/src/runtime.c
+--- pre42/src/runtime.c	2026-12-20 22:56:16
++++ r1/src/runtime.c	2026-12-20 22:59:37
+@@ -11,6 +11,7 @@
+  * hao_callback_entry, which runs the guest function on this thread.
+  */
+ #include "hao/defs.h"
++#include "hao/vmtag.h"
+ #include "hao/runtime.h"
+ #include "spawn_pref.h"
+ #include <mach-o/getsect.h>
+@@ -107,7 +108,7 @@
+     unsigned n = t->cpu_saves_n;
+     if (t->depth < CPU_SAVES_ON_STACK || n >= CPU_SAVES) return NULL;
+     if (!t->cpu_saves) {
+-        void *m = mmap(NULL, CPU_SAVES * sizeof(hao_cpu), PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        void *m = mmap(NULL, CPU_SAVES * sizeof(hao_cpu), PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_RUNTIME), 0);
+         if (m == MAP_FAILED) return NULL;
+         t->cpu_saves = m;
+     }
+@@ -218,7 +219,7 @@
+ static hao_thread *thread_new(void)
+ {
+     size_t ss = guest_stack_size(), hs = thread_state_size();
+-    uint8_t *m = mmap(NULL, GUEST_STACK_GUARD + ss + hs, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    uint8_t *m = mmap(NULL, GUEST_STACK_GUARD + ss + hs, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_RUNTIME), 0);
+     if (m == MAP_FAILED) {
+         static const char msg[] = "hao: guest stack: out of memory\n";
+         write(2, msg, sizeof msg - 1);
+@@ -369,7 +370,7 @@
+ 
+ static void trap_init(void)
+ {
+-    trap_base = mmap(NULL, TRAP_SLOTS * 16, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    trap_base = mmap(NULL, TRAP_SLOTS * 16, PROT_NONE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_RUNTIME), 0);
+     if (trap_base == MAP_FAILED) { perror("hao: trap area"); abort(); }
+     traps[TRAP_SLOTS - 1].name = "(trap table full)";
+     traps[TRAP_SLOTS - 1].fn = trap_overflow;
+@@ -579,7 +580,7 @@
+     uint64_t count = 0;
+     for (uint32_t k = 0; k < nsyms; k++) count += swift_mangled_symbol(&sym[k], str, strsize);
+     size_t bytes = (size_t)((count ? count : 1) * sizeof(uint64_t) + 4095) & ~(size_t)4095;
+-    void *m = mmap(NULL, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    void *m = mmap(NULL, bytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_RUNTIME), 0);
+     if (m == MAP_FAILED) return SYMS_UNAVAILABLE;
+     uint64_t *out = m, k2 = 0;
+     for (uint32_t k = 0; k < nsyms && k2 < count; k++)
+@@ -1875,7 +1876,7 @@
+ {
+     uint8_t *m = __atomic_load_n(&t->noret, __ATOMIC_ACQUIRE);
+     if (!m) {
+-        uint8_t *n = mmap(NULL, NORET_SIZE, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        uint8_t *n = mmap(NULL, NORET_SIZE, PROT_NONE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_RUNTIME), 0);
+         if (n == MAP_FAILED) return 0;
+         for (unsigned k = 0; k < NORET_LEVELS; k++)
+             if (mprotect(n + (size_t)(NORET_LEVEL + NORET_GUARD) * k, NORET_LEVEL, PROT_READ | PROT_WRITE)) { munmap(n, NORET_SIZE); return 0; }
+@@ -3919,7 +3920,7 @@
+     hao_signals_init();   /* the kernel's sigaction; the dispositions hao is about to replace */
+     hao_diag_init();
+     if (!diag_stack_top) {
+-        uint8_t *m = mmap(NULL, PAGE_SIZE + DIAG_STACK_SIZE, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        uint8_t *m = mmap(NULL, PAGE_SIZE + DIAG_STACK_SIZE, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_RUNTIME), 0);
+         if (m != MAP_FAILED && mprotect(m, PAGE_SIZE, PROT_NONE) == 0) diag_stack_top = m + PAGE_SIZE + DIAG_STACK_SIZE;
+     }
+     if (hao_opt.nx_stats) {
+diff -ruN L18c/src/signals.c L18d/src/signals.c
+--- pre42/src/signals.c	2026-12-20 21:27:06
++++ r1/src/signals.c	2026-12-20 22:59:37
+@@ -73,6 +73,7 @@
+  * reported and fatal (runtime.c hao_on_abort, hao_signal_die).
+  */
+ #include "hao/runtime.h"
++#include "hao/vmtag.h"
+ #include "hao/bridge.h"
+ #include <dlfcn.h>
+ #include <errno.h>
+@@ -155,7 +156,7 @@
+         for (r = gsig_recs; r && !(r->handler == h && r->flags == fl && r->mask == m); r = r->next) {}
+         if (!r) {
+             if (!gsig_nfree) {
+-                void *p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++                void *p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_RUNTIME), 0);
+                 if (p == MAP_FAILED) {
+                     static const char msg[] = "hao: signal dispositions: out of memory\n";
+                     write(2, msg, sizeof msg - 1);
+diff -ruN L18c/src/varsniff.c L18d/src/varsniff.c
+--- pre42/src/varsniff.c	2026-12-07 08:00:55
++++ r1/src/varsniff.c	2026-12-20 22:59:37
+@@ -1,5 +1,6 @@
+ 
+ #include "hao/runtime.h"
++#include "hao/vmtag.h"
+ #include "hao/gen_stamp.h"
+ #include "hao/gmap.h"
+ #include "hao/macho.h"
+@@ -404,7 +405,7 @@
+ }
+ static vm_tab *vm_new(uint32_t n)
+ {
+-    void *m = mmap(NULL, sizeof(vm_tab) + (size_t)n * 8, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    void *m = mmap(NULL, sizeof(vm_tab) + (size_t)n * 8, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, HAO_VM_FD(HAO_VM_TAG_TABLES), 0);
+     if (m == MAP_FAILED) return NULL;
+     vm_tab *t = m;
+     t->mask = n - 1;

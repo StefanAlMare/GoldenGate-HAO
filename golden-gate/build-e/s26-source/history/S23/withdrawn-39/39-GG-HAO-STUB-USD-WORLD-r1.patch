@@ -1,0 +1,277 @@
+diff -ruN a/tools/hao-embed b/tools/hao-embed
+--- a/tools/hao-embed	2026-12-19 10:58:09.276730625 +0000
++++ b/tools/hao-embed	2026-12-19 11:18:20.733835883 +0000
+@@ -672,6 +672,7 @@
+         self._disk = {}
+         self._dirs = {}
+         self._closure = {}
++        self.usd_world = None   # GG-HAO-STUB-USD-WORLD: built at the first program that links anything
+         try:   # the image's OS version as LC_BUILD_VERSION encodes it (X.Y.Z: X<<16 | Y<<8 | Z); None if unknown
+             with open(os.path.join(self.root, "System/Library/CoreServices/SystemVersion.plist"), "rb") as f:
+                 v = [int(x) for x in plistlib.load(f)["ProductVersion"].split(".")] + [0, 0]
+@@ -973,9 +974,38 @@
+             continue
+         links.append(("weak" if kind == "weak" else "load", name, cur, compat))
+         need_rpaths |= name.startswith("@rpath/")
++    links, skipped = usd_world_links(mo, links, skipped, x86)
+     return links, skipped, rpaths if need_rpaths else []
+ 
+ 
++def usd_world_links(mo, links, skipped, x86):
++    """GG-HAO-STUB-USD-WORLD r1 (tools/hao_usd_world.py): a program whose USD world is on (src/dsc.c
++    hao_dsc_usd_world) links no member of the OpenUSD closure natively, or dyld would load native OpenUSD before
++    libhao decides and the guest world could never start (GG-ISS-055). Every other program: LINKS unchanged."""
++    if not links or getattr(x86, "usd_world", None) is False:
++        return links, skipped
++    if getattr(x86, "usd_world", None) is None:
++        import hao_usd_world
++        try:
++            x86.usd_world = hao_usd_world.StubUsdWorld(x86)
++        except (OSError, ValueError) as e:
++            raise RuntimeError("GG-HAO-STUB-USD-WORLD: the arm64e cache cannot be read: %s" % e)
++        if x86.usd_world.graph is None:
++            x86.usd_world = False
++            return links, skipped
++    import hao_usd_world
++    on, why = x86.usd_world.decide([name for _, name, _ in hao_usd_world.program_roots(mo, load_commands)])
++    if not on:
++        return links, skipped
++    keep = []
++    for link in links:
++        if x86.usd_world.graph.member(link[1]):
++            skipped.append((link[1], "USD world member (the world is on: %s): loads as guest code" % why))
++        else:
++            keep.append(link)
++    return keep, skipped
++
++
+ def has_arm_slice(path):
+     return any(c == hao_fat.CPU_ARM64 for c, _, _ in (hao_fat.slices(open(path, "rb").read()) or []))
+ 
+diff -ruN a/tools/hao_usd_world.py b/tools/hao_usd_world.py
+--- a/tools/hao_usd_world.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tools/hao_usd_world.py	2026-12-19 11:32:49.024122036 +0000
+@@ -0,0 +1,223 @@
++"""GG-HAO-STUB-USD-WORLD r1 (19.12.2026, GG-ISS-055): the stub-side twin of src/dsc.c hao_dsc_usd_world /
++hao_dsc_usd_closure (GG-CORE-USD-GUEST r4 + GG-HAO-USD-TABLES-RELEASE).
++
++A program whose USD world is on (its arm64e main image reaches, through cache images that would run as guest code,
++an arm64e-only client of OpenUSD) runs OpenUSD and every image built on it (the closure) as guest code. libhao
++decides that at the program's first binding, but a stub that links a closure member natively has dyld load it, and
++with it /usr/lib/usd/libusd_ms.dylib, before libhao runs at all: guest_usd_closure then finds the native copy, keeps
++OpenUSD native, and the arm64e client's first C++ call into it is refused (Preview + USDZ, 19.12 03:04-03:24:
++HfPluginRegistry::_SetFactory with a std::function). So the stub of such a program links no closure member; they load
++as guest code at binding, as libhao intends. Every other program's stub is unchanged.
++
++Same graph as the runtime: nodes are arm64e cache images (aliases by address) and native-only images of the
++x86_64 cache; USD_ARM follows arm64e LC_LOAD_DYLIB / LC_REEXPORT_DYLIB, USD_FULL adds the native copy's
++load / weak / re-export / upward commands; a root is a path under /usr/lib/usd/. The world walk starts at the
++program's dependencies (lazy ones included), visits only cache images that are guest-only (no native copy in the
++x86_64 cache, no file), and follows every dependency kind."""
++
++import os
++from collections import defaultdict, deque
++
++USD_ROOT = "/usr/lib/usd/"
++ARM_EDGES = ("load", "reexport")
++NATIVE_EDGES = ("load", "weak", "reexport", "upward")
++ARM_CACHE_DIRS = ("System/Cryptexes/OS/System/Library/dyld", "System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld",
++                  "System/Library/dyld")
++ARM_CACHE_FILE = "dyld_shared_cache_arm64e"
++
++
++def is_root(p):
++    return p.startswith(USD_ROOT)
++
++
++class Graph:
++    """ARM: {path: (addr, [(kind, dep)])} of the arm64e cache (every alias path listed); NAT: the same for the
++    x86_64 cache. Only names and dependency lists: testable without a cache."""
++
++    def __init__(self, arm, nat, arm_ids=None, nat_ids=None):
++        self.node_of = {}           # any path or install name -> node id
++        self.arm_deps = {}          # node -> arm64e deps
++        self.nat_deps = defaultdict(list)
++        self.path_of = {}           # node -> a path (the first alias seen)
++        self.is_arm = set()
++        by_addr = {}
++        for p, (a, deps) in arm.items():
++            n = by_addr.setdefault(("a", a), len(by_addr))
++            self.node_of[p] = n
++            self.path_of.setdefault(n, p)
++            self.arm_deps[n] = deps
++            self.is_arm.add(n)
++        for name, p in (arm_ids or {}).items():
++            if p in self.node_of:
++                self.node_of.setdefault(name, self.node_of[p])
++        groups = defaultdict(list)
++        for p, (a, deps) in nat.items():
++            groups[a].append(p)
++        nat_node = {}
++        for a, paths in groups.items():
++            arm_n = next((self.node_of[p] for p in sorted(paths) if p in self.node_of and self.node_of[p] in self.is_arm), None)
++            n = arm_n if arm_n is not None else by_addr.setdefault(("n", a), len(by_addr))
++            for p in paths:
++                nat_node[p] = n
++                self.path_of.setdefault(n, p)
++            self.nat_deps[n] = nat[paths[0]][1]
++        self.nat_node = nat_node
++        for p, n in nat_node.items():
++            self.node_of.setdefault(p, n)
++        for name, p in (nat_ids or {}).items():
++            if p in nat_node:
++                self.node_of.setdefault(name, nat_node[p])
++        self.nnodes = len(by_addr)
++        self._sets = {}
++
++    def node(self, name):
++        return self.node_of.get(name)
++
++    def closure(self, full):
++        """The nodes that reach a root (a node whose path is a root is in it): arm64e edges, with FULL native ones too."""
++        key = bool(full)
++        if key in self._sets:
++            return self._sets[key]
++        rev = defaultdict(set)
++        acc = set()
++        for n in range(self.nnodes):
++            if is_root(self.path_of.get(n, "")):
++                acc.add(n)
++            edges = [(k, d) for k, d in self.arm_deps.get(n, ()) if k in ARM_EDGES]
++            if full:
++                edges += [(k, d) for k, d in self.nat_deps.get(n, ()) if k in NATIVE_EDGES]
++            for _, d in edges:
++                if is_root(d):
++                    acc.add(n)
++                    continue
++                m = self.node_of.get(d)
++                if m is not None and (full or m in self.is_arm):
++                    rev[m].add(n)
++        seen, todo = set(acc), deque(acc)
++        while todo:
++            m = todo.popleft()
++            for n in rev[m]:
++                if n not in seen:
++                    seen.add(n)
++                    todo.append(n)
++        self._sets[key] = seen
++        return seen
++
++    def world(self, roots, guest_only):
++        """(True, the arm64e-only client met first, breadth first) | (False, None): ROOTS are the program's dependency
++        names; GUEST_ONLY(path) says an image would run as guest code (no native copy, no file)."""
++        arm_set = self.closure(False)
++        seen, q = set(), deque()
++        for r in roots:
++            n = self.node_of.get(r)
++            if n is None or n not in self.is_arm or n in seen:
++                continue
++            seen.add(n)
++            if guest_only(self.path_of[n]):
++                q.append(n)
++        while q:
++            u = q.popleft()
++            if u in arm_set:
++                return True, self.path_of[u]
++            for _, d in self.arm_deps.get(u, ()):
++                n = self.node_of.get(d)
++                if n is None or n not in self.is_arm or n in seen:
++                    continue
++                seen.add(n)
++                if guest_only(self.path_of[n]):
++                    q.append(n)
++        return False, None
++
++    def member(self, name):
++        n = self.node_of.get(name)
++        return n is not None and n in self.closure(True)
++
++
++def cache_table(cache):
++    """{path: (addr, deps)} of a hao_macho.Cache, every image path (aliases share the address)."""
++    out = {}
++    for p, a in cache.paths:
++        try:
++            im = cache.image(p)
++        except ValueError:
++            im = None
++        out[p] = (a, list(im.deps) if im else [])
++    return out
++
++
++def cache_ids(cache):
++    ids = {}
++    for p, a in cache.paths:
++        try:
++            im = cache.image(p)
++        except ValueError:
++            continue
++        if im and im.id:
++            ids.setdefault(im.id, p)
++    return ids
++
++
++def arm_cache_path(tree, root):
++    for d in ARM_CACHE_DIRS:
++        f = tree.host(os.path.join(root, d, ARM_CACHE_FILE))
++        if os.path.isfile(f):
++            return f
++    return None
++
++
++class StubUsdWorld:
++    """For tools/hao-embed: the closure members a program's stub must not link (X86, an X86Libraries)."""
++
++    def __init__(self, x86):
++        import hao_macho
++        self.x86 = x86
++        self.graph = None
++        self.arm_path = arm_cache_path(x86.tree, x86.root)
++        if self.arm_path:
++            arm = hao_macho.Cache(self.arm_path)
++            self.graph = Graph(cache_table(arm), cache_table(x86.cache), cache_ids(arm), cache_ids(x86.cache))
++
++    def guest_only(self, path):
++        if path in self.x86.ids:
++            return False
++        return not os.path.exists(self.x86.tree.host(self.x86.under_root(path)))
++
++    def decide(self, dep_names):
++        """(on, why) for a program with these dependency names (lazy ones included)."""
++        if self.graph is None:
++            return False, None
++        return self.graph.world(dep_names, self.guest_only)
++
++    def counts(self):
++        if self.graph is None:
++            return None
++        full, arm = self.graph.closure(True), self.graph.closure(False)
++        return len(full), len(arm), len([n for n in full if n not in self.graph.is_arm])
++
++
++LC_LAZY_LOAD_DYLIB_INFO = 0x3A   # mach-o/loader.h (macOS 26 SDK)
++DYLIB_KINDS = {0xC: "load", 0x80000018: "weak", 0x8000001F: "reexport", 0x20: "lazy", 0x80000023: "upward"}
++
++
++def program_roots(mo, load_commands):
++    """The world walk's roots of a thin arm64 Mach-O MO, as src/runtime.c usd_world reads them: every dylib command's
++    name, then each LC_LAZY_LOAD_DYLIB_INFO record's library (the blob's first word is the path's offset in it; at
++    least 24 bytes; a NUL-terminated absolute path). [(kind, name, cmd)]."""
++    out = []
++    for cmd, off, size in load_commands(mo):
++        if cmd in DYLIB_KINDS and size >= 24:
++            no = int.from_bytes(mo[off + 8:off + 12], "little")
++            if 24 <= no < size:
++                out.append((DYLIB_KINDS[cmd], mo[off + no:off + size].split(b"\0")[0].decode(errors="replace"), cmd))
++        elif cmd == LC_LAZY_LOAD_DYLIB_INFO and size >= 16:
++            do, ds = int.from_bytes(mo[off + 8:off + 12], "little"), int.from_bytes(mo[off + 12:off + 16], "little")
++            if ds < 24 or do + ds > len(mo):
++                continue
++            blob = mo[do:do + ds]
++            o = int.from_bytes(blob[0:4], "little")
++            if o >= ds or b"\0" not in blob[o:]:
++                continue
++            p = blob[o:].split(b"\0")[0]
++            if p.startswith(b"/"):
++                out.append(("lazy-info", p.decode(errors="replace"), cmd))
++    return out

@@ -1,0 +1,36 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-Proba-Sunet r1 (21.12.2026) — PE MAC PRO, cu MacBook-ul pornit din Golden S26. Fără sudo; pe MacBook scrie doar în /private/tmp/gg-sunet.XXXXXX, șters la final.
+# Separă ipotezele pentru tonul de apel FaceTime (NSSound în buclă, din procesul FaceTime tradus de HAO, nu se aude):
+#   același program gg-sunet (NSSound) compilat x86_64 (nativ pe MacBook) și arm64e (tradus de HAO), plus afplay (Apple, arm64e, HAO, AudioQueue).
+#   Fiecare rulare tipărește play / isPlaying / currentTime: dacă currentTime avansează, motorul audio chiar redă. <OWNER> spune ce aude la fiecare pas.
+# Pașii (câte ~3 s, cu pauză): 1 afplay Glass; 2 NSSound nativ Glass; 3 NSSound HAO Glass; 4 NSSound HAO vc~ringing buclă vol 1.0;
+#   5 NSSound HAO vc~ringing buclă vol 0.1 (exact ca FaceTime); 6 NSSound nativ vc~ringing buclă vol 0.1.
+# Pașii 2 și 6 (x86_64 nativ) pot să nu pornească deloc pe Golden, dacă AppKit nu are felie x86_64: atunci rc≠0 e informație, nu eroare.
+# Ieșirea: L18/s26/proba-sunet/Sunet-<ora>.txt. Linia finală: GG_PROBA_SUNET=CITIT.
+set -u; export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+G="${MBP91_WORK}/L18/s26"; P="$G/proba-sunet"; S=$(date +%Y%m%d-%H%M%S); OUT="$P/Sunet-$S.txt"; T="${1:-<USER>@<TARGET>}"
+[ "$(sysctl -n hw.model 2>/dev/null)" != MacBookPro9,1 ] || { echo "STOP: comanda rulează pe Mac Pro"; exit 1; }
+for x in gg-sunet-x86_64=a22ddf39cfec34ca gg-sunet-arm64e=6222882cb8989801; do [ "$(shasum -a 256 "$P/${x%=*}" | cut -c1-16)" = "${x#*=}" ] || { echo "STOP: $P/${x%=*} nu e ${x#*=}"; exit 1; }; done
+echo "Parola MacBook-ului (o singură dată). Dă volumul MacBook-ului la un nivel obișnuit. Apoi ascultă și notează ce auzi la fiecare pas 1…6 (~35 s)."
+{ echo "B64X=$(base64 < "$P/gg-sunet-x86_64" | tr -d '\n')"; echo "B64A=$(base64 < "$P/gg-sunet-arm64e" | tr -d '\n')"; cat; } <<'REMOTE' | perl -e 'alarm 150; exec @ARGV' ssh -o ConnectTimeout=20 -o StrictHostKeyChecking=yes "$T" '/bin/bash -s' 2>&1 | tee "$OUT"
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+t(){ perl -e 'my $s=shift; my $p=fork; if(!$p){setpgrp(0,0); exec @ARGV or exit 127} $SIG{ALRM}=sub{kill "KILL",-$p; print "TIMEOUT\n"; exit 124}; alarm $s; waitpid $p,0; exit($?>>8)' "$@"; }
+W=$(mktemp -d /private/tmp/gg-sunet.XXXXXX) || exit 1; cd "$W" || exit 1
+printf '%s' "$B64X" | base64 -D > sx; printf '%s' "$B64A" | base64 -D > sa; chmod 755 sx sa
+echo "@SUME $(shasum -a 256 sx sa | cut -c1-16 | tr '\n' ' ') @VOLUM $(t 6 osascript -e 'get volume settings' 2>&1 | tr '\n' ' ')"
+GL=/System/Library/Sounds/Glass.aiff; RG=/System/Library/PrivateFrameworks/TelephonyUtilities.framework/Versions/A/Resources/vc~ringing.aif
+pas(){ local n=$1 d=$2; shift 2; echo "PAS $n — ASCULTĂ: $d"; t 12 "$@" 2>&1 | sed 's/^/    /'; echo "    rc=${PIPESTATUS[0]}"; sleep 2; }
+pas 1 "afplay (Apple, tradus de HAO), Glass" afplay -t 3 "$GL"
+pas 2 "NSSound NATIV x86_64, Glass, volum 1.0" ./sx "$GL" 1.0 0 3
+pas 3 "NSSound tradus de HAO (arm64e), Glass, volum 1.0" ./sa "$GL" 1.0 0 3
+pas 4 "NSSound tradus de HAO, tonul de apel în buclă, volum 1.0" ./sa "$RG" 1.0 1 4
+pas 5 "NSSound tradus de HAO, tonul de apel în buclă, volum 0.1 (ca FaceTime)" ./sa "$RG" 0.1 1 4
+pas 6 "NSSound NATIV x86_64, tonul de apel în buclă, volum 0.1" ./sx "$RG" 0.1 1 4
+cd / && rm -rf "${W:?}"; [ -e "$W" ] && echo "@RAMAS da" || echo "@RAMAS nu"
+echo "@SFARSIT"
+REMOTE
+echo; echo "Spune ce ai auzit la pașii 1–6 (de exemplu: 1 da, 2 da, 3 nu …)."
+grep -q '^@SFARSIT' "$OUT" && echo "GG_PROBA_SUNET=CITIT" || echo "GG_PROBA_SUNET=INTRERUPT"
+echo "Raport: $OUT"

@@ -1,0 +1,57 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# GG-S23 USDZ timp r2 (19.12.2026) — rulează pe MacBook ca utilizator, fără sudo; sistemul nu se atinge.
+# Măsoară FĂRĂ HAO_VERBOSE cât durează pornirea lui Preview cu lansatorul A (instalat, martor) și B (patch 39),
+# pe o copie a lui Preview.app în ~/Developer/GG-S23/timp. Pornirea s-a terminat când procesul stă: 3 secunde la rând
+# cu sub 0,05 s procesor pe secundă. Fiecare rulare de cel mult 150 s; A și B de câte două ori (a doua arată cache-urile).
+# Folosește lansatoarele construite de proba r2 în ~/Developer/GG-S23/out. La final copia iese din LaunchServices și se mută în _to_delete.
+set -u
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+W="$HOME/Developer/GG-S23"; T="$W/timp"; PV=/System/Applications/Preview.app
+LSR=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+DR="$HOME/Library/Logs/DiagnosticReports"
+stop(){ echo "STOP $*"; exit 1; }
+echo "== GG-S23 USDZ timp r2 $(date '+%Y-%m-%d %H:%M:%S')  $(sw_vers -productVersion) $(shasum -a 256 /usr/lib/hao/libhao.dylib | cut -c1-8)"
+for v in a b; do [ -f "$W/out/Preview-$v" ] || stop "lipsește $W/out/Preview-$v (proba r2)"; echo "INFO Preview-$v $(shasum -a 256 "$W/out/Preview-$v" | cut -c1-8)"; done
+[ -d "$T" ] && { mkdir -p "$W/_to_delete"; mv "$T" "$W/_to_delete/timp-$(date +%s)"; }
+mkdir -p "$T" || stop "mkdir $T"
+cp -R "$PV" "$T/Preview.app" || stop "copierea Preview.app"
+CP="$T/Preview.app"; CX="$CP/Contents/MacOS/Preview"
+USDZ="$HOME/Desktop/Astronaut.usdz"; [ -f "$USDZ" ] || stop "lipsește $USDZ"
+PDF=$(find /Library/Documentation /System/Library/Templates /Applications/Xcode.app/Contents/Developer/Documentation -name '*.pdf' -size +1000k 2>/dev/null | head -1)
+[ -n "$PDF" ] || PDF=$(find /System/Library /Library -name '*.pdf' -size +300k 2>/dev/null | head -1)
+[ -n "$PDF" ] || stop "niciun PDF de probă"
+IMG=$(find "/System/Library/Desktop Pictures" -name '*.heic' 2>/dev/null | head -1)
+echo "INFO PDF $PDF ($(du -k "$PDF" | cut -f1) KB)"; echo "INFO IMG ${IMG:-lipsă: proba cu imagine se sare}"
+secs(){ awk -F: '{ if (NF==3) print $1*3600+$2*60+$3; else if (NF==2) print $1*60+$2; else print $1 }'; }
+win(){ osascript -l JavaScript -e 'function run(a){ObjC.import("CoreGraphics");var w=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo(1,0)))||[];if(!w.length)return "?";return w.filter(function(x){return x.kCGWindowOwnerPID==+a[0]&&x.kCGWindowLayer==0&&x.kCGWindowBounds.Height>100}).length}' "$1" 2>/dev/null || echo "?"; }
+run(){  # $1 eticheta, $2 binarul, $3 fișierul
+  cp -p "$2" "$CX.nou" && mv -f "$CX.nou" "$CX" || { echo "FAIL $1: copierea binarului"; return; }
+  local nc0=$(ls "$DR" 2>/dev/null | grep -c '^Preview'); local t0=$(date +%s)
+  open -n -a "$CP" "$3" --args -ApplePersistenceIgnoreState YES; local pid="" i=0
+  while [ -z "$pid" ] && [ $i -lt 20 ]; do sleep 0.5; pid=$(pgrep -f "^$CX" | head -1); i=$((i+1)); done
+  [ -n "$pid" ] || { echo "PROBA $1: procesul nu a pornit"; return; }
+  local prev=0 calm=0 t=0 cpu=0 gata=""
+  while [ $t -lt 150 ]; do
+    sleep 1; t=$(( $(date +%s) - t0 ))
+    cpu=$(ps -o time= -p "$pid" 2>/dev/null | tr -d ' ' | secs); [ -n "$cpu" ] || { gata="CĂZUT la ${t}s"; break; }
+    if awk -v a="$cpu" -v b="$prev" 'BEGIN{exit !(a-b<0.05)}'; then calm=$((calm+1)); else calm=0; fi
+    prev=$cpu; [ $t -ge 4 ] && [ $calm -ge 3 ] && { gata="pornit în $((t-3))s"; break; }
+  done
+  [ -n "$gata" ] || gata="încă lucra la 150s"
+  local rss=$(ps -o rss= -p "$pid" 2>/dev/null | awk '{printf "%d", $1/1024}')
+  local fer=$(win "$pid")
+  case "$gata" in CĂZUT*) sleep 5;; esac
+  local nc1=$(ls "$DR" 2>/dev/null | grep -c '^Preview')
+  echo "PROBA $1: $gata | procesor ${cpu}s | rss ${rss:-?} MB | ferestre ${fer:-?} | rapoarte de cădere noi $((nc1-nc0))"
+  kill "$pid" 2>/dev/null; sleep 3; pgrep -f "^$CX" > /dev/null && pkill -9 -f "^$CX"; sleep 2
+}
+run A-pdf-1 "$W/out/Preview-a" "$PDF"
+run B-pdf-1 "$W/out/Preview-b" "$PDF"
+run A-pdf-2 "$W/out/Preview-a" "$PDF"
+run B-pdf-2 "$W/out/Preview-b" "$PDF"
+[ -n "$IMG" ] && { run A-img "$W/out/Preview-a" "$IMG"; run B-img "$W/out/Preview-b" "$IMG"; }
+run B-usdz "$W/out/Preview-b" "$USDZ"
+"$LSR" -u "$CP" > /dev/null 2>&1; mv "$T" "$W/_to_delete/timp-$(date +%s)" && echo "OK   copia de probă scoasă din LaunchServices și mutată în _to_delete"
+echo "== gata $(date '+%H:%M:%S')"

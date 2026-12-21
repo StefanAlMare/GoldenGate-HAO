@@ -1,0 +1,48 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-L18-Calificare r1 (21.12.2026), pe Mac Pro, doar citește. Califică libhao L18 f1c5dadb, construit de GG-L18-Construire 20261220-231703
+#   (VERDICT FAIL doar din 2 teste greșite), cu testele reparate rulate din nou pe datele reale ale acelei construcții, fără reconstruire:
+#   - avertismentele: comparate cu L17 refăcut (jurnalele make aduse de pe MacBook), nu cu 0;
+#   - etichetele 240–244: pe ieșirile vmmap întregi ale probei P9 (MacBook, macOS 27, același binar), cu ambele formate
+#     („Memory Tag 24x” pe macOS 26, „App-Specific Tag 1..5” pe macOS 27, confirmat de martorul nativ gg-tagctl).
+#   Orice alt FAIL în raport, alt binar sau altă probă = FAIL. Scrie rezultat/L18-calificare.txt. Linia finală: GG_L18_CALIFICARE=PASS|FAIL.
+set -u; export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+G="${MBP91_WORK}/L18/construire"; S=f1c5dadbdf9c7b7e6e52b4eccfc152a6d04f806daf03f6d899312985fc881457
+R="$G/rapoarte/L18-Construire-20261220-231703.txt"; J="$G/rapoarte/jurnale-20261220-231703"
+P="$G/rapoarte/Proba-P9-20261221-001011.txt"; D="$G/proba-p9/20261221-001011"
+LB="$G/rezultat/libhao-L18.dylib"; LC="$G/rezultat/L18-candidat.txt"; OUT="$G/rezultat/L18-calificare.txt"
+V=PASS; ok(){ echo "  PASS  $*"; }; ko(){ echo "  FAIL  $*"; V=FAIL; }
+sha(){ shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1; }
+{
+echo "# MBP91 calificarea L18 ($(date '+%F %T'), gg-l18-calificare.sh $(sha "$0" | cut -c1-8))"
+[ "$(sha "$LB")" = $S ] && grep -qx "GG_L18_DUBLU=A=B ($S)" "$LC" && grep -qx "GG_L18_LIBHAO_SHA256=$S" "$LC" \
+  && ok "binarul: rezultat/libhao-L18.dylib = candidatul A = B $S" || ko "binarul sau candidatul nu e f1c5dadb A = B"
+for w in 'ZERO LEFTOVERS pe MacBook' 'GG_L18_REMOTE_END' 'GG_L18_VERDICT=FAIL' 'REZULTAT L18: PASS=37 FAIL=2 INFO=0'; do grep -qx -F "$w" "$R" || ko "raportul nu are „$w”"; done
+grep -q "^  PASS  A = B octet cu octet: libhao L18 sha256 $S " "$R" && grep -q '^  PASS  reproducere exactă' "$R" && grep -q '^  PASS  42: nicio mapare anonimă' "$R" \
+  && grep -q '^  PASS  mapate în paralel: 10 din 10' "$R" && ok "raportul: A = B, L17 reprodus, 42 în sursă, rundele paralele 10/10, ZERO LEFTOVERS, 37 PASS" || ko "raportul: lipsește un PASS de bază"
+F=$(grep '^  FAIL  ' "$R"); NF=$(printf '%s\n' "$F" | grep -c .)
+[ "$NF" = 2 ] && printf '%s\n' "$F" | grep -q '^  FAIL  construirea A: 2 avertismente: src/ffi_bridge.c:389:10: warning' \
+  && printf '%s\n' "$F" | grep -qx '  FAIL  etichete: L18 0, L17 0' && ok "raportul: exact cele 2 FAIL ale testelor greșite (avertismente, etichete), nimic altceva" || ko "raportul are alte FAIL-uri ($NF)"
+# 1. avertismentele, testul reparat (ca în corp-L18.sh reparat)
+wn(){ grep -oE '[^ ]+\.(c|h):[0-9]+:[0-9]+: warning: .*' "$1" | sort -u; }
+if [ -f "$J/make-A.log" ] && [ -f "$J/make-L17.log" ] && [ -f "$J/make-B.log" ]; then
+  nA=$(wn "$J/make-A.log" | grep -c .); nL=$(wn "$J/make-L17.log" | grep -c .); nn=$(comm -23 <(wn "$J/make-A.log") <(wn "$J/make-L17.log") | grep -c .)
+  [ "$nn" = 0 ] && [ "$(wn "$J/make-B.log")" = "$(wn "$J/make-A.log")" ] && ok "avertismente: A $nA, L17 refăcut $nL, noi 0; B la fel ca A" || ko "avertismente noi față de L17: $nn"
+else ko "lipsesc jurnalele make din $J"; fi
+# 2. etichetele 240–244, testul reparat, pe proba P9
+ET='^(Memory Tag 24[0-4]|App-Specific Tag [1-5]) '
+grep -qx 'GG_PROBA_P9=CITIT' "$P" && grep -q "^  SUME ${S:0:8} " "$P" && grep -q '^  ZERO LEFTOVERS pe MacBook' "$P" && grep -q '^  MACOS 27' "$P" \
+  && grep -q '^  LIBHAO l18 /Users/[^ ]*/Developer/GG-P9/priv/libhao.dylib' "$P" && grep -q '^  LIBHAO l17 /usr/lib/hao/libhao.dylib' "$P" \
+  && ok "proba P9: libhao ${S:0:8} pe MacBook (macOS 27), oaspetele L18 încarcă L18, martorul L17 încarcă libhao instalat, ZERO LEFTOVERS" || ko "proba P9: intrări sau încărcare greșite"
+e(){ grep -oE "$ET" "$D/vmmap-$1.txt" 2>/dev/null | sort -u | grep -c .; }
+nN=$(e nativ); n18=$(e l18); n18s=$(e l18scurt); n17=$(grep -cE "$ET" "$D/vmmap-l17.txt" 2>/dev/null)
+[ "$nN" = 5 ] && ok "martorul nativ: cele 5 etichete 240–244 apar ca „App-Specific Tag 1..5” (formatul vmmap din macOS 27)" || ko "martorul nativ: $nN etichete"
+[ "$n18" -ge 3 ] && [ "$n18s" -ge 3 ] && [ "$n17" = 0 ] && ok "42: oaspetele sub L18 are $n18 etichete ($(grep -oE "$ET" "$D/vmmap-l18.txt" | sort | uniq -c | awk '{printf "%s×%s ", $1, 239+$NF}')), și cu gg-dorm original $n18s; sub L17: 0" \
+  || ko "etichete: L18 $n18 (scurt $n18s), L17 $n17"
+echo "# dovezi (sha256):"
+for f in "$LB" "$LC" "$R" "$J/make-A.log" "$J/make-B.log" "$J/make-L17.log" "$P" "$D/brut.txt" "$D/vmmap-nativ.txt" "$D/vmmap-l18.txt" "$D/vmmap-l17.txt" "$D/vmmap-l18scurt.txt" "$G/corp-L18.sh"; do
+  echo "DOVADA ${f#$G/} $(sha "$f")"; done
+echo "GG_L18_CALIFICARE_LIBHAO_SHA256=$S"
+echo "GG_L18_CALIFICARE=$V"
+} > "$OUT.tmp" 2>&1; mv "$OUT.tmp" "$OUT"; cat "$OUT"

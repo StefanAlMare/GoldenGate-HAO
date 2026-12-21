@@ -1,0 +1,245 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-Inchidere-S26 r1 - proba de închidere înainte de handover (S26 = HAO L18 peste S5). Pe Mac Pro, cu MacBook-ul pornit din Golden.
+#   DOAR CITIRE: fără sudo, nimic scris pe MacBook. Parola o dată, ~4-10 min, progres 1/7…7/7, limită 20 min.
+#   Verifică: căderile și jurnalul de la pornire (WallpaperAgent, findmylocateagent, MTLAssetUpgraderD, logd_reporter, orice alt proces), jurnalul lizibil
+#   (ISS-057), starea completă cu SHA-256 (libhao, libhao_identity, lansator, aot, Cryptex, CoreWiFi, dyld, demonii Apple, snapshot, Preboot/GG doar S26,
+#   fără /private/var/db/gg-*), regresiile (Wi-Fi cu IP, Spotlight, sharingd, avconferenced) și nimic GG pe volumul de sistem în afara HAO.
+# Raport: L18/inchidere/Inchidere-S26-<ora>.txt. Linia finală: GG_INCHIDERE_S26=PASS|FAIL, cu numărătoarea. Derivat de mk-inchidere.py din GG-S26-Dupa r1.
+set -u
+B="${MBP91_WORK}"; G="$B/L18/s26"; PY=/opt/local/bin/python3.14; [ -x "$PY" ] || PY=/usr/bin/python3
+T="${1:-<USER>@<TARGET>}"; LOCAL=0
+case "$T" in --proba-locala) LOCAL=1;; -*) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 2;; *@*) ;; *) T="<USER>@$T";; esac
+[ -d "$G" ] || { echo "STOP: lipsește $G (discul external workspace nu e montat?)"; exit 1; }
+I="$B/L18/inchidere"; mkdir -p "$I" || exit 1
+S=$(date +%Y%m%d-%H%M%S); N=Inchidere-S26; [ $LOCAL = 1 ] && N=Proba-Inchidere-S26
+OUT="$I/$N-$S.txt"; RAW="$I/$N-$S.brut.txt"
+
+# ---- partea de pe MacBook (bash 3.2, doar citire): scrie linii „@CHEIE valoare” și blocuri „@LOG”
+citire=$(cat <<'REMOTE'
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=en_US.UTF-8
+k(){ printf '@%s %s\n' "$1" "$2"; }
+s(){ shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1; }
+echo '1/7 identitatea și fișierele HAO' >&2; k GAZDA "$(scutil --get LocalHostName 2>/dev/null)"; k BUILD "$(sw_vers -buildVersion)"
+k SNAP "$(diskutil info / 2>/dev/null | awk -F': *' '/Snapshot UUID/{print $2; exit}')"
+BT=$(sysctl -n kern.boottime | sed -E 's/^[{] sec = ([0-9]+),.*/\1/'); ACUM=$(date +%s)
+k BOOT "$BT"; k ACUM "$ACUM"; k BOOTTXT "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')"
+W=/System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi
+k CWF "$(s $W)"; k CWFFLAG "$(stat -f '%Sf %Sp %u:%g' $W 2>/dev/null)"
+k GAP "$(s /usr/lib/hao/libGGCWFGap.dylib)"; k GAPFLAG "$(stat -f '%Sf %Sp %u:%g' /usr/lib/hao/libGGCWFGap.dylib 2>/dev/null)"
+M=/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support
+k HAO "$(s /usr/lib/hao/libhao.dylib)"; k HAOID "$(s /usr/lib/hao/libhao_identity.dylib)"; k LANS "$(s /usr/libexec/hao)"; k DYLD "$(s /usr/lib/dyld)"
+for f in $M/corespotlightd $M/managedcorespotlightd /usr/libexec/avconferenced /usr/libexec/symptomsd; do
+  if codesign --verify -R="anchor apple" "$f" 2>/dev/null; then a=apple; else a=nu; fi; k DEMON "${f##*/} $(s "$f") $a"; done
+k VECHI "$(for f in libGGCWFGap libGGX86ObjCGap libGGAVCGuard libGGGap; do if [ -e /usr/lib/hao/$f.dylib ] || [ -L /usr/lib/hao/$f.dylib ]; then printf '%s ' $f; fi; done)"
+k ALTII "$(grep -laE 'libGG(CWFGap|X86ObjCGap|AVCGuard|Gap)' $M/corespotlightd $M/managedcorespotlightd /usr/libexec/avconferenced /usr/libexec/symptomsd /usr/libexec/hao /usr/lib/hao/*.dylib /usr/lib/hao/if/* $W 2>/dev/null | tr "\n" " ")"
+k GGSIS "$(find -x /System /usr /bin /sbin /Library/Apple -path /System/Volumes -prune -o -path /usr/local -prune -o \( -name 'libGG*' -o -name '*goldengate*' -o -name '*.gg-s*' \) -print 2>/dev/null | tr "\n" " ")"
+k CACHE "$(od -An -tx1 -j88 -N16 /System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64 2>/dev/null | tr -d ' \n' | tr a-f A-F)"
+k DSC "$(ls /private/var/db/uuidtext/dsc 2>/dev/null | tr "\n" " ")"
+k PBGG "$(ls -A /System/Volumes/Preboot/GG 2>/dev/null | tr "\n" " ")"; k PBS26 "$(ls -A /System/Volumes/Preboot/GG/S26 2>/dev/null | tr "\n" " ")"
+k VARDB "$(ls -d /private/var/db/gg-* 2>/dev/null | tr "\n" " ")"
+k GGDATA "$(ls -d /Library/LaunchDaemons/*[Gg][Gg]* /Library/LaunchAgents/*[Gg][Gg]* $HOME/Library/LaunchAgents/*[Gg][Gg]* /Library/Extensions/*[Gg][Gg]* /usr/local/*gg* /usr/local/*/*gg* 2>/dev/null | tr "\n" " ")"
+k S26R "$(s /System/Volumes/Preboot/GG/S26/revenire.sh) $(grep -c '=.' /System/Volumes/Preboot/GG/S26/date.txt 2>/dev/null)"
+t(){ perl -e 'my $s=shift; my $p=fork; if(!$p){setpgrp(0,0); exec @ARGV or exit 127} $SIG{ALRM}=sub{kill "KILL",-$p; exit 124}; alarm $s; waitpid $p,0; my $r=$?; exit(($r&127)?128+($r&127):$r>>8)' "$@"; }
+# setul aot instalat: SHA-256 si marimea fiecarui fisier (comparat pe Mac Pro cu manifestul S26)
+echo '2/7 setul aot (sumele, ~1-3 min)' >&2; A=/usr/lib/hao/aot; k AOTDIR "$(stat -f '%Su:%Sg %Lp' $A 2>/dev/null) $(ls -A $A 2>/dev/null | grep -c .)"
+( cd $A 2>/dev/null && find . -mindepth 1 \( ! -type f -o ! -perm 644 -o ! -user root -o ! -group wheel \) 2>/dev/null | head -3 | sed 's/^/@AOTRAU /' )
+( cd $A 2>/dev/null && n=0 && ls -A | while IFS= read -r f; do printf '@AOTSUM %s  %s  %s\n' "$(shasum -a 256 "$f" | cut -d' ' -f1)" "$(stat -f %z "$f")" "$f"; n=$((n+1)); [ $((n % 500)) = 0 ] && echo "   aot: $n fișiere" >&2; done )
+# VoiceOver Utility: ambele copii, --check cu HAO-ul instalat; cache-urile deschise daca ruleaza
+echo '3/7 VoiceOver Utility și findmylocateagent' >&2; U=d91748a9fec03379a2e744c359677a93; V="/System/Applications/Utilities/VoiceOver Utility.app/Contents"
+for p in "$V/MacOS/VoiceOver Utility" "$V/OtherBinaries/VoiceOverUtilityCacheBuilder.app/Contents/MacOS/VoiceOver Utility"; do
+  [ -f "$p" ] || { k CHKNU "$p"; continue; }; echo "@CHK $p"
+  t 120 /usr/libexec/hao --aot --check --cache "$A" "$p" 2>&1 < /dev/null | head -20 | sed 's/^/@CHKL /'; k CHKRC "${PIPESTATUS[0]}"
+done
+for P in $(pgrep -x 'VoiceOver Utility'); do k VOPID "$P"; lsof -p "$P" 2>/dev/null | awk '$NF ~ /\.aot9?$/{print $NF}' | sort -u | sed "s/^/@VOUZ $P /"; done
+# findmylocateagent (ISS-053): amprenta, cache-ul mapat deschis, etichetele memoriei HAO
+P=$(pgrep -x findmylocateagent | head -1); k FMAPID "${P:-0}"
+if [ -n "$P" ]; then k FMAVIU "$(ps -o etime= -o rss= -p "$P" | awk '{print $1, $2}')"; k FMAAMPR "$(t 60 footprint -p "$P" 2>/dev/null | grep -i -m1 'phys_footprint' | tr -s ' ' ' ')"
+  t 60 lsof -p "$P" 2>/dev/null | awk '$NF ~ /\.aot9?$/{print $NF}' | sort -u | sed 's/^/@FMAAOT /'
+  o=$(t 90 vmmap -summary "$P" 2>&1 < /dev/null); k FMAVMRC $?; k FMATAG "$(printf '%s\n' "$o" | grep -oE '^(Memory Tag 24[0-4]|App-Specific Tag [1-5]) ' | sort -u | sed -E 's/^Memory Tag //; s/^App-Specific Tag 1 /240/; s/^App-Specific Tag 2 /241/; s/^App-Specific Tag 3 /242/; s/^App-Specific Tag 4 /243/; s/^App-Specific Tag 5 /244/; s/ +$//' | tr '\n' ' ')"
+  printf '%s\n' "$o" | grep -m1 -iE 'not permitted|cannot examine|failed|error' | sed 's/^/@FMAVMERR /'; fi
+echo '4/7 regresiile: Spotlight, Wi-Fi, procese' >&2; k TEMP "$(ls -d /private/tmp/gg-* 2>/dev/null | tr "\n" " ")"
+k MONT "$(mount | grep -c "/gg-")"
+k CAUTARE "$(mdfind -onlyin /System/Applications -count 'kMDItemContentType == "com.apple.application-bundle"' 2>/dev/null)"
+IF=$(networksetup -listallhardwareports 2>/dev/null | awk '/^Hardware Port: (Wi-Fi|AirPort)/{g=1; next} g && /^Device:/{print $2; exit}'); IF=${IF:-en1}
+k IF "$IF"; k PUTERE "$(networksetup -getairportpower "$IF" 2>/dev/null | sed 's/.*: *//')"
+SUM=$(ipconfig getsummary "$IF" 2>/dev/null)
+k SSID "$(printf '%s\n' "$SUM" | grep -c -E '^ *SSID : ')"   # doar dacă există (numele rețelei nu se scrie în raport)
+k LEGATURA "$(printf '%s\n' "$SUM" | awk -F' : ' '/LinkStatusActive/{print $2; exit}')"
+k STARE "$(ifconfig "$IF" 2>/dev/null | awk '/status:/{print $2; exit}')"; k IP "$(ipconfig getifaddr "$IF" >/dev/null 2>&1 && echo da || echo nu)"
+for p in corespotlightd managedcorespotlightd avconferenced symptomsd airportd wifid sharingd ControlCenter WallpaperAgent findmylocateagent MTLAssetUpgraderD logd_reporter; do k "PROC" "$p $(ps -axo pid=,etime=,comm= | awk -v p="$p" '{c=$3; for(i=4;i<=NF;i++) c=c" "$i; sub(/.*\//,"",c); if(c==p) printf "%s(%s) ", $1, $2}')"; done
+echo '5/7 rapoartele de cădere de la pornire' >&2
+for d in /Library/Logs/DiagnosticReports "$HOME/Library/Logs/DiagnosticReports"; do
+  [ -d "$d" ] || continue; ls "$d" >/dev/null 2>&1 && k RDOK "$d" || { k RDNU "$d"; continue; }
+  find "$d" -maxdepth 2 -type f \( -name '*.ips' -o -name '*.crash' \) 2>/dev/null | while IFS= read -r f; do m=$(stat -f %m "$f" 2>/dev/null); [ -n "$m" ] && [ "$m" -ge "$BT" ] && k RAP "$m ${f##*/}"; done
+done
+echo '6/7 jurnalul: căderi de la pornire și lizibilitatea pe 5 minute (ISS-057)' >&2
+BTS=$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')
+t 180 /usr/bin/log show --start "$BTS" --style compact --predicate '(process == "launchd" AND (eventMessage CONTAINS "exited due to" OR eventMessage CONTAINS "exited abnormally" OR eventMessage CONTAINS "crashed")) OR (process == "ReportCrash" AND eventMessage CONTAINS "Saved")' 2>&1 | grep -vE '^Timestamp|^Filtering' | sed -E 's/^.{0,40}(launchd|ReportCrash)[^ ]* +//' | cut -c1-200 | tail -300 | sed 's/^/@CADL /'
+L5=$(t 180 /usr/bin/log show --last 5m --style compact 2>&1); k L5RC $?
+k L5N "$(printf '%s\n' "$L5" | grep -cE '^[0-9]{4}-')"; k L5META "$(printf '%s\n' "$L5" | grep -ciE 'partial or missing metadata|cannot use --last')"
+k L5FMT "$(printf '%s\n' "$L5" | grep -E '^[0-9]{4}-' | grep -cE '%\{(public|private)|%[@sdlu]( |$)|<decode: ')"
+k L5UUID "$(printf '%s\n' "$L5" | grep -E '^[0-9]{4}-' | grep -ciE 'missing uuid|unknown format|<unknown>')"
+echo '7/7 jurnalul GG de la pornire' >&2
+k LOGDELA "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')"
+echo '@LOGSTART'
+/usr/bin/log show --start "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')" --style ndjson --predicate '(subsystem == "ro.goldengate.hao" AND (category == "x86-objc-gap" OR category == "avc-groupguard")) OR eventMessage CONTAINS "unrecognized selector"' 2>/dev/null | awk '/ro.goldengate.hao/ || (/unrecognized selector/ && /CWFNetworkProfile|isConnectivityAssistEnabled|CSSearchQueryContext|compiledRankingFacts|VCMediaNegotiat/)'
+echo "@LOGSTOP ${PIPESTATUS[0]}"
+k SFARSIT da
+REMOTE
+)
+
+# ---- analiza, pe Mac Pro
+analiza=$(cat <<'PYEOF'
+import json, re, sys, time
+raw = open(sys.argv[1], encoding='utf-8', errors='replace').read().split('\n'); want, cuu, l18, msha = (sys.argv[2].split() + ['', '', '', ''])[:4]; MAN = sys.argv[3] if len(sys.argv) > 3 else ''
+dem = {}; d = {}; rap = []; proc = {}; rdok = []; rdnu = []; log = []; aot = []; aotrau = []; chk = []; vouz = []; fmaaot = []; G_ = []; LR = []; CHK = []; inlog = False; logrc = None
+for l in raw:
+    if l == '@LOGSTART': inlog = True; continue
+    if l.startswith('@LOGSTOP'): inlog = False; logrc = l.split()[1]; continue
+    if inlog:
+        if l.startswith('{'):
+            try: j = json.loads(l)
+            except ValueError: continue
+            if 'eventMessage' in j: log.append(j)
+        continue
+    m = re.match(r'@([A-Z0-9]+) ?(.*)', l)
+    if not m: continue
+    k, v = m[1], m[2].strip()
+    if k == 'RAP': rap.append(v.split(' ', 1))
+    elif k == 'DEMON': a = v.split(); dem[a[0]] = (a[1] if len(a) == 3 else '', a[-1])
+    elif k == 'PROC': a = v.split(' ', 1); proc[a[0]] = a[1].strip() if len(a) > 1 else ''
+    elif k == 'RDOK': rdok.append(v)
+    elif k == 'RDNU': rdnu.append(v)
+    elif k == 'AOTSUM': aot.append(v)
+    elif k == 'AOTRAU': aotrau.append(v)
+    elif k == 'CHK': CHK.append([v, None, []])
+    elif k == 'CHKL' and CHK: CHK[-1][2].append(v)
+    elif k == 'CHKRC' and CHK: CHK[-1][1] = v
+    elif k == 'VOUZ': vouz.append(v)
+    elif k == 'FMAAOT': fmaaot.append(v)
+    elif k == 'G': G_.append(v)
+    elif k == 'LR': LR.append(v.split())
+    else: d[k] = v
+P = F = N = 0; LIPSA = []
+def ok(t):
+    global P; P += 1; print('PASS  ' + t)
+def ko(t):
+    global F; F += 1; print('FAIL  ' + t)
+def nv(t):
+    global N; N += 1; print('NOT_VERIFIED  ' + t)
+def t(c, a, b): ok(a) if c else ko(b)
+g = d.get
+if g('SFARSIT') != 'da': ko('citirea de pe MacBook s-a întrerupt înainte de final (conexiunea SSH?)')
+print(f"INFO  {g('GAZDA','?')}, build {g('BUILD','?')}")
+bt, ac = g('BOOT', ''), g('ACUM', '')
+if bt.isdigit() and ac.isdigit() and 0 < int(ac) - int(bt) < 400 * 86400: print(f"INFO  pornit la {g('BOOTTXT')}, de {(int(ac) - int(bt)) // 60} min"); bt = int(bt)
+else: ko(f'ora pornirii nu se poate citi ({bt!r})'); bt = 0
+t(want and g('SNAP', '').upper() == want.upper(), f'pornit din snapshotul S26 ({want[:8]})', f"snapshotul de pornire e {g('SNAP') or '?'}, nu S26 ({want[:8]})")
+def s(k, w, nume): v = g(k, ''); t(v.startswith(w), f'{nume} = {w}', f"{nume}: {v[:8] or 'lipsă'}, așteptat {w}")
+t(cuu and g('CACHE') == cuu, f'Cryptex S5 pornit: cache {cuu[:8]}', f"cache-ul pornit e {g('CACHE', '')[:8] or '?'}, nu S5 ({cuu[:8]})")
+s('CWF', '7d8694dd', 'CoreWiFi fără modificarea GG'); s('DYLD', '2fc4e0d5', 'dyld (neschimbat)')
+t(g('CWFFLAG', '').startswith('restricted') and g('CWFFLAG', '').endswith('0:0'), 'CoreWiFi: ' + g('CWFFLAG', '?'), 'CoreWiFi: drepturi neașteptate: ' + g('CWFFLAG', '?'))
+s('HAO', l18[:8] or '?', 'libhao L18')
+for n, w in (('corespotlightd', '7e030636'), ('managedcorespotlightd', '16b1e333'), ('avconferenced', '3c6e0c08'), ('symptomsd', '9be3af59')):
+    h, a = dem.get(n, ('', '?')); t(h.startswith(w) and a == 'apple', f'{n} original Apple = {w}, semnătură Apple validă', f"{n}: {h[:8] or 'lipsă'}, semnătură {a}; așteptat {w} Apple")
+t('VECHI' in d and not g('VECHI'), 'libGGCWFGap, libGGX86ObjCGap, libGGAVCGuard și libGGGap nu există pe volumul de sistem', 'încă există: ' + str(g('VECHI')))
+t('ALTII' in d and not g('ALTII'), 'niciun program verificat nu mai cere bibliotecile vechi', 'încă cer bibliotecile vechi: ' + str(g('ALTII')))
+KEP = {'/usr/lib/hao/libGGKeplerFramebuffer.dylib', '/usr/lib/hao/libGGMetalABIIngress.dylib'}; gs = set(g('GGSIS', '').split())
+t('GGSIS' in d and gs == KEP, 'pe volumul de sistem, fișiere GG numai în HAO: libGGKeplerFramebuffer, libGGMetalABIIngress', 'fișiere GG neașteptate sau lipsă pe volumul de sistem: ' + ' '.join(sorted(gs ^ KEP)))
+t(cuu and cuu in g('DSC', '').split(), 'fișierul de șiruri al jurnalului S5 e la loc', 'lipsește fișierul de șiruri al jurnalului S5')
+t(g('S26R', '').split() == ['f0a059eb3c43f2a91c3d304401f05ffa75d5434720226a017a89fe1bcb8f3f38', '4'], 'revenirea S26 e pregătită în Preboot/GG/S26', 'revenirea S26 din Preboot/GG/S26 nu e completă: ' + g('S26R', ''))
+t(g('PBGG', '').split() == ['S26'] and sorted(g('PBS26', '').split()) == ['date.txt', 'revenire.sh'], 'Preboot/GG are doar S26 (revenire.sh, date.txt); S4 și revenirea S5 → S25 sunt scoase', 'Preboot/GG: ' + g('PBGG', '?') + ' / S26: ' + g('PBS26', '?'))
+t('VARDB' in d and not g('VARDB'), 'nu mai există /private/var/db/gg-* (chitanțele sunt arhivate pe external workspace)', 'există încă: ' + str(g('VARDB')))
+s('HAOID', '08257ea8', 'libhao_identity (neschimbat)'); s('LANS', 'd838eee0', 'lansatorul /usr/libexec/hao (neschimbat)')
+if g('GGDATA'): print('INFO  GG pe Data, în afara volumului de sistem (patch-uri ale tale, nu HAO): ' + g('GGDATA'))
+else: print('INFO  niciun fișier GG în LaunchDaemons/LaunchAgents/Extensions//usr/local pe Data')
+t(not g('TEMP').strip() and g('MONT') == '0', 'nimic temporar rămas pe MacBook (instalarea S26 și programele de probă)', 'a rămas temporar: ' + g('TEMP') + ' montări: ' + g('MONT'))
+w = f"Wi-Fi {g('IF','?')}: pornit={g('PUTERE','?')}, rețea={'da' if g('SSID','0') not in ('0','') else 'nu'}, legătură={g('LEGATURA') or g('STARE') or '?'}, adresă IP={g('IP','?')}"
+if g('PUTERE') == 'Off': nv(w + ' — Wi-Fi e oprit: pornește-l și rulează din nou')
+else: t(g('SSID', '0') not in ('0', '') and g('STARE') == 'active' and g('IP') == 'da', w, w)
+# jurnalul: dovada că biblioteca NOUĂ lucrează = mesajul e trimis de imaginea libGGCWFGap.dylib
+gg = [j for j in log if j.get('subsystem') == 'ro.goldengate.hao']
+noi = [j for j in gg if j.get('senderImagePath', '').endswith('/libGGAVCGuard.dylib')]; vechi = [j for j in gg if j not in noi]
+sel = [j for j in log if 'unrecognized selector' in j['eventMessage'] and re.search(r'CWFNetworkProfile|isConnectivityAssistEnabled|CSSearchQueryContext|compiledRankingFacts|VCMediaNegotiat', j['eventMessage'])]
+def pr(j): return j.get('processImagePath', '?').rsplit('/', 1)[-1]
+def are(p, txt): return any(pr(j) == p and txt in j['eventMessage'] for j in noi)
+def lista(js): return '; '.join(sorted({f"{pr(j)}: {j['eventMessage'][:110]}" for j in js})[:6])
+if logrc != '0': nv(f'jurnalul nu s-a putut citi (cod {logrc})')
+else:
+    t(not sel, 'nicio metodă lipsă cerută de Wi-Fi, Spotlight sau FaceTime de la pornire', 'metode lipsă cerute: ' + lista(sel))
+    if are('avconferenced', 'GG_AVC_GUARD ACTIVE r4'): ok('avconferenced: GG_AVC_GUARD ACTIVE r4, din cache')
+    elif any(pr(j) == 'avconferenced' for j in noi): ko('garda FaceTime a scris în jurnal, dar fără ACTIVE r4: ' + lista(noi))
+    else: print('INFO  garda FaceTime nu a scris de la pornire (scrie abia la un apel FaceTime video)')
+    rau = [j for j in gg if re.search(r'(GG_X86_OBJC_GAP|GG_AVC_GUARD) (FAILED|REFUSED)', j['eventMessage'])]
+    t(not rau, 'niciun FAILED sau REFUSED', 'FAILED/REFUSED în jurnal: ' + lista(rau))
+    t(not vechi, 'niciun mesaj de la bibliotecile vechi de pe sistem', 'mesaje de la alte biblioteci: ' + lista(vechi))
+n = g('CAUTARE', ''); t(n.isdigit() and int(n) > 0, f'Spotlight găsește {n} aplicații în /System/Applications', 'Spotlight nu găsește nicio aplicație în /System/Applications')
+for p in ('symptomsd', 'corespotlightd', 'avconferenced'): t(proc.get(p), f"{p} rulează: {proc.get(p)}", p + ' nu rulează')
+print(f"INFO  managedcorespotlightd: {proc.get('managedcorespotlightd') or 'nu rulează acum'}")
+t(proc.get('sharingd'), f"sharingd (AirDrop) rulează: {proc.get('sharingd')}", 'sharingd (AirDrop) nu rulează')
+for p in ('airportd', 'ControlCenter', 'wifid', 'WallpaperAgent', 'findmylocateagent', 'MTLAssetUpgraderD', 'logd_reporter'): print(f"INFO  {p}: {proc.get(p) or 'nu rulează acum'}")
+rx = re.compile(r'^(corespotlightd|managedcorespotlightd|avconferenced|symptomsd|airportd|wifid|sharingd|Control ?Center)[-_]')
+tinta = [f"{time.strftime('%H:%M:%S', time.localtime(int(m)))} {f}" for m, f in rap if rx.match(f)]
+if not rdok: nv('folderele cu rapoarte de cădere nu se pot citi')
+else: t(not tinta, f'0 rapoarte de cădere corespotlightd/managedcorespotlightd/avconferenced/symptomsd/airportd/wifid/sharingd/ControlCenter de la pornire ({len(rdok)} foldere citite)', 'căderi de la pornire: ' + '; '.join(tinta[:10]))
+for x in rdnu: nv('nu pot citi ' + x)
+alte = sorted({f for m, f in rap if not rx.match(f)})
+urm = re.compile(r'^(WallpaperAgent|findmylocateagent|MTLAssetUpgraderD|logd_reporter)[-_.]')
+cu = [f"{time.strftime('%H:%M:%S', time.localtime(int(m)))} {f}" for m, f in rap if urm.match(f)]
+if rdok: t(not cu, '0 rapoarte de cădere WallpaperAgent/findmylocateagent (ISS-053), MTLAssetUpgraderD (ISS-079), logd_reporter de la pornire', 'căderi urmărite de la pornire: ' + '; '.join(cu[:10]))
+alte = sorted({f for m, f in rap if not rx.match(f) and not urm.match(f)})
+print('INFO  alte rapoarte de cădere de la pornire (' + str(len(alte)) + '): ' + (', '.join(alte[:40]) if alte else 'niciunul'))
+cadl = [v for k_, v in [(x[:5], x[6:]) for x in raw if x.startswith('@CADL ')]]
+urmL = [x for x in cadl if re.search(r'WallpaperAgent|findmylocateagent|MTLAssetUpgraderD|logd_reporter', x)]
+t(not urmL, 'jurnalul launchd de la pornire: nicio ieșire anormală a WallpaperAgent/findmylocateagent/MTLAssetUpgraderD/logd_reporter', 'jurnalul launchd arată ieșiri anormale: ' + ' | '.join(urmL[:5])[:400])
+if cadl: print(f'INFO  jurnalul launchd de la pornire: {len(cadl)} ieșiri anormale/rapoarte salvate în total; primele: ' + ' | '.join(cadl[:6])[:500])
+print('== jurnalul lizibil (ISS-057), ultimele 5 minute')
+n5 = int(g('L5N', '0') or 0); f5 = int(g('L5FMT', '0') or 0); m5 = g('L5META', '?'); u5 = int(g('L5UUID', '0') or 0)
+t(g('L5RC') == '0' and n5 > 20 and m5 == '0', f'log show --last 5m merge: {n5} rânduri, fără „partial or missing metadata”', f"log show --last 5m: cod {g('L5RC')}, {n5} rânduri, avertismente metadate {m5}")
+t(n5 > 0 and f5 * 20 <= n5 and u5 * 20 <= n5, f'textul e decodat: {f5} rânduri doar cu formate și {u5} cu UUID/format necunoscut din {n5}', f'jurnalul nu e lizibil: {f5} rânduri doar cu formate, {u5} cu UUID/format necunoscut din {n5}')
+print('== S26: HAO L18 pe datele reale ale MacBook-ului')
+# setul aot instalat = manifestul S26
+try: man = sorted(l.split('  ', 2)[2] + '|' + l.split('  ')[0] + '|' + l.split('  ')[1] for l in open(MAN, encoding='utf-8').read().split('\n') if l and not l.startswith('#'))
+except (OSError, IndexError): man = []
+viu = sorted(x.split('  ', 2)[2] + '|' + x.split('  ')[0] + '|' + x.split('  ')[1] for x in aot if x.count('  ') >= 2)
+ad = g('AOTDIR', '').split()
+t(man and viu == man and ad[:2] == ['root:wheel', '755'] and not aotrau, f'setul aot instalat = manifestul S26 {msha[:8]}: {len(viu)} fișiere, fiecare cu SHA-256 și mărimea din manifest, root:wheel 644',
+  f'setul aot diferă de manifest: {len(viu)} fișiere instalate, {len(man)} în manifest, {len(set(viu) ^ set(man))} nepotrivite; dosar {" ".join(ad)}; {" ".join(aotrau[:2])}')
+vn = {x.split('|')[0] for x in viu}; U = 'd91748a9fec03379a2e744c359677a93'; vg = sorted(x for x in vn if x.startswith(U + '-') and x.endswith('.aot9'))
+t(U + '.aot9' in vn and vg, f'VoiceOver Utility: ambele copii au cache mapat propriu ({U[:8]}.aot9 și {vg[0] if vg else "?"})', 'VoiceOver Utility: lipsește unul dintre cele două .aot9')
+for p, rc, ls in CHK:
+    nume = 'copia CacheBuilder' if 'CacheBuilder' in p else 'VoiceOver Utility principal'
+    t(rc == '0' and any(' valid' in x for x in ls), f'hao --aot --check, {nume}: cache valabil', f'hao --aot --check, {nume}: cod {rc}; ' + ' | '.join(ls[-2:])[:200])
+if len(CHK) != 2: ko(f'VoiceOver Utility: {len(CHK)} copii verificate din 2 ({g("CHKNU", "")})')
+if g('VOPID'): t(any(U in x and x.endswith('.aot9') for x in vouz), 'VoiceOver Utility în rulare folosește cache-ul lui mapat: ' + ', '.join(x.split()[-1].rsplit('/', 1)[-1] for x in vouz), 'VoiceOver Utility rulează fără .aot9 deschis: ' + ', '.join(vouz))
+else: print('INFO  VoiceOver Utility nu rulează acum (verdictul --check de mai sus nu depinde de asta)')
+if g('FMAPID', '0') == '0': nv('findmylocateagent nu rulează acum: etichetele și cache-ul lui mapat nu se pot vedea')
+else:
+    print(f"INFO  findmylocateagent pid {g('FMAPID')}: {g('FMAVIU')}; {g('FMAAMPR') or 'amprenta necitită'}")
+    t(any(x.endswith('.aot9') for x in fmaaot), 'findmylocateagent rulează din cache-ul mapat: ' + ', '.join(x.rsplit('/', 1)[-1] for x in fmaaot), 'findmylocateagent nu are .aot9 deschis: ' + (', '.join(fmaaot) or 'niciun cache'))
+    ft = g('FMATAG', '').split()
+    if ft: ok('findmylocateagent: memoria HAO apare sub etichetele ' + ' '.join(ft) + ' (ISS-053, 42)')
+    elif g('FMAVMERR') or g('FMAVMRC') not in ('0', None): nv(f"vmmap nu poate citi findmylocateagent fără sudo (cod {g('FMAVMRC')}; {g('FMAVMERR', '')[:120]})")
+    else: ko('findmylocateagent: vmmap nu arată nicio etichetă HAO 240-244')
+if LIPSA: print('NEVERIFICAT ACUM: ' + ', '.join(LIPSA))
+print(f'REZULTAT: PASS={P} FAIL={F} NOT_VERIFIED={N}')
+print('GG_INCHIDERE_S26=' + ('FAIL' if F else 'PASS'))
+PYEOF
+)
+
+S5S="$B/STUDIU-CRYPTEX-R1/CRYPTEX-S5/instalare/rapoarte/snapshot-S5.txt"; S26S="$G/rapoarte/snapshot-S26.txt"
+WANT=""; MAN=""; if [ -s "$S26S" ] && [ -s "$S5S" ]; then read -r NS NSHA MSHA < "$S26S"; read -r _ CUU < "$S5S"; WANT="$NS $CUU $NSHA $MSHA"
+  MAN=$(ls -t "$G/aot"/GG-S26-AOT-manifest-*.txt 2>/dev/null | while read -r f; do [ "$(shasum -a 256 "$f" | cut -d' ' -f1)" = "$MSHA" ] && { echo "$f"; break; }; done); fi
+echo "GG_INCHIDERE_S26 r1 start $(date '+%F %T')" | tee "$OUT"
+if [ $LOCAL = 1 ]; then echo "probă locală, pe Mac Pro (FAIL-urile despre MacBook sunt normale aici)" | tee -a "$OUT"; /bin/bash -s <<< "$citire" > "$RAW"; rc=$?
+else
+  [ -n "$WANT" ] && [ -n "$MAN" ] || { echo "STOP: GG-S26-Instalare n-a ajuns la capăt (snapshot-S26.txt sau manifestul lipsesc)" | tee -a "$OUT"; exit 1; }
+  echo "Parola MacBook-ului (o singură dată), apoi ~4-10 min, cu progres:"
+  perl -e 'alarm 1200; exec @ARGV' ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=20 -o StrictHostKeyChecking=yes "$T" '/bin/bash -s' <<< "$citire" > "$RAW"; rc=$?
+fi
+if [ $rc != 0 ] && ! grep -q '^@BOOT ' "$RAW"; then echo "STOP: conectarea la $T nu a reușit (cod $rc); MacBook-ul e pornit și în rețea?" | tee -a "$OUT"; exit 1; fi
+"$PY" -I -c "$analiza" "$RAW" "$WANT" "$MAN" 2>&1 | tee -a "$OUT"
+echo "Raport: $OUT"
+grep -q '^GG_INCHIDERE_S26=PASS' "$OUT"

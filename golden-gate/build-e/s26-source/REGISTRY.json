@@ -1,0 +1,1430 @@
+{
+  "schema": 1,
+  "platform": "MacBookPro9,1",
+  "checkpoint": "S26",
+  "date": "2026-12-21",
+  "build": "26B131",
+  "inventory_revision": "upd_s9z320",
+  "scope": "Counted interventions on one machine. Reference coverage varies. Assembly and recovery are separate qualifications.",
+  "automatic_activation": false,
+  "deployable": false,
+  "counts": {
+    "active": 69,
+    "ids": 68,
+    "HAO": 55,
+    "Cryptex": 11,
+    "Data": 3,
+    "issues": 88,
+    "candidates": 2
+  },
+  "inactive_candidates": [
+    "GG-CORE-IF-MENUBARAGENT",
+    "GG-METAL-LOWPOWER-ROUTE"
+  ],
+  "order": "Display order follows the supplied table. Use REPLAY.json for runtime dependency order.",
+  "counting": {
+    "39": "Withdrawn. Never apply.",
+    "40": "Extends 37 for .aot9. Position 62.",
+    "41": "Replaces the selector heuristic from 20. Position 42.",
+    "42": "Memory tags only. Diagnostic, excluded from the count.",
+    "G5_G6": "Separate cache and K1 consumers at 08 and 68."
+  },
+  "active_records": [
+    {
+      "position": 1,
+      "id": "GG-CORE-XCRUN-MAIN",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Pornirea utilitarelor Xcode",
+        "location": "HAO · libhao",
+        "effect": "Permite lansarea uneltelor Xcode prin xcrun pe Intel."
+      },
+      "en": {
+        "name": "Launching Xcode tools",
+        "location": "HAO · libhao",
+        "effect": "Lets xcrun start Xcode tools on Intel."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 2,
+      "id": "GG-CORE-DYLD-IMAGE-VERSIONS",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Versiunile bibliotecilor",
+        "location": "HAO · libhao",
+        "effect": "Oferă aplicațiilor versiunile bibliotecilor încărcate de dyld."
+      },
+      "en": {
+        "name": "Library versions",
+        "location": "HAO · libhao",
+        "effect": "Reports the versions of libraries loaded by dyld to apps that request them."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/01-XCRUN-MAIN+DYLD-IMAGE-VERSIONS.diff",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 3,
+      "id": "GG-CORE-ROUTED-DYLD",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Variabilele de mediu DYLD",
+        "location": "HAO · libhao",
+        "effect": "Aplică proceselor traduse aceleași reguli DYLD pe care le folosesc uneltele native de compilare."
+      },
+      "en": {
+        "name": "DYLD environment variables",
+        "location": "HAO · libhao",
+        "effect": "Applies the native build tools’ DYLD rules to translated processes."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/02-MODA-R1R2-ROUTED-DYLD.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 4,
+      "id": "GG-CORE-AGGSPI-ORDER",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Meniul Partajează",
+        "location": "HAO · libhao",
+        "effect": "Corectează ordinea argumentelor pentru ca meniul contextual să afișeze opțiunile de partajare."
+      },
+      "en": {
+        "name": "Share menu",
+        "location": "HAO · libhao",
+        "effect": "Corrects the argument order so the shortcut menu can display sharing options."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/03-AGGSPI-ORDER-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 5,
+      "id": "GG-CORE-UNRESOLVED-DATA",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Clase opționale absente",
+        "location": "HAO · libhao",
+        "effect": "Tratează clasele indisponibile pe Intel ca valori nule, inclusiv la descărcările în fundal."
+      },
+      "en": {
+        "name": "Missing optional classes",
+        "location": "HAO · libhao",
+        "effect": "Returns a null value for classes missing on Intel so background downloads can continue."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/04-UNRESOLVED-DATA-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 6,
+      "id": "GG-CORE-SPAWN-ARMPREF",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Lansarea programelor ARM",
+        "location": "HAO · libhao",
+        "effect": "Trimite cererile de pornire ARM către HAO pentru programe precum Python și instrumentele de diagnostic."
+      },
+      "en": {
+        "name": "Starting ARM programs",
+        "location": "HAO · libhao",
+        "effect": "Routes ARM launch requests through HAO for tools such as Python and system diagnostics."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/serie-R3/05-SPAWN-ARMPREF-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 7,
+      "id": "GG-WS-CA-DISPLAY-GUARD",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Camera în FaceTime și Photo Booth",
+        "location": "HAO · intrare Metal",
+        "effect": "Protejează WindowServer la pornirea camerei, astfel încât imaginea de pe ecran să rămână stabilă."
+      },
+      "en": {
+        "name": "Camera in FaceTime and Photo Booth",
+        "location": "HAO · Metal ingress",
+        "effect": "Protects WindowServer when the camera starts so the display stays active."
+      },
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/WSG-r2/source/ws_display_guard.c",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 8,
+      "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "revision": "G5-adapter-r1",
+      "layer": "Cryptex",
+      "group": "adapter",
+      "ro": {
+        "name": "Arhive Metal pentru alte plăci grafice",
+        "location": "Cryptex · adaptor Metal în cache-ul dyld",
+        "effect": "Permite Dock și Safari să refuze o arhivă precompilată pentru altă placă fără să se închidă."
+      },
+      "en": {
+        "name": "Metal archives for other GPUs",
+        "location": "Cryptex · Metal adapter in the dyld cache",
+        "effect": "Lets Dock and Safari reject an archive built for another GPU without quitting."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/adapter/S2-calificat/archive_guard.h",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 9,
+      "id": "GG-CORE-IF-SWIFTUI-CC",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "definitions",
+      "ro": {
+        "name": "Centru de control",
+        "location": "HAO · definiții pe volumul Data",
+        "effect": "Adaugă descrierile necesare pentru glisoare și tastele funcționale."
+      },
+      "en": {
+        "name": "Control Center",
+        "location": "HAO · definitions on the Data volume",
+        "effect": "Provides the interface descriptions for sliders and function keys."
+      },
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/02-swift-if/units/0ce597f8a4db3f90a7248147a168bd48",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 10,
+      "id": "GG-CORE-IF-WEATHERKIT-STACKPACK",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "definitions",
+      "ro": {
+        "name": "Pornirea aplicației Vremea",
+        "location": "HAO · definiții pe volumul Data",
+        "effect": "Descrie formatul datelor WeatherKit de care aplicația are nevoie la pornire."
+      },
+      "en": {
+        "name": "Opening Weather",
+        "location": "HAO · definitions on the Data volume",
+        "effect": "Describes the WeatherKit data layout the app needs at launch."
+      },
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/02-swift-if/weatherkit/GoldenGate-D-WeatherKit.py",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 11,
+      "id": "GG-UI-RTL-NARROWRET",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "definitions",
+      "ro": {
+        "name": "Orientarea interfeței",
+        "location": "HAO · definiții pe volumul Data",
+        "effect": "Corectează direcția glisoarelor și poziția pictogramelor din bara de meniu."
+      },
+      "en": {
+        "name": "Interface direction",
+        "location": "HAO · definitions on the Data volume",
+        "effect": "Corrects reversed sliders and misplaced menu bar icons."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/orient-r2/sursa/mkunit.py",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 12,
+      "id": "GG-CORE-GENRES-BARE",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Rezultate asincrone în Swift",
+        "location": "HAO · libhao",
+        "effect": "Convertește rezultatele generice folosite de AirDrop și de serviciul de partajare."
+      },
+      "en": {
+        "name": "Swift asynchronous results",
+        "location": "HAO · libhao",
+        "effect": "Converts generic results used by AirDrop and the sharing service."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/instalat/06-GENRES-BARE-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 13,
+      "id": "GG-CORE-ERRBOX-XI",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Erori Swift fără valoare",
+        "location": "HAO · libhao",
+        "effect": "Păstrează valoarea nulă între ARM și Intel când AirDrop verifică dacă a apărut o eroare."
+      },
+      "en": {
+        "name": "Empty Swift errors",
+        "location": "HAO · libhao",
+        "effect": "Preserves a null error value across ARM and Intel calls made by AirDrop."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-airdrop/08-ERRBOX-XI-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 14,
+      "id": "GG-I01-HAO-DEFINITIONS",
+      "revision": "r4",
+      "layer": "HAO",
+      "group": "definitions",
+      "ro": {
+        "name": "Definiții de interfață pentru Dock",
+        "location": "HAO · definiții pe volumul Data",
+        "effect": "Leagă interfețele Dock și SkyLight de definițiile pregătite pentru această versiune de macOS."
+      },
+      "en": {
+        "name": "Dock interface definitions",
+        "location": "HAO · definitions on the Data volume",
+        "effect": "Connects Dock and SkyLight to the interface definitions prepared for this macOS build."
+      },
+      "reference": "golden-gate/source-closure/recovery-20261210/orient-replay/replay_orient.py",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 15,
+      "id": "GG-METAL-ABI-INGRESS",
+      "revision": "Scheduler-HAO",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Intrarea apelurilor Metal",
+        "location": "HAO · intrare Metal",
+        "effect": "Adaptează cererile grafice ale aplicațiilor traduse pentru driverele Intel HD 4000 și NVIDIA GT 650M."
+      },
+      "en": {
+        "name": "Metal calls from translated apps",
+        "location": "HAO · Metal ingress",
+        "effect": "Adapts graphics requests for the Intel HD 4000 and NVIDIA GT 650M drivers."
+      },
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/06-gfx-metal-abi-ingress/Scheduler-HAO-src/source/gate4.c",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 16,
+      "id": "GG-LEGACY-METAL-WEATHER",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Fundalul animat din Vremea",
+        "location": "HAO · modul grafic K1",
+        "effect": "Pregătește texturile și efectele meteo pentru cele două plăci grafice ale MacBook-ului."
+      },
+      "en": {
+        "name": "Weather animations",
+        "location": "HAO · K1 graphics module",
+        "effect": "Prepares textures and weather effects for the MacBook’s two GPUs."
+      },
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/04-gfx-kepler-weather/K1e-active-src/WeatherRamp.m",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 17,
+      "id": "GG-LEGACY-METAL-TEXGUARD",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Crearea texturilor",
+        "location": "HAO · modul grafic K1",
+        "effect": "Adaptează cererile pentru texturi pe care driverele vechi nu le pot crea în forma solicitată."
+      },
+      "en": {
+        "name": "Texture creation",
+        "location": "HAO · K1 graphics module",
+        "effect": "Converts unsupported texture requests into a form the older drivers can create."
+      },
+      "reference": "golden-gate/build-e/r4-source/source/graphics/K1f-tg/TexGuard.m",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 18,
+      "id": "GG-LEGACY-GL-TSD-PIN",
+      "revision": "r5",
+      "layer": "Cryptex",
+      "group": "adapter",
+      "ro": {
+        "name": "Driverele OpenGL și OpenCL",
+        "location": "Cryptex · adaptor Metal în cache-ul dyld",
+        "effect": "Păstrează driverele încărcate pentru a evita oprirea aplicației la închiderea unei ferestre."
+      },
+      "en": {
+        "name": "OpenGL and OpenCL drivers",
+        "location": "Cryptex · Metal adapter in the dyld cache",
+        "effect": "Keeps graphics drivers loaded so closing a window does not terminate the app."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/gl_tsd_pin.h",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 19,
+      "id": "GG-LEGACY-METAL-DSGUARD",
+      "revision": "r3",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Adâncime și șablon grafic",
+        "location": "HAO · modul grafic K1",
+        "effect": "Combină două formate de randare pentru ca placa să poată desena harta din Vremea."
+      },
+      "en": {
+        "name": "Depth and stencil buffers",
+        "location": "HAO · K1 graphics module",
+        "effect": "Combines two rendering formats so the GPU can draw the Weather map."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r2-dsguard/DSGUARD/DSGuard-r2.m",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 20,
+      "id": "GG-LEGACY-METAL-CPUGUARD",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Accesul procesorului la texturi",
+        "location": "HAO · modul grafic K1",
+        "effect": "Folosește placa grafică pentru citire și scriere când procesorul nu poate accesa direct textura."
+      },
+      "en": {
+        "name": "CPU access to textures",
+        "location": "HAO · K1 graphics module",
+        "effect": "Uses the GPU for transfers when the CPU cannot read or write a texture directly."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/CpuGuard.m",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 21,
+      "id": "GG-HAO-X86-OBJC-GAP",
+      "revision": "r0",
+      "layer": "Cryptex",
+      "group": "s5",
+      "ro": {
+        "name": "Căutarea Spotlight",
+        "location": "Cryptex S5 · cache dyld",
+        "effect": "Permite absența unei valori Objective-C din versiunea Intel și evită repornirile repetate ale serviciului."
+      },
+      "en": {
+        "name": "Spotlight search",
+        "location": "Cryptex S5 · dyld cache",
+        "effect": "Handles a missing Objective-C value on Intel so the search service can keep running."
+      },
+      "reference": "golden-gate/build-e/s26-source/cryptex/unelte/gg_s5_edits.py",
+      "related": [
+        "golden-gate/build-e/s26-source/cryptex/unelte/gg_s5_readback.py",
+        "golden-gate/build-e/s26-source/evidence/S5.json"
+      ],
+      "coverage": "source_and_reported_readback"
+    },
+    {
+      "position": 22,
+      "id": "GG-LEGACY-METAL-BUFCOH",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Sincronizarea memoriei grafice",
+        "location": "HAO · K1 și intrare Metal",
+        "effect": "Menține aceleași date în memoria procesorului și în cea a plăcii grafice dedicate."
+      },
+      "en": {
+        "name": "Graphics memory synchronization",
+        "location": "HAO · K1 and Metal ingress",
+        "effect": "Keeps the CPU and discrete GPU copies of graphics data in sync."
+      },
+      "reference": "golden-gate/build-e/r4-source/source/graphics/K1f-bc/BufCoherence.m",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 23,
+      "id": "GG-KEPLER-ACTIVATION",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Accelerarea NVIDIA în aplicațiile traduse",
+        "location": "HAO · identitate și K1",
+        "effect": "Permite proceselor care rulează prin HAO să folosească Metal pe GT 650M."
+      },
+      "en": {
+        "name": "NVIDIA acceleration in translated apps",
+        "location": "HAO · identity and K1",
+        "effect": "Lets processes running through HAO use Metal on the GT 650M."
+      },
+      "reference": "golden-gate/build-e/r3-source/export/R3-active/01-libhao_identity/kepler-activation-K1/source/gg_kepler_activation.h",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 24,
+      "id": "GG-GFX-FB-LOWERER",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Adaptarea funcțiilor Metal",
+        "location": "HAO · conversie Metal",
+        "effect": "Transformă operațiile Metal recente în operații pe care le înțeleg driverele vechi."
+      },
+      "en": {
+        "name": "Metal feature translation",
+        "location": "HAO · Metal lowerer",
+        "effect": "Converts newer Metal operations into instructions the older drivers understand."
+      },
+      "reference": "golden-gate/source-closure/recovery-20261211-mbp91-r1-delta/lowerer/rebuild_lowerer.py",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 25,
+      "id": "GG-HAO-ARM64-LS-SLICE",
+      "revision": "r2",
+      "layer": "Data",
+      "group": "data",
+      "ro": {
+        "name": "Aplicații Xcode disponibile numai pentru ARM",
+        "location": "Data · aplicații Xcode",
+        "effect": "Adaugă o componentă de lansare Intel pentru ca Finder să poată deschide aplicațiile vizate."
+      },
+      "en": {
+        "name": "ARM-only Xcode apps",
+        "location": "Data · Xcode apps",
+        "effect": "Adds an Intel launch component so Finder can open the affected apps."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/scripts/xcode/GG-HAO-ARM64-LS-SLICE-R2.command",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 26,
+      "id": "GG-DATA-FAT-KEXT-MOUNT",
+      "revision": "r1",
+      "layer": "Data",
+      "group": "data",
+      "ro": {
+        "name": "Montarea FAT32 și exFAT",
+        "location": "Data · configurare de montare",
+        "effect": "Selectează driverul de sistem compatibil pentru stickuri și partiții FAT și exFAT."
+      },
+      "en": {
+        "name": "FAT32 and exFAT mounting",
+        "location": "Data · mount settings",
+        "effect": "Selects the compatible system driver for FAT and exFAT drives and partitions."
+      },
+      "reference": "golden-gate/build-e/r4-source/historical/scripts/GG-FSKIT-F-R1.command.txt",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 27,
+      "id": "GG-DATA-NTFS-DA-GUARD",
+      "revision": "r1",
+      "layer": "Data",
+      "group": "data",
+      "ro": {
+        "name": "Volume NTFS și BOOTCAMP",
+        "location": "Data · serviciul NTFS și ntfs-3g",
+        "effect": "Folosește ntfs-3g și păstrează accesul doar pentru citire când Windows a lăsat date în cache."
+      },
+      "en": {
+        "name": "NTFS and BOOTCAMP volumes",
+        "location": "Data · NTFS service and ntfs-3g",
+        "effect": "Uses ntfs-3g and keeps a volume read-only when Windows has cached pending changes."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/data/ntfs-guard-r3/ggntfs_util.c",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 28,
+      "id": "GG-METAL-ABI-NATIVE-EXPORTS",
+      "revision": "r1",
+      "layer": "Cryptex",
+      "group": "adapter",
+      "ro": {
+        "name": "Metal în programele Intel native",
+        "location": "Cryptex · adaptor Metal în cache-ul dyld",
+        "effect": "Expune funcțiile prin care Safari și alte aplicații Intel detectează plăcile grafice."
+      },
+      "en": {
+        "name": "Metal in native Intel apps",
+        "location": "Cryptex · Metal adapter in the dyld cache",
+        "effect": "Exposes the functions Safari and other Intel apps use to find the GPUs."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/tools/iss042/gg_iss042_exports.py",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 29,
+      "id": "GG-KEPLER-NATIVE-ADMIT",
+      "revision": "r1",
+      "layer": "Cryptex",
+      "group": "adapter",
+      "ro": {
+        "name": "NVIDIA în procesele native",
+        "location": "Cryptex · adaptor Metal în cache-ul dyld",
+        "effect": "Permite Safari și serviciilor de autentificare să folosească GT 650M direct."
+      },
+      "en": {
+        "name": "NVIDIA in native processes",
+        "location": "Cryptex · Metal adapter in the dyld cache",
+        "effect": "Lets Safari and login services use the GT 650M directly."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/adapter/R6C-instalat/kepler_native_admit.h",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 30,
+      "id": "GG-CORE-STUB-BINDER-QUIET",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Jurnalul importurilor opționale",
+        "location": "HAO · libhao",
+        "effect": "Elimină mesajele repetitive despre simboluri care pot lipsi prin proiectare."
+      },
+      "en": {
+        "name": "Optional import logging",
+        "location": "HAO · libhao",
+        "effect": "Suppresses repetitive messages for symbols that are optional by design."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/candidati/07-STUB-BINDER-QUIET-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 31,
+      "id": "GG-CORE-CXXSTR-VEC",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Șiruri și vectori C++",
+        "location": "HAO · libhao",
+        "effect": "Convertește șirurile și vectorii când aplicațiile ARM apelează biblioteci Intel."
+      },
+      "en": {
+        "name": "C++ strings and vectors",
+        "location": "HAO · libhao",
+        "effect": "Converts strings and vectors when ARM apps call Intel libraries."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/08-CXXSTR-VEC-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 32,
+      "id": "GG-CORE-CXX-TYPEINFO",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Identitatea tipurilor C++",
+        "location": "HAO · libhao",
+        "effect": "Permite excepțiilor și conversiilor dinamice să recunoască același tip în biblioteci diferite."
+      },
+      "en": {
+        "name": "C++ type identity",
+        "location": "HAO · libhao",
+        "effect": "Lets exceptions and dynamic casts recognize a shared type across libraries."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/09-CXX-TYPEINFO-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 33,
+      "id": "GG-CORE-SWIFT-LAYOUT-STATE",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Structuri Swift la pornire",
+        "location": "HAO · libhao",
+        "effect": "Corectează inițializarea tipurilor Swift pentru a evita blocarea aplicației."
+      },
+      "en": {
+        "name": "Swift data layouts",
+        "location": "HAO · libhao",
+        "effect": "Corrects how Swift types are initialized to prevent startup hangs."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/11-SWIFT-LAYOUT-STATE-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 34,
+      "id": "GG-CORE-USD-GUEST",
+      "revision": "r4",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Previzualizarea modelelor 3D",
+        "location": "HAO · libhao",
+        "effect": "Ține componentele OpenUSD în același mediu HAO. Unele fișiere USDZ rămân incompatibile."
+      },
+      "en": {
+        "name": "3D model previews",
+        "location": "HAO · libhao",
+        "effect": "Keeps OpenUSD components together under HAO. Some USDZ files remain unsupported."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/10-USD-GUEST-r4.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 35,
+      "id": "GG-CORE-OBJC-DATA-MASK",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Citirea claselor Objective-C",
+        "location": "HAO · libhao",
+        "effect": "Folosește masca de adrese stabilită de mediul de execuție pentru datele claselor."
+      },
+      "en": {
+        "name": "Reading Objective-C classes",
+        "location": "HAO · libhao",
+        "effect": "Uses the runtime’s address mask to locate class data correctly."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/12-OBJC-DATA-MASK-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 36,
+      "id": "GG-CORE-DYLD-IMAGE-NOTIFY",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Notificări la încărcarea bibliotecilor",
+        "location": "HAO · libhao",
+        "effect": "Anunță o singură dată încărcarea fiecărei biblioteci ARM urmărite prin dyld."
+      },
+      "en": {
+        "name": "Library load notifications",
+        "location": "HAO · libhao",
+        "effect": "Sends one notification for each ARM library tracked through dyld."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/13-DYLD-IMAGE-NOTIFY-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 37,
+      "id": "GG-CORE-OBJC-BATCH-PREPARE",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Ordinea claselor Objective-C",
+        "location": "HAO · libhao",
+        "effect": "Pregătește clasele dintr-un grup de biblioteci în ordinea așteptată de macOS."
+      },
+      "en": {
+        "name": "Objective-C class order",
+        "location": "HAO · libhao",
+        "effect": "Prepares classes in each group of libraries in the order macOS expects."
+      },
+      "reference": "golden-gate/build-e/r6e-source/export/libhao/ramura-usdz/14-OBJC-BATCH-PREPARE-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 38,
+      "id": "GG-CORE-DSC-TLV-TEMPLATE",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Variabile proprii fiecărui fir",
+        "location": "HAO · libhao",
+        "effect": "Inițializează pentru fiecare fir de execuție datele locale ale bibliotecilor ARM."
+      },
+      "en": {
+        "name": "Thread-local variables",
+        "location": "HAO · libhao",
+        "effect": "Initializes each thread’s local data for ARM system libraries."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/15-DSC-TLV-TEMPLATE-r2.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 39,
+      "id": "GG-CORE-GUEST-DLOPEN-PLACEMENT",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Încărcarea dinamică a bibliotecilor",
+        "location": "HAO · libhao",
+        "effect": "Așază bibliotecile cerute de codul ARM în poziția așteptată de dyld."
+      },
+      "en": {
+        "name": "Dynamic library placement",
+        "location": "HAO · libhao",
+        "effect": "Places libraries requested by ARM code where dyld expects them."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/16-GUEST-DLOPEN-PLACEMENT-r2.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 40,
+      "id": "GG-CORE-GUEST-DLSYM-DEPENDENTS",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Căutarea simbolurilor",
+        "location": "HAO · libhao",
+        "effect": "Extinde căutarea în bibliotecile de care depinde aplicația, în ordinea folosită de dyld."
+      },
+      "en": {
+        "name": "Symbol lookup",
+        "location": "HAO · libhao",
+        "effect": "Searches dependent libraries in the order used by dyld."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/18-GUEST-DLSYM-DEPENDENTS-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 41,
+      "id": "GG-CORE-DSC-A64-PAC-DECODE",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Citirea instrucțiunilor ARM",
+        "location": "HAO · libhao",
+        "effect": "Recunoaște instrucțiunile de autentificare a pointerilor la procesarea selectorilor din cache."
+      },
+      "en": {
+        "name": "Reading ARM instructions",
+        "location": "HAO · libhao",
+        "effect": "Recognizes pointer authentication instructions while processing cached selectors."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/19-DSC-A64-PAC-DECODE-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 42,
+      "id": "GG-CORE-OBJC-SEL-BOUNDARY",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Selectori Objective-C între ARM și Intel",
+        "location": "HAO · libhao",
+        "effect": "Traduce numai argumentele de tip selector. Astfel, logd_reporter își păstrează valorile numerice."
+      },
+      "en": {
+        "name": "Objective-C selectors across ARM and Intel",
+        "location": "HAO · libhao",
+        "effect": "Translates only selector arguments, preserving the numeric values used by logd_reporter."
+      },
+      "reference": "golden-gate/build-e/s26-source/runtime/41-GG-HAO-SEL-BOUNDARY-TYPED-r1.patch",
+      "related": [
+        "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/20-OBJC-SEL-BOUNDARY-r1.patch"
+      ],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 43,
+      "id": "GG-CORE-OBJC-IMP-EMPTY-TYPES",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Metode Objective-C fără tipuri declarate",
+        "location": "HAO · libhao",
+        "effect": "Preia tipurile metodei existente atunci când o aplicație adaugă o metodă fără descriere."
+      },
+      "en": {
+        "name": "Objective-C methods without type information",
+        "location": "HAO · libhao",
+        "effect": "Inherits the existing method’s types when an app omits a type description."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/patches/etapa2/libhao/21-OBJC-IMP-EMPTY-TYPES-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 44,
+      "id": "GG-METAL-COMPILER-GUARD",
+      "revision": "r1",
+      "layer": "Cryptex",
+      "group": "adapter",
+      "ro": {
+        "name": "Compilatorul Metal",
+        "location": "Cryptex · adaptor Metal în cache-ul dyld",
+        "effect": "Permite aplicației să primească o eroare de compilare și să continue să ruleze."
+      },
+      "en": {
+        "name": "Metal compiler errors",
+        "location": "Cryptex · Metal adapter in the dyld cache",
+        "effect": "Returns a compilation error so the calling app can keep running."
+      },
+      "reference": "golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/compiler_guard.h",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 45,
+      "id": "GG-LIVE-LIBSYSTEM",
+      "revision": "r2",
+      "layer": "Cryptex",
+      "group": "adapter",
+      "ro": {
+        "name": "Serviciile de sistem ale adaptorului",
+        "location": "Cryptex · adaptor Metal în cache-ul dyld",
+        "effect": "Folosește firele și datele inițializate de procesul care a încărcat adaptorul grafic."
+      },
+      "en": {
+        "name": "System services for the graphics adapter",
+        "location": "Cryptex · Metal adapter in the dyld cache",
+        "effect": "Uses the threads and data initialized by the process that loaded the graphics adapter."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/live_libsystem.h",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 46,
+      "id": "GG-METAL-ABI-DIAG-QUIET",
+      "revision": "r1",
+      "layer": "Cryptex",
+      "group": "adapter",
+      "ro": {
+        "name": "Mesajele adaptorului Metal",
+        "location": "Cryptex · adaptor Metal în cache-ul dyld",
+        "effect": "Trimite diagnosticul în jurnal și lasă liberă ieșirea programelor din Terminal."
+      },
+      "en": {
+        "name": "Metal adapter messages",
+        "location": "Cryptex · Metal adapter in the dyld cache",
+        "effect": "Sends diagnostics to the log and keeps Terminal output clear."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/diag.h",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 47,
+      "id": "GG-LEGACY-METAL-TEXVIEW",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Vizualizări de textură",
+        "location": "HAO · modul grafic K1",
+        "effect": "Adaptează varianta cu cinci argumente pentru plăcile grafice mai vechi."
+      },
+      "en": {
+        "name": "Texture views",
+        "location": "HAO · K1 graphics module",
+        "effect": "Adapts the five-argument texture view operation for older GPUs."
+      },
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r4-k1g/K1g/WeatherRamp.m",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 48,
+      "id": "GG-LEGACY-METAL-ASTC",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Texturi comprimate ASTC",
+        "location": "HAO · modul grafic K1",
+        "effect": "Decomprimă texturile ASTC pentru plăcile care nu acceptă formatul direct."
+      },
+      "en": {
+        "name": "ASTC textures",
+        "location": "HAO · K1 graphics module",
+        "effect": "Decodes ASTC textures for GPUs that lack native support."
+      },
+      "reference": "golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/WeatherASTC.m",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 49,
+      "id": "GG-HAO-MENUGUARD",
+      "revision": "r3",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Meniurile Finder",
+        "location": "HAO · modul grafic K1",
+        "effect": "Închide un meniu rămas fără fereastră, astfel încât Finder să poată primi din nou comenzi."
+      },
+      "en": {
+        "name": "Finder menus",
+        "location": "HAO · K1 graphics module",
+        "effect": "Closes an orphaned menu so Finder can accept input again."
+      },
+      "reference": "golden-gate/build-e/s19-source/sources/03-K1q-garda-meniuri-r3/src/MenuGuard.m",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 50,
+      "id": "GG-KEPLER-AIR-I16",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Coordonate grafice pe NVIDIA",
+        "location": "HAO · modul grafic K1",
+        "effect": "Adaptează programele grafice care folosesc coordonate de 16 biți pentru GT 650M."
+      },
+      "en": {
+        "name": "NVIDIA texture coordinates",
+        "location": "HAO · K1 graphics module",
+        "effect": "Adapts shaders that use 16-bit coordinates for the GT 650M."
+      },
+      "reference": "golden-gate/build-e/s10-source/src/AirI16.mm",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 51,
+      "id": "GG-HAO-STACKWORDS-L1",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Argumente transmise prin stivă",
+        "location": "HAO · libhao",
+        "effect": "Transferă între ARM și Intel argumentele care nu încap în registrele procesorului."
+      },
+      "en": {
+        "name": "Stack arguments",
+        "location": "HAO · libhao",
+        "effect": "Transfers arguments that do not fit in CPU registers between ARM and Intel."
+      },
+      "reference": "golden-gate/build-e/s8-source/MBP91/patches/libhao/26-HAO-STACKWORDS-L1-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 52,
+      "id": "GG-HAO-MAINSTACK-KEEP",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Stiva firului principal",
+        "location": "HAO · libhao",
+        "effect": "Păstrează stiva pentru programele care continuă după funcția principală, precum log stream."
+      },
+      "en": {
+        "name": "Main thread stack",
+        "location": "HAO · libhao",
+        "effect": "Preserves the stack for tools such as log stream that keep running after the main function returns."
+      },
+      "reference": "golden-gate/build-e/s10-source/candidate-s11/27-HAO-MAINSTACK-KEEP-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 53,
+      "id": "GG-HAO-XPC-USERSESSION",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Servicii din sesiunea utilizatorului",
+        "location": "HAO · libhao",
+        "effect": "Permite proceselor de sistem să găsească serviciile AirDrop și Rapport ale utilizatorului conectat."
+      },
+      "en": {
+        "name": "User session services",
+        "location": "HAO · libhao",
+        "effect": "Lets system processes locate the signed-in user’s AirDrop and Rapport services."
+      },
+      "reference": "golden-gate/build-e/s11-source/src/28-HAO-XPC-USERSESSION-r2.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 54,
+      "id": "GG-HAO-SWIFT-ACFUNCS",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Actori distribuiți în Swift",
+        "location": "HAO · libhao",
+        "effect": "Expune funcțiile Swift folosite la asocierea dispozitivelor și la transferurile AirDrop."
+      },
+      "en": {
+        "name": "Swift distributed actors",
+        "location": "HAO · libhao",
+        "effect": "Makes Swift functions available for device pairing and AirDrop transfers."
+      },
+      "reference": "golden-gate/build-e/s14-source/C-L10-S12/sursa-L10/29-HAO-SWIFT-ACFUNCS-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 55,
+      "id": "GG-HAO-AVC-GROUPGUARD",
+      "revision": "r4",
+      "layer": "Cryptex",
+      "group": "s5",
+      "ro": {
+        "name": "Negocierea video în FaceTime",
+        "location": "Cryptex S5 · AVConference în cache-ul dyld",
+        "effect": "Permite continuarea apelului când unul dintre fluxurile video propuse nu poate fi decodat."
+      },
+      "en": {
+        "name": "FaceTime video negotiation",
+        "location": "Cryptex S5 · AVConference in the dyld cache",
+        "effect": "Lets a call proceed when the Mac cannot decode one of the proposed video streams."
+      },
+      "reference": "golden-gate/build-e/s26-source/cryptex/src/gg_avc_groupguard_cache.c",
+      "related": [
+        "golden-gate/build-e/s26-source/cryptex/unelte/gg_s5_readback.py",
+        "golden-gate/build-e/s26-source/evidence/S5.json",
+        "golden-gate/build-e/s26-source/cryptex/unelte/gg_s5_edits.py",
+        "golden-gate/build-e/s26-source/cryptex/src/gg_s5_test.c",
+        "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/live_libsystem.h"
+      ],
+      "coverage": "source_and_reported_readback"
+    },
+    {
+      "position": 56,
+      "id": "GG-LEGACY-METAL-AIR-AMPLIFICATION",
+      "revision": "r1",
+      "layer": "Cryptex",
+      "group": "adapter",
+      "ro": {
+        "name": "Efecte vizuale în Vremea",
+        "location": "Cryptex · adaptor Metal în cache-ul dyld",
+        "effect": "Adaptează efectele care folosesc amplificarea grafică pentru Intel HD 4000 și GT 650M."
+      },
+      "en": {
+        "name": "Weather visual effects",
+        "location": "Cryptex · Metal adapter in the dyld cache",
+        "effect": "Adapts effects that use shader amplification for the Intel HD 4000 and GT 650M."
+      },
+      "reference": "golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/air_amplification.h",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 57,
+      "id": "GG-HAO-WX-VERIFY-ON-ENTRY",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Verificarea codului pregătit în avans",
+        "location": "HAO · libhao",
+        "effect": "Verifică blocul de cod AOT la prima execuție, evitând verificarea lui la fiecare copiere."
+      },
+      "en": {
+        "name": "Precompiled code checks",
+        "location": "HAO · libhao",
+        "effect": "Checks an AOT code block on first execution, avoiding repeated checks when copying it."
+      },
+      "reference": "golden-gate/build-e/s19-source/sources/01-libhao-L12-patch33/33-HAO-WX-VERIFY-ON-ENTRY-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 58,
+      "id": "GG-HAO-CODE-BUDGET",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Memoria pentru codul tradus",
+        "location": "HAO · libhao",
+        "effect": "Limitează memoria rezervată codului tradus în procesele cu un buget redus."
+      },
+      "en": {
+        "name": "Memory for translated code",
+        "location": "HAO · libhao",
+        "effect": "Limits memory reserved for translated code in processes with tight memory budgets."
+      },
+      "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/34-GG-HAO-CODE-BUDGET-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 59,
+      "id": "GG-HAO-EXCPORT-NATIVE",
+      "revision": "r5",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Gestionarea excepțiilor protejate",
+        "location": "HAO · libhao",
+        "effect": "Adaptează transmiterea excepțiilor către mecanismele native de tratare a erorilor."
+      },
+      "en": {
+        "name": "Protected exception handling",
+        "location": "HAO · libhao",
+        "effect": "Routes exceptions to the native handlers expected by protected processes."
+      },
+      "reference": "golden-gate/build-e/s23-source/sources/runtime/38-GG-HAO-EXCPORT-NATIVE-r5.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 60,
+      "id": "GG-HAO-AOT-GUEST-INDEX",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Indexul codului precompilat",
+        "location": "HAO · libhao",
+        "effect": "Salvează indexul în fișierul AOT pentru a evita reconstruirea lui la pornire."
+      },
+      "en": {
+        "name": "Precompiled code index",
+        "location": "HAO · libhao",
+        "effect": "Stores the index in the AOT file so startup can reuse it."
+      },
+      "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/35-GG-HAO-AOT-GUEST-INDEX-r2.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 61,
+      "id": "GG-HAO-USD-TABLES-RELEASE",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Memoria folosită de OpenUSD",
+        "location": "HAO · libhao",
+        "effect": "Eliberează tabelele temporare după ce biblioteca 3D a terminat de lucrat cu ele."
+      },
+      "en": {
+        "name": "OpenUSD memory use",
+        "location": "HAO · libhao",
+        "effect": "Releases temporary tables when the 3D library finishes using them."
+      },
+      "reference": "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/36-GG-HAO-USD-TABLES-RELEASE-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 62,
+      "id": "GG-HAO-AOT-NAME-GUESTID",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Cache separat pentru fiecare program",
+        "location": "HAO · libhao",
+        "effect": "Cele două copii VoiceOver Utility primesc fișiere AOT distincte, chiar dacă au același identificator."
+      },
+      "en": {
+        "name": "Separate caches for each app",
+        "location": "HAO · libhao",
+        "effect": "Gives each copy of VoiceOver Utility its own AOT files even when their identifiers match."
+      },
+      "reference": "golden-gate/build-e/s26-source/runtime/40-GG-HAO-AOT9-NAME-GUESTID-r1.patch",
+      "related": [
+        "golden-gate/build-e/s19-source/sources/02-libhao-L13-patch34-37/37-GG-HAO-AOT-NAME-GUESTID-r1.patch"
+      ],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 63,
+      "id": "GG-HAO-MAPPED-ADMIT",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Încărcarea cache-ului AOT",
+        "location": "HAO · libhao",
+        "effect": "Folosește costul real de memorie pentru a decide dacă un cache poate fi încărcat."
+      },
+      "en": {
+        "name": "Loading an AOT cache",
+        "location": "HAO · libhao",
+        "effect": "Uses the actual memory cost to decide whether a cache can be loaded."
+      },
+      "reference": "golden-gate/build-e/s23-source/sources/runtime/30-HAO-MAPPED-ADMIT-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 64,
+      "id": "GG-HAO-IDENTITY-AKS57",
+      "revision": "r2",
+      "layer": "HAO",
+      "group": "identity",
+      "ro": {
+        "name": "Deblocarea cu Apple Watch",
+        "location": "HAO · libhao_identity",
+        "effect": "Adaptează comunicarea cu AppleKeyStore pentru deblocarea Mac-ului de la ceas."
+      },
+      "en": {
+        "name": "Unlocking with Apple Watch",
+        "location": "HAO · libhao_identity",
+        "effect": "Adapts AppleKeyStore calls used to unlock the Mac from the watch."
+      },
+      "reference": "golden-gate/build-e/s23-source/sources/identity/src/gg_aks57.h",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 65,
+      "id": "GG-HAO-CF-IDENTITY",
+      "revision": "r3",
+      "layer": "HAO",
+      "group": "identity",
+      "ro": {
+        "name": "Numele și calea aplicației",
+        "location": "HAO · libhao_identity",
+        "effect": "Permite aplicațiilor lansate prin HAO să își identifice propriul nume și dosar în CoreFoundation."
+      },
+      "en": {
+        "name": "App name and location",
+        "location": "HAO · libhao_identity",
+        "effect": "Lets apps launched through HAO find their own name and location in CoreFoundation."
+      },
+      "reference": "golden-gate/build-e/s19-source/sources/04-identitate-r5k-CF-IDENTITY-r3/src/a2-GG-HAO-CF-IDENTITY-r3.patch",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 66,
+      "id": "GG-HAO-WX-PAGEONCE",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Scrierea paginilor de cod",
+        "location": "HAO · libhao",
+        "effect": "Completează și verifică pagina înainte de execuție pentru a evita căderile serviciului Găsire."
+      },
+      "en": {
+        "name": "Writing code pages",
+        "location": "HAO · libhao",
+        "effect": "Completes and checks each page before execution to prevent crashes in the Find My service."
+      },
+      "reference": "golden-gate/build-e/s19-source/sources/continuity-s16/libhao/31-HAO-WX-PAGEONCE-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 67,
+      "id": "GG-HAO-DSC-TABLES",
+      "revision": "r1",
+      "layer": "HAO",
+      "group": "runtime",
+      "ro": {
+        "name": "Tabelele cache-ului ARM",
+        "location": "HAO · libhao",
+        "effect": "Reduce memoria ocupată de tabelele bibliotecilor ARM în fiecare proces tradus."
+      },
+      "en": {
+        "name": "ARM cache tables",
+        "location": "HAO · libhao",
+        "effect": "Reduces the memory each translated process uses for ARM library tables."
+      },
+      "reference": "golden-gate/build-e/s19-source/sources/continuity-s16/libhao/32-HAO-DSC-TABLES-r1.patch",
+      "related": [],
+      "coverage": "exact_source_replay"
+    },
+    {
+      "position": 68,
+      "id": "GG-LEGACY-METAL-ARCHIVE-GUARD",
+      "revision": "G6-K1o-r1",
+      "layer": "HAO",
+      "group": "graphics",
+      "ro": {
+        "name": "Arhive Metal în modulul grafic",
+        "location": "HAO · modul grafic K1",
+        "effect": "Permite modulului K1 să semnaleze o arhivă incompatibilă fără să oprească procesul care o deschide."
+      },
+      "en": {
+        "name": "Metal archives in the graphics module",
+        "location": "HAO · K1 graphics module",
+        "effect": "Lets K1 report an incompatible archive without terminating the process that opened it."
+      },
+      "reference": "golden-gate/build-e/s19-source/sources/continuity-s16/K1o/src/ArchiveGuard.m",
+      "related": [],
+      "coverage": "published_component_reference"
+    },
+    {
+      "position": 69,
+      "id": "GG-HAO-CWF-GAP",
+      "revision": "r3",
+      "layer": "Cryptex",
+      "group": "s5",
+      "ro": {
+        "name": "Compatibilitatea Wi-Fi",
+        "location": "Cryptex S5 · cache dyld",
+        "effect": "Tratează o funcție absentă pe Intel pentru ca serviciul de rețea și configurările Wi-Fi să funcționeze."
+      },
+      "en": {
+        "name": "Wi-Fi compatibility",
+        "location": "Cryptex S5 · dyld cache",
+        "effect": "Handles a missing Intel function used by the network service and Wi-Fi settings."
+      },
+      "reference": "golden-gate/build-e/s26-source/cryptex/unelte/gg_s5_edits.py",
+      "related": [
+        "golden-gate/build-e/s26-source/cryptex/unelte/gg_s5_readback.py",
+        "golden-gate/build-e/s26-source/evidence/S5.json"
+      ],
+      "coverage": "source_and_reported_readback"
+    }
+  ]
+}

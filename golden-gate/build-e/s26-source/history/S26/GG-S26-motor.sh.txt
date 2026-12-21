@@ -1,0 +1,158 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-S26-motor r1 - ruleaza ca root pe MacBook, trimis de GG-S26-Instalare.command. Nu se porneste singur. Derivat din GG-S5-motor r1 (20:33, PASS).
+#   --verifica MSHA L18SHA : din Golden pornit din S5: sistemul, tot volumul fata de lista S5, Cryptex-ul S5 (doar citit), libhao L18 trimis si sursa
+#                            /private/var/db/gg-s26-aot-a fata de manifestul S26 (fiecare fisier: nume, marime, SHA-256, root:wheel 644). Nu schimba nimic.
+#   --aplica MSHA L18SHA   : o singura tranzactie, numai HAO: usr/lib/hao/libhao.dylib L17 -> L18 si usr/lib/hao/aot: setul S22 al L17 -> setul S26
+#                            al L18 (copiat de pe Data si verificat inainte de schimbare), snapshot nou. Revenirea: GG-S26-Revenire.sh, pus in
+#                            Preboot/GG/S26, merge si din Tahoe sau Recovery.
+# Orice nepotrivire inainte de scriere = oprire. Esec dupa scriere, inainte de snapshot = totul se repune ca in S5.
+# Nu atinge: Cryptex-ul (doar citit), EFI, Data (doar citit: sursa ramane), alte fisiere de sistem, OCLP, kexturi; nu sterge niciun snapshot.
+set -u; trap '' HUP PIPE; export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C; umask 022
+MOD="${1:-}"; AICI="$(cd "$(dirname "$0")" && pwd)"; MSHA="${2:-}"; NSHA="${3:-}"
+REF=<REDACTED-LOCAL-ID>; VOL=<REDACTED-LOCAL-ID>; BLD=26B131; CXUU=1D7C8D4B1AC3369F843BDD08CCE822A7
+VSHA=768b313b10413751c6afe2133660ecd98da6de2e49cfe3f4f3dba4b109d37e91; HL=usr/lib/hao; LB=usr/lib/hao/libhao.dylib; SRC=/private/var/db/gg-s26-aot-a
+M=System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support
+FIXE="$M/corespotlightd 7e0306362f0cfe6dc4c4ac568f82b21bdc58a66a4195107ef0eeb0fb14e88830
+$M/managedcorespotlightd 16b1e3339000b927ff87ed2408f5c719c0d9cf9f23b9dd7c09b56dcd7def5706
+usr/libexec/avconferenced 3c6e0c08a672a597971e531d5bbd56fa960c187e4ba5bbefc36349978446cc00
+usr/libexec/symptomsd 9be3af59b733afa74eea7f4efa1424ed19fd1e736aa5d1882800383f430d1f23
+usr/lib/dyld 2fc4e0d5fe06b1b3cdbdf9337bc1fe3588f3367a2d22d97bfc99655b587b9d04
+System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi 7d8694dd20f714e2f182afbd06296053d220fa6183355b2380dd557a0e64ef08"
+LISTA=971cd5e200293851528526fab0a162355783e67760405bd2bfcb6af4d5ba1e44
+RSHA=f0a059eb3c43f2a91c3d304401f05ffa75d5434720226a017a89fe1bcb8f3f38
+RAD=/; W=""; LIVE=""; NM=""; PB=""; GG=""; SCRIS=0; BLESS=0; GGNOU=0; AOT=0
+zi() { echo "[$(date +%T)] $*"; }
+sha() { shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1; }
+info() { diskutil info -plist "$1" 2>/dev/null | plutil -extract "$2" raw - 2>/dev/null; }
+jos() { umount "$1" 2>/dev/null || diskutil unmount "$1" >/dev/null 2>&1; rmdir "$1" 2>/dev/null; }
+curat() {
+  local m; sync
+  for m in "$NM" "$LIVE"; do [ -z "$m" ] || jos "$m" || zi "nu pot demonta $m (dispare la repornire)"; done
+  [ -z "$W" ] || { rm -f "${W:?}"/*.txt "${W:?}"/*.plist "${W:?}"/*.log; rmdir "$W" 2>/dev/null; }
+}
+gg_scoate() { [ $GGNOU = 1 ] || return 0; rm -f "${GG:?}/revenire.sh" "${GG:?}/date.txt"; rmdir "$GG" 2>/dev/null; }
+stop() {
+  zi "OPRIT: $*"
+  if [ $BLESS = 0 ]; then
+    if [ $SCRIS = 1 ]; then pune_ref && zi "volumul e din nou ca in S5" || zi "ATENTIE: volumul de lucru nu s-a putut repune; pornirea ramane pe snapshotul S5"; fi
+    [ -z "$LIVE" ] || rm -rf "${LIVE:?}/${HL:?}/aot.gg-s26"
+    gg_scoate; zi "Pornirea MacBook-ului NU s-a schimbat."
+  else zi "Snapshotul nou exista. Nu reporni pana nu trimiti raportul; revenirea: GG-S26-Instalare.command --revenire"; fi
+  curat; echo "GG_S26_MOTOR=FAIL"; exit 1; }
+# cale|tip|marime|ora|drepturi|proprietar, fara dosare; fara fisierele pe care bless le rescrie singur (ca in S24, S25, S5).
+inventar() { ( cd "$1" && find . -xdev \( -type f -o -type l \) -print0 2>"$W/find.log" | xargs -0 stat -f '%N|%HT|%z|%m|%Mp%Lp|%u:%g' 2>>"$W/find.log"; [ "${PIPESTATUS[*]}" = "0 0" ] ) > "$W/brut.txt" || { head -5 "$W/find.log"; return 1; }
+  grep -v -E '^\./\.(fseventsd|Spotlight-V100|Trashes|DS_Store|DocumentRevisions-V100)|^\./System/Library/CoreServices/(boot\.efi|[^|]*\.im4m|[^|]*\.efires|PlatformSupport\.plist|bootbase)' "$W/brut.txt" | sort > "$2"; [ -s "$2" ]; }
+dif() { comm -3 "$1" "$2" | sed 's/^	//' | cut -d'|' -f1 | sort -u; }
+lista() {  # punct de montare -> UUID|RootTo|nume
+  local i=0 u; diskutil apfs listSnapshots -plist "$1" > "$W/ls.plist" 2>/dev/null || return 1
+  while u=$(plutil -extract "Snapshots.$i.SnapshotUUID" raw "$W/ls.plist" 2>/dev/null); do
+    echo "$u|$(plutil -extract "Snapshots.$i.RootTo" raw "$W/ls.plist" 2>/dev/null)|$(plutil -extract "Snapshots.$i.SnapshotName" raw "$W/ls.plist" 2>/dev/null)"; i=$((i+1)); done
+  [ $i -gt 0 ]; }
+inloc() {  # SURSA TINTA: inlocuire atomica, root:wheel 755, ora sursei
+  local t="$2.gg-s26"
+  cat "$1" > "$t" && xattr -c "$t" && chown 0:0 "$t" && chmod 755 "$t" && touch -r "$1" "$t" && [ "$(sha "$t")" = "$(sha "$1")" ] || { rm -f "${t:?}"; return 1; }
+  mv -f "$t" "$2" || { rm -f "${t:?}"; return 1; }; sync; }
+# dosarul DIR are exact fisierele manifestului (nume, marime, SHA-256), root:wheel 644, nimic altceva
+setul() { local d=$1 n=0 h z f; ( cd "$d" 2>/dev/null && ls -A ) > "$W/nume.txt" || { echo "nu pot citi $d"; return 1; }
+  cmp -s "$W/nume.txt" "$W/man-nume.txt" || { echo "$d: alte nume decat manifestul ($(comm -3 "$W/nume.txt" "$W/man-nume.txt" | head -3 | tr -d '\t' | tr '\n' ' '))"; return 1; }
+  n=$(find "$d" -mindepth 1 \( ! -type f -o ! -user root -o ! -group wheel -o ! -perm 644 \) -print | head -2 | tr '\n' ' '); [ -z "$n" ] || { echo "$d: drepturi sau tipuri nepotrivite: $n"; return 1; }
+  ( cd "$d" && shasum -a 256 $(cat "$W/man-nume.txt") ) 2>/dev/null | while read -r h f; do printf '%s  %s  %s\n' "$h" "$(stat -f %z "$d/$f")" "$f"; done > "$W/setul.txt"
+  cmp -s "$W/setul.txt" "$W/man-fis.txt" || { echo "$d: $(diff "$W/setul.txt" "$W/man-fis.txt" | grep -c '^<') fisiere difera de manifest: $(diff "$W/setul.txt" "$W/man-fis.txt" | grep '^<' | head -2 | cut -c3- | tr '\n' ' ')"; return 1; }; }
+pune_ref() {  # libhao si aot exact ca in S5 (sistemul pornit = S5)
+  sync; rm -rf "${LIVE:?}/${HL:?}/aot.gg-s26"
+  case $AOT in 1) rm -rf "${LIVE:?}/${HL:?}/aot"; mv "$LIVE/$HL/aot.gg-s26-vechi" "$LIVE/$HL/aot" || return 1;;   # setul S5 mutat deoparte: inapoi prin mutare
+    2) rm -rf "${LIVE:?}/${HL:?}/aot"; cp -Rp "$RAD/$HL/aot" "$LIVE/$HL/aot" || return 1;; esac                          # setul S5 scos: copiat din sistemul pornit (S5)
+  AOT=0
+  [ "$(sha "$LIVE/$LB")" = $VSHA ] || inloc "$RAD/$LB" "$LIVE/$LB" || return 1
+  inventar "$LIVE" "$W/viu.txt" && cmp -s "$W/ref.txt" "$W/viu.txt"; }
+
+case "$MOD" in --verifica) N=2;; --aplica) N=6;; *) echo "se porneste din GG-S26-Instalare.command"; exit 2;; esac
+case "$MSHA$NSHA" in *[!0-9a-f]*|"") exit 2;; esac; [ ${#MSHA} = 64 ] && [ ${#NSHA} = 64 ] && [ "$NSHA" != $VSHA ] || exit 2
+[ "$(id -u)" = 0 ] || stop "trebuie root"
+W=$(mktemp -d /private/tmp/gg-s26w.XXXXXX) || { W=""; stop "nu pot face dosarul temporar"; }
+
+zi "1/$N verific sistemul, discul, Cryptex-ul S5 si intrarile S26"
+DEV=$(info $VOL DeviceIdentifier); [ -n "$DEV" ] || stop "nu gasesc volumul Golden"
+[ "$(info "$DEV" Internal)" = true ] || stop "volumul Golden gasit nu e pe discul intern; deconecteaza discul USB"
+[ "$(diskutil apfs list 2>/dev/null | grep -c "$VOL")" = 1 ] || stop "volumul Golden apare de mai multe ori; deconecteaza discul USB"
+RD=$(info / DeviceIdentifier); SB=$(info / APFSSnapshotUUID)
+[ "$(sw_vers -buildVersion)" = $BLD ] && [ "${RD%s*}" = "$DEV" ] || stop "MacBook-ul nu e pornit din Golden"
+[ "$SB" = $REF ] || stop "Golden nu e pornit din S5 (snapshotul pornit: ${SB:-necunoscut})"
+[ "$(sha "$AICI/GG-S26-Revenire.sh")" = $RSHA ] || stop "scriptul de revenire trimis nu e cel asteptat"
+[ "$(sha "$AICI/libhao-L18.dylib")" = "$NSHA" ] || stop "libhao L18 trimis nu are SHA-ul construirii"
+[ "$(sha "$AICI/manifest.txt")" = "$MSHA" ] || stop "manifestul S26 trimis nu e cel asteptat"
+grep -E '^[0-9a-f]{64}  [0-9]+  [0-9a-f]{32}(-[0-9a-f]{16})?\.(aot|aot9|aot9\.sha256)$' "$AICI/manifest.txt" | awk '{print $1"  "$2"  "$3}' | sort -k3 > "$W/man-fis.txt"
+awk '{print $3}' "$W/man-fis.txt" > "$W/man-nume.txt"; NF=$(grep -c . "$W/man-nume.txt")
+[ "$(grep -c -v '^#' "$AICI/manifest.txt")" = "$NF" ] && grep -q "^# generatie libhao [0-9a-f]\{32\}; fisiere $NF; " "$AICI/manifest.txt" && grep -q '; A = B: da$' "$AICI/manifest.txt" && [ "$NF" -gt 2000 ] \
+  || stop "manifestul S26 nu are forma asteptata ($NF fisiere)"
+PD=$(info / BooterDeviceIdentifier); PB=$(info "$PD" MountPoint); GRP=$(info / APFSVolumeGroupID)
+[ -n "$PB" ] && [ -n "$GRP" ] && [ -d "$PB/$GRP/cryptex1/current" ] || stop "nu gasesc dosarul Cryptex al lui Golden in Preboot"
+[ "$(od -An -tx1 -j88 -N16 "$PB/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64" 2>/dev/null | tr -d ' \n' | tr a-f A-F)" = $CXUU ] || stop "Cryptex-ul pornit nu e S5"
+GG="$PB/GG/S26"; [ -d "$PB/GG" ] || { GG=""; stop "lipseste $PB/GG (revenirea S5)"; }; [ ! -e "$GG" ] && [ ! -L "$GG" ] || { GG=""; stop "exista deja $PB/GG/S26 de la o instalare anterioara"; }
+M0=$(info "$DEV" MountPoint); [ -z "$M0" ] || stop "volumul de sistem e deja montat in $M0; reporneste MacBook-ul si reia"
+LIVE=$(mktemp -d /private/tmp/gg-s26v.XXXXXX) && mount_apfs -o nobrowse "/dev/$DEV" "$LIVE" 2>"$W/m.log" || { cat "$W/m.log"; stop "nu pot monta volumul de sistem pentru scriere"; }
+[ "$(plutil -extract ProductBuildVersion raw "$LIVE/System/Library/CoreServices/SystemVersion.plist" 2>/dev/null)" = $BLD ] || stop "volumul montat nu e Golden $BLD"
+lista "$LIVE" > "$W/inainte.txt" || stop "nu pot citi snapshoturile"
+RN=$(grep "^$REF|" "$W/inainte.txt" | cut -d'|' -f3); [ -n "$RN" ] || stop "snapshotul S5 lipseste"
+SEL=$(grep '|true|' "$W/inainte.txt" | cut -d'|' -f1); [ -z "$SEL" ] || [ "$SEL" = $REF ] || stop "e deja pregatit alt snapshot pentru pornire ($SEL); reporneste mai intai"
+[ "$(sha "$AICI/S5-lista.gz")" = $LISTA ] && gunzip -c "$AICI/S5-lista.gz" > "$W/ref.txt" || stop "lista S5 trimisa nu e cea asteptata"
+L=$(df -k "$LIVE" | awk 'END{print $4}'); [ "${L:-0}" -gt 30000000 ] || stop "prea putin spatiu liber pe volum (trebuie 30 GB)"
+[ ! -e "$LIVE/$HL/aot.gg-s26" ] && [ ! -e "$LIVE/$HL/aot.gg-s26-vechi" ] || stop "resturi aot.gg-s26 pe volum"
+while read -r f h; do [ "$(sha "$LIVE/$f")" = "$h" ] || stop "$f nu e cel asteptat"; done <<< "$FIXE"
+[ "$(sha "$LIVE/$LB")" = $VSHA ] && [ "$(sha "$RAD/$LB")" = $VSHA ] || stop "libhao instalat nu e L17 768b313b"
+zi "    disc intern $DEV, $(grep -c . "$W/inainte.txt") snapshoturi, pornit din S5 cu Cryptex S5, $((L/1048576)) GB liberi, libhao L17: OK"
+zi "    sursa $SRC fata de manifestul S26 ($NF fisiere, citire completa, 2-5 minute)"
+o=$(setul "$SRC") || stop "sursa S26: $o"
+[ "$(stat -f '%Su:%Sg %Lp' "$SRC")" = "root:wheel 755" ] || stop "dosarul sursa nu e root:wheel 755"
+zi "    sursa: $NF fisiere identice cu manifestul ${MSHA:0:8}, root:wheel 644: OK"
+
+zi "2/$N compar tot volumul cu lista S5"
+inventar "$LIVE" "$W/viu.txt" || stop "inventarul volumului a esuat"
+dif "$W/ref.txt" "$W/viu.txt" > "$W/d0.txt"
+[ ! -s "$W/d0.txt" ] || { head -10 "$W/d0.txt"; stop "volumul difera de S5 in $(grep -c . "$W/d0.txt") fisiere (volum $(grep -c . "$W/viu.txt"), lista $(grep -c . "$W/ref.txt"))"; }
+zi "    $(grep -c . "$W/ref.txt") fisiere comparate: OK"
+{ echo "./$LB"; grep -o "^\./$HL/aot/[^|]*" "$W/ref.txt"; sed "s|^|./$HL/aot/|" "$W/man-nume.txt"; } | sort -u > "$W/voie.txt"
+if [ "$MOD" = --verifica ]; then echo "$MSHA $NSHA $(grep -c . "$W/voie.txt")" > "$AICI/verificat.txt"; curat; echo "GG_S26_MOTOR=PASS"; exit 0; fi
+[ "$(cat "$AICI/verificat.txt" 2>/dev/null)" = "$MSHA $NSHA $(grep -c . "$W/voie.txt")" ] || stop "intrarile nu au fost verificate in aceasta rulare"
+
+zi "3/6 pregatesc setul S26 pe volum si revenirea in Preboot/GG/S26 (nimic activ inca)"
+mkdir "$GG" && GGNOU=1 || stop "nu pot face $GG"
+cat "$AICI/GG-S26-Revenire.sh" > "$GG/revenire.sh" && chmod 755 "$GG/revenire.sh" && [ "$(sha "$GG/revenire.sh")" = $RSHA ] || stop "scriptul de revenire nu s-a putut pune"
+printf 'VOL=%s\nREF=%s\nRN=%s\nVSHA=%s\n' $VOL $REF "$RN" $VSHA > "$GG/date.txt" && [ "$(grep -c '=.' "$GG/date.txt")" = 4 ] || stop "date.txt nu s-a putut scrie"
+SCRIS=1; mkdir -m 755 "$LIVE/$HL/aot.gg-s26" && chown 0:0 "$LIVE/$HL/aot.gg-s26" || stop "nu pot face aot.gg-s26"
+while read -r f; do cp -p "$SRC/$f" "$LIVE/$HL/aot.gg-s26/$f" || stop "copierea $f a esuat"; done < "$W/man-nume.txt"
+chown 0:0 "$LIVE/$HL/aot.gg-s26"/* && chmod 644 "$LIVE/$HL/aot.gg-s26"/* && xattr -c "$LIVE/$HL/aot.gg-s26"/* 2>/dev/null; sync
+o=$(setul "$LIVE/$HL/aot.gg-s26") || stop "copia de pe volum: $o"
+zi "    $NF fisiere copiate si citite inapoi, identice cu manifestul: OK"
+
+zi "4/6 schimb libhao si setul aot"
+inloc "$AICI/libhao-L18.dylib" "$LIVE/$LB" && [ "$(sha "$LIVE/$LB")" = "$NSHA" ] || stop "libhao L18 nu s-a putut scrie"
+mv "$LIVE/$HL/aot" "$LIVE/$HL/aot.gg-s26-vechi" && AOT=1 || stop "setul S5 nu s-a putut muta deoparte"
+mv "$LIVE/$HL/aot.gg-s26" "$LIVE/$HL/aot" || stop "setul S26 nu s-a putut pune"
+AOT=2; rm -rf "${LIVE:?}/${HL:?}/aot.gg-s26-vechi"; [ ! -e "$LIVE/$HL/aot.gg-s26-vechi" ] || stop "setul S5 vechi nu s-a putut scoate de pe volumul de lucru"
+sync; inventar "$LIVE" "$W/viu.txt" || stop "inventarul de dupa scriere a esuat"; dif "$W/ref.txt" "$W/viu.txt" > "$W/d2.txt"
+# lista compara doar metadatele: un fisier aot cu aceeasi marime si ora poate lipsi din d2; continutul il verifica setul() fata de manifest
+[ -z "$(comm -23 "$W/d2.txt" "$W/voie.txt")" ] || { comm -23 "$W/d2.txt" "$W/voie.txt" | head -10; stop "s-au schimbat alte fisiere decat libhao si setul aot"; }
+grep -qx "./$LB" "$W/d2.txt" && o=$(setul "$LIVE/$HL/aot") || stop "dupa schimbare: ${o:-libhao nu apare schimbat}"
+zi "    doar libhao si setul aot s-au schimbat ($(grep -c . "$W/d2.txt") cai), setul = manifestul: OK"
+
+zi "5/6 fac snapshotul nou"
+bless --folder "$LIVE/System/Library/CoreServices" --bootefi --create-snapshot > "$W/bless.log" 2>&1; RC=$?
+lista "$LIVE" > "$W/dupa.txt" || { [ $RC = 0 ] && BLESS=1; stop "nu pot reciti snapshoturile (bless cod $RC)"; }
+cut -d'|' -f1 "$W/inainte.txt" | sort > "$W/a.txt"; cut -d'|' -f1 "$W/dupa.txt" | sort > "$W/b.txt"; NS=$(comm -13 "$W/a.txt" "$W/b.txt")
+[ -z "$NS" ] || BLESS=1
+[ $RC = 0 ] && [ "$(printf '%s\n' "$NS" | grep -c .)" = 1 ] || { tail -5 "$W/bless.log"; stop "bless nu a facut snapshotul (cod $RC)"; }
+[ -z "$(comm -23 "$W/a.txt" "$W/b.txt")" ] || stop "a disparut un snapshot vechi"
+
+zi "6/6 verific snapshotul nou"
+NN=$(grep "^$NS|" "$W/dupa.txt" | cut -d'|' -f3); SEL=$(grep '|true|' "$W/dupa.txt" | cut -d'|' -f1)
+[ "$SEL" = "$NS" ] || stop "snapshotul nou $NS nu e selectat pentru pornire (selectat: ${SEL:-niciunul})"
+NM=$(mktemp -d /private/tmp/gg-s26n.XXXXXX) && mount_apfs -o rdonly,nobrowse -s "$NN" "/dev/$DEV" "$NM" 2>"$W/m.log" || stop "nu pot deschide snapshotul nou"
+[ "$(sha "$NM/$LB")" = "$NSHA" ] || stop "libhao din snapshotul nou nu e L18"
+while read -r f h; do [ "$(sha "$NM/$f")" = "$h" ] || stop "$f s-a schimbat in snapshotul nou"; done <<< "$FIXE"
+o=$(setul "$NM/$HL/aot") || stop "setul aot din snapshotul nou: $o"
+[ "$(od -An -tx1 -j88 -N16 "$PB/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64" 2>/dev/null | tr -d ' \n' | tr a-f A-F)" = $CXUU ] || stop "Cryptex-ul S5 nu mai e cel pornit"
+zi "    snapshotul nou $NS e selectat pentru pornire: libhao L18, $NF fisiere aot identice cu manifestul; cele $(grep -c . "$W/a.txt") vechi sunt pastrate"
+curat; echo "SNAPSHOT_NOU=$NS"; echo "PREBOOT_UUID=$(info "$PD" VolumeUUID)"; echo "GG_S26_MOTOR=PASS"

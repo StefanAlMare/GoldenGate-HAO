@@ -1,0 +1,82 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-S26-Instalare r1 - HAO L18 peste S5, intr-o singura tranzactie, prin SSH. Se ruleaza pe Mac Pro; MacBook-ul e pornit din Golden (S5).
+#   Numai HAO: usr/lib/hao/libhao.dylib L17 768b313b -> L18 si usr/lib/hao/aot: setul S22 al L17 -> setul S26 al L18 (pregatit pe MacBook de
+#   GG-S26-Pregatire in /private/var/db/gg-s26-aot-a, generat de doua ori, A = B). Cryptex-ul S5, CoreWiFi, demonii Apple, restul sistemului: neatinse.
+#   Parola MacBook-ului o singura data. Snapshotul S5 (<LOCAL-ID>) si cele vechi raman. Cere GG-L18-Construire PASS (sau calificarea scrisa gg-l18-calificare.sh PASS) si GG-S26-Pregatire PASS.
+#   --verifica = doar verificarile de pe MacBook, nu schimba nimic. --revenire = inapoi la HAO-ul din S5 (din Golden pornit).
+#   Daca Golden nu porneste, revenirea se face din Recovery sau Tahoe: pasii sunt in L18/s26/rapoarte/REVENIRE-S26.txt, scris la instalare.
+# Raport: L18/s26/rapoarte/<mod>-<ora>.txt. Ultima linie: GG_S26_INSTALARE=PASS|FAIL. Derivat din GG-S5-Instalare r1 (20:33, PASS).
+set -u; export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+B="${MBP91_WORK}"; G="$B/L18/s26"; H=<USER>@<TARGET>
+FIS="GG-S26-motor.sh GG-S26-Revenire.sh S5-lista.gz"
+SUME="a4dd3dbdc3e3182013d289a7f3ff96d933b40ff828a10f47ccf448c783764b12  GG-S26-motor.sh
+f0a059eb3c43f2a91c3d304401f05ffa75d5434720226a017a89fe1bcb8f3f38  GG-S26-Revenire.sh
+971cd5e200293851528526fab0a162355783e67760405bd2bfcb6af4d5ba1e44  S5-lista.gz"
+case "${1:-}" in "") MOD=aplica; NUME=Instalare;; --verifica) MOD=verifica; NUME=Verificare;; --revenire) MOD=revenire; NUME=Revenire;; *) echo "folosire: GG-S26-Instalare.command [--verifica|--revenire]"; exit 2;; esac
+R="$G/rapoarte/$NUME-$(date +%Y%m%d-%H%M%S).txt"; T=""; D=""; P=""
+legat() { ssh -S "$T/s" -o ControlMaster=no "$H" "$@"; }
+curat() {
+  [ -n "$T" ] || return 0
+  case "$D" in /private/tmp/gg-s26.??????) legat "cd $D && rm -f $FIS libhao-L18.dylib manifest.txt verificat.txt; rmdir $D" 2>/dev/null </dev/null;; esac
+  ssh -S "$T/s" -O exit "$H" 2>/dev/null; rm -f "${T:?}/ask" "${T:?}/s"; rmdir "$T" 2>/dev/null; T=""; }
+fin() { echo "$1" | tee -a "$R"; curat; echo "GG_S26_INSTALARE=$2" | tee -a "$R"; echo "Raport: $R"; [ "$2" = PASS ]; exit $?; }
+motor() {  # argumentele motorului; 0 numai la PASS
+  local n; n=$(grep -c '^GG_S26_MOTOR=PASS$' "$R"); printf '%s\n' "$P" | legat "sudo -S -p '' /usr/bin/caffeinate -ims /bin/bash $D/GG-S26-motor.sh $*" 2>&1 | tee -a "$R"
+  [ "$(grep -c '^GG_S26_MOTOR=PASS$' "$R")" = $((n+1)) ] && return 0
+  tail -1 "$R" | grep -q '^GG_S26_MOTOR=FAIL' && fin "STOP: vezi mesajul OPRIT de mai sus" FAIL
+  fin "STOP: legatura s-a intrerupt sau parola sudo a fost refuzata; trimite raportul inainte de repornire" FAIL; }
+sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
+trap 'P=""; curat' EXIT; trap 'echo; echo "Intrerupt."; exit 130' INT
+mkdir -p "$G/rapoarte" || exit 1; : > "$R"
+printf '%s\n' "$SUME" | (cd "$G" && shasum -a 256 -c -s -) || fin "STOP: fisierele din L18/s26 s-au schimbat; nimic trimis" FAIL
+if [ $MOD != revenire ]; then
+  # calificarea L18 (GG-L18-Construire) si pregatirea S26 (GG-S26-Pregatire), ultimele rapoarte, toate PASS
+  LC="$B/L18/construire/rezultat/L18-candidat.txt"; LF="$B/L18/construire/rezultat/libhao-L18.dylib"
+  LR=$(ls -t "$B/L18/construire/rapoarte"/L18-Construire-*.txt 2>/dev/null | head -1); PR=$(ls -t "$G/rapoarte"/S26-Pregatire-*.txt 2>/dev/null | head -1)
+  NSHA=$(sed -n 's/^GG_L18_LIBHAO_SHA256=//p' "$LC" 2>/dev/null | head -1)
+  QC="$B/L18/construire/gg-l18-calificare.sh"; QS=452fba014409ad0910a7a24418ce47163024c7f40f267e7ceb2797c8410d4ebe
+  { [ -n "$LR" ] && grep -qx 'GG_L18_VERDICT=PASS' "$LR" && grep -qx 'ZERO LEFTOVERS pe MacBook' "$LR" && [ "$(grep -c '^  FAIL  ' "$LR")" = 0 ]; } \
+    || { [ "$(sha "$QC")" = $QS ] && qo=$(bash "$QC" 2>/dev/null) && printf '%s\n' "$qo" | grep -qx 'GG_L18_CALIFICARE=PASS' && printf '%s\n' "$qo" | grep -qx "GG_L18_CALIFICARE_LIBHAO_SHA256=$NSHA"; } \
+    || fin "STOP: GG-L18-Construire nu are PASS si calificarea scrisa L18 nu trece" FAIL
+  [ ${#NSHA} = 64 ] && grep -qx "GG_L18_DUBLU=A=B ($NSHA)" "$LC" && [ "$(sha "$LF")" = "$NSHA" ] || fin "STOP: GG-L18-Construire nu are PASS sau libhao L18 nu e cel calificat" FAIL
+  V=$(grep -o 'GG_S26_PREGATIRE=PASS manifest_sha=[0-9a-f]\{64\} .* identic_AB=da' "$PR" 2>/dev/null | tail -1); MSHA=$(printf '%s' "$V" | sed -n 's/.*manifest_sha=\([0-9a-f]\{64\}\).*/\1/p')
+  MF=$(ls -t "$G/aot"/GG-S26-AOT-manifest-*.txt 2>/dev/null | while read -r f; do [ "$(sha "$f")" = "$MSHA" ] && { echo "$f"; break; }; done)
+  [ -n "$V" ] && [ -n "$MF" ] && grep -q "^# generatie libhao $(otool -l "$LF" | awk '$1=="uuid" {print $2; exit}' | tr -d - | tr A-F a-f); " "$MF" \
+    || fin "STOP: GG-S26-Pregatire nu are PASS cu A = B, ori manifestul ${MSHA:0:8} lipseste sau nu e al L18" FAIL
+  echo "L18 ${NSHA:0:8} ($(basename "$LR")); setul S26: manifestul ${MSHA:0:8} ($(basename "$PR"))" | tee -a "$R"
+fi
+printf 'Parola MacBook-ului: ' > /dev/tty; IFS= read -rs P < /dev/tty; echo > /dev/tty; [ -n "$P" ] || fin "STOP: fara parola" FAIL
+T=$(mktemp -d "$G/tmp-ssh.XXXXXX") || exit 1
+printf '#!/bin/bash\nprintf "%%s\\n" "$GG_PAROLA"\n' > "$T/ask"; chmod 700 "$T/ask"
+GG_PAROLA="$P" SSH_ASKPASS="$T/ask" SSH_ASKPASS_REQUIRE=force ssh -M -S "$T/s" -fN -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=20 \
+  -o NumberOfPasswordPrompts=1 -o StrictHostKeyChecking=yes "$H" < /dev/null || fin "STOP: nu ma pot conecta la MacBook (parola, retea sau MacBook oprit); nimic schimbat" FAIL
+if [ $MOD = revenire ]; then
+  echo "Pun la loc HAO-ul din S5, 5-10 minute. Nu opri MacBook-ul."
+  printf '%s\n' "$P" | legat "sudo -S -p '' /usr/bin/caffeinate -ims /bin/bash /System/Volumes/Preboot/GG/S26/revenire.sh" 2>&1 | tee -a "$R"; P=""
+  grep -qx 'GG_S26_REVENIRE=PASS' "$R" && fin "Gata. Reporneste MacBook-ul: porneste cu HAO-ul din S5." PASS
+  fin "STOP: revenirea nu s-a incheiat; trimite raportul inainte de repornire" FAIL
+fi
+D=$(COPYFILE_DISABLE=1 tar -C "$G" -cf - $FIS | legat 'D=$(mktemp -d /private/tmp/gg-s26.XXXXXX) && tar -xf - -C "$D" && echo "$D"')
+case "$D" in /private/tmp/gg-s26.??????) ;; *) D=""; fin "STOP: fisierele nu au ajuns pe MacBook; nimic schimbat" FAIL;; esac
+legat "cat > $D/libhao-L18.dylib" < "$LF" && legat "cat > $D/manifest.txt" < "$MF" || fin "STOP: libhao L18 sau manifestul nu au ajuns; nimic schimbat" FAIL
+printf '%s\n%s  libhao-L18.dylib\n%s  manifest.txt\n' "$SUME" "$NSHA" "$MSHA" | legat "cd $D && shasum -a 256 -c -s -" || fin "STOP: copia de pe MacBook difera; nimic schimbat" FAIL
+echo "Verific MacBook-ul si setul S26 de pe Data, 5-8 minute. Tine-l in priza, nu-l opri."
+motor --verifica "$MSHA" "$NSHA"
+[ $MOD = aplica ] || fin "Verificarea e in regula; nimic schimbat pe MacBook." PASS
+echo "Instalez, 10-15 minute. Nu opri MacBook-ul si nu-l lasa sa adoarma."
+motor --aplica "$MSHA" "$NSHA"; P=""
+NS=$(sed -n 's/^SNAPSHOT_NOU=//p' "$R"); PU=$(sed -n 's/^PREBOOT_UUID=//p' "$R"); [ -n "$NS" ] || fin "STOP: lipseste snapshotul nou din raport" FAIL
+printf '%s %s %s\n' "$NS" "$NSHA" "$MSHA" > "$G/rapoarte/snapshot-S26.txt"
+cat > "$G/rapoarte/REVENIRE-S26.txt" <<X
+MBP91 - inapoi la HAO-ul din S5 (libhao L17, setul aot S22), daca Golden (S26) nu porneste sau se poarta rau
+Din Recovery (Terminal) sau din Tahoe (in Tahoe pune sudo in fata comenzii 2):
+1. diskutil mount $PU
+2. bash /Volumes/Preboot/GG/S26/revenire.sh
+   Daca pasul 1 arata alta cale decat /Volumes/Preboot, foloseste calea aceea.
+3. Cand ultima linie e GG_S26_REVENIRE=PASS, reporneste in Golden.
+Daca Golden porneste: de pe Mac Pro, GG-S26-Instalare.command --revenire
+X
+cat "$G/rapoarte/REVENIRE-S26.txt"
+fin "Gata. Fotografiaza pasii de mai sus, apoi reporneste MacBook-ul in Golden si ruleaza GG-S26-Dupa.command." PASS

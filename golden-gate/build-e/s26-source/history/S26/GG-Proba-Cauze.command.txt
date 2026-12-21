@@ -1,0 +1,72 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-Proba-Cauze r1 - doar citire, fără sudo, nimic scris pe MacBook. Pe Mac Pro, cu MacBook-ul pornit din Golden (S26). ~1-2 min.
+#   (A) de ce displaypolicyd și mediaanalysisd primesc posix_spawn EPERM: prinde 2-3 reîncercări în jurnal (kernel, amfid, launchd, sandbox, syspolicyd),
+#       semnăturile, drepturile, plist-urile launchd, launchctl print
+#   (B) comparația cu alte volume macOS montate pe MacBook (de ex. Tahoe), doar citite din /Volumes
+#   (C) BOOTCAMP (NTFS): montarea, diskutil, jurnalul gg-ntfsd, ntfs-3g, macFUSE, hiberfil.sys
+# Raport: L18/inchidere/Cauze-<ora>.txt. Linia finală: GG_PROBA_CAUZE=CITIT.
+set -u
+B="${MBP91_WORK}"; I="$B/L18/inchidere"
+T="${1:-<USER>@<TARGET>}"; case "$T" in --proba-locala) ;; -*) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 2;; *@*) ;; *) T="<USER>@$T";; esac
+[ -d "$I" ] || { echo "STOP: lipsește $I"; exit 1; }
+S=$(date +%Y%m%d-%H%M%S); OUT="$I/Cauze-$S.txt"
+citire=$(cat <<'REMOTE'
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=en_US.UTF-8
+t(){ perl -e 'my $s=shift; my $p=fork; if(!$p){setpgrp(0,0); exec @ARGV or exit 127} $SIG{ALRM}=sub{kill "KILL",-$p; exit 124}; alarm $s; waitpid $p,0; my $r=$?; exit(($r&127)?128+($r&127):$r>>8)' "$@"; }
+h(){ echo; echo "======== $*"; }
+echo "1/6 aștept 25 s ca launchd să reîncerce (fereastra jurnalului)" >&2
+T0=$(date '+%Y-%m-%d %H:%M:%S'); sleep 25; T1=$(date '+%Y-%m-%d %H:%M:%S')
+h "build $(sw_vers -buildVersion), $(sysctl -n hw.model), fereastra $T0 - $T1"
+echo "2/6 jurnalul din fereastră" >&2
+h "(A) jurnalul din fereastră: kernel/amfid/launchd/xpcproxy/sandboxd/syspolicyd/securityd care pomenesc cele două servicii, AMFI, constrângeri, trust cache"
+t 60 /usr/bin/log show --start "$T0" --end "$T1" --info --style compact --predicate '(eventMessage CONTAINS[c] "displaypolicyd" OR eventMessage CONTAINS[c] "mediaanalysisd" OR eventMessage CONTAINS[c] "AMFI" OR eventMessage CONTAINS[c] "constraint" OR eventMessage CONTAINS[c] "trust cache" OR eventMessage CONTAINS[c] "TrustCache" OR eventMessage CONTAINS[c] "not permitted" OR eventMessage CONTAINS[c] "code signature" OR eventMessage CONTAINS[c] "Sandbox" OR process == "amfid" OR process == "syspolicyd" OR senderImagePath CONTAINS[c] "AppleMobileFileIntegrity" OR senderImagePath CONTAINS[c] "Sandbox") AND NOT (eventMessage CONTAINS "HALS_")' 2>&1 | grep -vE '^Filtering|^Timestamp' | cut -c1-320 | tail -250
+echo "rc=${PIPESTATUS[0]}"
+h "(A) kernel, toată fereastra (ultimele 80)"
+t 40 /usr/bin/log show --start "$T0" --end "$T1" --info --style compact --predicate 'process == "kernel"' 2>&1 | grep -vE '^Filtering|^Timestamp' | cut -c1-300 | tail -80
+echo "3/6 binarele, semnăturile, plist-urile" >&2
+for p in /usr/libexec/displaypolicyd /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd; do
+  h "(A) $p"; ls -lO@ "$p" 2>&1; xattr -l "$p" 2>&1 | head -5; df "$p" | tail -1; shasum -a 256 "$p"; lipo -archs "$p" 2>&1
+  t 20 codesign -dvvv --entitlements - "$p" 2>&1 | grep -vE '^Hash choices|^CMSDigest|^Page size' | head -60
+  echo "-- codesign --verify:"; t 60 codesign --verify -vvvv "$p" 2>&1 | head -8; echo "rc=$?"
+  echo "-- spctl:"; t 20 spctl --assess -vv --type execute "$p" 2>&1 | head -4
+done
+for c in /System/Volumes/Preboot/Cryptexes/OS/usr/libexec/displaypolicyd /System/Cryptexes/OS/usr/libexec/displaypolicyd; do [ -e "$c" ] && { echo "copie în Cryptex: $c"; shasum -a 256 "$c"; }; done
+for f in /System/Library/LaunchDaemons/com.apple.displaypolicyd.plist /System/Library/LaunchAgents/com.apple.mediaanalysisd.plist /System/Library/LaunchDaemons/com.apple.prngseedd.plist; do h "(A) $f"; plutil -p "$f" 2>&1 | head -80; done
+h "(A) launchctl print system/com.apple.displaypolicyd"; t 15 launchctl print system/com.apple.displaypolicyd 2>&1 | head -70
+h "(A) launchctl print gui/$(id -u)/com.apple.mediaanalysisd"; t 15 launchctl print gui/$(id -u)/com.apple.mediaanalysisd 2>&1 | head -50
+h "(A) GPU-uri și comutare"; t 30 system_profiler SPDisplaysDataType 2>&1 | grep -E 'Chipset|Vendor|Bus|Automatic|Metal|Online|Resolution|Display Type' | head -20; pmset -g 2>&1 | grep -i gpu
+echo "4/6 alte volume macOS montate (doar citire)" >&2
+h "(B) volume în /Volumes"; ls -la /Volumes 2>&1
+for v in /Volumes/*; do [ "$v" -ef / ] && continue; d="$v/usr/libexec/displaypolicyd"; [ -e "$d" ] || continue
+  echo "--- $v: $(defaults read "$v/System/Library/CoreServices/SystemVersion" ProductVersion 2>/dev/null) $(defaults read "$v/System/Library/CoreServices/SystemVersion" ProductBuildVersion 2>/dev/null)"
+  shasum -a 256 "$d"; lipo -archs "$d"; t 20 codesign -dvvv "$d" 2>&1 | grep -E 'Identifier|Format|Platform|Authority|TeamIdentifier|CDHash=|Runtime' | head -10
+  plutil -p "$v/System/Library/LaunchDaemons/com.apple.displaypolicyd.plist" 2>&1 | head -40; done
+echo "5/6 BOOTCAMP / NTFS" >&2
+h "(C) montări"; mount | grep -iE 'ntfs|fuse|bootcamp|windows|msdos' ; echo "(toate montările):"; mount
+h "(C) diskutil list"; diskutil list 2>&1 | grep -vE '^\s*$'
+for d in $(diskutil list 2>/dev/null | awk '/Microsoft Basic Data|Windows_NTFS|BOOTCAMP/{print $NF}'); do h "(C) diskutil info $d"; diskutil info "$d" 2>&1 | grep -vE '^\s*$'; ls -l /dev/$d /dev/r$d 2>&1; done
+h "(C) /etc/fstab"; cat /etc/fstab 2>&1; shasum -a 256 /etc/fstab
+h "(C) com.goldengate.ntfsd"; t 15 launchctl print system/com.goldengate.ntfsd 2>&1 | head -40
+h "(C) /private/var/log/goldengate-ntfsd.log (ultimele 120)"; ls -l /private/var/log/goldengate-ntfsd.log; tail -120 /private/var/log/goldengate-ntfsd.log 2>&1
+h "(C) procese ntfs/fuse"; ps -axo pid,user,etime,args | grep -iE 'ntfs|fuse' | grep -v grep
+h "(C) ntfs-3g și macFUSE"; /opt/local/bin/ntfs-3g --version 2>&1 | head -3; ls -la /Library/Filesystems/ggntfs.fs /Library/Filesystems/ggntfs.fs/* /Library/Filesystems/macfuse.fs/Contents 2>&1 | head -30
+plutil -p /Library/Filesystems/ggntfs.fs/Contents/Info.plist 2>&1 | head -60
+kextstat 2>/dev/null | grep -iE 'fuse|ntfs'; t 15 systemextensionsctl list 2>&1 | grep -iE 'fuse|ntfs|enabled' | head
+h "(C) gg-ntfsd: șirurile relevante"; strings -a "/Library/Application Support/GoldenGate/gg-ntfsd" 2>/dev/null | grep -iE 'mount|ntfs|rw|ro,|hiber|dirty|remove_hiberfile|fuse|diskutil|unmount|/sbin|/opt|/usr' | head -60
+for v in $(mount | awk '/ntfs|fuse/{for(i=1;i<=NF;i++) if($i=="on"){print $(i+1); break}}'); do h "(C) $v"; ls -la "$v" 2>&1 | grep -iE 'hiberfil|pagefile|swapfile|total' ; done
+h "(C) ntfs-3g.probe --readwrite (fără sudo; refuzul de acces e normal)"
+for d in $(diskutil list 2>/dev/null | awk '/Microsoft Basic Data|Windows_NTFS|BOOTCAMP/{print $NF}'); do t 15 /opt/local/bin/ntfs-3g.probe --readwrite /dev/$d 2>&1; echo "rc=$?"; done
+echo "6/6 jurnalul NTFS de la pornire" >&2
+h "(C) jurnalul de la pornire despre ntfs/fuse/BOOTCAMP (ultimele 80)"
+BT=$(sysctl -n kern.boottime | sed -E 's/^[{] sec = ([0-9]+),.*/\1/')
+t 60 /usr/bin/log show --start "$(date -r "$BT" '+%Y-%m-%d %H:%M:%S')" --info --style compact --predicate 'eventMessage CONTAINS[c] "ntfs" OR eventMessage CONTAINS[c] "BOOTCAMP" OR process CONTAINS[c] "ntfs" OR process CONTAINS[c] "fuse"' 2>&1 | grep -vE '^Filtering|^Timestamp' | cut -c1-300 | tail -80
+echo; echo "GG_PROBA_CAUZE=CITIT"
+REMOTE
+)
+echo "GG_PROBA_CAUZE r1 start $(date '+%F %T')" | tee "$OUT"
+if [ "$T" = --proba-locala ]; then /bin/bash -s <<< "$citire" >> "$OUT"; rc=$?
+else echo "Parola MacBook-ului (o singură dată), apoi ~1-2 min:"
+  perl -e 'alarm 300; exec @ARGV' ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o StrictHostKeyChecking=yes "$T" '/bin/bash -s' <<< "$citire" >> "$OUT"; rc=$?; fi
+tail -1 "$OUT"; echo "cod $rc"; echo "Raport: $OUT"

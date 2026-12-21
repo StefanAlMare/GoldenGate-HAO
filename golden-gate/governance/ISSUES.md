@@ -4,6 +4,12 @@
 
 Installer keeps its own `GG-INST-ISS-` IDs. Follow 027, 042, 107, 118, 121, 123 and 125–132 in the linked register. The main sequence is unchanged.
 
+[MacBookPro9,1 · S26 · investigation complete](../build-e/s26-source/README.md) · [Full history](../build-e/s26-source/HISTORY.md) · [69 patches](../build-e/s26-source/PATCHES.md) · [Build and verify](../build-e/s26-source/BUILD.md) · [Evidence](../build-e/s26-source/EVIDENCE.json)
+
+MBP9,1 has 88 records including 086 and 087. The investigation closed with accepted limits. Record 085 closed as a limitation, with AMFI off. The common GG-ISSUE and installer records retain their own scopes.
+
+**History through S24**
+
 [MBP9,1 S24 · internal SATA](../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../build-e/s23-source/BUILD.md)
 
 **20 December 2026.** [MBP9,1 changes](../build-e/s23-source/README.md#issues) · 86 platform issues. The owner closed ISS-066 after their own EFI change. There was no independent EFI readback. ISS-085 remains open. The common register has 87 entries with 34 scoped resolutions.

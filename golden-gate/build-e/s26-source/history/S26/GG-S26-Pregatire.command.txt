@@ -1,0 +1,161 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-S26-Pregatire r1 (20.12.2026) — comanda 1 din S26: cache-urile AOT (.aot) și MAPATE (.aot9 + .aot9.sha256) ale libhao L18,
+#   generate ca root pe MacBook, de DOUĂ ori, în dosare separate, una după alta, și comparate octet cu octet. Pornită de pe Mac Pro.
+# DE CE: L18 (L17 + 40 ISS-080 + 41 ISS-063 + 42 ISS-053) are alt LC_UUID decât L17, deci cele 959 de cache-uri .aot și 958 .aot9 din S5
+#   (manifestul S22 64e909d8) nu mai sunt valabile. Cu 40, VoiceOver Utility și copia lui au fiecare și cache mapat propriu: 959 .aot9.
+# DERIVATĂ din GG-S22-Pregatire r1 (PASS 18.12, manifestul 64e909d8). Modelul AOT rămâne cel din S14–S22: cache-urile le scrie root, cu
+#   generatorul HAO, într-un dosar al lui root; S26-Instalare le copiază în /usr/lib/hao/aot, exact după manifest. /private/var/db/hao NU se atinge.
+# Ce se schimbă față de S22:
+#   a. intrările: libhao L18 și calificarea lui din L18/construire (raportul GG-L18-Construire: VERDICT PASS, A = B, ZERO LEFTOVERS; sau calificarea scrisă gg-l18-calificare.sh, rulată din nou);
+#      lansatorul de generare se compilează pe MacBook din src/front/cli.c și tools/hao.entitlements trimise de pe Mac Pro (aceleași
+#      fff79fef și 16566910 ca în S22, din arborele L18), nu din arborele R3 de pe MacBook;
+#   b. generarea se face de două ori: /private/var/db/gg-s26-aot-a (verificat complet: --check, clasificarea, martorul L17, antetele,
+#      semnarea) și apoi /private/var/db/gg-s26-aot-b (aceleași pași); manifestele A și B se compară pe Mac Pro. Doar dacă sunt identice
+#      octet cu octet (toate .aot, .aot9 și .aot9.sha256) rămâne A ca sursă pentru S26, iar B se șterge; altfel ambele rămân și te oprești;
+#   c. referința numelor: manifestul S22 64e909d8 (959 .aot, dintre care 1 <uuid>-<guest_id>); setul L18 trebuie să aibă exact aceleași
+#      nume .aot, niciun cache identic cu S22, iar fiecare .aot să aibă .aot9-ul lui (959);
+#   d. martorul: lansatorul instalat (L17) trebuie să le vadă învechite pe toate;
+#   e. --sterge-aot-vechi (doar cu acordul lui <OWNER>): șterge /private/var/db/gg-s20-aot, gg-s21-aot și gg-s22-aot (surse vechi, doar cache-uri).
+# NU INSTALEAZĂ NIMIC ȘI NU SCHIMBĂ SISTEMUL. Pe MacBook scrie doar în ~/Developer/GG-S26P (șters la final), /private/var/db/gg-s26-env
+#   (șters la final) și /private/var/db/gg-s26-aot-a (rămâne, ~10 GB, sursa S26; se șterge după acceptanța S26, cu acordul lui <OWNER>).
+# Pe Mac Pro scrie doar în ${MBP91_WORK}/L18/s26.
+# Folosire: bash GG-S26-Pregatire.command [--sterge-aot-vechi] [utilizator@adresa]. Parola MacBook-ului de două ori (SSH, sudo).
+# Linia finală: GG_S26_PREGATIRE=PASS|FAIL manifest_sha=… fisiere=… aot=… mapate=… identic_AB=da|nu.
+set -u
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+B="${MBP91_WORK}"; C="$B/USB-GG-MBP91/GG-MBP91-DE-LUAT-20261216-1046"; O="$B/L18/s26"
+TARGET=<USER>@<TARGET>; DELV=0
+for a in "$@"; do case "$a" in --sterge-aot-vechi) DELV=1;; -*) echo "STOP: argument necunoscut: $a"; exit 1;; *@*) TARGET=$a;; *) TARGET="<USER>@$a";; esac; done
+L18="$B/L18/construire/rezultat/libhao-L18.dylib"; L18C="$B/L18/construire/rezultat/L18-candidat.txt"
+M22="$B/S22/build/GG-S22-AOT-manifest-64e909d8.txt"; M22SHA=64e909d8841baa9eafacec000f77bb78a52579d331ca0c65ae21d77e23c9dadb; N22=959; NG22=1; VO=d91748a9fec03379a2e744c359677a93
+GEN17=30222b1ac5603742bdce587cb5013922; L17SHA8=768b313b
+CL="$C/GG-S18/unelte/gg-aot-clasificare.pl"; CLSHA=9b120e96b30f8596ea68f9d8973332516e29280f32d9c9983e8bf14973d4997b
+CLI="$B/L18/lucru/L18d/src/front/cli.c"; CLISHA=fff79fef7264b5a4454d100c7d0e7a66e440b4d925e6ac5a30733e23e61496b7
+ENT="$B/L18/lucru/L18d/tools/hao.entitlements"; ENTSHA=165669100e28706bea01674255f3f3855a559896df501c0fcf8cc3a7defef90d
+[ -d "$B" ] || { echo "STOP: lipsește $B (discul external workspace nu e montat?)"; exit 1; }
+STAMP=$(date +%Y%m%d-%H%M%S); mkdir -p "$O/rapoarte" "$O/aot" "$O/lucru-$STAMP" "$O/ssh" && chmod 700 "$O/ssh" || exit 1
+OUT="$O/rapoarte/S26-Pregatire-$STAMP.txt"; W="$O/lucru-$STAMP"; CP="$O/ssh/mb"
+sha() { shasum -a 256 "$1" | awk '{print $1}'; }
+exec > >(while IFS= read -r l; do printf '[%s] %s\n' "$(date +%T)" "$l"; done | tee "$OUT") 2>&1
+echo "GG_S26_PREGATIRE r1 start $(date '+%F %T') pe $(scutil --get ComputerName 2>/dev/null) ($(sysctl -n hw.model 2>/dev/null))"
+V=PASS; nu(){ echo "FAIL  $*"; V=FAIL; }; opr(){ echo "STOP: $*"; echo "GG_S26_PREGATIRE=FAIL"; exit 1; }
+for p in GG-L18-Construire GG-S26-Instalare GG-S26-Dupa; do pgrep -f "$p.command" > /dev/null 2>&1 && opr "$p rulează încă; pornește pregătirea după ce se termină"; done
+echo "=== 0: intrările S26, fixate pe Mac Pro"
+[ "$DELV" = 1 ] && echo "  argument: --sterge-aot-vechi (sursele S20, S21 și S22 de pe MacBook se șterg, cu acordul lui <OWNER>)" || echo "  fără --sterge-aot-vechi: /private/var/db/gg-s20-aot, gg-s21-aot și gg-s22-aot rămân pe MacBook (dacă există)"
+otool -l "$L18" > /dev/null 2>&1 || opr "otool nu citește $L18 (lipsește fișierul sau Xcode)"
+L18SHA=$(sed -n 's/^GG_L18_LIBHAO_SHA256=//p' "$L18C" 2>/dev/null | head -1); L18UUID=$(sed -n 's/^GG_L18_LIBHAO_UUID=//p' "$L18C" 2>/dev/null | head -1)
+L18R=$(ls -t "$B/L18/construire/rapoarte"/L18-Construire-*.txt 2>/dev/null | head -1)
+q=1; [ -n "$L18R" ] || q=0
+for w in 'GG_L18_VERDICT=PASS' 'ZERO LEFTOVERS pe MacBook' 'GG_L18_REMOTE_END'; do grep -q -x -F "$w" "$L18R" 2>/dev/null || q=0; done
+[ "$(grep -c '^  FAIL  ' "$L18R" 2>/dev/null)" = 0 ] && grep -q 'PASS  A = B octet cu octet: libhao L18 sha256 '"$L18SHA" "$L18R" 2>/dev/null || q=0
+grep -q "^GG_L18_DUBLU=A=B ($L18SHA)\$" "$L18C" 2>/dev/null || q=0
+# sau: calificarea scrisă (construire/gg-l18-calificare.sh, fixat prin sha), rulată din nou acum pe dovezile fixate: testele reparate pe aceeași construcție
+QS=452fba014409ad0910a7a24418ce47163024c7f40f267e7ceb2797c8410d4ebe; QC="$B/L18/construire/gg-l18-calificare.sh"; QN=""
+if [ $q = 0 ] && [ -n "$L18SHA" ] && [ "$(sha "$QC")" = $QS ] && grep -q "^GG_L18_DUBLU=A=B ($L18SHA)\$" "$L18C" 2>/dev/null; then
+  qo=$(bash "$QC" 2>/dev/null); printf '%s\n' "$qo" | grep -qx 'GG_L18_CALIFICARE=PASS' && printf '%s\n' "$qo" | grep -qx "GG_L18_CALIFICARE_LIBHAO_SHA256=$L18SHA" \
+    && { q=1; QN=" + calificarea scrisă gg-l18-calificare.sh ${QS:0:8}: avertismente față de L17 și etichetele P9, PASS"; printf '%s\n' "$qo" | grep -E '^  (PASS|FAIL)  ' | sed 's/^  /    /'; }
+fi
+[ -n "$L18SHA" ] && [ "$(sha "$L18")" = "$L18SHA" ] && [ -n "$L18UUID" ] && [ "$(otool -l "$L18" | awk '$1=="uuid" {print $2; exit}')" = "$L18UUID" ] && [ "${L18SHA:0:8}" != "$L17SHA8" ] && [ $q = 1 ] \
+  && echo "PASS  libhao L18 ${L18SHA:0:8} (UUID ${L18UUID:0:8}; $(basename "$L18R"), A = B, ZERO LEFTOVERS${QN:-, VERDICT PASS, FAIL 0})" \
+  || opr "$L18 sau calificarea lui lipsește ori nu se potrivește (candidat ${L18SHA:-?}, raport ${L18R:-lipsă})"
+GEN=$(printf '%s' "$L18UUID" | tr -d '-' | tr 'A-F' 'a-f'); [ ${#GEN} = 32 ] && [ "$GEN" != "$GEN17" ] || opr "generația L18 ${GEN:-?} nu e validă"
+[ -f "$M22" ] && [ "$(sha "$M22")" = "$M22SHA" ] && [ "$(grep -c '^[0-9a-f]\{64\}  [0-9]*  [0-9a-f]\{32\}\(-[0-9a-f]\{16\}\)\{0,1\}\.aot$' "$M22")" = "$N22" ] \
+  && [ "$(grep -c '^[0-9a-f]\{64\}  [0-9]*  [0-9a-f]\{32\}-[0-9a-f]\{16\}\.aot$' "$M22")" = "$NG22" ] && grep -q "^# generatie libhao $GEN17; fisiere 2875; octeti 9690987555\$" "$M22" \
+  && echo "PASS  manifestul S22 64e909d8 ($N22 cache-uri ale L17, instalate în S22…S5; $NG22 nume <uuid>-<guest_id>): referința numelor" || opr "manifestul S22 64e909d8 lipsește sau diferă ($M22)"
+[ -f "$CL" ] && [ "$(sha "$CL")" = "$CLSHA" ] && echo "PASS  clasificatorul gg-aot-clasificare.pl ${CLSHA:0:8} (r3, același ca în S18–S22)" || opr "clasificatorul lipsește sau nu e ${CLSHA:0:8}"
+RUN="$O/run-S26P.sh"; RUNSHA=ced5c82a
+[ "$(sha "$RUN" | cut -c1-8)" = "$RUNSHA" ] && bash -n "$RUN" && echo "PASS  partea de pe MacBook run-S26P.sh $RUNSHA (derivată din S22 cu mk-run-S26P.py)" || opr "run-S26P.sh lipsește sau nu e $RUNSHA"
+[ "$(sha "$CLI")" = "$CLISHA" ] && [ "$(sha "$ENT")" = "$ENTSHA" ] && echo "PASS  src/front/cli.c fff79fef și tools/hao.entitlements 16566910 din arborele L18 (aceleași ca în S22)" || opr "cli.c sau hao.entitlements din arborele L18 diferă"
+SSHO=(-o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=40 -o StrictHostKeyChecking=yes -o ControlMaster=auto -o "ControlPath=\"$CP\"" -o ControlPersist=400m)
+SSH=(ssh -o BatchMode=yes "${SSHO[@]}" "$TARGET")
+echo "=== conexiunea SSH cu MacBook-ul ($TARGET)"
+echo "  dacă apare „Password:”, scrie parola MacBook-ului (o singură dată pentru SSH; nu se afișează și nu se salvează)"; sleep 1
+ssh "${SSHO[@]}" "$TARGET" true < /dev/null || opr "MacBook-ul nu răspunde prin SSH la $TARGET (pornit? altă adresă? dă-o ca argument)"
+[ -S "$CP" ] && "${SSH[@]}" true < /dev/null || { "${SSH[@]}" -O exit > /dev/null 2>&1; opr "conexiunea comună SSH nu s-a deschis ($CP)"; }
+echo "PASS  conexiunea comună SSH deschisă; de aici fără parolă"
+r(){ perl -e 'alarm shift; exec @ARGV' "$1" "${SSH[@]}" "export PATH=/usr/bin:/bin:/usr/sbin:/sbin; $2" 2>/dev/null < /dev/null; }
+iesi(){ PW=""; r 60 'rm -rf "$HOME/Developer/GG-S26P"'; "${SSH[@]}" -O exit > /dev/null 2>&1; }
+busy=$(r 30 'pgrep -f "Developer/GG-[A-Z0-9]+[-/]" | tr "\n" " "; pgrep -x make | tr "\n" " "; pgrep -f "gg-s26-en[v]/hao" | tr "\n" " "')
+[ -z "${busy// /}" ] || { "${SSH[@]}" -O exit > /dev/null 2>&1; opr "pe MacBook rulează altă probă sau o compilare (pid $busy). N-o întrerup."; }
+hm=$(r 20 'sysctl -n hw.model'); il=$(r 20 'shasum -a 256 /usr/lib/hao/libhao.dylib | cut -c1-8'); ii=$(r 20 'shasum -a 256 /usr/lib/hao/libhao_identity.dylib | cut -c1-8')
+sn=$(r 20 'diskutil info / | awk -F": *" "/Snapshot UUID/{print \$2; exit}"'); bv=$(r 20 'sw_vers -buildVersion')
+echo "MacBook: $TARGET ($hm, build $bv); libhao instalat $il (trebuie L17 $L17SHA8); identitatea $ii; pornit din instantaneul ${sn:-?}"
+[ "$hm" = MacBookPro9,1 ] && [ "$il" = "$L17SHA8" ] && [ -n "$ii" ] && echo "PASS  MacBook-ul e în starea S5: L17 $L17SHA8, identitatea $ii (rămâne neschimbată), instantaneul ${sn:0:8}" \
+  || { iesi; opr "MacBook-ul nu e în starea S5 (model $hm, libhao $il)"; }
+echo "=== parola sudo a MacBook-ului (o dată, acum; pentru generarea ca root)"
+PW=""; XS=0
+for n in 1 2 3; do printf '\a\n  Parola MacBook-ului (sudo; nu se afișează și nu se salvează): ' > /dev/tty; IFS= read -r -s PW < /dev/tty; echo > /dev/tty
+  printf '%s\n' "$PW" | perl -e 'alarm 60; exec @ARGV' "${SSH[@]}" "sudo -S -p '' -k -v" > /dev/null 2>&1 && { XS=1; break; }; echo "  sudo a refuzat parola (încercarea $n din 3)"; done
+[ $XS = 1 ] || { PW=""; "${SSH[@]}" -O exit > /dev/null 2>&1; opr "sudo a refuzat parola de 3 ori; pe MacBook nu s-a pornit nimic"; }
+echo "  parola acceptată; de aici merge singur"
+echo "=== 1: lansatorul de generare (utilizator, ~/Developer/GG-S26P)"
+r 30 'rm -rf "$HOME/Developer/GG-S26P"; mkdir -p -m 700 "$HOME/Developer/GG-S26P/lnk"'
+for f in "$L18=libhao-L18.dylib=$L18SHA" "$CL=gg-aot-clasificare.pl=$CLSHA" "$CLI=cli.c=$CLISHA" "$ENT=hao.entitlements=$ENTSHA"; do
+  src=${f%%=*}; rest=${f#*=}; nm=${rest%%=*}; h=${rest#*=}
+  "${SSH[@]}" "cat > \"\$HOME/Developer/GG-S26P/$nm\"" < "$src"
+  [ "$(r 30 "shasum -a 256 \"\$HOME/Developer/GG-S26P/$nm\" | cut -d' ' -f1")" = "$h" ] || { iesi; opr "copia $nm pe MacBook diferă"; }; done
+echo "PASS  pe MacBook: libhao L18, clasificatorul, cli.c și hao.entitlements (SHA identice)"
+o=$(r 300 'M="$HOME/Developer/GG-S26P"; X="$HOME/Developer/GoldenGate-XCRUN-R1"; [ -x "$X/toolchain/clang" ] || { echo "LIPSA toolchain"; exit 1; }; export PATH="$X/bin:$PATH"
+  cp -p /usr/lib/hao/libhao_identity.dylib "$M/lnk/" && cp -p "$M/libhao-L18.dylib" "$M/lnk/libhao.dylib" && cd "$M" && \
+  "$X/toolchain/clang" -arch x86_64 -mmacosx-version-min=27.0 -march=x86-64-v2 -O2 -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers \
+    -o hao-s26 cli.c -L"$M/lnk" -lhao -lhao_identity -Wl,-rpath,/private/var/db/gg-s26-env > cc.log 2>&1 && \
+  codesign -s - -f --entitlements hao.entitlements hao-s26 > /dev/null 2>&1 && codesign --verify --strict hao-s26 && echo COMPILAT; tail -3 cc.log')
+printf '%s\n' "$o" | grep -q '^COMPILAT$' || { iesi; opr "lansatorul nu se compilează: $o"; }
+"${SSH[@]}" 'cat "$HOME/Developer/GG-S26P/hao-s26"' < /dev/null > "$W/hao-s26"; LSHA=$(sha "$W/hao-s26")
+[ "$(r 30 'shasum -a 256 "$HOME/Developer/GG-S26P/hao-s26" | cut -d" " -f1')" = "$LSHA" ] || { iesi; opr "copia lansatorului pe Mac Pro diferă"; }
+rp=$(otool -l "$W/hao-s26" | awk '$1=="cmd" && $2=="LC_RPATH" {getline; getline; print $2}' | tr '\n' ' ')
+nrs=$(otool -l "$W/hao-s26" | grep -c '__RESTRICT'); deps=$(otool -L "$W/hao-s26" | tail -n +2 | awk '{print $1}' | tr '\n' ' ')
+ent=$(codesign -d --entitlements - --xml "$W/hao-s26" 2>/dev/null | grep -o '<key>[^<]*</key>' | sed 's/<[^>]*>//g' | sort | tr '\n' ' ')
+echo "  lansator: sha256 $LSHA; LC_RPATH: $rp; dependențe: $deps; drepturi: $ent"
+[ "$nrs" = 0 ] && [ "$rp" = "/private/var/db/gg-s26-env " ] && printf '%s' "$deps" | grep -q '@rpath/libhao.dylib' && printf '%s' "$deps" | grep -q '@rpath/libhao_identity.dylib' \
+  && [ "$ent" = "com.apple.security.cs.allow-jit com.apple.security.cs.disable-library-validation " ] \
+  && echo "PASS  lansatorul: fără __RESTRICT, un singur LC_RPATH (/private/var/db/gg-s26-env), libhao și identitatea prin @rpath, doar drepturile HAO" || { iesi; opr "lansatorul nu are forma cerută"; }
+"${SSH[@]}" 'cat > "$HOME/Developer/GG-S26P/run.sh"' < "$RUN"
+[ "$(r 30 'shasum -a 256 "$HOME/Developer/GG-S26P/run.sh" | cut -d" " -f1')" = "$(sha "$RUN")" ] || { iesi; opr "copia run.sh diferă"; }
+for x in a b; do
+  echo "=== 2$x: generarea $([ $x = a ] && echo A || echo B) ca root, în /private/var/db/gg-s26-aot-$x (de la zero; în S22: ~11 min .aot + mapatele)"
+  printf '%s\n' "$PW" | perl -e 'alarm 14400; exec @ARGV' "${SSH[@]}" "bash \"\$HOME/Developer/GG-S26P/run.sh\" $L18SHA $GEN $LSHA $([ $x = a ] && echo $DELV || echo 0) $x" 2>&1 | tee "$W/remote-$x.txt"
+  grep -q '^GG_S26P_REMOTE=PASS$' "$W/remote-$x.txt" || nu "generarea $x pe MacBook nu a trecut (vezi mai sus)"
+  for f in manifest.txt manifest9.txt clasificare.txt clasificare17.txt gen.log gen9.log chk.log chk17.log; do "${SSH[@]}" "cat \"\$HOME/Developer/GG-S26P/$x-$f\"" < /dev/null > "$W/$x-$f" 2>/dev/null; done
+done
+echo "=== 3: A față de B, octet cu octet"
+AB=nu
+if [ -s "$W/a-manifest.txt" ] && [ -s "$W/a-manifest9.txt" ] && cmp -s "$W/a-manifest.txt" "$W/b-manifest.txt" && cmp -s "$W/a-manifest9.txt" "$W/b-manifest9.txt"; then
+  AB=da; echo "PASS  A = B: aceleași $(grep -c . "$W/a-manifest.txt") cache-uri .aot și $(grep -c . "$W/a-manifest9.txt") fișiere mapate (.aot9 + amprente), aceleași sume SHA-256 și dimensiuni"
+  o=$(printf '%s\n' "$PW" | perl -e 'alarm 1800; exec @ARGV' "${SSH[@]}" "sudo -S -p '' /bin/rm -rf /private/var/db/gg-s26-aot-b; [ -e /private/var/db/gg-s26-aot-b ] && echo RAMAS || echo STERS" 2>/dev/null)
+  [ "$o" = STERS ] && echo "PASS  B (duplicatul identic) șters de pe MacBook; rămâne A, /private/var/db/gg-s26-aot-a, sursa S26" || nu "B nu s-a putut șterge ($o)"
+else nu "A diferă de B: $(diff "$W/a-manifest.txt" "$W/b-manifest.txt" | grep -c '^[<>]') rânduri .aot și $(diff "$W/a-manifest9.txt" "$W/b-manifest9.txt" | grep -c '^[<>]') rânduri mapate diferă; ambele dosare rămân pe MacBook pentru analiză"
+  diff "$W/a-manifest.txt" "$W/b-manifest.txt" | head -4 | sed 's/^/    /'; diff "$W/a-manifest9.txt" "$W/b-manifest9.txt" | head -4 | sed 's/^/    /'; fi
+PW=""
+echo "=== 4: manifestul A pe Mac Pro și comparația cu S22"
+NM=$(grep -c '^[0-9a-f]\{64\}  [0-9]*  [0-9a-f]\{32\}\(-[0-9a-f]\{16\}\)\{0,1\}\.aot$' "$W/a-manifest.txt"); NG=$(grep -c '^[0-9a-f]\{64\}  [0-9]*  [0-9a-f]\{32\}-[0-9a-f]\{16\}\.aot$' "$W/a-manifest.txt"); NB=$(awk '{s+=$2} END {printf "%.0f", s+0}' "$W/a-manifest.txt")
+N9=$(grep -c '^[0-9a-f]\{64\}  [0-9]*  [0-9a-f]\{32\}\(-[0-9a-f]\{16\}\)\{0,1\}\.aot9$' "$W/a-manifest9.txt"); NP9=$(grep -c '^[0-9a-f]\{64\}  32  [0-9a-f]\{32\}\(-[0-9a-f]\{16\}\)\{0,1\}\.aot9\.sha256$' "$W/a-manifest9.txt")
+NT=$((NM + N9 + NP9)); NBT=$(cat "$W/a-manifest.txt" "$W/a-manifest9.txt" | awk '{s+=$2} END {printf "%.0f", s+0}')
+[ "$(grep -c . "$W/a-manifest9.txt")" = "$((N9 + NP9))" ] && [ "$N9" = "$NP9" ] && [ "$N9" -gt 0 ] || nu "manifestul mapatelor: $N9 mapate, $NP9 amprente"
+MF="$O/aot/GG-S26-AOT-manifest-$STAMP.txt"; NCOL=$(grep -c '^COLIZIUNE ' "$W/a-clasificare.txt" 2>/dev/null); NCOL=${NCOL:-0}
+{ echo "# GG-S26 AOT manifest r1: cache-urile HAO (.aot) si cele mapate (.aot9 + .aot9.sha256) ale libhao L18, generate ca root de doua ori (A = B) pentru /usr/lib/hao/aot, sursa /private/var/db/gg-s26-aot-a (MacBook)"
+  echo "# generatie libhao $GEN; fisiere $NT; octeti $NBT"
+  echo "# cache-uri .aot: $NM ($NB octeti); mapate .aot9 semnate ad hoc (org.hao.aot.<nume>): $N9; amprente .aot9.sha256: $NP9"
+  echo "# nume <uuid>-<guest_id> (GG-HAO-AOT-NAME-GUESTID r1 si GG-HAO-AOT9-NAME-GUESTID r1, GG-ISS-080): $NG"
+  echo "# coliziuni de nume: $NCOL; A = B: $AB"
+  cat "$W/a-manifest.txt" "$W/a-manifest9.txt"; } > "$MF"
+cp "$W/a-clasificare.txt" "$O/aot/GG-S26-AOT-clasificare-$STAMP.txt" 2>/dev/null; cp "$W/a-gen.log" "$O/aot/S26-AOT-generare-$STAMP.log" 2>/dev/null; cp "$W/a-gen9.log" "$O/aot/S26-AOT-generare-mapate-$STAMP.log" 2>/dev/null
+MSHA=$(sha "$MF"); echo "  manifest: L18/s26/aot/$(basename "$MF") sha256 $MSHA; $NT fișiere ($NM cache-uri, $N9 mapate, $NP9 amprente), $NBT octeți"
+sed -n 's/^[0-9a-f]\{64\}  [0-9]*  \([0-9a-f]\{32\}\(-[0-9a-f]\{16\}\)\{0,1\}\)\.aot9$/\1/p' "$W/a-manifest9.txt" | LC_ALL=C sort > "$W/stem9.txt"
+awk '{print $3}' "$W/a-manifest.txt" | sed 's/\.aot$//' | LC_ALL=C sort > "$W/stem.txt"
+cmp -s "$W/stem.txt" "$W/stem9.txt" && echo "PASS  fiecare cache .aot are cache-ul mapat cu același nume și invers ($NM = $N9; VoiceOver Utility și copia lui incluse)" || nu "numele .aot și .aot9 diferă: $(LC_ALL=C comm -3 "$W/stem.txt" "$W/stem9.txt" | head -4 | tr -d '\t' | tr '\n' ' ')"
+sed -n 's/^[0-9a-f]\{64\}  [0-9]*  \([0-9a-f]\{32\}\(-[0-9a-f]\{16\}\)\{0,1\}\.aot\)$/\1/p' "$M22" | LC_ALL=C sort > "$W/nume22.txt"; awk '{print $3}' "$W/a-manifest.txt" | LC_ALL=C sort > "$W/nume26.txt"
+plus=$(LC_ALL=C comm -13 "$W/nume22.txt" "$W/nume26.txt" | grep -c .); minus=$(LC_ALL=C comm -23 "$W/nume22.txt" "$W/nume26.txt" | grep -c .)
+[ "$NM" = "$N22" ] && [ "$NG" = "$NG22" ] && [ "$plus" = 0 ] && [ "$minus" = 0 ] && echo "PASS  aceleași $N22 nume .aot ca setul S22 ($NG <uuid>-<guest_id>), niciunul în plus, niciunul lipsă" \
+  || nu "setul diferă de S22: $NM fișiere ($NG cu guest_id), $plus noi, $minus lipsă: $(LC_ALL=C comm -3 "$W/nume22.txt" "$W/nume26.txt" | head -4 | tr -d '\t' | tr '\n' ' ')"
+grep -q "^$VO-[0-9a-f]\{16\}\$" "$W/stem9.txt" && grep -q "^$VO\$" "$W/stem9.txt" && echo "PASS  VoiceOver Utility (${VO:0:8}): ambele copii au .aot și .aot9 propriu (GG-ISS-080)" || nu "VoiceOver Utility nu are .aot9 propriu pentru ambele copii"
+same=$(LC_ALL=C join <(sed -n 's/^\([0-9a-f]\{64\}\)  [0-9]*  \([0-9a-f]\{32\}\(-[0-9a-f]\{16\}\)\{0,1\}\.aot\)$/\2 \1/p' "$M22" | LC_ALL=C sort) <(awk '{print $3, $1}' "$W/a-manifest.txt" | LC_ALL=C sort) | awk '$2 == $3' | grep -c .)
+[ "$same" = 0 ] && echo "PASS  niciun cache identic cu cel din S22 (toate refăcute pentru L18)" || nu "$same cache-uri identice cu S22 (nerefăcute?)"
+[ "$AB" = da ] || nu "A și B nu sunt identice: setul nu merge mai departe"
+r 60 'rm -rf "$HOME/Developer/GG-S26P"'; echo "  ~/Developer/GG-S26P de pe MacBook: $(r 20 '[ -e "$HOME/Developer/GG-S26P" ] && echo RĂMAS || echo șters')"
+"${SSH[@]}" -O exit > /dev/null 2>&1
+echo "Raport: $OUT"
+echo "GG_S26_PREGATIRE=$V manifest_sha=$MSHA fisiere=$NT aot=$NM mapate=$N9 identic_AB=$AB"
+sleep 1

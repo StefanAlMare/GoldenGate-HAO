@@ -1,5 +1,11 @@
 # Build E — the update-oriented compatibility baseline
 
+[MacBookPro9,1 · S26 · investigation complete](s26-source/README.md) · [Full history](s26-source/HISTORY.md) · [69 patches](s26-source/PATCHES.md) · [Build and verify](s26-source/BUILD.md) · [Evidence](s26-source/EVIDENCE.json)
+
+**21 December 2026.** S26 on internal SATA, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. The owner accepted this Mac. The final protocol recorded 41 passing checks. AMFI remained disabled.
+
+**History through S24**
+
 **20 December 2026 · S24.** The owner accepted S24 on one MacBookPro9,1 with internal SATA. S23 is the previous reference. All 17 post-boot checks passed. Separately, 39 integrity checks passed with 0 differences and 17 unread Preboot entries. **AMFI is disabled on the tested system.**
 
 [MBP9,1 S24 · internal SATA](s23-source/README.md) · [Build, integration, verification and recovery](s23-source/BUILD.md)

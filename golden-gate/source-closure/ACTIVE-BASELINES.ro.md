@@ -4,6 +4,12 @@
 
 Exclusiv VM. Au fost necesare OpenCore separat și o repornire. Eliberarea dispozitivelor a eșuat la două verificări simulate de siguranță.
 
+[MacBookPro9,1 · S26 · investigație încheiată](../build-e/s26-source/README.ro.md) · [Istoric complet](../build-e/s26-source/HISTORY.ro.md) · [69 de patch-uri](../build-e/s26-source/PATCHES.ro.md) · [Compilare și verificare](../build-e/s26-source/BUILD.ro.md) · [Dovezi](../build-e/s26-source/EVIDENCE.json)
+
+Cele 37 de patch-uri reconstruiesc exact arborele sursă L18. Reproducerea binarului pe alt Mac și reconstruirea integrală a imaginii S5 depind de intrările descrise în ghid.
+
+**Istoric până la S24**
+
 [MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
 
 **Referință Core2 confirmată — R434 / R6.73.** R8 pornește cu harta USB anterioară. R9 a fost reinstalat și așteaptă acceptanța după pornire. [Stare R11](../core2/r11-source/STATUS.ro.md) · [Compilare și revenire](../core2/r11-source/BUILD.ro.md).
@@ -14,7 +20,7 @@ Decizia permanentă a proprietarului din 11 decembrie 2026 prioritizează reprod
 
 | Platformă | Ultima stare documentată detaliat | Dovezi acceptate și lacuna curentă |
 |---|---|---|
-| MBP9,1 | [S24](../build-e/s23-source/README.ro.md) · [S23](../build-e/s23-source/EVIDENCE.json) | 17/0/0 după pornire. 39/0/17 la integritate. Revenirea fizică rămâne nevalidată. |
+| MBP9,1 | [S26](../build-e/s26-source/README.ro.md) · [S24](../build-e/s23-source/README.ro.md) | 42/0/0 după pornire și 41/0/0 la închidere. Revenire fizică necalificată. |
 | Core2 | [R434 / R6.73](../core2/r11-source/STATUS.ro.md) | R8 confirmat. R9 reinstalat, fără acceptanță după pornire. |
 
 Checkpointuri istorice · [MBP9,1 S8](../build-e/s8-source/STATUS.ro.md) · [S9](../build-e/s9-source/STATUS.ro.md) · [S10](../build-e/s10-source/STATUS.ro.md) · [S11](../build-e/s11-source/STATUS.ro.md) · [Core 2 R6H](../core2/r6h-source/STATUS.ro.md).

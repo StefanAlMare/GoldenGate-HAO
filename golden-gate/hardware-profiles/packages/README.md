@@ -1,5 +1,11 @@
 # Hardware source packages for the common Golden Gate engine
 
+[MacBookPro9,1 · S26 · investigation complete](../../build-e/s26-source/README.md) · [Full history](../../build-e/s26-source/HISTORY.md) · [69 patches](../../build-e/s26-source/PATCHES.md) · [Build and verify](../../build-e/s26-source/BUILD.md) · [Evidence](../../build-e/s26-source/EVIDENCE.json)
+
+**21 December 2026.** S26 on internal SATA, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. The owner accepted this Mac. The final protocol recorded 41 passing checks. AMFI remained disabled.
+
+**History through S24**
+
 [MBP9,1 S24 · internal SATA](../../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../../build-e/s23-source/BUILD.md)
 
 [Română](README.ro.md) · [Hardware catalog](../README.md) · [Universal installer](../../installer/README.md)

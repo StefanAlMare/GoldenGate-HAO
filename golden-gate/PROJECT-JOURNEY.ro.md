@@ -11,7 +11,7 @@
 
 Versiuni mai noi de macOS pe calculatoare Intel, cu un obiectiv clar: un sistem care să poată evolua în continuare.
 
-**Etapa actuală: Build E · ultimul inventar tehnic detaliat K1g/S3 (10 decembrie) · macOS 27.2.1 · Dezvoltare experimentală**
+**Build E · MacBookPro9,1 S26 · Investigație încheiată · macOS 27.2.1**
 
 [**ENGLISH**](PROJECT-JOURNEY.md) &nbsp; | &nbsp; **ROMÂNĂ**
 
@@ -37,6 +37,12 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 
 <!-- GG:LATEST:START -->
 ## Ultima realizare
+
+[MacBookPro9,1 · S26 · investigație încheiată](build-e/s26-source/README.ro.md) · [Istoric complet](build-e/s26-source/HISTORY.ro.md) · [69 de patch-uri](build-e/s26-source/PATCHES.ro.md) · [Compilare și verificare](build-e/s26-source/BUILD.ro.md) · [Dovezi](build-e/s26-source/EVIDENCE.json)
+
+**21 decembrie 2026.** S26 pe SATA intern, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. Proprietarul a acceptat starea acestui Mac. Proba finală a trecut 41 de verificări. AMFI a rămas dezactivat.
+
+### Reper anterior · Core 2
 
 ![Primul boot Core 2](images/project/core2-milestone-20261209-ro.svg)
 

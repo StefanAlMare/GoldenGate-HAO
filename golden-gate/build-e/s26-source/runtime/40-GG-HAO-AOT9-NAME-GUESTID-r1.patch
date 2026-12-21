@@ -1,0 +1,328 @@
+--- pre40/docs/security-model.md	2026-12-20 00:00:00.000000000 +0000
++++ r1/docs/security-model.md	2026-12-20 00:00:00.000000000 +0000
+@@ -498,7 +498,9 @@
+ already has a file of that name; it chooses the name under the cache directory's lock. The
+ loader and `hao --aot --check` look for the program's own name first, then for `<LC_UUID>.aot`.
+ The name grants nothing: both files pass the same directory, file, header and code identity
+-checks below. Mapped (`.aot9`) caches keep the LC_UUID name.
++checks below. A mapped cache and its digest (`.aot9`, `.aot9.sha256`) take the name of the same
++program's ordinary cache and are looked up in the same order (GG-HAO-AOT9-NAME-GUESTID); each
++name has its own digest file, and the mapped admission checks are unchanged.
+ 
+ ### Who could write it
+ 
+--- pre40/src/jit.c	2026-12-20 00:00:00.000000000 +0000
++++ r1/src/jit.c	2026-12-20 00:00:00.000000000 +0000
+@@ -6158,7 +6158,8 @@
+  * after the UUID (hao_aot_guest_id, as aot_expect computes it). The loader and hao --aot --check look
+  * for this name first, then for <uuid>.<ext>; the generator writes it only when <uuid>.<ext> already
+  * holds this hao build's cache of the other program (aot_name_for_output), so every other program
+- * keeps the one name every tool knows. Ordinary caches only: the mapped (aot9) names are unchanged.
++ * keeps the one name every tool knows. The mapped pair follows its ordinary cache's name
++ * (GG-HAO-AOT9-NAME-GUESTID): <uuid>-<guest_id>.aot9 and .aot9.sha256, loaded and chosen the same way.
+  * Trust is unchanged: the same directory and file checks, the same header and code identity check. */
+ static uint64_t aot_hdr_avail(const hao_image *im);
+ static void aot_name_guest(hao_image *im, char *out, size_t n, const char *ext)
+@@ -7047,7 +7048,8 @@
+ 
+ #endif
+ 
+-static bool try_mapped(hao_image *im, const hao_aot_dir *dir, hao_aot_expect x)
++/* `own` (GG-HAO-AOT9-NAME-GUESTID): the pair named <uuid>-<guest_id>, else the one named <uuid>. */
++static bool try_mapped_name(hao_image *im, const hao_aot_dir *dir, hao_aot_expect x, bool own)
+ {
+     if (hao_env_tier() == HAO_ENV_SETUGID || im->init_state != 1 || im->released || hao_opt.no_chain || hao_opt.jit_helpers_only || wx_frozen ||
+         hao_opt.no_mapped_aot || x.id_kind != HAO_AOT_ID_CDHASH || im->aot_mapped || mapped_count() >= AOT_RESIDENT_MAX) return false;
+@@ -7063,8 +7065,10 @@
+     }
+ #endif
+     if (!fixture && strcmp(dir->path, HAO_AOT_SYS_RO_DIR)) return false;
+-    char name[64], why[512] = "";
+-    aot_name(im, name, sizeof name, "aot9");
++    char name[64], pin[80], why[512] = "";
++    if (own) aot_name_guest(im, name, sizeof name, "aot9");
++    else aot_name(im, name, sizeof name, "aot9");
++    snprintf(pin, sizeof pin, "%s.sha256", name);   /* the digest of this very file */
+     struct stat st;
+     int fd = hao_aot_open_trusted(dir, name, &st, why, sizeof why);
+     if (fd < 0) {
+@@ -7079,8 +7083,6 @@
+     if (fixture) memcpy(digest, fixture, sizeof digest);
+     else {
+         if (!hao_file_fixed(fd, &st)) { snprintf(why, sizeof why, "mapped file is outside the fixed boot volume"); goto done; }
+-        char pin[64];
+-        aot_name(im, pin, sizeof pin, "aot9.sha256");
+         struct stat ps;
+         int pf = hao_aot_open_trusted(dir, pin, &ps, why, sizeof why);
+         bool trusted = pf >= 0 && ps.st_size == sizeof digest && hao_file_fixed(pf, &ps) &&
+@@ -7143,6 +7145,14 @@
+     return ok;
+ }
+ 
++/* This program's own mapped pair first, then <uuid>.aot9, as for the ordinary caches. A pair that is
++ * there but does not fit the memory limit ends the search: the other name would cost the same. */
++static bool try_mapped(hao_image *im, const hao_aot_dir *dir, hao_aot_expect x)
++{
++    if (try_mapped_name(im, dir, x, true)) return true;
++    return im->aot_state != HAO_AOT_STATE_UNFIT && try_mapped_name(im, dir, x, false);
++}
++
+ bool hao_aot_load(hao_image *im)
+ {
+     /* no code cache (no executable memory): nothing to install, run interpreted */
+@@ -7256,9 +7266,10 @@
+             if (fd < 0) {
+                 if (w[0]) { seen = true; snprintf(why, n, "%s/%s: %s", dirs[d].path, name, w); }
+                 else if (!nk) continue;   /* no file of this program's own name: the UUID name next */
+-                else if (!seen) {
++                else for (int ck = 0; ck < 2 && !seen; ck++) {
+                     char companion[64];
+-                    aot_name(im, companion, sizeof companion, "aot9");
++                    if (!ck) aot_name_guest(im, companion, sizeof companion, "aot9");
++                    else aot_name(im, companion, sizeof companion, "aot9");
+                     int candidate = hao_aot_open_trusted(&dirs[d], companion, &st, w, sizeof w);
+                     if (candidate >= 0) {
+                         close(candidate);
+@@ -7438,30 +7449,60 @@
+     return true;
+ }
+ 
++/* whose cache dfd/<uuid>.<ext> is: 1 this program's, -1 that of another program with this LC_UUID
++ * (another guest_id), 0 neither (no file, or not a cache of this hao build). A mapped file holds the
++ * ordinary header at the offset its own header names. */
++static int aot_name_owner(hao_image *im, int dfd, const uint8_t *gen, const char *ext, bool mapped)
++{
++    char name[64];
++    aot_name(im, name, sizeof name, ext);
++    int fd = openat(dfd, name, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_NOCTTY | O_CLOEXEC);
++    if (fd < 0) return 0;
++    hao_aot_hdr h;
++    hao_aot_mapped_header mh;
++    uint64_t off = 0;
++    bool ok = true;
++    if (mapped) {
++        ok = pread(fd, &mh, sizeof mh, HAO_AOT_MAPPED_INFO_OFFSET) == (ssize_t)sizeof mh &&
++             !memcmp(mh.magic, "HAOMAP9", 8) && mh.legacy_offset <= HAO_AOT_MAX_FILE;
++        if (ok) off = mh.legacy_offset;
++    }
++    ok = ok && pread(fd, &h, sizeof h, (off_t)off) == (ssize_t)sizeof h && !memcmp(h.magic, HAO_AOT_MAGIC, 8) &&
++         h.version == HAO_AOT_VERSION && !memcmp(h.uuid, im->uuid, 16) && !memcmp(h.gen, gen, 16);
++    close(fd);
++    if (!ok) return 0;
++    return h.guest_id == hao_aot_guest_id((const void *)(uintptr_t)im->base, aot_hdr_avail(im), im->slice_size) ? 1 : -1;
++}
++
++static bool aot_name_own_exists(hao_image *im, int dfd, const char *ext)
++{
++    char own[64];
++    struct stat st;
++    aot_name_guest(im, own, sizeof own, ext);
++    return fstatat(dfd, own, &st, AT_SYMLINK_NOFOLLOW) == 0;
++}
++
+ /* the name aot_generate writes (GG-HAO-AOT-NAME-GUESTID): <uuid>.aot, unless this program already has
+  * its own <uuid>-<guest_id>.aot there (regenerated in place), or <uuid>.aot already holds this hao
+  * build's cache of another program with this LC_UUID (another guest_id): then <uuid>-<guest_id>.aot.
+  * Only the header is read, and only to choose a name: what loads is decided by the loader's checks.
+- * Mapped output keeps <uuid>.aot9.unsigned. */
++ * Mapped output (GG-HAO-AOT9-NAME-GUESTID) takes the name of this program's ordinary cache, so the
++ * three files of one program always share it; only where the directory has no ordinary cache of this
++ * LC_UUID is the same choice made from the mapped files themselves. */
+ static void aot_name_for_output(hao_image *im, int dfd, const uint8_t *gen, char *out, size_t n, bool mapped)
+ {
+-    if (mapped) { aot_name(im, out, n, "aot9.unsigned"); return; }
+-    char own[64];
+-    aot_name_guest(im, own, sizeof own, "aot");
+-    struct stat st;
+-    if (fstatat(dfd, own, &st, AT_SYMLINK_NOFOLLOW) == 0) { snprintf(out, n, "%s", own); return; }
+-    aot_name(im, out, n, "aot");
+-    int fd = openat(dfd, out, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_NOCTTY | O_CLOEXEC);
+-    if (fd < 0) return;
+-    hao_aot_hdr h;
+-    bool other = pread(fd, &h, sizeof h, 0) == (ssize_t)sizeof h && !memcmp(h.magic, HAO_AOT_MAGIC, 8) &&
+-                 h.version == HAO_AOT_VERSION && !memcmp(h.uuid, im->uuid, 16) && !memcmp(h.gen, gen, 16) &&
+-                 h.guest_id != hao_aot_guest_id((const void *)(uintptr_t)im->base, aot_hdr_avail(im), im->slice_size);
+-    close(fd);
+-    if (other) snprintf(out, n, "%s", own);
++    const char *ext = mapped ? "aot9.unsigned" : "aot";
++    bool own = aot_name_own_exists(im, dfd, "aot");
++    int who = own ? 0 : aot_name_owner(im, dfd, gen, "aot", false);
++    if (who < 0) own = true;
++    if (mapped && !own && !who)
++        own = aot_name_own_exists(im, dfd, "aot9") || aot_name_own_exists(im, dfd, "aot9.unsigned") ||
++              aot_name_owner(im, dfd, gen, "aot9.unsigned", true) < 0 || aot_name_owner(im, dfd, gen, "aot9", true) < 0;
++    if (own) aot_name_guest(im, out, n, ext);
++    else aot_name(im, out, n, ext);
+ }
+ 
+-/* GG-HAO-AOT-NAME-GUESTID: the finished cache goes in under the cache directory's lock, and an ordinary
++/* GG-HAO-AOT-NAME-GUESTID: the finished cache goes in under the cache directory's lock, and the
+  * cache's name is chosen again there (aot_name_for_output), so two generators of one LC_UUID that run at
+  * once (hao --aot runs up to 4 programs at a time) cannot both take <uuid>.aot: the later one sees the
+  * earlier one's cache and takes its own name. The lock is held only for that choice and the rename; if it
+@@ -7470,7 +7511,7 @@
+ {
+     bool locked = false;
+     for (int k = 0; k < 2000 && !(locked = flock(dfd, LOCK_EX | LOCK_NB) == 0); k++) nanosleep(&(struct timespec){0, 1000000}, NULL);
+-    if (locked && !mapped) aot_name_for_output(im, dfd, gen, name, n, false);
++    if (locked) aot_name_for_output(im, dfd, gen, name, n, mapped);
+     int r = renameat(dfd, tmp, dfd, name), e = errno;
+     if (locked) flock(dfd, LOCK_UN);
+     errno = e;
+--- pre40/tests/tools/test_install.py	2026-12-20 00:00:00.000000000 +0000
++++ r1/tests/tools/test_install.py	2026-12-20 00:00:00.000000000 +0000
+@@ -181,6 +181,38 @@
+         self.assertEqual(record['caches'], 2)
+         self.assertEqual(record['removed_stale'], [guest.hex() + '-0000000000003333.aot'])
+ 
++    def test_aot_guest_id_mapped_names(self):
++        """GG-HAO-AOT9-NAME-GUESTID: each mapped pair is checked against the ordinary cache of its own name."""
++        version = next(int(line.split()[-1]) for line in
++                       (TOOLS.parent / 'include/hao/aot.h').read_text().splitlines()
++                       if line.startswith('#define HAO_AOT_VERSION '))
++        cache = self.payload / 'root/usr/lib/hao/aot'
++        cache.mkdir()
++        guest = bytes.fromhex('d91748a9' + '0' * 24)
++        def header(gid):
++            h = bytearray(144); h[:8] = b'HAOAOT2\0'
++            struct.pack_into('<II', h, 8, version, 144)
++            h[16:32] = guest; h[32:48] = bytes.fromhex('1' * 32)
++            struct.pack_into('<Q', h, 56, gid); struct.pack_into('<Q', h, 80, 144); struct.pack_into('<I', h, 96, 1)
++            return bytes(h)
++        def mapped(stem, gid):
++            m = bytearray(584); struct.pack_into('<8s4I6Q', m, 512, b'HAOMAP9\0', 9, 72, 0, 0, 0, 0, 584, 144, 0, 0)
++            m += header(gid)
++            (cache / (stem + '.aot9')).write_bytes(m)
++            (cache / (stem + '.aot9.sha256')).write_bytes(hashlib.sha256(m).digest())
++        plain, second, third = guest.hex(), guest.hex() + '-0000000000002222', guest.hex() + '-0000000000003333'
++        for stem, gid in ((plain, 0x1111), (second, 0x2222), (third, 0x3333)):
++            (cache / (stem + '.aot')).write_bytes(header(gid))
++        mapped(plain, 0x1111); mapped(second, 0x2222)
++        mapped(third, 0x2222)                                  # the other program's code under this name
++        mapped(guest.hex() + '-0000000000004444', 0x4444)      # no ordinary cache of this name
++        rc, out = self.run_install()
++        self.assertEqual(rc, 0, out)
++        kept = [s + e for s in (plain, second) for e in ('.aot', '.aot9', '.aot9.sha256')] + [third + '.aot']
++        self.assertEqual(sorted(p.name for p in (self.system / 'usr/lib/hao/aot').iterdir()), sorted(kept))
++        record = json.loads((self.system / 'usr/lib/hao/install.json').read_text())['aot_caches']
++        self.assertEqual((record['caches'], record['mapped_caches']), (3, 2))
++
+     def test_retired_metadata_companion_removed(self):
+         # Prebuilt Swift metadata comes only from the cache family's guest region: an installed
+         # UUID.swmd left by an older install is reported, then removed; the AOT cache stays.
+--- pre40/tools/hao-aot-mapped	2026-12-20 00:00:00.000000000 +0000
++++ r1/tools/hao-aot-mapped	2026-12-20 00:00:00.000000000 +0000
+@@ -7,6 +7,7 @@
+ import argparse
+ import hashlib
+ import os
++import re
+ from pathlib import Path
+ import shutil
+ import struct
+@@ -14,12 +15,12 @@
+ import tempfile
+ 
+ parser = argparse.ArgumentParser(description=__doc__)
+-parser.add_argument("input", type=Path, help="UUID.aot9.unsigned from hao --aot --mapped-input")
++parser.add_argument("input", type=Path, help="UUID[-GUESTID].aot9.unsigned from hao --aot --mapped-input")
+ args = parser.parse_args()
+ src = args.input.resolve()
+ stem = src.name.removesuffix(".aot9.unsigned")
+-if src.name != stem + ".aot9.unsigned" or len(stem) != 32 or any(c not in "0123456789abcdef" for c in stem):
+-    parser.error("expected a lower-case guest UUID and .aot9.unsigned")
++if src.name != stem + ".aot9.unsigned" or not re.fullmatch(r"[0-9a-f]{32}(-[0-9a-f]{16})?", stem):   # GG-HAO-AOT9-NAME-GUESTID
++    parser.error("expected a lower-case guest UUID, or UUID-GUESTID, and .aot9.unsigned")
+ with src.open("rb") as f:
+     header = f.read(584)
+ if len(header) != 584 or struct.unpack_from("<8I", header) != (0xfeedfacf, 0x01000007, 3, 8, 3, 216, 0, 0):
+--- pre40/tools/hao-image-payload	2026-12-20 00:00:00.000000000 +0000
++++ r1/tools/hao-image-payload	2026-12-20 00:00:00.000000000 +0000
+@@ -486,18 +486,20 @@
+             p.update(status='error', why='%s: the header names another guest_id' % name)
+         else:
+             p.update(status='ok', uuid=m[3], stem=stem, blocks=int(m[1]), insns=int(m[2]), bytes=os.path.getsize(name), cpu_profile='%#x' % cpu)
+-        if mapped_trial and p['status'] == 'ok' and not m[4]:   # mapped code keeps <uuid>.aot9 (one per LC_UUID)
++        if mapped_trial and p['status'] == 'ok':   # the mapped pair has its ordinary cache's name (GG-HAO-AOT9-NAME-GUESTID)
+             try:
+                 # Distinct source files may have the same UUID. Keep their
+                 # generator and signing files private until both are complete.
+                 with tempfile.TemporaryDirectory(dir=cache) as staging:
+-                    unsigned = os.path.join(staging, m[3] + '.aot9.unsigned')
++                    unsigned = os.path.join(staging, stem + '.aot9.unsigned')
++                    made = os.path.join(staging, m[3] + '.aot9.unsigned')   # alone in staging, it has the plain name
+                     subprocess.run([hao, '--aot', '--mapped-input', '--cache', staging, '--cpu=' + CPU, '--',
+                                     tree.host(os.path.join(rroot, p['file']))], env=env, check=True, timeout=600,
+                                    stdin=subprocess.DEVNULL, capture_output=True)
++                    if made != unsigned: os.rename(made, unsigned)
+                     subprocess.run([sys.executable, '-I', os.path.join(tools, 'hao-aot-mapped'), unsigned],
+                                    check=True, timeout=120, capture_output=True)
+-                    artifact = m[3] + '.aot9'
++                    artifact = stem + '.aot9'
+                     pin = artifact + '.sha256'
+                     with open(os.path.join(staging, pin), 'rb') as f:
+                         digest = f.read()
+@@ -506,7 +508,7 @@
+                         if os.path.exists(final_pin):
+                             with open(final_pin, 'rb') as f:
+                                 if f.read() != digest:
+-                                    raise ValueError('distinct mapped outputs for guest UUID ' + m[3])
++                                    raise ValueError('distinct mapped outputs for ' + stem)
+                         else:
+                             os.replace(os.path.join(staging, artifact), os.path.join(cache, artifact))
+                             os.replace(os.path.join(staging, pin), final_pin)
+@@ -534,7 +536,7 @@
+ ok = [p for p in progs if p['status'] == 'ok']
+ files = sorted(n for n in os.listdir(aotdir))
+ suffixes = ('.aot', '.aot9', '.aot9.sha256') if mapped_trial else ('.aot',)
+-expect = sorted({p['stem'] + '.aot' for p in ok} | {p['uuid'] + s for p in ok if p['stem'] == p['uuid'] for s in suffixes if s != '.aot'})
++expect = sorted({p['stem'] + s for p in ok for s in suffixes})
+ if files != expect:
+     errors.append({'paths': ['-'], 'why': 'cache directory holds %s, expected %s' % (sorted(set(files) - set(expect))[:5], sorted(set(expect) - set(files))[:5])})
+ summary = {'source': source, 'list_sha256': hashlib.sha256(open(alist, 'rb').read()).hexdigest() if alist else None,
+--- pre40/tools/hao-install.py	2026-12-20 00:00:00.000000000 +0000
++++ r1/tools/hao-install.py	2026-12-20 00:00:00.000000000 +0000
+@@ -103,6 +103,7 @@
+ import json
+ import os
+ import posixpath
++import re
+ import shutil
+ import stat
+ import struct
+@@ -630,7 +631,7 @@
+                 int.from_bytes(h[136:144], "little") & ~AOT_CPU_BASELINE == 0 and \
+                 h[16:32].hex() == name[:32] and gen is not None and h[32:48].hex() == gen and \
+                 (not guest or "%016x" % int.from_bytes(h[56:64], "little") == name[33:49]):
+-            if not guest: valid.add(name[:32])   # the mapped companions pair with <uuid>.aot only
++            valid.add(name[:-4])   # the mapped companions pair with the ordinary cache of the same name
+             rec["caches"] += 1
+             rec["bytes"] += os.path.getsize(f)
+         else:
+@@ -641,13 +642,12 @@
+     # stale generator, bad embedded identity or digest removes both; the
+     # ordinary cache remains usable. This is cleanup, not executable admission.
+     names = set(os.listdir(d))
+-    uuids = {n[:32] for n in names if len(n) in (37, 44) and n[32:] in (".aot9", ".aot9.sha256")
+-             and all(c in "0123456789abcdef" for c in n[:32])}
++    stems = {m[1] for m in (re.fullmatch(r"([0-9a-f]{32}(?:-[0-9a-f]{16})?)\.aot9(?:\.sha256)?", n) for n in names) if m}
+     rec["mapped_caches"] = 0
+-    for uuid in sorted(uuids):
+-        pair = [uuid + ".aot9", uuid + ".aot9.sha256"]
++    for stem in sorted(stems):
++        pair = [stem + ".aot9", stem + ".aot9.sha256"]
+         paths = [os.path.join(d, n) for n in pair]
+-        ok = uuid in valid and all(os.path.isfile(p) and not os.path.islink(p) for p in paths)
++        ok = stem in valid and all(os.path.isfile(p) and not os.path.islink(p) for p in paths)
+         if ok:
+             try:
+                 with open(paths[0], "rb") as f:
+@@ -657,7 +657,7 @@
+                     ok = (magic, version, hs) == (b"HAOMAP9\0", 9, 72) and 584 <= lo <= size - 144 and 144 <= ls <= size - lo
+                     if ok:
+                         f.seek(lo); h = f.read(144)
+-                        with open(os.path.join(d, uuid + ".aot"), "rb") as ordinary: standard = ordinary.read(144)
++                        with open(os.path.join(d, stem + ".aot"), "rb") as ordinary: standard = ordinary.read(144)
+                         # Translation sizes/layouts may differ, identities may not.
+                         ok = h[:64] == standard[:64] and h[96:144] == standard[96:144] and int.from_bytes(h[80:88], "little") == ls
+                     f.seek(0)

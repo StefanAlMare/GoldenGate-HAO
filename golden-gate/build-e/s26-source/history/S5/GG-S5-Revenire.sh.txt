@@ -1,0 +1,66 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-S5-Revenire r1 - inapoi la Cryptex S4 + sistemul din S25. Instalarea S5 il pune in volumul Preboot al lui Golden, in GG/, langa perechea S4 pastrata.
+#   Golden: prin GG-S5-Instalare.command --revenire, de pe Mac Pro.   Tahoe: sudo bash /Volumes/Preboot/GG/revenire.sh   Recovery: bash /Volumes/Preboot/GG/revenire.sh
+# Intai Cryptex-ul (mutare pe acelasi volum, fara copiere), apoi cele 2 fisiere de sistem din snapshotul S25, intr-un snapshot nou.
+# Se poate relua daca a fost intrerupt. Nu sterge nimic: Cryptex-ul S5 ramane in GG/S5. Nu atinge EFI, Data, alte fisiere; nu sterge snapshoturi.
+# Foloseste numai comenzi de baza: in Recovery lipsesc shasum, cmp, readlink, install.
+set -u; trap '' HUP PIPE; export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C; umask 022
+case "$0" in /*) AICI="${0%/*}";; */*) AICI="$PWD/${0%/*}";; *) AICI="$PWD";; esac
+LIVE=""; RM=""; RAD=/; F=0; OK=0
+jos() { umount "$1" 2>/dev/null || diskutil unmount "$1" >/dev/null 2>&1; rmdir "$1" 2>/dev/null; }
+curat() { sync; [ -z "$RM" ] || [ "$RM" = "$RAD" ] || jos "$RM"; [ -z "$LIVE" ] || jos "$LIVE"; RM=""; LIVE=""; }
+stop() { echo "OPRIT: $*"; curat; echo "GG_S5_REVENIRE=FAIL"; exit 1; }
+camp() {  # OBIECT ETICHETA -> valoarea din diskutil info
+  local l; diskutil info "$1" 2>/dev/null | while IFS= read -r l; do case "$l" in *"$2:"*) l="${l#*"$2:"}"; l="${l#"${l%%[! ]*}"}"; echo "${l%"${l##*[! ]}"}"; break;; esac; done; }
+marime() { stat -f %z "$1" 2>/dev/null; }
+id4() { stat -f '%i|%z' "$1" 2>/dev/null; }
+nrsnap() { diskutil apfs listSnapshots "$DEV" 2>/dev/null | { n=0; while IFS= read -r l; do case "$l" in *"+-- "*) n=$((n+1));; esac; done; echo $n; }; }
+amprenta() {  # continutul, cu ce unealta exista; marimea se compara oricum
+  if command -v shasum >/dev/null 2>&1; then shasum -a 256 < "$1"; elif command -v openssl >/dev/null 2>&1; then openssl dgst -sha256 < "$1"
+  elif command -v md5 >/dev/null 2>&1; then md5 < "$1"; elif command -v cksum >/dev/null 2>&1; then cksum < "$1"; else echo fara; fi; }
+la_fel() { [ -f "$1" ] && [ -f "$2" ] && [ "$(marime "$1")" = "$(marime "$2")" ] && [ "$(amprenta "$1")" = "$(amprenta "$2")" ]; }
+
+[ "$EUID" = 0 ] || { echo "trebuie root: sudo bash $0"; exit 1; }
+for c in diskutil mount_apfs umount mv cat chown chmod chflags touch mkdir rmdir rm stat sync bless; do command -v $c >/dev/null 2>&1 || stop "lipseste comanda $c"; done
+VOL=""; REF=""; RN=""; GRP=""; OS=""; CLONA=""   # OS, CLONA = inod|marime ale perechii S4; S5 poate avea aceeasi marime, inodul nu
+while IFS='=' read -r k v; do case "$k" in VOL) VOL="$v";; REF) REF="$v";; RN) RN="$v";; GRP) GRP="$v";; OS) OS="$v";; CLONA) CLONA="$v";; esac; done < "$AICI/date.txt"
+[ -n "$VOL" ] && [ -n "$REF" ] && [ -n "$RN" ] && [ -n "$GRP" ] && [ -n "$OS" ] && [ -n "$CLONA" ] || stop "date.txt lipseste sau e incomplet"
+CUR="$AICI/../$GRP/cryptex1/current"; [ -d "$CUR" ] || stop "nu gasesc dosarul Cryptex al lui Golden"
+
+echo "1/3 Cryptex-ul S4"
+for n in os.dmg os.clone.dmg; do
+  E="$OS"; [ $n = os.dmg ] || E="$CLONA"
+  if [ -f "$AICI/S4/$n" ]; then
+    [ "$(id4 "$AICI/S4/$n")" = "$E" ] || stop "copia S4 $n nu e fisierul pastrat la instalare; nu o folosesc"
+    if [ -e "$CUR/$n" ]; then
+      [ -d "$AICI/S5" ] || mkdir "$AICI/S5" || stop "nu pot face GG/S5"
+      [ ! -e "$AICI/S5/$n" ] || stop "$n exista si in GG/S5, si in current; trimite o poza"
+      mv "$CUR/$n" "$AICI/S5/$n" || stop "$n nu s-a putut muta"
+    fi
+    mv "$AICI/S4/$n" "$CUR/$n" || { mv "$AICI/S5/$n" "$CUR/$n" 2>/dev/null; stop "$n S4 nu s-a putut pune"; }
+    sync; echo "    $n: S4 pus la loc"
+  else [ "$(id4 "$CUR/$n")" = "$E" ] || stop "$n S4 nu e nici in GG/S4, nici in current"; echo "    $n: era deja pus la loc"; fi
+done
+
+echo "2/3 fisierele de sistem din S25"
+DEV=$(camp "$VOL" "Device Identifier"); [ -n "$DEV" ] || stop "Cryptex-ul S4 e la loc, dar nu gasesc volumul de sistem Golden"
+TMP="${TMPDIR:-/private/tmp}"; [ -d "$TMP" ] || TMP=/tmp; LIVE="${TMP%/}/gg-s5rv.$$"; RM="${TMP%/}/gg-s5rr.$$"
+mkdir "$LIVE" && mount_apfs -o nobrowse "/dev/$DEV" "$LIVE" || stop "Cryptex-ul S4 e la loc, dar volumul de sistem nu se poate monta pentru scriere"
+if [ "$(camp / "Snapshot UUID")" = "$REF" ]; then RM="$RAD"
+else mkdir "$RM" && mount_apfs -o rdonly,nobrowse -s "$RN" "/dev/$DEV" "$RM" || stop "Cryptex-ul S4 e la loc, dar snapshotul S25 nu se poate deschide"; fi
+W=System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi; LG=usr/lib/hao/libGGCWFGap.dylib
+pune() {  # fisier: inlocuire atomica, root:wheel 755, ora din S25
+  local t="$LIVE/$1.gg-s5"; la_fel "$RM/$1" "$LIVE/$1" && return 0
+  cat "$RM/$1" > "$t" && chown 0:0 "$t" && chmod 755 "$t" && touch -r "$RM/$1" "$t" && la_fel "$RM/$1" "$t" || { rm -f "$t"; return 1; }
+  [ ! -e "$LIVE/$1" ] || chflags norestricted "$LIVE/$1" 2>/dev/null; mv -f "$t" "$LIVE/$1" || { rm -f "$t"; return 1; }; }
+pune "$LG" && pune "$W" || stop "Cryptex-ul S4 e la loc, dar fisierele S25 nu s-au putut scrie"
+chflags restricted "$LIVE/$W" 2>/dev/null; sync
+la_fel "$RM/$LG" "$LIVE/$LG" && la_fel "$RM/$W" "$LIVE/$W" || stop "fisierele scrise nu sunt cele din S25"
+echo "    CoreWiFi si libGGCWFGap ca in S25"
+
+echo "3/3 snapshotul nou"
+A=$(nrsnap); bless --folder "$LIVE/System/Library/CoreServices" --bootefi --create-snapshot || stop "bless a esuat; Cryptex-ul S4 e la loc, pornirea ramane pe snapshotul de dinainte"
+D=$(nrsnap); [ "$D" = $((A+1)) ] || stop "nu vad snapshotul nou ($A inainte, $D acum); trimite o poza inainte de repornire"
+curat; echo "Gata: Cryptex S4 si sistemul din S25. Reporneste in Golden."; echo "GG_S5_REVENIRE=PASS"

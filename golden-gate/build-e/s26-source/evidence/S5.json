@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "source": "Reported S5 production receipts, selected fields only. No Apple image, runtime cache or original byte sequences.",
+  "pack": {
+    "kind": "GG-R5B/pack",
+    "verdict": "PASS",
+    "os_dmg": {
+      "bytes": 14774435840,
+      "sha256": "b4b918b1dd5f661cc8f76e2b9c12b049188875262b09f58b5b391668a85590e3"
+    },
+    "family_files": [
+      "dyld_shared_cache_x86_64",
+      "dyld_shared_cache_x86_64.01",
+      "dyld_shared_cache_x86_64.02",
+      "dyld_shared_cache_x86_64.03",
+      "dyld_shared_cache_x86_64.04",
+      "dyld_shared_cache_x86_64.05",
+      "dyld_shared_cache_x86_64.06",
+      "dyld_shared_cache_x86_64.07",
+      "dyld_shared_cache_x86_64.08",
+      "dyld_shared_cache_x86_64.09",
+      "dyld_shared_cache_x86_64.atlas",
+      "dyld_shared_cache_x86_64.map"
+    ],
+    "compared": 8171,
+    "differences": 0
+  },
+  "readback": {
+    "schema": 1,
+    "kind": "GG-MBP91/S5-family-readback",
+    "checks": {
+      "1_semnaturi": {
+        "dyld_shared_cache_x86_64": 223264,
+        "dyld_shared_cache_x86_64.01": 246104,
+        "dyld_shared_cache_x86_64.02": 240992,
+        "dyld_shared_cache_x86_64.03": 229660,
+        "dyld_shared_cache_x86_64.04": 216908,
+        "dyld_shared_cache_x86_64.05": 254360,
+        "dyld_shared_cache_x86_64.06": 260688,
+        "dyld_shared_cache_x86_64.07": 184,
+        "dyld_shared_cache_x86_64.08": 164,
+        "dyld_shared_cache_x86_64.09": 111082
+      },
+      "2_3_comparatie": {
+        "text_octeti": 4424912283,
+        "date_octeti": 686362511,
+        "tabele": [],
+        "diferite": []
+      },
+      "4_editari": "PASS",
+      "4_garda": {
+        "adresa": "0x7ff828100000",
+        "uuid": "8c56299306113c95bfddb06c5b21d0d8",
+        "text_octeti_relocati": 0
+      },
+      "5_sloturi": 24
+    },
+    "cache_uuid": {
+      "old": "72c64d87de8e31d1a1af5ac8a8a381b8",
+      "new": "1d7c8d4b1ac3369f843bdd08cce822a7"
+    },
+    "verdict": "PASS"
+  },
+  "edited_calls": [
+    {
+      "issue": "GG-ISS-062",
+      "image": "SymptomEvaluator",
+      "bytes": 3
+    },
+    {
+      "issue": "GG-ISS-062",
+      "image": "SymptomEvaluator",
+      "bytes": 3
+    },
+    {
+      "issue": "GG-ISS-062",
+      "image": "WiFiSettingsKit",
+      "bytes": 5
+    },
+    {
+      "issue": "GG-ISS-062",
+      "image": "WiFiSettingsKit",
+      "bytes": 5
+    },
+    {
+      "issue": "GG-ISS-062",
+      "image": "WiFiSettingsKit",
+      "bytes": 5
+    },
+    {
+      "issue": "GG-ISS-046",
+      "image": "SpotlightDaemon",
+      "bytes": 24
+    },
+    {
+      "issue": "GG-ISS-034",
+      "image": "AVConference",
+      "bytes": 4
+    },
+    {
+      "issue": "GG-ISS-034",
+      "image": "AVConference",
+      "bytes": 4
+    }
+  ],
+  "range_sizes": [
+    30,
+    30,
+    4,
+    4,
+    24,
+    3,
+    3,
+    5,
+    5,
+    5
+  ],
+  "range_total": 113,
+  "producer_input_sha256": "24771c808fafc6540c124e4c63c84d11da8fd7c57dcb784abb05ae70384aee0d"
+}

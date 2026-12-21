@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-21",
+  "platform": "MacBookPro9,1",
+  "status": "INVESTIGATION_COMPLETE",
+  "accepted_reference": "S26",
+  "scope": "One owner's 15-inch Mid 2012 MacBook Pro on internal SATA. Previous public reference S24. Physical results below were reported by the project, not repeated in this audit.",
+  "automatic_activation": false,
+  "deployable": false,
+  "versions": {
+    "os": "macOS Golden 27.2.1",
+    "build": "26B131",
+    "runtime": "L18",
+    "runtime_base": "e0422273b6c78d35b065c903c2342cb3205b5286",
+    "oclp": "3.0.0",
+    "oclp_commit": "b36abba19ce8494ae0e3e036df23b960ed61e56c",
+    "psp": "2.0.9",
+    "selection": "Original OCLP revision and PSP reported for Build E. Version pair cross-checked against the pinned constants. No fresh inspection of the installed patcher or EFI."
+  },
+  "source_records": {
+    "s23": "upd_s9z259",
+    "s26": "upd_s9z320",
+    "manifest_sha256": "f2f7b67e740bf2281733bd9df2276a9ad26934f6ae306c79e312072cd0c45a6b",
+    "profile_sha256": "ba1a20652fee230a8c2630aa9301abb86719bd1eb07f36490aefbd97245a2a35",
+    "registry_sha256": "c95d6ca8637152c86ce30cce3a9c7e043feca1c292d04590f459e9a2fd95ca1f",
+    "privacy": "Hashes for provenance only. Raw inventories, device IDs, EFI, private logs, Apple images, SDKs and caches are excluded."
+  },
+  "reported": {
+    "format": [
+      "pass",
+      "fail",
+      "not_verified"
+    ],
+    "S23": {
+      "checks": [
+        13,
+        0,
+        0
+      ],
+      "sata_including_S23": [
+        20,
+        0,
+        0
+      ],
+      "initial_count": 68,
+      "source": "../s23-source/EVIDENCE.json"
+    },
+    "S24": {
+      "post_boot": [
+        17,
+        0,
+        0
+      ],
+      "integrity": [
+        39,
+        0,
+        17
+      ],
+      "source": "../s23-source/EVIDENCE.json"
+    },
+    "S25": {
+      "post_boot": [
+        24,
+        0,
+        0
+      ],
+      "preboot_S4_readback": [
+        17,
+        0,
+        0
+      ],
+      "readback_id_prefix": "c1d05819",
+      "scope": "Separate read of the previous Cryptex S4 on S25, not evidence for the S5 family.",
+      "change": "Three Apple services restored, guards in libGGCWFGap r2, subsequently retired."
+    },
+    "cryptex_S5_20261220": {
+      "preflight": [
+        118,
+        0
+      ],
+      "post_boot": [
+        26,
+        0,
+        0
+      ],
+      "source": "evidence/S5.json",
+      "change": "CoreWiFi returned to its original Build E version. CWF-GAP r3, OBJC-GAP and AVC-GROUPGUARD r4 in the x86_64 dyld cache. No standalone libGGCWFGap."
+    },
+    "S26": {
+      "accepted_by_owner": true,
+      "preparation": [
+        27,
+        0
+      ],
+      "post_boot": [
+        42,
+        0,
+        0
+      ],
+      "post_boot_receipt_prefix": "ba9ae3fb",
+      "post_boot_protocol": "history/S26/GG-S26-Dupa.command.txt",
+      "closing_check": [
+        41,
+        0,
+        0
+      ],
+      "closing_receipt_prefix": "2fba71fe",
+      "closing_protocol": "history/S26/GG-Inchidere-S26.command.txt",
+      "observations": "logd_reporter 6/6 modes. Distinct .aot9 for both VoiceOver Utility copies. Tags 240–244. Zero crashes reported in the closing window. Owner confirmed FaceTime and VoiceOver Utility.",
+      "counts_are_separate": true,
+      "physical_log_public": false
+    }
+  },
+  "components": {
+    "libhao": {
+      "sha256": "f1c5dadbdf9c7b7e6e52b4eccfc152a6d04f806daf03f6d899312985fc881457",
+      "bytes": 4898592,
+      "producer_record": "evidence/L18-calificare.txt",
+      "toolchain": "GoldenGate-XCRUN-R1, CLT 27.2, clang-2100.4.1.1 and SDK 27.2 identified by subsequent inventory. The original build log did not print clang --version.",
+      "limit": "Two identical builds reported on the target. An independent Mac Pro attempt with clang-2100.1.1.101 and ld-1267 stopped at link time on arm64e.x1."
+    },
+    "prefixes_only": {
+      "identity_r5k": "08257ea8",
+      "launcher": "d838eee0",
+      "CoreWiFi": "7d8694dd",
+      "dyld_Build_E": "2fc4e0d5",
+      "corespotlightd": "7e030636",
+      "managedcorespotlightd": "16b1e333",
+      "avconferenced": "3c6e0c08",
+      "symptomsd": "9be3af59"
+    },
+    "aot": {
+      "manifest_sha256": "492cccf544c1a313fd64598d4016b0d1614b14928333870f286a6411c3ad720f",
+      "files": 2877,
+      "triplets": 959,
+      "listed_bytes": 9704886851,
+      "scope": "Manifest checked. No access to live cache files."
+    },
+    "cryptex": "evidence/S5.json"
+  },
+  "verified_here": {
+    "archive_checksums": [
+      68,
+      68
+    ],
+    "runtime_input_files": 1088,
+    "ordered_patches": 37,
+    "hunks": 353,
+    "verified_output_files": 1094,
+    "source_tree_sha256": "2ee279e04df434e6f2c441f78bfa8c651934d69bff01d03684dcd0199e2d9314",
+    "source_replay": "REPLAY.json",
+    "aot_manifest": "959 complete triplets and checksum sidecar identities checked against the listed .aot9 digests.",
+    "guard": "x86_64 syntax only for the r4 guard and test harness using Apple clang-2100.1.1.101 with SDK 26.5. No installed code executed.",
+    "source_checks": "verify.py",
+    "physical_tests": false,
+    "binary_rebuild": false
+  },
+  "limits": {
+    "security": "AMFI disabled globally. Reduced SIP and Authenticated Root disabled. Accepted experimental limitation. No production security claim.",
+    "recovery": "S26 to 20 December Cryptex S5 is the reported retained route. Not exercised physically. S5 to S25 unavailable after S4 removal.",
+    "installer": "No new clean install, USB, update, upgrade or OTA qualification.",
+    "source_closure": "PARTIAL. Pin list, full S4 family, private recovery material and original toolchain environment are not all available. Some references describe components only."
+  },
+  "next": "After the installer is complete, test the next macOS update."
+}

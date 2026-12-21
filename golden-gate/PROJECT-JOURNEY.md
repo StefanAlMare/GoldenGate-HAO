@@ -11,7 +11,7 @@
 
 Bringing newer macOS software to Intel computers, with a clear goal: a system that can continue to evolve.
 
-**Current stage: Build E · last detailed technical inventory K1g/S3 (10 December) · macOS 27.2.1 · Experimental development**
+**Build E · MacBookPro9,1 S26 · Investigation complete · macOS 27.2.1**
 
 **ENGLISH** &nbsp; | &nbsp; [**ROMÂNĂ**](PROJECT-JOURNEY.ro.md)
 
@@ -37,6 +37,12 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 
 <!-- GG:LATEST:START -->
 ## Latest achievement
+
+[MacBookPro9,1 · S26 · investigation complete](build-e/s26-source/README.md) · [Full history](build-e/s26-source/HISTORY.md) · [69 patches](build-e/s26-source/PATCHES.md) · [Build and verify](build-e/s26-source/BUILD.md) · [Evidence](build-e/s26-source/EVIDENCE.json)
+
+**21 December 2026.** S26 on internal SATA, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. The owner accepted this Mac. The final protocol recorded 41 passing checks. AMFI remained disabled.
+
+### Earlier milestone · Core 2
 
 ![Core 2 first boot](images/project/core2-milestone-20261209-en.svg)
 

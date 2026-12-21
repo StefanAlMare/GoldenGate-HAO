@@ -1,0 +1,43 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-Proba-Ringback r5 (21.12.2026) — PE MAC PRO, cu MacBook-ul pornit din Golden S26. DOAR CITIRE: fără sudo, nimic scris pe MacBook.
+# Tonul de apel FaceTime (vc~ringing.aif, NSSound în buclă, volum 0.1) și sunetul de conectare (vc~invitation-accepted) nu se aud;
+#   sunetul de închidere (vc~ended, după apel) se aude. r3 urmărește apelul în timp real: se pornește ÎNAINTE de apel.
+#   1/4 starea audio la început (dispozitivele de ieșire, volumul, mute);
+#   2/4 40 de eșantioane la 1 s: FaceTime (pid), fișierele de sunet deschise de FaceTime (lsof: vc~*), procesele audio;
+#   3/4 starea audio la sfârșit; 4/4 jurnalul info+debug din ultimele 70 s pentru audiomxd, coreaudiod, FaceTime, avconferenced, systemsoundserverd:
+#       sesiuni audio, isPlaying, ducking, mute, VoiceProcessing, dispozitive agregate, NSSound, AudioQueue, rută.
+# r4 față de r3: jurnalul cu --info (fără --debug) și --start <ora de început>, nu --last: pe macOS 27 „--debug --last” refuză
+#   („cannot use --last when archive metadata is missing”). Cu --jurnal "AAAA-LL-ZZ HH:MM:SS" citește doar jurnalul unui apel deja făcut (60 s de la ora dată).
+# r5 față de r4: --jurnal "ora" [secunde] (implicit 60); fără zgomotul HALS_IOA1Control; păstrează până la 6000 de rânduri (r4 tăia la 1500 și pierdea începutul tonului).
+# Pentru <OWNER>: 1. pornește comanda; 2. în 10 s sună cu FaceTime de pe MacBook; 3. lasă să sune ~15 s, apoi celălalt răspunde și închideți.
+# Ieșirea întreagă: L18/s26/proba-ringback/Ringback-<ora>.txt. Linia finală: GG_PROBA_RINGBACK=CITIT.
+set -u; export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+J=""; JD=60; [ "${1:-}" = --jurnal ] && { J="${2:?ora de început}"; shift 2; case "${1:-}" in [0-9]*) JD=$1; shift;; esac; }
+G="${MBP91_WORK}/L18/s26"; D="$G/proba-ringback"; S=$(date +%Y%m%d-%H%M%S); OUT="$D/Ringback-$S.txt"; T="${1:-<USER>@<TARGET>}"
+[ "$(sysctl -n hw.model 2>/dev/null)" != MacBookPro9,1 ] || { echo "STOP: comanda rulează pe Mac Pro"; exit 1; }
+mkdir -p "$D" || exit 1
+echo "Parola MacBook-ului (o singură dată). După „2/4” sună în 10 s, lasă să sune ~15 s, apoi răspunde și închideți. Durează ~75 s."
+{ printf 'J=%q; JD=%q\n' "$J" "$JD"; cat; } <<'REMOTE' | perl -e 'alarm 180; exec @ARGV' ssh -o ConnectTimeout=20 -o StrictHostKeyChecking=yes "$T" '/bin/bash -s' 2>&1 | tee "$OUT" | grep --line-buffered -E '^[1-4]/4 |^  t=(0|10|20|30|39) '
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+t(){ perl -e 'my $s=shift; my $p=fork; if(!$p){setpgrp(0,0); exec @ARGV or exit 127} $SIG{ALRM}=sub{kill "KILL",-$p; print "TIMEOUT\n"; exit 124}; alarm $s; waitpid $p,0; exit($?>>8)' "$@"; }
+stare(){ echo "@VOLUM $(t 6 osascript -e 'get volume settings' 2>&1 | tr '\n' ' ')"
+  t 15 system_profiler SPAudioDataType 2>&1 | grep -E '^        [^ ].*:$|Default (Output|System Output|Input) Device|Output Source|Transport|Current SampleRate' | sed 's/^/  /'; }
+if [ -n "$J" ]; then T0="$J"; T1=$(date -j -v+${JD}S -f '%Y-%m-%d %H:%M:%S' "$J" '+%Y-%m-%d %H:%M:%S'); echo "1/4 doar jurnalul, $T0 → $T1"; echo "2/4 -"; echo "3/4 -"; else
+T0=$(date '+%Y-%m-%d %H:%M:%S')
+echo "1/4 starea audio la început ($(date '+%T'))"; echo "@MACOS $(sw_vers -productVersion) $(sw_vers -buildVersion)"; stare
+echo "2/4 urmăresc 40 s: SUNĂ ACUM (în 10 s), lasă să sune ~15 s, apoi răspunde și închideți"; echo "@ESANTIOANE"
+for i in $(seq 0 39); do
+  F=$(pgrep -x FaceTime | head -1)
+  L=""; [ -n "$F" ] && L=$(t 2 lsof -p "$F" 2>/dev/null | grep -oE '/[^ ]*vc~[^ ]*|/[^ ]*ringback[^ ]*' | sort -u | tr '\n' ' ')
+  echo "  t=$i $(date '+%T') FaceTime=${F:--} sunete_deschise=[${L}] avconferenced=$(pgrep -x avconferenced | tr '\n' ' ')"; sleep 1; done
+echo "3/4 starea audio la sfârșit ($(date '+%T'))"; stare
+T1=$(date '+%Y-%m-%d %H:%M:%S'); fi
+echo "4/4 jurnalul audio $T0 → $T1"; echo "@JURNAL_AUDIO"
+t 30 /usr/bin/log show --style compact --info --start "$T0" --end "$T1" --predicate '(process IN {"audiomxd","coreaudiod","FaceTime","avconferenced","systemsoundserverd"}) AND (eventMessage CONTAINS "MXCoreSession" OR eventMessage CONTAINS "MXSessionManager" OR eventMessage CONTAINS[c] "isPlaying" OR eventMessage CONTAINS[c] "duck" OR eventMessage CONTAINS[c] "mute" OR eventMessage CONTAINS[c] "VoiceProcessing" OR eventMessage CONTAINS[c] "aggregate" OR eventMessage CONTAINS[c] "AudioSession" OR eventMessage CONTAINS "update_running_state" OR eventMessage CONTAINS[c] "interrupt" OR eventMessage CONTAINS "NSSound" OR eventMessage CONTAINS[c] "AudioQueue" OR eventMessage CONTAINS[c] "play" OR eventMessage CONTAINS[c] "sound" OR eventMessage CONTAINS[c] "route" OR eventMessage CONTAINS[c] "StartIO" OR eventMessage CONTAINS[c] "StopIO" OR messageType == error OR messageType == fault) AND NOT (eventMessage CONTAINS "kAudioSelectorControlPropertyItemName")' 2>&1 | cut -c1-500 | tail -6000
+echo "@SFARSIT"
+REMOTE
+echo "eșantioane: $(grep -c '^  t=' "$OUT"); cu vc~ringing deschis: $(grep '^  t=' "$OUT" | grep -c 'vc~ringing'); rânduri de jurnal audio: $(awk '/^@JURNAL_AUDIO/{f=1;next} /^@SFARSIT/{f=0} f' "$OUT" | grep -c .)"
+grep -q '^@SFARSIT' "$OUT" && echo "GG_PROBA_RINGBACK=CITIT" || echo "GG_PROBA_RINGBACK=INTRERUPT"
+echo "Raport: $OUT"

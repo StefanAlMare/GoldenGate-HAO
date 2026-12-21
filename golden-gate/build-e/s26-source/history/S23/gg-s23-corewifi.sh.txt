@@ -1,0 +1,29 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# gg-s23-corewifi.sh r1 — DOAR CITIRE, fără sudo. CoreWiFi de pe disc (cel încărcat peste cache) și libGGX86ObjCGap:
+# cale, sumă, semnătură, comenzile de încărcare x86_64, spațiul liber din antet, cine îl încarcă.
+export LC_ALL=C
+CW=/System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi
+GAP=/usr/lib/hao/libGGX86ObjCGap.dylib
+echo "SISTEM $(/usr/bin/sw_vers -buildVersion)"
+for f in "$CW" "$GAP" /usr/lib/hao/libGGGap.dylib; do
+  echo "=== $f"
+  [ -e "$f" ] || { echo LIPSA; continue; }
+  [ -L "$f" ] && echo "legatura -> $(/usr/bin/readlink "$f")"
+  /usr/bin/stat -L -f 'mtime=%Sm size=%z flags=%Sf' -t '%Y-%m-%d %H:%M' "$f"
+  echo "sha256=$(/usr/bin/shasum -a 256 "$f" | /usr/bin/cut -c1-64)"
+  echo "arhitecturi=$(/usr/bin/lipo -archs "$f" 2>/dev/null)"
+  /usr/bin/codesign -dvvv "$f" 2>&1 | /usr/bin/grep -E '^(Identifier|CodeDirectory|Signature|Authority)' | /usr/bin/sed 's/^/  /'
+  /usr/bin/dwarfdump --uuid "$f" 2>/dev/null | /usr/bin/sed 's/^/  /'
+done
+echo "=== CoreWiFi x86_64: dependente"
+/usr/bin/otool -arch x86_64 -L "$CW" 2>/dev/null | /usr/bin/tail -n +2 | /usr/bin/sed 's/^/  /'
+echo "=== CoreWiFi x86_64: antet (sizeofcmds, prima sectiune)"
+/usr/bin/otool -arch x86_64 -h "$CW" 2>/dev/null | /usr/bin/tail -1 | /usr/bin/sed 's/^/  /'
+/usr/bin/otool -arch x86_64 -l "$CW" 2>/dev/null | /usr/bin/awk '/sectname/{s=$2} /^ *offset /{if(s!=""&&!d){print "  prima sectiune " s " offset " $2; d=1}}'
+echo "=== CoreWiFi are selectorul isConnectivityAssistEnabled?"
+/usr/bin/strings -a -arch x86_64 "$CW" 2>/dev/null | /usr/bin/grep -c '^isConnectivityAssistEnabled$'
+echo "=== procese care au CoreWiFi deschis (fără sudo: doar ale utilizatorului)"
+/usr/sbin/lsof -Fn 2>/dev/null | /usr/bin/grep -c 'CoreWiFi.framework/Versions/A/CoreWiFi$'
+echo GATA

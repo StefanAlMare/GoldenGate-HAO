@@ -688,7 +688,7 @@
       "preparation_manifest": "tools/upstream/SOURCES.json"
     }
   ],
-  "current_checkpoint": "2026-12-20",
+  "current_checkpoint": "2026-12-21",
   "publication_addenda": {
     "r6e": {
       "source": "../build-e/r6e-source/README.md",
@@ -897,6 +897,32 @@
       "originals": "HOLD",
       "exported_tree": "6b5ce6ebd9c278f2943f8cfd03959a87e0a913b9",
       "public_tree": "ea43e597eaa0cc6b300e3aac1e413889e11f2b60"
+    },
+    "mbp91_s26": {
+      "id": "GG-MBP91-S26-20261221-R1",
+      "base_commit": "10f4aced3e1c7aa4a5d170b74bc11787557b5573",
+      "accepted": "S26 on one MacBookPro9,1, internal SATA. Platform investigation complete.",
+      "previous": "S25, then Cryptex S5 of 2026-12-20",
+      "references": [
+        "golden-gate/build-e/s26-source/README.md",
+        "golden-gate/build-e/s26-source/README.ro.md",
+        "golden-gate/build-e/s26-source/BUILD.md",
+        "golden-gate/build-e/s26-source/BUILD.ro.md",
+        "golden-gate/build-e/s26-source/REGISTRY.json",
+        "golden-gate/build-e/s26-source/SOURCES.json",
+        "golden-gate/build-e/s26-source/EVIDENCE.json",
+        "golden-gate/build-e/s26-source/REPLAY.json",
+        "golden-gate/build-e/s26-source/verify.py"
+      ],
+      "complete": false,
+      "device_retested": false,
+      "scope": "L18 tree verified from the original base. Separate component and physical evidence.",
+      "gaps": [
+        "Independent bit-identical L18/identity rebuild not claimed. Source replay for L18 verified.",
+        "S5 producer requires original inputs, pins and the S4 reference family. The S25 r2 intermediate producer is historical and not in this release.",
+        "AMFI disabled globally. Reduced SIP and Authenticated Root off. Known USDZ, sandbox AOT, speaker and RestrictEvents limits.",
+        "Clean installation, USB, update and physical rollback unqualified. Owner controls EFI."
+      ]
     }
   },
   "mbp91_archive_reconciliation": {

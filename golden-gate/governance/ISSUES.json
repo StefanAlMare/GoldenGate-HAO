@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checkpoint": "2026-12-20",
+  "checkpoint": "2026-12-21",
   "build": "26B131",
-  "reference": "MBP9,1 S24 internal SATA, S23 previous",
+  "reference": "MBP9,1 S26 internal SATA. Investigation complete, scope limited to this machine.",
   "hardware": "MacBookPro9,1",
   "evidence_level": "Owner scoped acceptance on one Mac. Platform delta and common register counts separate.",
   "next_issue": "GG-ISSUE-49",
@@ -2380,11 +2380,54 @@
         "GG-INST-ISS-132": "OPEN"
       },
       "blocking": "GG-INST-ISS-118"
+    },
+    "mbp91_s26": {
+      "status": "INVESTIGATION_COMPLETE",
+      "current": "../build-e/s26-source/EVIDENCE.json",
+      "history": "../build-e/s26-source/HISTORY.md",
+      "issues": 88,
+      "reported_active": 69,
+      "reported_candidates": 2,
+      "issue_deltas": {
+        "GG-ISS-030": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-032": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-039": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-049": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-056": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-057": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-066": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-069": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-071": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-074": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-076": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-078": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-083": "CLOSED_IN_PLATFORM_REVIEW",
+        "GG-ISS-034": "FACETIME_SCOPED_PASS_S5_S26",
+        "GG-ISS-041": "CLEANUP_REPORTED_LOCAL_CACHE_RETAINED",
+        "GG-ISS-046": "SPOTLIGHT_IN_S5_CACHE",
+        "GG-ISS-047": "OWNER_EFI",
+        "GG-ISS-053": "OBSERVATION_CLOSED_TAGS_DIAGNOSTIC_ONLY",
+        "GG-ISS-055": "ACCEPTED_USDZ_LIMIT_39_WITHDRAWN",
+        "GG-ISS-062": "COREWIFI_RESTORED_CWF_GAP_R3_CACHE",
+        "GG-ISS-063": "TYPED_SELECTOR_L18_6_OF_6",
+        "GG-ISS-072": "OWNER_EFI",
+        "GG-ISS-073": "ACCEPTED_SANDBOX_AOT_LIMIT",
+        "GG-ISS-080": "AOT9_PER_GUEST",
+        "GG-ISS-085": "ACCEPTED_LIMIT_AMFI_DISABLED",
+        "GG-ISS-086": "RINGBACK_INTERNAL_SPEAKER_LIMIT",
+        "GG-ISS-087": "EXPECTED_RESTRICTEVENTS_POLICY"
+      },
+      "notice": "Platform dispositions only. GG-ISS and shared GG-ISSUE have separate namespaces. Closure includes accepted limits."
     }
   },
   "previous_register_header": {
     "checkpoint": "2026-12-10T17:55:00+02:00",
     "reference": "Build E / S3 CC484768 accepted in reported scope; K1g 46BA8228 not accepted",
     "evidence_level": "Executor-reported physical scope; original R1 source and receipts not directly ingested"
+  },
+  "prior_s24_header": {
+    "checkpoint": "2026-12-20",
+    "reference": "MBP9,1 S24 internal SATA, S23 previous",
+    "evidence_level": "Owner scoped acceptance on one Mac. Platform delta and common register counts separate."
   }
 }

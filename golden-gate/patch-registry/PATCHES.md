@@ -4,6 +4,12 @@
 
 Apply the incremental E2 patch once on the verified R4.1 tree. The 168 private commits are provenance only. No active platform patch was added.
 
+[MacBookPro9,1 · S26 · investigation complete](../build-e/s26-source/README.md) · [Full history](../build-e/s26-source/HISTORY.md) · [69 patches](../build-e/s26-source/PATCHES.md) · [Build and verify](../build-e/s26-source/BUILD.md) · [Evidence](../build-e/s26-source/EVIDENCE.json)
+
+S26 has 55 HAO interventions, 11 in Cryptex and 3 on Data. Metal guards G5 and G6 serve different consumers.
+
+**History through S24**
+
 [MBP9,1 S24 · internal SATA](../build-e/s23-source/README.md) · [Build, integration, verification and recovery](../build-e/s23-source/BUILD.md)
 
 [S24 registry](../build-e/s23-source/REGISTRY.json) maps 69 records to 68 distinct paths. G5 and G6 serve separate roles. Both candidates remain inactive.

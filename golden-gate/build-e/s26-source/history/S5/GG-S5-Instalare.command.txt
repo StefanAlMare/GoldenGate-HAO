@@ -1,0 +1,77 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-S5-Instalare r1 - Cryptex S5 + CoreWiFi original, fara libGGCWFGap, intr-o singura tranzactie, prin SSH. Se ruleaza pe Mac Pro; MacBook-ul e pornit din Golden (S25).
+#   Parola MacBook-ului o singura data. Cryptex-ul S4 si snapshotul S25 raman pe MacBook. Cere GG-S5-Construire incheiat cu PASS.
+#   --verifica = doar verificarile de pe MacBook, nu schimba nimic. --revenire = inapoi la Cryptex S4 + S25 (din Golden pornit).
+#   Daca Golden nu porneste, revenirea se face din Recovery sau Tahoe: pasii sunt in instalare/rapoarte/REVENIRE-S5.txt, scris la instalare.
+# Raport: instalare/rapoarte/<mod>-<ora>.txt. Ultima linie: GG_S5_INSTALARE=PASS|FAIL.
+set -u; export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+B="${MBP91_WORK}"; G="$B/STUDIU-CRYPTEX-R1/CRYPTEX-S5/instalare"; H=<USER>@<TARGET>
+FIS="GG-S5-motor.sh GG-S5-Revenire.sh CoreWiFi-original S25-lista.gz"
+SUME="3d8293e831264f6db9a112afc381b40f9b0ec78a2e37e53f243eb6a36fa0d94a  GG-S5-motor.sh
+13db35c86dce699f415b177dd2297045b39d1c110c5a1d5f489c4c42f9a37920  GG-S5-Revenire.sh
+7d8694dd20f714e2f182afbd06296053d220fa6183355b2380dd557a0e64ef08  CoreWiFi-original
+dce2184c73657180554d7d5f6ff25febe13ece82bc9e5e6be7b2a5d5caa9d46b  S25-lista.gz"
+case "${1:-}" in "") MOD=aplica; NUME=Instalare;; --verifica) MOD=verifica; NUME=Verificare;; --revenire) MOD=revenire; NUME=Revenire;; *) echo "folosire: GG-S5-Instalare.command [--verifica|--revenire]"; exit 2;; esac
+R="$G/rapoarte/$NUME-$(date +%Y%m%d-%H%M%S).txt"; T=""; D=""; UU=""; P=""; CP=""
+legat() { ssh -S "$T/s" -o ControlMaster=no "$H" "$@"; }
+curat() {
+  [ -n "$T" ] || return 0; [ -z "$CP" ] || kill "$CP" 2>/dev/null; CP=""
+  case "$D" in /private/tmp/gg-s5.??????) legat "cd $D && rm -f $FIS os.dmg s4.txt $UU; rmdir $D" 2>/dev/null </dev/null;; esac
+  ssh -S "$T/s" -O exit "$H" 2>/dev/null; rm -f "${T:?}/ask" "${T:?}/s"; rmdir "$T" 2>/dev/null; T=""; }
+fin() { echo "$1" | tee -a "$R"; curat; echo "GG_S5_INSTALARE=$2" | tee -a "$R"; echo "Raport: $R"; [ "$2" = PASS ]; exit $?; }
+motor() {  # argumentele motorului; 0 numai la PASS
+  local n; n=$(grep -c '^GG_S5_MOTOR=PASS$' "$R"); printf '%s\n' "$P" | legat "sudo -S -p '' /usr/bin/caffeinate -ims /bin/bash $D/GG-S5-motor.sh $*" 2>&1 | tee -a "$R"
+  [ "$(grep -c '^GG_S5_MOTOR=PASS$' "$R")" = $((n+1)) ] && return 0
+  tail -1 "$R" | grep -q '^GG_S5_MOTOR=FAIL' && fin "STOP: vezi mesajul OPRIT de mai sus" FAIL
+  fin "STOP: legatura s-a intrerupt sau parola sudo a fost refuzata; trimite raportul inainte de repornire" FAIL; }
+trap 'P=""; curat' EXIT; trap 'echo; echo "Intrerupt."; exit 130' INT
+mkdir -p "$G/rapoarte" || exit 1; : > "$R"
+printf '%s\n' "$SUME" | (cd "$G" && shasum -a 256 -c -s -) || fin "STOP: fisierele din instalare/ s-au schimbat; nimic trimis" FAIL
+if [ $MOD = aplica ]; then
+  RUN=""; for d in "$B"/CRYPTEX-S5/run-*; do grep -q '^GG_S5_CONSTRUIRE=PASS uuid=' "$d/raport.txt" 2>/dev/null && RUN="$d"; done
+  [ -n "$RUN" ] || fin "STOP: GG-S5-Construire nu are inca PASS" FAIL
+  V=$(grep '^GG_S5_CONSTRUIRE=PASS uuid=' "$RUN/raport.txt" | tail -1); UU=$(echo "$V" | sed -E 's/.*uuid=([0-9A-F]{32}) .*/\1/'); OSHA=$(echo "$V" | sed -E 's/.*os\.dmg=([0-9a-f]{64}).*/\1/')
+  MAR=$(stat -f %z "$RUN/os.dmg" 2>/dev/null); [ ${#UU} = 32 ] && [ ${#OSHA} = 64 ] && [ "${MAR:-0}" -gt 10000000000 ] && [ -s "$RUN/dsc/$UU" ] && [ "$(cut -d' ' -f1 "$RUN/SHA256SUMS")" = "$OSHA" ] \
+    && grep -q '"verdict": "PASS"' "$RUN/readback.json" && grep -q '"verdict": "PASS"' "$RUN/pack.json" || { UU=""; fin "STOP: construirea ${RUN##*/} e incompleta" FAIL; }
+  echo "Cryptex S5: ${RUN##*/}, os.dmg ${OSHA:0:12}, $MAR B, cache $UU" | tee -a "$R"
+fi
+printf 'Parola MacBook-ului: ' > /dev/tty; IFS= read -rs P < /dev/tty; echo > /dev/tty; [ -n "$P" ] || fin "STOP: fara parola" FAIL
+T=$(mktemp -d /private/tmp/ggm.XXXXXX) || exit 1
+printf '#!/bin/bash\nprintf "%%s\\n" "$GG_PAROLA"\n' > "$T/ask"; chmod 700 "$T/ask"
+GG_PAROLA="$P" SSH_ASKPASS="$T/ask" SSH_ASKPASS_REQUIRE=force ssh -M -S "$T/s" -fN -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=20 \
+  -o NumberOfPasswordPrompts=1 -o StrictHostKeyChecking=yes "$H" < /dev/null || fin "STOP: nu ma pot conecta la MacBook (parola, retea sau MacBook oprit); nimic schimbat" FAIL
+if [ $MOD = revenire ]; then
+  echo "Pun la loc Cryptex-ul S4 si S25, 1-2 minute. Nu opri MacBook-ul."
+  printf '%s\n' "$P" | legat "sudo -S -p '' /bin/bash /System/Volumes/Preboot/GG/revenire.sh" 2>&1 | tee -a "$R"; P=""
+  grep -qx 'GG_S5_REVENIRE=PASS' "$R" && fin "Gata. Reporneste MacBook-ul: porneste cu Cryptex S4 si S25." PASS
+  fin "STOP: revenirea nu s-a incheiat; trimite raportul inainte de repornire" FAIL
+fi
+D=$(COPYFILE_DISABLE=1 tar -C "$G" -cf - $FIS | legat 'D=$(mktemp -d /private/tmp/gg-s5.XXXXXX) && tar -xf - -C "$D" && echo "$D"')
+case "$D" in /private/tmp/gg-s5.??????) ;; *) D=""; fin "STOP: fisierele nu au ajuns pe MacBook; nimic schimbat" FAIL;; esac
+printf '%s\n' "$SUME" | legat "cd $D && shasum -a 256 -c -s -" || fin "STOP: copia de pe MacBook difera; nimic schimbat" FAIL
+echo "Verific MacBook-ul, 3-5 minute. Tine-l in priza, nu-l opri."
+motor --verifica
+[ $MOD = aplica ] || fin "Verificarea e in regula; nimic schimbat pe MacBook." PASS
+echo "Trimit Cryptex-ul S5 ($((MAR/1000000000)) GB). Nimic nu e schimbat inca."
+COPYFILE_DISABLE=1 tar -C "$RUN/dsc" -cf - "$UU" | legat "tar -xf - -C $D" || fin "STOP: fisierul de siruri nu a ajuns; nimic schimbat" FAIL
+[ "$(shasum -a 256 < "$RUN/dsc/$UU")" = "$(legat "shasum -a 256 < $D/$UU" </dev/null)" ] || fin "STOP: fisierul de siruri difera pe MacBook; nimic schimbat" FAIL
+legat "cat > $D/os.dmg" < "$RUN/os.dmg" & CP=$!
+while kill -0 "$CP" 2>/dev/null; do sleep 20; kill -0 "$CP" 2>/dev/null && { Z=$(legat "stat -f %z $D/os.dmg" </dev/null 2>/dev/null); echo "  ${Z:+$((Z*100/MAR))}%"; }; done
+wait "$CP"; RC=$?; CP=""; [ $RC = 0 ] || fin "STOP: transferul s-a intrerupt; nimic schimbat" FAIL
+echo "Instalez, 5-10 minute. Nu opri MacBook-ul si nu-l lasa sa adoarma."
+motor --aplica "$OSHA" "$MAR" "$UU"; P=""
+NS=$(sed -n 's/^SNAPSHOT_NOU=//p' "$R"); PU=$(sed -n 's/^PREBOOT_UUID=//p' "$R"); [ -n "$NS" ] || fin "STOP: lipseste snapshotul nou din raport" FAIL
+printf '%s %s\n' "$NS" "$UU" > "$G/rapoarte/snapshot-S5.txt"
+cat > "$G/rapoarte/REVENIRE-S5.txt" <<X
+MBP91 - inapoi la Cryptex S4 + S25, daca Golden (S5) nu porneste
+Din Recovery (Terminal) sau din Tahoe (in Tahoe pune sudo in fata comenzii 2):
+1. diskutil mount $PU
+2. bash /Volumes/Preboot/GG/revenire.sh
+   Daca pasul 1 arata alta cale decat /Volumes/Preboot, foloseste calea aceea.
+3. Cand ultima linie e GG_S5_REVENIRE=PASS, reporneste in Golden.
+Daca Golden porneste: de pe Mac Pro, GG-S5-Instalare.command --revenire
+X
+cat "$G/rapoarte/REVENIRE-S5.txt"
+fin "Gata. Fotografiaza pasii de mai sus, apoi reporneste MacBook-ul in Golden si ruleaza GG-S5-Dupa.command." PASS

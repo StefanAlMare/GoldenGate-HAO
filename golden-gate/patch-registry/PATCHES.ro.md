@@ -4,6 +4,12 @@
 
 Aplicați patch-ul incremental E2 o singură dată peste arborele verificat R4.1. Cele 168 de commituri private documentează proveniența. Nu se adaugă patch-uri active de platformă.
 
+[MacBookPro9,1 · S26 · investigație încheiată](../build-e/s26-source/README.ro.md) · [Istoric complet](../build-e/s26-source/HISTORY.ro.md) · [69 de patch-uri](../build-e/s26-source/PATCHES.ro.md) · [Compilare și verificare](../build-e/s26-source/BUILD.ro.md) · [Dovezi](../build-e/s26-source/EVIDENCE.json)
+
+S26 are 55 de intervenții HAO, 11 în Cryptex și 3 pe Data. Cele două gărzi Metal G5 și G6 au consumatori diferiți.
+
+**Istoric până la S24**
+
 [MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
 
 [Registrul S24](../build-e/s23-source/REGISTRY.json) leagă 69 de înregistrări de 68 de căi distincte. G5 și G6 au roluri diferite. Cele două propuneri rămân inactive.

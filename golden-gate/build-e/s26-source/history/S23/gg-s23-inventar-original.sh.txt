@@ -1,0 +1,26 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# gg-s23-inventar-original.sh r2 — DOAR CITIRE. Pentru fiecare fișier Apple atins de GG (în afara feliilor HAO):
+# data, mărime, sha256, arhitecturi, semnătură (Apple sau ad hoc), biblioteci GG legate, mărci GG în text.
+export LC_ALL=C
+F="/usr/lib/dyld
+/usr/lib/dss_shim.dylib
+/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer
+/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd
+/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/managedcorespotlightd
+/usr/libexec/symptomsd
+/usr/libexec/avconferenced"
+echo "SISTEM $(/usr/bin/sw_vers -productVersion) $(/usr/bin/sw_vers -buildVersion) $(/bin/hostname -s)"
+echo "$F" | while IFS= read -r p; do
+  [ -n "$p" ] || continue
+  echo "=== $p"
+  if [ ! -e "$p" ]; then echo "LIPSA_LA_CALE"; continue; fi
+  /usr/bin/stat -f 'mtime=%Sm size=%z' -t '%Y-%m-%d %H:%M' "$p"
+  echo "sha256=$(/usr/bin/shasum -a 256 "$p" | /usr/bin/cut -c1-64)"
+  echo "arhitecturi=$(/usr/bin/lipo -archs "$p" 2>/dev/null)"
+  /usr/bin/codesign -dvvv "$p" 2>&1 | /usr/bin/grep -E '^(Identifier|Format|CodeDirectory|Signature|Authority|TeamIdentifier)' | /usr/bin/sed 's/^/  /'
+  echo "  legaturi GG/HAO: $(/usr/bin/otool -L "$p" 2>/dev/null | /usr/bin/grep -iE 'gg|hao' | /usr/bin/awk '{print $1}' | /usr/bin/sort -u | /usr/bin/tr '\n' ' ')"
+  echo "  marci GG in text: $(/usr/bin/strings -a "$p" 2>/dev/null | /usr/bin/grep -ciE 'golden|GG_|gg-|hao')"
+done
+echo GATA

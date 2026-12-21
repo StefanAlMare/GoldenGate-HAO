@@ -1,5 +1,13 @@
 # Build E — cronologia dezvoltării și a dovezilor
 
+[MacBookPro9,1 · S26 · investigație încheiată](s26-source/README.ro.md) · [Istoric complet](s26-source/HISTORY.ro.md) · [69 de patch-uri](s26-source/PATCHES.ro.md) · [Compilare și verificare](s26-source/BUILD.ro.md) · [Dovezi](s26-source/EVIDENCE.json)
+
+**21 decembrie 2026.** S26 pe SATA intern, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. Proprietarul a acceptat starea acestui Mac. Proba finală a trecut 41 de verificări. AMFI a rămas dezactivat.
+
+20–21 decembrie · S25 a restaurat trei servicii Apple. Cryptex S5 a preluat corecțiile Wi-Fi, Spotlight și FaceTime. S26 a adăugat L18 și 959 de seturi AOT. După instalator urmează testul de actualizare la următoarea versiune de macOS.
+
+**Istoric până la S24**
+
 **20.12.2026 · S24.** Proprietarul a acceptat S24 pe un MacBookPro9,1 cu SATA intern. S23 este reperul anterior. După pornire au trecut 17 probe. Separat, 39 de verificări de integritate au trecut, 0 diferențe și 17 intrări Preboot necitite. **AMFI este oprit pe sistemul testat.**
 
 S20 L14 a înregistrat 57/1/0. Echipa a retras 34 r3. S21 L16 cu 38 r5 a obținut 59/0/1. S22 L17 cu 30 r1 a obținut 61/1/1. Cele 13 probe S23 fac parte din cele 20 SATA. S24 r1 s-a oprit înainte de scriere. S24 r2 a restaurat symptomsd semnat de Apple și a eliminat legătura libGGGap.

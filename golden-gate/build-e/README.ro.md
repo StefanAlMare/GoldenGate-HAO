@@ -1,5 +1,11 @@
 # Build E — referința orientată către actualizări
 
+[MacBookPro9,1 · S26 · investigație încheiată](s26-source/README.ro.md) · [Istoric complet](s26-source/HISTORY.ro.md) · [69 de patch-uri](s26-source/PATCHES.ro.md) · [Compilare și verificare](s26-source/BUILD.ro.md) · [Dovezi](s26-source/EVIDENCE.json)
+
+**21 decembrie 2026.** S26 pe SATA intern, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. Proprietarul a acceptat starea acestui Mac. Proba finală a trecut 41 de verificări. AMFI a rămas dezactivat.
+
+**Istoric până la S24**
+
 **20.12.2026 · S24.** Proprietarul a acceptat S24 pe un MacBookPro9,1 cu SATA intern. S23 este reperul anterior. După pornire au trecut 17 probe. Separat, 39 de verificări de integritate au trecut, 0 diferențe și 17 intrări Preboot necitite. **AMFI este oprit pe sistemul testat.**
 
 [MBP9,1 S24 · SATA intern](s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](s23-source/BUILD.ro.md)

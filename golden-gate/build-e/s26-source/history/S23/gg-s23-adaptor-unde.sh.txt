@@ -1,0 +1,23 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# gg-s23-adaptor-unde.sh r2 — DOAR CITIRE, fără sudo. Unde intră adaptorul GG din cache-ul x86_64:
+# redirecționările GG sunt exporturi obișnuite cu offset în afara bibliotecii; plus dependențele de libGGMetalABI.
+export LC_ALL=C
+DI=/usr/bin/dyld_info
+[ -x "$DI" ] || DI=$(/usr/bin/xcrun -f dyld_info 2>/dev/null)
+echo "SISTEM $(/usr/bin/sw_vers -buildVersion) pornit $(/usr/sbin/sysctl -n kern.boottime | /usr/bin/sed 's/.*} //')"
+P='_pthread_key_(create|delete)$|_MTLCreateSystemDefaultDevice$|_MTLCopyAllDevices$|_MTLCopyAllDevicesWithObserver$'
+for img in /usr/lib/libSystem.B.dylib /usr/lib/system/libsystem_pthread.dylib /System/Library/Frameworks/Metal.framework/Versions/A/Metal; do
+  echo "=== $img"
+  "$DI" -arch x86_64 -segments "$img" 2>/dev/null | /usr/bin/grep -E '__TEXT|__LINKEDIT' | /usr/bin/head -2 | /usr/bin/sed 's/^/  seg /'
+  "$DI" -arch x86_64 -exports "$img" 2>/dev/null | /usr/bin/grep -E "$P" | /usr/bin/sed 's/^/  exp /'
+  "$DI" -arch x86_64 -dependents "$img" 2>/dev/null | /usr/bin/grep -iE 'GG|hao' | /usr/bin/sed 's/^/  dep /'
+done
+echo "=== imagini din cache care depind de libGGMetalABI (doar cele 3 de mai sus + adaptorul)"
+"$DI" -arch x86_64 -dependents /usr/lib/hao/libGGMetalABI.dylib 2>&1 | /usr/bin/head -15 | /usr/bin/sed 's/^/  /'
+echo "=== jurnal de la pornire: gărzile (subsystem ro.goldengate.hao)"
+/usr/bin/log show --style compact --start "$(/bin/date -r "$(/usr/sbin/sysctl -n kern.boottime | /usr/bin/awk -F'[ ,]+' '{print $4}')" '+%Y-%m-%d %H:%M:%S')" \
+  --predicate 'subsystem == "ro.goldengate.hao" AND (category == "x86-objc-gap" OR category == "avc-groupguard")' 2>/dev/null \
+  | /usr/bin/tail -n +2 | /usr/bin/awk '{print $4}' | /usr/bin/sort | /usr/bin/uniq -c | /usr/bin/head -10
+echo GATA

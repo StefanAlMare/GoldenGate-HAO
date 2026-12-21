@@ -1,0 +1,82 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# GG-S23 USDZ proba r2 (19.12.2026) — rulează pe MacBook ca utilizator, fără sudo; sistemul nu se atinge.
+# Construiește în ~/Developer/GG-S23 lansatorul lui Preview de două ori: A cu hao-embed neschimbat (martor: trebuie să lege
+# ce leagă lansatorul instalat), B cu 39-GG-HAO-STUB-USD-WORLD r1 (trebuie să lege A minus membrii închiderii USD).
+# Apoi o copie a lui Preview.app în ~/Developer/GG-S23/proba primește pe rând A și B și deschide USDZ, PDF și o imagine,
+# cu HAO_VERBOSE=1. La final copia se scoate din LaunchServices și se mută în ~/Developer/GG-S23/_to_delete.
+# Intrare: directorul în care s-a dezarhivat pachetul (hao-embed-ul se ia din GoldenGate-XCRUN-R1, verificat prin sha).
+set -u
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+P="$1"; W="$HOME/Developer/GG-S23"; SRC="$HOME/Developer/GoldenGate-XCRUN-R1/source"; X="$HOME/Developer/GoldenGate-XCRUN-R1"
+PY=/Applications/Xcode.app/Contents/Developer/usr/bin/python3
+PV=/System/Applications/Preview.app; PVX="$PV/Contents/MacOS/Preview"
+LSR=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+ok(){ echo "OK   $*"; }; ko(){ echo "FAIL $*"; }; inf(){ echo "INFO $*"; }; stop(){ echo "STOP $*"; exit 1; }
+echo "== GG-S23 USDZ proba r2 $(date '+%Y-%m-%d %H:%M:%S')  $(sw_vers -productVersion) $(shasum -a 256 /usr/lib/hao/libhao.dylib | cut -c1-8)"
+[ -x "$PY" ] || stop "lipsește $PY"; [ -x "$X/toolchain/clang" ] || stop "lipsește toolchain-ul $X/toolchain/clang"
+export PATH="$X/bin:$PATH"
+for f in tools/hao-embed tools/hao_macho.py tools/hao_fat.py tools/hao_root.py tools/hao_codesig.py tools/stub_identity_gate.py build/front/stub.o; do [ -f "$SRC/$f" ] || stop "lipsește $SRC/$f"; done
+STUB=""; for s in "$SRC/build-sys/hao-stub" "$SRC/build/hao-stub"; do [ -f "$s" ] && { STUB="$s"; break; }; done; [ -n "$STUB" ] || stop "lipsește hao-stub"
+inf "stub $STUB ($(shasum -a 256 "$STUB" | cut -c1-8)); build $(dirname "$STUB")"
+he=$(shasum -a 256 "$SRC/tools/hao-embed" | cut -c1-16); [ "$he" = 51d375d502ee9895 ] && ok "hao-embed = R3 51d375d5" || stop "hao-embed $he nu e R3 51d375d5: patch-ul 39 e scris pe R3"
+[ -d "$W" ] && { mkdir -p "$W/_to_delete"; mv "$W" "$W.vechi-$(date +%s)" 2>/dev/null; }
+mkdir -p "$W/a/tools" "$W/b/tools" "$W/out" "$W/proba" "$W/log" "$W/_to_delete" || stop "mkdir $W"
+cp -p "$SRC"/tools/*.py "$SRC/tools/hao-embed" "$W/a/tools/" && cp -p "$SRC"/tools/*.py "$SRC/tools/hao-embed" "$W/b/tools/" || stop "copiere tools"
+[ -f "$SRC/tools/hao.entitlements" ] && cp -p "$SRC/tools/hao.entitlements" "$W/a/tools/" && cp -p "$SRC/tools/hao.entitlements" "$W/b/tools/"
+( cd "$W/b" && patch -p1 --fuzz=0 < "$P/39-GG-HAO-STUB-USD-WORLD-r1.patch" ) > "$W/log/patch.log" 2>&1 || { cat "$W/log/patch.log"; stop "patch 39 nu se aplică fără fuzz"; }
+[ "$(shasum -a 256 "$W/b/tools/hao_usd_world.py" | cut -c1-16)" = "$(shasum -a 256 "$P/hao_usd_world.py" | cut -c1-16)" ] && ok "patch 39 aplicat; hao_usd_world.py = cel verificat" || stop "hao_usd_world.py din patch diferă de cel verificat"
+# hao-embed caută ../build relativ la tools; folosim --stub explicit, iar relink ia BUILD = dirname(stub)
+for v in a b; do
+  "$PY" -B "$W/$v/tools/hao-embed" --translate --stub "$STUB" -o "$W/out/Preview-$v" "$PVX" > "$W/log/embed-$v.log" 2>&1
+  grep -E '^(ok|translated)' "$W/log/embed-$v.log" > /dev/null && ok "hao-embed $v: $(grep -E '^(ok|translated)' "$W/log/embed-$v.log" | cut -f4-)" || { tail -5 "$W/log/embed-$v.log"; stop "hao-embed $v a eșuat"; }
+done
+"$PY" -B - "$PVX" "$W/out/Preview-a" "$W/out/Preview-b" "$W/a/tools" <<'EOF' || stop "comparația legăturilor"
+import sys; sys.path.insert(0, sys.argv[4]); import hao_fat
+K = {0xC: "load", 0x80000018: "weak", 0x8000001F: "reexport", 0x20: "lazy", 0x80000023: "upward"}
+def links(p):
+    d = open(p, "rb").read(); x = [s for c, _, s in hao_fat.slices(d) if c == hao_fat.CPU_X86_64][0]
+    arm = [s for c, _, s in hao_fat.slices(d) if c == hao_fat.CPU_ARM64][0]
+    out = []
+    for c, o, z in hao_fat.load_commands(x):
+        if c in K:
+            n = int.from_bytes(x[o + 8:o + 12], "little"); out.append((K[c], x[o + n:o + z].split(b"\0")[0].decode()))
+    return out, arm
+I, ai = links(sys.argv[1]); A, aa = links(sys.argv[2]); B, ab = links(sys.argv[3])
+print("INFO legături: instalat %d, A %d, B %d" % (len(I), len(A), len(B)))
+print(("OK  " if aa == ai and ab == ai else "FAIL") + " felia arm64e identică octet cu octet în A și B")
+print(("OK  " if A == I else "FAIL") + " martor: A leagă exact ce leagă lansatorul instalat")
+if A != I:
+    for e in sorted(set(I) - set(A)): print("     doar instalat:", e)
+    for e in sorted(set(A) - set(I)): print("     doar A:", e)
+gone = [e for e in A if e not in B]; extra = [e for e in B if e not in A]
+print(("OK  " if not extra and [e for e in A if e in B] == B else "FAIL") + " B = A minus %d legături, aceeași ordine" % len(gone))
+for e in gone: print("     scoasă:", e[1])
+EOF
+grep -h 'USD world member' "$W/log/embed-b.log" | head -3
+# --- proba la rulare: copia lui Preview în ~/Developer/GG-S23/proba
+cp -R "$PV" "$W/proba/Preview.app" || stop "copierea Preview.app"
+CP="$W/proba/Preview.app"; CX="$CP/Contents/MacOS/Preview"
+USDZ="$HOME/Desktop/Astronaut.usdz"; [ -f "$USDZ" ] || stop "lipsește $USDZ"
+PDF=$(find /System/Library /Library/Documentation -name '*.pdf' -size +200k 2>/dev/null | head -1); IMG=$(find "/System/Library/Desktop Pictures" -name '*.heic' 2>/dev/null | head -1)
+inf "PDF $PDF"; inf "IMG $IMG"
+run(){  # $1 eticheta, $2 binarul, $3 fișierul, $4 secunde
+  cp -p "$2" "$CX.nou" && mv -f "$CX.nou" "$CX" || { ko "$1: copierea binarului"; return; }
+  local E="$W/log/$1.err"; : > "$E"; local t0=$(date +%s)
+  open -n -a "$CP" --env HAO_VERBOSE=1 --stderr "$E" "$3"; sleep "$4"
+  local pid=$(pgrep -f "^$CX" | head -1)
+  local nb=$(grep -c 'before the decision' "$E"); local na=$(grep -ci 'native copy .* after the decision' "$E"); local nr=$(grep -c 'REFUSED' "$E")
+  local w=$(grep -m1 -o 'USD world: [a-z]*' "$E"); local usdn=$(grep -c 'libusd_ms.dylib was loaded before' "$E")
+  local mem=""; [ -n "$pid" ] && mem=$(ps -o rss=,time= -p "$pid" | awk '{printf "rss %d MB, cpu %s", $1/1024, $2}')
+  echo "PROBA $1: ${w:-USD world: nedecis} | native înainte de decizie $nb (libusd_ms $usdn) | native după $na | refuzuri $nr | viu la ${4}s: $([ -n "$pid" ] && echo DA || echo NU) $mem"
+  grep -m3 'REFUSED' "$E" | cut -c1-300
+  [ -n "$pid" ] && kill "$pid" 2>/dev/null; sleep 3; pgrep -f "^$CX" > /dev/null && pkill -9 -f "^$CX"; sleep 1
+}
+run A-usdz "$W/out/Preview-a" "$USDZ" 40
+run B-usdz "$W/out/Preview-b" "$USDZ" 60
+[ -n "$PDF" ] && { run A-pdf "$W/out/Preview-a" "$PDF" 20; run B-pdf "$W/out/Preview-b" "$PDF" 20; }
+[ -n "$IMG" ] && { run A-img "$W/out/Preview-a" "$IMG" 20; run B-img "$W/out/Preview-b" "$IMG" 20; }
+ls -t "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null | grep -i '^Preview' | head -3 | sed 's/^/INFO raport de cădere recent: /'
+"$LSR" -u "$CP" > /dev/null 2>&1; mv "$W/proba/Preview.app" "$W/_to_delete/Preview-proba-$(date +%s).app" && ok "copia de probă scoasă din LaunchServices și mutată în _to_delete"
+echo "== gata $(date '+%H:%M:%S'); jurnale în $W/log"

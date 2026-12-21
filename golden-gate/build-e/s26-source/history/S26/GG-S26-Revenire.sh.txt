@@ -1,0 +1,65 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-S26-Revenire r1 - inapoi la HAO-ul din S5 (libhao L17 si setul aot S22), intr-un snapshot nou. Instalarea S26 il pune in Preboot/GG/S26.
+#   Golden: prin GG-S26-Instalare.command --revenire, de pe Mac Pro.   Tahoe: sudo bash /Volumes/Preboot/GG/S26/revenire.sh   Recovery: bash /Volumes/Preboot/GG/S26/revenire.sh
+# Copiaza libhao.dylib si usr/lib/hao/aot din snapshotul S5 (<LOCAL-ID>) pe volumul de lucru, verifica fiecare fisier, apoi bless face snapshotul nou.
+# Se poate relua daca a fost intrerupt. Nu atinge Cryptex-ul, EFI, Data, alte fisiere; nu sterge snapshoturi (S26 si S5 raman).
+# Foloseste numai comenzi de baza: in Recovery lipsesc shasum, cmp, readlink, install.
+set -u; trap '' HUP PIPE; export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C; umask 022
+case "$0" in /*) AICI="${0%/*}";; */*) AICI="$PWD/${0%/*}";; *) AICI="$PWD";; esac
+LIVE=""; RM=""; RAD=/; HL=usr/lib/hao
+jos() { umount "$1" 2>/dev/null || diskutil unmount "$1" >/dev/null 2>&1; rmdir "$1" 2>/dev/null; }
+curat() { sync; [ -z "$RM" ] || [ "$RM" = "$RAD" ] || jos "$RM"; [ -z "$LIVE" ] || jos "$LIVE"; RM=""; LIVE=""; }
+stop() { echo "OPRIT: $*"; curat; echo "GG_S26_REVENIRE=FAIL"; exit 1; }
+camp() {  # OBIECT ETICHETA -> valoarea din diskutil info
+  local l; diskutil info "$1" 2>/dev/null | while IFS= read -r l; do case "$l" in *"$2:"*) l="${l#*"$2:"}"; l="${l#"${l%%[! ]*}"}"; echo "${l%"${l##*[! ]}"}"; break;; esac; done; }
+marime() { stat -f %z "$1" 2>/dev/null; }
+nrsnap() { diskutil apfs listSnapshots "$DEV" 2>/dev/null | { n=0; while IFS= read -r l; do case "$l" in *"+-- "*) n=$((n+1));; esac; done; echo $n; }; }
+amprenta() {  # continutul, cu ce unealta exista; marimea se compara oricum
+  if command -v shasum >/dev/null 2>&1; then shasum -a 256 < "$1"; elif command -v openssl >/dev/null 2>&1; then openssl dgst -sha256 < "$1"
+  elif command -v md5 >/dev/null 2>&1; then md5 < "$1"; elif command -v cksum >/dev/null 2>&1; then cksum < "$1"; else echo fara; fi; }
+la_fel() { [ -f "$1" ] && [ -f "$2" ] && [ "$(marime "$1")" = "$(marime "$2")" ] && [ "$(amprenta "$1")" = "$(amprenta "$2")" ]; }
+pune() {  # SURSA TINTA MOD: fisier, root:wheel, ora sursei
+  local t="$2.gg-s26r"; la_fel "$1" "$2" && return 0
+  cat "$1" > "$t" && chown 0:0 "$t" && chmod "$3" "$t" && touch -r "$1" "$t" && la_fel "$1" "$t" || { rm -f "$t"; return 1; }
+  mv -f "$t" "$2" || { rm -f "$t"; return 1; }; }
+nume() { local f; for f in "$1"/*; do [ -e "$f" ] && echo "${f##*/}"; done; }   # fara ls
+acelasi_set() {  # A B: aceleasi nume si acelasi continut
+  local f; [ -d "$1" ] && [ -d "$2" ] && [ "$(nume "$1")" = "$(nume "$2")" ] || return 1
+  for f in "$1"/*; do la_fel "$f" "$2/${f##*/}" || return 1; done; }
+
+[ "$EUID" = 0 ] || { echo "trebuie root: sudo bash $0"; exit 1; }
+for c in diskutil mount_apfs umount mv cat chown chmod touch mkdir rmdir rm stat sync bless; do command -v $c >/dev/null 2>&1 || stop "lipseste comanda $c"; done
+VOL=""; REF=""; RN=""; VSHA=""
+while IFS='=' read -r k v; do case "$k" in VOL) VOL="$v";; REF) REF="$v";; RN) RN="$v";; VSHA) VSHA="$v";; esac; done < "$AICI/date.txt"
+[ -n "$VOL" ] && [ -n "$REF" ] && [ -n "$RN" ] && [ -n "$VSHA" ] || stop "date.txt lipseste sau e incomplet"
+
+echo "1/3 deschid volumul de sistem si snapshotul S5"
+DEV=$(camp "$VOL" "Device Identifier"); [ -n "$DEV" ] || stop "nu gasesc volumul de sistem Golden"
+TMP="${TMPDIR:-/private/tmp}"; [ -d "$TMP" ] || TMP=/tmp; LIVE="${TMP%/}/gg-s26rv.$$"; RM="${TMP%/}/gg-s26rr.$$"
+mkdir "$LIVE" && mount_apfs -o nobrowse "/dev/$DEV" "$LIVE" || stop "volumul de sistem nu se poate monta pentru scriere; nimic schimbat"
+if [ "$(camp / "Snapshot UUID")" = "$REF" ]; then RM="$RAD"
+else mkdir "$RM" && mount_apfs -o rdonly,nobrowse -s "$RN" "/dev/$DEV" "$RM" || stop "snapshotul S5 nu se poate deschide; nimic schimbat"; fi
+[ -f "$RM/$HL/libhao.dylib" ] && [ -d "$RM/$HL/aot" ] || stop "snapshotul S5 nu are HAO-ul asteptat; nimic schimbat"
+if command -v shasum >/dev/null 2>&1; then [ "$(shasum -a 256 < "$RM/$HL/libhao.dylib" | cut -d' ' -f1)" = "$VSHA" ] || stop "libhao din snapshotul S5 nu e L17; nimic schimbat"; fi
+NA=$(nume "$RM/$HL/aot" | { n=0; while read -r x; do n=$((n+1)); done; echo $n; }); echo "    snapshotul S5: libhao L17, $NA fisiere aot"
+
+echo "2/3 HAO-ul din S5 pe volumul de lucru"
+pune "$RM/$HL/libhao.dylib" "$LIVE/$HL/libhao.dylib" 755 || stop "libhao L17 nu s-a putut pune"
+if acelasi_set "$RM/$HL/aot" "$LIVE/$HL/aot"; then echo "    setul aot era deja cel din S5"
+else
+  N="$LIVE/$HL/aot.gg-s26r"; rm -rf "$N"; mkdir "$N" && chown 0:0 "$N" && chmod 755 "$N" || stop "nu pot face $N"
+  for f in "$RM/$HL/aot"/*; do pune "$f" "$N/${f##*/}" 644 || stop "${f##*/} nu s-a putut copia; volumul are inca setul de dinainte"; done
+  acelasi_set "$RM/$HL/aot" "$N" || stop "copia setului S5 nu e identica; volumul are inca setul de dinainte"
+  V="$LIVE/$HL/aot.gg-s26-l18"; rm -rf "$V"
+  { [ ! -d "$LIVE/$HL/aot" ] || mv "$LIVE/$HL/aot" "$V"; } && mv "$N" "$LIVE/$HL/aot" || { [ -d "$LIVE/$HL/aot" ] || [ ! -d "$V" ] || mv "$V" "$LIVE/$HL/aot"; stop "setul S5 nu s-a putut pune"; }   # aot poate lipsi dupa o intrerupere intre mutari
+  rm -rf "$V"; [ ! -e "$V" ] || stop "setul L18 nu s-a putut scoate de pe volumul de lucru"
+fi
+sync; la_fel "$RM/$HL/libhao.dylib" "$LIVE/$HL/libhao.dylib" && acelasi_set "$RM/$HL/aot" "$LIVE/$HL/aot" || stop "volumul de lucru nu are HAO-ul din S5"
+echo "    libhao L17 si cele $NA fisiere aot ca in S5"
+
+echo "3/3 snapshotul nou"
+A=$(nrsnap); bless --folder "$LIVE/System/Library/CoreServices" --bootefi --create-snapshot || stop "bless a esuat; pornirea ramane pe snapshotul de dinainte"
+D=$(nrsnap); [ "$D" = $((A+1)) ] || stop "nu vad snapshotul nou ($A inainte, $D acum); trimite o poza inainte de repornire"
+curat; echo "Gata: HAO-ul din S5 (libhao L17, setul aot S22). Reporneste in Golden."; echo "GG_S26_REVENIRE=PASS"

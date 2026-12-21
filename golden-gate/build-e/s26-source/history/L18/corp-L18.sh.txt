@@ -1,0 +1,154 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+# corp-L18.sh (MBP91 GG-L18-Construire r1): rulează pe MacBook, din fișier, cu intrarea /dev/null. Fără sudo, nimic instalat.
+# Scrie doar în ~/Developer/GG-L18 (șters la sfârșit, în afară de rezultat, adus apoi pe Mac Pro).
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=C
+exec 3>&1
+M="$HOME/Developer/GG-L18"; I="$M/in"; HL=/usr/lib/hao; PV="$M/priv"; PVT="$M/privt"; W="$M/t"; J=6
+caffeinate -ims -w $$ &
+t(){ perl -e 'my $s=shift; my $p=fork; if(!$p){setpgrp(0,0); exec @ARGV or exit 127} $SIG{ALRM}=sub{kill "KILL",-$p; exit 124}; alarm $s; waitpid $p,0; my $r=$?; exit(($r & 127) ? 128+($r & 127) : $r>>8)' "$@"; }
+sig(){ case $1 in 0) echo "rc=0";; 124) echo "TIMEOUT";; 13[0-9]|14[0-9]) echo "semnal $(( $1-128 ))";; *) echo "rc=$1";; esac; }
+PASS=0; FAIL=0; INFO=0
+ok(){ PASS=$((PASS+1)); echo "  PASS  $*"; }; ko(){ FAIL=$((FAIL+1)); echo "  FAIL  $*"; }; inf(){ INFO=$((INFO+1)); echo "  INFO  $*"; }
+lung(){ local lim=$1 desc=$2; shift 2; local s=$(date +%s) m=0; t $lim "$@" < /dev/null & local k=$!
+  while kill -0 $k 2>/dev/null; do sleep 5; local e=$(( $(date +%s)-s )); [ $((e/60)) -gt $m ] && { m=$((e/60)); kill -0 $k 2>/dev/null && echo "  [$(date +%T)] $desc: $m min (limită $((lim/60)) min)" >&3; }; done
+  wait $k; local r=$?; echo "  $desc: $(sig $r) în $(( $(date +%s)-s )) s" >&3; return $r; }
+dig(){ find . -type f ! -path './build*' -print0 | sort -z | xargs -0 shasum -a 256 | shasum -a 256 | cut -c1-64; }
+fin(){ pkill -f "$M/t/" 2>/dev/null; cd "$HOME" && rm -rf "${W:?}" "${M:?}/L17" "${M:?}/A" "${M:?}/B" "${M:?}/in" "${PV:?}" "${PVT:?}"
+  echo; echo "REZULTAT L18: PASS=$PASS FAIL=$FAIL INFO=$INFO"; echo "GG_L18_VERDICT=$([ $FAIL = 0 ] && [ $PASS -gt 0 ] && echo PASS || echo FAIL)"; echo GG_L18_REMOTE_END; exit 0; }
+stop(){ ko "STOP: $1"; fin; }
+mo(){ perl "$I/mo.pl" "$@" < /dev/null; }
+X="$HOME/Developer/GoldenGate-XCRUN-R1"; [ -x "$X/toolchain/clang" ] && CC="$X/toolchain/clang" && export PATH="$X/bin:$PATH" || stop "lipsește toolchain-ul GoldenGate-XCRUN-R1"
+cpv(){ local d=$1 e; mkdir -p "$d" || return 1; for e in "$HL"/*; do [ "${e##*/}" = aot ] && continue; cp -Rp "$e" "$d/" || return 1; done; }
+nou(){ rm -f "$2.nou" && cp "$1" "$2.nou" && mv -f "$2.nou" "$2"; }
+P40=40-GG-HAO-AOT9-NAME-GUESTID-r1.patch; P41=41-GG-HAO-SEL-BOUNDARY-TYPED-r1.patch; P42=42-GG-HAO-VM-TAG-r1.patch
+# arbore: $1 dosarul; despachetează L17 și aplică 40, 41, 42 fără fuzz, cu digestul verificat după fiecare
+arbore(){ local d=$1; rm -rf "$d"; mkdir -p "$d" && tar -xzf "$I/L17.tgz" -C "$d" && cd "$d/hao" || return 1
+  [ "$(dig)" = b7500a0ab5fc02b26ba3263ebdec1cbb26296537bb3a617d2367a527bde47257 ] || { echo "    digestul L17 diferă"; return 1; }
+  [ "$2" = L17 ] && return 0
+  local p h; for p in "$P40=7c7414f3b232fb52cb6bddefbc9468ccde44667dfae2459e022499a738b82d23" "$P41=2e97fa2d15d8a933b4fd93f7595199df55777a2505bafbeba938b977e029f0d6" "$P42=2ee279e04df434e6f2c441f78bfa8c651934d69bff01d03684dcd0199e2d9314"; do
+    h=${p#*=}; p=${p%%=*}
+    patch -p1 --fuzz=0 --dry-run < "$I/$p" > "$M/p.log" 2>&1 && patch -p1 --fuzz=0 --no-backup-if-mismatch < "$I/$p" >> "$M/p.log" 2>&1 || { cat "$M/p.log"; echo "    $p nu se aplică fără fuzz"; return 1; }
+    [ -z "$(find . \( -name '*.rej' -o -name '*.orig' \) ! -path './build*')" ] || { echo "    $p a lăsat .rej/.orig"; return 1; }
+    [ "$(dig)" = "$h" ] || { echo "    digestul după $p diferă de ${h:0:8}"; return 1; }; done; }
+
+echo "=== 0: MacBook-ul și referința instalată (S5)"
+cd "$I" && [ "$(shasum -a 256 -c SHA256SUMS.txt 2>/dev/null | grep -c ': OK$')" = "$(grep -c . SHA256SUMS.txt)" ] && ok "pachetul: $(grep -c . SHA256SUMS.txt) fișiere, toate cu suma corectă" || stop "pachetul de pe MacBook nu are sumele corecte"
+L0=$(shasum -a 256 "$HL/libhao.dylib" | cut -d' ' -f1)
+[ "$L0" = 768b313b10413751c6afe2133660ecd98da6de2e49cfe3f4f3dba4b109d37e91 ] && ok "instalat = libhao L17 768b313b (S5)" || stop "libhao instalat ${L0:0:16} nu e L17 768b313b"
+U0=$(mo uuid "$HL/libhao.dylib"); [ "$U0" = 30222B1A-C560-3742-BDCE-587CB5013922 ] && ok "mo.pl citește L17 instalat: UUID 30222B1A" || stop "mo.pl: UUID ${U0:-?}"
+
+echo "=== 1: L17 refăcut din arborele b7500a0a și comparat cu cel instalat (-j$J)"
+arbore "$M/L17" L17 && ok "arborele L17 = b7500a0a" || stop "arborele L17"
+lung 3600 "compilare libhao L17 (reproducere)" make -j$J CC="$CC" B=build HAO_LIBDIR="$PV" build/libhao.dylib > "$M/make-L17.log" 2>&1 || { grep -m8 error "$M/make-L17.log"; stop "libhao L17 nu se compilează"; }
+R17=$(shasum -a 256 build/libhao.dylib | cut -d' ' -f1)
+[ "$R17" = "$L0" ] && ok "reproducere exactă: libhao compilat acum din b7500a0a = libhao L17 instalat (768b313b): construcția și uneltele sunt aceleași" || ko "libhao L17 recompilat ${R17:0:8} diferă de cel instalat 768b313b"
+cd "$M" && rm -rf "$M/L17"
+
+echo "=== 2: construirea A: L17 + 40 + 41 + 42"
+arbore "$M/A" L18 && ok "arborele A: L17 + 40 (7c7414f3) + 41 (2e97fa2d) + 42 (2ee279e0), fără fuzz" || stop "arborele A"
+A="$M/A/hao"
+[ -z "$(grep -rn -F 'hao_dsc_sel_args(c->x, pc);' src)" ] && [ -z "$(grep -rln 'GG-CORE-OBJC-SEL-BOUNDARY: an arm64e' src)" ] && grep -q 'GG-HAO-SEL-BOUNDARY-TYPED r1' src/dsc.c \
+  && ok "41: ghicitul vechi pe valori (GG-CORE-OBJC-SEL-BOUNDARY r1) nu mai e în sursă; înlocuirea după tip e" || stop "41: au rămas urme ale ghicitului vechi"
+n42=$(grep -rn -E 'MAP_ANON[^,]*, -1, 0\)' src --include='*.c' --include='*.h' | grep -v -E 'src/(interpose|process_identity)\.c' | grep -c .)
+[ "$n42" = 0 ] && [ "$(grep -rl 'hao/vmtag.h' src | grep -c .)" = 13 ] && ok "42: nicio mapare anonimă a HAO fără etichetă (în afară de cele în numele oaspetelui), 13 fișiere includ vmtag.h" || stop "42: $n42 mapări neetichetate"
+lung 3600 "compilare libhao L18 A" make -j$J CC="$CC" B=build HAO_LIBDIR="$PV" build/libhao.dylib > "$M/make-A.log" 2>&1 || { grep -m8 error "$M/make-A.log"; stop "libhao L18 A nu se compilează"; }
+wn(){ grep -oE '[^ ]+\.(c|h):[0-9]+:[0-9]+: warning: .*' "$1" | sort -u; }   # avertismentele, comparate cu L17 refăcut (același compilator)
+wn "$M/make-A.log" > "$M/w-A.txt"; wn "$M/make-L17.log" > "$M/w-L17.txt"; nw=$(grep -c . "$M/w-A.txt"); nn=$(comm -23 "$M/w-A.txt" "$M/w-L17.txt" | grep -c .)
+[ "$nn" = 0 ] && ok "construirea A: niciun avertisment nou față de L17 ($nw, aceleași ca la L17 refăcut)" || ko "construirea A: $nn avertismente noi față de L17: $(comm -23 "$M/w-A.txt" "$M/w-L17.txt" | head -3 | cut -c1-160 | tr '\n' ' ')"
+cp build/libhao.dylib "$M/libhao-A.dylib" || stop "copia A"
+
+echo "=== 3: construirea B, separată (alt dosar, alt arbore despachetat), după A"
+arbore "$M/B" L18 && ok "arborele B = același digest 2ee279e0" || stop "arborele B"
+lung 3600 "compilare libhao L18 B" make -j$J CC="$CC" B=build HAO_LIBDIR="$PV" build/libhao.dylib > "$M/make-B.log" 2>&1 || { grep -m8 error "$M/make-B.log"; stop "libhao L18 B nu se compilează"; }
+cp build/libhao.dylib "$M/libhao-B.dylib" || stop "copia B"; cd "$M" && rm -rf "$M/B"
+SA=$(shasum -a 256 "$M/libhao-A.dylib" | cut -d' ' -f1); SB=$(shasum -a 256 "$M/libhao-B.dylib" | cut -d' ' -f1)
+cmp -s "$M/libhao-A.dylib" "$M/libhao-B.dylib" && ok "A = B octet cu octet: libhao L18 sha256 $SA ($(stat -f %z "$M/libhao-A.dylib") B)" || stop "A (${SA:0:8}) diferă de B (${SB:0:8}): construcția nu e reproductibilă, nu merge mai departe"
+N="$M/libhao-A.dylib"; UN=$(mo uuid "$N")
+
+echo "=== 4: L18 față de L17 instalat"
+[ "$SA" != "$L0" ] && [ -n "$UN" ] && [ "$UN" != "$U0" ] && ok "alt binar și LC_UUID nou ($UN): cache-urile AOT ale L17 devin învechite, S26 le reface" || ko "L18 are același sha256 sau LC_UUID ca L17"
+[ "$(mo deps "$HL/libhao.dylib" | tr '\n' ' ')" = "$(mo deps "$N" | tr '\n' ' ')" ] && ok "aceleași dependențe" || ko "dependențele diferă"
+[ "$(mo undef "$HL/libhao.dylib" | tr '\n' ' ')" = "$(mo undef "$N" | tr '\n' ' ')" ] && ok "aceleași importuri" || ko "importurile diferă: $(diff <(mo undef "$HL/libhao.dylib") <(mo undef "$N") | grep '^[<>]' | head -4 | tr '\n' ' ')"
+ex=$(diff <(mo exports "$HL/libhao.dylib") <(mo exports "$N") | grep '^[<>]' | tr '\n' ' ')
+[ "$ex" = "> _hao_dsc_sels_untyped " ] && ok "exporturile: aceleași, plus contorul nou _hao_dsc_sels_untyped (41)" || ko "exporturile diferă altfel: $ex"
+for s in 'kept untyped' 'the register is no SEL by type'; do [ "$(mo count "$s" "$N")" -ge 1 ] || ko "lipsește din L18 mesajul [$s]"; done
+[ "$(mo count __hao_aot_trial "$N")" = 0 ] && ok "L18 de livrat nu are fixarea de test (__hao_aot_trial)" || ko "L18 conține elemente ale construcției de test"
+{ echo "GG_L18_LIBHAO_SHA256=$SA"; echo "GG_L18_LIBHAO_SIZE=$(stat -f %z "$N")"; echo "GG_L18_LIBHAO_UUID=$UN"
+  echo "GG_L18_TREE=L17 b7500a0a + 40 ae0964d4 + 41 1af38473 + 42 34f9fd1b = 2ee279e0"; echo "GG_L18_L17_REPRODUS=$([ "$R17" = "$L0" ] && echo da || echo "nu (${R17:0:8})")"
+  echo "GG_L18_DUBLU=A=B ($SA)"; echo "GG_L18_IDENTITY=libhao_identity instalat, neschimbat"; } > "$M/L18-candidat.txt"
+
+echo "=== 5: lansatoare de probă (deschis: hao-o; de test: hao-t, TEST_SWITCHES, nu se livrează)"
+cd "$A" && cpv "$PV" && nou "$N" "$PV/libhao.dylib" && chmod -R go-w "$PV" || stop "oglinda priv"
+rm -f build/hao; lung 1200 "compilare hao-o" make CC="$CC" B=build HAO_LIBDIR="$PV" FRONT_LD="-Wl,-rpath,$PV" build/hao > "$M/make-ho.log" 2>&1 && cp build/hao "$M/hao-o" || stop "hao-o"
+lung 3600 "compilare libhao L18 de test (TEST_SWITCHES)" make -j$J CC="$CC" B=build-t TEST_SWITCHES=1 HAO_LIBDIR="$PVT" build-t/libhao.dylib > "$M/make-t.log" 2>&1 \
+  && cpv "$PVT" && nou build-t/libhao.dylib "$PVT/libhao.dylib" && chmod -R go-w "$PVT" \
+  && lung 1200 "compilare hao-t" make CC="$CC" B=build-t TEST_SWITCHES=1 HAO_LIBDIR="$PVT" FRONT_LD="-Wl,-rpath,$PVT" build-t/hao > "$M/make-ht.log" 2>&1 && cp build-t/hao "$M/hao-t" || stop "construcția de test"
+HO="$M/hao-o"; HT="$M/hao-t"; H17=/usr/libexec/hao
+rm -rf "$W"; mkdir -m 700 "$W" && cd "$W" || stop "nu pot crea $W"
+
+echo "=== 6: testul gazdă dscselhoist (41)"
+"$CC" -arch x86_64 -O1 -g -Wall -Wextra -Wno-unused-parameter -I"$A/include" "$A/tests/host/dscselhoist.c" -L"$A/build" -lhao -Wl,-rpath,"$A/build" -lobjc -o dsh > dsh.log 2>&1 && codesign -s - -f dsh >> dsh.log 2>&1 || { tail -5 dsh.log; ko "dscselhoist nu se compilează"; }
+[ -x dsh ] && { t 60 ./dsh < /dev/null > dsh.out 2>&1; r=$?; grep -q 'typed selector arguments (ISS-063 tagged NSNumber kept)' dsh.out && grep -q '^dscselhoist: PASS' dsh.out && [ $r = 0 ] \
+  && ok "dscselhoist: $(grep '^dscselhoist: PASS' dsh.out | cut -c1-60), cu cazul ISS-063" || { ko "dscselhoist: $(sig $r)"; tail -4 dsh.out; }; }
+
+echo "=== 7: proba L18g (ISS-063): NSNumber 32960760 printr-o funcție nativă identitate"
+t 60 "$H17" "$I/drv9" < /dev/null > g17.out 2>&1; t 60 "$HO" "$I/drv9" < /dev/null > g18.out 2>&1; r=$?
+grep -q 'v=32960760 .* SCHIMBAT' g17.out && ok "martor L17 instalat: 32960760 iese SCHIMBAT în „_invalidatePath” (defectul e prezent pe acest MacBook)" || inf "martorul L17 nu arată defectul: $(grep -m1 '@CAZ v=32960760' g17.out | cut -c1-160)"
+[ $r = 0 ] && [ "$(grep -c '^@CAZ v=.* neschimbat' g18.out)" = 3 ] && grep -q '^@CAZ intreg 0x1234 -> 0x1234' g18.out && ! grep -q SCHIMBAT g18.out \
+  && ok "L18: cele 3 NSNumber și întregul trec neschimbate (32960760 rămâne 0x1f6f0f837)" || { ko "L18g: $(sig $r)"; grep '^@CAZ' g18.out | cut -c1-160; }
+
+echo "=== 8: codul logd_reporter pe fișierele de statistică ale MacBook-ului, în 6 moduri, cu L18"
+F=(); for f in /var/db/diagnostics/logdata.statistics.*.jsonl; do [ -r "$f" ] && F[${#F[@]}]=$f; done
+if [ ${#F[@]} = 0 ]; then ko "fișierele de statistică nu se pot citi"; else
+  for m in linii principal coada xpc coada-interp xpc-interp; do
+    case $m in (linii) p=drv;; (*) p=drv3;; esac; unset GG_FEL HAO_INTERP; export GG_RUNDE=4
+    case $m in (coada*) export GG_FEL=coada;; (xpc*) export GG_FEL=xpc;; esac; case $m in (*-interp) export HAO_INTERP=1;; esac
+    t 300 "$HO" "$I/$p" "$I/lrb.bundle" "${F[@]}" > "lr-$m.out" 2>&1 < /dev/null; r=$?
+    [ $r = 0 ] && ! grep -q 'host fault' "lr-$m.out" && ok "logd_reporter $m: rc=0, fără cădere ($(grep -c . "lr-$m.out") linii)" || { ko "logd_reporter $m: $(sig $r)"; grep -m2 'host fault' "lr-$m.out" | cut -c1-200; }
+  done; unset GG_FEL HAO_INTERP GG_RUNDE; fi
+
+echo "=== 9: etichetele memoriei HAO (42), cu vmmap pe un proces oaspete"
+vt(){ local h=$1 o=$2; "$h" "$I/gg-dorm" > "$o.out" 2>&1 < /dev/null & local k=$!; local i=0; while [ $i -lt 20 ] && ! grep -q 'GG-DORM gata' "$o.out" 2>/dev/null; do sleep 1; i=$((i+1)); done
+  t 60 vmmap "$k" > "$o.vm" 2>&1 < /dev/null; kill $k 2>/dev/null; wait $k 2>/dev/null; }
+vt "$H17" v17; vt "$HO" v18
+# etichetele 240–244: macOS 26 le scrie „Memory Tag 24x”, macOS 27 „App-Specific Tag 1..5” (240 = VM_MEMORY_APPLICATION_SPECIFIC_1; văzut cu martorul nativ, proba P9)
+ET='^(Memory Tag 24[0-4]|App-Specific Tag [1-5]) '
+n18=$(grep -oE "$ET" v18.vm | sort -u | grep -c .); n17=$(grep -cE "$ET" v17.vm)
+[ "$n18" -ge 3 ] && [ "$n17" = 0 ] && ok "L18: memoria HAO apare sub $n18 etichete ($(grep -oE "$ET" v18.vm | sort -u | sed -E 's/^(Memory|App-Specific) Tag //' | tr '\n' ' ')); L17: niciuna" || { ko "etichete: L18 $n18, L17 $n17"; grep -m3 -E 'Tag|vmmap' v18.vm | cut -c1-160; }
+grep -A60 -E "^REGION TYPE +VIRTUAL" v18.vm | grep -E "$ET" | sed 's/^/    /' | cut -c1-150
+
+echo "=== 10: autotestul 13c extins (GG-L18-nume): numele .aot și .aot9 pentru două programe cu același LC_UUID"
+EU=$(cat "$I/burst-chain.exp"); cp "$I/uu-a.arm64e" "$I/uu-b.arm64e" . && chmod +x uu-*
+gid(){ perl -e 'open(my $F,"<",$ARGV[0]) or exit 1; binmode $F; read($F,my $m,4); my $o=0; if($m eq "\xcf\xfa\xed\xfe"){ seek($F,552,0); read($F,my $q,8); $o=unpack("Q<",$q) }
+  seek($F,$o,0); read($F,my $h,144); exit 1 unless substr($h,0,7) eq "HAOAOT2"; printf("%016x\n", unpack("Q<",substr($h,56,8)))' "$1" < /dev/null 2>/dev/null; }
+g(){ local d=$1 m=$2; shift 2; mkdir -p -m 700 $d; for p in "$@"; do t 120 "$HT" --aot $m --cache "$W/$d" "$W/uu-$p.arm64e" < /dev/null >> $d.log 2>&1 || echo "gen $p rc=$?" >> $d.log; done; }
+g ref "" a; A1=$(gid $(ls ref/*.aot)); mkdir -m 700 refb; t 120 "$HT" --aot --cache "$W/refb" "$W/uu-b.arm64e" < /dev/null >> ref.log 2>&1; B1=$(gid $(ls refb/*.aot)); U=$(basename ref/*.aot .aot)
+if [ -n "$A1" ] && [ -n "$B1" ] && [ "$A1" != "$B1" ] && [ -f refb/$U.aot ]; then ok "fixture: același LC_UUID $U, guest_id a=$A1, b=$B1"
+  bun(){ local d=$1 x=$2 y=$3 e=$4; [ "$(gid $d/$U.$e)" = $x ] && [ "$(gid $d/$U-$y.$e)" = $y ] && [ $(ls $d | grep -c "\.$e\$") = 2 ]; }
+  g n1 "" a b; g n1 --mapped-input a b; bun n1 $A1 $B1 aot && bun n1 $A1 $B1 aot9.unsigned && ok "a apoi b: fiecare program are .aot și .aot9 cu același nume" || ko "a,b: $(ls n1 | tr '\n' ' ')"
+  g n2 "" a b; g n2 --mapped-input b a; bun n2 $A1 $B1 aot && bun n2 $A1 $B1 aot9.unsigned && ok "mapatele în ordine inversă: numele urmează .aot-ul" || ko "invers: $(ls n2 | tr '\n' ' ')"
+  g n3 "" b a; g n3 --mapped-input a b; bun n3 $B1 $A1 aot && bun n3 $B1 $A1 aot9.unsigned && ok ".aot în ordine inversă: numele se inversează împreună" || ko "b,a: $(ls n3 | tr '\n' ' ')"
+  g n4 --mapped-input a b; bun n4 $A1 $B1 aot9.unsigned && ok "doar mapate, fără .aot: ambele păstrate" || ko "doar mapate: $(ls n4 | tr '\n' ' ')"
+  g n1 "" b a; g n1 --mapped-input b a; bun n1 $A1 $B1 aot && bun n1 $A1 $B1 aot9.unsigned && ok "a doua generare peste aceleași cache-uri: nimic în plus" || ko "a doua generare: $(ls n1 | tr '\n' ' ')"
+  k=0; for i in 1 2 3 4 5 6 7 8 9 10; do d=p$i; mkdir -m 700 $d; kk=""; for p in a b; do t 120 "$HT" --aot --mapped-input --cache "$W/$d" "$W/uu-$p.arm64e" < /dev/null > $d-$p.log 2>&1 & kk="$kk $!"; done; wait $kk   # doar cele două generări: caffeinate -w $$ e tot copil al corpului
+    { bun $d $A1 $B1 aot9.unsigned || bun $d $B1 $A1 aot9.unsigned; } && k=$((k+1)); done
+  [ $k = 10 ] && ok "mapate în paralel: 10 din 10 runde păstrează ambele" || ko "în paralel: $k din 10"
+  PY=""; for c in /Library/Developer/CommandLineTools/usr/bin/python3 /Applications/Xcode.app/Contents/Developer/usr/bin/python3; do [ -x "$c" ] && { PY=$c; break; }; done
+  if [ -n "$PY" ]; then
+    for u in n1/*.unsigned; do "$PY" -I "$A/tools/hao-aot-mapped" "$u" >> sgn.log 2>&1 || echo "semnare $u" >> sgn.log; done
+    [ $(ls n1/*.aot9.sha256 2>/dev/null | wc -l) = 2 ] && ok "semnate ad hoc cu tools/hao-aot-mapped, câte o amprentă pentru fiecare nume" || { ko "semnarea"; tail -3 sgn.log; }
+    lan(){ perl -e 'open(my $O,">",$ARGV[2]) or exit 1; binmode $O; print {$O} pack("H*",$ARGV[0]); open(my $F,"<",$ARGV[1]) or exit 1; binmode $F; local $/; my $d=<$F>; print {$O} $d' $U "$1" "pins-$2" \
+      && "$CC" -arch x86_64 "$A/src/front/cli.c" -I"$A/include" -L"$A/build-t" -L"$PVT" -lhao -lhao_identity -Wl,-sectcreate,__TEXT,__hao_aot_trial,"$W/pins-$2" -Wl,-rpath,"$PVT" -o "run-$2" > "lan-$2.log" 2>&1 \
+      && codesign -s - -f --entitlements "$A/tools/hao.entitlements" "run-$2" >> "lan-$2.log" 2>&1; }
+    ru(){ t 120 env HAO_CACHE="$W/$3" HAO_VERBOSE=1 HAO_AOT_MAPPED=1 "./$1" --stats "$W/uu-$2.arm64e" < /dev/null > $4.out 2> $4.err; echo $? > $4.rc; }
+    bine(){ [ "$(cat $1.rc)" = 0 ] && [ "$(head -1 $1.out)" = "$EU" ]; }; map(){ grep -c 'mapped AOT text loaded' $1.err; }
+    lan n1/$U.aot9.sha256 a && lan n1/$U-$B1.aot9.sha256 b || { ko "lansatoarele de test"; tail -3 lan-a.log; }
+    for p in a b; do ru run-$p $p n1 r$p; bine r$p && [ "$(map r$p)" = 1 ] && ok "uu-$p rulează din .aot9-ul lui (VoiceOver Utility și copia lui au fiecare cache-ul propriu), ieșirea = oracolul" || ko "uu-$p: rc $(cat r$p.rc), mapat $(map r$p)"; done
+    grep -q 'guest load commands differ' ra.err rb.err && ko "mai apare «guest load commands differ»" || ok "fără «guest load commands differ»"
+    ru run-a b n1 x1; bine x1 && [ "$(map x1)" = 0 ] && ok "negativ: amprenta altui program nu admite .aot9-ul, programul merge pe .aot" || ko "negativ, amprenta altuia: mapat $(map x1)"
+    t 120 env HAO_CACHE="$W/n1" HAO_VERBOSE=1 HAO_AOT_MAPPED=1 "$HO" --stats "$W/uu-b.arm64e" < /dev/null > x4.out 2> x4.err; echo $? > x4.rc
+    bine x4 && [ "$(map x4)" = 0 ] && ok "L18 de livrat nu admite .aot9 din afara /usr/lib/hao/aot" || ko "L18 de livrat: mapat $(map x4)"
+  else inf "python3 al uneltelor de linie de comandă lipsește: semnarea și rularea din .aot9 rămân pentru Dupa (cache-urile reale)"; fi
+else ko "fixture: $U a=$A1 b=$B1"; tail -3 ref.log; fi
+fin

@@ -4,6 +4,12 @@
 
 Installer își păstrează identificatorii `GG-INST-ISS-`. Urmăriți 027, 042, 107, 118, 121, 123 și 125–132 în registrul indicat. Numerotarea principală rămâne neschimbată.
 
+[MacBookPro9,1 · S26 · investigație încheiată](../build-e/s26-source/README.ro.md) · [Istoric complet](../build-e/s26-source/HISTORY.ro.md) · [69 de patch-uri](../build-e/s26-source/PATCHES.ro.md) · [Compilare și verificare](../build-e/s26-source/BUILD.ro.md) · [Dovezi](../build-e/s26-source/EVIDENCE.json)
+
+Platforma MBP9,1 are 88 de fișe, inclusiv 086 și 087. Investigația s-a încheiat cu limite acceptate. 085 s-a închis ca limită, cu AMFI oprit. Fișele comune GG-ISSUE și cele Installer au alte domenii.
+
+**Istoric până la S24**
+
 [MBP9,1 S24 · SATA intern](../build-e/s23-source/README.ro.md) · [Compilare, integrare, verificare și revenire](../build-e/s23-source/BUILD.ro.md)
 
 **20.12.2026.** [Modificări pentru MBP9,1](../build-e/s23-source/README.ro.md#issues) · 86 de probleme locale. Proprietarul a închis ISS-066 după propria schimbare EFI. Nu există recitire EFI independentă. ISS-085 rămâne deschis. Registrul comun are 87 de intrări și 34 de rezolvări delimitate.

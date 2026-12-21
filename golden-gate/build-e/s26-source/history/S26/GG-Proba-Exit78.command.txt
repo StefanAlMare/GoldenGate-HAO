@@ -1,0 +1,117 @@
+# HISTORICAL SOURCE ONLY / SURSĂ ISTORICĂ. No execution or device access.
+exit 64
+#!/bin/bash
+# MBP91 GG-Proba-Exit78 r1 - doar citire, fără sudo, nimic scris pe MacBook. Pe Mac Pro, cu MacBook-ul pornit din Golden (S26). ~1-2 min.
+#   (1) ieșirile anormale launchd de la pornire, pe serviciu; displaypolicyd pe minut, CPU, mesajele dinainte de exit, arhitectura (arm64e sub HAO sau x86_64)
+#   (2) existența exactă a fișierelor patch-urilor DATA: GG-DATA-NTFS-DA-GUARD r3 și GG-DATA-FAT-KEXT-MOUNT r1 (căile din chitanța arhivată)
+#   (3) comparația cu jurnalele vechi ale MacBook-ului de pe external workspace (10, 13, 15 dec.)
+# Raport: L18/inchidere/Exit78-<ora>.txt. Linia finală: GG_PROBA_EXIT78=CITIT.
+set -u
+B="${MBP91_WORK}"; I="$B/L18/inchidere"; PY=/opt/local/bin/python3.14; [ -x "$PY" ] || PY=/usr/bin/python3
+T="${1:-<USER>@<TARGET>}"; case "$T" in --proba-locala) ;; -*) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 2;; *@*) ;; *) T="<USER>@$T";; esac
+[ -d "$I" ] || { echo "STOP: lipsește $I"; exit 1; }
+S=$(date +%Y%m%d-%H%M%S); OUT="$I/Exit78-$S.txt"; RAW="$I/Exit78-$S.brut.txt"
+citire=$(cat <<'REMOTE'
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=en_US.UTF-8
+k(){ printf '@%s %s\n' "$1" "$2"; }
+t(){ perl -e 'my $s=shift; my $p=fork; if(!$p){setpgrp(0,0); exec @ARGV or exit 127} $SIG{ALRM}=sub{kill "KILL",-$p; exit 124}; alarm $s; waitpid $p,0; my $r=$?; exit(($r&127)?128+($r&127):$r>>8)' "$@"; }
+echo '1/5 pornirea și CPU' >&2
+BT=$(sysctl -n kern.boottime | sed -E 's/^[{] sec = ([0-9]+),.*/\1/'); k BOOT "$BT"; k ACUM "$(date +%s)"; BTS=$(date -r "$BT" '+%Y-%m-%d %H:%M:%S'); k BOOTTXT "$BTS"
+k SNAP "$(diskutil info / 2>/dev/null | awk -F': *' '/Snapshot UUID/{print $2; exit}')"
+ps -axo pid=,ppid=,%cpu=,time=,etime=,comm= | awk '$1==1 || /displaypolicyd|mediaanalysisd|prngseedd|xpcproxy/' | sed 's/^/@PS /'
+k LOADAVG "$(sysctl -n vm.loadavg)"
+echo '2/5 binarele și serviciile' >&2
+for x in system/com.apple.displaypolicyd gui/$(id -u)/com.apple.mediaanalysisd system/com.apple.prngseedd; do
+  t 15 launchctl print "$x" 2>&1 | grep -E '^\s*(program|path|state|runs|last exit code|last terminating signal|job state|spawn type|properties) =' | sed "s#^#@LC $x #"; done
+for x in system/com.apple.displaypolicyd gui/$(id -u)/com.apple.mediaanalysisd system/com.apple.prngseedd; do
+  p=$(launchctl print "$x" 2>/dev/null | awk -F' = ' '/^\s*program = /{print $2; exit}'); [ -z "$p" ] && p=$(launchctl print "$x" 2>/dev/null | awk '/arguments = \{/{getline; gsub(/^[ \t]+/,""); print; exit}')
+  [ -n "$p" ] && k BIN "${x##*/} $p | archs=$(lipo -archs "$p" 2>/dev/null) | $(shasum -a 256 "$p" 2>/dev/null | cut -c1-16) | $(codesign -dv "$p" 2>&1 | grep -m1 -E '^Identifier|TeamIdentifier' | tr -d '\n')"
+done
+k HWARCH "$(uname -m)"
+echo '3/5 jurnalul launchd de la pornire (limită 60 s)' >&2
+t 60 /usr/bin/log show --start "$BTS" --style compact --predicate 'process == "launchd" AND (eventMessage CONTAINS "exited due to" OR eventMessage CONTAINS "exited abnormally" OR eventMessage CONTAINS "crashed")' 2>/dev/null | grep -E '^[0-9]{4}-' | cut -c1-260 | sed 's/^/@EX /'; k EXRC "${PIPESTATUS[0]}"
+echo '4/5 mesajele displaypolicyd și mediaanalysisd, ultimele 15 min (limită 40 s)' >&2
+t 40 /usr/bin/log show --last 15m --style compact --info --predicate 'process == "displaypolicyd" OR process == "mediaanalysisd" OR (process == "launchd" AND (eventMessage CONTAINS "displaypolicyd" OR eventMessage CONTAINS "mediaanalysisd")) OR (process == "xpcproxy" AND (eventMessage CONTAINS "displaypolicyd" OR eventMessage CONTAINS "mediaanalysisd"))' 2>/dev/null | grep -E '^[0-9]{4}-' | cut -c1-300 | tail -400 | sed 's/^/@MSG /'; k MSGRC "${PIPESTATUS[0]}"
+echo '5/5 fișierele patch-urilor DATA (NTFS, FAT)' >&2
+for f in "/Library/Application Support/GoldenGate/gg-ntfsd" /Library/LaunchDaemons/com.goldengate.ntfsd.plist /Library/Filesystems/ggntfs.fs \
+         /Library/Preferences/FeatureFlags/Domain/FSKit.plist /Library/Preferences/FeatureFlags/Domain/DiskArbitration.plist \
+         /Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist /private/etc/fstab /private/var/log/goldengate-ntfsd.log; do
+  if [ -e "$f" ]; then k FIS "$(shasum -a 256 "$f" 2>/dev/null | cut -d' ' -f1 || echo dosar) $(stat -f '%Su:%Sg %Lp %z' "$f") $f"; else k FIS "absent $f"; fi; done
+ls -la "/Library/Application Support/GoldenGate" /Library/Filesystems 2>&1 | sed 's/^/@LS /'
+find /Library /usr/local /opt -maxdepth 4 \( -iname '*ntfs-3g*' -o -iname '*goldengate*' -o -iname 'gg-*' -o -iname 'ggntfs*' \) -print 2>/dev/null | head -40 | sed 's/^/@GASIT /'
+t 15 launchctl print system/com.goldengate.ntfsd 2>&1 | grep -E '^\s*(state|program|pid|runs|last exit code) =|Could not find' | sed 's/^/@NTFSD /'
+k SFARSIT da
+REMOTE
+)
+analiza=$(cat <<'PYEOF'
+import re, sys, os, collections, datetime as D
+raw = open(sys.argv[1], encoding='utf-8', errors='replace').read().split('\n'); OLD = sys.argv[2:]
+g = collections.defaultdict(list)
+for l in raw:
+    m = re.match(r'@([A-Z0-9]+) ?(.*)', l)
+    if m: g[m[1]].append(m[2])
+one = lambda k: (g[k] or [''])[0]
+if one('SFARSIT') != 'da': print('ATENȚIE  citirea s-a oprit înainte de final')
+bt, ac = int(one('BOOT') or 0), int(one('ACUM') or 0); mins = max(1, (ac - bt) // 60)
+print(f"INFO  pornit la {one('BOOTTXT')}, de {mins} min; snapshot {one('SNAP')[:8]}; hardware {one('HWARCH')}; load {one('LOADAVG')}")
+rx = re.compile(r'^(\S+ \S+) .*?\[((?:system|gui/\d+|user/\d+|pid/\d+)/)?([^ \[\]]+?)(?:\.[0-9A-F]{8}-[0-9A-F-]{27})?(?: \[\d+\])?:\] (.*)$')
+def parse(lines):
+    c = collections.Counter(); ts = collections.defaultdict(list); why = collections.defaultdict(collections.Counter)
+    for l in lines:
+        m = rx.match(l)
+        if not m or 'exited' not in m[4] and 'crashed' not in m[4]: continue
+        if m[4].startswith('xpcproxy exited'): continue   # dublura liniei „exited due to”
+        s = m[3]; c[s] += 1; ts[s].append(m[1]); w = re.search(r'exit\(\d+\)|signal: \w+|SIG\w+|crashed', m[4]); why[s][w[0] if w else m[4][:40]] += 1
+    return c, ts, why
+c, ts, why = parse(g['EX'])
+print(f"== (1) ieșiri anormale launchd de la pornire (jurnal cod {one('EXRC')}): {sum(c.values())} în total, {len(c)} servicii")
+for s, n in c.most_common(25): print(f"  {n:6d}  {n/mins:6.2f}/min  {s}  [{', '.join(f'{k} ×{v}' for k, v in why[s].most_common(3))}]")
+def rate(tl):
+    p = sorted(D.datetime.strptime(x[:19], '%Y-%m-%d %H:%M:%S') for x in tl)
+    if len(p) < 2: return ''
+    gaps = sorted((b - a).total_seconds() for a, b in zip(p, p[1:])); return f"interval median {gaps[len(gaps)//2]:.0f} s, min {gaps[0]:.0f} s, max {gaps[-1]:.0f} s; primul {p[0]:%H:%M:%S}, ultimul {p[-1]:%H:%M:%S}"
+for s in ('com.apple.displaypolicyd', 'com.apple.mediaanalysisd', 'com.apple.prngseedd'):
+    if c[s]: print(f"INFO  {s}: {c[s]} ieșiri = {c[s]/mins:.2f}/min; {rate(ts[s])}")
+print('== procese și CPU (ps: pid ppid %cpu timp-CPU vechime comandă)')
+for l in g['PS']: print('  ' + l)
+print('== binarele (arm64e singur = rulează sub HAO pe Ivy Bridge; x86_64 = nativ)')
+for l in g['BIN']: print('  ' + l)
+for l in g['LC']: print('  launchctl ' + l)
+print(f"== mesajele din ultimele 15 min (jurnal cod {one('MSGRC')}, {len(g['MSG'])} rânduri; ultimele 40)")
+dp = [l for l in g['MSG'] if 'displaypolicyd' in l]
+for l in dp[-40:]: print('  ' + l[:260])
+med = [l for l in g['MSG'] if 'mediaanalysisd' in l]
+print(f'INFO  mediaanalysisd: {len(med)} rânduri; ultimele 12:')
+for l in med[-12:]: print('  ' + l[:260])
+print('== (2) fișierele patch-urilor DATA pe MacBook')
+EXP = {'/Library/Preferences/FeatureFlags/Domain/FSKit.plist': 'b7dc0af3', '/Library/Preferences/FeatureFlags/Domain/DiskArbitration.plist': '1f75b871',
+       '/Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist': '10c4befe', '/private/etc/fstab': '05ee7704',
+       '/Library/Application Support/GoldenGate/gg-ntfsd': '0b757c22', '/Library/LaunchDaemons/com.goldengate.ntfsd.plist': '3be3209a'}
+for l in g['FIS']:
+    h, _, rest = l.partition(' '); path = rest.split(' ', 3)[-1] if h != 'absent' else rest; e = EXP.get(path)
+    st = 'ABSENT' if h == 'absent' else ('= chitanța' if e and h.startswith(e) else (f'DIFERĂ de chitanță ({e})' if e else 'există'))
+    print(f'  {st:28s} {h[:16]}  {rest}')
+for l in g['LS'] + g['GASIT'] + g['NTFSD']: print('  ' + l)
+print('== (3) jurnalele vechi ale MacBook-ului, de pe external workspace (aceeași mașină, alte etape)')
+for f in OLD:
+    try: L = open(f, encoding='utf-8', errors='replace').read().split('\n')
+    except OSError: print('  lipsă ' + f); continue
+    c2, ts2, _ = parse(L); st = [x[:19] for x in L if re.match(r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d', x)]
+    span = 1
+    if len(st) > 1:
+        try: span = max(1, (D.datetime.strptime(st[-1], '%Y-%m-%d %H:%M:%S') - D.datetime.strptime(st[0], '%Y-%m-%d %H:%M:%S')).total_seconds() / 60)
+        except ValueError: pass
+    print(f"  {os.path.relpath(f, sys.argv[1].rsplit('/L18/', 1)[0])}: {span:.0f} min de jurnal; " + ', '.join(f"{s.split('.')[-1]} {c2[s]} ({c2[s]/span:.2f}/min)" for s in ('com.apple.displaypolicyd', 'com.apple.mediaanalysisd', 'com.apple.prngseedd')))
+print('NOTĂ  jurnalul Tahoe de pe Mac Pro nu e același hardware (MacPro, alt GPU și alt firmware), deci nu e o comparație directă; reperul corect sunt jurnalele vechi ale MacBook-ului de mai sus.')
+print('GG_PROBA_EXIT78=CITIT')
+PYEOF
+)
+E="$B/USB-GG-MBP91/GG-MBP91-DE-LUAT-20261216-1046/GG-ETAPA2"
+OLD=("$E/jurnal/s2-20261210-003155/keep/jurnal-inainte.txt" "$E/rapoarte/Sonda14-20261213-025039/mb/wA.txt" "$E/rapoarte/ISS070-Citire-20261215-025641/f1-toate.txt")
+echo "GG_PROBA_EXIT78 r1 start $(date '+%F %T')" | tee "$OUT"
+if [ "$T" = <USER>@--proba-locala ] || [ "${1:-}" = --proba-locala ]; then /bin/bash -s <<< "$citire" > "$RAW"; rc=$?
+else echo "Parola MacBook-ului (o singură dată), apoi ~1-2 min:"
+  perl -e 'alarm 300; exec @ARGV' ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o StrictHostKeyChecking=yes "$T" '/bin/bash -s' <<< "$citire" > "$RAW"; rc=$?; fi
+grep -q '^@BOOT ' "$RAW" || { echo "STOP: conectarea la $T nu a reușit (cod $rc)" | tee -a "$OUT"; exit 1; }
+"$PY" -I -c "$analiza" "$RAW" "${OLD[@]}" 2>&1 | tee -a "$OUT"
+echo "Raport: $OUT"

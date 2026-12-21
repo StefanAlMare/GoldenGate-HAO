@@ -4,6 +4,12 @@
 
 VM only. Separate OpenCore and a restart were required. Device cleanup failed two simulated safety checks.
 
+[MacBookPro9,1 · S26 · investigation complete](build-e/s26-source/README.md) · [Full history](build-e/s26-source/HISTORY.md) · [69 patches](build-e/s26-source/PATCHES.md) · [Build and verify](build-e/s26-source/BUILD.md) · [Evidence](build-e/s26-source/EVIDENCE.json)
+
+The 37 patches reconstruct the exact L18 source tree. Binary reproduction on another Mac and a complete S5 image build depend on the inputs listed in the guide.
+
+**History through S24**
+
 [MBP9,1 S24 · internal SATA](build-e/s23-source/README.md) · [Build, integration, verification and recovery](build-e/s23-source/BUILD.md)
 
 S24 · L17 source replay succeeded. The x86_64 Wi-Fi helper matches byte for byte. SDK 26.5 cannot build all of L17 and the local r5k binary differs from the reported one.
