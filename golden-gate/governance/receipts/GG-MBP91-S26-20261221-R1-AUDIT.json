@@ -91,10 +91,97 @@
     "DELETE_CANDIDATE": []
   },
   "visual_publication": {
-    "status": "PENDING_OWNER_APPROVAL",
-    "scope": "Technical README previews only. Protected homepages remain unchanged."
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "PUBLISHED_VERIFIED",
+    "base_commit": "dc9d314fb4d881fd9e014855d225d62f9e6ecd01",
+    "candidate_commit": "9031eb7f0bfeb2bd155166319760de0b80d88303",
+    "candidate_tree": "39468b66fb10f742b45dad2823fd3aa9d60bb0c6",
+    "verification_reference": "receipts/GG-MBP91-S26-20261221-R1-AUDIT.json",
+    "patch_cards_per_language": 69,
+    "archived_issue_cards_per_language": 86,
+    "installer_cards_per_language": 16,
+    "core2_cards_per_language": 95,
+    "graphics_changed": false,
+    "approval_reference": "Owner approval on 21 December 2026 to proceed with the MacBook Pro GitHub homepage after the exact English and Romanian S26 sections were presented from 3b7ee712458f35ebd1e8a70a19df114bb4a7a745. Scope includes the date, summary and S26 navigation. Layout and artwork preserved.",
+    "paths": [
+      {
+        "path": "README.md",
+        "before": [
+          "100644",
+          "blob",
+          "bd0b3c784be0099a2dd17f4916a5f3f601884aaf"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "05b380d3b594eeb9cf1d2b1c890412801900a417"
+        ]
+      },
+      {
+        "path": "README.ro.md",
+        "before": [
+          "100644",
+          "blob",
+          "7027cc29b3e3cc1c605bf256e207248c0d954fea"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "73db6d639b623f6214f72c06fa450335a54079c2"
+        ]
+      }
+    ],
+    "changes": {
+      "added": 0,
+      "modified": 2,
+      "deleted": 0,
+      "logical_byte_delta": -61280
+    },
+    "verification": {
+      "canonical_gate": "The trusted publication check passed against the approved identities before and after the fast-forward. Immutable banners, visual assets, README.en.md and protected governance retained their original identities.",
+      "readback": "Both files were read in full from the default branch. The bytes, Git blobs and SHA-256 digests matched. Each MacBook Pro section matches the bilingual S26 preview including the next update test, with links resolved from the repository root.",
+      "content_identities": {
+        "README.md": {
+          "bytes": 92925,
+          "git_blob": "05b380d3b594eeb9cf1d2b1c890412801900a417",
+          "sha256": "18a74bce5746920b6cf8f7f3e73167e498c15fb9304ef8bb038a5552eede7747"
+        },
+        "README.ro.md": {
+          "bytes": 97838,
+          "git_blob": "73db6d639b623f6214f72c06fa450335a54079c2",
+          "sha256": "58dfef9423430dabe60a9427effc97ee2e5c23cede850163c21e11b78d256882"
+        }
+      },
+      "bilingual": "Each page retains 16 installer and 95 Core 2 cards. Each of the 69 patch cards contains a name, location and explanation and links to the corresponding entry in PATCHES. The technical history retains all 104 original MacBook Pro table cells per language. The two build guides share the four command blocks.",
+      "coverage": "All 92 payload entries and all 79 source references match the published Git tree by blob and length. Every active record has a reference. Binary equivalence and hardware qualification remain limited as described in the technical review.",
+      "rendered_review": "The GitHub repository page in English and the Romanian file preview both displayed the completion heading and three disclosure groups. The identical sections in the S26 documentation were expanded in both languages on GitHub. All 69 cells fit at desktop width and at 390 px with equal columns. Mobile tables measured 324 px with 33 px on either side. The final homepage markup was checked for 24, 24 and 21 cells, 118 named anchors and 16 local fragment references per language.",
+      "repository_audit": {
+        "base_findings": 52,
+        "after_visual": 38,
+        "new_findings": 0,
+        "fragment_flags": 16,
+        "relative_link_flags": 10,
+        "checksum_discrepancies": 12,
+        "note": "The old MacBook Pro section was moved to the history pages. The difference in fragment flags does not imply a fix to unrelated historical checksums."
+      }
+    },
+    "next": {
+      "en": "Once the installer is complete, test updating this Mac to the next version of macOS.",
+      "ro": "După finalizarea instalatorului, vom testa actualizarea la următoarea versiune de macOS."
+    }
   },
   "recording": {
+    "base_commit": "9031eb7f0bfeb2bd155166319760de0b80d88303",
+    "changed_paths": [
+      "golden-gate/governance/PUBLICATION-STATE.json",
+      "golden-gate/governance/receipts/GG-MBP91-S26-20261221-R1-AUDIT.json"
+    ],
+    "ledger_git_blob": "de9affb776e9c30108dbaf97ed2b58fcdc54b792",
+    "ledger_sha256": "0c540ac4d383829dc4aac3fa5479958e15ae10a826f9a67d093b2d1675e2db5f",
+    "ledger_logical_delta_bytes": 972,
+    "identity_rule": "The reporting commit and receipt identity are available in Git history."
+  },
+  "technical_recording": {
     "base_commit": "3b7ee712458f35ebd1e8a70a19df114bb4a7a745",
     "changed_paths": [
       "golden-gate/governance/PUBLICATION-STATE.json",
@@ -103,6 +190,8 @@
     "ledger_git_blob": "d4731a20260d5b7867ef28b92b1e4aa862314218",
     "ledger_sha256": "c4b5bc0064105c9e8ac3054b2003e46cfbe250946c7196d9433d8ef91d7ff423",
     "ledger_logical_delta_bytes": 929,
-    "identity_rule": "The recording commit and receipt identity are available in Git history."
+    "identity_rule": "The recording commit and receipt identity are available in Git history.",
+    "commit": "dc9d314fb4d881fd9e014855d225d62f9e6ecd01",
+    "tree": "f0fd989227a1e6a6811d880fca951361cf8e1c0b"
   }
 }

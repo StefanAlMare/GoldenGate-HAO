@@ -486,9 +486,9 @@
           "id": "GG-MBP91-S26-20261221-R1",
           "base_commit": "10f4aced3e1c7aa4a5d170b74bc11787557b5573",
           "receipt": "receipts/GG-MBP91-S26-20261221-R1.json",
-          "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+          "status": "PUBLISHED_PENDING_AUDIT",
           "publisher": "CHIEF_ARCHITECT",
-          "scope": "One-time S26 technical mandate from the owner. Investigation complete on one Mac. Homepage and audit recorded separately.",
+          "scope": "The owner concluded the MacBookPro9,1 investigation at S26. Both homepages and the technical files are published. Independent acceptance and private inventory reconciliation are separate.",
           "incremental_retention": {
             "change": "NONE",
             "originals": "HOLD",
@@ -505,9 +505,21 @@
             "independent_acceptance": "PENDING"
           },
           "visual_publication": {
-            "status": "PENDING_OWNER_APPROVAL",
             "publisher": "CHIEF_ARCHITECT",
+            "status": "PUBLISHED_VERIFIED",
+            "base_commit": "dc9d314fb4d881fd9e014855d225d62f9e6ecd01",
+            "candidate_commit": "9031eb7f0bfeb2bd155166319760de0b80d88303",
+            "candidate_tree": "39468b66fb10f742b45dad2823fd3aa9d60bb0c6",
+            "verification_reference": "receipts/GG-MBP91-S26-20261221-R1-AUDIT.json",
+            "patch_cards_per_language": 69,
+            "archived_issue_cards_per_language": 86,
+            "installer_cards_per_language": 16,
+            "core2_cards_per_language": 95,
             "graphics_changed": false
+          },
+          "coordination": {
+            "technical": "Current Golden remains the regular technical publisher. S26 has already been published under the one-time mandate. Only independent review is outstanding. Do not republish this batch.",
+            "inventory": "Curent Codex handles incremental local inventory reconciliation. No retention change, deletion or device operation is authorized by this record."
           }
         }
       ],
