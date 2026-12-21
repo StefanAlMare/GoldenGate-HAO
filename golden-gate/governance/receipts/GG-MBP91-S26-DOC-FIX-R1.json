@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "publication_id": "GG-MBP91-S26-DOC-FIX-R1",
+  "date": "2026-12-21",
+  "parent_checkpoint": "GG-MBP91-S26-20261221-R1",
+  "parent_receipts": [
+    {
+      "path": "golden-gate/governance/receipts/GG-MBP91-S26-20261221-R1.json",
+      "sha256": "bca7416681b390184474acb2f87cbea794e691a44bf0e2e37a96e1dd8c864e46",
+      "git_blob": "421b5425482cf58a04c4ed417308b280bb87969f",
+      "bytes": 25744
+    },
+    {
+      "path": "golden-gate/governance/receipts/GG-MBP91-S26-20261221-R1-AUDIT.json",
+      "sha256": "b1a9c788badfcc481f0f126e81c72083e4a97937049566fa0c17abe2068696ed",
+      "git_blob": "8cecab486cd6abe97c89d03fa2c288c0236dc83d",
+      "bytes": 11133
+    }
+  ],
+  "contract": [
+    "GG-ARCH-2.3",
+    "GG-ARCH-COMUN-3.0-R2",
+    "GG-PUB-1.0"
+  ],
+  "default_branch": "golden-gate/mbp91-stage-1",
+  "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+  "route": "SEND TO CURRENT GOLDEN",
+  "publisher": "CURRENT_GOLDEN",
+  "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+  "work_used": true,
+  "work_scope": "Isolated documentation staging, source replay, verification and Git publication.",
+  "inputs": [
+    "GG-MBP91-S26-AUDIT-INDEPENDENT-R1",
+    "GG-MBP91-S26-DOC-FIX-R1"
+  ],
+  "base_commit": "ab572cacbe1be7b613dd395526463abd449b1551",
+  "base_tree": "e4946b6f30cec0390f78c90a2e0418ebaa715e59",
+  "candidate_commit": "1011f29cd8b336d260064d4a9e228da4dd587162",
+  "candidate_tree": "1965ea19097e165a872f2a0edb65bd9808f50ee7",
+  "scope": "Documentation and register reconciliation only. MacBookPro9,1 on internal SATA, macOS Golden 27.2.1 (26B131), L18, OCLP b36abba1 and PSP 2.0.9. Investigation complete.",
+  "parent_independent_audit": {
+    "id": "GG-MBP91-S26-AUDIT-INDEPENDENT-R1",
+    "reviewer": "CURRENT_GOLDEN",
+    "date": "2026-12-21",
+    "verified_commit": "ab572cacbe1be7b613dd395526463abd449b1551",
+    "verified_tree": "e4946b6f30cec0390f78c90a2e0418ebaa715e59",
+    "verdict": "ACCEPTED_WITH_DOCUMENTATION_CORRECTIONS",
+    "scope": "Technical publication on one MacBookPro9,1. The source replay, register, history, receipts and bilingual instructions were audited. Physical results were reported by the owner.",
+    "decision": "The Chief Architect accepted all five findings and the build path recommendation in GG-MBP91-S26-DOC-FIX-R1.",
+    "followup": "GG-MBP91-S26-DOC-FIX-R1",
+    "verification_reference": "receipts/GG-MBP91-S26-DOC-FIX-R1.json",
+    "result": {
+      "en": "Technical acceptance with documentation corrections. The L18 source matched the supplied export. Full system reproduction remains partial.",
+      "ro": "Acceptare tehnică cu corecții documentare. Sursele L18 coincid cu exportul furnizat. Reproducerea sistemului complet rămâne parțială."
+    },
+    "original_source_replay": {
+      "ordered_patches": 37,
+      "hunks": 353,
+      "matching_files": 1094,
+      "tree_sha256": "2ee279e04df434e6f2c441f78bfa8c651934d69bff01d03684dcd0199e2d9314"
+    },
+    "original_repository_findings": {
+      "before": 52,
+      "after": 38,
+      "new": 0
+    },
+    "owner_reported": {
+      "post_boot": [
+        42,
+        0,
+        0
+      ],
+      "closure": [
+        41,
+        0,
+        0
+      ]
+    }
+  },
+  "corrections": [
+    {
+      "position": 18,
+      "id": "GG-LEGACY-GL-TSD-PIN",
+      "historical_revision": "r5",
+      "qualified_revision": "r5",
+      "component": {
+        "path": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/gl_tsd_pin.h",
+        "sha256": "4e82d23ef6eb3b0a7ad39ccdd14720c8400f7a93c58234a4fd24960a00e73395",
+        "git_blob": "feab3c2bc6caf761cc60343312d1870908da53b6",
+        "bytes": 12691
+      },
+      "approved_effect": {
+        "en": "Prevents calls to the graphics driver’s cleanup routines after the driver has been unloaded.",
+        "ro": "Împiedică apelarea funcțiilor de curățare ale driverului grafic după ce acesta a fost scos din memorie."
+      },
+      "integration": "The historical ID remains. Revision r5 uses libSystem.B to route thread-specific key operations to the adapter. The driver pinning approach was retired."
+    },
+    {
+      "position": 19,
+      "id": "GG-LEGACY-METAL-DSGUARD",
+      "historical_revision": "r3",
+      "qualified_revision": "r3",
+      "component": {
+        "path": "golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/DSGuard.m",
+        "sha256": "42b99d7b87c54e483be3442b6e2ebdad54fae6ad1eeaee8f845091481f2e6463",
+        "git_blob": "1113134e227f1320bfacd3b56313ebd46daf4904",
+        "bytes": 20345
+      },
+      "superseded_reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r2-dsguard/DSGUARD/DSGuard-r2.m"
+    },
+    {
+      "position": 20,
+      "id": "GG-LEGACY-METAL-CPUGUARD",
+      "historical_revision": "r1",
+      "qualified_revision": "r2",
+      "component": {
+        "path": "golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/CpuGuard.m",
+        "sha256": "94ca898f0eb7fada78463c765d0aee89294f37c6056af761bcfd9c1f91fdd637",
+        "git_blob": "b40107736814a7fdc7c092291315eb4ec6338e06",
+        "bytes": 36637
+      },
+      "superseded_reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/CpuGuard.m"
+    },
+    {
+      "position": 44,
+      "id": "GG-METAL-COMPILER-GUARD",
+      "historical_revision": "r1",
+      "qualified_revision": "r1c",
+      "component": {
+        "path": "golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/compiler_guard.h",
+        "sha256": "cef6f0922822a0542abea1a753bfbaf5bf463405e69c5aa43d3411adaeeeb180",
+        "git_blob": "4a687fa5a2c010cf9c152daee870b4a513c84229",
+        "bytes": 12722
+      }
+    },
+    {
+      "position": 48,
+      "id": "GG-LEGACY-METAL-ASTC",
+      "historical_revision": "r2",
+      "qualified_revision": "r3",
+      "component": {
+        "path": "golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/WeatherASTC.m",
+        "sha256": "b0ccd97f9c31f1a02fb86387da15cfd1f799593dc1159412d82f802587c91955",
+        "git_blob": "9d34ea8200d897375c6ba62103c98c503663fdd1",
+        "bytes": 35890
+      }
+    }
+  ],
+  "build_path": {
+    "requirement": "Use an absolute path without spaces outside the checkout. The original Makefile expands CURDIR without quotes.",
+    "example": "W=$(mktemp -d /tmp/gg-l18.XXXXXXXX) || exit 1"
+  },
+  "evidence": [
+    {
+      "path": "golden-gate/build-e/s3-k1g-source/generators/etapa2/tools/gg_s3_exports.py",
+      "sha256": "a9fc71164a47200542267e04b903e4ebd8a3f0fb018c5892269ce8d0743e5c7b",
+      "git_blob": "59f2b39c3e8969a0a005708586871b05d0b2fea7",
+      "bytes": 20817
+    },
+    {
+      "path": "golden-gate/build-e/s8-source/MBP91/registry-current/GG-MANIFEST-MBP91-R1.json",
+      "sha256": "bb0745e49ead8e8a5e3bdd36fd50d2be2da43224fdc253ce19f8d560650c625c",
+      "git_blob": "19a3d5508c5c1460cad00b86c60fb5f7a6f2de25",
+      "bytes": 13636
+    },
+    {
+      "path": "golden-gate/build-e/s8-source/RECONSTRUIRE/10-construire/kepler-K1h/GG-VREME-R5-K1h.command",
+      "sha256": "b6cceaf6aae3a8c891c98daf454ff4c2a88ff61ed39c322aaa8c087cd458db0c",
+      "git_blob": "d84b3cf341d4526c61c088b76912b0aa88c059dd",
+      "bytes": 30080
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/EVIDENCE.json",
+      "sha256": "f33bb79febefdd6c0e0a6c08a4deb5991b23df1a1aabb043e9dbb7010d19dc01",
+      "git_blob": "8fa82cdd86f1fe65776e18648c5d8ca41f7fa017",
+      "bytes": 5794
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/REPLAY.json",
+      "sha256": "a2a340098acbf70a3d2c4d05b9e1c03d44fb70072ce95b6f088a56980874883c",
+      "git_blob": "73a35d66243ef65608b86d002195c64eee7c251f",
+      "bytes": 12098
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/verify.py",
+      "sha256": "106895b862f73ad64775c20ded980bb73f578e88cdfd3efa8a6483d46f5d5e32",
+      "git_blob": "f4789fc8bdcc3daad103db9f3237bb1af09c7dc2",
+      "bytes": 8487
+    }
+  ],
+  "changed_paths": [
+    "golden-gate/build-e/s26-source/BUILD.md",
+    "golden-gate/build-e/s26-source/BUILD.ro.md",
+    "golden-gate/build-e/s26-source/PATCHES.md",
+    "golden-gate/build-e/s26-source/PATCHES.ro.md",
+    "golden-gate/build-e/s26-source/README.md",
+    "golden-gate/build-e/s26-source/README.ro.md",
+    "golden-gate/build-e/s26-source/REGISTRY.json",
+    "golden-gate/build-e/s26-source/SOURCES.json",
+    "golden-gate/governance/PUBLICATION-STATE.json",
+    "golden-gate/governance/receipts/GG-MBP91-S26-DOC-FIX-R1.json"
+  ],
+  "files": [
+    {
+      "path": "golden-gate/build-e/s26-source/BUILD.md",
+      "sha256": "571a28b96fcad8787c14992e47336302271abca5643b73397d54a577e4c2e78e",
+      "git_blob": "bf7b8a7d77f0e79f75ed82686f3c3c36b7fce08a",
+      "bytes": 6436,
+      "previous_git_blob": "24626194b182e9840686cbd8612d767ed4c45fe4",
+      "previous_sha256": "bc8326236a3eb88782932b8e978847dfa6e42e430342f9ca1011f42612cfa955",
+      "previous_bytes": 6212
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/BUILD.ro.md",
+      "sha256": "8c72bd437f9e3a5ea7ae09f95580bd1e764fb1dbc550a939e85f3ae21fc68739",
+      "git_blob": "92b1ee6035023eed6b6312c69254447dfb8519b6",
+      "bytes": 7000,
+      "previous_git_blob": "c1c2b9dbadc5b6969a45f13fee69e96d029ac3ff",
+      "previous_sha256": "4ec9a03f59f48cb0d6c66e0171157494a9ca0e3027a8fbb425a476c1e5dba65d",
+      "previous_bytes": 6771
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/PATCHES.md",
+      "sha256": "994838dde1b70ac3f11f583cf613e205315b260fe539b56987a571d8e7d8f160",
+      "git_blob": "b5ec345457de7d7853623a3b2a4de61c1d863c92",
+      "bytes": 28813,
+      "previous_git_blob": "9ebe6f97143f5e540b8b0faf0846d4aadf97f783",
+      "previous_sha256": "a394291cdd28b028e49a8b30ad21897281cff2f590c9aae5ce103388800ad54a",
+      "previous_bytes": 28197
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/PATCHES.ro.md",
+      "sha256": "b36236210c90ef54ff4f507a42f0c130f404fab449c7df0f05cc3b9ccac95942",
+      "git_blob": "9fe2cbbdea1156d59cb68f8441d61327158c1a90",
+      "bytes": 30667,
+      "previous_git_blob": "53f469ea443f54c59020d7c50ff9e1d2284c9dcb",
+      "previous_sha256": "4316f92dafe0a8a8c406e8cfca392f1fb3df59c61314f5d4eea173f1bb7733c3",
+      "previous_bytes": 30006
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/README.md",
+      "sha256": "84ae3784d26378ebdc82e984f4462ff3e34663f2c429ee7ffe28ced76b521f1e",
+      "git_blob": "136923ca5792ff5f50c125e56bd8cb83b3977bab",
+      "bytes": 19386,
+      "previous_git_blob": "05a53b1101f269c3a940991d7ebcc8c876931d25",
+      "previous_sha256": "7467326e0b35cc883902b5060b957934e24dddb401b0e0f6d50f56331a7017a1",
+      "previous_bytes": 19369
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/README.ro.md",
+      "sha256": "2a9def0e51eb96054ea120bb10ee4dd52350a464b19c8cc6f4b78349cb60cf91",
+      "git_blob": "e512685d140d66a25a4843793e4100cabae2ad31",
+      "bytes": 21406,
+      "previous_git_blob": "3a3ef8c5d89564e86e4e00ecd2b1efd68f7e9fdc",
+      "previous_sha256": "2bec6301c30d14225ca5e26028f418623ad0a85cc58e8eb5a7508301b76c4f7e",
+      "previous_bytes": 21395
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/REGISTRY.json",
+      "sha256": "83ac739c8a9df52109c94876c78fcf8353f6c4c4c7feb2825175fddeaf914f0f",
+      "git_blob": "4e997dac0fa4be1bd1c04afaf24397d042850bd7",
+      "bytes": 54180,
+      "previous_git_blob": "1a7654f2d797fd552955707ad5b8c0dd4ef68af7",
+      "previous_sha256": "a593d1bfdc29da887a57a02ffc9e5d070e3f2b36f76be82f1cef1d303bf6405b",
+      "previous_bytes": 53451
+    },
+    {
+      "path": "golden-gate/build-e/s26-source/SOURCES.json",
+      "sha256": "ed8d584ba348d8e7baa1d88da9fbc64a6a4880623bbba781faa7716589f7e943",
+      "git_blob": "bca178a6ce903caadd222121ea0276c091596571",
+      "bytes": 32950,
+      "previous_git_blob": "310a406bbfbc5a5d6a2a155eee8d2f9ae3603741",
+      "previous_sha256": "f9c157e9ef5c3a79798f8b0c63a37e9324f1c4aa3b9aae13f0f01522cdf6f036",
+      "previous_bytes": 32946
+    }
+  ],
+  "recording": {
+    "ledger": {
+      "path": "golden-gate/governance/PUBLICATION-STATE.json",
+      "sha256": "f0c594eba86a5a7e491b689577822fb8a65aa9b1c6def00141f3cbccbe75609f",
+      "git_blob": "f52321c4cf042b346d3d7c25e8d8dac1ca8b91a7",
+      "bytes": 37967,
+      "previous_git_blob": "de9affb776e9c30108dbaf97ed2b58fcdc54b792",
+      "previous_sha256": "0c540ac4d383829dc4aac3fa5479958e15ae10a826f9a67d093b2d1675e2db5f",
+      "previous_bytes": 35387
+    },
+    "receipt": "golden-gate/governance/receipts/GG-MBP91-S26-DOC-FIX-R1.json",
+    "identity_rule": "The child commit of candidate_commit records the ledger and this receipt. Resolve their commit and tree in Git history to avoid circular identities."
+  },
+  "technical_logical_byte_delta": 2491,
+  "bilingual_parity": "PASS",
+  "verification": {
+    "relative_links": 664,
+    "matching_bash_blocks": 4,
+    "cards_per_language": 69,
+    "files": 61,
+    "references": 79,
+    "records": 69,
+    "distinct_ids": 68,
+    "layers": {
+      "HAO": 55,
+      "Cryptex": 11,
+      "Data": 3
+    },
+    "coverage": {
+      "exact_source_replay": 35,
+      "source_and_reported_readback": 3,
+      "published_component_reference": 31
+    },
+    "qualified_revisions_match_S8": true,
+    "bash_syntax": "PASS in both languages",
+    "make_check": "Dry run of the original REPRO expression with and without a space in CURDIR. No binary build.",
+    "public_verifier": "PASS including in-memory replay from e0422273 through all 37 intermediate trees, 353 hunks and 1094 files.",
+    "source_tree_sha256": "2ee279e04df434e6f2c441f78bfa8c651934d69bff01d03684dcd0199e2d9314",
+    "repository_audit": {
+      "base": 38,
+      "technical": 38,
+      "new": 0,
+      "same_findings": true
+    },
+    "trusted_gate": "PASS for the technical commit, eight changed files and no visual grant."
+  },
+  "visual_grant_reference": null,
+  "hero_blobs": {
+    "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+    "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+  },
+  "visual_scope": "No homepage, graphics or protected governance changes. The original S26 visual receipt remains historical.",
+  "source_closure": "PARTIAL",
+  "withheld_or_missing": [
+    "Independent binary reproduction, full Cryptex S5 reconstruction, physical recovery and macOS updates remain unqualified.",
+    "AMFI remained disabled globally on the reported machine. No hardware, EFI or NVRAM operations."
+  ],
+  "incremental_retention": {
+    "change": "NONE",
+    "note": "No retention changes",
+    "active": "Technical documentation and evidence for independent review.",
+    "archive": "Original S26 material remains accessible at base_commit and via the unchanged parent receipts.",
+    "hold": "Original inputs and recovery remain on HOLD until separately released by the owner.",
+    "delete_candidates": [],
+    "deleted": 0
+  },
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PENDING",
+    "scope": "Verify the documentation delta and record final acceptance."
+  },
+  "next_action": "The Chief Architect independently checks this increment, publishes only the approved EN/RO text for homepage card 018, verifies both pages and records closure."
+}

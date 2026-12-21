@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "c3ded7f552d6325f4a8621edd80f0a96c99988d5",
+  "observed_default_head_at_preparation": "ab572cacbe1be7b613dd395526463abd449b1551",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -486,7 +486,7 @@
           "id": "GG-MBP91-S26-20261221-R1",
           "base_commit": "10f4aced3e1c7aa4a5d170b74bc11787557b5573",
           "receipt": "receipts/GG-MBP91-S26-20261221-R1.json",
-          "status": "PUBLISHED_PENDING_AUDIT",
+          "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
           "publisher": "CHIEF_ARCHITECT",
           "scope": "The owner concluded the MacBookPro9,1 investigation at S26. Both homepages and the technical files are published. Independent acceptance and private inventory reconciliation are separate.",
           "incremental_retention": {
@@ -502,7 +502,7 @@
             "verification_reference": "receipts/GG-MBP91-S26-20261221-R1-AUDIT.json",
             "source_closure": "PARTIAL",
             "scope": "Source replay and publication readback by the designated S26 publisher under the owner's one-time mandate. No second-publisher audit, installation or physical test.",
-            "independent_acceptance": "PENDING"
+            "independent_acceptance": "ACCEPTED_WITH_DOCUMENTATION_CORRECTIONS"
           },
           "visual_publication": {
             "publisher": "CHIEF_ARCHITECT",
@@ -518,9 +518,53 @@
             "graphics_changed": false
           },
           "coordination": {
-            "technical": "Current Golden remains the regular technical publisher. S26 has already been published under the one-time mandate. Only independent review is outstanding. Do not republish this batch.",
+            "technical": "The one-time publication exception is consumed. The original S26 publications are preserved. See GG-MBP91-S26-DOC-FIX-R1 for the documentation changes and the remaining homepage correction.",
             "inventory": "Curent Codex handles incremental local inventory reconciliation. No retention change, deletion or device operation is authorized by this record."
+          },
+          "independent_audit": {
+            "id": "GG-MBP91-S26-AUDIT-INDEPENDENT-R1",
+            "reviewer": "CURRENT_GOLDEN",
+            "date": "2026-12-21",
+            "verified_commit": "ab572cacbe1be7b613dd395526463abd449b1551",
+            "verified_tree": "e4946b6f30cec0390f78c90a2e0418ebaa715e59",
+            "verdict": "ACCEPTED_WITH_DOCUMENTATION_CORRECTIONS",
+            "scope": "Technical publication on one MacBookPro9,1. The source replay, register, history, receipts and bilingual instructions were audited. Physical results were reported by the owner.",
+            "decision": "The Chief Architect accepted all five findings and the build path recommendation in GG-MBP91-S26-DOC-FIX-R1.",
+            "followup": "GG-MBP91-S26-DOC-FIX-R1",
+            "verification_reference": "receipts/GG-MBP91-S26-DOC-FIX-R1.json"
           }
+        },
+        {
+          "id": "GG-MBP91-S26-DOC-FIX-R1",
+          "parent_checkpoint": "GG-MBP91-S26-20261221-R1",
+          "base_commit": "ab572cacbe1be7b613dd395526463abd449b1551",
+          "base_tree": "e4946b6f30cec0390f78c90a2e0418ebaa715e59",
+          "candidate_commit": "1011f29cd8b336d260064d4a9e228da4dd587162",
+          "candidate_tree": "1965ea19097e165a872f2a0edb65bd9808f50ee7",
+          "receipt": "receipts/GG-MBP91-S26-DOC-FIX-R1.json",
+          "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+          "publisher": "CURRENT_GOLDEN",
+          "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+          "scope": "S26 technical documentation only. Entries 018, 019, 020, 044 and 048 and the EN/RO build path. The investigation remains complete.",
+          "resolves_audit": "GG-MBP91-S26-AUDIT-INDEPENDENT-R1",
+          "source_closure": "PARTIAL",
+          "independent_audit": {
+            "reviewer": "CHIEF_ARCHITECT",
+            "status": "PENDING",
+            "scope": "Verify the documentation delta and record final acceptance."
+          },
+          "visual_publication": {
+            "publisher": "CHIEF_ARCHITECT",
+            "status": "PENDING",
+            "scope": "Owner-approved wording for card 018 on the EN/RO homepages only."
+          },
+          "incremental_retention": {
+            "change": "NONE",
+            "originals": "HOLD",
+            "recovery": "HOLD",
+            "delete_candidates": []
+          },
+          "next_action": "The Chief Architect independently checks this increment, publishes only the approved EN/RO text for homepage card 018, verifies both pages and records closure."
         }
       ],
       "visual_followups": [
