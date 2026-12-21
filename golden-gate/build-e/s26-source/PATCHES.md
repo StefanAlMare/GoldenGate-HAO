@@ -4,7 +4,7 @@
 
 Numbers follow the original table. Open a file name for the source and the guide for instructions. A component reference identifies the published implementation or its source lineage. Exact tree reproduction was verified for the L18 source.
 
-Patch 40 extends entry 62 and patch 41 updates entry 42. Diagnostic marker 42 remains in the build chain, outside the 69. G5 and G6 are distinct entries. Historical registry revisions sometimes differ from tested component labels.
+Patch 40 extends entry 62 and patch 41 updates entry 42. Diagnostic marker 42 remains in the build chain, outside the 69. G5 and G6 are distinct entries. For entries 20, 44 and 48, the historical registry revision differs from the qualified revision in the [S8 manifest](../s8-source/MBP91/registry-current/GG-MANIFEST-MBP91-R1.json).
 
 <a name="p01"></a>
 
@@ -164,7 +164,9 @@ Component reference — [TexGuard.m](../../../golden-gate/build-e/r4-source/sour
 ### 18 · OpenGL and OpenCL drivers
 
 **Cryptex · Metal adapter in the dyld cache** · `GG-LEGACY-GL-TSD-PIN` · r5  
-Keeps graphics drivers loaded so closing a window does not terminate the app.
+Prevents calls to the graphics driver’s cleanup routines after the driver has been unloaded.
+
+The identifier is historical. In r5, [libSystem.B](../s3-k1g-source/generators/etapa2/tools/gg_s3_exports.py) routes `pthread_key_create` and `pthread_key_delete` to the adapter so it can track thread-specific keys and remove them when the driver unloads.
 
 Component reference — [gl_tsd_pin.h](../../../golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/gl_tsd_pin.h) · [Guide](../s4-source/BUILD.md) · [Evidence](SOURCES.json)
 
@@ -175,16 +177,16 @@ Component reference — [gl_tsd_pin.h](../../../golden-gate/build-e/s3-k1g-sourc
 **HAO · K1 graphics module** · `GG-LEGACY-METAL-DSGUARD` · r3  
 Combines two rendering formats so the GPU can draw the Weather map.
 
-Component reference — [DSGuard-r2.m](../../../golden-gate/build-e/s3-k1g-source/sources/vreme-r2-dsguard/DSGUARD/DSGuard-r2.m) · [Guide](../s3-k1g-source/BUILD.md) · [Evidence](SOURCES.json)
+Component reference — [DSGuard.m](../../../golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/DSGuard.m) · [Guide](../s3-k1g-source/BUILD.md) · [Evidence](SOURCES.json)
 
 <a name="p20"></a>
 
 ### 20 · CPU access to textures
 
-**HAO · K1 graphics module** · `GG-LEGACY-METAL-CPUGUARD` · r1  
+**HAO · K1 graphics module** · `GG-LEGACY-METAL-CPUGUARD` · historical registry r1 · qualified revision r2<br/>
 Uses the GPU for transfers when the CPU cannot read or write a texture directly.
 
-Component reference — [CpuGuard.m](../../../golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/CpuGuard.m) · [Guide](../s3-k1g-source/BUILD.md) · [Evidence](SOURCES.json)
+Component reference — [CpuGuard.m](../../../golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/CpuGuard.m) · [K1h build](../s8-source/RECONSTRUIRE/10-construire/kepler-K1h/GG-VREME-R5-K1h.command) · [K1q guide](../s19-source/BUILD.md) · [Evidence](SOURCES.json)
 
 <a name="p21"></a>
 
@@ -397,7 +399,7 @@ L18 source reproduced — [21-OBJC-IMP-EMPTY-TYPES-r1.patch](../../../golden-gat
 
 ### 44 · Metal compiler errors
 
-**Cryptex · Metal adapter in the dyld cache** · `GG-METAL-COMPILER-GUARD` · r1  
+**Cryptex · Metal adapter in the dyld cache** · `GG-METAL-COMPILER-GUARD` · historical registry r1 · qualified revision r1c<br/>
 Returns a compilation error so the calling app can keep running.
 
 Component reference — [compiler_guard.h](../../../golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/compiler_guard.h) · [Guide](../s4-source/BUILD.md) · [Evidence](SOURCES.json)
@@ -433,7 +435,7 @@ Component reference — [WeatherRamp.m](../../../golden-gate/build-e/s3-k1g-sour
 
 ### 48 · ASTC textures
 
-**HAO · K1 graphics module** · `GG-LEGACY-METAL-ASTC` · r2  
+**HAO · K1 graphics module** · `GG-LEGACY-METAL-ASTC` · historical registry r2 · qualified revision r3<br/>
 Decodes ASTC textures for GPUs that lack native support.
 
 Component reference — [WeatherASTC.m](../../../golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/WeatherASTC.m) · [Guide](../s19-source/BUILD.md) · [Evidence](SOURCES.json)

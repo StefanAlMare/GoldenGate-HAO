@@ -15,12 +15,12 @@ Expect 69 records, 68 IDs and a 55 / 11 / 3 split. The [verifier](verify.py) rec
 
 ## 2. Reconstruct L18 source
 
-Prepare the [original dependency](../../../tools/upstream/README.md) while online. If you have the verified export, use its directory directly. Choose a new temporary directory outside the checkout.
+Prepare the [original dependency](../../../tools/upstream/README.md) while online. If you have the verified export, use its directory directly. For compilation, choose a new temporary directory outside the checkout with an **absolute path without spaces**. The original Makefile passes `-ffile-prefix-map=$(CURDIR)=.` without quotes. A space in the path would split the option into multiple arguments.
 
 ```bash
 python3 tools/upstream/prepare.py hao-runtime-e0422273
 python3 tools/upstream/prepare.py --check hao-runtime-e0422273
-W=$(mktemp -d) || exit 1
+W=$(mktemp -d /tmp/gg-l18.XXXXXXXX) || exit 1
 python3 -I -B "$D/verify.py" --source .upstream-cache/hao-runtime-e0422273 --out "$W/L18"
 ```
 

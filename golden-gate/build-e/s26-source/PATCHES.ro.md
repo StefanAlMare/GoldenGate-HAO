@@ -4,7 +4,7 @@
 
 Numerele păstrează ordinea tabelului original. Deschide numele fișierului pentru sursă și ghidul pentru instrucțiuni. O referință de componentă identifică implementarea publicată sau componenta din care provine. Reproducerea exactă a fost verificată pentru arborele sursă L18.
 
-Patch-ul 40 extinde poziția 62, iar 41 actualizează poziția 42. Marcajul 42 de diagnostic rămâne în lanțul de compilare, în afara celor 69. G5 și G6 au poziții distincte. Reviziile istorice diferă uneori de numele componentelor testate.
+Patch-ul 40 extinde poziția 62, iar 41 actualizează poziția 42. Marcajul 42 de diagnostic rămâne în lanțul de compilare, în afara celor 69. G5 și G6 au poziții distincte. La pozițiile 20, 44 și 48, revizia din registrul istoric diferă de cea calificată în [manifestul S8](../s8-source/MBP91/registry-current/GG-MANIFEST-MBP91-R1.json).
 
 <a name="p01"></a>
 
@@ -164,7 +164,9 @@ Referință de componentă — [TexGuard.m](../../../golden-gate/build-e/r4-sour
 ### 18 · Driverele OpenGL și OpenCL
 
 **Cryptex · adaptor Metal în cache-ul dyld** · `GG-LEGACY-GL-TSD-PIN` · r5  
-Păstrează driverele încărcate pentru a evita oprirea aplicației la închiderea unei ferestre.
+Împiedică apelarea funcțiilor de curățare ale driverului grafic după ce acesta a fost scos din memorie.
+
+Identificatorul este istoric. În r5, [libSystem.B](../s3-k1g-source/generators/etapa2/tools/gg_s3_exports.py) redirecționează apelurile `pthread_key_create` și `pthread_key_delete` către adaptor. Acesta urmărește cheile de date specifice firelor de execuție și le elimină la descărcarea driverului.
 
 Referință de componentă — [gl_tsd_pin.h](../../../golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/gl_tsd_pin.h) · [Ghid](../s4-source/BUILD.ro.md) · [Dovezi](SOURCES.json)
 
@@ -175,16 +177,16 @@ Referință de componentă — [gl_tsd_pin.h](../../../golden-gate/build-e/s3-k1
 **HAO · modul grafic K1** · `GG-LEGACY-METAL-DSGUARD` · r3  
 Combină două formate de randare pentru ca placa să poată desena harta din Vremea.
 
-Referință de componentă — [DSGuard-r2.m](../../../golden-gate/build-e/s3-k1g-source/sources/vreme-r2-dsguard/DSGUARD/DSGuard-r2.m) · [Ghid](../s3-k1g-source/BUILD.ro.md) · [Dovezi](SOURCES.json)
+Referință de componentă — [DSGuard.m](../../../golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/DSGuard.m) · [Ghid](../s3-k1g-source/BUILD.ro.md) · [Dovezi](SOURCES.json)
 
 <a name="p20"></a>
 
 ### 20 · Accesul procesorului la texturi
 
-**HAO · modul grafic K1** · `GG-LEGACY-METAL-CPUGUARD` · r1  
+**HAO · modul grafic K1** · `GG-LEGACY-METAL-CPUGUARD` · registru istoric r1 · revizie calificată r2<br/>
 Folosește placa grafică pentru citire și scriere când procesorul nu poate accesa direct textura.
 
-Referință de componentă — [CpuGuard.m](../../../golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/CpuGuard.m) · [Ghid](../s3-k1g-source/BUILD.ro.md) · [Dovezi](SOURCES.json)
+Referință de componentă — [CpuGuard.m](../../../golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/CpuGuard.m) · [Compilare K1h](../s8-source/RECONSTRUIRE/10-construire/kepler-K1h/GG-VREME-R5-K1h.command) · [Ghid K1q](../s19-source/BUILD.ro.md) · [Dovezi](SOURCES.json)
 
 <a name="p21"></a>
 
@@ -397,7 +399,7 @@ Sursă L18 reprodusă — [21-OBJC-IMP-EMPTY-TYPES-r1.patch](../../../golden-gat
 
 ### 44 · Compilatorul Metal
 
-**Cryptex · adaptor Metal în cache-ul dyld** · `GG-METAL-COMPILER-GUARD` · r1  
+**Cryptex · adaptor Metal în cache-ul dyld** · `GG-METAL-COMPILER-GUARD` · registru istoric r1 · revizie calificată r1c<br/>
 Permite aplicației să primească o eroare de compilare și să continue să ruleze.
 
 Referință de componentă — [compiler_guard.h](../../../golden-gate/build-e/s4-source/sources/etapa2/adapter-s4/compiler_guard.h) · [Ghid](../s4-source/BUILD.ro.md) · [Dovezi](SOURCES.json)
@@ -433,7 +435,7 @@ Referință de componentă — [WeatherRamp.m](../../../golden-gate/build-e/s3-k
 
 ### 48 · Texturi comprimate ASTC
 
-**HAO · modul grafic K1** · `GG-LEGACY-METAL-ASTC` · r2  
+**HAO · modul grafic K1** · `GG-LEGACY-METAL-ASTC` · registru istoric r2 · revizie calificată r3<br/>
 Decomprimă texturile ASTC pentru plăcile care nu acceptă formatul direct.
 
 Referință de componentă — [WeatherASTC.m](../../../golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/WeatherASTC.m) · [Ghid](../s19-source/BUILD.ro.md) · [Dovezi](SOURCES.json)

@@ -15,12 +15,12 @@ Rezultatul așteptat este 69 de înregistrări, 68 de identificatori și 55 / 11
 
 ## 2. Reconstruiește sursa L18
 
-Pregătește [dependența originală](../../../tools/upstream/README.md) cât timp ai acces la internet. Dacă ai exportul verificat, folosește direct calea lui. Alege un director temporar nou, în afara clonei.
+Pregătește [dependența originală](../../../tools/upstream/README.md) cât timp ai acces la internet. Dacă ai exportul verificat, folosește direct calea lui. Pentru compilare, alege un director temporar nou, în afara clonei, cu o **cale absolută fără spații**. Makefile-ul original transmite `-ffile-prefix-map=$(CURDIR)=.` fără ghilimele. Un spațiu în cale ar împărți opțiunea în mai multe argumente.
 
 ```bash
 python3 tools/upstream/prepare.py hao-runtime-e0422273
 python3 tools/upstream/prepare.py --check hao-runtime-e0422273
-W=$(mktemp -d) || exit 1
+W=$(mktemp -d /tmp/gg-l18.XXXXXXXX) || exit 1
 python3 -I -B "$D/verify.py" --source .upstream-cache/hao-runtime-e0422273 --out "$W/L18"
 ```
 

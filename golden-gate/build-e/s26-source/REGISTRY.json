@@ -379,12 +379,14 @@
       "ro": {
         "name": "Driverele OpenGL și OpenCL",
         "location": "Cryptex · adaptor Metal în cache-ul dyld",
-        "effect": "Păstrează driverele încărcate pentru a evita oprirea aplicației la închiderea unei ferestre."
+        "effect": "Împiedică apelarea funcțiilor de curățare ale driverului grafic după ce acesta a fost scos din memorie.",
+        "integration": "Identificatorul este istoric. În r5, libSystem.B redirecționează apelurile pthread_key_create și pthread_key_delete către adaptor. Acesta urmărește cheile de date specifice firelor de execuție și le elimină la descărcarea driverului."
       },
       "en": {
         "name": "OpenGL and OpenCL drivers",
         "location": "Cryptex · Metal adapter in the dyld cache",
-        "effect": "Keeps graphics drivers loaded so closing a window does not terminate the app."
+        "effect": "Prevents calls to the graphics driver’s cleanup routines after the driver has been unloaded.",
+        "integration": "The identifier is historical. In r5, libSystem.B routes pthread_key_create and pthread_key_delete to the adapter so it can track thread-specific keys and remove them when the driver unloads."
       },
       "reference": "golden-gate/build-e/s3-k1g-source/sources/etapa2/adapter-s3/gl_tsd_pin.h",
       "related": [],
@@ -406,14 +408,16 @@
         "location": "HAO · K1 graphics module",
         "effect": "Combines two rendering formats so the GPU can draw the Weather map."
       },
-      "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r2-dsguard/DSGUARD/DSGuard-r2.m",
+      "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/K1f-ds4/DSGuard.m",
       "related": [],
       "coverage": "published_component_reference"
     },
     {
       "position": 20,
       "id": "GG-LEGACY-METAL-CPUGUARD",
-      "revision": "r1",
+      "revision": "r2",
+      "historical_revision": "r1",
+      "qualified_revision": "r2",
       "layer": "HAO",
       "group": "graphics",
       "ro": {
@@ -426,7 +430,7 @@
         "location": "HAO · K1 graphics module",
         "effect": "Uses the GPU for transfers when the CPU cannot read or write a texture directly."
       },
-      "reference": "golden-gate/build-e/s3-k1g-source/sources/vreme-r3-cpuguard/CPUGUARD/CpuGuard.m",
+      "reference": "golden-gate/build-e/s8-source/RECONSTRUIRE/golden/GG-VREME-R5/K1h/CpuGuard.m",
       "related": [],
       "coverage": "published_component_reference"
     },
@@ -898,7 +902,9 @@
     {
       "position": 44,
       "id": "GG-METAL-COMPILER-GUARD",
-      "revision": "r1",
+      "revision": "r1c",
+      "historical_revision": "r1",
+      "qualified_revision": "r1c",
       "layer": "Cryptex",
       "group": "adapter",
       "ro": {
@@ -978,7 +984,9 @@
     {
       "position": 48,
       "id": "GG-LEGACY-METAL-ASTC",
-      "revision": "r2",
+      "revision": "r3",
+      "historical_revision": "r2",
+      "qualified_revision": "r3",
       "layer": "HAO",
       "group": "graphics",
       "ro": {

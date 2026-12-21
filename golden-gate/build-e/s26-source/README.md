@@ -75,7 +75,7 @@ OCLP and PSP versions correspond to the reported Build E source revision. EFI re
 </tr>
 <tr>
 <td width="50%" valign="top"><strong><a href="PATCHES.md#p17">Texture creation</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Converts unsupported texture requests into a form the older drivers can create.</td>
-<td width="50%" valign="top"><strong><a href="PATCHES.md#p18">OpenGL and OpenCL drivers</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Keeps graphics drivers loaded so closing a window does not terminate the app.</td>
+<td width="50%" valign="top"><strong><a href="PATCHES.md#p18">OpenGL and OpenCL drivers</a></strong><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Prevents calls to the graphics driver’s cleanup routines after the driver has been unloaded.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong><a href="PATCHES.md#p19">Depth and stencil buffers</a></strong><br/><sub>HAO · K1 graphics module</sub><br/><br/>Combines two rendering formats so the GPU can draw the Weather map.</td>
