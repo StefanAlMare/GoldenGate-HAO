@@ -20,7 +20,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 
 [USB installer](#installer) · [Mac and Hackintosh development](#development) · [Guides and sources](#construieste)
 
-**21 December 2026** · Golden 27.2.1 (26B131). Results come from several stages. Each test covers the task and computer described.
+**23 December 2026** · We tested the installer with macOS 27.3 (26C62) in a virtual machine. Our physical MacBook Pro results still apply to macOS 27.2.1 (26B131).
 
 🟢 Confirmed in the test · 🟡 Under review · 🔴 Unresolved · 🔵 Source or separate test · ⚪ Historical or deferred
 
@@ -32,11 +32,11 @@ We adapt HAO to each computer and are developing a shared method for installatio
 
 ### Can I install Golden Gate from a USB stick?
 
-**So far, only in a virtual machine on a blank disk.** The first startup required a separate copy of OpenCore. We reached the desktop after a manual restart.
+**So far, only in a virtual machine.** We reached the macOS 27.3 desktop after manual fixes and a restart.
 
-**Do not use this version on a physical drive.** Two safety tests failed. The source is available for review. We don’t yet offer an image ready to install on a Mac or Hackintosh.
+**Do not use the installer on a physical drive.** We still need to verify installation without manual fixes, startup disk selection and system recovery.
 
-[Installer timeline](golden-gate/installer/CHRONOLOGY.md) · [What we tested](golden-gate/installer/e2-source/STATUS.md) · [Build and verification](golden-gate/installer/e2-source/BUILD.md)
+[Installer timeline](golden-gate/installer/CHRONOLOGY.md) · [What we tested in E3](golden-gate/installer/e3-source/STATUS.md) · [Build and verification](golden-gate/installer/e3-source/BUILD.md) · [Hardware catalog](golden-gate/hardware-profiles/index/README.md)
 
 ### From the first tests to a virtual USB installation
 
@@ -59,8 +59,8 @@ We adapt HAO to each computer and are developing a shared method for installatio
 <td width="50%" valign="top"><a name="installer-006"></a><strong>Recovering the system</strong> <sub>· 006 · E2 · alpha.914</sub><br/><strong>🔴 Unresolved</strong><br/><br/>We opened Recovery on the virtual disk and returned to the login screen. Its reinstall option offers macOS Tahoe. Golden Gate recovery still depends on the installer stick.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-007"></a><strong>Protecting other drives</strong> <sub>· 007</sub><br/><strong>🔴 Unresolved</strong><br/><br/>An earlier tool unmounted real volumes outside the test. In two simulations the installer asked to detach a drive without confirming that it belonged to the test.<br/><br/><sub><a href="golden-gate/installer/e2-source/tests/ownership_test.go">Safety test</a> · <a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a></sub></td>
-<td width="50%" valign="top"><a name="installer-008"></a><strong>Checking the plan</strong> <sub>· 008</sub><br/><strong>🟡 Under review</strong><br/><br/>We can compare the configuration with the approved plan. We still need to ensure that installation stops before the first write if a file or the selected drive changes.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a> · <a href="golden-gate/installer/r4.1-source/STATUS.md">Source tests</a></sub></td>
+<td width="50%" valign="top"><a name="installer-007"></a><strong>Protecting other drives</strong> <sub>· 007 · E3</sub><br/><strong>🟡 Under review</strong><br/><br/>An earlier tool unmounted volumes outside the test. The two simulations that failed in E2 now pass in E3. We still need to verify protection on physical drives.<br/><br/><sub><a href="golden-gate/installer/e2-source/tests/ownership_test.go">Safety test</a> · <a href="golden-gate/installer/e3-source/STATUS.md">E3 results</a></sub></td>
+<td width="50%" valign="top"><a name="installer-008"></a><strong>Checking the plan</strong> <sub>· 008 · E3</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>In E3 the installer requires an accepted plan before writing. We’re checking whether the confirmation message covers every change it can make.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">E3 source</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Evidence</a></sub></td>
 </tr>
 </table>
 
@@ -72,8 +72,8 @@ We adapt HAO to each computer and are developing a shared method for installatio
 <td width="50%" valign="top"><a name="installer-010"></a><strong>Core 2 Hackintosh</strong> <sub>· 010</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>In simulation the installer identified the ASUS P5Q and rejected the plan. The processor lacks instructions required by the standard HAO runtime. The Core 2 version needs its own installer test.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.md">Source tests</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-011"></a><strong>Startup files</strong> <sub>· 011</sub><br/><strong>🟡 Under review</strong><br/><br/>Each computer needs its own startup files and shared library cache. We’ll compare two independent builds for the same configuration.<br/><br/><sub><a href="golden-gate/installer/e2-source/BUILD.md">Build and test</a> · <a href="golden-gate/build-e/s4-source/BUILD.md">Earlier build</a></sub></td>
-<td width="50%" valign="top"><a name="installer-012"></a><strong>Physical USB and a blank drive</strong> <sub>· 012</sub><br/><strong>🔴 Unresolved</strong><br/><br/>This test is on hold until we can protect the other drives. On a separate blank drive we’ll check that the display and keyboard work from Recovery through to the desktop.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.md">E2 results</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a></sub></td>
+<td width="50%" valign="top"><a name="installer-011"></a><strong>Startup files</strong> <sub>· 011 · E3</sub><br/><strong>🟡 Under review</strong><br/><br/>On macOS 27.3 we still need to build the shared library cache on the target computer and adapt two fixes for the user interface.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.md">What remains to verify</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><a name="installer-012"></a><strong>Physical USB and a blank drive</strong> <sub>· 012 · E3</sub><br/><strong>🔴 Unresolved</strong><br/><br/>Testing on a physical drive remains on hold. Next we’ll repeat the installation on a blank virtual disk without manual repairs.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.md">E3 results</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a></sub></td>
 </tr>
 </table>
 
@@ -87,6 +87,19 @@ We adapt HAO to each computer and are developing a shared method for installatio
 <tr>
 <td width="50%" valign="top"><a name="installer-015"></a><strong>Updating Golden Gate</strong> <sub>· 015</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>The macOS version stays the same. We’ll check that apps, accounts, documents and settings survive the update and a return to the previous version.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer design</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a></sub></td>
 <td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrading macOS</strong> <sub>· 016</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>We’ll test a newer version of macOS on the same drive, starting with a separate copy of the data. The built-in Software Update feature needs its own test.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer design</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a></sub></td>
+</tr>
+</table>
+
+### macOS 27.3 in a virtual machine and the hardware catalog
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-017"></a><strong>Installation from Recovery</strong> <sub>· 017 · E3</sub><br/><strong>🟡 Under review</strong><br/><br/>We selected Golden Gate in Recovery. To complete the installation, we manually added libffi, a library missing from the installation environment.<br/><br/><sub><a href="golden-gate/installer/e3-source/docs/E7-915-LISTA.md">Recovery trial</a> · <a href="golden-gate/installer/e3-source/BUILD.md">Build and verification</a></sub></td>
+<td width="50%" valign="top"><a name="installer-018"></a><strong>The last setup screen</strong> <sub>· 018 · E3</sub><br/><strong>🔴 Unresolved</strong><br/><br/>Apple’s Setup Assistant created the account, then stalled on the final screen. We reached the desktop after trial repairs and a manual restart.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.md">E3 results</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Evidence</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-019"></a><strong>Startup disk selection</strong> <sub>· 019 · E3</sub><br/><strong>🔴 Unresolved</strong><br/><br/>The installer can change the startup disk even when the confirmation message says the selection will stay the same. We found this discrepancy in the code.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">E3 source</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Evidence</a></sub></td>
+<td width="50%" valign="top"><a name="installer-020"></a><strong>Identifying the computer</strong> <sub>· 020 · E3</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>The catalog distinguishes 121 Intel Mac models and 16 additional variants. It applies no changes automatically. Each configuration needs its own tests.<br/><br/><sub><a href="golden-gate/hardware-profiles/index/README.md">Hardware catalog</a> · <a href="golden-gate/hardware-profiles/index/index.json">Data and checks</a></sub></td>
 </tr>
 </table>
 
@@ -623,7 +636,7 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 <td width="50%" valign="top"><strong>Core 2 · R11</strong><br/><a href="golden-gate/core2/r11-source/BUILD.md">Build, verification and recovery</a><br/><a href="golden-gate/core2/r11-source/STATUS.md">Results</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r11-source/INTAKE.json">Source files</a><br/><br/><a href="golden-gate/core2/CHRONOLOGY.md">Earlier stages</a> · <a href="golden-gate/core2/r10-source/BUNDLES.json">R10 source files</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Installation, updates and repair</strong><br/><a href="golden-gate/installer/e2-source/BUILD.md">E2 build and verification guide</a><br/><a href="golden-gate/installer/e2-source/STATUS.md">Virtual USB test</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a><br/><br/><a href="golden-gate/installer/r4.1-source/BUILD.md">R4.1 sources</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.md">Earlier virtual test</a><br/><a href="golden-gate/installer/README.md">How the installer works</a></td>
+<td width="50%" valign="top"><strong>Installation, updates and repair</strong><br/><a href="golden-gate/installer/e3-source/BUILD.md">E3 build guide</a><br/><a href="golden-gate/installer/e3-source/STATUS.md">E3 virtual test</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/hardware-profiles/index/README.md">Hardware catalog</a><br/><br/><a href="golden-gate/installer/e2-source/STATUS.md">E2 virtual test</a> · <a href="golden-gate/installer/r4.1-source/BUILD.md">R4.1 sources</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.md">Earlier virtual test</a><br/><a href="golden-gate/installer/README.md">How the installer works</a></td>
 <td width="50%" valign="top"><strong>What is still missing</strong><br/><a href="golden-gate/source-closure/ACTIVE-BASELINES.md">Tested versions</a><br/><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Missing sources and pending checks</a><br/><br/><a href="golden-gate/governance/ARCHITECTURE.md">Project strategy</a></td>
 </tr>
 </table>

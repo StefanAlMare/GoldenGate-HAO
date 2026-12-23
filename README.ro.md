@@ -20,7 +20,7 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 
 [Instalator USB](#installer) · [Dezvoltare pe Mac și Hackintosh](#development) · [Ghiduri și surse](#construieste)
 
-**21 decembrie 2026** · Golden 27.2.1 (26B131). Rezultatele provin din etape diferite. Fiecare test spune ce am verificat pe calculatorul respectiv.
+**23 decembrie 2026** · Am testat instalatorul cu macOS 27.3 (26C62) în mașina virtuală. Pe MacBook Pro, rezultatele fizice rămân cele obținute cu macOS 27.2.1 (26B131).
 
 🟢 Confirmat în test · 🟡 În verificare · 🔴 Nerezolvat · 🔵 Cod sau test separat · ⚪ Istoric sau amânat
 
@@ -32,11 +32,11 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 
 ### Pot instala Golden Gate de pe un stick USB?
 
-**Până acum, doar într-o mașină virtuală, pe un disc gol.** Pentru prima pornire am folosit OpenCore separat. Am ajuns la desktop după o repornire manuală.
+**Deocamdată, doar în mașina virtuală.** Am ajuns la desktopul macOS 27.3 după intervenții manuale și o repornire.
 
-**Nu folosiți această versiune pe un disc real.** Două teste de siguranță au eșuat. Publicăm sursele pentru verificare. Nu există încă o imagine pregătită pentru instalare pe un Mac sau pe un Hackintosh.
+**Nu folosiți instalatorul pe un disc real.** Mai avem de verificat instalarea fără intervenții, alegerea discului de pornire și recuperarea sistemului.
 
-[Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Ce am testat](golden-gate/installer/e2-source/STATUS.ro.md) · [Compilare și verificare](golden-gate/installer/e2-source/BUILD.ro.md)
+[Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Ce am testat în E3](golden-gate/installer/e3-source/STATUS.ro.md) · [Compilare și verificare](golden-gate/installer/e3-source/BUILD.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/index/README.ro.md)
 
 ### De la primele teste la instalarea de pe USB virtual
 
@@ -59,8 +59,8 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 <td width="50%" valign="top"><a name="installer-006"></a><strong>Recuperarea sistemului</strong> <sub>· 006 · E2 · alpha.914</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Am pornit în Recovery de pe discul virtual și am revenit la autentificare. Opțiunea de reinstalare oferă macOS Tahoe. Pentru Golden Gate încă depindem de stick.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-007"></a><strong>Protejarea celorlalte discuri</strong> <sub>· 007</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Într-o probă anterioară, o unealtă a demontat volume reale din afara testului. În două simulări, instalatorul a cerut detașarea unui disc fără să îi confirme identitatea.<br/><br/><sub><a href="golden-gate/installer/e2-source/tests/ownership_test.go">Testul de siguranță</a> · <a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a></sub></td>
-<td width="50%" valign="top"><a name="installer-008"></a><strong>Verificarea planului</strong> <sub>· 008</sub><br/><strong>🟡 În verificare</strong><br/><br/>Putem compara configurația cu planul aprobat. Mai trebuie să ne asigurăm că instalarea se oprește înainte de prima scriere dacă s-a schimbat discul sau un fișier.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/r4.1-source/STATUS.ro.md">Teste pe surse</a></sub></td>
+<td width="50%" valign="top"><a name="installer-007"></a><strong>Protejarea celorlalte discuri</strong> <sub>· 007 · E3</sub><br/><strong>🟡 În verificare</strong><br/><br/>O unealtă a demontat în trecut volume din afara testului. Cele două simulări care au eșuat în E2 trec acum în E3. Protecția discurilor reale rămâne de verificat.<br/><br/><sub><a href="golden-gate/installer/e2-source/tests/ownership_test.go">Testul de siguranță</a> · <a href="golden-gate/installer/e3-source/STATUS.ro.md">Rezultate E3</a></sub></td>
+<td width="50%" valign="top"><a name="installer-008"></a><strong>Verificarea planului</strong> <sub>· 008 · E3</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În E3, instalatorul cere un plan acceptat înainte de scriere. Verificăm dacă toate schimbările pe care le poate face apar în mesajul de confirmare.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">Surse E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a></sub></td>
 </tr>
 </table>
 
@@ -72,8 +72,8 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 <td width="50%" valign="top"><a name="installer-010"></a><strong>Hackintosh cu Core 2</strong> <sub>· 010</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În simulare, instalatorul a recunoscut placa de bază ASUS P5Q și a respins planul. Procesorul nu acceptă toate instrucțiunile cerute de versiunea standard HAO. Varianta Core 2 cere o probă separată.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.ro.md">Teste pe surse</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-011"></a><strong>Fișierele de pornire</strong> <sub>· 011</sub><br/><strong>🟡 În verificare</strong><br/><br/>Pentru fiecare calculator trebuie să generăm fișierele de pornire și cache-ul comun al bibliotecilor. Vom compara două construcții independente pentru aceeași configurație.<br/><br/><sub><a href="golden-gate/installer/e2-source/BUILD.ro.md">Compilare și teste</a> · <a href="golden-gate/build-e/s4-source/BUILD.ro.md">Construcția anterioară</a></sub></td>
-<td width="50%" valign="top"><a name="installer-012"></a><strong>Stick fizic și disc gol</strong> <sub>· 012</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Proba rămâne blocată până când putem proteja celelalte discuri. Vom verifica pe un disc gol separat că ecranul și tastatura funcționează din Recovery până la desktop.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
+<td width="50%" valign="top"><a name="installer-011"></a><strong>Fișierele de pornire</strong> <sub>· 011 · E3</sub><br/><strong>🟡 În verificare</strong><br/><br/>Pentru macOS 27.3 mai avem de construit pe calculatorul țintă cache-ul comun al bibliotecilor și de adaptat două corecții pentru interfața grafică.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Ce rămâne de verificat</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-012"></a><strong>Stick fizic și disc gol</strong> <sub>· 012 · E3</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Testul pe un disc real rămâne oprit. Următorul pas este să repetăm instalarea pe un disc virtual gol, fără reparații manuale.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Rezultate E3</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
 </tr>
 </table>
 
@@ -87,6 +87,19 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 <tr>
 <td width="50%" valign="top"><a name="installer-015"></a><strong>Actualizare Golden Gate</strong> <sub>· 015</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Versiunea macOS rămâne aceeași. Vom verifica dacă aplicațiile, conturile, documentele și setările se păstrează la actualizare și la revenirea la versiunea anterioară.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
 <td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrade la o versiune nouă de macOS</strong> <sub>· 016</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Vom testa trecerea la noua versiune pe același disc, mai întâi cu o copie separată a datelor. Funcția Actualizare software din macOS va avea propria probă.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
+</tr>
+</table>
+
+### macOS 27.3 în mașina virtuală și catalogul hardware
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-017"></a><strong>Instalarea din Recovery</strong> <sub>· 017 · E3</sub><br/><strong>🟡 În verificare</strong><br/><br/>Am ales Golden Gate în Recovery. Pentru a termina instalarea, am adăugat manual biblioteca libffi, care lipsea din mediul de instalare.<br/><br/><sub><a href="golden-gate/installer/e3-source/docs/E7-915-LISTA.md">Proba din Recovery</a> · <a href="golden-gate/installer/e3-source/BUILD.ro.md">Compilare și verificare</a></sub></td>
+<td width="50%" valign="top"><a name="installer-018"></a><strong>Ultimul ecran de configurare</strong> <sub>· 018 · E3</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Asistentul Apple a creat contul, apoi s-a blocat la ultimul ecran. Am ajuns la desktop după reparații de test și o repornire manuală.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Rezultate E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-019"></a><strong>Alegerea discului de pornire</strong> <sub>· 019 · E3</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Instalatorul poate schimba discul de pornire chiar dacă mesajul de confirmare spune că alegerea rămâne neschimbată. Am observat această diferență în cod.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">Surse E3</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-020"></a><strong>Identificarea calculatorului</strong> <sub>· 020 · E3</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>Catalogul distinge 121 de modele de Mac cu procesor Intel și 16 variante suplimentare. Nu activează automat nicio modificare. Fiecare configurație cere teste proprii.<br/><br/><sub><a href="golden-gate/hardware-profiles/index/README.ro.md">Catalog hardware</a> · <a href="golden-gate/hardware-profiles/index/index.json">Date și verificări</a></sub></td>
 </tr>
 </table>
 
@@ -623,7 +636,7 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 <td width="50%" valign="top"><strong>Core 2 · R11</strong><br/><a href="golden-gate/core2/r11-source/BUILD.ro.md">Compilare, verificare și revenire</a><br/><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/INTAKE.json">Surse</a><br/><br/><a href="golden-gate/core2/CHRONOLOGY.ro.md">Etapele anterioare</a> · <a href="golden-gate/core2/r10-source/BUNDLES.json">Sursele etapei R10</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Instalare, actualizări și reparare</strong><br/><a href="golden-gate/installer/e2-source/BUILD.ro.md">Ghid de compilare și verificare E2</a><br/><a href="golden-gate/installer/e2-source/STATUS.ro.md">Testul cu stick USB virtual</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a><br/><br/><a href="golden-gate/installer/r4.1-source/BUILD.ro.md">Surse R4.1</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.ro.md">Testul virtual anterior</a><br/><a href="golden-gate/installer/README.ro.md">Cum funcționează instalatorul</a></td>
+<td width="50%" valign="top"><strong>Instalare, actualizări și reparare</strong><br/><a href="golden-gate/installer/e3-source/BUILD.ro.md">Ghid de compilare E3</a><br/><a href="golden-gate/installer/e3-source/STATUS.ro.md">Testul virtual E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/hardware-profiles/index/README.ro.md">Catalog hardware</a><br/><br/><a href="golden-gate/installer/e2-source/STATUS.ro.md">Testul virtual E2</a> · <a href="golden-gate/installer/r4.1-source/BUILD.ro.md">Surse R4.1</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.ro.md">Testul anterior</a><br/><a href="golden-gate/installer/README.ro.md">Cum funcționează instalatorul</a></td>
 <td width="50%" valign="top"><strong>Ce mai lipsește</strong><br/><a href="golden-gate/source-closure/ACTIVE-BASELINES.ro.md">Versiunile testate</a><br/><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Surse și verificări restante</a><br/><br/><a href="golden-gate/governance/ARCHITECTURE.ro.md">Strategia proiectului</a></td>
 </tr>
 </table>
