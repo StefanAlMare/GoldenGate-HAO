@@ -688,7 +688,7 @@
       "preparation_manifest": "tools/upstream/SOURCES.json"
     }
   ],
-  "current_checkpoint": "2026-12-21",
+  "current_checkpoint": "2026-12-23",
   "publication_addenda": {
     "r6e": {
       "source": "../build-e/r6e-source/README.md",
@@ -923,6 +923,22 @@
         "AMFI disabled globally. Reduced SIP and Authenticated Root off. Known USDZ, sandbox AOT, speaker and RestrictEvents limits.",
         "Clean installation, USB, update and physical rollback unqualified. Owner controls EFI."
       ]
+    },
+    "installer_e3": {
+      "ref": "../installer/e3-source/EVIDENCE.json",
+      "source": "PASS_REDACTED_INSTALLER_TREE_AND_RUNTIME_SOURCE",
+      "vm": "REPORTED_E7_RUN_15_ALPHA_915_DIAGNOSTIC_INTERVENTIONS_MANUAL_RESTART_ONLY",
+      "physical": "NOT_EXECUTED",
+      "deployable": false,
+      "automatic_activation": false,
+      "complete": false,
+      "missing": [
+        "Build-specific inputs, VM profile, overlays and private locks. See exclusions in EVIDENCE.json.",
+        "Independent runtime build, image and end-to-end clean release from 65333688",
+        "ISS-158 shared cache and ISS-159 narrow-result repairs on 26C62",
+        "Physical USB, Mac installation, upgrade, OTA and rollback qualification"
+      ],
+      "restore": "../installer/e3-source/BUILD.md"
     }
   },
   "mbp91_archive_reconciliation": {

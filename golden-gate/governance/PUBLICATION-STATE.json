@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "25db439cd90a1d79086303fddd1e11b99e876ba5",
+  "observed_default_head_at_preparation": "0096e0227bfe33ccb53784685fee9acbdefc3030",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -610,6 +610,31 @@
             "delete_candidates": []
           },
           "next_action": "After the installer is complete, the owner decides when to test USB installation and then an update to the next macOS release. Device operations remain on hold under GG-INST-ISS-118."
+        },
+        {
+          "id": "GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1",
+          "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+          "publisher": "CURRENT_GOLDEN",
+          "base_commit": "0096e0227bfe33ccb53784685fee9acbdefc3030",
+          "base_tree": "aa0f527500f8333482e722b2fc4ccfefea15d1d5",
+          "receipt": "receipts/GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1.json",
+          "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+          "source_closure": "PARTIAL",
+          "independent_audit": {
+            "reviewer": "CHIEF_ARCHITECT",
+            "status": "PENDING"
+          },
+          "visual_publication": {
+            "publisher": "CHIEF_ARCHITECT",
+            "status": "PENDING"
+          },
+          "incremental_retention": {
+            "change": "NONE",
+            "originals": "HOLD",
+            "recovery": "HOLD",
+            "delete_candidates": []
+          },
+          "scope": "Installer E3 source and evidence. Hardware inventory under review."
         }
       ],
       "visual_followups": [

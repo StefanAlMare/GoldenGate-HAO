@@ -1,0 +1,803 @@
+{
+  "note": "Provenance only. HAO WIP 2 is carried by HAO 95 (SRC-129). Runtime positions 4–6 include trial changes. Never apply ORDER rows or WIP on top of the two public patches.",
+  "columns": [
+    "repository",
+    "position",
+    "workspace_commit",
+    "export_commit",
+    "subject"
+  ],
+  "commits": [
+    [
+      "hao",
+      "1",
+      "37154a55f43931e173f118363934e596ed78a761",
+      "7037be5d6fb8e8a15ef013d86c7bf88df85726a0",
+      "detect: see the PCI devices behind bridges, with their place (ISS-133)"
+    ],
+    [
+      "hao",
+      "2",
+      "3af4b81f8646fcfa848324d110e9d0246b9d3700",
+      "9e0b82bfdf0d3f39d994d3e37a4e49984bd72301",
+      "install: nothing is written without an accepted plan made on the machine (0077, ISS-107)"
+    ],
+    [
+      "hao",
+      "3",
+      "00c6b58c9d52e6e0d49fc16222b26ef5009cf930",
+      "a4addcb9981532ea9000280acaf32966f5c3f5ed",
+      "Refuse an install whose programs could not be checked, and name every one it needs"
+    ],
+    [
+      "hao",
+      "4",
+      "f61cbfa1448f261252fc08c20824440f7fc15745",
+      "b8db139d83e9eaf2f98e789e7eba5cccf4719337",
+      "ISS-118: no disk is touched without proof that it is this run's"
+    ],
+    [
+      "hao",
+      "5",
+      "83ec962224d61ffdd419bb9a11967a47164d94a6",
+      "0761bd6f61c3b0980f08d2fbe3115af274369827",
+      "ISS-118: the disk writer proves the disk itself, up to the open device"
+    ],
+    [
+      "hao",
+      "6",
+      "63e77ad14b59c6587a42954ac03c9a3c77584733",
+      "88767269c37d5f18805a592a2a89d6eede2a0a35",
+      "One hao runtime from the payload to the installed System"
+    ],
+    [
+      "hao",
+      "7",
+      "acd467d30d57128b5cfaf098728aed2d1afd6416",
+      "672147f702848d85334ec940315ca5160fb92ee8",
+      "installplan: one product per machine, chosen by its real hardware"
+    ],
+    [
+      "hao",
+      "8",
+      "56ec6e10775ee5cbd5a4491b77d0d719ea85031e",
+      "ae403df83f89dd8f758f1b753e116502a85e3c98",
+      "detect, installplan: a target is made with the machine's own OCLP selection"
+    ],
+    [
+      "hao",
+      "9",
+      "b3bb57dad650e22895839ce80bed49a4bb4bd76a",
+      "c646d3181a799f119156318f12eabe17a93b95d6",
+      "hao-app: simulate-installation; the MacBookPro9,1's target, producers and matrix"
+    ],
+    [
+      "hao",
+      "10",
+      "12fec0e8a8454eea013f0f66468f13bf9fd24bf1",
+      "d56e2ec72ee300044875f32387acc876697905fc",
+      "installplan: generated caches are made after the first start-up"
+    ],
+    [
+      "hao",
+      "11",
+      "39454d297d696fb66b4a7e683a2832c7b6edc1d5",
+      "209ed7a2a632c02323e7d8aacdf95abbff307972",
+      "detect, installplan: the disks, USB ports and boot medium of the machine"
+    ],
+    [
+      "hao",
+      "12",
+      "bd001c4daa3624d1619e3623af1ff3b2ba78aa55",
+      "1615f61f30d51c62e2a69548b2520deec8564a05",
+      "assemble, kit: the AOT caches are made after the first start-up"
+    ],
+    [
+      "hao",
+      "13",
+      "cefef5ac76ac0afe31d2386681fcb9409a2dbed7",
+      "0ccdbbe2a1e0fe1d0b3a25d2ccfb47540929e1fb",
+      "oclp-hardware: the MacBookPro9,1's install map, made from its original OCLP selection"
+    ],
+    [
+      "hao",
+      "14",
+      "4c472c32212e55438dc4001799e4231a59f21b5d",
+      "7edf4f305900f331d52b54818066a692a4a219fb",
+      "gg-installer, oclp-hardware, mbp91: the original OCLP of 20.12.2026 (f937492d, 3.0.0, PSP 2.0.10)"
+    ],
+    [
+      "hao",
+      "15",
+      "418f36a573b64770eb635537b3b652fdfcbf9458",
+      "c88922af7ec34f946c167843afbcaa6858d6fd62",
+      "make-on-mac: an image is detached only while it is still provably this run's own (ISS-118)"
+    ],
+    [
+      "hao",
+      "16",
+      "97bd0aa7f0991857e8c16ee9e02dae73dc1b28b7",
+      "e96a9f0e5f449577372f3720df40969f4c095f25",
+      "ownimage: one attach and detach for release tools; installer-art and metallib use it (ISS-118)"
+    ],
+    [
+      "hao",
+      "17",
+      "b06df28e22493753dc3ca65660a64f3215cd3c1f",
+      "82124800f35ba619a34647db1685f2571cfea4a4",
+      "inputs/golden/26C62: the first rows of macOS 27.3 (26C62)"
+    ],
+    [
+      "hao",
+      "18",
+      "bed5352718800da34c811bac60ea8df78a7d0b4d",
+      "fd8d22dc931338b749b443de68ae8f119734700f",
+      "metal-llvm: the prefix map stays one flag when the work folder's path has spaces"
+    ],
+    [
+      "hao",
+      "19",
+      "fd9b5044c296c1ab911548028441d4be0525c463",
+      "ec0827c09b1338aec7f435760607fe52b9264935",
+      "cache-images, donor-inputs: attach and detach through ownimage (ISS-118)"
+    ],
+    [
+      "hao",
+      "20",
+      "0d34df747723873eb33b1806f4f87e8766d77082",
+      "a42908f2ac00770759a5c5e32b84322fd28cfd4f",
+      "inputs/golden/26C62: Tahoe 25G342 donors for 26C62, and ripatch as this tree builds it"
+    ],
+    [
+      "hao",
+      "21",
+      "7e1648eaa4ea098dd549d8906a8cef6d45988ec8",
+      "10522b0e0d2239b3a194e2a1af5779d83dd2840c",
+      "inputs/golden/26C62: metallibs for 26C62, with LLVM 15 rebuilt here"
+    ],
+    [
+      "hao",
+      "22",
+      "87ddf37d114d46163bdb52f81f9d928b24cf08f2",
+      "48955616a0c2d9830235340e7411a7af2d32a604",
+      "metallib quad: take the legacy GPUCompiler libLLVM from wherever the overlay installs it"
+    ],
+    [
+      "hao",
+      "23",
+      "3f3d22aefeff6e001969dc2bf916e3cc57df2711",
+      "9ec902c6ee0f883d248c36dd75619c551003d6a5",
+      "build: rows of the golden build being made; 26C62 OCLP overlay and quad runtime"
+    ],
+    [
+      "hao",
+      "24",
+      "5905b35cba8318d68ae532d2fcf05d595bf31e87",
+      "6b38c7739f22ab71b5b04504f32218c5f439fb33",
+      "inputs/golden/26C62: live_text_inputs from the 26C62 System and the MBP91 overlay"
+    ],
+    [
+      "hao",
+      "25",
+      "1319ac80ba7fc706b92ed7383444c5c88b8c050f",
+      "42acd267a85818679a25362f4ab861f32f81a8a7",
+      "inputs/golden/26C62: libhelloblur rebuilt here (not the 27.2 SDK bytes of common/libhelloblur, as its row says)"
+    ],
+    [
+      "hao",
+      "26",
+      "2b1ff9ee174e8ebe84340817a9f377dee443c5f1",
+      "a8a8b79bccde5183502401fab2799b3cf37bde83",
+      "cryptex/rebuild: feature stages; the MBP91 stage (GG S4 exports + S5 edits) in the generator"
+    ],
+    [
+      "hao",
+      "27",
+      "7bee27cfb86eab5bfa31cdff4abb235e6d19a6e6",
+      "0734f0ce4a56d5ecbcdbc7e130e81b6826781109",
+      "gg-installer, oclp-hardware, mbp91, 26C62: OCLP feef30bf (3.0.0 main of 21.12.2026) and PSP 2.0.11"
+    ],
+    [
+      "hao",
+      "28",
+      "73ee9b9d6588ecf90e40800c1e54b699d012af1b",
+      "1f3a2fe03c6809410e6078daa5b206d3490c11c9",
+      "cryptex/rebuild: addition-only providers (no new ObjC protocol, class or category, no replaced image)"
+    ],
+    [
+      "hao",
+      "29",
+      "ea39d1f2c7384f3a6524edff27532cc32ee8de4d",
+      "038da2f2194fbe86d0e613f3faa8b595d6bad185",
+      "cryptex/rebuild/toolchain: build from a folder with a space in its path"
+    ],
+    [
+      "hao",
+      "30",
+      "e45cf524bc0dde3ea079030c110dc067a168649b",
+      "2160c59ed5e88681555d58e8b1ac0c5e60bb0840",
+      "cryptex/rebuild: no blob for an empty ObjC name pool"
+    ],
+    [
+      "hao",
+      "31",
+      "ae9a4d9a74fd41df0d9104ed3d91e4825fd53977",
+      "27757f3d30113a365dc298a5e3b705a6159e140d",
+      "cache helpers and dyld toolchains rebuilt with LLVM 23.1.8; pins moved"
+    ],
+    [
+      "hao",
+      "32",
+      "d19a01c26de75d8dc98fc56b5806bbe8222a6b70",
+      "b49a7760f2c54719512bfd127d39c377892afec0",
+      "profiles/vm-qual-26C62, overlays/vm-qual-26C62: the 27.3 VM profile and its rows"
+    ],
+    [
+      "hao",
+      "33",
+      "85cabe131936799dbaeb7ec34a7934e475afd500",
+      "d42e9631f4eb59e2aac4627d3c83f0b7b0cc3646",
+      "overlays/vm-qual-26C62: the 27.3 runtime's public archive (0aeb6e04, made twice identical) and the 27.3 IPSW download"
+    ],
+    [
+      "hao",
+      "34",
+      "be665f755b14696171937f2894f1a40d710f1b4b",
+      "ed489e593d55d0d61bf20937e5e8542c099b5efc",
+      "OCLP: target.patch on 3.0.0 feef30bf (PatcherSupportPkg 2.0.11)"
+    ],
+    [
+      "hao",
+      "35",
+      "ba557f40a21235d7e10ebd47ff3a4a12b272dcd9",
+      "db85cee6e38f6625a89cef1ac42c3a023c7e35ab",
+      "oclp_source 7c484ab1 and PatcherSupportPkg 2.0.11 everywhere"
+    ],
+    [
+      "hao",
+      "36",
+      "80ff8673e0f38fa2d978b408875186334c8f3fee",
+      "c6299fb32f9230336ef47df14c13a079a7e9ada5",
+      "third_party/OpenCore-Legacy-Patcher: upstream pin e2107e05 (3.0.0-rc.5) -> feef30bf (3.0.0), as oclp-integration's UPSTREAM"
+    ],
+    [
+      "hao",
+      "37",
+      "b0b099077ef4d3b2412b854de5a7e338cbb177b8",
+      "62177c05e589c63f26a6d2abbb29425d7f5be98c",
+      "installplan: an install over an OCLP-patched system unpatches first when OCLP 3.0.0 asks"
+    ],
+    [
+      "hao",
+      "38",
+      "ab9b23f865d858e8cbd3330a836248aaa8db8508",
+      "dd4524354b7ed3bebbcbb602bd0aab1596b6262b",
+      "aftercache: the installed machine's shared cache after its first start-up, with its way back"
+    ],
+    [
+      "hao",
+      "39",
+      "88539b933fbda4f8945e200f24e8963f8ccfd516",
+      "fd341e856b7d17cfd00d388569c304e58bde228e",
+      "26C62 rows: clean donor records; kernel rows as bootstrap for image D"
+    ],
+    [
+      "hao",
+      "40",
+      "0b3278dac961b10e55b8bcc04a06164e060588b6",
+      "33dec5b99c86b9a2e7379f62380d48c6f50cdb3d",
+      "assemble: the space-free link to LOCAL goes when the build ends"
+    ],
+    [
+      "hao",
+      "41",
+      "86ec0b0677c1c831e355993598a6f340c5c5c598",
+      "555c3966bcc917ebf36bff1868be332a546a70ec",
+      "build-image --preflight; DefaultFormat tied to the checkout runtime's aot.h"
+    ],
+    [
+      "hao",
+      "42",
+      "8a62627586aea0aacfa150deb7bd90882596807d",
+      "800d5b127abd50e144277eefea56a124bb787c52",
+      "ci: vm-qual-26C62 in the frozen assembly baseline"
+    ],
+    [
+      "hao",
+      "43",
+      "66372c7fb46e224cbb32f319ac7f03138e3e7712",
+      "1e8a797b38387d42c6dad75d5d9c8c4e83d3882a",
+      "vm-qual-26C62 hao_runtime: gg-local-26c62-r2, the AOT format recorded"
+    ],
+    [
+      "hao",
+      "44",
+      "aac071d030a9dbeca226852450d65115614c3508",
+      "1f8712bf3675b7c3b5b3ab90bdb19a500c9f921a",
+      "build-image --preflight runs everything before the first root step"
+    ],
+    [
+      "hao",
+      "45",
+      "97e67f1471b7f3a11a6b81f37de4c65ef45fe5e9",
+      "8f6afcbd7067cac78b760eb04c77f92405e4edd1",
+      "vm-qual-26C62 hao_runtime: gg-local-26c62-r3, one product"
+    ],
+    [
+      "hao",
+      "46",
+      "7f8fae09e4c9a47815f698ae9ddbd2f22a7d6eee",
+      "f18043909df649dd6cec64b56aae2fb862c57985",
+      "vm-qual-26C62 efi_record: made again for OCLP 7c484ab1"
+    ],
+    [
+      "hao",
+      "47",
+      "6203b4d68192bf1df5dfaddb2961ba9823df0629",
+      "d983487651d440e85afd1e4f2f3658f09af052a1",
+      "runtimeid.Kit checks a linked copy; --preflight runs check-kit"
+    ],
+    [
+      "hao",
+      "48",
+      "f1687f08b424621fb8ee76655b7f05704dc0f8f5",
+      "70a2b27aa1ed6dcb90dc52159c121a257a40fed9",
+      "assemble.Rehearse: the AOT generator check in a folder when not root"
+    ],
+    [
+      "hao",
+      "49",
+      "dd07ebae112cce3261cbe3a8284434fb876013b5",
+      "4b140e3a790de55ef27aa8f5f8009f337fe0309c",
+      "prespecialization data by cache UUID; 26C62's data; checked before the password"
+    ],
+    [
+      "hao",
+      "50",
+      "70c5a8c03c278322bd847ed661f153000e8f57f2",
+      "a0d9f61338f1cf1fdbd9faa483fb8daeb7b3a079",
+      "Control Center guards for 26C62, chosen by Apple's original; checked before the password"
+    ],
+    [
+      "hao",
+      "51",
+      "260a5420a01d675bff65184ee8cde7d9f15a9159",
+      "504b384f93271a30e0d82ae1e2efa9650b9456b7",
+      "native identities: 26C62 lines for the three programs vm-qual re-signs; checked before the password"
+    ],
+    [
+      "hao",
+      "52",
+      "534a9d46ba2df9e0b055eba04245ec26d41b6449",
+      "d2de8b22549d80711e86bccd4902683ed7ebcc73",
+      "build-image preflight: refuse a build-gated library that does not act on the target build"
+    ],
+    [
+      "hao",
+      "53",
+      "de5353107cce060035f7d25f0108b12f505bc8e4",
+      "1982f71d21dbf9f30339a9ce96d460b3e4c55f24",
+      "display shims: entries for 26C62"
+    ],
+    [
+      "hao",
+      "54",
+      "8c88eeff547d26dc0775f2d35c2c5574ce971918",
+      "f254b48b9fb524b53ba9f550633cbc9ffb06bd21",
+      "vm-qual-26C62 display_state_shim, windowserver_filter_shim: built for 26C62"
+    ],
+    [
+      "hao",
+      "55",
+      "97d99d957a442dc374926950537d950666ea1fd8",
+      "5e03e42c11ebd7d306d99fb62e3fcaa0179adbb3",
+      "preflight input checks: a core registry filled by the producers"
+    ],
+    [
+      "hao",
+      "56",
+      "3386c4439ad66da90eba8542145c9e3fe1deaf6b",
+      "217bb24041cad4e29cc06c19a99361e1f4db8d28",
+      "preflight input checks: Control Center on the userspace image"
+    ],
+    [
+      "hao",
+      "57",
+      "83c02510c1d116414a1157e2b488c17dd53d4ba7",
+      "54607e787ba23f358dcbf8e8cff80725bd8e6552",
+      "26C62 prespecialization data in the step's format; the step's whole prepare phase in the preflight"
+    ],
+    [
+      "hao",
+      "58",
+      "86f001e72dc8a02033ae4a6ef225a06947be5821",
+      "bbc0200e80c8008226c24995a0a84448de1ca2b7",
+      "preflight: the cryptex step's repairs and launchers, the hao runtime's StageEmbed"
+    ],
+    [
+      "hao",
+      "59",
+      "5223f697abc17258cee976f8c85e1683d71140fc",
+      "e92d7229a628420a2ef5b01691d86b2dff5c65cb",
+      "preflight: schema-3 bytes tests on the bytes the earlier steps leave"
+    ],
+    [
+      "hao",
+      "60",
+      "6cfbdd77ee05147f8ed3c471e36278f75bf4dc8e",
+      "3d60a18279e6464e5231d5ff36c8d99bc1d1e196",
+      "preflight: native-identity lines of the edited programs; the Control Center step itself"
+    ],
+    [
+      "hao",
+      "61",
+      "6a903fa1fa43ea97cc0bff759bf8d377f84fb40c",
+      "7b0491f317da5f9e922fe1c735cc77d98502794a",
+      "preflight: the kernel link's inputs and hao-opencore's binder choice; posts' input checks"
+    ],
+    [
+      "hao",
+      "62",
+      "edae1efe178860a95b2e676607afc6480ca596ba",
+      "2e621b163ea957ca7c355fa7d2187ae991434791",
+      "register: producer stamps for the changed producers"
+    ],
+    [
+      "hao",
+      "63",
+      "2098a664f91703a6b7c35a72db8f036e374f3813",
+      "46c989dcdbf0a62f74a1f9a0498fe227a28bf564",
+      "ownimage: hold an image of several volumes by its partition map"
+    ],
+    [
+      "hao",
+      "64",
+      "d4080b9c7ff7aa0d1c2048d7af5076959455ba5f",
+      "f1b4462e11f13b3534bbb9a7a709584513c9eb54",
+      "ownimage: a shadow file of ours takes the writes; the image stays as it was"
+    ],
+    [
+      "hao",
+      "65",
+      "b0614c9fc27cae7cb58b6e5d5136fedb55683ae2",
+      "4aa906925ebc7187be1c5d94db295f57436a1233",
+      "kernel-fixes: 26C62 profile with a recorded flow proof for vm_map_enter_mem_object"
+    ],
+    [
+      "hao",
+      "66",
+      "703e4e61d156beb3d09e19287de937c4816d4223",
+      "ca4cb7296a5d1e1311660e1c48427d53ebaa32b7",
+      "preflight: validate a native post's schema-3 patch (gap 10)"
+    ],
+    [
+      "hao",
+      "67",
+      "79b6c50d1833f37a137962fd8d30e2db0012075d",
+      "468172f4da9a68e2ef2b690cc76098c031927146",
+      "vm-qual-26C62: Boot KC 26C62 linked as the user; kernel fix targets take the pinned kernel's profile"
+    ],
+    [
+      "hao",
+      "68",
+      "af7835bd7ea1febe364f5cc1dbe8633f7d998647",
+      "24354f9c44bd666df324ff779238a7b0922dbab6",
+      "vm-qual-26C62: intel_commpage_abi from IntelCommpage built on the 26C62 kernel and Boot KC (A=B)"
+    ],
+    [
+      "hao",
+      "69",
+      "d362e5e05e8bdc1ce7fab9177678305554d56403",
+      "429ce52110ff2dc6122d689db398572c3e251a1a",
+      "vm-qual-26C62: kernel_repair_efi built on the 26C62 Boot KC (A=B)"
+    ],
+    [
+      "hao",
+      "70",
+      "18c41a3162b1b52695af364abdf1ab8cd0966548",
+      "468cdf95dc1b6e15f39db1ec18d554727492aaab",
+      "kc-binder recipe 26C62; vm-qual-26C62 kernel_repair_binding on the 26C62 Boot KC (A=B)"
+    ],
+    [
+      "hao",
+      "71",
+      "2ae4995732247d6e9766be9085327fbb56f77302",
+      "07d0022e7c8232e4bdb53fae6594a56a59dde041",
+      "Fail fast on the Boot KC: hao-opencore's binding right after the kernel link, and in the preflight"
+    ],
+    [
+      "hao",
+      "72",
+      "d4b176ef330db1386ad8eb909f9ff571f3c16027",
+      "2d2b19a51ce168d17a096509e3349b5a1ed9b23d",
+      "Prespecialization gate on the composed System; catalog_keys says when no Swift catalog applies"
+    ],
+    [
+      "hao",
+      "73",
+      "9a5b3381258aa387eda54cfd776f61d5a0cbca04",
+      "8b8ab03f0fdbf1eefd2ed6af18fde6587e1e0940",
+      "Preflight Boot KC preview from the cached base image; KDK extensions and kernel in the composed System"
+    ],
+    [
+      "hao",
+      "74",
+      "a9f3c8b0ff3c05ec242165c90a1385ceeec6456a",
+      "4296edebb1512b2e9ac3cd6fbb6bd0d7e686cf57",
+      "Base-image cache key: the code the base layers run, found from that code, not whole producer packages"
+    ],
+    [
+      "hao",
+      "75",
+      "5c11a6393db7fb98d5bcb743ae3c60acde17fa24",
+      "50dcc293e982e1754e755a61e4d3ed14f4402c64",
+      "bundle.Unpack and hao-volumes unpack: the disk image a bundle holds, into a new sparse file, each frame checked"
+    ],
+    [
+      "hao",
+      "76",
+      "e5eb49d8f1bb2a87d17c3947aee84e9472ff10b3",
+      "dbfe2d5e9fb187642a37034aa9eddd7bfd810560",
+      "Boot KC the same bytes wherever it is linked"
+    ],
+    [
+      "hao",
+      "77",
+      "b0b6fd0054749274d017f10c5b1f1239e2ba8364",
+      "8cf0cbf5c09714c91c816c02668ed30b384454ed",
+      "Boot KC: each codeless identifier the hash of the path the KC names"
+    ],
+    [
+      "hao",
+      "78",
+      "505ae135ec456b6ec61c38bb49c205a0142ff024",
+      "a2af64708221cbbb550fbc2e18ae89a9d22ab9df",
+      "vm-qual-26C62: the 4 kernel rows on the reproducible Boot KC 22d0c04c"
+    ],
+    [
+      "hao",
+      "79",
+      "a8b9aef19659f9994f5e68a32cca571a62d2fbef",
+      "be89e04d680afa5977ce06acc99c87eec35d35a4",
+      "vm-qual-26C62: intel_commpage_abi from the clean commit 505ae135"
+    ],
+    [
+      "hao",
+      "80",
+      "4d4fc2a9d6682bafab112e5f080565e53380d3c8",
+      "98072a76fb40bd162aada57f5c4155e3020fa481",
+      "vm-qual-26C62: kernel_repair_efi from the clean commit a8b9aef1"
+    ],
+    [
+      "hao",
+      "81",
+      "3d18af71e17c83b0dcf98ce4711eb21dc8757c4b",
+      "e5823496e1211c455a608bab263ca6c26d9b2c19",
+      "vm-qual-26C62: kernel_repair_binding from the clean commit 4d4fc2a9"
+    ],
+    [
+      "hao",
+      "82",
+      "ba6eb169ee773bcf94ed8a7a6ebd6861a0b5ab19",
+      "bac0084a81b2563aec2bc71be70a2f7d70390de6",
+      "vm-qual-26C62: hao_app from the clean commit 3d18af71"
+    ],
+    [
+      "hao",
+      "83",
+      "46e6b4b7aa2bb6fd40050629e6908ec67a7430a4",
+      "924f04829667c7364706289319b2c359fcd96348",
+      "vm-qual-26C62 hao_app: the Go of that build is 1.27.4"
+    ],
+    [
+      "hao",
+      "84",
+      "594cc3ab07fdc46b1838486b35acd39a73321142",
+      "05b6e92766b133daea66af5ba8c479d85861ffbe",
+      "release: waiver for v0.0.1-alpha.915 (unsigned, VM only)"
+    ],
+    [
+      "hao",
+      "85",
+      "b48f309316f993293e4b2cd388f95374a7fe2377",
+      "b7ba909f685af7565cbaccbdde94969d632b9acd",
+      "Recovery: read only the release's own macOS build's rows"
+    ],
+    [
+      "hao",
+      "86",
+      "2604eaacc4b20ab6afdde040736da3da918bca2a",
+      "4c02a6838e2767d65d2fe25eb4550c553cbf5aec",
+      "vm-qual-26C62: hao_app 61b0722a from b48f3093 (the Recovery reads only its own build's rows)"
+    ],
+    [
+      "hao",
+      "87",
+      "96cae0a34dbec6334e285847efd545c2f982b141",
+      "f5a9ca9a737aa23e06a3ea3286663311ec0e0f02",
+      "oclp-source: oclp-select-source, the original OCLP the pin names"
+    ],
+    [
+      "hao",
+      "88",
+      "b3ffa40d450013bc082c4ef4298b96b705b55180",
+      "64512655407501821c79e5c5b193bbc91d6fdfa0",
+      "install: make the plan on the machine when the installer carries none"
+    ],
+    [
+      "hao",
+      "89",
+      "e3a395ef220ce1204e75904fa879a8df975b456d",
+      "91af41a92812b94905762a07ce5cdca51b9bdb7a",
+      "vm-qual-26C62: hao-app 6a7c398a from b3ffa40d (the plan made on the machine)"
+    ],
+    [
+      "hao",
+      "90",
+      "e14ad384adf5ed878e4d58e8871085931338ef41",
+      "67fcaf1655646a4d119a9a395862e87000246c73",
+      "detect: read PCI devices with ioreg -l, so the topology sees their disks"
+    ],
+    [
+      "hao",
+      "91",
+      "40981b07f896791cff20a94f7d93b1b190551ba7",
+      "0f48824b19235b82df89df2d6b8c76f241263a40",
+      "install: the plan made on the machine is made once per install"
+    ],
+    [
+      "hao",
+      "92",
+      "ca2a3147125ac91d51cb19eda0622a1c67228acd",
+      "6d134b12269084fed60c248baa82b9a76bea9bcf",
+      "install: a generic installer installs the generic target's packs"
+    ],
+    [
+      "hao",
+      "93",
+      "ae5d8654535a33f6466e05e99a6f2df1ab04b566",
+      "cbbaa693d347df78780a712e81eb9317f0685540",
+      "install: plan the optional recipes with the kit's lock folders"
+    ],
+    [
+      "hao",
+      "94",
+      "7c73764d09662c36e8933d28ed9e153b9d496c02",
+      "1136c1b9b9aad1d330b241bc51310470c70dd066",
+      "finish: say where the start-up files are when the EFI partition was left to its owner"
+    ],
+    [
+      "hao",
+      "95",
+      "f869aaa3a7f62109291538011d06c13a4da50e51",
+      "334606ac26a10aeb195372f849cfec463a92aa2f",
+      "OpenCore sets the start language: prev-lang:kbd=en-US:0 at every boot"
+    ],
+    [
+      "hao",
+      "96",
+      "d88152594b7880ca2a01fa6f53c961b6e35a6cb8",
+      "3db5772a843e75411ee31449e274a931b214bdfb",
+      "release-test: admit the image's kit against the VM's plan, as install admits it before it writes"
+    ],
+    [
+      "hao",
+      "97",
+      "993e855a9a8efac5817a651a2d856b14f74d2278",
+      "4747a9c683ad2c8df8c096fb9afcf85e9110bf39",
+      "check-recovery: ask the Recovery for what the install's own tools there need"
+    ],
+    [
+      "hao",
+      "98",
+      "45c9ba1ed29d68af5fd9926e19b07af130c2854b",
+      "89c9cec74d0461aff513bcc5ef2ba60099fb1bf2",
+      "rec-python: leave libpython3.12.dylib out of the Recovery"
+    ],
+    [
+      "hao",
+      "99",
+      "766d1583a6e7897f3c045fa15b32cad903e8371d",
+      "683779ffd7ce9f477d2d07fe9a297e61a23a7945",
+      "plan tools: libffi for pyobjc, row plan_libffi"
+    ],
+    [
+      "hao",
+      "100",
+      "a48712a7ffaf669182c9ed1b1a9c6d1d20ff8b4f",
+      "55f3a145c9362f21f27e5d8a17762d87bd8e0ccc",
+      "oclp: the hardware overlay made from a machine's own selection"
+    ],
+    [
+      "hao",
+      "101",
+      "fdaa9cfa077b4324dc877b2908a4bd702bad25d6",
+      "d80b57877e590c179db42dc8410881bdbc2070b6",
+      "install: the hardware overlay made on the machine from its own OCLP selection"
+    ],
+    [
+      "hao",
+      "102",
+      "77ff418307a812d9ccf499f34032124831d50519",
+      "723f6ab2d7e41b421f836fedce40fa4351068db1",
+      "install: the machine's overlay through donor.oclp, within the layer rules"
+    ],
+    [
+      "hao",
+      "103",
+      "801d43da85d7eab28197c553c7e8527be3884551",
+      "c0a1e46e9ea619c7c31c17a77d7a58af6c59603a",
+      "generic-setup-net: the net of Setup Assistant's first boot without Metal"
+    ],
+    [
+      "hao",
+      "104",
+      "65333688d1e02720b1961319246b9845bf722e6c",
+      "059a9c6b9213cdb9f629586c8ed51a1861cf0e84",
+      "finish: the installed macOS becomes the start-up disk, as Apple's installer sets it"
+    ],
+    [
+      "hao-runtime",
+      "1",
+      "377bf0c1ff5d870704e36543edc24a9c0aa764e3",
+      "377bf0c1ff5d870704e36543edc24a9c0aa764e3",
+      "gg-local 26C62 r1: the 37 MBP91 repairs ported onto d25585f7, with 27.3 data"
+    ],
+    [
+      "hao-runtime",
+      "2",
+      "16f4e5b081acac11826e1f40ec2d939e299ccfdf",
+      "5321160e9e8f29ee011803fa4d36ccaa9496ee6f",
+      "gg-local 26C62 r2: the payload records the AOT format its runtime writes"
+    ],
+    [
+      "hao-runtime",
+      "3",
+      "558f3e262e6864110b50dbc31f23f4932b56fbb9",
+      "d1a9848068fedd2a5efd0d1ceb046de03b4132a1",
+      "gg-local 26C62 r3: build.json records the AOT format as the manifest does"
+    ],
+    [
+      "hao-runtime",
+      "4",
+      "a2785aead3036171cf79710bd345ea2c258fe82e",
+      "f1acde91103ae527fbd88b992336ae35e264a169",
+      "WIP E7 run-15, de probă"
+    ],
+    [
+      "hao-runtime",
+      "5",
+      "3f5f92af3592f15cadc2d18d844cef2707eb11d8",
+      "dc4c13b106606f6aa82a630d79ff29ba43d688c5",
+      "WIP E7 run-15, de probă: plan kind R (indirect result) from xres_gen.inc, generated from the target's caches"
+    ],
+    [
+      "hao-runtime",
+      "6",
+      "5ebf91efeb8dfe69deffb68965305e503f66df13",
+      "5f1b3a7d49d5df840ee22ff3b66bc87688eab633",
+      "WIP E7 run-15: xagg plans (HFA/CGRect aggregate classes H and G) by name"
+    ],
+    [
+      "hao-wip",
+      "1",
+      "a3370a7b385a97994fe19322f059a9b75e1b2523",
+      "-",
+      "WIP E7 run-15, de probă"
+    ],
+    [
+      "hao-wip",
+      "2",
+      "5e73c9a1e71b165d4de901a64dc51de1542290cb",
+      "-",
+      "OpenCore sets the start language: prev-lang:kbd=en-US:0 at every boot"
+    ],
+    [
+      "hao-wip",
+      "3",
+      "0af4959593a4f45f12da81ff5617e09825477946",
+      "-",
+      "runtime: shm guest test expects the 1-byte overlap (mirror of rt-26c62 3f5f92af)"
+    ]
+  ]
+}

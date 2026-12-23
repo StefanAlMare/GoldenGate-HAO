@@ -1,0 +1,416 @@
+{
+  "id": "GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1",
+  "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+  "publisher": "CURRENT_GOLDEN",
+  "base_commit": "0096e0227bfe33ccb53784685fee9acbdefc3030",
+  "base_tree": "aa0f527500f8333482e722b2fc4ccfefea15d1d5",
+  "receipt": "receipts/GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1.json",
+  "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+  "source_closure": "PARTIAL",
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PENDING"
+  },
+  "visual_publication": {
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "PENDING"
+  },
+  "incremental_retention": {
+    "change": "NONE",
+    "originals": "HOLD",
+    "recovery": "HOLD",
+    "delete_candidates": []
+  },
+  "schema": 1,
+  "publication_id": "GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1",
+  "date": "2026-12-23",
+  "batch": "20261223T020331Z-dv1284f27d-d2a0d8ac",
+  "inputs": [
+    {
+      "name": "GG-INSTALLER-HANDOVER-E3-R1.zip",
+      "bytes": 4243642,
+      "sha256": "a9d754dc17b41ce135ac25e2f9e62a71e309baf64dcaa20759273b6b5a3ab18d"
+    },
+    {
+      "name": "GG-INSTALLER-HANDOVER-E3-R1.zip.sha256",
+      "bytes": 98,
+      "sha256": "be4ea8e79d381f0e2bcd180055c00ce018e60a48c8a622f70a531a8579e74c52"
+    }
+  ],
+  "work_used": false,
+  "visual_grant_reference": null,
+  "increments": [
+    {
+      "scope": "Installer E3 and source closure",
+      "base_commit": "0096e0227bfe33ccb53784685fee9acbdefc3030",
+      "base_tree": "aa0f527500f8333482e722b2fc4ccfefea15d1d5",
+      "changed_paths": [
+        {
+          "path": "golden-gate/installer/CHRONOLOGY.md",
+          "bytes": 1452,
+          "sha256": "af09120ec2579b62f3989593eb3896d86b9f6792bacb03894c6a1c765b4f1931",
+          "git_blob": "87d2a57d415d645d23a043a9541f72defaa9ae51"
+        },
+        {
+          "path": "golden-gate/installer/CHRONOLOGY.ro.md",
+          "bytes": 1629,
+          "sha256": "2dd2b45c3eb19b7ae39ea0d3993f4531e9e8b24d8ff301d219784ee289df2a2e",
+          "git_blob": "c0742878767594937a7c9a5d0adb88fbf0bfff27"
+        },
+        {
+          "path": "golden-gate/installer/README.md",
+          "bytes": 7970,
+          "sha256": "e60623c8dace0e9e5754c8f3311aba3e9d9922cc6c4be62815eee72dc483390d",
+          "git_blob": "1803991931704cd31878d85cb98ae36f46e008e0"
+        },
+        {
+          "path": "golden-gate/installer/README.ro.md",
+          "bytes": 8506,
+          "sha256": "4ed8f7a82ca27b0ab00bc0e87e53dec0ac802244d5d7fe7aed3086373cda4f64",
+          "git_blob": "4602f5721ea04703016fc67b90834a18350945a7"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/BUILD.md",
+          "bytes": 5519,
+          "sha256": "0c5bbba6c3853af47668211d0195e3e3303e57c8762838bba3cfa622f8cb8577",
+          "git_blob": "6066b1b50d035c7973040f1fe8dcb9f5f68778f3"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/BUILD.ro.md",
+          "bytes": 6039,
+          "sha256": "468efa8025b2f414f47174e1f86ae70aaaab53b94b2659d322598f0e72c5d277",
+          "git_blob": "40f4a51b58d8ddc13bc06de0402ee1542045108b"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/EVIDENCE.json",
+          "bytes": 4981,
+          "sha256": "6922109addc44f16aed69ee153873f431146f985adb52d0631e036da6b1c75e7",
+          "git_blob": "5139c9f1df35ec9512af2f2d6e80244a05099f5e"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/ORDER.json",
+          "bytes": 25272,
+          "sha256": "3197e6bbf5f070e323738f618b11f56fd1590a04b380ac0974d006bf464bdbdd",
+          "git_blob": "2c90255d015623e949b1dac4eb114151916bd313"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/REGISTRY-DELTA.json",
+          "bytes": 26883,
+          "sha256": "f75874acba73aeb77d4051b8f5545b1a4ddc18ba422f7fb37ef30863f366a3b9",
+          "git_blob": "154d2f88006d099e647cfd4f4adbc57de3f24506"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/STATUS.md",
+          "bytes": 3948,
+          "sha256": "bada2853afc7e28c5fd33b7575c97e896c8ffb7ec02b69e06a7704aa1f9cf354",
+          "git_blob": "29d407858610c8f28f1fb16ae14d9dc5dc8b169d"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/STATUS.ro.md",
+          "bytes": 4368,
+          "sha256": "57f17075dab25d5a51be71221c67a349f035d2c36e4690ce671f22eb47ab1207",
+          "git_blob": "d94f3f3ba495ff5d2e1d6b477fea351d8e87f986"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/docs/CADERI.md",
+          "bytes": 488,
+          "sha256": "80139740f93accfc4d828835d76a29f6ebe5596a8d5e0a10956216d45a1a3a8d",
+          "git_blob": "bbbe51fd322414a4899b3d7f39176b5d6746ad11"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/docs/E7-915-LISTA.md",
+          "bytes": 925,
+          "sha256": "b4cdf11388c6b1beb7ee97a2d9ec4a8cc555bbe02878afac588e0bfceb3aa140",
+          "git_blob": "3c6dad303d5d33ea2e722f529a2ebba702b08c2a"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/docs/PINURI-INVENTAR.md",
+          "bytes": 25712,
+          "sha256": "5e8ebbe708184369ca511a728617d5fc1ba3c93829c643cf05cbe1b02f30bf5e",
+          "git_blob": "88a82db3b7299f93f6dc2a72291a1ffbd97ae644"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/docs/PLAN-28-CACHE-GG.md",
+          "bytes": 753,
+          "sha256": "ae14ba2dc754336dbf60aefd80d2a0789ba415fe641b79c261a3e2bf5b601e61",
+          "git_blob": "143b1e3b4e18d7e1bd768dd7ff17bf1cb96c7783"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/docs/README.md",
+          "bytes": 649,
+          "sha256": "a28beda990b9e18ab8d8812ed8f2619cc726a8d331f4433def828a4e3129f2f4",
+          "git_blob": "30f54b63393f766ad9bc1a4d07e4547a9dd599eb"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/docs/RUNTIME-26C62.md",
+          "bytes": 13775,
+          "sha256": "80108c3f7d3bac1c52bb64f43e477193fe29a4f13a1c0fd56dc25ed0331b1407",
+          "git_blob": "7517ecd1efaf94fd770d2470467d04c3075615c1"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/docs/STARE-ISS-147.md",
+          "bytes": 604,
+          "sha256": "92a3e2d171a79eff6577f360d7c817f4908460140773ad8e83a5565af5f2e97b",
+          "git_blob": "87e8d4da74c768e6733efc01aca148e25610258a"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/docs/STARE-ISS-155.md",
+          "bytes": 610,
+          "sha256": "aa4671e3535950dc2a5916037fa992e601279656a5a40172ab38893d1b816b09",
+          "git_blob": "2e91a3c889cd5025830fb7fa9d461ce1d93abaab"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/sources/e2-to-e3.patch",
+          "bytes": 1817542,
+          "sha256": "37840e65064652e9ceb4ef1332017b8280f22d4451d2cb06e5693e27b7a33026",
+          "git_blob": "3ef12333f7132bf7b97738eb824546e9dbc53ee4"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/sources/hao-runtime-d25585f7-to-e3.patch",
+          "bytes": 1670482,
+          "sha256": "c38931a3148843cd13932a7db82cb608b0795e5dd35c4e6c69562bb6986b0118",
+          "git_blob": "fd2e6ddd17d7a0c463d7028598fd5e2427d7b843"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/abi_footprint.py",
+          "bytes": 3020,
+          "sha256": "861d27debb2f91990a5b7adbe6d5d5760fe71c4a501b2ae4929530a9903ed26b",
+          "git_blob": "512819d9df18b6c98ddfab785a8f498075f25812"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/archdiff_dump.py",
+          "bytes": 2811,
+          "sha256": "2a7077161d22ba8a62fb7436ee5c21731e9bf962e284e6dc9bebe4ec4a4aafc3",
+          "git_blob": "24c30dbc825a0699f3a6d53c55e9b0bcd9e2bf26"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/archdiff_gen.py",
+          "bytes": 2891,
+          "sha256": "e31edcbb17e71144146b4751ac1c604015175ff70b6a52bfd64f27fb8226ef6a",
+          "git_blob": "ed474d0b5202a6caac17efa67cb56031fe2783f4"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/assemble_runtime.py",
+          "bytes": 5728,
+          "sha256": "c0677cc2463a858db7d2660eb08ce4a3fef0c3ed8254a7d27ae51bde5b530b7b",
+          "git_blob": "8939105470a306288d1c94e3bed89c1585d9ffb2"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/codeid_x86.py",
+          "bytes": 4826,
+          "sha256": "db0d79d2411ab26a99d7704f45072a7d175f89e1c20b517a6be970269df66b06",
+          "git_blob": "42701b41c57843e1cadd6c43989883741af0fc59"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/drop-changed.py",
+          "bytes": 1110,
+          "sha256": "d53c0949e98c8be1f0a0eb5a4e61a75e081f1f408ebde818f5c42e0b03313f1c",
+          "git_blob": "d3bf2fd5ea1963c07fb226b4fb569dfaba20e1d3"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/export_index.py",
+          "bytes": 1436,
+          "sha256": "acd554e00cdbb385e18b1746a5b93f3baa6edfeb29f713432000ca6e4103edc5",
+          "git_blob": "fe73c75b921d69cd102f230c181e9e4c28fe1cdb"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/fields.py",
+          "bytes": 3504,
+          "sha256": "0c82bb30066ba342799ad08ae2c41e4d4e577249f467640e68ac1ad2b6752943",
+          "git_blob": "8920f04fa34786b6b6805a1a817c263c1b1d2748"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/l18_chain.py",
+          "bytes": 1227,
+          "sha256": "70550c05a4df6f6b12f6e4cf07f145ebf9ec8aeb538dea2294ea61cb76b45f5b",
+          "git_blob": "5a237a5c7bd22e84716541dca3169dfde499f3d1"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/live-text-26c62.py",
+          "bytes": 937,
+          "sha256": "1c60a0a5fac22ee69117cccda71a94df17259027c75bfabcebc40d0066c95379",
+          "git_blob": "f4f86b5e9298a8c45ae31fbf814a83d5e08f89e2"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/mpenum_calc.py",
+          "bytes": 4562,
+          "sha256": "1980a69c7b927ee07568c9a62d567c296886e02c3136e2f01588703fbd54b657",
+          "git_blob": "cb34125915d771e323dfc69aadef8f1a3e47bda8"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/mpenum_check.py",
+          "bytes": 3188,
+          "sha256": "c6f421f72a6ff1c0d015db1e5274e957375146f6616a6cf7e391031652a0fb3d",
+          "git_blob": "29d3556f4d176bc31cbc6b1244db7313eb68e0b0"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/mpenum_dump.py",
+          "bytes": 4067,
+          "sha256": "d71b760422aee0e0a017fe47d9a618846ef9d41e45b172b3d8b4617aa0ba5817",
+          "git_blob": "91dc6e1e5cff185526d8941e3068567bd7ec053a"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/mpenum_gen.py",
+          "bytes": 2785,
+          "sha256": "ed4693d03a2b0e1b064b71121d02415f34aeb403b258039054960dc275e4c06d",
+          "git_blob": "7aed916a78be14f77a05606797e648a231c4ce55"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/payload-26c62.py",
+          "bytes": 1861,
+          "sha256": "4141f98734977778dd98b1749b7d8bda0840b8b05b7c35e30efc2a9933c2d890",
+          "git_blob": "bb25b4a758b77c1a2055d198d5312a09efa75e59"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/payload-d255.py",
+          "bytes": 2065,
+          "sha256": "a732925b304c90db3f65a4422a6c61164226cf312ae5f0af85d466d6f937565b",
+          "git_blob": "885ad8855d0c8bdc778cc5434ad6bb4212f437e5"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/port_auto.py",
+          "bytes": 3705,
+          "sha256": "60bd14ffd6643e035504e64c868fe18bb62941dc65d6dbf8bbd90f3a6d423561",
+          "git_blob": "4f0e66aa9c88353c54eeecd1b0b7593596e0a04e"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/port_chain.py",
+          "bytes": 2510,
+          "sha256": "02dcd24d8fedaa3fef63fc2517a7c285a994843082adec450db482f884755912",
+          "git_blob": "385355b16d23e23ad82ad8687590b47d88c0b133"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/port_fuzz.py",
+          "bytes": 1620,
+          "sha256": "95bcb745e068f1dc5c2054f00f7c8a1ad07ed3a3f3a064f68024c1953a6e6679",
+          "git_blob": "4c9c591036f95e3ba39c0d7716f4a0b88418060d"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/port_one.py",
+          "bytes": 947,
+          "sha256": "f079a4946719d74e414e87e483f90fad956d916db89c79665a3bdd882d179ea1",
+          "git_blob": "c08ace07369e7b00ebe83937d99f8402966d254d"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/port_repatch.py",
+          "bytes": 3199,
+          "sha256": "f11c78c4f2d111f456c35a7b837c026e03a7e0983e884aaa7a4669750be048ef",
+          "git_blob": "778b81b6a6919fddcf43e22461727f30d7db0be6"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/regvar_gen.py",
+          "bytes": 1818,
+          "sha256": "589a4b01bab821d9b90595bd2434e5bf6639af05cf61e9b064e7471326ca9caf",
+          "git_blob": "e7e6d02fb28d35318e9ac082a579eab4adb77f23"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/remap.py",
+          "bytes": 2482,
+          "sha256": "5f6c720b7b4ba3ef6c57da5a2c3779a32c0e2ce4f465b17932fae4ac2a0e9c43",
+          "git_blob": "29ee1ca43b927385d5a27bf9892861afd4e9d583"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/resultproof.py",
+          "bytes": 4010,
+          "sha256": "9cef1063cb73ad38443d58095e4e3c139f429ac8ffdbd53568cd3cbf876ea536",
+          "git_blob": "dd38059e0e98f8179617fbe5bcded478da484bc6"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/resultproof_run.py",
+          "bytes": 2324,
+          "sha256": "16245d4e6996d05b25d32431b3571ab32e23f2ec7d4561901fe52c12692632f8",
+          "git_blob": "2089253eb737828d3214744992906e2f2c29ef92"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/run-make-on-mac.py",
+          "bytes": 1438,
+          "sha256": "86d81e7e80f5da964b88dd6c911bceebcbee5a446535122337878508ff7c05db",
+          "git_blob": "999ef2cc310f8f420d5c6082fe032de9fe49496d"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/swift_types.py",
+          "bytes": 3297,
+          "sha256": "c160b43410c358be44d3e158998c93e776b33e69eb605e2354f81f436a5f551d",
+          "git_blob": "ce2285c05ef334ee8bc86646e8b88bac59596d2e"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/swiftwalk_remap.py",
+          "bytes": 2829,
+          "sha256": "f25323a66d9fd795f006f11817ed2b2c4c919278d64e88c78e9cee039671992e",
+          "git_blob": "9a082fcb8d9f7182a7e453a0ae68848eeb848a7b"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/undecmpfs.py",
+          "bytes": 1514,
+          "sha256": "7aeb24824a7e925d0c8bd28fb3e43eedd00cbcba4a26dd7379037e238ebecebe",
+          "git_blob": "8f0988ebed8c7d7f3136013f3ba71e2fa0a6bbb6"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/units_regen.py",
+          "bytes": 4756,
+          "sha256": "4ddcd987277f63e744669dac4456e1610b6b8aabd4784ff93afc5b3aae183b0e",
+          "git_blob": "d635ab0c9d277896a06146cf6b6f95293b727ff6"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/variants_gen.py",
+          "bytes": 2946,
+          "sha256": "32273a6b393dc90d3ada39fbd7546760d13229557180102824583787f9604fd5",
+          "git_blob": "1874c9c7a4be73e4e00f3db618c7c5a9855226e2"
+        },
+        {
+          "path": "golden-gate/installer/e3-source/tools/vc_regen.py",
+          "bytes": 5547,
+          "sha256": "4452d0ce3bce90f12dfb50753621dc60d8077ac137516e153c2f07acc01dbeab",
+          "git_blob": "6512afb6bc20f935d2413a43c5d636541862975a"
+        },
+        {
+          "path": "golden-gate/source-closure/README.md",
+          "bytes": 24224,
+          "sha256": "fd47379c555093fe233820a3d42253f74e3725f34e4dc84c63cc1b42776859e5",
+          "git_blob": "337edeac3c973ca2e3a1328254bb06adb0a10bba"
+        },
+        {
+          "path": "golden-gate/source-closure/README.ro.md",
+          "bytes": 25232,
+          "sha256": "6465dba6d6c86e2bcbbd52092451b28e00b28be4f6bc671a3b2e8c90b94fc524",
+          "git_blob": "fef98afd5d707481bc42c6001505d6cb305cc01b"
+        },
+        {
+          "path": "golden-gate/source-closure/SOURCE-CLOSURE.json",
+          "bytes": 132244,
+          "sha256": "425d590d66f779b18c9f2b97b09233169c1aac894dd8d3ba19bdbd0aa6628536",
+          "git_blob": "fca65973c6171dee705d348709414c39dbdaeb80"
+        }
+      ],
+      "logical_payload_delta": 3701964,
+      "identity": "First commit introducing this increment in this receipt. Exact Git identity recorded on readback."
+    }
+  ],
+  "retention": "No retention changes. Active technical material listed below for Installer and future Repair review. Restore from pinned commits and verify hashes. E2, S26 and previous evidence preserved in Git history. Hold originals and recovery until independent audit and explicit release. No removal authorized.",
+  "verification_scope": [
+    "Reader ZIP identity and sidecar, 53/53 selected members checked by size, CRC32 and SHA-256. Private bundles not replayed.",
+    "104 HAO, six runtime and three WIP positions reconciled. Use cumulative patches once. SRC-095–138 and ISS-133–159.",
+    "Local source replay, cross-builds, vet and isolated tests detailed in EVIDENCE.json. Known migration test failure reproduced (124 vs 122)."
+  ],
+  "source_build_evidence": [
+    "golden-gate/installer/e3-source/BUILD.md",
+    "golden-gate/installer/e3-source/BUILD.ro.md",
+    "golden-gate/installer/e3-source/EVIDENCE.json",
+    "golden-gate/installer/e3-source/ORDER.json",
+    "golden-gate/installer/e3-source/REGISTRY-DELTA.json"
+  ],
+  "withheld_or_missing": [
+    "Build-specific inputs, VM profile, overlays and private locks. See exclusions in EVIDENCE.json.",
+    "Independent runtime build, image and end-to-end clean release from 65333688",
+    "ISS-158 shared cache and ISS-159 narrow-result repairs on 26C62",
+    "Physical USB, Mac installation, upgrade, OTA and rollback qualification"
+  ],
+  "bilingual_parity": "EN/RO status, identical build commands, technical indexes and timeline. Historical E2 and S26 retained.",
+  "scope": "Installer E3 source and evidence. Hardware inventory under review.",
+  "ledger": {
+    "path": "golden-gate/governance/PUBLICATION-STATE.json",
+    "bytes": 41214,
+    "sha256": "609095ae216753ad863f6b3a84edd378fff7bdaa5624c8ee418da2a4b24c666f",
+    "git_blob": "20fe021c52ebb16f0b1fbed05bd6b4b524f31340"
+  }
+}

@@ -1,5 +1,9 @@
 # Source closure — code, provenance and reproducibility
 
+[Installer E3 · 26C62 in a VM](../installer/e3-source/STATUS.md) · [Source replay](../installer/e3-source/BUILD.md) · [Evidence](../installer/e3-source/EVIDENCE.json)
+
+Run-15 required diagnostic interventions and a manual restart. Clean release and physical installation remain unqualified.
+
 [Installer E2 · Virtual USB to desktop](../installer/e2-source/STATUS.md) · [Build, test and recover](../installer/e2-source/BUILD.md) · [Timeline](../installer/CHRONOLOGY.md) · [Evidence](../installer/e2-source/EVIDENCE.json)
 
 VM only. Separate OpenCore and a restart were required. Device cleanup failed two simulated safety checks.

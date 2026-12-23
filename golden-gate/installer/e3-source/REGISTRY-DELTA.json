@@ -1,0 +1,661 @@
+{
+  "schema": 1,
+  "id": "GG-INSTALLER-E3-DELTA-R1",
+  "as_of": "2026-12-23",
+  "label": "MBP91",
+  "workstream": "Installer USB & Update",
+  "scope": "Installer namespace. Public summaries of the historical delta after E2. Status describes the recorded step, not current product qualification. No local operations, private reports or recovery inventory.",
+  "deployable": false,
+  "physical_qualification": false,
+  "patches": [
+    {
+      "id": "SRC-095",
+      "patch_sha256": null,
+      "summary": "sursă hao (detector)",
+      "series": "hao",
+      "position": 1,
+      "workspace_commit": "37154a55f43931e173f118363934e596ed78a761"
+    },
+    {
+      "id": "SRC-096",
+      "patch_sha256": null,
+      "summary": "sursă hao (plan obligatoriu)",
+      "series": "hao",
+      "position": 2,
+      "workspace_commit": "3af4b81f8646fcfa848324d110e9d0246b9d3700"
+    },
+    {
+      "id": "SRC-097",
+      "patch_sha256": null,
+      "summary": "sursă hao (preflight Recovery obligatoriu)",
+      "series": "hao",
+      "position": 3,
+      "workspace_commit": "00c6b58c9d52e6e0d49fc16222b26ef5009cf930"
+    },
+    {
+      "id": "SRC-098",
+      "patch_sha256": null,
+      "summary": "sursă hao (ISS-118 apartenență vie)",
+      "series": "hao",
+      "position": 4,
+      "workspace_commit": "f61cbfa1448f261252fc08c20824440f7fc15745"
+    },
+    {
+      "id": "SRC-099",
+      "patch_sha256": null,
+      "summary": "sursă C proprie (ssdinstall + agent, ISS-118 fereastra rămasă)",
+      "series": "hao",
+      "position": 5,
+      "workspace_commit": "83ec962224d61ffdd419bb9a11967a47164d94a6"
+    },
+    {
+      "id": "SRC-100",
+      "patch_sha256": null,
+      "summary": "sursă hao (identitatea runtime, R2 §10 D)",
+      "series": "hao",
+      "position": 6,
+      "workspace_commit": "63e77ad14b59c6587a42954ac03c9a3c77584733"
+    },
+    {
+      "id": "SRC-101",
+      "patch_sha256": null,
+      "summary": "sursă hao (resolver comun, R2 §7–8 E)",
+      "series": "hao",
+      "position": 7,
+      "workspace_commit": "acd467d30d57128b5cfaf098728aed2d1afd6416"
+    },
+    {
+      "id": "SRC-102",
+      "patch_sha256": null,
+      "summary": "sursă hao (PLAN-R1 MBP91)",
+      "series": "hao",
+      "position": 11,
+      "workspace_commit": "39454d297d696fb66b4a7e683a2832c7b6edc1d5"
+    },
+    {
+      "id": "SRC-103",
+      "patch_sha256": null,
+      "summary": "sursă (make-on-mac, ISS-118)",
+      "series": "hao",
+      "position": 15,
+      "workspace_commit": "418f36a573b64770eb635537b3b652fdfcbf9458"
+    },
+    {
+      "id": "SRC-104",
+      "patch_sha256": null,
+      "summary": "sursă (release/ownimage.py, ISS-118 comun)",
+      "series": "hao",
+      "position": 16,
+      "workspace_commit": "97bd0aa7f0991857e8c16ee9e02dae73dc1b28b7"
+    },
+    {
+      "id": "SRC-105",
+      "date": "2026-12-20",
+      "summary": "Generator feature mbp91-oclp300: Metal S4 + S5 edits in installer cache generator",
+      "series": "hao",
+      "position": 26,
+      "workspace_commit": "2b1ff9ee174e8ebe84340817a9f377dee443c5f1"
+    },
+    {
+      "id": "SRC-106",
+      "date": "2026-12-20",
+      "summary": "Runtime table generators for 26C62 (mpenum, archdiff, frozenstruct)"
+    },
+    {
+      "id": "SRC-107",
+      "date": "2026-12-21",
+      "summary": "Historical OCLP feef30bf and PSP 2.0.11 selection for the MBP91 profile",
+      "series": "hao",
+      "position": 27,
+      "workspace_commit": "7bee27cfb86eab5bfa31cdff4abb235e6d19a6e6"
+    },
+    {
+      "id": "SRC-108",
+      "date": "2026-12-21",
+      "summary": "Port 37 MBP91 source changes to d25585f7. See the final public runtime tree in EVIDENCE.json."
+    },
+    {
+      "id": "SRC-109",
+      "date": "2026-12-21",
+      "summary": "Cache generator: MBP91 libraries without new objects (addition-only allocation) - run_metadata.py, objc_emit.py + tests (3 refusals, both emitters); cryptex/rebuild suite OK",
+      "series": "hao",
+      "position": 28,
+      "workspace_commit": "73ee9b9d6588ecf90e40800c1e54b699d012af1b"
+    },
+    {
+      "id": "SRC-110",
+      "date": "2026-12-21",
+      "summary": "Build the dyld toolchain in paths containing spaces",
+      "series": "hao",
+      "position": 29,
+      "workspace_commit": "ea39d1f2c7384f3a6524edff27532cc32ee8de4d"
+    },
+    {
+      "id": "SRC-111",
+      "date": "2026-12-21",
+      "summary": "Cache-tool helpers rebuilt with LLVM 23.1.8 (8bd1f7f0), new pins objc-writer b9e36e9d, swift-conformance-writer 5d1af9c3; on-target cache tool release run on 27.3 with MBP91 feature x2: 12 cache files identical, provenance step passes",
+      "series": "hao",
+      "position": 31,
+      "workspace_commit": "ae9a4d9a74fd41df0d9104ed3d91e4825fd53977"
+    },
+    {
+      "id": "SRC-112",
+      "date": "2026-12-21",
+      "summary": "OCLP target.patch rebased fd83bda09 -> feef30bf (r2-oclp-rebase/target-feef30bf.patch, 2526 lines, 25 files)"
+    },
+    {
+      "id": "SRC-113",
+      "date": "2026-12-21",
+      "summary": "Scope build aliases and test links to their owning operation and release them at completion",
+      "series": "hao",
+      "position": 40,
+      "workspace_commit": "0b3278dac961b10e55b8bcc04a06164e060588b6"
+    },
+    {
+      "id": "SRC-114",
+      "date": "2026-12-21",
+      "issue": "ISS-145",
+      "summary": "prespecialization per cache UUID, 26C62 data 3ceb4213 (dd07ebae)"
+    },
+    {
+      "id": "SRC-115",
+      "date": "2026-12-21",
+      "issue": "ISS-145",
+      "summary": "control-center-guards spec for 26C62 ControlCenter 48BB29ED (70c5a8c0)"
+    },
+    {
+      "id": "SRC-116",
+      "date": "2026-12-21",
+      "issue": "ISS-145",
+      "summary": "generic build-gate preflight check for UUID-gated shims (534a9d46)"
+    },
+    {
+      "id": "SRC-117",
+      "date": "2026-12-21",
+      "issue": "ISS-145",
+      "summary": "display_state_shim + windowserver_filter_shim ported to 26C62 (de535310, 8c88eeff)"
+    },
+    {
+      "id": "SRC-118",
+      "date": "2026-12-21",
+      "issue": "ISS-146",
+      "summary": "prespecialization converter + 26C62 data 651c6e42 + SameKeys shape check + full prepare in preflight (83c02510)"
+    },
+    {
+      "id": "SRC-119",
+      "date": "2026-12-21",
+      "issue": "ISS-147",
+      "summary": "kernel rows on 26C62 kernel a1aa6c15 (vm flags proof, commpage 2283d038, efi 36e56db3, binding e88f61cd, kc-binder 26C62) + fail-fast DryBind after kernel link"
+    },
+    {
+      "id": "SRC-120",
+      "date": "2026-12-21",
+      "issue": "ISS-147",
+      "summary": "base-cache key uses generated base-layers code stamp, schema v5 (a9f3c8b0)"
+    },
+    {
+      "id": "SRC-121",
+      "date": "2026-12-21",
+      "issue": "ISS-148",
+      "summary": "reproducible Boot KC (fixed root path + canonical collections), kernel rows on 22d0c04c, preflight refuses binder-only on preview"
+    },
+    {
+      "id": "SRC-122",
+      "date": "2026-12-22",
+      "issue": "ISS-151",
+      "summary": "Recovery reads only its own golden build rows (b48f3093)"
+    },
+    {
+      "id": "SRC-123",
+      "date": "2026-12-22",
+      "issue": "ISS-152",
+      "summary": "install makes plan on machine when stick has no /plan; oclp_select_source original OCLP row; VM-only pending path; release-test plan_check (96cae0a3, b3ffa40d, e3a395ef)"
+    },
+    {
+      "id": "SRC-124",
+      "date": "2026-12-23",
+      "issue": "ISS-153",
+      "summary": "facts/detect reads ioreg -l (#3) (e14ad384)",
+      "series": "hao",
+      "position": 90,
+      "workspace_commit": "e14ad384adf5ed878e4d58e8871085931338ef41",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-125",
+      "date": "2026-12-23",
+      "issue": "ISS-153",
+      "summary": "plan made once per install, planOnce + tests (#6) (40981b07)",
+      "series": "hao",
+      "position": 91,
+      "workspace_commit": "40981b07f896791cff20a94f7d93b1b190551ba7",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-126",
+      "date": "2026-12-23",
+      "issue": "ISS-153",
+      "summary": "generic installer takes generic target packs + kit content packs (#5) (ca2a3147)",
+      "series": "hao",
+      "position": 92,
+      "workspace_commit": "ca2a3147125ac91d51cb19eda0622a1c67228acd",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-127",
+      "date": "2026-12-23",
+      "issue": "ISS-153",
+      "summary": "optional recipes planned with kit Locks (#4) (ae5d8654)",
+      "series": "hao",
+      "position": 93,
+      "workspace_commit": "ae5d8654535a33f6466e05e99a6f2df1ab04b566",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-128",
+      "date": "2026-12-23",
+      "issue": "ISS-153",
+      "summary": "honest finish message; no auto-restart without EFI authorization (#9) (7c73764d)",
+      "series": "hao",
+      "position": 94,
+      "workspace_commit": "7c73764d09662c36e8933d28ed9e153b9d496c02",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-129",
+      "date": "2026-12-23",
+      "issue": "ISS-155",
+      "summary": "NVRAM language rule prev-lang:kbd en-US:0 in all OpenCore configs (#22, cherry-picked) (5e73c9a1)",
+      "series": "hao",
+      "position": 95,
+      "workspace_commit": "f869aaa3a7f62109291538011d06c13a4da50e51",
+      "status": "clean source, fresh release and VM confirmation pending",
+      "cherry_picked_from": "hao-wip:2"
+    },
+    {
+      "id": "SRC-130",
+      "date": "2026-12-23",
+      "issue": "ISS-153",
+      "summary": "hao-app plan-admit + release-test admission check on image (#7) (d8815259)",
+      "series": "hao",
+      "position": 96,
+      "workspace_commit": "d88152594b7880ca2a01fa6f53c961b6e35a6cb8",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-131",
+      "date": "2026-12-23",
+      "issue": "ISS-153",
+      "summary": "check-recovery covers install tools Mach-O vs Recovery (#8) (993e855a)",
+      "series": "hao",
+      "position": 97,
+      "workspace_commit": "993e855a9a8efac5817a651a2d856b14f74d2278",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-132",
+      "date": "2026-12-23",
+      "issue": "ISS-153",
+      "summary": "rec-python excludes libpython3.12.dylib (#2) (45c9ba1e)",
+      "series": "hao",
+      "position": 98,
+      "workspace_commit": "45c9ba1ed29d68af5fd9926e19b07af130c2854b",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-133",
+      "date": "2026-12-23",
+      "issue": "ISS-153",
+      "summary": "row plan_libffi 3.6.0 A=B d18db009 + DYLD fallback (#1) (766d1583)",
+      "series": "hao",
+      "position": 99,
+      "workspace_commit": "766d1583a6e7897f3c045fa15b32cad903e8371d",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-134",
+      "date": "2026-12-23",
+      "issue": "REQ-OCLP generic",
+      "summary": "oclp.MapFromSelection; MBP91 overlay from selection == reviewed row (#29 p1) (a48712a7)",
+      "series": "hao",
+      "position": 100,
+      "workspace_commit": "a48712a7ffaf669182c9ed1b1a9c6d1d20ff8b4f",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-135",
+      "date": "2026-12-23",
+      "issue": "REQ-OCLP generic",
+      "summary": "install-time overlay from admitted selection, PSP in kit (#29 p2) (fdaa9cfa)",
+      "series": "hao",
+      "position": 101,
+      "workspace_commit": "fdaa9cfa077b4324dc877b2908a4bd702bad25d6",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-136",
+      "date": "2026-12-23",
+      "issue": "REQ-OCLP generic",
+      "summary": "#29 layer fix via donor.oclp producer registry (77ff4183)",
+      "series": "hao",
+      "position": 102,
+      "workspace_commit": "77ff418307a812d9ccf499f34032124831d50519",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-137",
+      "date": "2026-12-23",
+      "issue": "DEC-SA-ALWAYS-APPLE",
+      "summary": "setup-net safety net for Apple SA without Metal (#23 v5) (801d43da)",
+      "series": "hao",
+      "position": 103,
+      "workspace_commit": "801d43da85d7eab28197c553c7e8527be3884551",
+      "status": "clean source, fresh release and VM confirmation pending"
+    },
+    {
+      "id": "SRC-138",
+      "date": "2026-12-23",
+      "issue": "DEC-STARTUP-DISK-LIKE-APPLE",
+      "summary": "start-up disk set like Apple: a) bless target ESP OpenCore, b) non-Apple firmware bless System, c) Apple firmware nothing + owner message; guard allows only these (65333688)",
+      "series": "hao",
+      "position": 104,
+      "workspace_commit": "65333688d1e02720b1961319246b9845bf722e6c",
+      "status": "clean source, fresh release and VM confirmation pending"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-133",
+      "title": "detectorul PCI nu vedea dispozitivele din spatele punților PCI; pe MBP9,1 GT 650M stă după o punte și ar fi putut lipsi din detecție",
+      "status": "Bridge traversal added in source. No physical qualification."
+    },
+    {
+      "id": "ISS-134",
+      "title": "Build logs outside the isolated work area",
+      "status": "Temporary build output containment corrected in the reported workflow."
+    },
+    {
+      "id": "ISS-135",
+      "title": "3 optional-data value contracts (incl. URLRequest.httpBody) not valid on 26C62; adapter refuses",
+      "status": "Cache anchors recalculated. Historical result for the specified inputs."
+    },
+    {
+      "id": "ISS-136",
+      "title": "12 functions with changed x86 code in carried tables aggspi/cxxstr/vlist",
+      "status": "Function boundary comparisons reviewed for this build only."
+    },
+    {
+      "id": "ISS-137",
+      "title": "27.3 interface units: 20 dropped rows on MBP91 repair paths (SkyLight 12, CoreWiFi 4, SpotlightIndex 4) refused until recalculated; MusicUI_Mac moved",
+      "status": "20 rows reviewed on reference paths. Separate narrow-result gap tracked in ISS-159."
+    },
+    {
+      "id": "ISS-138",
+      "title": "Installer 27.3 runtime is gg-local 26B131 runtime (7332c3b8) + 27.3 tables, without MBP91 libhao series (L17/L18); S26 patches 40/41/42 reject (jit.c, dsc.c, bridge.c, runtime.c, payload, hao-install.py)",
+      "status": "Port recorded in SRC-108. Runtime binary qualification is outstanding."
+    },
+    {
+      "id": "ISS-139",
+      "title": "Intermittent compiler failures under load",
+      "status": "Mitigation only. Repeated builds required. No established hardware cause."
+    },
+    {
+      "id": "ISS-140",
+      "title": "On-target shared-cache step (after first boot) Missing in installplan/caches.go: cryptex activation on installed system, rollback, startup job",
+      "status": "Open for target integration. See ISS-158."
+    },
+    {
+      "id": "ISS-141",
+      "title": "Temporary aliases and test fixtures outlived their jobs",
+      "status": "Temporary alias lifecycle addressed by SRC-113."
+    },
+    {
+      "id": "ISS-142",
+      "title": "Payload manifest did not match the runtime AOT format",
+      "status": "Payload manifest corrected after image run 1."
+    },
+    {
+      "id": "ISS-143",
+      "title": "Image D run 2 (owner 15:56) failed 6 s after password at 'Installation files': hao_runtime build.json and payload-manifest.json disagree on AOT caches record; preflight did not cover this stage",
+      "status": "Producer and manifest AOT records reconciled after run 2."
+    },
+    {
+      "id": "ISS-144",
+      "title": "Image D run 3 (owner 16:27) failed at first root step check-kit: 'kit's copies of the hao runtime differ: kit has no hao runtime with its manifest' (kit from cache); preflight rehearsal did not run check-kit although read-only",
+      "status": "Local input verification corrected after run 3."
+    },
+    {
+      "id": "ISS-145",
+      "title": "Image D run 4 (owner 16:49) failed installing OS/App cryptexes: prespecialization edits row still 26B131 (262FA161) vs cache 2FAF0E8B (26C62)",
+      "status": "Cache mapping corrected before the reported image run 6."
+    },
+    {
+      "id": "ISS-146",
+      "title": "Image D run 5 failed at recipe golden-gate-userspace 18:09:08: prespecialization data: blocked: EOF",
+      "status": "Cache data preparation corrected before the reported image run 6."
+    },
+    {
+      "id": "ISS-147",
+      "title": "post hao-opencore would refuse: no kc-binder recipe for 26C62 kernel a1aa6c15; recorded repairs bind kernel 037e7b86 (26B131)",
+      "status": "Kernel binding updated for 26C62. Image run 6 reported successful."
+    },
+    {
+      "id": "ISS-148",
+      "title": "Kernel collection layout varied with build path",
+      "status": "Build path normalization checked at preflight. No independent Boot KC build."
+    },
+    {
+      "id": "ISS-149",
+      "title": "Release cut refused the local runtime archive",
+      "status": "Local unsigned alpha.915 cut only. No public release waiver."
+    },
+    {
+      "id": "ISS-150",
+      "title": "Release test selected the wrong target",
+      "status": "VM profile mismatch addressed for the next trial."
+    },
+    {
+      "id": "ISS-151",
+      "title": "Recovery input selection included an unavailable installer resource",
+      "status": "Release test passed on the later VM-only cut."
+    },
+    {
+      "id": "ISS-152",
+      "title": "Recovery refused an installation without a plan",
+      "status": "Plan generation changed for run-15."
+    },
+    {
+      "id": "ISS-153",
+      "title": "VM run-15 (R5, 13:44 EET): plan made on machine, gg-oclp-select crashed in Recovery: pyobjc _objc needs /usr/lib/libffi.dylib, absent from Recovery dyld cache",
+      "status": "libffi supplied by hand in Recovery. Clean fix awaits a new cut."
+    },
+    {
+      "id": "ISS-154",
+      "title": "First boot 26C62 in VM: kernel panic, init_featureflags failed to mmap shared memory: 22 (SIGABRT, critical boot task)",
+      "status": "Shared memory fix reported in the VM. Include in clean retest."
+    },
+    {
+      "id": "ISS-155",
+      "title": "27.3 VM boot: black screen with cursor; MenuBarAgent crash loops fixed (kinds R, A); Language Chooser window composited black",
+      "status": "VM desktop reached with trial repairs and manual restart. Clean confirmation pending."
+    },
+    {
+      "id": "ISS-156",
+      "title": "Menu bar initially reported missing",
+      "status": "Closed by owner observation. The menu bar was visible."
+    },
+    {
+      "id": "ISS-157",
+      "title": "White desktop background",
+      "status": "Closed by owner observation. Expected wallpaper."
+    },
+    {
+      "id": "ISS-158",
+      "title": "GG cache on-target build after first boot not implemented yet (caches.go shared-cache Ready:false: build command, recipe+job, adapter step missing); AOT first-boot works",
+      "status": "OPEN. On-target shared cache production is missing. AOT generation is separate."
+    },
+    {
+      "id": "ISS-159",
+      "title": "MBP91 narrow-result repairs (GG-UI-RTL-NARROWRET _SLSGetSystemUIHasRTLDirectionLegacy, Dock _CPSEqualProcess) bound to 26B131 haodefs; not applied on 27.3",
+      "status": "OPEN. Build-specific narrow results need on-target regeneration for 26C62."
+    }
+  ],
+  "clean_branch": {
+    "branch": "clean/e7-915 from e3a395ef (local, R4.1/hao-clean)",
+    "commits": {
+      "e14ad384": "#3 detect ioreg -l",
+      "40981b07": "#6 plan once + tests",
+      "ca2a3147": "#5 generic packs + kit content packs",
+      "ae5d8654": "#4 optional recipes with kit Locks",
+      "7c73764d": "#9 honest finish; no auto-restart without EFI authorization (accepted)",
+      "lang": "#22 NVRAM language rule cherry-picked",
+      "d8815259": "#7 hao-app plan-admit + release-test check 3/3 admission on image; proven on alpha915.img",
+      "993e855a": "#8 check-recovery covers install tools (Mach-O vs Recovery + dyld map); in release-test step 2",
+      "45c9ba1e": "#2 rec-python excludes libpython3.12.dylib (libpanel dep gone)",
+      "766d1583": "#1 row plan_libffi (libffi 3.6.0 upstream, A=B d18db009), DYLD_FALLBACK in plan-here and plan_check",
+      "a48712a7": "#29 part 1: oclp.MapFromSelection (Go) byte-identical to profile tool; MBP91 overlay from selection == reviewed 26C62 oclp_hardware row 2a4b0788. MBP92 regression = feef30bf detected patch-set list vs generated map; 25G332 row retires.",
+      "fdaa9cfa": "#29 part 2: install-time overlay from admitted plan selection (PSP sha-checked, kit +900 MB, built on target LOCAL); MBP91 overlay byte-identical to 26C62 row",
+      "77ff4183": "#29 layer fix: selection via donor.oclp producer registry; ci/oclp_selection_real_test.go byte-identity vs 26C62",
+      "801d43da": "#23 variant 5 setup-net LaunchDaemon (strict conditions, 9 unit tests), self-removes after setup"
+    },
+    "decisions": {
+      "#10": "-v stays in VM harness simulated owner EFI step; installer strips -v on purpose",
+      "#24/#14": "harness fixed QMP ids + detach stick"
+    },
+    "tests": "go test plan/core: only 3 known pre-existing failures",
+    "todo": [
+      "#27 narrow-result generated on target",
+      "runtime step 1",
+      "#29 generic OCLP apply from selection"
+    ],
+    "#28_cache_gg_plan": "PLAN-28 r2 (gg-rule/1, hao-scan user-run, Apple cache always installed); 27-36 h; Python 3.12 suffices; starts after installer confirmation",
+    "order": "step3 (#1,#2,#8) -> #23 report -> #29 -> #27 + runtime -> one cut + VM confirmation; then scanner+GG cache; then physical stick",
+    "#29_generic_oclp_apply": "Detection already = original OCLP engine (gg-oclp-select). Apply today = fixed per-model targets (mbp91/mbp92). Change: apply OCLP selection, overlay built on machine from patchsets + PSP row, KDK per selection, oclp-target compares selection vs applied; retire per-model targets/profiles/oclp_hardware row; regression: MBP91/92 byte-identical. 2-3 days + per-family real-hardware validation. owner 23.12 03:03.",
+    "#23": "report done: SA end bookend has no no-Metal branch; only MDM/DEP skip. Options on card to owner: account created by installer when no Metal (+ net), always installer account, always Apple SA + net. skip-hello: .skipHello not read in 26C62 caches -> remove at cut.",
+    "#29_remaining_before_cut": [
+      "retire per-model profiles/targets/oclp_hardware rows",
+      "metal_quad_runtime + metal_compiler_compat read PSP",
+      "MBP92 regression patch-set list",
+      "Hackintosh SMBIOS from NVRAM oem-*"
+    ],
+    "oclp_latest_design": "codeload source of latest main commit with CI success (public API runs + compare); PSP from constants.py patcher_support_pkg_version, sha recorded; KDK follows donor (already always on stick, 1.18 GB); compat test on recorded profiles; fallback feef30bf; channel main-ci|release; no account needed",
+    "oclp_main_move": "Reported by handover thread: OCLP main head bc165017 (22.12) + 567d4361 rootless wireless/coexistence, PSP 2.0.12; MBP91 Wi-Fi (BCM43602 14e4:43ba, group AirportBrcmNIC) moves to EFI kexts; requires_unpatch. Not verifiable offline (local origin/main feef30bf 20.12). Card to owner: cut on feef30bf (recommended) vs bc165017.",
+    "REQ-USB-EFI_report": "build-efi.py bases oclp/qemu_reference/user; missing: model picker from OCLP model data, oclp base on selection commit, Hackintosh in-place with backup+guard, do-it-yourself report from one Go merge engine (apply|report), ocvalidate; ~3 days after #29 + OCLP-latest",
+    "oclp_bc165017_verified": {
+      "commit": "bc1650174849c0ff09a462b8bf1e997524d27d13",
+      "on_main": "identical (newest)",
+      "ci": "CI - Validation success run 51166470823",
+      "psp": "2.0.12 Universal-Binaries.dmg 902978048 B sha256 3b05c4c04d890bfad2efd5d181f20356ff1011a740de3816364e12ab8c2e837b (matches GitHub digest)",
+      "kdk": "none needed (donor 25G342, Coexistence Data-only)",
+      "mbp91_selection_change": "Modern Wireless Common -> Modern Wireless Coexistence (Wi-Fi is BCM43602 14e4:43ba)",
+      "efi_wifi_kexts": "LegacyWiFiCompat 1.0.0, IOSkywalkFamily 1.2.1 (+Block com.apple.iokit.IOSkywalkFamily), IO80211FamilyLegacy 1.0.1 + AirPortBrcmNIC plugin, AirPortBrcmNIC-Tahoe 1.0.1",
+      "requires_unpatch": "old wireless sets present -> unpatch first",
+      "hackintosh_note": "AirPortBrcmNICThirdParty dropped: third-party cards get nothing now"
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-TARGETS-UPGRADE",
+      "scope": "requirement only"
+    },
+    {
+      "id": "REQ-NO-PREBUILT-CACHE",
+      "scope": "requirement only"
+    },
+    {
+      "id": "REQ-VM-MBP91-CURRENT",
+      "scope": "requirement only"
+    },
+    {
+      "id": "REQ-POST-UPGRADE-SNAPSHOTS",
+      "scope": "requirement only"
+    },
+    {
+      "id": "REQ-DYNAMIC-INSTALLER",
+      "scope": "requirement only"
+    },
+    {
+      "id": "REQ-GG-SCANNER",
+      "scope": "requirement only"
+    },
+    {
+      "id": "REQ-FIRST-BOOT-DESKTOP",
+      "scope": "requirement only"
+    },
+    {
+      "id": "REQ-OCLP-LATEST",
+      "scope": "requirement only"
+    },
+    {
+      "id": "REQ-USB-EFI",
+      "scope": "requirement only"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-REAL-USB-MBP91",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-PROOF-PLAN-REAL-USB",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-PSP-2.0.11",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-TAKE-MBP91-LATEST",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-RUNTIME-BASE-L18",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-HAO-BASE-CARD",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-J2-ENV-READS",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-HELPERS-LATEST-LLVM",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-KERNEL-27.3",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-VM-PENDING-PLAN",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-NVRAM-ESSENTIALS",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-SA-ALWAYS-APPLE",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-STARTUP-DISK-LIKE-APPLE",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-REPAIR-APP-LOCATION",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-OCLP-BETA-ACCOUNT",
+      "scope": "historical reference only"
+    },
+    {
+      "id": "DEC-OCLP-BC165017",
+      "scope": "historical reference only"
+    }
+  ],
+  "automatic_activation": false
+}

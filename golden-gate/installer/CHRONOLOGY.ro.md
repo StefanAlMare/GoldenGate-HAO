@@ -10,3 +10,6 @@
 | 18 | E7 a ajuns la Recovery de pe mediu. ISS-118 a afectat volume reale la manipularea imaginilor. Raportul corectat îl înlocuiește pe cel inițial. |
 | 19 | O eroare de copiere a întrerupt alpha.913. [Alpha.914, run-13](e2-source/STATUS.ro.md) a ajuns la desktop, Recovery original de pe disc și autentificare. ISS-126 a urmat după pregătirea versiunii. |
 | 20 | Cele două rute private au coincis la toate cele 168 de poziții. [Laboratorul public](e2-source/BUILD.ro.md) a reprodus arborele redactat. Siguranța demontării, impunerea planului și recuperarea rămân deschise. |
+| 21 | Cele 37 de reparații MBP91 au fost portate pe un runtime mai nou. Imaginea macOS 27.3 a eșuat de cinci ori și a trecut la rularea 6. |
+| 22 | Alpha.915 a trecut testul de versiune. Instalarea run-15 s-a terminat după ce o bibliotecă lipsă a fost pusă manual. |
+| 23 | [27.3 a ajuns pe desktop într-un VM](e3-source/STATUS.ro.md), cu reparații de probă și o repornire manuală. Sursa curată nu a fost tăiată și nici confirmată. |

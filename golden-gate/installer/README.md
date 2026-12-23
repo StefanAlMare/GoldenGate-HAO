@@ -1,5 +1,7 @@
 # Universal Intel installer — project direction
 
+[Installer E3 · macOS 27.3 in a VM](e3-source/STATUS.md) · [Build E3 source](e3-source/BUILD.md)
+
 [Installer E2 · Virtual USB to desktop](e2-source/STATUS.md) · [Build, test and recover](e2-source/BUILD.md) · [Timeline](CHRONOLOGY.md) · [Evidence](e2-source/EVIDENCE.json)
 
 **E7 run-13 · alpha.914** — VM only. Separate OpenCore and a restart were required. Device cleanup failed two simulated safety checks.

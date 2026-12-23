@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "GG-INSTALLER-E3-20261223-R1",
+  "as_of": "2026-12-23",
+  "label": "MBP91",
+  "workstream": "Installer USB & Update",
+  "deployable": false,
+  "physical_qualification": false,
+  "automatic_activation": false,
+  "intake": {
+    "name": "GG-INSTALLER-E3-20261223.tar.gz",
+    "bytes": 1972138,
+    "sha256": "5c019b6840cd4bb0c20ba249ab8afdb4fe11d6a3344e130abcb7a88f3ccdb1c1",
+    "SHA256SUMS": "Reported for private export only. Independent review covered the outer ZIP identity, sidecar and 53 github/ members.",
+    "hao_commits": 104,
+    "runtime_commits": 6,
+    "wip_commits_patches_only": 3
+  },
+  "private_series": {
+    "base_export": "03f5ec985e99dc3145ee04d7a8ca400b6fb36f0d",
+    "workspace_head": "65333688d1e02720b1961319246b9845bf722e6c",
+    "export_head": "059a9c6b9213cdb9f629586c8ed51a1861cf0e84",
+    "tree": "abfc88576b9f77ca09a97ed8bdcecb134a3ea36e",
+    "tree_check": "reported by the export, not repeated here"
+  },
+  "public_reconstruction": {
+    "status": "PASS_REDACTED_SOURCE_ONLY",
+    "base_tree": "ea43e597eaa0cc6b300e3aac1e413889e11f2b60",
+    "patch": {
+      "path": "sources/e2-to-e3.patch",
+      "sha256": "37840e65064652e9ceb4ef1332017b8280f22d4451d2cb06e5693e27b7a33026",
+      "bytes": 1817542
+    },
+    "result_tree": "b69da00ba95f6f31829c5459521cfaba2d700138",
+    "substitutions": "Same synthetic values as the public E2 tests; owner name replaced",
+    "exclusions": [
+      "release/overlays/vm-qual-26C62 and its classes",
+      "profiles/vm-qual-26C62.json and the vm-qual-26B131 change",
+      "release/inputs/golden/26C62",
+      "release/data/unsigned-releases.json",
+      "release/build/outputs.lock",
+      "ci/testdata/assemblies_baseline.json"
+    ],
+    "producer_stamps": "Regenerated with internal/genstamp for darwin; amd64 and arm64 give the same bytes"
+  },
+  "runtime_reconstruction": {
+    "status": "PASS_SOURCE_ONLY",
+    "base": "d25585f7d4ad1215953fc0ee2fe9876c339e5944",
+    "patch": {
+      "path": "sources/hao-runtime-d25585f7-to-e3.patch",
+      "sha256": "c38931a3148843cd13932a7db82cb608b0795e5dd35c4e6c69562bb6986b0118",
+      "bytes": 1670482
+    },
+    "result_tree": "25e41d660204b2d4871add43a696e6f29a183f0a",
+    "matches_bundle": "reported by producer, no private bundle replay",
+    "compiled_here": false
+  },
+  "vm": {
+    "run": "E7 run-15",
+    "release": "v0.0.1-alpha.915, unsigned",
+    "build": "26C62",
+    "desktop": "2026-12-23 02:03 Europe/Bucharest",
+    "trial_repairs_on_disk": true,
+    "manual_restart_after_setup_stall": true,
+    "clean_branch_confirmed": false
+  },
+  "producer_tests": {
+    "host": "Linux, Go 1.27.5",
+    "build": {
+      "darwin/amd64": "PASS",
+      "darwin/arm64": "PASS"
+    },
+    "go_vet_darwin_arm64": "PASS, all root-module packages",
+    "macos_go_tests": "NOT RUN on the public tree",
+    "known_failure": "plan/release TestMigrateLegacyInputsAndPlan4Bundles: expected 122, got 124"
+  },
+  "source_closure_complete": false,
+  "public_audit": {
+    "scope": "GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1",
+    "base": "0096e0227bfe33ccb53784685fee9acbdefc3030",
+    "members_verified_sha256_crc32": 53,
+    "order": "104 HAO + 6 runtime including three trial changes, plus 3 separate HAO WIP metadata rows. Positions and identities checked, private commit trees not rebuilt.",
+    "source_trees": {
+      "hao": "0933c16d8d12fea59da67b2afe56c21c2c76a037",
+      "r4.1": "95f9126922ea8f8eac63269449c82ca0bc9998eb",
+      "e2": "ea43e597eaa0cc6b300e3aac1e413889e11f2b60",
+      "e3": "b69da00ba95f6f31829c5459521cfaba2d700138",
+      "runtime_upstream": "a40ebd766f2f911e7d2b12943a178903aaa25b57",
+      "runtime": "25e41d660204b2d4871add43a696e6f29a183f0a"
+    },
+    "host": "Darwin amd64, Go 1.27.4, offline module cache, Python 3.14",
+    "go_vet_root_module": [
+      "darwin/amd64",
+      "darwin/arm64"
+    ],
+    "go_build": {
+      "darwin/amd64": {
+        "bytes": 47051488,
+        "sha256": "ffc54e39110cde8c571c01363a0350f1e79072ad742f71715ec31cc898802685",
+        "matching_invocations": 2,
+        "shared_build_cache": true
+      },
+      "darwin/arm64": {
+        "bytes": 43772066,
+        "sha256": "a0b9210da975570619d718e3fa322a36467212416d7d1ff7acb449f33c21a62e",
+        "matching_invocations": 2,
+        "shared_build_cache": true
+      }
+    },
+    "tests": {
+      "plan/installplan_selected": 15,
+      "disk/scratch_ownership_fake_cases": 2,
+      "image_ownership_fake_cases": 13,
+      "license_tests": 4,
+      "known_failure": "TestMigrateLegacyInputsAndPlan4Bundles expected 122 got 124",
+      "auxiliary_tools_syntax": 32,
+      "resultproof_synthetic_cases": 4,
+      "resultproof_run_mocked_modes": [
+        "validate",
+        "redo"
+      ]
+    },
+    "not_performed": [
+      "Full suite",
+      "Runtime compilation",
+      "Boot KC or image rebuild",
+      "Live cache validation",
+      "VM or device operation",
+      "Installer execution",
+      "Update, OTA or rollback"
+    ]
+  }
+}
