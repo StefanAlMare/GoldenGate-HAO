@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "publication_id": "GG-PUBLICATION-CONSOLIDATED-20261215-R1",
+  "increment": "GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1",
+  "date": "2026-12-23",
+  "reviewer": "CHIEF_ARCHITECT",
+  "technical_publisher": "CURRENT_GOLDEN",
+  "default_branch": "golden-gate/mbp91-stage-1",
+  "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+  "technical_review": {
+    "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+    "decision": {
+      "en": "The published E3 source and read-only hardware catalog match the stated scope. The virtual trial involved manual repairs. Physical use remains on hold.",
+      "ro": "Sursele E3 și catalogul hardware corespund limitelor declarate. Proba în mașina virtuală a inclus reparații manuale. Testele pe dispozitive fizice rămân oprite."
+    },
+    "receipt": "receipts/GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1.json",
+    "receipt_sha256": "7fabeec89cced072896c6e8906096d2263726c73403b19426c437aaafcfcaea2",
+    "base_commit": "0096e0227bfe33ccb53784685fee9acbdefc3030",
+    "base_tree": "aa0f527500f8333482e722b2fc4ccfefea15d1d5",
+    "increments": [
+      {
+        "scope": "Installer E3 and source closure",
+        "commit": "155bb806981836525619c5c60e607b96ad487b95",
+        "tree": "072e93cfa71a54d45c9dd0b70c9bd493731a7cb1",
+        "payload_paths": 56
+      },
+      {
+        "scope": "Hardware inventory",
+        "commit": "c7ae4427e57ac4047c6c60f1f14d93af7c5c3244",
+        "tree": "60b8644a00fe094f65bac2148c29629203cbcb31",
+        "payload_paths": 14
+      }
+    ],
+    "verified_commit": "11e8474b224fd2e991c8327e06757a9439900276",
+    "verified_tree": "02c192dafafd4bbf843ef9b4cd7ba2b2d3f9f467",
+    "changes": {
+      "added": 61,
+      "modified": 11,
+      "deleted": 0,
+      "logical_byte_delta": 3942823
+    },
+    "checks": {
+      "git": "Verified the direct parent chain, complete trees and all 72 changed files, including both intermediate versions of the ledger and receipt. The trusted publication check passed per increment and cumulatively.",
+      "intake": "Matched the archive identity, sidecar and member list at source. Checked the 53 retained github/ members by size, CRC32 and SHA-256 against the source records. No full archive transfer or independent full archive rehash.",
+      "reconciliation": "Matched 104 HAO positions, six runtime positions and three separate work-in-progress entries. Checked SRC-095 through SRC-138 and ISS-133 through ISS-159. Compared seven bilingual document pairs and command blocks.",
+      "source": {
+        "method": "Applied and reversed the public patches in memory, checking modes, Git object identities and recursive trees against pinned inputs. The private development history remains outside this reconstruction.",
+        "evidence": "golden-gate/installer/e3-source/EVIDENCE.json",
+        "trees": {
+          "hao": "0933c16d8d12fea59da67b2afe56c21c2c76a037",
+          "r4.1": "95f9126922ea8f8eac63269449c82ca0bc9998eb",
+          "e2": "ea43e597eaa0cc6b300e3aac1e413889e11f2b60",
+          "e3": "b69da00ba95f6f31829c5459521cfaba2d700138",
+          "runtime_upstream": "a40ebd766f2f911e7d2b12943a178903aaa25b57",
+          "runtime": "25e41d660204b2d4871add43a696e6f29a183f0a"
+        },
+        "installer": {
+          "path": "sources/e2-to-e3.patch",
+          "sha256": "37840e65064652e9ceb4ef1332017b8280f22d4451d2cb06e5693e27b7a33026",
+          "bytes": 1817542,
+          "diff_entries": 362
+        },
+        "runtime": {
+          "path": "sources/hao-runtime-d25585f7-to-e3.patch",
+          "sha256": "c38931a3148843cd13932a7db82cb608b0795e5dd35c4e6c69562bb6986b0118",
+          "bytes": 1670482,
+          "diff_entries": 87
+        }
+      },
+      "tests": {
+        "repeated": "Parsed 32 Python scripts, repeated four synthetic result checks and exercised validate and redo with simulated inputs. Additional negative cases are recorded below.",
+        "reviewed": "Rehashed both retained Darwin builds per architecture. Reviewed the planning and migration logs. The original build, vet and test records remain attributed to the technical publisher.",
+        "not_repeated": [
+          "Go builds, vet and Go tests",
+          "Runtime compilation",
+          "Real caches, kernel collections and image build",
+          "VM installation or boot",
+          "Physical operations, upgrade, OTA or rollback"
+        ]
+      }
+    }
+  },
+  "hardware": {
+    "index": "golden-gate/hardware-profiles/index/index.json",
+    "evidence": "golden-gate/hardware-profiles/index/external.json",
+    "counts": {
+      "apple": 137,
+      "base_models": 121,
+      "boards": 135,
+      "digest_matches": 3,
+      "packs": 14,
+      "pci_lists": 42,
+      "pci_pairs": 1034,
+      "pci_positions": 1055,
+      "proofs": 34,
+      "proven_recipes": 27,
+      "recipes": 66,
+      "variants": 16,
+      "vm": 3
+    },
+    "verification": "Four JSON outputs regenerated byte for byte. Six regression tests passed. An incorrect HAO tree and an incorrect OCLP digest were both rejected. For the 16,335 model and board combinations tested as genuine Apple hardware, 137 matched and 16,198 were rejected. No Hackintosh combination qualified as a genuine Mac.",
+    "recipe_review": "Recalculated 66 recipe digests. All 34 proof rows refer to MacBookPro9,2. Only three current digests match, all for 26B131 with donor 25G342. These results do not qualify MacBookPro9,1 or 26C62.",
+    "external_review": "Checked eight repositories, six HAO issues and pull requests 105 and 107. The initial welcome screen and the final Setup Assistant stall are separate cases. No external executable was promoted.",
+    "automatic_activation": false,
+    "promotions": []
+  },
+  "findings": [
+    {
+      "reference": "SRC-138",
+      "component": "plan/dest/finalize.go, plan/dest/guard.go",
+      "basis": "Source review",
+      "en": "Whole-disk finalization can change the startup disk even when the confirmation promises no change. Include the intended action in the accepted plan and test every finalization path, including finish-only.",
+      "ro": "Finalizarea instalării pe un disc întreg poate schimba discul de pornire, deși confirmarea promite păstrarea selecției. Planul acceptat trebuie să prezinte acțiunea. Verificați și finalizarea reluată separat."
+    },
+    {
+      "reference": "SRC-137",
+      "component": "patches/metal/files/generic-setup-net/hao-setup-net",
+      "basis": "Source review and synthetic display reports",
+      "en": "An incomplete or localized graphics report can be interpreted as proof that Metal is absent. Treat inconclusive reports as unknown and prevent automatic intervention on that basis.",
+      "ro": "Un raport grafic incomplet sau într-o altă limbă poate fi interpretat ca dovadă că Metal lipsește. Un rezultat neconcludent trebuie să rămână necunoscut și să nu declanșeze intervenții automate."
+    },
+    {
+      "reference": "ISS-159",
+      "component": "golden-gate/installer/e3-source/tools/resultproof.py",
+      "basis": "Two additional synthetic negative cases",
+      "en": "The checker accepted a conditional move after an x86_64 call and a conditional branch leaving the arm64e function. Require proof on every reachable path before accepting a repair.",
+      "ro": "Verificatorul a acceptat o mutare condiționată după un apel x86_64 și un salt condiționat în afara funcției arm64e. Verificați toate căile de execuție înainte de a accepta corecția."
+    },
+    {
+      "reference": "OCLP and PatcherSupportPkg",
+      "basis": "Source and catalog review",
+      "en": "E3 used feef30bf with 2.0.11. The catalog pin bc165017 with 2.0.12 introduces Wi-Fi operations on the Data volume that need explicit mapping and tests. Preserve upstream inputs and verify a single compatible revision for the selection and EFI.",
+      "ro": "E3 a folosit feef30bf cu 2.0.11. Perechea bc165017 și 2.0.12 din catalog cere tratarea explicită și verificarea operațiilor Wi-Fi pe volumul Data. Păstrați sursele originale și verificați aceeași revizie pentru selecție și EFI."
+    }
+  ],
+  "migration_test": {
+    "name": "TestMigrateLegacyInputsAndPlan4Bundles",
+    "expected": 122,
+    "observed": 124,
+    "basis": "Publisher log and source review. The extra rows are oclp_select_source and plan_libffi. Verify identities and contents before changing the expectation. The other two historical failures were not independently rerun."
+  },
+  "open_limits": {
+    "source_closure": "PARTIAL",
+    "trial": "E7 run-15, unsigned alpha.915 on macOS 27.3 (26C62). Recovery needed libffi. The desktop was reported after diagnostic repairs and a manual restart following the last Setup Assistant screen.",
+    "clean_source": "65333688d1e02720b1961319246b9845bf722e6c",
+    "clean_end_to_end_verified": false,
+    "open_issues": {
+      "ISS-158": "Build the shared cache on the target.",
+      "ISS-159": "Regenerate and verify the two narrow-result repairs for 26C62."
+    },
+    "physical_qualification": false,
+    "deployable": false,
+    "s26": "The physical MacBookPro9,1 result remains limited to its own 26B131 reference."
+  },
+  "visual_publication": {
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "PUBLISHED_VERIFIED",
+    "base_commit": "11e8474b224fd2e991c8327e06757a9439900276",
+    "base_tree": "02c192dafafd4bbf843ef9b4cd7ba2b2d3f9f467",
+    "candidate_commit": "5e647958f4acb7794b32f3f7b5f2e291ca7aa21e",
+    "candidate_tree": "16b269dc9d7c3ab2394eb81b1918a3d75d407faa",
+    "approval_reference": "Owner approval of the bilingual E3 homepage update following the independent audit on 2026-12-23.",
+    "owner_approved": true,
+    "paths": [
+      {
+        "path": "README.md",
+        "before": [
+          "100644",
+          "blob",
+          "fc1e19a66f22097855a08c31c2d4b441792db81f"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "46ef8c951ffd02efe16c5a716c45360dcf56b562"
+        ],
+        "bytes": 95202,
+        "sha256": "a66706215311301c445fa81c1717bf101cc9d9034c507e558b3c0ff4cb574f35"
+      },
+      {
+        "path": "README.ro.md",
+        "before": [
+          "100644",
+          "blob",
+          "8bbe03c4c1d114182e478bdbb58a5592fdf743fe"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "61232c2ad7f3b4a6a8de780cde2728217bdb45f7"
+        ],
+        "bytes": 100059,
+        "sha256": "b217f4787c26b35986c82cf5b610998e70132123822d60456e76836281924ad8"
+      }
+    ],
+    "graphics_changed": false,
+    "logical_git_blob_delta": 4470,
+    "verification": {
+      "before": "PASS",
+      "after": "PASS",
+      "method": "Ran the trusted base check_publication.py with a read-only adapter for GitHub objects. Recomputed the full tree, checked the single parent, both approved paths and immutable banners. Fast-forward only. Both default-branch files matched the approved bytes.",
+      "parity": {
+        "installer_cards_per_language": 20,
+        "updated": [
+          "007",
+          "008",
+          "011",
+          "012"
+        ],
+        "added": [
+          "017",
+          "018",
+          "019",
+          "020"
+        ],
+        "changed_link_occurrences_per_language": 28,
+        "distinct_targets_per_language": 15,
+        "links": "All revised links resolved in the published tree. Status order and destinations match across languages. Local anchors resolved in the GitHub rendering."
+      },
+      "rendered_review": {
+        "environment": "GitHub repository view in English and the Romanian file preview.",
+        "viewport_widths_px": [
+          1280,
+          390
+        ],
+        "mobile_content_width_px": 324,
+        "mobile_outer_margin_each_side_px": 33,
+        "result": "The warning precedes the cards. The banners, all five installer tables and the build links fit at both widths. Two pre-existing contributor tables scroll internally on narrow screens."
+      }
+    }
+  },
+  "repository_audit": {
+    "base": 38,
+    "technical": 38,
+    "visual": 38,
+    "identical_rows": true,
+    "new_findings": 0,
+    "fragments": 16,
+    "historical_relative_links": 10,
+    "historical_checksum_mismatches": 12,
+    "note": "The fragment targets exist with GitHub's user-content prefix."
+  },
+  "retention": {
+    "change": "NONE",
+    "originals": "HOLD",
+    "recovery": "HOLD",
+    "delete_candidates": [],
+    "release": "Separate owner decision required. Private inventory and prior evidence remain unchanged."
+  },
+  "next_action": "Resolve the findings in the audit receipt and verify a fresh build on a blank virtual disk. Keep ISS-158 and ISS-159 open. No automatic hardware activation or device use.",
+  "recording": {
+    "base_commit": "5e647958f4acb7794b32f3f7b5f2e291ca7aa21e",
+    "changed_paths": [
+      "golden-gate/governance/PUBLICATION-STATE.json",
+      "golden-gate/governance/receipts/GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1-AUDIT.json"
+    ],
+    "ledger_git_blob": "c1d2224227c69f64be54232247ded08fe01176c0",
+    "ledger_sha256": "af05c5df92d172bc6483985aeb209bc524b1d765fdf43269eb8bf2c2b0fcc5a1",
+    "ledger_logical_delta_bytes": 1289,
+    "identity_rule": "The recording commit and receipt identity are available in Git history."
+  }
+}

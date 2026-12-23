@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "c7ae4427e57ac4047c6c60f1f14d93af7c5c3244",
+  "observed_default_head_at_preparation": "5e647958f4acb7794b32f3f7b5f2e291ca7aa21e",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -618,15 +618,27 @@
           "base_commit": "0096e0227bfe33ccb53784685fee9acbdefc3030",
           "base_tree": "aa0f527500f8333482e722b2fc4ccfefea15d1d5",
           "receipt": "receipts/GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1.json",
-          "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+          "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
           "source_closure": "PARTIAL",
           "independent_audit": {
             "reviewer": "CHIEF_ARCHITECT",
-            "status": "PENDING"
+            "date": "2026-12-23",
+            "status": "ACCEPTED_BY_CHIEF_ARCHITECT_SCOPED",
+            "verified_commit": "11e8474b224fd2e991c8327e06757a9439900276",
+            "verified_tree": "02c192dafafd4bbf843ef9b4cd7ba2b2d3f9f467",
+            "verification_reference": "receipts/GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1-AUDIT.json",
+            "source_closure": "PARTIAL",
+            "scope": "Verified both technical increments, their consolidated receipt, public source replay and catalog regeneration. Follow-up findings concern startup selection, Setup Assistant, result validation and dependency migration."
           },
           "visual_publication": {
             "publisher": "CHIEF_ARCHITECT",
-            "status": "PENDING"
+            "status": "PUBLISHED_VERIFIED",
+            "base_commit": "11e8474b224fd2e991c8327e06757a9439900276",
+            "candidate_commit": "5e647958f4acb7794b32f3f7b5f2e291ca7aa21e",
+            "candidate_tree": "16b269dc9d7c3ab2394eb81b1918a3d75d407faa",
+            "verification_reference": "receipts/GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1-AUDIT.json",
+            "installer_cards_per_language": 20,
+            "graphics_changed": false
           },
           "incremental_retention": {
             "change": "NONE",
@@ -634,13 +646,14 @@
             "recovery": "HOLD",
             "delete_candidates": []
           },
-          "scope": "Installer E3 source and evidence. GG-I01/GG-I07 read-only hardware catalog. No product qualification.",
+          "scope": "Installer E3 public source, reported virtual trial, GG-I01/GG-I07 catalog and bilingual homepage. The clean build still needs an end-to-end VM test. Physical use remains on hold.",
           "candidate_commit": "c7ae4427e57ac4047c6c60f1f14d93af7c5c3244",
           "candidate_tree": "60b8644a00fe094f65bac2148c29629203cbcb31",
           "technical_commits": [
             "155bb806981836525619c5c60e607b96ad487b95",
             "c7ae4427e57ac4047c6c60f1f14d93af7c5c3244"
-          ]
+          ],
+          "next_action": "Resolve the findings in the audit receipt and verify a fresh build on a blank virtual disk. Keep ISS-158 and ISS-159 open. No automatic hardware activation or device use."
         }
       ],
       "visual_followups": [
