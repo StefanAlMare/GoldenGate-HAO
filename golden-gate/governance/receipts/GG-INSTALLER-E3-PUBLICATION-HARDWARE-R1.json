@@ -496,7 +496,27 @@
         }
       ],
       "logical_payload_delta": 212312,
-      "identity": "First commit introducing this increment in this receipt. Exact Git identity recorded on readback."
+      "identity": "First commit introducing this increment in this receipt. Exact Git identity recorded on readback.",
+      "commit": "c7ae4427e57ac4047c6c60f1f14d93af7c5c3244",
+      "tree": "60b8644a00fe094f65bac2148c29629203cbcb31",
+      "logical_delta_with_accounting": 218335,
+      "accounting_files": [
+        {
+          "path": "golden-gate/governance/PUBLICATION-STATE.json",
+          "bytes": 41249,
+          "sha256": "a16dcc5c48506d8bc3412465e9e8e4481289f1e2ea05cdfaf963c5706c7c8f6c",
+          "git_blob": "2d7af882da29ac0f801f126af54b2d8fd6a8737e"
+        },
+        {
+          "path": "golden-gate/governance/receipts/GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1.json",
+          "bytes": 24706,
+          "sha256": "85e3e152ca078ccda25ab5fcb775cef0f7e0bc61684f41df55deade43e23f049",
+          "git_blob": "2d56e0c3468d94dcd9a86b72320d3dd152f95362"
+        }
+      ],
+      "readback_files": 16,
+      "canonical_gate": "PASS pre/post, no visual grant",
+      "repository_audit": "38 existing, zero new"
     }
   ],
   "retention": "No retention changes. Active technical material listed below for Installer and future Repair review. Restore from pinned commits and verify hashes. E2, S26 and previous evidence preserved in Git history. Hold originals and recovery until independent audit and explicit release. No removal authorized.",
@@ -507,7 +527,8 @@
     "Pinned HAO and runtime trees, five OCLP blobs, PSP 2.0.12 tag identity. No PSP payload redistribution.",
     "GG-I01/GG-I07 index generated and compared byte for byte. Six offline regression tests passed. Incorrect HAO tree and altered OCLP pin rejected. 121 base models, 16 variants, 135 unique boards, three VMs separately. PCI 42 lists, 1055 positions, 1034 pairs.",
     "66 recipe_digest calculations, 14 pack definitions. 27 recipes with 34 MacBookPro9,2 proof rows. Three matching 26B131 / 25G342 digests rechecked with shasum over upstream digest_parts. No execution proof inferred.",
-    "Eight repositories, six issues and two pull requests reviewed at source. See golden-gate/hardware-profiles/index/external.json for scope, authors, rights and outstanding checks. No external binaries, engine updates or new promotions. EN/RO tutorial commands identical and syntax checked."
+    "Eight repositories, six issues and two pull requests reviewed at source. See golden-gate/hardware-profiles/index/external.json for scope, authors, rights and outstanding checks. No external binaries, engine updates or new promotions. EN/RO tutorial commands identical and syntax checked.",
+    "Verified the exact parent and candidate Git commit bytes, full Git trees by identity and all changed blob contents after each fast-forward. This final accounting step updates only the publication state and this receipt. Resolve its own identity from Git history."
   ],
   "source_build_evidence": [
     "golden-gate/installer/e3-source/BUILD.md",
@@ -526,8 +547,35 @@
   "scope": "Installer E3 source and evidence. GG-I01/GG-I07 read-only hardware catalog. No product qualification.",
   "ledger": {
     "path": "golden-gate/governance/PUBLICATION-STATE.json",
-    "bytes": 41249,
-    "sha256": "a16dcc5c48506d8bc3412465e9e8e4481289f1e2ea05cdfaf963c5706c7c8f6c",
-    "git_blob": "2d7af882da29ac0f801f126af54b2d8fd6a8737e"
-  }
+    "bytes": 41552,
+    "sha256": "70f14fe3f0b657d353814cd4b7282f94dc4b8f4950d3a676e3f070461d772d3e",
+    "git_blob": "224cd942c82c3a8d7f9edfef7f14cabb4892b952"
+  },
+  "technical_commits": [
+    "155bb806981836525619c5c60e607b96ad487b95",
+    "c7ae4427e57ac4047c6c60f1f14d93af7c5c3244"
+  ],
+  "technical_default_head_after_readback": "c7ae4427e57ac4047c6c60f1f14d93af7c5c3244",
+  "e3": {
+    "evidence": "golden-gate/installer/e3-source/EVIDENCE.json",
+    "source_only": [
+      "b69da00ba95f6f31829c5459521cfaba2d700138",
+      "25e41d660204b2d4871add43a696e6f29a183f0a"
+    ],
+    "limits": "E7 run-15, unsigned alpha.915 on 26C62, VM reported with diagnostic changes and a manual restart. Clean 65333688 is unqualified. ISS-158 and ISS-159 remain open. No transfer from S26."
+  },
+  "hardware": {
+    "index": "golden-gate/hardware-profiles/index/index.json",
+    "evidence": "golden-gate/hardware-profiles/index/external.json",
+    "pins": "golden-gate/hardware-profiles/index/pins.json",
+    "status": "INVENTORY_ONLY",
+    "automatic_activation": false,
+    "promotions": []
+  },
+  "logical_payload_delta": 3914276,
+  "technical_delta_with_accounting": 3940028,
+  "candidate_commit": "c7ae4427e57ac4047c6c60f1f14d93af7c5c3244",
+  "candidate_tree": "60b8644a00fe094f65bac2148c29629203cbcb31",
+  "visual_gate_result": "PASS without visual grant for both technical increments",
+  "next_action": "Chief Architect independent review and separate editorial decision. No activation."
 }
