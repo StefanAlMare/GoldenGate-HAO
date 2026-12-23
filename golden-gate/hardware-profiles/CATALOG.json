@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1-public-evidence-index",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-23",
   "status": "RESEARCH_CATALOG_NOT_INSTALLER",
   "policy": "GG-ARCH-2.3/E0/§12",
   "models": [
@@ -847,5 +847,16 @@
     "Genuine Mac physical identity plus actual hardware; Hackintosh actual CPU/PCI/USB/topology, not SMBIOS alone.",
     "Use one GG-I01/GG-I07 lifecycle. Unknown results are not success.",
     "No new external executable contribution admitted by this documentation commit."
-  ]
+  ],
+  "inventory": {
+    "file": "index/index.json",
+    "schema": 1,
+    "consumers": [
+      "GG-I01",
+      "GG-I07"
+    ],
+    "automatic_activation": false,
+    "deployable": false,
+    "new_promotions": []
+  }
 }

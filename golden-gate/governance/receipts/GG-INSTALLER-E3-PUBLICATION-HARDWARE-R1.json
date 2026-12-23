@@ -383,6 +383,119 @@
         }
       ],
       "logical_payload_delta": 3701964,
+      "identity": "First commit introducing this increment in this receipt. Exact Git identity recorded on readback.",
+      "commit": "155bb806981836525619c5c60e607b96ad487b95",
+      "tree": "072e93cfa71a54d45c9dd0b70c9bd493731a7cb1",
+      "logical_delta_with_accounting": 3721693,
+      "accounting_files": [
+        {
+          "path": "golden-gate/governance/PUBLICATION-STATE.json",
+          "bytes": 41214,
+          "sha256": "609095ae216753ad863f6b3a84edd378fff7bdaa5624c8ee418da2a4b24c666f",
+          "git_blob": "20fe021c52ebb16f0b1fbed05bd6b4b524f31340"
+        },
+        {
+          "path": "golden-gate/governance/receipts/GG-INSTALLER-E3-PUBLICATION-HARDWARE-R1.json",
+          "bytes": 18718,
+          "sha256": "c0e66944bc43fd6c2d9eda6321355650f025f8d7589259e8b04c149b92b5ab9f",
+          "git_blob": "3e4766795fbcaf7a535cc5ef081729b93a7dcff1"
+        }
+      ],
+      "readback_files": 58,
+      "canonical_gate": "PASS pre/post, no visual grant",
+      "repository_audit": "38 existing, zero new"
+    },
+    {
+      "scope": "Hardware inventory",
+      "base_commit": "155bb806981836525619c5c60e607b96ad487b95",
+      "base_tree": "072e93cfa71a54d45c9dd0b70c9bd493731a7cb1",
+      "changed_paths": [
+        {
+          "path": "golden-gate/hardware-profiles/CATALOG.json",
+          "bytes": 45486,
+          "sha256": "be57d7a7a8bde19fe24555a4ecc98af9061754cd302f62e6656026b36c3d3e99",
+          "git_blob": "45c38d5fe598884aa273ec15055c0f010fa52f6e"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/README.md",
+          "bytes": 13271,
+          "sha256": "68b3057e1c343a4d6eb78af22f6c8afa3564e47d8548e87005354b991263b545",
+          "git_blob": "c5f0bb63c4b0dcf28f4964040039f6b4d80377f2"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/README.ro.md",
+          "bytes": 13480,
+          "sha256": "dc28d644a2b8b4ba398f415113a2e9a7d3157259c6908dc96c3acb6bd6ece2a2",
+          "git_blob": "ec22c3b6061320060880a94b7dbd59509dec2afc"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/OCLP-LICENSE.txt",
+          "bytes": 1753,
+          "sha256": "88a5f6b6b3fa4ee9578cbc352c64b4e1a74b834a3070fcb176da514a0100eab1",
+          "git_blob": "987d4e604bdf424c7ace9fd28197489521f65d29"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/README.md",
+          "bytes": 9418,
+          "sha256": "9e496d7ed4f7ba08664713d55740fe442361bc5cca88e8f7086dcfc0f477c3d7",
+          "git_blob": "cef36a0c42b7bf9973b03cc02caee6efae8e7973"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/README.ro.md",
+          "bytes": 10294,
+          "sha256": "7af4879c8a05887191023a4f35631161cf5d17d4b1981dc2e5b96d3c0517d45a",
+          "git_blob": "200f725d925463b813768fc8b80b7179908a6cf8"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/apple.json",
+          "bytes": 33605,
+          "sha256": "09627bd00e2d78b81d0823ee4d68415d0ebb3dabb138d5faae0b0ff83f52a3b0",
+          "git_blob": "289105bd5ff8d467133b3c5abfc96dbc14289287"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/external.json",
+          "bytes": 13614,
+          "sha256": "8fbf8491c3422247e12fc074f430d6c718b180c5d19a613b54136ea3e6aab301",
+          "git_blob": "91c404d36960f809ccd127eacba6121a06e5d2b4"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/generate.py",
+          "bytes": 10890,
+          "sha256": "09d5b03cc16622e5a976c8e88656ec30fb8da19547ff466e08c5d721cc93c9f3",
+          "git_blob": "a757d2c25a26de7c7eb4d3cf840c98c666bbc690"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/index.json",
+          "bytes": 4201,
+          "sha256": "3256f760e371f17a76be782b45a7c4bb57e75fea29bdb7013dcc0d5e990da6c2",
+          "git_blob": "6b240d061375b35428696759f7b697099527370f"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/pci.json",
+          "bytes": 92451,
+          "sha256": "09c5378879b61a4388f42ebc2074f57e9ce9b566f9c1a1e4f35cb3bb636fda2f",
+          "git_blob": "11b5e84ff6a7f09f14ba18b788ae5603c8aa3450"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/pins.json",
+          "bytes": 1657,
+          "sha256": "8fe00db9aecd277c96964a48db114cf320f2fd9169e2e28a98bc402c9d635dfd",
+          "git_blob": "f4b8dbd40f3c812fd322e58e46feeefe334f74dc"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/recipes.json",
+          "bytes": 29408,
+          "sha256": "6e93b292404f17cb391cee1c6a231c968bbeab6c3a1104b0e5f9df2a9e9a01d9",
+          "git_blob": "45613707d2f21f3141f430681fef292795259925"
+        },
+        {
+          "path": "golden-gate/hardware-profiles/index/test_index.py",
+          "bytes": 4176,
+          "sha256": "118abec1e3827bcbe949f942db597a4964dd42b91af40b16b1eab649aa37e217",
+          "git_blob": "a49fa8924810f45cc34fcde2048541f4472b9e72"
+        }
+      ],
+      "logical_payload_delta": 212312,
       "identity": "First commit introducing this increment in this receipt. Exact Git identity recorded on readback."
     }
   ],
@@ -390,7 +503,11 @@
   "verification_scope": [
     "Reader ZIP identity and sidecar, 53/53 selected members checked by size, CRC32 and SHA-256. Private bundles not replayed.",
     "104 HAO, six runtime and three WIP positions reconciled. Use cumulative patches once. SRC-095–138 and ISS-133–159.",
-    "Local source replay, cross-builds, vet and isolated tests detailed in EVIDENCE.json. Known migration test failure reproduced (124 vs 122)."
+    "Local source replay, cross-builds, vet and isolated tests detailed in EVIDENCE.json. Known migration test failure reproduced (124 vs 122).",
+    "Pinned HAO and runtime trees, five OCLP blobs, PSP 2.0.12 tag identity. No PSP payload redistribution.",
+    "GG-I01/GG-I07 index generated and compared byte for byte. Six offline regression tests passed. Incorrect HAO tree and altered OCLP pin rejected. 121 base models, 16 variants, 135 unique boards, three VMs separately. PCI 42 lists, 1055 positions, 1034 pairs.",
+    "66 recipe_digest calculations, 14 pack definitions. 27 recipes with 34 MacBookPro9,2 proof rows. Three matching 26B131 / 25G342 digests rechecked with shasum over upstream digest_parts. No execution proof inferred.",
+    "Eight repositories, six issues and two pull requests reviewed at source. See golden-gate/hardware-profiles/index/external.json for scope, authors, rights and outstanding checks. No external binaries, engine updates or new promotions. EN/RO tutorial commands identical and syntax checked."
   ],
   "source_build_evidence": [
     "golden-gate/installer/e3-source/BUILD.md",
@@ -405,12 +522,12 @@
     "ISS-158 shared cache and ISS-159 narrow-result repairs on 26C62",
     "Physical USB, Mac installation, upgrade, OTA and rollback qualification"
   ],
-  "bilingual_parity": "EN/RO status, identical build commands, technical indexes and timeline. Historical E2 and S26 retained.",
-  "scope": "Installer E3 source and evidence. Hardware inventory under review.",
+  "bilingual_parity": "EN/RO status, identical build commands, technical indexes and timeline. Historical E2 and S26 retained. EN/RO hardware guides and update procedure.",
+  "scope": "Installer E3 source and evidence. GG-I01/GG-I07 read-only hardware catalog. No product qualification.",
   "ledger": {
     "path": "golden-gate/governance/PUBLICATION-STATE.json",
-    "bytes": 41214,
-    "sha256": "609095ae216753ad863f6b3a84edd378fff7bdaa5624c8ee418da2a4b24c666f",
-    "git_blob": "20fe021c52ebb16f0b1fbed05bd6b4b524f31340"
+    "bytes": 41249,
+    "sha256": "a16dcc5c48506d8bc3412465e9e8e4481289f1e2ea05cdfaf963c5706c7c8f6c",
+    "git_blob": "2d7af882da29ac0f801f126af54b2d8fd6a8737e"
   }
 }

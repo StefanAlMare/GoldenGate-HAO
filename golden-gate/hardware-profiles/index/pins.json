@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-23",
+  "hao": {
+    "repository": "lythka/hao",
+    "commit": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+    "tree": "0933c16d8d12fea59da67b2afe56c21c2c76a037",
+    "license": "MIT",
+    "models": "release/host-tools/oclp-hardware/models.json",
+    "digest_source": "release/patches.py"
+  },
+  "runtime": {
+    "repository": "lythka/hao-runtime",
+    "commit": "d25585f7d4ad1215953fc0ee2fe9876c339e5944",
+    "tree": "a40ebd766f2f911e7d2b12943a178903aaa25b57",
+    "license": "MIT"
+  },
+  "oclp": {
+    "repository": "dortania/OpenCore-Legacy-Patcher",
+    "commit": "bc1650174849c0ff09a462b8bf1e997524d27d13",
+    "blobs": {
+      "LICENSE.txt": "987d4e604bdf424c7ace9fd28197489521f65d29",
+      "opencore_legacy_patcher/constants.py": "d6168cf22bba92e4f8489fc47b4df74dbcb0d9fa",
+      "opencore_legacy_patcher/datasets/pci_data.py": "35f5585adbea1fbe814ac0b2753d87e952944664",
+      "opencore_legacy_patcher/datasets/smbios_data.py": "322a30e3778c54e3bade83a1983797d73819e3b6",
+      "opencore_legacy_patcher/detections/device_probe.py": "b17f1b36a4b64c2d5873b4cd0a4d89d359e46531"
+    },
+    "license": "BSD-4-Clause"
+  },
+  "psp": {
+    "repository": "dortania/PatcherSupportPkg",
+    "tag": "2.0.12",
+    "commit": "9c788bb8b46702bec3ac0f5d9078dfabf0364c04",
+    "scope": "TAG_REFERENCE_ONLY"
+  },
+  "matches": {
+    "golden-gate-metal-argbuf": "20bc0cc1663f01fc66bc8a6709b30c17eb69c3192094a80fc1e185af8d46392f",
+    "golden-gate-metal-libraries": "138750f2401499ccc20353e7205b4b27c9fa360a84d96c747432a1685a4e47a6",
+    "metalold-selectors": "207c045dfe4db386da3faf3fbca53b1ee3364778eab22e4d3ee58fe44fe7a561"
+  }
+}

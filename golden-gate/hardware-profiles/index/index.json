@@ -1,0 +1,145 @@
+{
+  "automatic_activation": false,
+  "candidates": [
+    {
+      "requires": "Separate model, variant and observed hardware. Test unknown and ambiguous inputs.",
+      "source": "hao#105",
+      "topic": "Explicit model routing"
+    },
+    {
+      "requires": "Reconcile dependency on #105, exact GPU, GMUX and build. Review rights per file.",
+      "source": "hao#107",
+      "topic": "Non-Metal GPU selection"
+    },
+    {
+      "requires": "Match device, subsystem, driver and build. Require independent tests and rollback.",
+      "source": "kgp-macPro/HAO-Graphics-Stacks",
+      "topic": "Card-specific graphics evidence"
+    }
+  ],
+  "counts": {
+    "apple": 137,
+    "base_models": 121,
+    "boards": 135,
+    "digest_matches": 3,
+    "packs": 14,
+    "pci_lists": 42,
+    "pci_pairs": 1034,
+    "pci_positions": 1055,
+    "proofs": 34,
+    "proven_recipes": 27,
+    "recipes": 66,
+    "variants": 16,
+    "vm": 3
+  },
+  "deployable": false,
+  "evidence_subjects": {
+    "Litemint09/HaoPatcher-HP-Prodesk-400-G3-Mini": [
+      "hp-kaby"
+    ],
+    "Litemint09/HowTo-Hao-Patcher": [
+      "broadwell-laptop"
+    ],
+    "cook0001/OpenCore-Patcher-GoldenGate": [
+      "GG-APPLE-MP61"
+    ],
+    "hao#100": [
+      "MacBookPro8,2"
+    ],
+    "hao#101": [
+      "MacBookAir5,1"
+    ],
+    "hao#105": [
+      "MacBookPro8,2",
+      "GG-APPLE-MBP92"
+    ],
+    "hao#107": [
+      "MacBookPro8,2"
+    ],
+    "hao#108": [
+      "GG-APPLE-MBP92"
+    ],
+    "hao#109": [
+      "x230"
+    ],
+    "hao#110": [
+      "hp-kaby"
+    ],
+    "hao#111": [
+      "kaby-hd630"
+    ],
+    "henriquejsza/hao-patcher": [
+      "GG-PC-VOSTRO3520"
+    ],
+    "johndairy/hao-patcher-extended": [
+      "MacBookPro8,2"
+    ],
+    "kgp-macPro/HAO-Graphics-Stacks": [
+      "GG-PC-X299-VEGA20",
+      "z790-navi"
+    ],
+    "kgp-macPro/HAO-X299": [
+      "GG-PC-X299-VEGA20",
+      "z790-navi"
+    ],
+    "minhnhan-tran/macOS27-HacktinMac": [
+      "GG-PC-B460M-RX580"
+    ]
+  },
+  "lifecycle": [
+    "GG-I01",
+    "GG-I07"
+  ],
+  "profiles": {
+    "GG-APPLE-MBP91": {
+      "file": "apple/MacBookPro9,1.json",
+      "kind": "apple",
+      "model": "MacBookPro9,1",
+      "sha256": "e5a2e0b2ce5c2c9eae4a8767ad40477d25e6dd3b1b26555b788f6c0d7abf3e96"
+    },
+    "GG-APPLE-MBP92": {
+      "file": "apple/MacBookPro9,2.json",
+      "kind": "apple",
+      "model": "MacBookPro9,2",
+      "sha256": "d400cb574432e70fcddfea0ac38ee44ca5f2ed4a6844b350b8ae8cca405ae2bf"
+    },
+    "GG-APPLE-MP61": {
+      "file": "apple/MacPro6,1.json",
+      "kind": "apple",
+      "model": "MacPro6,1",
+      "sha256": "eef1455f8c62b8d1ad4f45523e7d93d8e3f9e1b922ac7e0deb4ca32d7d7f3d94"
+    },
+    "GG-PC-B460M-RX580": {
+      "file": "hackintosh/MSI-B460M-RX580.json",
+      "kind": "hackintosh",
+      "sha256": "acbb67632607a0f935e47062c47e7ba127b4fe43ecc5184109acce1e6b051e2f"
+    },
+    "GG-PC-P5Q-Q9300-GTX780Ti": {
+      "file": "hackintosh/ASUS-P5Q-Q9300-GTX780Ti.json",
+      "kind": "hackintosh",
+      "sha256": "6130389192ef3d4f1a619830ac05f1ffbe8ed43b7cf6ee5b9a097e3c9a2d3237"
+    },
+    "GG-PC-VOSTRO3520": {
+      "file": "hackintosh/Dell-Vostro-3520.json",
+      "kind": "hackintosh",
+      "sha256": "4cce7299445bc7f915e8c3f72907057b0f1d7d1094f5e54043a4dedf0a3b768a"
+    },
+    "GG-PC-X299-VEGA20": {
+      "file": "hackintosh/ASUS-X299-RadeonVII.json",
+      "kind": "hackintosh",
+      "sha256": "4dbcc56b11f5b04e6fad3ee93a912c8878ffcee52adc2f90e02d43fba73dea19"
+    }
+  },
+  "promotions": [],
+  "schema": 1,
+  "sha256": {
+    "OCLP-LICENSE.txt": "88a5f6b6b3fa4ee9578cbc352c64b4e1a74b834a3070fcb176da514a0100eab1",
+    "apple.json": "09627bd00e2d78b81d0823ee4d68415d0ebb3dabb138d5faae0b0ff83f52a3b0",
+    "external.json": "8fbf8491c3422247e12fc074f430d6c718b180c5d19a613b54136ea3e6aab301",
+    "generate.py": "09d5b03cc16622e5a976c8e88656ec30fb8da19547ff466e08c5d721cc93c9f3",
+    "pci.json": "09c5378879b61a4388f42ebc2074f57e9ce9b566f9c1a1e4f35cb3bb636fda2f",
+    "pins.json": "8fe00db9aecd277c96964a48db114cf320f2fd9169e2e28a98bc402c9d635dfd",
+    "recipes.json": "6e93b292404f17cb391cee1c6a231c968bbeab6c3a1104b0e5f9df2a9e9a01d9",
+    "test_index.py": "118abec1e3827bcbe949f942db597a4964dd42b91af40b16b1eab649aa37e217"
+  }
+}

@@ -1,0 +1,857 @@
+{
+  "counts": {
+    "dev": 8,
+    "experimental": 3,
+    "tested": 55
+  },
+  "packs": {
+    "audio-modern": {
+      "kind": "audio",
+      "path": "patches/packs/audio-modern.json",
+      "phase": "installer",
+      "sha256": "48f108346ef7eef1c95ca46ac0b48f1cb3b83ef54313cf8a372977206e2a90b5"
+    },
+    "base": {
+      "kind": null,
+      "path": "patches/packs/base.json",
+      "phase": "installer",
+      "sha256": "8233d7625ca54e7aeb985bc058341ac254170b2ffb00571d7038e27ca018dca8"
+    },
+    "dev": {
+      "kind": null,
+      "path": "patches/packs/dev.json",
+      "phase": "installer",
+      "sha256": "42cf6a95b18287a9ff1c8a12f37dddcb5e2c74466d44dd7a474710c898943f28"
+    },
+    "generic": {
+      "kind": "model",
+      "path": "patches/packs/generic.json",
+      "phase": "installer",
+      "sha256": "5042f594b9aab67b0ad5b38187b438054f2fee435bb96fb5bc3e36934e4e0e6e"
+    },
+    "intel-hd4000": {
+      "kind": "gpu",
+      "path": "patches/packs/intel-hd4000.json",
+      "phase": "installer",
+      "sha256": "8d78d771f37785e8463932b92ce7b9c87cfb0fad198acbb9c38335d75e3db0bb"
+    },
+    "mbp92": {
+      "kind": "model",
+      "path": "patches/packs/mbp92.json",
+      "phase": "installer",
+      "sha256": "9fe9ccf758506767f55712c793e35ac00f753aff3737a726bbb09305e0fe8d7e"
+    },
+    "metal-3802": {
+      "kind": "gpu",
+      "path": "patches/packs/metal-3802.json",
+      "phase": "live-capable",
+      "sha256": "24998b79a6ea152d4a7a474e535ef8b2c939a0ebc1656718f5ba0db90e3d0b5b"
+    },
+    "metal-3802-extras": {
+      "kind": "gpu",
+      "path": "patches/packs/metal-3802-extras.json",
+      "phase": "installer",
+      "sha256": "f4bbe57a35bbfd68c2671a2b7560f19baaad4c855b489ab4c0fe02d9406a575a"
+    },
+    "metal27": {
+      "kind": "gpu",
+      "path": "patches/packs/metal27.json",
+      "phase": "live-capable",
+      "sha256": "fd19d8e62ae6c6708839b1a193742a8038e8ae7ab3c028df35673258768e75ad"
+    },
+    "os-extras": {
+      "kind": null,
+      "path": "patches/packs/os-extras.json",
+      "phase": "installer",
+      "sha256": "2ed5655eef36e0bf9b08075cbafaf6f9eca1ad1298493338b6588a894e1eff78"
+    },
+    "recovery": {
+      "kind": null,
+      "path": "patches/packs/recovery.json",
+      "phase": "installer",
+      "sha256": "d0a0f69cea5c83fd3d9ebbfb82c890a76336e5aa6c09cd77c8face431c8774b2"
+    },
+    "recovery-mbp92": {
+      "kind": "recovery",
+      "path": "patches/packs/recovery-mbp92.json",
+      "phase": "installer",
+      "sha256": "a0a6dbacc67e5ef4a2df7639918946d1ad1bf7d43105698b98bf25c9caf33401"
+    },
+    "user-opencore": {
+      "kind": "model",
+      "path": "patches/packs/user-opencore.json",
+      "phase": "installer",
+      "sha256": "db9b3be808e7fae44c3086a740f965bab91da647d7855058cd65453681843ec2"
+    },
+    "wifi-broadcom-modern": {
+      "kind": "wifi",
+      "path": "patches/packs/wifi-broadcom-modern.json",
+      "phase": "live-capable",
+      "sha256": "d69bfa0957472327c0a6b193b358699200e345d55167f4ee2a4f09394c9b0662"
+    }
+  },
+  "recipes": {
+    "darwin27-kernel": {
+      "pack": "base",
+      "path": "patches/kernel/darwin27-kernel.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "735a7b94631ca836d38cdceb1d0eb6b873bdcacfff06cd3e8849b0cf2453aaa5",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "a09d1c40c664559d5973851c7b6827296b95517669702a4b7b44e49e665ef7e6",
+      "status": "tested"
+    },
+    "dev-access": {
+      "pack": "dev",
+      "path": "patches/system/dev-access.patch.json",
+      "proven_on": [],
+      "recipe_digest": "265c4f4292812eb76f34d0688a9d9e367f84e729731fca43530f63520f17bdea",
+      "status": "dev"
+    },
+    "dev-capture": {
+      "pack": "dev",
+      "path": "patches/system/dev-capture.patch.json",
+      "proven_on": [],
+      "recipe_digest": "bb22f1c8b691a8099a10b84a315b8eaa71795c8d40aae8191f17755dc30bd518",
+      "status": "dev"
+    },
+    "dev-diagnostics": {
+      "pack": "dev",
+      "path": "patches/system/dev-diagnostics.patch.json",
+      "proven_on": [],
+      "recipe_digest": "d4204c2387487d64ccfade9266af7e10736168c4799f2c2640fec1b577b34bcb",
+      "status": "dev"
+    },
+    "dev-keepawake": {
+      "pack": "dev",
+      "path": "patches/system/dev-keepawake.patch.json",
+      "proven_on": [],
+      "recipe_digest": "933d652682657e067bf0736b276d35d735c8a2c69b8b88be51f0ed55aacde3e6",
+      "status": "dev"
+    },
+    "dev-session": {
+      "pack": "dev",
+      "path": "patches/system/dev-session.patch.json",
+      "proven_on": [],
+      "recipe_digest": "d6e8bd74ca6b6581c533e16b5e591ba220f418159c66710897782d297b18732e",
+      "status": "dev"
+    },
+    "generic-skip-hello": {
+      "pack": "generic",
+      "path": "patches/metal/generic-skip-hello.patch.json",
+      "proven_on": [],
+      "recipe_digest": "52e63b8be2577beb6f2066b515c7360ae019ed2c71b185f889cc4b27bed36227",
+      "status": "experimental"
+    },
+    "golden-gate-appstore-slices": {
+      "pack": "os-extras",
+      "path": "patches/system/golden-gate-appstore-slices.patch.json",
+      "proven_on": [],
+      "recipe_digest": "fc4f0fd330e22a45fd5969b26feb0491ca6873cc949dc3e7950bb20bbedf961a",
+      "status": "dev"
+    },
+    "golden-gate-av1-encoder-x86": {
+      "pack": "intel-hd4000",
+      "path": "patches/metal/golden-gate-av1-encoder-x86.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "17ac732ee8d65509a7e6da656a13e1ed00d493781c131d63266018f671ec4b51",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "e89bff4a435e539e8664dbd736a46d446a5860aadd85dba279f5ea385005b159",
+      "status": "tested"
+    },
+    "golden-gate-control-center-guards": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-control-center-guards.patch.json",
+      "proven_on": [],
+      "recipe_digest": "7bfd0474fcaaf9d180bc35b1efa320b32547036529191b12ad872396e4e2de10",
+      "status": "tested"
+    },
+    "golden-gate-corespotlight-compat": {
+      "pack": "base",
+      "path": "patches/intel/golden-gate-corespotlight-compat.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "e09b052b44ee27429d222cde13c2d279fa22413c62cf59cf265d36638e33f489",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "da2f68149b761994ceb32e6e995a375e3ba1401c6eee6894077fefecc172df52",
+      "status": "tested"
+    },
+    "golden-gate-deep-sleep-off": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-deep-sleep-off.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "a78aab1c44649927b84e17f6828f8bd83680a728a9314afe42518a6b38d307f4",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "8f5eb7a5ef1f53acde763baa0d3fbdaa7c226cc1f68cda027d2f494b75f517aa",
+      "status": "tested"
+    },
+    "golden-gate-dyld-internal": {
+      "pack": "base",
+      "path": "patches/cryptex/golden-gate-dyld-internal.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "ecdaefeb05963fdfa2b914844f013cff715b3a2fab36f314857710fb38212312",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "831719f6edc8f2658342abd16707043e39933c489bc2af2d7bb0ae8d9b01f151",
+      "status": "tested"
+    },
+    "golden-gate-fat-kext-mount": {
+      "pack": "base",
+      "path": "patches/kernel/golden-gate-fat-kext-mount.patch.json",
+      "proven_on": [],
+      "recipe_digest": "5db15d2db7e84013f29e20d462850031c421e6bc856c934a02dccb4535e98076",
+      "status": "tested"
+    },
+    "golden-gate-font-registry": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-font-registry.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "bdcf6fc9db5c48c79e65e71e1aacf090a76c58585d427d0e06d749c96c31aee9",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "d806aa10aa4b9ab455042b3b7d108de4745441161fbd98dff4d3e11199219c80",
+      "status": "tested"
+    },
+    "golden-gate-guest-region": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-guest-region.patch.json",
+      "proven_on": [],
+      "recipe_digest": "5121143b0ff16c5a189151bc12fdb9a75f401606eee0d27aae8ceb67a45a5b9b",
+      "status": "tested"
+    },
+    "golden-gate-hd4000-planes": {
+      "pack": "intel-hd4000",
+      "path": "patches/metal/hd4000-planes.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "2bd3214434878e02d3a320228a895002ed4158550c3b0f479bdc461abd57df9b",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "e88df80b1fb5e40fa7df5778803deeab99793cbca06db817ae0b85832c3223ce",
+      "status": "tested"
+    },
+    "golden-gate-hello": {
+      "pack": "metal-3802",
+      "path": "patches/metal/golden-gate-hello.patch.json",
+      "proven_on": [],
+      "recipe_digest": "869bd0f09755d639233c5f1abc1f71ae505203ad7fa7bba7842e136529698294",
+      "status": "tested"
+    },
+    "golden-gate-icon-caches": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-icon-caches.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "cddcd323f83ed1a5e6542af40fcd4d07056704d1c1b275d2a9d8f2bc13da6de4",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "efddcd1ba0e4e529d9cd6f496829cc0920c8700646cf7641036edd271bf5247c",
+      "status": "tested"
+    },
+    "golden-gate-launchd-warm": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-launchd-warm.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "d960a8bcbd2f3eb17f3a9b031b4a61860fd5e8d738b602182f9da8d41cbd1649",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "4aa72c666c3804bd5991b22fa50ad0d553fecbbc6d2704dc3cb31a5b47bc4f68",
+      "status": "tested"
+    },
+    "golden-gate-live-text-service": {
+      "pack": "metal-3802",
+      "path": "patches/cryptex/golden-gate-live-text-service.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "a68107b83aabcae6d9db796e89eaed65db89eb81aefafeb893108a9bf73b7224",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "bbe6342b76f8469817454b0ac4f4ca5efea62566762bfb644de15fa6c3ea8984",
+      "status": "tested"
+    },
+    "golden-gate-live-text-shared": {
+      "pack": "metal-3802",
+      "path": "patches/cryptex/golden-gate-live-text-shared.patch.json",
+      "proven_on": [],
+      "recipe_digest": "265504544feb7589ef1892d1981efac7fba2b2d71f0f883fa1c19d66282f27af",
+      "status": "tested"
+    },
+    "golden-gate-metal-argbuf": {
+      "pack": "intel-hd4000",
+      "path": "patches/metal/golden-gate-metal-argbuf.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "a535c1ebc212e296c161499a2b4ee354b0bfcfceef2620a32038c8a2402bec81",
+          "row": 1
+        },
+        {
+          "donor": "25G342",
+          "matches": true,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "20bc0cc1663f01fc66bc8a6709b30c17eb69c3192094a80fc1e185af8d46392f",
+          "row": 2
+        }
+      ],
+      "recipe_digest": "20bc0cc1663f01fc66bc8a6709b30c17eb69c3192094a80fc1e185af8d46392f",
+      "status": "tested"
+    },
+    "golden-gate-metal-framebuffer": {
+      "pack": "intel-hd4000",
+      "path": "patches/metal/golden-gate-metal-framebuffer.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "33be9ea4db011d05648442ded27d8e7bd73147c21722c002b9746ddf407f3b8d",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "bc01e6a22ba887b8ea91490bce62d8e366ea9607ff48d06e19004281ae8dde83",
+      "status": "tested"
+    },
+    "golden-gate-metal-libraries": {
+      "pack": "metal-3802",
+      "path": "patches/metal/golden-gate-metal-libraries.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "c303f686818074a97f8e169b4920fd2e9bf3d3f12571ea3343dcefe977967565",
+          "row": 1
+        },
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "de245b2417df8f2045f6cf8c15b1ffd9f6214066a7b507366cf9b1c7fe7ba586",
+          "row": 2
+        },
+        {
+          "donor": "25G342",
+          "matches": true,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "138750f2401499ccc20353e7205b4b27c9fa360a84d96c747432a1685a4e47a6",
+          "row": 3
+        }
+      ],
+      "recipe_digest": "138750f2401499ccc20353e7205b4b27c9fa360a84d96c747432a1685a4e47a6",
+      "status": "tested"
+    },
+    "golden-gate-metal27": {
+      "pack": "metal27",
+      "path": "patches/metal/golden-gate-metal27.patch.json",
+      "proven_on": [],
+      "recipe_digest": "a3a03bfe78467be98edacbda8d86df88d95f64e66b52b9ebb24a3ca585f3a7f9",
+      "status": "dev"
+    },
+    "golden-gate-model-gates-mbp92": {
+      "pack": "mbp92",
+      "path": "patches/intel/golden-gate-model-gates-mbp92.patch.json",
+      "proven_on": [],
+      "recipe_digest": "dcae59483e2556caf06fd35b31a8705288668b06aabad4f26fe757307474f984",
+      "status": "tested"
+    },
+    "golden-gate-native-identities": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-native-identities.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "04cc972ccc32bd9353025011976b4121bb914995874ce4b4f2cbe72bd8db616a",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "b803396d6ac69bea688fb18b9d9381252d57bfc2d23c1a928b52dec605972aa1",
+      "status": "tested"
+    },
+    "golden-gate-shader-caches": {
+      "pack": "intel-hd4000",
+      "path": "patches/metal/golden-gate-shader-caches.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "cdc17e73f8338ff5644880b83fa7ab4b1254593932990b73137097094ecfaa5a",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "fb359f6c3e4aba2396d96c27a525a0802f237beb41372bf31d31ded6f3d5f0e5",
+      "status": "tested"
+    },
+    "golden-gate-shared-cache-install": {
+      "pack": "base",
+      "path": "patches/cryptex/golden-gate-shared-cache-install.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "0e574d779a85532e9d62454fd6fa11d44080e0ca6b34a39b591b036321940e1b",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "26bfa3c7c4adc09721cdf330ea6851ca565d6d97502f9c26f1120131a3a8fcb7",
+      "status": "tested"
+    },
+    "golden-gate-unsupported-daemons": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-unsupported-daemons.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "cb100398f9e931e01af4a3408e8c95194ade72b650943e6ba1bebf3830f36dc3",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "291e39554c332319982e4fdff21b064840a5c28977223d7ec617ed4d13ba473e",
+      "status": "tested"
+    },
+    "golden-gate-update-policy": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-update-policy.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "debeb7ec2ab22cfa4f248ce56549e6543e5d7ae02ca9d893b0543796d193cd82",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "1d6e84cd3446e3f46319635a0abc620b4bcbfabce19764bb43e806805b3160c1",
+      "status": "tested"
+    },
+    "golden-gate-user-seed": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-user-seed.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "17a6226f9d6d8391011a50e0b1e659deb8bb4a0711fef5c88e61726690bec431",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "6ba91831a3e4a2cb41d121fcc51793f47e50953225df78c88c09fb6d9e42bab1",
+      "status": "tested"
+    },
+    "golden-gate-user-template": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-user-template.patch.json",
+      "proven_on": [],
+      "recipe_digest": "02e463fb9385bc46a74122fcd9f52a78d603b40113d8d2cc993db7c3d6a42b63",
+      "status": "tested"
+    },
+    "golden-gate-userspace": {
+      "pack": "base",
+      "path": "patches/system/golden-gate-userspace.patch.json",
+      "proven_on": [],
+      "recipe_digest": "ba7f9150a05db374fa7e2ca9a846f07e17b64eb657b758534d44b8b0883f4796",
+      "status": "tested"
+    },
+    "golden-gate-wifi-compat": {
+      "pack": "wifi-broadcom-modern",
+      "path": "patches/intel/golden-gate-wifi-compat.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "89d204a3c6d4fcfc6e6feaff3fb1ad3f2e0b7c217ea1322d35a515d7b5c7619b",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "ece4b1062f1b45fa32e13d9fe542ba404fc07b2278823298a4085ffd34c0ebfe",
+      "status": "tested"
+    },
+    "golden-gate-windowserver-filter": {
+      "pack": "base",
+      "path": "patches/intel/golden-gate-windowserver-filter.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "659e67dc57613b327582505f6f20d58012d4906cae4eed8b8ef5d744873b0576",
+          "row": 1
+        },
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "803bab67c980793ac0ebbee6ef24e3f382313e4e1af46994163ef0ba5cf2bdf3",
+          "row": 2
+        },
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "7b45509ed028b90d33d36ec38a0af07d57d4744b535d497d08c4d070a57d8a59",
+          "row": 3
+        },
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "ff9265854cca2073d5dc0b6ffd968b9bca9d0fc5f8730ff2ea714f240c88e3e1",
+          "row": 4
+        }
+      ],
+      "recipe_digest": "53f510b2464807c3f23517f12873929ae166316f3981d026ba805158e7ae07e8",
+      "status": "tested"
+    },
+    "hao-command": {
+      "pack": "base",
+      "path": "patches/system/hao-command.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "f5164b954587baf3e8fb2588849a984f527a585f1f7d4d17a72a37092ecb4ae0",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "50ab639db0bb82909b72574d34279a838cd679bb22d69d90eed85af43162a704",
+      "status": "tested"
+    },
+    "hao-opencore": {
+      "pack": "base",
+      "path": "patches/efi/hao-opencore.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "3cfe0ac77ffada55617ecc3a94dcc3f9fd4ff84c4ad6290658a1819cfbb8b169",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "110b6dd13e1407d79b1011005caa156827878930c566507c03412a8943c8d75a",
+      "status": "tested"
+    },
+    "hao-runtime": {
+      "pack": "base",
+      "path": "patches/system/hao-runtime.patch.json",
+      "proven_on": [],
+      "recipe_digest": "17124b5b8c40e6b3626cb6136c9ecced94e4b61430f759273fb7b89292abb286",
+      "status": "tested"
+    },
+    "hao-runtime-fold-catalog": {
+      "pack": "base",
+      "path": "patches/system/hao-runtime-fold-catalog.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "82ea0076e3a18d47f7d0c3ee252c4b63429796e60d2dbbcfd6ab1c3764e1303b",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "44dcc7d533f543913440d8feb80b5b50cbafbe2b8bdc53b9c7665d13aba8a0d2",
+      "status": "tested"
+    },
+    "metal-compiler-compat": {
+      "pack": "metal-3802",
+      "path": "patches/metal/metal-compiler-compat.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "f122c472a9bce6cd036912c238db1c3a58a0f1d22b528150f68e1eced24669ed",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "a2c286870152397c6249b7d8f49cc02b4004dfe457caed5e1aebba4ca11944f4",
+      "status": "tested"
+    },
+    "metalold-selectors": {
+      "pack": "intel-hd4000",
+      "path": "patches/metal/metalold-selectors.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "4c85092ce879262d66f5957dbfe58d0deacf7687cc199335720cd8d4517735b4",
+          "row": 1
+        },
+        {
+          "donor": "25G342",
+          "matches": true,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "207c045dfe4db386da3faf3fbca53b1ee3364778eab22e4d3ee58fe44fe7a561",
+          "row": 2
+        }
+      ],
+      "recipe_digest": "207c045dfe4db386da3faf3fbca53b1ee3364778eab22e4d3ee58fe44fe7a561",
+      "status": "tested"
+    },
+    "oclp-audio-modern": {
+      "pack": "audio-modern",
+      "path": "patches/system/oclp-audio-modern.patch.json",
+      "proven_on": [],
+      "recipe_digest": "a2dce23fb556cb77ed83af53ed3cec9e254126c566cc9ca276a8c694f7417d2a",
+      "status": "tested"
+    },
+    "oclp-intel-hd4000": {
+      "pack": "intel-hd4000",
+      "path": "patches/metal/oclp-intel-hd4000.patch.json",
+      "proven_on": [],
+      "recipe_digest": "84fe6b6c12ebb8440eec61c7894420a4cb0c112623a91a194c1b5159facb3029",
+      "status": "tested"
+    },
+    "oclp-metal-3802": {
+      "pack": "metal-3802",
+      "path": "patches/metal/oclp-metal-3802.patch.json",
+      "proven_on": [],
+      "recipe_digest": "8cde2cd67ce39e91d743421c464a735d216de7d8c6cf3026f666a2cc401b9ec2",
+      "status": "tested"
+    },
+    "oclp-wireless-modern": {
+      "pack": "wifi-broadcom-modern",
+      "path": "patches/system/oclp-wireless-modern.patch.json",
+      "proven_on": [],
+      "recipe_digest": "f9824ef91b8bbb165988c81344813022c784cec7a029b8bff479216d8f177343",
+      "status": "tested"
+    },
+    "opencore-base": {
+      "pack": "base",
+      "path": "patches/efi/opencore-base.patch.json",
+      "proven_on": [],
+      "recipe_digest": "c9006d1f50a109358305cb618f0707419894ac6a29a12b953c4fdf9d4fe07cdf",
+      "status": "tested"
+    },
+    "opencore-generic": {
+      "pack": "generic",
+      "path": "patches/efi/opencore-generic.patch.json",
+      "proven_on": [],
+      "recipe_digest": "6dbcbe642d9bb546d024354cec04075a7ef435ceca762cd48e5af8aa48285e87",
+      "status": "experimental"
+    },
+    "opencore-mbp92": {
+      "pack": "mbp92",
+      "path": "patches/efi/opencore-mbp92.patch.json",
+      "proven_on": [
+        {
+          "donor": "25G342",
+          "matches": false,
+          "model": "MacBookPro9,2",
+          "os": "26B131",
+          "recorded_digest": "56804ebc1efb42c243f65fb1640d03e4adbd0d9de91b083ae8a7aa022d7a23e4",
+          "row": 1
+        }
+      ],
+      "recipe_digest": "89fedf7a9b4a81a653f4d6f7c913db24356231c37573f80e67837a9b105abd0b",
+      "status": "tested"
+    },
+    "opencore-user": {
+      "pack": "user-opencore",
+      "path": "patches/efi/opencore-user.patch.json",
+      "proven_on": [],
+      "recipe_digest": "43cf37df248a6a0ba76b71229aae74643bac2ffe891d8e36cb6c04ee17da6d0a",
+      "status": "experimental"
+    },
+    "rec-audio": {
+      "pack": "recovery-mbp92",
+      "path": "patches/recovery/rec-audio.patch.json",
+      "proven_on": [],
+      "recipe_digest": "4c675d774cd5e54b924c049584f5ebfe053ed6698ff682e6a9df5985652e3509",
+      "status": "tested"
+    },
+    "rec-bluetooth-input": {
+      "pack": "recovery-mbp92",
+      "path": "patches/recovery/rec-bluetooth-input.patch.json",
+      "proven_on": [],
+      "recipe_digest": "916e26cca84d3d74d2c7e8a07a1cc3459d360cad38149dfe01db21e18a0144cd",
+      "status": "tested"
+    },
+    "rec-brightness-keys": {
+      "pack": "recovery-mbp92",
+      "path": "patches/recovery/rec-brightness-keys.patch.json",
+      "proven_on": [],
+      "recipe_digest": "45b0ba9f9b7e78a32325f3bc98bec033f575970da704f8501f5c54d79855b6a5",
+      "status": "tested"
+    },
+    "rec-dev-ssh": {
+      "pack": "dev",
+      "path": "patches/recovery/rec-dev-ssh.patch.json",
+      "proven_on": [],
+      "recipe_digest": "701adc0ef37f94b4f805dcef1053a928726286dab0894ded81ad5e6adb90d92b",
+      "status": "dev"
+    },
+    "rec-display-ethernet": {
+      "pack": "recovery-mbp92",
+      "path": "patches/recovery/rec-display-ethernet.patch.json",
+      "proven_on": [],
+      "recipe_digest": "aa59bb1d16e18368e0d8315fffed908c44efd9c7b3d98294039ebf4a583fa72c",
+      "status": "tested"
+    },
+    "rec-installer-startup": {
+      "pack": "recovery",
+      "path": "patches/recovery/rec-installer-startup.patch.json",
+      "proven_on": [],
+      "recipe_digest": "fb1e3c1ef204eaa15f6b83d4c1ea2c5141abcaf6d021f7fcc88f9f7f6c049ce4",
+      "status": "tested"
+    },
+    "rec-language-list": {
+      "pack": "recovery",
+      "path": "patches/recovery/rec-language-list.patch.json",
+      "proven_on": [],
+      "recipe_digest": "a38b401146f4f5e4fdf3a23db59afb26c372e28681ef6ecf3e4470b18fe7a212",
+      "status": "tested"
+    },
+    "rec-opencore": {
+      "pack": "recovery",
+      "path": "patches/recovery/rec-opencore.patch.json",
+      "proven_on": [],
+      "recipe_digest": "cea02d28722e237f3239b1fae7c15f81207e2b59619a70e3336c4fba7767bb6a",
+      "status": "tested"
+    },
+    "rec-power": {
+      "pack": "recovery",
+      "path": "patches/recovery/rec-power.patch.json",
+      "proven_on": [],
+      "recipe_digest": "8090951364758ba863b0abf8220a2c5e66c706e93a30417aeb6eb854d16088b8",
+      "status": "tested"
+    },
+    "rec-progress-phase": {
+      "pack": "recovery",
+      "path": "patches/recovery/rec-progress-phase.patch.json",
+      "proven_on": [],
+      "recipe_digest": "014b4d6aff0abff715c7a78309018dc651aeb83523ad3a8dc4cdc26df9aa7173",
+      "status": "tested"
+    },
+    "rec-python": {
+      "pack": "recovery",
+      "path": "patches/recovery/rec-python.patch.json",
+      "proven_on": [],
+      "recipe_digest": "192e533d7d8e17558a687a646fd4025f66cf10d78b2989c5ed1ada06569cb8d1",
+      "status": "tested"
+    },
+    "rec-reinstall": {
+      "pack": "recovery",
+      "path": "patches/recovery/rec-reinstall.patch.json",
+      "proven_on": [],
+      "recipe_digest": "b80b9d428b504db908a9a648e8e9bd6261e7676a4261b01b99664258575a4e81",
+      "status": "tested"
+    },
+    "rec-startup-guard": {
+      "pack": "recovery",
+      "path": "patches/recovery/rec-startup-guard.patch.json",
+      "proven_on": [],
+      "recipe_digest": "08bb754ab3d8560dd9254e1f2a2f3e0bf126dab2f63f865cc1a005f103e5944a",
+      "status": "tested"
+    },
+    "rec-wifi": {
+      "pack": "recovery-mbp92",
+      "path": "patches/recovery/rec-wifi.patch.json",
+      "proven_on": [],
+      "recipe_digest": "31035ac0ce250005b509addbee7f21ad051062b475d3a64ff84ae78c26a0d560",
+      "status": "tested"
+    },
+    "rec-wifi-autojoin": {
+      "pack": "recovery-mbp92",
+      "path": "patches/recovery/rec-wifi-autojoin.patch.json",
+      "proven_on": [],
+      "recipe_digest": "2e0058bd8415328082f9118b85b140c287262c965f94b92c2fbbacb15c526658",
+      "status": "tested"
+    }
+  },
+  "schema": 3
+}

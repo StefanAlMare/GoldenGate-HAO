@@ -1,5 +1,9 @@
 # Catalogul hardware Golden Gate
 
+[Inventar Intel · 23 decembrie 2026](index/README.ro.md) · [Indice comun Installer și Repair](index/index.json) · [Dovezi externe](index/external.json)
+
+121 de modele Intel, 16 variante și 3 VM separate. Selecția automată rămâne dezactivată. Cele trei amprente concordante privesc exclusiv MacBookPro9,2 pe 26B131.
+
 [MacBookPro9,1 · S26 · investigație încheiată](../build-e/s26-source/README.ro.md) · [Istoric complet](../build-e/s26-source/HISTORY.ro.md) · [69 de patch-uri](../build-e/s26-source/PATCHES.ro.md) · [Compilare și verificare](../build-e/s26-source/BUILD.ro.md) · [Dovezi](../build-e/s26-source/EVIDENCE.json)
 
 **21 decembrie 2026.** S26 pe SATA intern, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. Proprietarul a acceptat starea acestui Mac. Proba finală a trecut 41 de verificări. AMFI a rămas dezactivat.

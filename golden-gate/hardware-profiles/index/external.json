@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-23",
+  "scope": "External reports and source review only. No imported executables or personal profiles.",
+  "automatic_activation": false,
+  "observations": {
+    "broadwell-laptop": {
+      "kind": "hackintosh",
+      "cpu": "i5-5200U",
+      "gpu": "HD 5500"
+    },
+    "hp-kaby": {
+      "kind": "hackintosh",
+      "board": "HP ProDesk (400 G3 in #110)",
+      "cpu": "i5-7500T",
+      "gpu": "HD 630",
+      "pci": "8086:5912"
+    },
+    "x230": {
+      "kind": "hackintosh",
+      "board": "ThinkPad X230",
+      "cpu": "i5-3320M",
+      "gpu": "HD 4000"
+    },
+    "z790-navi": {
+      "kind": "hackintosh",
+      "board": "Z790",
+      "gpu": "RX 6800 XT"
+    },
+    "kaby-hd630": {
+      "kind": "component",
+      "gpu": "HD 630"
+    }
+  },
+  "sources": [
+    {
+      "id": "johndairy/hao-patcher-extended",
+      "kind": "repository",
+      "author": "johndairy",
+      "subjects": [
+        "MacBookPro8,2"
+      ],
+      "commit": "10bdae5c86d9b40b894c8106e9e673b60e822d8a",
+      "tree": "79e7fa066ffc4d6fb083106cfaa40d283e2e678b",
+      "url": "https://github.com/johndairy/hao-patcher-extended/tree/10bdae5c86d9b40b894c8106e9e673b60e822d8a",
+      "reviewed_blobs": {
+        "README.md": "a6dd2d2680bb483d00e56eb5969b4d9571550075",
+        "LICENSE": "4b99f16b8f75ab099ba63aae2094dbf2741e2eb3",
+        "profiles/mbp82-26B131.json": "05f3c537124c49643269a7b5f9090db013c21859",
+        "patches/packs/mbp82.json": "d601d7564bc6e828a0a6018b9fee540caf756008",
+        "release/host-tools/oclp-hardware/profiles/mbp82.json": "bcbeb4cf614397f237681163de095cc0b450980b"
+      },
+      "rights": "MIT, lythka. Review each helper and upstream dependency separately.",
+      "evidence": "Experimental 26B131 / 25G342 profile, board-specific pack and non-Metal OpenGL desktop reported with one selected GPU.",
+      "limits": "HD 3000 brightness and Control Center slider crashes remain. No automatic GMUX selection or 26C62 proof."
+    },
+    {
+      "id": "Litemint09/HowTo-Hao-Patcher",
+      "kind": "repository",
+      "author": "Litemint09",
+      "subjects": [
+        "broadwell-laptop"
+      ],
+      "commit": "f27091f4681fe59669c3660a634413e88b5fa9e6",
+      "tree": "06947872551c7c26b88580b2982d47a12f4dd09f",
+      "url": "https://github.com/Litemint09/HowTo-Hao-Patcher/tree/f27091f4681fe59669c3660a634413e88b5fa9e6",
+      "reviewed_blobs": {
+        "README.md": "4e411feed4eafaa5813a4a4d518e2e1f7d2e595d"
+      },
+      "rights": "No repository license identified.",
+      "evidence": "Generic-image walkthrough reports boot on Broadwell.",
+      "limits": "Slow and glitchy. No reproducible graphics qualification or code grant."
+    },
+    {
+      "id": "Litemint09/HaoPatcher-HP-Prodesk-400-G3-Mini",
+      "kind": "repository",
+      "author": "Litemint09",
+      "subjects": [
+        "hp-kaby"
+      ],
+      "commit": "d056d06687281f3ef8f39d206e777b67e335d74e",
+      "tree": "166f19b0a3f01febe0dd5450cbafbc3f5c7f1932",
+      "url": "https://github.com/Litemint09/HaoPatcher-HP-Prodesk-400-G3-Mini/tree/d056d06687281f3ef8f39d206e777b67e335d74e",
+      "reviewed_blobs": {
+        "README.md": "7629a5339182cd56565ec4091b444b909c63ffcd",
+        "LICENSE": "c04f079a2d46dfe7c28cca2e86eca71ebe2b1522",
+        "KNOWN-ISSUES.md": "b18fdeed1637070abb40758cb1e3d1a48e16508a",
+        "HARDWARE.md": "a16168b593c1178d9cee1efc6161b1a79c10a55d"
+      },
+      "rights": "MIT text has an unfilled copyright holder.",
+      "evidence": "Author reports DisplayPort desktop and post-install repairs on Kaby Lake.",
+      "limits": "Bluetooth restarts and performance limits. Exact PC submodel absent from HARDWARE.md. No driver swaps imported."
+    },
+    {
+      "id": "kgp-macPro/HAO-X299",
+      "kind": "repository",
+      "author": "kgp-macPro",
+      "subjects": [
+        "GG-PC-X299-VEGA20",
+        "z790-navi"
+      ],
+      "commit": "1a3e56473c0d376e1532e6cde5538d14648dcb4b",
+      "tree": "592f9b6c80de7dfdde8ea556123ab2a51f0cc3f2",
+      "url": "https://github.com/kgp-macPro/HAO-X299/tree/1a3e56473c0d376e1532e6cde5538d14648dcb4b",
+      "reviewed_blobs": {
+        "README.md": "7c98b967f48653036bcbba8cb183ca52288e3a05",
+        "RELEASE-NOTES-EXPERIMENTAL4.md": "a9cb2c2b35dec37af753560a906ed67f9315b807",
+        "LICENSES/HAO-Patcher.LICENSE": "4b99f16b8f75ab099ba63aae2094dbf2741e2eb3"
+      },
+      "rights": "Component licenses under LICENSES. No blanket permission inferred.",
+      "evidence": "Author reports 26B131 X299 Radeon VII desktop and 48 h 15 min with scoped RenderBox. Separate Z790 RX 6800 XT result credited to Dogansan.",
+      "limits": "No transfer to other PCI IDs, other machines or 26C62."
+    },
+    {
+      "id": "kgp-macPro/HAO-Graphics-Stacks",
+      "kind": "repository",
+      "author": "kgp-macPro",
+      "subjects": [
+        "GG-PC-X299-VEGA20",
+        "z790-navi"
+      ],
+      "commit": "f2c9d39d53f6144a702a6939142f0e6beb2ecc50",
+      "tree": "8a408818782a047397696a5e853227cf57e3ce2e",
+      "url": "https://github.com/kgp-macPro/HAO-Graphics-Stacks/tree/f2c9d39d53f6144a702a6939142f0e6beb2ecc50",
+      "reviewed_blobs": {
+        "README.md": "a0e39fe6599b7840655f6b04615f802d7f1b1823",
+        "LICENSE": "bc6540c2f243f2a85701fe9c882d591af4b5341b",
+        "THIRD-PARTY.md": "499cb899f910da0ff3b55c0ea00d103bb7977acc",
+        "drivers/radeon-vii-26b131/manifest.json": "a98cb6c9e602e5886e3d0e207f4819c7036509e0"
+      },
+      "rights": "MIT for KGP originals. THIRD-PARTY.md restricts scope.",
+      "evidence": "Radeon VII 1002:66af helper manifest targets 26B131. RX 6800 XT and other variants have separate guards.",
+      "limits": "Helpers alone are incomplete. Other Navi, Polaris and Vega candidates lack equivalent physical proof. Glass flicker reported."
+    },
+    {
+      "id": "minhnhan-tran/macOS27-HacktinMac",
+      "kind": "repository",
+      "author": "minhnhan-tran",
+      "subjects": [
+        "GG-PC-B460M-RX580"
+      ],
+      "commit": "a9659189f3fd526b933ed2420c25eaf67d763acd",
+      "tree": "3731696136ac2f33e649951bd9c6f93b4a31ab86",
+      "url": "https://github.com/minhnhan-tran/macOS27-HacktinMac/tree/a9659189f3fd526b933ed2420c25eaf67d763acd",
+      "reviewed_blobs": {
+        "README.md": "843afa89f14f887caea349881a3e6e04c8f4dd5f",
+        "LICENSE": "4b99f16b8f75ab099ba63aae2094dbf2741e2eb3",
+        "pipeline/profiles/macpro71.json": "a918a9ca1d2e28a4e7412fcb8a17dcfa9c29b720"
+      },
+      "rights": "MIT, lythka. Third-party inputs separate.",
+      "evidence": "MSI B460M PRO, i5-10400 and RX 580 running 26B131 reported. Development profile uses MacPro7,1 SMBIOS.",
+      "limits": "PC only. No genuine MacPro7,1 conclusion or import of overlays."
+    },
+    {
+      "id": "henriquejsza/hao-patcher",
+      "kind": "repository",
+      "author": "henriquejsza",
+      "subjects": [
+        "GG-PC-VOSTRO3520"
+      ],
+      "commit": "3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c",
+      "tree": "c12dd90394b8e9ef795982a25d9703350c1d9620",
+      "url": "https://github.com/henriquejsza/hao-patcher/tree/3b2e3400f0b0d6f8a7d8a2c901b8da24bf4cfc4c",
+      "reviewed_blobs": {
+        "README.md": "0b1914b6bbd234692b8a093858df337979790817",
+        "LICENSE": "4b99f16b8f75ab099ba63aae2094dbf2741e2eb3",
+        "docs/vostro3520.md": "8770501947253d24d0968150d2ff11eb61c57303",
+        "packs/vostro3520.json": "6b9006f544f737ad34b802b7b1642e51c2b567ad"
+      },
+      "rights": "MIT, lythka. Additional driver rights separate.",
+      "evidence": "Author reports 26B131 desktop with safe configuration and separate Iris Xe trials.",
+      "limits": "Experimental, validated=false. Modified Apple graphics components ineligible under E0."
+    },
+    {
+      "id": "cook0001/OpenCore-Patcher-GoldenGate",
+      "kind": "independent_oclp",
+      "author": "cook0001",
+      "subjects": [
+        "GG-APPLE-MP61"
+      ],
+      "commit": "55fd122b9a99e8950d74ef0cd8648aa840d23c0a",
+      "tree": "bcb437cee390bef9aeae2f72bd0a33a988891f05",
+      "url": "https://github.com/cook0001/OpenCore-Patcher-GoldenGate/tree/55fd122b9a99e8950d74ef0cd8648aa840d23c0a",
+      "reviewed_blobs": {
+        "README.md": "33f6307b96c4daf6036993c3069d220a67f03f2a",
+        "LICENSE.txt": "987d4e604bdf424c7ace9fd28197489521f65d29",
+        "CHANGELOG.md": "c99fbef76fd1c0a5892d393fdc8f0d7d51aee9d8",
+        "docs/GOLDENGATE-RD.md": "35eedd6b82cf614ad811ed0e29f990eb0d05b50f"
+      },
+      "rights": "BSD-4-Clause base. Separate third-party terms.",
+      "evidence": "Separate OCLP research reports MacPro6,1 external USB desktop on 26B131 and nine FirePro D500 checks.",
+      "limits": "KVM evidence is separate. Neither HAO nor a Golden Gate installer qualification."
+    },
+    {
+      "id": "hao#100",
+      "kind": "issue",
+      "url": "https://github.com/lythka/hao/issues/100",
+      "author": "johndairy",
+      "state_at_review": "open",
+      "subjects": [
+        "MacBookPro8,2"
+      ],
+      "evidence": "Author reports OpenGL on iGPU and dGPU, Wi-Fi unresolved at report time.",
+      "limits": "Follow the fork and PRs separately. No independent execution.",
+      "rights": "Reference only"
+    },
+    {
+      "id": "hao#101",
+      "kind": "issue",
+      "url": "https://github.com/lythka/hao/issues/101",
+      "author": "paw123xd-boop",
+      "state_at_review": "open",
+      "subjects": [
+        "MacBookAir5,1"
+      ],
+      "evidence": "27.2.1 reported using a borrowed MacBookPro9,2 selection.",
+      "limits": "ARM GUI and AirDrop issues. No target identity substitution allowed.",
+      "rights": "Reference only"
+    },
+    {
+      "id": "hao#105",
+      "kind": "pull_request",
+      "url": "https://github.com/lythka/hao/pull/105",
+      "author": "johndairy",
+      "state_at_review": "open",
+      "subjects": [
+        "MacBookPro8,2",
+        "GG-APPLE-MBP92"
+      ],
+      "evidence": "Go routing separates named, composed and generic plans.",
+      "limits": "Open proposal. Does not qualify a target or authorize a fallback.",
+      "rights": "Reference only",
+      "head_repository": "johndairy/hao-patcher-extended",
+      "commit": "b29d4e5afc79f632d847b028cc4fddff508bf116",
+      "changed_files": 13,
+      "reviewed_blobs": {
+        "plan/detect/choose.go": "7f12b326c850c6de17def79a51d09c159f72625d",
+        "producers/inputs/hardware/apply.go": "0459078d145aa361416fb27185ba2ac4f77d6b06"
+      }
+    },
+    {
+      "id": "hao#107",
+      "kind": "pull_request",
+      "url": "https://github.com/lythka/hao/pull/107",
+      "author": "johndairy",
+      "state_at_review": "open",
+      "subjects": [
+        "MacBookPro8,2"
+      ],
+      "evidence": "Stacked on PR 105. HD 3000 and Radeon HD 6490M target, non-Metal stack and exclusive GPU selection.",
+      "limits": "Hello view and language hooks do not establish a fix for the final 26C62 Setup stall. Do not apply twice.",
+      "rights": "Reference only",
+      "head_repository": "johndairy/hao-patcher-extended",
+      "commit": "5902b1ad3bf56fbffde0c46cd48bae7ad66bd424",
+      "changed_files": 76,
+      "reviewed_blobs": {
+        "intel/display/nonmetal-hello-fix/NonMetalHelloFix.m": "608b1ba30e22f23284bd0905dab207ba41d3413a",
+        "release/targets/mbp82.json": "2059d8d18f2f85fdeaff023df5997463fdb2d206"
+      }
+    },
+    {
+      "id": "hao#108",
+      "kind": "issue",
+      "url": "https://github.com/lythka/hao/issues/108",
+      "author": "carlunies-jpg",
+      "state_at_review": "open",
+      "subjects": [
+        "GG-APPLE-MBP92"
+      ],
+      "evidence": "Panic after manually enabling sleep reported.",
+      "limits": "Runtime attribution remains a hypothesis. Preserve negative sleep evidence.",
+      "rights": "Reference only"
+    },
+    {
+      "id": "hao#109",
+      "kind": "issue",
+      "url": "https://github.com/lythka/hao/issues/109",
+      "author": "piema1959-ui",
+      "state_at_review": "open",
+      "subjects": [
+        "x230"
+      ],
+      "evidence": "Tahoe 26.7.3 pre-install inventory under MacBookPro16,2 SMBIOS.",
+      "limits": "No Golden Gate installation or boot shown.",
+      "rights": "Reference only"
+    },
+    {
+      "id": "hao#110",
+      "kind": "issue",
+      "url": "https://github.com/lythka/hao/issues/110",
+      "author": "Litemint09",
+      "state_at_review": "open",
+      "subjects": [
+        "hp-kaby"
+      ],
+      "evidence": "Generic VM image route and desktop reported with iMac20,1 presentation.",
+      "limits": "Dock, Control Center and Terminal symptoms. Later fixes in a separate repository.",
+      "rights": "Reference only"
+    },
+    {
+      "id": "hao#111",
+      "kind": "issue",
+      "url": "https://github.com/lythka/hao/issues/111",
+      "author": "Litemint09",
+      "state_at_review": "open",
+      "subjects": [
+        "kaby-hd630"
+      ],
+      "evidence": "Window dragging lags on HD 630, generic image route.",
+      "limits": "No proven runtime cause or fix. Do not equate SMBIOS with physical board.",
+      "rights": "Reference only"
+    }
+  ],
+  "candidate_review": [
+    {
+      "source": "hao#105",
+      "topic": "Explicit model routing",
+      "requires": "Separate model, variant and observed hardware. Test unknown and ambiguous inputs."
+    },
+    {
+      "source": "hao#107",
+      "topic": "Non-Metal GPU selection",
+      "requires": "Reconcile dependency on #105, exact GPU, GMUX and build. Review rights per file."
+    },
+    {
+      "source": "kgp-macPro/HAO-Graphics-Stacks",
+      "topic": "Card-specific graphics evidence",
+      "requires": "Match device, subsystem, driver and build. Require independent tests and rollback."
+    }
+  ]
+}

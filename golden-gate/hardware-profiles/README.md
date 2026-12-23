@@ -1,5 +1,9 @@
 # Golden Gate hardware catalog
 
+[Intel inventory · 23 December 2026](index/README.md) · [Shared Installer and Repair index](index/index.json) · [External evidence](index/external.json)
+
+121 Intel models, 16 variants and 3 separate VMs. Automatic selection remains off. The three matching digests concern only MacBookPro9,2 on 26B131.
+
 [MacBookPro9,1 · S26 · investigation complete](../build-e/s26-source/README.md) · [Full history](../build-e/s26-source/HISTORY.md) · [69 patches](../build-e/s26-source/PATCHES.md) · [Build and verify](../build-e/s26-source/BUILD.md) · [Evidence](../build-e/s26-source/EVIDENCE.json)
 
 **21 December 2026.** S26 on internal SATA, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. The owner accepted this Mac. The final protocol recorded 41 passing checks. AMFI remained disabled.
