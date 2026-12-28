@@ -697,6 +697,48 @@
           "verification": "The trusted base gate passed before and after the fast-forward. Read back both files from the default branch. Only line 15 changed in each language. The first heading aligns with the original banner and fits on one line at 1280 px and two at 390 px. The mobile margins remain 33 px on each side."
         }
       ]
+    },
+    {
+      "id": "GG-PC-ASUS-HANDOVER-R1",
+      "base_commit": "0612d78c57bcfb5983fdcd039470877315c12f2a",
+      "publisher": "CURRENT_GOLDEN",
+      "designated_sender": "CHIEF_ARCHITECT",
+      "status": "CLOSED_BY_CHIEF_ARCHITECT",
+      "candidate_commit": "c8c48b7bb17bd68d75b80804fd655d7702b7be04",
+      "candidate_tree": "ffbae1466ed43276455caf782f1075d8bc09ec8d",
+      "technical_audit": "PASS for the public repair sources only. No independent boot.",
+      "references": [
+        "golden-gate/governance/receipts/GG-PC-ASUS-HANDOVER-R1.json",
+        "golden-gate/ivy-bridge-rx580/VERIFICATION.json",
+        "golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json"
+      ],
+      "independent_audit": {
+        "reviewer": "CHIEF_ARCHITECT",
+        "status": "PASS_PUBLICATION_SCOPE_ONLY",
+        "verified_commit": "708d30992acf3132fd01c762e5f5504ab7f1f7c2",
+        "scope": [
+          "33 technical and two editorial files read from GitHub and compared byte for byte",
+          "All 35 path, mode and blob identities checked locally and against the public tree",
+          "Full audit findings unchanged from the base"
+        ],
+        "findings": {
+          "preexisting": 38,
+          "current": 38,
+          "new": 0
+        },
+        "approval_reference": "Owner approvals 2026-12-28 · P8Z77-V EN/RO development card and four bilingual USB status updates. Original warning and imagery preserved."
+      },
+      "visual_publication": {
+        "commit": "708d30992acf3132fd01c762e5f5504ab7f1f7c2",
+        "tree": "b0a202dda619fcd409abd5367372039f446c627d",
+        "status": "OWNER_APPROVED_EN_RO_PUBLISHED_VERIFIED"
+      },
+      "incremental_retention": {
+        "active": "Published ASUS sources, checks and documentation",
+        "archive": "Existing history preserved",
+        "hold": "Original records and recovery materials unchanged",
+        "delete_candidates": []
+      }
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
