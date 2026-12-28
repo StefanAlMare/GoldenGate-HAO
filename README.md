@@ -1,44 +1,99 @@
 <div align="center">
 
-
 <img src="golden-gate/images/project/hero-en.svg" width="1200" alt="Golden Gate — HAO" />
 
+**macOS 27 on Intel computers** · An independent project built on [HAO by lythka](https://github.com/lythka/hao) · **[Română](README.ro.md)**
 
-**Golden Gate is an independent project built on [HAO by lythka](https://github.com/lythka/hao).**
-
-
-[Română](README.ro.md) · [Source code & evidence](golden-gate/TECHNICAL-INDEX.md) · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Build guide](golden-gate/BUILD-GUIDE.md)
+[USB installer](#installer) · [MacBook Pro 15″](#mbp) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus)
 
 </div>
 
+<a name="installer"></a>
 
-## macOS for Apple silicon on Intel computers
+## 01 · USB installer
 
-**Golden Gate brings recent versions of macOS to Intel computers without official support.** We test everyday tasks on real hardware, from making a video call to saving a file on a Windows drive.
+🟢 **From USB to the desktop.** On 26 December 2026 the [ASUS P8Z77-V](#pc-asus) became the first computer to reach the desktop using our USB installer. We installed macOS Golden Gate 27.3 (26C62) on a 256 GB external SSD with some manual intervention.
 
-We adapt HAO to each computer and are developing a shared method for installation, updates and repair. Our installer design requires original OCLP and PSP releases. We document changes to individual macOS components on the test system.
+Next, we’ll test an in-place upgrade from USB that keeps existing accounts, apps and data.
 
-[USB installer](#installer) · [Mac and Hackintosh development](#development) · [Guides and sources](#construieste)
+> **Do not use the installer on a physical drive.** The version we tested is private. We still need to verify unattended installation, startup disk selection and system recovery.
 
-**28 December 2026** · [Golden Gate 27.3 (26C62) on the ASUS P8Z77-V](#pc-asus). The MacBook Pro remains on 27.2.1 (26B131).
+[Installation photos](golden-gate/ivy-bridge-rx580/GALLERY.md#asus-01) · [Test results](golden-gate/installer/README.md) · [Installer timeline](golden-gate/installer/CHRONOLOGY.md)
 
-🟢 Confirmed in the test · 🟡 Under review · 🔴 Unresolved · 🔵 Source or separate test · ⚪ Historical or deferred
+<a name="development"></a>
+
+## 02 · Tested computers
+
+### Genuine Macs
+
+<a name="mbp"></a>
+
+<h4><a href="golden-gate/build-e/s26-source/README.md"><img src="golden-gate/images/project/system-mbp91.svg" width="1000" alt="MacBook Pro 15″ · MacBookPro9,1" /></a></h4>
+
+**Apple · Mid 2012** · Core i7-3615QM · Intel HD 4000 and GeForce GT 650M · Internal SATA drive<br/>
+**macOS 27.2.1 (26B131)** · HAO L18 · OCLP 3.0.0 · PSP 2.0.9
+
+🟢 **Reference Mac.** All 41 final S26 checks passed. We confirmed Metal graphics, Wi-Fi, Xcode, AirDrop transfers in both directions and FaceTime video calls.
+
+<a name="mbp-next"></a>AMFI remained disabled. A USB installation and an upgrade on this Mac still need separate tests.
+
+[Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [S26 results](golden-gate/build-e/s26-source/README.md) · [History](golden-gate/build-e/s26-source/HISTORY.md) · [Patches](golden-gate/build-e/s26-source/PATCHES.md) · [Build guide](golden-gate/build-e/s26-source/BUILD.md)
+
+### Hackintosh systems
+
+<a name="core"></a>
+
+<h4><a href="golden-gate/core2/r11-source/STATUS.md"><img src="golden-gate/images/project/system-p5q.svg" width="1000" alt="ASUS P5Q · Core 2 Quad" /></a></h4>
+
+**Intel P45** · Core 2 Quad Q9300 · 8 GB DDR2 · GeForce GTX 780 Ti · Shares a drive with Tahoe<br/>
+**macOS 27.2.1 (26B131)** · HAO Penryn · OCLP 3.0.0 · PSP 2.0.9 with [GeForceAIRPlugin from 2.0.10](golden-gate/core2/r10-source/STATUS.md)
+
+🟡 **Partially working.** We confirmed desktop access, Wi-Fi, the USB camera and read/write access to an NTFS drive. R8 was the last confirmed boot.
+
+<a name="core-next"></a>We reinstalled R9. We still need to check startup with this version, receiving files over AirDrop and USB 1.1 accessories.
+
+[Hardware](golden-gate/core2/PROFILE.json) · [Disk layout](golden-gate/core2/INSTALLATION-LAYOUT.md) · [Tests and limits](golden-gate/core2/r11-source/STATUS.md) · [History](golden-gate/core2/CHRONOLOGY.md) · [Build guide](golden-gate/core2/r11-source/BUILD.md)
+
+<a name="pc-asus"></a>
+
+<h4><a href="golden-gate/ivy-bridge-rx580/README.md"><img src="golden-gate/images/project/system-p8z77-v.svg" width="1000" alt="ASUS P8Z77-V · Ivy Bridge" /></a></h4>
+
+<table>
+<tr>
+<td width="34%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-05"><img src="golden-gate/images/p8z77-v/05-Setup-Assistant.jpg" width="100%" alt="macOS setup" /></a><br/><sub>macOS setup</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-08"><img src="golden-gate/images/p8z77-v/ASUS-02-Wi-Fi.webp" width="100%" alt="Weather and Wi-Fi" /></a><br/><sub>Weather and Wi-Fi</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-11"><img src="golden-gate/images/p8z77-v/ASUS-05-Hardware.webp" width="100%" alt="Radeon RX 580 · 144 Hz" /></a><br/><sub>Radeon RX 580 · 144 Hz</sub></td>
+</tr>
+</table>
+
+**Intel Z77** · Core i7-3770K · 16 GB DDR3 · Radeon RX 580 8 GB · 256 GB external USB SSD<br/>
+**macOS 27.3 (26C62)** · HAO 63b057bd · OCLP 3.0.0 · [OCLP specifies PSP 2.0.12](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/bc1650174849c0ff09a462b8bf1e997524d27d13/opencore_legacy_patcher/constants.py)
+
+🟢 **Working desktop after six repairs.** Metal acceleration gives a stable picture at 144 Hz. USB 2, Wi-Fi, Bluetooth, Safari, Chrome and Xcode work. Messages and FaceTime stay signed in. Apple Watch unlocks the PC after it wakes from sleep.
+
+This PC has no camera. Video calls and upgrades remain untested. The installed mount adapter needs to be replaced.
+
+[6 photos and 5 screenshots](golden-gate/ivy-bridge-rx580/GALLERY.md) · [Hardware and results](golden-gate/ivy-bridge-rx580/README.md) · [Repairs](golden-gate/ivy-bridge-rx580/REPAIRS.md) · [Evidence](golden-gate/ivy-bridge-rx580/EVIDENCE.json) · [Build guide](golden-gate/ivy-bridge-rx580/BUILD.md)
 
 ---
 
-<a name="installer"></a>
+<a name="construieste"></a>
 
-## USB installer, updates and upgrades
+**Documentation** · [Hardware catalog](golden-gate/hardware-profiles/README.md) · [Sources and evidence](golden-gate/TECHNICAL-INDEX.md) · [Build guide](golden-gate/BUILD-GUIDE.md) · [Mac gallery](golden-gate/GALLERY.md) · [History](golden-gate/PROJECT-JOURNEY.md)
 
-### Can I install Golden Gate from a USB stick?
+<sub>OCLP = OpenCore Legacy Patcher · PSP = PatcherSupportPkg. The versions identify the reference sources for each computer.</sub>
 
-**Yes, on one test PC.** We reached the desktop from USB after manual intervention. The installer used is private.
+<details>
+<summary>Test history and numbered records</summary>
 
-**Do not use the installer on a physical drive.** We still need to verify installation without manual fixes, startup disk selection and system recovery.
+🟢 Confirmed in the test · 🟡 Under review · 🔴 Unresolved · 🔵 Source or separate test · ⚪ Historical or deferred
+
+<details>
+<summary>USB installer · Earlier tests</summary>
 
 [Installer timeline](golden-gate/installer/CHRONOLOGY.md) · [What we tested in E3](golden-gate/installer/e3-source/STATUS.md) · [Build and verification](golden-gate/installer/e3-source/BUILD.md) · [Hardware catalog](golden-gate/hardware-profiles/index/README.md)
 
-### From the first tests to a virtual USB installation
+**From the first tests to a virtual USB installation**
 
 <table>
 <tr>
@@ -51,7 +106,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 </tr>
 </table>
 
-### First startup, recovery and disk safety
+**First startup, recovery and disk safety**
 
 <table>
 <tr>
@@ -64,7 +119,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 </tr>
 </table>
 
-### What each computer needs
+**What each computer needs**
 
 <table>
 <tr>
@@ -77,7 +132,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 </tr>
 </table>
 
-### Installing alongside another system, updates and upgrades
+**Installing alongside another system, updates and upgrades**
 
 <table>
 <tr>
@@ -90,7 +145,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 </tr>
 </table>
 
-### macOS 27.3 in a virtual machine and the hardware catalog
+**macOS 27.3 in a virtual machine and the hardware catalog**
 
 <table>
 <tr>
@@ -103,37 +158,10 @@ We adapt HAO to each computer and are developing a shared method for installatio
 </tr>
 </table>
 
----
+</details>
 
-<a name="development"></a>
-
-## Development on genuine Macs and Hackintosh systems
-
-The MacBook Pro uses its internal drive. The Core 2 shares a drive with Tahoe. The ASUS P8Z77-V boots from the external SSD.
-
-<table>
-<tr>
-<td width="50%" valign="top"><strong>15-inch MacBook Pro from 2012</strong><br/><sub>Apple · Intel HD 4000 · GeForce GT 650M</sub><br/><br/><strong>Investigation complete</strong><br/>69 active patches on the system running from the internal SATA drive.<br/><br/><a href="#mbp">Explore the patches →</a></td>
-<td width="50%" valign="top"><strong>Core 2 Quad Q9300</strong><br/><sub>Hackintosh · ASUS P5Q · GeForce GTX 780 Ti</sub><br/><br/><strong>Wi-Fi, maps and Windows drives</strong><br/>Wi-Fi worked. The small map in Weather updated. We read and wrote files on the Windows drive we tested. AirDrop reception still needs testing.<br/><br/><a href="#core">Explore Core 2 tests →</a></td>
-</tr>
-<tr>
-<td colspan="2" valign="top"><a name="pc-asus"></a><strong>Core i7-3770K</strong><br/><sub>Hackintosh · ASUS P8Z77-V · Radeon RX 580.</sub><br/><br/><strong>We installed Golden Gate 27.3 from USB onto an external SSD.</strong><br/>After repairs, Metal graphics, USB 2, Wi-Fi, Messages, FaceTime sign-in, sleep and Apple Watch unlock work. Camera and upgrades remain untested.<br/><br/><a href="golden-gate/ivy-bridge-rx580/README.md">Hardware and results</a> · <a href="golden-gate/ivy-bridge-rx580/REPAIRS.md">Six repairs</a> · <a href="golden-gate/ivy-bridge-rx580/BUILD.md">Build and verification</a></td>
-</tr>
-</table>
-
-[Guides and sources](#construieste) · [Next MacBook Pro test](#mbp-next) · [What’s left on Core 2](#core-next)
-
----
-
-
-<a name="mbp"></a>
-
-
-## 15-inch MacBook Pro (2012) · Investigation complete
-
-**MacBookPro9,1 · macOS Golden 27.2.1 (26B131) · HAO L18 (e0422273) · OCLP 3.0.0 (b36abba) · PSP 2.0.9**
-
-### 69 active patches
+<details>
+<summary>MacBook Pro · All 69 patches</summary>
 
 [Full history](golden-gate/build-e/s26-source/HISTORY.md) · [Build and verify](golden-gate/build-e/s26-source/BUILD.md) · [Sources and evidence](golden-gate/build-e/s26-source/PATCHES.md)
 
@@ -300,31 +328,14 @@ The MacBook Pro uses its internal drive. The Core 2 shares a drive with Tahoe. T
 
 </details>
 
-<a name="mbp-next"></a>
+</details>
 
-**Next step** · Once the installer is complete, we will test updating this Mac to the next version of macOS.
-
----
-
-
-<a name="core"></a>
-
-
-## Core 2 Quad Q9300 — Hackintosh
-
-**ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti**
-
-**Wi-Fi and camera.** We connected the computer to [Wi-Fi](#user-content-core-037). The USB camera produced a picture and its green light turned off after we closed FaceTime and Photo Booth.
-
-**Weather and external drives.** The small Weather map updates. We read and wrote files on the Windows drive in our test (NTFS). The FAT and exFAT drives we tested also worked.
-
-**Last confirmed startup.** The computer started after we went back to R8 and restored the previous USB port configuration. Two things changed, so we cannot tell which made the difference. We reinstalled R9 and still need to check it after startup.
-
-**For developers.** A minimal MacPorts setup works. Using Xcode and its build tools on Core 2 took extra steps.
+<details>
+<summary>ASUS P5Q · Timeline, records and open issues</summary>
 
 [Results](golden-gate/core2/r11-source/STATUS.md) · [Build and recovery](golden-gate/core2/r11-source/BUILD.md) · [Tests and limits](golden-gate/core2/r11-source/EVIDENCE.json) · [Earlier tests and camera](golden-gate/core2/r10-source/STATUS.md) · [Core 2 timeline](golden-gate/core2/CHRONOLOGY.md)
 
-### Development timeline
+**Development timeline**
 
 <table>
 <tr>
@@ -353,7 +364,7 @@ The MacBook Pro uses its internal drive. The Core 2 shares a drive with Tahoe. T
 </tr>
 </table>
 
-### Issues and fixes over time
+**Issues and fixes over time**
 
 Open a group to see what happened and what we tested. Numbers identify issues in the project register. Earlier results apply to the stage shown.
 
@@ -608,10 +619,7 @@ Only entries with public material appear here. We have kept the original numbers
 
 </details>
 
-
-<a name="core-next"></a>
-
-### What still needs work on Core 2
+**What still needs work on Core 2**
 
 <table>
 <tr>
@@ -626,10 +634,10 @@ Only entries with public material appear here. We have kept the original numbers
 
 We are also tracking [Find My](#user-content-core-060), [Bluetooth](#user-content-core-081) and [Weather graphics](#user-content-core-088).
 
----
-<a name="construieste"></a>
+</details>
 
-## Source files, guides and recovery
+<details>
+<summary>Guides and early screenshots</summary>
 
 Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the computer. Each guide explains what you can build from public sources and what is missing for a complete installation. The project does not distribute a ready-to-install macOS image.
 
@@ -644,7 +652,7 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 </tr>
 </table>
 
-## Gallery and history
+**Gallery and history**
 
 <table>
 <tr>
@@ -656,8 +664,12 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 
 [Full gallery](golden-gate/GALLERY.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md)
 
+</details>
 
-## The people behind Golden Gate
+</details>
+
+<details>
+<summary>Contributors, external sources and licenses</summary>
 
 | Contributor | Role and contribution | Project / source |
 |:--|:--|:--|
@@ -667,7 +679,7 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 | **[Claude · Anthropic](https://www.anthropic.com)** | AI implementation engineer, diagnostics, code and qualification | [Official site](https://www.anthropic.com) |
 | **[Codex · OpenAI](https://openai.com)** | Earlier implementation and engineering assistance | [Official site](https://openai.com) |
 
-### Independent researchers and technical contributions
+**Independent researchers and technical contributions**
 
 | Contributor | Role and contribution | Project / source |
 |:--|:--|:--|
@@ -682,7 +694,7 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 
 Attribution distinguishes original work, adopted contributions and research references; it does not imply code adoption, endorsement or qualification on our hardware.
 
-### Open-source foundations and dependencies
+**Open-source foundations and dependencies**
 
 | Author / project | Material |
 |:--|:--|
@@ -695,13 +707,18 @@ Attribution distinguishes original work, adopted contributions and research refe
 
 [Detailed research credits](golden-gate/governance/EXTERNAL-RESEARCH.md) · [Licences and notices](golden-gate/LEGAL.md)
 
-## Use, sharing and commercial permissions
+</details>
+
+<details>
+<summary>Use, sharing and commercial permissions</summary>
 
 Golden Gate encourages personal use, education, independent research and the sharing of technical knowledge. For original Golden Gate materials expressly designated non-commercial, resale, commercial redistribution and incorporation into commercial products require prior written permission from [StefanAlMare](https://github.com/StefanAlMare). Rights already granted under MIT and other applicable licences remain unchanged.
 
 [Use and sharing policy](golden-gate/USE-AND-SHARING.md) · [MIT](LICENSE) · [Notices](NOTICE.md)
 
 AI-assisted development is subject to the applicable service terms: [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) and [Anthropic Consumer Terms](https://www.anthropic.com/legal/consumer-terms). These terms do not replace software licences.
+
+</details>
 
 ---
 <div align="center">

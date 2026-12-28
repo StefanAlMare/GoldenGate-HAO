@@ -1,44 +1,99 @@
 <div align="center">
 
-
 <img src="golden-gate/images/project/hero-ro.svg" width="1200" alt="Golden Gate — HAO" />
 
+**macOS 27 pe calculatoare Intel** · Proiect independent bazat pe [HAO, creat de lythka](https://github.com/lythka/hao) · **[English](README.md)**
 
-**Golden Gate este un proiect independent construit pe [HAO, creat de lythka](https://github.com/lythka/hao).**
-
-
-[English](README.md) · [Surse și dovezi](golden-gate/TECHNICAL-INDEX.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Ghid de compilare](golden-gate/BUILD-GUIDE.ro.md)
+[Instalator USB](#installer) · [MacBook Pro 15″](#mbp) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus)
 
 </div>
 
+<a name="installer"></a>
 
-## macOS pentru Apple silicon pe calculatoare Intel
+## 01 · Instalator USB
 
-**Golden Gate aduce versiuni noi de macOS pe calculatoare Intel care nu mai au suport oficial.** Testăm pe calculatoare reale ce poți face zi de zi, de la un apel video până la copierea unui fișier pe un disc Windows.
+🟢 **De pe stick la desktop.** Pe 26 decembrie 2026, [ASUS P8Z77-V](#pc-asus) a devenit primul calculator pe care am instalat macOS Golden Gate 27.3 (26C62) cu instalatorul nostru USB. Am ales un SSD extern de 256 GB și am ajuns la desktop cu intervenții manuale.
 
-Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de instalare, actualizare și reparare. Pentru instalator cerem versiunile originale OCLP și PSP. Documentăm separat modificările aduse unor componente macOS pe sistemul de test.
+Urmează să testăm un upgrade de pe USB cu păstrarea conturilor, aplicațiilor și datelor.
 
-[Instalator USB](#installer) · [Dezvoltare pe Mac și Hackintosh](#development) · [Ghiduri și surse](#construieste)
+> **Nu folosiți instalatorul pe un disc real.** Versiunea testată este privată. Instalarea fără intervenții, alegerea discului de pornire și recuperarea sistemului rămân de verificat.
 
-**28 decembrie 2026** · [Golden Gate 27.3 (26C62) pe ASUS P8Z77-V](#pc-asus). Pe MacBook Pro rămâne 27.2.1 (26B131).
+[Fotografiile instalării](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-01) · [Ce am testat](golden-gate/installer/README.ro.md) · [Istoricul instalatorului](golden-gate/installer/CHRONOLOGY.ro.md)
 
-🟢 Confirmat în test · 🟡 În verificare · 🔴 Nerezolvat · 🔵 Cod sau test separat · ⚪ Istoric sau amânat
+<a name="development"></a>
+
+## 02 · Calculatoare testate
+
+### Mac-uri originale
+
+<a name="mbp"></a>
+
+<h4><a href="golden-gate/build-e/s26-source/README.ro.md"><img src="golden-gate/images/project/system-mbp91.svg" width="1000" alt="MacBook Pro 15″ · MacBookPro9,1" /></a></h4>
+
+**Apple · 2012** · Core i7-3615QM · Intel HD 4000 și GeForce GT 650M · Disc SATA intern<br/>
+**macOS 27.2.1 (26B131)** · HAO L18 · OCLP 3.0.0 · PSP 2.0.9
+
+🟢 **Mac de referință.** Toate cele 41 de verificări finale din S26 au trecut. Am confirmat grafica Metal, Wi-Fi, Xcode, transferurile AirDrop în ambele sensuri și apelurile video FaceTime.
+
+<a name="mbp-next"></a>AMFI a rămas dezactivat în teste. Instalarea de pe USB și upgrade-ul pe acest Mac rămân de verificat.
+
+[Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Rezultate S26](golden-gate/build-e/s26-source/README.ro.md) · [Istoric](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Intervenții](golden-gate/build-e/s26-source/PATCHES.ro.md) · [Compilare](golden-gate/build-e/s26-source/BUILD.ro.md)
+
+### Hackintosh-uri
+
+<a name="core"></a>
+
+<h4><a href="golden-gate/core2/r11-source/STATUS.ro.md"><img src="golden-gate/images/project/system-p5q.svg" width="1000" alt="ASUS P5Q · Core 2 Quad" /></a></h4>
+
+**Intel P45** · Core 2 Quad Q9300 · 8 GB DDR2 · GeForce GTX 780 Ti · Pe același disc cu Tahoe<br/>
+**macOS 27.2.1 (26B131)** · HAO Penryn · OCLP 3.0.0 · PSP 2.0.9, cu [GeForceAIRPlugin din 2.0.10](golden-gate/core2/r10-source/STATUS.ro.md)
+
+🟡 **Funcțional parțial.** Am confirmat desktopul, conexiunea Wi-Fi, camera USB și citirea și scrierea pe un disc NTFS. Ultima pornire confirmată a fost cu R8.
+
+<a name="core-next"></a>Am reinstalat R9. Mai avem de verificat pornirea cu această versiune, primirea prin AirDrop și accesoriile USB 1.1.
+
+[Hardware](golden-gate/core2/PROFILE.json) · [Partiția Golden Gate](golden-gate/core2/INSTALLATION-LAYOUT.ro.md) · [Teste și limite](golden-gate/core2/r11-source/STATUS.ro.md) · [Istoric](golden-gate/core2/CHRONOLOGY.ro.md) · [Compilare](golden-gate/core2/r11-source/BUILD.ro.md)
+
+<a name="pc-asus"></a>
+
+<h4><a href="golden-gate/ivy-bridge-rx580/README.ro.md"><img src="golden-gate/images/project/system-p8z77-v.svg" width="1000" alt="ASUS P8Z77-V · Ivy Bridge" /></a></h4>
+
+<table>
+<tr>
+<td width="34%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-05"><img src="golden-gate/images/p8z77-v/05-Setup-Assistant.jpg" width="100%" alt="Configurarea macOS" /></a><br/><sub>Configurarea macOS</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-08"><img src="golden-gate/images/p8z77-v/ASUS-02-Wi-Fi.webp" width="100%" alt="Vremea și Wi-Fi" /></a><br/><sub>Vremea și Wi-Fi</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-11"><img src="golden-gate/images/p8z77-v/ASUS-05-Hardware.webp" width="100%" alt="Radeon RX 580 · 144 Hz" /></a><br/><sub>Radeon RX 580 · 144 Hz</sub></td>
+</tr>
+</table>
+
+**Intel Z77** · Core i7-3770K · 16 GB DDR3 · Radeon RX 580 8 GB · SSD USB extern de 256 GB<br/>
+**macOS 27.3 (26C62)** · HAO 63b057bd · OCLP 3.0.0 · [PSP 2.0.12 cerut de OCLP](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/bc1650174849c0ff09a462b8bf1e997524d27d13/opencore_legacy_patcher/constants.py)
+
+🟢 **Desktop funcțional după șase reparații.** Am obținut o imagine stabilă la 144 Hz cu accelerare Metal. Funcționează USB 2, Wi-Fi, Bluetooth, Safari, Chrome și Xcode. Messages și FaceTime rămân conectate. După trezire, Apple Watch deblochează calculatorul.
+
+Calculatorul nu are cameră. Apelurile video și upgrade-ul rămân netestate. Adaptorul de montare instalat trebuie înlocuit.
+
+[6 fotografii și 5 capturi](golden-gate/ivy-bridge-rx580/GALLERY.ro.md) · [Hardware și rezultate](golden-gate/ivy-bridge-rx580/README.ro.md) · [Reparații](golden-gate/ivy-bridge-rx580/REPAIRS.ro.md) · [Dovezi](golden-gate/ivy-bridge-rx580/EVIDENCE.json) · [Compilare](golden-gate/ivy-bridge-rx580/BUILD.ro.md)
 
 ---
 
-<a name="installer"></a>
+<a name="construieste"></a>
 
-## Instalare de pe USB, actualizări și upgrade
+**Documentație** · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Surse și dovezi](golden-gate/TECHNICAL-INDEX.ro.md) · [Ghid de compilare](golden-gate/BUILD-GUIDE.ro.md) · [Galerie Mac](golden-gate/GALLERY.ro.md) · [Istoric](golden-gate/PROJECT-JOURNEY.ro.md)
 
-### Pot instala Golden Gate de pe un stick USB?
+<sub>OCLP = OpenCore Legacy Patcher · PSP = PatcherSupportPkg. Versiunile indică sursele de referință pentru fiecare calculator.</sub>
 
-**Da, pe un singur PC de test.** Am ajuns de pe USB la desktop după intervenții manuale. Instalatorul folosit este privat.
+<details>
+<summary>Istoricul testelor și fișele numerotate</summary>
 
-**Nu folosiți instalatorul pe un disc real.** Mai avem de verificat instalarea fără intervenții, alegerea discului de pornire și recuperarea sistemului.
+🟢 Confirmat în test · 🟡 În verificare · 🔴 Nerezolvat · 🔵 Cod sau test separat · ⚪ Istoric sau amânat
+
+<details>
+<summary>Instalator USB · Etapele anterioare</summary>
 
 [Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Ce am testat în E3](golden-gate/installer/e3-source/STATUS.ro.md) · [Compilare și verificare](golden-gate/installer/e3-source/BUILD.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/index/README.ro.md)
 
-### De la primele teste la instalarea de pe USB virtual
+**De la primele teste la instalarea de pe USB virtual**
 
 <table>
 <tr>
@@ -51,7 +106,7 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 </tr>
 </table>
 
-### Prima pornire, recuperarea și siguranța discurilor
+**Prima pornire, recuperarea și siguranța discurilor**
 
 <table>
 <tr>
@@ -64,7 +119,7 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 </tr>
 </table>
 
-### Ce trebuie verificat pe fiecare calculator
+**Ce trebuie verificat pe fiecare calculator**
 
 <table>
 <tr>
@@ -77,7 +132,7 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 </tr>
 </table>
 
-### Instalarea lângă alt sistem și actualizările
+**Instalarea lângă alt sistem și actualizările**
 
 <table>
 <tr>
@@ -90,7 +145,7 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 </tr>
 </table>
 
-### macOS 27.3 în mașina virtuală și catalogul hardware
+**macOS 27.3 în mașina virtuală și catalogul hardware**
 
 <table>
 <tr>
@@ -103,37 +158,10 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 </tr>
 </table>
 
----
+</details>
 
-<a name="development"></a>
-
-## Dezvoltare pe Mac-uri originale și pe Hackintosh
-
-MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z77-V pornește de pe SSD-ul extern.
-
-<table>
-<tr>
-<td width="50%" valign="top"><strong>MacBook Pro de 15″ din 2012</strong><br/><sub>Apple · Intel HD 4000 · GeForce GT 650M</sub><br/><br/><strong>Investigație încheiată</strong><br/>69 de patch-uri active pe sistemul de pe discul SATA intern.<br/><br/><a href="#mbp">Vezi patch-urile →</a></td>
-<td width="50%" valign="top"><strong>Core 2 Quad Q9300</strong><br/><sub>Hackintosh · ASUS P5Q · GeForce GTX 780 Ti</sub><br/><br/><strong>Wi-Fi, hărți și discuri Windows</strong><br/>Ne-am conectat la Wi-Fi. Harta mică din Vremea se actualizează. Am citit și am scris fișiere pe discul Windows testat. Primirea prin AirDrop rămâne de verificat.<br/><br/><a href="#core">Vezi testele pe Core 2 →</a></td>
-</tr>
-<tr>
-<td colspan="2" valign="top"><a name="pc-asus"></a><strong>Core i7-3770K</strong><br/><sub>Hackintosh · ASUS P8Z77-V · Radeon RX 580.</sub><br/><br/><strong>Am instalat Golden Gate 27.3 de pe USB pe un SSD extern.</strong><br/>După reparații funcționează grafica Metal, USB 2, Wi-Fi, Messages, conectarea la FaceTime, somnul și deblocarea cu Apple Watch. Camera și upgrade-ul rămân netestate.<br/><br/><a href="golden-gate/ivy-bridge-rx580/README.ro.md">Hardware și rezultate</a> · <a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md">Șase reparații</a> · <a href="golden-gate/ivy-bridge-rx580/BUILD.ro.md">Compilare și verificare</a></td>
-</tr>
-</table>
-
-[Ghiduri și surse](#construieste) · [Următorul test pe MacBook Pro](#mbp-next) · [Ce mai lipsește pe Core 2](#core-next)
-
----
-
-
-<a name="mbp"></a>
-
-
-## MacBook Pro de 15″ din 2012 · Investigație încheiată
-
-**MacBookPro9,1 · macOS Golden 27.2.1 (26B131) · HAO L18 (e0422273) · OCLP 3.0.0 (b36abba) · PSP 2.0.9**
-
-### 69 de patch-uri active
+<details>
+<summary>MacBook Pro · Cele 69 de intervenții</summary>
 
 [Istoric complet](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Compilare și verificare](golden-gate/build-e/s26-source/BUILD.ro.md) · [Surse și dovezi](golden-gate/build-e/s26-source/PATCHES.ro.md)
 
@@ -300,31 +328,14 @@ MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z7
 
 </details>
 
-<a name="mbp-next"></a>
+</details>
 
-**Pasul următor** · După finalizarea instalatorului, vom testa actualizarea la următoarea versiune de macOS.
-
----
-
-
-<a name="core"></a>
-
-
-## Core 2 Quad Q9300 — Hackintosh
-
-**ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti**
-
-**Conexiune și cameră.** Am conectat calculatorul la [Wi-Fi](#user-content-core-037). Am obținut imagine de la camera USB, iar indicatorul verde s-a stins după ce am închis FaceTime și Photo Booth.
-
-**Vremea și discurile externe.** Harta mică din Vremea se actualizează. Am citit și am scris fișiere pe discul Windows testat (NTFS). Au funcționat și discurile FAT și exFAT testate.
-
-**Ultima pornire confirmată.** Calculatorul a pornit după ce am revenit la versiunea R8 și la configurația anterioară a porturilor USB. Pentru că am schimbat două lucruri deodată, cauza rămâne neclară. Am reinstalat R9 și mai avem de verificat ce se întâmplă după pornire.
-
-**Pentru programatori.** MacPorts funcționează în configurația minimă. Am folosit Xcode și uneltele de compilare cu pași suplimentari pe Core 2.
+<details>
+<summary>ASUS P5Q · Evoluție, fișe și probleme deschise</summary>
 
 [Rezultate](golden-gate/core2/r11-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/core2/r11-source/BUILD.ro.md) · [Teste și limite](golden-gate/core2/r11-source/EVIDENCE.json) · [Testele anterioare și camera](golden-gate/core2/r10-source/STATUS.ro.md) · [Istoricul Core 2](golden-gate/core2/CHRONOLOGY.ro.md)
 
-### Evoluția dezvoltării
+**Evoluția dezvoltării**
 
 <table>
 <tr>
@@ -353,7 +364,7 @@ MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z7
 </tr>
 </table>
 
-### Istoricul problemelor și al reparațiilor
+**Istoricul problemelor și al reparațiilor**
 
 Deschide un grup pentru a vedea ce s-a întâmplat și ce am testat. Numerele identifică problemele în registrul proiectului. Rezultatele vechi se referă la etapa indicată.
 
@@ -608,10 +619,7 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 
 </details>
 
-
-<a name="core-next"></a>
-
-### Ce mai avem de rezolvat pe Core 2
+**Ce mai avem de rezolvat pe Core 2**
 
 <table>
 <tr>
@@ -626,10 +634,10 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 
 Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-081) și [efectele grafice din Vremea](#user-content-core-088).
 
----
-<a name="construieste"></a>
+</details>
 
-## Surse, ghiduri și revenire la versiunea anterioară
+<details>
+<summary>Ghiduri și primele capturi de ecran</summary>
 
 Începe cu [ghidul de compilare](golden-gate/BUILD-GUIDE.ro.md), apoi alege calculatorul. Fiecare ghid arată ce poți construi din sursele publice și ce mai lipsește pentru a repeta instalarea completă. Proiectul nu distribuie o imagine macOS gata de instalat.
 
@@ -644,7 +652,7 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 </tr>
 </table>
 
-## Galerie și istoric
+**Galerie și istoric**
 
 <table>
 <tr>
@@ -656,8 +664,12 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 
 [Galeria completă](golden-gate/GALLERY.ro.md) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md)
 
+</details>
 
-## Oamenii din spatele Golden Gate
+</details>
+
+<details>
+<summary>Contribuitori, surse externe și licențe</summary>
 
 | Contributor | Rol și contribuție | Proiect / sursă |
 |:--|:--|:--|
@@ -667,7 +679,7 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 | **[Claude · Anthropic](https://www.anthropic.com)** | Inginer AI de implementare, diagnostic, cod și calificare | [Site oficial](https://www.anthropic.com) |
 | **[Codex · OpenAI](https://openai.com)** | Asistență anterioară de implementare și inginerie | [Site oficial](https://openai.com) |
 
-### Cercetători independenți și contribuții tehnice
+**Cercetători independenți și contribuții tehnice**
 
 | Contributor | Rol și contribuție | Proiect / sursă |
 |:--|:--|:--|
@@ -682,7 +694,7 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 
 Atribuirea distinge lucrările originale, contribuțiile adoptate și referințele de cercetare; nu implică preluarea codului, susținere oficială sau calificare pe hardware-ul nostru.
 
-### Fundații și dependențe open-source
+**Fundații și dependențe open-source**
 
 | Autor / proiect | Material |
 |:--|:--|
@@ -695,13 +707,18 @@ Atribuirea distinge lucrările originale, contribuțiile adoptate și referințe
 
 [Registrul contribuțiilor](golden-gate/governance/EXTERNAL-RESEARCH.ro.md) · [Licențe și notificări](golden-gate/LEGAL.ro.md)
 
-## Utilizare, distribuire și permisiuni comerciale
+</details>
+
+<details>
+<summary>Utilizare, distribuire și permisiuni comerciale</summary>
 
 Golden Gate încurajează utilizarea personală, educația, cercetarea independentă și distribuirea cunoștințelor. Pentru materialele proprii Golden Gate desemnate explicit necomerciale, revânzarea, redistribuirea comercială și integrarea în produse comerciale necesită acord scris prealabil de la [StefanAlMare](https://github.com/StefanAlMare). Drepturile deja acordate prin MIT și licențele terțe rămân neschimbate.
 
 [Condiții de utilizare și distribuire](golden-gate/USE-AND-SHARING.ro.md) · [MIT](LICENSE) · [Notices](NOTICE.md)
 
 Dezvoltarea asistată de AI respectă condițiile serviciilor aplicabile: [Condiții OpenAI Europa](https://openai.com/policies/eu-terms-of-use/) și [Condiții Anthropic](https://www.anthropic.com/legal/consumer-terms). Aceste condiții nu înlocuiesc licențele software.
+
+</details>
 
 ---
 <div align="center">
