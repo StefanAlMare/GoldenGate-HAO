@@ -20,7 +20,7 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 
 [Instalator USB](#installer) · [Dezvoltare pe Mac și Hackintosh](#development) · [Ghiduri și surse](#construieste)
 
-**23 decembrie 2026** · Am testat instalatorul cu macOS 27.3 (26C62) în mașina virtuală. Pe MacBook Pro, rezultatele fizice rămân cele obținute cu macOS 27.2.1 (26B131).
+**28 decembrie 2026** · [Golden Gate 27.3 (26C62) pe ASUS P8Z77-V](#pc-asus). Pe MacBook Pro rămâne 27.2.1 (26B131).
 
 🟢 Confirmat în test · 🟡 În verificare · 🔴 Nerezolvat · 🔵 Cod sau test separat · ⚪ Istoric sau amânat
 
@@ -32,7 +32,7 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 
 ### Pot instala Golden Gate de pe un stick USB?
 
-**Deocamdată, doar în mașina virtuală.** Am ajuns la desktopul macOS 27.3 după intervenții manuale și o repornire.
+**Da, pe un singur PC de test.** Am ajuns de pe USB la desktop după intervenții manuale. Instalatorul folosit este privat.
 
 **Nu folosiți instalatorul pe un disc real.** Mai avem de verificat instalarea fără intervenții, alegerea discului de pornire și recuperarea sistemului.
 
@@ -73,7 +73,7 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="installer-011"></a><strong>Fișierele de pornire</strong> <sub>· 011 · E3</sub><br/><strong>🟡 În verificare</strong><br/><br/>Pentru macOS 27.3 mai avem de construit pe calculatorul țintă cache-ul comun al bibliotecilor și de adaptat două corecții pentru interfața grafică.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Ce rămâne de verificat</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Dovezi</a></sub></td>
-<td width="50%" valign="top"><a name="installer-012"></a><strong>Stick fizic și disc gol</strong> <sub>· 012 · E3</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Testul pe un disc real rămâne oprit. Următorul pas este să repetăm instalarea pe un disc virtual gol, fără reparații manuale.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Rezultate E3</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
+<td width="50%" valign="top"><a name="installer-012"></a><strong>USB fizic</strong> <sub>· 012</sub><br/><strong>🟢 Confirmat pe ASUS.</strong><br/><br/>Am instalat pe un SSD extern. Instalarea fără intervenții și upgrade-ul rămân netestate.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/README.ro.md">ASUS P8Z77-V</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a></sub></td>
 </tr>
 </table>
 
@@ -109,12 +109,15 @@ Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de insta
 
 ## Dezvoltare pe Mac-uri originale și pe Hackintosh
 
-Pe MacBook Pro am mutat sistemul pe discul intern. Pe Hackintosh, Golden Gate și macOS Tahoe împart același disc. Rezultatele de mai jos provin din dezvoltarea pe aceste două calculatoare. Proba cu stickul USB a avut loc separat, în mașina virtuală.
+MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z77-V pornește de pe SSD-ul extern.
 
 <table>
 <tr>
 <td width="50%" valign="top"><strong>MacBook Pro de 15″ din 2012</strong><br/><sub>Apple · Intel HD 4000 · GeForce GT 650M</sub><br/><br/><strong>Investigație încheiată</strong><br/>69 de patch-uri active pe sistemul de pe discul SATA intern.<br/><br/><a href="#mbp">Vezi patch-urile →</a></td>
 <td width="50%" valign="top"><strong>Core 2 Quad Q9300</strong><br/><sub>Hackintosh · ASUS P5Q · GeForce GTX 780 Ti</sub><br/><br/><strong>Wi-Fi, hărți și discuri Windows</strong><br/>Ne-am conectat la Wi-Fi. Harta mică din Vremea se actualizează. Am citit și am scris fișiere pe discul Windows testat. Primirea prin AirDrop rămâne de verificat.<br/><br/><a href="#core">Vezi testele pe Core 2 →</a></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><a name="pc-asus"></a><strong>Core i7-3770K</strong><br/><sub>Hackintosh · ASUS P8Z77-V · Radeon RX 580.</sub><br/><br/><strong>Am instalat Golden Gate 27.3 de pe USB pe un SSD extern.</strong><br/>După reparații funcționează grafica Metal, USB 2, Wi-Fi, Messages, conectarea la FaceTime, somnul și deblocarea cu Apple Watch. Camera și upgrade-ul rămân netestate.<br/><br/><a href="golden-gate/ivy-bridge-rx580/README.ro.md">Hardware și rezultate</a> · <a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md">Șase reparații</a> · <a href="golden-gate/ivy-bridge-rx580/BUILD.ro.md">Compilare și verificare</a></td>
 </tr>
 </table>
 

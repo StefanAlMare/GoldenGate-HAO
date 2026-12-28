@@ -20,7 +20,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 
 [USB installer](#installer) · [Mac and Hackintosh development](#development) · [Guides and sources](#construieste)
 
-**23 December 2026** · We tested the installer with macOS 27.3 (26C62) in a virtual machine. Our physical MacBook Pro results still apply to macOS 27.2.1 (26B131).
+**28 December 2026** · [Golden Gate 27.3 (26C62) on the ASUS P8Z77-V](#pc-asus). The MacBook Pro remains on 27.2.1 (26B131).
 
 🟢 Confirmed in the test · 🟡 Under review · 🔴 Unresolved · 🔵 Source or separate test · ⚪ Historical or deferred
 
@@ -32,7 +32,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 
 ### Can I install Golden Gate from a USB stick?
 
-**So far, only in a virtual machine.** We reached the macOS 27.3 desktop after manual fixes and a restart.
+**Yes, on one test PC.** We reached the desktop from USB after manual intervention. The installer used is private.
 
 **Do not use the installer on a physical drive.** We still need to verify installation without manual fixes, startup disk selection and system recovery.
 
@@ -73,7 +73,7 @@ We adapt HAO to each computer and are developing a shared method for installatio
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="installer-011"></a><strong>Startup files</strong> <sub>· 011 · E3</sub><br/><strong>🟡 Under review</strong><br/><br/>On macOS 27.3 we still need to build the shared library cache on the target computer and adapt two fixes for the user interface.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.md">What remains to verify</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Evidence</a></sub></td>
-<td width="50%" valign="top"><a name="installer-012"></a><strong>Physical USB and a blank drive</strong> <sub>· 012 · E3</sub><br/><strong>🔴 Unresolved</strong><br/><br/>Testing on a physical drive remains on hold. Next we’ll repeat the installation on a blank virtual disk without manual repairs.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.md">E3 results</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a></sub></td>
+<td width="50%" valign="top"><a name="installer-012"></a><strong>Physical USB</strong> <sub>· 012</sub><br/><strong>🟢 Confirmed on ASUS.</strong><br/><br/>We installed onto an external SSD. Unattended installation and upgrades remain untested.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/README.md">ASUS P8Z77-V</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a></sub></td>
 </tr>
 </table>
 
@@ -109,12 +109,15 @@ We adapt HAO to each computer and are developing a shared method for installatio
 
 ## Development on genuine Macs and Hackintosh systems
 
-We moved the MacBook Pro system to its internal drive. On the Hackintosh, Golden Gate shares a drive with macOS Tahoe. The results below come from development on these two computers. The USB installer trial took place separately in a virtual machine.
+The MacBook Pro uses its internal drive. The Core 2 shares a drive with Tahoe. The ASUS P8Z77-V boots from the external SSD.
 
 <table>
 <tr>
 <td width="50%" valign="top"><strong>15-inch MacBook Pro from 2012</strong><br/><sub>Apple · Intel HD 4000 · GeForce GT 650M</sub><br/><br/><strong>Investigation complete</strong><br/>69 active patches on the system running from the internal SATA drive.<br/><br/><a href="#mbp">Explore the patches →</a></td>
 <td width="50%" valign="top"><strong>Core 2 Quad Q9300</strong><br/><sub>Hackintosh · ASUS P5Q · GeForce GTX 780 Ti</sub><br/><br/><strong>Wi-Fi, maps and Windows drives</strong><br/>Wi-Fi worked. The small map in Weather updated. We read and wrote files on the Windows drive we tested. AirDrop reception still needs testing.<br/><br/><a href="#core">Explore Core 2 tests →</a></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><a name="pc-asus"></a><strong>Core i7-3770K</strong><br/><sub>Hackintosh · ASUS P8Z77-V · Radeon RX 580.</sub><br/><br/><strong>We installed Golden Gate 27.3 from USB onto an external SSD.</strong><br/>After repairs, Metal graphics, USB 2, Wi-Fi, Messages, FaceTime sign-in, sleep and Apple Watch unlock work. Camera and upgrades remain untested.<br/><br/><a href="golden-gate/ivy-bridge-rx580/README.md">Hardware and results</a> · <a href="golden-gate/ivy-bridge-rx580/REPAIRS.md">Six repairs</a> · <a href="golden-gate/ivy-bridge-rx580/BUILD.md">Build and verification</a></td>
 </tr>
 </table>
 
