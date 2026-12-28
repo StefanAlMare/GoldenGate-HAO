@@ -1,5 +1,11 @@
 # Universal Intel installer — project direction
 
+**26–28 December 2026 · [First physical USB install on the ASUS P8Z77-V](../ivy-bridge-rx580/README.md)**
+
+Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The installer used is private. Unattended installation, recovery and upgrades remain unqualified.
+
+[Six repairs](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
+
 [Installer E3 · macOS 27.3 in a VM](e3-source/STATUS.md) · [Build E3 source](e3-source/BUILD.md)
 
 [Installer E2 · Virtual USB to desktop](e2-source/STATUS.md) · [Build, test and recover](e2-source/BUILD.md) · [Timeline](CHRONOLOGY.md) · [Evidence](e2-source/EVIDENCE.json)
@@ -23,7 +29,7 @@ The objective is a **single hardware-driven installer, update and repair lifecyc
 |---|---|---|
 | Hardware discovery | Detect actual CPU instructions, GPU topology, storage, network and driver requirements; choose compatible authorized inputs | Profile catalog and evidence; general qualification open |
 | Shared recipes | Deterministic dependency order and one reusable HAO engine, with separate owner-approved EFI profiles | R4 repairs physically scoped; integration inventory not deployable |
-| Bootable USB | Independent Intel recovery, offline direct assembly to disk or APFS volume group | E2 reached desktop on a blank whole virtual disk. Shared containers and physical USB remain open. |
+| Bootable USB | Independent Intel recovery, offline direct assembly to disk or APFS volume group | E2 and E3 record VM tests. [One physical USB installation](../ivy-bridge-rx580/README.md) reached the desktop with manual work. Shared containers and a general release remain open. |
 | Coexist with Tahoe | Create separate Golden Gate System/Data group inside an authorized existing container; preserve the Tahoe group and shared auxiliaries | Not physically qualified |
 | Verify and recover | Validate before first normal boot; retain recoverable System/Data/Preboot and independently usable recovery | Scoped R4 recovery references, full recovery gate open |
 | Update HAO | Discover actual versions, reconcile recipes and derived dependencies; regenerate only affected artifacts | Scoped R3 runtime update; complete recovery still open |

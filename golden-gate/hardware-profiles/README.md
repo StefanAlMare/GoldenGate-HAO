@@ -58,6 +58,14 @@ Repository LICENSE.txt contains Dortania four-clause BSD terms. Separate rights 
 
 ## Hackintosh
 
+### [ASUS P8Z77-V / Core i7-3770K / RX 580 8 GB](../ivy-bridge-rx580/README.md)
+
+**StefanAlMare / Golden Gate** · `PHYSICAL_USE_CONFIRMED_EXPERIMENTAL` · 26C62
+
+Ivy Bridge without AVX2, 16 GB DDR3, Polaris, DisplayPort at 144 Hz, Broadcom BCM4360. USB installation on an external 256 GB SSD. Metal graphics, USB 2, automatic Wi-Fi reconnection, Apple Watch unlock after wake. No automatic activation.
+
+[Hardware](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Six repairs](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
+
 ### [ASUS P5Q / Q9300 / GTX 780 Ti](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.md)
 
 **StefanAlMare / Golden Gate** · `PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL` · 26B131

@@ -1,5 +1,11 @@
 # Golden Gate — technical documentation
 
+**26–28 December 2026 · [First physical USB install on the ASUS P8Z77-V](ivy-bridge-rx580/README.md)**
+
+Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The installer used is private. Unattended installation, recovery and upgrades remain unqualified.
+
+[Six repairs](ivy-bridge-rx580/REPAIRS.md) · [Build and checks](ivy-bridge-rx580/BUILD.md) · [Evidence](ivy-bridge-rx580/EVIDENCE.json)
+
 [Installer E2 · Virtual USB to desktop](installer/e2-source/STATUS.md) · [Build, test and recover](installer/e2-source/BUILD.md) · [Timeline](installer/CHRONOLOGY.md) · [Evidence](installer/e2-source/EVIDENCE.json)
 
 VM only. Separate OpenCore and a restart were required. Device cleanup failed two simulated safety checks.

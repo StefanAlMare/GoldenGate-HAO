@@ -2418,6 +2418,33 @@
         "GG-ISS-087": "EXPECTED_RESTRICTEVENTS_POLICY"
       },
       "notice": "Platform dispositions only. GG-ISS and shared GG-ISSUE have separate namespaces. Closure includes accepted limits."
+    },
+    "pc_asus": {
+      "as_of": "2026-12-28",
+      "platform": "ASUS P8Z77-V / Core i7-3770K / RX 580",
+      "build": "26C62",
+      "status": "OWNER_CONFIRMED_PHYSICAL_USB_DESKTOP_AFTER_REPAIRS",
+      "reference": "../ivy-bridge-rx580/REGISTRY-DELTA.json",
+      "evidence": "../ivy-bridge-rx580/EVIDENCE.json",
+      "rebuild": "../ivy-bridge-rx580/VERIFICATION.json",
+      "active_repairs": 6,
+      "automatic_activation": false,
+      "deployable": false,
+      "scope": "One owner-operated PC, fresh installation to an external SSD with manual work. Private installer excluded. No release or upgrade approval.",
+      "open_items": [
+        "ISS-308",
+        "PC-NEW-LIFS-RETRAS",
+        "VM-PMAP-RECYCLE",
+        "PC-ASUS-OBS-27",
+        "PC-ASUS-4X"
+      ],
+      "untested": [
+        "camera and FaceTime video",
+        "automatic mounting at a cold start",
+        "an arm64-only program through HaoExec",
+        "another macOS version, upgrade",
+        "Same complete installation and repair set on another computer"
+      ]
     }
   },
   "previous_register_header": {

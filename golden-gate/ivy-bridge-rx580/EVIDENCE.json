@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "GG-PC-ASUS-3770K-RX580-SOURCE-R1",
+  "as_of": "2026-12-28",
+  "label": "PC-ASUS",
+  "deployable": false,
+  "system": {
+    "macos": "27.3",
+    "build": "26C62",
+    "darwin": "27.3.0",
+    "kernel_source": "xnu-13432.61.2~6",
+    "donor": "macOS Tahoe 26.7.5 (25G342)",
+    "oclp": "bc1650174849c0ff09a462b8bf1e997524d27d13",
+    "board": "ASUS P8Z77-V",
+    "boot_smbios": "iMacPro1,1",
+    "security": "Reduced SIP and AMFI, Secure Boot disabled, unsealed System, incomplete sandbox operation coverage."
+  },
+  "reconstruction": {
+    "hao": {
+      "base": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+      "patches": [
+        "sources/01-kernel-foundation-haoexec.patch",
+        "sources/02-metal-framebuffer.patch",
+        "sources/03-cryptex-cachefix-lifs.patch"
+      ],
+      "result_tree": "119c4feda55f6b6f7ae4df2d94c0697880c7f677"
+    },
+    "hao_runtime": {
+      "base": "d25585f7d4ad1215953fc0ee2fe9876c339e5944",
+      "patches": [
+        "sources/04-hao-runtime.patch"
+      ],
+      "result_tree": "8727e68179ffb261eca3772751b48c4d4870f2e2"
+    }
+  },
+  "patch_sha256": {
+    "sources/01-kernel-foundation-haoexec.patch": "f4c1e85b4fb110123be1f628564432eb574b049099075e71b525f27e0478747f",
+    "sources/02-metal-framebuffer.patch": "7cccddc4e97c1d5938e9669f4de04e7aff3812c6e058ff2f4168ef8d31e6d2ea",
+    "sources/03-cryptex-cachefix-lifs.patch": "851f14c6eff1136d2e23eab1929ed6a42cbda363168f3d911c8921767a87f40e",
+    "sources/04-hao-runtime.patch": "06113309f5ecfaa977a00013cee4c118f7f118e5d131af01f9768c543138247f"
+  },
+  "same_as_the_computer": {
+    "kernel_foundation_and_haoexec": "source folders identical to the private commit the extensions were built from",
+    "metal_framebuffer": "private source plus the same three patches",
+    "cachefix_and_lifs_compat": "source folders identical to the private commit the Cryptex was built from",
+    "hao_runtime": "identical except two neutral names, in a Makefile comment and in one test",
+    "left_out": "kc-binder recipe tied to 27.3; the installed kernel extensions do not use it"
+  },
+  "tests_of_this_export": {
+    "host": "Linux",
+    "date": "2026-12-28",
+    "kc_binder_facts": "7 run, 3 skipped, pass",
+    "kc_binder": "24 run, 5 skipped, pass",
+    "opencore_general": "3 run, 1 skipped, pass",
+    "cachefix_go": "pass, 4 skipped (need Apple's cache)",
+    "go_build_darwin_amd64": "pass",
+    "components_built_on_mac_from_this_export": false,
+    "scope": "Initial Linux pass only. See VERIFICATION.json for the later macOS rebuild."
+  },
+  "installed_sha256": {
+    "IntelCommpage 0.2.1": "0fd5f4aad7c7b1b3787daf024ce915a279cdc2ec5d72036cb7f0d59e550b94fd",
+    "HaoExec 0.4.0": "199941e6a6fae719e4c5818b1cabe9a66c4d1a34303649107443c70a0d15263e",
+    "libmetal-framebuffer.dylib": "6955721391bf94a630e6717857419194fb519419b9d2aa86fed505a741533a3e",
+    "libhao.dylib": "0ea5e248694ca79bdc1cacbaf61eacb895713f450cb2dcd5f19d2fa06dafb201",
+    "libhao_identity.dylib": "63d9a4e5c738f3b83223d15d58427151f922d1a72c296413fc8af452e865cba9",
+    "liblifs_compat.dylib": "98020db87f61bf82226db980222c5ae906064a9bdcf2171541b17358803533f0"
+  },
+  "confirmed": [
+    {
+      "what": "Physical install from USB, accelerated login, desktop",
+      "when": "2026-12-26",
+      "by": "owner, first login recorded at 15:46"
+    },
+    {
+      "what": "Bluetooth",
+      "when": "2026-12-26",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "USB 2",
+      "when": "2026-12-26 18:28",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "Wi-Fi connects by itself",
+      "when": "2026-12-26 22:57",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "graphics, Weather and wind map",
+      "when": "2026-12-27 00:27",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "graphics, Safari, Chrome, Firefox after a restart",
+      "when": "2026-12-27 01:14",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "Xcode 27.2, swiftc, SwiftPM, MacPorts",
+      "when": "2026-12-27 02:50",
+      "by": "report from the computer"
+    },
+    {
+      "what": "Messages, FaceTime sign-in, Safari",
+      "when": "2026-12-27 02:58",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "Apple Watch unlock",
+      "when": "2026-12-27 03:49",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "Safari, Messages, FaceTime sign-in, Watch unlock with the present extensions",
+      "when": "2026-12-28 21:41-21:46",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "all extension parts on, no panic reported in the preceding two days",
+      "when": "2026-12-28 21:44",
+      "by": "report from the computer"
+    },
+    {
+      "what": "sleep, wake, Watch unlock after wake",
+      "when": "2026-12-28 22:23",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "Metal cases on the RX 580: 360/360 at 1 sample, 330/360 at 4 samples",
+      "when": "2026-12-26",
+      "by": "report from the computer"
+    },
+    {
+      "what": "Metal desktop, Dock and Control Center without visible flicker",
+      "when": "2026-12-26 to 2026-12-27",
+      "by": "owner, on the real computer"
+    },
+    {
+      "what": "IntelCommpage 10/10 and HaoExec 2/2 parts active. No standalone arm64-only launch observed through HaoExec.",
+      "when": "2026-12-28 21:44",
+      "by": "report from the computer"
+    },
+    {
+      "what": "ASUS P8Z77-V model",
+      "when": "2026-12-28",
+      "by": "owner, board identification"
+    }
+  ],
+  "not_tested": [
+    "camera and FaceTime video",
+    "automatic mounting at a cold start",
+    "an arm64-only program through HaoExec",
+    "another macOS version, upgrade",
+    "Same complete installation and repair set on another computer"
+  ],
+  "timezone": "Europe/Bucharest",
+  "scope": "One owner-operated PC. Physical results come from owner observations and machine reports. The separate Mac audit reproduces source trees and components only.",
+  "hardware_profile": "../hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
+  "physical_install": {
+    "date": "2026-12-26",
+    "build": "26C62",
+    "kind": "fresh install",
+    "source": "128 GB USB SSD with a private installer",
+    "destination": "separate 256 GB external USB SSD",
+    "steps": [
+      "Boot installer from USB",
+      "Install to the selected external SSD",
+      "Select macOS in OpenCore",
+      "Complete Setup Assistant",
+      "Reach the desktop"
+    ],
+    "manual_work_required": true,
+    "scope": "First successful physical USB installation with this project installer, as reported by its owner. No priority claim beyond this project.",
+    "installer_code_included": false,
+    "owner_report_and_photos": "https://www.insanelymac.com/forum/topic/363611-from-usb-to-the-desktop-%E2%80%94-my-first-old-school-installation-of-macos-golden-gate-273-on-an-intel-pc/?comment=2858322&do=findComment"
+  },
+  "metal_comparison": {
+    "gpu": "Radeon RX 580 8 GB",
+    "1x": {
+      "exact": 360,
+      "cases": 360
+    },
+    "4x": {
+      "exact": 330,
+      "cases": 360,
+      "maximum_difference": "1/255"
+    },
+    "visual_result": "Owner saw the corrected Weather wind map on 27 December. The persistent library was installed at 00:48. Graphics were confirmed after restart at 01:14."
+  },
+  "open_limits": "REGISTRY-DELTA.json",
+  "mac_source_check": "VERIFICATION.json"
+}

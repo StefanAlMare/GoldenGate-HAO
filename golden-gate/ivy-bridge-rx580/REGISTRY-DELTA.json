@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "id": "GG-PC-ASUS-REGISTRY-PUBLIC-R1",
+  "as_of": "2026-12-28",
+  "label": "PC-ASUS",
+  "counts": "Active repairs only. Apple, OCLP and third-party components are not counted.",
+  "active": [
+    {
+      "id": "PC-1",
+      "active": true,
+      "private_ref": "PC-KEXT-FARA-LEGATURI-R48",
+      "title": "IntelCommpage 0.2.1, HaoExec 0.4.0 and five OpenCore patches",
+      "where": "EFI",
+      "source": "sources/01-kernel-foundation-haoexec.patch",
+      "confirmed": "2026-12-28",
+      "applies_to": "Darwin 27.0-27.99.99; tried on 27.3",
+      "files": [
+        "sources/01-kernel-foundation-haoexec.patch",
+        "EFI/kernel-patches.plist"
+      ],
+      "result": "Safari loads pages, 10/10 IntelCommpage and 2/2 HaoExec parts active. Standalone arm64 routing untested.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-1",
+      "proof_ro": "REPAIRS.ro.md#pc-1",
+      "efi_entries": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "extension_revision": "r49",
+      "label_note": "R48 is the registry label retained for the repair."
+    },
+    {
+      "id": "PC-2",
+      "active": true,
+      "private_ref": "NEW-KERNEL-LOWMEM",
+      "title": "Buffers of 32-bit devices stay below 4 GB",
+      "where": "EFI",
+      "source": "EFI/kernel-patches.plist",
+      "confirmed": "2026-12-26",
+      "applies_to": "Observed on this Z77 EHCI configuration without VT-d on 26C62. Other controllers and builds require separate qualification.",
+      "files": [
+        "EFI/kernel-patches.plist"
+      ],
+      "result": "Both EHCI controllers recovered on this PC. USB 2 confirmed.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-2",
+      "proof_ro": "REPAIRS.ro.md#pc-2",
+      "efi_entries": [
+        6
+      ]
+    },
+    {
+      "id": "PC-3",
+      "active": true,
+      "private_ref": "PC-NEW-BIBLIOTECA",
+      "title": "Metal library for older AMD drivers",
+      "where": "HAO",
+      "source": "sources/02-metal-framebuffer.patch",
+      "confirmed": "2026-12-27",
+      "applies_to": "graphics cards with their own memory and an older driver; tried here on Polaris",
+      "files": [
+        "sources/02-metal-framebuffer.patch"
+      ],
+      "result": "Visible flicker gone, Dock and Weather wind map restored. See separate 1× and 4× results.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-3",
+      "proof_ro": "REPAIRS.ro.md#pc-3"
+    },
+    {
+      "id": "PC-4",
+      "active": true,
+      "private_ref": "NEW-CRYPTEX-PC",
+      "title": "Rebuilt Cryptex with four edits found by code shape",
+      "where": "Cryptex",
+      "source": "sources/03-cryptex-cachefix-lifs.patch",
+      "confirmed": "2026-12-26",
+      "applies_to": "27.3 on Intel through HAO",
+      "note": "Historical installed version only. The mounting adapter is withdrawn. Do not deploy it.",
+      "files": [
+        "sources/03-cryptex-cachefix-lifs.patch"
+      ],
+      "result": "Graphics crashes stopped together with PC-3. Mounting adapter withdrawn.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-4",
+      "proof_ro": "REPAIRS.ro.md#pc-4"
+    },
+    {
+      "id": "PC-5",
+      "active": true,
+      "private_ref": "PC-HAO-ROLURI-R1",
+      "title": "Runtime pieces found by role: identity services, Xcode, SwiftPM",
+      "where": "HAO",
+      "source": "sources/04-hao-runtime.patch",
+      "confirmed": "2026-12-27",
+      "applies_to": "Golden Gate with HAO",
+      "files": [
+        "sources/04-hao-runtime.patch"
+      ],
+      "result": "Messages and FaceTime sign-in persist. Xcode 27.2, swiftc, SwiftPM and MacPorts reported working.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-5",
+      "proof_ro": "REPAIRS.ro.md#pc-5"
+    },
+    {
+      "id": "PC-6",
+      "active": true,
+      "private_ref": "PC-HAO-CEAS-R3",
+      "title": "Apple Watch unlock with the Tahoe AppleKeyStore",
+      "where": "HAO",
+      "source": "sources/04-hao-runtime.patch",
+      "confirmed": "2026-12-27",
+      "applies_to": "Golden Gate whose AppleKeyStore kext comes from Tahoe",
+      "credit": "KGP, HAO-X299",
+      "files": [
+        "sources/04-hao-runtime.patch"
+      ],
+      "result": "Watch unlock confirmed again after wake on 28 December.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-6",
+      "proof_ro": "REPAIRS.ro.md#pc-6"
+    }
+  ],
+  "open": [
+    {
+      "ref": "ISS-308",
+      "title": "Sticky bit missing on several shared folders",
+      "severity": "security",
+      "state": "Observed in tests on other media. Relevant to this installer but unmeasured on the ASUS. Installer source fix reported. No on-device correction recorded."
+    },
+    {
+      "ref": "PC-NEW-LIFS-RETRAS",
+      "title": "Older mounting adapter installed",
+      "state": "Withdrawn because a constant was used for caller identity. Still installed here. Replacement not qualified on this PC."
+    },
+    {
+      "ref": "VM-PMAP-RECYCLE",
+      "title": "Rare panic pmap_recycle_page, never seen here",
+      "state": "cause unknown"
+    },
+    {
+      "ref": "PC-ASUS-OBS-27",
+      "title": "One refused sandbox profile and one amsengagementd crash, 27 December",
+      "state": "not examined"
+    },
+    {
+      "ref": "PC-ASUS-4X",
+      "title": "Metal at 4× MSAA",
+      "state": "30 of 360 cases within one step of 255 instead of exact."
+    }
+  ],
+  "profile": "../hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
+  "deployable": false,
+  "automatic_activation": false,
+  "scope": "Six active interventions on one machine. One intervention can contain multiple files or patches. This count excludes inherited OpenCore settings, third-party kexts and the installer.",
+  "untested": [
+    "camera and FaceTime video",
+    "automatic mounting at a cold start",
+    "an arm64-only program through HaoExec",
+    "another macOS version, upgrade",
+    "Same complete installation and repair set on another computer"
+  ],
+  "do_not_upgrade": true
+}

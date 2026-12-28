@@ -1,0 +1,4261 @@
+diff --git a/intel/shims/lifs-compat/README.md b/intel/shims/lifs-compat/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8b52e6fb1e1cacc857b839919bb5c6a48904b7c0
+--- /dev/null
++++ b/intel/shims/lifs-compat/README.md
+@@ -0,0 +1,46 @@
++# lifs-compat
++
++Golden Gate's `fskitd` (FSKit 974) with Tahoe's `lifs.kext` (737): the kernel half of FSKit and UserFS mounts, NTFS
++among them. The two disagree on their private messages, so 974 refuses the kernel's mount request and mount(2) waits
++for ever. This library gives each side the form it knows, in the memory of the running `fskitd`. No Apple file on the
++System is edited.
++
++- `loader.s`: in the OS cryptex's shared cache, the only edit of Apple's code. FSKit's `setMainMachPort:forDomain:`,
++  with which `fskitd` gives the kernel its port, begins with a jump to it. In `fskitd` it opens the library, then runs
++  Apple's method; in any other process it only runs Apple's method. `producers/cryptex/seal/cachefix/lifs.go` finds the
++  method by its code shape, exactly once, and refuses anything else before a byte is written.
++- `lifs_compat.c`: `/usr/lib/hao/liblifs_compat.dylib`, where the two sides meet.
++- `translate.c`: bytes in, bytes out; every length is checked.
++- `table.h`: the interface as data, 40 kernel requests and the three replies whose size changed.
++- `build`: makes the library; the same source gives the same bytes. The row `lifs_compat` pins them.
++
++The first mount request tells which `lifs.kext` runs: with one that speaks 974's own form, everything passes unchanged.
++737 does not say who made a request. 974's file system modules get an invalid audit token (all ones), never root's.
++
++## What ends with an error, and what can still wait
++
++- A request that cannot be translated, or that `fskitd` refuses, and a reply the kernel will not take: EIO.
++- The library missing, refused by dyld, or `fskitd` of another form: `fskitd` runs, but gets no port to give, and the
++  kernel ends every mount through lifs with EIO at once.
++- `fskitd` ends or crashes: `lifs.kext` 737 completes every waiting request with EIO and unmounts its volumes.
++- `fskitd` runs but never answers, because a file system module is stuck: the kernel waits without a limit, as Apple's
++  own pair does. Ending `fskitd` ends the wait. The library sets no time limit.
++- A message too short to hold its request number is dropped and logged, as it names no request; 737 sends none.
++
++## Tests
++
++```sh
++python3 -B tests/test_layout.py     # every message and reply against tests/layout.json; malformed ones
++python3 -B tests/test_loader.py     # loader.s against the planner's bytes
++python3 -B tests/test_glue.py       # loader and library in a process shaped like fskitd, with a stand-in kernel
++LIFS_COLLECTION=... LIFS_FSKITD27=... LIFS_FSKITD26=... python3 -B tests/test_apple_code.py
++HAO_CACHEFIX_LIFS=FOLDER go test ./producers/cryptex/seal/cachefix -run Lifs    # Apple's own cache, only read
++```
++
++`test_apple_code.py` runs Apple's own routines, from binaries you supply: the kext's senders write each message, and
++974's server reads the translated one. `tests/extract.py` makes `layout.json` from the same binaries.
++
++`producers/cryptex/lifs_format.py` asks the same of the files of a build, and `release/release-test` refuses a release
++without its yes: the pair is 737/974, or the kext already speaks `fskitd`'s own form and the adapter stays inactive.
++
++None of this has run on a booted Golden Gate.
+diff --git a/intel/shims/lifs-compat/build b/intel/shims/lifs-compat/build
+new file mode 100755
+index 0000000000000000000000000000000000000000..6f7fca237de66c8cc9fa77d2b61ab9723dec21a3
+--- /dev/null
++++ b/intel/shims/lifs-compat/build
+@@ -0,0 +1,14 @@
++#!/bin/sh
++# usage: build OUT.dylib [clang arguments]     the library as it stands in /usr/lib/hao; the same source gives the same bytes
++set -eu
++here=$(cd "$(dirname "$0")" && pwd)
++out=$1
++shift
++work=$(mktemp -d)
++trap 'rm -rf "$work"' EXIT
++cd "$here"
++xcrun clang -arch x86_64 -mmacosx-version-min=15.0 -O2 -Wall -Wextra -Werror -fvisibility=hidden -dynamiclib -lobjc \
++    -Wl,-x -install_name /usr/lib/hao/liblifs_compat.dylib "$@" lifs_compat.c translate.c \
++    -o "$work/liblifs_compat.dylib"
++codesign -f -s - -i liblifs_compat "$work/liblifs_compat.dylib" 2>/dev/null
++mv "$work/liblifs_compat.dylib" "$out"
+diff --git a/intel/shims/lifs-compat/lifs_compat.c b/intel/shims/lifs-compat/lifs_compat.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..e4956d9effe38496a847752e34638b8785becdac
+--- /dev/null
++++ b/intel/shims/lifs-compat/lifs_compat.c
+@@ -0,0 +1,211 @@
++// lifs_compat: lets Golden Gate's fskitd (FSKit 974) serve Tahoe's lifs.kext (737), the kernel half of every FSKit and
++// UserFS mount.
++//
++// The two were built from different versions of one private interface. 974's MIG server refuses 737's mount request
++// (id 666, 32 bytes short) with MIG_BAD_ARGUMENTS; the kernel asked for no reply, so mount(2) waits for ever, and
++// DiskArbitration with it. The kernel likewise refuses three of fskitd's replies by their size.
++//
++// The library stands in /usr/lib/hao. The loader in the shared cache (loader.s) opens it in fskitd and calls
++// lifs_compat_start before fskitd gives the kernel its port. fskitd's file is Apple's own; only the memory of the
++// running fskitd changes, at the only two places where the interface passes:
++//   dispatch_mig_server          fskitd's one call receives every kernel request; its server routine gets the 974 form
++//   -[FSUserClient callStructMethod:...]   every reply leaves through it; the kernel gets the 737 form
++// UVFSService and the FSKit modules call other methods of the user client, which are the same in both versions.
++//
++// Which lifs.kext runs is read from its requests: the first one, a mount, has another length in each version. With a
++// kernel that speaks 974's form everything passes as it is. A request that cannot be translated, or that fskitd's
++// server refuses, is completed with EIO: that operation fails, and nothing waits.
++#include "table.h"
++#include "translate.h"
++#include <IOKit/IOReturn.h>
++#include <dispatch/dispatch.h>
++#include <dlfcn.h>
++#include <errno.h>
++#include <mach-o/dyld.h>
++#include <mach-o/loader.h>
++#include <mach/mig_errors.h>
++#include <objc/message.h>
++#include <objc/runtime.h>
++#include <os/log.h>
++#include <stdatomic.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <unistd.h>
++
++typedef boolean_t (*mig_callback)(mach_msg_header_t *request, mach_msg_header_t *reply);
++extern mach_msg_return_t dispatch_mig_server(dispatch_source_t source, size_t maximum, mig_callback callback);
++
++#ifndef LIFS_PROGRAM
++#define LIFS_PROGRAM "/usr/libexec/fskitd"
++#endif
++#define STRUCT_METHOD "callStructMethod:inStruct:inSize:outStruct:outStructSize:"
++
++enum state { UNKNOWN, ADAPT, LEAVE };   // no request seen yet that tells; a 737 kernel; another kernel
++static _Atomic enum state state;
++static os_log_t trace;
++
++typedef int (*struct_method)(id self, SEL cmd, uint32_t selector, const void *in, size_t in_size, void *out,
++                             size_t *out_size);
++static struct_method original_struct_method;
++
++static void decide(enum state now) {
++    enum state unknown = UNKNOWN;
++    if (atomic_compare_exchange_strong(&state, &unknown, now))
++        os_log(trace, "lifs-compat: the kernel speaks %{public}s", now == ADAPT ? "737, active" : "974, inactive");
++}
++
++struct generic_reply {
++    uint64_t request;
++    uint32_t error, unused;
++};
++_Static_assert(sizeof(struct generic_reply) == LIFS_GENERIC_REPLY_SIZE, "the kernel checks this size");
++
++// The kernel completes a request of any kind by its id when the reply carries an error. One that is already complete is
++// not found, which does no harm.
++static void fail_request(id client, uint64_t request, const char *why, int number) {
++    struct generic_reply reply = {request, EIO, 0};
++    size_t none = 0;
++    int result = client ? original_struct_method(client, sel_registerName(STRUCT_METHOD), LIFS_GENERIC_REPLY, &reply,
++                                                 sizeof reply, NULL, &none) : kIOReturnNotOpen;
++    os_log_error(trace, "lifs-compat: %{public}s %d refused, request %llu ended with EIO (0x%x)", why, number, request, result);
++}
++
++// The connection fskitd itself uses: its class keeps one.
++static id default_client(void) {
++    Class cls = objc_lookUpClass("LiveFSUserClient");
++    if (!cls) cls = objc_lookUpClass("FSUserClient");
++    return cls ? ((id (*)(Class, SEL))objc_msgSend)(cls, sel_registerName("defaultClient")) : NULL;
++}
++
++static int struct_method_737(id self, SEL cmd, uint32_t selector, const void *in, size_t in_size, void *out,
++                             size_t *out_size) {
++    if (atomic_load(&state) != ADAPT) return original_struct_method(self, cmd, selector, in, in_size, out, out_size);
++    uint8_t reply[LIFS_REPLY_MAX];
++    size_t size = in_size;
++    const void *send = in;
++    enum lifs_verdict verdict = lifs_translate_reply(selector, in, in_size, reply, &size);
++    if (verdict == LIFS_TRANSLATED) send = reply;
++    int result = kIOReturnUnsupported;
++    if (verdict != LIFS_REFUSED) result = original_struct_method(self, cmd, selector, send, size, out, out_size);
++    // Every method fskitd calls here is a reply that begins with the request id. One the kernel will not take by its
++    // form leaves that request waiting.
++    if ((verdict == LIFS_REFUSED || result == kIOReturnBadArgument) && selector != LIFS_GENERIC_REPLY &&
++        in && in_size >= sizeof(uint64_t)) {
++        uint64_t request;
++        memcpy(&request, in, sizeof request);
++        fail_request(self, request, "reply selector", (int)selector);
++    }
++    return result;
++}
++
++static _Thread_local mig_callback server;
++
++static boolean_t serve_737(mach_msg_header_t *request, mach_msg_header_t *reply) {
++    mig_callback next = server;
++    if (request->msgh_id < LIFS_FIRST || request->msgh_id > LIFS_LAST_974 || atomic_load(&state) == LEAVE)
++        return next(request, reply);
++
++    _Alignas(16) uint8_t message[LIFS_BUFFER];
++    uint64_t number = 0;
++    bool numbered = false;
++    boolean_t served = TRUE;
++    mig_reply_error_t *answer = (mig_reply_error_t *)reply;
++    // libdispatch receives into a buffer of the maximum fskitd names (0x95c) and a trailer.
++    enum lifs_verdict verdict = lifs_translate_message(request, LIFS_BUFFER, message, &number, &numbered);
++    if (verdict == LIFS_NATIVE) {
++        decide(LEAVE);
++        return next(request, reply);
++    }
++    if (verdict == LIFS_TRANSLATED) decide(ADAPT);
++    if (verdict == LIFS_REFUSED && atomic_load(&state) == ADAPT) {
++        answer->NDR = NDR_record;
++        answer->RetCode = MIG_BAD_ARGUMENTS;    // libdispatch then lets go of the message's ports and memory
++    } else {
++        // a form of neither version, from a kernel not known yet: fskitd's own server judges it
++        served = next(verdict == LIFS_TRANSLATED ? (mach_msg_header_t *)message : request, reply);
++    }
++    bool refused = !served || (!(reply->msgh_bits & MACH_MSGH_BITS_COMPLEX) && answer->RetCode <= MIG_TYPE_ERROR &&
++                               answer->RetCode >= MIG_TRAILER_ERROR && answer->RetCode != MIG_NO_REPLY);
++    if (refused) {
++        if (numbered) fail_request(default_client(), number, "message", request->msgh_id);
++        else os_log_error(trace, "lifs-compat: message %d (%u bytes) too short to name its request, dropped",
++                          request->msgh_id, request->msgh_size);
++    }
++    return served;
++}
++
++static mach_msg_return_t mig_server(dispatch_source_t source, size_t maximum, mig_callback callback) {
++    // Only fskitd's own server, not one of a framework in the same process.
++    Dl_info info;
++    if (maximum != LIFS_REQUEST_MAX || !dladdr((const void *)callback, &info) || info.dli_fbase != _dyld_get_image_header(0))
++        return dispatch_mig_server(source, maximum, callback);
++    mig_callback outer = server;
++    server = callback;
++    mach_msg_return_t result = dispatch_mig_server(source, maximum, serve_737);
++    server = outer;
++    return result;
++}
++
++// The program's one pointer to dispatch_mig_server, or NULL when it has none or more than one.
++static const void **mig_slot(bool *read_only) {
++    const struct mach_header_64 *program = (const struct mach_header_64 *)_dyld_get_image_header(0);
++    intptr_t slide = _dyld_get_image_vmaddr_slide(0);
++    const void **found = NULL;
++    const uint8_t *at = (const uint8_t *)(program + 1);
++    for (uint32_t i = 0; i < program->ncmds; i++) {
++        const struct segment_command_64 *segment = (const void *)at;
++        at += segment->cmdsize;
++        if (segment->cmd != LC_SEGMENT_64) continue;
++        const struct section_64 *section = (const void *)(segment + 1);
++        for (uint32_t k = 0; k < segment->nsects; k++, section++) {
++            uint32_t type = section->flags & SECTION_TYPE;
++            if (type != S_NON_LAZY_SYMBOL_POINTERS && type != S_LAZY_SYMBOL_POINTERS) continue;
++            const void **slot = (const void **)(section->addr + slide);
++            for (uint64_t n = section->size / sizeof *slot; n; n--, slot++) {
++                if (*slot != (const void *)dispatch_mig_server) continue;
++                if (found) return NULL;
++                found = slot;
++                *read_only = (segment->flags & SG_READ_ONLY) != 0;
++            }
++        }
++    }
++    return found;
++}
++
++// Takes both places or neither.
++static bool take_places(void) {
++    trace = os_log_create("org.hao.lifs-compat", "lifs");
++    Class cls = objc_lookUpClass("FSUserClient");
++    Method method = cls ? class_getInstanceMethod(cls, sel_registerName(STRUCT_METHOD)) : NULL;
++    bool read_only = false;
++    const void **slot = mig_slot(&read_only);
++    if (!method || !slot) {
++        os_log_error(trace, "lifs-compat: fskitd has another form (%d %d), no mounts through lifs", method != NULL, slot != NULL);
++        return false;
++    }
++    size_t page = (size_t)getpagesize();
++    void *start = (void *)((uintptr_t)slot & ~(page - 1));
++    if (read_only && mprotect(start, page, PROT_READ | PROT_WRITE)) {
++        os_log_error(trace, "lifs-compat: fskitd's pointers stay read-only (%d), no mounts through lifs", errno);
++        return false;
++    }
++    original_struct_method = (struct_method)method_getImplementation(method);
++    method_setImplementation(method, (IMP)struct_method_737);
++    atomic_store((_Atomic(const void *) *)slot, (const void *)mig_server);
++    if (read_only) mprotect(start, page, PROT_READ);
++    return true;
++}
++
++// Called by the loader each time fskitd is about to give the kernel its port. False: the port must not be given, so that
++// the kernel ends mounts with an error at once. In a program that is not fskitd nothing changes.
++__attribute__((visibility("default"))) int lifs_compat_start(void);
++int lifs_compat_start(void) {
++    static dispatch_once_t once;
++    static bool ready;
++    dispatch_once(&once, ^{
++        char path[1024];
++        uint32_t size = sizeof path;
++        ready = _NSGetExecutablePath(path, &size) || strcmp(path, LIFS_PROGRAM) || take_places();
++    });
++    return ready;
++}
+diff --git a/intel/shims/lifs-compat/loader.s b/intel/shims/lifs-compat/loader.s
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb96d191f6126666fe5f1b534719b05acd55285d
+--- /dev/null
++++ b/intel/shims/lifs-compat/loader.s
+@@ -0,0 +1,73 @@
++// The one piece of this repair inside the shared cache: -[FSUserClient setMainMachPort:forDomain:] in FSKit begins
++// with a jump here. fskitd calls that method once, at its start, to give the kernel the port lifs.kext sends its
++// requests to; no request can come before it.
++//
++// In fskitd it loads /usr/lib/hao/liblifs_compat.dylib and calls lifs_compat_start, then runs Apple's method. When the
++// library is missing, is refused or cannot take its places, the method returns success without giving the port: fskitd
++// runs on, and lifs.kext, having no port, ends every mount with EIO at once instead of waiting for ever. In any other
++// process it runs Apple's method and nothing else.
++//
++// producers/cryptex/seal/cachefix/lifs.go holds the assembled bytes (tests/test_loader.py compares them) and fills in
++// the distances marked below. No absolute address and no writable data: a rebase or a data page is never needed.
++.macro FAR marker           // call a function of another file of the cache, more than 2 GB away: all files slide as one
++        leaq    1f(%rip), %rax
++1:      movabsq $\marker, %r10
++        addq    %r10, %rax
++        callq   *%rax
++.endm
++
++        .text
++        .globl  _lifs_loader
++        .ascii  "hao-lifs-loader\0"
++_lifs_loader:
++        pushq   %rbp
++        movq    %rsp, %rbp
++        pushq   %rdi                    // four registers: the stack stays aligned for the calls
++        pushq   %rsi
++        pushq   %rdx
++        pushq   %rcx
++        FAR     0x1111111111111111      // getprogname
++        testq   %rax, %rax
++        je      Lapple
++        leaq    Lprogram(%rip), %rcx
++Lnext:  movb    (%rcx), %dl
++        cmpb    %dl, (%rax)
++        jne     Lapple
++        incq    %rcx
++        incq    %rax
++        testb   %dl, %dl
++        jne     Lnext
++
++        leaq    Llibrary(%rip), %rdi
++        movl    $2, %esi                // RTLD_NOW
++        FAR     0x2222222222222222      // dlopen
++        testq   %rax, %rax
++        je      Lclosed
++        movq    %rax, %rdi
++        leaq    Lstart(%rip), %rsi
++        FAR     0x3333333333333333      // dlsym
++        testq   %rax, %rax
++        je      Lclosed
++        callq   *%rax
++        testl   %eax, %eax
++        je      Lclosed
++
++Lapple: popq    %rcx
++        popq    %rdx
++        popq    %rsi
++        popq    %rdi
++        popq    %rbp
++        pushq   %rbp                    // the six bytes the jump replaced
++        movq    %rsp, %rbp
++        pushq   %r15
++        .byte   0xe9                    // jmp to the seventh
++        .long   0x44444444
++Lclosed:
++        xorl    %eax, %eax              // KERN_SUCCESS
++        leave
++        retq
++Lprogram:
++        .asciz  "fskitd"
++Llibrary:
++        .asciz  "/usr/lib/hao/liblifs_compat.dylib"
++Lstart: .asciz  "lifs_compat_start"
+diff --git a/intel/shims/lifs-compat/table.h b/intel/shims/lifs-compat/table.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..61231b5c7f2b00176d496546a0f0dbf1b435c3a3
+--- /dev/null
++++ b/intel/shims/lifs-compat/table.h
+@@ -0,0 +1,92 @@
++// What a Tahoe lifs.kext (737.x) and Golden Gate's fskitd (FSKit 974.x) disagree on, as data.
++//
++// Kernel to fskitd: MIG subsystem 666, 40 routines in 737. A request keeps every field at its offset; 974 appends a
++// caller's audit token (32 bytes) or, for reclaim, a lookup count (4 bytes). fskitd to kernel: AppleLIFSUserClient
++// struct methods, whose input size the kernel checks exactly.
++//
++// tests/layout.json holds the same facts read from Apple's own binaries (tests/extract.py); the tests compare them.
++#pragma once
++#include <stdint.h>
++
++enum { LIFS_FIRST = 666, LIFS_LAST = 705, LIFS_LAST_974 = 712 };
++
++enum lifs_tail {
++    TAIL_SAME,      // the same message in both
++    TAIL_TOKEN,     // 974 appends the caller's audit token
++    TAIL_LOOKUPS,   // 974 appends the number of lookups a reclaim gives back
++    TAIL_NONE       // no 737 kernel sends it, and 974 gives the number another meaning: refused
++};
++
++struct lifs_var { uint16_t count, cap; };   // where a counted array's length is (earlier arrays empty), and its limit
++
++struct lifs_message {
++    uint16_t size;              // msgh_size in 737 with every counted array empty
++    uint8_t tail;               // enum lifs_tail
++    uint8_t request;            // offset of the request id
++    uint8_t descriptors;        // out-of-line descriptors (0: a simple message)
++    struct lifs_var var[2];
++};
++
++#define FIXED(size, tail)  {size, tail, 0x20, 0, {{0, 0}, {0, 0}}}
++static const struct lifs_message lifs_messages[LIFS_LAST - LIFS_FIRST + 1] = {
++    [666 - 666] = {0x80,  TAIL_TOKEN, 0x20, 0, {{0x2c, 0x400}, {0x34, 0x400}}},     // mount
++    [667 - 666] = FIXED(0x6c, TAIL_SAME),                                           // unmount
++    [668 - 666] = FIXED(0x6c, TAIL_SAME),                                           // unmount2
++    [669 - 666] = FIXED(0x68, TAIL_SAME),                                           // statfs
++    [670 - 666] = {0x70,  TAIL_SAME,  0x20, 0, {{0x6c, 0x21}}},                     // getfsattr
++    [671 - 666] = {0x174, TAIL_TOKEN, 0x20, 0, {{0x6c, 0x21}}},                     // setfsattr
++    [672 - 666] = FIXED(0x6c, TAIL_NONE),
++    [673 - 666] = {0x128, TAIL_TOKEN, 0x20, 0, {{0x2c, 0x400}}},                    // create
++    [674 - 666] = {0x16c, TAIL_TOKEN, 0x20, 0, {{0x2c, 0x400}}},                    // clonefile
++    [675 - 666] = {0x128, TAIL_TOKEN, 0x20, 0, {{0x2c, 0x400}}},                    // mkdir
++    [676 - 666] = {0x74,  TAIL_TOKEN, 0x20, 0, {{0x2c, 0x400}}},                    // lookup
++    [677 - 666] = {0x74,  TAIL_TOKEN, 0x20, 0, {{0x2c, 0x21}}},                     // lookupsmall
++    [678 - 666] = {0x74,  TAIL_TOKEN, 0x20, 0, {{0x2c, 0x41}}},                     // lookupmed
++    [679 - 666] = FIXED(0x6c, TAIL_TOKEN),                                          // open
++    [680 - 666] = FIXED(0x6c, TAIL_TOKEN),                                          // close
++    [681 - 666] = {0x13c, TAIL_TOKEN, 0x20, 0, {{0x2c, 0x400}, {0xb4, 0x400}}},     // rename
++    [682 - 666] = {0xb0,  TAIL_TOKEN, 0x20, 0, {{0xac, 0x400}}},                    // rmdir
++    [683 - 666] = FIXED(0x80, TAIL_TOKEN),                                          // readdir
++    [684 - 666] = {0x130, TAIL_TOKEN, 0x20, 0, {{0x2c, 0x400}, {0x34, 0x400}}},     // symlink
++    [685 - 666] = {0xb0,  TAIL_TOKEN, 0x20, 0, {{0x6c, 0x400}}},                    // link
++    [686 - 666] = FIXED(0x68, TAIL_TOKEN),                                          // readlink
++    [687 - 666] = {0xb4,  TAIL_TOKEN, 0x20, 0, {{0xac, 0x400}}},                    // remove
++    [688 - 666] = FIXED(0x120, TAIL_TOKEN),                                         // setattr
++    [689 - 666] = FIXED(0x68, TAIL_TOKEN),                                          // getattr
++    [690 - 666] = FIXED(0x84, TAIL_TOKEN),                                          // getattrlistbulk
++    [691 - 666] = {0x88,  TAIL_SAME,  0x34, 1, {{0, 0}, {0, 0}}},                   // write
++    [692 - 666] = {0x80,  TAIL_NONE,  0x30, 1, {{0, 0}, {0, 0}}},
++    [693 - 666] = FIXED(0x74, TAIL_SAME),                                           // read
++    [694 - 666] = {0x80,  TAIL_NONE,  0x30, 1, {{0, 0}, {0, 0}}},
++    [695 - 666] = FIXED(0x68, TAIL_SAME),                                           // pathconf
++    [696 - 666] = FIXED(0x68, TAIL_LOOKUPS),                                        // reclaim
++    [697 - 666] = FIXED(0x6c, TAIL_TOKEN),                                          // access
++    [698 - 666] = {0x7c,  TAIL_TOKEN, 0x20, 0, {{0x6c, 0x80}}},                     // getxattr
++    [699 - 666] = FIXED(0x70, TAIL_TOKEN),                                          // listxattr
++    [700 - 666] = {0x70,  TAIL_TOKEN, 0x20, 0, {{0x6c, 0x80}}},                     // removexattr
++    [701 - 666] = {0x480, TAIL_TOKEN, 0x20, 0, {{0x6c, 0x80}}},                     // setxattr, small value
++    [702 - 666] = {0x90,  TAIL_TOKEN, 0x34, 1, {{0x80, 0x80}}},                     // setxattr, out-of-line value
++    [703 - 666] = FIXED(0x68, TAIL_SAME),                                           // get_volume_port
++    [704 - 666] = FIXED(0x80, TAIL_SAME),                                           // blockmap_file
++    [705 - 666] = FIXED(0x88, TAIL_SAME),                                           // endio
++};
++#undef FIXED
++
++enum { LIFS_GENERIC_REPLY = 2, LIFS_GENERIC_REPLY_SIZE = 0x10, LIFS_SELECTORS_737 = 45 };
++
++struct lifs_piece { uint16_t from, to, size; };     // offset in the 974 reply, offset in the 737 reply, bytes
++
++struct lifs_reply {
++    uint8_t selector;
++    uint16_t size974, size737;
++    struct lifs_piece piece[2];
++};
++
++static const struct lifs_reply lifs_replies[] = {
++    // setattr: 974 of 26C62 appends 8 bytes after the directory verifier; of 26B131 it does not
++    {14, 0xe0, 0xd8, {{0, 0, 0xd8}}},
++    // mount: 974 appends the mount reference, the mount index and the module's pid and pidversion
++    {25, 0x118, 0x108, {{0, 0, 0x108}}},
++    // clonefile: 974 puts the copied extents (0x1c0), their count and a flag before the directory verifier
++    {26, 0x208, 0x1d0, {{0, 0, 0x1c0}, {0x1f8, 0x1c0, 0x10}}},
++};
+diff --git a/intel/shims/lifs-compat/tests/extract.py b/intel/shims/lifs-compat/tests/extract.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4f16e28069cabffa9f8eaaa73237cb05f22ba22c
+--- /dev/null
++++ b/intel/shims/lifs-compat/tests/extract.py
+@@ -0,0 +1,282 @@
++#!/usr/bin/env python3
++"""extract: read the lifs interface out of Apple's binaries, for the tests. Nothing of theirs is stored here.
++
++  extract.py --collection KC --fskitd26 FSKITD --fskitd27 FSKITD [--layout FILE]
++
++KC is a Boot kernel collection with Tahoe's lifs.kext (737), FSKITD a thin x86_64 /usr/libexec/fskitd. layout.json,
++which the tests hold table.h to, is made by --layout.
++"""
++import argparse
++import json
++import re
++import struct
++import subprocess
++import tempfile
++
++FIRST, LAST = 666, 705
++REGISTERS = ('rdi|edi', 'rsi|esi', 'rdx|edx', 'rcx|ecx', 'r8|r8d', 'r9|r9d')
++
++
++def tool(*args):
++    return subprocess.run(['xcrun', *args], check=True, capture_output=True, text=True).stdout
++
++
++class Image:
++    def __init__(self, path):
++        self.path = str(path)
++        with open(path, 'rb') as f:
++            self.data = f.read()
++        magic, cpu = struct.unpack_from('<II', self.data)
++        if (magic, cpu) != (0xfeedfacf, 0x1000007):
++            raise ValueError(f'{path}: not a thin x86_64 Mach-O')
++        self.segments, at = [], 32
++        for _ in range(struct.unpack_from('<I', self.data, 16)[0]):
++            command, size = struct.unpack_from('<II', self.data, at)
++            if command == 0x19:
++                name = self.data[at + 8:at + 24].rstrip(b'\0').decode()
++                self.segments.append((name, *struct.unpack_from('<QQQQ', self.data, at + 24)))
++            at += size
++        self.base = next(s[1] for s in self.segments if s[0] == '__TEXT')
++
++    def read(self, address, size):
++        for _, start, _, offset, length in self.segments:
++            if start <= address < start + length:
++                return self.data[offset + address - start:offset + address - start + size]
++        raise ValueError(f'{self.path}: {address:#x} is not in the file')
++
++    def indirect(self):
++        """{section: {symbol: address}} of the import tables"""
++        out, section = {}, None
++        for line in tool('otool', '-Iv', self.path).splitlines():
++            if m := re.match(r'Indirect symbols for \(\w+,(\w+)\)', line):
++                section = out.setdefault(m[1], {})
++            elif m := re.match(r'0x([0-9a-f]+)\s+\d+\s+(\S+)', line):
++                section[m[2]] = int(m[1], 16)
++        return out
++
++
++class Kext(Image):
++    """lifs.kext as it stands linked in a kernel collection, written out thin with its symbols for otool and nm"""
++    ID = 'com.apple.filesystems.lifs'
++
++    def __init__(self, collection):
++        with open(collection, 'rb') as f:
++            kc = f.read()
++        if struct.unpack_from('<IIII', kc)[::3] != (0xfeedfacf, 12):
++            raise ValueError(f'{collection}: not a kernel collection')
++        entries, segments = {}, []
++        for command, at, _ in self.commands(kc, 0):
++            if command == 0x80000035:
++                offset, name = struct.unpack_from('<QI', kc, at + 16)
++                entries[kc[at + name:kc.index(b'\0', at + name)].decode()] = offset
++            elif command == 0x19:
++                segments.append(struct.unpack_from('<QQQQ', kc, at + 24))
++        if self.ID not in entries or 'com.apple.kernel' not in entries:
++            raise ValueError(f'{collection}: has no {self.ID}')
++        self.kernel = {n: v for n, kind, _, _, v in self.symbols(kc, entries['com.apple.kernel']) if kind & 0xe}
++        self.held = tempfile.TemporaryDirectory(prefix='lifs-kext-', ignore_cleanup_errors=True)
++        path = self.held.name + '/lifs'
++        got = self.thin(kc, entries[self.ID], path)
++        super().__init__(path)
++        # a slot holds its target as an offset from the collection's first address, in the low 30 bits
++        first = min(s[0] for s in segments if s[3])
++        names = {v: n for n, v in sorted(self.kernel.items(), reverse=True)}
++        self.imports = {}
++        for start, size in got:
++            for slot in range(start, start + size, 8):
++                self.imports[slot] = names.get(first + (struct.unpack('<Q', self.read(slot, 8))[0] & 0x3fffffff))
++
++    @staticmethod
++    def commands(data, header):
++        at = header + 32
++        for _ in range(struct.unpack_from('<I', data, header + 16)[0]):
++            command, size = struct.unpack_from('<II', data, at)
++            yield command, at, size
++            at += size
++
++    @classmethod
++    def symbols(cls, data, header):
++        table = next(at for command, at, _ in cls.commands(data, header) if command == 2)
++        first, count, strings, _ = struct.unpack_from('<IIII', data, table + 8)
++        for i in range(count):
++            name, *rest = struct.unpack_from('<IBBHQ', data, first + 16 * i)
++            yield data[strings + name:data.index(b'\0', strings + name)].decode(), *rest
++
++    @classmethod
++    def thin(cls, kc, header, path):
++        """write the entry at HEADER to PATH; the [(address, size)] of its __got"""
++        got, commands, body, start = [], [], b'', 0x4000
++        for command, at, size in cls.commands(kc, header):
++            c = bytearray(kc[at:at + size])
++            if command != 0x19 or c[8:24].rstrip(b'\0') == b'__LINKEDIT':
++                continue
++            offset, length = struct.unpack_from('<QQ', c, 40)
++            struct.pack_into('<Q', c, 40, start + len(body))
++            for i in range(struct.unpack_from('<I', c, 64)[0]):
++                section = 72 + 80 * i
++                if c[section:section + 16].rstrip(b'\0') == b'__got':
++                    got.append(struct.unpack_from('<QQ', c, section + 32))
++                old, = struct.unpack_from('<I', c, section + 48)
++                if old:
++                    struct.pack_into('<I', c, section + 48, old - offset + start + len(body))
++            commands.append(bytes(c))
++            body += kc[offset:offset + length]
++        table, strings = b'', b'\0'
++        for name, *rest in cls.symbols(kc, header):
++            table += struct.pack('<IBBHQ', len(strings), *rest)
++            strings += name.encode() + b'\0'
++        at = start + len(body)
++        commands.append(struct.pack('<IIIIII', 2, 24, at, len(table) // 16, at + len(table), len(strings)))
++        load = b''.join(commands)
++        head = kc[header:header + 16] + struct.pack('<IIII', len(commands), len(load), 1, 0) + load
++        with open(path, 'wb') as f:
++            f.write(head.ljust(start, b'\0') + body + table + strings)
++        return got
++
++
++def code(image):
++    out = []
++    for line in tool('otool', '-tV', image.path).splitlines():
++        if m := re.match(r'([0-9a-f]{16})\t(.*)', line):
++            out.append((int(m[1], 16), re.sub(r'\s+', ' ', m[2].split('##')[0]).strip()))
++    return out
++
++
++def subsystem(image):
++    """fskitd's MIG table: {id: address of its server routine}"""
++    for name, start, _, offset, length in image.segments:
++        if name != '__DATA_CONST' and name != '__TEXT':
++            continue
++        at = image.data.find(struct.pack('<I', FIRST), offset, offset + length)
++        while at >= 0:
++            first, end, _ = struct.unpack_from('<iiI', image.data, at)
++            if LAST < end < FIRST + 100:
++                routines = [struct.unpack_from('<Q', image.data, at + 32 + 40 * i)[0] & 0xfffffffff
++                            for i in range(end - first)]
++                routines = [r if r >= image.base else r + image.base for r in routines]
++                if all(image.base < r < image.base + 0x100000 for r in routines):
++                    return {first + i: r for i, r in enumerate(routines)}
++            at = image.data.find(struct.pack('<I', FIRST), at + 4, offset + length)
++    raise ValueError(f'{image.path}: no MIG table from {FIRST}')
++
++
++def number(text):
++    return int(text, 16)
++
++
++def server(image):
++    """{id: what the server routine checks, and the handler it calls}"""
++    lines = code(image)
++    index = {a: i for i, (a, _) in enumerate(lines)}
++    out = {}
++    for message, start in subsystem(image).items():
++        body = []
++        for _, text in lines[index[start]:index[start] + 160]:
++            if text == 'pushq %rbp' and body:
++                break
++            body.append(text)
++        trailer = next((i for i, t in enumerate(body) if 'cmpl $0x1f' in t), None)
++        if trailer is None:
++            raise ValueError(f'{image.path}: {message}: no trailer check')
++        head = body[:trailer]
++        size, var = None, []
++        for i, text in enumerate(head):
++            if m := re.search(r'cmpl \$(0x[0-9a-f]+), 0x4\(%rdi\)', text):
++                size = number(m[1])
++            elif m := re.search(r'leal -(0x[0-9a-f]+)\(%r\w+\), %e', text):
++                if not re.search(r'cmpl \$0xf[0-9a-f]{7}, %e', head[i + 1]):
++                    size = min(size or 1 << 16, number(m[1]))   # what is left of it is the first counted array's
++            elif (m := re.search(r'movl (0x[0-9a-f]+)\(%r\w+(?:,%r\w+)?\), %(\w+)$', text)) and number(m[1]) > 0x24:
++                cap = next((c for t in head[i + 1:i + 6]
++                            if (c := re.search(r'cmpl \$(0x[0-9a-f]+), %' + m[2] + '$', t))), None)
++                if cap:
++                    var.append([number(m[1]), number(cap[1])])
++        # the routine stores its handler's result as the reply's return code
++        handler = next(number(m[1]) for i, t in enumerate(body[trailer:], trailer)
++                       if (m := re.match(r'callq (0x[0-9a-f]+)$', t)))
++        # the argument registers it loads; what is in the others is left over
++        end = next(i for i, t in enumerate(body[trailer:], trailer) if re.match(r'callq 0x', t))
++        loaded = {i for t in body[trailer:end] for i, names in enumerate(REGISTERS) if re.search(rf', %({names})$', t)
++                  and not t.startswith('cmp')}
++        halves = {number(m[1] or '0x0') // 8 for t in body[trailer:end]
++                  if (m := re.match(r'movl %\w+, (0x[0-9a-f]+)?\(%rsp\)$', t))}      # 32-bit arguments on the stack
++        out[message] = {'registers': loaded, 'halves': halves, 'size': size, 'var': var, 'complex': any('cmpl $0x1, 0x18(%rdi)' in t for t in head),
++                        'routine': start, 'handler': handler}
++    return out
++
++
++def senders(image):
++    """{id: address of the kernel's send routine}"""
++    names = {}
++    for line in tool('nm', '-n', image.path).splitlines():
++        if m := re.match(r'([0-9a-f]+) \w (_lifs_\w+_send)$', line):
++            names[number(m[1])] = m[2]
++    out, current = {}, None
++    for address, text in code(image):
++        current = names.get(address, current if text != 'pushq %rbp' else None)
++        # the last header word: msgh_id above msgh_voucher_port
++        m = re.match(r'movabsq \$(0x[0-9a-f]+)00000000, %', text) or re.match(r'movl \$(0x[0-9a-f]+), -?0x[0-9a-f]+\(%r', text)
++        if current and m and FIRST <= number(m[1]) <= LAST:
++            out[number(m[1])] = next(a for a, n in names.items() if n == current)
++    return out
++
++
++def selectors(image):
++    """the input size the kernel checks for each user client method"""
++    table = next(number(line.split()[0]) for line in tool('nm', image.path).splitlines()
++                 if line.endswith(' __ZN19AppleLIFSUserClient10uc_methodsE'))
++    out = []
++    while True:
++        function, scalars, size, scalars_out, _ = struct.unpack('<QIIII', image.read(table + 24 * len(out), 24))
++        if not function or scalars or scalars_out or size > 0x1000:
++            return out
++        out.append(size)
++
++
++def replies(image):
++    """{selector: size} of every reply fskitd sends: the calls of its one function that logs as lifs_send_reply"""
++    lines = tool('otool', '-tV', image.path).splitlines()
++    named = [i for i, line in enumerate(lines) if 'literal pool for: "lifs_send_reply"' in line]
++    if len(named) != 1:
++        raise ValueError(f'{image.path}: {len(named)} functions named lifs_send_reply, not one')
++    start = next(lines[i] for i in range(named[0], -1, -1) if re.search(r'\tpushq\t%rbp', lines[i]))
++    call = re.compile(r'\t(?:callq|jmp)\t0x%x\b' % number(start.split()[0]))
++    out = {}
++    for i, line in enumerate(lines):
++        if not call.search(line):
++            continue
++        selector = size = None
++        for before in lines[max(0, i - 22):i]:
++            if m := re.search(r'\$0x([0-9a-f]+), %edx', before):
++                selector = number(m[1])
++            elif m := re.search(r'\$0x([0-9a-f]+), %r8d', before):
++                size = number(m[1])
++        if selector is None or size is None or out.setdefault(selector, size) != size:
++            raise ValueError(f'{image.path}: the reply sent at {line.split()[0]} was not understood')
++    return out
++
++
++def main():
++    p = argparse.ArgumentParser()
++    p.add_argument('--collection', required=True)
++    p.add_argument('--fskitd26', required=True)
++    p.add_argument('--fskitd27', required=True)
++    p.add_argument('--layout')
++    a = p.parse_args()
++    kext, old, new = Kext(a.collection), server(Image(a.fskitd26)), server(Image(a.fskitd27))
++    sent = senders(kext)
++    layout = {'messages': {str(i): {'size737': old[i]['size'], 'size974': new[i]['size'], 'var737': old[i]['var'],
++                                    'var974': new[i]['var'], 'complex': old[i]['complex'], 'sent': i in sent}
++                           for i in range(FIRST, LAST + 1)},
++              'selectors737': selectors(kext),
++              'replies974': {str(k): v for k, v in sorted(replies(Image(a.fskitd27)).items())}}
++    text = json.dumps(layout, indent=1) + '\n'
++    if a.layout:
++        with open(a.layout, 'w') as f:
++            f.write(text)
++    else:
++        print(text, end='')
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/intel/shims/lifs-compat/tests/glue_test.m b/intel/shims/lifs-compat/tests/glue_test.m
+new file mode 100644
+index 0000000000000000000000000000000000000000..577ae967b15d63d99856736dabfd99d06d25a89e
+--- /dev/null
++++ b/intel/shims/lifs-compat/tests/glue_test.m
+@@ -0,0 +1,247 @@
++// The loader and the library in a process shaped like fskitd: a real dispatch MIG source, the two classes, a stand-in
++// kernel, and the loader's own bytes in memory that belongs to no image, as in the shared cache.
++// usage: PROGRAM MODE LOADER.BIN      the program's name and the library beside it decide the rest (test_glue.py)
++//   737, 974, odd   what the kernel speaks (odd: neither form)
++//   foreign         named fskitd, but not the program the library is for
++//   other           another program: the loader must not open the library
++//   missing         no library
++//   refused         a program without the pointer the library replaces
++#include "../translate.h"
++#import <Foundation/Foundation.h>
++#include <errno.h>
++#include <dlfcn.h>
++#include <mach/mig_errors.h>
++#include <objc/runtime.h>
++#include <sys/mman.h>
++
++typedef boolean_t (*mig_callback)(mach_msg_header_t *, mach_msg_header_t *);
++extern mach_msg_return_t dispatch_mig_server(dispatch_source_t, size_t, mig_callback);
++
++static int failures;
++static const char *mode;
++#define CHECK(x) do { if (!(x)) { failures++; printf("FAIL %s:%d %s\n", mode, __LINE__, #x); } } while (0)
++
++// the kernel's side of the user client
++static struct { uint32_t selector; size_t size; uint8_t data[0x400]; } calls[8];
++static int call_count, kernel_answer;
++
++@interface FSUserClient : NSObject
++@end
++@implementation FSUserClient
++- (int)callStructMethod:(uint32_t)selector inStruct:(const void *)in inSize:(size_t)size outStruct:(void *)out
++          outStructSize:(size_t *)outSize {
++    (void)out; (void)outSize;
++    if (call_count < 8) {
++        calls[call_count].selector = selector;
++        calls[call_count].size = size;
++        memcpy(calls[call_count].data, in, size);
++    }
++    call_count++;
++    return selector == 2 ? 0 : kernel_answer;
++}
++@end
++@interface LiveFSUserClient : NSObject
+++ (FSUserClient *)defaultClient;
++@end
++@implementation LiveFSUserClient
+++ (FSUserClient *)defaultClient {
++    static FSUserClient *one;
++    if (!one) one = [FSUserClient new];
++    return one;
++}
++@end
++
++// setMainMachPort:forDomain: as Apple's begins, then a C body that checks what the loader left it
++static _Atomic int given, opened;
++static bool aligned(void *frame) { return ((uintptr_t)frame & 15) == 0; }
++__attribute__((used)) static int apple_body(void *self, void *cmd, uint32_t given_port, void *domain) {
++    if (!aligned(__builtin_frame_address(0)) || self != (void *)1 || cmd != (void *)2 || given_port != 3 || domain != (void *)4)
++        given = -1000;
++    given++;
++    return 0x77;
++}
++__asm__(".section __TEXT,__text\n.globl _apple_method\n_apple_method:\n"
++        "pushq %rbp\nmovq %rsp, %rbp\npushq %r15\npushq %r14\n"
++        "callq _apple_body\npopq %r14\npopq %r15\npopq %rbp\nretq\n");
++extern int apple_method(void *, void *, uint32_t, void *);
++typedef int (*port_method)(void *, void *, uint32_t, void *);
++
++static void *watched_dlopen(const char *path, int flags) {
++    CHECK(aligned(__builtin_frame_address(0)));
++    opened++;
++    return dlopen(path, flags);
++}
++static const char *program_name(void) {
++    CHECK(aligned(__builtin_frame_address(0)));
++    return getprogname();
++}
++
++// The loader in new memory, its distances filled in as the planner does; WATCHED counts the calls of dlopen.
++static port_method load(const char *path, bool watched) {
++    NSMutableData *code = [NSMutableData dataWithContentsOfFile:@(path)];
++    uint8_t *at = mmap(NULL, 0x1000, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    memcpy(at, code.bytes, code.length);
++    static const char installed[] = "/usr/lib/hao/liblifs_compat.dylib", beside[] = ".////////////liblifs_compat.dylib";
++    _Static_assert(sizeof installed == sizeof beside, "same length");
++    uint8_t *name = memmem(at, code.length, installed, sizeof installed);
++    CHECK(name != NULL);
++    memcpy(name, beside, sizeof beside);
++    const void *functions[] = {(const void *)program_name, watched ? (const void *)watched_dlopen : (const void *)dlopen,
++                               (const void *)dlsym};
++    static const int places[] = {0x21, 0x5f, 0x84};
++    for (int i = 0; i < 3; i++) {
++        uint64_t distance = (uint64_t)functions[i] - (uint64_t)(at + places[i] - 2);
++        memcpy(at + places[i], &distance, 8);
++    }
++    // the jump back is near in the cache; here it goes through a pointer behind the loader
++    uint8_t far[] = {0xff, 0x25, 0, 0, 0, 0};
++    uint64_t rest = (uint64_t)apple_method + 6;
++    memcpy(at + 0x800, far, 6);
++    memcpy(at + 0x806, &rest, 8);
++    int32_t back = 0x800 - 0xac;
++    memcpy(at + 0xa8, &back, 4);
++    mprotect(at, 0x1000, PROT_READ | PROT_EXEC);
++    return (port_method)(at + 16);
++}
++
++static struct { int count; uint32_t size; int32_t number; uint8_t bytes[0xa00]; } seen;
++static enum { ACCEPT, REFUSE, UNSERVED } behaviour;
++
++static boolean_t demux(mach_msg_header_t *request, mach_msg_header_t *reply) {
++    seen.count++;
++    seen.size = request->msgh_size;
++    seen.number = request->msgh_id;
++    memcpy(seen.bytes, request, request->msgh_size);
++    reply->msgh_bits = 0;
++    reply->msgh_size = sizeof(mig_reply_error_t);
++    ((mig_reply_error_t *)reply)->RetCode = behaviour == REFUSE ? MIG_BAD_ARGUMENTS : KERN_SUCCESS;
++    return behaviour != UNSERVED;
++}
++
++static mach_port_t port;
++static dispatch_semaphore_t served;
++
++static void deliver(int32_t number, uint32_t size, uint64_t request, uint32_t at) {
++    union { mach_msg_header_t header; uint8_t bytes[0xa00]; } m = {0};
++    m.header.msgh_bits = MACH_MSGH_BITS(MACH_MSG_TYPE_MAKE_SEND, 0);
++    m.header.msgh_size = size;
++    m.header.msgh_remote_port = port;
++    m.header.msgh_id = number;
++    if (at + 8 <= size) memcpy(m.bytes + at, &request, 8);
++    memset(&seen, 0, sizeof seen);
++    memset(calls, 0, sizeof calls);
++    call_count = 0;
++    CHECK(mach_msg(&m.header, MACH_SEND_MSG | MACH_SEND_TIMEOUT, size, 0, MACH_PORT_NULL, 1000, MACH_PORT_NULL) == MACH_MSG_SUCCESS);
++    CHECK(!dispatch_semaphore_wait(served, dispatch_time(DISPATCH_TIME_NOW, 5 * NSEC_PER_SEC)));
++}
++
++static bool failed_once(uint64_t request) {
++    struct { uint64_t request; uint32_t error, unused; } r;
++    memcpy(&r, calls[0].data, sizeof r);
++    return call_count == 1 && calls[0].selector == 2 && calls[0].size == 16 && r.request == request && r.error == EIO && !r.unused;
++}
++
++int main(int argc, char **argv) {
++    if (argc < 3) return 2;
++    mode = argv[1];
++    bool adapts = !strcmp(mode, "737"), odd = !strcmp(mode, "odd"), native = !strcmp(mode, "974");
++    bool inside = adapts || odd || native, closed = !strcmp(mode, "missing") || !strcmp(mode, "refused");
++    Method method = class_getInstanceMethod([FSUserClient class], @selector(callStructMethod:inStruct:inSize:outStruct:outStructSize:));
++    IMP before = method_getImplementation(method);
++
++    // many threads at once, then once more: one installation
++    port_method give = load(argv[2], !adapts);
++    static _Atomic int wrong;
++    dispatch_apply(32, dispatch_get_global_queue(0, 0), ^(size_t i) {
++        (void)i;
++        if (give((void *)1, (void *)2, 3, (void *)4) != (closed ? 0 : 0x77)) wrong++;
++    });
++    CHECK(!wrong && given == (closed ? 0 : 32));
++    IMP after = method_getImplementation(method);
++    CHECK((after != before) == inside);
++    CHECK(give((void *)1, (void *)2, 3, (void *)4) == (closed ? 0 : 0x77) && given == (closed ? 0 : 33));
++    CHECK(method_getImplementation(method) == after);
++    CHECK(adapts || opened == (strcmp(mode, "other") ? 33 : 0));
++#ifdef NO_MIG
++    printf("%s: %s\n", mode, failures ? "FAIL" : "ok");
++    return failures != 0;
++#else
++    mach_port_allocate(mach_task_self(), MACH_PORT_RIGHT_RECEIVE, &port);
++    served = dispatch_semaphore_create(0);
++    dispatch_source_t source = dispatch_source_create(DISPATCH_SOURCE_TYPE_MACH_RECV, port, 0, dispatch_get_global_queue(0, 0));
++    dispatch_source_set_event_handler(source, ^{
++        dispatch_mig_server(source, 0x95c, demux);
++        dispatch_semaphore_signal(served);
++    });
++    dispatch_activate(source);
++
++    if (odd) {      // a mount of neither form: fskitd's server judges it, and its refusal ends the mount
++        behaviour = REFUSE;
++        deliver(666, 0x90, 61, 0x20);
++        CHECK(seen.count == 1 && seen.size == 0x90 && failed_once(61));
++        behaviour = ACCEPT;
++        deliver(666, 0x90, 62, 0x20);
++        CHECK(seen.count == 1 && seen.size == 0x90 && call_count == 0);
++        adapts = true;      // and the next one, of a 737 kernel, is still translated
++    }
++    if (native) {   // 974's own mount: from here on everything passes, a refusal too
++        behaviour = ACCEPT;
++        deliver(666, 0xa0, 63, 0x20);
++        CHECK(seen.count == 1 && seen.size == 0xa0 && seen.bytes[0x80] == 0 && call_count == 0);
++    }
++    behaviour = ACCEPT;
++    deliver(666, 0x80, 41, 0x20);
++    CHECK(seen.count == 1 && seen.number == 666 && seen.size == (adapts ? 0xa0 : 0x80) && call_count == 0);
++    if (adapts) for (int i = 0; i < 32; i++) CHECK(seen.bytes[0x80 + i] == 0xff);
++    deliver(696, 0x68, 42, 0x20);
++    CHECK(seen.count == 1 && seen.size == (adapts ? 0x6c : 0x68) && call_count == 0);
++    deliver(669, 0x68, 43, 0x20);
++    CHECK(seen.count == 1 && seen.size == 0x68 && call_count == 0);
++    deliver(1234, 0x40, 44, 0x20);
++    CHECK(seen.count == 1 && seen.size == 0x40 && call_count == 0);
++
++    // fskitd's server refuses: the request ends with an error
++    behaviour = REFUSE;
++    deliver(666, 0x80, 45, 0x20);
++    CHECK(seen.count == 1 && (adapts ? failed_once(45) : call_count == 0));
++    deliver(669, 0x68, 46, 0x20);
++    CHECK(seen.count == 1 && (adapts ? failed_once(46) : call_count == 0));
++    behaviour = UNSERVED;
++    deliver(666, 0x80, 47, 0x20);
++    CHECK(seen.count == 1 && (adapts ? failed_once(47) : call_count == 0));
++    behaviour = ACCEPT;
++    // malformed: it does not reach the server, and ends the same way
++    deliver(666, 0x84, 48, 0x20);
++    CHECK(adapts ? !seen.count && failed_once(48) : seen.count == 1 && !call_count);
++    deliver(672, 0x6c, 49, 0x20);
++    CHECK(adapts ? !seen.count && failed_once(49) : seen.count == 1 && !call_count);
++    // too short for a request number: nothing to end
++    deliver(666, 0x20, 50, 0x20);
++    CHECK(adapts ? !seen.count && !call_count : seen.count == 1 && !call_count);
++
++    FSUserClient *client = [LiveFSUserClient defaultClient];
++    uint8_t reply[0x300];
++    for (size_t i = 0; i < sizeof reply; i++) reply[i] = (uint8_t)(i * 7 + 1);
++    uint64_t request;
++    memcpy(&request, reply, 8);
++    static const struct { uint32_t selector; size_t in, out; } sizes[] = {
++        {3, 0x58, 0x58}, {14, 0xe0, 0xd8}, {25, 0x118, 0x108}, {26, 0x208, 0x1d0}};
++    for (size_t i = 0; i < 4; i++) {
++        call_count = 0;
++        CHECK([client callStructMethod:sizes[i].selector inStruct:reply inSize:sizes[i].in outStruct:NULL outStructSize:NULL] == 0);
++        CHECK(call_count == 1 && calls[0].selector == sizes[i].selector && calls[0].size == (adapts ? sizes[i].out : sizes[i].in));
++    }
++    if (adapts) CHECK(!memcmp(calls[0].data, reply, 0x1c0) && !memcmp(calls[0].data + 0x1c0, reply + 0x1f8, 16));
++    // a reply of a form nobody knows, and one the kernel will not take
++    call_count = 0;
++    int result = [client callStructMethod:25 inStruct:reply inSize:0x120 outStruct:NULL outStructSize:NULL];
++    CHECK(adapts ? result != 0 && failed_once(request) : result == 0 && call_count == 1);
++    kernel_answer = (int)0xe00002c2;
++    call_count = 0;
++    result = [client callStructMethod:3 inStruct:reply inSize:0x58 outStruct:NULL outStructSize:NULL];
++    CHECK(result == kernel_answer && call_count == (adapts ? 2 : 1));
++    if (adapts) CHECK(calls[1].selector == 2 && !memcmp(calls[1].data, &request, 8));
++    printf("%s: %s\n", mode, failures ? "FAIL" : "ok");
++    return failures != 0;
++#endif
++}
+diff --git a/intel/shims/lifs-compat/tests/layout.json b/intel/shims/lifs-compat/tests/layout.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..72591f4074f42e955cabc3177a92508efd546878
+--- /dev/null
++++ b/intel/shims/lifs-compat/tests/layout.json
+@@ -0,0 +1,607 @@
++{
++ "messages": {
++  "666": {
++   "size737": 128,
++   "size974": 160,
++   "var737": [
++    [
++     44,
++     1024
++    ],
++    [
++     52,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     44,
++     1024
++    ],
++    [
++     52,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "667": {
++   "size737": 108,
++   "size974": 108,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "668": {
++   "size737": 108,
++   "size974": 108,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "669": {
++   "size737": 104,
++   "size974": 104,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "670": {
++   "size737": 112,
++   "size974": 112,
++   "var737": [
++    [
++     108,
++     33
++    ]
++   ],
++   "var974": [
++    [
++     108,
++     33
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "671": {
++   "size737": 372,
++   "size974": 404,
++   "var737": [
++    [
++     108,
++     33
++    ]
++   ],
++   "var974": [
++    [
++     108,
++     33
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "672": {
++   "size737": 108,
++   "size974": 108,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": false
++  },
++  "673": {
++   "size737": 296,
++   "size974": 328,
++   "var737": [
++    [
++     44,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     44,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "674": {
++   "size737": 364,
++   "size974": 396,
++   "var737": [
++    [
++     44,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     44,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "675": {
++   "size737": 296,
++   "size974": 328,
++   "var737": [
++    [
++     44,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     44,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "676": {
++   "size737": 116,
++   "size974": 148,
++   "var737": [
++    [
++     44,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     44,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "677": {
++   "size737": 116,
++   "size974": 148,
++   "var737": [
++    [
++     44,
++     33
++    ]
++   ],
++   "var974": [
++    [
++     44,
++     33
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "678": {
++   "size737": 116,
++   "size974": 148,
++   "var737": [
++    [
++     44,
++     65
++    ]
++   ],
++   "var974": [
++    [
++     44,
++     65
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "679": {
++   "size737": 108,
++   "size974": 140,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "680": {
++   "size737": 108,
++   "size974": 140,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "681": {
++   "size737": 316,
++   "size974": 348,
++   "var737": [
++    [
++     44,
++     1024
++    ],
++    [
++     180,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     44,
++     1024
++    ],
++    [
++     180,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "682": {
++   "size737": 176,
++   "size974": 208,
++   "var737": [
++    [
++     172,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     172,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "683": {
++   "size737": 128,
++   "size974": 160,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "684": {
++   "size737": 304,
++   "size974": 336,
++   "var737": [
++    [
++     44,
++     1024
++    ],
++    [
++     52,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     44,
++     1024
++    ],
++    [
++     52,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "685": {
++   "size737": 176,
++   "size974": 208,
++   "var737": [
++    [
++     108,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     108,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "686": {
++   "size737": 104,
++   "size974": 136,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "687": {
++   "size737": 180,
++   "size974": 212,
++   "var737": [
++    [
++     172,
++     1024
++    ]
++   ],
++   "var974": [
++    [
++     172,
++     1024
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "688": {
++   "size737": 288,
++   "size974": 320,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "689": {
++   "size737": 104,
++   "size974": 136,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "690": {
++   "size737": 132,
++   "size974": 164,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "691": {
++   "size737": 136,
++   "size974": 136,
++   "var737": [],
++   "var974": [],
++   "complex": true,
++   "sent": true
++  },
++  "692": {
++   "size737": 128,
++   "size974": 136,
++   "var737": [],
++   "var974": [],
++   "complex": true,
++   "sent": false
++  },
++  "693": {
++   "size737": 116,
++   "size974": 116,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "694": {
++   "size737": 128,
++   "size974": 136,
++   "var737": [],
++   "var974": [],
++   "complex": true,
++   "sent": false
++  },
++  "695": {
++   "size737": 104,
++   "size974": 104,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "696": {
++   "size737": 104,
++   "size974": 108,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "697": {
++   "size737": 108,
++   "size974": 140,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "698": {
++   "size737": 124,
++   "size974": 156,
++   "var737": [
++    [
++     108,
++     128
++    ]
++   ],
++   "var974": [
++    [
++     108,
++     128
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "699": {
++   "size737": 112,
++   "size974": 144,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "700": {
++   "size737": 112,
++   "size974": 144,
++   "var737": [
++    [
++     108,
++     128
++    ]
++   ],
++   "var974": [
++    [
++     108,
++     128
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "701": {
++   "size737": 1152,
++   "size974": 1184,
++   "var737": [
++    [
++     108,
++     128
++    ]
++   ],
++   "var974": [
++    [
++     108,
++     128
++    ]
++   ],
++   "complex": false,
++   "sent": true
++  },
++  "702": {
++   "size737": 144,
++   "size974": 176,
++   "var737": [
++    [
++     128,
++     128
++    ]
++   ],
++   "var974": [
++    [
++     128,
++     128
++    ]
++   ],
++   "complex": true,
++   "sent": true
++  },
++  "703": {
++   "size737": 104,
++   "size974": 104,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "704": {
++   "size737": 128,
++   "size974": 128,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  },
++  "705": {
++   "size737": 136,
++   "size974": 136,
++   "var737": [],
++   "var974": [],
++   "complex": false,
++   "sent": true
++  }
++ },
++ "selectors737": [
++  40,
++  40,
++  16,
++  88,
++  464,
++  464,
++  632,
++  768,
++  216,
++  40,
++  464,
++  400,
++  1040,
++  216,
++  216,
++  200,
++  48,
++  128,
++  24,
++  120,
++  24,
++  48,
++  384,
++  40,
++  40,
++  264,
++  464,
++  8,
++  4,
++  0,
++  32,
++  424,
++  32,
++  32,
++  32,
++  48,
++  32,
++  168,
++  8,
++  144,
++  144,
++  144,
++  32,
++  16,
++  104
++ ],
++ "replies974": {
++  "2": 16,
++  "3": 88,
++  "4": 464,
++  "5": 464,
++  "6": 632,
++  "7": 768,
++  "8": 216,
++  "9": 40,
++  "10": 464,
++  "11": 400,
++  "13": 216,
++  "14": 224,
++  "17": 128,
++  "18": 128,
++  "19": 120,
++  "20": 120,
++  "21": 48,
++  "22": 384,
++  "24": 40,
++  "25": 280,
++  "26": 520,
++  "30": 32,
++  "31": 424,
++  "42": 32,
++  "44": 104,
++  "45": 264,
++  "46": 464,
++  "47": 216,
++  "48": 24,
++  "50": 24
++ }
++}
+diff --git a/intel/shims/lifs-compat/tests/test_apple_code.py b/intel/shims/lifs-compat/tests/test_apple_code.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..aa90da224d5880ff9127b5392be69f146beb1f66
+--- /dev/null
++++ b/intel/shims/lifs-compat/tests/test_apple_code.py
+@@ -0,0 +1,234 @@
++#!/usr/bin/env python3
++"""Apple's own code at both ends: the 737 kext's send routine writes each message, fskitd's MIG routine reads it.
++
++  LIFS_COLLECTION=... LIFS_FSKITD27=... [LIFS_FSKITD26=...] python3 -B test_apple_code.py
++
++The images are mapped into this process and only those routines run; the few functions they import are stand-ins here,
++and each routine's handler is replaced by one that records its arguments. No kext, no mount, no message is sent.
++LIFS_COLLECTION is a Boot kernel collection with the kext, linked anywhere. 974 must refuse the message as it is and take
++the translated one, with its request id and both tokens. With 26's fskitd, the handler of 974 must also get what the
++handler of 26 gets from the original message. Runs on x86_64 only.
++"""
++import ctypes
++import os
++import platform
++import struct
++import unittest
++
++import extract
++from test_layout import CAPACITY, LAYOUT, MESSAGES, ONLY_974, REFUSED, TRAILER, TRANSLATED, aligned, reply, translate
++
++COLLECTION, FSKITD26, FSKITD27 = (os.environ.get(k) for k in ('LIFS_COLLECTION', 'LIFS_FSKITD26', 'LIFS_FSKITD27'))
++KERNEL = 0xffffff8000000000
++BAD_ARGUMENTS = -304
++
++libc = ctypes.CDLL(None, use_errno=True)
++libc.mmap.restype = ctypes.c_void_p
++libc.mmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_longlong]
++
++
++def address(function):
++    return ctypes.cast(function, ctypes.c_void_p).value
++
++
++def executable(size):
++    at = libc.mmap(None, size, 7, 0x1002, -1, 0)
++    if at in (None, 0xffffffffffffffff):
++        raise OSError(ctypes.get_errno(), 'mmap')
++    return at
++
++
++def jump(at, target):
++    ctypes.memmove(at, b'\x49\xbb' + struct.pack('<Q', target) + b'\x41\xff\xe3', 13)
++
++
++def pointer(at, value):
++    ctypes.memmove(at, struct.pack('<Q', value), 8)
++
++
++def map_image(image, low, high):
++    memory = executable(high - low)
++    for name, start, _, offset, length in image.segments:
++        if length and name != '__LINKEDIT':
++            ctypes.memmove(memory + start - low, image.data[offset:offset + length], length)
++    return memory
++
++
++NDR = ctypes.create_string_buffer(b'\0\0\0\0\1\0\0\0', 8)
++KEEP = []
++
++
++class Sender:
++    """the kext, at its distance from the kernel functions it calls"""
++    def __init__(self, path):
++        image = extract.Kext(path)
++        high = max(s[1] + s[2] for s in image.segments)
++        self.memory = map_image(image, KERNEL, high)
++        self.routines = extract.senders(image)
++        self.selectors = extract.selectors(image)
++        self.sent, self.failed = [], []
++        V, S, I = ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int
++        for name, kind, function in (
++                ('_mach_msg_send_from_kernel_proper', ctypes.CFUNCTYPE(I, V, ctypes.c_uint32), self.send),
++                ('___bzero', ctypes.CFUNCTYPE(None, V, S), lambda p, n: ctypes.memset(p, 0, n) and None),
++                ('_memcpy', ctypes.CFUNCTYPE(V, V, V, S), lambda d, s, n: ctypes.memmove(d, s, n)),
++                ('_mig_strncpy', ctypes.CFUNCTYPE(I, V, V, I), self.copy),
++                ('_mig_strncpy_zerofill', ctypes.CFUNCTYPE(I, V, V, I), self.copy),
++                ('_panic', ctypes.CFUNCTYPE(None), lambda: self.failed.append('panic')),
++                ('___stack_chk_fail', ctypes.CFUNCTYPE(None), lambda: self.failed.append('stack'))):
++            self.stand(image.kernel[name] - KERNEL, kind, function)
++        self.guard = ctypes.c_uint64(0x1122334455667788)
++        stands = {'___stack_chk_guard': ctypes.addressof(self.guard), '_NDR_record': ctypes.addressof(NDR),
++                  '_mig_strncpy_zerofill': 1}               # only whether it exists
++        for slot, name in image.imports.items():
++            pointer(self.memory + slot - KERNEL, stands.pop(name, 0) if name in stands else 0)
++        assert not stands, stands
++
++    def stand(self, at, kind, function):
++        KEEP.append(kind(function))
++        jump(self.memory + at, address(KEEP[-1]))
++
++    def send(self, at, size):
++        self.sent.append(ctypes.string_at(at, size))
++        return 0
++
++    @staticmethod
++    def copy(to, source, limit):
++        text = ctypes.string_at(source)[:limit - 1] + b'\0'
++        ctypes.memmove(to, text, len(text))
++        return len(text)
++
++    @staticmethod
++    def arguments(number, text):
++        """each argument is the address of a block that is a string at its start and patterned data after it"""
++        out = [0x1111, 0x0102030405060700 | (number & 0xff)]
++        for i in range(2, 14):
++            block = ctypes.create_string_buffer(bytes((j * 3 + i * 17) & 0xff for j in range(0x1000)), 0x1000)
++            name = (chr(ord('a') + i) * text).encode() + b'\0'
++            ctypes.memmove(block, name, len(name))
++            KEEP.append(block)
++            out.append(ctypes.addressof(block))
++        return out
++
++    def message(self, number, arguments):
++        self.sent.clear()
++        self.failed.clear()
++        kind = ctypes.CFUNCTYPE(ctypes.c_int, *[ctypes.c_uint64] * len(arguments))
++        kind(self.memory + self.routines[number] - KERNEL)(*arguments)
++        assert not self.failed and len(self.sent) == 1, (number, self.failed, len(self.sent))
++        # ports are pointers in the kernel: its header is 32 bytes, the receiver's 24, the body is copied as it is
++        sent = self.sent[0]
++        bits, _, _, _, voucher, sent_number = struct.unpack_from('<IIQQII', sent)
++        assert sent_number == number and not voucher
++        return bytearray(struct.pack('<IIIIII', bits, len(sent) - 8, 0, 0x1111, 0, number) + sent[32:])
++
++
++RECORD = 6 + 48
++
++
++class Server:
++    """fskitd's MIG routines, each with a recording handler"""
++    def __init__(self, path):
++        image = extract.Image(path)
++        high = max(s[1] + s[2] for s in image.segments)
++        self.base, self.memory = image.base, map_image(image, image.base, high)
++        self.routines = extract.server(image)
++        got = image.indirect()['__got']
++        for name in ('_memchr', '_strnlen'):
++            if name in got:
++                pointer(self.memory + got[name] - image.base, address(getattr(libc, name[1:])))
++        pointer(self.memory + got['_NDR_record'] - image.base, ctypes.addressof(NDR))
++        self.record = (ctypes.c_uint64 * RECORD)()
++        code = b'\x49\xbb' + struct.pack('<Q', ctypes.addressof(self.record))
++        for i, op in enumerate((b'\x49\x89\x7b', b'\x49\x89\x73', b'\x49\x89\x53', b'\x49\x89\x4b', b'\x4d\x89\x43',
++                                b'\x4d\x89\x4b')):                              # mov [r11+8i], argument register i
++            code += op + bytes([8 * i])
++        for i in range(48):                                                     # and the stacked arguments
++            code += b'\x48\x8b\x84\x24' + struct.pack('<i', 8 + 8 * i) + b'\x49\x89\x83' + struct.pack('<i', 48 + 8 * i)
++        self.stub = executable(0x1000)
++        ctypes.memmove(self.stub, code + b'\x31\xc0\xc3', len(code) + 3)
++        self.patched = {}
++
++    def serve(self, number, body, trailer=TRAILER):
++        """(return code, arguments as words, addresses in the message relative to it)"""
++        held, at = aligned(CAPACITY)
++        ctypes.memmove(at, bytes(body), len(body))
++        ctypes.memmove(at + ((len(body) + 3) & ~3), trailer, len(trailer))
++        reply_held, reply = aligned(0x1000)
++        routine = self.routines[number]
++        jump(self.memory + routine['handler'] - self.base, self.stub)
++        ctypes.memset(self.record, 0, ctypes.sizeof(self.record))
++        ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_void_p)(self.memory + routine['routine'] - self.base)(at, reply)
++        code = struct.unpack('<i', ctypes.string_at(reply + 0x20, 4))[0]
++        words = [('message', w - at) if at <= w < at + CAPACITY else w for w in self.record]
++        words[:6] = [w if i in routine['registers'] else None for i, w in enumerate(words[:6])]
++        for i in routine['halves']:
++            words[6 + i] &= 0xffffffff
++        return code, words
++
++
++TOKEN = list(struct.unpack('<4Q', TRAILER[20:52]))
++NOBODY = [0xffffffffffffffff] * 4
++
++
++def find(words, wanted):
++    return next((i for i in range(len(words) - 3) if words[i:i + 4] == wanted), None)
++
++
++@unittest.skipUnless(COLLECTION and FSKITD27 and platform.machine() == 'x86_64', 'needs the binaries, on x86_64')
++class AppleCode(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.kernel, cls.new = Sender(COLLECTION), Server(FSKITD27)
++        cls.old = Server(FSKITD26) if FSKITD26 else None
++
++    def test_every_live_message(self):
++        seen = []
++        for number, m in MESSAGES.items():
++            if not m['sent']:
++                continue
++            for text in (1, 6, 31):
++                with self.subTest(number=number, text=text):
++                    body = self.kernel.message(number, Sender.arguments(number, text))
++                    original = body
++                    verdict, out, request = translate(body)
++                    self.assertEqual(request, 0x0102030405060700 | (number & 0xff))
++                    if verdict == TRANSLATED:
++                        self.assertEqual(self.new.serve(number, body)[0], BAD_ARGUMENTS)
++                        body = out[:struct.unpack_from('<I', out, 4)[0]]
++                    code, new = self.new.serve(number, body)
++                    self.assertEqual(code, 0, "974's fskitd refuses the translated message")
++                    self.assertEqual(new[1], request)
++                    self.assertIsNotNone(find(new, TOKEN), 'no sender token')
++                    if m['size974'] - m['size737'] == 32:
++                        self.assertIsNotNone(find(new, NOBODY), "974's handler did not get the caller's token")
++                    if self.old:
++                        code, old = self.old.serve(number, original)
++                        self.assertEqual(code, 0, "26's fskitd refuses the kernel's message")
++                        self.same_arguments(number, old, new)
++            seen.append(number)
++        self.assertEqual(len(seen), 37)
++
++    def same_arguments(self, number, old, new):
++        end = find(old, TOKEN)
++        self.assertIsNotNone(end, 'no sender token')
++        m = MESSAGES[number]
++        if m['size974'] - m['size737'] == 32:
++            at = find(new, NOBODY)
++            self.assertIsNotNone(at, "974's handler did not get the caller's token")
++            new = new[:at] + new[at + 4:]
++        if number == 696:
++            self.assertEqual(self.lookups(old, new), 1)
++            return
++        self.assertEqual(old[:end + 4], new[:end + 4])
++
++    def lookups(self, old, new):
++        """reclaim's added argument is in a register; the others stay as they were"""
++        i = next(i for i, (a, b) in enumerate(zip(old, new)) if a != b)
++        self.assertEqual([None] * (6 - i) + TOKEN, old[i:10])
++        self.assertEqual(old[:i] + [new[i]] + old[i + 1:10], new[:10])
++        return new[i] & 0xffffffff
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/intel/shims/lifs-compat/tests/test_glue.py b/intel/shims/lifs-compat/tests/test_glue.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1205c925db96511fb2dcbe248e4da4989a3a2f6
+--- /dev/null
++++ b/intel/shims/lifs-compat/tests/test_glue.py
+@@ -0,0 +1,51 @@
++#!/usr/bin/env python3
++"""Runs glue_test.m, a process shaped like fskitd, through the loader's own bytes and the library, in each case."""
++import pathlib
++import subprocess
++import tempfile
++import unittest
++
++from test_loader import assembled
++
++HERE = pathlib.Path(__file__).resolve().parent
++FLAGS = ['xcrun', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=15.0', '-O2', '-Wall', '-Wextra', '-Werror']
++
++
++class Glue(unittest.TestCase):
++    def run_case(self, mode, program='fskitd', target=None, library=True, defines=()):
++        with tempfile.TemporaryDirectory(prefix='lifs-glue-') as held:
++            out = pathlib.Path(held).resolve()
++            exe = out / program
++            (out / 'loader.bin').write_bytes(assembled())
++            subprocess.run([*FLAGS, *defines, '-fobjc-arc', '-Wno-unused-function', '-Wno-unused-variable', '-framework',
++                            'Foundation', str(HERE / 'glue_test.m'), '-o', str(exe)], check=True)
++            if library:
++                subprocess.run([str(HERE.parent / 'build'), str(out / 'liblifs_compat.dylib'),
++                                f'-DLIFS_PROGRAM="{target or exe}"'], check=True)
++            r = subprocess.run([str(exe), mode, 'loader.bin'], capture_output=True, text=True, timeout=60, cwd=out)
++            self.assertEqual((r.returncode, r.stdout), (0, f'{mode}: ok\n'), r.stdout + r.stderr)
++
++    def test_737(self):
++        self.run_case('737')
++
++    def test_974(self):
++        self.run_case('974')
++
++    def test_neither_form(self):
++        self.run_case('odd')
++
++    def test_another_program_named_fskitd(self):
++        self.run_case('foreign', target='/usr/libexec/fskitd')
++
++    def test_another_program(self):
++        self.run_case('other', program='other')
++
++    def test_no_library(self):
++        self.run_case('missing', library=False)
++
++    def test_another_form_of_fskitd(self):
++        self.run_case('refused', defines=['-DNO_MIG'])
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/intel/shims/lifs-compat/tests/test_layout.py b/intel/shims/lifs-compat/tests/test_layout.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d125bcc3b262406381f5c710fa816b8fefeb09fd
+--- /dev/null
++++ b/intel/shims/lifs-compat/tests/test_layout.py
+@@ -0,0 +1,226 @@
++#!/usr/bin/env python3
++"""The adapter's translation against the layouts read from Apple's binaries (layout.json), every message and reply."""
++import ctypes
++import json
++import pathlib
++import struct
++import subprocess
++import tempfile
++import unittest
++
++HERE = pathlib.Path(__file__).resolve().parent
++LAYOUT = json.loads((HERE / 'layout.json').read_text())
++MESSAGES = {int(k): v for k, v in LAYOUT['messages'].items()}
++PASS, TRANSLATED, NATIVE, REFUSED = range(4)
++CAPACITY = 0x95c + 68
++COMPLEX = 0x80000000
++GUARD = 64
++TRAILER = struct.pack('<IIIII', 0, 52, 7, 0, 1) + bytes(range(1, 33))
++
++# fskitd 974's sizes for the selectors it sends to a 737 kernel; the other selectors only answer 974's own messages
++ONLY_974 = (18, 20)
++REPLIES = {int(k): v for k, v in LAYOUT['replies974'].items() if int(k) not in ONLY_974 and int(k) < len(LAYOUT['selectors737'])}
++
++
++def build():
++    out = pathlib.Path(tempfile.mkdtemp(prefix='lifs-test-')) / 'translate.dylib'
++    subprocess.run(['xcrun', 'clang', '-arch', 'x86_64', '-Wall', '-Wextra', '-Werror', '-O1', '-dynamiclib',
++                    str(HERE.parent / 'translate.c'), '-o', str(out)], check=True)
++    lib = ctypes.CDLL(str(out))
++    lib.lifs_translate_message.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_void_p,
++                                           ctypes.c_void_p]
++    lib.lifs_translate_reply.argtypes = [ctypes.c_uint32, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p,
++                                         ctypes.c_void_p]
++    return lib
++
++
++LIB = build()
++
++
++def aligned(size):
++    raw = ctypes.create_string_buffer(size + 16)
++    return raw, (ctypes.addressof(raw) + 15) & ~15
++
++
++def message(number, counts=(), size=None, bits=None):
++    """a 737 message with patterned fields"""
++    m = MESSAGES[number]
++    size = m['size737'] + sum((c + 3) & ~3 for c in counts) if size is None else size
++    body = bytearray((i * 7 + number) & 0xff or 1 for i in range(size))
++    if bits is None:
++        bits = 0x13 | (COMPLEX if m['complex'] else 0)
++    struct.pack_into('<IIIIII', body, 0, bits, size, 0, 0x1111, 0, number)
++    if m['complex'] and size >= 28:
++        struct.pack_into('<I', body, 24, 1)
++    grown = 0
++    for (at, _), count in zip(m['var737'], counts):
++        if at + grown + 4 <= size:
++            struct.pack_into('<I', body, at + grown, count)
++        grown += (count + 3) & ~3
++    return body
++
++
++def translate(body, trailer=TRAILER, capacity=CAPACITY):
++    held, at = aligned(max(capacity, len(body) + 80))
++    ctypes.memset(at, 0xee, capacity)
++    ctypes.memmove(at, bytes(body), len(body))
++    ctypes.memmove(at + ((len(body) + 3) & ~3), trailer, len(trailer))
++    out_held, out = aligned(CAPACITY + GUARD)
++    ctypes.memset(out, 0xa5, CAPACITY + GUARD)
++    request, has = ctypes.c_uint64(0), ctypes.c_bool(False)
++    verdict = LIB.lifs_translate_message(at, capacity, out, ctypes.byref(request), ctypes.byref(has))
++    data = ctypes.string_at(out, CAPACITY + GUARD)
++    assert data[CAPACITY:] == b'\xa5' * GUARD, 'wrote past the buffer'
++    return verdict, data, request.value if has.value else None
++
++
++def counts_of(m):
++    caps = [cap for _, cap in m['var737']]
++    if not caps:
++        return [()]
++    return [tuple(0 for _ in caps), tuple(1 for _ in caps), tuple(min(6, c) for c in caps), tuple(caps),
++            tuple([caps[0]] + [0] * (len(caps) - 1)), tuple([0] * (len(caps) - 1) + [caps[-1]])]
++
++
++def request_at(number):
++    # after the descriptor (memory: 16 bytes, port: 12) and the NDR record
++    return {691: 0x34, 702: 0x34, 692: 0x30, 694: 0x30}.get(number, 0x20)
++
++
++class Messages(unittest.TestCase):
++    def test_every_message(self):
++        kinds = {}
++        for number, m in MESSAGES.items():
++            for counts in counts_of(m):
++                with self.subTest(number=number, counts=counts):
++                    body = message(number, counts)
++                    verdict, out, request = translate(body)
++                    if number in (672, 692, 694):
++                        self.assertFalse(m['sent'])
++                        self.assertEqual(verdict, REFUSED)
++                        kinds[number] = 'refused'
++                        continue
++                    self.assertTrue(m['sent'])
++                    self.assertEqual(m['var737'], m['var974'])
++                    self.assertEqual(request, struct.unpack_from('<Q', body, request_at(number))[0])
++                    grown = m['size974'] - m['size737']
++                    if not grown:
++                        self.assertEqual(verdict, PASS)
++                        kinds[number] = 'same'
++                        continue
++                    self.assertEqual(verdict, TRANSLATED)
++                    size = len(body) + grown
++                    self.assertEqual(struct.unpack_from('<I', out, 4)[0], size)
++                    self.assertEqual(size, m['size974'] + sum((c + 3) & ~3 for c in counts))
++                    self.assertLessEqual(size, 0x95c)
++                    self.assertEqual(out[:4] + out[8:len(body)], bytes(body[:4] + body[8:]))
++                    self.assertEqual(out[len(body):size], b'\xff' * 32 if grown == 32 else struct.pack('<I', 1))
++                    self.assertEqual(out[size:size + len(TRAILER)], TRAILER)
++                    kinds[number] = 'token' if grown == 32 else 'lookups'
++        self.assertEqual(len(kinds), 40)
++        self.assertEqual({k: list(kinds.values()).count(k) for k in kinds.values()},
++                         {'token': 26, 'same': 10, 'refused': 3, 'lookups': 1})
++
++    def test_wrong_sizes(self):
++        for number, m in MESSAGES.items():
++            for counts in counts_of(m):
++                full = len(message(number, counts))
++                for size in {*range(24, full, 4), full - 1, full + 1, full + 4, full + 32}:
++                    with self.subTest(number=number, counts=counts, size=size):
++                        body = message(number, counts, size)
++                        verdict, _, request = translate(body)
++                        # as long as 974's own form is 974's own form
++                        native = m['sent'] and size > full and size - full == m['size974'] - m['size737']
++                        self.assertEqual(verdict, NATIVE if native else REFUSED)
++                        if size >= request_at(number) + 8:
++                            self.assertEqual(request, struct.unpack_from('<Q', body, request_at(number))[0])
++                        else:
++                            self.assertIsNone(request)
++
++    def test_size_beyond_buffer(self):
++        for number in MESSAGES:
++            body = message(number)
++            for size in (0, 23, CAPACITY + 1, 0x7fffffff, 0xffffffff):
++                struct.pack_into('<I', body, 4, size)
++                self.assertEqual(translate(body)[0], REFUSED, (number, size))
++
++    def test_counts_beyond_limit(self):
++        for number, m in MESSAGES.items():
++            for i, (at, cap) in enumerate(m['var737']):
++                for count in (cap + 1, 0x7fffffff, 0xfffffffd, 0xffffffff):
++                    body = message(number, tuple(0 for _ in m['var737']))
++                    struct.pack_into('<I', body, at, count)
++                    self.assertEqual(translate(body)[0], REFUSED, (number, i, count))
++
++    def test_complex_bit_and_descriptors(self):
++        for number, m in MESSAGES.items():
++            self.assertEqual(translate(message(number, bits=0x13 if m['complex'] else 0x13 | COMPLEX))[0], REFUSED)
++            if m['complex']:
++                for count in (0, 2, 0xffffffff):
++                    body = message(number)
++                    struct.pack_into('<I', body, 24, count)
++                    self.assertEqual(translate(body)[0], REFUSED, (number, count))
++
++    def test_trailers(self):
++        for number, m in MESSAGES.items():
++            if m['size737'] == m['size974'] or not m['sent']:
++                continue
++            body = message(number)
++            for size in (0, 7, 69, 0xffffffff):
++                self.assertEqual(translate(body, struct.pack('<II', 0, size) + bytes(60))[0], REFUSED, (number, size))
++            # the message fills the buffer: no room for a trailer
++            self.assertEqual(translate(body, b'', len(body))[0], REFUSED)
++            self.assertEqual(translate(body, TRAILER, len(body) + 51)[0], REFUSED)
++
++    def test_other_numbers(self):
++        for number in (0, 1, 71, 665, 713, 0x7fffffff):
++            body = message(669)
++            struct.pack_into('<I', body, 20, number)
++            self.assertEqual(translate(body)[0], PASS, number)
++        for number in range(706, 713):
++            body = message(669)
++            struct.pack_into('<I', body, 20, number)
++            self.assertEqual(translate(body)[0], REFUSED, number)
++
++
++def reply(selector, size):
++    data = bytes((i * 13 + selector) & 0xff for i in range(size))
++    out = ctypes.create_string_buffer(b'\xa5' * (0x208 + GUARD), 0x208 + GUARD)
++    n = ctypes.c_size_t(size)
++    verdict = LIB.lifs_translate_reply(selector, data, size, out, ctypes.byref(n))
++    assert out.raw[0x208:] == b'\xa5' * GUARD, 'wrote past the buffer'
++    return verdict, data, out.raw[:n.value] if verdict == TRANSLATED else data
++
++
++class Replies(unittest.TestCase):
++    def test_every_reply_has_the_kernels_size(self):
++        for selector, size in REPLIES.items():
++            with self.subTest(selector=selector):
++                verdict, data, sent = reply(selector, size)
++                self.assertEqual(verdict, TRANSLATED if selector in (14, 25, 26) else PASS)
++                self.assertEqual(len(sent), LAYOUT['selectors737'][selector])
++                self.assertEqual(sent[:16], data[:16])      # the request id and the error
++
++    def test_fields(self):
++        _, data, sent = reply(14, 0xe0)
++        self.assertEqual(sent, data[:0xd8])
++        _, data, sent = reply(25, 0x118)
++        self.assertEqual(sent, data[:0x108])
++        _, data, sent = reply(26, 0x208)
++        self.assertEqual(sent, data[:0x1c0] + data[0x1f8:0x208])
++
++    def test_wrong_sizes(self):
++        for selector in (14, 25, 26):
++            for size in range(0, 0x210, 8):
++                if size == LAYOUT['selectors737'][selector]:     # the kernel's own form already
++                    self.assertEqual(reply(selector, size)[0], PASS, (selector, size))
++                elif size != REPLIES[selector]:
++                    self.assertEqual(reply(selector, size)[0], REFUSED, (selector, size))
++
++    def test_selectors_737_does_not_have(self):
++        for selector in (0, 18, 20, *range(45, 60), 0xffffffff):
++            self.assertEqual(reply(selector, 0x20)[0], REFUSED, selector)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/intel/shims/lifs-compat/tests/test_loader.py b/intel/shims/lifs-compat/tests/test_loader.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1aad7c003b60fefa66c4835b758776d8fa09d95f
+--- /dev/null
++++ b/intel/shims/lifs-compat/tests/test_loader.py
+@@ -0,0 +1,46 @@
++#!/usr/bin/env python3
++"""loader.s against the bytes the planner writes into the cache (producers/cryptex/seal/cachefix/lifs.go)."""
++import pathlib
++import re
++import struct
++import subprocess
++import tempfile
++import unittest
++
++HERE = pathlib.Path(__file__).resolve().parent
++PLANNER = HERE.parents[3] / 'producers/cryptex/seal/cachefix/lifs.go'
++MARKERS = {0x21: b'\x11' * 8, 0x5f: b'\x22' * 8, 0x84: b'\x33' * 8, 0xa8: b'\x44' * 4}
++
++
++def assembled():
++    """the __text of loader.s; it needs no relocation"""
++    with tempfile.TemporaryDirectory(prefix='lifs-loader-') as held:
++        out = pathlib.Path(held) / 'loader.o'
++        subprocess.run(['xcrun', 'clang', '-arch', 'x86_64', '-c', str(HERE.parent / 'loader.s'), '-o', str(out)], check=True)
++        data = out.read_bytes()
++    at = 32
++    for _ in range(struct.unpack_from('<I', data, 16)[0]):
++        command, length = struct.unpack_from('<II', data, at)
++        if command == 0x19:
++            sections = struct.unpack_from('<I', data, at + 64)[0]
++            size, offset, _, _, relocations = struct.unpack_from('<QIIII', data, at + 72 + 40)
++            assert sections == 1 and not relocations
++            return data[offset:offset + size]
++        at += length
++    raise AssertionError('no section')
++
++
++class Loader(unittest.TestCase):
++    def test_planner_holds_these_bytes(self):
++        code = bytearray(assembled())
++        for at, marker in MARKERS.items():
++            self.assertEqual(code[at:at + len(marker)], marker)
++            self.assertEqual(code.count(marker), 1)
++            code[at:at + len(marker)] = bytes(len(marker))
++        source = PLANNER.read_text()
++        literal = source[source.index('lifsLoader = unhex('):source.index('const (\n\tlifsEntry')]
++        self.assertEqual(''.join(re.findall('"([0-9a-f]+)"', literal)), code.hex())
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/intel/shims/lifs-compat/translate.c b/intel/shims/lifs-compat/translate.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..6022d5b167aea5929f77cfab13b37a0cc124258e
+--- /dev/null
++++ b/intel/shims/lifs-compat/translate.c
+@@ -0,0 +1,85 @@
++#include "translate.h"
++#include "table.h"
++#include <string.h>
++
++static uint32_t load32(const uint8_t *p) {
++    uint32_t v;
++    memcpy(&v, p, sizeof v);
++    return v;
++}
++
++// msgh_size this 737 message must have, from its own counts, or 0 when a count is out of its limit or of the message.
++static uint32_t expected_size(const struct lifs_message *m, const uint8_t *msg, uint32_t size) {
++    uint32_t grown = 0;
++    for (int i = 0; i < 2 && m->var[i].count; i++) {
++        uint32_t at = m->var[i].count + grown;
++        if (at + 4 > size) return 0;
++        uint32_t n = load32(msg + at);
++        if (n > m->var[i].cap) return 0;
++        grown += (n + 3) & ~3u;
++    }
++    return m->size + grown;
++}
++
++enum lifs_verdict lifs_translate_message(const mach_msg_header_t *in, size_t capacity, void *out, uint64_t *request,
++                                         bool *has_request) {
++    *has_request = false;
++    if (in->msgh_id < LIFS_FIRST || in->msgh_id > LIFS_LAST_974) return LIFS_PASS;
++    if (in->msgh_id > LIFS_LAST) return LIFS_REFUSED;       // 974's own numbers: a 737 kernel has none
++    const struct lifs_message *m = &lifs_messages[in->msgh_id - LIFS_FIRST];
++    const uint8_t *msg = (const uint8_t *)in;
++    uint32_t size = in->msgh_size;
++    if (size > capacity || size < sizeof *in) return LIFS_REFUSED;
++    bool complex = (in->msgh_bits & MACH_MSGH_BITS_COMPLEX) != 0;
++    if (complex != (m->descriptors != 0)) return LIFS_REFUSED;
++    if (complex && (size < sizeof *in + 4 || load32(msg + sizeof *in) != m->descriptors)) return LIFS_REFUSED;
++    if (size >= m->request + sizeof *request) {
++        memcpy(request, msg + m->request, sizeof *request);
++        *has_request = true;
++    }
++    if (m->tail == TAIL_NONE) return LIFS_REFUSED;
++    uint32_t expected = expected_size(m, msg, size);
++    uint32_t added = m->tail == TAIL_TOKEN ? sizeof(audit_token_t) : m->tail == TAIL_LOOKUPS ? sizeof(uint32_t) : 0;
++    if (added && expected && size == expected + added) return LIFS_NATIVE;
++    if (size != expected) return LIFS_REFUSED;
++    if (m->tail == TAIL_SAME) return LIFS_PASS;
++
++    // The trailer follows the body, aligned; MIG's server code reads the sender's token from it.
++    size_t trailer = round_msg(size);
++    if (trailer + sizeof(mach_msg_trailer_t) > capacity) return LIFS_REFUSED;
++    uint32_t trailer_size = load32(msg + trailer + offsetof(mach_msg_trailer_t, msgh_trailer_size));
++    if (trailer_size < sizeof(mach_msg_trailer_t) || trailer_size > MAX_TRAILER_SIZE || trailer_size > capacity - trailer)
++        return LIFS_REFUSED;
++
++    uint8_t *to = out;
++    memcpy(to, msg, size);
++    if (m->tail == TAIL_TOKEN) {
++        // 737 does not say who asked, and neither did Tahoe's fskitd to its modules. Zeros would read as root (euid 0);
++        // all ones is Mach's invalid token, no user and no process.
++        memset(to + size, 0xff, added);
++    } else {
++        uint32_t lookups = 1;                               // 737 reclaims a node once and counts nothing
++        memcpy(to + size, &lookups, added);
++    }
++    uint32_t grown = size + added;
++    size_t body = round_msg(grown);
++    memset(to + grown, 0, body - grown);
++    memcpy(to + body, msg + trailer, trailer_size);
++    ((mach_msg_header_t *)out)->msgh_size = grown;
++    return LIFS_TRANSLATED;
++}
++
++enum lifs_verdict lifs_translate_reply(uint32_t selector, const void *in, size_t size, void *out, size_t *out_size) {
++    if (selector == 0 || selector == 18 || selector == 20 || selector >= LIFS_SELECTORS_737) return LIFS_REFUSED;
++    for (size_t i = 0; i < sizeof lifs_replies / sizeof *lifs_replies; i++) {
++        const struct lifs_reply *r = &lifs_replies[i];
++        if (r->selector != selector) continue;
++        if (in && size == r->size737) return LIFS_PASS;     // 26B131's fskitd still sends setattr's reply as Tahoe's does
++        if (!in || size != r->size974) return LIFS_REFUSED;
++        for (int p = 0; p < 2; p++)
++            memcpy((uint8_t *)out + r->piece[p].to, (const uint8_t *)in + r->piece[p].from, r->piece[p].size);
++        *out_size = r->size737;
++        return LIFS_TRANSLATED;
++    }
++    return LIFS_PASS;
++}
+diff --git a/intel/shims/lifs-compat/translate.h b/intel/shims/lifs-compat/translate.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..db6c85d006fd15b7ada2b794fb89e2d8ed02d714
+--- /dev/null
++++ b/intel/shims/lifs-compat/translate.h
+@@ -0,0 +1,25 @@
++// The adapter's pure part: bytes in, bytes out. No Mach call, no Objective-C, so the host tests run all of it.
++#pragma once
++#include <mach/mach.h>
++#include <stdbool.h>
++#include <stddef.h>
++#include <stdint.h>
++
++// The largest request of either side (974's rename, 0x95c), and its trailer.
++enum { LIFS_REQUEST_MAX = 0x95c, LIFS_BUFFER = LIFS_REQUEST_MAX + MAX_TRAILER_SIZE };
++
++enum lifs_verdict {
++    LIFS_PASS,          // not ours, or the same in both: hand the original over
++    LIFS_TRANSLATED,    // 737's form: OUT holds the 974 message
++    LIFS_NATIVE,        // 974's own form: this kernel needs no translation
++    LIFS_REFUSED        // malformed or without a translation: fail the request
++};
++
++// IN is a received message (header, body, trailer) in a buffer of CAPACITY bytes. OUT has LIFS_BUFFER bytes, aligned as
++// a message. *REQUEST is the kernel's request id, *HAS_REQUEST whether the message was long enough to hold one.
++enum lifs_verdict lifs_translate_message(const mach_msg_header_t *in, size_t capacity, void *out, uint64_t *request,
++                                         bool *has_request);
++
++// A reply fskitd is about to send. OUT has LIFS_REPLY_MAX bytes; *OUT_SIZE is the 737 size.
++enum { LIFS_REPLY_MAX = 0x208 };
++enum lifs_verdict lifs_translate_reply(uint32_t selector, const void *in, size_t size, void *out, size_t *out_size);
+diff --git a/producers/cryptex/seal/cachefix/cachefix_test.go b/producers/cryptex/seal/cachefix/cachefix_test.go
+index 8493f56be08a28f7e7fdb70675f866b317ab66e8..2d36bd84bed3baf70e8093aa003bcba880da88ac 100644
+--- a/producers/cryptex/seal/cachefix/cachefix_test.go
++++ b/producers/cryptex/seal/cachefix/cachefix_test.go
+@@ -4,6 +4,7 @@ import (
+ 	"bytes"
+ 	"encoding/hex"
+ 	"encoding/json"
++	"fmt"
+ 	"os"
+ 	"path/filepath"
+ 	"reflect"
+@@ -320,6 +321,17 @@ func TestPrespecialization(t *testing.T) {
+ 	if g, err = GatePrespecialization(system, dir, data); err != nil || !reflect.DeepEqual(g.Gone, []string{"/usr/lib/a"}) {
+ 		t.Fatal(g, err)
+ 	}
++	// the preflight's System: Apple's, with what the earlier steps install. A Swift image only a donor installs is
++	// refused there, as the step would refuse it on the composed System, though Apple's own does not have it
++	data.Overridden = []string{"/usr/lib/b"}
++	if _, err = GatePrespecialization(system, dir, data); err != nil {
++		t.Fatal("Apple's System alone:", err)
++	}
++	donor := func(p string) bool { return p == "/usr/lib/a" || OnDisk(system)(p) }
++	if _, err = GatePrespecializationIn(donor, dir, data); !asRefused(err, &refusal) {
++		t.Fatal("the composed System:", err)
++	}
++	data.Overridden = []string{"/usr/lib/a", "/usr/lib/b"}
+ 	data.UUID = strings.Repeat("CD", 16)
+ 	if _, err := PlanPrespecialization(dir, data); err == nil || !strings.Contains(err.Error(), "the edits are for") {
+ 		t.Fatal(err)
+@@ -483,3 +495,28 @@ func TestPrespecializationFilesArrayAndMapFormats(t *testing.T) {
+ 		t.Fatalf("edits differ:\nmap: %#v\narr: %#v", em, ea)
+ 	}
+ }
++
++// The data says what of a Swift catalog its gate checked: a count, or that it was made without one, which a step that
++// rebuilds the cache (whose prespecialized entries come from its catalog) refuses; anything else is refused.
++func TestPrespecializationCatalog(t *testing.T) {
++	for raw, want := range map[string]string{`1282`: "1282", `"` + NoCatalog + `"`: NoCatalog, `0`: "0"} {
++		d := &Prespecialization{CatalogKeys: json.RawMessage(raw)}
++		got, err := d.Catalog(false)
++		if err != nil || fmt.Sprint(got) != want {
++			t.Errorf("%s: %v %v", raw, got, err)
++		}
++	}
++	d := &Prespecialization{CatalogKeys: json.RawMessage(`"` + NoCatalog + `"`)}
++	var refusal *Refused
++	if _, err := d.Catalog(true); !asRefused(err, &refusal) || !strings.Contains(refusal.Text, "--catalog") {
++		t.Errorf("a rebuilt cache, data without a catalog: %v", err)
++	}
++	if _, err := (&Prespecialization{CatalogKeys: json.RawMessage(`1282`)}).Catalog(true); err != nil {
++		t.Errorf("a rebuilt cache, data with a catalog: %v", err)
++	}
++	for _, raw := range []string{``, `null`, `"none"`, `{}`} {
++		if _, err := (&Prespecialization{CatalogKeys: json.RawMessage(raw)}).Catalog(false); err == nil {
++			t.Errorf("catalog_keys %q was taken", raw)
++		}
++	}
++}
+diff --git a/producers/cryptex/seal/cachefix/code.go b/producers/cryptex/seal/cachefix/code.go
+index f4c15e6c53364a17ebe498d60f67be87778292e0..df165f225bf3bdd5c0ebc0e73c94bf07f724c42b 100644
+--- a/producers/cryptex/seal/cachefix/code.go
++++ b/producers/cryptex/seal/cachefix/code.go
+@@ -506,6 +506,32 @@ type Prespecialization struct {
+ 	Dropped    map[string]int64 `json:"descriptor_slots_dropped"`
+ 	Blocked    json.RawMessage
+ 	Files      prespecFiles
++	// CatalogKeys is how many static keys of a Swift catalog (research's name list) the generator's gate checked, or
++	// "not applicable: no Swift catalog" when it was made without one
++	CatalogKeys json.RawMessage `json:"catalog_keys"`
++}
++
++// NoCatalog is the data's catalog_keys when it was made without a Swift catalog.
++const NoCatalog = "not applicable: no Swift catalog"
++
++// Catalog says what the gate checked of a Swift catalog, for the record, and refuses data made without one for a step
++// that REBUILDS the cache: a rebuilt cache's prespecialized entries come from its Swift catalog, whose keys the gate
++// must have checked against the overridden images. Apple's cache, repaired in place, has no catalog to check.
++func (d *Prespecialization) Catalog(rebuilds bool) (any, error) {
++	var n int64
++	if string(d.CatalogKeys) != "null" && json.Unmarshal(d.CatalogKeys, &n) == nil {
++		return n, nil
++	}
++	var text string
++	if string(d.CatalogKeys) == "null" || json.Unmarshal(d.CatalogKeys, &text) != nil || text != NoCatalog {
++		return nil, fmt.Errorf("prespecialization: catalog_keys is %s, neither a count nor %q", d.CatalogKeys, NoCatalog)
++	}
++	if rebuilds {
++		return nil, &Refused{"prespecialization: the cache is rebuilt with a Swift catalog, but the edits were made " +
++			"without one (catalog_keys: " + NoCatalog + "), so the gate did not check the catalog's keys against the " +
++			"overridden images. Make them again with --catalog: " + Regenerate}
++	}
++	return text, nil
+ }
+ 
+ // Regenerate says how the prespecialization edits are made again.
+@@ -589,13 +615,28 @@ func mapKeys[V any](m map[string]V) func(func(string) bool) {
+ 
+ // Overridden are the PATHS that are files of the System at SYSTEM: what dyld loads from the disk and not from the
+ // cache. dyld itself is in the list of images but is never loaded from the cache.
+-func Overridden(system string, paths []string) []string {
++func Overridden(system string, paths []string) []string { return OverriddenIn(OnDisk(system), paths) }
++
++// Present says whether a System file (an absolute path such as /usr/lib/x.dylib) is a regular file of the System the
++// step will find.
++type Present func(path string) bool
++
++// OnDisk is the System mounted at SYSTEM as it is.
++func OnDisk(system string) Present {
++	return func(p string) bool {
++		st, err := os.Stat(filepath.Join(system, strings.TrimLeft(p, "/")))
++		return err == nil && st.Mode().IsRegular()
++	}
++}
++
++// OverriddenIn is Overridden on the System PRESENT describes.
++func OverriddenIn(present Present, paths []string) []string {
+ 	var out []string
+ 	for _, p := range paths {
+ 		if p == "/usr/lib/dyld" {
+ 			continue
+ 		}
+-		if st, err := os.Stat(filepath.Join(system, strings.TrimLeft(p, "/"))); err == nil && st.Mode().IsRegular() {
++		if present(p) {
+ 			out = append(out, p)
+ 		}
+ 	}
+@@ -629,11 +670,17 @@ func pyList(v []string) string {
+ // GatePrespecialization refuses a System that overrides a cache image with Swift metadata the edits were not made
+ // for; an image of the edits' set that the System does not override is recorded (prespecialization.py gate).
+ func GatePrespecialization(system, dir string, data *Prespecialization) (*Gate, error) {
++	return GatePrespecializationIn(OnDisk(system), dir, data)
++}
++
++// GatePrespecializationIn is the gate on the System PRESENT describes (the preflight's: Apple's System with the files
++// the earlier steps install and remove).
++func GatePrespecializationIn(present Present, dir string, data *Prespecialization) (*Gate, error) {
+ 	paths, err := ImagePaths(dir)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	have := Overridden(system, paths)
++	have := OverriddenIn(present, paths)
+ 	want := slices.Sorted(slices.Values(data.Overridden))
+ 	added, gone := difference(have, want), difference(want, have)
+ 	without := []string{}
+diff --git a/producers/cryptex/seal/cachefix/family.go b/producers/cryptex/seal/cachefix/family.go
+index 2cbdf48e201e8f48d00d881b7248c607fae6a885..04c117ff0d5be3c05651ccd4e29bb3a86caef173 100644
+--- a/producers/cryptex/seal/cachefix/family.go
++++ b/producers/cryptex/seal/cachefix/family.go
+@@ -6,6 +6,7 @@ package cachefix
+ 
+ import (
+ 	"bytes"
++	"cmp"
+ 	"encoding/binary"
+ 	"errors"
+ 	"fmt"
+@@ -67,6 +68,23 @@ func (p *Plan) Names() []string {
+ 	return p.names
+ }
+ 
++// Overlap refuses two edits of one file that write the same byte, with both reasons: each repair declares the bytes
++// it writes, and the check of the result (§22) holds only where no byte is claimed twice.
++func (p *Plan) Overlap() error {
++	for _, name := range p.Names() {
++		es := slices.Clone(p.edits[name])
++		slices.SortStableFunc(es, func(a, b Edit) int { return cmp.Compare(a.Offset, b.Offset) })
++		for i := 1; i < len(es); i++ {
++			prev, e := es[i-1], es[i]
++			if e.Offset < prev.Offset+int64(len(prev.After)) {
++				return fmt.Errorf("%s: two repairs write the same bytes: %q at %d-%d and %q at %d-%d", name,
++					prev.Reason, prev.Offset, prev.Offset+int64(len(prev.After)), e.Reason, e.Offset, e.Offset+int64(len(e.After)))
++			}
++		}
++	}
++	return nil
++}
++
+ // Has says whether the plan lists file NAME.
+ func (p *Plan) Has(name string) bool { _, ok := p.edits[name]; return ok }
+ 
+@@ -152,6 +170,13 @@ type X86 struct {
+ 	// slideErr is a table of mappings with slide info that could not be read; only a planner that follows pointers
+ 	// refuses for it, as only its Python reads the table
+ 	slideErr error
++	// taken are the pieces of free text tails planned so far (takeText), by the repair that asked
++	taken []taken
++}
++
++type taken struct {
++	start, size uint64
++	who         string
+ }
+ 
+ // OpenX86 maps the x86_64 cache family in DIR.
+diff --git a/producers/cryptex/seal/cachefix/framebuffer.go b/producers/cryptex/seal/cachefix/framebuffer.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..e1c8976697aa7cc49a1f2c8a8ffcb78634703f47
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/framebuffer.go
+@@ -0,0 +1,92 @@
++package cachefix
++
++import (
++	"bytes"
++	"fmt"
++)
++
++// Old Metal compilers (OCLP's AMD 12.5 on Polaris, Vega and Navi; Intel 3802 on the HD 4000; Kepler) cannot compile a
++// fragment shader that reads its own render target (air.render_target); Golden's RenderBox has 22 such shaders.
++// metal/shims/metal-framebuffer rewrites them for a device whose driver is older than the system. Metal is the one image
++// edited: _MTLAddDevice, which every device passes before any client sees it, begins with a jump to the loader below,
++// in the free tail of the mapping that holds Metal's code (not the one the lifs-compat loader takes). Every driver,
++// RenderBox and every other file of the System stay Apple's or OCLP's.
++
++const (
++	metalImage      = "/System/Library/Frameworks/Metal.framework/Versions/A/Metal"
++	libsystemKernel = "/usr/lib/system/libsystem_kernel.dylib"
++)
++
++// _MTLAddDevice from its first byte to its block's descriptor: push rbp ... push rbx; its frame; the stack block that
++// takes the device (rdi) to the device array's queue
++var addDeviceShape = mustShape("55 4889e5 4157 4156 4155 4154 53 4881ec ?? ?? 0000 488d5d ?? 48c70300000000 48895b08" +
++	" 48b8 ?? ?? ?? ?? ?? ?? ?? ?? 48894310 488d05 ?? ?? ?? ?? 48894318 488d05 ?? ?? ?? ?? 48894320 48897b28")
++
++// metal/shims/metal-framebuffer/loader.s, assembled. Zero stands where a distance goes: each function's from the
++// movabs's own address, and the jump back.
++var fbLoader = unhex("68616f2d6d746c66622d6c6f61647200554889e55756488d050000000049ba00000000000000004c01d0ffd08b085150488d3d84000000be" +
++	"04000000488d050000000049ba00000000000000004c01d0ffd085c07553488d3d5e000000be02000000488d050000000049ba0000000000" +
++	"0000004c01d0ffd04885c0742c4889c7488d355c000000488d050000000049ba00000000000000004c01d0ffd04885c07407488b7c2418ff" +
++	"d0585989085e5f5d554889e54157e9000000002f7573722f6c69622f68616f2f6c69626d6574616c2d6672616d656275666665722e64796c" +
++	"69620068616f5f6d6574616c5f6672616d656275666665725f6c6f616400")
++
++const (
++	fbEntry    = 16  // after the loader's mark
++	fbReplaced = 6   // push rbp; mov rbp, rsp; push r15
++	fbBack     = 182 // the jump back
++)
++
++var fbFar = []struct {
++	image, symbol string
++	at            int
++}{{libsystemKernel, "___error", 31}, {libsystemKernel, "_access", 69}, {libdyld, "_dlopen", 107}, {libdyld, "_dlsym", 144}}
++
++// MetalFramebuffer plans the loader and the jump to it.
++func (x *X86) MetalFramebuffer() (*Plan, error) {
++	return x.plan(metalImage, func(base uint64) ([]site, error) {
++		_, sections, _, err := x.layout(base)
++		if err != nil {
++			return nil, err
++		}
++		text := sections["__text"]
++		code, err := x.read(text[0], text[1])
++		if err != nil {
++			return nil, err
++		}
++		fn, err := x.function(metalImage, "_MTLAddDevice")
++		if err != nil {
++			return nil, err
++		}
++		n, first := addDeviceShape.count(code)
++		if n != 1 || text[0]+uint64(first) != fn {
++			return nil, fmt.Errorf("MISSING/unsupported: Metal _MTLAddDevice: expected its code shape once, at the symbol; found %d", n)
++		}
++		size := uint64(len(fbLoader))
++		start, err := x.takeText(base, size, "metal-framebuffer loader")
++		if err != nil {
++			return nil, err
++		}
++		loader := bytes.Clone(fbLoader)
++		for _, f := range fbFar {
++			target, err := x.function(f.image, f.symbol)
++			if err != nil {
++				return nil, err
++			}
++			le.PutUint64(loader[f.at:], target-(start+uint64(f.at)-2))
++		}
++		back, err := branch(0xe9, start+fbBack, fn+fbReplaced)
++		if err != nil {
++			return nil, err
++		}
++		copy(loader[fbBack:], back)
++		entry, err := branch(0xe9, fn, start+fbEntry)
++		if err != nil {
++			return nil, err
++		}
++		return []site{
++			{start, make([]byte, size), loader, "metal-framebuffer loader: load /usr/lib/hao/libmetal-framebuffer.dylib for each Metal device"},
++			{fn, code[first : first+fbReplaced], append(entry, nops(fbReplaced-len(entry))...),
++				"Metal _MTLAddDevice enters the metal-framebuffer loader"},
++		}, nil
++	})
++}
+diff --git a/producers/cryptex/seal/cachefix/framebuffer_test.go b/producers/cryptex/seal/cachefix/framebuffer_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..5fad900ff2c5897f3d927d161c93cc336ee0ab61
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/framebuffer_test.go
+@@ -0,0 +1,86 @@
++package cachefix
++
++import (
++	"bytes"
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++)
++
++// the first bytes of _MTLAddDevice in 26C62
++var addDevice26C62 = unhex("554889e54157415641554154534881ecb8000000488d5da048c7030000000048895b0848b80000005230000000" +
++	"48894310488d05ee3e130048894318488d05fa3e13004889432048897b28")
++
++func TestMetalFramebuffer(t *testing.T) {
++	other := bytes.Clone(addDevice26C62)
++	other[1] ^= 1 // not push rbp; mov rbp, rsp
++	for _, c := range []struct {
++		name   string
++		code   []byte
++		kernel []string
++		tail   int
++		want   string // of the refusal
++	}{
++		{"as in 26C62", addDevice26C62, []string{"___error", "_access"}, 0x1000, ""},
++		{"another prologue", other, []string{"___error", "_access"}, 0x1000, "found 0"},
++		{"no access", addDevice26C62, []string{"___error", "_accessx_np"}, 0x1000, "exports no function _access"},
++		{"a tail too short", addDevice26C62, []string{"___error", "_access"}, 0x80, "the free text tail has"},
++	} {
++		t.Run(c.name, func(t *testing.T) {
++			dir := t.TempDir()
++			family(t, dir, "x86_64", 0, map[string]func(uint64) []byte{
++				libsystemKernel: lifsImage(nil, c.kernel...), libdyld: lifsImage(nil, "_dlopen", "_dlsym"),
++				metalImage: lifsImage(c.code, "_MTLAddDevice"),
++			}, libsystemKernel, libdyld, metalImage)
++			path := filepath.Join(dir, Stem)
++			data, err := os.ReadFile(path)
++			if err != nil {
++				t.Fatal(err)
++			}
++			data = append(data[:0x4000+2*imageGap+0x10000], make([]byte, c.tail)...)
++			le.PutUint64(data[0x208:], uint64(len(data)))
++			le.PutUint32(data[0x21c:], 5)
++			if err := os.WriteFile(path, data, 0o644); err != nil {
++				t.Fatal(err)
++			}
++			x, err := OpenX86(dir)
++			if err != nil {
++				t.Fatal(err)
++			}
++			defer x.Close()
++			plan, err := x.MetalFramebuffer()
++			if c.want != "" {
++				if err == nil || !strings.Contains(err.Error(), c.want) || plan != nil {
++					t.Fatalf("got %v, want a refusal with %q", err, c.want)
++				}
++				return
++			}
++			if err != nil {
++				t.Fatal(err)
++			}
++			edits := plan.Edits(Stem)
++			if len(edits) != 2 {
++				t.Fatal("want two edits", len(edits))
++			}
++			loader, jump := edits[0], edits[1]
++			at := uint64(loader.Offset)
++			if want := uint64(jump.Offset) + 5 + uint64(i32(jump.After[1:])); jump.After[0] != 0xe9 || jump.After[5] != 0x90 || want != at+fbEntry {
++				t.Errorf("the jump goes to %#x, the loader's entry is %#x", want, at+fbEntry)
++			}
++			if back := at + fbBack + 5 + uint64(i32(loader.After[fbBack+1:])); loader.After[fbBack] != 0xe9 || back != uint64(jump.Offset)+fbReplaced {
++				t.Errorf("the loader returns to %#x", back)
++			}
++			// ___error, _access, _dlopen, _dlsym: each the 1st or 2nd export of its image
++			for i, want := range []uint64{0x4000 + 0x1100, 0x4000 + 0x1110, 0x4000 + imageGap + 0x1100, 0x4000 + imageGap + 0x1110} {
++				f := fbFar[i]
++				if got := at + uint64(f.at) - 2 + le.Uint64(loader.After[f.at:]); got != want {
++					t.Errorf("%s at %#x, want %#x", f.symbol, got, want)
++				}
++			}
++			if !bytes.Equal(jump.Before, addDevice26C62[:fbReplaced]) || at+uint64(len(loader.After)) > uint64(len(data)) {
++				t.Error("the bytes before, or the loader leaves the tail")
++			}
++		})
++	}
++}
+diff --git a/producers/cryptex/seal/cachefix/jscavx.go b/producers/cryptex/seal/cachefix/jscavx.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..a781f7f90c081807fb3b6be273cb6b75ff0e5b59
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/jscavx.go
+@@ -0,0 +1,102 @@
++package cachefix
++
++import (
++	"errors"
++	"fmt"
++)
++
++// JavaScriptCore's two copies: macOS and iOSSupport.
++var javaScriptCores = []string{
++	"/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/JavaScriptCore",
++	"/System/iOSSupport/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/JavaScriptCore",
++}
++
++// featureBits are the bits of CPUID.1:ECX the first six states of MacroAssemblerX86_64::collectCPUFeatures follow:
++// SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT and AVX. A state is 1 for a missing feature and 2 for a present one.
++var featureBits = [6]byte{0, 9, 19, 20, 23, 28}
++
++// featureShapes are the ways a compiler wrote collectCPUFeatures from the end of its first CPUID (leaf 1, ECX holds the
++// answer) through its store of the AVX state. fields are the RIP-relative fields of the six stores in the order of
++// featureBits; after says how many bytes of its instruction follow the last one. Both leave 2 in R15D, which the rest
++// of the function reads; EAX, ECX, EDX and ESI it sets again.
++var featureShapes = []struct {
++	shape  shape
++	fields [6]int
++	after  int
++}{
++	{mustShape("31c0 89ca 83e201 ffc2 8915 ?? ?? ?? ?? 0fbae109 ba00000000 83d201 8915 ?? ?? ?? ?? " +
++		"0fbae113 ba00000000 83d201 0fbae114 be00000000 83d601 8915 ?? ?? ?? ?? 0fbae117 83d001 " +
++		"8935 ?? ?? ?? ?? 8905 ?? ?? ?? ?? 41bf02000000 44893d ?? ?? ?? ??"), [6]int{11, 29, 59, 72, 78, 91}, 0},
++	{mustShape("89c8 83e001 ffc0 8905 ?? ?? ?? ?? 89c8 2500020000 83f801 41bf02000000 b802000000 83d800 8905 ?? ?? ?? ?? " +
++		"89c8 2500000800 83f801 b802000000 83d800 8905 ?? ?? ?? ?? 89c8 2500001000 83f801 b802000000 83d800 8905 ?? ?? ?? ?? " +
++		"81e100008000 83f901 b802000000 83d800 8905 ?? ?? ?? ?? c705 ?? ?? ?? ?? 02000000"), [6]int{9, 39, 63, 87, 110, 116}, 4},
++}
++
++// JavaScriptAVX makes both copies of JavaScriptCore ask the CPU for AVX. On Darwin collectCPUFeatures takes it for
++// granted (every Mac Apple's macOS runs on has it), and the JIT then writes AVX instructions: SIGILL in every process
++// that runs JavaScript on a CPU without AVX. The states are stored from the same CPUID answer, AVX's from bit 28 as the
++// others from theirs, so nothing changes where the CPU has it.
++func (x *X86) JavaScriptAVX() (*Plan, error) {
++	all := &Plan{}
++	for _, image := range javaScriptCores {
++		p, err := x.plan(image, func(base uint64) ([]site, error) {
++			_, sections, _, err := x.layout(base)
++			if err != nil {
++				return nil, err
++			}
++			text := sections["__text"]
++			code, err := x.read(text[0], text[1])
++			if err != nil {
++				return nil, err
++			}
++			var out []site
++			for _, f := range featureShapes {
++				for at := range f.shape.each(code) {
++					address, before := text[0]+uint64(at), code[at:at+len(f.shape)]
++					var targets [6]uint64
++					for i, field := range f.fields {
++						targets[i] = ripTarget(before, address, field)
++					}
++					targets[5] += uint64(f.after)
++					after, err := storeFeatures(address, targets, len(before))
++					if err != nil {
++						return nil, err
++					}
++					out = append(out, site{address, before, after, "JavaScriptCore asks CPUID for AVX before its JIT uses it"})
++				}
++			}
++			if len(out) != 1 {
++				return nil, fmt.Errorf("MISSING/unsupported: JavaScriptCore CPU features: expected one code shape, found %d", len(out))
++			}
++			return out, nil
++		})
++		if err != nil {
++			return nil, fmt.Errorf("%s: %w", image, err)
++		}
++		all.Merge(p)
++	}
++	return all, nil
++}
++
++// storeFeatures is SIZE bytes of code at ADDRESS that store each of featureBits of ECX, plus one, at its target and
++// leave 2 in R15D.
++func storeFeatures(address uint64, targets [6]uint64, size int) ([]byte, error) {
++	var b []byte
++	for i, bit := range featureBits {
++		if bit == 0 {
++			b = append(b, unhex("89c883e001ffc0")...) // mov eax,ecx; and eax,1; inc eax
++		} else {
++			b = append(append(b, 0x31, 0xc0, 0x0f, 0xba, 0xe1, bit), 0x83, 0xd0, 0x01) // xor eax,eax; bt ecx,bit; adc eax,1
++		}
++		d, err := packI32(int64(targets[i]) - int64(address) - int64(len(b)) - 6)
++		if err != nil {
++			return nil, err
++		}
++		b = append(append(b, 0x89, 0x05), d...) // mov [target],eax
++	}
++	b = append(b, unhex("41bf02000000")...) // mov r15d,2
++	if len(b) > size {
++		return nil, errors.New("JavaScriptCore CPU features: no room for the check")
++	}
++	return append(b, nops(size-len(b))...), nil
++}
+diff --git a/producers/cryptex/seal/cachefix/jscavx_test.go b/producers/cryptex/seal/cachefix/jscavx_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..29b2c7c0f638ba22c80a99c0ba58dd712da85896
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/jscavx_test.go
+@@ -0,0 +1,136 @@
++package cachefix
++
++import (
++	"bytes"
++	"os"
++	"testing"
++)
++
++// featureImage is an image whose __text holds the shape VARIANT of collectCPUFeatures (TIMES times), its six stores at
++// six consecutive words.
++func featureImage(variant, times int) func(uint64) []byte {
++	return func(address uint64) []byte {
++		data := machO(address, 0x10000, sect{"__text", 0x1100, 0x4000})
++		f := featureShapes[variant]
++		for n := range times {
++			at := 0x1200 + 0x200*n
++			for i, b := range f.shape {
++				if b != nil {
++					data[at+i] = *b
++				}
++			}
++			for i, field := range f.fields {
++				end := at + field + 4
++				if i == 5 {
++					end += f.after
++				}
++				le.PutUint32(data[at+field:], uint32(0x9000+4*i-end))
++			}
++		}
++		return data
++	}
++}
++
++// runFeatures executes the planned code for a CPUID answer ECX: the few instructions storeFeatures writes, and no other.
++func runFeatures(t *testing.T, code []byte, at int, ecx uint32) (states map[int]uint32, r15 uint32) {
++	t.Helper()
++	states = map[int]uint32{}
++	var eax, carry uint32
++	for i := 0; i < len(code); {
++		c := code[i:]
++		switch {
++		case bytes.HasPrefix(c, []byte{0x89, 0xc8}):
++			eax, i = ecx, i+2
++		case bytes.HasPrefix(c, []byte{0x83, 0xe0}):
++			eax, i = eax&uint32(c[2]), i+3
++		case bytes.HasPrefix(c, []byte{0xff, 0xc0}):
++			eax, i = eax+1, i+2
++		case bytes.HasPrefix(c, []byte{0x31, 0xc0}):
++			eax, i = 0, i+2
++		case bytes.HasPrefix(c, []byte{0x0f, 0xba, 0xe1}):
++			carry, i = ecx>>c[3]&1, i+4
++		case bytes.HasPrefix(c, []byte{0x83, 0xd0}):
++			eax, i = eax+uint32(c[2])+carry, i+3
++		case bytes.HasPrefix(c, []byte{0x89, 0x05}):
++			i += 6
++			states[at+i+int(i32(c[2:]))] = eax
++		case bytes.HasPrefix(c, []byte{0x41, 0xbf}):
++			r15, i = le.Uint32(c[2:]), i+6
++		case c[0] == 0x90:
++			i++
++		default:
++			t.Fatalf("unexpected code at %d: %x", i, c[:min(8, len(c))])
++		}
++	}
++	return states, r15
++}
++
++func TestJavaScriptAVX(t *testing.T) {
++	for _, c := range []struct {
++		name            string
++		mac, ios, times int
++		ok              bool
++	}{{"as in 26C62", 0, 1, 1, true}, {"the other way round", 1, 0, 1, true}, {"twice", 0, 1, 2, false}, {"missing", 0, 1, 0, false}} {
++		t.Run(c.name, func(t *testing.T) {
++			dir := t.TempDir()
++			family(t, dir, "x86_64", 0, map[string]func(uint64) []byte{
++				javaScriptCores[0]: featureImage(c.mac, c.times), javaScriptCores[1]: featureImage(c.ios, 1),
++			}, javaScriptCores...)
++			x, err := OpenX86(dir)
++			if err != nil {
++				t.Fatal(err)
++			}
++			defer x.Close()
++			p, err := x.JavaScriptAVX()
++			if (err == nil) != c.ok {
++				t.Fatalf("err=%v, want ok %v", err, c.ok)
++			}
++			if err != nil {
++				return
++			}
++			edits := p.Edits(Stem)
++			if len(edits) != 2 {
++				t.Fatalf("%d edits", len(edits))
++			}
++			for k, e := range edits {
++				if len(e.Before) != len(e.After) {
++					t.Fatal("the size changed")
++				}
++				// a Westmere (E5645), a Penryn, an Ivy Bridge, nothing
++				for _, ecx := range []uint32{0x029ee3ff, 0x0008e3bd, 0x7fbae3ff, 0} {
++					states, r15 := runFeatures(t, e.After, 0x1200, ecx)
++					if r15 != 2 || len(states) != 6 {
++						t.Fatalf("copy %d: r15 %d, %d states", k, r15, len(states))
++					}
++					for i, bit := range featureBits {
++						if got, want := states[0x9000+4*i], 1+ecx>>bit&1; got != want {
++							t.Errorf("copy %d ecx %#x bit %d: state %d, want %d", k, ecx, bit, got, want)
++						}
++					}
++				}
++			}
++		})
++	}
++}
++
++// TestJavaScriptAVXReal plans the change on Apple's own family (HAO_CACHEFIX_X86_64, a directory).
++func TestJavaScriptAVXReal(t *testing.T) {
++	dir := os.Getenv("HAO_CACHEFIX_X86_64")
++	if dir == "" {
++		t.Skip("HAO_CACHEFIX_X86_64 names no cache family")
++	}
++	x, err := OpenX86(dir)
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer x.Close()
++	p, err := x.JavaScriptAVX()
++	if err != nil {
++		t.Fatal(err)
++	}
++	for _, name := range p.Names() {
++		for _, e := range p.Edits(name) {
++			t.Logf("%s %#x\n  %x\n  %x", name, e.Offset, e.Before, e.After)
++		}
++	}
++}
+diff --git a/producers/cryptex/seal/cachefix/lifs.go b/producers/cryptex/seal/cachefix/lifs.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..ebd285976caab2f2eb5ce8571fad1d306af12237
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/lifs.go
+@@ -0,0 +1,254 @@
++package cachefix
++
++import (
++	"bytes"
++	"errors"
++	"fmt"
++)
++
++// FSKit 974 (Golden Gate) and Tahoe's lifs.kext 737 disagree on their private messages; fskitd refuses the kernel's
++// mount request and the mount never ends. intel/shims/lifs-compat translates them inside fskitd. FSKit is the one image
++// edited: the method that gives the kernel fskitd's port begins with a jump to the loader below, which stands in the
++// free tail of the same file's executable mapping. fskitd itself and every other file of the System stay Apple's.
++
++const (
++	fsKit      = "/System/Library/Frameworks/FSKit.framework/Versions/A/FSKit"
++	libdyld    = "/usr/lib/system/libdyld.dylib"
++	libsystemC = "/usr/lib/system/libsystem_c.dylib"
++)
++
++// -[FSUserClient setMainMachPort:forDomain:], from its first byte to its check of the connection: the domain is copied
++// as a C string (0x410 bytes at 0x28 of the kernel's input structure)
++var lifsPortMethod = mustShape("55 4889e5 4157 4156 53 4881ec38040000 4189d6 4989ff 488b05 ?? ?? ?? ?? 488b00 488945e0" +
++	" 48c785b8fbffff00000000 4889cf e8 ?? ?? ?? ?? 488b35 ?? ?? ?? ?? 488b1d ?? ?? ?? ?? 4889c7 ffd3 488dbdd0fbffff ba28000000" +
++	" b910040000 4889c6 e8 ?? ?? ?? ?? 488b35 ?? ?? ?? ?? 4c89ff ffd3 85c0 74")
++
++// intel/shims/lifs-compat/loader.s, assembled. Zero stands where a distance goes: each function's from the end of the
++// leaq before it (the movabs's own address), and the jump back.
++var lifsLoader = unhex("68616f2d6c6966732d6c6f6164657200554889e557565251488d050000000049ba00000000000000004c01d0ffd0" +
++	"4885c07469488d0d760000008a113810755c48ffc148ffc084d275f0488d3d66000000be02000000488d050000000049ba0000000000000000" +
++	"4c01d0ffd04885c0743b4889c7488d355e000000488d050000000049ba00000000000000004c01d0ffd04885c07416ffd085c07410" +
++	"595a5e5f5d554889e54157e90000000031c0c9c3" +
++	"66736b697464002f7573722f6c69622f68616f2f6c69626c6966735f636f6d7061742e64796c6962006c6966735f636f6d7061745f737461727400")
++
++const (
++	lifsEntry    = 16   // after the loader's mark
++	lifsReplaced = 6    // push rbp; mov rbp, rsp; push r15
++	lifsBack     = 0xa8 // the jump's distance
++)
++
++var lifsFar = []struct {
++	image, symbol string
++	at            int
++}{{libsystemC, "_getprogname", 0x21}, {libdyld, "_dlopen", 0x5f}, {libdyld, "_dlsym", 0x84}}
++
++// LifsCompat plans the loader and the jump to it.
++func (x *X86) LifsCompat() (*Plan, error) {
++	return x.plan(fsKit, func(base uint64) ([]site, error) {
++		_, sections, _, err := x.layout(base)
++		if err != nil {
++			return nil, err
++		}
++		text := sections["__text"]
++		code, err := x.read(text[0], text[1])
++		if err != nil {
++			return nil, err
++		}
++		n, first := lifsPortMethod.count(code)
++		if n != 1 {
++			return nil, fmt.Errorf("MISSING/unsupported: FSKit setMainMachPort:forDomain:: expected one code shape, found %d", n)
++		}
++		method := text[0] + uint64(first)
++		start, err := x.takeText(base, uint64(len(lifsLoader)), "lifs-compat loader")
++		if err != nil {
++			return nil, err
++		}
++		loader := bytes.Clone(lifsLoader)
++		for _, f := range lifsFar {
++			target, err := x.function(f.image, f.symbol)
++			if err != nil {
++				return nil, err
++			}
++			le.PutUint64(loader[f.at:], target-(start+uint64(f.at)-2))
++		}
++		back, err := branch(0xe9, start+lifsBack-1, method+lifsReplaced)
++		if err != nil {
++			return nil, err
++		}
++		copy(loader[lifsBack-1:], back)
++		entry, err := branch(0xe9, method, start+lifsEntry)
++		if err != nil {
++			return nil, err
++		}
++		return []site{
++			{start, make([]byte, len(lifsLoader)), loader, "lifs-compat loader: in fskitd, load /usr/lib/hao/liblifs_compat.dylib"},
++			{method, code[first : first+lifsReplaced], append(entry, nops(lifsReplaced-len(entry))...),
++				"FSKit setMainMachPort:forDomain: enters the lifs-compat loader"},
++		}, nil
++	})
++}
++
++// segments calls EACH with the address and size of every segment but __LINKEDIT of the image at BASE, and gives the
++// image's symbol table as nlist and string bytes when TABLE is asked for.
++func (x *X86) segments(base uint64, table bool, each func(address, size uint64)) (symbols, strings []byte, err error) {
++	header, err := x.read(base, 32)
++	if err != nil {
++		return nil, nil, err
++	}
++	if le.Uint32(header) != 0xfeedfacf {
++		return nil, nil, errors.New("MISSING/unsupported: 64-bit Mach-O")
++	}
++	size := uint64(le.Uint32(header[20:]))
++	commands, err := x.read(base+32, size)
++	if err != nil {
++		return nil, nil, err
++	}
++	var linkedit, symtab []byte
++	at := uint64(0)
++	for range le.Uint32(header[16:]) {
++		if at+8 > size {
++			return nil, nil, errors.New("MISSING/unsupported: truncated load commands")
++		}
++		length := uint64(le.Uint32(commands[at+4:]))
++		if length < 8 || at+length > size {
++			return nil, nil, errors.New("MISSING/unsupported: invalid load command")
++		}
++		switch c := commands[at : at+length]; {
++		case le.Uint32(c) == 0x19 && length >= 72 && name16(c[8:24]) == "__LINKEDIT":
++			linkedit = c
++		case le.Uint32(c) == 0x19 && length >= 72:
++			each(le.Uint64(c[24:]), le.Uint64(c[32:]))
++		case le.Uint32(c) == 2 && length >= 24:
++			symtab = c
++		}
++		at += length
++	}
++	if !table {
++		return nil, nil, nil
++	}
++	if linkedit == nil || symtab == nil {
++		return nil, nil, errors.New("MISSING/unsupported: an image without a symbol table")
++	}
++	place := le.Uint64(linkedit[24:]) - le.Uint64(linkedit[40:])
++	if symbols, err = x.read(place+uint64(le.Uint32(symtab[8:])), 16*uint64(le.Uint32(symtab[12:]))); err != nil {
++		return nil, nil, err
++	}
++	strings, err = x.read(place+uint64(le.Uint32(symtab[16:])), uint64(le.Uint32(symtab[20:])))
++	return symbols, strings, err
++}
++
++// function is the address of the function NAME that the cached image IMAGE exports.
++func (x *X86) function(image, name string) (uint64, error) {
++	base, err := x.image(image)
++	if err != nil {
++		return 0, err
++	}
++	_, sections, _, err := x.layout(base)
++	if err != nil {
++		return 0, err
++	}
++	symbols, strings, err := x.segments(base, true, func(uint64, uint64) {})
++	if err != nil {
++		return 0, err
++	}
++	want, text := append([]byte(name), 0), sections["__text"]
++	for ; len(symbols) >= 16; symbols = symbols[16:] {
++		value := le.Uint64(symbols[8:])
++		// external, in a section, no resolver, and in the image's code
++		if s := uint64(le.Uint32(symbols)); symbols[4] == 0x0f && s < uint64(len(strings)) && bytes.HasPrefix(strings[s:], want) &&
++			le.Uint16(symbols[6:])&0x100 == 0 && value >= text[0] && value < text[0]+text[1] {
++			return value, nil
++		}
++	}
++	return 0, fmt.Errorf("MISSING/unsupported: %s exports no function %s", image, name)
++}
++
++// freeText is the free tail of the executable mapping that holds ADDRESS: after the last segment of any image, all
++// zero, and named by no field of the file's header (as the code identity carrier's, in package identity).
++func (x *X86) freeText(address uint64) (start, end uint64, err error) {
++	var home *span
++	for i := range x.spans {
++		if s := &x.spans[i]; s.base <= address && address < s.base+s.length {
++			home = s
++		}
++	}
++	if home == nil {
++		return 0, 0, fmt.Errorf("unmapped address %#x", address)
++	}
++	head := home.file.at(0, 0x400)
++	for off, count := uint64(le.Uint32(head[16:])), uint64(le.Uint32(head[20:])); count > 0; off, count = off+32, count-1 {
++		if row := home.file.at(off, 32); len(row) == 32 && le.Uint64(row) == home.base && le.Uint32(row[28:]) != 5 {
++			return 0, 0, fmt.Errorf("MISSING/unsupported: the mapping of FSKit's code has protection %d", le.Uint32(row[28:]))
++		}
++	}
++	last, limit := home.base, home.base+home.length
++	for _, f := range x.files {
++		if f.name != Stem {
++			continue
++		}
++		images, _, err := imageTable(f.data)
++		if err != nil {
++			return 0, 0, err
++		}
++		for _, image := range images {
++			if _, _, err := x.segments(image, false, func(a, n uint64) {
++				if a < limit && a+n > home.base {
++					last = max(last, a+n)
++				}
++			}); err != nil {
++				return 0, 0, err
++			}
++		}
++	}
++	if last == home.base || last > limit {
++		return 0, 0, errors.New("MISSING/unsupported: no free text tail")
++	}
++	fileStart, fileEnd := home.offset+last-home.base, home.offset+home.length
++	tail := home.file.at(fileStart, limit-last)
++	if uint64(len(tail)) != limit-last || len(bytes.Trim(tail, "\x00")) != 0 {
++		return 0, 0, fmt.Errorf("MISSING/unsupported: the text tail at %#x is not zero-filled", last)
++	}
++	for k := 16; k+8 <= min(int(le.Uint32(head[16:])), len(head)); k += 8 {
++		if v := le.Uint64(head[k:]); last <= v && v < limit || v != 0 && fileStart <= v && v < fileEnd {
++			return 0, 0, fmt.Errorf("MISSING/unsupported: the text tail is named by the cache header (+%#x)", k)
++		}
++	}
++	return (last + 0x10 + 0x3f) &^ 0x3f, limit, nil
++}
++
++// takeText gives WHO SIZE bytes of the free text tail of the mapping that holds ADDRESS, from the tail's end toward
++// its start, 16-byte aligned, past every piece an earlier repair took: the tail's start stays the code identity
++// carrier's (producers/runtime/identity, region), planned after the cache repairs, whose place is proven. The same
++// WHO gets the same piece again; a tail too small is refused with the repairs already in it.
++func (x *X86) takeText(address, size uint64, who string) (uint64, error) {
++	start, end, err := x.freeText(address)
++	if err != nil {
++		return 0, err
++	}
++	for _, t := range x.taken {
++		if t.who == who && t.start >= start && t.start+t.size <= end {
++			return t.start, nil
++		}
++	}
++	if size > end-start {
++		return 0, fmt.Errorf("MISSING/unsupported: the free text tail has %#x bytes, %s needs %#x", end-start, who, size)
++	}
++	at := (end - size) &^ 0xf
++	for moved := true; moved; {
++		moved = false
++		for _, t := range x.taken {
++			if t.start < at+size && at < t.start+t.size {
++				if t.start < start+size {
++					return 0, fmt.Errorf("MISSING/unsupported: the free text tail at %#x has no %#x bytes left for %s after %s",
++						start, size, who, t.who)
++				}
++				at, moved = (t.start-size)&^0xf, true
++			}
++		}
++	}
++	if at < start {
++		return 0, fmt.Errorf("MISSING/unsupported: the free text tail at %#x has no %#x bytes left for %s", start, size, who)
++	}
++	x.taken = append(x.taken, taken{at, size, who})
++	return at, nil
++}
+diff --git a/producers/cryptex/seal/cachefix/lifs_real_test.go b/producers/cryptex/seal/cachefix/lifs_real_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..12c28ddb4aef9ed7d654e5fe1cdf765a9c0bf273
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/lifs_real_test.go
+@@ -0,0 +1,101 @@
++package cachefix
++
++import (
++	"bytes"
++	"crypto/sha256"
++	"encoding/hex"
++	"io"
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++)
++
++// TestLifsRealCache plans the edits on Apple's own cache and proves them on the pages they touch; the cache is only
++// read. HAO_CACHEFIX_LIFS is a list of folders with a pristine x86_64 family each; skipped without it.
++func TestLifsRealCache(t *testing.T) {
++	dirs := filepath.SplitList(os.Getenv("HAO_CACHEFIX_LIFS"))
++	if len(dirs) == 0 {
++		t.Skip("no real cache family")
++	}
++	for _, dir := range dirs {
++		x, err := OpenX86(dir)
++		if err != nil {
++			t.Fatal(err)
++		}
++		plan, err := x.LifsCompat()
++		if err != nil {
++			t.Fatal(dir, err)
++		}
++		names := plan.Names()
++		if len(names) != 1 || len(plan.Edits(names[0])) != 2 {
++			t.Fatalf("edits in %v, want two in one file", names)
++		}
++		base, err := x.image(fsKit)
++		if err != nil {
++			t.Fatal(err)
++		}
++		start, end, err := x.freeText(base)
++		if err != nil {
++			t.Fatal(err)
++		}
++		loader, jump := plan.Edits(names[0])[0], plan.Edits(names[0])[1]
++		_, tail, err := x.locate(start, end-start)
++		if err != nil {
++			t.Fatal(err)
++		}
++		// takeText: from the tail's end, 16-byte aligned; the tail's start stays the code identity carrier's
++		want := int64(tail) + int64((end-uint64(len(loader.After)))&^0xf-start)
++		if loader.Offset != want || loader.Offset+int64(len(loader.After)) > int64(tail+end-start) {
++			t.Errorf("the loader at %#x is not at the free tail's end (%#x-%#x)", loader.Offset, start, end)
++		}
++		x.Close()
++
++		path := filepath.Join(dir, names[0])
++		f, err := os.Open(path)
++		if err != nil {
++			t.Fatal(err)
++		}
++		// the touched pages, copied; every byte outside the edits stays
++		for _, e := range []Edit{loader, jump} {
++			from := e.Offset / signPage * signPage
++			to := (e.Offset + int64(len(e.After)) + signPage - 1) / signPage * signPage
++			page := make([]byte, to-from)
++			if _, err := io.ReadFull(io.NewSectionReader(f, from, to-from), page); err != nil {
++				t.Fatal(err)
++			}
++			copied := filepath.Join(t.TempDir(), "pages")
++			if err := os.WriteFile(copied, page, 0o600); err != nil {
++				t.Fatal(err)
++			}
++			moved := e
++			moved.Offset -= from
++			if err := Apply(copied, []Edit{moved}); err != nil {
++				t.Fatal(err)
++			}
++			got, err := os.ReadFile(copied)
++			if err != nil {
++				t.Fatal(err)
++			}
++			at := int(moved.Offset)
++			if !bytes.Equal(got[:at], page[:at]) || !bytes.Equal(got[at:at+len(e.After)], e.After) ||
++				!bytes.Equal(got[at+len(e.After):], page[at+len(e.After):]) || len(got) != len(page) {
++				t.Errorf("%#x: bytes outside the edit changed", e.Offset)
++			}
++			if err := Apply(copied, []Edit{moved}); err == nil || !strings.Contains(err.Error(), "changed after planning") {
++				t.Errorf("a second application was not refused: %v", err)
++			}
++			sum := sha256.Sum256(e.After)
++			t.Logf("%s %#x: %d bytes, %s -> sha256 %s", e.Reason, e.Offset, len(e.After), short(e.Before), hex.EncodeToString(sum[:8]))
++		}
++		f.Close()
++		t.Logf("%s: free tail %#x-%#x (%d bytes); jump %s", dir, start, end, end-start, hex.EncodeToString(jump.After))
++	}
++}
++
++func short(b []byte) string {
++	if len(bytes.Trim(b, "\x00")) == 0 {
++		return "zeros"
++	}
++	return hex.EncodeToString(b)
++}
+diff --git a/producers/cryptex/seal/cachefix/lifs_test.go b/producers/cryptex/seal/cachefix/lifs_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..b3aff91538b89464efa626c468ba09095d731b8c
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/lifs_test.go
+@@ -0,0 +1,141 @@
++package cachefix
++
++import (
++	"bytes"
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++)
++
++// lifsImage is an image whose __text at 0x1100 holds CODE and which exports NAMES, one function each, 16 bytes apart.
++func lifsImage(code []byte, names ...string) func(uint64) []byte {
++	return func(address uint64) []byte {
++		const text, symbols, strs = 0x1100, 0x8000, 0x9000
++		data := machO(address, 0x10000, sect{"__text", text, 0x4000})
++		copy(data[text:], code)
++		// __TEXT covers the image; __LINKEDIT and LC_SYMTAB follow it in the load commands
++		at := 32 + int(le.Uint32(data[20:]))
++		le.PutUint64(data[32+24:], address)
++		le.PutUint64(data[32+32:], 0x10000)
++		le.PutUint32(data[at:], 0x19)
++		le.PutUint32(data[at+4:], 72)
++		copy(data[at+8:], "__LINKEDIT")
++		le.PutUint64(data[at+24:], address+symbols)
++		le.PutUint64(data[at+40:], symbols)
++		le.PutUint32(data[at+72:], 2)
++		le.PutUint32(data[at+76:], 24)
++		le.PutUint32(data[at+80:], symbols)
++		le.PutUint32(data[at+84:], uint32(len(names)))
++		le.PutUint32(data[at+88:], strs)
++		le.PutUint32(data[at+92:], 0x400)
++		le.PutUint32(data[16:], 3)
++		le.PutUint32(data[20:], uint32(at+96-32))
++		s := strs + 1
++		for i, n := range names {
++			row := data[symbols+16*i:]
++			le.PutUint32(row, uint32(s-strs))
++			row[4], row[5] = 0x0f, 1
++			le.PutUint64(row[8:], address+text+uint64(16*i))
++			copy(data[s:], n)
++			s += len(n) + 1
++		}
++		return data
++	}
++}
++
++func portMethod() []byte {
++	var b []byte
++	for _, p := range lifsPortMethod {
++		if p == nil {
++			b = append(b, 0)
++		} else {
++			b = append(b, *p)
++		}
++	}
++	return b
++}
++
++func TestLifsCompat(t *testing.T) {
++	method := portMethod()
++	twice := append(append(bytes.Clone(method), 0x90, 0x90), method...)
++	other := bytes.Clone(method)
++	other[7] ^= 1
++	for _, c := range []struct {
++		name  string
++		code  []byte
++		dyld  []string
++		tail  int // free bytes behind the last image
++		spoil func(data []byte)
++		want  string // of the refusal
++	}{
++		{"as in 26C62", method, []string{"_dlsym", "_dlopen"}, 0x1000, nil, ""},
++		{"no such method", other, []string{"_dlsym", "_dlopen"}, 0x1000, nil, "found 0"},
++		{"the method twice", twice, []string{"_dlsym", "_dlopen"}, 0x1000, nil, "found 2"},
++		{"no dlopen", method, []string{"_dlsym", "_dlopen_from"}, 0x1000, nil, "exports no function _dlopen"},
++		{"a tail too short", method, []string{"_dlsym", "_dlopen"}, 0x100, nil, "the free text tail has"},
++		{"a tail in use", method, []string{"_dlsym", "_dlopen"}, 0x1000, func(d []byte) { d[len(d)-1] = 1 }, "not zero-filled"},
++		{"a tail the header names", method, []string{"_dlsym", "_dlopen"}, 0x1000,
++			func(d []byte) { le.PutUint64(d[0x50:], uint64(len(d)-0x800)) }, "named by the cache header"},
++		{"a mapping of data", method, []string{"_dlsym", "_dlopen"}, 0x1000, func(d []byte) { le.PutUint32(d[0x21c:], 3) }, "protection 3"},
++	} {
++		t.Run(c.name, func(t *testing.T) {
++			dir := t.TempDir()
++			family(t, dir, "x86_64", 0, map[string]func(uint64) []byte{
++				libsystemC: lifsImage(nil, "_getprogname"), libdyld: lifsImage(nil, c.dyld...), fsKit: lifsImage(c.code),
++			}, libsystemC, libdyld, fsKit)
++			path := filepath.Join(dir, Stem)
++			data, err := os.ReadFile(path)
++			if err != nil {
++				t.Fatal(err)
++			}
++			// each image ends 0x10000 after its start; the mapping ends TAIL bytes after the last
++			data = append(data[:0x4000+2*imageGap+0x10000], make([]byte, c.tail)...)
++			le.PutUint64(data[0x208:], uint64(len(data)))
++			le.PutUint32(data[0x21c:], 5)
++			if c.spoil != nil {
++				c.spoil(data)
++			}
++			if err := os.WriteFile(path, data, 0o644); err != nil {
++				t.Fatal(err)
++			}
++			x, err := OpenX86(dir)
++			if err != nil {
++				t.Fatal(err)
++			}
++			defer x.Close()
++			plan, err := x.LifsCompat()
++			if c.want != "" {
++				if err == nil || !strings.Contains(err.Error(), c.want) || plan != nil {
++					t.Fatalf("got %v, want a refusal with %q", err, c.want)
++				}
++				return
++			}
++			if err != nil {
++				t.Fatal(err)
++			}
++			edits := plan.Edits(Stem)
++			if len(edits) != 2 {
++				t.Fatal("want two edits", len(edits))
++			}
++			loader, jump := edits[0], edits[1]
++			at := uint64(loader.Offset)
++			// in this one-file family an offset is an address less testBase
++			if want := uint64(jump.Offset) + 5 + uint64(i32(jump.After[1:])); jump.After[0] != 0xe9 || jump.After[5] != 0x90 || want != at+lifsEntry {
++				t.Errorf("the jump goes to %#x, the loader's entry is %#x", want, at+lifsEntry)
++			}
++			if back := at + lifsBack + 4 + uint64(i32(loader.After[lifsBack:])); back != uint64(jump.Offset)+lifsReplaced {
++				t.Errorf("the loader returns to %#x", back)
++			}
++			for i, want := range []uint64{0x4000 + 0x1100, 0x4000 + imageGap + 0x1110, 0x4000 + imageGap + 0x1100} {
++				f := lifsFar[i]
++				if got := at + uint64(f.at) - 2 + le.Uint64(loader.After[f.at:]); got != want {
++					t.Errorf("%s at %#x, want %#x", f.symbol, got, want)
++				}
++			}
++			if !bytes.Equal(jump.Before, method[:lifsReplaced]) || at+uint64(len(loader.After)) > uint64(len(data)) {
++				t.Error("the bytes before, or the loader leaves the tail")
++			}
++		})
++	}
++}
+diff --git a/producers/cryptex/seal/cachefix/manifest.go b/producers/cryptex/seal/cachefix/manifest.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..d6fa502e3ca919911a0ab899c87921570fff295d
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/manifest.go
+@@ -0,0 +1,361 @@
++package cachefix
++
++import (
++	"bytes"
++	"crypto/sha256"
++	"encoding/hex"
++	"errors"
++	"fmt"
++	"io"
++	"os"
++	"path/filepath"
++	"sort"
++	"strings"
++)
++
++// §22: the x86_64 shared cache families an install deals with, each with a manifest of the same form:
++//
++//	A  Apple's family as RosettaOS ships it for this build: the input, untouched.
++//	B  the family the installer puts in the OS cryptex for the first start-up: A with the declared repairs (the
++//	   planners' edits, each with its offset, its bytes before and after and its reason) and every file but the two
++//	   lists signed again with 4 KiB pages (Apple signs RosettaOS's x86_64 cache with 16 KiB pages, which the x86_64
++//	   kernel does not register). Nothing else.
++//	C  the family made for this machine after its first start-up (GG: the rebuild with the graphics adapter).
++//
++// CheckDeclared proves B against A and the declared edits on every file of the family, subcaches and lists included.
++
++// ManifestFormat is the manifests' format.
++const ManifestFormat = "gg-cache-manifest/1"
++
++// Manifest is one family's description.
++type Manifest struct {
++	Format string         `json:"format"`
++	Kind   string         `json:"kind"` // A, B or C
++	Source string         `json:"source"`
++	UUID   string         `json:"cache_uuid"`
++	Images int            `json:"images"`
++	Names  string         `json:"images_sha256"` // of the main file's install names, in its order, one a line
++	Files  []ManifestFile `json:"files"`
++	Edits  []DeclaredEdit `json:"edits,omitempty"` // B: what was declared over A
++}
++
++// ManifestFile is one file of a family.
++type ManifestFile struct {
++	Name   string `json:"name"`
++	Size   int64  `json:"size"`
++	SHA256 string `json:"sha256"`
++	UUID   string `json:"uuid,omitempty"` // a cache file's header UUID; none for the lists
++	Pages  int    `json:"signature_page_shift,omitempty"`
++}
++
++// DeclaredEdit is one edit of B over A, as the manifest keeps it.
++type DeclaredEdit struct {
++	File   string `json:"file"`
++	Offset int64  `json:"offset"`
++	Length int    `json:"length"`
++	Before string `json:"before_sha256"`
++	After  string `json:"after_sha256"`
++	Reason string `json:"reason"`
++}
++
++// familyAll is every file of the family in DIR: the cache files, their lists (.map, .atlas) and symbols, sorted.
++func familyAll(dir string) ([]string, error) {
++	entries, err := os.ReadDir(dir)
++	if err != nil {
++		return nil, err
++	}
++	var names []string
++	for _, e := range entries {
++		if !strings.HasPrefix(e.Name(), Stem) {
++			continue
++		}
++		if !e.Type().IsRegular() {
++			return nil, fmt.Errorf("%s is not a plain file", e.Name())
++		}
++		names = append(names, e.Name())
++	}
++	if len(names) == 0 {
++		return nil, fmt.Errorf("%s holds no %s family", dir, Stem)
++	}
++	sort.Strings(names)
++	return names, nil
++}
++
++func isList(name string) bool {
++	ext := filepath.Ext(name)
++	return ext == ".map" || ext == ".atlas"
++}
++
++// ReadManifest describes the family in DIR as KIND (A, B, C) from SOURCE; PLAN, when B's, lists its edits.
++func ReadManifest(dir, kind, source string, plan *Plan) (*Manifest, error) {
++	names, err := familyAll(dir)
++	if err != nil {
++		return nil, err
++	}
++	m := &Manifest{Format: ManifestFormat, Kind: kind, Source: source}
++	for _, name := range names {
++		mf, head, err := describe(filepath.Join(dir, name), !isList(name))
++		if err != nil {
++			return nil, fmt.Errorf("%s: %w", name, err)
++		}
++		m.Files = append(m.Files, mf)
++		if name == Stem {
++			m.UUID = mf.UUID
++			if m.Images, m.Names, err = imageNames(filepath.Join(dir, name), head); err != nil {
++				return nil, fmt.Errorf("%s: %w", name, err)
++			}
++		}
++	}
++	if m.UUID == "" {
++		return nil, fmt.Errorf("%s has no main file %s", dir, Stem)
++	}
++	if plan != nil {
++		for _, name := range plan.Names() {
++			for _, e := range plan.Edits(name) {
++				b, a := sha256.Sum256(e.Before), sha256.Sum256(e.After)
++				m.Edits = append(m.Edits, DeclaredEdit{File: name, Offset: e.Offset, Length: len(e.After),
++					Before: hex.EncodeToString(b[:]), After: hex.EncodeToString(a[:]), Reason: e.Reason})
++			}
++		}
++	}
++	return m, nil
++}
++
++func describe(path string, cache bool) (ManifestFile, []byte, error) {
++	mf := ManifestFile{Name: filepath.Base(path)}
++	f, err := os.Open(path)
++	if err != nil {
++		return mf, nil, err
++	}
++	defer f.Close()
++	h := sha256.New()
++	n, err := io.Copy(h, f)
++	if err != nil {
++		return mf, nil, err
++	}
++	mf.Size, mf.SHA256 = n, hex.EncodeToString(h.Sum(nil))
++	if !cache {
++		return mf, nil, nil
++	}
++	head := make([]byte, signPage)
++	got, _ := f.ReadAt(head, 0)
++	head = head[:got]
++	if len(head) < 0x68 || !bytes.HasPrefix(head, []byte("dyld_v1")) {
++		return mf, nil, errors.New("not a shared cache file")
++	}
++	mf.UUID = strings.ToUpper(hex.EncodeToString(head[0x58:0x68]))
++	if d, err := signatureOf(f, head, n); err == nil {
++		mf.Pages = int(d.pageShift)
++	}
++	return mf, head, nil
++}
++
++func signatureOf(f *os.File, head []byte, size int64) (*directory, error) {
++	off, n := le.Uint64(head[0x28:]), le.Uint64(head[0x30:])
++	if off >= uint64(size) || n > uint64(size)-off {
++		return nil, errors.New("no signature")
++	}
++	blob := make([]byte, n)
++	if _, err := f.ReadAt(blob, int64(off)); err != nil {
++		return nil, err
++	}
++	return original(head, size, blob)
++}
++
++func imageNames(path string, head []byte) (int, string, error) {
++	data, err := os.ReadFile(path)
++	if err != nil {
++		return 0, "", err
++	}
++	_, names, err := imageTable(data)
++	if err != nil {
++		return 0, "", err
++	}
++	h := sha256.New()
++	for _, n := range names {
++		n, _, _ = bytes.Cut(n, []byte{0})
++		h.Write(n)
++		h.Write([]byte{'\n'})
++	}
++	return len(names), hex.EncodeToString(h.Sum(nil)), nil
++}
++
++// CheckDeclared is why the family in B is not the family in A with PLAN's edits and its cache files signed again with
++// 4 KiB pages, nil when it is. Every file of both is read: the same names; a list byte for byte; a cache file equal to
++// A's but for the edits (each with its bytes after) and its signature (the size field in the header and the
++// signature at its end), and that signature one with 4 KiB pages over B's own bytes.
++func CheckDeclared(a, b string, plan *Plan) error {
++	an, err := familyAll(a)
++	if err != nil {
++		return err
++	}
++	bn, err := familyAll(b)
++	if err != nil {
++		return err
++	}
++	if strings.Join(an, " ") != strings.Join(bn, " ") {
++		return fmt.Errorf("the families have other files: A %v, B %v", an, bn)
++	}
++	for _, name := range plan.Names() {
++		if isList(name) || !contains(an, name) {
++			return fmt.Errorf("an edit is declared for %s, which is not a cache file of the family", name)
++		}
++	}
++	for _, name := range an {
++		if err := checkFile(filepath.Join(a, name), filepath.Join(b, name), plan.Edits(name), !isList(name)); err != nil {
++			return fmt.Errorf("%s: %w", name, err)
++		}
++	}
++	return nil
++}
++
++func contains(list []string, s string) bool {
++	for _, v := range list {
++		if v == s {
++			return true
++		}
++	}
++	return false
++}
++
++func checkFile(apath, bpath string, edits []Edit, cache bool) error {
++	af, err := os.Open(apath)
++	if err != nil {
++		return err
++	}
++	defer af.Close()
++	bf, err := os.Open(bpath)
++	if err != nil {
++		return err
++	}
++	defer bf.Close()
++	ast, err := af.Stat()
++	if err != nil {
++		return err
++	}
++	bst, err := bf.Stat()
++	if err != nil {
++		return err
++	}
++	limit := ast.Size() // the bytes compared: all of a list; of a cache file, those before A's signature
++	var bhead []byte
++	var bd *directory
++	if cache {
++		ahead := make([]byte, signPage)
++		got, _ := af.ReadAt(ahead, 0)
++		ahead = ahead[:got]
++		if len(ahead) < 0x38 {
++			return errors.New("A's header is cut short")
++		}
++		limit = int64(le.Uint64(ahead[0x28:]))
++		bhead = make([]byte, signPage)
++		got, _ = bf.ReadAt(bhead, 0)
++		bhead = bhead[:got]
++		if len(bhead) < 0x38 {
++			return errors.New("B's header is cut short")
++		}
++		if bd, err = signatureOf(bf, bhead, bst.Size()); err != nil {
++			return fmt.Errorf("B's signature: %w", err)
++		}
++		if int64(bd.limit) != limit {
++			return fmt.Errorf("B's signature starts at %d, A's at %d: the bytes signed differ in length", bd.limit, limit)
++		}
++		if bd.pageShift != 12 {
++			return fmt.Errorf("B is signed with %d-byte pages, not 4 KiB", 1<<bd.pageShift)
++		}
++	} else if ast.Size() != bst.Size() {
++		return fmt.Errorf("a list of %d bytes in A, %d in B", ast.Size(), bst.Size())
++	}
++	// what may differ, and the bytes B must have there
++	type allowed struct {
++		from, to int64
++		want     []byte
++	}
++	var spans []allowed
++	for _, e := range edits {
++		if e.Offset < 0 || e.Offset+int64(len(e.After)) > limit || len(e.Before) != len(e.After) {
++			return fmt.Errorf("the edit at %d is outside the signed bytes", e.Offset)
++		}
++		spans = append(spans, allowed{e.Offset, e.Offset + int64(len(e.After)), e.After})
++	}
++	if cache {
++		spans = append(spans, allowed{0x30, 0x38, nil}) // codeSignatureSize, written by the new signature
++	}
++	sort.Slice(spans, func(i, j int) bool { return spans[i].from < spans[j].from })
++	ok := func(at int64, bb byte) bool {
++		i := sort.Search(len(spans), func(i int) bool { return spans[i].to > at })
++		if i == len(spans) || spans[i].from > at {
++			return false
++		}
++		return spans[i].want == nil || spans[i].want[at-spans[i].from] == bb
++	}
++	const chunk = 1 << 22
++	abuf, bbuf := make([]byte, chunk), make([]byte, chunk)
++	pageSum := sha256.New()
++	var hashes []byte
++	if cache {
++		off, size := le.Uint64(bhead[0x28:]), le.Uint64(bhead[0x30:])
++		blob := make([]byte, size)
++		if _, err := bf.ReadAt(blob, int64(off)); err != nil {
++			return err
++		}
++		if hashes, err = pageHashes(blob, bd); err != nil {
++			return err
++		}
++	}
++	for at := int64(0); at < limit; at += chunk {
++		n := int(min(chunk, limit-at))
++		if _, err := io.ReadFull(io.NewSectionReader(af, at, int64(n)), abuf[:n]); err != nil {
++			return err
++		}
++		if _, err := io.ReadFull(io.NewSectionReader(bf, at, int64(n)), bbuf[:n]); err != nil {
++			return fmt.Errorf("B is shorter than A: %w", err)
++		}
++		if !bytes.Equal(abuf[:n], bbuf[:n]) {
++			for k := range n {
++				if abuf[k] != bbuf[k] && !ok(at+int64(k), bbuf[k]) {
++					return fmt.Errorf("byte %d differs from A and no declared repair writes it", at+int64(k))
++				}
++			}
++		}
++		for _, e := range spans { // a declared edit's bytes are B's even where A had them already
++			if e.want == nil || e.to <= at || e.from >= at+int64(n) {
++				continue
++			}
++			for p := max(e.from, at); p < min(e.to, at+int64(n)); p++ {
++				if bbuf[p-at] != e.want[p-e.from] {
++					return fmt.Errorf("the declared repair at %d is not what B holds", e.from)
++				}
++			}
++		}
++		if cache {
++			for k := 0; k < n; k += signPage {
++				pageSum.Reset()
++				pageSum.Write(bbuf[k:min(k+signPage, n)])
++				page := (at + int64(k)) / signPage
++				if !bytes.Equal(pageSum.Sum(nil), hashes[page*32:page*32+32]) {
++					return fmt.Errorf("B's signature does not match its page %d", page)
++				}
++			}
++		}
++	}
++	return nil
++}
++
++// pageHashes are the page hashes of the CodeDirectory in the signature BLOB that D describes.
++func pageHashes(blob []byte, d *directory) ([]byte, error) {
++	count := uint64(be.Uint32(blob[8:]))
++	for k := range count {
++		kind, o := be.Uint32(blob[12+8*k:]), uint64(be.Uint32(blob[16+8*k:]))
++		if kind != 0 {
++			continue
++		}
++		cd := blob[o:]
++		hashOff, pages := uint64(be.Uint32(cd[16:])), uint64(be.Uint32(cd[28:]))
++		if pages != (d.limit+signPage-1)/signPage || hashOff+pages*32 > uint64(len(cd)) {
++			return nil, errors.New("B's CodeDirectory does not cover its bytes page by page")
++		}
++		return cd[hashOff : hashOff+pages*32], nil
++	}
++	return nil, errors.New("B has no CodeDirectory")
++}
+diff --git a/producers/cryptex/seal/cachefix/manifest_test.go b/producers/cryptex/seal/cachefix/manifest_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..64295c9250f3b4de67bf3e0e1a2a8b1b97be9b75
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/manifest_test.go
+@@ -0,0 +1,155 @@
++package cachefix
++
++import (
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++)
++
++// appleFile writes a cache file as RosettaOS ships one: a header with its UUID and one image (the main file), SIZE
++// bytes of content and a signature with 16 KiB pages at the end.
++func appleFile(t *testing.T, path string, uuid byte, size int, main bool) {
++	t.Helper()
++	data := make([]byte, size)
++	copy(data, "dyld_v1  x86_64\x00")
++	for i := range 16 {
++		data[0x58+i] = uuid
++	}
++	for i := 0x400; i < size; i++ {
++		data[i] = byte(i * 7)
++	}
++	if main {
++		le.PutUint32(data[448:], 0x200) // one image row at 0x200, its name at 0x300
++		le.PutUint32(data[452:], 1)
++		le.PutUint32(data[0x200+24:], 0x300)
++		copy(data[0x300:], "/usr/lib/libSystem.B.dylib\x00")
++	}
++	ident := []byte("com.apple.dyld.cache.x86_64\x00")
++	cd := make([]byte, 88+len(ident))
++	for i, v := range []uint32{0xFADE0C02, uint32(len(cd)), 0x20400, 0, 88 + uint32(len(ident)), 88, 2, 0, uint32(size)} {
++		be.PutUint32(cd[4*i:], v)
++	}
++	cd[36], cd[37], cd[38], cd[39] = 32, 2, 0, 14
++	copy(cd[88:], ident)
++	blob := make([]byte, 20+len(cd))
++	for i, v := range []uint32{0xFADE0CC0, uint32(len(blob)), 1, 0, 20} {
++		be.PutUint32(blob[4*i:], v)
++	}
++	copy(blob[20:], cd)
++	le.PutUint64(data[0x28:], uint64(size))
++	le.PutUint64(data[0x30:], uint64(len(blob)))
++	if err := os.WriteFile(path, append(data, blob...), 0o644); err != nil {
++		t.Fatal(err)
++	}
++}
++
++func copyTree(t *testing.T, from, to string) {
++	t.Helper()
++	entries, _ := os.ReadDir(from)
++	for _, e := range entries {
++		b, err := os.ReadFile(filepath.Join(from, e.Name()))
++		if err != nil {
++			t.Fatal(err)
++		}
++		if err := os.WriteFile(filepath.Join(to, e.Name()), b, 0o644); err != nil {
++			t.Fatal(err)
++		}
++	}
++}
++
++// §22: B is A with the declared repairs and 4 KiB signatures, on every file, and nothing else.
++func TestTheInstallersCacheIsApplesWithTheDeclaredRepairsOnly(t *testing.T) {
++	a := t.TempDir()
++	appleFile(t, filepath.Join(a, Stem), 0xA1, 64<<10, true)
++	appleFile(t, filepath.Join(a, Stem+".01"), 0xA2, 48<<10, false)
++	if err := os.WriteFile(filepath.Join(a, Stem+".map"), []byte("map of the family\n"), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	read := func(name string, off, n int) []byte {
++		b, _ := os.ReadFile(filepath.Join(a, name))
++		return append([]byte{}, b[off:off+n]...)
++	}
++	plan := &Plan{}
++	plan.Add(Stem+".01", Edit{Offset: 0x2345, Before: read(Stem+".01", 0x2345, 4), After: []byte{0x90, 0x90, 0x90, 0x90}, Reason: "a repair"})
++	plan.Add(Stem)
++	// B as the seal step makes it
++	makeB := func() string {
++		b := t.TempDir()
++		copyTree(t, a, b)
++		for _, name := range []string{Stem, Stem + ".01"} {
++			if plan.Has(name) {
++				if err := Apply(filepath.Join(b, name), plan.Edits(name)); err != nil {
++					t.Fatal(err)
++				}
++			}
++			if _, err := Resign(filepath.Join(b, name), len(plan.Edits(name)) > 0); err != nil {
++				t.Fatal(err)
++			}
++		}
++		return b
++	}
++	b := makeB()
++	if err := CheckDeclared(a, b, plan); err != nil {
++		t.Fatalf("B as the seal step makes it: %v", err)
++	}
++	ma, err := ReadManifest(a, "A", "RosettaOS test", nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	mb, err := ReadManifest(b, "B", "installer test", plan)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if ma.UUID != strings.Repeat("A1", 16) || ma.Images != 1 || ma.Names != mb.Names || len(ma.Files) != 3 || len(mb.Edits) != 1 ||
++		ma.Files[0].Pages != 14 || mb.Files[0].Pages != 12 || ma.Files[2].SHA256 != mb.Files[2].SHA256 {
++		t.Fatalf("manifests: %+v\n%+v", ma, mb)
++	}
++	tamper := func(name string, off int, v byte) string {
++		b := makeB()
++		data, _ := os.ReadFile(filepath.Join(b, name))
++		data[off] = v
++		os.WriteFile(filepath.Join(b, name), data, 0o644)
++		return b
++	}
++	for what, c := range map[string]struct {
++		b    string
++		plan *Plan
++		want string
++	}{
++		"an undeclared byte":   {tamper(Stem, 0x1000, 0xCC), plan, "no declared repair writes it"},
++		"a byte of a subcache": {tamper(Stem+".01", 0x5000, 0xCC), plan, "no declared repair writes it"},
++		"a list changed":       {tamper(Stem+".map", 2, 'X'), plan, "no declared repair writes it"},
++		"a repair not made": {func() string {
++			b := t.TempDir()
++			copyTree(t, a, b)
++			Resign(filepath.Join(b, Stem), false)
++			Resign(filepath.Join(b, Stem+".01"), false)
++			return b
++		}(), plan, "not what B holds"},
++		"a repair made, not declared": {b, &Plan{}, "no declared repair writes it"},
++		"16 KiB pages left": {func() string {
++			b := t.TempDir()
++			copyTree(t, a, b)
++			Apply(filepath.Join(b, Stem+".01"), plan.Edits(Stem+".01"))
++			return b
++		}(), plan, "16384-byte pages"},
++	} {
++		if err := CheckDeclared(a, c.b, c.plan); err == nil || !strings.Contains(err.Error(), c.want) {
++			t.Errorf("%s: %v, want %q", what, err, c.want)
++		}
++	}
++	// a stale signature: B's bytes changed after it was signed, where a repair is declared
++	stale := makeB()
++	data, _ := os.ReadFile(filepath.Join(stale, Stem+".01"))
++	data[0x2345] = 0x91
++	os.WriteFile(filepath.Join(stale, Stem+".01"), data, 0o644)
++	if err := CheckDeclared(a, stale, plan); err == nil {
++		t.Error("a stale signature passed")
++	}
++	extra := makeB()
++	os.WriteFile(filepath.Join(extra, Stem+".02"), []byte("x"), 0o644)
++	if err := CheckDeclared(a, extra, plan); err == nil || !strings.Contains(err.Error(), "other files") {
++		t.Errorf("an extra file: %v", err)
++	}
++}
+diff --git a/producers/cryptex/seal/cachefix/spotlight.go b/producers/cryptex/seal/cachefix/spotlight.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..e23c3dd562ffba2dcbfc1faf3469e39ec353fe69
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/spotlight.go
+@@ -0,0 +1,193 @@
++package cachefix
++
++import (
++	"encoding/binary"
++	"errors"
++	"fmt"
++)
++
++// Spotlight: macOS 27's x86_64 CoreSpotlight has the ivar _compiledRankingFactsConfiguration of CSSearchQueryContext
++// but not its getter, which only the arm64e slice has. SpotlightDaemon sends -compiledRankingFactsConfiguration to the
++// query context for every CoreSpotlight query, so corespotlightd and managedcorespotlightd die of an unrecognized
++// selector on the first search (MBP91 GG-ISS-046 A). The one send becomes a read of that ivar, nil context allowed,
++// which is what the arm64e getter returns: the same repair as MBP91's Cryptex S5 (GG-HAO-X86-OBJC-GAP in the cache),
++// so the two daemons stay Apple's. Everything is found by what it is: the selector by name through the cache, the ivar
++// offset from CoreSpotlight's own ivar list of that class. No address or offset of one build is stored.
++const (
++	spotlightDaemon  = "/System/Library/PrivateFrameworks/SpotlightDaemon.framework/Versions/A/SpotlightDaemon"
++	coreSpotlight    = "/System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight"
++	spotlightSel     = "compiledRankingFactsConfiguration"
++	spotlightClass   = "CSSearchQueryContext"
++	spotlightIvar    = "_compiledRankingFactsConfiguration"
++	spotlightReason  = "SpotlightDaemon reads CSSearchQueryContext's ranking facts ivar (nil allowed) instead of sending the getter x86_64 CoreSpotlight lacks"
++	spotlightSelRef  = 3  // RIP-relative field of mov rsi,[selref]
++	spotlightCtx     = 10 // the rbp displacement of mov rdi,[rbp+d]
++	spotlightStore   = 20 // the rbx displacement of mov [rbx+s],rax
++	spotlightSiteLen = 24
++)
++
++var (
++	// mov rsi,[rip+selref]; mov rdi,[rbp+d]; call r15 (objc_msgSend); mov [rbx+s],rax
++	spotlightSend = mustShape("488b35 ?? ?? ?? ?? 488bbd ?? ?? ?? ?? 41ffd7 488983 ?? ?? ?? ??")
++	// mov rcx,[rbp+d]; jrcxz +7; mov rcx,[rcx+ivar]; nop; mov [rbx+s],rcx
++	spotlightRead = mustShape("488b8d ?? ?? ?? ?? e307 488b89 ?? ?? ?? ?? 90 48898b ?? ?? ?? ??")
++)
++
++// spotlightAfter is the read that replaces the send BEFORE, for an ivar at OFFSET.
++func spotlightAfter(before []byte, offset uint32) []byte {
++	b := make([]byte, 0, spotlightSiteLen)
++	b = append(b, 0x48, 0x8b, 0x8d)
++	b = append(b, before[spotlightCtx:spotlightCtx+4]...)
++	b = append(b, 0xe3, 0x07, 0x48, 0x8b, 0x89)
++	b = binary.LittleEndian.AppendUint32(b, offset)
++	b = append(b, 0x90, 0x48, 0x89, 0x8b)
++	return append(b, before[spotlightStore:spotlightStore+4]...)
++}
++
++// SpotlightRanking plans the read of the ranking facts ivar in place of the getter's one send in SpotlightDaemon; an
++// empty plan when the cache has the repair already. Anything but exactly one send of the known form, to that selector,
++// stops the build.
++func (x *X86) SpotlightRanking() (*Plan, error) {
++	offset, err := x.spotlightIvarOffset()
++	if err != nil {
++		return nil, err
++	}
++	return x.plan(spotlightDaemon, func(base uint64) ([]site, error) {
++		_, sections, uuid, err := x.layout(base)
++		if err != nil {
++			return nil, err
++		}
++		if uuid == nil {
++			return nil, errors.New("MISSING/unsupported: SpotlightDaemon UUID, __TEXT or __text layout")
++		}
++		text := sections["__text"]
++		code, err := x.read(text[0], text[1])
++		if err != nil {
++			return nil, err
++		}
++		var sends []site
++		for _, at := range spotlightSend.matches(code, nil) {
++			address := text[0] + uint64(at)
++			if ok, _ := x.cstringAt(ripTarget(code[at:], address, spotlightSelRef), spotlightSel); ok {
++				before := code[at : at+spotlightSiteLen]
++				sends = append(sends, site{address, before, spotlightAfter(before, offset), spotlightReason})
++			}
++		}
++		var reads int
++		for _, at := range spotlightRead.matches(code, nil) {
++			if binary.LittleEndian.Uint32(code[at+12:]) == offset {
++				reads++
++			}
++		}
++		switch {
++		case len(sends) == 0 && reads == 1:
++			return nil, nil
++		case len(sends) != 1 || reads != 0:
++			return nil, fmt.Errorf("MISSING/unsupported: SpotlightDaemon %X: expected one -%s send, found %d (%d repaired)", uuid, spotlightSel, len(sends), reads)
++		}
++		return sends, nil
++	})
++}
++
++// spotlightIvarOffset is the value of the offset variable of CSSearchQueryContext's _compiledRankingFactsConfiguration
++// in x86_64 CoreSpotlight: the one ivar list entry by that name whose list belongs to the class_ro of that class.
++func (x *X86) spotlightIvarOffset() (uint32, error) {
++	base, err := x.image(coreSpotlight)
++	if err != nil {
++		return 0, err
++	}
++	sections, err := x.allSections(base)
++	if err != nil {
++		return 0, err
++	}
++	c, ok := sections["__DATA_CONST/__objc_const"]
++	if !ok {
++		return 0, errors.New("MISSING/unsupported: CoreSpotlight __DATA_CONST,__objc_const")
++	}
++	data, err := x.read(c[0], c[1])
++	if err != nil {
++		return 0, err
++	}
++	type hit struct{ list, offsetVar uint64 }
++	var hits []hit
++	for i := uint64(0); i+8 <= c[1]; i += 8 {
++		entsize, count := binary.LittleEndian.Uint32(data[i:]), uint64(binary.LittleEndian.Uint32(data[i+4:]))
++		if entsize != 32 || count == 0 || count >= 400 || i+8+32*count > c[1] {
++			continue
++		}
++		for k := range count {
++			entry := c[0] + i + 8 + 32*k
++			name, err := x.pointer(entry + 8)
++			if err != nil || name == 0 {
++				continue
++			}
++			if b, err := x.read(name, uint64(len(spotlightIvar)+1)); err == nil && string(b) == spotlightIvar+"\x00" {
++				if off, err := x.pointer(entry); err == nil && off != 0 {
++					hits = append(hits, hit{c[0] + i, off})
++				}
++			}
++		}
++	}
++	var found []uint64
++	for _, h := range hits {
++		for i := uint64(0); i+56 <= c[1]; i += 8 {
++			if ivars, err := x.pointer(c[0] + i + 48); err != nil || ivars != h.list {
++				continue
++			}
++			if ok, _ := x.cstringAt(c[0]+i+24, spotlightClass); ok {
++				found = append(found, h.offsetVar)
++			}
++		}
++	}
++	if len(found) != 1 {
++		return 0, fmt.Errorf("MISSING/unsupported: CoreSpotlight %s.%s: expected one ivar, found %d", spotlightClass, spotlightIvar, len(found))
++	}
++	b, err := x.read(found[0], 4)
++	if err != nil {
++		return 0, err
++	}
++	v := binary.LittleEndian.Uint32(b)
++	if v == 0 || v >= 0x80000000 {
++		return 0, fmt.Errorf("MISSING/unsupported: CoreSpotlight %s ivar offset %#x", spotlightIvar, v)
++	}
++	return v, nil
++}
++
++// allSections is every section of the image at BASE, by "segment/section".
++func (x *X86) allSections(base uint64) (map[string][2]uint64, error) {
++	header, err := x.read(base, 32)
++	if err != nil {
++		return nil, err
++	}
++	if binary.LittleEndian.Uint32(header) != 0xfeedfacf || binary.LittleEndian.Uint32(header[4:]) != 0x1000007 {
++		return nil, errors.New("MISSING/unsupported: native x86_64 Mach-O")
++	}
++	count, size := binary.LittleEndian.Uint32(header[16:]), uint64(binary.LittleEndian.Uint32(header[20:]))
++	commands, err := x.read(base+32, size)
++	if err != nil {
++		return nil, err
++	}
++	out := map[string][2]uint64{}
++	at := uint64(0)
++	for range count {
++		if at+8 > size {
++			return nil, errors.New("MISSING/unsupported: truncated load commands")
++		}
++		command, length := binary.LittleEndian.Uint32(commands[at:]), uint64(binary.LittleEndian.Uint32(commands[at+4:]))
++		if length < 8 || at+length > size {
++			return nil, errors.New("MISSING/unsupported: invalid load command")
++		}
++		if command == 0x19 && length >= 72 {
++			segment := name16(commands[at+8 : at+24])
++			for i := range uint64(binary.LittleEndian.Uint32(commands[at+64:])) {
++				row := at + 72 + i*80
++				if row+80 > at+length {
++					return nil, errors.New("MISSING/unsupported: invalid section table")
++				}
++				out[segment+"/"+name16(commands[row:row+16])] = [2]uint64{binary.LittleEndian.Uint64(commands[row+32:]), binary.LittleEndian.Uint64(commands[row+40:])}
++			}
++		}
++		at += length
++	}
++	return out, nil
++}
+diff --git a/producers/cryptex/seal/cachefix/spotlight_test.go b/producers/cryptex/seal/cachefix/spotlight_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..befa9452954a09f8fdd7faf0b2d4233b798aee44
+--- /dev/null
++++ b/producers/cryptex/seal/cachefix/spotlight_test.go
+@@ -0,0 +1,55 @@
++package cachefix
++
++import (
++	"bytes"
++	"encoding/hex"
++	"os"
++	"testing"
++)
++
++// TestSpotlightRealFamily plans the Spotlight repair on Apple's own x86_64 family (read only). It needs, and is skipped
++// without, HAO_CACHEFIX_SPOTLIGHT: a folder with an untouched x86_64 family. On 26C62 the one site is
++// dyld_shared_cache_x86_64.02 at 0x7fb3a2 with the ivar at 0x230, as MBP91's S5 locator found by its own route.
++func TestSpotlightRealFamily(t *testing.T) {
++	dir := os.Getenv("HAO_CACHEFIX_SPOTLIGHT")
++	if dir == "" {
++		t.Skip("no real cache family")
++	}
++	x, err := OpenX86(dir)
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer x.Close()
++	p, err := x.SpotlightRanking()
++	if err != nil {
++		t.Fatal(err)
++	}
++	for _, name := range p.Names() {
++		for _, e := range p.Edits(name) {
++			t.Logf("%s %#x %x -> %x", name, e.Offset, e.Before, e.After)
++		}
++	}
++	if want := os.Getenv("HAO_CACHEFIX_SPOTLIGHT_WANT"); want != "" {
++		// FILE:OFFSET:AFTER
++		var got string
++		for _, name := range p.Names() {
++			for _, e := range p.Edits(name) {
++				got = name + ":" + hex.EncodeToString([]byte{byte(e.Offset >> 24), byte(e.Offset >> 16), byte(e.Offset >> 8), byte(e.Offset)}) + ":" + hex.EncodeToString(e.After)
++			}
++		}
++		if got != want {
++			t.Fatalf("got %s, want %s", got, want)
++		}
++	}
++}
++
++func TestSpotlightAfter(t *testing.T) {
++	before, _ := hex.DecodeString("488b353f17a03f488bbdb8feffff41ffd748898370010000")
++	want, _ := hex.DecodeString("488b8db8feffffe307488b89300200009048898b70010000")
++	if got := spotlightAfter(before, 0x230); !bytes.Equal(got, want) {
++		t.Fatalf("%x", got)
++	}
++	if spotlightRead.matches(want, nil) == nil || spotlightSend.matches(before, nil) == nil {
++		t.Fatal("shapes do not match their own forms")
++	}
++}

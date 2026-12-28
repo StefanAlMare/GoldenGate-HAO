@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1-public-evidence-index",
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-28",
   "status": "RESEARCH_CATALOG_NOT_INSTALLER",
   "policy": "GG-ARCH-2.3/E0/§12",
   "models": [
@@ -568,6 +568,56 @@
           "Physical camera/AirDrop/dynamic Weather/USB 1.1 qualification"
         ]
       }
+    },
+    {
+      "id": "GG-PC-ASUS-Z77-3770K-RX580",
+      "kind": "hackintosh",
+      "file": "hackintosh/ASUS-Z77-i7-3770K-RX580.json",
+      "name": "ASUS P8Z77-V / Core i7-3770K / RX 580",
+      "author": "StefanAlMare / Golden Gate",
+      "hardware": {
+        "board": "ASUS P8Z77-V, Intel Z77, LPC 8086:1e44, subsystem 1043:84ca. No DMAR table or usable VT-d.",
+        "cpu": "Intel Core i7-3770K / Ivy Bridge; AVX and F16C, no AVX2",
+        "ram": "16 GB DDR3",
+        "graphics": [
+          "AMD Radeon RX 580 8 GB / Polaris, 1002:67df rev e7"
+        ],
+        "display_topology": "Single discrete GPU, DisplayPort",
+        "wifi": "Broadcom BCM4360, 14e4:43a0; SimpleBCM 1.2.2",
+        "bluetooth": "Broadcom BCM20702, USB",
+        "audio": "Intel HD Audio 8086:1e20, subsystem 1043:84fb; SimpleHDA 1.0.3; codec not recorded",
+        "ethernet": "Intel 82579V, 8086:1503",
+        "usb": "EHCI 8086:1e26 and 8086:1e2d, xHCI 8086:1e31",
+        "camera": "none",
+        "base_clock_ghz": 3.5,
+        "display": "Dell S2721HGF, DisplayPort, 1920×1080 at 144 Hz",
+        "storage": "External USB SSD 256 GB for Golden Gate. Samsung NVMe 144d:a808 and SATA AHCI 8086:1e02 also present.",
+        "boot": "OpenCore, reported SMBIOS iMacPro1,1",
+        "gpu_subsystem": "1da2:e387",
+        "hdmi_audio": "1002:aaf0",
+        "wifi_subsystem": "106b:0117"
+      },
+      "evidence_status": "PHYSICAL_USE_CONFIRMED_EXPERIMENTAL",
+      "admission": "DOCUMENTED_TEST_AND_RIGHTS_REVIEWED",
+      "source": "../../ivy-bridge-rx580/README.md",
+      "sources": [
+        "../../ivy-bridge-rx580/EVIDENCE.json",
+        "../../ivy-bridge-rx580/REGISTRY-DELTA.json",
+        "../../ivy-bridge-rx580/VERIFICATION.json",
+        "../../ivy-bridge-rx580/EFI/README.md"
+      ],
+      "build": "26C62 / macOS 27.3 / Darwin 27.3.0",
+      "tested": "2026-12-26 to 2026-12-28",
+      "evidence_en": "Owner-confirmed desktop, Metal graphics, USB 2, Wi-Fi, Bluetooth, browsers, Messages, FaceTime sign-in, Apple Watch unlock, sleep and wake. Xcode, SwiftPM and MacPorts by report.",
+      "evidence_ro": "Confirmate de proprietar: desktop, grafică Metal, USB 2, Wi-Fi, Bluetooth, browsere, Messages, conectarea la FaceTime, deblocarea cu Apple Watch, somn și trezire. Xcode, SwiftPM și MacPorts prin raport.",
+      "limits_en": "No camera or FaceTime video, cold automount, standalone arm64 launch through HaoExec, upgrade or cross-build test. Folder permissions unmeasured on this PC. Installed mounting adapter withdrawn. Security protections reduced.",
+      "limits_ro": "Fără probă de cameră, apel video FaceTime, montare automată la rece, lansare a unei aplicații exclusiv arm64 prin HaoExec, upgrade ori alt build. Permisiunile nu au fost măsurate pe acest PC. Adaptorul de montare instalat este retras. Protecții reduse.",
+      "rights_en": "HAO MIT; IntelCommpage APSL 2.0; no Apple files, no private EFI.",
+      "rights_ro": "HAO MIT; IntelCommpage APSL 2.0; fără fișiere Apple, fără EFI privat.",
+      "deployable": false,
+      "automatic_activation": false,
+      "selection": "Inventory and evidence only. Resolve actual hardware, ABI, provider and provenance before selection.",
+      "board_model_source": "Model confirmed by the owner on 2026-12-28. PCI subsystem identifiers alone do not establish the model."
     }
   ],
   "components": [

@@ -688,7 +688,7 @@
       "preparation_manifest": "tools/upstream/SOURCES.json"
     }
   ],
-  "current_checkpoint": "2026-12-23",
+  "current_checkpoint": "2026-12-28",
   "publication_addenda": {
     "r6e": {
       "source": "../build-e/r6e-source/README.md",
@@ -939,6 +939,23 @@
         "Physical USB, Mac installation, upgrade, OTA and rollback qualification"
       ],
       "restore": "../installer/e3-source/BUILD.md"
+    },
+    "pc_asus": {
+      "as_of": "2026-12-28",
+      "platform": "ASUS P8Z77-V / Core i7-3770K / RX 580",
+      "build": "26C62",
+      "status": "OWNER_CONFIRMED_PHYSICAL_USB_DESKTOP_AFTER_REPAIRS",
+      "reference": "../ivy-bridge-rx580/REGISTRY-DELTA.json",
+      "evidence": "../ivy-bridge-rx580/EVIDENCE.json",
+      "rebuild": "../ivy-bridge-rx580/VERIFICATION.json",
+      "active_repairs": 6,
+      "automatic_activation": false,
+      "deployable": false,
+      "scope": "One owner-operated PC, fresh installation to an external SSD with manual work. Private installer excluded. No release or upgrade approval.",
+      "complete": false,
+      "source": "Two reconstructed Git trees. SHA-256 matches for six executable files. Mounting adapter withdrawn.",
+      "build_guide": "../ivy-bridge-rx580/BUILD.md",
+      "manifest": "../ivy-bridge-rx580/SHA256SUMS"
     }
   },
   "mbp91_archive_reconciliation": {

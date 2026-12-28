@@ -1,5 +1,11 @@
 # Golden Gate — documentație tehnică
 
+**26–28 decembrie 2026 · [Prima instalare fizică de pe USB pe ASUS P8Z77-V](ivy-bridge-rx580/README.ro.md)**
+
+Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. Instalatorul folosit este privat. Instalarea fără intervenții, recuperarea și upgrade-ul rămân necalificate.
+
+[Șase reparații](ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](ivy-bridge-rx580/EVIDENCE.json)
+
 [Installer E2 · De la USB virtual la desktop](installer/e2-source/STATUS.ro.md) · [Compilare, testare și revenire](installer/e2-source/BUILD.ro.md) · [Cronologie](installer/CHRONOLOGY.ro.md) · [Dovezi](installer/e2-source/EVIDENCE.json)
 
 Exclusiv VM. Au fost necesare OpenCore separat și o repornire. Eliberarea dispozitivelor a eșuat la două verificări simulate de siguranță.

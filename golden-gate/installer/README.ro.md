@@ -1,5 +1,11 @@
 # Installer universal Intel — direcția proiectului
 
+**26–28 decembrie 2026 · [Prima instalare fizică de pe USB pe ASUS P8Z77-V](../ivy-bridge-rx580/README.ro.md)**
+
+Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. Instalatorul folosit este privat. Instalarea fără intervenții, recuperarea și upgrade-ul rămân necalificate.
+
+[Șase reparații](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
+
 [Installer E3 · macOS 27.3 în VM](e3-source/STATUS.ro.md) · [Construirea sursei E3](e3-source/BUILD.ro.md)
 
 [Installer E2 · De la USB virtual la desktop](e2-source/STATUS.ro.md) · [Compilare, testare și revenire](e2-source/BUILD.ro.md) · [Cronologie](CHRONOLOGY.ro.md) · [Dovezi](e2-source/EVIDENCE.json)
@@ -23,7 +29,7 @@ Obiectivul este **un singur ciclu de instalare, actualizare și reparare bazat p
 |---|---|---|
 | Detectare hardware | Identifică instrucțiunile CPU, topologia GPU, stocarea, rețeaua și driverele; selectează intrările autorizate compatibile | Catalog și dovezi; calificare generală deschisă |
 | Rețete comune | Ordine deterministă a dependențelor și motor HAO reutilizabil, cu profiluri EFI autorizate separat | Reparații R4 delimitate fizic; inventarul nu este instalabil |
-| USB bootabil | Recuperare Intel independentă, asamblare directă offline pe disc sau grup de volume APFS | E2 a ajuns la desktop pe un disc virtual întreg gol. Containerele partajate și USB-ul fizic rămân deschise. |
+| USB bootabil | Recuperare Intel independentă, asamblare directă offline pe disc sau grup de volume APFS | E2 și E3 documentează probe în VM. [O instalare fizică de pe USB](../ivy-bridge-rx580/README.ro.md) a ajuns la desktop cu intervenții manuale. Containerele partajate și publicarea unei versiuni generale rămân deschise. |
 | Coexistență Tahoe | Grup System/Data Golden Gate separat în containerul autorizat existent; protejează Tahoe și auxiliarele comune | Necalificată fizic |
 | Verificare și recuperare | Validare înaintea primei porniri normale; păstrează System/Data/Preboot recuperabile și recuperare independentă | Referințe R4 delimitate; recuperare integrală deschisă |
 | Actualizare HAO | Descoperă versiunile reale, reconciliază rețetele și dependențele; regenerează doar artefactele afectate | Actualizare runtime R3 delimitată; recuperare completă deschisă |

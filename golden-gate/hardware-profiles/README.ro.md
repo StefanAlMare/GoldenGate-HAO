@@ -58,6 +58,14 @@ LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii no
 
 ## Hackintosh
 
+### [ASUS P8Z77-V / Core i7-3770K / RX 580 8 GB](../ivy-bridge-rx580/README.ro.md)
+
+**StefanAlMare / Golden Gate** · `PHYSICAL_USE_CONFIRMED_EXPERIMENTAL` · 26C62
+
+Ivy Bridge fără AVX2, 16 GB DDR3, Polaris, DisplayPort la 144 Hz, Broadcom BCM4360. Instalare de pe USB pe SSD extern de 256 GB. Grafică Metal, USB 2, reconectare automată la Wi-Fi, deblocare cu Apple Watch după trezire. Fără activare automată.
+
+[Configurație](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Șase reparații](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
+
 ### [ASUS P5Q / Q9300 / GTX 780 Ti](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.ro.md)
 
 **StefanAlMare / Golden Gate** · `PHYSICAL_BOOT_CONFIRMED_EXPERIMENTAL` · 26B131

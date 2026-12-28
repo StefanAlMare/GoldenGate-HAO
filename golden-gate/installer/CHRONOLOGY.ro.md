@@ -13,3 +13,6 @@
 | 21 | Cele 37 de reparații MBP91 au fost portate pe un runtime mai nou. Imaginea macOS 27.3 a eșuat de cinci ori și a trecut la rularea 6. |
 | 22 | Alpha.915 a trecut testul de versiune. Instalarea run-15 s-a terminat după ce o bibliotecă lipsă a fost pusă manual. |
 | 23 | [27.3 a ajuns pe desktop într-un VM](e3-source/STATUS.ro.md), cu reparații de probă și o repornire manuală. Sursa curată nu a fost tăiată și nici confirmată. |
+| 26 | [ASUS P8Z77-V](../ivy-bridge-rx580/README.ro.md) · Prima instalare fizică de pe USB cu acest instalator al proiectului. OpenCore, Setup Assistant și desktop pe un SSD extern separat. USB 2 și reconectarea automată la Wi-Fi confirmate. |
+| 27 | [Reparații RX 580 și HAO](../ivy-bridge-rx580/REPAIRS.ro.md) · Pâlpâirea a dispărut. Harta vântului din Vremea, browserele, Messages, conectarea la FaceTime, uneltele de dezvoltare și deblocarea cu ceasul au fost verificate. |
+| 28 | [Somn, trezire și deblocare cu Apple Watch](../ivy-bridge-rx580/EVIDENCE.json) cu extensiile actuale. [Șase recompilări identice](../ivy-bridge-rx580/VERIFICATION.json). Instalatorul folosit pe PC rămâne privat. Upgrade-urile rămân netestate. |

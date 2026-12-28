@@ -13,3 +13,6 @@
 | 21 | The 37 MBP91 repairs were ported to a newer runtime. The macOS 27.3 image failed five times and passed on run 6. |
 | 22 | Alpha.915 passed its release test. Install run-15 finished after a missing library was supplied by hand. |
 | 23 | [27.3 reached the desktop in a VM](e3-source/STATUS.md) with trial repairs and a manual restart. The clean source has not been cut or confirmed. |
+| 26 | [ASUS P8Z77-V](../ivy-bridge-rx580/README.md) · First physical USB installation with this project installer. OpenCore, Setup Assistant and the desktop on a separate external SSD. USB 2 and automatic Wi-Fi reconnection confirmed. |
+| 27 | [RX 580 and HAO repairs](../ivy-bridge-rx580/REPAIRS.md) · Flicker gone. Weather wind map, browsers, Messages, FaceTime sign-in, development tools and Watch unlock checked. |
+| 28 | [Sleep, wake and Watch unlock](../ivy-bridge-rx580/EVIDENCE.json) with the current extensions. [Six matching rebuilds](../ivy-bridge-rx580/VERIFICATION.json). The physical installer remains private. Upgrades remain untested. |

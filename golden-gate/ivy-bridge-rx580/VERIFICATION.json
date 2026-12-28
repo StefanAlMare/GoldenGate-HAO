@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "GG-PC-ASUS-REBUILD-R1",
+  "date": "2026-12-28",
+  "scope": "Offline rebuild on a separate Intel Mac. No deployment, no boot and no physical ASUS retest.",
+  "host": {
+    "arch": "darwin/amd64",
+    "go": "1.27.4",
+    "python": "3.14.11",
+    "xcode": "26.6 (17F113)"
+  },
+  "upstreams": [
+    {
+      "name": "hao",
+      "changed_paths": 91,
+      "base": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+      "patches": [
+        "sources/01-kernel-foundation-haoexec.patch",
+        "sources/02-metal-framebuffer.patch",
+        "sources/03-cryptex-cachefix-lifs.patch"
+      ],
+      "result_tree": "119c4feda55f6b6f7ae4df2d94c0697880c7f677"
+    },
+    {
+      "name": "hao_runtime",
+      "changed_paths": 118,
+      "base": "d25585f7d4ad1215953fc0ee2fe9876c339e5944",
+      "patches": [
+        "sources/04-hao-runtime.patch"
+      ],
+      "result_tree": "8727e68179ffb261eca3772751b48c4d4870f2e2"
+    }
+  ],
+  "components": [
+    {
+      "component": "IntelCommpage 0.2.1",
+      "repair": "PC-1",
+      "bytes": 138256,
+      "reported_sha256": "0fd5f4aad7c7b1b3787daf024ce915a279cdc2ec5d72036cb7f0d59e550b94fd",
+      "rebuilt_sha256": "0fd5f4aad7c7b1b3787daf024ce915a279cdc2ec5d72036cb7f0d59e550b94fd",
+      "matches": true
+    },
+    {
+      "component": "HaoExec 0.4.0",
+      "repair": "PC-1",
+      "bytes": 37744,
+      "reported_sha256": "199941e6a6fae719e4c5818b1cabe9a66c4d1a34303649107443c70a0d15263e",
+      "rebuilt_sha256": "199941e6a6fae719e4c5818b1cabe9a66c4d1a34303649107443c70a0d15263e",
+      "matches": true
+    },
+    {
+      "component": "libmetal-framebuffer.dylib",
+      "repair": "PC-3",
+      "bytes": 453136,
+      "reported_sha256": "6955721391bf94a630e6717857419194fb519419b9d2aa86fed505a741533a3e",
+      "rebuilt_sha256": "6955721391bf94a630e6717857419194fb519419b9d2aa86fed505a741533a3e",
+      "matches": true
+    },
+    {
+      "component": "libhao.dylib",
+      "repair": "PC-5",
+      "bytes": 5309040,
+      "reported_sha256": "0ea5e248694ca79bdc1cacbaf61eacb895713f450cb2dcd5f19d2fa06dafb201",
+      "rebuilt_sha256": "0ea5e248694ca79bdc1cacbaf61eacb895713f450cb2dcd5f19d2fa06dafb201",
+      "matches": true
+    },
+    {
+      "component": "libhao_identity.dylib",
+      "repair": "PC-6",
+      "bytes": 74208,
+      "reported_sha256": "63d9a4e5c738f3b83223d15d58427151f922d1a72c296413fc8af452e865cba9",
+      "rebuilt_sha256": "63d9a4e5c738f3b83223d15d58427151f922d1a72c296413fc8af452e865cba9",
+      "matches": true
+    },
+    {
+      "component": "liblifs_compat.dylib",
+      "repair": "PC-4",
+      "bytes": 37216,
+      "reported_sha256": "98020db87f61bf82226db980222c5ae906064a9bdcf2171541b17358803533f0",
+      "rebuilt_sha256": "98020db87f61bf82226db980222c5ae906064a9bdcf2171541b17358803533f0",
+      "matches": true
+    }
+  ],
+  "intelcommpage_inputs": {
+    "commits": {
+      "Lilu": "0249c3a918c68a43891350f35fded615b1575776",
+      "MacKernelSDK": "3f750085caa17ec3a7880f11c11bf4f48cd6a164",
+      "xnu": "ac9718fb1af618d5ce8678d0dc6e8a58f252216f"
+    },
+    "mode": "Pinned local header subsets for Lilu and MacKernelSDK. XNU source and licence reference. Additional mach-o/nlist.h read from the same MacKernelSDK commit.",
+    "nlist_git_blob": "96b0cd5d56cccac3932c64fa0ef23ea2dce079ef"
+  },
+  "tests": {
+    "general": {
+      "passed": 3,
+      "skipped": 0,
+      "failed": 0
+    },
+    "facts": {
+      "passed": 4,
+      "skipped": 3,
+      "failed": 0
+    },
+    "kcbind": {
+      "passed": 21,
+      "skipped": 3,
+      "failed": 0
+    },
+    "cache-go": {
+      "passed": 15,
+      "skipped": 4,
+      "failed": 0
+    },
+    "cachefix_go_vet": "PASS",
+    "cachefix_go_build_darwin_amd64": "PASS",
+    "go_scope": "Top-level tests including the fuzz seed harness. No fuzzing run.",
+    "metal_full_build": "BLOCKED: missing optional Xcode Metal Toolchain for probe shaders. No local GPU test.",
+    "metal_library": "PASS: system dylib only. Built separately using the same ordered sources and compiler flags.",
+    "intelcommpage": "PASS after supplying the missing pinned SDK header."
+  },
+  "efi": {
+    "six_entries_match_example_positions": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "first_five_match_rebuilt_hao_plist": true,
+    "additional_example_entry": "Inherited APFS entry in position 1. Outside the six.",
+    "scope": "Reconstructed, non-bootable example. No live EFI read or boot validation."
+  },
+  "limits": [
+    "Hashes compare executables against the recorded ASUS values. Bundle metadata, firmware and a complete system image were not reproduced.",
+    "The installed mounting adapter is withdrawn. Hash equality only establishes identity.",
+    "Source reproduction is partial for the full OS and installer. Do not deploy."
+  ]
+}

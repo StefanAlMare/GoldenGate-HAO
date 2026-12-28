@@ -1,0 +1,2334 @@
+diff --git a/metal/shims/metal-framebuffer/README.md b/metal/shims/metal-framebuffer/README.md
+index e83ff5a7f0a96e3566c219ebf0dec7f6f4d6e3a5..03fd62a1141aa060bb2b943e30a1aa0bd6f83613 100644
+--- a/metal/shims/metal-framebuffer/README.md
++++ b/metal/shims/metal-framebuffer/README.md
+@@ -1,10 +1,34 @@
+ # Metal framebuffer adapter
+ 
+ Builds `libmetal-framebuffer.dylib`, which implements Metal fragment color-attachment
+-inputs on the legacy Intel graphics stack, and an offscreen probe that checks it pixel
+-by pixel. Selection is by AIR metadata only: no application names, shader-state
+-overrides or preference changes. [patches/golden-gate-metal-framebuffer](../../../patches/golden-gate-metal-framebuffer/README.md)
+-installs the dylib.
++inputs (AIR `air.render_target`) on drivers whose compiler is older than the system's
++(OCLP's AMD 12.5 drivers on Polaris, Vega and Navi; the HD 4000's), and an offscreen
++probe that checks it pixel by pixel. Selection is by AIR metadata only: no application
++names, shader-state overrides or preference changes.
++
++How it is loaded, with no file of macOS changed:
++
++- [patches/metal/golden-gate-metal-framebuffer](../../../patches/metal/golden-gate-metal-framebuffer.patch.json)
++  installs the library, a new file, at `/usr/lib/hao/libmetal-framebuffer.dylib`, on every machine.
++- In the OS cryptex's shared cache, `_MTLAddDevice` in Metal begins with a jump to `loader.s`
++  ([producers/cryptex/seal/cachefix/framebuffer.go](../../../producers/cryptex/seal/cachefix/framebuffer.go)).
++  Every device passes there before any client sees it. When the library can be read, the loader opens it and
++  calls `hao_metal_framebuffer_load(device)`, then runs Apple's function; otherwise Apple's function runs alone.
++  The process's errno is kept, and a missing library is never opened, so the client's `dlerror` stays its own.
++- `src/gate.m`: the threshold, in one place. The repair attaches (`hao_metal_framebuffer_attach`, `src/encoder.m`)
++  only when the device's driver bundle was built for an older macOS major version than the running one.
++- OCLP's "Tahoe Graphics" (RenderBox's shader library) is not applied (producers/inputs/oclp, left_out with
++  group `metal-framebuffer`): RenderBox stays Apple's.
++- `src/coherence.m`: for the flicker on a discrete GPU, with the same threshold, in every process: a Managed buffer of at most
++  256 KiB becomes Shared, and synchronizing it does nothing. A device with unified memory is never hooked.
++- `src/legacy.m` and `src/legacy/`: textures and depth formats that only Apple GPUs take, with the same threshold, in every process
++  (Weather's map asks for them). ASTC 8x8 is decoded to RGBA8; Shared depth, stencil and multisample textures become Private; separate
++  depth and stencil become one combined format; CPU access to a Private texture goes through the GPU,
++  and so does reading a Managed texture that the GPU can write and the app never synchronized (Weather's small wind map). `log show` with "hao_metal legacy" or
++  "GG_WEATHER_ASTC" says what they did. They come from the MacBookPro9,1 and have not run on Polaris yet.
++
++The system library is built with `-DFB_SYSTEM=1`: no constructor, no environment variable.
++`tests/test_loader.py` checks `loader.s` against the planner's bytes.
+ 
+ ## Usage
+ 
+diff --git a/metal/shims/metal-framebuffer/loader.s b/metal/shims/metal-framebuffer/loader.s
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd06d32c1c9757331044ae39827d0f0e97bbfb7e
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/loader.s
+@@ -0,0 +1,61 @@
++// The one piece of the framebuffer-read repair inside the shared cache: _MTLAddDevice in Metal begins with a jump here.
++// Every Metal device reaches its process through MTLAddDevice before any client sees it: the device array's first
++// filling (MTLCreateSystemDefaultDevice, MTLCopyAllDevices, MTLCopyAllDevicesWithObserver) and a device that arrives
++// later (eGPU). Observers are told after it (_MTLNotifyDeviceWasAdded).
++//
++// When /usr/lib/hao/libmetal-framebuffer.dylib can be read (access, R_OK; errno is put back), it loads it and calls hao_metal_framebuffer_load(device) (gate.m: it attaches
++// the repair only when the device's driver is older than the system), then runs Apple's function. When the library or
++// its entry is missing, Apple's function runs unchanged. A repeated dlopen only counts a reference.
++//
++// producers/cryptex/seal/cachefix/framebuffer.go holds the assembled bytes and fills in the distances marked below. No
++// absolute address and no writable data: a rebase or a data page is never needed.
++.macro FAR marker           // call a function of another file of the cache, more than 2 GB away: all files slide as one
++        leaq    1f(%rip), %rax
++1:      movabsq $\marker, %r10
++        addq    %r10, %rax
++        callq   *%rax
++.endm
++
++        .text
++        .globl  _fb_loader
++        .ascii  "hao-mtlfb-loadr\0"
++_fb_loader:
++        pushq   %rbp
++        movq    %rsp, %rbp
++        pushq   %rdi                    // the device
++        pushq   %rsi
++        FAR     0x1111111111111111      // __error: the process's errno is put back at the end
++        movl    (%rax), %ecx
++        pushq   %rcx
++        pushq   %rax                    // four registers: the stack stays aligned for the calls
++        leaq    Llibrary(%rip), %rdi
++        movl    $4, %esi                // R_OK: a missing library is never dlopened, so dlerror stays the client's
++        FAR     0x5555555555555555      // access
++        testl   %eax, %eax
++        jne     Lapple
++        leaq    Llibrary(%rip), %rdi
++        movl    $2, %esi                // RTLD_NOW
++        FAR     0x2222222222222222      // dlopen
++        testq   %rax, %rax
++        je      Lapple
++        movq    %rax, %rdi
++        leaq    Lentry(%rip), %rsi
++        FAR     0x3333333333333333      // dlsym
++        testq   %rax, %rax
++        je      Lapple
++        movq    24(%rsp), %rdi          // the device
++        callq   *%rax
++Lapple: popq    %rax
++        popq    %rcx
++        movl    %ecx, (%rax)
++        popq    %rsi
++        popq    %rdi
++        popq    %rbp
++        pushq   %rbp                    // the six bytes the jump replaced
++        movq    %rsp, %rbp
++        pushq   %r15
++        .byte   0xe9                    // jmp to the seventh
++        .long   0x44444444
++Llibrary:
++        .asciz  "/usr/lib/hao/libmetal-framebuffer.dylib"
++Lentry: .asciz  "hao_metal_framebuffer_load"
+diff --git a/metal/shims/metal-framebuffer/metal-framebuffer b/metal/shims/metal-framebuffer/metal-framebuffer
+index cbe13b6a459a6f4467f6846ec5d06a6725f3125e..07f45342470387f8b9c1d457d7bbbb3f063cc63e 100644
+--- a/metal/shims/metal-framebuffer/metal-framebuffer
++++ b/metal/shims/metal-framebuffer/metal-framebuffer
+@@ -1,4 +1,4 @@
+-#!/opt/homebrew/bin/python3.14
++#!/usr/bin/env python3.14
+ """Build the offscreen framebuffer-input regression and inspect its pixel results."""
+ import argparse
+ import hashlib
+@@ -10,6 +10,7 @@ from datetime import datetime, timezone
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = HERE.parents[2]
++LEGACY = ['WeatherASTC', 'TexGuard', 'DSGuard', 'CpuGuard']   # without ARC
+ 
+ 
+ def build(output):
+@@ -41,13 +42,27 @@ def build(output):
+          str(output/'encoder.o'), str(HERE/'src/frontend.mm'), str(HERE/'src/lower.cpp'),
+          '-o', str(output/'encoder.dylib')],
+         ['codesign', '-s', '-', str(output/'encoder.dylib')],
+-        ['xcrun', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=13.0',
++        # the system library: no constructor, no environment; Metal's loader calls hao_metal_framebuffer_load (gate.m)
++        ['xcrun', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=26.0',
+          '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-Wno-deprecated-declarations', '-DFB_SYSTEM=1',
+          '-c', str(HERE/'src/encoder.m'), '-o', str(output/'system.o')],
+-        ['xcrun', 'clang++', '-std=c++17', '-arch', 'x86_64', '-mmacosx-version-min=13.0',
+-         '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-Wno-deprecated-declarations',
+-         '-dynamiclib', '-framework', 'Foundation', '-install_name', '/usr/lib/libmetal-framebuffer.dylib',
+-         str(output/'system.o'), str(HERE/'src/frontend.mm'), str(HERE/'src/lower.cpp'),
++        ['xcrun', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=26.0',
++         '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-Wno-deprecated-declarations', '-DFB_SYSTEM=1',
++         '-c', str(HERE/'src/gate.m'), '-o', str(output/'gate.o')],
++        ['xcrun', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=26.0',
++         '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-Wno-deprecated-declarations', '-DFB_SYSTEM=1',
++         '-c', str(HERE/'src/coherence.m'), '-o', str(output/'coherence.o')],
++        ['xcrun', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=26.0',
++         '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-Wno-deprecated-declarations', '-DFB_SYSTEM=1',
++         '-c', str(HERE/'src/legacy.m'), '-o', str(output/'legacy.o')],
++        *[['xcrun', 'clang', '-arch', 'x86_64', '-mmacosx-version-min=26.0', '-O2', '-fno-objc-arc', '-Wall', '-Wextra', '-Werror',
++           '-Wno-deprecated-declarations', '-Wno-unused-parameter', '-Wno-unguarded-availability-new', '-I', str(HERE/'src/legacy'),
++           '-c', str(HERE/'src/legacy'/(name+'.m')), '-o', str(output/(name+'.o'))] for name in LEGACY],
++        ['xcrun', 'clang++', '-std=c++17', '-arch', 'x86_64', '-mmacosx-version-min=26.0',
++         '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-Wno-deprecated-declarations', '-DFB_SYSTEM=1',
++         '-dynamiclib', '-framework', 'Foundation', '-framework', 'Metal', '-install_name', '/usr/lib/hao/libmetal-framebuffer.dylib',
++         str(output/'system.o'), str(output/'gate.o'), str(output/'coherence.o'), str(output/'legacy.o'),
++         *[str(output/(name+'.o')) for name in LEGACY], str(HERE/'src/frontend.mm'), str(HERE/'src/lower.cpp'),
+          '-o', str(output/'libmetal-framebuffer.dylib')],
+         ['codesign', '-s', '-', str(output/'libmetal-framebuffer.dylib')],
+     ]
+@@ -71,7 +86,7 @@ def build(output):
+             subprocess.run(command, check=True); commands.append(command)
+     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+     git = lambda *a: subprocess.check_output(['git', '-C', str(ROOT), *a], text=True).strip()
+-    record = dict(unit='src/shims/metal-framebuffer', revision=4, commit=git('rev-parse', 'HEAD'),
++    record = dict(unit='src/shims/metal-framebuffer', revision=5, commit=git('rev-parse', 'HEAD'),
+                   dirty=bool(git('status', '--porcelain', '--', str(HERE))),
+                   date=datetime.now(timezone.utc).isoformat(), commands=commands,
+                   compiler=subprocess.check_output(['xcrun', 'clang', '--version'], text=True),
+diff --git a/metal/shims/metal-framebuffer/src/coherence.h b/metal/shims/metal-framebuffer/src/coherence.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..5c454b986b1c5f2b6629ae9186d84e894efe2351
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/coherence.h
+@@ -0,0 +1,4 @@
++#import <Metal/Metal.h>
++
++// Makes the device's small Managed buffers Shared. Nothing happens on a device with unified memory, or a second time.
++void hao_metal_coherence_attach(id<MTLDevice> device);
+diff --git a/metal/shims/metal-framebuffer/src/coherence.m b/metal/shims/metal-framebuffer/src/coherence.m
+new file mode 100644
+index 0000000000000000000000000000000000000000..145c8e3173f796d2a6261d599570e5a91a728fcb
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/coherence.m
+@@ -0,0 +1,161 @@
++// Buffer coherence for a discrete GPU, where Golden's QuartzCore assumes unified memory.
++//
++// synchronizeResource: on a Managed buffer copies the whole buffer back and overwrites what the CPU wrote to
++// other parts of it meanwhile. QuartzCore keeps stroke data and glass luminance in one such buffer. A small Managed buffer
++// is made Shared instead: one copy, seen by both sides, as on unified memory. didModifyRange: and synchronize* then have
++// nothing to do for it, and a linear texture made from it is Shared too.
++//
++// The classes are taken from the objects the driver returns, never by name. Calls made by the driver itself are untouched.
++#import <Foundation/Foundation.h>
++#import <Metal/Metal.h>
++#import <objc/runtime.h>
++#include <dlfcn.h>
++#include <mach-o/getsect.h>
++#import "coherence.h"
++
++enum { SmallBuffer = 256 * 1024 };   // QuartzCore's own are at most this large; larger ones stay in video memory
++static char convertedKey, hookedKey;
++static uintptr_t driverStart, driverEnd;
++
++typedef id (*NewLength)(id, SEL, NSUInteger, MTLResourceOptions) __attribute__((ns_returns_retained));
++typedef id (*NewBytes)(id, SEL, const void *, NSUInteger, MTLResourceOptions) __attribute__((ns_returns_retained));
++typedef id (*NewNoCopy)(id, SEL, void *, NSUInteger, MTLResourceOptions, id) __attribute__((ns_returns_retained));
++typedef id (*NewTexture)(id, SEL, id, NSUInteger, NSUInteger) __attribute__((ns_returns_retained));
++typedef id (*NewLinearTexture)(id, SEL, id, NSUInteger, NSUInteger, NSUInteger) __attribute__((ns_returns_retained));
++typedef id (*NewQueue)(id, SEL) __attribute__((ns_returns_retained));
++typedef id (*NewQueueWith)(id, SEL, uintptr_t) __attribute__((ns_returns_retained));
++
++static BOOL fromDriver(void *caller) { return (uintptr_t)caller >= driverStart && (uintptr_t)caller < driverEnd; }
++static void mark(id object) { if (object) objc_setAssociatedObject(object, &convertedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC); }
++static BOOL marked(id object) { return object && objc_getAssociatedObject(object, &convertedKey); }
++
++// Replaces an optional method; `make` gets the implementation in use now and returns the block that wraps it.
++static void wrap(Class c, NSString *name, id (^make)(IMP original, SEL selector)) {
++    SEL selector = NSSelectorFromString(name);
++    Method method = class_getInstanceMethod(c, selector);
++    if (method) class_replaceMethod(c, selector, imp_implementationWithBlock(make(method_getImplementation(method), selector)), method_getTypeEncoding(method));
++}
++static BOOL firstVisit(Class c) {
++    @synchronized ([NSProcessInfo class]) {
++        if (!c || objc_getAssociatedObject(c, &hookedKey)) return NO;
++        objc_setAssociatedObject(c, &hookedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
++        return YES;
++    }
++}
++
++static MTLTextureDescriptor *sharedDescriptor(id buffer, MTLTextureDescriptor *descriptor) {
++    if (!marked(buffer) || descriptor.storageMode != MTLStorageModeManaged) return nil;
++    MTLTextureDescriptor *copy = [descriptor copy];
++    copy.storageMode = MTLStorageModeShared;
++    return copy;
++}
++static void bufferHooks(Class c) {
++    if (!firstVisit(c)) return;
++    wrap(c, @"didModifyRange:", ^id(IMP p, SEL s) { return ^(id buffer, NSRange range) {
++        if (!marked(buffer)) ((void (*)(id, SEL, NSRange))p)(buffer, s, range);
++    }; });
++    wrap(c, @"newTextureWithDescriptor:offset:bytesPerRow:", ^id(IMP p, SEL s) {
++        return ^id(id buffer, id descriptor, NSUInteger offset, NSUInteger row) __attribute__((ns_returns_retained)) {
++            id shared = sharedDescriptor(buffer, descriptor), texture = ((NewTexture)p)(buffer, s, shared ?: descriptor, offset, row);
++            if (shared) mark(texture);
++            return texture;
++        };
++    });
++    wrap(c, @"newLinearTextureWithDescriptor:offset:bytesPerRow:bytesPerImage:", ^id(IMP p, SEL s) {
++        return ^id(id buffer, id descriptor, NSUInteger offset, NSUInteger row, NSUInteger image) __attribute__((ns_returns_retained)) {
++            id shared = sharedDescriptor(buffer, descriptor), texture = ((NewLinearTexture)p)(buffer, s, shared ?: descriptor, offset, row, image);
++            if (shared) mark(texture);
++            return texture;
++        };
++    });
++}
++static id keepConverted(id buffer) {
++    if (buffer) { bufferHooks(object_getClass(buffer)); mark(buffer); }
++    return buffer;
++}
++static MTLResourceOptions coherentOptions(NSUInteger length, MTLResourceOptions options, void *caller) {
++    if ((options & MTLResourceStorageModeMask) != MTLResourceStorageModeManaged || length > SmallBuffer || fromDriver(caller)) return options;
++    return (options & ~MTLResourceStorageModeMask) | MTLResourceStorageModeShared;
++}
++
++static void blitHooks(Class c) {
++    if (!firstVisit(c)) return;
++    wrap(c, @"synchronizeResource:", ^id(IMP p, SEL s) { return ^(id encoder, id resource) {
++        if (!marked(resource)) ((void (*)(id, SEL, id))p)(encoder, s, resource);
++    }; });
++    wrap(c, @"synchronizeTexture:slice:level:", ^id(IMP p, SEL s) { return ^(id encoder, id texture, NSUInteger slice, NSUInteger level) {
++        if (!marked(texture)) ((void (*)(id, SEL, id, NSUInteger, NSUInteger))p)(encoder, s, texture, slice, level);
++    }; });
++}
++static void commandHooks(Class c) {
++    if (!firstVisit(c)) return;
++    wrap(c, @"blitCommandEncoder", ^id(IMP p, SEL s) { return ^id(id command) {
++        id encoder = ((id (*)(id, SEL))p)(command, s);
++        if (encoder) blitHooks(object_getClass(encoder));
++        return encoder;
++    }; });
++    wrap(c, @"blitCommandEncoderWithDescriptor:", ^id(IMP p, SEL s) { return ^id(id command, id descriptor) {
++        id encoder = ((id (*)(id, SEL, id))p)(command, s, descriptor);
++        if (encoder) blitHooks(object_getClass(encoder));
++        return encoder;
++    }; });
++}
++static void queueHooks(Class c) {
++    if (!firstVisit(c)) return;
++    for (NSString *name in @[@"commandBuffer", @"commandBufferWithUnretainedReferences"])
++        wrap(c, name, ^id(IMP p, SEL s) { return ^id(id queue) {
++            id command = ((id (*)(id, SEL))p)(queue, s);
++            if (command) commandHooks(object_getClass(command));
++            return command;
++        }; });
++    wrap(c, @"commandBufferWithDescriptor:", ^id(IMP p, SEL s) { return ^id(id queue, id descriptor) {
++        id command = ((id (*)(id, SEL, id))p)(queue, s, descriptor);
++        if (command) commandHooks(object_getClass(command));
++        return command;
++    }; });
++}
++
++void hao_metal_coherence_attach(id<MTLDevice> device) {
++    if (!device || device.hasUnifiedMemory) return;
++    Class c = object_getClass(device);
++    if (!firstVisit(c)) return;
++    Dl_info image;
++    unsigned long size = 0;
++    // The class itself, not one of its methods: another adapter may have wrapped those already.
++    if (dladdr((__bridge const void *)c, &image) && getsegmentdata(image.dli_fbase, "__TEXT", &size)) {
++        driverStart = (uintptr_t)image.dli_fbase; driverEnd = driverStart + size;
++    }
++    wrap(c, @"newBufferWithLength:options:", ^id(IMP p, SEL s) {
++        return ^id(id d, NSUInteger length, MTLResourceOptions options) __attribute__((ns_returns_retained)) {
++            MTLResourceOptions coherent = coherentOptions(length, options, __builtin_return_address(0));
++            id buffer = ((NewLength)p)(d, s, length, coherent);
++            return coherent == options ? buffer : keepConverted(buffer);
++        };
++    });
++    wrap(c, @"newBufferWithBytes:length:options:", ^id(IMP p, SEL s) {
++        return ^id(id d, const void *bytes, NSUInteger length, MTLResourceOptions options) __attribute__((ns_returns_retained)) {
++            MTLResourceOptions coherent = coherentOptions(length, options, __builtin_return_address(0));
++            id buffer = ((NewBytes)p)(d, s, bytes, length, coherent);
++            return coherent == options ? buffer : keepConverted(buffer);
++        };
++    });
++    wrap(c, @"newBufferWithBytesNoCopy:length:options:deallocator:", ^id(IMP p, SEL s) {
++        return ^id(id d, void *bytes, NSUInteger length, MTLResourceOptions options, id done) __attribute__((ns_returns_retained)) {
++            MTLResourceOptions coherent = coherentOptions(length, options, __builtin_return_address(0));
++            id buffer = ((NewNoCopy)p)(d, s, bytes, length, coherent, done);
++            return coherent == options ? buffer : keepConverted(buffer);
++        };
++    });
++    // The queues' command buffers lead to the blit encoders, the only place synchronize* is called.
++    wrap(c, @"newCommandQueue", ^id(IMP p, SEL s) { return ^id(id d) __attribute__((ns_returns_retained)) {
++        id queue = ((NewQueue)p)(d, s);
++        if (queue) queueHooks(object_getClass(queue));
++        return queue;
++    }; });
++    for (NSString *name in @[@"newCommandQueueWithMaxCommandBufferCount:", @"newCommandQueueWithDescriptor:"])
++        wrap(c, name, ^id(IMP p, SEL s) { return ^id(id d, uintptr_t argument) __attribute__((ns_returns_retained)) {
++            id queue = ((NewQueueWith)p)(d, s, argument);
++            if (queue) queueHooks(object_getClass(queue));
++            return queue;
++        }; });
++}
+diff --git a/metal/shims/metal-framebuffer/src/encoder.m b/metal/shims/metal-framebuffer/src/encoder.m
+index c652431164299dcb26db80bf1a9f141809256b0c..052cc932e505cc9948d6e95f09d93983c1a49841 100644
+--- a/metal/shims/metal-framebuffer/src/encoder.m
++++ b/metal/shims/metal-framebuffer/src/encoder.m
+@@ -8,6 +8,8 @@
+ 
+ typedef id (*FBNewPipeline)(id,SEL,id,NSUInteger,id *,NSError **) __attribute__((ns_returns_retained));
+ typedef id (*FBNewQueue)(id,SEL) __attribute__((ns_returns_retained));
++typedef id (*FBNewTexture)(id,SEL,id) __attribute__((ns_returns_retained));
++typedef id (*FBNewSurfaceTexture)(id,SEL,id,IOSurfaceRef,NSUInteger) __attribute__((ns_returns_retained));
+ typedef id (*FBNewQueueCount)(id,SEL,NSUInteger) __attribute__((ns_returns_retained));
+ 
+ static char pipelineKey, encoderKey, hooksKey, parallelKey, parallelHooksKey, deviceHooksKey, queueHooksKey, commandHooksKey;
+@@ -400,18 +402,29 @@ static void deviceHooks(Class c) { @synchronized(FBState.class) {
+         });
+     });
+ 
++    // Tintele de desenare devin si citibile; memoryless exista doar pe GPU Apple.
++    id (^readable)(id)=^id(MTLTextureDescriptor *desc){
++        BOOL target=(desc.usage&MTLTextureUsageRenderTarget)!=0,tile=desc.storageMode==MTLStorageModeMemoryless;
++        if(!tile && (!target || (desc.usage&MTLTextureUsageShaderRead)))return desc;
++        MTLTextureDescriptor *copy=[desc copy];if(target)copy.usage|=MTLTextureUsageShaderRead;if(tile)copy.storageMode=MTLStorageModePrivate;return copy;
++    };
++    SEL ts=@selector(newTextureWithDescriptor:);IMP tp=class_getMethodImplementation(c,ts);
++    hook(c,ts,^id(id device,id desc) __attribute__((ns_returns_retained)) {return ((FBNewTexture)tp)(device,ts,readable(desc));});
++    SEL is=@selector(newTextureWithDescriptor:iosurface:plane:);
++    if(class_getInstanceMethod(c,is)) {
++        IMP ip=class_getMethodImplementation(c,is);
++        hook(c,is,^id(id device,id desc,IOSurfaceRef surface,NSUInteger plane) __attribute__((ns_returns_retained)) {return ((FBNewSurfaceTexture)ip)(device,is,readable(desc),surface,plane);});
++    }
+     s=@selector(newCommandQueue);IMP p=class_getMethodImplementation(c,s);
+     hook(c,s,^id(id device) __attribute__((ns_returns_retained)) {id queue=((FBNewQueue)p)(device,s);if(queue)queueHooks(object_getClass(queue));return queue;});
+     s=@selector(newCommandQueueWithMaxCommandBufferCount:);p=class_getMethodImplementation(c,s);
+     hook(c,s,^id(id device,NSUInteger count) __attribute__((ns_returns_retained)) {id queue=((FBNewQueueCount)p)(device,s,count);if(queue)queueHooks(object_getClass(queue));return queue;});
+ }}
++// Incarcatorul de sistem o cheama cu fiecare dispozitiv creat, inainte sa-l primeasca aplicatia. Repetarea nu are efect.
++__attribute__((visibility("default"))) void hao_metal_framebuffer_attach(id<MTLDevice> device) { if(device)deviceHooks(object_getClass(device)); }
++#if !FB_SYSTEM
+ __attribute__((constructor)) static void install(void) { @autoreleasepool {
+-#if FB_SYSTEM
+-    // Loaded as a dependency of this legacy driver. Do not create a device from
+-    // its loader: queues and command buffers are attached when clients make them.
+-    deviceHooks(NSClassFromString(@"MTLIGAccelDevice"));
+-#else
+     if(!getenv("METAL_FRAMEBUFFER_PROBE"))return;
+-    id<MTLDevice> device=MTLCreateSystemDefaultDevice();if(device)deviceHooks(object_getClass(device));
+-#endif
++    hao_metal_framebuffer_attach(MTLCreateSystemDefaultDevice());
+ }}
++#endif
+diff --git a/metal/shims/metal-framebuffer/src/frontend.mm b/metal/shims/metal-framebuffer/src/frontend.mm
+index 52c0e1ed63800259191724cdee2558e50173ac8a..cecb19cd3cf612ecd2dafac8487f73b77903599a 100644
+--- a/metal/shims/metal-framebuffer/src/frontend.mm
++++ b/metal/shims/metal-framebuffer/src/frontend.mm
+@@ -124,6 +124,10 @@ static id<MTLFunction> transform(id<MTLFunction> function,NSUInteger samples,boo
+                 id<MTLLibrary> lib=[function.device newLibraryWithData:bytes error:error];if(!lib)return nil;
+                 result=[lib newFunctionWithName:function.name];
+                 if(!result)throw std::runtime_error("Lowered fragment missing from new library");
++                
++#if !FB_SYSTEM
++                if(getenv("FB_JURNAL"))printf("rescris %s citiri=%zu esantioane=%lu\n",function.name.UTF8String,lowered.plans.empty()?0:lowered.plans[0].bindings.size(),(unsigned long)samples);
++#endif
+             }
+             if(!variants) {variants=[NSMutableDictionary new];objc_setAssociatedObject(function,&variantsKey,variants,OBJC_ASSOCIATION_RETAIN_NONATOMIC);}
+             // Do not retain the original function through its own associated dictionary.
+@@ -131,7 +135,8 @@ static id<MTLFunction> transform(id<MTLFunction> function,NSUInteger samples,boo
+             @synchronized([NSNull null]) {if(!contentVariants)contentVariants=[NSMutableDictionary new];contentVariants[content]=variants[key];}
+             return result;
+         } catch(const std::exception &e) {
+-            if(error)*error=[NSError errorWithDomain:@"FramebufferLowering" code:1 userInfo:@{NSLocalizedDescriptionKey:@(e.what())}];return nil;
++            // O rescriere esuata lasa shaderul original: aplicatia nu ajunge mai rau decat fara biblioteca.
++            NSLog(@"metal-framebuffer: %@: %s",function.name,e.what());(void)error;return function;
+         }
+     }
+ }
+diff --git a/metal/shims/metal-framebuffer/src/gate.m b/metal/shims/metal-framebuffer/src/gate.m
+new file mode 100644
+index 0000000000000000000000000000000000000000..dd4b1eca45ce2a171de9fcd50ef193d9de992ab2
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/gate.m
+@@ -0,0 +1,36 @@
++// The system loader's one entry. Metal's _MTLAddDevice calls it, through the loader in the shared cache, with every device
++// before any client sees it. The repair attaches only to a device whose driver was built for an older macOS than the one
++// running: such a driver's compiler cannot read a render target in a fragment shader (air.render_target). A driver of
++// this macOS is never hooked. When the driver's bundle cannot be read, nothing is attached.
++#import <Foundation/Foundation.h>
++#import <Metal/Metal.h>
++#import <objc/runtime.h>
++#import "coherence.h"
++#import "legacy.h"
++
++void hao_metal_framebuffer_attach(id<MTLDevice> device);
++
++// The threshold, in one place: the driver's macOS major version is older than the running system's.
++static BOOL driverIsOlder(NSInteger driverMajor, NSInteger systemMajor) { return driverMajor > 0 && driverMajor < systemMajor; }
++
++// "macosx12.3" or "12.3" -> 12; 0 when it is neither.
++static NSInteger majorOf(id value) {
++    if (![value isKindOfClass:[NSString class]]) return 0;
++    NSString *s = value;
++    if ([s hasPrefix:@"macosx"]) s = [s substringFromIndex:6];
++    NSScanner *scan = [NSScanner scannerWithString:s];
++    NSInteger major = 0;
++    return [scan scanInteger:&major] ? major : 0;
++}
++
++__attribute__((visibility("default"))) void hao_metal_framebuffer_load(id<MTLDevice> device) { @autoreleasepool {
++    if (!device) return;
++    NSDictionary *info = [NSBundle bundleForClass:object_getClass(device)].infoDictionary;
++    NSInteger major = majorOf(info[@"DTSDKName"]);
++    if (!major) major = majorOf(info[@"DTPlatformVersion"]);
++    if (driverIsOlder(major, NSProcessInfo.processInfo.operatingSystemVersion.majorVersion)) {
++        hao_metal_framebuffer_attach(device);
++        hao_metal_coherence_attach(device);
++        hao_metal_legacy_attach(device);
++    }
++}}
+diff --git a/metal/shims/metal-framebuffer/src/legacy.h b/metal/shims/metal-framebuffer/src/legacy.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fd4229e494b5eb7e74da52b02cd8fbe92902a6c
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/legacy.h
+@@ -0,0 +1,4 @@
++#import <Metal/Metal.h>
++
++// Textures and depth formats that only Apple GPUs take, adapted for the device's driver (legacy.m). Once per process.
++void hao_metal_legacy_attach(id<MTLDevice> device);
+diff --git a/metal/shims/metal-framebuffer/src/legacy.m b/metal/shims/metal-framebuffer/src/legacy.m
+new file mode 100644
+index 0000000000000000000000000000000000000000..7e0cf6277143bc062e551de981085dc10da74b4c
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/legacy.m
+@@ -0,0 +1,55 @@
++// Requests that only an Apple GPU accepts, which Golden's WeatherMaps makes on any Mac. The four modules in legacy/ come
++// from the MacBookPro9,1 (GG-ISS-033, GG-ISS-061), where Weather's map needs all of them:
++//   WeatherASTC.m  ASTC 8x8 textures become RGBA8, decoded on the CPU
++//   TexGuard.m     Shared or Managed depth, stencil and multisample textures become Private
++//   DSGuard.m      separate depth and stencil formats become one combined format
++//   CpuGuard.m     CPU access to a texture without CPU memory goes through the GPU
++// They find the driver's classes in its image; this file starts them and carries their diagnostics to the log.
++#import <Foundation/Foundation.h>
++#import <objc/runtime.h>
++#include <os/log.h>
++#include <stdarg.h>
++#include <stdatomic.h>
++#include <stdio.h>
++#include <stdlib.h>
++#import "legacy.h"
++
++unsigned gg_weather_astc_install(const char *deviceClass, const char *textureClass);
++int gg_hao_texguard_install(void);
++int gg_hao_dsguard_install(void);
++int gg_hao_cpuguard_install(void);
++
++enum { MaxLines = 32 };   // of one process
++__attribute__((format(printf, 2, 3))) int gg_kepler_fprintf(FILE *stream, const char *format, ...) {
++    (void)stream;
++    static atomic_uint lines;
++    if (atomic_fetch_add(&lines, 1) >= MaxLines) return 0;
++    char line[320];
++    va_list arguments;
++    va_start(arguments, format);
++    int length = vsnprintf(line, sizeof line, format, arguments);
++    va_end(arguments);
++    os_log(OS_LOG_DEFAULT, "hao_metal legacy: %{public}s", line);
++    return length;
++}
++
++static BOOL isTexture(Class c) {
++    for (; c; c = class_getSuperclass(c)) if (class_conformsToProtocol(c, @protocol(MTLTexture))) return YES;
++    return NO;
++}
++
++void hao_metal_legacy_attach(id<MTLDevice> device) {
++    if (!device || [device supportsFamily:MTLGPUFamilyApple1]) return;
++    @synchronized ([NSProcessInfo class]) {
++        Class c = object_getClass(device);
++        const char *image = class_getImageName(c);
++        unsigned count = 0;
++        const char **names = image ? objc_copyClassNamesForImage(image, &count) : NULL;
++        for (unsigned i = 0; i < count; i++)
++            if (isTexture(objc_lookUpClass(names[i]))) gg_weather_astc_install(class_getName(c), names[i]);
++        free(names);
++    }
++    gg_hao_texguard_install();
++    gg_hao_dsguard_install();
++    gg_hao_cpuguard_install();
++}
+diff --git a/metal/shims/metal-framebuffer/src/legacy/CpuGuard.m b/metal/shims/metal-framebuffer/src/legacy/CpuGuard.m
+new file mode 100644
+index 0000000000000000000000000000000000000000..e3eba80ebb8ca68f949b1660e9b4e1536915d6a5
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/legacy/CpuGuard.m
+@@ -0,0 +1,575 @@
++// Copie din MBP91 K1r; diferă: fără comutatoarele de probă din mediu (getenv).
++// GG-VREME-R3 CPUGUARD r1 — garda accesului CPU la texturi pentru GPU-urile Mac fără memorie unificată (HD4000, GT650M, orice driver
++// Metal din /System/Library/Extensions). Parte din libGGKeplerFramebuffer.dylib (K1f-ds4), lângă TEXGUARD, BUFCOH și DSGUARD.
++// Dovedit (Weather-2026-12-08-154200.ips, R5 faza 1, K1f-ds3 UUID 4170ad4d): la a doua închidere a hărții mari, pe firul
++//   com.apple.MapKit.MKTileOverlay.Operation, WeatherMaps → -[MTLIGAccelTexture replaceRegion:mipmapLevel:withBytes:bytesPerRow:]
++//   → (wRep6 din K1e, care doar TRECE apelul neschimbat: întoarcerea la wRep6+537 = 0x8ee9 e ramura fără decodare, verificat prin
++//   dezasamblare) → replaceRegion:…slice:… → CpuSwizzleBlt scrie la adresa 0 (EXC_BAD_ACCESS, „no mapping for user data write”,
++//   rdi = 0). Deci driverul nu are o mapare CPU pentru textura în care aplicația copiază dala. Pe GPU-urile Apple (memorie unificată)
++//   orice textură are memorie accesibilă CPU-ului, deci codul gândit pentru ele nu cade; pe Mac-urile clasice o textură fără mapare
++//   CPU este: (a) Private (sau memoryless), (b) purgeable golită de sistem (Empty), (c) Volatile golită între timp.
++// Ce face: pe toate clasele de textură din drivere (descoperite ca la DSGUARD, plus clasele încărcate ulterior), cele 4 căi CPU
++//   (replaceRegion 4/6 argumente, getBytes 4/6 argumente) aleg ruta ÎNAINTE de driver:
++//   - Private → aceeași copie făcută de GPU: buffer Shared temporar + blit (copyFromBuffer…/copyFromTexture…), sincron, ca replaceRegion
++//     și getBytes (care sunt sincrone); datele aplicației identice; rândurile nealiniate se re-aliniază. Memoryless → sărit (nu are memorie).
++//   - purgeable Empty → sărit (conținutul e oricum aruncat; Metal cere NonVolatile înainte de folosire); numărat și semnalat.
++//   - purgeable Volatile → NonVolatile pe durata copiei, apoi înapoi Volatile; dacă între timp a fost golită → Empty la loc și sărit.
++//   - orice altceva (cazul normal: Shared/Managed NonVolatile) → apelul original, neschimbat, fără nicio altă operație.
++//   Vederile, texturile din buffer și din IOSurface nu au stare purgeable proprie: pentru ele contează doar regula Private;
++//   la texturile din heap contează starea heap-ului (Empty → sărit).
++//   Apelul intern al driverului (4 → 6 argumente) trece neatins (contor pe fir).
++// Date ASTC 8×8 către o textură emulată de K1e (RGBA8 la driver, rândul aplicației mai scurt decât 4×lățimea): pe ruta Private
++//   blitul trece prin cârligul de blit al K1e, care le decodează; se citesc din memoria aplicației exact rândurile de blocuri.
++// r2 (K1h, GG-VREME-R5, 11.12) — scrierile CPU în texturi MULTISAMPLE, scrise efectiv (masca radar a Vremii). Dovada (upstream
++//   lythka/hao-patcher 76bab155/7ed67563, diag#0002; la noi: TEXGUARD face Private ținta 4× MSAA Stencil8 512×512 cerută Managed, iar
++//   ruta r1 „Private → blit” nu e validă pentru o textură multisample: crash-ul dispărea, dar masca rămânea goală). Acum, pentru ORICE
++//   textură cu sampleCount > 1 (orice proces armat, orice GPU fără memorie unificată):
++//   - Stencil8: octeții aplicației intră într-o textură R8Uint temporară (o singură probă), apoi, pe coada gărzii, un singur render pass
++//     cu ținta ca stencil (Load/Store, scissor = regiunea): un desen scrie 0 peste regiune, apoi câte un desen pentru fiecare bit
++//     prezent în date scrie 0xFF prin masca de scriere 1<<bit, iar shaderul de fragment aruncă pixelii fără acel bit (HD4000 și
++//     GT650M nu pot exporta stencil din shader). Cost: 1 + numărul de biți folosiți (masca 0/1 a Vremii: 2 desene). Sincron, ca
++//     replaceRegion.
++//   - formate de culoare (float/unorm/snorm, uint, sint): aceeași textură temporară în formatul țintei, copiată în toate probele de un
++//     desen care citește texelul (un shader pe tip).
++//   - adâncime și formatele combinate depth/stencil multisample: sărite, numărate și semnalate (fără date CPU definite pentru ele).
++//   getBytes pe o textură multisample (invalid pentru driver) răspunde din copia CPU a ultimelor scrieri (umbra), altfel zero; o
++//   randare ulterioară a aplicației în țintă nu apare în umbră (limită documentată, ca upstream).
++//   GG_CPUGUARD_MS_DISABLE=1 oprește doar r2 (comutator de probă: revine ruta r1).
++// r3 (PC RX 580, 27.12) — getBytes pe o textură Managed scrisă de GPU și niciodată sincronizată. WeatherMaps 27.3 citește așa stratul albastru
++//   al hărții mici de vânt: fără synchronizeResource, corect doar pe memorie unificată. Pe o placă cu memorie proprie getBytes întoarce
++//   copia CPU, goală (măsurat pe RX 580 și RX 6800 XT, citire-imagine-20261227-001039). Aici citirea trece prin GPU, ca la Private.
++//   O textură pentru care aplicația a cerut vreodată synchronize* rămâne pe drumul driverului, neschimbat: aplicația respectă regula.
++//   Neatinse: memoria unificată, texturile pe care GPU-ul nu le poate scrie ca țintă sau din shader, cele din buffer și din IOSurface.
++//   Limită: o textură doar citită de shadere, umplută numai prin blit și nesincronizată, rămâne pe drumul driverului.
++// Nimic nu rulează la încărcare: gg_hao_cpuguard_install() e chemată o dată pe proces. GG_CPUGUARD_DISABLE=1 o oprește (doar probe).
++// Compilat FĂRĂ ARC.
++#import <Foundation/Foundation.h>
++#import <Metal/Metal.h>
++#include <mach-o/dyld.h>
++#include <mach-o/loader.h>
++#include <objc/runtime.h>
++#include <dlfcn.h>
++#include <pthread.h>
++#include <stdatomic.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++int gg_kepler_fprintf(FILE *stream, const char *fmt, ...) __attribute__((format(printf,2,3)));
++#define GG_PUBLIC __attribute__((visibility("default")))
++#define CG_EXT "/System/Library/Extensions/"
++
++static _Atomic unsigned cgStaleGet;   // r3
++static _Atomic unsigned cgUp, cgDown, cgBracket, cgEmpty, cgFail, cgTexClasses, cgLog;
++static _Atomic unsigned cgMsUp, cgMsGet, cgMsSkip, cgMsFail, cgMsLog;   // r2
++static int cgMsOff;
++static __thread int cgInside;
++
++// ---- intervalele segmentelor driverelor Metal (aceeași metodă ca TEXGUARD/DSGUARD)
++typedef struct { uintptr_t lo, hi; } CGRange;
++static CGRange cgRanges[96];
++static _Atomic unsigned cgImages, cgRangeN;
++static pthread_mutex_t cgRangeLock = PTHREAD_MUTEX_INITIALIZER;
++static void cgAddImage(const struct mach_header *mh, intptr_t slide) {
++    Dl_info i = {0};
++    if (!mh || mh->magic != MH_MAGIC_64 || !dladdr(mh, &i) || !i.dli_fname || strncmp(i.dli_fname, CG_EXT, sizeof CG_EXT - 1) != 0) return;
++    const struct mach_header_64 *h = (const struct mach_header_64 *)mh;
++    const struct load_command *lc = (const struct load_command *)(h + 1);
++    pthread_mutex_lock(&cgRangeLock);
++    for (uint32_t k = 0; k < h->ncmds; k++, lc = (const struct load_command *)((const char *)lc + lc->cmdsize)) {
++        if (lc->cmd != LC_SEGMENT_64) continue;
++        const struct segment_command_64 *sg = (const struct segment_command_64 *)lc;
++        if (!strcmp(sg->segname, "__PAGEZERO") || !strcmp(sg->segname, "__LINKEDIT") || !strcmp(sg->segname, "__TEXT") || !sg->vmsize) continue;
++        unsigned n = atomic_load(&cgRangeN);
++        if (n >= sizeof cgRanges / sizeof *cgRanges) break;
++        cgRanges[n].lo = (uintptr_t)(sg->vmaddr + slide); cgRanges[n].hi = cgRanges[n].lo + (uintptr_t)sg->vmsize;
++        atomic_store(&cgRangeN, n + 1);
++    }
++    atomic_fetch_add(&cgImages, 1);
++    pthread_mutex_unlock(&cgRangeLock);
++}
++static BOOL cgInDriver(const void *p) {
++    uintptr_t a = (uintptr_t)p; unsigned n = atomic_load(&cgRangeN);
++    for (unsigned i = 0; i < n; i++) if (a >= cgRanges[i].lo && a < cgRanges[i].hi) return YES;
++    return NO;
++}
++
++// ---- tabela cârligelor (per clasă, per selector; se înlănțuie cu K1e și cu orice alt cârlig: originalul = IMP-ul curent)
++enum { CG_REP4 = 0, CG_REP6 = 1, CG_GET4 = 2, CG_GET6 = 3, CG_SYNC = 4, CG_SYNC3 = 5 };
++typedef struct { Class cls; SEL sel; IMP imp; IMP repl; } CGHook;
++static CGHook cgHooks[64];
++static _Atomic unsigned cgHookN;
++static pthread_mutex_t cgHookLock = PTHREAD_MUTEX_INITIALIZER;
++static void cgRep4At(unsigned ix, id s, MTLRegion r, NSUInteger lv, const void *b, NSUInteger bpr);
++static void cgRep6At(unsigned ix, id s, MTLRegion r, NSUInteger lv, NSUInteger sl, const void *b, NSUInteger bpr, NSUInteger bpi);
++static void cgGet4At(unsigned ix, id s, void *b, NSUInteger bpr, MTLRegion r, NSUInteger lv);
++static void cgGet6At(unsigned ix, id s, void *b, NSUInteger bpr, NSUInteger bpi, MTLRegion r, NSUInteger lv, NSUInteger sl);
++static void cgSynced(id resource);   // r3
++static IMP cgOrigAt(unsigned ix);
++static IMP cgMake(int kind, unsigned ix) {
++    switch (kind) {
++    case CG_REP4: return imp_implementationWithBlock((id)^(id s, MTLRegion r, NSUInteger lv, const void *b, NSUInteger bpr) { cgRep4At(ix, s, r, lv, b, bpr); });
++    case CG_REP6: return imp_implementationWithBlock((id)^(id s, MTLRegion r, NSUInteger lv, NSUInteger sl, const void *b, NSUInteger bpr, NSUInteger bpi) { cgRep6At(ix, s, r, lv, sl, b, bpr, bpi); });
++    case CG_GET4: return imp_implementationWithBlock((id)^(id s, void *b, NSUInteger bpr, MTLRegion r, NSUInteger lv) { cgGet4At(ix, s, b, bpr, r, lv); });
++    case CG_SYNC: return imp_implementationWithBlock((id)^(id e, id t) {
++        cgSynced(t); IMP f = cgOrigAt(ix); if (f) ((void (*)(id, SEL, id))f)(e, cgHooks[ix].sel, t); });
++    case CG_SYNC3: return imp_implementationWithBlock((id)^(id e, id t, NSUInteger sl, NSUInteger lv) {
++        cgSynced(t); IMP f = cgOrigAt(ix); if (f) ((void (*)(id, SEL, id, NSUInteger, NSUInteger))f)(e, cgHooks[ix].sel, t, sl, lv); });
++    default: return imp_implementationWithBlock((id)^(id s, void *b, NSUInteger bpr, NSUInteger bpi, MTLRegion r, NSUInteger lv, NSUInteger sl) { cgGet6At(ix, s, b, bpr, bpi, r, lv, sl); });
++    }
++}
++static int cgHookLocked(Class k, SEL sel, int kind) {
++    Method m = class_getInstanceMethod(k, sel);
++    if (!m) return 0;
++    unsigned n = atomic_load(&cgHookN);
++    IMP cur = method_getImplementation(m);
++    for (unsigned i = 0; i < n; i++) if ((cgHooks[i].cls == k && cgHooks[i].sel == sel) || cgHooks[i].repl == cur) return 1;
++    if (n >= sizeof cgHooks / sizeof *cgHooks) return 0;
++    IMP repl = cgMake(kind, n);
++    if (!repl) return 0;
++    cgHooks[n].cls = k; cgHooks[n].sel = sel; cgHooks[n].imp = cur; cgHooks[n].repl = repl;
++    atomic_store(&cgHookN, n + 1);
++    Class sup = class_getSuperclass(k);
++    if (!(sup && class_getInstanceMethod(sup, sel) == m)) { method_setImplementation(m, repl); return 2; }
++    return class_addMethod(k, sel, repl, method_getTypeEncoding(m)) ? 2 : 0;
++}
++static int cgHook(Class k, SEL sel, int kind) {
++    if (!k) return 0;
++    pthread_mutex_lock(&cgHookLock);
++    int r = cgHookLocked(k, sel, kind);
++    pthread_mutex_unlock(&cgHookLock);
++    return r;
++}
++static IMP cgOrigAt(unsigned ix) { return ix < atomic_load(&cgHookN) ? cgHooks[ix].imp : NULL; }
++
++// ---- formate: octeți pe pixel (0 = necunoscut sau comprimat) și blocuri
++static NSUInteger cgBpp(NSUInteger f) {
++    if (f == 1 || (f >= 10 && f <= 14) || f == 253) return 1;
++    if ((f >= 20 && f <= 25) || (f >= 30 && f <= 34) || (f >= 40 && f <= 43) || f == 250) return 2;
++    if ((f >= 53 && f <= 55) || (f >= 60 && f <= 65) || (f >= 70 && f <= 74) || f == 80 || f == 81 || (f >= 90 && f <= 94) || f == 252) return 4;
++    if ((f >= 103 && f <= 105) || (f >= 110 && f <= 115)) return 8;
++    if (f >= 123 && f <= 125) return 16;
++    return 0;
++}
++static NSUInteger cgBC(NSUInteger f) {   // BC1–BC7: octeți pe bloc 4×4 (0 = nu e BC)
++    if (f == 130 || f == 131 || f == 140 || f == 141) return 8;
++    if ((f >= 132 && f <= 135) || (f >= 142 && f <= 143) || (f >= 150 && f <= 153)) return 16;
++    return 0;
++}
++typedef struct { NSUInteger rows, rowBytes, rowsBlit; BOOL astc; } CGShape;
++static CGShape cgShape(NSUInteger fmt, MTLSize sz, NSUInteger bpr) {
++    CGShape s; NSUInteger bpp = cgBpp(fmt), bc = cgBC(fmt);
++    s.astc = NO;
++    if (bc) { s.rows = (sz.height + 3) / 4; s.rowBytes = (sz.width + 3) / 4 * bc; }
++    else if (bpp && bpr < bpp * sz.width) { s.astc = YES; s.rows = (sz.height + 7) / 8; s.rowBytes = (sz.width + 7) / 8 * 16; }   // K1e
++    else if (bpp) { s.rows = sz.height; s.rowBytes = bpp * sz.width; }
++    else { s.rows = sz.height; s.rowBytes = bpr; }
++    if (s.rowBytes > bpr) s.rowBytes = bpr;
++    s.rowsBlit = s.astc ? sz.height : s.rows;
++    return s;
++}
++
++// ---- coada de blit a dispozitivului (una pe dispozitiv, ținută de dispozitiv)
++static char cgQueueKey;
++static pthread_mutex_t cgQueueLock = PTHREAD_MUTEX_INITIALIZER;
++static id<MTLCommandQueue> cgQueue(id<MTLDevice> dev) {
++    pthread_mutex_lock(&cgQueueLock);
++    id<MTLCommandQueue> q = objc_getAssociatedObject(dev, &cgQueueKey);
++    if (!q) { q = [dev newCommandQueue]; if (q) { q.label = @"gg-cpuguard"; objc_setAssociatedObject(dev, &cgQueueKey, q, OBJC_ASSOCIATION_RETAIN); [q release]; } }
++    pthread_mutex_unlock(&cgQueueLock);
++    return q;
++}
++static void cgSay(const char *what, id t, MTLSize sz, NSUInteger lv, NSUInteger bpr) {
++    if (atomic_fetch_add(&cgLog, 1) < 16)
++        gg_kepler_fprintf(stderr, "GG_CPUGUARD %s class=%s fmt=%lu storage=%lu %lux%lux%lu lv=%lu bpr=%lu\n", what, t ? object_getClassName(t) : "-",
++                          (unsigned long)[(id<MTLTexture>)t pixelFormat], (unsigned long)[(id<MTLTexture>)t storageMode],
++                          (unsigned long)sz.width, (unsigned long)sz.height, (unsigned long)sz.depth, (unsigned long)lv, (unsigned long)bpr);
++}
++
++// ---- ruta: 0 = apelul original (cu stare de readus în *restore), 1 = prin GPU (Private), 2 = sărit
++static int cgRoute(id<MTLTexture> t, MTLPurgeableState *restore) {
++    *restore = MTLPurgeableStateKeepCurrent;
++    MTLStorageMode m = t.storageMode;
++    if (m == MTLStorageModePrivate) return 1;
++    if (m == MTLStorageModeMemoryless) return 2;
++    if (t.parentTexture || t.buffer || t.iosurface) return 0;            // starea purgeable aparține părintelui/bufferului/suprafeței
++    if (t.heap) return [t.heap setPurgeableState:MTLPurgeableStateKeepCurrent] == MTLPurgeableStateEmpty ? 2 : 0;   // heap: starea e a heap-ului
++    MTLPurgeableState s = [t setPurgeableState:MTLPurgeableStateKeepCurrent];
++    if (s == MTLPurgeableStateEmpty) return 2;
++    if (s == MTLPurgeableStateVolatile) {
++        MTLPurgeableState was = [t setPurgeableState:MTLPurgeableStateNonVolatile];
++        if (was == MTLPurgeableStateEmpty) { [t setPurgeableState:MTLPurgeableStateEmpty]; return 2; }
++        *restore = MTLPurgeableStateVolatile; atomic_fetch_add(&cgBracket, 1);
++    }
++    return 0;
++}
++static void cgRestore(id<MTLTexture> t, MTLPurgeableState restore) {
++    if (restore == MTLPurgeableStateVolatile) [t setPurgeableState:MTLPurgeableStateVolatile];
++}
++
++// ---- încărcare prin GPU (Private): buffer Shared temporar + blit, sincron
++static BOOL cgUpload(id<MTLTexture> t, MTLRegion r, NSUInteger lv, NSUInteger sl, const void *b, NSUInteger bpr, NSUInteger bpi) {
++    MTLSize sz = r.size;
++    if (!b || !sz.width || !sz.height || !sz.depth) return YES;
++    CGShape s = cgShape(t.pixelFormat, sz, bpr);
++    NSUInteger bpp = cgBpp(t.pixelFormat), al = bpp > 4 ? bpp : 4;
++    NSUInteger nbpr = bpr;
++    if (!s.astc && bpp && bpr % al) nbpr = (s.rowBytes + al - 1) / al * al;      // re-aliniere a rândului
++    BOOL three = t.textureType == MTLTextureType3D;
++    NSUInteger img = three && bpi >= bpr * s.rows ? bpi : bpr * s.rows;          // pasul imaginii în memoria aplicației
++    NSUInteger nimg = nbpr * s.rowsBlit, depth = three ? sz.depth : 1;
++    NSUInteger len = nimg * depth + (s.astc ? bpp * sz.width : 0); if (!len) return YES;   // ASTC: rezervă dacă blitul nu e decodat de K1e
++    id<MTLBuffer> buf = [t.device newBufferWithLength:len options:MTLResourceStorageModeShared];
++    if (!buf) return NO;
++    uint8_t *d = buf.contents; const uint8_t *src = b;
++    memset(d, 0, len);
++    for (NSUInteger z = 0; z < depth; z++)
++        for (NSUInteger y = 0; y < s.rows; y++) memcpy(d + z * nimg + y * nbpr, src + z * img + y * bpr, s.rowBytes);
++    id<MTLCommandQueue> q = cgQueue(t.device);
++    BOOL ok = NO;
++    if (q) @autoreleasepool {
++        id<MTLCommandBuffer> cb = [q commandBuffer]; id<MTLBlitCommandEncoder> e = [cb blitCommandEncoder];
++        [e copyFromBuffer:buf sourceOffset:0 sourceBytesPerRow:nbpr sourceBytesPerImage:nimg sourceSize:sz
++                toTexture:t destinationSlice:sl destinationLevel:lv destinationOrigin:r.origin];
++        [e endEncoding]; [cb commit]; [cb waitUntilCompleted];
++        ok = cb.status == MTLCommandBufferStatusCompleted;
++    }
++    [buf release];
++    return ok;
++}
++// ---- citire prin GPU (Private): blit în buffer Shared temporar, sincron, apoi în memoria aplicației
++static BOOL cgDownload(id<MTLTexture> t, MTLRegion r, NSUInteger lv, NSUInteger sl, void *b, NSUInteger bpr, NSUInteger bpi) {
++    MTLSize sz = r.size;
++    if (!b || !sz.width || !sz.height || !sz.depth) return YES;
++    CGShape s = cgShape(t.pixelFormat, sz, bpr);
++    if (s.astc) return NO;                                                       // rând mai scurt decât pixelii: cerere invalidă
++    NSUInteger bpp = cgBpp(t.pixelFormat), al = bpp > 4 ? bpp : 4;
++    NSUInteger nbpr = bpp && bpr % al ? (s.rowBytes + al - 1) / al * al : bpr;
++    BOOL three = t.textureType == MTLTextureType3D;
++    NSUInteger img = three && bpi >= bpr * s.rows ? bpi : bpr * s.rows;
++    NSUInteger nimg = nbpr * s.rows, depth = three ? sz.depth : 1, len = nimg * depth;
++    if (!len) return YES;
++    id<MTLBuffer> buf = [t.device newBufferWithLength:len options:MTLResourceStorageModeShared];
++    if (!buf) return NO;
++    id<MTLCommandQueue> q = cgQueue(t.device);
++    BOOL ok = NO;
++    if (q) @autoreleasepool {
++        id<MTLCommandBuffer> cb = [q commandBuffer]; id<MTLBlitCommandEncoder> e = [cb blitCommandEncoder];
++        [e copyFromTexture:t sourceSlice:sl sourceLevel:lv sourceOrigin:r.origin sourceSize:sz
++                  toBuffer:buf destinationOffset:0 destinationBytesPerRow:nbpr destinationBytesPerImage:nimg];
++        [e endEncoding]; [cb commit]; [cb waitUntilCompleted];
++        ok = cb.status == MTLCommandBufferStatusCompleted;
++    }
++    if (ok) {
++        const uint8_t *src = buf.contents; uint8_t *d = b;
++        for (NSUInteger z = 0; z < depth; z++)
++            for (NSUInteger y = 0; y < s.rows; y++) memcpy(d + z * img + y * bpr, src + z * nimg + y * nbpr, s.rowBytes);
++    }
++    [buf release];
++    return ok;
++}
++
++
++// ---- r2: scrieri CPU în texturi multisample, făcute de GPU
++static NSUInteger cgKind(NSUInteger f) {   // 0 float/unorm/snorm, 1 uint, 2 sint, 3 stencil8, 9 nesuportat (adâncime, combinat, necunoscut)
++    if (f == 253) return 3;
++    if (f == 250 || f == 252 || f == 255 || f == 260 || f == 261) return 9;
++    if (f == 13 || f == 23 || f == 33 || f == 53 || f == 63 || f == 73 || f == 91 || f == 103 || f == 113 || f == 123) return 1;
++    if (f == 14 || f == 24 || f == 34 || f == 54 || f == 64 || f == 74 || f == 104 || f == 114 || f == 124) return 2;
++    return cgBpp(f) ? 0 : 9;
++}
++static NSString *const cgMsSrc = @"#include <metal_stdlib>\nusing namespace metal;\n"
++  "struct V { float4 p [[position]]; };\n"
++  "struct K { uint bit; uint ox; uint oy; uint pad; };\n"
++  "vertex V gg_cg_vs(uint i [[vertex_id]]) { V o; float2 q = float2(float((i << 1) & 2u), float(i & 2u)); o.p = float4(q * 2.0f - 1.0f, 0.0f, 1.0f); return o; }\n"
++  "fragment void gg_cg_zero(V in [[stage_in]]) { }\n"
++  "fragment void gg_cg_bit(V in [[stage_in]], texture2d<uint, access::read> s [[texture(0)]], constant K &k [[buffer(0)]]) {\n"
++  "  if ((s.read(uint2(in.p.xy) - uint2(k.ox, k.oy)).r & k.bit) == 0u) discard_fragment(); }\n"
++  "fragment float4 gg_cg_cf(V in [[stage_in]], texture2d<float, access::read> s [[texture(0)]], constant K &k [[buffer(0)]]) { return s.read(uint2(in.p.xy) - uint2(k.ox, k.oy)); }\n"
++  "fragment uint4 gg_cg_cu(V in [[stage_in]], texture2d<uint, access::read> s [[texture(0)]], constant K &k [[buffer(0)]]) { return s.read(uint2(in.p.xy) - uint2(k.ox, k.oy)); }\n"
++  "fragment int4 gg_cg_ci(V in [[stage_in]], texture2d<int, access::read> s [[texture(0)]], constant K &k [[buffer(0)]]) { return s.read(uint2(in.p.xy) - uint2(k.ox, k.oy)); }\n";
++static char cgMsDevKey, cgMsShadowKey;
++static pthread_mutex_t cgMsLock = PTHREAD_MUTEX_INITIALIZER;
++// obiectele per dispozitiv (bibliotecă, pipeline-uri, stări de stencil), create la prima nevoie; nil la eșec (jurnalizat o dată)
++static id cgMsObj(id<MTLDevice> dev, NSString *key, id (^make)(id<MTLLibrary>)) {
++    pthread_mutex_lock(&cgMsLock);
++    NSMutableDictionary *m = objc_getAssociatedObject(dev, &cgMsDevKey);
++    if (!m) { m = [NSMutableDictionary dictionary]; objc_setAssociatedObject(dev, &cgMsDevKey, m, OBJC_ASSOCIATION_RETAIN); }
++    id o = m[key];
++    if (!o) {
++        id<MTLLibrary> lib = m[@"lib"];
++        if (!lib && !m[@"lib-failed"]) {
++            NSError *e = nil; lib = [dev newLibraryWithSource:cgMsSrc options:nil error:&e];
++            if (lib) { m[@"lib"] = lib; [lib release]; }
++            else { m[@"lib-failed"] = @YES; gg_kepler_fprintf(stderr, "GG_CPUGUARD ms_library_failed %s\n", e ? e.localizedDescription.UTF8String : "?"); }
++        }
++        o = lib ? make(lib) : nil;
++        if (o) { m[key] = o; [o release]; } else if (lib) gg_kepler_fprintf(stderr, "GG_CPUGUARD ms_object_failed %s\n", key.UTF8String);
++    }
++    pthread_mutex_unlock(&cgMsLock);
++    return o;
++}
++static id<MTLRenderPipelineState> cgMsPipe(id<MTLDevice> dev, NSUInteger kind, NSUInteger fmt, NSUInteger samples, BOOL zero) {
++    NSString *key = [NSString stringWithFormat:@"p-%lu-%lu-%lu-%d", (unsigned long)kind, (unsigned long)fmt, (unsigned long)samples, zero];
++    return cgMsObj(dev, key, ^id(id<MTLLibrary> lib) {
++        static NSString *const fr[4] = { @"gg_cg_cf", @"gg_cg_cu", @"gg_cg_ci", @"gg_cg_bit" };
++        MTLRenderPipelineDescriptor *d = [MTLRenderPipelineDescriptor new];
++        id<MTLFunction> v = [lib newFunctionWithName:@"gg_cg_vs"], f = [lib newFunctionWithName:zero ? @"gg_cg_zero" : fr[kind]];
++        d.vertexFunction = v; d.fragmentFunction = f; d.rasterSampleCount = samples;
++        if (kind == 3) d.stencilAttachmentPixelFormat = MTLPixelFormatStencil8; else d.colorAttachments[0].pixelFormat = (MTLPixelFormat)fmt;
++        NSError *e = nil; id p = (v && f) ? [dev newRenderPipelineStateWithDescriptor:d error:&e] : nil;
++        if (!p) gg_kepler_fprintf(stderr, "GG_CPUGUARD ms_pipeline_failed fmt=%lu samples=%lu %s\n", (unsigned long)fmt, (unsigned long)samples, e ? e.localizedDescription.UTF8String : "");
++        [v release]; [f release]; [d release];
++        return p;
++    });
++}
++static id<MTLDepthStencilState> cgMsStencil(id<MTLDevice> dev, int bit) {   // bit < 0: scrie 0 cu masca 0xFF; altfel scrie 0xFF cu masca 1<<bit
++    return cgMsObj(dev, [NSString stringWithFormat:@"s%d", bit], ^id(id<MTLLibrary> lib) {
++        (void)lib;
++        MTLStencilDescriptor *sd = [MTLStencilDescriptor new];
++        sd.stencilCompareFunction = MTLCompareFunctionAlways; sd.depthStencilPassOperation = MTLStencilOperationReplace;
++        sd.stencilFailureOperation = MTLStencilOperationKeep; sd.depthFailureOperation = MTLStencilOperationKeep;
++        sd.readMask = 0xFF; sd.writeMask = bit < 0 ? 0xFF : (uint32_t)(1u << bit);
++        MTLDepthStencilDescriptor *d = [MTLDepthStencilDescriptor new];
++        d.depthCompareFunction = MTLCompareFunctionAlways; d.depthWriteEnabled = NO; d.frontFaceStencil = sd; d.backFaceStencil = sd;
++        id st = [dev newDepthStencilStateWithDescriptor:d];
++        [d release]; [sd release];
++        return st;
++    });
++}
++// umbra CPU (pentru getBytes): w×h×bpp×felii, creată la prima scriere
++static NSMutableData *cgMsShadow(id<MTLTexture> t, NSUInteger bpp, BOOL create) {
++    pthread_mutex_lock(&cgMsLock);
++    NSMutableData *d = objc_getAssociatedObject(t, &cgMsShadowKey);
++    if (!d && create) {
++        NSUInteger sl = t.textureType == MTLTextureType2DMultisampleArray ? t.arrayLength : 1;
++        d = [NSMutableData dataWithLength:t.width * t.height * bpp * (sl ? sl : 1)];
++        if (d) objc_setAssociatedObject(t, &cgMsShadowKey, d, OBJC_ASSOCIATION_RETAIN);
++    }
++    pthread_mutex_unlock(&cgMsLock);
++    return d;
++}
++static void cgMsSay(const char *what, id<MTLTexture> t, MTLRegion r, NSUInteger extra) {
++    if (atomic_fetch_add(&cgMsLog, 1) < 12)
++        gg_kepler_fprintf(stderr, "GG_CPUGUARD %s class=%s fmt=%lu samples=%lu storage=%lu %lux%lu at %lu,%lu tex=%lux%lu draws=%lu\n", what, object_getClassName(t),
++                          (unsigned long)t.pixelFormat, (unsigned long)t.sampleCount, (unsigned long)t.storageMode, (unsigned long)r.size.width,
++                          (unsigned long)r.size.height, (unsigned long)r.origin.x, (unsigned long)r.origin.y, (unsigned long)t.width, (unsigned long)t.height, (unsigned long)extra);
++}
++// 1 = scris, 0 = eșuat, 2 = sărit (format nesuportat)
++static int cgMsUpload(id<MTLTexture> t, MTLRegion r, NSUInteger lv, NSUInteger sl, const void *b, NSUInteger bpr) {
++    NSUInteger fmt = t.pixelFormat, kind = cgKind(fmt), bpp = cgBpp(fmt), w = r.size.width, h = r.size.height;
++    if (kind == 9 || !bpp || t.storageMode == MTLStorageModeMemoryless) { atomic_fetch_add(&cgMsSkip, 1); cgMsSay("ms_up_unsupported", t, r, 0); return 2; }
++    if (!b || !w || !h) return 1;
++    if (lv || r.origin.x + w > t.width || r.origin.y + h > t.height || bpr < w * bpp) { atomic_fetch_add(&cgMsFail, 1); cgMsSay("ms_up_bad_region", t, r, 0); return 0; }
++    id<MTLDevice> dev = t.device;
++    // umbra CPU
++    NSMutableData *sh = cgMsShadow(t, bpp, YES);
++    NSUInteger slices = t.textureType == MTLTextureType2DMultisampleArray ? t.arrayLength : 1;
++    if (sh && sl < slices) {
++        uint8_t *base = (uint8_t *)sh.mutableBytes + sl * t.width * t.height * bpp;
++        for (NSUInteger y = 0; y < h; y++) memcpy(base + ((r.origin.y + y) * t.width + r.origin.x) * bpp, (const uint8_t *)b + y * bpr, w * bpp);
++    }
++    // textura temporară (o probă) cu datele regiunii
++    MTLTextureDescriptor *sd = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:(MTLPixelFormat)(kind == 3 ? MTLPixelFormatR8Uint : fmt) width:w height:h mipmapped:NO];
++    sd.storageMode = MTLStorageModeManaged; sd.usage = MTLTextureUsageShaderRead;
++    id<MTLTexture> st = [dev newTextureWithDescriptor:sd];
++    if (!st) { atomic_fetch_add(&cgMsFail, 1); cgMsSay("ms_up_staging_failed", t, r, 0); return 0; }
++    [st replaceRegion:MTLRegionMake2D(0, 0, w, h) mipmapLevel:0 withBytes:b bytesPerRow:bpr];
++    unsigned bits = 0;
++    if (kind == 3) for (NSUInteger y = 0; y < h; y++) { const uint8_t *row = (const uint8_t *)b + y * bpr; for (NSUInteger x = 0; x < w; x++) bits |= row[x]; }
++    id<MTLRenderPipelineState> pz = kind == 3 ? cgMsPipe(dev, 3, fmt, t.sampleCount, YES) : nil, pb = cgMsPipe(dev, kind, fmt, t.sampleCount, NO);
++    id<MTLCommandQueue> q = cgQueue(dev);
++    BOOL ok = NO; NSUInteger draws = 0;
++    if (q && pb && (kind != 3 || pz)) @autoreleasepool {
++        MTLRenderPassDescriptor *rp = [MTLRenderPassDescriptor renderPassDescriptor];
++        if (kind == 3) {
++            rp.stencilAttachment.texture = t; rp.stencilAttachment.slice = sl;
++            rp.stencilAttachment.loadAction = MTLLoadActionLoad; rp.stencilAttachment.storeAction = MTLStoreActionStore;
++        } else {
++            rp.colorAttachments[0].texture = t; rp.colorAttachments[0].slice = sl;
++            rp.colorAttachments[0].loadAction = MTLLoadActionLoad; rp.colorAttachments[0].storeAction = MTLStoreActionStore;
++        }
++        rp.renderTargetWidth = t.width; rp.renderTargetHeight = t.height;
++        id<MTLCommandBuffer> cb = [q commandBuffer];
++        id<MTLRenderCommandEncoder> e = [cb renderCommandEncoderWithDescriptor:rp];
++        if (e) {
++            MTLScissorRect sc = { r.origin.x, r.origin.y, w, h };
++            [e setScissorRect:sc];
++            [e setFragmentTexture:st atIndex:0];
++            uint32_t k[4] = { 0, (uint32_t)r.origin.x, (uint32_t)r.origin.y, 0 };
++            if (kind == 3) {
++                [e setRenderPipelineState:pz]; [e setDepthStencilState:cgMsStencil(dev, -1)]; [e setStencilReferenceValue:0];
++                [e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3]; draws++;
++                [e setRenderPipelineState:pb]; [e setStencilReferenceValue:0xFF];
++                for (int i = 0; i < 8; i++) if (bits & (1u << i)) {
++                    id<MTLDepthStencilState> ds = cgMsStencil(dev, i);
++                    if (!ds) { draws = 0; break; }
++                    k[0] = 1u << i; [e setFragmentBytes:k length:sizeof k atIndex:0]; [e setDepthStencilState:ds];
++                    [e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3]; draws++;
++                }
++            } else {
++                [e setRenderPipelineState:pb]; [e setFragmentBytes:k length:sizeof k atIndex:0];
++                [e drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3]; draws++;
++            }
++            [e endEncoding];
++            [cb commit]; [cb waitUntilCompleted];
++            ok = draws && cb.status == MTLCommandBufferStatusCompleted;
++        }
++    }
++    [st release];
++    if (!ok) { atomic_fetch_add(&cgMsFail, 1); cgMsSay("ms_up_failed", t, r, draws); return 0; }
++    if (atomic_fetch_add(&cgMsUp, 1) < 4) cgMsSay(kind == 3 ? "ms_up_stencil" : "ms_up_color", t, r, draws);
++    return 1;
++}
++static void cgMsDownload(id<MTLTexture> t, MTLRegion r, NSUInteger lv, NSUInteger sl, void *b, NSUInteger bpr) {
++    NSUInteger bpp = cgBpp(t.pixelFormat), w = r.size.width, h = r.size.height;
++    if (!b || !bpp || lv || r.origin.x + w > t.width || r.origin.y + h > t.height || bpr < w * bpp) { atomic_fetch_add(&cgMsSkip, 1); cgMsSay("ms_get_unsupported", t, r, 0); return; }
++    NSMutableData *sh = cgMsShadow(t, bpp, NO);
++    NSUInteger slices = t.textureType == MTLTextureType2DMultisampleArray ? t.arrayLength : 1;
++    const uint8_t *base = sh && sl < slices ? (const uint8_t *)sh.bytes + sl * t.width * t.height * bpp : NULL;
++    for (NSUInteger y = 0; y < h; y++) {
++        if (base) memcpy((uint8_t *)b + y * bpr, base + ((r.origin.y + y) * t.width + r.origin.x) * bpp, w * bpp);
++        else memset((uint8_t *)b + y * bpr, 0, w * bpp);
++    }
++    if (atomic_fetch_add(&cgMsGet, 1) < 2) cgMsSay(base ? "ms_get_shadow" : "ms_get_zero", t, r, 0);
++}
++static BOOL cgMs(id t) { return !cgMsOff && [(id<MTLTexture>)t sampleCount] > 1; }
++
++// ---- r3: citirea unei texturi Managed scrise de GPU și nesincronizate
++static char cgSyncKey;
++static id<MTLTexture> cgRoot(id<MTLTexture> t) { while (t.parentTexture) t = t.parentTexture; return t; }
++static void cgSynced(id resource) {
++    if (!resource || ![resource respondsToSelector:@selector(parentTexture)]) return;   // un buffer
++    id root = cgRoot(resource);
++    if (!objc_getAssociatedObject(root, &cgSyncKey)) objc_setAssociatedObject(root, &cgSyncKey, (id)kCFBooleanTrue, OBJC_ASSOCIATION_RETAIN);
++}
++static BOOL cgStale(id<MTLTexture> t, const void *b, NSUInteger bpr, MTLRegion r, NSUInteger lv, NSUInteger sl) {
++    if (t.storageMode != MTLStorageModeManaged || t.device.hasUnifiedMemory) return NO;
++    id<MTLTexture> root = cgRoot(t);
++    if (root.buffer || root.iosurface || root.framebufferOnly || objc_getAssociatedObject(root, &cgSyncKey)) return NO;
++    if (root.usage != MTLTextureUsageUnknown && !(root.usage & (MTLTextureUsageRenderTarget | MTLTextureUsageShaderWrite))) return NO;
++    NSUInteger bpp = cgBpp(t.pixelFormat), cube = t.textureType == MTLTextureTypeCube || t.textureType == MTLTextureTypeCubeArray ? 6 : 1;
++    if (!b || !bpp || cgKind(t.pixelFormat) > 2 || lv >= t.mipmapLevelCount || sl >= t.arrayLength * cube || bpr < bpp * r.size.width || bpr % bpp) return NO;
++    NSUInteger w = MAX(t.width >> lv, 1), h = MAX(t.height >> lv, 1), d = MAX(t.depth >> lv, 1);
++    return r.origin.x + r.size.width <= w && r.origin.y + r.size.height <= h && r.origin.z + r.size.depth <= d;
++}
++static BOOL cgStaleDownload(id<MTLTexture> t, void *b, NSUInteger bpr, NSUInteger bpi, MTLRegion r, NSUInteger lv, NSUInteger sl) {
++    if (!cgStale(t, b, bpr, r, lv, sl)) return NO;
++    if (!cgDownload(t, r, lv, sl, b, bpr, bpi)) { atomic_fetch_add(&cgFail, 1); cgSay("unsynced_down_failed", t, r.size, lv, bpr); return NO; }
++    if (atomic_fetch_add(&cgStaleGet, 1) < 4) cgSay("unsynced_down", t, r.size, lv, bpr);
++    return YES;
++}
++
++// ---- cele 4 căi
++typedef void (*Rep4)(id, SEL, MTLRegion, NSUInteger, const void *, NSUInteger);
++typedef void (*Rep6)(id, SEL, MTLRegion, NSUInteger, NSUInteger, const void *, NSUInteger, NSUInteger);
++typedef void (*Get4)(id, SEL, void *, NSUInteger, MTLRegion, NSUInteger);
++typedef void (*Get6)(id, SEL, void *, NSUInteger, NSUInteger, MTLRegion, NSUInteger, NSUInteger);
++static int cgDecide(id t, MTLRegion r, NSUInteger lv, NSUInteger bpr, BOOL up, MTLPurgeableState *restore) {
++    int route = cgRoute(t, restore);
++    if (route == 2) { atomic_fetch_add(&cgEmpty, 1); cgSay(up ? "skip_up_no_cpu_memory" : "skip_down_no_cpu_memory", t, r.size, lv, bpr); }
++    return route;
++}
++static void cgRep4At(unsigned ix, id s, MTLRegion r, NSUInteger lv, const void *b, NSUInteger bpr) {
++    Rep4 f = (Rep4)cgOrigAt(ix); if (!f) return;
++    SEL sel = cgHooks[ix].sel;
++    if (cgInside) { f(s, sel, r, lv, b, bpr); return; }
++    if (cgMs(s)) { cgInside++; @autoreleasepool { cgMsUpload(s, r, lv, 0, b, bpr); } cgInside--; return; }   // r2
++    MTLPurgeableState rs; int route = cgDecide(s, r, lv, bpr, YES, &rs);
++    if (route == 0) { cgInside++; f(s, sel, r, lv, b, bpr); cgInside--; cgRestore(s, rs); return; }
++    if (route == 1) { cgInside++; BOOL ok = cgUpload(s, r, lv, 0, b, bpr, 0); cgInside--;
++        if (ok) { if (atomic_fetch_add(&cgUp, 1) < 4) cgSay("staged_up", s, r.size, lv, bpr); } else { atomic_fetch_add(&cgFail, 1); cgSay("staged_up_failed", s, r.size, lv, bpr); } }
++}
++static void cgRep6At(unsigned ix, id s, MTLRegion r, NSUInteger lv, NSUInteger sl, const void *b, NSUInteger bpr, NSUInteger bpi) {
++    Rep6 f = (Rep6)cgOrigAt(ix); if (!f) return;
++    SEL sel = cgHooks[ix].sel;
++    if (cgInside) { f(s, sel, r, lv, sl, b, bpr, bpi); return; }
++    if (cgMs(s)) { cgInside++; @autoreleasepool { cgMsUpload(s, r, lv, sl, b, bpr); } cgInside--; return; }   // r2
++    MTLPurgeableState rs; int route = cgDecide(s, r, lv, bpr, YES, &rs);
++    if (route == 0) { cgInside++; f(s, sel, r, lv, sl, b, bpr, bpi); cgInside--; cgRestore(s, rs); return; }
++    if (route == 1) { cgInside++; BOOL ok = cgUpload(s, r, lv, sl, b, bpr, bpi); cgInside--;
++        if (ok) { if (atomic_fetch_add(&cgUp, 1) < 4) cgSay("staged_up", s, r.size, lv, bpr); } else { atomic_fetch_add(&cgFail, 1); cgSay("staged_up_failed", s, r.size, lv, bpr); } }
++}
++static void cgGet4At(unsigned ix, id s, void *b, NSUInteger bpr, MTLRegion r, NSUInteger lv) {
++    Get4 f = (Get4)cgOrigAt(ix); if (!f) return;
++    SEL sel = cgHooks[ix].sel;
++    if (cgInside) { f(s, sel, b, bpr, r, lv); return; }
++    if (cgMs(s)) { cgInside++; @autoreleasepool { cgMsDownload(s, r, lv, 0, b, bpr); } cgInside--; return; }   // r2
++    MTLPurgeableState rs; int route = cgDecide(s, r, lv, bpr, NO, &rs);
++    if (route == 0) { cgInside++; if (!cgStaleDownload(s, b, bpr, 0, r, lv, 0)) f(s, sel, b, bpr, r, lv); cgInside--; cgRestore(s, rs); return; }   // r3
++    if (route == 1) { cgInside++; BOOL ok = cgDownload(s, r, lv, 0, b, bpr, 0); cgInside--;
++        if (ok) { if (atomic_fetch_add(&cgDown, 1) < 4) cgSay("staged_down", s, r.size, lv, bpr); } else { atomic_fetch_add(&cgFail, 1); cgSay("staged_down_failed", s, r.size, lv, bpr); } }
++}
++static void cgGet6At(unsigned ix, id s, void *b, NSUInteger bpr, NSUInteger bpi, MTLRegion r, NSUInteger lv, NSUInteger sl) {
++    Get6 f = (Get6)cgOrigAt(ix); if (!f) return;
++    SEL sel = cgHooks[ix].sel;
++    if (cgInside) { f(s, sel, b, bpr, bpi, r, lv, sl); return; }
++    if (cgMs(s)) { cgInside++; @autoreleasepool { cgMsDownload(s, r, lv, sl, b, bpr); } cgInside--; return; }   // r2
++    MTLPurgeableState rs; int route = cgDecide(s, r, lv, bpr, NO, &rs);
++    if (route == 0) { cgInside++; if (!cgStaleDownload(s, b, bpr, bpi, r, lv, sl)) f(s, sel, b, bpr, bpi, r, lv, sl); cgInside--; cgRestore(s, rs); return; }   // r3
++    if (route == 1) { cgInside++; BOOL ok = cgDownload(s, r, lv, sl, b, bpr, bpi); cgInside--;
++        if (ok) { if (atomic_fetch_add(&cgDown, 1) < 4) cgSay("staged_down", s, r.size, lv, bpr); } else { atomic_fetch_add(&cgFail, 1); cgSay("staged_down_failed", s, r.size, lv, bpr); } }
++}
++
++// ---- descoperirea claselor de textură din drivere
++static BOOL cgConforms(Class c, Protocol *p) {
++    for (Class k = c; k; k = class_getSuperclass(k)) if (class_conformsToProtocol(k, p)) return YES;
++    return NO;
++}
++static void cgConsider(Class c) {
++    if (!c || class_isMetaClass(c) || !cgInDriver((const void *)c)) return;
++    if (cgConforms(c, @protocol(MTLBlitCommandEncoder))) {   // r3
++        int a = cgHook(c, @selector(synchronizeResource:), CG_SYNC), b = cgHook(c, @selector(synchronizeTexture:slice:level:), CG_SYNC3);
++        if (a == 2 || b == 2) gg_kepler_fprintf(stderr, "GG_CPUGUARD hooked blit=%s paths=%d%d\n", class_getName(c), a, b);
++        return;
++    }
++    if (!cgConforms(c, @protocol(MTLTexture))) return;
++    int a = cgHook(c, @selector(replaceRegion:mipmapLevel:withBytes:bytesPerRow:), CG_REP4);
++    int b = cgHook(c, @selector(replaceRegion:mipmapLevel:slice:withBytes:bytesPerRow:bytesPerImage:), CG_REP6);
++    int x = cgHook(c, @selector(getBytes:bytesPerRow:fromRegion:mipmapLevel:), CG_GET4);
++    int y = cgHook(c, @selector(getBytes:bytesPerRow:bytesPerImage:fromRegion:mipmapLevel:slice:), CG_GET6);
++    if (a == 2 || b == 2 || x == 2 || y == 2) {
++        atomic_fetch_add(&cgTexClasses, 1);
++        gg_kepler_fprintf(stderr, "GG_CPUGUARD hooked texture=%s paths=%d%d%d%d\n", class_getName(c), a, b, x, y);
++    }
++}
++static void cgWillInit(void *ctx, Class c) { (void)ctx; cgConsider(c); }
++
++static _Atomic int cgState;   // 0 nimic, 1 în lucru, 2 armată, -1 oprită
++GG_PUBLIC int gg_hao_cpuguard_install(void) {
++    int expected = 0;
++    if (!atomic_compare_exchange_strong(&cgState, &expected, 1)) return atomic_load(&cgState);
++    _dyld_register_func_for_add_image(cgAddImage);
++    typedef void (*RegFn)(void (*)(void *, Class), void *);
++    RegFn reg = (RegFn)dlsym(RTLD_DEFAULT, "_objc_addWillInitializeClassFunc");
++    const char *known[] = { "MTLIGAccelTexture", "NVMTLTexture" };
++    for (unsigned i = 0; i < sizeof known / sizeof *known; i++) cgConsider(objc_lookUpClass(known[i]));
++    for (uint32_t i = 0, n = _dyld_image_count(); i < n; i++) {
++        const char *img = _dyld_get_image_name(i);
++        if (!img || strncmp(img, CG_EXT, sizeof CG_EXT - 1) != 0) continue;
++        unsigned cn = 0; const char **names = objc_copyClassNamesForImage(img, &cn);
++        for (unsigned j = 0; names && j < cn; j++) cgConsider(objc_lookUpClass(names[j]));
++        free(names);
++    }
++    if (reg) reg(cgWillInit, NULL);
++    atomic_store(&cgState, 2);
++    gg_kepler_fprintf(stderr, "GG_CPUGUARD armed r3 lifecycle=%d drivers=%u segments=%u textures=%u multisample=%s\n", reg != NULL,
++                      atomic_load(&cgImages), atomic_load(&cgRangeN), atomic_load(&cgTexClasses), cgMsOff ? "off" : "gpu");
++    return 2;
++}
++GG_PUBLIC int gg_hao_cpuguard_state(void) { return atomic_load(&cgState); }
++GG_PUBLIC void gg_hao_cpuguard_stats(unsigned *up, unsigned *down, unsigned *bracket, unsigned *skipped, unsigned *failed, unsigned *classes) {
++    if (up) *up = atomic_load(&cgUp);
++    if (down) *down = atomic_load(&cgDown);
++    if (bracket) *bracket = atomic_load(&cgBracket);
++    if (skipped) *skipped = atomic_load(&cgEmpty);
++    if (failed) *failed = atomic_load(&cgFail);
++    if (classes) *classes = atomic_load(&cgTexClasses);
++}
++GG_PUBLIC void gg_hao_cpuguard_ms_stats(unsigned *up, unsigned *get, unsigned *skipped, unsigned *failed) {   // r2
++    if (up) *up = atomic_load(&cgMsUp);
++    if (get) *get = atomic_load(&cgMsGet);
++    if (skipped) *skipped = atomic_load(&cgMsSkip);
++    if (failed) *failed = atomic_load(&cgMsFail);
++}
+diff --git a/metal/shims/metal-framebuffer/src/legacy/DSGuard.m b/metal/shims/metal-framebuffer/src/legacy/DSGuard.m
+new file mode 100644
+index 0000000000000000000000000000000000000000..8f3e33c2b82603378d211d9afa5a0b4766ba3922
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/legacy/DSGuard.m
+@@ -0,0 +1,303 @@
++// Copie din MBP91 K1r; diferă: fără comutatoarele de probă din mediu (getenv).
++// GG-VREME-R2 DSGUARD r3 — garda formatelor de adâncime/stencil separate pentru GPU-urile Mac fără familia Apple (HD4000, GT650M,
++// orice driver Metal din /System/Library/Extensions). Candidat pentru libGGKeplerFramebuffer.dylib (K1f), lângă TEXGUARD. GG-ISS-033.
++// Dovedit (GG-VREME-R2-P1, 08.12 01:37, stderr Vremea; .ips 01:01:00, 01:09:45, 01:37:39): la închiderea hărții mari după schimbarea
++//   stratului, WeatherMaps (VectorKit) cere un pipeline cu depthAttachmentPixelFormat=Depth32Float și stencilAttachmentPixelFormat=Stencil8
++//   → „Render Pipeline Descriptor Validation: depthAttachmentPixelFormat (MTLPixelFormatDepth32Float) and stencilAttachmentPixelFormat
++//   (MTLPixelFormatStencil8) must match.” → abort. Adâncimea și stencil-ul separate există doar pe GPU-urile Apple; pe Mac-urile clasice
++//   ele trebuie să fie același format combinat.
++// Ce face: pe orice clasă de dispozitiv Metal dintr-un driver din /System/Library/Extensions, cele 4 căi de creare a pipeline-ului de randare
++//   (sync cu/fără opțiuni, async cu/fără opțiuni) primesc — DOAR dacă depth și stencil sunt ambele setate și diferite, iar dispozitivul nu
++//   e din familia Apple — o copie a descriptorului cu ambele formate = formatul combinat (cel combinat deja cerut, altfel Depth32Float_Stencil8).
++//   Orice alt descriptor trece neatins (același obiect). Descriptorul aplicației nu e modificat. Se înlănțuie cu cârligele existente
++//   (libmetal-framebuffer, coborârea Kepler): fiecare clasă are IMP-ul ei, originalul păstrat e IMP-ul curent.
++// r2 (după GG-VREME-R2-P2, 08.12 02:03): pipeline-ul corectat desenează corect cu texturi SEPARATE pe HD4000, dar pe GT650M comanda
++//   se termină cu „Internal Error” (00000001); cu o singură textură combinată desenul e corect pe ambele GPU, cu 1 și 4 eșantioane.
++//   Deci și render pass-ul: pe clasele de command buffer din drivere, renderCommandEncoderWithDescriptor: și
++//   parallelRenderCommandEncoderWithDescriptor: primesc — DOAR dacă depth și stencil sunt texturi DIFERITE, iar dispozitivul nu e din
++//   familia Apple — o copie a descriptorului în care ambele atașamente folosesc o textură combinată-umbră (Private, aceleași dimensiuni,
++//   tip, eșantioane, mipmap-uri, felii), păstrată pe textura de adâncime per pereche, ca Load/Store între pass-uri să rămână coerente.
++//   Neacoperit (sărit, numărat, eroarea originală rămâne): resolve pe depth/stencil, nivel/felie diferite, dimensiuni diferite.
++//   Limită documentată: conținutul adâncimii/stencil-ului rămâne în umbră (o citire ulterioară a texturii originale ca shader nu-l vede).
++// r3 (după GG-VREME-R2-P4, 08.12 03:50, verificările cerute de Installer §5): f_mixed a DEMONSTRAT limita umbrei pe ambele GPU (după
++//   un pass substituit cu Store, un pass doar-adâncime cu Load pe D original și un blit din D citesc 0.000 în loc de .3/1.0). Corectat
++//   doar ce e dovedit, prin limitarea aplicabilității: substituția pass-ului se face numai pe driverele care NU desenează corect
++//   atașamentele separate. Intel (clasele MTLIGAccel*) le desenează nativ corect (P2: 1 și 4 eșantioane), deci acolo pass-ul trece
++//   NEATINS și semantica e integral păstrată (pass_native, numărat). Pe NVIDIA (și pe driverele nedovedite) umbra rămâne, pentru că
++//   alternativa dovedită e „Internal Error” (P2); un pass substituit cu Store e numărat și semnalat (pass_store), ca tiparul real al
++//   aplicației să fie vizibil în jurnal. Partea de pipeline e neschimbată. GG_DSGUARD_PASS_FORCE=1 forțează umbra și pe Intel (doar probe).
++// Nimic nu rulează la încărcare: gg_hao_dsguard_install() e chemată o dată pe proces. GG_DSGUARD_DISABLE=1 o oprește (doar pentru probe).
++// Compilat FĂRĂ ARC (familia „new” întoarce +1, exact ca driverul).
++#import <Foundation/Foundation.h>
++#import <Metal/Metal.h>
++#include <mach-o/dyld.h>
++#include <mach-o/loader.h>
++#include <objc/runtime.h>
++#include <dlfcn.h>
++#include <pthread.h>
++#include <stdatomic.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++int gg_kepler_fprintf(FILE *stream, const char *fmt, ...) __attribute__((format(printf,2,3)));
++#define GG_PUBLIC __attribute__((visibility("default")))
++#define DS_EXT "/System/Library/Extensions/"
++
++static _Atomic unsigned dsFixed, dsDevClasses, dsLog, dsSeen, dsPassFixed, dsPassSkip, dsCbClasses, dsPassLog, dsPassNative, dsPassStore;
++static int dsPassForce;
++
++// ---- intervalele segmentelor driverelor Metal (aceeași metodă ca TEXGUARD r1)
++typedef struct { uintptr_t lo, hi; } DSRange;
++static DSRange dsRanges[96];
++static _Atomic unsigned dsImages, dsRangeN;
++static pthread_mutex_t dsRangeLock = PTHREAD_MUTEX_INITIALIZER;
++static void dsAddImage(const struct mach_header *mh, intptr_t slide) {
++    Dl_info i = {0};
++    if (!mh || mh->magic != MH_MAGIC_64 || !dladdr(mh, &i) || !i.dli_fname || strncmp(i.dli_fname, DS_EXT, sizeof DS_EXT - 1) != 0) return;
++    const struct mach_header_64 *h = (const struct mach_header_64 *)mh;
++    const struct load_command *lc = (const struct load_command *)(h + 1);
++    pthread_mutex_lock(&dsRangeLock);
++    for (uint32_t k = 0; k < h->ncmds; k++, lc = (const struct load_command *)((const char *)lc + lc->cmdsize)) {
++        if (lc->cmd != LC_SEGMENT_64) continue;
++        const struct segment_command_64 *sg = (const struct segment_command_64 *)lc;
++        if (!strcmp(sg->segname, "__PAGEZERO") || !strcmp(sg->segname, "__LINKEDIT") || !strcmp(sg->segname, "__TEXT") || !sg->vmsize) continue;
++        unsigned n = atomic_load(&dsRangeN);
++        if (n >= sizeof dsRanges / sizeof *dsRanges) break;
++        dsRanges[n].lo = (uintptr_t)(sg->vmaddr + slide); dsRanges[n].hi = dsRanges[n].lo + (uintptr_t)sg->vmsize;
++        atomic_store(&dsRangeN, n + 1);
++    }
++    atomic_fetch_add(&dsImages, 1);
++    pthread_mutex_unlock(&dsRangeLock);
++}
++static BOOL dsInDriver(const void *p) {
++    uintptr_t a = (uintptr_t)p; unsigned n = atomic_load(&dsRangeN);
++    for (unsigned i = 0; i < n; i++) if (a >= dsRanges[i].lo && a < dsRanges[i].hi) return YES;
++    return NO;
++}
++
++// ---- tabela cârligelor (per clasă, per selector; fără buclă la apelurile prin super)
++enum { DS_OPT = 0, DS_ERR = 1, DS_ASYNC = 2, DS_ASYNC_OPT = 3, DS_ENC = 4 };
++typedef struct { Class cls; SEL sel; IMP imp; IMP repl; } DSHook;
++static DSHook dsHooks[96];
++static _Atomic unsigned dsHookN;
++static pthread_mutex_t dsHookLock = PTHREAD_MUTEX_INITIALIZER;
++static id dsOptAt(unsigned ix, id s, MTLRenderPipelineDescriptor *d, MTLPipelineOption o, id *r, NSError **e);
++static id dsErrAt(unsigned ix, id s, MTLRenderPipelineDescriptor *d, NSError **e);
++static void dsAsyncAt(unsigned ix, id s, MTLRenderPipelineDescriptor *d, id h);
++static void dsAsyncOptAt(unsigned ix, id s, MTLRenderPipelineDescriptor *d, MTLPipelineOption o, id h);
++static id dsEncAt(unsigned ix, id s, MTLRenderPassDescriptor *p);
++static IMP dsMake(int kind, unsigned ix) {
++    switch (kind) {
++    case DS_OPT: return imp_implementationWithBlock((id)^id(id s, MTLRenderPipelineDescriptor *d, MTLPipelineOption o, id *r, NSError **e) { return dsOptAt(ix, s, d, o, r, e); });
++    case DS_ERR: return imp_implementationWithBlock((id)^id(id s, MTLRenderPipelineDescriptor *d, NSError **e) { return dsErrAt(ix, s, d, e); });
++    case DS_ASYNC: return imp_implementationWithBlock((id)^(id s, MTLRenderPipelineDescriptor *d, id h) { dsAsyncAt(ix, s, d, h); });
++    case DS_ASYNC_OPT: return imp_implementationWithBlock((id)^(id s, MTLRenderPipelineDescriptor *d, MTLPipelineOption o, id h) { dsAsyncOptAt(ix, s, d, o, h); });
++    default: return imp_implementationWithBlock((id)^id(id s, MTLRenderPassDescriptor *p) { return dsEncAt(ix, s, p); });
++    }
++}
++static int dsHookLocked(Class k, SEL sel, int kind) {
++    Method m = class_getInstanceMethod(k, sel);
++    if (!m) return 0;
++    unsigned n = atomic_load(&dsHookN);
++    IMP cur = method_getImplementation(m);
++    for (unsigned i = 0; i < n; i++) if ((dsHooks[i].cls == k && dsHooks[i].sel == sel) || dsHooks[i].repl == cur) return 1;
++    if (n >= sizeof dsHooks / sizeof *dsHooks) return 0;
++    IMP repl = dsMake(kind, n);
++    if (!repl) return 0;
++    dsHooks[n].cls = k; dsHooks[n].sel = sel; dsHooks[n].imp = cur; dsHooks[n].repl = repl;
++    atomic_store(&dsHookN, n + 1);
++    Class sup = class_getSuperclass(k);
++    if (!(sup && class_getInstanceMethod(sup, sel) == m)) { method_setImplementation(m, repl); return 2; }
++    return class_addMethod(k, sel, repl, method_getTypeEncoding(m)) ? 2 : 0;
++}
++static int dsHook(Class k, SEL sel, int kind) {
++    if (!k) return 0;
++    pthread_mutex_lock(&dsHookLock);
++    int r = dsHookLocked(k, sel, kind);
++    pthread_mutex_unlock(&dsHookLock);
++    return r;
++}
++static IMP dsOrigAt(unsigned ix) { return ix < atomic_load(&dsHookN) ? dsHooks[ix].imp : NULL; }
++
++// ---- regula: exact ce refuză validarea Metal pe GPU-urile Mac clasice, nimic mai larg
++static BOOL dsCombinedFormat(MTLPixelFormat f) {
++    return f == MTLPixelFormatDepth24Unorm_Stencil8 || f == MTLPixelFormatDepth32Float_Stencil8;
++}
++static MTLPixelFormat dsTarget(MTLPixelFormat depth, MTLPixelFormat stencil) {
++    if (depth == MTLPixelFormatInvalid || stencil == MTLPixelFormatInvalid || depth == stencil) return MTLPixelFormatInvalid;
++    if (dsCombinedFormat(depth)) return depth;
++    if (dsCombinedFormat(stencil)) return stencil;
++    return MTLPixelFormatDepth32Float_Stencil8;
++}
++static BOOL dsAppleGPU(id dev) {
++    return [dev respondsToSelector:@selector(supportsFamily:)] && [(id<MTLDevice>)dev supportsFamily:MTLGPUFamilyApple1];
++}
++// întoarce o copie +1 corectată sau nil (= descriptorul trece neatins)
++static MTLRenderPipelineDescriptor *dsFix(id dev, MTLRenderPipelineDescriptor *d) {
++    atomic_fetch_add(&dsSeen, 1);
++    if (!d || ![d respondsToSelector:@selector(depthAttachmentPixelFormat)]) return nil;
++    MTLPixelFormat dp = d.depthAttachmentPixelFormat, sp = d.stencilAttachmentPixelFormat, t = dsTarget(dp, sp);
++    if (t == MTLPixelFormatInvalid || dsAppleGPU(dev)) return nil;
++    MTLRenderPipelineDescriptor *c = [d copy];
++    c.depthAttachmentPixelFormat = t; c.stencilAttachmentPixelFormat = t;
++    atomic_fetch_add(&dsFixed, 1);
++    if (atomic_fetch_add(&dsLog, 1) < 8)
++        gg_kepler_fprintf(stderr, "GG_DSGUARD combined class=%s depth=%lu stencil=%lu -> %lu samples=%lu label=%s\n", object_getClassName(dev),
++                          (unsigned long)dp, (unsigned long)sp, (unsigned long)t, (unsigned long)d.rasterSampleCount, d.label ? d.label.UTF8String : "-");
++    return c;
++}
++
++typedef id (*DSOpt)(id, SEL, MTLRenderPipelineDescriptor *, MTLPipelineOption, id *, NSError **);
++typedef id (*DSErr)(id, SEL, MTLRenderPipelineDescriptor *, NSError **);
++typedef void (*DSAsync)(id, SEL, MTLRenderPipelineDescriptor *, id);
++typedef void (*DSAsyncOpt)(id, SEL, MTLRenderPipelineDescriptor *, MTLPipelineOption, id);
++static id dsOptAt(unsigned ix, id s, MTLRenderPipelineDescriptor *d, MTLPipelineOption o, id *r, NSError **e) {
++    DSOpt f = (DSOpt)dsOrigAt(ix); if (!f) return nil;
++    MTLRenderPipelineDescriptor *c = dsFix(s, d);
++    id p = f(s, dsHooks[ix].sel, c ? c : d, o, r, e);
++    [c release]; return p;
++}
++static id dsErrAt(unsigned ix, id s, MTLRenderPipelineDescriptor *d, NSError **e) {
++    DSErr f = (DSErr)dsOrigAt(ix); if (!f) return nil;
++    MTLRenderPipelineDescriptor *c = dsFix(s, d);
++    id p = f(s, dsHooks[ix].sel, c ? c : d, e);
++    [c release]; return p;
++}
++static void dsAsyncAt(unsigned ix, id s, MTLRenderPipelineDescriptor *d, id h) {
++    DSAsync f = (DSAsync)dsOrigAt(ix); if (!f) return;
++    MTLRenderPipelineDescriptor *c = dsFix(s, d);
++    f(s, dsHooks[ix].sel, c ? c : d, h);
++    [c release];
++}
++static void dsAsyncOptAt(unsigned ix, id s, MTLRenderPipelineDescriptor *d, MTLPipelineOption o, id h) {
++    DSAsyncOpt f = (DSAsyncOpt)dsOrigAt(ix); if (!f) return;
++    MTLRenderPipelineDescriptor *c = dsFix(s, d);
++    f(s, dsHooks[ix].sel, c ? c : d, o, h);
++    [c release];
++}
++
++// ---- render pass (r2): adâncime și stencil în texturi diferite → o umbră combinată pentru ambele atașamente
++static char dsShadowKey;
++static id<MTLTexture> dsShadow(id<MTLTexture> dt, id<MTLTexture> st, MTLPixelFormat f) {
++    @synchronized(dt) {
++        NSMutableDictionary *m = objc_getAssociatedObject(dt, &dsShadowKey);
++        NSValue *k = [NSValue valueWithPointer:(const void *)st];
++        id<MTLTexture> t = m[k];
++        if (t && t.pixelFormat == f && t.width == dt.width && t.height == dt.height && t.sampleCount == dt.sampleCount) return t;
++        MTLTextureDescriptor *d = [MTLTextureDescriptor new];
++        d.textureType = dt.textureType; d.pixelFormat = f; d.width = dt.width; d.height = dt.height; d.depth = dt.depth;
++        d.mipmapLevelCount = dt.mipmapLevelCount; d.sampleCount = dt.sampleCount; d.arrayLength = dt.arrayLength;
++        d.storageMode = MTLStorageModePrivate; d.usage = MTLTextureUsageRenderTarget;
++        t = [dt.device newTextureWithDescriptor:d];
++        [d release];
++        if (!t) return nil;
++        if (!m) { m = [NSMutableDictionary new]; objc_setAssociatedObject(dt, &dsShadowKey, m, OBJC_ASSOCIATION_RETAIN); [m release]; }
++        m[k] = t; [t release];
++        return t;                                          // ținută de dicționarul texturii de adâncime
++    }
++}
++static MTLRenderPassDescriptor *dsPass(MTLRenderPassDescriptor *p) {
++    if (!p) return nil;
++    MTLRenderPassDepthAttachmentDescriptor *da = p.depthAttachment; MTLRenderPassStencilAttachmentDescriptor *sa = p.stencilAttachment;
++    id<MTLTexture> dt = da.texture, st = sa.texture;
++    if (!dt || !st || dt == st || dsAppleGPU(dt.device)) return nil;
++    if (!dsPassForce && !strncmp(object_getClassName(dt.device), "MTLIGAccel", 10)) {   // r3: Intel desenează nativ corect atașamentele separate
++        if (atomic_fetch_add(&dsPassNative, 1) == 0)
++            gg_kepler_fprintf(stderr, "GG_DSGUARD pass_native class=%s depth=%lu stencil=%lu (separate, desenate nativ; fără umbră)\n",
++                              object_getClassName(dt.device), (unsigned long)dt.pixelFormat, (unsigned long)st.pixelFormat);
++        return nil;
++    }
++    MTLPixelFormat f = dsTarget(dt.pixelFormat, st.pixelFormat);
++    const char *why = NULL;
++    if (f == MTLPixelFormatInvalid) why = "format";
++    else if (da.resolveTexture || sa.resolveTexture) why = "resolve";
++    else if (da.level != sa.level || da.slice != sa.slice || da.depthPlane != sa.depthPlane) why = "subresursă";
++    else if (dt.width != st.width || dt.height != st.height || dt.sampleCount != st.sampleCount || dt.textureType != st.textureType ||
++             dt.arrayLength != st.arrayLength || dt.mipmapLevelCount != st.mipmapLevelCount || dt.depth != st.depth) why = "dimensiuni";
++    id<MTLTexture> sh = why ? nil : dsShadow(dt, st, f);
++    if (!why && !sh) why = "umbra";
++    if (why) {
++        atomic_fetch_add(&dsPassSkip, 1);
++        if (atomic_fetch_add(&dsPassLog, 1) < 8) gg_kepler_fprintf(stderr, "GG_DSGUARD pass_skip motiv=%s depth=%lu stencil=%lu\n", why, (unsigned long)dt.pixelFormat, (unsigned long)st.pixelFormat);
++        return nil;
++    }
++    MTLRenderPassDescriptor *c = [p copy];
++    c.depthAttachment.texture = sh; c.stencilAttachment.texture = sh;
++    atomic_fetch_add(&dsPassFixed, 1);
++    if ((da.storeAction != MTLStoreActionDontCare || sa.storeAction != MTLStoreActionDontCare) && atomic_fetch_add(&dsPassStore, 1) < 4)
++        gg_kepler_fprintf(stderr, "GG_DSGUARD pass_store class=%s store=%lu/%lu (conținutul rămâne în umbră; texturile originale nu-l văd)\n",
++                          object_getClassName(dt.device), (unsigned long)da.storeAction, (unsigned long)sa.storeAction);
++    if (atomic_fetch_add(&dsPassLog, 1) < 8)
++        gg_kepler_fprintf(stderr, "GG_DSGUARD pass_combined class=%s depth=%lu stencil=%lu -> %lu %lux%lu samples=%lu load=%lu/%lu store=%lu/%lu\n",
++                          object_getClassName(dt.device), (unsigned long)dt.pixelFormat, (unsigned long)st.pixelFormat, (unsigned long)f,
++                          (unsigned long)dt.width, (unsigned long)dt.height, (unsigned long)dt.sampleCount, (unsigned long)da.loadAction,
++                          (unsigned long)sa.loadAction, (unsigned long)da.storeAction, (unsigned long)sa.storeAction);
++    return c;
++}
++typedef id (*DSEnc)(id, SEL, MTLRenderPassDescriptor *);
++static id dsEncAt(unsigned ix, id s, MTLRenderPassDescriptor *p) {
++    DSEnc f = (DSEnc)dsOrigAt(ix); if (!f) return nil;
++    MTLRenderPassDescriptor *c = dsPass(p);
++    id e = f(s, dsHooks[ix].sel, c ? c : p);
++    [c release]; return e;
++}
++
++static BOOL dsConforms(Class c, Protocol *p) {
++    for (Class k = c; k; k = class_getSuperclass(k)) if (class_conformsToProtocol(k, p)) return YES;
++    return NO;
++}
++static void dsConsider(Class c) {
++    if (!c || class_isMetaClass(c) || !dsInDriver((const void *)c)) return;
++    if (dsConforms(c, @protocol(MTLCommandBuffer))) {
++        int e = dsHook(c, @selector(renderCommandEncoderWithDescriptor:), DS_ENC);
++        int q = dsHook(c, @selector(parallelRenderCommandEncoderWithDescriptor:), DS_ENC);
++        if (e == 2 || q == 2) { atomic_fetch_add(&dsCbClasses, 1); gg_kepler_fprintf(stderr, "GG_DSGUARD hooked commandbuffer=%s paths=%d%d\n", class_getName(c), e, q); }
++        return;
++    }
++    if (!dsConforms(c, @protocol(MTLDevice))) return;
++    int a = dsHook(c, @selector(newRenderPipelineStateWithDescriptor:options:reflection:error:), DS_OPT);
++    int b = dsHook(c, @selector(newRenderPipelineStateWithDescriptor:error:), DS_ERR);
++    int x = dsHook(c, @selector(newRenderPipelineStateWithDescriptor:completionHandler:), DS_ASYNC);
++    int y = dsHook(c, @selector(newRenderPipelineStateWithDescriptor:options:completionHandler:), DS_ASYNC_OPT);
++    if (a == 2 || b == 2 || x == 2 || y == 2) {
++        atomic_fetch_add(&dsDevClasses, 1);
++        gg_kepler_fprintf(stderr, "GG_DSGUARD hooked device=%s paths=%d%d%d%d\n", class_getName(c), a, b, x, y);
++    }
++}
++static void dsWillInit(void *ctx, Class c) { (void)ctx; dsConsider(c); }
++
++static _Atomic int dsState;   // 0 nimic, 1 în lucru, 2 armată, -1 oprită
++GG_PUBLIC int gg_hao_dsguard_install(void) {
++    int expected = 0;
++    if (!atomic_compare_exchange_strong(&dsState, &expected, 1)) return atomic_load(&dsState);
++    _dyld_register_func_for_add_image(dsAddImage);
++    typedef void (*RegFn)(void (*)(void *, Class), void *);
++    RegFn reg = (RegFn)dlsym(RTLD_DEFAULT, "_objc_addWillInitializeClassFunc");
++    const char *known[] = { "MTLIGAccelDevice", "NVMTLDevice", "MTLIGAccelCommandBuffer", "NVMTLCommandBuffer" };
++    for (unsigned i = 0; i < sizeof known / sizeof *known; i++) dsConsider(objc_lookUpClass(known[i]));
++    for (uint32_t i = 0, n = _dyld_image_count(); i < n; i++) {   // toate clasele driverelor deja încărcate, nu doar cele cunoscute
++        const char *img = _dyld_get_image_name(i);
++        if (!img || strncmp(img, DS_EXT, sizeof DS_EXT - 1) != 0) continue;
++        unsigned cn = 0; const char **names = objc_copyClassNamesForImage(img, &cn);
++        for (unsigned j = 0; names && j < cn; j++) dsConsider(objc_lookUpClass(names[j]));
++        free(names);
++    }
++    if (reg) reg(dsWillInit, NULL);
++    atomic_store(&dsState, 2);
++    gg_kepler_fprintf(stderr, "GG_DSGUARD armed r3 pass_force=%d lifecycle=%d drivers=%u segments=%u devices=%u commandbuffers=%u\n", dsPassForce, reg != NULL,
++                      atomic_load(&dsImages), atomic_load(&dsRangeN), atomic_load(&dsDevClasses), atomic_load(&dsCbClasses));
++    return 2;
++}
++GG_PUBLIC int gg_hao_dsguard_state(void) { return atomic_load(&dsState); }
++GG_PUBLIC void gg_hao_dsguard_stats(unsigned *fixed, unsigned *seen, unsigned *devices) {
++    if (fixed) *fixed = atomic_load(&dsFixed);
++    if (seen) *seen = atomic_load(&dsSeen);
++    if (devices) *devices = atomic_load(&dsDevClasses);
++}
++GG_PUBLIC void gg_hao_dsguard_pass_stats(unsigned *fixed, unsigned *skipped, unsigned *cbClasses) {
++    if (fixed) *fixed = atomic_load(&dsPassFixed);
++    if (skipped) *skipped = atomic_load(&dsPassSkip);
++    if (cbClasses) *cbClasses = atomic_load(&dsCbClasses);
++}
+diff --git a/metal/shims/metal-framebuffer/src/legacy/TexGuard.m b/metal/shims/metal-framebuffer/src/legacy/TexGuard.m
+new file mode 100644
+index 0000000000000000000000000000000000000000..5326073e090d2c60d82a13ae723d8b8656f0cca7
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/legacy/TexGuard.m
+@@ -0,0 +1,212 @@
++// Copie din MBP91 K1r; diferă: fără comutatoarele de probă din mediu (getenv); clasele driverelor încărcate se caută în imaginile lor, nu după nume.
++// GG-R4 TEXGUARD r1 — garda de descriptori de textură pentru GPU-urile Mac fără familia Apple (HD4000, GT650M, orice driver Metal
++// din /System/Library/Extensions), în libGGKeplerFramebuffer.dylib (K1f). GG-ISS-033.
++// Dovedit (GG-VREME-P12, 07.12 16:42, stderr Vremea): WeatherMaps cere o textură de adâncime/stencil multisample cu MTLStorageModeShared →
++//   „Depth, Stencil, DepthStencil textures cannot be allocated with MTLStorageModeShared or MTLStorageModeManaged on this device.”
++//   „Multisample textures cannot be allocated with MTLStorageModeShared or MTLStorageModeManaged on this device.” → abort.
++//   Pe GPU-urile Apple (memorie unificată, TBDR) asemenea texturi sunt valide; pe driverele Mac vechi trebuie să fie Private.
++// Ce face: pe orice clasă de dispozitiv Metal definită într-un driver din /System/Library/Extensions (găsită când clasa e inițializată,
++//   fără să încarce vreun driver), newTextureWithDescriptor: primește — DOAR dacă driverul ar refuza descriptorul și dispozitivul nu e
++//   din familia Apple — o copie cu MTLStorageModePrivate. Exact cele două reguli dovedite de P12: adâncime/stencil sau multisample
++//   cu Shared/Managed. Orice alt descriptor trece neatins (același obiect, același apel), inclusiv memoryless și orice alt format:
++//   erorile Metal originale rămân. Copia păstrează formatul, dimensiunile, mipmap-urile, feliile, usage, sRGB; doar storageMode diferă.
++//   Descriptorul aplicației nu e modificat.
++// Heap-uri: doar observare (GG_TEXGUARD heap_invalid), fără schimbare în r1.
++// Nimic nu rulează la încărcare: gg_hao_texguard_install() e chemată o dată pe proces de gg_hao_kepler_arm() (KeplerHAO.m, K1f).
++// GG_TEXGUARD_DISABLE=1 o oprește (doar pentru probe). Compilat FĂRĂ ARC (familia „new” întoarce +1, exact ca driverul).
++#import <Foundation/Foundation.h>
++#import <Metal/Metal.h>
++#include <mach-o/dyld.h>
++#include <mach-o/loader.h>
++#include <objc/runtime.h>
++#include <dlfcn.h>
++#include <pthread.h>
++#include <stdatomic.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++int gg_kepler_fprintf(FILE *stream, const char *fmt, ...) __attribute__((format(printf,2,3)));
++#define GG_PUBLIC __attribute__((visibility("default")))
++#define TG_EXT "/System/Library/Extensions/"
++
++static _Atomic unsigned tgFixed, tgHeapBad, tgDevClasses, tgHeapClasses, tgLog;
++
++// ---- imaginile driverelor Metal: intervalele de adrese ale fiecărui segment (nu doar min..max, ca o imagine din cache-ul partajat
++//      să nu acopere alte biblioteci), înregistrate la încărcarea lor; verificarea unei clase = câteva comparații
++typedef struct { uintptr_t lo, hi; } TGRange;
++static TGRange tgRanges[96];
++static _Atomic unsigned tgImages;
++static _Atomic unsigned tgRangeN;
++static pthread_mutex_t tgRangeLock = PTHREAD_MUTEX_INITIALIZER;
++static void tgAddImage(const struct mach_header *mh, intptr_t slide) {
++    Dl_info i = {0};
++    if (!mh || mh->magic != MH_MAGIC_64 || !dladdr(mh, &i) || !i.dli_fname || strncmp(i.dli_fname, TG_EXT, sizeof TG_EXT - 1) != 0) return;
++    const struct mach_header_64 *h = (const struct mach_header_64 *)mh;
++    const struct load_command *lc = (const struct load_command *)(h + 1);
++    pthread_mutex_lock(&tgRangeLock);
++    for (uint32_t k = 0; k < h->ncmds; k++, lc = (const struct load_command *)((const char *)lc + lc->cmdsize)) {
++        if (lc->cmd != LC_SEGMENT_64) continue;
++        const struct segment_command_64 *sg = (const struct segment_command_64 *)lc;
++        if (!strcmp(sg->segname, "__PAGEZERO") || !strcmp(sg->segname, "__LINKEDIT") || !strcmp(sg->segname, "__TEXT") || !sg->vmsize) continue;
++        unsigned n = atomic_load(&tgRangeN);
++        if (n >= sizeof tgRanges / sizeof *tgRanges) break;
++        tgRanges[n].lo = (uintptr_t)(sg->vmaddr + slide); tgRanges[n].hi = tgRanges[n].lo + (uintptr_t)sg->vmsize;
++        atomic_store(&tgRangeN, n + 1);
++    }
++    atomic_fetch_add(&tgImages, 1);
++    pthread_mutex_unlock(&tgRangeLock);
++}
++static BOOL tgInDriver(const void *p) {
++    uintptr_t a = (uintptr_t)p; unsigned n = atomic_load(&tgRangeN);
++    for (unsigned i = 0; i < n; i++) if (a >= tgRanges[i].lo && a < tgRanges[i].hi) return YES;
++    return NO;
++}
++
++// ---- tabela cârligelor: pentru fiecare (clasă, selector) agățat, IMP-ul original și IMP-ul gărzii instalat acolo.
++//      Fiecare clasă primește propriul IMP (un bloc care știe intrarea lui din tabelă): dacă o subclasă de driver agățată cheamă
++//      [super newTextureWithDescriptor:] și clasa-bază e și ea agățată, apelul ajunge la originalul bazei, nu înapoi la al subclasei
++//      (căutarea după clasa obiectului ar face buclă infinită). Se înlănțuie cu cârligele WeatherASTC (originalul păstrat e IMP-ul curent).
++typedef struct { Class cls; SEL sel; IMP imp; IMP repl; } TGHook;
++static TGHook tgHooks[32];
++static _Atomic unsigned tgHookN;
++static pthread_mutex_t tgHookLock = PTHREAD_MUTEX_INITIALIZER;
++static id tgNewTexAt(unsigned ix, id self, MTLTextureDescriptor *d);
++static id tgHeapTexAt(unsigned ix, id self, MTLTextureDescriptor *d);
++static id tgHeapTexOffAt(unsigned ix, id self, MTLTextureDescriptor *d, NSUInteger off);
++static IMP tgMake(int kind, unsigned ix) {
++    if (kind == 0) return imp_implementationWithBlock((id)^id(id s, MTLTextureDescriptor *d) { return tgNewTexAt(ix, s, d); });
++    if (kind == 1) return imp_implementationWithBlock((id)^id(id s, MTLTextureDescriptor *d) { return tgHeapTexAt(ix, s, d); });
++    return imp_implementationWithBlock((id)^id(id s, MTLTextureDescriptor *d, NSUInteger o) { return tgHeapTexOffAt(ix, s, d, o); });
++}
++// 0 = imposibil, 1 = deja tratat (sau moștenit de la o clasă tratată, care trece deja prin gardă), 2 = agățat acum
++static int tgHookLocked(Class k, SEL sel, int kind) {
++    Method m = class_getInstanceMethod(k, sel);
++    if (!m) return 0;
++    unsigned n = atomic_load(&tgHookN);
++    IMP cur = method_getImplementation(m);
++    for (unsigned i = 0; i < n; i++) if ((tgHooks[i].cls == k && tgHooks[i].sel == sel) || tgHooks[i].repl == cur) return 1;
++    if (n >= sizeof tgHooks / sizeof *tgHooks) return 0;
++    IMP repl = tgMake(kind, n);
++    if (!repl) return 0;
++    tgHooks[n].cls = k; tgHooks[n].sel = sel; tgHooks[n].imp = cur; tgHooks[n].repl = repl;
++    atomic_store(&tgHookN, n + 1);                           // intrarea e completă înainte ca IMP-ul gărzii să poată fi chemat
++    Class sup = class_getSuperclass(k);
++    if (!(sup && class_getInstanceMethod(sup, sel) == m)) { method_setImplementation(m, repl); return 2; }   // metodă proprie a clasei
++    return class_addMethod(k, sel, repl, method_getTypeEncoding(m)) ? 2 : 0;                              // moștenită: doar pe clasa asta
++}
++static int tgHook(Class k, SEL sel, int kind) {
++    if (!k) return 0;
++    pthread_mutex_lock(&tgHookLock);
++    int r = tgHookLocked(k, sel, kind);
++    pthread_mutex_unlock(&tgHookLock);
++    return r;
++}
++static IMP tgOrigAt(unsigned ix) { return ix < atomic_load(&tgHookN) ? tgHooks[ix].imp : NULL; }
++
++// ---- exact condițiile pe care driverele Mac vechi le refuză (validarea Metal), nimic mai larg
++static BOOL tgDepthStencil(MTLPixelFormat f) {
++    switch (f) {
++        case MTLPixelFormatDepth16Unorm: case MTLPixelFormatDepth32Float: case MTLPixelFormatStencil8:
++        case MTLPixelFormatDepth24Unorm_Stencil8: case MTLPixelFormatDepth32Float_Stencil8:
++        case MTLPixelFormatX32_Stencil8: case MTLPixelFormatX24_Stencil8: return YES;
++        default: return NO;
++    }
++}
++static BOOL tgMultisample(MTLTextureDescriptor *d) {
++    MTLTextureType t = d.textureType;
++    return t == MTLTextureType2DMultisample || t == MTLTextureType2DMultisampleArray || d.sampleCount > 1;
++}
++static BOOL tgRejected(MTLTextureDescriptor *d) {
++    MTLStorageMode m = d.storageMode;                         // memoryless NU se convertește (handover R4 07.12): eroarea Metal rămâne
++    if (m != MTLStorageModeShared && m != MTLStorageModeManaged) return NO;
++    return tgDepthStencil(d.pixelFormat) || tgMultisample(d);
++}
++static BOOL tgAppleGPU(id dev) {
++    return [dev respondsToSelector:@selector(supportsFamily:)] && [(id<MTLDevice>)dev supportsFamily:MTLGPUFamilyApple1];
++}
++static void tgSay(const char *what, id obj, MTLTextureDescriptor *d, NSUInteger was, BOOL ok) {
++    if (atomic_fetch_add(&tgLog, 1) < 8)
++        gg_kepler_fprintf(stderr, "GG_TEXGUARD %s class=%s fmt=%lu type=%lu samples=%lu storage=%lu %lux%lu usage=0x%lx ok=%d\n", what,
++                          object_getClassName(obj), (unsigned long)d.pixelFormat, (unsigned long)d.textureType, (unsigned long)d.sampleCount,
++                          (unsigned long)was, (unsigned long)d.width, (unsigned long)d.height, (unsigned long)d.usage, ok);
++}
++
++// ---- dispozitiv: crearea texturii
++typedef id (*TGNewTex)(id, SEL, MTLTextureDescriptor *);
++static id tgNewTexAt(unsigned ix, id self, MTLTextureDescriptor *d) {
++    TGNewTex f = (TGNewTex)tgOrigAt(ix); SEL _cmd = tgHooks[ix].sel;
++    if (!f) return nil;
++    if (!d || !tgRejected(d) || tgAppleGPU(self)) return f(self, _cmd, d);
++    MTLTextureDescriptor *c = [d copy];
++    NSUInteger was = c.storageMode;
++    c.storageMode = MTLStorageModePrivate;
++    id t = f(self, _cmd, c);
++    atomic_fetch_add(&tgFixed, 1);
++    tgSay("private", self, c, was, t != nil);
++    [c release];
++    return t;
++}
++// ---- heap: doar observare (r1)
++typedef id (*TGHeapTex)(id, SEL, MTLTextureDescriptor *);
++typedef id (*TGHeapTexOff)(id, SEL, MTLTextureDescriptor *, NSUInteger);
++static id tgHeapTexAt(unsigned ix, id self, MTLTextureDescriptor *d) {
++    TGHeapTex f = (TGHeapTex)tgOrigAt(ix); SEL _cmd = tgHooks[ix].sel;
++    if (!f) return nil;
++    if (d && tgRejected(d)) { atomic_fetch_add(&tgHeapBad, 1); tgSay("heap_invalid", self, d, d.storageMode, NO); }
++    return f(self, _cmd, d);
++}
++static id tgHeapTexOffAt(unsigned ix, id self, MTLTextureDescriptor *d, NSUInteger off) {
++    TGHeapTexOff f = (TGHeapTexOff)tgOrigAt(ix); SEL _cmd = tgHooks[ix].sel;
++    if (!f) return nil;
++    if (d && tgRejected(d)) { atomic_fetch_add(&tgHeapBad, 1); tgSay("heap_invalid", self, d, d.storageMode, NO); }
++    return f(self, _cmd, d, off);
++}
++
++// ---- descoperirea claselor: doar clase din imaginile driverelor, care se declară dispozitiv sau heap Metal
++static BOOL tgConforms(Class c, Protocol *p) {
++    for (Class k = c; k; k = class_getSuperclass(k)) if (class_conformsToProtocol(k, p)) return YES;
++    return NO;
++}
++static void tgConsider(Class c) {
++    if (!c || class_isMetaClass(c) || !tgInDriver((const void *)c)) return;
++    if (tgConforms(c, @protocol(MTLDevice))) {
++        if (tgHook(c, @selector(newTextureWithDescriptor:), 0) == 2) {
++            atomic_fetch_add(&tgDevClasses, 1);
++            gg_kepler_fprintf(stderr, "GG_TEXGUARD hooked device=%s\n", class_getName(c));
++        }
++    } else if (tgConforms(c, @protocol(MTLHeap))) {
++        int a = tgHook(c, @selector(newTextureWithDescriptor:), 1);
++        int b = tgHook(c, @selector(newTextureWithDescriptor:offset:), 2);
++        if (a == 2 || b == 2) { atomic_fetch_add(&tgHeapClasses, 1); gg_kepler_fprintf(stderr, "GG_TEXGUARD observed heap=%s\n", class_getName(c)); }
++    }
++}
++static void tgWillInit(void *ctx, Class c) { (void)ctx; tgConsider(c); }
++
++static _Atomic int tgState;   // 0 nimic, 1 în lucru, 2 armată, -1 oprită
++GG_PUBLIC int gg_hao_texguard_install(void) {
++    int expected = 0;
++    if (!atomic_compare_exchange_strong(&tgState, &expected, 1)) return atomic_load(&tgState);
++    _dyld_register_func_for_add_image(tgAddImage);          // cheamă și pentru imaginile deja încărcate
++    typedef void (*RegFn)(void (*)(void *, Class), void *);
++    RegFn reg = (RegFn)dlsym(RTLD_DEFAULT, "_objc_addWillInitializeClassFunc");
++    for (uint32_t i = 0, n = _dyld_image_count(); i < n; i++) {   // clasele driverelor deja încărcate, ca la DSGUARD
++        const char *img = _dyld_get_image_name(i);
++        if (!img || strncmp(img, TG_EXT, sizeof TG_EXT - 1) != 0) continue;
++        unsigned cn = 0; const char **names = objc_copyClassNamesForImage(img, &cn);
++        for (unsigned j = 0; names && j < cn; j++) tgConsider(objc_lookUpClass(names[j]));
++        free(names);
++    }
++    if (reg) reg(tgWillInit, NULL);                          // restul, la inițializarea fiecărei clase
++    atomic_store(&tgState, 2);
++    gg_kepler_fprintf(stderr, "GG_TEXGUARD armed lifecycle=%d drivers=%u segments=%u devices=%u heaps=%u\n", reg != NULL,
++                      atomic_load(&tgImages), atomic_load(&tgRangeN), atomic_load(&tgDevClasses), atomic_load(&tgHeapClasses));
++    return 2;
++}
++GG_PUBLIC void gg_hao_texguard_stats(unsigned *fixed, unsigned *heapInvalid, unsigned *devices, unsigned *heaps) {
++    if (fixed) *fixed = atomic_load(&tgFixed);
++    if (heapInvalid) *heapInvalid = atomic_load(&tgHeapBad);
++    if (devices) *devices = atomic_load(&tgDevClasses);
++    if (heaps) *heaps = atomic_load(&tgHeapClasses);
++}
+diff --git a/metal/shims/metal-framebuffer/src/legacy/WeatherASTC.m b/metal/shims/metal-framebuffer/src/legacy/WeatherASTC.m
+new file mode 100644
+index 0000000000000000000000000000000000000000..31fe2d79911f6ee516296288d5d318266d740b1b
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/legacy/WeatherASTC.m
+@@ -0,0 +1,572 @@
++// Copie din MBP91 K1r; diferă: fără comutatoarele de probă din mediu (getenv).
++// GG-VREME K1e — harta mică a Vremii pe E: emularea texturilor ASTC 8×8 (pixelFormat 212 / sRGB 194), în libGGKeplerFramebuffer.dylib.
++// Dovedit pe E: P9 (06.12 21:58) — WeatherMaps cere -[MTLIGAccelDevice newTextureWithDescriptor:] cu pixelFormat 212 → aserție Metal
++//   „invalid pixelFormat (212)” → crash (HD4000 și GT650M n-au ASTC). P10 (22:02) — decodorul de sistem /usr/lib/libate.dylib
++//   (AppleTextureEncoder) decodează o dală 512×512 în ~1 ms, iar textura RGBA8 cu pixelii decodați e citită exact pe ambele GPU-uri.
++// Ce face, doar pe driverele cu UUID-ul verificat de WeatherRamp.m:
++//   newTextureWithDescriptor: cu ASTC 8×8 → aceeași textură în RGBA8Unorm (sRGB → RGBA8Unorm_sRGB), marcată;
++//   încărcările în ea (replaceRegion cu/ fără felie, blit din buffer) → blocurile ASTC se decodează pe CPU în RGBA8, apoi se încarcă;
++//   vederile cerute în formatul ASTC al unei texturi marcate → vedere RGBA8. Orice altă textură trece neatinsă.
++// K1g (GG-VREME-R4, 10.12) — GG-LEGACY-METAL-ASTC r2, ASTC pe TOATE drumurile, în toate procesele armate (nu doar Vremea).
++//   Dovada (VREME-P12 07.12 16:42, VREME-R2-P1 08.12 01:37): în Vremea reală cele 4 dale 212 se creează (pe MTLIGAccelDevice,
++//   Managed, 512×512), dar nu apare nicio încărcare (upload/blit) — datele intră pe un drum pe care K1e nu-l prinde. K1g:
++//   (1) cârligele de textură se pun și pe CLASA REALĂ a fiecărei texturi/vederi marcate, dacă ea are implementarea ei proprie;
++//   (2) blit: clasele de encoder din commandBuffer, commandBufferWithUnretainedReferences și blitCommandEncoderWithDescriptor:;
++//       copyFromTexture: între texturi marcate (nativ corect, RGBA8↔RGBA8) doar jurnalizat;
++//   (3) texturi din MTLBuffer (newTextureWithDescriptor:offset:bytesPerRow:) cu ASTC → textură RGBA8 a dispozitivului, decodată
++//       din conținutul bufferului la creare (instantaneu; un buffer Private rămâne gol, jurnalizat);
++//   (4) texturi din MTLHeap cu ASTC → aceeași textură emulată, creată de dispozitiv (în afara heap-ului; jurnalizat);
++//   (5) MTLIO (newIOCommandQueueWithDescriptor:error:) doar jurnalizat (încărcarea directă din fișier nu se poate decoda aici).
++//   Fiecare drum scrie o linie „GG_WEATHER_ASTC path=…” o singură dată pe proces: jurnalul deosebește singur „drumul lipsă” de
++//   „cadrele nu se compun”. Apelul originalului ține minte nivelul clasei (pe fir), ca un apel [super …] al driverului din
++//   subclasă să ajungă la originalul clasei de bază, nu înapoi în subclasă (fără recursie).
++// Biblioteca de decodare se deschide doar la prima textură ASTC (dlopen), deci K1e/K1g au aceleași dependențe ca K1c.
++// K1h (GG-VREME-R5, 11.12) — GG-LEGACY-METAL-ASTC r3, formatul LOGIC raportat aplicației. Dovada (S4-colect 11.12 00:47, upstream
++//   lythka/hao-patcher b65768bf, diag#0055): WeatherMaps încarcă o dală KTX doar dacă texture.pixelFormat == formatul KTX (212); textura
++//   emulată răspundea 70 (RGBA8), deci orice dală era aruncată în tăcere (0 linii „path=” în Vremea reală, dar dalele sosesc).
++//   Acum -pixelFormat al oricărei texturi/vederi emulate (marcate) răspunde formatul ASTC cerut (212/194) apelanților din afara stivei
++//   Metal și formatul fizic (RGBA8) stivei: Metal.framework, MetalTools, MetalPerformanceShaders, IOGPU, driverele din
++//   /System/Library/Extensions, libmetal-framebuffer și această bibliotecă (adresa de întoarcere, intervalele __TEXT ale imaginilor).
++//   Texturile nemarcate (native) răspund neschimbat, oricui. Codul ghid de sub HAO ajunge prin libhao (în afara stivei) → logic.
++//   GG_ASTC_REPORT_RGBA8=1 oprește doar această parte (comutator de probă). O linie „path=logical_format” + apelantul primelor 4 răspunsuri.
++// Compilat FĂRĂ ARC (familia „new” întoarce +1, exact ca driverul).
++#include <mach-o/dyld.h>
++#include <mach-o/loader.h>
++#import <Foundation/Foundation.h>
++#import <Metal/Metal.h>
++#include <AppleTextureEncoder.h>
++#include "gg_at.h"
++#include <objc/runtime.h>
++#include <objc/message.h>
++#include <dlfcn.h>
++#include <os/log.h>
++#include <pthread.h>
++#include <stdarg.h>
++#include <stdatomic.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#define GG_PUBLIC __attribute__((visibility("default")))
++#define GG_HIDDEN __attribute__((visibility("hidden")))
++#define GG_ASTC8_LDR  212
++#define GG_ASTC8_SRGB 194
++static char kMark, kStaging;
++static _Atomic unsigned gTex, gUp, gBlit, gView, gFail, gLog;
++static _Atomic unsigned gPaths, gRealHooked, gBufTex, gHeapTex;
++static __thread int gInside;   // încărcările făcute de noi (sau de driver în interiorul lor) trec neatinse
++
++// ---- K1g: jurnalul propriu (bugetul lui, ca să nu consume cele 24 de linii ale gg_kepler_fprintf); stderr doar cu GG_DIAG_STDERR=1
++static _Atomic unsigned gK1gLines;
++static _Atomic int gK1gStderr = -1;
++GG_HIDDEN void gg_k1g_log(const char *fmt, ...) __attribute__((format(printf,1,2)));
++GG_HIDDEN void gg_k1g_log(const char *fmt, ...) {
++    char line[320];
++    va_list ap; va_start(ap, fmt); vsnprintf(line, sizeof line, fmt, ap); va_end(ap);
++    int e = atomic_load(&gK1gStderr);
++    if (e < 0) { e = 0; atomic_store(&gK1gStderr, e); }
++    if (e) fprintf(stderr, "%s\n", line);
++    if (atomic_fetch_add_explicit(&gK1gLines, 1, memory_order_relaxed) < 48)
++        os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_DEFAULT, "GG_E_KEPLER %{public}s", line);
++}
++enum { P_REP4, P_REP6, P_BLIT9, P_BLIT10, P_VIEW1, P_VIEW4, P_REAL, P_COPYTEX, P_COPYTEX2, P_BUFTEX, P_BUFTEX_EMPTY, P_HEAPTEX,
++       P_IOQUEUE, P_BLITCLASS, P_READBACK, P_LOGICAL };
++static void pathOnce(unsigned bit, const char *name, id obj, NSUInteger a, NSUInteger b) {
++    unsigned m = 1u << bit;
++    if (atomic_fetch_or(&gPaths, m) & m) return;
++    gg_k1g_log("GG_WEATHER_ASTC path=%s class=%s %lux%lu", name, obj ? object_getClassName(obj) : "-", (unsigned long)a, (unsigned long)b);
++}
++
++// ---- decodorul de sistem, deschis la prima nevoie
++static __typeof__(&at_encoder_create) pCreate;
++static __typeof__(&at_encoder_decompress_texels) pDecomp;
++static at_encoder_t gEnc;
++static pthread_once_t gOnce = PTHREAD_ONCE_INIT;
++static pthread_mutex_t gDecLock = PTHREAD_MUTEX_INITIALIZER;
++static void loadDecoder(void) {
++    void *h = dlopen("/usr/lib/libate.dylib", RTLD_NOW | RTLD_LOCAL);
++    if (h) { pCreate = dlsym(h, "at_encoder_create"); pDecomp = dlsym(h, "at_encoder_decompress_texels"); }
++    if (pCreate && pDecomp) gEnc = pCreate(GG_AT_TEXEL, GG_AT_ALPHA, GG_AT_BLOCK, GG_AT_ALPHA, NULL);
++    gg_k1g_log("GG_WEATHER_ASTC decoder=%s", gEnc ? "libate" : "LIPSA");
++}
++static BOOL decoderReady(void) { pthread_once(&gOnce, loadDecoder); return gEnc != NULL; }
++// w×h texeli din blocuri ASTC 8×8 (rând de blocuri = blockRowBytes) → RGBA8 nou (rând = w*4); NULL la eșec
++static uint8_t *decode(const void *blocks, NSUInteger blockRowBytes, NSUInteger w, NSUInteger h) {
++    if (!blocks || !w || !h || !decoderReady()) return NULL;
++    uint8_t *out = malloc(w * h * 4); if (!out) return NULL;
++    at_block_buffer_t src = { .blocks = (void *)blocks, .rowBytes = blockRowBytes, .sliceBytes = blockRowBytes * ((h + 7) / 8) };
++    at_texel_region_t dst = { .texels = out, .validSize = { (uint32_t)w, (uint32_t)h, 1 }, .rowBytes = w * 4, .sliceBytes = w * h * 4 };
++    pthread_mutex_lock(&gDecLock); long r = (long)pDecomp(gEnc, &src, &dst, (at_flags_t)0); pthread_mutex_unlock(&gDecLock);
++    if (r < 0) { free(out); atomic_fetch_add(&gFail, 1); return NULL; }
++    return out;
++}
++static BOOL isASTC8(NSUInteger f) { return f == GG_ASTC8_LDR || f == GG_ASTC8_SRGB; }
++static MTLPixelFormat rgbaFor(NSUInteger f) { return f == GG_ASTC8_SRGB ? MTLPixelFormatRGBA8Unorm_sRGB : MTLPixelFormatRGBA8Unorm; }
++static NSUInteger markOf(id t) { NSNumber *n = t ? objc_getAssociatedObject(t, &kMark) : nil; return n ? n.unsignedIntegerValue : 0; }
++static _Atomic int gAnyMark;   // K1h: până la prima textură emulată, -pixelFormat nu caută marcajul
++static void mark(id t, NSUInteger f) { objc_setAssociatedObject(t, &kMark, [NSNumber numberWithUnsignedInteger:f], OBJC_ASSOCIATION_RETAIN_NONATOMIC); atomic_store(&gAnyMark, 1); }
++static void say(const char *what, id obj, NSUInteger a, NSUInteger b) {
++    if (atomic_fetch_add(&gLog, 1) < 12) gg_k1g_log("GG_WEATHER_ASTC %s class=%s %lux%lu", what, obj ? object_getClassName(obj) : "-", (unsigned long)a, (unsigned long)b);
++}
++
++// ---- tabela IMP-urilor originale, pe (clasă, selector)
++typedef struct { Class cls; SEL sel; IMP imp; } GGHook;
++static GGHook gHooks[192];
++static _Atomic unsigned gHookN;
++static pthread_mutex_t gHookLock = PTHREAD_MUTEX_INITIALIZER;
++static IMP origFrom(Class start, SEL sel, Class *at) {
++    unsigned n = atomic_load(&gHookN);
++    for (Class k = start; k; k = class_getSuperclass(k))
++        for (unsigned i = 0; i < n; i++) if (gHooks[i].cls == k && gHooks[i].sel == sel) { if (at) *at = k; return gHooks[i].imp; }
++    return NULL;
++}
++// K1g: nivelul clasei pe fir. Un apel imbricat pe ACELAȘI obiect și selector (ex. [super …] din implementarea subclasei) începe
++// căutarea de deasupra clasei al cărei original rulează deja; orice alt apel începe de la clasa obiectului.
++typedef struct { id obj; SEL sel; Class from; } GGLevel;
++static __thread GGLevel gLevel;
++static IMP origEnter(id self, SEL sel, GGLevel *saved) {
++    *saved = gLevel;
++    Class at = Nil, start = (gLevel.obj == self && gLevel.sel == sel && gLevel.from) ? gLevel.from : object_getClass(self);
++    IMP imp = origFrom(start, sel, &at);
++    if (!imp) { at = Nil; imp = origFrom(object_getClass(self), sel, &at); }
++    gLevel.obj = self; gLevel.sel = sel; gLevel.from = at ? class_getSuperclass(at) : Nil;
++    return imp;
++}
++static void origLeave(const GGLevel *saved) { gLevel = *saved; }
++static BOOL hookClass(Class k, SEL sel, IMP repl) {
++    Method m = k ? class_getInstanceMethod(k, sel) : NULL;
++    if (!m) return NO;
++    BOOL ok = YES;
++    pthread_mutex_lock(&gHookLock);
++    unsigned n = atomic_load(&gHookN);
++    for (unsigned i = 0; i < n; i++) if (gHooks[i].cls == k && gHooks[i].sel == sel) { pthread_mutex_unlock(&gHookLock); return YES; }
++    IMP cur = method_getImplementation(m);
++    if (cur != repl) {
++        if (n >= sizeof gHooks / sizeof *gHooks) ok = NO;
++        else {
++            Class sup = class_getSuperclass(k);
++            BOOL own = !(sup && class_getInstanceMethod(sup, sel) == m);
++            gHooks[n].cls = k; gHooks[n].sel = sel; gHooks[n].imp = cur; atomic_store(&gHookN, n + 1);
++            if (own) method_setImplementation(m, repl); else ok = class_addMethod(k, sel, repl, method_getTypeEncoding(m));
++        }
++    }
++    pthread_mutex_unlock(&gHookLock);
++    return ok;
++}
++// K1g: o clasă se cârligă doar dacă are implementarea EI pentru selector (altfel moștenește lanțul clasei de bază, deja cârligat)
++static int hookOwn(Class k, SEL sel, IMP repl) {
++    if (!k) return 0;
++    unsigned n = 0; BOOL own = NO;
++    Method *l = class_copyMethodList(k, &n);
++    for (unsigned i = 0; i < n; i++) if (method_getName(l[i]) == sel) { own = YES; break; }
++    free(l);
++    if (!own) return 0;
++    if (method_getImplementation(class_getInstanceMethod(k, sel)) == repl) return 0;
++    return hookClass(k, sel, repl) ? 1 : 0;
++}
++static Class gSeen[64];
++static unsigned gSeenN;
++static pthread_mutex_t gSeenLock = PTHREAD_MUTEX_INITIALIZER;
++static BOOL firstTime(Class k) {   // o singură dată pe clasă
++    BOOL first = YES;
++    pthread_mutex_lock(&gSeenLock);
++    for (unsigned i = 0; i < gSeenN; i++) if (gSeen[i] == k) { first = NO; break; }
++    if (first && gSeenN < sizeof gSeen / sizeof *gSeen) gSeen[gSeenN++] = k;
++    else if (first) first = NO;   // tabel plin: nu mai cârligăm clase noi
++    pthread_mutex_unlock(&gSeenLock);
++    return first;
++}
++
++
++// ---- K1h: -pixelFormat logic (ASTC) pentru aplicație, fizic (RGBA8) pentru stiva Metal
++typedef struct { uintptr_t lo, hi; } GGRange;
++static GGRange gStack[64];
++static _Atomic unsigned gStackN, gPfLogical, gPfHooks;
++static pthread_mutex_t gStackLock = PTHREAD_MUTEX_INITIALIZER;
++static const char *const kStackMarks[] = { "/Metal.framework/", "/MetalTools.framework/", "/MetalPerformanceShaders.framework/",
++                                           "/IOGPU.framework/", "/System/Library/Extensions/", "libmetal-framebuffer", "libmetalold-selectors" };
++static void stackImage(const struct mach_header *mh, intptr_t slide) {
++    Dl_info i = {0}, me = {0};
++    if (!mh || mh->magic != MH_MAGIC_64 || !dladdr(mh, &i) || !i.dli_fname) return;
++    int hit = 0;
++    for (size_t k = 0; k < sizeof kStackMarks / sizeof *kStackMarks && !hit; k++) hit = strstr(i.dli_fname, kStackMarks[k]) != NULL;
++    if (!hit && dladdr((const void *)stackImage, &me) && me.dli_fbase == (void *)mh) hit = 1;   // această bibliotecă, oriunde e încărcată
++    if (!hit) return;
++    const struct mach_header_64 *h = (const struct mach_header_64 *)mh;
++    const struct load_command *lc = (const struct load_command *)(h + 1);
++    pthread_mutex_lock(&gStackLock);
++    for (uint32_t k = 0; k < h->ncmds; k++, lc = (const struct load_command *)((const char *)lc + lc->cmdsize)) {
++        if (lc->cmd != LC_SEGMENT_64) continue;
++        const struct segment_command_64 *sg = (const struct segment_command_64 *)lc;
++        if (strcmp(sg->segname, "__TEXT") || !sg->vmsize) continue;
++        unsigned n = atomic_load(&gStackN);
++        if (n < sizeof gStack / sizeof *gStack) {
++            gStack[n].lo = (uintptr_t)(sg->vmaddr + slide); gStack[n].hi = gStack[n].lo + (uintptr_t)sg->vmsize;
++            atomic_store(&gStackN, n + 1);
++        }
++        break;
++    }
++    pthread_mutex_unlock(&gStackLock);
++}
++static BOOL fromStack(uintptr_t pc) {
++    unsigned n = atomic_load(&gStackN);
++    for (unsigned k = 0; k < n; k++) if (pc >= gStack[k].lo && pc < gStack[k].hi) return YES;
++    return NO;
++}
++// originalele -pixelFormat, separat de tabela generală (apel foarte frecvent: căutare scurtă), cu nivelul clasei pe fir (fără recursie
++// când implementarea unei subclase cheamă [super pixelFormat])
++static Class gPfCls[16];
++static IMP gPfImp[16];
++static _Atomic unsigned gPfN;
++static __thread id gPfObj;
++static __thread Class gPfFrom;
++static IMP pfOrig(id self, Class *at) {
++    Class start = (gPfObj == self && gPfFrom) ? gPfFrom : object_getClass(self);
++    unsigned n = atomic_load(&gPfN);
++    for (Class k = start; k; k = class_getSuperclass(k))
++        for (unsigned i = 0; i < n; i++) if (gPfCls[i] == k) { *at = k; return gPfImp[i]; }
++    return NULL;
++}
++typedef NSUInteger (*PixFmt)(id, SEL);
++static NSUInteger wPixFmt(id self, SEL _cmd);
++static NSUInteger physicalFormat(id self, SEL _cmd) {
++    Class at = Nil; PixFmt f = (PixFmt)pfOrig(self, &at);
++    if (!f) {   // clasă necârligată (ex. comutatorul de probă): metoda ei e chiar originalul
++        IMP cur = class_getMethodImplementation(object_getClass(self), _cmd);
++        return cur && cur != (IMP)wPixFmt ? ((PixFmt)cur)(self, _cmd) : 0;
++    }
++    id so = gPfObj; Class sf = gPfFrom;
++    gPfObj = self; gPfFrom = class_getSuperclass(at);
++    NSUInteger r = f(self, _cmd);
++    gPfObj = so; gPfFrom = sf;
++    return r;
++}
++static __attribute__((noinline)) NSUInteger wPixFmt(id self, SEL _cmd) {
++    uintptr_t pc = (uintptr_t)__builtin_return_address(0);
++    if (atomic_load_explicit(&gAnyMark, memory_order_relaxed) && !fromStack(pc)) {
++        NSUInteger m = markOf(self);
++        if (m) {
++            unsigned c = atomic_fetch_add_explicit(&gPfLogical, 1, memory_order_relaxed);
++            if (c < 4) {
++                Dl_info di = {0}; dladdr((const void *)pc, &di);
++                const char *img = di.dli_fname ? strrchr(di.dli_fname, '/') : NULL;
++                if (!c) pathOnce(P_LOGICAL, "logical_format", self, m, physicalFormat(self, _cmd));
++                gg_k1g_log("GG_WEATHER_ASTC logical_format=%lu caller=%s+0x%lx", (unsigned long)m, img ? img + 1 : "?",
++                           (unsigned long)(di.dli_fbase ? pc - (uintptr_t)di.dli_fbase : pc));
++            }
++            return m;
++        }
++    }
++    return physicalFormat(self, _cmd);
++}
++// ownOnly: doar dacă clasa își are implementarea ei; altfel metoda moștenită se adaugă pe clasă (doar ea și subclasele ei o primesc)
++static int hookPixFmt(Class k, BOOL ownOnly) {
++    SEL sel = @selector(pixelFormat);
++    Method m = k ? class_getInstanceMethod(k, sel) : NULL;
++    if (!m) return 0;
++    unsigned cnt = 0; BOOL own = NO;
++    Method *l = class_copyMethodList(k, &cnt);
++    for (unsigned i = 0; i < cnt; i++) if (method_getName(l[i]) == sel) { own = YES; break; }
++    free(l);
++    if (ownOnly && !own) return 0;
++    int r = 0;
++    pthread_mutex_lock(&gHookLock);
++    unsigned n = atomic_load(&gPfN);
++    BOOL dup = NO;
++    for (unsigned i = 0; i < n; i++) if (gPfCls[i] == k) dup = YES;
++    IMP cur = method_getImplementation(m);
++    if (!dup && cur != (IMP)wPixFmt && n < sizeof gPfCls / sizeof *gPfCls) {
++        gPfCls[n] = k; gPfImp[n] = cur; atomic_store(&gPfN, n + 1);       // originalul întâi, apoi înlocuirea (fără fereastră fără original)
++        if (own) { method_setImplementation(m, (IMP)wPixFmt); r = 1; }
++        else if (class_addMethod(k, sel, (IMP)wPixFmt, method_getTypeEncoding(m))) r = 1;
++        else atomic_store(&gPfN, n);
++        if (r) atomic_fetch_add(&gPfHooks, 1);
++    }
++    pthread_mutex_unlock(&gHookLock);
++    return r;
++}
++static int gPfOff = -1;
++static pthread_once_t gStackOnce = PTHREAD_ONCE_INIT;
++static void stackRegister(void) {
++    gPfOff = 0;
++    if (!gPfOff) _dyld_register_func_for_add_image(stackImage);
++}
++static BOOL pfEnabled(void) { pthread_once(&gStackOnce, stackRegister); return gPfOff == 0; }
++
++// ---- blit din buffer (clasa encoderului se află la prima textură ASTC a fiecărui dispozitiv)
++typedef void (*Blit9)(id, SEL, id, NSUInteger, NSUInteger, NSUInteger, MTLSize, id, NSUInteger, NSUInteger, MTLOrigin);
++typedef void (*Blit10)(id, SEL, id, NSUInteger, NSUInteger, NSUInteger, MTLSize, id, NSUInteger, NSUInteger, MTLOrigin, NSUInteger);
++static id staging(id buf, id tex, NSUInteger off, NSUInteger bpr, MTLSize sz) {
++    const uint8_t *c = [(id<MTLBuffer>)buf contents];
++    if (!c) { atomic_fetch_add(&gFail, 1); say("blit_without_cpu_contents", buf, sz.width, sz.height); return nil; }
++    uint8_t *rgba = decode(c + off, bpr, sz.width, sz.height);
++    if (!rgba) { say("blit_decode_failed", tex, sz.width, sz.height); return nil; }
++    id nb = [[(id<MTLBuffer>)buf device] newBufferWithBytes:rgba length:sz.width * sz.height * 4 options:MTLResourceStorageModeShared];
++    free(rgba);
++    if (!nb) return nil;
++    NSMutableArray *keep = objc_getAssociatedObject(tex, &kStaging);   // ține bufferele cât timp blitul poate fi în zbor
++    if (!keep) { keep = [NSMutableArray array]; objc_setAssociatedObject(tex, &kStaging, keep, OBJC_ASSOCIATION_RETAIN); }
++    @synchronized (keep) { [keep addObject:nb]; if (keep.count > 32) [keep removeObjectAtIndex:0]; }
++    [nb release];
++    return nb;
++}
++static void wBlit9(id self, SEL _cmd, id buf, NSUInteger off, NSUInteger bpr, NSUInteger bpi, MTLSize sz, id tex, NSUInteger sl, NSUInteger lv, MTLOrigin o) {
++    GGLevel sv; Blit9 f = (Blit9)origEnter(self, _cmd, &sv);
++    if (gInside || !markOf(tex)) { f(self, _cmd, buf, off, bpr, bpi, sz, tex, sl, lv, o); origLeave(&sv); return; }
++    id nb = staging(buf, tex, off, bpr, sz);
++    if (nb) { gInside++; f(self, _cmd, nb, 0, sz.width * 4, sz.width * 4 * sz.height, sz, tex, sl, lv, o); gInside--; }   // fără date CPU: dala rămâne goală, fără crash
++    origLeave(&sv);
++    if (!nb) return;
++    pathOnce(P_BLIT9, "blit", self, sz.width, sz.height);
++    if (atomic_fetch_add(&gBlit, 1) < 2) say("blit", tex, sz.width, sz.height);
++}
++static void wBlit10(id self, SEL _cmd, id buf, NSUInteger off, NSUInteger bpr, NSUInteger bpi, MTLSize sz, id tex, NSUInteger sl, NSUInteger lv, MTLOrigin o, NSUInteger opt) {
++    GGLevel sv; Blit10 f = (Blit10)origEnter(self, _cmd, &sv);
++    if (gInside || !markOf(tex)) { f(self, _cmd, buf, off, bpr, bpi, sz, tex, sl, lv, o, opt); origLeave(&sv); return; }
++    id nb = staging(buf, tex, off, bpr, sz);
++    if (nb) { gInside++; f(self, _cmd, nb, 0, sz.width * 4, sz.width * 4 * sz.height, sz, tex, sl, lv, o, opt); gInside--; }
++    origLeave(&sv);
++    if (!nb) return;
++    pathOnce(P_BLIT10, "blit_options", self, sz.width, sz.height);
++    if (atomic_fetch_add(&gBlit, 1) < 2) say("blit", tex, sz.width, sz.height);
++}
++// K1g: copii între texturi (nativ corecte când ambele sunt emulate: RGBA8↔RGBA8) și citirea înapoi într-un buffer (ar da RGBA8,
++// nu blocuri ASTC) — doar jurnalizate.
++typedef void (*CopyTex9)(id, SEL, id, NSUInteger, NSUInteger, MTLOrigin, MTLSize, id, NSUInteger, NSUInteger, MTLOrigin);
++typedef void (*CopyTex2)(id, SEL, id, id);
++typedef void (*ToBuf)(id, SEL, id, NSUInteger, NSUInteger, MTLOrigin, MTLSize, id, NSUInteger, NSUInteger, NSUInteger);
++static void wCopyTex9(id self, SEL _cmd, id s, NSUInteger ss, NSUInteger sl, MTLOrigin so, MTLSize sz, id d, NSUInteger ds, NSUInteger dl, MTLOrigin dor) {
++    if (!gInside && (markOf(s) || markOf(d))) pathOnce(P_COPYTEX, markOf(s) && markOf(d) ? "copy_texture_both" : "copy_texture_one", self, sz.width, sz.height);
++    GGLevel sv; CopyTex9 f = (CopyTex9)origEnter(self, _cmd, &sv);
++    f(self, _cmd, s, ss, sl, so, sz, d, ds, dl, dor); origLeave(&sv);
++}
++static void wCopyTex2(id self, SEL _cmd, id s, id d) {
++    if (!gInside && (markOf(s) || markOf(d))) pathOnce(P_COPYTEX2, markOf(s) && markOf(d) ? "copy_texture2_both" : "copy_texture2_one", self, 0, 0);
++    GGLevel sv; CopyTex2 f = (CopyTex2)origEnter(self, _cmd, &sv);
++    f(self, _cmd, s, d); origLeave(&sv);
++}
++static void wToBuf(id self, SEL _cmd, id s, NSUInteger ss, NSUInteger sl, MTLOrigin so, MTLSize sz, id b, NSUInteger off, NSUInteger bpr, NSUInteger bpi) {
++    if (!gInside && markOf(s)) pathOnce(P_READBACK, "readback_to_buffer", self, sz.width, sz.height);
++    GGLevel sv; ToBuf f = (ToBuf)origEnter(self, _cmd, &sv);
++    f(self, _cmd, s, ss, sl, so, sz, b, off, bpr, bpi); origLeave(&sv);
++}
++static void hookBlitClass(Class ek) {
++    if (!ek || !firstTime(ek)) return;
++    BOOL a = hookClass(ek, @selector(copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:), (IMP)wBlit9);
++    BOOL b = hookClass(ek, @selector(copyFromBuffer:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:options:), (IMP)wBlit10);
++    BOOL c = hookClass(ek, @selector(copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:), (IMP)wCopyTex9);
++    BOOL d = hookClass(ek, @selector(copyFromTexture:toTexture:), (IMP)wCopyTex2);
++    BOOL e = hookClass(ek, @selector(copyFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toBuffer:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:), (IMP)wToBuf);
++    gg_k1g_log("GG_WEATHER_ASTC blit_hooks class=%s plain=%d options=%d copy=%d copy2=%d readback=%d", class_getName(ek), a, b, c, d, e);
++}
++
++// ---- K1g: texturi din MTLBuffer și din MTLHeap
++static void hookTextureReal(id t);
++typedef id (*BufTex)(id, SEL, id, NSUInteger, NSUInteger);
++static id wBufTex(id self, SEL _cmd, MTLTextureDescriptor *d, NSUInteger off, NSUInteger bpr) {
++    GGLevel sv; BufTex f = (BufTex)origEnter(self, _cmd, &sv);
++    NSUInteger fmt = d.pixelFormat;
++    if (!isASTC8(fmt) || !decoderReady()) { id r = f(self, _cmd, d, off, bpr); origLeave(&sv); return r; }
++    origLeave(&sv);
++    id<MTLBuffer> b = (id<MTLBuffer>)self;
++    MTLTextureDescriptor *c = [d copy];
++    c.pixelFormat = rgbaFor(fmt);
++    if (c.storageMode == MTLStorageModeShared) c.storageMode = MTLStorageModeManaged;   // textură obișnuită pe GPU fără memorie unificată
++    id t = [[b device] newTextureWithDescriptor:c];   // RGBA8: trece neatinsă prin wNewTex
++    if (t) {
++        mark(t, fmt); hookTextureReal(t); atomic_fetch_add(&gBufTex, 1);
++        const uint8_t *src = c.storageMode == MTLStorageModePrivate ? NULL : (const uint8_t *)[b contents];
++        uint8_t *rgba = src ? decode(src + off, bpr, c.width, c.height) : NULL;
++        if (rgba) {
++            gInside++; [(id<MTLTexture>)t replaceRegion:MTLRegionMake2D(0, 0, c.width, c.height) mipmapLevel:0 withBytes:rgba bytesPerRow:c.width * 4]; gInside--;
++            free(rgba);
++            pathOnce(P_BUFTEX, "buffer_texture", self, c.width, c.height);
++        } else pathOnce(P_BUFTEX_EMPTY, "buffer_texture_empty", self, c.width, c.height);
++    }
++    [c release];
++    return t;
++}
++static void hookBufferClass(Class k) {
++    if (!k || !firstTime(k)) return;
++    BOOL a = hookClass(k, @selector(newTextureWithDescriptor:offset:bytesPerRow:), (IMP)wBufTex);
++    gg_k1g_log("GG_WEATHER_ASTC buffer_hooks class=%s texture=%d", class_getName(k), a);
++}
++typedef id (*HeapTex)(id, SEL, id);
++typedef id (*HeapTexOff)(id, SEL, id, NSUInteger);
++static id heapEmulated(id heap, MTLTextureDescriptor *d) {
++    id t = [[(id<MTLHeap>)heap device] newTextureWithDescriptor:d];   // trece prin wNewTex: ASTC → emulată și marcată
++    if (t) { atomic_fetch_add(&gHeapTex, 1); pathOnce(P_HEAPTEX, "heap_texture", heap, d.width, d.height); }
++    return t;
++}
++static id wHeapTex(id self, SEL _cmd, MTLTextureDescriptor *d) {
++    if (isASTC8(d.pixelFormat) && decoderReady()) return heapEmulated(self, d);
++    GGLevel sv; HeapTex f = (HeapTex)origEnter(self, _cmd, &sv); id r = f(self, _cmd, d); origLeave(&sv); return r;
++}
++static id wHeapTexOff(id self, SEL _cmd, MTLTextureDescriptor *d, NSUInteger off) {
++    if (isASTC8(d.pixelFormat) && decoderReady()) return heapEmulated(self, d);
++    GGLevel sv; HeapTexOff f = (HeapTexOff)origEnter(self, _cmd, &sv); id r = f(self, _cmd, d, off); origLeave(&sv); return r;
++}
++static void hookHeapClass(Class k) {
++    if (!k || !firstTime(k)) return;
++    BOOL a = hookClass(k, @selector(newTextureWithDescriptor:), (IMP)wHeapTex);
++    BOOL b = hookClass(k, @selector(newTextureWithDescriptor:offset:), (IMP)wHeapTexOff);
++    gg_k1g_log("GG_WEATHER_ASTC heap_hooks class=%s texture=%d offset=%d", class_getName(k), a, b);
++}
++typedef id (*NewHeap)(id, SEL, id);
++static id wNewHeap(id self, SEL _cmd, id desc) {
++    GGLevel sv; NewHeap f = (NewHeap)origEnter(self, _cmd, &sv); id h = f(self, _cmd, desc); origLeave(&sv);
++    if (h) hookHeapClass(object_getClass(h));
++    return h;
++}
++typedef id (*NewIOQ)(id, SEL, id, NSError **);
++static id wNewIOQueue(id self, SEL _cmd, id desc, NSError **err) {
++    GGLevel sv; NewIOQ f = (NewIOQ)origEnter(self, _cmd, &sv); id q = f(self, _cmd, desc, err); origLeave(&sv);
++    if (q) pathOnce(P_IOQUEUE, "io_queue", q, 0, 0);
++    return q;
++}
++
++static NSMutableSet *gBlitDone;
++static void ensureBlitHooks(id<MTLDevice> dev) {
++    Class dk = object_getClass(dev);
++    @synchronized ([NSObject class]) {
++        if (!gBlitDone) gBlitDone = [[NSMutableSet alloc] init];
++        if ([gBlitDone containsObject:(id)dk]) return;
++        [gBlitDone addObject:(id)dk];
++    }
++    id<MTLCommandQueue> q = [dev newCommandQueue];
++    id<MTLBlitCommandEncoder> e = [[q commandBuffer] blitCommandEncoder];
++    hookBlitClass(object_getClass(e)); [e endEncoding];
++    e = [[q commandBufferWithUnretainedReferences] blitCommandEncoder];   // K1g
++    hookBlitClass(object_getClass(e)); [e endEncoding];
++    id<MTLCommandBuffer> cb = [q commandBuffer];
++    if ([(id)cb respondsToSelector:@selector(blitCommandEncoderWithDescriptor:)]) {
++        e = [cb blitCommandEncoderWithDescriptor:[MTLBlitPassDescriptor blitPassDescriptor]];
++        if (e) { hookBlitClass(object_getClass(e)); [e endEncoding]; }
++    }
++    [q release];
++    MTLResourceOptions modes[3] = { MTLResourceStorageModeShared, MTLResourceStorageModeManaged, MTLResourceStorageModePrivate };
++    for (int i = 0; i < 3; i++) {   // K1g: clasele de buffer (texturi din buffer)
++        id<MTLBuffer> b = [dev newBufferWithLength:4096 options:modes[i]];
++        if (b) { hookBufferClass(object_getClass(b)); [b release]; }
++    }
++}
++
++// ---- dispozitiv: crearea texturii
++typedef id (*NewTex)(id, SEL, id);
++static id wNewTex(id self, SEL _cmd, MTLTextureDescriptor *d) {
++    GGLevel sv; NewTex f = (NewTex)origEnter(self, _cmd, &sv);
++    NSUInteger fmt = d.pixelFormat;
++    if (!isASTC8(fmt) || !decoderReady()) { id r = f(self, _cmd, d); origLeave(&sv); return r; }
++    MTLTextureDescriptor *c = [d copy];
++    c.pixelFormat = rgbaFor(fmt);
++    id t = f(self, _cmd, c);
++    origLeave(&sv);
++    if (t) {
++        mark(t, fmt); ensureBlitHooks(self); hookTextureReal(t);
++        if (atomic_fetch_add(&gTex, 1) < 4)
++            gg_k1g_log("GG_WEATHER_ASTC texture fmt=%lu → %lu %lux%lu type=%lu storage=%lu usage=0x%lx mips=%lu class=%s device=%s", (unsigned long)fmt,
++                       (unsigned long)c.pixelFormat, (unsigned long)c.width, (unsigned long)c.height, (unsigned long)c.textureType,
++                       (unsigned long)c.storageMode, (unsigned long)c.usage, (unsigned long)c.mipmapLevelCount, object_getClassName(t), object_getClassName(self));
++    }
++    [c release];
++    return t;
++}
++
++// ---- textură: încărcări CPU și vederi
++typedef void (*Rep4)(id, SEL, MTLRegion, NSUInteger, const void *, NSUInteger);
++typedef void (*Rep6)(id, SEL, MTLRegion, NSUInteger, NSUInteger, const void *, NSUInteger, NSUInteger);
++static void wRep4(id self, SEL _cmd, MTLRegion r, NSUInteger lv, const void *b, NSUInteger bpr) {
++    GGLevel sv; Rep4 f = (Rep4)origEnter(self, _cmd, &sv);
++    if (gInside || !markOf(self)) { f(self, _cmd, r, lv, b, bpr); origLeave(&sv); return; }
++    uint8_t *rgba = decode(b, bpr, r.size.width, r.size.height);
++    if (!rgba) { origLeave(&sv); say("upload_decode_failed", self, r.size.width, r.size.height); return; }
++    gInside++; f(self, _cmd, r, lv, rgba, r.size.width * 4); gInside--;
++    origLeave(&sv);
++    free(rgba);
++    pathOnce(P_REP4, "upload", self, r.size.width, r.size.height);
++    if (atomic_fetch_add(&gUp, 1) < 2) say("upload", self, r.size.width, r.size.height);
++}
++static void wRep6(id self, SEL _cmd, MTLRegion r, NSUInteger lv, NSUInteger sl, const void *b, NSUInteger bpr, NSUInteger bpi) {
++    GGLevel sv; Rep6 f = (Rep6)origEnter(self, _cmd, &sv);
++    if (gInside || !markOf(self)) { f(self, _cmd, r, lv, sl, b, bpr, bpi); origLeave(&sv); return; }
++    uint8_t *rgba = decode(b, bpr, r.size.width, r.size.height);
++    if (!rgba) { origLeave(&sv); say("upload_decode_failed", self, r.size.width, r.size.height); return; }
++    gInside++; f(self, _cmd, r, lv, sl, rgba, r.size.width * 4, r.size.width * 4 * r.size.height); gInside--;
++    origLeave(&sv);
++    free(rgba);
++    pathOnce(P_REP6, "upload_slice", self, r.size.width, r.size.height);
++    if (atomic_fetch_add(&gUp, 1) < 2) say("upload", self, r.size.width, r.size.height);
++}
++typedef id (*View1)(id, SEL, MTLPixelFormat);
++typedef id (*View4)(id, SEL, MTLPixelFormat, MTLTextureType, NSRange, NSRange);
++static id wView1(id self, SEL _cmd, MTLPixelFormat f) {
++    GGLevel sv; View1 o = (View1)origEnter(self, _cmd, &sv);
++    NSUInteger m = markOf(self);
++    if (!m || !isASTC8(f)) { id r = o(self, _cmd, f); origLeave(&sv); return r; }
++    id v = o(self, _cmd, rgbaFor(f));
++    origLeave(&sv);
++    if (v) { mark(v, f); hookTextureReal(v); atomic_fetch_add(&gView, 1); pathOnce(P_VIEW1, "view", v, 0, 0); }
++    return v;
++}
++static id wView4(id self, SEL _cmd, MTLPixelFormat f, MTLTextureType t, NSRange l, NSRange s) {
++    GGLevel sv; View4 o = (View4)origEnter(self, _cmd, &sv);
++    NSUInteger m = markOf(self);
++    if (!m || !isASTC8(f)) { id r = o(self, _cmd, f, t, l, s); origLeave(&sv); return r; }
++    id v = o(self, _cmd, rgbaFor(f), t, l, s);
++    origLeave(&sv);
++    if (v) { mark(v, f); hookTextureReal(v); atomic_fetch_add(&gView, 1); pathOnce(P_VIEW4, "view_range", v, 0, 0); }
++    return v;
++}
++// K1g: clasa reală a unei texturi/vederi emulate primește cârligele doar dacă își are implementarea ei proprie
++static void hookTextureReal(id t) {
++    Class k = t ? object_getClass(t) : Nil;
++    if (!k || !firstTime(k)) return;
++    int n = hookOwn(k, @selector(replaceRegion:mipmapLevel:withBytes:bytesPerRow:), (IMP)wRep4)
++          + hookOwn(k, @selector(replaceRegion:mipmapLevel:slice:withBytes:bytesPerRow:bytesPerImage:), (IMP)wRep6)
++          + hookOwn(k, @selector(newTextureViewWithPixelFormat:), (IMP)wView1)
++          + hookOwn(k, @selector(newTextureViewWithPixelFormat:textureType:levels:slices:), (IMP)wView4)
++          + (pfEnabled() && class_getMethodImplementation(k, @selector(pixelFormat)) != (IMP)wPixFmt ? hookPixFmt(k, NO) : 0);   // K1h: orice clasă reală
++    atomic_fetch_add(&gRealHooked, (unsigned)n);
++    if (n) pathOnce(P_REAL, "real_class_hooked", t, (NSUInteger)n, 4);
++    gg_k1g_log("GG_WEATHER_ASTC real_class class=%s own_hooks=%d", class_getName(k), n);
++}
++
++// Chemată de gg_hao_weather_ramp_install (aceeași poartă), după ce driverul a trecut verificarea UUID.
++unsigned gg_weather_astc_install(const char *deviceClass, const char *textureClass) {
++    Class dk = objc_getClass(deviceClass), tk = objc_getClass(textureClass);
++    unsigned n = 0;
++    n += hookClass(dk, @selector(newTextureWithDescriptor:), (IMP)wNewTex);
++    n += hookClass(tk, @selector(replaceRegion:mipmapLevel:withBytes:bytesPerRow:), (IMP)wRep4);
++    n += hookClass(tk, @selector(replaceRegion:mipmapLevel:slice:withBytes:bytesPerRow:bytesPerImage:), (IMP)wRep6);
++    n += hookClass(tk, @selector(newTextureViewWithPixelFormat:), (IMP)wView1);
++    n += hookClass(tk, @selector(newTextureViewWithPixelFormat:textureType:levels:slices:), (IMP)wView4);
++    unsigned x = hookClass(dk, @selector(newHeapWithDescriptor:), (IMP)wNewHeap);                       // K1g
++    x += hookClass(dk, @selector(newIOCommandQueueWithDescriptor:error:), (IMP)wNewIOQueue);           // K1g (doar jurnal)
++    int pf = pfEnabled() ? hookPixFmt(tk, NO) : -1;                                                     // K1h
++    gg_k1g_log("GG_WEATHER_ASTC armed device=%s texture=%s hooks=%u/5 k1g=%u/2 k1h_logical_format=%s stack_images=%u", deviceClass, textureClass, n, x,
++               pf < 0 ? "off(GG_ASTC_REPORT_RGBA8)" : pf ? "on" : (atomic_load(&gPfN) ? "on(already)" : "FAILED"), atomic_load(&gStackN));
++    return n;
++}
++GG_PUBLIC void gg_hao_weather_astc_stats(unsigned *textures, unsigned *uploads, unsigned *blits, unsigned *views, unsigned *failures) {
++    if (textures) *textures = atomic_load(&gTex);
++    if (uploads) *uploads = atomic_load(&gUp);
++    if (blits) *blits = atomic_load(&gBlit);
++    if (views) *views = atomic_load(&gView);
++    if (failures) *failures = atomic_load(&gFail);
++}
++GG_PUBLIC void gg_hao_k1g_astc_stats(unsigned *paths, unsigned *realHooks, unsigned *bufferTextures, unsigned *heapTextures) {   // K1g-b
++    if (paths) *paths = atomic_load(&gPaths);
++    if (realHooks) *realHooks = atomic_load(&gRealHooked);
++    if (bufferTextures) *bufferTextures = atomic_load(&gBufTex);
++    if (heapTextures) *heapTextures = atomic_load(&gHeapTex);
++}
++GG_PUBLIC void gg_hao_k1h_astc_stats(unsigned *formatHooks, unsigned *logicalAnswers, unsigned *stackImages) {   // K1h
++    if (formatHooks) *formatHooks = atomic_load(&gPfHooks);
++    if (logicalAnswers) *logicalAnswers = atomic_load(&gPfLogical);
++    if (stackImages) *stackImages = atomic_load(&gStackN);
++}
++// K1h (probe): formatul logic (marcajul; 0 = textură nativă) și formatul fizic (originalul driverului) ale unei texturi
++GG_PUBLIC NSUInteger gg_hao_k1h_astc_formats(id texture, NSUInteger *physical) {
++    if (physical) *physical = texture ? physicalFormat(texture, @selector(pixelFormat)) : 0;
++    return markOf(texture);
++}
+diff --git a/metal/shims/metal-framebuffer/src/legacy/gg_at.h b/metal/shims/metal-framebuffer/src/legacy/gg_at.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..4216716daad63643cc3f914d12c95f0d2cf049ed
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/src/legacy/gg_at.h
+@@ -0,0 +1,3 @@
++#define GG_AT_TEXEL at_texel_format_rgba8_unorm
++#define GG_AT_BLOCK at_block_format_astc_8x8_ldr
++#define GG_AT_ALPHA at_alpha_not_premultiplied
+diff --git a/metal/shims/metal-framebuffer/src/lower.cpp b/metal/shims/metal-framebuffer/src/lower.cpp
+index f827ddedd2c7795d92f654b1b17683b213600023..b927d6dbea0662f2752ca03e7d213a92617fda2e 100644
+--- a/metal/shims/metal-framebuffer/src/lower.cpp
++++ b/metal/shims/metal-framebuffer/src/lower.cpp
+@@ -73,6 +73,8 @@ FBLowered fbLower(const S &source,bool ms) {
+         if(line.rfind("!air.fragment = !{",0)==0)fragments=line.substr(18,line.size()-19);
+     }
+     if(fragments.empty())return out;
++    // AIR 2.8+: citirea are sampler incorporat, iar fara multisample si deplasare (forma scrisa de compilatorul Apple).
++    auto air=fbAirVersion(source,"air.version");bool sampled=(air.first>2 || (air.first==2 && air.second>=8));
+     V additions,wrappers;std::set<S> declarations;
+     auto node=[&](const S &body){S ref="!"+std::to_string(next++);additions.push_back(ref+" = !{"+body+"}");return ref;};
+     for(const S &ref:fbSplit(fragments)) {
+@@ -103,6 +105,7 @@ FBLowered fbLower(const S &source,bool ms) {
+         for(unsigned i=0;i<types.size();++i) {
+             const V &md=metadata.at(i);if(has(md,"!\"air.render_target\""))continue;
+             unsigned n=newTypes.size();newTypes.push_back(types[i]);V copy=md;copy[0]="i32 "+std::to_string(n);
++            if(has(md,"!\"air.position\"") || (ms && has(md,"!\"air.sample_id\"")))copy.erase(std::remove(copy.begin(),copy.end(),S("!\"air.arg_unused\"")),copy.end());
+             newMD.push_back(node(join(copy)));S arg="%fb_arg"+std::to_string(n);callArgs[i]=types[i]+" "+arg;
+             if(has(md,"!\"air.position\"")) {need(types[i]=="<4 x float>","Unexpected position type");position=arg;}
+             if(has(md,"!\"air.sample_id\"")) {need(types[i]=="i32","Unexpected sample ID type");sample=arg;}
+@@ -134,8 +137,17 @@ FBLowered fbLower(const S &source,bool ms) {
+             newMD.push_back(node("i32 "+std::to_string(n)+", !\"air.texture\", !\"air.location_index\", i32 "+std::to_string(slot)+", i32 1, !\"air.read\", !\"air.arg_type_name\", !\""+(ms?"texture2d_ms":"texture2d")+"<"+msl+", read>\", !\"air.arg_name\", !\""+label+"\""));
+             S id=std::to_string(i),v4="<4 x "+scalar+">",aggregate="{ "+v4+", i8 }";
+             S intrinsic="@air.read_texture_2d"+S(ms?"_ms":"")+".v4"+suffix;
++            if(sampled) {
++                const S st="%struct._sampler_t addrspace(2)*";
++                if(source.find("%struct._sampler_t = type opaque")==S::npos)declarations.insert("%struct._sampler_t = type opaque");
++                declarations.insert("declare "+st+" @air.get_read_sampler()");
++                declarations.insert("declare "+aggregate+" "+intrinsic+"("+pointer+", "+st+(ms?", <2 x i32>, i32, i32)":", <2 x i32>, <2 x i32>, i32, i32)"));
++                instructions.push_back("  %fb_sampler"+id+" = call "+st+" @air.get_read_sampler()");
++                instructions.push_back("  %fb_read"+id+" = call "+aggregate+" "+intrinsic+"("+pointer+" %fb_arg"+std::to_string(n)+", "+st+" %fb_sampler"+id+", <2 x i32> %fb_coord, "+(ms?"i32 "+sample:S("<2 x i32> zeroinitializer, i32 0"))+", i32 1)");
++            } else {
+             declarations.insert("declare "+aggregate+" "+intrinsic+"("+pointer+", <2 x i32>, i32, i32)");
+             instructions.push_back("  %fb_read"+id+" = call "+aggregate+" "+intrinsic+"("+pointer+" %fb_arg"+std::to_string(n)+", <2 x i32> %fb_coord, i32 "+(ms?sample:"0")+", i32 1)");
++            }
+             instructions.push_back("  %fb_v4_"+id+" = extractvalue "+aggregate+" %fb_read"+id+", 0");S value="%fb_v4_"+id;
+             if(width==1) {instructions.push_back("  %fb_value"+id+" = extractelement "+v4+" "+value+", i32 0");value="%fb_value"+id;}
+             else if(width!=4) {
+@@ -160,6 +172,12 @@ FBLowered fbLower(const S &source,bool ms) {
+         out.plans.push_back(plan);
+     }
+     if(out.plans.empty())return out;
++    // Nicio functie rescrisa nu mai citeste cadrul direct.
++    S fetch;for(const auto &n:nodes)if(n.second=="!\"air.compile.framebuffer_fetch_enable\"")fetch=n.first;
++    if(!fetch.empty())for(auto &line:lines)if(line.rfind("!air.compile_options = !{",0)==0) {
++        S head="!air.compile_options = !{";V refs=fbSplit(line.substr(head.size(),line.size()-head.size()-1));
++        refs.erase(std::remove(refs.begin(),refs.end(),fetch),refs.end());line=head+join(refs)+"}";
++    }
+     for(const auto &d:declarations) {
+         bool exists=false;
+         if(d.rfind("declare ",0)==0) {
+diff --git a/metal/shims/metal-framebuffer/tests/test_loader.py b/metal/shims/metal-framebuffer/tests/test_loader.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..75b2046510560db9be8974d411d517116119e0e9
+--- /dev/null
++++ b/metal/shims/metal-framebuffer/tests/test_loader.py
+@@ -0,0 +1,46 @@
++#!/usr/bin/env python3
++"""loader.s against the bytes the planner writes into the cache (producers/cryptex/seal/cachefix/framebuffer.go)."""
++import pathlib
++import re
++import struct
++import subprocess
++import tempfile
++import unittest
++
++HERE = pathlib.Path(__file__).resolve().parent
++PLANNER = HERE.parents[3] / 'producers/cryptex/seal/cachefix/framebuffer.go'
++MARKERS = {31: b'\x11' * 8, 69: b'\x55' * 8, 107: b'\x22' * 8, 144: b'\x33' * 8, 183: b'\x44' * 4}
++
++
++def assembled():
++    """the __text of loader.s; it needs no relocation"""
++    with tempfile.TemporaryDirectory(prefix='mtlfb-loader-') as held:
++        out = pathlib.Path(held) / 'loader.o'
++        subprocess.run(['xcrun', 'clang', '-arch', 'x86_64', '-c', str(HERE.parent / 'loader.s'), '-o', str(out)], check=True)
++        data = out.read_bytes()
++    at = 32
++    for _ in range(struct.unpack_from('<I', data, 16)[0]):
++        command, length = struct.unpack_from('<II', data, at)
++        if command == 0x19:
++            sections = struct.unpack_from('<I', data, at + 64)[0]
++            size, offset, _, _, relocations = struct.unpack_from('<QIIII', data, at + 72 + 40)
++            assert sections == 1 and not relocations
++            return data[offset:offset + size]
++        at += length
++    raise AssertionError('no section')
++
++
++class Loader(unittest.TestCase):
++    def test_planner_holds_these_bytes(self):
++        code = bytearray(assembled())
++        for at, marker in MARKERS.items():
++            self.assertEqual(code[at:at + len(marker)], marker)
++            self.assertEqual(code.count(marker), 1)
++            code[at:at + len(marker)] = bytes(len(marker))
++        source = PLANNER.read_text()
++        literal = source[source.index('fbLoader = unhex('):source.index('const (\n\tfbEntry')]
++        self.assertEqual(''.join(re.findall('"([0-9a-f]+)"', literal)), code.hex())
++
++
++if __name__ == '__main__':
++    unittest.main()
