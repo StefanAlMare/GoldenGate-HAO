@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "publication_id": "GG-HOMEPAGE-INSTALLER-20261229-E6-R1",
+  "date": "2026-12-29",
+  "timezone": "Europe/Bucharest",
+  "repository": "StefanAlMare/GoldenGate-HAO",
+  "branch": "golden-gate/mbp91-stage-1",
+  "scope": "Owner-approved EN and RO installer status. One paragraph per homepage. The existing physical-drive warning and artwork are unchanged.",
+  "inputs": [
+    {
+      "source": "Previously published bilingual homepages",
+      "commit": "2419d9e59e8d6c8491d925c4816949b5671f864b"
+    },
+    {
+      "source": "Exact bilingual paragraph approved by project owner on 2026-12-29, E6 installer status. Both languages only."
+    }
+  ],
+  "designated_sender": "CHIEF_ARCHITECT",
+  "publisher": "CHIEF_ARCHITECT",
+  "work_used": false,
+  "base_commit": "2419d9e59e8d6c8491d925c4816949b5671f864b",
+  "base_tree": "0b5c406b955ab832e0fa3049a472150d18ebbabd",
+  "candidate_commit": "8dfbf0bc30c997b6a8aa33aaab902a92641ecbfd",
+  "candidate_tree": "6490ef9e958dd1474c0abb247f9ccc317af368ea",
+  "result_default_head": "8dfbf0bc30c997b6a8aa33aaab902a92641ecbfd",
+  "changed_paths": [
+    "README.md",
+    "README.ro.md"
+  ],
+  "source_build_evidence": [
+    "Editorial change only. No software was built, released or tested in this publication."
+  ],
+  "artifacts": [
+    {
+      "stage": "editorial",
+      "path": "README.md",
+      "change": "M",
+      "bytes": 102015,
+      "git_blob": "2059e90d56ec6d87139edd5b9448e3d85391ead2",
+      "sha256": "83e21f6920b2a7ffad206ceaccb857bb4ba8453e65c42c94a5d825b90a661e98"
+    },
+    {
+      "stage": "editorial",
+      "path": "README.ro.md",
+      "change": "M",
+      "bytes": 107143,
+      "git_blob": "a30c518628d8bdee95dff782f3e29ca591e27d7b",
+      "sha256": "1743610541c009a2da00d5202a096ccfe2491d204814e866a6b7e726abfdb1b8"
+    }
+  ],
+  "bilingual_parity": "Both pages identify VM results, the planned upgrade, the limits of community reports and the future public alpha.",
+  "visual_grant_reference": {
+    "schema": 1,
+    "base_commit": "2419d9e59e8d6c8491d925c4816949b5671f864b",
+    "issued_by": "CHIEF_ARCHITECT",
+    "owner_approved": true,
+    "approval_reference": "Exact bilingual paragraph approved by project owner on 2026-12-29, E6 installer status. Both languages only.",
+    "paths": [
+      {
+        "path": "README.md",
+        "before": [
+          "100644",
+          "blob",
+          "9720be403551bc84fbdac7fec032935f6ff33cd5"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "2059e90d56ec6d87139edd5b9448e3d85391ead2"
+        ]
+      },
+      {
+        "path": "README.ro.md",
+        "before": [
+          "100644",
+          "blob",
+          "b99ad5640748433e622930dae2185c840d909d1c"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "a30c518628d8bdee95dff782f3e29ca591e27d7b"
+        ]
+      }
+    ]
+  },
+  "visual_gate_result": "GG-PUB-1.0 passed on the exact commit before and after the branch update.",
+  "rendered_review": {
+    "status": "PASS",
+    "scope": "GitHub desktop rendering of both changed paragraphs and both warnings at 1280 px. Matching margins and no horizontal overflow in these elements.",
+    "media_changed": false
+  },
+  "hero_blobs": {
+    "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+    "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+  },
+  "verification_scope": [
+    "Fast-forward on the default branch. Both published files matched the approved content byte for byte.",
+    "One paragraph changed per language. The existing links, anchors, graphics and physical-drive warnings are unchanged."
+  ],
+  "withheld_or_missing": [
+    "Installer implementation and media remain private. The planned upgrade between versions and additional hardware configurations have no new qualification in this update."
+  ],
+  "status": "CLOSED_BY_CHIEF_ARCHITECT",
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PASS_EDITORIAL_SCOPE_ONLY",
+    "verified_commit": "8dfbf0bc30c997b6a8aa33aaab902a92641ecbfd",
+    "scope": [
+      "Bilingual editorial review and exact Git identities only."
+    ],
+    "approval_reference": "Exact bilingual paragraph approved by project owner on 2026-12-29, E6 installer status. Both languages only."
+  },
+  "next_action": "Update technical status separately. Publish new test results only when supported by evidence.",
+  "retention": {
+    "active": "Bilingual installer development status on both homepages",
+    "archive": "Prior versions retained in Git history",
+    "hold": "Original evidence and recovery materials unchanged",
+    "delete_candidates": []
+  },
+  "links": [
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/8dfbf0bc30c997b6a8aa33aaab902a92641ecbfd/README.md#installer",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/8dfbf0bc30c997b6a8aa33aaab902a92641ecbfd/README.ro.md#installer"
+  ]
+}
