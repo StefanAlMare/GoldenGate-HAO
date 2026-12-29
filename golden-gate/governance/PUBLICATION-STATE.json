@@ -846,6 +846,39 @@
         "hold": "Original evidence and recovery materials unchanged",
         "delete_candidates": []
       }
+    },
+    {
+      "id": "GG-CURRENT-GOLDEN-INSTALLER-E6-R1",
+      "base_commit": "b347b7a8807a832a783c2ad1c7c510e0e7e295b9",
+      "publisher": "CURRENT_GOLDEN",
+      "designated_sender": "CHIEF_ARCHITECT",
+      "status": "CLOSED_BY_CHIEF_ARCHITECT",
+      "candidate_commit": "f4ef516f759ece303c71195e4ac4b1d58fe4e588",
+      "candidate_tree": "c15b3dc14c57e7a024160781114d8e1ac373b8a4",
+      "references": [
+        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-INSTALLER-E6-R1-AUDIT.json",
+        "golden-gate/governance/receipts/GG-HOMEPAGE-INSTALLER-20261229-E6-R1.json",
+        "golden-gate/installer/CHRONOLOGY.md",
+        "golden-gate/installer/CHRONOLOGY.ro.md",
+        "golden-gate/installer/README.md",
+        "golden-gate/installer/README.ro.md"
+      ],
+      "independent_audit": {
+        "reviewer": "CHIEF_ARCHITECT",
+        "status": "PASS_PUBLICATION_SCOPE_ONLY",
+        "verified_commit": "f4ef516f759ece303c71195e4ac4b1d58fe4e588"
+      },
+      "visual_publication": {
+        "commit": "8dfbf0bc30c997b6a8aa33aaab902a92641ecbfd",
+        "tree": "6490ef9e958dd1474c0abb247f9ccc317af368ea",
+        "status": "OWNER_APPROVED_EN_RO_PUBLISHED_VERIFIED"
+      },
+      "incremental_retention": {
+        "active": "Bilingual installer status and chronology",
+        "archive": "Prior revisions remain in Git history",
+        "hold": "No retention changes. Existing evidence and recovery materials remain on hold.",
+        "delete_candidates": []
+      }
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",

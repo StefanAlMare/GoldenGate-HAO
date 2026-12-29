@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "publication_id": "GG-CURRENT-GOLDEN-INSTALLER-E6-R1",
+  "date": "2026-12-29",
+  "timezone": "Europe/Bucharest",
+  "repository": "StefanAlMare/GoldenGate-HAO",
+  "branch": "golden-gate/mbp91-stage-1",
+  "scope": "Independent review of the public installer documentation and chronology only.",
+  "inputs": [
+    {
+      "source": "Current Golden documentation handover",
+      "id": "GG-CURRENT-GOLDEN-INSTALLER-E6-R1",
+      "commit": "f4ef516f759ece303c71195e4ac4b1d58fe4e588"
+    },
+    {
+      "source": "golden-gate/governance/receipts/GG-HOMEPAGE-INSTALLER-20261229-E6-R1.json",
+      "commit": "8dfbf0bc30c997b6a8aa33aaab902a92641ecbfd"
+    }
+  ],
+  "designated_sender": "CHIEF_ARCHITECT",
+  "publisher": "CURRENT_GOLDEN",
+  "work_used": null,
+  "work_scope": "The handover does not specify delegated work.",
+  "base_commit": "b347b7a8807a832a783c2ad1c7c510e0e7e295b9",
+  "candidate_commit": "f4ef516f759ece303c71195e4ac4b1d58fe4e588",
+  "candidate_tree": "c15b3dc14c57e7a024160781114d8e1ac373b8a4",
+  "result_default_head": "f4ef516f759ece303c71195e4ac4b1d58fe4e588",
+  "changed_paths": [
+    "golden-gate/installer/CHRONOLOGY.md",
+    "golden-gate/installer/CHRONOLOGY.ro.md",
+    "golden-gate/installer/README.md",
+    "golden-gate/installer/README.ro.md"
+  ],
+  "logical_bytes_delta": 4553,
+  "source_build_evidence": [
+    "Documentation only. No source changes, executable artifacts, builds or test runs in this publication."
+  ],
+  "artifacts": [
+    {
+      "path": "golden-gate/installer/CHRONOLOGY.md",
+      "change": "M",
+      "before_git_blob": "30483b543eec040fdcd6fde7d9b66bd57c278d3b",
+      "git_blob": "e0349744e21c66b3441dfd5bc72a3efecf8e7b63",
+      "bytes": 2421,
+      "sha256": "a2697a359c8eb3058e87967384c10e2db0c129af1223e0f1e594bfd696f8033e"
+    },
+    {
+      "path": "golden-gate/installer/CHRONOLOGY.ro.md",
+      "change": "M",
+      "before_git_blob": "98aca35200b20bd1a2f7e97ca029fc7ae0979836",
+      "git_blob": "d69e91490ec195653d00ff18f7ebd86815edbf42",
+      "bytes": 2700,
+      "sha256": "bfcf242e216aecfbc4c54e0766ad017784f62c4e4bbee4622b10fc5fde00b180"
+    },
+    {
+      "path": "golden-gate/installer/README.md",
+      "change": "M",
+      "before_git_blob": "37c91f89e6043a506fde62b82477a5fb0af25b97",
+      "git_blob": "bcff2374d8d256f003b9d50f4a88b4f0c20e40f4",
+      "bytes": 10368,
+      "sha256": "353645531c88d0ead6be9b0de00dac96b399453419bbd740b7b69f403a6700e3"
+    },
+    {
+      "path": "golden-gate/installer/README.ro.md",
+      "change": "M",
+      "before_git_blob": "2ad2241d8b324f95ded0cf772e4cf3978a22032c",
+      "git_blob": "7ec9d66b708f88834e1e1b7d8883f33d37e61584",
+      "bytes": 11264,
+      "sha256": "aa1a93931780937471b423a06717936b6d364985cb8304cdda850a40c8f01289"
+    }
+  ],
+  "bilingual_parity": "PASS. Four updated Markdown documents and nine matching link destinations per language in the reviewed sections.",
+  "visual_grant_reference": "golden-gate/governance/receipts/GG-HOMEPAGE-INSTALLER-20261229-E6-R1.json",
+  "visual_gate_result": "Current Golden reported a pass before and after publication. The independent tree comparison confirms that homepage text and graphics are unchanged.",
+  "rendered_review": "The prior homepage review still applies. The technical documentation audit covers Markdown content and link targets.",
+  "verification_scope": [
+    "MacBookPro9,1 S26 records an accepted SATA migration. Clean installation, update and physical rollback are separate tests.",
+    "ASUS P5Q has a confirmed R8 boot with the previous USB map. The reinstalled R9 still awaits boot verification.",
+    "ASUS P8Z77-V reached the 27.3 desktop on external storage with manual intervention. Its six documented repairs remain in scope."
+  ],
+  "withheld_or_missing": [
+    "The implementation remains private. The public VM results describe only same-version reinstallation and recovery after interruption in tested scenarios.",
+    "The 27.3 to 27.3.1 upgrade, data preservation, full recovery and physical qualification remain open. No alpha date was announced."
+  ],
+  "status": "CLOSED_BY_CHIEF_ARCHITECT",
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PASS_PUBLICATION_SCOPE_ONLY",
+    "verified_commit": "f4ef516f759ece303c71195e4ac4b1d58fe4e588",
+    "scope": [
+      "All four published documents match the sole parent plus the reviewed changes. The resulting tree matches GitHub.",
+      "English and Romanian describe the same VM evidence, planned upgrade, physical limitations and future alpha. The 18 links in the new sections and chronology entries resolve in both languages.",
+      "The three hardware descriptions agree with the linked S26, P5Q R11 and P8Z77-V records. No new hardware qualification."
+    ],
+    "findings": [],
+    "approval_reference": "The existing owner-approved homepage text is unchanged. See GG-HOMEPAGE-INSTALLER-20261229-E6-R1."
+  },
+  "retention": {
+    "active": "Bilingual installer status and chronology",
+    "archive": "Prior revisions remain in Git history",
+    "hold": "No retention changes. Existing evidence and recovery materials remain on hold.",
+    "delete_candidates": []
+  },
+  "next_action": "Record further qualification only when new evidence is available."
+}
