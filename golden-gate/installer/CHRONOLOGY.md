@@ -16,3 +16,4 @@
 | 26 | [ASUS P8Z77-V](../ivy-bridge-rx580/README.md) · First physical USB installation with this project installer. OpenCore, Setup Assistant and the desktop on a separate external SSD. USB 2 and automatic Wi-Fi reconnection confirmed. |
 | 27 | [RX 580 and HAO repairs](../ivy-bridge-rx580/REPAIRS.md) · Flicker gone. Weather wind map, browsers, Messages, FaceTime sign-in, development tools and Watch unlock checked. |
 | 28 | [Sleep, wake and Watch unlock](../ivy-bridge-rx580/EVIDENCE.json) with the current extensions. [Six matching rebuilds](../ivy-bridge-rx580/VERIFICATION.json). The physical installer remains private. Upgrades remain untested. |
+| 29 | [One USB drive for installation and upgrades](README.md). In a VM, we demonstrated same-version reinstallation and recovery after interruption in the tested scenarios. Next comes the 27.3 → 27.3.1 upgrade test with data preservation and recovery checks. Physical qualification for 27.3.1 remains open. |

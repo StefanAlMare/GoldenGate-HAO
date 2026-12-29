@@ -1,10 +1,28 @@
 # Universal Intel installer — project direction
 
-**26–28 December 2026 · [First physical USB install on the ASUS P8Z77-V](../ivy-bridge-rx580/README.md)**
+## 29 December 2026 · One USB drive for installation and upgrades
 
-Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The installer used is private. Unattended installation, recovery and upgrades remain unqualified.
+Golden Gate has begun developing a single installer and upgrader for compatible Intel Macs and Hackintosh systems. One USB drive will serve both purposes. The tool will detect the actual hardware and dynamically select the repairs each computer needs. One engine will handle installation, Golden Gate updates, macOS upgrades, repair and recovery.
 
-[Six repairs](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
+The [hardware catalog](../hardware-profiles/index/README.md) will grow as we document more computers, repairs, compatibility information and test results. We include working configurations reported by the community and record what each report establishes. Compatibility with those configurations is not guaranteed.
+
+**Demonstrated in a VM.** In the [scenarios tested](../../README.md#installer), we reinstalled the same version and recovered after an interruption.
+
+**Next test.** Upgrade macOS 27.3 to 27.3.1, verify that user data survives and check recovery. No physical system has been qualified for 27.3.1 in this work.
+
+**Availability.** The installer and upgrader are under private development. We will release a public alpha when it is ready. There is no announced release date.
+
+### Three physical systems guiding development
+
+- [MacBookPro9,1 · S26](../build-e/s26-source/README.md) — The owner accepted 27.2.1 (26B131) on internal SATA after migration from USB. A clean installation, an update and physical rollback still require separate tests.
+- [ASUS P5Q · Core 2](../core2/r11-source/STATUS.md) — On 27.2.1 (26B131), the last confirmed boot used R8 and the previous USB map. R9 was reinstalled. Boot verification is still pending.
+- **26–28 December 2026 · [First physical USB install on the ASUS P8Z77-V](../ivy-bridge-rx580/README.md)**
+
+  Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The installer used is private. Unattended installation, recovery and upgrades remain unqualified.
+
+  [Six repairs](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
+
+## Installer milestones and technical scope
 
 [Installer E3 · macOS 27.3 in a VM](e3-source/STATUS.md) · [Build E3 source](e3-source/BUILD.md)
 
@@ -31,9 +49,9 @@ The objective is a **single hardware-driven installer, update and repair lifecyc
 | Shared recipes | Deterministic dependency order and one reusable HAO engine, with separate owner-approved EFI profiles | R4 repairs physically scoped; integration inventory not deployable |
 | Bootable USB | Independent Intel recovery, offline direct assembly to disk or APFS volume group | E2 and E3 record VM tests. [One physical USB installation](../ivy-bridge-rx580/README.md) reached the desktop with manual work. Shared containers and a general release remain open. |
 | Coexist with Tahoe | Create separate Golden Gate System/Data group inside an authorized existing container; preserve the Tahoe group and shared auxiliaries | Not physically qualified |
-| Verify and recover | Validate before first normal boot; retain recoverable System/Data/Preboot and independently usable recovery | Scoped R4 recovery references, full recovery gate open |
+| Verify and recover | Validate before first normal boot; retain recoverable System/Data/Preboot and independently usable recovery | R4 references and VM recovery after interruption cover specific scenarios. Full recovery remains unqualified. |
 | Update HAO | Discover actual versions, reconcile recipes and derived dependencies; regenerate only affected artifacts | Scoped R3 runtime update; complete recovery still open |
-| Manual macOS upgrade | Preserve data, apply HAO before first normal boot of the candidate system and qualify two real builds and rollback | Research; testing across two builds and rollback remain open |
+| Manual macOS upgrade | Preserve data, apply HAO before first normal boot of the candidate system and qualify two real builds and rollback | The next test covers 27.3 → 27.3.1, data preservation and recovery. Rollback remains unqualified. |
 | Native macOS OTA | Qualify the Software Update transition and recovery separately | Unvalidated |
 
 Generation provenance remains open for `stub-identities`, `trusted-cdhashes` and `install.json` across Install, Update and Repair. Record the producer, versions, exact inputs, regeneration and output checks. Installed-file hashes establish the readback evidence. [Source closure register](../source-closure/SOURCE-CLOSURE.json).

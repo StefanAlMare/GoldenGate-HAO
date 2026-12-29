@@ -1,10 +1,28 @@
 # Installer universal Intel — direcția proiectului
 
-**26–28 decembrie 2026 · [Prima instalare fizică de pe USB pe ASUS P8Z77-V](../ivy-bridge-rx580/README.ro.md)**
+## 29 decembrie 2026 · Un singur stick USB pentru instalare și upgrade
 
-Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. Instalatorul folosit este privat. Instalarea fără intervenții, recuperarea și upgrade-ul rămân necalificate.
+Golden Gate a început să dezvolte un singur instrument de instalare și upgrade pentru Mac-uri Intel și sisteme Hackintosh compatibile. Vom folosi același stick USB pentru ambele operații. Instrumentul va detecta configurația hardware reală și va selecta dinamic reparațiile necesare fiecărui calculator. Un motor comun va gestiona instalarea, actualizările Golden Gate, upgrade-urile macOS, repararea și recuperarea.
 
-[Șase reparații](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
+Vom extinde [catalogul hardware](../hardware-profiles/index/README.ro.md) pe măsură ce documentăm calculatoare, reparații, compatibilități și rezultate. Includem configurații pe care comunitatea le raportează ca funcționale și precizăm ce demonstrează fiecare raport. Nu garantăm compatibilitatea acestor configurații.
+
+**Demonstrat în mașina virtuală.** În [scenariile testate](../../README.ro.md#installer), am reinstalat aceeași versiune și am recuperat sistemul după o întrerupere.
+
+**Următoarea probă.** Vom testa trecerea de la macOS 27.3 la 27.3.1 și vom verifica păstrarea datelor utilizatorului și recuperarea sistemului. Nu am calificat fizic niciun calculator pentru 27.3.1 în această etapă.
+
+**Disponibilitate.** Dezvoltăm în privat instrumentul de instalare și upgrade. Vom publica o versiune alfa când va fi pregătită. Nu am anunțat o dată de lansare.
+
+### Cele trei calculatoare pe care se bazează dezvoltarea comună
+
+- [MacBookPro9,1 · S26](../build-e/s26-source/README.ro.md) — Proprietarul a acceptat 27.2.1 (26B131) pe SATA intern după migrarea de pe USB. Instalarea curată, actualizarea și revenirea fizică necesită probe separate.
+- [ASUS P5Q · Core 2](../core2/r11-source/STATUS.ro.md) — Pe 27.2.1 (26B131), ultima pornire confirmată a folosit R8 și harta USB anterioară. Am reinstalat R9. Verificarea pornirii rămâne în așteptare.
+- **26–28 decembrie 2026 · [Prima instalare fizică de pe USB pe ASUS P8Z77-V](../ivy-bridge-rx580/README.ro.md)**
+
+  Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. Instalatorul folosit este privat. Instalarea fără intervenții, recuperarea și upgrade-ul rămân necalificate.
+
+  [Șase reparații](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
+
+## Etapele instalatorului și limitele tehnice
 
 [Installer E3 · macOS 27.3 în VM](e3-source/STATUS.ro.md) · [Construirea sursei E3](e3-source/BUILD.ro.md)
 
@@ -31,9 +49,9 @@ Obiectivul este **un singur ciclu de instalare, actualizare și reparare bazat p
 | Rețete comune | Ordine deterministă a dependențelor și motor HAO reutilizabil, cu profiluri EFI autorizate separat | Reparații R4 delimitate fizic; inventarul nu este instalabil |
 | USB bootabil | Recuperare Intel independentă, asamblare directă offline pe disc sau grup de volume APFS | E2 și E3 documentează probe în VM. [O instalare fizică de pe USB](../ivy-bridge-rx580/README.ro.md) a ajuns la desktop cu intervenții manuale. Containerele partajate și publicarea unei versiuni generale rămân deschise. |
 | Coexistență Tahoe | Grup System/Data Golden Gate separat în containerul autorizat existent; protejează Tahoe și auxiliarele comune | Necalificată fizic |
-| Verificare și recuperare | Validare înaintea primei porniri normale; păstrează System/Data/Preboot recuperabile și recuperare independentă | Referințe R4 delimitate; recuperare integrală deschisă |
+| Verificare și recuperare | Validare înaintea primei porniri normale; păstrează System/Data/Preboot recuperabile și recuperare independentă | Referințele R4 și recuperarea după întrerupere în VM acoperă scenarii precise. Recuperarea integrală rămâne necalificată. |
 | Actualizare HAO | Descoperă versiunile reale, reconciliază rețetele și dependențele; regenerează doar artefactele afectate | Actualizare runtime R3 delimitată; recuperare completă deschisă |
-| Upgrade macOS manual | Păstrează datele, aplică HAO înaintea primei porniri normale; validează două build-uri reale și revenirea | Cercetare; probele pe două build-uri și revenirea rămân deschise |
+| Upgrade macOS manual | Păstrează datele, aplică HAO înaintea primei porniri normale; validează două build-uri reale și revenirea | Următoarea probă vizează trecerea de la 27.3 la 27.3.1, păstrarea datelor și recuperarea. Revenirea rămâne necalificată. |
 | OTA nativ macOS | Software Update nativ, cu calificarea separată a tranziției și a recuperării | Nevalidat |
 
 Proveniența pentru `stub-identities`, `trusted-cdhashes` și `install.json` rămâne deschisă în Install, Update și Repair. Trebuie documentate producătorul, versiunile, intrările exacte, regenerarea și verificarea rezultatului. Dovezile despre hash-urile instalate nu închid proveniența de generare. [Registrul surselor](../source-closure/SOURCE-CLOSURE.json).
