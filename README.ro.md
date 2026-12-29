@@ -4,9 +4,11 @@
 
 **macOS 27 pe calculatoare Intel** · Proiect independent bazat pe [HAO, creat de lythka](https://github.com/lythka/hao) · **[English](README.md)**
 
-[Instalator USB](#installer) · [MacBook Pro 15″](#mbp) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus)
+[Instalator USB](#installer) · [MacBook Pro 15″](#mbp) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Contribuitori](#contributors) · [Drepturi de utilizare](#usage)
 
 </div>
+
+**Golden Gate aduce versiuni noi de macOS pe calculatoare Intel care nu mai au suport oficial.** Testăm pe calculatoare reale ce poți face zi de zi, de la un apel video până la copierea unui fișier pe un disc Windows.
 
 <a name="installer"></a>
 
@@ -30,6 +32,14 @@ Urmează să testăm un upgrade de pe USB cu păstrarea conturilor, aplicațiilo
 
 <h4><a href="golden-gate/build-e/s26-source/README.ro.md"><img src="golden-gate/images/project/system-mbp91.svg" width="1000" alt="MacBook Pro 15″ · MacBookPro9,1" /></a></h4>
 
+<table>
+<tr>
+<td width="34%" align="center" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="Desktop · H.264" /></a><br/><sub>Desktop · H.264</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/images/mbp91/05-intel-hd4000-internal-display.webp"><img src="golden-gate/images/mbp91/05-intel-hd4000-internal-display.webp" width="100%" alt="Intel HD 4000 · ecran intern" /></a><br/><sub>Intel HD 4000 · ecran intern</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/images/mbp91/10-nvidia-gt650m-dual-display.webp"><img src="golden-gate/images/mbp91/10-nvidia-gt650m-dual-display.webp" width="100%" alt="GT 650M · două ecrane" /></a><br/><sub>GT 650M · două ecrane</sub></td>
+</tr>
+</table>
+
 **Apple · 2012** · Core i7-3615QM · Intel HD 4000 și GeForce GT 650M · Disc SATA intern<br/>
 **macOS 27.2.1 (26B131)** · HAO L18 · OCLP 3.0.0 · PSP 2.0.9
 
@@ -37,13 +47,20 @@ Urmează să testăm un upgrade de pe USB cu păstrarea conturilor, aplicațiilo
 
 <a name="mbp-next"></a>AMFI a rămas dezactivat în teste. Instalarea de pe USB și upgrade-ul pe acest Mac rămân de verificat.
 
-[Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Rezultate S26](golden-gate/build-e/s26-source/README.ro.md) · [Istoric](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Intervenții](golden-gate/build-e/s26-source/PATCHES.ro.md) · [Compilare](golden-gate/build-e/s26-source/BUILD.ro.md)
+[11 capturi din noiembrie](golden-gate/GALLERY.ro.md) · [Dovezile S26](golden-gate/build-e/s26-source/EVIDENCE.json) · [Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Rezultate S26](golden-gate/build-e/s26-source/README.ro.md) · [Istoric](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Intervenții](golden-gate/build-e/s26-source/PATCHES.ro.md) · [Compilare](golden-gate/build-e/s26-source/BUILD.ro.md)
 
 ### Hackintosh-uri
 
 <a name="core"></a>
 
 <h4><a href="golden-gate/core2/r11-source/STATUS.ro.md"><img src="golden-gate/images/project/system-p5q.svg" width="1000" alt="ASUS P5Q · Core 2 Quad" /></a></h4>
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp"><img src="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="ASUS P5Q · Primul desktop · 9 decembrie 2026" /></a></td>
+<td width="50%" valign="top"><strong>Primul desktop · 9 decembrie 2026</strong><br/><br/>În captură se văd procesorul Q9300, placa video GTX 780 Ti și Golden Gate 27.2.1. OpenCore prezintă calculatorul ca MacPro7,1.<br/><br/><a href="golden-gate/core2/evidence/README.ro.md">Ce confirmă imaginea</a><br/><a href="golden-gate/core2/evidence/SCREENSHOT-20261209-185259.json">Proveniență și SHA-256</a></td>
+</tr>
+</table>
 
 **Intel P45** · Core 2 Quad Q9300 · 8 GB DDR2 · GeForce GTX 780 Ti · Pe același disc cu Tahoe<br/>
 **macOS 27.2.1 (26B131)** · HAO Penryn · OCLP 3.0.0 · PSP 2.0.9, cu [GeForceAIRPlugin din 2.0.10](golden-gate/core2/r10-source/STATUS.ro.md)
@@ -52,7 +69,7 @@ Urmează să testăm un upgrade de pe USB cu păstrarea conturilor, aplicațiilo
 
 <a name="core-next"></a>Am reinstalat R9. Mai avem de verificat pornirea cu această versiune, primirea prin AirDrop și accesoriile USB 1.1.
 
-[Hardware](golden-gate/core2/PROFILE.json) · [Partiția Golden Gate](golden-gate/core2/INSTALLATION-LAYOUT.ro.md) · [Teste și limite](golden-gate/core2/r11-source/STATUS.ro.md) · [Istoric](golden-gate/core2/CHRONOLOGY.ro.md) · [Compilare](golden-gate/core2/r11-source/BUILD.ro.md)
+[Dovezile R11](golden-gate/core2/r11-source/EVIDENCE.json) · [Hardware](golden-gate/core2/PROFILE.json) · [Partiția Golden Gate](golden-gate/core2/INSTALLATION-LAYOUT.ro.md) · [Teste și limite](golden-gate/core2/r11-source/STATUS.ro.md) · [Istoric](golden-gate/core2/CHRONOLOGY.ro.md) · [Compilare](golden-gate/core2/r11-source/BUILD.ro.md)
 
 <a name="pc-asus"></a>
 
@@ -88,8 +105,22 @@ Calculatorul nu are cameră. Apelurile video și upgrade-ul rămân netestate. A
 
 🟢 Confirmat în test · 🟡 În verificare · 🔴 Nerezolvat · 🔵 Cod sau test separat · ⚪ Istoric sau amânat
 
+Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de instalare, actualizare și reparare. Pentru instalator cerem versiunile originale OCLP și PSP. Documentăm separat modificările aduse unor componente macOS pe sistemul de test.
+
+[Instalator USB](#installer) · [Dezvoltare pe Mac și Hackintosh](#development) · [Ghiduri și surse](#construieste)
+
+**28 decembrie 2026** · [Golden Gate 27.3 (26C62) pe ASUS P8Z77-V](#pc-asus). Pe MacBook Pro rămâne 27.2.1 (26B131).
+
+MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z77-V pornește de pe SSD-ul extern.
+
+[Ghiduri și surse](#construieste) · [Următorul test pe MacBook Pro](#mbp-next) · [Ce mai lipsește pe Core 2](#core-next)
+
 <details>
 <summary>Instalator USB · Etapele anterioare</summary>
+
+**Da, pe un singur PC de test.** Am ajuns de pe USB la desktop după intervenții manuale. Instalatorul folosit este privat.
+
+**Nu folosiți instalatorul pe un disc real.** Mai avem de verificat instalarea fără intervenții, alegerea discului de pornire și recuperarea sistemului.
 
 [Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Ce am testat în E3](golden-gate/installer/e3-source/STATUS.ro.md) · [Compilare și verificare](golden-gate/installer/e3-source/BUILD.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/index/README.ro.md)
 
@@ -162,6 +193,12 @@ Calculatorul nu are cameră. Apelurile video și upgrade-ul rămân netestate. A
 
 <details>
 <summary>MacBook Pro · Cele 69 de intervenții</summary>
+
+**MacBookPro9,1 · macOS Golden 27.2.1 (26B131) · HAO L18 (e0422273) · OCLP 3.0.0 (b36abba) · PSP 2.0.9**
+
+Am încheiat investigația S26 cu 69 de patch-uri active pe sistemul de pe discul SATA intern.
+
+**Pasul următor** · După finalizarea instalatorului, vom testa actualizarea la următoarea versiune de macOS.
 
 [Istoric complet](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Compilare și verificare](golden-gate/build-e/s26-source/BUILD.ro.md) · [Surse și dovezi](golden-gate/build-e/s26-source/PATCHES.ro.md)
 
@@ -332,6 +369,16 @@ Calculatorul nu are cameră. Apelurile video și upgrade-ul rămân netestate. A
 
 <details>
 <summary>ASUS P5Q · Evoluție, fișe și probleme deschise</summary>
+
+**ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti**
+
+**Conexiune și cameră.** Am conectat calculatorul la [Wi-Fi](#core-037). Am obținut imagine de la camera USB, iar indicatorul verde s-a stins după ce am închis FaceTime și Photo Booth.
+
+**Vremea și discurile externe.** Harta mică din Vremea se actualizează. Am citit și am scris fișiere pe discul Windows testat (NTFS). Au funcționat și discurile FAT și exFAT testate.
+
+**Ultima pornire confirmată.** Calculatorul a pornit după ce am revenit la versiunea R8 și la configurația anterioară a porturilor USB. Pentru că am schimbat două lucruri deodată, cauza rămâne neclară. Am reinstalat R9 și mai avem de verificat ce se întâmplă după pornire.
+
+**Pentru programatori.** MacPorts funcționează în configurația minimă. Am folosit Xcode și uneltele de compilare cu pași suplimentari pe Core 2.
 
 [Rezultate](golden-gate/core2/r11-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/core2/r11-source/BUILD.ro.md) · [Teste și limite](golden-gate/core2/r11-source/EVIDENCE.json) · [Testele anterioare și camera](golden-gate/core2/r10-source/STATUS.ro.md) · [Istoricul Core 2](golden-gate/core2/CHRONOLOGY.ro.md)
 
@@ -654,71 +701,68 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 
 **Galerie și istoric**
 
-<table>
-<tr>
-<td width="50%" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="MacBook Pro desktop" /></a><br/><strong>MacBookPro9,1</strong><br/><sub>Captură autentică din dezvoltare</sub></td>
-<td width="50%" valign="top"><a href="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp"><img src="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Core 2 desktop" /></a><br/><strong>Core 2 Q9300</strong><br/><sub>Prima captură autentică, 9 decembrie</sub></td>
-</tr>
-</table>
-
-
 [Galeria completă](golden-gate/GALLERY.ro.md) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md)
 
-</details>
+**Surse și instrumente**
+
+Mai folosim [macFUSE](https://github.com/macfuse/macfuse), [NTFS-3G](https://github.com/tuxera/ntfs-3g), [MacPorts](https://github.com/macports) și [Swift Build](https://github.com/swiftlang/swift-build).
+
+[Acidanthera](https://github.com/acidanthera) · OpenCore, Lilu, MacKernelSDK. [SimpleBCM](https://github.com/laobamac/SimpleBCM) și [SimpleHDA](https://github.com/laobamac/SimpleHDA) sunt proiectele lui laobamac.
+
+[Istoric detaliat](golden-gate/HISTORICAL-OVERVIEW.ro.md) · [Pagina integrală înainte de reorganizare](https://github.com/StefanAlMare/GoldenGate-HAO/blob/933d8a75c95e966c86b59540c4c37a5fcdec5d77/README.ro.md) · [Pagina integrală cu galeria ASUS](https://github.com/StefanAlMare/GoldenGate-HAO/blob/593ae3d189a7d2b49e9f928e38308e5063d157de/README.ro.md)
 
 </details>
 
-<details>
-<summary>Contribuitori, surse externe și licențe</summary>
+</details>
 
-| Contributor | Rol și contribuție | Proiect / sursă |
+<a name="usage"></a>
+
+## Drepturi de utilizare
+
+**Uz personal gratuit.** Poți studia, compila, instala, folosi și adapta codul pe calculatoarele tale personale, fără să ceri aprobare.
+
+**Uz comercial sau monetizare numai cu acordul scris prealabil al lui [StefanAlMare](https://github.com/StefanAlMare).** Regula se aplică inclusiv instalărilor și serviciilor contra cost, revânzării și integrării în aplicații care aduc venituri din reclame, abonamente sau alte plăți.
+
+Aceste condiții acoperă codul propriu nou și modificările originale ale lui StefanAlMare publicate sub [licența Golden Gate 1.0](LICENSE-GOLDEN-GATE.ro.md). HAO și codul publicat deja sub [MIT](LICENSE) permit și utilizarea comercială în condițiile respective. Licențele terților rămân în vigoare.
+
+[Cum ceri acordul](golden-gate/USE-AND-SHARING.ro.md#permission) · [Distribuire și grafică](golden-gate/USE-AND-SHARING.ro.md) · [Ce licență se aplică](golden-gate/LEGAL.ro.md) · [Notificări](NOTICE.md)
+
+<a name="contributors"></a>
+
+## Contribuitori
+
+| Contribuitor | Rol și contribuție | Proiect / sursă |
 |:--|:--|:--|
-| **[lythka](https://github.com/lythka)** | Autor HAO original și fundația proiectului | [HAO Patcher](https://github.com/lythka/hao) · [HAO Runtime](https://github.com/lythka/hao-runtime) |
+| **[lythka](https://github.com/lythka)** | Autorul HAO, baza proiectului Golden Gate | [HAO Patcher](https://github.com/lythka/hao) · [HAO Runtime](https://github.com/lythka/hao-runtime) |
 | **[StefanAlMare](https://github.com/StefanAlMare)** | Creatorul Golden Gate, proprietar, strategie și validare hardware fizică | [Site oficial](https://github.com/StefanAlMare) |
 | **[ChatGPT · OpenAI](https://openai.com)** | Coordonare AI, arhitectură, cercetare tehnică, audit și documentare | [Site oficial](https://openai.com) |
 | **[Claude · Anthropic](https://www.anthropic.com)** | Inginer AI de implementare, diagnostic, cod și calificare | [Site oficial](https://www.anthropic.com) |
-| **[Codex · OpenAI](https://openai.com)** | Asistență anterioară de implementare și inginerie | [Site oficial](https://openai.com) |
+| **[Codex · OpenAI](https://openai.com)** | Implementare, verificări și publicare pe GitHub | [Site oficial](https://openai.com) |
 
-**Cercetători independenți și contribuții tehnice**
+### Cercetare și contribuții tehnice
 
-| Contributor | Rol și contribuție | Proiect / sursă |
+Mulțumim autorilor de mai jos pentru cercetări, diagnostice și instrumente. [Registrul contribuțiilor](golden-gate/governance/EXTERNAL-RESEARCH.ro.md) arată ce am folosit și ce am consultat pentru comparație.
+
+| Contribuitor | Rol și contribuție | Proiect / sursă |
 |:--|:--|:--|
-| **[KGP](https://github.com/kgp-macPro)** | Cercetare X299, grafică Radeon și compatibilitate | [HAO-X299](https://github.com/kgp-macPro/HAO-X299) |
-| **[Moon Tran / moony-agent](https://github.com/minhnhan-tran)** | Cercetare Hackintosh, ABI Swift și integrare sistemică | [macOS27-HacktinMac](https://github.com/minhnhan-tran/macOS27-HacktinMac) |
+| **[KGP](https://github.com/kgp-macPro)** | Cercetare X299 și Radeon. A identificat cauza problemei de [deblocare cu Apple Watch](golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-6). | [HAO-X299](https://github.com/kgp-macPro/HAO-X299) |
+| **[Moon Tran / moony-agent](https://github.com/minhnhan-tran)** | Hackintosh, ABI Swift și [diagnosticul independent pentru R3](golden-gate/build-e/r3-source/export/LICENSES/ATTRIBUTION.md). | [macOS27-HacktinMac](https://github.com/minhnhan-tran/macOS27-HacktinMac) |
 | **[Henrique](https://github.com/henriquejsza)** | Cercetare Intel Iris Xe și Dell Vostro | [Vostro 3520](https://github.com/henriquejsza/hao-patcher/tree/vostro3520) |
 | **[Trung Kiên](https://github.com/trungkiengrxer)** | Cercetare grafică și Liquid Glass | [GoldenGateGlassBackport](https://github.com/trungkiengrxer/GoldenGateGlassBackport) |
 | **[Tarek Wasfy](https://github.com/tarekwasfy01)** | Cercetare compatibilitate Xcode Intel | [Intel HAO Xcode](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26) |
 | **[JulioNectar](https://github.com/JulioNectar)** | Cercetare Intel Iris Xe și Hackintosh | [XPS13 Plus](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe) |
 | **[cook0001](https://github.com/cook0001)** | Cercetare Golden Gate Intel nativ și Recovery | [OpenCore-Patcher-GoldenGate](https://github.com/cook0001/OpenCore-Patcher-GoldenGate) |
-| **[laobamac](https://github.com/laobamac)** | Cercetare Wi-Fi Broadcom și audio nativ | [SimpleBCM](https://github.com/laobamac/SimpleBCM) · [SimpleHDA](https://github.com/laobamac/SimpleHDA) |
+| **[laobamac](https://github.com/laobamac)** | Cercetare Wi-Fi Broadcom și audio nativ | [Drepturi și surse](golden-gate/ivy-bridge-rx580/RIGHTS.md) |
 
-Atribuirea distinge lucrările originale, contribuțiile adoptate și referințele de cercetare; nu implică preluarea codului, susținere oficială sau calificare pe hardware-ul nostru.
+### Proiecte de bază
 
-**Fundații și dependențe open-source**
+**[Dortania](https://github.com/dortania/OpenCore-Legacy-Patcher)** · **[OpenCore](https://github.com/acidanthera/OpenCorePkg)**
 
-| Autor / proiect | Material |
-|:--|:--|
-| [Dortania](https://github.com/dortania/OpenCore-Legacy-Patcher) | OpenCore Legacy Patcher |
-| [Acidanthera](https://github.com/acidanthera) | OpenCore / Lilu / MacKernelSDK |
-| [macFUSE](https://github.com/macfuse/macfuse) | macFUSE |
-| [NTFS-3G](https://github.com/tuxera/ntfs-3g) | NTFS-3G |
-| [MacPorts](https://github.com/macports) | MacPorts |
-| [Swift Build](https://github.com/swiftlang/swift-build) | Swift Build |
+Găsești versiunile și drepturile în [inventarul tehnic](golden-gate/ivy-bridge-rx580/DEPENDENCIES.json), [catalogul hardware](golden-gate/hardware-profiles/index/external.json) și [notificările de licență](NOTICE.md). Menționarea unui proiect nu implică susținerea oficială a Golden Gate de către autorii lui.
 
-[Registrul contribuțiilor](golden-gate/governance/EXTERNAL-RESEARCH.ro.md) · [Licențe și notificări](golden-gate/LEGAL.ro.md)
+<sub>This product includes software developed by Dortania and OpenCore Legacy Patcher contributors.</sub>
 
-</details>
-
-<details>
-<summary>Utilizare, distribuire și permisiuni comerciale</summary>
-
-Golden Gate încurajează utilizarea personală, educația, cercetarea independentă și distribuirea cunoștințelor. Pentru materialele proprii Golden Gate desemnate explicit necomerciale, revânzarea, redistribuirea comercială și integrarea în produse comerciale necesită acord scris prealabil de la [StefanAlMare](https://github.com/StefanAlMare). Drepturile deja acordate prin MIT și licențele terțe rămân neschimbate.
-
-[Condiții de utilizare și distribuire](golden-gate/USE-AND-SHARING.ro.md) · [MIT](LICENSE) · [Notices](NOTICE.md)
-
-Dezvoltarea asistată de AI respectă condițiile serviciilor aplicabile: [Condiții OpenAI Europa](https://openai.com/policies/eu-terms-of-use/) și [Condiții Anthropic](https://www.anthropic.com/legal/consumer-terms). Aceste condiții nu înlocuiesc licențele software.
-
-</details>
+[Condițiile OpenAI Europa](https://openai.com/policies/eu-terms-of-use/) și [condițiile Anthropic](https://www.anthropic.com/legal/consumer-terms) se aplică serviciilor de asistență AI. Licențele software rămân distincte.
 
 ---
 <div align="center">

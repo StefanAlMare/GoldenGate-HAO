@@ -1,5 +1,11 @@
 # Notices
 
+## Golden Gate licensing scope
+
+The original MIT grant below and all third-party notices remain in force. [Golden Gate non-commercial licence 1.0](LICENSE-GOLDEN-GATE.md) · [Română](LICENSE-GOLDEN-GATE.ro.md) covers only newly released, separately licensable original work by StefanAlMare within its stated scope. Personal use on your computers is free. Commercial use or monetization of those portions requires prior written permission from StefanAlMare. See the [licence guide](golden-gate/LEGAL.md) for mixed files, earlier releases and artwork.
+
+## Original HAO notice
+
 The MIT license in [LICENSE](LICENSE) covers the original code in this repository.
 It does not relicense third-party source, Apple software, SDKs or any other input
 you supply. Those keep their own terms.

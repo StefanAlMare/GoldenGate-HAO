@@ -4,9 +4,11 @@
 
 **macOS 27 on Intel computers** · An independent project built on [HAO by lythka](https://github.com/lythka/hao) · **[Română](README.ro.md)**
 
-[USB installer](#installer) · [MacBook Pro 15″](#mbp) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus)
+[USB installer](#installer) · [MacBook Pro 15″](#mbp) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Contributors](#contributors) · [Usage rights](#usage)
 
 </div>
+
+**Golden Gate brings recent versions of macOS to Intel computers without official support.** We test everyday tasks on real hardware, from making a video call to saving a file on a Windows drive.
 
 <a name="installer"></a>
 
@@ -30,6 +32,14 @@ Next, we’ll test an in-place upgrade from USB that keeps existing accounts, ap
 
 <h4><a href="golden-gate/build-e/s26-source/README.md"><img src="golden-gate/images/project/system-mbp91.svg" width="1000" alt="MacBook Pro 15″ · MacBookPro9,1" /></a></h4>
 
+<table>
+<tr>
+<td width="34%" align="center" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="Desktop · H.264" /></a><br/><sub>Desktop · H.264</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/images/mbp91/05-intel-hd4000-internal-display.webp"><img src="golden-gate/images/mbp91/05-intel-hd4000-internal-display.webp" width="100%" alt="Intel HD 4000 · built-in display" /></a><br/><sub>Intel HD 4000 · built-in display</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/images/mbp91/10-nvidia-gt650m-dual-display.webp"><img src="golden-gate/images/mbp91/10-nvidia-gt650m-dual-display.webp" width="100%" alt="GT 650M · two displays" /></a><br/><sub>GT 650M · two displays</sub></td>
+</tr>
+</table>
+
 **Apple · Mid 2012** · Core i7-3615QM · Intel HD 4000 and GeForce GT 650M · Internal SATA drive<br/>
 **macOS 27.2.1 (26B131)** · HAO L18 · OCLP 3.0.0 · PSP 2.0.9
 
@@ -37,13 +47,20 @@ Next, we’ll test an in-place upgrade from USB that keeps existing accounts, ap
 
 <a name="mbp-next"></a>AMFI remained disabled. A USB installation and an upgrade on this Mac still need separate tests.
 
-[Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [S26 results](golden-gate/build-e/s26-source/README.md) · [History](golden-gate/build-e/s26-source/HISTORY.md) · [Patches](golden-gate/build-e/s26-source/PATCHES.md) · [Build guide](golden-gate/build-e/s26-source/BUILD.md)
+[11 screenshots from November](golden-gate/GALLERY.md) · [S26 evidence](golden-gate/build-e/s26-source/EVIDENCE.json) · [Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [S26 results](golden-gate/build-e/s26-source/README.md) · [History](golden-gate/build-e/s26-source/HISTORY.md) · [Patches](golden-gate/build-e/s26-source/PATCHES.md) · [Build guide](golden-gate/build-e/s26-source/BUILD.md)
 
 ### Hackintosh systems
 
 <a name="core"></a>
 
 <h4><a href="golden-gate/core2/r11-source/STATUS.md"><img src="golden-gate/images/project/system-p5q.svg" width="1000" alt="ASUS P5Q · Core 2 Quad" /></a></h4>
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp"><img src="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="ASUS P5Q · First desktop · 9 December 2026" /></a></td>
+<td width="50%" valign="top"><strong>First desktop · 9 December 2026</strong><br/><br/>The screenshot shows the Q9300, GTX 780 Ti and Golden Gate 27.2.1. OpenCore presents the computer as a MacPro7,1.<br/><br/><a href="golden-gate/core2/evidence/README.md">What the screenshot shows</a><br/><a href="golden-gate/core2/evidence/SCREENSHOT-20261209-185259.json">Provenance and SHA-256</a></td>
+</tr>
+</table>
 
 **Intel P45** · Core 2 Quad Q9300 · 8 GB DDR2 · GeForce GTX 780 Ti · Shares a drive with Tahoe<br/>
 **macOS 27.2.1 (26B131)** · HAO Penryn · OCLP 3.0.0 · PSP 2.0.9 with [GeForceAIRPlugin from 2.0.10](golden-gate/core2/r10-source/STATUS.md)
@@ -52,7 +69,7 @@ Next, we’ll test an in-place upgrade from USB that keeps existing accounts, ap
 
 <a name="core-next"></a>We reinstalled R9. We still need to check startup with this version, receiving files over AirDrop and USB 1.1 accessories.
 
-[Hardware](golden-gate/core2/PROFILE.json) · [Disk layout](golden-gate/core2/INSTALLATION-LAYOUT.md) · [Tests and limits](golden-gate/core2/r11-source/STATUS.md) · [History](golden-gate/core2/CHRONOLOGY.md) · [Build guide](golden-gate/core2/r11-source/BUILD.md)
+[R11 evidence](golden-gate/core2/r11-source/EVIDENCE.json) · [Hardware](golden-gate/core2/PROFILE.json) · [Disk layout](golden-gate/core2/INSTALLATION-LAYOUT.md) · [Tests and limits](golden-gate/core2/r11-source/STATUS.md) · [History](golden-gate/core2/CHRONOLOGY.md) · [Build guide](golden-gate/core2/r11-source/BUILD.md)
 
 <a name="pc-asus"></a>
 
@@ -88,8 +105,22 @@ This PC has no camera. Video calls and upgrades remain untested. The installed m
 
 🟢 Confirmed in the test · 🟡 Under review · 🔴 Unresolved · 🔵 Source or separate test · ⚪ Historical or deferred
 
+We adapt HAO to each computer and are developing a shared method for installation, updates and repair. Our installer design requires original OCLP and PSP releases. We document changes to individual macOS components on the test system.
+
+[USB installer](#installer) · [Mac and Hackintosh development](#development) · [Guides and sources](#construieste)
+
+**28 December 2026** · [Golden Gate 27.3 (26C62) on the ASUS P8Z77-V](#pc-asus). The MacBook Pro remains on 27.2.1 (26B131).
+
+The MacBook Pro uses its internal drive. The Core 2 shares a drive with Tahoe. The ASUS P8Z77-V boots from the external SSD.
+
+[Guides and sources](#construieste) · [Next MacBook Pro test](#mbp-next) · [What’s left on Core 2](#core-next)
+
 <details>
 <summary>USB installer · Earlier tests</summary>
+
+**Yes, on one test PC.** We reached the desktop from USB after manual intervention. The installer used is private.
+
+**Do not use the installer on a physical drive.** We still need to verify installation without manual fixes, startup disk selection and system recovery.
 
 [Installer timeline](golden-gate/installer/CHRONOLOGY.md) · [What we tested in E3](golden-gate/installer/e3-source/STATUS.md) · [Build and verification](golden-gate/installer/e3-source/BUILD.md) · [Hardware catalog](golden-gate/hardware-profiles/index/README.md)
 
@@ -162,6 +193,12 @@ This PC has no camera. Video calls and upgrades remain untested. The installed m
 
 <details>
 <summary>MacBook Pro · All 69 patches</summary>
+
+**MacBookPro9,1 · macOS Golden 27.2.1 (26B131) · HAO L18 (e0422273) · OCLP 3.0.0 (b36abba) · PSP 2.0.9**
+
+We closed the S26 investigation with 69 active patches on the internal SATA installation.
+
+**Next step** · Once the installer is complete, we will test updating this Mac to the next version of macOS.
 
 [Full history](golden-gate/build-e/s26-source/HISTORY.md) · [Build and verify](golden-gate/build-e/s26-source/BUILD.md) · [Sources and evidence](golden-gate/build-e/s26-source/PATCHES.md)
 
@@ -332,6 +369,16 @@ This PC has no camera. Video calls and upgrades remain untested. The installed m
 
 <details>
 <summary>ASUS P5Q · Timeline, records and open issues</summary>
+
+**ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti**
+
+**Wi-Fi and camera.** We connected the computer to [Wi-Fi](#core-037). The USB camera produced a picture and its green light turned off after we closed FaceTime and Photo Booth.
+
+**Weather and external drives.** The small Weather map updates. We read and wrote files on the Windows drive in our test (NTFS). The FAT and exFAT drives we tested also worked.
+
+**Last confirmed startup.** The computer started after we went back to R8 and restored the previous USB port configuration. Two things changed, so we cannot tell which made the difference. We reinstalled R9 and still need to check it after startup.
+
+**For developers.** A minimal MacPorts setup works. Using Xcode and its build tools on Core 2 took extra steps.
 
 [Results](golden-gate/core2/r11-source/STATUS.md) · [Build and recovery](golden-gate/core2/r11-source/BUILD.md) · [Tests and limits](golden-gate/core2/r11-source/EVIDENCE.json) · [Earlier tests and camera](golden-gate/core2/r10-source/STATUS.md) · [Core 2 timeline](golden-gate/core2/CHRONOLOGY.md)
 
@@ -654,71 +701,68 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 
 **Gallery and history**
 
-<table>
-<tr>
-<td width="50%" valign="top"><a href="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp"><img src="golden-gate/images/mbp91/01-golden-gate-desktop-h264.webp" width="100%" alt="MacBook Pro desktop" /></a><br/><strong>MacBookPro9,1</strong><br/><sub>Authentic development capture</sub></td>
-<td width="50%" valign="top"><a href="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp"><img src="golden-gate/images/core2/core2-first-desktop-20261209-185259.webp" width="100%" alt="Core 2 desktop" /></a><br/><strong>Core 2 Q9300</strong><br/><sub>First authentic capture, 9 December</sub></td>
-</tr>
-</table>
-
-
 [Full gallery](golden-gate/GALLERY.md) · [Project journey](golden-gate/PROJECT-JOURNEY.md)
 
-</details>
+**Sources and tools**
+
+We also use [macFUSE](https://github.com/macfuse/macfuse), [NTFS-3G](https://github.com/tuxera/ntfs-3g), [MacPorts](https://github.com/macports) and [Swift Build](https://github.com/swiftlang/swift-build).
+
+[Acidanthera](https://github.com/acidanthera) · OpenCore, Lilu, MacKernelSDK. [SimpleBCM](https://github.com/laobamac/SimpleBCM) and [SimpleHDA](https://github.com/laobamac/SimpleHDA) are projects by laobamac.
+
+[Detailed history](golden-gate/HISTORICAL-OVERVIEW.md) · [Full page before reorganization](https://github.com/StefanAlMare/GoldenGate-HAO/blob/933d8a75c95e966c86b59540c4c37a5fcdec5d77/README.md) · [Full page with the ASUS gallery](https://github.com/StefanAlMare/GoldenGate-HAO/blob/593ae3d189a7d2b49e9f928e38308e5063d157de/README.md)
 
 </details>
 
-<details>
-<summary>Contributors, external sources and licenses</summary>
+</details>
 
-| Contributor | Role and contribution | Project / source |
+<a name="usage"></a>
+
+## Usage rights
+
+**Free for personal use.** You may study, build, install, use and adapt the code on your personal computers without asking for permission.
+
+**Commercial use or monetization requires prior written permission from [StefanAlMare](https://github.com/StefanAlMare).** This includes paid installations and services, resale and integration into applications that earn revenue through advertising, subscriptions or other payments.
+
+These terms cover new original code and updates by StefanAlMare released under the [Golden Gate licence 1.0](LICENSE-GOLDEN-GATE.md). HAO and code already released under [MIT](LICENSE) also allow commercial use under their respective terms. Third-party licences remain in force.
+
+[Request permission](golden-gate/USE-AND-SHARING.md#permission) · [Sharing and artwork](golden-gate/USE-AND-SHARING.md) · [Which licence applies](golden-gate/LEGAL.md) · [Notices](NOTICE.md)
+
+<a name="contributors"></a>
+
+## Contributors
+
+| Contribuitor | Role and contribution | Project / source |
 |:--|:--|:--|
-| **[lythka](https://github.com/lythka)** | Original HAO author and foundation | [HAO Patcher](https://github.com/lythka/hao) · [HAO Runtime](https://github.com/lythka/hao-runtime) |
+| **[lythka](https://github.com/lythka)** | Author of HAO, the foundation of Golden Gate | [HAO Patcher](https://github.com/lythka/hao) · [HAO Runtime](https://github.com/lythka/hao-runtime) |
 | **[StefanAlMare](https://github.com/StefanAlMare)** | Golden Gate creator, project owner, strategy and physical hardware validation | [Official site](https://github.com/StefanAlMare) |
 | **[ChatGPT · OpenAI](https://openai.com)** | AI project coordination, architecture, technical research, audit and documentation | [Official site](https://openai.com) |
 | **[Claude · Anthropic](https://www.anthropic.com)** | AI implementation engineer, diagnostics, code and qualification | [Official site](https://www.anthropic.com) |
-| **[Codex · OpenAI](https://openai.com)** | Earlier implementation and engineering assistance | [Official site](https://openai.com) |
+| **[Codex · OpenAI](https://openai.com)** | Implementation, verification and GitHub publishing | [Official site](https://openai.com) |
 
-**Independent researchers and technical contributions**
+### Research and technical contributions
 
-| Contributor | Role and contribution | Project / source |
+We thank the following authors for their research, diagnoses and tools. The [contribution register](golden-gate/governance/EXTERNAL-RESEARCH.md) distinguishes work we used from material we consulted for comparison.
+
+| Contribuitor | Role and contribution | Project / source |
 |:--|:--|:--|
-| **[KGP](https://github.com/kgp-macPro)** | X299, Radeon graphics and compatibility research | [HAO-X299](https://github.com/kgp-macPro/HAO-X299) |
-| **[Moon Tran / moony-agent](https://github.com/minhnhan-tran)** | Hackintosh, Swift ABI and system integration research | [macOS27-HacktinMac](https://github.com/minhnhan-tran/macOS27-HacktinMac) |
+| **[KGP](https://github.com/kgp-macPro)** | X299 and Radeon research. Identified the cause of the [Apple Watch unlock issue](golden-gate/ivy-bridge-rx580/REPAIRS.md#pc-6). | [HAO-X299](https://github.com/kgp-macPro/HAO-X299) |
+| **[Moon Tran / moony-agent](https://github.com/minhnhan-tran)** | Hackintosh, Swift ABI and [an independent diagnosis for R3](golden-gate/build-e/r3-source/export/LICENSES/ATTRIBUTION.md). | [macOS27-HacktinMac](https://github.com/minhnhan-tran/macOS27-HacktinMac) |
 | **[Henrique](https://github.com/henriquejsza)** | Intel Iris Xe and Dell Vostro research | [Vostro 3520](https://github.com/henriquejsza/hao-patcher/tree/vostro3520) |
 | **[Trung Kiên](https://github.com/trungkiengrxer)** | Graphics and Liquid Glass research | [GoldenGateGlassBackport](https://github.com/trungkiengrxer/GoldenGateGlassBackport) |
 | **[Tarek Wasfy](https://github.com/tarekwasfy01)** | Intel Xcode compatibility research | [Intel HAO Xcode](https://github.com/tarekwasfy01/Intel-Hao-Xcode27---Xcode-27-on-Intel-MacOS-26) |
 | **[JulioNectar](https://github.com/JulioNectar)** | Intel Iris Xe and Hackintosh research | [XPS13 Plus](https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe) |
 | **[cook0001](https://github.com/cook0001)** | Native Intel Golden Gate and Recovery research | [OpenCore-Patcher-GoldenGate](https://github.com/cook0001/OpenCore-Patcher-GoldenGate) |
-| **[laobamac](https://github.com/laobamac)** | Broadcom Wi-Fi and native audio research | [SimpleBCM](https://github.com/laobamac/SimpleBCM) · [SimpleHDA](https://github.com/laobamac/SimpleHDA) |
+| **[laobamac](https://github.com/laobamac)** | Broadcom Wi-Fi and native audio research | [Rights and sources](golden-gate/ivy-bridge-rx580/RIGHTS.md) |
 
-Attribution distinguishes original work, adopted contributions and research references; it does not imply code adoption, endorsement or qualification on our hardware.
+### Core projects
 
-**Open-source foundations and dependencies**
+**[Dortania](https://github.com/dortania/OpenCore-Legacy-Patcher)** · **[OpenCore](https://github.com/acidanthera/OpenCorePkg)**
 
-| Author / project | Material |
-|:--|:--|
-| [Dortania](https://github.com/dortania/OpenCore-Legacy-Patcher) | OpenCore Legacy Patcher |
-| [Acidanthera](https://github.com/acidanthera) | OpenCore / Lilu / MacKernelSDK |
-| [macFUSE](https://github.com/macfuse/macfuse) | macFUSE |
-| [NTFS-3G](https://github.com/tuxera/ntfs-3g) | NTFS-3G |
-| [MacPorts](https://github.com/macports) | MacPorts |
-| [Swift Build](https://github.com/swiftlang/swift-build) | Swift Build |
+See the [technical inventory](golden-gate/ivy-bridge-rx580/DEPENDENCIES.json), [hardware catalogue](golden-gate/hardware-profiles/index/external.json) and [licence notices](NOTICE.md) for versions and rights. Acknowledging a project does not imply its authors endorse Golden Gate.
 
-[Detailed research credits](golden-gate/governance/EXTERNAL-RESEARCH.md) · [Licences and notices](golden-gate/LEGAL.md)
+<sub>This product includes software developed by Dortania and OpenCore Legacy Patcher contributors.</sub>
 
-</details>
-
-<details>
-<summary>Use, sharing and commercial permissions</summary>
-
-Golden Gate encourages personal use, education, independent research and the sharing of technical knowledge. For original Golden Gate materials expressly designated non-commercial, resale, commercial redistribution and incorporation into commercial products require prior written permission from [StefanAlMare](https://github.com/StefanAlMare). Rights already granted under MIT and other applicable licences remain unchanged.
-
-[Use and sharing policy](golden-gate/USE-AND-SHARING.md) · [MIT](LICENSE) · [Notices](NOTICE.md)
-
-AI-assisted development is subject to the applicable service terms: [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) and [Anthropic Consumer Terms](https://www.anthropic.com/legal/consumer-terms). These terms do not replace software licences.
-
-</details>
+The [OpenAI Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) and [Anthropic Consumer Terms](https://www.anthropic.com/legal/consumer-terms) apply to AI services. Software licences remain separate.
 
 ---
 <div align="center">
