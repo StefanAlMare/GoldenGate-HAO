@@ -16,7 +16,7 @@
 
 🟢 **De pe stick la desktop.** Pe 26 decembrie 2026, [ASUS P8Z77-V](#pc-asus) a devenit primul calculator pe care am instalat macOS Golden Gate 27.3 (26C62) cu instalatorul nostru USB. Am ales un SSD extern de 256 GB și am ajuns la desktop cu intervenții manuale.
 
-Urmează să testăm un upgrade de pe USB cu păstrarea conturilor, aplicațiilor și datelor.
+🟡 **Instalare și upgrade de pe același stick.** Construim un singur instrument care alege reparațiile după componentele calculatorului. Includem în catalog și configurații raportate de comunitate, fără a garanta compatibilitatea. Într-o mașină virtuală am testat reinstalarea peste aceeași versiune și revenirea după întrerupere. Urmează trecerea de la 27.3 la 27.3.1 cu păstrarea datelor. Vom publica o versiune alfa când va fi pregătită.
 
 > **Nu folosiți instalatorul pe un disc real.** Versiunea testată este privată. Instalarea fără intervenții, alegerea discului de pornire și recuperarea sistemului rămân de verificat.
 

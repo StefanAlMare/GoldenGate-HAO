@@ -16,7 +16,7 @@
 
 🟢 **From USB to the desktop.** On 26 December 2026 the [ASUS P8Z77-V](#pc-asus) became the first computer to reach the desktop using our USB installer. We installed macOS Golden Gate 27.3 (26C62) on a 256 GB external SSD with some manual intervention.
 
-Next, we’ll test an in-place upgrade from USB that keeps existing accounts, apps and data.
+🟡 **Install and upgrade from the same USB drive.** We’re building one tool that selects fixes based on the computer’s hardware. The catalog also includes configurations reported by the community, with no guarantee of compatibility. In a virtual machine, we tested reinstalling the same version and recovering after an interruption. Next we’ll test upgrading from 27.3 to 27.3.1 while preserving user data. We’ll release a public alpha when it’s ready.
 
 > **Do not use the installer on a physical drive.** The version we tested is private. We still need to verify unattended installation, startup disk selection and system recovery.
 
