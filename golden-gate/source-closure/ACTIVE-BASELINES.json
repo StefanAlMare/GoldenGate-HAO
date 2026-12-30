@@ -2453,19 +2453,32 @@
       "reference": "golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json",
       "evidence": "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
       "active_repairs": 9,
-      "confirmed_in_scope": 8,
-      "partial": [
-        "MP-9"
-      ],
-      "separate_workaround": "MP-W1 outside installer",
+      "confirmed_in_scope": 9,
+      "partial": [],
+      "separate_workaround": "MP-W1 installed and monitored, excluded from the installer",
       "automatic_activation": false,
       "deployable": false,
       "scope": "Second assisted physical USB installation in the project. Recovery and Terminal on a 121 GB internal Apple SSD. No upgrade qualification.",
       "complete": false,
-      "source": "Both source trees replayed. Full runtime build from the export and post-restart joint tests remain open. No installer or Apple inputs.",
+      "source": "Both source trees replayed. A full runtime build on macOS from the export remains unverified. Separate macOS host check of plugin_host passed 20/21. The setuid fixture lacked the requested mode bit. No installer or Apple inputs.",
       "build_guide": "golden-gate/mac-pro-5-1-w5100/BUILD.md",
       "manifest": "golden-gate/mac-pro-5-1-w5100/SHA256SUMS",
-      "recovery": "Weather rollback only. Preserve originals and recovery."
+      "recovery": "Weather rollback only. Preserve originals and recovery.",
+      "current_development": "CLOSED_BY_OWNER_27_3_26C62",
+      "owner_decision": "2026-12-30T20:18:00+02:00",
+      "mp9": {
+        "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE",
+        "components": [
+          "GG-CORE-ROUTED-DYLD r3",
+          "GG-CORE-PLUGIN-HOST-ARM r1"
+        ],
+        "reported_result": "Normal swift test on this installed Mac after restart. XCTest 1/1 and Swift Testing 1/1, exit code 0.",
+        "limits": [
+          "Plug-in host selection covers posix_spawn. It excludes execve and later loading of an ARM-only plug-in into a running Intel process.",
+          "The 27.3.1 variant has not been built or tested."
+        ]
+      },
+      "source_closure": "PARTIAL"
     }
   },
   "historical_preservation": {

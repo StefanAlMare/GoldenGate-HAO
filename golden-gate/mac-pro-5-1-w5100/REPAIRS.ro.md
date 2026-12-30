@@ -4,7 +4,7 @@
 
 Nouă reparații ale noastre, o soluție de ocolire și componentele luate așa cum vin. Încercările retrase, testele și cache-urile nu se numără.
 
-Secțiunile 1–9 corespund intervențiilor MP-1–MP-9 din [registru](REGISTRY-DELTA.json). Probele pentru MP-1–MP-8 privesc acest Mac pe 26C62. MP-W1 se aplică separat.
+Secțiunile 1–9 corespund intervențiilor MP-1–MP-9 din [registru](REGISTRY-DELTA.json). Toate nouă sunt confirmate în limitele probelor raportate pe acest Mac cu 26C62. MP-W1 rămâne instalată și sub observație, în afara installerului.
 
 ## 1. Ecran negru cu driverul grafic din Monterey
 
@@ -102,7 +102,7 @@ Sursa: `sources/04-hao-runtime.patch`. Cauza pentru Apple Watch a fost găsită 
 
 ## 9. `swift test`
 
-**MP-9 · instalată, parțial demonstrată.** După ultima instalare lipsește rularea combinată XCTest și Swift Testing pe sistemul repornit.
+**MP-9 · confirmată pe acest Mac în limitele probelor raportate.** Proba finală a verificat împreună `GG-CORE-ROUTED-DYLD r3` (`libhao.dylib`) și `GG-CORE-PLUGIN-HOST-ARM r1` (`libhao_identity.dylib`). Ambele amprente SHA-256 raportate corespund [bibliotecilor instalate](EVIDENCE.json).
 
 **Defectul.** Tot restul se compila și pornea, dar `swift test` nu putea deschide pachetul lui de teste.
 
@@ -113,9 +113,11 @@ Sursa: `sources/04-hao-runtime.patch`. Cauza pentru Apple Watch a fost găsită 
 | Căutarea bibliotecilor din HAO nu folosea `DYLD_FRAMEWORK_PATH` și `DYLD_LIBRARY_PATH`, puse de Xcode pentru teste | HAO urmează ordinea lui dyld. Niciodată la programele restricționate sau set-ID; fișierele găsite se verifică la fel ca înainte | `sources/05-routed-dyld-r3.patch` |
 | `xctest` este universal și pornea ca Intel, iar pachetul de teste făcut de Swift are numai cod ARM | Când un program tradus pornește un program universal și îi dă un pachet numai ARM, se pornește partea ARM. Fișierele restricționate și set-ID sunt excluse; semnăturile se verifică la fel ca înainte | `sources/06-plugin-host-arm-r1.patch` |
 
-**Dovada de până acum.** Pe acest Mac, cu biblioteca nouă pornită separat, înainte de instalare: XCTest și Testing trec, codul de ieșire este 0; șase din șase programe Apple răspund ca înainte. După prima reparație și o repornire, jumătatea Testing a trecut în sistemul instalat.
+**Ordinea probelor din 30 decembrie.** La 18:37, Swift Testing a trecut după prima repornire. La 19:14, înaintea instalării finale, proba izolată a trecut în ambele frameworkuri, cu cod de ieșire 0. Toate cele șase programe Apple au răspuns ca înainte.
 
-**Limitele.** Nu sunt cuprinse programele pornite cu `execve` și nici un program Intel deja pornit care încarcă mai târziu un plug-in numai ARM.
+**Proba finală.** După repornirea de la 19:23:43, la o rulare normală `swift test` pe sistemul instalat, au trecut un test XCTest și unul Swift Testing din același pachet. Cod de ieșire 0. [Verificarea separată pe gazda macOS](BUILD.ro.md) rămâne la `plugin_host` 20/21.
+
+**Limite.** Reparația pentru procesul gazdă acoperă `posix_spawn`. Nu acoperă `execve` sau încărcarea ulterioară a unui modul exclusiv ARM de către un proces Intel deja pornit. Varianta pentru 27.3.1 este scrisă, dar rămâne necompilată și neprobată.
 
 ## MP-W1 · Soluție de ocolire pentru imaginea la pornire
 

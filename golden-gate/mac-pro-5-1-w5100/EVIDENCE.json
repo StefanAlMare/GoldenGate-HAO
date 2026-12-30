@@ -144,10 +144,48 @@
    "what": "Swift Testing and XCTest together, isolated run only before final installation",
    "when": "2026-12-30 19:14",
    "by": "report from the computer"
+  },
+  {
+   "what": "Normal swift test on the installed Mac after final installation and restart",
+   "when": "2026-12-30 after the 19:23:43 restart (Europe/Bucharest)",
+   "by": "report from the computer",
+   "repair": "MP-9",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE",
+   "components": [
+    "GG-CORE-ROUTED-DYLD r3",
+    "GG-CORE-PLUGIN-HOST-ARM r1"
+   ],
+   "command": "swift test",
+   "exit_code": 0,
+   "tests": {
+    "XCTest": {
+     "run": 1,
+     "passed": 1,
+     "result": "PASS"
+    },
+    "Swift Testing": {
+     "run": 1,
+     "passed": 1,
+     "result": "PASS"
+    }
+   },
+   "libraries": {
+    "libhao.dylib": {
+     "sha256": "5620b360998bc02340bc021db8a59a4920d7082b0b563d661a3b529039c72014",
+     "matches_installed_sha256": true
+    },
+    "libhao_identity.dylib": {
+     "sha256": "f6af45ef788b2466786e75dc83c3b6318ea34f70ed347b19e9fe4952d3083804",
+     "matches_installed_sha256": true
+    }
+   },
+   "limits": [
+    "Plug-in host selection covers posix_spawn. It excludes execve and later loading of an ARM-only plug-in into a running Intel process.",
+    "The 27.3.1 variant has not been built or tested."
+   ]
   }
  ],
  "installed_not_confirmed": [
-  "XCTest and Swift Testing together after the final installation and restart.",
   "Find My agent within its 15 MB memory limit"
  ],
  "not_tested": [
@@ -180,12 +218,11 @@
    "MP-5",
    "MP-6",
    "MP-7",
-   "MP-8"
-  ],
-  "partial": [
+   "MP-8",
    "MP-9"
   ],
-  "separate_workaround": "MP-W1 excluded from installer"
+  "partial": [],
+  "separate_workaround": "MP-W1 installed and monitored, excluded from the installer"
  },
  "public_replay": {
   "hao": "Verified source tree after patches 01–03",
@@ -202,5 +239,43 @@
   "dyld_search": "20 passed",
   "plugin_host": "Darwin compatibility header for Linux endian.h. 20 passed. Final setuid fixture lacked the requested mode bit and the assertion failed. This case is unverified on this host.",
   "new_device_or_vm_tests": false
- }
+ },
+ "owner_decision": {
+  "when": "2026-12-30T20:18:00+02:00",
+  "timezone": "Europe/Bucharest",
+  "scope": "Current development closed for this MacPro5,1 on 27.3 (26C62). Accepted for personal use with Find My as a known limitation.",
+  "decision_ro": "Da, închidem Mac Pro",
+  "physical_upgrade_qualified": false
+ },
+ "find_my": {
+  "id": "GG-ISS-392",
+  "status": "KNOWN_LIMITATION",
+  "process": "findmylocateagent",
+  "date": "2026-12-30",
+  "timezone": "Europe/Bucharest",
+  "restart": "19:23:43",
+  "observed_at": "20:11:43",
+  "apple_limit_kb": 15360,
+  "stops": [
+   {
+    "time": "20:10:19",
+    "memory_kb": 15364,
+    "over_limit_kb": 4
+   },
+   {
+    "time": "20:11:30",
+    "memory_kb": 16864,
+    "over_limit_kb": 1504
+   }
+  ],
+  "interval_seconds": 71,
+  "cause": "Undetermined. The stops occurred near the end of swift test. No causal link established.",
+  "follow_up": "Investigate across platforms with the next HAO version. Precedent on MacBookPro9,1 (GG-ISS-053).",
+  "apple_limits_changed": false,
+  "additional_security_exceptions": false
+ },
+ "monitoring": [
+  "amsengagementd crashed once in JavaScriptCore.",
+  "MP-W1 remains installed for displaypolicyd. The cause of the exit is unknown."
+ ]
 }

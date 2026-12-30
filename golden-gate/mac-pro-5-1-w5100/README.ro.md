@@ -8,7 +8,7 @@ Acesta este primul Mac original și al doilea calculator instalat fizic de pe US
 
 Folderul conține sursa reparațiilor noastre, scripturile care le-au instalat și un exemplu de configurație EFI. Nu este un installer. Installerul folosit aici este privat și încă se schimbă.
 
-**Nouă intervenții instalate.** MP-1–MP-8 sunt confirmate în limitele [probelor documentate](REPAIRS.ro.md). MP-9 este parțial demonstrată. MP-W1 pentru `displaypolicyd` se consemnează separat și rămâne în afara instalatorului.
+**Toate cele nouă intervenții instalate (MP-1–MP-9) sunt confirmate în limitele [probelor documentate](REPAIRS.ro.md).** MP-W1, soluția separată pentru `displaypolicyd`, rămâne instalată și sub observație. Este exclusă din installer.
 
 ## Hardware
 
@@ -48,10 +48,12 @@ Confirmate de proprietar pe calculatorul real, 29–30 decembrie:
 
 Confirmate prin raport de pe calculator: C, C++, Objective-C, Swift, SwiftUI, un shader compilat la rulare, `swift build`, `xcodebuild`, o aplicație universală semnată și un pachet de extensie de nucleu.
 
+**MP-9 · `swift test`.** După repornirea de la 19:23:43, pe sistemul instalat, un test XCTest și unul Swift Testing au trecut împreună într-o rulare normală, cu cod de ieșire 0. [Dovezile](EVIDENCE.json) disting acest rezultat de proba izolată anterioară. La 20:18 pe 30 decembrie, proprietarul a închis dezvoltarea pentru acest Mac pe 27.3 (26C62). „Da, închidem Mac Pro”.
+
 ## Limitele confirmării
 
-- **MP-9 · `swift test` · confirmare parțială.** Swift Testing a trecut după prima repornire. XCTest și Swift Testing au trecut împreună doar într-o probă izolată, înaintea instalării finale. Lipsește o probă comună după ultima instalare și repornire.
-- **Find My.** Agentul lui de localizare mai este oprit din când în când la limita lui de memorie, 15 MB. Cache-urile de traducere au scos refuzurile din Sandbox, dar nu și toate aceste opriri.
+- **MP-9.** Lansarea ARM acoperă `posix_spawn`. Nu acoperă `execve` sau un proces Intel deja pornit care încarcă ulterior un modul exclusiv ARM. Varianta pentru 27.3.1 rămâne necompilată și neprobată.
+- **Find My · GG-ISS-392.** Mutarea cache-urilor a eliminat refuzurile Sandbox. Totuși, `findmylocateagent` a depășit de două ori limita Apple de 15360 KB, rămasă neschimbată, la 20:10:19 (15364 KB) și la 20:11:30 (16864 KB). Între opriri au trecut 71 de secunde. Cauza rămâne necunoscută. Coincidența în timp nu dovedește o legătură cu `swift test`. La următoarea versiune HAO vom relua investigația comună, ținând cont de precedentul GG-ISS-053 pe MacBookPro9,1. Fără excepții suplimentare de securitate.
 
 ## Neprobate
 
@@ -65,7 +67,7 @@ Confirmate prin raport de pe calculator: C, C++, Objective-C, Swift, SwiftUI, un
 ## Deschise
 
 - **`displaypolicyd`.** Serviciul Apple care aprinde imaginea iese singur la circa două secunde după pornire, la cele mai multe porniri. O sarcină mică îl pornește din nou. Nu se știe de ce iese, deci sarcina este o soluție de ocolire și nu intră în installer.
-- **`amsengagementd`** a căzut o dată, în JavaScriptCore. Se vede și pe alte calculatoare.
+- **`amsengagementd`** a căzut o dată, în JavaScriptCore. S-a întâmplat și pe alte calculatoare. Monitorizarea continuă.
 - **RadeonSensor.kext** a blocat de două ori acest Mac în timp ce rula Apple TV. Pe această placă se ține oprit.
 - **Cinci patch-uri OpenCore și HaoExec 0.3.0 sunt legate de nucleul 27.3.** Pentru altă versiune trebuie refăcute. Variantele generale există în [folderul Ivy Bridge](../ivy-bridge-rx580/EFI/README.md); pe acest Mac nu au rulat.
 
@@ -89,7 +91,12 @@ Ora locală.
 | 30 decembrie, 05:24 | Mesaje, FaceTime, Xcode |
 | 30 decembrie, 15:20 | Cache-urile de traducere pe volumul System |
 | 30 decembrie, 17:12 | AirDrop și deblocarea cu Apple Watch confirmate |
-| 30 decembrie, 17:50 și 19:17 | Instalate două reparații pentru `swift test` |
+| 30 decembrie, 17:50 | Prima reparație pentru `swift test` instalată |
+| 30 decembrie, 18:37 | Swift Testing a trecut după prima repornire |
+| 30 decembrie, 19:14 | XCTest și Swift Testing au trecut împreună în proba izolată |
+| 30 decembrie, 19:17 | A doua reparație pentru `swift test` instalată |
+| 30 decembrie, după repornirea de la 19:23:43 | Ambele teste au trecut pe sistemul instalat |
+| 30 decembrie, 20:18 | Proprietarul a închis dezvoltarea pentru 27.3 pe acest Mac, cu limita cunoscută Find My |
 
 ## Mulțumiri
 

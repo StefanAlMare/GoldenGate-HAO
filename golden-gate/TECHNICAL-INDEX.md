@@ -4,7 +4,7 @@
 
 [Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.md) · [Installation](mac-pro-5-1-w5100/INSTALL.md) · [Repairs](mac-pro-5-1-w5100/REPAIRS.md) · [Build and limits](mac-pro-5-1-w5100/BUILD.md) · [Evidence](mac-pro-5-1-w5100/EVIDENCE.json)
 
-Second physical USB installation after the ASUS P8Z77-V and the first on a genuine Mac. Assisted installation on the 121 GB internal Apple SSD. The owner accepted the system on 30 December. Eight repairs confirmed within the tests performed and partial evidence for MP-9. Physical upgrade remains unqualified.
+Second physical USB installation after the ASUS P8Z77-V and the first on a genuine Mac. Assisted installation on the 121 GB internal Apple SSD. The owner accepted the system on 30 December. All nine installed repairs are confirmed within the reported tests. For MP-9, XCTest and Swift Testing passed together after restart. The owner closed development for this Mac on 27.3 (26C62). Find My remains a known limitation (GG-ISS-392). Physical upgrade remains unqualified.
 
 **26–28 December 2026 · [First physical USB install on the ASUS P8Z77-V](ivy-bridge-rx580/README.md)**
 

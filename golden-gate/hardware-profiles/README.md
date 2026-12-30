@@ -62,7 +62,7 @@ Repository LICENSE.txt contains Dortania four-clause BSD terms. Separate rights 
 
 **[Physical profile](apple/MacPro5,1-2xE5645-W5100.json) · 26C62.** Westmere at 2.40 GHz without AVX, 16 GB. The 4 GB FirePro W5100 has physical ID `1002:6649`. OpenCore presents `1002:665c`. This observed configuration supplements the historical MacPro5,1 entry. Automatic activation stays off.
 
-Second physical USB installation after the ASUS P8Z77-V and the first on a genuine Mac. Assisted installation on the 121 GB internal Apple SSD. The owner accepted the system on 30 December. Eight repairs confirmed within the tests performed and partial evidence for MP-9. Physical upgrade remains unqualified.
+Second physical USB installation after the ASUS P8Z77-V and the first on a genuine Mac. Assisted installation on the 121 GB internal Apple SSD. The owner accepted the system on 30 December. All nine installed repairs are confirmed within the reported tests. For MP-9, XCTest and Swift Testing passed together after restart. The owner closed development for this Mac on 27.3 (26C62). Find My remains a known limitation (GG-ISS-392). Physical upgrade remains unqualified.
 
 ## Hackintosh
 

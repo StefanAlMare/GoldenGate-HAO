@@ -59,7 +59,7 @@ cc -std=gnu11 -Isrc -o "$LAB/plugin_host" tests/host/plugin_host.c && "$LAB/plug
 
 **Raportul autorului pe Linux, înainte de redactare.** Testele Go au trecut, `test_olderdriver` 3/3, `dyld_search` 20/20 și `plugin_host` 21/21. La profilurile Sandbox, raportul indică 28 de teste, dintre care 5 omise, cu un substitut pentru `xcrun`.
 
-**Verificare independentă pe macOS Intel.** Au trecut `go vet`, 57 de teste cachefix (4 omise fără cache-uri reale), 3 probe de driver, 20 pentru căutarea bibliotecilor și 23 pentru profilurile Sandbox (o clasă omisă). Cu un antet de compatibilitate pentru `endian.h` din Linux, `plugin_host` a trecut 20 din 21. Ultima aserțiune a eșuat. Fișierul de probă nu avea bitul `setuid` cerut, deci cazul rămâne neconfirmat. Aceste teste nu confirmă MP-9 după repornire.
+**Verificare independentă pe macOS Intel.** Au trecut `go vet`, 57 de teste cachefix (4 omise fără cache-uri reale), 3 probe de driver, 20 pentru căutarea bibliotecilor și 23 pentru profilurile Sandbox (o clasă omisă). Cu un antet de compatibilitate pentru `endian.h` din Linux, `plugin_host` a trecut 20 din 21. Ultima aserțiune a eșuat. Fișierul de probă nu avea bitul `setuid` cerut, deci cazul rămâne neconfirmat. [Confirmarea MP-9](EVIDENCE.json) provine dintr-o rulare separată `swift test` pe Mac-ul instalat, după repornire. Acolo au trecut atât XCTest, cât și Swift Testing.
 
 ## 3. Biblioteca Metal, octet cu octet
 

@@ -62,7 +62,7 @@ LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii no
 
 **[Profil fizic](apple/MacPro5,1-2xE5645-W5100.json) · 26C62.** Westmere la 2,40 GHz, fără AVX, 16 GB. FirePro W5100 4 GB are ID-ul real `1002:6649`. OpenCore prezintă `1002:665c`. Configurația observată completează modelul istoric MacPro5,1. Activarea automată rămâne oprită.
 
-Al doilea calculator instalat fizic de pe USB, după ASUS P8Z77-V, și primul Mac original pe acest traseu. Instalare asistată pe SSD-ul Apple intern de 121 GB. Proprietarul a acceptat sistemul pe 30 decembrie. Opt intervenții confirmate în limitele probelor, MP-9 parțial demonstrată. Upgrade fizic necalificat.
+Al doilea calculator instalat fizic de pe USB, după ASUS P8Z77-V, și primul Mac original pe acest traseu. Instalare asistată pe SSD-ul Apple intern de 121 GB. Proprietarul a acceptat sistemul pe 30 decembrie. Toate cele nouă intervenții instalate sunt confirmate în limitele probelor raportate. Pentru MP-9, XCTest și Swift Testing au trecut împreună după repornire. Proprietarul a închis dezvoltarea pentru acest Mac pe 27.3 (26C62). Find My rămâne o limită cunoscută (GG-ISS-392). Upgrade fizic necalificat.
 
 ## Hackintosh
 

@@ -26,7 +26,7 @@ Estimarea privește doar proba, care va include verificarea recuperării. Dezvol
 
 - **29–30 decembrie 2026 · [Mac Pro 5,1 cu FirePro W5100](../mac-pro-5-1-w5100/README.ro.md)**
 
-  Al doilea calculator instalat fizic de pe USB și primul Mac original pe acest traseu. Instalarea 27.3 (26C62) pe SSD-ul Apple intern de 121 GB a necesitat intervenții în Recovery, prin Terminal, și EFI-ul proprietarului. Proprietarul a acceptat starea pentru utilizarea sa curentă. Din nouă intervenții instalate, opt sunt confirmate în limitele probelor. MP-9 rămâne parțial demonstrată.
+  Al doilea calculator instalat fizic de pe USB și primul Mac original pe acest traseu. Instalarea 27.3 (26C62) pe SSD-ul Apple intern de 121 GB a necesitat intervenții în Recovery, prin Terminal, și EFI-ul proprietarului. Proprietarul a acceptat starea pentru utilizarea sa curentă. Toate cele nouă intervenții instalate sunt confirmate în limitele probelor raportate. Pentru MP-9, XCTest și Swift Testing au trecut împreună după repornire. Proprietarul a închis dezvoltarea pentru acest Mac pe 27.3 (26C62). Find My rămâne o limită cunoscută (GG-ISS-392).
 
   [Procedura documentată](../mac-pro-5-1-w5100/INSTALL.ro.md) · [Reparații](../mac-pro-5-1-w5100/REPAIRS.ro.md) · [Compilare](../mac-pro-5-1-w5100/BUILD.ro.md) · [Dovezi](../mac-pro-5-1-w5100/EVIDENCE.json)
 

@@ -26,7 +26,7 @@ This estimate covers the test, including recovery checks. Development remains pr
 
 - **29–30 December 2026 · [Mac Pro 5,1 with FirePro W5100](../mac-pro-5-1-w5100/README.md)**
 
-  The second physical USB installation and the first on a genuine Mac. Installing 27.3 (26C62) on the 121 GB internal Apple SSD required manual steps in Recovery using Terminal and the owner’s EFI. The owner accepted this configuration for everyday use. Eight of nine installed repairs are confirmed within the tests performed. MP-9 remains partially demonstrated.
+  The second physical USB installation and the first on a genuine Mac. Installing 27.3 (26C62) on the 121 GB internal Apple SSD required manual steps in Recovery using Terminal and the owner’s EFI. The owner accepted this configuration for everyday use. All nine installed repairs are confirmed within the reported tests. For MP-9, XCTest and Swift Testing passed together after restart. The owner closed development for this Mac on 27.3 (26C62). Find My remains a known limitation (GG-ISS-392).
 
   [Recorded procedure](../mac-pro-5-1-w5100/INSTALL.md) · [Repairs](../mac-pro-5-1-w5100/REPAIRS.md) · [Build](../mac-pro-5-1-w5100/BUILD.md) · [Evidence](../mac-pro-5-1-w5100/EVIDENCE.json)
 

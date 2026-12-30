@@ -8,7 +8,7 @@ This was the first genuine Mac and the second computer in the project installed 
 
 This folder holds the source of our repairs, the scripts that installed them and an example EFI configuration. It is not an installer. The installer used here is private and still changing.
 
-**Nine installed repairs.** MP-1 through MP-8 are confirmed within the [documented tests](REPAIRS.md). MP-9 is partially demonstrated. The MP-W1 workaround for `displaypolicyd` is separate and excluded from the installer.
+**All nine installed repairs (MP-1 through MP-9) are confirmed within the [documented tests](REPAIRS.md).** MP-W1, the separate workaround for `displaypolicyd`, remains installed and under observation. It is excluded from the installer.
 
 ## Hardware
 
@@ -48,10 +48,12 @@ Confirmed by the owner on the real machine, 29–30 December:
 
 Confirmed by a report from the machine: C, C++, Objective-C, Swift, SwiftUI, a shader compiled at run time, `swift build`, `xcodebuild`, a signed universal app and a kernel extension bundle.
 
+**MP-9 · `swift test`.** After the 19:23:43 restart, a normal run on the installed system passed one XCTest test and one Swift Testing test together, with exit code 0. The [test record](EVIDENCE.json) distinguishes this result from the earlier isolated run. At 20:18 on 30 December, the owner closed development for this Mac on 27.3 (26C62) with the decision “Yes, we’re closing Mac Pro.”
+
 ## Limits of the evidence
 
-- **MP-9 · `swift test` · partial confirmation.** Swift Testing passed after the first restart. XCTest and Swift Testing passed together only in an isolated run before the final installation. A combined run after the final installation and restart remains unverified.
-- **Find My.** Its location agent is still stopped at its 15 MB memory limit from time to time. The translation caches removed the Sandbox refusals but not all of these stops.
+- **MP-9.** The ARM launch path covers `posix_spawn`. It does not cover `execve` or an already running Intel process loading an ARM-only plug-in later. The 27.3.1 variant remains unbuilt and untested.
+- **Find My · GG-ISS-392.** Moving the caches resolved the Sandbox denials. Still, `findmylocateagent` exceeded Apple’s unchanged 15360 KB limit twice, at 20:10:19 (15364 KB) and 20:11:30 (16864 KB). The stops were 71 seconds apart. The cause remains unknown. Timing alone does not establish a link to `swift test`. The next HAO version will revisit this across platforms, taking account of GG-ISS-053 on MacBookPro9,1. No extra security exceptions.
 
 ## Not tested
 
@@ -65,7 +67,7 @@ Confirmed by a report from the machine: C, C++, Objective-C, Swift, SwiftUI, a s
 ## Open
 
 - **`displaypolicyd`.** Apple's service that turns the picture on leaves by itself about two seconds after the start, on most starts. A small job starts it again. Why it leaves is not known, so the job is a workaround and stays out of the installer.
-- **`amsengagementd`** crashed once, inside JavaScriptCore. It is also seen on other computers.
+- **`amsengagementd`** crashed once, inside JavaScriptCore. This has also occurred on other computers. Monitoring continues.
 - **RadeonSensor.kext** froze this Mac twice while Apple TV was playing. Keep it off on this card.
 - **Five OpenCore patches and HaoExec 0.3.0 are tied to the 27.3 kernel.** They must be made again for another version. General versions exist in the [Ivy Bridge folder](../ivy-bridge-rx580/EFI/README.md); they have not run on this Mac.
 
@@ -89,7 +91,12 @@ Local time.
 | 30 December, 05:24 | Messages, FaceTime, Xcode |
 | 30 December, 15:20 | Translation caches on the System volume |
 | 30 December, 17:12 | AirDrop and Apple Watch unlock confirmed |
-| 30 December, 17:50 and 19:17 | Two repairs for `swift test` installed |
+| 30 December, 17:50 | First repair for `swift test` installed |
+| 30 December, 18:37 | Swift Testing passed after the first restart |
+| 30 December, 19:14 | XCTest and Swift Testing passed together in isolation |
+| 30 December, 19:17 | Second repair for `swift test` installed |
+| 30 December, after the 19:23:43 restart | Both tests passed on the installed system |
+| 30 December, 20:18 | Owner closed development for 27.3 on this Mac with Find My still a known limitation |
 
 ## Thanks
 

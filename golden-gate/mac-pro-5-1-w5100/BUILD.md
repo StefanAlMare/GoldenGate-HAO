@@ -59,7 +59,7 @@ cc -std=gnu11 -Isrc -o "$LAB/plugin_host" tests/host/plugin_host.c && "$LAB/plug
 
 **Producer report on Linux before redaction.** Go tests passed, `test_olderdriver` 3/3, `dyld_search` 20/20 and `plugin_host` 21/21. The Sandbox report lists 28 tests including five skips with a stand-in for `xcrun`.
 
-**Independent checks on Intel macOS.** Passed `go vet`, 57 cachefix tests (four skipped without real caches), three driver checks, 20 library search checks and 23 Sandbox profile tests (one class skipped). With a compatibility header for Linux `endian.h`, `plugin_host` passed 20 of 21. The final assertion failed. Its fixture lacked the requested `setuid` bit, so this case remains unverified. These tests do not confirm MP-9 after restart.
+**Independent checks on Intel macOS.** Passed `go vet`, 57 cachefix tests (four skipped without real caches), three driver checks, 20 library search checks and 23 Sandbox profile tests (one class skipped). With a compatibility header for Linux `endian.h`, `plugin_host` passed 20 of 21. The final assertion failed. Its fixture lacked the requested `setuid` bit, so this case remains unverified. The [reported MP-9 result](EVIDENCE.json) comes from a separate `swift test` run on the installed Mac after restart. Both XCTest and Swift Testing passed there.
 
 ## 3. The Metal library, byte for byte
 

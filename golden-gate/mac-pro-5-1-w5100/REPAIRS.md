@@ -4,7 +4,7 @@
 
 Nine repairs of ours, one workaround, and the components taken as they come. Withdrawn attempts, tests and caches are not counted.
 
-Sections 1–9 correspond to MP-1 through MP-9 in the [registry](REGISTRY-DELTA.json). The evidence for MP-1 through MP-8 applies to this Mac on 26C62. MP-W1 is separate.
+Sections 1–9 correspond to MP-1 through MP-9 in the [registry](REGISTRY-DELTA.json). All nine are confirmed within the reported tests on this Mac on 26C62. MP-W1 remains installed and under observation, outside the installer.
 
 ## 1. Black screen with the Monterey graphics driver
 
@@ -102,7 +102,7 @@ Source: `sources/04-hao-runtime.patch`. Apple Watch cause found by KGP, HAO-X299
 
 ## 9. `swift test`
 
-**MP-9 · installed, partially demonstrated.** The combined XCTest and Swift Testing run on the restarted system after the final installation remains unverified.
+**MP-9 · confirmed on this Mac within the reported scope.** The final run exercised `GG-CORE-ROUTED-DYLD r3` (`libhao.dylib`) and `GG-CORE-PLUGIN-HOST-ARM r1` (`libhao_identity.dylib`) together. Both reported SHA-256 values match the [installed libraries](EVIDENCE.json).
 
 **Problem.** Everything else compiled and ran, but `swift test` could not open its test bundle.
 
@@ -113,9 +113,11 @@ Source: `sources/04-hao-runtime.patch`. Apple Watch cause found by KGP, HAO-X299
 | HAO's library search did not use `DYLD_FRAMEWORK_PATH` and `DYLD_LIBRARY_PATH`, which Xcode sets for tests | HAO follows dyld's own order. Never for restricted or set-ID programs; files found are checked as before | `sources/05-routed-dyld-r3.patch` |
 | `xctest` is universal and started as Intel, while the test bundle made by Swift holds only ARM code | When a translated program starts a universal program and hands it an ARM-only bundle, the ARM part is started. Restricted and set-ID files are left out; signatures are checked as before | `sources/06-plugin-host-arm-r1.patch` |
 
-**Proof so far.** On this Mac, with the new library run separately before installation: XCTest and Testing pass, exit code 0; six of six Apple programs answer as before. After the first repair and a restart, the Testing half passed in the installed system.
+**Test sequence on 30 December.** At 18:37, Swift Testing passed after the first restart. At 19:14, before the final installation, the isolated run passed both frameworks with exit code 0. All six Apple programs responded as before.
 
-**Limits.** Programs started with `execve`, and an Intel program already running that loads an ARM-only plug-in later, are not covered.
+**Final run.** After the 19:23:43 restart, a normal `swift test` run on the installed system passed one XCTest test and one Swift Testing test in the same package. Exit code 0. The separate [macOS host check](BUILD.md) still stands at `plugin_host` 20/21.
+
+**Limits.** The plug-in host repair covers `posix_spawn`. It does not cover `execve` or an Intel process loading an ARM-only plug-in after launch. The 27.3.1 variant has been written but has not been built or tested.
 
 ## MP-W1 · Workaround for the picture at start
 

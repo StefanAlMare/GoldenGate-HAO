@@ -2454,19 +2454,16 @@
       "reference": "../mac-pro-5-1-w5100/REGISTRY-DELTA.json",
       "evidence": "../mac-pro-5-1-w5100/EVIDENCE.json",
       "active_repairs": 9,
-      "confirmed_in_scope": 8,
-      "partial": [
-        "MP-9"
-      ],
-      "separate_workaround": "MP-W1 outside installer",
+      "confirmed_in_scope": 9,
+      "partial": [],
+      "separate_workaround": "MP-W1 installed and monitored, excluded from the installer",
       "automatic_activation": false,
       "deployable": false,
       "scope": "Second assisted physical USB installation in the project. Recovery and Terminal on a 121 GB internal Apple SSD. No upgrade qualification.",
       "open_items": [
-        "Find My agent stopped at its memory limit",
-        "amsengagementd crashed once in JavaScriptCore",
+        "GG-ISS-392 · Find My exceeded the unchanged Apple memory limit twice, 71 seconds apart.",
+        "amsengagementd crashed once in JavaScriptCore. Monitoring continues.",
         "RadeonSensor.kext froze the Mac; kept off",
-        "Joint XCTest and Swift Testing after final installation and restart",
         "Cause of displaypolicyd exit unknown"
       ],
       "untested": [
@@ -2477,7 +2474,45 @@
         "large 32-bit DMA transfers",
         "Broadwell branch of the driver repair",
         "another computer"
-      ]
+      ],
+      "current_development": "CLOSED_BY_OWNER_27_3_26C62",
+      "owner_decision": "2026-12-30T20:18:00+02:00",
+      "mp9": {
+        "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE",
+        "components": [
+          "GG-CORE-ROUTED-DYLD r3",
+          "GG-CORE-PLUGIN-HOST-ARM r1"
+        ],
+        "reported_result": "Normal swift test on this installed Mac after restart. XCTest 1/1 and Swift Testing 1/1, exit code 0.",
+        "limits": [
+          "Plug-in host selection covers posix_spawn. It excludes execve and later loading of an ARM-only plug-in into a running Intel process.",
+          "The 27.3.1 variant has not been built or tested."
+        ]
+      },
+      "known_limitations": {
+        "GG-ISS-392": {
+          "process": "findmylocateagent",
+          "status": "KNOWN_LIMITATION",
+          "apple_limit_kb": 15360,
+          "stops": [
+            {
+              "time": "20:10:19",
+              "memory_kb": 15364,
+              "over_limit_kb": 4
+            },
+            {
+              "time": "20:11:30",
+              "memory_kb": 16864,
+              "over_limit_kb": 1504
+            }
+          ],
+          "interval_seconds": 71,
+          "cause": "Undetermined. The stops occurred near the end of swift test. No causal link established.",
+          "follow_up": "Investigate across platforms with the next HAO version. Precedent on MacBookPro9,1 (GG-ISS-053).",
+          "apple_limits_changed": false,
+          "additional_security_exceptions": false
+        }
+      }
     }
   },
   "previous_register_header": {

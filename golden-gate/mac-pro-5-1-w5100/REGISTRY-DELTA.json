@@ -91,10 +91,18 @@
    "title": "swift test: DYLD_* search and ARM-only test bundles",
    "where": "HAO",
    "source": "sources/05-routed-dyld-r3.patch, sources/06-plugin-host-arm-r1.patch",
-   "confirmed": null,
+   "confirmed": "2026-12-30",
    "applies_to": "27.3 on Intel through HAO",
-   "note": "Swift Testing passed after the first restart. XCTest and Testing passed together in an isolated run before the last installation. Joint post-restart verification remains open.",
-   "evidence_status": "PARTIAL"
+   "note": "After the 19:23:43 restart on this Mac, a normal swift test run on the installed system passed one XCTest test and one Swift Testing test together. Exit code 0. See EVIDENCE.json for earlier runs and separate host checks.",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE",
+   "components": [
+    "GG-CORE-ROUTED-DYLD r3",
+    "GG-CORE-PLUGIN-HOST-ARM r1"
+   ],
+   "limits": [
+    "Plug-in host selection covers posix_spawn. It excludes execve and later loading of an ARM-only plug-in into a running Intel process.",
+    "The 27.3.1 variant has not been built or tested."
+   ]
   }
  ],
  "workarounds": [
@@ -104,25 +112,30 @@
    "where": "Data volume",
    "source": "scripts/image/local.hao.display-policy.plist",
    "cause": "unknown",
-   "in_installer": false
+   "in_installer": false,
+   "installed": true,
+   "status": "MONITORING"
   }
  ],
  "open": [
   {
-   "title": "Find My agent stopped at its memory limit"
+   "title": "Find My agent stopped at its memory limit",
+   "id": "GG-ISS-392",
+   "status": "KNOWN_LIMITATION",
+   "evidence": "EVIDENCE.json#/find_my",
+   "follow_up": "Investigate across platforms with the next HAO version. Precedent on MacBookPro9,1 (GG-ISS-053)."
   },
   {
-   "title": "amsengagementd crashed once in JavaScriptCore"
+   "title": "amsengagementd crashed once in JavaScriptCore",
+   "status": "MONITORING"
   },
   {
    "title": "RadeonSensor.kext froze the Mac; kept off"
   }
  ],
  "installed_count": 9,
- "confirmed_in_scope": 8,
- "partial": [
-  "MP-9"
- ],
+ "confirmed_in_scope": 9,
+ "partial": [],
  "excluded_from_installer": [
   "MP-W1"
  ],
