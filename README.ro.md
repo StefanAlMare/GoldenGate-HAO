@@ -57,14 +57,22 @@
 
 <h4><a href="golden-gate/mac-pro-5-1-w5100/README.ro.md"><img src="golden-gate/images/project/system-macpro51.svg" width="1000" alt="Mac Pro 5,1 · FirePro W5100" /></a></h4>
 
+<table>
+<tr>
+<td width="34%" align="center" valign="top"><a href="golden-gate/images/macpro51/01-MacPro51-Golden-Gate.png"><img src="golden-gate/images/macpro51/01-MacPro51-Golden-Gate.png" width="100%" alt="Mac Pro · Golden Gate 27.3" /></a><br/><sub>Mac Pro · Golden Gate 27.3</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/images/macpro51/03-MacPro51-FirePro-Metal.png"><img src="golden-gate/images/macpro51/03-MacPro51-FirePro-Metal.png" width="100%" alt="FirePro W5100 · Metal" /></a><br/><sub>FirePro W5100 · Metal</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/images/macpro51/04-MacPro51-Weather-144Hz.png"><img src="golden-gate/images/macpro51/04-MacPro51-Weather-144Hz.png" width="100%" alt="Vremea · 144 Hz" /></a><br/><sub>Vremea · 144 Hz</sub></td>
+</tr>
+</table>
+
 **Apple** · 2 × Xeon E5645 la 2,40 GHz · 16 GB · FirePro W5100 4 GB · SSD Apple de 121 GB<br/>
 **macOS 27.3 (26C62)** · OpenCore · HAO · OCLP
 
 🟢 **Confirmat în utilizarea zilnică.** Proprietarul apreciază că acest Mac funcționează la fel de bine ca în Tahoe. Am confirmat grafica Metal fără pâlpâire, Vremea, USB, Wi-Fi, Bluetooth, Mesaje, FaceTime audio, AirDrop și deblocarea cu Apple Watch.
 
-Find My se mai oprește. Verificarea completă a testelor Swift după repornire rămâne deschisă. Camera, microfonul și upgrade-ul nu au fost testate.
+După repornire, am rulat `swift test` pe sistemul instalat. Ambele teste au trecut, unul cu XCTest și unul cu Swift Testing. Find My se mai oprește. Camera, microfonul și upgrade-ul nu au fost testate.
 
-[Hardware și rezultate](golden-gate/mac-pro-5-1-w5100/README.ro.md) · [Instalare de pe USB](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) · [9 reparații](golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md) · [Dovezi](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Registru](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Ghid de compilare](golden-gate/mac-pro-5-1-w5100/BUILD.ro.md)
+[5 capturi de ecran](golden-gate/images/macpro51/README.ro.md) · [Hardware și rezultate](golden-gate/mac-pro-5-1-w5100/README.ro.md) · [Instalare de pe USB](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) · [9 reparații](golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md) · [Dovezi](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Registru](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Ghid de compilare](golden-gate/mac-pro-5-1-w5100/BUILD.ro.md)
 
 ### Hackintosh-uri
 

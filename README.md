@@ -57,14 +57,22 @@
 
 <h4><a href="golden-gate/mac-pro-5-1-w5100/README.md"><img src="golden-gate/images/project/system-macpro51.svg" width="1000" alt="Mac Pro 5,1 · FirePro W5100" /></a></h4>
 
+<table>
+<tr>
+<td width="34%" align="center" valign="top"><a href="golden-gate/images/macpro51/01-MacPro51-Golden-Gate.png"><img src="golden-gate/images/macpro51/01-MacPro51-Golden-Gate.png" width="100%" alt="Mac Pro · Golden Gate 27.3" /></a><br/><sub>Mac Pro · Golden Gate 27.3</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/images/macpro51/03-MacPro51-FirePro-Metal.png"><img src="golden-gate/images/macpro51/03-MacPro51-FirePro-Metal.png" width="100%" alt="FirePro W5100 · Metal" /></a><br/><sub>FirePro W5100 · Metal</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/images/macpro51/04-MacPro51-Weather-144Hz.png"><img src="golden-gate/images/macpro51/04-MacPro51-Weather-144Hz.png" width="100%" alt="Weather · 144 Hz" /></a><br/><sub>Weather · 144 Hz</sub></td>
+</tr>
+</table>
+
 **Apple** · 2 × Xeon E5645 at 2.40 GHz · 16 GB · FirePro W5100 4 GB · 121 GB Apple SSD<br/>
 **macOS 27.3 (26C62)** · OpenCore · HAO · OCLP
 
 🟢 **Confirmed in daily use.** The owner reports that this Mac runs as well as it does on Tahoe. We confirmed flicker-free Metal graphics, Weather, USB, Wi-Fi, Bluetooth, Messages, FaceTime audio, AirDrop and Apple Watch unlock.
 
-Find My still stops occasionally. Full Swift test results after reboot are pending. The camera, microphone and upgrade have not been tested.
+After restarting the Mac, we ran `swift test` on the installed system. Both tests passed, one with XCTest and one with Swift Testing. Find My still stops occasionally. The camera, microphone and upgrade have not been tested.
 
-[Hardware and results](golden-gate/mac-pro-5-1-w5100/README.md) · [USB installation](golden-gate/mac-pro-5-1-w5100/INSTALL.md) · [9 repairs](golden-gate/mac-pro-5-1-w5100/REPAIRS.md) · [Evidence](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Register](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Build guide](golden-gate/mac-pro-5-1-w5100/BUILD.md)
+[5 screenshots](golden-gate/images/macpro51/README.md) · [Hardware and results](golden-gate/mac-pro-5-1-w5100/README.md) · [USB installation](golden-gate/mac-pro-5-1-w5100/INSTALL.md) · [9 repairs](golden-gate/mac-pro-5-1-w5100/REPAIRS.md) · [Evidence](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Register](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Build guide](golden-gate/mac-pro-5-1-w5100/BUILD.md)
 
 ### Hackintosh systems
 
