@@ -1,0 +1,698 @@
+{
+  "schema": 1,
+  "publication_id": "GG-CURRENT-GOLDEN-MACPRO51-20261230-R1",
+  "date": "2026-12-30",
+  "timezone": "Europe/Bucharest",
+  "repository": "StefanAlMare/GoldenGate-HAO",
+  "branch": "golden-gate/mbp91-stage-1",
+  "id": "GG-CURRENT-GOLDEN-MACPRO51-20261230-R1",
+  "base_commit": "b33f85bedf2904c771da2cced3e662116af8c3b5",
+  "base_tree": "4d740ce8a2c92c05eaff6de38ae8f62f98c498d6",
+  "publisher": "CURRENT_GOLDEN",
+  "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+  "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+  "candidate_commit": "bbb7745d3110eac7b9e9409a5458c3a9675eefad",
+  "candidate_tree": "a3f94fcf2e892089b37c87ce177f91a3401d00c3",
+  "references": [
+    "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-MACPRO51-20261230-R1.json",
+    "golden-gate/mac-pro-5-1-w5100/README.md",
+    "golden-gate/mac-pro-5-1-w5100/README.ro.md",
+    "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
+    "golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json",
+    "golden-gate/hardware-profiles/apple/MacPro5,1-2xE5645-W5100.json"
+  ],
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PENDING"
+  },
+  "visual_publication": {
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "PENDING"
+  },
+  "incremental_retention": {
+    "active": "Published technical sources, profile, guides and evidence for independent review. Restore from the technical commit and verify hashes.",
+    "archive": "Prior revisions preserved in Git history.",
+    "hold": "No retention changes. Originals and recovery remain on hold until explicit release.",
+    "delete_candidates": []
+  },
+  "scope": "MacPro5,1 with dual Xeon E5645 and physical 1002:6649 presented as 1002:665c. Second assisted USB installation, first on a genuine Mac. Bilingual Installer documentation only. No engine update.",
+  "inputs": [
+    {
+      "name": "GG-MACPRO51-HANDOVER-R1.zip",
+      "bytes": 9411466,
+      "sha256": "62c93411405903b662d5d50ed924a74f8b9cc5c212a9ec3a5a865ae3a8c2ea9a",
+      "selection": "github/ only. 54 members independently matched by size, CRC32 and SHA-256 against corresponding manifest lines. No archive transfer."
+    }
+  ],
+  "work_used": false,
+  "forced": false,
+  "fast_forward": true,
+  "result_default_head": "bbb7745d3110eac7b9e9409a5458c3a9675eefad",
+  "changed_paths": [
+    {
+      "path": "golden-gate/BUILD-GUIDE.md",
+      "git_blob": "f7ac631dfa73562d5114cff1041a4ae13616c799",
+      "mode": "100644",
+      "bytes": 5896,
+      "sha256": "62b39ac8bab7a49e1afb1f434a326b09eb64073860337fb181f0b13175c79d29",
+      "delta": 531
+    },
+    {
+      "path": "golden-gate/BUILD-GUIDE.ro.md",
+      "git_blob": "39023489628a2645c3b449ff666c257e6d2bfdb7",
+      "mode": "100644",
+      "bytes": 6441,
+      "sha256": "14361e6e92842fafe8b0c0371748f125a7315e044e7745322944ec4837401478",
+      "delta": 579
+    },
+    {
+      "path": "golden-gate/PROJECT-JOURNEY.md",
+      "git_blob": "10832c782c5cc2e730901b41909ed6f37c7ab439",
+      "mode": "100644",
+      "bytes": 16327,
+      "sha256": "0ee2a354de7d27ce51da6da383fa5fb03f05b2cee4519143e6d76f62dae832e6",
+      "delta": 646
+    },
+    {
+      "path": "golden-gate/PROJECT-JOURNEY.ro.md",
+      "git_blob": "fe728e5a78a4519b9c2458fca0a7ad2935bb6406",
+      "mode": "100644",
+      "bytes": 17231,
+      "sha256": "b196c1d4a7949ef647152783f729546d7aa32aebde64a1b78af6e4505bfce047",
+      "delta": 668
+    },
+    {
+      "path": "golden-gate/TECHNICAL-INDEX.md",
+      "git_blob": "ee79628c27d1a30dffb6dbed771625592734fba0",
+      "mode": "100644",
+      "bytes": 9946,
+      "sha256": "35a7f0b100544c85a047fb726e36ebbad07e7b45c1e14cbaf6af7974a28aaac5",
+      "delta": 615
+    },
+    {
+      "path": "golden-gate/TECHNICAL-INDEX.ro.md",
+      "git_blob": "d42950c3f39b88ac2e1b1fd717d533f206aec125",
+      "mode": "100644",
+      "bytes": 10491,
+      "sha256": "e89bec5da21f19cb0a303a233b1cdfb78c8a1b4d24284c61db7cb257f5a208bc",
+      "delta": 638
+    },
+    {
+      "path": "golden-gate/governance/ISSUES.json",
+      "git_blob": "41a47a0b253ea6839beff90339d5da276520a19c",
+      "mode": "100644",
+      "bytes": 102234,
+      "sha256": "f830b005d9712e2294fff9ae71da8087dee8869ec980fc39053711e6ca08782c",
+      "delta": 1317
+    },
+    {
+      "path": "golden-gate/hardware-profiles/CATALOG.json",
+      "git_blob": "835889df5e3a9338af87f518988c305bac2ce26b",
+      "mode": "100644",
+      "bytes": 52111,
+      "sha256": "93f61d86dc128bd8b7d042807f71cc820b9069323d0f587f93522bf5eefcf115",
+      "delta": 3270
+    },
+    {
+      "path": "golden-gate/hardware-profiles/README.md",
+      "git_blob": "80aa3390eeb71e6418b28d442faeab1b00e9dfd4",
+      "mode": "100644",
+      "bytes": 14802,
+      "sha256": "1070864d8a8b2cb56e57c1fcbac51738373e5db2047cffef19b1efc55216cd6a",
+      "delta": 924
+    },
+    {
+      "path": "golden-gate/hardware-profiles/README.ro.md",
+      "git_blob": "29fe741cea3c2f504a2ed62b68ec5f7d40d35f66",
+      "mode": "100644",
+      "bytes": 15062,
+      "sha256": "101ce245d03270e1682ef35cd01208f7273904acbd9770bec54d5165616c02af",
+      "delta": 937
+    },
+    {
+      "path": "golden-gate/hardware-profiles/apple/MacPro5,1-2xE5645-W5100.json",
+      "git_blob": "24f05128d9f53e61ca9caa24d9477e84c8f802d0",
+      "mode": "100644",
+      "bytes": 3009,
+      "sha256": "08b519e52529ffe12612ad406b7a8d37037bb9e90836bcb71cab930fe414c6d1",
+      "delta": 3009
+    },
+    {
+      "path": "golden-gate/hardware-profiles/index/README.md",
+      "git_blob": "54345d93dd9ad00b474beb141e08f909ffa661e9",
+      "mode": "100644",
+      "bytes": 9579,
+      "sha256": "85be1f4272acf8c33d68497a729b2f5e482c1b5c4310df7dbe8f49150eabff4b",
+      "delta": 161
+    },
+    {
+      "path": "golden-gate/hardware-profiles/index/README.ro.md",
+      "git_blob": "697b1459e68e29ebabc78ee38bd9bdd3357ed588",
+      "mode": "100644",
+      "bytes": 10439,
+      "sha256": "29be0fcd17a12c4cc4d67d0ebf5a67f4def38060d07158ba8b63ef82a2f6c579",
+      "delta": 145
+    },
+    {
+      "path": "golden-gate/hardware-profiles/index/index.json",
+      "git_blob": "ffbeea09d8fd8d31103f267a9b1ef3879871431b",
+      "mode": "100644",
+      "bytes": 4644,
+      "sha256": "47ca009f9749619eaedebd50dfe3059543237f0d095910c2343e588b98f1cb71",
+      "delta": 443
+    },
+    {
+      "path": "golden-gate/installer/CHRONOLOGY.md",
+      "git_blob": "4e3672caeb30d4743ed11988c156dd8e8eb3d73a",
+      "mode": "100644",
+      "bytes": 3068,
+      "sha256": "5931f9300638eb59244147ce5efb843726f4424845005a01b332a1cb844d8c20",
+      "delta": 647
+    },
+    {
+      "path": "golden-gate/installer/CHRONOLOGY.ro.md",
+      "git_blob": "93bab5deae3f092220bf545aebc470f2fe8980de",
+      "mode": "100644",
+      "bytes": 3412,
+      "sha256": "8ff7579a3381553dddd2b250b7c73a397862712c25869a22d1ebc5cbfae65e89",
+      "delta": 712
+    },
+    {
+      "path": "golden-gate/installer/README.md",
+      "git_blob": "3eaadd8847b98f0e73d7c37627049c49d992667f",
+      "mode": "100644",
+      "bytes": 11286,
+      "sha256": "b29a688c7790c5e3d61095c8a59980a3381524fb2739a8fb4e46e4e59ad87d2a",
+      "delta": 918
+    },
+    {
+      "path": "golden-gate/installer/README.ro.md",
+      "git_blob": "d3cddb78e5b54f25109af60946268052cce1dc77",
+      "mode": "100644",
+      "bytes": 12232,
+      "sha256": "ea46af73aa202ae717459e757f5e08898e09b8d59bde1eabe7202585e6017625",
+      "delta": 968
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/BUILD.md",
+      "git_blob": "a81eff0d2d9b615e8c52ab5d7f41ba2b38b6fb2e",
+      "mode": "100644",
+      "bytes": 5209,
+      "sha256": "83b8da86ac0238dc54b36de840d39971c20eca8fb2dd0b4e845b2053f7b24485",
+      "delta": 5209
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/BUILD.ro.md",
+      "git_blob": "d38f5c504b8599fd115b4917df3e409e6f4d8584",
+      "mode": "100644",
+      "bytes": 5543,
+      "sha256": "61164f4d590f3b43947fcb14208b94457b35b71db16e106704412b517d1beff9",
+      "delta": 5543
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/EFI/README.md",
+      "git_blob": "f14f4b3323c4f390bea323d03ed3e04a54a376ab",
+      "mode": "100644",
+      "bytes": 4777,
+      "sha256": "b9d885c35f1c2ff22e60a6e7497120fa9c91adeb8a94bf55b5e8331ce30e1d27",
+      "delta": 4777
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/EFI/config-example.plist",
+      "git_blob": "6e98bdef8d5e8ffcf012b06b3ef35875f4d2eaf2",
+      "mode": "100644",
+      "bytes": 54382,
+      "sha256": "035557f6420c50fd1211145d731668d0a10b2e669bfe269f73cba003f967c6b1",
+      "delta": 54382
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/EFI/kernel-patches.plist",
+      "git_blob": "1426f5b11eacc2668c0f858022344feda366d786",
+      "mode": "100644",
+      "bytes": 8418,
+      "sha256": "4e7e55ee70eb8072462b5ea0d8021f06eee07271fc8f8b2629ea778871b04e40",
+      "delta": 8418
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
+      "git_blob": "41094045e412b5afbeac172feca88b7109818df4",
+      "mode": "100644",
+      "bytes": 7502,
+      "sha256": "9df0229bf5f705ca40ffa1b0df0ba4205c51675271e2a964c50a819297399933",
+      "delta": 7502
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/INSTALL.md",
+      "git_blob": "f488b35e8fdc8314b728ea393b1a72c215384d5c",
+      "mode": "100644",
+      "bytes": 3817,
+      "sha256": "61b7409124cabc4a7c2c22cdb34d5e0071e4f4f0501e80e37fb498e11f0d8edc",
+      "delta": 3817
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md",
+      "git_blob": "3eb3bee852743086a8b89b3bd92696d854d0e6c2",
+      "mode": "100644",
+      "bytes": 4165,
+      "sha256": "0dc0f4a99bebbf443388bcb6155b2122114fd726a992e84b3e6fab9500f68953",
+      "delta": 4165
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/README.md",
+      "git_blob": "362bf94e55b8a685087c5274cf86fb80b705eb24",
+      "mode": "100644",
+      "bytes": 5968,
+      "sha256": "3b84eb37605192efa9a0068fe50c2c2bdc949504941d9b81b57ac26644d541fa",
+      "delta": 5968
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/README.ro.md",
+      "git_blob": "75af10c761227ad18484b5b5770e3553d3972a08",
+      "mode": "100644",
+      "bytes": 6382,
+      "sha256": "0f72ea4f669abe187d8a3e57975261fcfd9ca7b6963294c6eed380a2866f6cab",
+      "delta": 6382
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json",
+      "git_blob": "d3ae213a66da4b153a56f62db660b1f352b0e849",
+      "mode": "100644",
+      "bytes": 4122,
+      "sha256": "145352da15f233089b0112eff3601af4cce51a833d1212b13960948f97248de5",
+      "delta": 4122
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/REPAIRS.md",
+      "git_blob": "28f0aa2cd58f2216ca7556f8922fd49a65b406a4",
+      "mode": "100644",
+      "bytes": 8521,
+      "sha256": "0c9329a5531e41fd83dd91e75c5525c3d73228bebca901307ccd42e5fd3bae01",
+      "delta": 8521
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md",
+      "git_blob": "09f6e3899f1d337f6e66363acd351c536d38694e",
+      "mode": "100644",
+      "bytes": 9256,
+      "sha256": "2d345717c945185c59f273f7136de8acd53cb410d68ae1c55960fb621fce7e39",
+      "delta": 9256
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/RIGHTS.md",
+      "git_blob": "0baeaac53ac9e50f5005b2d263a2cb338bb65446",
+      "mode": "100644",
+      "bytes": 3364,
+      "sha256": "c04b97b5570bc9dbef6ad9ced9d4970662959247a09dd3b5111be4eef053405d",
+      "delta": 3364
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/SHA256SUMS",
+      "git_blob": "31ca6714bf93488b52a4a18326ec525e0f416f1b",
+      "mode": "100644",
+      "bytes": 5057,
+      "sha256": "20c2d2bce851f5846aad77e99b75d71569e414bca85fc1c92d8d010daad9bac1",
+      "delta": 5057
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/README.md",
+      "git_blob": "7f076b4571454e37f7414f059a849aaa02cea9fe",
+      "mode": "100644",
+      "bytes": 2982,
+      "sha256": "7a8d89d2bc3d4ad066e133b12f908d511fa7e70daf2391bfaaf8ab78c21bc27d",
+      "delta": 2982
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/caches/GG-CACHE-GOLDEN.command",
+      "git_blob": "097fb61577539934a19d85314afa8a111b7e31e9",
+      "mode": "100644",
+      "bytes": 4027,
+      "sha256": "ac971b1855616759104e269d15294f71e872253950f2ce299d342867d261bd56",
+      "delta": 4027
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/caches/cache-golden-r1/GG-cache-motor.sh",
+      "git_blob": "ef11fa394cc9aebbb6e1781b10af4daff52105bd",
+      "mode": "100644",
+      "bytes": 12655,
+      "sha256": "2c4c57d19da72d099cc40b90a06656fd83abb2c5cc30a440dd4e4b5475b6e239",
+      "delta": 12655
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/caches/cache-golden-r1/GG-cache-pregatire.sh",
+      "git_blob": "654ebd1116032ceb1b377b9cf92ebe94b52d2848",
+      "mode": "100644",
+      "bytes": 6892,
+      "sha256": "a45cb23f63c352e8bf10065c7c77ee3e2feca36569e2ce4b419c247e3f02cf3c",
+      "delta": 6892
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/caches/cache-golden-r1/GG-cache-revenire.sh",
+      "git_blob": "b1bc5b3e7eb0f0dee65f297b93e19849c03afd42",
+      "mode": "100644",
+      "bytes": 3693,
+      "sha256": "0bd3e454392ddde204f60c2643d0d93664aa84221b157702753834e86ad52738",
+      "delta": 3693
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/caches/cache-golden-r1/GG-cache-unul.sh",
+      "git_blob": "14bd0e73ac0632329880f46a698d93146e3e3f24",
+      "mode": "100644",
+      "bytes": 1282,
+      "sha256": "4876df74084687816feca9cbbf8f1e86d7b0d661702ccad1c41e4d673b847e1e",
+      "delta": 1282
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/caches/cache-golden-r1/TRIMISE.sha256",
+      "git_blob": "a62d5a8e81e36f6c4a11216c51afb8bb0faf1ff8",
+      "mode": "100644",
+      "bytes": 342,
+      "sha256": "8b0217260f4365a2ded453483bc576fdd02b696ffea74fc0036a6fc0d8d1aeb9",
+      "delta": 342
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/compile-test/GG-COMPILARE-PROBA.command",
+      "git_blob": "e930f343458c8f5b8ed43e769a57646099bf031d",
+      "mode": "100644",
+      "bytes": 14062,
+      "sha256": "1d17b1f541c097cf7a31be80b6da7c539873cfcc9f1377c49797121782fef29f",
+      "delta": 14062
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/graphics-install/GG-VREMEA-GOLDEN.command",
+      "git_blob": "70ece7ea380a9f49c71057c4ef652e83a34dad70",
+      "mode": "100644",
+      "bytes": 3643,
+      "sha256": "f2eec5c46ecc55677ef8345f6f08c7345231acead9bd32e8dcd8c83976cf54e0",
+      "delta": 3643
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/graphics-install/motor.sh",
+      "git_blob": "4815d86942f89e91be084a8d460677a214c13247",
+      "mode": "100644",
+      "bytes": 8977,
+      "sha256": "c73b1493c0a36d6becd4c104f88b1b46819bd1cc536f94d9b9ed687012c9ae82",
+      "delta": 8977
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/hao-install/GG-XCTEST-GOLDEN.command",
+      "git_blob": "9fc7eaa18df57314316b9c2e2b399d90ff555c8b",
+      "mode": "100644",
+      "bytes": 5986,
+      "sha256": "ab3aa542f55aacf795f0f1bd8d58518c47f82f124bf9485cf575ddc8f93e77bd",
+      "delta": 5986
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/hao-install/GG-hao-motor.sh",
+      "git_blob": "00df6ef623377e470a5f8d162716d3505164e2d1",
+      "mode": "100644",
+      "bytes": 13167,
+      "sha256": "15e3daf1cb7c586260cfeb89f9120d995ff102c39834b9203573e9601d964e5f",
+      "delta": 13167
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/hao-install/GG-hao-revenire.sh",
+      "git_blob": "87eca9c5bf62fff05248e2a31e683dc7b4379c4d",
+      "mode": "100644",
+      "bytes": 3710,
+      "sha256": "40a12077bf59f6a640897e6d95e7ec66ab3f52127afa63da5739e909947827f0",
+      "delta": 3710
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/hao-install/construieste.sh",
+      "git_blob": "e33c048033b4ae71e684b49e8f7cd8b6a127b01a",
+      "mode": "100644",
+      "bytes": 3824,
+      "sha256": "16e4791e58795304fd2bd6c4a516a5cc27a34c32499e62930ad9addd24a01e74",
+      "delta": 3824
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/hao-install/dovada.sh",
+      "git_blob": "db866afa06437530327667b225c6db30624ebc41",
+      "mode": "100644",
+      "bytes": 2947,
+      "sha256": "6dc1996226d6bd851308e950f845382320a0f878ccab9ea18dd8f5371866ebbf",
+      "delta": 2947
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/hao-install/dupa.sh",
+      "git_blob": "9c0f9ca3a72f779bdc352b28e3bc413f0a42b1e9",
+      "mode": "100644",
+      "bytes": 1185,
+      "sha256": "130d70ebf5638a99f6db1617195f2f755d8ccc2d2bebe597976dfa96a6525328",
+      "delta": 1185
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/hao-install/pachet.sh",
+      "git_blob": "2aad2bee96a61b5bfc95ca417f85f510636e9cf8",
+      "mode": "100644",
+      "bytes": 1100,
+      "sha256": "71da6e2f8d86834cc4e4503ff50bbc9572587e6098aefdafe1d7cd35e9395edd",
+      "delta": 1100
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/hao-install/proba.sh",
+      "git_blob": "751f91deb95110f2cb8be55eccaa6435ff38c288",
+      "mode": "100644",
+      "bytes": 3016,
+      "sha256": "d800f53395cf8bb006443688b54f0219b3dde552be1eced5fcf9cc2ec29df17c",
+      "delta": 3016
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/image/GG-IMAGINE-GOLDEN.command",
+      "git_blob": "766d75c36d8476f0e738c954c93bbc790aef4dd8",
+      "mode": "100644",
+      "bytes": 4549,
+      "sha256": "3935aff85cf4e3f980dfa6c22391022f9ad57f2afee9af57e0640231e43aa995",
+      "delta": 4549
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/image/GG-LEGACYCOEXD-GOLDEN.command",
+      "git_blob": "b1d3470b4aaf84d4dcc5da35eeffc559a418a75f",
+      "mode": "100644",
+      "bytes": 5142,
+      "sha256": "649d82251ba85a4f62ae3e0cb19c1cb1738f6698e8c53f1321395da8cd8b3829",
+      "delta": 5142
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/image/local.hao.display-policy.plist",
+      "git_blob": "432f8406a40fdbf414b672a1baa20caa8b00ec85",
+      "mode": "100644",
+      "bytes": 1808,
+      "sha256": "a54d7b55e8695953b3ce7bc54b204e0c9bb585231e162d40f14d0d390771f437",
+      "delta": 1808
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/macports/README.md",
+      "git_blob": "2655d601bccebef7b0e2b828a47f4b55835e0a2f",
+      "mode": "100644",
+      "bytes": 2452,
+      "sha256": "f8622f185e5cbca0fc67ef82c7e651477897a787cc58a7c0d34ea7d9d5bef1a7",
+      "delta": 2452
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/macports/SHA256SUMS",
+      "git_blob": "ffd2d65a04d43551fb2cd10d3af9e14b1c642ac2",
+      "mode": "100644",
+      "bytes": 361,
+      "sha256": "e6d9af2698b4f7f052bd15f79aaaf97130b62bce4f70ef46717e36210ab47ad4",
+      "delta": 361
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/macports/gg-macports-archives.sh",
+      "git_blob": "1db5d1fbdc1b537db4085c65d0cccf11c6f2fe7f",
+      "mode": "100644",
+      "bytes": 7185,
+      "sha256": "fe2e490212874f451d08cf97101f426b1deefbccd071ea5984c750512214bfa4",
+      "delta": 7185
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/macports/gg-macports-archives.tcl",
+      "git_blob": "61e8183464b8ab26b29e47cd05ad7f447bd5b210",
+      "mode": "100644",
+      "bytes": 3874,
+      "sha256": "272ee444aff733c4c8c9006732e3ead8711cdefd776df5e78496537e7b728967",
+      "delta": 3874
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/macports/ro.goldengate.macports-archives.plist",
+      "git_blob": "7ad4f9f988e63160281742538be1ab2c71bad9c0",
+      "mode": "100644",
+      "bytes": 685,
+      "sha256": "e1bc0c0d1d67747c81e42ccc2bacecac25308dfbe607f1b41c3052d73454e6c5",
+      "delta": 685
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/scan/GG-MP51-SCAN.command",
+      "git_blob": "56f08512e3a705a8a5716ea757377207eb95a142",
+      "mode": "100644",
+      "bytes": 1049,
+      "sha256": "e16140220dabe0d8b8e18b41815a9167e0ccc66e3db31d8940c8d7191acdfa34",
+      "delta": 1049
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/scan/scanare.sh",
+      "git_blob": "ef9fc3ac2b061ee47c071939a11bd746b18fee62",
+      "mode": "100644",
+      "bytes": 5349,
+      "sha256": "a10907855353605189a1d2f3188effcb46b0c19d0492e3baa1bb41a25159a20c",
+      "delta": 5349
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/scan/semnaturi.tsv",
+      "git_blob": "ba7f258a48f2716ad8f9a1defb1a0ee6fef34f0a",
+      "mode": "100644",
+      "bytes": 2262,
+      "sha256": "d6e8de21ca6e74af208c09a1abb9f3e54a2737720c5ee2b367297ee6cf9cacc6",
+      "delta": 2262
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/scan/verdict.sh",
+      "git_blob": "780c0a4575e74047771cf1a0efc08ee7ff78416b",
+      "mode": "100644",
+      "bytes": 1734,
+      "sha256": "11ff91b99a6c2e1c7f72de515f7da64b8444bde5b3a94f88ed32a56a85847829",
+      "delta": 1734
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/usb/GG-USB-PATCH.command",
+      "git_blob": "a02eb0ca22957276f0b75c70beabda7060557449",
+      "mode": "100644",
+      "bytes": 4670,
+      "sha256": "a12a6d3d31dbab2d9009ad1c96dd4a71f1d65136ac185787fd500a500ed00ad8",
+      "delta": 4670
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/scripts/usb/GG-USB11-PATCH.command",
+      "git_blob": "52b216f6ac69c9779e3ea6370753e7ce9c5e8f14",
+      "mode": "100644",
+      "bytes": 6457,
+      "sha256": "d95ee7c1c6d6ce6a30ed502903c43b6ec51f792be7c952a90798a8b50ee8b02a",
+      "delta": 6457
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/sources/01-kernel-foundation-sandbox.patch",
+      "git_blob": "91982ce26dd412e82d79e97b5f02a86a555025de",
+      "mode": "100644",
+      "bytes": 22305,
+      "sha256": "102319b8aea89f48d72650e9c6518124c9a1d03f03f326f422de683ff62e45cc",
+      "delta": 22305
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/sources/02-metal-framebuffer.patch",
+      "git_blob": "17b868b0455f81bae5cdceb37fe644b34fd96391",
+      "mode": "100644",
+      "bytes": 247473,
+      "sha256": "c1c2b71e4914cccf3d0749aef3bad1537a7ad5c604c99d9e834c96ce1399c93d",
+      "delta": 247473
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/sources/03-cryptex-cachefix-lifs.patch",
+      "git_blob": "4e2b4b5587d84c883bd1d39f359987c142a22f80",
+      "mode": "100644",
+      "bytes": 186647,
+      "sha256": "a1cbf8b5e07eb383f41453d74c92ebc37561b0d6bbf968633e61c2c0c2ab4c28",
+      "delta": 186647
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/sources/04-hao-runtime.patch",
+      "git_blob": "82e085eb12a544ca192c1bb4799219905cae546c",
+      "mode": "100644",
+      "bytes": 1863443,
+      "sha256": "c1555bc3cf76037e5c6640df84ca552c39ec967b252e11ffae961ee938d4d135",
+      "delta": 1863443
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/sources/05-routed-dyld-r3.patch",
+      "git_blob": "6d285e8343951ed8b66efbe17494e1950add3597",
+      "mode": "100644",
+      "bytes": 9576,
+      "sha256": "8ed269bfe68f8947992c2328dda065a93b3994055b55fdbd6d75b2da5132ea5d",
+      "delta": 9576
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/sources/06-plugin-host-arm-r1.patch",
+      "git_blob": "cf4288840a983eff66c9c11395583228dc10a56b",
+      "mode": "100644",
+      "bytes": 14387,
+      "sha256": "f53cec4afe0fe9266a26a4b8fc6a3952893aedf5e34f46b1bf5d32d01bab8c30",
+      "delta": 14387
+    },
+    {
+      "path": "golden-gate/patch-registry/PATCHES.json",
+      "git_blob": "b9664e38f6d7f97165d065e8e92c1728bd8cc212",
+      "mode": "100644",
+      "bytes": 42863,
+      "sha256": "c4d6090fdf3a9681b36cfafbcf9d35948a7032f01fd984dccd086ebb308de6b5",
+      "delta": 692
+    },
+    {
+      "path": "golden-gate/source-closure/ACTIVE-BASELINES.json",
+      "git_blob": "e365e933c90367953033a767d2bf2580aed306be",
+      "mode": "100644",
+      "bytes": 94462,
+      "sha256": "630c783bc27a83a54270f96c68dc98171789c754f3b95228a82e534fce72b295",
+      "delta": 1091
+    },
+    {
+      "path": "golden-gate/source-closure/SOURCE-CLOSURE.json",
+      "git_blob": "c1afbbb848ad1442128735e05a5f459c904e41ea",
+      "mode": "100644",
+      "bytes": 134175,
+      "sha256": "439e441d2f5a36d4ff0a4fe8adeb93ad64e3b4c7b58f7ec81e9d1c2e34ee86e3",
+      "delta": 1055
+    }
+  ],
+  "counts": {
+    "added": 54,
+    "modified": 20,
+    "deleted": 0,
+    "logical_bytes_delta": 2641347,
+    "readback": 74
+  },
+  "visual_grant_reference": null,
+  "visual_gate_result": "PASS before and after the technical commit. No visual or protected governance changes.",
+  "source_build_evidence": [
+    "golden-gate/mac-pro-5-1-w5100/SHA256SUMS",
+    "golden-gate/mac-pro-5-1-w5100/BUILD.md",
+    "golden-gate/mac-pro-5-1-w5100/BUILD.ro.md",
+    "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
+    "golden-gate/mac-pro-5-1-w5100/RIGHTS.md"
+  ],
+  "bilingual_parity": "EN/RO hardware guides, installation record, repairs, build, Installer status and chronology. Same reconstruction commands and linked evidence.",
+  "verification_scope": [
+    "Git identity, branch, all 74 changed paths and blob bytes read back. No additional relative link or anchor findings.",
+    "Six patches applied in order to the two pinned source trees. Verified both original and published runtime trees. Two internal comment references removed from patch 04. No executable source differences.",
+    "60 manifest rows checked. 24 shell scripts parsed without execution. Four property lists parsed. Kernel entries 7–13 in the example match the seven comparison entries. No live EFI operations.",
+    "Index regenerated and compared. Six inventory checks passed. Included the already published P8Z77-V profile absent from the previous generated index. Apple inventory, PCI rows and recipes unchanged. No promotions.",
+    "Independent synthetic results in EVIDENCE.json. Linux results are producer reports. Darwin plugin_host with endian compatibility header passed 20 of 21. Last assertion failed with missing setuid bit on the fixture. No full runtime build from the export."
+  ],
+  "withheld_or_missing": [
+    "Private Installer and Upgrader, disk images, personal EFI, Apple material, kits, binaries and private records excluded.",
+    "MP-9 partial. No combined XCTest and Swift Testing confirmation following final installation and restart. MP-W1 outside installer. Find My memory limit remains. RadeonSensor disabled. No camera or microphone. Only Weather rollback tested.",
+    "No physical upgrade qualification. Builds 917 and 918 can erase data via UPGRADE. No new hardware or VM runs."
+  ],
+  "source_closure": "PARTIAL",
+  "next_action": "Chief Architect independent audit and separate editorial publication. No activation or retention change.",
+  "reviewed_files_changed_from_intake": [
+    "golden-gate/hardware-profiles/apple/MacPro5,1-2xE5645-W5100.json",
+    "golden-gate/mac-pro-5-1-w5100/BUILD.md",
+    "golden-gate/mac-pro-5-1-w5100/BUILD.ro.md",
+    "golden-gate/mac-pro-5-1-w5100/EFI/README.md",
+    "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
+    "golden-gate/mac-pro-5-1-w5100/INSTALL.md",
+    "golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md",
+    "golden-gate/mac-pro-5-1-w5100/README.md",
+    "golden-gate/mac-pro-5-1-w5100/README.ro.md",
+    "golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json",
+    "golden-gate/mac-pro-5-1-w5100/REPAIRS.md",
+    "golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md",
+    "golden-gate/mac-pro-5-1-w5100/RIGHTS.md",
+    "golden-gate/mac-pro-5-1-w5100/SHA256SUMS",
+    "golden-gate/mac-pro-5-1-w5100/scripts/README.md",
+    "golden-gate/mac-pro-5-1-w5100/scripts/macports/README.md",
+    "golden-gate/mac-pro-5-1-w5100/scripts/macports/SHA256SUMS",
+    "golden-gate/mac-pro-5-1-w5100/scripts/scan/semnaturi.tsv",
+    "golden-gate/mac-pro-5-1-w5100/sources/04-hao-runtime.patch"
+  ],
+  "accounting_scope": "The listed changes describe the technical commit. The following accounting commit adds this receipt and updates publication state only."
+}
