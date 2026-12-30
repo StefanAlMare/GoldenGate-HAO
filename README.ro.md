@@ -4,7 +4,7 @@
 
 **macOS 27 pe calculatoare Intel** · Proiect independent bazat pe [HAO, creat de lythka](https://github.com/lythka/hao) · **[English](README.md)**
 
-[Instalator USB](#installer) · [MacBook Pro 15″](#mbp) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Contribuitori](#contributors) · [Drepturi de utilizare](#usage)
+[Instalator USB](#installer) · [MacBook Pro 15″](#mbp) · [Mac Pro 5,1](#mp51) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Contribuitori](#contributors) · [Drepturi de utilizare](#usage)
 
 </div>
 
@@ -16,7 +16,11 @@
 
 🟢 **De pe stick la desktop.** Pe 26 decembrie 2026, [ASUS P8Z77-V](#pc-asus) a devenit primul calculator pe care am instalat macOS Golden Gate 27.3 (26C62) cu instalatorul nostru USB. Am ales un SSD extern de 256 GB și am ajuns la desktop cu intervenții manuale.
 
-🟡 **Instalare și upgrade de pe același stick.** Construim un singur instrument care alege reparațiile după componentele calculatorului. Includem în catalog și configurații raportate de comunitate, fără a garanta compatibilitatea. Într-o mașină virtuală am testat reinstalarea peste aceeași versiune și revenirea după întrerupere. Urmează trecerea de la 27.3 la 27.3.1 cu păstrarea datelor. Vom publica o versiune alfa când va fi pregătită.
+🟢 **Al doilea calculator instalat de pe USB.** Pe 29 decembrie 2026 am instalat Golden Gate 27.3 pe SSD-ul intern al unui [Mac Pro 5,1](#mp51) cu două procesoare Xeon fără AVX. După [ASUS P8Z77-V](#pc-asus), acesta este primul Mac original instalat cu stickul nostru. Ambele instalări au necesitat intervenții manuale.
+
+🟡 **Instalare și upgrade de pe același stick.** Construim un singur instrument care alege reparațiile după componentele calculatorului. Includem în catalog și configurații raportate de comunitate, fără a garanta compatibilitatea. Într-o mașină virtuală am testat reinstalarea peste aceeași versiune și revenirea după întrerupere.
+
+🟡 **Upgrade de pe USB.** Suntem aproape de prima probă de upgrade de la 27.3 la 27.3.1 cu păstrarea datelor. Estimăm că o vom face la sfârșitul lui decembrie 2026 sau în primele zile din ianuarie 2027. Vom publica o versiune alfa când va fi pregătită.
 
 > **Nu folosiți instalatorul pe un disc real.** Versiunea testată este privată. Instalarea fără intervenții, alegerea discului de pornire și recuperarea sistemului rămân de verificat.
 
@@ -48,6 +52,19 @@
 <a name="mbp-next"></a>AMFI a rămas dezactivat în teste. Instalarea de pe USB și upgrade-ul pe acest Mac rămân de verificat.
 
 [11 capturi din noiembrie](golden-gate/GALLERY.ro.md) · [Dovezile S26](golden-gate/build-e/s26-source/EVIDENCE.json) · [Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Rezultate S26](golden-gate/build-e/s26-source/README.ro.md) · [Istoric](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Intervenții](golden-gate/build-e/s26-source/PATCHES.ro.md) · [Compilare](golden-gate/build-e/s26-source/BUILD.ro.md)
+
+<a name="mp51"></a>
+
+<h4><a href="golden-gate/mac-pro-5-1-w5100/README.ro.md"><img src="golden-gate/images/project/system-macpro51.svg" width="1000" alt="Mac Pro 5,1 · FirePro W5100" /></a></h4>
+
+**Apple** · 2 × Xeon E5645 la 2,40 GHz · 16 GB · FirePro W5100 4 GB · SSD Apple de 121 GB<br/>
+**macOS 27.3 (26C62)** · OpenCore · HAO · OCLP
+
+🟢 **Confirmat în utilizarea zilnică.** Proprietarul apreciază că acest Mac funcționează la fel de bine ca în Tahoe. Am confirmat grafica Metal fără pâlpâire, Vremea, USB, Wi-Fi, Bluetooth, Mesaje, FaceTime audio, AirDrop și deblocarea cu Apple Watch.
+
+Find My se mai oprește. Verificarea completă a testelor Swift după repornire rămâne deschisă. Camera, microfonul și upgrade-ul nu au fost testate.
+
+[Hardware și rezultate](golden-gate/mac-pro-5-1-w5100/README.ro.md) · [Instalare de pe USB](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) · [9 reparații](golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md) · [Dovezi](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Registru](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Ghid de compilare](golden-gate/mac-pro-5-1-w5100/BUILD.ro.md)
 
 ### Hackintosh-uri
 

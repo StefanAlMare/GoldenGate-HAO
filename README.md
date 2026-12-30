@@ -4,7 +4,7 @@
 
 **macOS 27 on Intel computers** · An independent project built on [HAO by lythka](https://github.com/lythka/hao) · **[Română](README.ro.md)**
 
-[USB installer](#installer) · [MacBook Pro 15″](#mbp) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Contributors](#contributors) · [Usage rights](#usage)
+[USB installer](#installer) · [MacBook Pro 15″](#mbp) · [Mac Pro 5,1](#mp51) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Contributors](#contributors) · [Usage rights](#usage)
 
 </div>
 
@@ -16,7 +16,11 @@
 
 🟢 **From USB to the desktop.** On 26 December 2026 the [ASUS P8Z77-V](#pc-asus) became the first computer to reach the desktop using our USB installer. We installed macOS Golden Gate 27.3 (26C62) on a 256 GB external SSD with some manual intervention.
 
-🟡 **Install and upgrade from the same USB drive.** We’re building one tool that selects fixes based on the computer’s hardware. The catalog also includes configurations reported by the community, with no guarantee of compatibility. In a virtual machine, we tested reinstalling the same version and recovering after an interruption. Next we’ll test upgrading from 27.3 to 27.3.1 while preserving user data. We’ll release a public alpha when it’s ready.
+🟢 **Our second computer installed from USB.** On 29 December 2026 we installed Golden Gate 27.3 on the internal SSD of a [Mac Pro 5,1](#mp51) with two Xeon processors without AVX. Following the [ASUS P8Z77-V](#pc-asus), this is the first genuine Mac we installed using our USB drive. Both installations required manual steps.
+
+🟡 **Install and upgrade from the same USB drive.** We’re building one tool that selects fixes based on the computer’s hardware. The catalog also includes configurations reported by the community, with no guarantee of compatibility. In a virtual machine, we tested reinstalling the same version and recovering after an interruption.
+
+🟡 **Upgrading from USB.** We’re close to our first upgrade test from 27.3 to 27.3.1 while preserving user data. We expect to run it in late December 2026 or the first few days of January 2027. We’ll release a public alpha when it’s ready.
 
 > **Do not use the installer on a physical drive.** The version we tested is private. We still need to verify unattended installation, startup disk selection and system recovery.
 
@@ -48,6 +52,19 @@
 <a name="mbp-next"></a>AMFI remained disabled. A USB installation and an upgrade on this Mac still need separate tests.
 
 [11 screenshots from November](golden-gate/GALLERY.md) · [S26 evidence](golden-gate/build-e/s26-source/EVIDENCE.json) · [Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [S26 results](golden-gate/build-e/s26-source/README.md) · [History](golden-gate/build-e/s26-source/HISTORY.md) · [Patches](golden-gate/build-e/s26-source/PATCHES.md) · [Build guide](golden-gate/build-e/s26-source/BUILD.md)
+
+<a name="mp51"></a>
+
+<h4><a href="golden-gate/mac-pro-5-1-w5100/README.md"><img src="golden-gate/images/project/system-macpro51.svg" width="1000" alt="Mac Pro 5,1 · FirePro W5100" /></a></h4>
+
+**Apple** · 2 × Xeon E5645 at 2.40 GHz · 16 GB · FirePro W5100 4 GB · 121 GB Apple SSD<br/>
+**macOS 27.3 (26C62)** · OpenCore · HAO · OCLP
+
+🟢 **Confirmed in daily use.** The owner reports that this Mac runs as well as it does on Tahoe. We confirmed flicker-free Metal graphics, Weather, USB, Wi-Fi, Bluetooth, Messages, FaceTime audio, AirDrop and Apple Watch unlock.
+
+Find My still stops occasionally. Full Swift test results after reboot are pending. The camera, microphone and upgrade have not been tested.
+
+[Hardware and results](golden-gate/mac-pro-5-1-w5100/README.md) · [USB installation](golden-gate/mac-pro-5-1-w5100/INSTALL.md) · [9 repairs](golden-gate/mac-pro-5-1-w5100/REPAIRS.md) · [Evidence](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Register](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Build guide](golden-gate/mac-pro-5-1-w5100/BUILD.md)
 
 ### Hackintosh systems
 
