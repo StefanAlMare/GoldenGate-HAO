@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "publication_id": "GG-CURRENT-GOLDEN-MACPRO51-20261230-R1",
+  "stage": "Independent audit and editorial closure",
+  "date": "2026-12-30",
+  "timezone": "Europe/Bucharest",
+  "repository": "StefanAlMare/GoldenGate-HAO",
+  "branch": "golden-gate/mbp91-stage-1",
+  "publisher": "CHIEF_ARCHITECT",
+  "designated_sender": "CHIEF_ARCHITECT",
+  "work_used": false,
+  "inputs": [
+    {
+      "source": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-MACPRO51-20261230-R1.json",
+      "commit": "097ba3a90f3524188137792034c55d070a068abd",
+      "sha256": "a33059db3a829f0d18a4b76a2514ed9bc6a52a35ade349c88ef00a0990bf4735"
+    },
+    {
+      "source": "golden-gate/mac-pro-5-1-w5100/SHA256SUMS",
+      "commit": "bbb7745d3110eac7b9e9409a5458c3a9675eefad",
+      "sha256": "20c2d2bce851f5846aad77e99b75d71569e414bca85fc1c92d8d010daad9bac1"
+    }
+  ],
+  "technical_publication": {
+    "base_commit": "b33f85bedf2904c771da2cced3e662116af8c3b5",
+    "candidate_commit": "bbb7745d3110eac7b9e9409a5458c3a9675eefad",
+    "candidate_tree": "a3f94fcf2e892089b37c87ce177f91a3401d00c3",
+    "accounting_commit": "097ba3a90f3524188137792034c55d070a068abd",
+    "accounting_tree": "a95a225f6efbcafc945484dbc1c3526d348eb938",
+    "added": 55,
+    "modified": 21,
+    "deleted": 0,
+    "logical_bytes_delta": 2670752
+  },
+  "base_commit": "097ba3a90f3524188137792034c55d070a068abd",
+  "candidate_commit": "aca79cf79c170a9b9284baa49817b7714338fec3",
+  "candidate_tree": "75b2ebe7ede66d79ddd50917e770b61336ba49f7",
+  "result_default_head": "aca79cf79c170a9b9284baa49817b7714338fec3",
+  "changed_paths": [
+    "README.md",
+    "README.ro.md",
+    "golden-gate/images/project/system-macpro51.svg"
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 103575,
+      "git_blob": "e18d74b87bcdb95f88be1c2e1d29e3c7e5ff96a9",
+      "sha256": "7bc427d9c33264d81fe9e7c3f7f18005719f1c9041b200378f2de001911b156e",
+      "change": "M"
+    },
+    {
+      "path": "README.ro.md",
+      "bytes": 108808,
+      "git_blob": "2050d75dece096051777a266b186a801e62332a4",
+      "sha256": "f6ececb2ee49631054ba1b92c8cc9d0563734d47c382b6c46db289e67034f7e6",
+      "change": "M"
+    },
+    {
+      "path": "golden-gate/images/project/system-macpro51.svg",
+      "bytes": 1695,
+      "git_blob": "cad4ad5ba952b1bb106a6837051cda958e05430e",
+      "sha256": "8b1dc87863cfc5c5ad29ea22dc1b29481cdf2b8a10c1d4c9e03c3b79b5d453f6",
+      "change": "A"
+    }
+  ],
+  "bilingual_parity": "New entry under Genuine Macs after MacBook Pro, navigation, second USB installation and expected upgrade test window in English and Romanian. The estimate applies to a test. No alpha date was announced.",
+  "visual_grant_reference": {
+    "schema": 1,
+    "base_commit": "097ba3a90f3524188137792034c55d070a068abd",
+    "issued_by": "CHIEF_ARCHITECT",
+    "owner_approved": true,
+    "approval_reference": "Owner approval on 2026-12-30 for the exact bilingual USB update, Mac Pro 5,1 entry under Genuine Macs, navigation, new system banner and supporting links. Original artwork and warning retained.",
+    "paths": [
+      {
+        "path": "README.md",
+        "before": [
+          "100644",
+          "blob",
+          "2059e90d56ec6d87139edd5b9448e3d85391ead2"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "e18d74b87bcdb95f88be1c2e1d29e3c7e5ff96a9"
+        ]
+      },
+      {
+        "path": "README.ro.md",
+        "before": [
+          "100644",
+          "blob",
+          "a30c518628d8bdee95dff782f3e29ca591e27d7b"
+        ],
+        "after": [
+          "100644",
+          "blob",
+          "2050d75dece096051777a266b186a801e62332a4"
+        ]
+      },
+      {
+        "path": "golden-gate/images/project/system-macpro51.svg",
+        "before": null,
+        "after": [
+          "100644",
+          "blob",
+          "cad4ad5ba952b1bb106a6837051cda958e05430e"
+        ]
+      }
+    ]
+  },
+  "visual_gate_result": "PASS before and after the editorial change. Only the two homepages and new Mac Pro strip changed.",
+  "hero_blobs": {
+    "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+    "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+  },
+  "rendered_review": {
+    "status": "PASS",
+    "scope": "Both GitHub desktop pages inspected at a 1280 px viewport. The 1000 by 98 system strip loaded, both cards fit the column and the physical-drive warnings remain visible. Six destinations per language verified.",
+    "destinations": {
+      "README.md": [
+        "golden-gate/mac-pro-5-1-w5100/README.md",
+        "golden-gate/mac-pro-5-1-w5100/INSTALL.md",
+        "golden-gate/mac-pro-5-1-w5100/REPAIRS.md",
+        "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
+        "golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json",
+        "golden-gate/mac-pro-5-1-w5100/BUILD.md"
+      ],
+      "README.ro.md": [
+        "golden-gate/mac-pro-5-1-w5100/README.ro.md",
+        "golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md",
+        "golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md",
+        "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
+        "golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json",
+        "golden-gate/mac-pro-5-1-w5100/BUILD.ro.md"
+      ]
+    }
+  },
+  "verification_scope": [
+    "Matched the new descriptions against the published or owner-confirmed hardware, the dated USB installation, the physical data and the reported verification limits.",
+    "Reused the technical publisher's reconstruction and test evidence. No additional device or VM runs in the independent review."
+  ],
+  "source_build_evidence": [
+    "golden-gate/mac-pro-5-1-w5100/SHA256SUMS",
+    "golden-gate/mac-pro-5-1-w5100/BUILD.md",
+    "golden-gate/mac-pro-5-1-w5100/BUILD.ro.md",
+    "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
+    "golden-gate/mac-pro-5-1-w5100/RIGHTS.md"
+  ],
+  "withheld_or_missing": [
+    "Private Installer and Upgrader, disk images, personal EFI, Apple material, kits, binaries and private records excluded.",
+    "MP-9 partial. No combined XCTest and Swift Testing confirmation following final installation and restart. MP-W1 outside installer. Find My memory limit remains. RadeonSensor disabled. No camera or microphone. Only Weather rollback tested.",
+    "No physical upgrade qualification. Builds 917 and 918 can erase data via UPGRADE. No new hardware or VM runs."
+  ],
+  "source_closure": "PARTIAL",
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PASS_PUBLICATION_SCOPE_ONLY",
+    "verified_commit": "bbb7745d3110eac7b9e9409a5458c3a9675eefad",
+    "verified_technical_receipt_commit": "097ba3a90f3524188137792034c55d070a068abd",
+    "verified_visual_commit": "aca79cf79c170a9b9284baa49817b7714338fec3",
+    "scope": [
+      "Reconciled the 74 technical paths against the published Git objects and the two subsequent accounting paths. The combined technical change added 55 files, modified 21 and removed none.",
+      "Checked the 52 public folder manifest entries against the receipt, the six patch digests against the evidence and the disclosed changes against the 54-member intake list.",
+      "Reviewed the physical evidence, limitations and the English and Romanian installation, repair and build guides. Verified the links from each new homepage card and the USB status."
+    ],
+    "findings": [
+      "The personal-use assessment covers this Mac Pro only. MP-9 remains partial. The combined XCTest and Swift Testing run is open after the final restart.",
+      "The Darwin plugin_host check passed 20 of 21. The test file lacked the setuid bit for the last assertion. The full runtime was not rebuilt on macOS from the export.",
+      "Source closure remains partial. There is no physical upgrade qualification or new permission to use builds 917 or 918 for upgrades."
+    ],
+    "approval_reference": "Owner approval on 2026-12-30 for the exact bilingual USB update, Mac Pro 5,1 entry under Genuine Macs, navigation, new system banner and supporting links. Original artwork and warning retained."
+  },
+  "visual_publication": {
+    "publisher": "CHIEF_ARCHITECT",
+    "commit": "aca79cf79c170a9b9284baa49817b7714338fec3",
+    "tree": "75b2ebe7ede66d79ddd50917e770b61336ba49f7",
+    "status": "OWNER_APPROVED_EN_RO_PUBLISHED_VERIFIED",
+    "readback": "3/3",
+    "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-MACPRO51-20261230-R1-AUDIT.json"
+  },
+  "retention": {
+    "active": "Published technical sources, profile, guides and evidence for independent review. Restore from the technical commit and verify hashes.",
+    "archive": "Prior revisions preserved in Git history.",
+    "hold": "No retention changes. Originals and recovery remain on hold until explicit release.",
+    "delete_candidates": []
+  },
+  "status": "CLOSED_BY_CHIEF_ARCHITECT",
+  "next_action": "Record any new post-restart evidence separately. The hardware profile remains inactive for automatic selection. No further publication action for this batch."
+}

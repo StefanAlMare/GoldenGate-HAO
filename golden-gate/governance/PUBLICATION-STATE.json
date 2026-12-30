@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "bbb7745d3110eac7b9e9409a5458c3a9675eefad",
+  "observed_default_head_at_preparation": "aca79cf79c170a9b9284baa49817b7714338fec3",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -12,7 +12,7 @@
   "direct_work_role": "CURRENT_GOLDEN",
   "sole_technical_publisher": "CURRENT_GOLDEN",
   "chief_auditor": "CHIEF_ARCHITECT",
-  "inflight_publication_id": "GG-CURRENT-GOLDEN-MACPRO51-20261230-R1",
+  "inflight_publication_id": "GG-PUBLICATION-CONSOLIDATED-20261215-R1",
   "publications": [
     {
       "id": "GG-MBP91-R8-S8",
@@ -886,7 +886,7 @@
       "base_tree": "4d740ce8a2c92c05eaff6de38ae8f62f98c498d6",
       "publisher": "CURRENT_GOLDEN",
       "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
-      "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+      "status": "CLOSED_BY_CHIEF_ARCHITECT",
       "candidate_commit": "bbb7745d3110eac7b9e9409a5458c3a9675eefad",
       "candidate_tree": "a3f94fcf2e892089b37c87ce177f91a3401d00c3",
       "references": [
@@ -895,22 +895,34 @@
         "golden-gate/mac-pro-5-1-w5100/README.ro.md",
         "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
         "golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json",
-        "golden-gate/hardware-profiles/apple/MacPro5,1-2xE5645-W5100.json"
+        "golden-gate/hardware-profiles/apple/MacPro5,1-2xE5645-W5100.json",
+        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-MACPRO51-20261230-R1-AUDIT.json",
+        "README.md",
+        "README.ro.md",
+        "golden-gate/images/project/system-macpro51.svg"
       ],
       "independent_audit": {
         "reviewer": "CHIEF_ARCHITECT",
-        "status": "PENDING"
+        "status": "PASS_PUBLICATION_SCOPE_ONLY",
+        "verified_commit": "bbb7745d3110eac7b9e9409a5458c3a9675eefad",
+        "verified_visual_commit": "aca79cf79c170a9b9284baa49817b7714338fec3",
+        "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-MACPRO51-20261230-R1-AUDIT.json"
       },
       "visual_publication": {
         "publisher": "CHIEF_ARCHITECT",
-        "status": "PENDING"
+        "commit": "aca79cf79c170a9b9284baa49817b7714338fec3",
+        "tree": "75b2ebe7ede66d79ddd50917e770b61336ba49f7",
+        "status": "OWNER_APPROVED_EN_RO_PUBLISHED_VERIFIED",
+        "readback": "3/3",
+        "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-MACPRO51-20261230-R1-AUDIT.json"
       },
       "incremental_retention": {
         "active": "Published technical sources, profile, guides and evidence for independent review. Restore from the technical commit and verify hashes.",
         "archive": "Prior revisions preserved in Git history.",
         "hold": "No retention changes. Originals and recovery remain on hold until explicit release.",
         "delete_candidates": []
-      }
+      },
+      "source_closure": "PARTIAL"
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
