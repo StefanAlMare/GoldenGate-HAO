@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1-public-evidence-index",
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-30",
   "status": "RESEARCH_CATALOG_NOT_INSTALLER",
   "policy": "GG-ARCH-2.3/E0/§12",
   "models": [
@@ -389,6 +389,54 @@
       "rights_ro": "LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii noi și ale dependențelor proprietare necesită audit.",
       "deployable": false,
       "automatic_activation": false
+    },
+    {
+      "id": "GG-APPLE-MACPRO51-E5645-W5100",
+      "kind": "apple",
+      "file": "apple/MacPro5,1-2xE5645-W5100.json",
+      "name": "MacPro5,1",
+      "author": "StefanAlMare / Golden Gate",
+      "hardware": {
+        "board": "Apple MacPro5,1, Intel 5520 / ICH10; DMAR table present, no VT-d driver running",
+        "cpu": "2 x Intel Xeon E5645 / Westmere, 2.40 GHz; no AVX, no AVX2, no F16C",
+        "ram": "16 GB",
+        "graphics": [
+          "AMD FirePro W5100 4 GB / Bonaire, GCN 2, 1002:6649, presented as 1002:665c"
+        ],
+        "display_topology": "Single discrete GPU, DisplayPort",
+        "wifi": "Broadcom BCM43602, 14e4:43ba; SimpleBCM 1.2.2",
+        "bluetooth": "Broadcom, internal, USB 1.1",
+        "audio": "AppleHDA, USB audio and HDMI audio of the card 1002:aac0",
+        "ethernet": "Intel 82574L",
+        "usb": "2 EHCI, 6 UHCI, Fresco Logic 1b73:1100",
+        "camera": "none",
+        "cpu_family": "Westmere",
+        "gpu_pci_id": "1002:6649",
+        "gpu_presented_pci_id": "1002:665c",
+        "microphone": "none",
+        "storage": "Internal 121 GB Apple SSD"
+      },
+      "evidence_status": "PHYSICAL_USE_CONFIRMED_EXPERIMENTAL",
+      "admission": "OWN_PROFILE_DRAFT",
+      "source": "../../mac-pro-5-1-w5100/README.md",
+      "sources": [
+        "../../mac-pro-5-1-w5100/EVIDENCE.json",
+        "../../mac-pro-5-1-w5100/REGISTRY-DELTA.json",
+        "../../mac-pro-5-1-w5100/RIGHTS.md"
+      ],
+      "build": "26C62 / macOS 27.3 / Darwin 27.3.0",
+      "tested": "2026-12-29 to 2026-12-30",
+      "evidence_en": "Owner-confirmed desktop, Metal graphics, Weather, USB 2 and 1.1, Wi-Fi, Bluetooth, browsers, Messages, FaceTime, AirDrop, Apple Watch unlock, Apple TV, NTFS and exFAT, MacPorts. Compilers by report.",
+      "evidence_ro": "Confirmate de proprietar: desktop, grafică Metal, Vremea, USB 2 și 1.1, Wi-Fi, Bluetooth, browsere, Mesaje, FaceTime, AirDrop, deblocarea cu Apple Watch, Apple TV, NTFS și exFAT, MacPorts. Compilatoarele prin raport.",
+      "limits_en": "MP-9 partial. Swift Testing passed after the first restart. XCTest and Testing passed together only in isolation before the final installation. Find My still hits the memory limit. RadeonSensor is off. MP-W1 is excluded from the installer. No camera or microphone. Only Weather rollback tested. No upgrade qualification.",
+      "limits_ro": "MP-9 parțială. Swift Testing a trecut după prima repornire. XCTest și Testing au trecut împreună numai izolat, înainte de instalarea finală. Find My încă atinge limita de memorie. RadeonSensor este oprit. MP-W1 este exclusă din installer. Fără cameră sau microfon. Revenire probată numai pentru Vremea. Upgrade necalificat.",
+      "rights_en": "See RIGHTS.md for MIT, APSL 2.0 and Golden Gate 1.0 terms. No Apple files or personal EFI.",
+      "rights_ro": "Condițiile MIT, APSL 2.0 și Golden Gate 1.0 apar în RIGHTS.md. Fără fișiere Apple sau EFI personal.",
+      "deployable": false,
+      "automatic_activation": false,
+      "selection": "Inventory and evidence only. Resolve actual hardware, ABI, provider and provenance before selection.",
+      "configuration": "MacPro5,1 · 2 × Xeon E5645 · FirePro W5100",
+      "physical_model": "MacPro5,1"
     },
     {
       "id": "GG-PC-VOSTRO3520",

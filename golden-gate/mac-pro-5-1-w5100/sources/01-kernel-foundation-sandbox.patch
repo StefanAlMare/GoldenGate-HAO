@@ -1,0 +1,343 @@
+diff --git a/intel/kernel/foundation/README.md b/intel/kernel/foundation/README.md
+index 562525b6..1210b50a 100644
+--- a/intel/kernel/foundation/README.md
++++ b/intel/kernel/foundation/README.md
+@@ -82,6 +82,7 @@ part of unit discovery: they drive a paused QEMU guest over GDB, or build a test
+ inside a guest, and need a VM you supply.
+ 
+ ## Revisions
++- r46 2026-12-26 The Sandbox profile adapter discards the whole group of nodes only the donor's missing operations reach, instead of single roots, and accepts profiles with variable, state or message-filter policy tables: `profile_init` reads the first ones as data offsets, and the policy table's node indices count as references and move with the nodes. macOS 27.3's `asr-parser-enter` rules chain two filters Tahoe lacks (domain, name), so the profiles of com.apple.WebKit.NetworkProcess (Safari loads no page), blastdoor-ids and com.apple.facetimemessagestored were refused with reason 0x4 and the kernel rejected them (204 vs 200 operations). Tahoe's Sandbox has no such operation, so those rules are not enforced; nothing else is dropped, and a filter anything kept refers to still refuses the profile. Host check on the 647 profiles 26C62's libsandbox compiles: 644 convert byte for byte as before, the 3 refused ones convert, and every kept operation and policy reaches the same decisions. No boot yet.
+ - r44 2026-11-17 IntelCommpage no longer carries the `ic_csr_internal` probe (it could make the whole system Apple-internal; no image sets that argument since hao-opencore r52). The Sandbox profile adapter rewrites a modifier list shared by several terminals once, refuses lists that overlap, and refuses on a write-pass error instead of loading a part-rewritten profile.
+ - r43 2026-11-13 `early_vm.py` records the capture and collection paths relative to the repository (`store/...`), or by file name when outside it, not as absolute paths. The generated patches are unchanged.
+ - r42 2026-11-12 IntelCommpage reads its collection addresses from `__DATA,__ic_table` at load (checked: magic, version, size, layout, kernel UUID), so src/kernel/kc-binder can bind it to a moved layout without a rebuild. The full trampoline prologues are checked at load. The reference table equals r41's compiled values on every recorded 26B131 collection. The kext's bytes change, so it needs a boot.
+diff --git a/intel/kernel/foundation/src/sandbox_profile.h b/intel/kernel/foundation/src/sandbox_profile.h
+index 711d5a46..6faac169 100644
+--- a/intel/kernel/foundation/src/sandbox_profile.h
++++ b/intel/kernel/foundation/src/sandbox_profile.h
+@@ -54,11 +54,14 @@ static inline unsigned sandbox_donor_op(const struct sandbox_op_layout *L, unsig
+     return op - below;
+ }
+ 
+-/* Only discard unsupported filter nodes that are isolated roots of removed operations.
+- * A retained operation, another node, or a message-policy table may still reference a
+- * node. Refuse those cases; never substitute an allow/deny decision for a live filter.
+- * There can be at most one such root per removed operation (operation indices are u8).
++/* Nodes are only discarded as a complete group: every node reachable from the operations the donor lacks and from
++ * nothing else. A retained operation, a message-filter policy entry or a node outside the group that still refers to
++ * one of them keeps it, and an unsupported filter that is kept refuses the profile; no allow/deny decision is ever
++ * substituted for a live filter. removed[] holds at most SANDBOX_REMOVED_MAX nodes; a larger group is not discarded
++ * completely, so its unsupported filters refuse the profile too.
+  */
++enum { SANDBOX_REMOVED_MAX = 256 };
++
+ static inline unsigned sandbox_node_index(unsigned index, const unsigned short *removed, unsigned removed_count) {
+     unsigned below = 0;
+     for (unsigned i = 0; i < removed_count; i++) {
+@@ -68,23 +71,45 @@ static inline unsigned sandbox_node_index(unsigned index, const unsigned short *
+     return index - below;
+ }
+ 
+-static inline unsigned sandbox_removed_roots(const unsigned char *p, size_t ops, size_t nodes, unsigned count,
+-                                             const struct sandbox_op_layout *L, unsigned short *removed) {
+-    unsigned total = 0;
+-    if (p[5] || p[6] || p[7] || p[8] || sandbox_u16(p + 0xe)) return 0; /* auxiliary roots need a separate layout proof */
+-    for (unsigned d = 0; d < L->drop_count && total < 256; d++) {
+-        unsigned root = sandbox_u16(p + ops + 2 * L->drop[d]);
+-        if (root >= count || sandbox_node_index(root, removed, total) == ~0u) continue;
+-        const unsigned char *node = p + nodes + 8 * (size_t)root;
+-        if (node[0] != 0 || (node[1] & 0x7f) <= L->filter_max) continue;
+-        int referenced = 0;
+-        for (unsigned op = 0; op < L->target_ops && !referenced; op++)
+-            referenced = sandbox_donor_op(L, op) != ~0u && sandbox_u16(p + ops + 2 * op) == root;
+-        for (unsigned n = 0; n < count && !referenced; n++) {
+-            const unsigned char *other = p + nodes + 8 * (size_t)n;
+-            referenced = other[0] == 0 && (sandbox_u16(other + 4) == root || sandbox_u16(other + 6) == root);
+-        }
+-        if (!referenced) removed[total++] = (unsigned short)root;
++/* Add node `index` to the group if only the donor's missing operations and nodes already in the group refer to it. */
++static inline unsigned sandbox_remove_node(const unsigned char *p, size_t policies, size_t ops, size_t nodes,
++                                           unsigned count, unsigned index, const struct sandbox_op_layout *L,
++                                           unsigned short *removed, unsigned total) {
++    if (index >= count || total >= SANDBOX_REMOVED_MAX || sandbox_node_index(index, removed, total) == ~0u) return total;
++    for (unsigned i = 0; i < sandbox_u16(p + 0xe); i++)
++        if (sandbox_u16(p + policies + 2 * (size_t)i) == index) return total;
++    for (unsigned op = 0; op < L->target_ops; op++)
++        if (sandbox_u16(p + ops + 2 * op) == index && sandbox_donor_op(L, op) != ~0u) return total;
++    for (unsigned n = 0; n < count; n++) {
++        const unsigned char *other = p + nodes + 8 * (size_t)n;
++        if (other[0] == 0 && (sandbox_u16(other + 4) == index || sandbox_u16(other + 6) == index) &&
++            sandbox_node_index(n, removed, total) != ~0u) return total;
++    }
++    removed[total] = (unsigned short)index;
++    return total + 1;
++}
++
++/* The group of nodes to discard, or 0. Only a profile with a filter the donor lacks loses nodes. Of the tables before
++ * the operations, the donor's profile_init reads the regex table and b5..b8 as offsets of data (_variables_populate,
++ * _string_table_iterate); only the policy table holds node indices (_eval_op_in_policy), the group's other roots.
++ */
++static inline unsigned sandbox_removed_nodes(const unsigned char *p, size_t policies, size_t ops, size_t nodes,
++                                             unsigned count, const struct sandbox_op_layout *L,
++                                             unsigned short *removed) {
++    unsigned total = 0, unsupported = 0;
++    for (unsigned n = 0; n < count && !unsupported; n++)
++        unsupported = p[nodes + 8 * (size_t)n] == 0 && (p[nodes + 8 * (size_t)n + 1] & 0x7f) > L->filter_max;
++    if (!unsupported) return 0;
++    for (unsigned i = 0; i < sandbox_u16(p + 0xe); i++)
++        if (sandbox_u16(p + policies + 2 * (size_t)i) >= count) return 0;
++    for (unsigned d = 0; d < L->drop_count; d++)
++        total = sandbox_remove_node(p, policies, ops, nodes, count, sandbox_u16(p + ops + 2 * L->drop[d]), L, removed, total);
++    /* A node several members refer to is accepted when the last of them is visited. */
++    for (unsigned t = 0; t < total; t++) {
++        const unsigned char *node = p + nodes + 8 * (size_t)removed[t];
++        if (node[0] != 0) continue;
++        total = sandbox_remove_node(p, policies, ops, nodes, count, sandbox_u16(node + 4), L, removed, total);
++        total = sandbox_remove_node(p, policies, ops, nodes, count, sandbox_u16(node + 6), L, removed, total);
+     }
+     return total;
+ }
+@@ -152,6 +177,7 @@ static inline unsigned sandbox_modifiers(unsigned char *p, size_t size, size_t n
+                 /* Nodes can share one bitmap object: remap it at its first reference only. */
+                 int seen = 0;
+                 for (unsigned m = 0; m < n && !seen; m++) {
++                    if (sandbox_node_index(m, removed, removed_count) == ~0u) continue;
+                     const unsigned char *earlier = p + nodes + 8 * (size_t)m;
+                     seen = earlier[0] == 0 && earlier[1] == (L->mig_filter | 0x80) &&
+                            sandbox_u16(earlier + 2) == sandbox_u16(node + 2);
+@@ -199,7 +225,8 @@ static inline unsigned sandbox_modifiers(unsigned char *p, size_t size, size_t n
+ /*
+  * A non-collection profile with the target's operation count is rewritten in place to the donor's layout:
+  * the dropped operations' entries are removed, the nodes and data move down with the operation table's end,
+- * message-filter operation numbers are renumbered and the count byte is set. *new_size receives the length.
++ * message-filter operation numbers are renumbered and the count byte is set. Nodes only the dropped operations reach
++ * leave with them when one of them is a filter the donor lacks (sandbox_removed_nodes). *new_size receives the length.
+  * Anything else passes unchanged (SANDBOX_PASS). A target-count profile this cannot rewrite exactly is left
+  * unchanged and refused (SANDBOX_REFUSED, *reason set); nothing is written before every check passed.
+  */
+@@ -219,13 +246,19 @@ static inline int sandbox_profile_adapt(unsigned char *p, size_t size, const str
+             *reason = SANDBOX_REASON_ENTRY; return SANDBOX_REFUSED;
+         }
+     }
+-    unsigned short removed[256];
+-    unsigned removed_count = sandbox_removed_roots(p, ops, nodes, count, L, removed);
++    size_t policies = ops - 2 * (size_t)sandbox_u16(p + 0xe);
++    unsigned short removed[SANDBOX_REMOVED_MAX];
++    unsigned removed_count = sandbox_removed_nodes(p, policies, ops, nodes, count, L, removed);
+     *reason = sandbox_modifiers(p, size, nodes, count, data, L, 0, removed, removed_count);
+     if (*reason) return SANDBOX_REFUSED;
+     /* Cannot fail after the check pass (each list is rewritten once); if it ever did, nothing may use the result. */
+     *reason = sandbox_modifiers(p, size, nodes, count, data, L, 1, removed, removed_count);
+     if (*reason) return SANDBOX_REFUSED;
++    for (unsigned i = 0; removed_count && i < sandbox_u16(p + 0xe); i++) {
++        unsigned entry = sandbox_node_index(sandbox_u16(p + policies + 2 * (size_t)i), removed, removed_count);
++        p[policies + 2 * (size_t)i] = (unsigned char)entry;
++        p[policies + 2 * (size_t)i + 1] = (unsigned char)(entry >> 8);
++    }
+     size_t w = ops;
+     for (unsigned i = 0; i < L->target_ops; i++) {
+         if (sandbox_donor_op(L, i) == ~0u) continue;
+diff --git a/intel/kernel/foundation/tests/test_sandbox_profile.py b/intel/kernel/foundation/tests/test_sandbox_profile.py
+index 9d19ee5b..9414b80b 100644
+--- a/intel/kernel/foundation/tests/test_sandbox_profile.py
++++ b/intel/kernel/foundation/tests/test_sandbox_profile.py
+@@ -9,6 +9,7 @@ resolves, else those tests skip.
+ import ctypes
+ import json
+ import os
++import random
+ from pathlib import Path
+ import runpy
+ import struct
+@@ -19,6 +20,7 @@ import unittest
+ 
+ HERE = Path(__file__).resolve().parent
+ REPO = HERE.parents[3]
++sys.setrecursionlimit(20000)
+ LAYOUT = runpy.run_path(str(HERE.parent/'sandbox_layout.py'))
+ PROFILE = REPO/'intel/kernel/fixes/profiles/26A428/sandbox-op-layout.json'
+ ROSETTA_CACHE = Path(os.environ['DARWIN27_ROSETTA_CACHE']) if os.environ.get('DARWIN27_ROSETTA_CACHE') else None
+@@ -168,6 +170,69 @@ def terminal(action=0, inline=None, count=0, offset=0):
+     return bytes([1, action, 0, 0, count, 0])+struct.pack('<H', offset)
+ 
+ 
++def edges(node):
++    return struct.unpack('<HH', node[4:8]) if node[0] == 0 else ()
++
++
++def reached(nodes, roots):
++    seen, todo = set(), list(roots)
++    while todo:
++        index = todo.pop()
++        if index not in seen:
++            seen.add(index)
++            todo += edges(nodes[index])
++    return seen
++
++
++def reaches_unsupported(nodes, root, filter_max):
++    return any(nodes[i][0] == 0 and nodes[i][1] & 0x7f > filter_max for i in reached(nodes, [root]))
++
++
++def graph(data, layout, donor, index, seen):
++    """The decision graph from node INDEX with node numbers taken out: equal graphs decide equally for every input.
++    Message-filter operation numbers and kernel-mig-routine arguments read as donor numbers."""
++    if index in seen:
++        return seen[index]
++    s = shape(data)
++    node = data[s['nodes']+8*index:s['nodes']+8*index+8]
++    if node[0] == 0:
++        argument, mig = u16(node, 2), layout.get('mig')
++        if mig and node[1] == mig['filter']:
++            argument = argument if donor else 0xffff if mig['map'][argument] is None else mig['map'][argument]
++        elif mig and node[1] == mig['filter'] | 0x80:
++            at = s['data']+8*argument
++            argument = mig_bits(data, at) if donor else {mig['map'][b] for b in mig_bits(data, at)} - {None}
++            argument = tuple(sorted(argument))
++        value = (node[1], argument, graph(data, layout, donor, u16(node, 4), seen),
++                 graph(data, layout, donor, u16(node, 6), seen))
++    else:
++        inline = node[3] & 0x80
++        raw = node[4:8] if inline else data[s['data']+8*u16(node, 6):s['data']+8*u16(node, 6)+4*node[4]]
++        modifiers = [bytearray(raw[i:i+4]) for i in range(0, len(raw), 4)]
++        for m in modifiers:
++            if m[0] == 0x15 and not donor:
++                m[1] = layout['map'][m[1]]
++        value = (node[1:4], tuple(bytes(m) for m in modifiers))
++    seen[index] = GRAPHS.setdefault(value, len(GRAPHS))
++    return seen[index]
++
++
++GRAPHS = {}
++
++
++def assert_same_decisions(test, before, after, layout):
++    """Every operation the donor has and every message-filter policy reaches the same decision graph as before."""
++    old, new, seen_old, seen_new = shape(before), shape(after), {}, {}
++    for target, donor in enumerate(layout['map'][:layout['target_operation_count']]):
++        if donor is not None:
++            test.assertEqual(graph(before, layout, False, u16(before, old['ops']+2*target), seen_old),
++                             graph(after, layout, True, u16(after, new['ops']+2*donor), seen_new), target)
++    for i in range(u16(before, 0xe)):
++        at = old['ops']-2*u16(before, 0xe)+2*i
++        test.assertEqual(graph(before, layout, False, u16(before, at), seen_old),
++                         graph(after, layout, True, u16(after, at), seen_new), 'policy %d' % i)
++
++
+ class RemovedOperationRoots(unittest.TestCase):
+     layout = synthetic_layout()
+ 
+@@ -205,13 +270,104 @@ class RemovedOperationRoots(unittest.TestCase):
+         cases = [self.fixture(entries=entries),
+                  self.fixture(nodes=(filter_node(110, 3, 4), filter_node(1, 0, 4),
+                                      filter_node(6, 3, 4), terminal(0), terminal(5))),
+-                 self.fixture(tables=(0, 0, 0, 0, 0, 1)),
+-                 self.fixture(tables=(0, 1, 0, 0, 0, 0)),
++                 self.fixture(tables=(0, 0, 0, 0, 0, 1)),   # the policy entry (0) is the unsupported filter itself
+                  self.fixture(nodes=(filter_node(110, 0, 4), filter_node(1, 2, 4),
+                                      filter_node(6, 3, 4), terminal(0), terminal(5)))]
+         for before in cases:
+             self.assertEqual(adapt(before, self.layout), (2, 4, before))
+ 
++    def chain(self, root=7, policies=(2, 4), names=0, last=3, **changes):
++        """27.3's asr-parser-enter rules: a domain filter (110) that leads to a name filter (111), as in blastdoor.sb and
++        com.apple.WebKit.NetworkProcess.sb, both in one group with the terminal only they reach. The operation 5 has it."""
++        nodes = (filter_node(1, 2, 4), filter_node(6, 3, 4), filter_node(7, 3, 4), terminal(0), terminal(5),
++                 filter_node(111, 6, last), terminal(9), filter_node(110, 5, last))
++        before = bytearray(profile(nodes=nodes, entries=[root if op == 5 else op % 3 for op in range(204)],
++                                   data=b'keptdata', tables=(2, names, 0, 0, 0, len(policies)), **changes))
++        at = 0x10+2*(2+names)
++        for i, node in enumerate(policies):
++            struct.pack_into('<H', before, at+2*i, node)
++        return bytes(before)
++
++    def policies(self, data):
++        s = shape(data)
++        return [u16(data, s['ops']-2*u16(data, 0xe)+2*i) for i in range(u16(data, 0xe))]
++
++    def test_linked_unsupported_filters_leave_as_one_group(self):
++        for names in (0, 2):
++            before = self.chain(names=names)
++            status, reason, after = adapt(before, self.layout)
++            self.assertEqual((status, reason), (1, 0))
++            self.assertEqual(shape(after)['count'], 5)
++            self.assertEqual(self.policies(after), [2, 4])
++            self.assertEqual(after[shape(after)['data']:], b'keptdata')
++            assert_same_decisions(self, before, after, self.layout)
++
++    def test_policy_entries_follow_the_moved_nodes(self):
++        nodes = (filter_node(110, 1, 3), filter_node(111, 2, 3), terminal(9), terminal(5), filter_node(6, 3, 5), terminal(0))
++        before = bytearray(profile(nodes=nodes, entries=[0 if op == 5 else 4 for op in range(204)],
++                                   tables=(0, 0, 0, 0, 0, 3)))
++        struct.pack_into('<3H', before, 0x10, 5, 4, 3)
++        status, reason, after = adapt(bytes(before), self.layout)
++        self.assertEqual((status, reason, shape(after)['count']), (1, 0, 3))
++        self.assertEqual(self.policies(after), [2, 1, 0])
++        assert_same_decisions(self, bytes(before), after, self.layout)
++
++    def test_a_group_something_kept_refers_to_is_refused_without_writes(self):
++        kept = self.chain()
++        for name, before in (('policy to the second filter', self.chain(policies=(5, 4))),
++                             ('policy to the root', self.chain(policies=(7, 4))),
++                             ('policy outside the nodes', self.chain(policies=(8, 4)))):
++            self.assertEqual(adapt(before, self.layout), (2, 4, before), name)
++        s = shape(kept)
++        operation, node = bytearray(kept), bytearray(kept)
++        struct.pack_into('<H', operation, s['ops']+2*100, 5)
++        struct.pack_into('<H', node, s['nodes']+8*1+4, 5)
++        for before in (bytes(operation), bytes(node)):
++            self.assertEqual(adapt(before, self.layout), (2, 4, before))
++
++    def test_profiles_without_unsupported_filters_lose_no_node(self):
++        before = profile(nodes=(filter_node(1, 1, 2), terminal(0), terminal(5), filter_node(6, 1, 2)),
++                         entries=[3 if op == 5 else 0 for op in range(204)], tables=(0, 1, 0, 0, 0, 1))
++        status, _, after = adapt(before, self.layout)
++        self.assertEqual((status, shape(after)['count']), (1, 4))
++
++    def test_random_profiles_keep_every_decision_or_are_refused(self):
++        source, adapted, refused = random.Random(273), 0, 0
++        for _ in range(400):
++            count = source.randrange(6, 40)
++            terminals = source.randrange(2, 5)
++            nodes = [terminal(i) for i in range(terminals)]
++            for i in range(terminals, count):     # edges only to earlier nodes: no cycle
++                kind = source.choice((110, 111)) if source.random() < .12 else source.randrange(1, 9)
++                nodes.append(filter_node(kind, source.randrange(i), source.randrange(i)))
++            clean = [i for i in range(count) if not reaches_unsupported(nodes, i, 105)]
++            pool = clean if source.random() < .7 else range(count)
++            entries = [source.randrange(count) if op in self.layout['drop'] else source.choice(pool) for op in range(204)]
++            for op, node in zip((op for op in range(204) if op not in self.layout['drop']), clean):
++                entries[op] = node     # the compiler leaves no unused node: every supported one has a user
++            tops = [i for i in range(count) if i not in clean and not any(i in edges(n) for n in nodes)]
++            for op, node in zip(self.layout['drop'], tops):
++                entries[op] = node
++            policies = [source.choice(pool) for _ in range(source.randrange(4))]
++            before = bytearray(profile(nodes=nodes, entries=entries, data=b'keptdata', tables=(0, 0, 0, 0, 0, len(policies))))
++            struct.pack_into('<%dH' % len(policies), before, 0x10, *policies)
++            before = bytes(before)
++            roots = [e for op, e in enumerate(entries) if op not in self.layout['drop']]+policies
++            live = any(reaches_unsupported(nodes, r, 105) for r in roots)
++            status, reason, after = adapt(before, self.layout)
++            if status == 1:
++                adapted += 1
++                self.assertFalse(live)
++                assert_same_decisions(self, before, after, self.layout)
++            else:
++                refused += 1
++                self.assertEqual((status, reason, after), (2, 4, before))
++                used = reached(nodes, roots+[entries[op] for op in self.layout['drop']])
++                # a node nothing uses still counts as a reference: refused, never guessed
++                orphan = any(i not in used and reaches_unsupported(nodes, i, 105) for i in range(count))
++                self.assertTrue(live or orphan)
++        self.assertGreater(min(adapted, refused), 50)
++
+     def test_later_validation_failure_does_not_partially_prune(self):
+         before = self.fixture(nodes=(filter_node(110, 3, 4), filter_node(1, 2, 4),
+                                      filter_node(111, 3, 4), terminal(0), terminal(5)))
+diff --git a/intel/kernel/foundation/unit.py b/intel/kernel/foundation/unit.py
+index 84b64828..a68d75b8 100644
+--- a/intel/kernel/foundation/unit.py
++++ b/intel/kernel/foundation/unit.py
+@@ -1,2 +1,2 @@
+ """Revision of the Darwin 27 kernel-fix implementation (recorded in build.json)."""
+-REVISION = 45
++REVISION = 46

@@ -1,0 +1,270 @@
+diff --git a/src/plugin_host.inc b/src/plugin_host.inc
+new file mode 100644
+index 0000000..0f9131f
+--- /dev/null
++++ b/src/plugin_host.inc
+@@ -0,0 +1,143 @@
++/* ---- GG-CORE-PLUGIN-HOST-ARM r1 (included by process_identity.c)
++ * A translated program starts a universal program and passes it, on the
++ * command line, a plug-in bundle that has only ARM code: SwiftPM, an ARM
++ * program, builds the tests for ARM and gives them to Xcode's universal
++ * xctest. On Apple silicon the kernel starts the program's ARM slice there,
++ * so the plug-in loads. Here the kernel prefers the x86_64 slice, which can
++ * never load it. Such a spawn starts the program's ARM slice through hao, as
++ * HaoExec starts an ARM-only one: the same file, the same signature checks
++ * (main.c, guest_sig.c), the same carriers in the environment.
++ *
++ * Only when all of these hold; otherwise the spawn is passed on as given:
++ *  - this process is the CLI launcher, whose own file is the hao to start;
++ *  - the caller asked for no architecture;
++ *  - the program is universal, x86_64 and ARM, its x86_64 slice is not a hao
++ *    stub, and it is neither set-ID nor one of the system's restricted files;
++ *  - an argument is the absolute path of a bundle directory whose
++ *    Contents/MacOS holds a loadable bundle (MH_BUNDLE) with an ARM slice and
++ *    no x86_64 slice, and no file there has an x86_64 slice.
++ * Nothing is bound to a program's name, path or version. */
++#include <dirent.h>
++#include <stdio.h>
++#include <unistd.h>
++
++#define PH_ARM 1u     /* has an ARM slice of the wanted file type */
++#define PH_X86 2u     /* has an x86_64 slice */
++#define PH_STUB 4u    /* that slice is a hao front end */
++#define PH_FAT 8u
++
++static unsigned ph_slices(int fd, uint64_t size, uint32_t filetype)
++{
++    uint8_t h[1024];
++    ssize_t n = pread(fd, h, sizeof h, 0);
++    uint32_t magic = 0;
++    if (n < (ssize_t)sizeof(struct mach_header_64)) return 0;
++    memcpy(&magic, h, 4);
++    if (magic == MH_MAGIC_64) {
++        const struct mach_header_64 *mh = (const void *)h;
++        if (mh->cputype == CPU_TYPE_X86_64) return PH_X86 | (reexec_slice(fd, 0, size) ? PH_STUB : 0);
++        return mh->cputype == CPU_TYPE_ARM64 && mh->filetype == filetype ? PH_ARM : 0;
++    }
++    if (magic != FAT_CIGAM && magic != FAT_CIGAM_64) return 0;
++    bool wide = magic == FAT_CIGAM_64;
++    uint32_t na = OSSwapBigToHostInt32(((const struct fat_header *)(const void *)h)->nfat_arch);
++    size_t esz = wide ? sizeof(struct fat_arch_64) : sizeof(struct fat_arch);
++    if (!na || na > ((size_t)n - sizeof(struct fat_header)) / esz) return 0;
++    unsigned r = PH_FAT;
++    for (uint32_t k = 0; k < na; k++) {
++        const uint8_t *a = h + sizeof(struct fat_header) + k * esz;
++        uint32_t cpu;
++        uint64_t off;
++        if (wide) {
++            struct fat_arch_64 x;
++            memcpy(&x, a, sizeof x);
++            cpu = OSSwapBigToHostInt32((uint32_t)x.cputype); off = OSSwapBigToHostInt64(x.offset);
++        } else {
++            struct fat_arch x;
++            memcpy(&x, a, sizeof x);
++            cpu = OSSwapBigToHostInt32((uint32_t)x.cputype); off = OSSwapBigToHostInt32(x.offset);
++        }
++        if (cpu == CPU_TYPE_X86_64) r |= PH_X86 | (reexec_slice(fd, off, size) ? PH_STUB : 0);
++        else if (cpu == CPU_TYPE_ARM64) {
++            struct mach_header_64 mh;
++            if (in_file(off, sizeof mh, size) && pread(fd, &mh, sizeof mh, (off_t)off) == (ssize_t)sizeof mh &&
++                mh.magic == MH_MAGIC_64 && mh.cputype == CPU_TYPE_ARM64 && mh.filetype == filetype) r |= PH_ARM;
++        }
++    }
++    return r;
++}
++
++/* ARG is a bundle directory with a loadable bundle for ARM only. */
++static bool ph_arm_plugin(const char *arg)
++{
++    char dir[PATH_MAX];
++    struct stat st;
++    if (arg[0] != '/' || stat(arg, &st) || !S_ISDIR(st.st_mode) ||
++        snprintf(dir, sizeof dir, "%s/Contents/MacOS", arg) >= (int)sizeof dir) return false;
++    DIR *d = opendir(dir);
++    if (!d) return false;
++    bool arm = false, intel = false;
++    struct dirent *e;
++    for (int left = 64; !intel && left && (e = readdir(d)); left--) {
++        if (e->d_name[0] == '.') continue;
++        int fd = openat(dirfd(d), e->d_name, O_RDONLY | O_CLOEXEC | O_NONBLOCK);
++        if (fd < 0) continue;
++        if (!fstat(fd, &st) && S_ISREG(st.st_mode)) {
++            unsigned s = ph_slices(fd, (uint64_t)st.st_size, MH_BUNDLE);
++            if (s & PH_X86) intel = true;
++            else if (s & PH_ARM) arm = true;
++        }
++        close(fd);
++    }
++    closedir(d);
++    return arm && !intel;
++}
++
++/* PATH is a universal program the kernel would start natively; REAL gets its file's path. */
++static bool ph_universal(const char *path, char real[PATH_MAX])
++{
++    int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK);
++    if (fd < 0) return false;
++    struct stat st;
++    bool ok = !fstat(fd, &st) && S_ISREG(st.st_mode) && !(st.st_mode & (S_ISUID | S_ISGID)) &&
++              !(st.st_flags & SF_RESTRICTED) &&
++              ph_slices(fd, (uint64_t)st.st_size, MH_EXECUTE) == (PH_FAT | PH_ARM | PH_X86) &&
++              fcntl(fd, F_GETPATH, real) == 0 && real[0] == '/';
++    close(fd);
++    return ok;
++}
++
++static bool ph_no_arch(const posix_spawnattr_t *attr)
++{
++    cpu_type_t t[4] = {0};
++    cpu_subtype_t s[4] = {0};
++    size_t n = 0;
++    if (!attr || !*attr) return true;
++    if (posix_spawnattr_getarchpref_np(attr, 4, t, s, &n)) return false;
++    return !n || !t[0] || t[0] == CPU_TYPE_ANY;
++}
++
++/* The argument list that starts PATH's ARM slice through SELF (this hao), or NULL to pass the spawn on as
++ * given. The caller frees it. REAL gets the program's file for the environment's carriers. errno is kept. */
++static char **ph_argv(const char *path, const posix_spawnattr_t *attr, char *const *argv, char self[PATH_MAX], char real[PATH_MAX])
++{
++    int e = errno;
++    char **v = NULL;
++    unsigned long marker = 0;
++    uint32_t cap = PATH_MAX;
++    size_t n = 0;
++    bool plugin = false;
++    if (path && argv && argv[0] && argv[1] && getsectiondata(main_header(), "__TEXT", "__hao_cli", &marker)) {
++        for (n = 1; argv[n]; n++)
++            if (!plugin && argv[n][0] == '/') plugin = ph_arm_plugin(argv[n]);
++        if (plugin && ph_no_arch(attr) && ph_universal(path, real) && !_NSGetExecutablePath(self, &cap) && self[0] == '/' &&
++            (v = calloc(n + 3, sizeof *v))) {
++            v[0] = self;
++            v[1] = "--";
++            v[2] = real;
++            for (size_t k = 1; k < n; k++) v[k + 2] = argv[k];
++        }
++    }
++    errno = e;
++    return v;
++}
+diff --git a/src/process_identity.c b/src/process_identity.c
+index 754739b..59a382f 100644
+--- a/src/process_identity.c
++++ b/src/process_identity.c
+@@ -891,6 +891,7 @@ char **hao_identity_exec_env(const char *path, char *const *envp, size_t *len)
+  * hands the carried entries back to the guest's environment as text, bound
+  * to the same routed file as HAO_ROUTED_ARGV0. Nothing loads from them. */
+ #define ROUTED_DYLD "HAO_ROUTED_DYLD_"
++static char **routed_env(const char *canonical, char *const *argv, char *const *envp, size_t *len);
+ char **hao_identity_exec_env2(const char *path, char *const *argv, char *const *envp, size_t *len)
+ {
+     int saved = errno;
+@@ -899,6 +900,14 @@ char **hao_identity_exec_env2(const char *path, char *const *argv, char *const *
+         errno = saved;
+         return hao_identity_exec_env(path, envp, len);
+     }
++    char **v = routed_env(canonical, argv, envp, len);
++    if (v != MAP_FAILED) errno = saved;
++    return v;
++}
++
++/* ENVP with the carriers for the file CANONICAL started through hao as ARGV[0]. */
++static char **routed_env(const char *canonical, char *const *argv, char *const *envp, size_t *len)
++{
+     size_t n = 0, nd = 0, dbytes = 0;
+     for (; envp && envp[n]; n++)
+         if (!strncmp(envp[n], "DYLD_", 5) && strchr(envp[n], '=')) {
+@@ -941,10 +950,11 @@ char **hao_identity_exec_env2(const char *path, char *const *argv, char *const *
+     memcpy(p, argv[0], alen + 1);
+     v[used] = NULL;
+     *len = bytes;
+-    errno = saved;
+     return v;
+ }
+ 
++#include "plugin_host.inc"   /* GG-CORE-PLUGIN-HOST-ARM */
++
+ static void exec_env_done(char **v, size_t len)
+ {
+     if (!v) return;
+@@ -979,10 +989,16 @@ static int hao_posix_spawn(pid_t *pid, const char *path, const posix_spawn_file_
+ {
+     int saved = errno;
+     size_t len = 0;
+-    char **v = hao_identity_exec_env2(path, argv, envp, &len);
+-    if (v == MAP_FAILED) { int e = errno; errno = saved; return e; }
+-    int r = posix_spawn(pid, path, fa, attr, argv, v ? v : envp);
++    char self[PATH_MAX], real[PATH_MAX], **host = ph_argv(path, attr, argv, self, real);
++    char **v = host ? routed_env(real, argv, envp, &len) : hao_identity_exec_env2(path, argv, envp, &len);
++    if (v == MAP_FAILED) { int e = errno; free(host); errno = saved; return e; }
++    int r = posix_spawn(pid, host ? self : path, fa, attr, host ? host : argv, v ? v : envp);
+     exec_env_done(v, len);
++    if (host) {
++        os_log(OS_LOG_DEFAULT, "GG-CORE-PLUGIN-HOST-ARM: %{public}s started for ARM, its plug-in has only ARM code", real);
++        errno = saved;
++        free(host);
++    }
+     return r;
+ }
+ 
+diff --git a/tests/host/plugin_host.c b/tests/host/plugin_host.c
+new file mode 100644
+index 0000000..f0f1706
+--- /dev/null
++++ b/tests/host/plugin_host.c
+@@ -0,0 +1,55 @@
++#define _GNU_SOURCE
++#include <stdint.h>
++#include <stdbool.h>
++#include <stddef.h>
++#include <string.h>
++#include <stdlib.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <sys/stat.h>
++#include <arpa/inet.h>
++#include <endian.h>
++typedef int cpu_type_t; typedef int cpu_subtype_t; typedef void *posix_spawnattr_t;
++#define CPU_TYPE_X86_64 0x01000007
++#define CPU_TYPE_ARM64 0x0100000c
++#define CPU_TYPE_ANY -1
++#define MH_MAGIC_64 0xfeedfacfu
++#define FAT_CIGAM 0xbebafecau
++#define FAT_CIGAM_64 0xbfbafecau
++#define MH_EXECUTE 2
++#define MH_BUNDLE 8
++struct mach_header_64 {uint32_t magic;int cputype,cpusubtype;uint32_t filetype,ncmds,sizeofcmds,flags,reserved;};
++struct fat_header {uint32_t magic,nfat_arch;}; struct fat_arch {int cputype,cpusubtype;uint32_t offset,size,align;};
++struct fat_arch_64 {int cputype,cpusubtype;uint64_t offset,size;uint32_t align,reserved;};
++#define OSSwapBigToHostInt32 ntohl
++#define OSSwapBigToHostInt64 be64toh
++static bool in_file(uint64_t o,uint64_t n,uint64_t s){return o<=s&&n<=s-o;}
++static bool stub; static bool reexec_slice(int fd,uint64_t o,uint64_t s){return stub;}
++#define SF_RESTRICTED 0x80000
++static int restr; 
++#define st_flags st_nlink*0+restr
++#undef F_GETPATH
++#define F_GETPATH 9999
++static const char *cur; static int gp(char*r){strcpy(r,cur);return 0;}
++#define fcntl(fd,c,r) gp(r)
++#define open(p,f) (cur=p,(open)(p,f))
++static cpu_type_t pref; static int posix_spawnattr_getarchpref_np(const posix_spawnattr_t*a,size_t n,cpu_type_t*t,cpu_subtype_t*s,size_t*o){t[0]=pref;*o=pref?1:0;return 0;}
++static int cli=1; static const void*main_header(void){return 0;} static void*getsectiondata(const void*a,const char*b,const char*c,unsigned long*n){return cli?(void*)1:0;}
++static int _NSGetExecutablePath(char*b,uint32_t*n){strcpy(b,"/usr/libexec/hao");return 0;}
++#include "../../src/plugin_host.inc"
++#include <assert.h>
++static void mh(FILE*f,int c,int t){struct mach_header_64 h={MH_MAGIC_64,c,0,t,0,0,0,0};fwrite(&h,sizeof h,1,f);}
++static void thin(const char*p,int c,int t){FILE*f=fopen(p,"w");mh(f,c,t);fclose(f);}
++static void fat(const char*p,int t,int n,int*c){FILE*f=fopen(p,"w");uint32_t x[2]={htonl(0xcafebabe),htonl(n)};fwrite(x,8,1,f);for(int i=0;i<n;i++){uint32_t a[5]={htonl(c[i]),0,htonl(4096+i*64),htonl(32),0};fwrite(a,20,1,f);}for(int i=0;i<n;i++){fseek(f,4096+i*64,0);mh(f,c[i],t);}fclose(f);}
++static int n; static void ck(const char*w,char*const*av,const char*p,bool want){char s[PATH_MAX],r[PATH_MAX];errno=77;posix_spawnattr_t a=(void*)1;char**v=ph_argv(p,&a,av,s,r);assert(errno==77);bool ok=!!v==want;if(v){int k=0;while(av[k])k++;ok=ok&&!strcmp(v[0],"/usr/libexec/hao")&&!strcmp(v[1],"--")&&!strcmp(v[2],p);for(int i=1;i<=k;i++)ok=ok&&v[i+2]==av[i];}free(v);n++;printf("%s %s\n",ok?"BUN":"RAU",w);if(!ok)exit(1);}
++int main(void){char d[]="/tmp/phXXXXXX";assert(mkdtemp(d));chdir(d);char P[8][300];int b2[2]={CPU_TYPE_X86_64,CPU_TYPE_ARM64},a1[1]={CPU_TYPE_ARM64};
++const char*nm[]={"arm","x86","uni","app","mix","empty"};for(int i=0;i<6;i++){char c[400];sprintf(c,"mkdir -p %s.xctest/Contents/MacOS",nm[i]);system(c);sprintf(P[i],"%s/%s.xctest",d,nm[i]);}
++thin("arm.xctest/Contents/MacOS/t",CPU_TYPE_ARM64,8);thin("x86.xctest/Contents/MacOS/t",CPU_TYPE_X86_64,8);fat("uni.xctest/Contents/MacOS/t",8,2,b2);thin("app.xctest/Contents/MacOS/t",CPU_TYPE_ARM64,2);thin("mix.xctest/Contents/MacOS/t",CPU_TYPE_ARM64,8);thin("mix.xctest/Contents/MacOS/u",CPU_TYPE_X86_64,8);
++fat("prog",2,2,b2);fat("armfat",2,1,a1);thin("intel",CPU_TYPE_X86_64,2);fat("lib",6,2,b2);FILE*f=fopen("sh","w");fputs("#!/bin/sh\necho 0123456789012345678901234567890123456789\n",f);fclose(f);
++char pr[300],af[300],in[300],lb[300],sh[300],none[300],fl[400];sprintf(pr,"%s/prog",d);sprintf(af,"%s/armfat",d);sprintf(in,"%s/intel",d);sprintf(lb,"%s/lib",d);sprintf(sh,"%s/sh",d);sprintf(none,"%s/x",d);sprintf(fl,"%s/Contents/MacOS/t",P[0]);
++char*A[]={"xctest","-XCTest","a/b",P[0],NULL};ck("pachet numai ARM, program universal",A,pr,true);
++ck("program numai ARM: drumul obisnuit",A,af,false);ck("program numai Intel",A,in,false);ck("fisier care nu e program",A,lb,false);ck("script",A,sh,false);ck("program lipsa",A,none,false);
++for(int i=1;i<6;i++){char*B[]={"xctest",P[i],NULL};ck(nm[i],B,pr,false);}
++char*C[]={"x","arm.xctest",NULL};ck("drum relativ",C,pr,false);char*F[]={"strip",fl,NULL};ck("fisier, nu pachet",F,pr,false);char*Z[]={"x",NULL};ck("fara argumente",Z,pr,false);char*M[]={"x",P[1],P[0],NULL};ck("doua pachete, unul numai ARM",M,pr,true);
++pref=CPU_TYPE_X86_64;ck("arhitectura ceruta",A,pr,false);pref=CPU_TYPE_ANY;ck("orice arhitectura",A,pr,true);pref=0;stub=1;ck("felie hao",A,pr,false);stub=0;restr=SF_RESTRICTED;ck("fisier restrictionat",A,pr,false);restr=0;cli=0;ck("proces care nu e lansatorul",A,pr,false);cli=1;chmod("prog",04755);ck("setuid",A,pr,false);printf("%d/%d\n",n,n);char c[400];sprintf(c,"rm -r %s",d);return system(c);}

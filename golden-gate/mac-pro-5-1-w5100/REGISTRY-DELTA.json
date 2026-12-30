@@ -1,0 +1,134 @@
+{
+ "schema": 1,
+ "id": "GG-MACPRO51-REGISTRY-PUBLIC-R1",
+ "as_of": "2026-12-30",
+ "label": "MACPRO51",
+ "counts": "Active repairs only. Apple, OCLP and third-party components, caches, tests and the displaypolicyd workaround are not counted.",
+ "active": [
+  {
+   "id": "MP-1",
+   "active": true,
+   "title": "Monterey AMD driver answered on macOS 27",
+   "where": "HAO",
+   "source": "sources/02-metal-framebuffer.patch",
+   "confirmed": "2026-12-29",
+   "applies_to": "GCN 1-3 with the Monterey driver; Broadwell from the files only",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE"
+  },
+  {
+   "id": "MP-2",
+   "active": true,
+   "title": "Flicker: Apple's RenderBox library back, buffers and reads kept coherent",
+   "where": "HAO and System volume (an OCLP change undone)",
+   "source": "sources/02-metal-framebuffer.patch",
+   "confirmed": "2026-12-30",
+   "applies_to": "graphics cards with their own memory and an older driver",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE"
+  },
+  {
+   "id": "MP-3",
+   "active": true,
+   "title": "ASTC 8x8 textures decoded for Weather",
+   "where": "HAO",
+   "source": "sources/02-metal-framebuffer.patch",
+   "confirmed": "2026-12-30",
+   "applies_to": "cards without ASTC",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE"
+  },
+  {
+   "id": "MP-4",
+   "active": true,
+   "title": "Buffers of 32-bit devices stay below 4 GB",
+   "where": "EFI",
+   "source": "EFI/kernel-patches.plist 6",
+   "confirmed": "2026-12-30",
+   "applies_to": "computers without a running VT-d driver and with EHCI, UHCI, OHCI or FireWire",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE"
+  },
+  {
+   "id": "MP-5",
+   "active": true,
+   "title": "Bounce pages of 32-bit transfers from below 4 GB",
+   "where": "EFI",
+   "source": "EFI/kernel-patches.plist 7",
+   "confirmed": "2026-12-30",
+   "applies_to": "as MP-4; needs MP-4",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE"
+  },
+  {
+   "id": "MP-6",
+   "active": true,
+   "title": "Sandbox profiles adapted to the donor kext",
+   "where": "EFI",
+   "source": "sources/01-kernel-foundation-sandbox.patch",
+   "confirmed": "2026-12-30",
+   "applies_to": "Golden Gate with the Tahoe Sandbox kext",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE"
+  },
+  {
+   "id": "MP-7",
+   "active": true,
+   "title": "Rebuilt Cryptex with four edits found by code shape",
+   "where": "Cryptex",
+   "source": "sources/03-cryptex-cachefix-lifs.patch",
+   "confirmed": "2026-12-30",
+   "applies_to": "27.3 on Intel through HAO; the JavaScriptCore edit for processors without AVX",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE"
+  },
+  {
+   "id": "MP-8",
+   "active": true,
+   "title": "Messages, FaceTime, Xcode, Apple Watch",
+   "where": "HAO",
+   "source": "sources/04-hao-runtime.patch",
+   "confirmed": "2026-12-30",
+   "applies_to": "27.3 on Intel through HAO",
+   "evidence_status": "CONFIRMED_IN_REPORTED_SCOPE"
+  },
+  {
+   "id": "MP-9",
+   "active": true,
+   "title": "swift test: DYLD_* search and ARM-only test bundles",
+   "where": "HAO",
+   "source": "sources/05-routed-dyld-r3.patch, sources/06-plugin-host-arm-r1.patch",
+   "confirmed": null,
+   "applies_to": "27.3 on Intel through HAO",
+   "note": "Swift Testing passed after the first restart. XCTest and Testing passed together in an isolated run before the last installation. Joint post-restart verification remains open.",
+   "evidence_status": "PARTIAL"
+  }
+ ],
+ "workarounds": [
+  {
+   "id": "MP-W1",
+   "title": "displaypolicyd started again when it leaves",
+   "where": "Data volume",
+   "source": "scripts/image/local.hao.display-policy.plist",
+   "cause": "unknown",
+   "in_installer": false
+  }
+ ],
+ "open": [
+  {
+   "title": "Find My agent stopped at its memory limit"
+  },
+  {
+   "title": "amsengagementd crashed once in JavaScriptCore"
+  },
+  {
+   "title": "RadeonSensor.kext froze the Mac; kept off"
+  }
+ ],
+ "installed_count": 9,
+ "confirmed_in_scope": 8,
+ "partial": [
+  "MP-9"
+ ],
+ "excluded_from_installer": [
+  "MP-W1"
+ ],
+ "automatic_activation": false,
+ "deployable": false,
+ "platform": "MacPro5,1",
+ "build": "26C62",
+ "evidence": "EVIDENCE.json"
+}

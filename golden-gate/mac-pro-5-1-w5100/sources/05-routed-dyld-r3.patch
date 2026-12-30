@@ -1,0 +1,170 @@
+diff --git a/src/dyld_search.inc b/src/dyld_search.inc
+new file mode 100644
+index 0000000..3e109ab
+--- /dev/null
++++ b/src/dyld_search.inc
+@@ -0,0 +1,67 @@
++/*
++ * GG-CORE-ROUTED-DYLD r3: the guest's dependency search honours the DYLD_*
++ * search paths that r1/r2 carry across the exec of /usr/libexec/hao.
++ *
++ * r1 hands DYLD_* back to the guest as text and r2 decides when dyld would
++ * have kept them (gg_guest_dyld_env_allowed, main.c). dyld itself read its
++ * configuration before that, and hao's own search never looked at them, so a
++ * program whose libraries are found only through them did not load:
++ * `swift test` passes XCTest and Testing that way (SwiftPM TestingSupport.swift)
++ * and its test bundle failed with "required dependency closure refused".
++ *
++ * The rules are dyld's (ProcessConfig::PathOverrides::forEachPathVariant):
++ *   a framework name:  each DYLD_FRAMEWORK_PATH directory + Foo.framework/...
++ *   any other name:    each DYLD_LIBRARY_PATH directory + the leaf name
++ *   then the ordinary search, then the two DYLD_FALLBACK_* lists.
++ * Only values set here are used. main.c sets them only for entries that pass
++ * r2's test: a guest that calls setenv later changes nothing, as with dyld.
++ * They name where to look; what is found goes through the same signature and
++ * library validation as any other candidate. Without them nothing changes.
++ */
++enum { DS_FRAMEWORK, DS_LIBRARY, DS_FALLBACK_FRAMEWORK, DS_FALLBACK_LIBRARY, DS_N };
++static const char *const ds_names[DS_N] = {
++    "DYLD_FRAMEWORK_PATH", "DYLD_LIBRARY_PATH", "DYLD_FALLBACK_FRAMEWORK_PATH", "DYLD_FALLBACK_LIBRARY_PATH",
++};
++static char *ds_path[DS_N];   /* written before the first guest image loads */
++
++/* true: name is one of the four and its value is kept */
++bool hao_dyld_search_set(const char *name, const char *value)
++{
++    for (int k = 0; k < DS_N; k++) {
++        if (strcmp(name, ds_names[k])) continue;
++        if (!value || !*value || ds_path[k]) return false;
++        ds_path[k] = strdup(value);
++        return ds_path[k] != NULL;
++    }
++    return false;
++}
++
++/* The "Foo.framework/.../Foo" part of a path, or NULL (dyld getFrameworkPartialPath) */
++static const char *ds_framework_part(const char *path)
++{
++    const char *dot = NULL, *leaf = strrchr(path, '/');
++    for (const char *p = path; (p = strstr(p, ".framework/")); p++) dot = p;
++    if (!dot || !leaf) return NULL;
++    const char *start = dot;
++    while (start > path && start[-1] != '/') start--;
++    size_t len = (size_t)(dot - start);
++    return len && strlen(leaf + 1) == len && !strncmp(leaf + 1, start, len) ? start : NULL;
++}
++
++/* Call fn for each existing file one list gives for `name`; true when fn took one */
++static bool ds_each(const char *name, bool fallback, bool (*fn)(const char *, bool, void *), void *ctx)
++{
++    const char *part = ds_framework_part(name);
++    const char *list = ds_path[(part ? DS_FRAMEWORK : DS_LIBRARY) + (fallback ? DS_FALLBACK_FRAMEWORK : 0)];
++    if (!list) return false;
++    if (!part) part = strrchr(name, '/') ? strrchr(name, '/') + 1 : name;
++    while (*list) {
++        size_t n = strcspn(list, ":");
++        char buf[2048];
++        if (n && (size_t)snprintf(buf, sizeof buf, "%.*s/%s", (int)n, list, part) < sizeof buf &&
++            !(fallback && !strcmp(buf, name)) && access(buf, F_OK) == 0 && fn(buf, false, ctx)) return true;
++        list += n;
++        if (*list) list++;
++    }
++    return false;
++}
+diff --git a/src/main.c b/src/main.c
+index 03543d0..efbd081 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -983,8 +983,10 @@ static bool gg_guest_dyld_env_allowed(int fd)
+  * set-ID tier), each entry whose name the environment does not already hold
+  * is handed back as text for the guest's own getenv: a program that set
+  * DYLD_LIBRARY_PATH and re-executed itself (ld's libLTO relaunch) finds it,
+- * as it would natively. Nothing in hao loads from these variables, and
+- * native dyld read its configuration at launch. Returns how many it set. */
++ * as it would natively. r3: the search paths among them are also given to
++ * hao's own dependency search (dyld_search.inc); native dyld read its
++ * configuration at launch. Returns how many it set. */
++bool hao_dyld_search_set(const char *name, const char *value);   /* runtime.c, dyld_search.inc */
+ static size_t routed_dyld_restore(bool bind, int fd)
+ {
+     char **ev = *_NSGetEnviron();
+@@ -1005,7 +1007,7 @@ static size_t routed_dyld_restore(bool bind, int fd)
+         const char *eq = strchr(keep[k], '=');
+         char *name = strndup(keep[k], (size_t)(eq - keep[k]));
+         if (!name) continue;
+-        if (!getenv(name) && setenv(name, eq + 1, 0) == 0) set++;
++        if (!getenv(name) && setenv(name, eq + 1, 0) == 0) { set++; hao_dyld_search_set(name, eq + 1); }   /* r3 */
+         free(name);
+     }
+     return set;
+diff --git a/src/runtime.c b/src/runtime.c
+index eac1d63..73586bb 100644
+--- a/src/runtime.c
++++ b/src/runtime.c
+@@ -4621,7 +4621,8 @@ static int guest_dependency_tier(void)
+     return hao_env_restricted() || main_has_restrict() ? HAO_ENV_SETUGID : hao_env_tier();
+ }
+ 
+-static bool for_each_candidate(hao_image *loader, const char *name, cand_fn fn, void *ctx, const char **refused)
++#include "dyld_search.inc"   /* GG-CORE-ROUTED-DYLD r3 */
++static bool for_each_ordinary_candidate(hao_image *loader, const char *name, cand_fn fn, void *ctx, const char **refused)
+ {
+     char buf[2048];
+     int tier = guest_dependency_tier();
+@@ -4650,6 +4651,16 @@ static bool for_each_candidate(hao_image *loader, const char *name, cand_fn fn,
+     return fn(buf, name[0] == '/', ctx);
+ }
+ 
++/* dyld's order: the override lists, the ordinary search, the fallback lists */
++static bool for_each_candidate(hao_image *loader, const char *name, cand_fn fn, void *ctx, const char **refused)
++{
++    bool lists = guest_dependency_tier() != HAO_ENV_SETUGID;
++    *refused = NULL;
++    if (lists && ds_each(name, false, fn, ctx)) return true;
++    if (for_each_ordinary_candidate(loader, name, fn, ctx, refused)) return true;
++    return lists && ds_each(name, true, fn, ctx);
++}
++
+ static void *dep_handle(hao_image *img, int ord);
+ static bool native_sym(void *h, const char *name, bool flat, uint64_t *addr);
+ 
+diff --git a/tests/host/dyld_search.c b/tests/host/dyld_search.c
+new file mode 100644
+index 0000000..95d6c81
+--- /dev/null
++++ b/tests/host/dyld_search.c
+@@ -0,0 +1,34 @@
++#define _GNU_SOURCE
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include "../../src/dyld_search.inc"
++static int bad, n; static char got[4096];
++static bool take(const char *c, bool os, void *x) { (void)os; snprintf(got, sizeof got, "%s", c); return x == NULL; }
++static bool cnt(const char *c, bool os, void *x) { (void)c; (void)os; ++*(int *)x; return false; }
++static void ok(bool c, const char *w) { n++; if (!c) { bad++; printf("FAIL %s (%s)\n", w, got); } }
++static void sh(const char *c) { if (system(c)) exit(2); }
++int main(void) {
++    char d[] = "/tmp/ds.XXXXXX"; if (!mkdtemp(d) || chdir(d)) return 2;
++    sh("mkdir -p a b/XCTest.framework/Versions/A b/Testing.framework lib; touch b/XCTest.framework/Versions/A/XCTest b/Testing.framework/Testing lib/libX.dylib");
++    ok(!ds_each("@rpath/XCTest.framework/Versions/A/XCTest", false, take, NULL), "without the variables nothing changes");
++    char v[600]; snprintf(v, sizeof v, "%s/a::%s/b", d, d);
++    ok(hao_dyld_search_set("DYLD_FRAMEWORK_PATH", v), "set"); ok(!hao_dyld_search_set("DYLD_FRAMEWORK_PATH", "/evil"), "a second set is ignored");
++    ok(!hao_dyld_search_set("DYLD_INSERT_LIBRARIES", "/x"), "other DYLD_ names are not taken"); ok(!hao_dyld_search_set("DYLD_LIBRARY_PATH", ""), "empty");
++    ok(ds_each("@rpath/XCTest.framework/Versions/A/XCTest", false, take, NULL) && strstr(got, "/b/XCTest.framework/Versions/A/XCTest"), "XCTest");
++    ok(ds_each("@rpath/Testing.framework/Testing", false, take, NULL) && strstr(got, "/b/Testing.framework/Testing"), "Testing");
++    ok(!ds_each("@rpath/libX.dylib", false, take, NULL), "a dylib does not use the framework list");
++    snprintf(v, sizeof v, "%s/lib", d); ok(hao_dyld_search_set("DYLD_LIBRARY_PATH", v), "set lib");
++    ok(ds_each("@rpath/libX.dylib", false, take, NULL) && strstr(got, "/lib/libX.dylib"), "libX"); ok(ds_each("libX.dylib", false, take, NULL), "leaf only");
++    ok(!ds_each("/usr/lib/libmissing.dylib", false, take, NULL), "missing file: no candidate");
++    ok(!ds_each("@rpath/libX.dylib", true, take, NULL), "no fallback list"); ok(hao_dyld_search_set("DYLD_FALLBACK_LIBRARY_PATH", v), "set fallback");
++    ok(ds_each("/none/libX.dylib", true, take, NULL), "fallback"); char s[700]; snprintf(s, sizeof s, "%s/lib/libX.dylib", d); ok(!ds_each(s, true, take, NULL), "fallback skips the original path");
++    int c = 0; ok(!ds_each("libX.dylib", false, cnt, &c) && c == 1, "a refused candidate does not stop the search");
++    ok(!ds_framework_part("/p/foo.framework/bar") && !ds_framework_part("/p/foo.framework/Libraries/bar.dylib"), "not a framework");
++    ok(!strcmp(ds_framework_part("/p/foo.framework/Frameworks/bar.framework/bar"), "bar.framework/bar") && !strcmp(ds_framework_part("Foo.framework/Foo"), "Foo.framework/Foo"), "nested, relative");
++    char big[5000]; memset(big, 'x', sizeof big - 1); big[sizeof big - 1] = 0; ok(!ds_each(big, false, take, NULL), "too long");
++    chdir("/"); char r[64]; snprintf(r, sizeof r, "rm -r %s", d); sh(r);
++    printf("%d checks, %d failed\n", n, bad); return bad != 0;
++}

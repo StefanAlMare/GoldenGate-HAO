@@ -1,5 +1,11 @@
 # Golden Gate — technical documentation
 
+**29–30 December 2026 · Golden Gate 27.3 (26C62)**
+
+[Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.md) · [Installation](mac-pro-5-1-w5100/INSTALL.md) · [Repairs](mac-pro-5-1-w5100/REPAIRS.md) · [Build and limits](mac-pro-5-1-w5100/BUILD.md) · [Evidence](mac-pro-5-1-w5100/EVIDENCE.json)
+
+Second physical USB installation after the ASUS P8Z77-V and the first on a genuine Mac. Assisted installation on the 121 GB internal Apple SSD. The owner accepted the system on 30 December. Eight repairs confirmed within the tests performed and partial evidence for MP-9. Physical upgrade remains unqualified.
+
 **26–28 December 2026 · [First physical USB install on the ASUS P8Z77-V](ivy-bridge-rx580/README.md)**
 
 Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The installer used is private. Unattended installation, recovery and upgrades remain unqualified.

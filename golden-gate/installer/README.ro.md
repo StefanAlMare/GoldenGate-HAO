@@ -1,6 +1,6 @@
 # Installer universal Intel — direcția proiectului
 
-## 29 decembrie 2026 · Un singur stick USB pentru instalare și upgrade
+## 29–30 decembrie 2026 · Un singur stick USB pentru instalare și upgrade
 
 Golden Gate a început să dezvolte un singur instrument de instalare și upgrade pentru Mac-uri Intel și sisteme Hackintosh compatibile. Vom folosi același stick USB pentru ambele operații. Instrumentul va detecta configurația hardware reală și va selecta dinamic reparațiile necesare fiecărui calculator. Un motor comun va gestiona instalarea, actualizările Golden Gate, upgrade-urile macOS, repararea și recuperarea.
 
@@ -8,11 +8,13 @@ Vom extinde [catalogul hardware](../hardware-profiles/index/README.ro.md) pe mă
 
 **Demonstrat în mașina virtuală.** În [scenariile testate](../../README.ro.md#installer), am reinstalat aceeași versiune și am recuperat sistemul după o întrerupere.
 
-**Următoarea probă.** Vom testa trecerea de la macOS 27.3 la 27.3.1 și vom verifica păstrarea datelor utilizatorului și recuperarea sistemului. Nu am calificat fizic niciun calculator pentru 27.3.1 în această etapă.
+**Următoarea probă.** Suntem aproape de prima probă de upgrade de la 27.3 la 27.3.1 cu păstrarea datelor. Estimăm că o vom face la sfârșitul lui decembrie 2026 sau în primele zile din ianuarie 2027. Vom publica o versiune alfa când va fi pregătită.
 
-**Disponibilitate.** Dezvoltăm în privat instrumentul de instalare și upgrade. Vom publica o versiune alfa când va fi pregătită. Nu am anunțat o dată de lansare.
+Estimarea privește doar proba, care va include verificarea recuperării. Dezvoltarea continuă în privat. Versiunea alfa nu are o dată de lansare anunțată. Upgrade-ul fizic și versiunea 27.3.1 pe hardware real rămân necalificate.
 
-### Cele trei calculatoare pe care se bazează dezvoltarea comună
+> **Nu folosiți UPGRADE din 917 sau 918. Poate șterge datele utilizatorului.**
+
+### Cele patru calculatoare pe care se bazează dezvoltarea comună
 
 - [MacBookPro9,1 · S26](../build-e/s26-source/README.ro.md) — Proprietarul a acceptat 27.2.1 (26B131) pe SATA intern după migrarea de pe USB. Instalarea curată, actualizarea și revenirea fizică necesită probe separate.
 - [ASUS P5Q · Core 2](../core2/r11-source/STATUS.ro.md) — Pe 27.2.1 (26B131), ultima pornire confirmată a folosit R8 și harta USB anterioară. Am reinstalat R9. Verificarea pornirii rămâne în așteptare.
@@ -21,6 +23,12 @@ Vom extinde [catalogul hardware](../hardware-profiles/index/README.ro.md) pe mă
   Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. Instalatorul folosit este privat. Instalarea fără intervenții, recuperarea și upgrade-ul rămân necalificate.
 
   [Șase reparații](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
+
+- **29–30 decembrie 2026 · [Mac Pro 5,1 cu FirePro W5100](../mac-pro-5-1-w5100/README.ro.md)**
+
+  Al doilea calculator instalat fizic de pe USB și primul Mac original pe acest traseu. Instalarea 27.3 (26C62) pe SSD-ul Apple intern de 121 GB a necesitat intervenții în Recovery, prin Terminal, și EFI-ul proprietarului. Proprietarul a acceptat starea pentru utilizarea sa curentă. Din nouă intervenții instalate, opt sunt confirmate în limitele probelor. MP-9 rămâne parțial demonstrată.
+
+  [Procedura documentată](../mac-pro-5-1-w5100/INSTALL.ro.md) · [Reparații](../mac-pro-5-1-w5100/REPAIRS.ro.md) · [Compilare](../mac-pro-5-1-w5100/BUILD.ro.md) · [Dovezi](../mac-pro-5-1-w5100/EVIDENCE.json)
 
 ## Etapele instalatorului și limitele tehnice
 
@@ -47,7 +55,7 @@ Obiectivul este **un singur ciclu de instalare, actualizare și reparare bazat p
 |---|---|---|
 | Detectare hardware | Identifică instrucțiunile CPU, topologia GPU, stocarea, rețeaua și driverele; selectează intrările autorizate compatibile | Catalog și dovezi; calificare generală deschisă |
 | Rețete comune | Ordine deterministă a dependențelor și motor HAO reutilizabil, cu profiluri EFI autorizate separat | Reparații R4 delimitate fizic; inventarul nu este instalabil |
-| USB bootabil | Recuperare Intel independentă, asamblare directă offline pe disc sau grup de volume APFS | E2 și E3 documentează probe în VM. [O instalare fizică de pe USB](../ivy-bridge-rx580/README.ro.md) a ajuns la desktop cu intervenții manuale. Containerele partajate și publicarea unei versiuni generale rămân deschise. |
+| USB bootabil | Recuperare Intel independentă, asamblare directă offline pe disc sau grup de volume APFS | E2 și E3 documentează probe în VM. Două instalări fizice asistate de pe USB au ajuns la desktop pe [ASUS P8Z77-V](../ivy-bridge-rx580/README.ro.md) și [MacPro5,1](../mac-pro-5-1-w5100/INSTALL.ro.md). Containerele partajate și instalarea fără intervenții rămân necalificate. |
 | Coexistență Tahoe | Grup System/Data Golden Gate separat în containerul autorizat existent; protejează Tahoe și auxiliarele comune | Necalificată fizic |
 | Verificare și recuperare | Validare înaintea primei porniri normale; păstrează System/Data/Preboot recuperabile și recuperare independentă | Referințele R4 și recuperarea după întrerupere în VM acoperă scenarii precise. Recuperarea integrală rămâne necalificată. |
 | Actualizare HAO | Descoperă versiunile reale, reconciliază rețetele și dependențele; regenerează doar artefactele afectate | Actualizare runtime R3 delimitată; recuperare completă deschisă |

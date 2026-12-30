@@ -1,5 +1,11 @@
 # Golden Gate — build the sources, step by step
 
+**29–30 December 2026 · Golden Gate 27.3 (26C62)**
+
+[Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.md) · [Installation](mac-pro-5-1-w5100/INSTALL.md) · [Repairs](mac-pro-5-1-w5100/REPAIRS.md) · [Build and limits](mac-pro-5-1-w5100/BUILD.md) · [Evidence](mac-pro-5-1-w5100/EVIDENCE.json)
+
+Apply 01–03 to HAO and 04–06 to hao-runtime in order, without stacking the ASUS or E3 series. Source trees were verified. The full runtime was not rebuilt on a Mac from this export. The image and installer remain private.
+
 [Installer E2 · Virtual USB to desktop](installer/e2-source/STATUS.md) · [Build, test and recover](installer/e2-source/BUILD.md) · [Timeline](installer/CHRONOLOGY.md) · [Evidence](installer/e2-source/EVIDENCE.json)
 
 VM only. Separate OpenCore and a restart were required. Device cleanup failed two simulated safety checks.

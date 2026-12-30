@@ -1,5 +1,11 @@
 # Golden Gate — documentație tehnică
 
+**29–30 decembrie 2026 · Golden Gate 27.3 (26C62)**
+
+[Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.ro.md) · [Instalare](mac-pro-5-1-w5100/INSTALL.ro.md) · [Reparații](mac-pro-5-1-w5100/REPAIRS.ro.md) · [Compilare și limite](mac-pro-5-1-w5100/BUILD.ro.md) · [Dovezi](mac-pro-5-1-w5100/EVIDENCE.json)
+
+Al doilea calculator instalat fizic de pe USB, după ASUS P8Z77-V, și primul Mac original pe acest traseu. Instalare asistată pe SSD-ul Apple intern de 121 GB. Proprietarul a acceptat sistemul pe 30 decembrie. Opt intervenții confirmate în limitele probelor, MP-9 parțial demonstrată. Upgrade fizic necalificat.
+
 **26–28 decembrie 2026 · [Prima instalare fizică de pe USB pe ASUS P8Z77-V](ivy-bridge-rx580/README.ro.md)**
 
 Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. Instalatorul folosit este privat. Instalarea fără intervenții, recuperarea și upgrade-ul rămân necalificate.

@@ -38,6 +38,14 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 <!-- GG:LATEST:START -->
 ## Ultima realizare
 
+**29–30 decembrie 2026 · Golden Gate 27.3 (26C62)**
+
+[Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.ro.md) · [Instalare](mac-pro-5-1-w5100/INSTALL.ro.md) · [Reparații](mac-pro-5-1-w5100/REPAIRS.ro.md) · [Compilare și limite](mac-pro-5-1-w5100/BUILD.ro.md) · [Dovezi](mac-pro-5-1-w5100/EVIDENCE.json)
+
+Al doilea calculator instalat fizic de pe USB, după ASUS P8Z77-V, și primul Mac original pe acest traseu. Instalare asistată pe SSD-ul Apple intern de 121 GB. Proprietarul a acceptat sistemul pe 30 decembrie. Opt intervenții confirmate în limitele probelor, MP-9 parțial demonstrată. Upgrade fizic necalificat.
+
+### Etapa anterioară · S26
+
 [MacBookPro9,1 · S26 · investigație încheiată](build-e/s26-source/README.ro.md) · [Istoric complet](build-e/s26-source/HISTORY.ro.md) · [69 de patch-uri](build-e/s26-source/PATCHES.ro.md) · [Compilare și verificare](build-e/s26-source/BUILD.ro.md) · [Dovezi](build-e/s26-source/EVIDENCE.json)
 
 **21 decembrie 2026.** S26 pe SATA intern, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. Proprietarul a acceptat starea acestui Mac. Proba finală a trecut 41 de verificări. AMFI a rămas dezactivat.

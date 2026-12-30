@@ -1,0 +1,206 @@
+{
+ "schema": 1,
+ "id": "GG-MACPRO51-W5100-SOURCE-R1",
+ "as_of": "2026-12-30",
+ "label": "MACPRO51",
+ "deployable": false,
+ "system": {
+  "macos": "27.3",
+  "build": "26C62",
+  "darwin": "27.3.0",
+  "kernel_source": "xnu-13432.61.2~6",
+  "donor": "macOS Tahoe 26.7.5 (25G342)",
+  "oclp": "bc165017",
+  "installed": "2026-12-29T18:39:10Z",
+  "model": "MacPro5,1",
+  "cpu": "2 x Intel Xeon E5645 / Westmere, 2.40 GHz; no AVX, no AVX2, no F16C",
+  "ram": "16 GB",
+  "gpu": "FirePro W5100 4 GB",
+  "physical_pci": "1002:6649",
+  "presented_pci": "1002:665c",
+  "target": "121 GB internal Apple SSD",
+  "route": "Second assisted physical USB installation and first genuine Mac on this route. Recovery, Terminal, manual interventions and owner EFI."
+ },
+ "reconstruction": {
+  "hao": {
+   "base": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+   "patches": [
+    "sources/01-kernel-foundation-sandbox.patch",
+    "sources/02-metal-framebuffer.patch",
+    "sources/03-cryptex-cachefix-lifs.patch"
+   ],
+   "result_tree": "0e862d1c1af84e696a6f3f1c21237f137d74cf24"
+  },
+  "hao_runtime": {
+   "base": "d25585f7d4ad1215953fc0ee2fe9876c339e5944",
+   "patches": [
+    "sources/04-hao-runtime.patch",
+    "sources/05-routed-dyld-r3.patch",
+    "sources/06-plugin-host-arm-r1.patch"
+   ],
+   "trees_after_each": [
+    "c2da1b5a5f23a2a82ae748f0e825df0444455946",
+    "36823c762b047d7ed51534fe284f154637caa1d9",
+    "34c23f5b633ddc6cb07e53947a180619c9fd25f6"
+   ]
+  }
+ },
+ "patch_sha256": {
+  "sources/01-kernel-foundation-sandbox.patch": "102319b8aea89f48d72650e9c6518124c9a1d03f03f326f422de683ff62e45cc",
+  "sources/02-metal-framebuffer.patch": "c1c2b71e4914cccf3d0749aef3bad1537a7ad5c604c99d9e834c96ce1399c93d",
+  "sources/03-cryptex-cachefix-lifs.patch": "a1cbf8b5e07eb383f41453d74c92ebc37561b0d6bbf968633e61c2c0c2ab4c28",
+  "sources/04-hao-runtime.patch": "c1555bc3cf76037e5c6640df84ca552c39ec967b252e11ffae961ee938d4d135",
+  "sources/05-routed-dyld-r3.patch": "8ed269bfe68f8947992c2328dda065a93b3994055b55fdbd6d75b2da5132ea5d",
+  "sources/06-plugin-host-arm-r1.patch": "f53cec4afe0fe9266a26a4b8fc6a3952893aedf5e34f46b1bf5d32d01bab8c30"
+ },
+ "same_as_the_computer": {
+  "metal_framebuffer": "rebuilt from this export on Linux; byte for byte the installed file",
+  "kernel_foundation_cachefix_lifs_compat": "source folders identical to the private commit the installer was built from",
+  "hao_runtime": "Producer reports prior library rebuilds on the Mac before the repair. No full build from this export. The published tree additionally removes two internal comment references."
+ },
+ "tests_of_this_export": {
+  "host": "Linux",
+  "date": "2026-12-30",
+  "cachefix_go": "pass",
+  "olderdriver": "3 run, pass",
+  "dyld_search": "20 of 20",
+  "plugin_host": "21 of 21",
+  "sandbox_profile": "28 run, 5 skipped, pass, with a stand-in for xcrun",
+  "lifs_compat": "needs a Mac, not run here",
+  "runtime_built_on_mac_from_this_export": false,
+  "scope": "Producer report on the original export. See public_replay for independent checks."
+ },
+ "fixed_links": {
+  "26C62": "Runtime tables in 04, five kernel patch entries, IntelCommpage 0.1.0 and HaoExec 0.3.0 require build-specific validation or regeneration.",
+  "candidates": "Remaining mechanisms need hardware and ABI checks before reuse. No cross-version qualification."
+ },
+ "installed_sha256": {
+  "libmetal-framebuffer.dylib": "e4029058eebcf353d948740dd7ca213a5b4985964b0c28e58d44c10cb73efcdf",
+  "libhao.dylib": "5620b360998bc02340bc021db8a59a4920d7082b0b563d661a3b529039c72014",
+  "libhao_identity.dylib": "f6af45ef788b2466786e75dc83c3b6318ea34f70ed347b19e9fe4952d3083804"
+ },
+ "confirmed": [
+  {
+   "what": "accelerated desktop after the black screen",
+   "when": "2026-12-29 22:46",
+   "by": "owner, on the real computer"
+  },
+  {
+   "what": "115 driver fields compared, 0 different; 4096 values and 4096 pixels, 0 wrong",
+   "when": "2026-12-29 22:45",
+   "by": "report from the computer"
+  },
+  {
+   "what": "no flicker, normal speed",
+   "when": "2026-12-30, after 00:16",
+   "by": "owner, on the real computer"
+  },
+  {
+   "what": "Weather, Wi-Fi",
+   "when": "2026-12-30, after 01:11",
+   "by": "owner, on the real computer"
+  },
+  {
+   "what": "USB 2, USB 1.1, Bluetooth",
+   "when": "2026-12-30 03:53",
+   "by": "owner, on the real computer"
+  },
+  {
+   "what": "Messages, FaceTime, Phone; no camera or microphone",
+   "when": "2026-12-30, after 05:24",
+   "by": "owner, on the real computer"
+  },
+  {
+   "what": "Safari, Chrome, Firefox, NTFS and exFAT disks",
+   "when": "2026-12-30",
+   "by": "owner, on the real computer"
+  },
+  {
+   "what": "Apple TV with RadeonSensor.kext off",
+   "when": "2026-12-30, after 13:55",
+   "by": "owner, on the real computer"
+  },
+  {
+   "what": "no Sandbox refusal of the caches after moving them",
+   "when": "2026-12-30, after 15:20",
+   "by": "report from the computer"
+  },
+  {
+   "what": "C, C++, Objective-C, Swift, SwiftUI, Metal at run time, swift build, xcodebuild, signed app, kext bundle, MacPorts",
+   "when": "2026-12-30 16:30-17:01",
+   "by": "report from the computer"
+  },
+  {
+   "what": "AirDrop, Apple Watch unlock",
+   "when": "2026-12-30 17:12",
+   "by": "owner, on the real computer"
+  },
+  {
+   "what": "swift test, Testing half, in the installed system after a restart",
+   "when": "2026-12-30 18:37",
+   "by": "report from the computer"
+  },
+  {
+   "what": "Swift Testing and XCTest together, isolated run only before final installation",
+   "when": "2026-12-30 19:14",
+   "by": "report from the computer"
+  }
+ ],
+ "installed_not_confirmed": [
+  "XCTest and Swift Testing together after the final installation and restart.",
+  "Find My agent within its 15 MB memory limit"
+ ],
+ "not_tested": [
+  "another macOS version, upgrade",
+  "way back of the scripts, except Weather",
+  "Metal Toolchain of Xcode",
+  "camera and microphone",
+  "large 32-bit DMA transfers",
+  "Broadwell branch of the driver repair",
+  "another computer"
+ ],
+ "intake_source_review": {
+  "runtime_trees_before_comment_redaction": [
+   "33131eacbd771e9cb63a9b142c2d27a4e3d89ffc",
+   "f335803b05003e78f0c945c35e00ffdfc6556119",
+   "d964ceb1893d1ca6485ebccfa26635ed7247cf31"
+  ],
+  "patch_04_sha256_before": "5c17ae41313aa26346bf4ffab92bdc36550cd5a6bec0dfa41ba625bc7625f2ec",
+  "changes": "Only two comment lines in Makefile and src/varsniff.c differ in each reconstructed runtime tree. No functional changes."
+ },
+ "automatic_activation": false,
+ "owner_acceptance": "2026-12-30. Accepted for current personal use. Comparable to Tahoe in the owner’s assessment on this computer.",
+ "repairs": {
+  "installed": 9,
+  "confirmed_in_scope": [
+   "MP-1",
+   "MP-2",
+   "MP-3",
+   "MP-4",
+   "MP-5",
+   "MP-6",
+   "MP-7",
+   "MP-8"
+  ],
+  "partial": [
+   "MP-9"
+  ],
+  "separate_workaround": "MP-W1 excluded from installer"
+ },
+ "public_replay": {
+  "hao": "Verified source tree after patches 01–03",
+  "runtime": "Verified source trees after 04, 05 and 06. No full runtime build on Mac from the export.",
+  "host": "Darwin amd64, synthetic host checks only",
+  "go_vet_cachefix": "PASS",
+  "go_test_cachefix": {
+   "passed": 57,
+   "skipped": 4,
+   "real_caches": false
+  },
+  "olderdriver": "3 passed",
+  "sandbox_profile": "23 passed, one class skipped",
+  "dyld_search": "20 passed",
+  "plugin_host": "Darwin compatibility header for Linux endian.h. 20 passed. Final setuid fixture lacked the requested mode bit and the assertion failed. This case is unverified on this host.",
+  "new_device_or_vm_tests": false
+ }
+}

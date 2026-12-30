@@ -38,6 +38,14 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 <!-- GG:LATEST:START -->
 ## Latest achievement
 
+**29–30 December 2026 · Golden Gate 27.3 (26C62)**
+
+[Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.md) · [Installation](mac-pro-5-1-w5100/INSTALL.md) · [Repairs](mac-pro-5-1-w5100/REPAIRS.md) · [Build and limits](mac-pro-5-1-w5100/BUILD.md) · [Evidence](mac-pro-5-1-w5100/EVIDENCE.json)
+
+Second physical USB installation after the ASUS P8Z77-V and the first on a genuine Mac. Assisted installation on the 121 GB internal Apple SSD. The owner accepted the system on 30 December. Eight repairs confirmed within the tests performed and partial evidence for MP-9. Physical upgrade remains unqualified.
+
+### Previous milestone · S26
+
 [MacBookPro9,1 · S26 · investigation complete](build-e/s26-source/README.md) · [Full history](build-e/s26-source/HISTORY.md) · [69 patches](build-e/s26-source/PATCHES.md) · [Build and verify](build-e/s26-source/BUILD.md) · [Evidence](build-e/s26-source/EVIDENCE.json)
 
 **21 December 2026.** S26 on internal SATA, macOS Golden 27.2.1 (26B131), HAO L18, OCLP 3.0.0, PSP 2.0.9. The owner accepted this Mac. The final protocol recorded 41 passing checks. AMFI remained disabled.

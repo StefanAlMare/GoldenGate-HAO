@@ -1,6 +1,6 @@
 # Universal Intel installer — project direction
 
-## 29 December 2026 · One USB drive for installation and upgrades
+## 29–30 December 2026 · One USB drive for installation and upgrades
 
 Golden Gate has begun developing a single installer and upgrader for compatible Intel Macs and Hackintosh systems. One USB drive will serve both purposes. The tool will detect the actual hardware and dynamically select the repairs each computer needs. One engine will handle installation, Golden Gate updates, macOS upgrades, repair and recovery.
 
@@ -8,11 +8,13 @@ The [hardware catalog](../hardware-profiles/index/README.md) will grow as we doc
 
 **Demonstrated in a VM.** In the [scenarios tested](../../README.md#installer), we reinstalled the same version and recovered after an interruption.
 
-**Next test.** Upgrade macOS 27.3 to 27.3.1, verify that user data survives and check recovery. No physical system has been qualified for 27.3.1 in this work.
+**Next test.** We’re close to our first upgrade test from 27.3 to 27.3.1 while preserving user data. We expect to run it in late December 2026 or the first few days of January 2027. We’ll release a public alpha when it’s ready.
 
-**Availability.** The installer and upgrader are under private development. We will release a public alpha when it is ready. There is no announced release date.
+This estimate covers the test, including recovery checks. Development remains private. No alpha release date has been announced. Neither a physical upgrade nor 27.3.1 on real hardware has been qualified.
 
-### Three physical systems guiding development
+> **Do not use UPGRADE in 917 or 918. It can erase user data.**
+
+### Four physical systems guiding development
 
 - [MacBookPro9,1 · S26](../build-e/s26-source/README.md) — The owner accepted 27.2.1 (26B131) on internal SATA after migration from USB. A clean installation, an update and physical rollback still require separate tests.
 - [ASUS P5Q · Core 2](../core2/r11-source/STATUS.md) — On 27.2.1 (26B131), the last confirmed boot used R8 and the previous USB map. R9 was reinstalled. Boot verification is still pending.
@@ -21,6 +23,12 @@ The [hardware catalog](../hardware-profiles/index/README.md) will grow as we doc
   Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The installer used is private. Unattended installation, recovery and upgrades remain unqualified.
 
   [Six repairs](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
+
+- **29–30 December 2026 · [Mac Pro 5,1 with FirePro W5100](../mac-pro-5-1-w5100/README.md)**
+
+  The second physical USB installation and the first on a genuine Mac. Installing 27.3 (26C62) on the 121 GB internal Apple SSD required manual steps in Recovery using Terminal and the owner’s EFI. The owner accepted this configuration for everyday use. Eight of nine installed repairs are confirmed within the tests performed. MP-9 remains partially demonstrated.
+
+  [Recorded procedure](../mac-pro-5-1-w5100/INSTALL.md) · [Repairs](../mac-pro-5-1-w5100/REPAIRS.md) · [Build](../mac-pro-5-1-w5100/BUILD.md) · [Evidence](../mac-pro-5-1-w5100/EVIDENCE.json)
 
 ## Installer milestones and technical scope
 
@@ -47,7 +55,7 @@ The objective is a **single hardware-driven installer, update and repair lifecyc
 |---|---|---|
 | Hardware discovery | Detect actual CPU instructions, GPU topology, storage, network and driver requirements; choose compatible authorized inputs | Profile catalog and evidence; general qualification open |
 | Shared recipes | Deterministic dependency order and one reusable HAO engine, with separate owner-approved EFI profiles | R4 repairs physically scoped; integration inventory not deployable |
-| Bootable USB | Independent Intel recovery, offline direct assembly to disk or APFS volume group | E2 and E3 record VM tests. [One physical USB installation](../ivy-bridge-rx580/README.md) reached the desktop with manual work. Shared containers and a general release remain open. |
+| Bootable USB | Independent Intel recovery, offline direct assembly to disk or APFS volume group | E2 and E3 record VM tests. Two assisted physical USB installations reached the desktop on [ASUS P8Z77-V](../ivy-bridge-rx580/README.md) and [MacPro5,1](../mac-pro-5-1-w5100/INSTALL.md). Shared containers and unattended installation remain unqualified. |
 | Coexist with Tahoe | Create separate Golden Gate System/Data group inside an authorized existing container; preserve the Tahoe group and shared auxiliaries | Not physically qualified |
 | Verify and recover | Validate before first normal boot; retain recoverable System/Data/Preboot and independently usable recovery | R4 references and VM recovery after interruption cover specific scenarios. Full recovery remains unqualified. |
 | Update HAO | Discover actual versions, reconcile recipes and derived dependencies; regenerate only affected artifacts | Scoped R3 runtime update; complete recovery still open |

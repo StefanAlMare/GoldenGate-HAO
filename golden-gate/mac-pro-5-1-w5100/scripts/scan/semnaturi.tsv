@@ -1,0 +1,30 @@
+C	scan-01	Ecran negru: driverul plăcii cere un selector dispărut	(WindowServer|iconservicesagent)	_metal31001|unrecognized selector
+C	scan-02	Compilatorul grafic cade, pictograme lipsă	MTLCompilerService	.
+C	GG-ISS-022	Agentul pictogramelor cade	(ExcUserFault_)?iconservicesagent	.
+C	GG-ISS-025	Serverul de ferestre cade (cameră sau altă cauză)	WindowServer	.
+C	GG-ISS-017/024/079	Arhivă Metal precompilată respinsă	.*	MTLBinaryArchive|deserializeBinaryArchive
+C	GG-ISS-003	Centrul de control cade	ControlCenter	.
+C	GG-ISS-005/006/008	Vremea sau pictograma ei cade	Weather.*	.
+C	GG-ISS-051/053	Fundalul de birou cade	Wallpaper.*	.
+C	GG-ISS-013	Dock sau Finder cade	(Dock|Finder)	.
+C	GG-ISS-026/036/056	Partajare și AirDrop: sharingd cade	sharingd	.
+C	GG-ISS-027	Descărcări în fundal: nsurlsessiond cade	nsurlsessiond	.
+C	GG-ISS-028	Serviciul camerei cade	.*registerassistant.*	.
+C	GG-ISS-062	Rețea: symptomsd cade	symptomsd	.
+C	GG-ISS-046	Spotlight cade în buclă	(hybridsearchd|corespotlightd|managedcorespotlightd|mds.*)	.
+C	scan-15	Serviciu numai pentru Apple Silicon: modelmanagerd	modelmanagerd	.
+C	scan-16	Safari nu deschide pagini	(com.apple.WebKit.*|Safari.*|IDSBlastDoor.*)	.
+C	GG-ISS-063/071	Jurnalul: log sau logd_reporter cade	(log|logd_reporter)	.
+C	GG-ISS-066	Oprire de nucleu (panică)	(Kernel|panic).*	.
+L	GG-ISS-023	Erori de compilare Metal	log-metal.txt	Compiler failed to build
+L	scan-20	Format de textură respins	log-metal.txt	invalid pixelFormat
+L	scan-21	Safari: operation count mismatch	log-lipsuri.txt	operation count mismatch
+L	scan-22	Selector nerecunoscut, în jurnal	log-lipsuri.txt	unrecognized selector
+L	general	Simbol sau bibliotecă lipsă	log-lipsuri.txt	Symbol not found|Library not loaded
+L	GG-ISS-030	HAO: import nerezolvat	log-lipsuri.txt	unresolved import
+L	GG-ISS-067	HAO: cuvânt de plan în valori Swift	log-lipsuri.txt	GG_HAO_PLANWORD
+L	GG-ISS-084	Spotlight: excepții în serie	log-lipsuri.txt	CI exception
+L	scan-27	Aserție repetată în libhao	log-opriri.txt	assertion failed.*libhao
+L	GG-ISS-087	Servicii care nu pot porni	log-opriri.txt	Could not spawn
+L	GG-ISS-073	Cache HAO refuzat de sandbox	log-kernel.txt	deny.*\.aot
+L	GG-ISS-040	Kext refuzat	log-kernel.txt	kext load failed|unsupported arch

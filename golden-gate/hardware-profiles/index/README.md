@@ -6,7 +6,7 @@
 
 ## Read the inventory
 
-Start with [CATALOG.json](../CATALOG.json). Its seven profile files remain authoritative. Both consumers can follow the same `inventory` link to [index.json](index.json). Resolve profile paths from hardware-profiles and module names from this directory. Check each SHA-256 before use. Reject missing files, unfamiliar schemas and ambiguous identities.
+Start with [CATALOG.json](../CATALOG.json). Its nine profile files remain authoritative. The [MacPro5,1 with W5100](../apple/MacPro5,1-2xE5645-W5100.json) uses the existing model key and records its actual processors and graphics card in the profile. Both consumers can follow the same `inventory` link to [index.json](index.json). Resolve profile paths from hardware-profiles and module names from this directory. Check each SHA-256 before use. Reject missing files, unfamiliar schemas and ambiguous identities.
 
 - [apple.json](apple.json) takes 121 Intel keys from [HAO's historical 25G332 table](https://github.com/lythka/hao/blob/63b057bdd84307c0dba9582d0945977cafe4d1f2/release/host-tools/oclp-hardware/models.json) and joins the exact keys and 16 variants to OCLP at `bc165017`. Three VM entries are separate. The 137 Apple entries have 135 distinct board IDs. iMac4,2 and iMac5,2 share one, MacPro4,1 and MacPro5,1 another. iMac9,1 has four board variants. The fields describe upstream defaults. Check actual CPU, GPU, GMUX and radios separately.
 - For a genuine Mac, `apple_keys` needs the physical model and board ID together. An unknown pair returns no selection. Never substitute MacBookPro9,2. A Hackintosh needs the real board, CPU features, PCI subsystem and class, USB and display topology. Its spoofed SMBIOS cannot identify a Mac. Keep incomplete reports under `observations`.

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.hao.display-policy</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>
+# HAO: the display policy service can leave early in the boot, before the graphics card is ready, and nothing starts it again.
+# Bound by role: the service label and the class of the kernel policy node. Starts Apple's own service, changes nothing.
+S=com.apple.displaypolicyd; C=AppleGraphicsDevicePolicy
+say() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*"; }
+runs() { launchctl print system/$S 2&gt;/dev/null | grep -q '^[[:space:]]*pid = '; }
+node() { ioreg -r -d 1 -c $C 2&gt;/dev/null | grep -q "$C"; }
+board() { ioreg -r -d 1 -c IOPlatformExpertDevice 2&gt;/dev/null | grep -c '"board-id"'; }
+if runs; then r=running; else r=stopped; fi
+say "boot check: service $r, board-id entries $(board)"
+launchctl print system/$S &gt;/dev/null 2&gt;&amp;1 || { say "REPORT: service $S does not exist in this macOS"; exit 0; }
+i=0
+until node; do
+  i=$((i+1)); [ $i -le 90 ] || { say "no $C node: nothing to do"; exit 0; }
+  sleep 2
+done
+n=0
+while :; do
+  if runs; then sleep 3; if runs; then say "OK: service running, started here $n times"; exit 0; fi; fi
+  [ $n -lt 5 ] || { say "REPORT: service does not stay running"; exit 0; }
+  n=$((n+1)); say "service stopped, board-id entries $(board): start $n"
+  launchctl kickstart system/$S; sleep 2
+done
+		</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>/var/log/local.hao.display-policy.log</string>
+	<key>StandardErrorPath</key>
+	<string>/var/log/local.hao.display-policy.log</string>
+</dict>
+</plist>

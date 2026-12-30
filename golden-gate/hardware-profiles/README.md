@@ -56,6 +56,14 @@ Author reports physical USB boot, live desktop at 2560×1440, and 9/9 discrete-G
 [Test evidence](https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/docs/GOLDENGATE-RD.md) · [License](https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/LICENSE.txt).
 Repository LICENSE.txt contains Dortania four-clause BSD terms. Separate rights on new work and proprietary dependencies require review.
 
+### MacPro5,1 · 2 × Xeon E5645 · FirePro W5100
+
+[Mac Pro 5,1 · FirePro W5100](../mac-pro-5-1-w5100/README.md) · [Installation](../mac-pro-5-1-w5100/INSTALL.md) · [Repairs](../mac-pro-5-1-w5100/REPAIRS.md) · [Build and limits](../mac-pro-5-1-w5100/BUILD.md) · [Evidence](../mac-pro-5-1-w5100/EVIDENCE.json)
+
+**[Physical profile](apple/MacPro5,1-2xE5645-W5100.json) · 26C62.** Westmere at 2.40 GHz without AVX, 16 GB. The 4 GB FirePro W5100 has physical ID `1002:6649`. OpenCore presents `1002:665c`. This observed configuration supplements the historical MacPro5,1 entry. Automatic activation stays off.
+
+Second physical USB installation after the ASUS P8Z77-V and the first on a genuine Mac. Assisted installation on the 121 GB internal Apple SSD. The owner accepted the system on 30 December. Eight repairs confirmed within the tests performed and partial evidence for MP-9. Physical upgrade remains unqualified.
+
 ## Hackintosh
 
 ### [ASUS P8Z77-V / Core i7-3770K / RX 580 8 GB](../ivy-bridge-rx580/README.md)

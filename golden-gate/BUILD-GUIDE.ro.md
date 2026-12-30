@@ -1,5 +1,11 @@
 # Golden Gate — cum construiești sursele, pas cu pas
 
+**29–30 decembrie 2026 · Golden Gate 27.3 (26C62)**
+
+[Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.ro.md) · [Instalare](mac-pro-5-1-w5100/INSTALL.ro.md) · [Reparații](mac-pro-5-1-w5100/REPAIRS.ro.md) · [Compilare și limite](mac-pro-5-1-w5100/BUILD.ro.md) · [Dovezi](mac-pro-5-1-w5100/EVIDENCE.json)
+
+Aplicați 01–03 peste HAO și 04–06 peste hao-runtime în ordinea indicată, fără suprapunerea seriei ASUS sau E3. Arborii sursă au fost verificați. Runtime-ul complet nu a fost recompilat pe Mac din export. Imaginea și instalatorul rămân private.
+
 [Installer E2 · De la USB virtual la desktop](installer/e2-source/STATUS.ro.md) · [Compilare, testare și revenire](installer/e2-source/BUILD.ro.md) · [Cronologie](installer/CHRONOLOGY.ro.md) · [Dovezi](installer/e2-source/EVIDENCE.json)
 
 Exclusiv VM. Au fost necesare OpenCore separat și o repornire. Eliberarea dispozitivelor a eșuat la două verificări simulate de siguranță.

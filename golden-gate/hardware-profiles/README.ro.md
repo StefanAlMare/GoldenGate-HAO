@@ -56,6 +56,14 @@ Autorul raportează boot fizic USB, desktop la 2560×1440 și 9/9 probe pixel pe
 [Sursa testelor](https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/docs/GOLDENGATE-RD.md) · [Licență](https://github.com/cook0001/OpenCore-Patcher-GoldenGate/blob/6cecdac4630d0c04eeef5634b96aa06f010c6358/LICENSE.txt).
 LICENSE.txt conține termenii BSD cu patru clauze Dortania. Drepturile muncii noi și ale dependențelor proprietare necesită audit.
 
+### MacPro5,1 · 2 × Xeon E5645 · FirePro W5100
+
+[Mac Pro 5,1 · FirePro W5100](../mac-pro-5-1-w5100/README.ro.md) · [Instalare](../mac-pro-5-1-w5100/INSTALL.ro.md) · [Reparații](../mac-pro-5-1-w5100/REPAIRS.ro.md) · [Compilare și limite](../mac-pro-5-1-w5100/BUILD.ro.md) · [Dovezi](../mac-pro-5-1-w5100/EVIDENCE.json)
+
+**[Profil fizic](apple/MacPro5,1-2xE5645-W5100.json) · 26C62.** Westmere la 2,40 GHz, fără AVX, 16 GB. FirePro W5100 4 GB are ID-ul real `1002:6649`. OpenCore prezintă `1002:665c`. Configurația observată completează modelul istoric MacPro5,1. Activarea automată rămâne oprită.
+
+Al doilea calculator instalat fizic de pe USB, după ASUS P8Z77-V, și primul Mac original pe acest traseu. Instalare asistată pe SSD-ul Apple intern de 121 GB. Proprietarul a acceptat sistemul pe 30 decembrie. Opt intervenții confirmate în limitele probelor, MP-9 parțial demonstrată. Upgrade fizic necalificat.
+
 ## Hackintosh
 
 ### [ASUS P8Z77-V / Core i7-3770K / RX 580 8 GB](../ivy-bridge-rx580/README.ro.md)
