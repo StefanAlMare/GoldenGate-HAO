@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "aca79cf79c170a9b9284baa49817b7714338fec3",
+  "observed_default_head_at_preparation": "06f03496a142f587d71c979df96408c157c549f9",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -12,7 +12,7 @@
   "direct_work_role": "CURRENT_GOLDEN",
   "sole_technical_publisher": "CURRENT_GOLDEN",
   "chief_auditor": "CHIEF_ARCHITECT",
-  "inflight_publication_id": "GG-PUBLICATION-CONSOLIDATED-20261215-R1",
+  "inflight_publication_id": "GG-CURRENT-GOLDEN-MACPRO51-FINAL-R1",
   "publications": [
     {
       "id": "GG-MBP91-R8-S8",
@@ -922,6 +922,40 @@
         "hold": "No retention changes. Originals and recovery remain on hold until explicit release.",
         "delete_candidates": []
       },
+      "source_closure": "PARTIAL"
+    },
+    {
+      "id": "GG-CURRENT-GOLDEN-MACPRO51-FINAL-R1",
+      "base_commit": "70c150f782d7376064d72ed3aa3a62ac2faec425",
+      "base_tree": "37a6494bf84f19de8a5db55c957b43645f0671ff",
+      "publisher": "CURRENT_GOLDEN",
+      "designated_sender": "CHIEF_ARCHITECT/INSTALLER_MBP91",
+      "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+      "candidate_commit": "06f03496a142f587d71c979df96408c157c549f9",
+      "candidate_tree": "d3d8917cd9746d5e130367799085e4bba9b960ee",
+      "references": [
+        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-MACPRO51-FINAL-R1.json",
+        "golden-gate/mac-pro-5-1-w5100/README.md",
+        "golden-gate/mac-pro-5-1-w5100/README.ro.md",
+        "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
+        "golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json",
+        "golden-gate/hardware-profiles/apple/MacPro5,1-2xE5645-W5100.json"
+      ],
+      "independent_audit": {
+        "reviewer": "CHIEF_ARCHITECT",
+        "status": "PENDING"
+      },
+      "visual_publication": {
+        "publisher": "CHIEF_ARCHITECT",
+        "status": "PENDING"
+      },
+      "incremental_retention": {
+        "active": "Updated evidence, registers, profile, index, technical documentation and manifest. Unchanged sources remain at the parent checkpoint and the new technical commit.",
+        "archive": "Prior revisions preserved in Git history.",
+        "hold": "No retention changes. Originals and recovery remain on hold until explicit release.",
+        "delete_candidates": []
+      },
+      "parent_checkpoint": "GG-CURRENT-GOLDEN-MACPRO51-20261230-R1",
       "source_closure": "PARTIAL"
     }
   ],
