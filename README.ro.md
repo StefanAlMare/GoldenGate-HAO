@@ -4,7 +4,7 @@
 
 **macOS 27 pe calculatoare Intel** · Proiect independent bazat pe [HAO, creat de lythka](https://github.com/lythka/hao) · **[English](README.md)**
 
-[Instalator USB](#installer) · [MacBook Pro 15″](#mbp) · [Mac Pro 5,1](#mp51) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Contribuitori](#contributors) · [Drepturi de utilizare](#usage)
+[Instalator USB](#installer) · [MacBook Pro 15″](#mbp) · [Mac Pro 5,1](#mp51) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Istoric](#user-content-history) · [Contribuitori](#contributors) · [Drepturi de utilizare](#usage)
 
 </div>
 
@@ -20,11 +20,11 @@
 
 🟡 **Instalare și upgrade de pe același stick.** Construim un singur instrument care alege reparațiile după componentele calculatorului. Includem în catalog și configurații raportate de comunitate, fără a garanta compatibilitatea. Într-o mașină virtuală am testat reinstalarea peste aceeași versiune și revenirea după întrerupere.
 
-🟡 **Upgrade de pe USB.** Suntem aproape de prima probă de upgrade de la 27.3 la 27.3.1 cu păstrarea datelor. Estimăm că o vom face la sfârșitul lui decembrie 2026 sau în primele zile din ianuarie 2027. Vom publica o versiune alfa când va fi pregătită.
+🟡 **Upgrade de pe USB.** Pregătim prima probă de upgrade de la 27.3 la 27.3.1 pe un calculator real, cu păstrarea datelor. Estimăm că o vom face la sfârșitul lui decembrie 2026 sau în primele zile din ianuarie 2027. Vom publica o versiune alfa când va fi pregătită.
 
-> **Nu folosiți instalatorul pe un disc real.** Versiunea testată este privată. Instalarea fără intervenții, alegerea discului de pornire și recuperarea sistemului rămân de verificat.
+> **Nu folosiți instalatorul pe un disc real.** Versiunea testată este privată. **Opțiunea UPGRADE din versiunile 917 și 918 poate șterge datele utilizatorului.** Instalarea fără intervenții, alegerea discului de pornire și recuperarea completă pe hardware real rămân de verificat.
 
-[Fotografiile instalării](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-01) · [Ce am testat](golden-gate/installer/README.ro.md) · [Istoricul instalatorului](golden-gate/installer/CHRONOLOGY.ro.md)
+[Instalarea pe ASUS P8Z77-V](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-01) · [Instalarea pe Mac Pro](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) · [Ce am testat](golden-gate/installer/README.ro.md) · [Cronologie](golden-gate/installer/CHRONOLOGY.ro.md) · [Fișele 001–024](#user-content-history-usb)
 
 <a name="development"></a>
 
@@ -49,9 +49,9 @@
 
 🟢 **Mac de referință.** Toate cele 41 de verificări finale din S26 au trecut. Am confirmat grafica Metal, Wi-Fi, Xcode, transferurile AirDrop în ambele sensuri și apelurile video FaceTime.
 
-<a name="mbp-next"></a>AMFI a rămas dezactivat în teste. Instalarea de pe USB și upgrade-ul pe acest Mac rămân de verificat.
+<a name="mbp-next"></a>În teste, AMFI și Authenticated Root au fost dezactivate, iar protecția SIP a fost redusă. Instalarea de pe USB și upgrade-ul pe acest Mac rămân de verificat.
 
-[11 capturi din noiembrie](golden-gate/GALLERY.ro.md) · [Dovezile S26](golden-gate/build-e/s26-source/EVIDENCE.json) · [Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Rezultate S26](golden-gate/build-e/s26-source/README.ro.md) · [Istoric](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Intervenții](golden-gate/build-e/s26-source/PATCHES.ro.md) · [Compilare](golden-gate/build-e/s26-source/BUILD.ro.md)
+[11 capturi din noiembrie](golden-gate/GALLERY.ro.md) · [Dovezile S26](golden-gate/build-e/s26-source/EVIDENCE.json) · [Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Rezultate S26](golden-gate/build-e/s26-source/README.ro.md) · [Istoric](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Intervenții](golden-gate/build-e/s26-source/PATCHES.ro.md) · [Compilare](golden-gate/build-e/s26-source/BUILD.ro.md) · [Fișele 01–69](#user-content-history-mbp)
 
 <a name="mp51"></a>
 
@@ -66,13 +66,13 @@
 </table>
 
 **Apple** · 2 × Xeon E5645 la 2,40 GHz · 16 GB · FirePro W5100 4 GB · SSD Apple de 121 GB<br/>
-**macOS 27.3 (26C62)** · OpenCore · HAO · OCLP
+**macOS 27.3 (26C62)** · OpenCore · HAO · OCLP 3.0.0 · [PSP 2.0.12 cerut de OCLP](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/bc1650174849c0ff09a462b8bf1e997524d27d13/opencore_legacy_patcher/constants.py)
 
 🟢 **Confirmat în utilizarea zilnică.** Proprietarul apreciază că acest Mac funcționează la fel de bine ca în Tahoe. Am confirmat grafica Metal fără pâlpâire, Vremea, USB, Wi-Fi, Bluetooth, Mesaje, FaceTime audio, AirDrop și deblocarea cu Apple Watch.
 
 După repornire, am rulat `swift test` pe sistemul instalat. Ambele teste au trecut, unul cu XCTest și unul cu Swift Testing. Find My se mai oprește. Camera, microfonul și upgrade-ul nu au fost testate.
 
-[5 capturi de ecran](golden-gate/images/macpro51/README.ro.md) · [Hardware și rezultate](golden-gate/mac-pro-5-1-w5100/README.ro.md) · [Instalare de pe USB](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) · [9 reparații](golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md) · [Dovezi](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Registru](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Ghid de compilare](golden-gate/mac-pro-5-1-w5100/BUILD.ro.md)
+[5 capturi de ecran](golden-gate/images/macpro51/README.ro.md) · [Hardware și rezultate](golden-gate/mac-pro-5-1-w5100/README.ro.md) · [Instalare de pe USB](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) · [9 reparații](golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md) · [Dovezi](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Registru](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Ghid de compilare](golden-gate/mac-pro-5-1-w5100/BUILD.ro.md) · [Profil fizic](golden-gate/hardware-profiles/apple/MacPro5,1-2xE5645-W5100.json) · [Fișele MP-1–MP-9 și MP-W1](#user-content-history-mp51)
 
 ### Hackintosh-uri
 
@@ -94,7 +94,7 @@ După repornire, am rulat `swift test` pe sistemul instalat. Ambele teste au tre
 
 <a name="core-next"></a>Am reinstalat R9. Mai avem de verificat pornirea cu această versiune, primirea prin AirDrop și accesoriile USB 1.1.
 
-[Dovezile R11](golden-gate/core2/r11-source/EVIDENCE.json) · [Hardware](golden-gate/core2/PROFILE.json) · [Partiția Golden Gate](golden-gate/core2/INSTALLATION-LAYOUT.ro.md) · [Teste și limite](golden-gate/core2/r11-source/STATUS.ro.md) · [Istoric](golden-gate/core2/CHRONOLOGY.ro.md) · [Compilare](golden-gate/core2/r11-source/BUILD.ro.md)
+[Dovezile R11](golden-gate/core2/r11-source/EVIDENCE.json) · [Hardware](golden-gate/core2/PROFILE.json) · [Partiția Golden Gate](golden-gate/core2/INSTALLATION-LAYOUT.ro.md) · [Teste și limite](golden-gate/core2/r11-source/STATUS.ro.md) · [Istoric](golden-gate/core2/CHRONOLOGY.ro.md) · [Compilare](golden-gate/core2/r11-source/BUILD.ro.md) · [102 fișe publice](#user-content-history-p5q)
 
 <a name="pc-asus"></a>
 
@@ -113,41 +113,47 @@ După repornire, am rulat `swift test` pe sistemul instalat. Ambele teste au tre
 
 🟢 **Desktop funcțional după șase reparații.** Am obținut o imagine stabilă la 144 Hz cu accelerare Metal. Funcționează USB 2, Wi-Fi, Bluetooth, Safari, Chrome și Xcode. Messages și FaceTime rămân conectate. După trezire, Apple Watch deblochează calculatorul.
 
-Calculatorul nu are cameră. Apelurile video și upgrade-ul rămân netestate. Adaptorul de montare instalat trebuie înlocuit.
+Calculatorul nu are cameră. Apelurile video și upgrade-ul rămân netestate. **Adaptorul de montare instalat pe acest PC a fost retras. Nu îl folosiți.** Înlocuitorul funcționează pe Mac Pro. Mai avem de verificat dacă funcționează și pe acest ASUS.
 
-[6 fotografii și 5 capturi](golden-gate/ivy-bridge-rx580/GALLERY.ro.md) · [Hardware și rezultate](golden-gate/ivy-bridge-rx580/README.ro.md) · [Reparații](golden-gate/ivy-bridge-rx580/REPAIRS.ro.md) · [Dovezi](golden-gate/ivy-bridge-rx580/EVIDENCE.json) · [Compilare](golden-gate/ivy-bridge-rx580/BUILD.ro.md)
+[6 fotografii și 5 capturi](golden-gate/ivy-bridge-rx580/GALLERY.ro.md) · [Hardware și rezultate](golden-gate/ivy-bridge-rx580/README.ro.md) · [Reparații](golden-gate/ivy-bridge-rx580/REPAIRS.ro.md) · [Dovezi](golden-gate/ivy-bridge-rx580/EVIDENCE.json) · [Compilare](golden-gate/ivy-bridge-rx580/BUILD.ro.md) · [Registru](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Profil fizic](golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Fișele PC-1–PC-6](#user-content-history-p8z77)
 
 ---
 
 <a name="construieste"></a>
 
-**Documentație** · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Surse și dovezi](golden-gate/TECHNICAL-INDEX.ro.md) · [Ghid de compilare](golden-gate/BUILD-GUIDE.ro.md) · [Galerie Mac](golden-gate/GALLERY.ro.md) · [Istoric](golden-gate/PROJECT-JOURNEY.ro.md)
+**Documentație** · [Catalog hardware](golden-gate/hardware-profiles/README.ro.md) · [Surse și dovezi](golden-gate/TECHNICAL-INDEX.ro.md) · [Ghid de compilare](golden-gate/BUILD-GUIDE.ro.md) · [Galerii · 4 calculatoare](#user-content-galleries) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Ghiduri pe calculator](#user-content-guides)
 
 <sub>OCLP = OpenCore Legacy Patcher · PSP = PatcherSupportPkg. Versiunile indică sursele de referință pentru fiecare calculator.</sub>
+
+<a name="history"></a>
 
 <details>
 <summary>Istoricul testelor și fișele numerotate</summary>
 
 🟢 Confirmat în test · 🟡 În verificare · 🔴 Nerezolvat · 🔵 Cod sau test separat · ⚪ Istoric sau amânat
 
-Adaptăm HAO pentru fiecare calculator și lucrăm la o metodă comună de instalare, actualizare și reparare. Pentru instalator cerem versiunile originale OCLP și PSP. Documentăm separat modificările aduse unor componente macOS pe sistemul de test.
+Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate și trecerea la o nouă versiune de macOS. O reparație confirmată pe un calculator este un punct de plecare pentru celelalte. Fiecare rezultat se aplică versiunii, operației și componentelor testate.
 
-[Instalator USB](#installer) · [Dezvoltare pe Mac și Hackintosh](#development) · [Ghiduri și surse](#construieste)
+[Instalator și upgrade](#user-content-history-usb) · [MacBook Pro](#user-content-history-mbp) · [Mac Pro 5,1](#user-content-history-mp51) · [ASUS P5Q](#user-content-history-p5q) · [ASUS P8Z77-V](#user-content-history-p8z77) · [Ghiduri și galerii](#user-content-guides)
 
-**28 decembrie 2026** · [Golden Gate 27.3 (26C62) pe ASUS P8Z77-V](#pc-asus). Pe MacBook Pro rămâne 27.2.1 (26B131).
+**30 decembrie 2026 · Patru calculatoare, două instalări asistate de pe USB.**
 
-MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z77-V pornește de pe SSD-ul extern.
+**27.2.1 (26B131)** · Am mutat sistemul de dezvoltare de pe USB pe discul SATA intern al [MacBook Pro](#mbp). Pe [ASUS P5Q](#core) am instalat Golden Gate alături de Tahoe prin altă metodă. Ultima pornire confirmată rămâne cea cu R8.
 
-[Ghiduri și surse](#construieste) · [Următorul test pe MacBook Pro](#mbp-next) · [Ce mai lipsește pe Core 2](#core-next)
+**27.3 (26C62)** · Cu instalatorul USB am ajuns la desktop pe SSD-ul extern al [ASUS P8Z77-V](#pc-asus) și apoi pe SSD-ul intern al [Mac Pro 5,1](#mp51). Ambele instalări au necesitat pași manuali.
+
+[De verificat pe MacBook Pro](#user-content-mbp-next) · [De verificat pe P5Q](#user-content-core-next) · [Upgrade de sistem](#user-content-installer-016)
 
 <details>
-<summary>Instalator USB · Etapele anterioare</summary>
+<summary>Instalator USB și upgrade · De la primele teste la două instalări fizice · 001–024</summary>
 
-**Da, pe un singur PC de test.** Am ajuns de pe USB la desktop după intervenții manuale. Instalatorul folosit este privat.
+<a name="history-usb"></a>
 
-**Nu folosiți instalatorul pe un disc real.** Mai avem de verificat instalarea fără intervenții, alegerea discului de pornire și recuperarea sistemului.
+**Instalare de pe stick.** Prima reușită a fost pe un Hackintosh cu AVX, apoi pe un Mac original fără AVX. Fișele 001–020 descriu primele etape și ce am aflat ulterior. [Fișele 021–024](#user-content-installer-021) urmăresc probele din 26–30 decembrie.
 
-[Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Ce am testat în E3](golden-gate/installer/e3-source/STATUS.ro.md) · [Compilare și verificare](golden-gate/installer/e3-source/BUILD.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/index/README.ro.md)
+**Nu folosiți instalatorul privat pe un disc real.** Instalarea fără intervenții, alegerea discului de pornire și recuperarea completă pe hardware real rămân de verificat. [Avertisment privind datele](#installer).
+
+[Stadiul actual](golden-gate/installer/README.ro.md) · [Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Ce am testat în E3](golden-gate/installer/e3-source/STATUS.ro.md) · [Compilare și verificare](golden-gate/installer/e3-source/BUILD.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/index/README.ro.md)
 
 **De la primele teste la instalarea de pe USB virtual**
 
@@ -162,16 +168,16 @@ MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z7
 </tr>
 </table>
 
-**Prima pornire, recuperarea și siguranța discurilor**
+**Prima pornire, recuperarea și siguranța discurilor în E2 și E3**
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-005"></a><strong>Prima pornire și configurarea</strong> <sub>· 005 · E2 · alpha.914</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Am pornit sistemul instalat cu o copie separată de OpenCore. Configurarea s-a blocat la Liquid Glass. După o repornire manuală am putut intra pe desktop.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
-<td width="50%" valign="top"><a name="installer-006"></a><strong>Recuperarea sistemului</strong> <sub>· 006 · E2 · alpha.914</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Am pornit în Recovery de pe discul virtual și am revenit la autentificare. Opțiunea de reinstalare oferă macOS Tahoe. Pentru Golden Gate încă depindem de stick.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-005"></a><strong>Prima pornire și configurarea</strong> <sub>· 005 · E2 · alpha.914</sub><br/><strong>⚪ Rezultat E2</strong><br/><br/>În E2 am folosit o copie separată de OpenCore. După blocajul de la Liquid Glass am repornit manual și am ajuns la desktop. În E3 s-a blocat ultimul ecran de configurare.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-installer-018">018</a></sub></td>
+<td width="50%" valign="top"><a name="installer-006"></a><strong>Recuperarea sistemului</strong> <sub>· 006 · E2 · alpha.914</sub><br/><strong>⚪ Recovery în E2</strong><br/><br/>Recovery de pe discul virtual ne-a readus la autentificare, dar oferea reinstalarea Tahoe. Mai târziu am testat în VM revenirea după întrerupere. Recuperarea integrală de pe disc rămâne deschisă.<br/><br/><sub><a href="golden-gate/installer/e2-source/STATUS.ro.md">Rezultate E2</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-installer-023">023</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="installer-007"></a><strong>Protejarea celorlalte discuri</strong> <sub>· 007 · E3</sub><br/><strong>🟡 În verificare</strong><br/><br/>O unealtă a demontat în trecut volume din afara testului. Cele două simulări care au eșuat în E2 trec acum în E3. Protecția discurilor reale rămâne de verificat.<br/><br/><sub><a href="golden-gate/installer/e2-source/tests/ownership_test.go">Testul de siguranță</a> · <a href="golden-gate/installer/e3-source/STATUS.ro.md">Rezultate E3</a></sub></td>
-<td width="50%" valign="top"><a name="installer-008"></a><strong>Verificarea planului</strong> <sub>· 008 · E3</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În E3, instalatorul cere un plan acceptat înainte de scriere. Verificăm dacă toate schimbările pe care le poate face apar în mesajul de confirmare.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">Surse E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-008"></a><strong>Verificarea planului</strong> <sub>· 008 · E3</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În E3, instalatorul cere un plan acceptat înainte de scriere. Verificăm dacă toate schimbările pe care le poate face apar în mesajul de confirmare.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">Surse E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-installer-019">019</a></sub></td>
 </tr>
 </table>
 
@@ -179,12 +185,12 @@ MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z7
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-009"></a><strong>MacBook Pro de 15″</strong> <sub>· 009</sub><br/><strong>🟡 În verificare</strong><br/><br/>În simulare, planul include grafica Intel și NVIDIA. Mai avem de verificat ce detectează Recovery pe Mac-ul real și cum alege instalatorul componentele pentru ambele plăci.<br/><br/><sub><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md">Profil hardware</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
-<td width="50%" valign="top"><a name="installer-010"></a><strong>Hackintosh cu Core 2</strong> <sub>· 010</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În simulare, instalatorul a recunoscut placa de bază ASUS P5Q și a respins planul. Procesorul nu acceptă toate instrucțiunile cerute de versiunea standard HAO. Varianta Core 2 cere o probă separată.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.ro.md">Teste pe surse</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-009"></a><strong>MacBook Pro de 15″</strong> <sub>· 009</sub><br/><strong>🟡 În verificare</strong><br/><br/>În simulare, planul include grafica Intel și NVIDIA. Mai avem de verificat ce detectează Recovery pe Mac-ul real și cum alege instalatorul componentele pentru ambele plăci.<br/><br/><sub><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md">Profil hardware</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-history-mbp">Rezultatul pe SATA</a></sub></td>
+<td width="50%" valign="top"><a name="installer-010"></a><strong>Hackintosh cu Core 2</strong> <sub>· 010</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În simulare, instalatorul a recunoscut placa de bază ASUS P5Q și a respins planul. Procesorul nu acceptă toate instrucțiunile cerute de versiunea standard HAO. Varianta Core 2 cere o probă separată.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.ro.md">Teste pe surse</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-history-p5q">Rezultatul pe P5Q</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-011"></a><strong>Fișierele de pornire</strong> <sub>· 011 · E3</sub><br/><strong>🟡 În verificare</strong><br/><br/>Pentru macOS 27.3 mai avem de construit pe calculatorul țintă cache-ul comun al bibliotecilor și de adaptat două corecții pentru interfața grafică.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Ce rămâne de verificat</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Dovezi</a></sub></td>
-<td width="50%" valign="top"><a name="installer-012"></a><strong>USB fizic</strong> <sub>· 012</sub><br/><strong>🟢 Confirmat pe ASUS.</strong><br/><br/>Am instalat pe un SSD extern. Instalarea fără intervenții și upgrade-ul rămân netestate.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/README.ro.md">ASUS P8Z77-V</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-011"></a><strong>Fișierele de pornire</strong> <sub>· 011 · E3</sub><br/><strong>🟡 Rezultate pe două sisteme</strong><br/><br/>În E3 lipseau generarea cache-ului de biblioteci pe destinație și două adaptări grafice. Ulterior am refăcut cache-ul pe ambele calculatoare cu 27.3. Rețetele diferă la montarea discurilor.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Ce rămâne de verificat</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Dovezi</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-mp-7">MP-7</a></sub></td>
+<td width="50%" valign="top"><a name="installer-012"></a><strong>USB fizic</strong> <sub>· 012</sub><br/><strong>🟢 Două instalări asistate</strong><br/><br/>ASUS P8Z77-V a pornit de pe SSD-ul extern, iar Mac Pro 5,1 de pe SSD-ul intern. Am folosit stickul pentru instalare în ambele cazuri.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/README.ro.md">ASUS P8Z77-V</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Mac Pro 5,1</a> · <a href="#user-content-installer-021">021</a> · <a href="#user-content-installer-024">024</a></sub></td>
 </tr>
 </table>
 
@@ -192,12 +198,12 @@ MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z7
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-013"></a><strong>Partiție dedicată</strong> <sub>· 013</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Pe Core 2 am instalat deja Golden Gate lângă Tahoe prin altă metodă. Vom testa dacă instalatorul USB poate folosi doar partiția aleasă, cu propriul container APFS.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Proba Core 2</a> · <a href="golden-gate/installer/README.ro.md">Instalatorul</a></sub></td>
+<td width="50%" valign="top"><a name="installer-013"></a><strong>Partiție dedicată</strong> <sub>· 013</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Pe Core 2 am instalat deja Golden Gate lângă Tahoe prin altă metodă. Vom testa dacă instalatorul USB poate folosi doar partiția aleasă, cu propriul container APFS.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Proba Core 2</a> · <a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="#user-content-history-p5q">ASUS P5Q</a></sub></td>
 <td width="50%" valign="top"><a name="installer-014"></a><strong>Container APFS comun</strong> <sub>· 014</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Vom testa instalarea într-un grup nou de volume, lângă sistemul existent. Vom verifica dacă acesta pornește în continuare și dacă datele lui rămân intacte.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ARCHITECTURE.ro.md">Arhitectură</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-015"></a><strong>Actualizare Golden Gate</strong> <sub>· 015</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Versiunea macOS rămâne aceeași. Vom verifica dacă aplicațiile, conturile, documentele și setările se păstrează la actualizare și la revenirea la versiunea anterioară.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
-<td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrade la o versiune nouă de macOS</strong> <sub>· 016</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Vom testa trecerea la noua versiune pe același disc, mai întâi cu o copie separată a datelor. Funcția Actualizare software din macOS va avea propria probă.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a></sub></td>
+<td width="50%" valign="top"><a name="installer-015"></a><strong>Actualizare Golden Gate</strong> <sub>· 015</sub><br/><strong>🟡 În verificare</strong><br/><br/>La actualizarea componentelor Golden Gate păstrăm versiunea macOS. Verificarea aplicațiilor, conturilor, fișierelor și configurărilor după actualizare și revenire este separată de proba de reinstalare.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a> · <a href="#user-content-installer-023">023</a></sub></td>
+<td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrade la o versiune nouă de macOS</strong> <sub>· 016</sub><br/><strong>🟡 Probă fizică în pregătire</strong><br/><br/>Pentru trecerea de la 27.3 la 27.3.1 pe hardware real trebuie verificate păstrarea datelor și recuperarea. Actualizarea software integrată în macOS are nevoie de o probă separată.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a> · <a href="#user-content-installer">Avertisment</a></sub></td>
 </tr>
 </table>
 
@@ -205,79 +211,100 @@ MacBook Pro folosește discul intern. Core 2 împarte discul cu Tahoe. ASUS P8Z7
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-017"></a><strong>Instalarea din Recovery</strong> <sub>· 017 · E3</sub><br/><strong>🟡 În verificare</strong><br/><br/>Am ales Golden Gate în Recovery. Pentru a termina instalarea, am adăugat manual biblioteca libffi, care lipsea din mediul de instalare.<br/><br/><sub><a href="golden-gate/installer/e3-source/docs/E7-915-LISTA.md">Proba din Recovery</a> · <a href="golden-gate/installer/e3-source/BUILD.ro.md">Compilare și verificare</a></sub></td>
-<td width="50%" valign="top"><a name="installer-018"></a><strong>Ultimul ecran de configurare</strong> <sub>· 018 · E3</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Asistentul Apple a creat contul, apoi s-a blocat la ultimul ecran. Am ajuns la desktop după reparații de test și o repornire manuală.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Rezultate E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-017"></a><strong>Instalarea din Recovery</strong> <sub>· 017 · E3</sub><br/><strong>⚪ Rezultat E3</strong><br/><br/>Am ales Golden Gate în Recovery. Pentru a încheia instalarea virtuală am adăugat manual biblioteca libffi, care lipsea în mediul de instalare. Mac Pro a necesitat alți pași în Terminal.<br/><br/><sub><a href="golden-gate/installer/e3-source/docs/E7-915-LISTA.md">Proba din Recovery</a> · <a href="golden-gate/installer/e3-source/BUILD.ro.md">Compilare și verificare</a> · <a href="#user-content-installer-024">024</a></sub></td>
+<td width="50%" valign="top"><a name="installer-018"></a><strong>Ultimul ecran de configurare</strong> <sub>· 018 · E3</sub><br/><strong>🔴 Blocaj în E3</strong><br/><br/>Asistentul a creat contul, apoi s-a blocat la ultimul ecran. Am ajuns la desktop după reparații de probă și o repornire manuală. Ambele instalări fizice au necesitat intervenții.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Rezultate E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-installer-012">012</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-019"></a><strong>Alegerea discului de pornire</strong> <sub>· 019 · E3</sub><br/><strong>🔴 Nerezolvat</strong><br/><br/>Instalatorul poate schimba discul de pornire chiar dacă mesajul de confirmare spune că alegerea rămâne neschimbată. Am observat această diferență în cod.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">Surse E3</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Dovezi</a></sub></td>
-<td width="50%" valign="top"><a name="installer-020"></a><strong>Identificarea calculatorului</strong> <sub>· 020 · E3</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>Catalogul distinge 121 de modele de Mac cu procesor Intel și 16 variante suplimentare. Nu activează automat nicio modificare. Fiecare configurație cere teste proprii.<br/><br/><sub><a href="golden-gate/hardware-profiles/index/README.ro.md">Catalog hardware</a> · <a href="golden-gate/hardware-profiles/index/index.json">Date și verificări</a></sub></td>
+<td width="50%" valign="top"><a name="installer-019"></a><strong>Alegerea discului de pornire</strong> <sub>· 019 · E3</sub><br/><strong>🔴 Alegere de verificat</strong><br/><br/>În codul E3, instalatorul putea schimba discul de pornire chiar dacă mesajul de confirmare anunța păstrarea selecției. Pornirea celor două calculatoare nu verifică această alegere.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">Surse E3</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Dovezi</a> · <a href="#user-content-installer-008">008</a></sub></td>
+<td width="50%" valign="top"><a name="installer-020"></a><strong>Identificarea calculatorului</strong> <sub>· 020</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>Catalogul cuprinde 121 de modele de Mac Intel și 16 variante suplimentare. Cele nouă profiluri fizice descriu configurații concrete, inclusiv P8Z77-V și Mac Pro 5,1. Activarea automată este oprită.<br/><br/><sub><a href="golden-gate/hardware-profiles/index/README.ro.md">Catalog hardware</a> · <a href="golden-gate/hardware-profiles/index/index.json">Date și verificări</a> · <a href="golden-gate/hardware-profiles/CATALOG.json">Profiluri</a></sub></td>
+</tr>
+</table>
+
+**26–30 decembrie 2026 · De la mașina virtuală la cele două SSD-uri**
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-021"></a><strong>26–28 decembrie · Primul desktop după instalarea de pe USB</strong> <sub>· 021</sub><br/><strong>🟢 ASUS P8Z77-V · 27.3</strong><br/><br/>Am instalat pe un SSD extern de 256 GB. După configurare am reparat USB 2, grafica și serviciile Apple. Am verificat deblocarea cu Apple Watch după trezire.<br/><br/><sub><a href="#user-content-history-p8z77">Cele șase reparații</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-01">Fotografii</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="installer-022"></a><strong>29 decembrie · Un singur instalator</strong> <sub>· 022</sub><br/><strong>🟡 În dezvoltare</strong><br/><br/>Pregătim același stick pentru Mac-uri originale și Hackintosh-uri, cu și fără AVX. Componentele reale determină reparațiile. Configurațiile raportate de comunitate intră în catalog cu limitele probelor disponibile.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Metodă</a> · <a href="#user-content-installer-009">009</a> · <a href="#user-content-installer-010">010</a> · <a href="#user-content-installer-020">020</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-023"></a><strong>29 decembrie · Reinstalare și revenire</strong> <sub>· 023</sub><br/><strong>🟢 Scenarii testate în VM</strong><br/><br/>Am reinstalat aceeași versiune și am verificat revenirea după întrerupere în mașina virtuală. Recuperarea completă pe un calculator real și upgrade-ul de sistem au criterii proprii.<br/><br/><sub><a href="golden-gate/installer/CHRONOLOGY.ro.md">Cronologie</a> · <a href="#user-content-installer-006">006</a> · <a href="#user-content-installer-015">015</a> · <a href="#user-content-installer-016">016</a></sub></td>
+<td width="50%" valign="top"><a name="installer-024"></a><strong>29–30 decembrie · Primul Mac original</strong> <sub>· 024</sub><br/><strong>🟢 Mac Pro 5,1 · 27.3</strong><br/><br/>Am instalat de pe USB pe SSD-ul Apple intern de 121 GB, cu Terminal în Recovery și EFI-ul proprietarului. După repornire, XCTest și Swift Testing au trecut pe sistemul instalat.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Pașii instalării</a> · <a href="#user-content-history-mp51">Cele nouă reparații</a> · <a href="#user-content-mp-9">MP-9</a></sub></td>
 </tr>
 </table>
 
 </details>
 
 <details>
-<summary>MacBook Pro · Cele 69 de intervenții</summary>
+<summary>MacBook Pro 15″ · De la USB la SATA · 69 de intervenții</summary>
+
+<a name="history-mbp"></a>
 
 **MacBookPro9,1 · macOS Golden 27.2.1 (26B131) · HAO L18 (e0422273) · OCLP 3.0.0 (b36abba) · PSP 2.0.9**
 
-Am încheiat investigația S26 cu 69 de patch-uri active pe sistemul de pe discul SATA intern.
+**S23 → S24** · Am mutat sistemul de dezvoltare de pe USB pe SATA intern. În S24 am restabilit serviciul de diagnostic al rețelei și am înregistrat explicit intervenția Wi-Fi. Numărul a trecut de la 68 la 69.
 
-**Pasul următor** · După finalizarea instalatorului, vom testa actualizarea la următoarea versiune de macOS.
+**20 decembrie · S25 → Cryptex S5** · Am restabilit serviciile Spotlight și de apel video. Trei intervenții au trecut în cache, iar CoreWiFi a revenit la versiunea originală din Build E.
 
-[Istoric complet](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Compilare și verificare](golden-gate/build-e/s26-source/BUILD.ro.md) · [Surse și dovezi](golden-gate/build-e/s26-source/PATCHES.ro.md)
+**21 decembrie · S26** · Am confirmat FaceTime și Utilitar VoiceOver. Au trecut 42 de verificări după pornire și 41 la închidere. Seturile se suprapun. Investigația pe acest Mac s-a încheiat.
+
+**Cele 69 de intervenții** · 55 în HAO, 11 în Cryptex și 3 pe volumul Data. Sunt 68 de identificatori distincți. [08](#user-content-mbp-08) și [68](#user-content-mbp-68) protejează componente diferite care deschid arhive Metal.
+
+**Legătura cu instalatorul** · Mutarea sistemului pe SATA și testarea ambelor plăci grafice ne ajută să pregătim [planul pentru acest Mac](#user-content-installer-009). Instalarea de la zero, actualizarea, upgrade-ul și recuperarea fizică au nevoie de probe separate.
+
+[Istoric complet](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Compilare și verificare](golden-gate/build-e/s26-source/BUILD.ro.md) · [Surse și dovezi](golden-gate/build-e/s26-source/PATCHES.ro.md) · [Registrul S26](golden-gate/build-e/s26-source/REGISTRY.json) · [MacBook Pro](#user-content-mbp) · [Găsire · observația anterioară](golden-gate/build-e/s26-source/HISTORY.ro.md#mbp-053)
 
 <details>
 <summary><strong>01–24 · Pornirea utilitarelor Xcode → Adaptarea funcțiilor Metal</strong></summary>
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p01">Pornirea utilitarelor Xcode</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Permite lansarea uneltelor Xcode prin xcrun pe Intel.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p02">Versiunile bibliotecilor</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Oferă aplicațiilor versiunile bibliotecilor încărcate de dyld.</td>
+<td width="50%" valign="top"><a name="mbp-01"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p01">Pornirea utilitarelor Xcode</a></strong> <sub>· 01</sub><br/><sub>HAO · libhao</sub><br/><br/>Permite lansarea uneltelor Xcode prin xcrun pe Intel.<br/><br/><sub>Vezi și <a href="#user-content-core-090">ASUS P5Q</a> · <a href="#user-content-mp-9">MP-9</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-02"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p02">Versiunile bibliotecilor</a></strong> <sub>· 02</sub><br/><sub>HAO · libhao</sub><br/><br/>Oferă aplicațiilor versiunile bibliotecilor încărcate de dyld.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p03">Variabilele de mediu DYLD</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Aplică proceselor traduse aceleași reguli DYLD pe care le folosesc uneltele native de compilare.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p04">Meniul Partajează</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Corectează ordinea argumentelor pentru ca meniul contextual să afișeze opțiunile de partajare.</td>
+<td width="50%" valign="top"><a name="mbp-03"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p03">Variabilele de mediu DYLD</a></strong> <sub>· 03</sub><br/><sub>HAO · libhao</sub><br/><br/>Aplică proceselor traduse aceleași reguli DYLD pe care le folosesc uneltele native de compilare.</td>
+<td width="50%" valign="top"><a name="mbp-04"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p04">Meniul Partajează</a></strong> <sub>· 04</sub><br/><sub>HAO · libhao</sub><br/><br/>Corectează ordinea argumentelor pentru ca meniul contextual să afișeze opțiunile de partajare.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p05">Clase opționale absente</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Tratează clasele indisponibile pe Intel ca valori nule, inclusiv la descărcările în fundal.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p06">Lansarea programelor ARM</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Trimite cererile de pornire ARM către HAO pentru programe precum Python și instrumentele de diagnostic.</td>
+<td width="50%" valign="top"><a name="mbp-05"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p05">Clase opționale absente</a></strong> <sub>· 05</sub><br/><sub>HAO · libhao</sub><br/><br/>Tratează clasele indisponibile pe Intel ca valori nule, inclusiv la descărcările în fundal.</td>
+<td width="50%" valign="top"><a name="mbp-06"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p06">Lansarea programelor ARM</a></strong> <sub>· 06</sub><br/><sub>HAO · libhao</sub><br/><br/>Trimite cererile de pornire ARM către HAO pentru programe precum Python și instrumentele de diagnostic.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p07">Camera în FaceTime și Photo Booth</a></strong><br/><sub>HAO · intrare Metal</sub><br/><br/>Protejează WindowServer la pornirea camerei, astfel încât imaginea de pe ecran să rămână stabilă.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p08">Arhive Metal pentru alte plăci grafice</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Permite Dock și Safari să refuze o arhivă precompilată pentru altă placă fără să se închidă.</td>
+<td width="50%" valign="top"><a name="mbp-07"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p07">Camera în FaceTime și Photo Booth</a></strong> <sub>· 07</sub><br/><sub>HAO · intrare Metal</sub><br/><br/>Protejează WindowServer la pornirea camerei, astfel încât imaginea de pe ecran să rămână stabilă.</td>
+<td width="50%" valign="top"><a name="mbp-08"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p08">Arhive Metal pentru alte plăci grafice</a></strong> <sub>· 08</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Permite Dock și Safari să refuze o arhivă precompilată pentru altă placă fără să se închidă.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p09">Centru de control</a></strong><br/><sub>HAO · definiții pe volumul Data</sub><br/><br/>Adaugă descrierile necesare pentru glisoare și tastele funcționale.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p10">Pornirea aplicației Vremea</a></strong><br/><sub>HAO · definiții pe volumul Data</sub><br/><br/>Descrie formatul datelor WeatherKit de care aplicația are nevoie la pornire.</td>
+<td width="50%" valign="top"><a name="mbp-09"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p09">Centru de control</a></strong> <sub>· 09</sub><br/><sub>HAO · definiții pe volumul Data</sub><br/><br/>Adaugă descrierile necesare pentru glisoare și tastele funcționale.</td>
+<td width="50%" valign="top"><a name="mbp-10"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p10">Pornirea aplicației Vremea</a></strong> <sub>· 10</sub><br/><sub>HAO · definiții pe volumul Data</sub><br/><br/>Descrie formatul datelor WeatherKit de care aplicația are nevoie la pornire.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p11">Orientarea interfeței</a></strong><br/><sub>HAO · definiții pe volumul Data</sub><br/><br/>Corectează direcția glisoarelor și poziția pictogramelor din bara de meniu.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p12">Rezultate asincrone în Swift</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Convertește rezultatele generice folosite de AirDrop și de serviciul de partajare.</td>
+<td width="50%" valign="top"><a name="mbp-11"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p11">Orientarea interfeței</a></strong> <sub>· 11</sub><br/><sub>HAO · definiții pe volumul Data</sub><br/><br/>Corectează direcția glisoarelor și poziția pictogramelor din bara de meniu.</td>
+<td width="50%" valign="top"><a name="mbp-12"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p12">Rezultate asincrone în Swift</a></strong> <sub>· 12</sub><br/><sub>HAO · libhao</sub><br/><br/>Convertește rezultatele generice folosite de AirDrop și de serviciul de partajare.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p13">Erori Swift fără valoare</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Păstrează valoarea nulă între ARM și Intel când AirDrop verifică dacă a apărut o eroare.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p14">Definiții de interfață pentru Dock</a></strong><br/><sub>HAO · definiții pe volumul Data</sub><br/><br/>Leagă interfețele Dock și SkyLight de definițiile pregătite pentru această versiune de macOS.</td>
+<td width="50%" valign="top"><a name="mbp-13"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p13">Erori Swift fără valoare</a></strong> <sub>· 13</sub><br/><sub>HAO · libhao</sub><br/><br/>Păstrează valoarea nulă între ARM și Intel când AirDrop verifică dacă a apărut o eroare.</td>
+<td width="50%" valign="top"><a name="mbp-14"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p14">Definiții de interfață pentru Dock</a></strong> <sub>· 14</sub><br/><sub>HAO · definiții pe volumul Data</sub><br/><br/>Leagă interfețele Dock și SkyLight de definițiile pregătite pentru această versiune de macOS.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p15">Intrarea apelurilor Metal</a></strong><br/><sub>HAO · intrare Metal</sub><br/><br/>Adaptează cererile grafice ale aplicațiilor traduse pentru driverele Intel HD 4000 și NVIDIA GT 650M.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p16">Fundalul animat din Vremea</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Pregătește texturile și efectele meteo pentru cele două plăci grafice ale MacBook-ului.</td>
+<td width="50%" valign="top"><a name="mbp-15"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p15">Intrarea apelurilor Metal</a></strong> <sub>· 15</sub><br/><sub>HAO · intrare Metal</sub><br/><br/>Adaptează cererile grafice ale aplicațiilor traduse pentru driverele Intel HD 4000 și NVIDIA GT 650M.</td>
+<td width="50%" valign="top"><a name="mbp-16"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p16">Fundalul animat din Vremea</a></strong> <sub>· 16</sub><br/><sub>HAO · modul grafic K1</sub><br/><br/>Pregătește texturile și efectele meteo pentru cele două plăci grafice ale MacBook-ului.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p17">Crearea texturilor</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Adaptează cererile pentru texturi pe care driverele vechi nu le pot crea în forma solicitată.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p18">Driverele OpenGL și OpenCL</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Împiedică apelarea funcțiilor de curățare ale driverului grafic după ce acesta a fost scos din memorie.</td>
+<td width="50%" valign="top"><a name="mbp-17"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p17">Crearea texturilor</a></strong> <sub>· 17</sub><br/><sub>HAO · modul grafic K1</sub><br/><br/>Adaptează cererile pentru texturi pe care driverele vechi nu le pot crea în forma solicitată.</td>
+<td width="50%" valign="top"><a name="mbp-18"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p18">Driverele OpenGL și OpenCL</a></strong> <sub>· 18</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Împiedică apelarea funcțiilor de curățare ale driverului grafic după ce acesta a fost scos din memorie.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p19">Adâncime și șablon grafic</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Combină două formate de randare pentru ca placa să poată desena harta din Vremea.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p20">Accesul procesorului la texturi</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Folosește placa grafică pentru citire și scriere când procesorul nu poate accesa direct textura.</td>
+<td width="50%" valign="top"><a name="mbp-19"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p19">Adâncime și șablon grafic</a></strong> <sub>· 19</sub><br/><sub>HAO · modul grafic K1</sub><br/><br/>Combină două formate de randare pentru ca placa să poată desena harta din Vremea.</td>
+<td width="50%" valign="top"><a name="mbp-20"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p20">Accesul procesorului la texturi</a></strong> <sub>· 20</sub><br/><sub>HAO · modul grafic K1</sub><br/><br/>Folosește placa grafică pentru citire și scriere când procesorul nu poate accesa direct textura.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p21">Căutarea Spotlight</a></strong><br/><sub>Cryptex S5 · cache dyld</sub><br/><br/>Permite absența unei valori Objective-C din versiunea Intel și evită repornirile repetate ale serviciului.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p22">Sincronizarea memoriei grafice</a></strong><br/><sub>HAO · K1 și intrare Metal</sub><br/><br/>Menține aceleași date în memoria procesorului și în cea a plăcii grafice dedicate.</td>
+<td width="50%" valign="top"><a name="mbp-21"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p21">Căutarea Spotlight</a></strong> <sub>· 21</sub><br/><sub>Cryptex S5 · cache dyld</sub><br/><br/>Permite absența unei valori Objective-C din versiunea Intel și evită repornirile repetate ale serviciului.</td>
+<td width="50%" valign="top"><a name="mbp-22"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p22">Sincronizarea memoriei grafice</a></strong> <sub>· 22</sub><br/><sub>HAO · K1 și intrare Metal</sub><br/><br/>Menține aceleași date în memoria procesorului și în cea a plăcii grafice dedicate.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p23">Accelerarea NVIDIA în aplicațiile traduse</a></strong><br/><sub>HAO · identitate și K1</sub><br/><br/>Permite proceselor care rulează prin HAO să folosească Metal pe GT 650M.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p24">Adaptarea funcțiilor Metal</a></strong><br/><sub>HAO · conversie Metal</sub><br/><br/>Transformă operațiile Metal recente în operații pe care le înțeleg driverele vechi.</td>
+<td width="50%" valign="top"><a name="mbp-23"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p23">Accelerarea NVIDIA în aplicațiile traduse</a></strong> <sub>· 23</sub><br/><sub>HAO · identitate și K1</sub><br/><br/>Permite proceselor care rulează prin HAO să folosească Metal pe GT 650M.</td>
+<td width="50%" valign="top"><a name="mbp-24"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p24">Adaptarea funcțiilor Metal</a></strong> <sub>· 24</sub><br/><sub>HAO · conversie Metal</sub><br/><br/>Transformă operațiile Metal recente în operații pe care le înțeleg driverele vechi.</td>
 </tr>
 </table>
 
@@ -288,52 +315,52 @@ Am încheiat investigația S26 cu 69 de patch-uri active pe sistemul de pe discu
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p25">Aplicații Xcode disponibile numai pentru ARM</a></strong><br/><sub>Data · aplicații Xcode</sub><br/><br/>Adaugă o componentă de lansare Intel pentru ca Finder să poată deschide aplicațiile vizate.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p26">Montarea FAT32 și exFAT</a></strong><br/><sub>Data · configurare de montare</sub><br/><br/>Selectează driverul de sistem compatibil pentru stickuri și partiții FAT și exFAT.</td>
+<td width="50%" valign="top"><a name="mbp-25"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p25">Aplicații Xcode disponibile numai pentru ARM</a></strong> <sub>· 25</sub><br/><sub>Data · aplicații Xcode</sub><br/><br/>Adaugă o componentă de lansare Intel pentru ca Finder să poată deschide aplicațiile vizate.</td>
+<td width="50%" valign="top"><a name="mbp-26"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p26">Montarea FAT32 și exFAT</a></strong> <sub>· 26</sub><br/><sub>Data · configurare de montare</sub><br/><br/>Selectează driverul de sistem compatibil pentru stickuri și partiții FAT și exFAT.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p27">Volume NTFS și BOOTCAMP</a></strong><br/><sub>Data · serviciul NTFS și ntfs-3g</sub><br/><br/>Folosește ntfs-3g și păstrează accesul doar pentru citire când Windows a lăsat date în cache.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p28">Metal în programele Intel native</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Expune funcțiile prin care Safari și alte aplicații Intel detectează plăcile grafice.</td>
+<td width="50%" valign="top"><a name="mbp-27"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p27">Volume NTFS și BOOTCAMP</a></strong> <sub>· 27</sub><br/><sub>Data · serviciul NTFS și ntfs-3g</sub><br/><br/>Folosește ntfs-3g și păstrează accesul doar pentru citire când Windows a lăsat date în cache.<br/><br/><sub>Vezi și <a href="#user-content-core-089">089</a> · <a href="#user-content-mp-7">MP-7</a></sub></td>
+<td width="50%" valign="top"><a name="mbp-28"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p28">Metal în programele Intel native</a></strong> <sub>· 28</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Expune funcțiile prin care Safari și alte aplicații Intel detectează plăcile grafice.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p29">NVIDIA în procesele native</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Permite Safari și serviciilor de autentificare să folosească GT 650M direct.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p30">Jurnalul importurilor opționale</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Elimină mesajele repetitive despre simboluri care pot lipsi prin proiectare.</td>
+<td width="50%" valign="top"><a name="mbp-29"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p29">NVIDIA în procesele native</a></strong> <sub>· 29</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Permite Safari și serviciilor de autentificare să folosească GT 650M direct.</td>
+<td width="50%" valign="top"><a name="mbp-30"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p30">Jurnalul importurilor opționale</a></strong> <sub>· 30</sub><br/><sub>HAO · libhao</sub><br/><br/>Elimină mesajele repetitive despre simboluri care pot lipsi prin proiectare.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p31">Șiruri și vectori C++</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Convertește șirurile și vectorii când aplicațiile ARM apelează biblioteci Intel.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p32">Identitatea tipurilor C++</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Permite excepțiilor și conversiilor dinamice să recunoască același tip în biblioteci diferite.</td>
+<td width="50%" valign="top"><a name="mbp-31"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p31">Șiruri și vectori C++</a></strong> <sub>· 31</sub><br/><sub>HAO · libhao</sub><br/><br/>Convertește șirurile și vectorii când aplicațiile ARM apelează biblioteci Intel.</td>
+<td width="50%" valign="top"><a name="mbp-32"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p32">Identitatea tipurilor C++</a></strong> <sub>· 32</sub><br/><sub>HAO · libhao</sub><br/><br/>Permite excepțiilor și conversiilor dinamice să recunoască același tip în biblioteci diferite.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p33">Structuri Swift la pornire</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Corectează inițializarea tipurilor Swift pentru a evita blocarea aplicației.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p34">Previzualizarea modelelor 3D</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Ține componentele OpenUSD în același mediu HAO. Unele fișiere USDZ rămân incompatibile.</td>
+<td width="50%" valign="top"><a name="mbp-33"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p33">Structuri Swift la pornire</a></strong> <sub>· 33</sub><br/><sub>HAO · libhao</sub><br/><br/>Corectează inițializarea tipurilor Swift pentru a evita blocarea aplicației.</td>
+<td width="50%" valign="top"><a name="mbp-34"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p34">Previzualizarea modelelor 3D</a></strong> <sub>· 34</sub><br/><sub>HAO · libhao</sub><br/><br/>Ține componentele OpenUSD în același mediu HAO. Unele fișiere USDZ rămân incompatibile.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p35">Citirea claselor Objective-C</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Folosește masca de adrese stabilită de mediul de execuție pentru datele claselor.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p36">Notificări la încărcarea bibliotecilor</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Anunță o singură dată încărcarea fiecărei biblioteci ARM urmărite prin dyld.</td>
+<td width="50%" valign="top"><a name="mbp-35"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p35">Citirea claselor Objective-C</a></strong> <sub>· 35</sub><br/><sub>HAO · libhao</sub><br/><br/>Folosește masca de adrese stabilită de mediul de execuție pentru datele claselor.</td>
+<td width="50%" valign="top"><a name="mbp-36"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p36">Notificări la încărcarea bibliotecilor</a></strong> <sub>· 36</sub><br/><sub>HAO · libhao</sub><br/><br/>Anunță o singură dată încărcarea fiecărei biblioteci ARM urmărite prin dyld.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p37">Ordinea claselor Objective-C</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Pregătește clasele dintr-un grup de biblioteci în ordinea așteptată de macOS.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p38">Variabile proprii fiecărui fir</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Inițializează pentru fiecare fir de execuție datele locale ale bibliotecilor ARM.</td>
+<td width="50%" valign="top"><a name="mbp-37"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p37">Ordinea claselor Objective-C</a></strong> <sub>· 37</sub><br/><sub>HAO · libhao</sub><br/><br/>Pregătește clasele dintr-un grup de biblioteci în ordinea așteptată de macOS.</td>
+<td width="50%" valign="top"><a name="mbp-38"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p38">Variabile proprii fiecărui fir</a></strong> <sub>· 38</sub><br/><sub>HAO · libhao</sub><br/><br/>Inițializează pentru fiecare fir de execuție datele locale ale bibliotecilor ARM.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p39">Încărcarea dinamică a bibliotecilor</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Așază bibliotecile cerute de codul ARM în poziția așteptată de dyld.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p40">Căutarea simbolurilor</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Extinde căutarea în bibliotecile de care depinde aplicația, în ordinea folosită de dyld.</td>
+<td width="50%" valign="top"><a name="mbp-39"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p39">Încărcarea dinamică a bibliotecilor</a></strong> <sub>· 39</sub><br/><sub>HAO · libhao</sub><br/><br/>Așază bibliotecile cerute de codul ARM în poziția așteptată de dyld.</td>
+<td width="50%" valign="top"><a name="mbp-40"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p40">Căutarea simbolurilor</a></strong> <sub>· 40</sub><br/><sub>HAO · libhao</sub><br/><br/>Extinde căutarea în bibliotecile de care depinde aplicația, în ordinea folosită de dyld.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p41">Citirea instrucțiunilor ARM</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Recunoaște instrucțiunile de autentificare a pointerilor la procesarea selectorilor din cache.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p42">Selectori Objective-C între ARM și Intel</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Traduce numai argumentele de tip selector. Astfel, logd_reporter își păstrează valorile numerice.</td>
+<td width="50%" valign="top"><a name="mbp-41"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p41">Citirea instrucțiunilor ARM</a></strong> <sub>· 41</sub><br/><sub>HAO · libhao</sub><br/><br/>Recunoaște instrucțiunile de autentificare a pointerilor la procesarea selectorilor din cache.</td>
+<td width="50%" valign="top"><a name="mbp-42"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p42">Selectori Objective-C între ARM și Intel</a></strong> <sub>· 42</sub><br/><sub>HAO · libhao</sub><br/><br/>Traduce numai argumentele de tip selector. Astfel, logd_reporter își păstrează valorile numerice.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p43">Metode Objective-C fără tipuri declarate</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Preia tipurile metodei existente atunci când o aplicație adaugă o metodă fără descriere.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p44">Compilatorul Metal</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Permite aplicației să primească o eroare de compilare și să continue să ruleze.</td>
+<td width="50%" valign="top"><a name="mbp-43"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p43">Metode Objective-C fără tipuri declarate</a></strong> <sub>· 43</sub><br/><sub>HAO · libhao</sub><br/><br/>Preia tipurile metodei existente atunci când o aplicație adaugă o metodă fără descriere.</td>
+<td width="50%" valign="top"><a name="mbp-44"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p44">Compilatorul Metal</a></strong> <sub>· 44</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Permite aplicației să primească o eroare de compilare și să continue să ruleze.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p45">Serviciile de sistem ale adaptorului</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Folosește firele și datele inițializate de procesul care a încărcat adaptorul grafic.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p46">Mesajele adaptorului Metal</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Trimite diagnosticul în jurnal și lasă liberă ieșirea programelor din Terminal.</td>
+<td width="50%" valign="top"><a name="mbp-45"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p45">Serviciile de sistem ale adaptorului</a></strong> <sub>· 45</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Folosește firele și datele inițializate de procesul care a încărcat adaptorul grafic.</td>
+<td width="50%" valign="top"><a name="mbp-46"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p46">Mesajele adaptorului Metal</a></strong> <sub>· 46</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Trimite diagnosticul în jurnal și lasă liberă ieșirea programelor din Terminal.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p47">Vizualizări de textură</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Adaptează varianta cu cinci argumente pentru plăcile grafice mai vechi.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p48">Texturi comprimate ASTC</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Decomprimă texturile ASTC pentru plăcile care nu acceptă formatul direct.</td>
+<td width="50%" valign="top"><a name="mbp-47"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p47">Vizualizări de textură</a></strong> <sub>· 47</sub><br/><sub>HAO · modul grafic K1</sub><br/><br/>Adaptează varianta cu cinci argumente pentru plăcile grafice mai vechi.</td>
+<td width="50%" valign="top"><a name="mbp-48"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p48">Texturi comprimate ASTC</a></strong> <sub>· 48</sub><br/><sub>HAO · modul grafic K1</sub><br/><br/>Decomprimă texturile ASTC pentru plăcile care nu acceptă formatul direct.</td>
 </tr>
 </table>
 
@@ -344,47 +371,47 @@ Am încheiat investigația S26 cu 69 de patch-uri active pe sistemul de pe discu
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p49">Meniurile Finder</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Închide un meniu rămas fără fereastră, astfel încât Finder să poată primi din nou comenzi.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p50">Coordonate grafice pe NVIDIA</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Adaptează programele grafice care folosesc coordonate de 16 biți pentru GT 650M.</td>
+<td width="50%" valign="top"><a name="mbp-49"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p49">Meniurile Finder</a></strong> <sub>· 49</sub><br/><sub>HAO · modul grafic K1</sub><br/><br/>Închide un meniu rămas fără fereastră, astfel încât Finder să poată primi din nou comenzi.</td>
+<td width="50%" valign="top"><a name="mbp-50"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p50">Coordonate grafice pe NVIDIA</a></strong> <sub>· 50</sub><br/><sub>HAO · modul grafic K1</sub><br/><br/>Adaptează programele grafice care folosesc coordonate de 16 biți pentru GT 650M.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p51">Argumente transmise prin stivă</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Transferă între ARM și Intel argumentele care nu încap în registrele procesorului.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p52">Stiva firului principal</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Păstrează stiva pentru programele care continuă după funcția principală, precum log stream.</td>
+<td width="50%" valign="top"><a name="mbp-51"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p51">Argumente transmise prin stivă</a></strong> <sub>· 51</sub><br/><sub>HAO · libhao</sub><br/><br/>Transferă între ARM și Intel argumentele care nu încap în registrele procesorului.</td>
+<td width="50%" valign="top"><a name="mbp-52"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p52">Stiva firului principal</a></strong> <sub>· 52</sub><br/><sub>HAO · libhao</sub><br/><br/>Păstrează stiva pentru programele care continuă după funcția principală, precum log stream.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p53">Servicii din sesiunea utilizatorului</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Permite proceselor de sistem să găsească serviciile AirDrop și Rapport ale utilizatorului conectat.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p54">Actori distribuiți în Swift</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Expune funcțiile Swift folosite la asocierea dispozitivelor și la transferurile AirDrop.</td>
+<td width="50%" valign="top"><a name="mbp-53"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p53">Servicii din sesiunea utilizatorului</a></strong> <sub>· 53</sub><br/><sub>HAO · libhao</sub><br/><br/>Permite proceselor de sistem să găsească serviciile AirDrop și Rapport ale utilizatorului conectat.</td>
+<td width="50%" valign="top"><a name="mbp-54"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p54">Actori distribuiți în Swift</a></strong> <sub>· 54</sub><br/><sub>HAO · libhao</sub><br/><br/>Expune funcțiile Swift folosite la asocierea dispozitivelor și la transferurile AirDrop.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p55">Negocierea video în FaceTime</a></strong><br/><sub>Cryptex S5 · AVConference în cache-ul dyld</sub><br/><br/>Permite continuarea apelului când unul dintre fluxurile video propuse nu poate fi decodat.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p56">Efecte vizuale în Vremea</a></strong><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Adaptează efectele care folosesc amplificarea grafică pentru Intel HD 4000 și GT 650M.</td>
+<td width="50%" valign="top"><a name="mbp-55"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p55">Negocierea video în FaceTime</a></strong> <sub>· 55</sub><br/><sub>Cryptex S5 · AVConference în cache-ul dyld</sub><br/><br/>Permite continuarea apelului când unul dintre fluxurile video propuse nu poate fi decodat.</td>
+<td width="50%" valign="top"><a name="mbp-56"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p56">Efecte vizuale în Vremea</a></strong> <sub>· 56</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Adaptează efectele care folosesc amplificarea grafică pentru Intel HD 4000 și GT 650M.<br/><br/><sub>Vezi și <a href="#user-content-core-088">088</a> · <a href="#user-content-mp-3">MP-3</a> · <a href="#user-content-pc-3">PC-3</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p57">Verificarea codului pregătit în avans</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Verifică blocul de cod AOT la prima execuție, evitând verificarea lui la fiecare copiere.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p58">Memoria pentru codul tradus</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Limitează memoria rezervată codului tradus în procesele cu un buget redus.</td>
+<td width="50%" valign="top"><a name="mbp-57"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p57">Verificarea codului pregătit în avans</a></strong> <sub>· 57</sub><br/><sub>HAO · libhao</sub><br/><br/>Verifică blocul de cod AOT la prima execuție, evitând verificarea lui la fiecare copiere.</td>
+<td width="50%" valign="top"><a name="mbp-58"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p58">Memoria pentru codul tradus</a></strong> <sub>· 58</sub><br/><sub>HAO · libhao</sub><br/><br/>Limitează memoria rezervată codului tradus în procesele cu un buget redus.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p59">Gestionarea excepțiilor protejate</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Adaptează transmiterea excepțiilor către mecanismele native de tratare a erorilor.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p60">Indexul codului precompilat</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Salvează indexul în fișierul AOT pentru a evita reconstruirea lui la pornire.</td>
+<td width="50%" valign="top"><a name="mbp-59"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p59">Gestionarea excepțiilor protejate</a></strong> <sub>· 59</sub><br/><sub>HAO · libhao</sub><br/><br/>Adaptează transmiterea excepțiilor către mecanismele native de tratare a erorilor.</td>
+<td width="50%" valign="top"><a name="mbp-60"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p60">Indexul codului precompilat</a></strong> <sub>· 60</sub><br/><sub>HAO · libhao</sub><br/><br/>Salvează indexul în fișierul AOT pentru a evita reconstruirea lui la pornire.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p61">Memoria folosită de OpenUSD</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Eliberează tabelele temporare după ce biblioteca 3D a terminat de lucrat cu ele.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p62">Cache separat pentru fiecare program</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Cele două copii VoiceOver Utility primesc fișiere AOT distincte, chiar dacă au același identificator.</td>
+<td width="50%" valign="top"><a name="mbp-61"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p61">Memoria folosită de OpenUSD</a></strong> <sub>· 61</sub><br/><sub>HAO · libhao</sub><br/><br/>Eliberează tabelele temporare după ce biblioteca 3D a terminat de lucrat cu ele.</td>
+<td width="50%" valign="top"><a name="mbp-62"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p62">Cache separat pentru fiecare program</a></strong> <sub>· 62</sub><br/><sub>HAO · libhao</sub><br/><br/>Cele două copii VoiceOver Utility primesc fișiere AOT distincte, chiar dacă au același identificator.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p63">Încărcarea cache-ului AOT</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Folosește costul real de memorie pentru a decide dacă un cache poate fi încărcat.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p64">Deblocarea cu Apple Watch</a></strong><br/><sub>HAO · libhao_identity</sub><br/><br/>Adaptează comunicarea cu AppleKeyStore pentru deblocarea Mac-ului de la ceas.</td>
+<td width="50%" valign="top"><a name="mbp-63"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p63">Încărcarea cache-ului AOT</a></strong> <sub>· 63</sub><br/><sub>HAO · libhao</sub><br/><br/>Folosește costul real de memorie pentru a decide dacă un cache poate fi încărcat.</td>
+<td width="50%" valign="top"><a name="mbp-64"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p64">Deblocarea cu Apple Watch</a></strong> <sub>· 64</sub><br/><sub>HAO · libhao_identity</sub><br/><br/>Adaptează comunicarea cu AppleKeyStore pentru deblocarea Mac-ului de la ceas.<br/><br/><sub>Vezi și <a href="#user-content-pc-6">PC-6</a> · <a href="#user-content-mp-8">MP-8</a> · <a href="#user-content-core-103">103</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p65">Numele și calea aplicației</a></strong><br/><sub>HAO · libhao_identity</sub><br/><br/>Permite aplicațiilor lansate prin HAO să își identifice propriul nume și dosar în CoreFoundation.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p66">Scrierea paginilor de cod</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Completează și verifică pagina înainte de execuție pentru a evita căderile serviciului Găsire.</td>
+<td width="50%" valign="top"><a name="mbp-65"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p65">Numele și calea aplicației</a></strong> <sub>· 65</sub><br/><sub>HAO · libhao_identity</sub><br/><br/>Permite aplicațiilor lansate prin HAO să își identifice propriul nume și dosar în CoreFoundation.</td>
+<td width="50%" valign="top"><a name="mbp-66"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p66">Scrierea paginilor de cod</a></strong> <sub>· 66</sub><br/><sub>HAO · libhao</sub><br/><br/>Completează și verifică pagina înainte de execuție pentru a evita căderile serviciului Găsire.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p67">Tabelele cache-ului ARM</a></strong><br/><sub>HAO · libhao</sub><br/><br/>Reduce memoria ocupată de tabelele bibliotecilor ARM în fiecare proces tradus.</td>
-<td width="50%" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p68">Arhive Metal în modulul grafic</a></strong><br/><sub>HAO · modul grafic K1</sub><br/><br/>Permite modulului K1 să semnaleze o arhivă incompatibilă fără să oprească procesul care o deschide.</td>
+<td width="50%" valign="top"><a name="mbp-67"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p67">Tabelele cache-ului ARM</a></strong> <sub>· 67</sub><br/><sub>HAO · libhao</sub><br/><br/>Reduce memoria ocupată de tabelele bibliotecilor ARM în fiecare proces tradus.</td>
+<td width="50%" valign="top"><a name="mbp-68"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p68">Arhive Metal în modulul grafic</a></strong> <sub>· 68</sub><br/><sub>HAO · modul grafic K1</sub><br/><br/>Permite modulului K1 să semnaleze o arhivă incompatibilă fără să oprească procesul care o deschide.</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p69">Compatibilitatea Wi-Fi</a></strong><br/><sub>Cryptex S5 · cache dyld</sub><br/><br/>Tratează o funcție absentă pe Intel pentru ca serviciul de rețea și configurările Wi-Fi să funcționeze.</td>
+<td colspan="2" valign="top"><a name="mbp-69"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p69">Compatibilitatea Wi-Fi</a></strong> <sub>· 69</sub><br/><sub>Cryptex S5 · cache dyld</sub><br/><br/>Tratează o funcție absentă pe Intel pentru ca serviciul de rețea și configurările Wi-Fi să funcționeze.<br/><br/><sub>Vezi și <a href="#user-content-core-082">082</a></sub></td>
 </tr>
 </table>
 
@@ -393,19 +420,61 @@ Am încheiat investigația S26 cu 69 de patch-uri active pe sistemul de pe discu
 </details>
 
 <details>
-<summary>ASUS P5Q · Evoluție, fișe și probleme deschise</summary>
+<summary>Mac Pro 5,1 · A doua instalare de pe USB · 9 reparații și o soluție temporară</summary>
 
-**ASUS P5Q · Penryn · NVIDIA GeForce GTX 780 Ti**
+<a name="history-mp51"></a>
 
-**Conexiune și cameră.** Am conectat calculatorul la [Wi-Fi](#core-037). Am obținut imagine de la camera USB, iar indicatorul verde s-a stins după ce am închis FaceTime și Photo Booth.
+**29 decembrie · 27.3 (26C62)** · Versiunea 917 a refuzat acest Mac fără AVX. Cu 918 am instalat pe SSD-ul intern. După instalare, ecranul a rămas negru până la reparația pentru FirePro W5100.
 
-**Vremea și discurile externe.** Harta mică din Vremea se actualizează. Am citit și am scris fișiere pe discul Windows testat (NTFS). Au funcționat și discurile FAT și exFAT testate.
+**30 decembrie · Acceptat pentru utilizare zilnică.** Proprietarul a închis etapa 27.3 pentru acest exemplar. Cele nouă reparații au fost confirmate în limitele probelor. Doar pentru Vremea am verificat scoaterea și reaplicarea reparației.
+
+[Rezumat](#user-content-mp51) · [Fișa USB 024](#user-content-installer-024) · [Hardware și rezultate](golden-gate/mac-pro-5-1-w5100/README.ro.md) · [Registru](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Compilare și limite](golden-gate/mac-pro-5-1-w5100/BUILD.ro.md) · [Galerie](golden-gate/images/macpro51/README.ro.md)
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="mp-1"></a><strong>Ecranul negru la pornirea interfeței</strong> <sub>· MP-1</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>HAO oferă acum răspunsul Metal pe care îl așteaptă driverul AMD din Monterey. Interfața a pornit pe FirePro W5100.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#1-ecran-negru-cu-driverul-grafic-din-monterey">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-2">MP-2</a></sub></td>
+<td width="50%" valign="top"><a name="mp-2"></a><strong>Pâlpâirea imaginii</strong> <sub>· MP-2</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am restabilit biblioteca RenderBox de la Apple și am sincronizat accesul la datele grafice. Proprietarul a confirmat imaginea stabilă.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#2-pâlpâirea">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-3">PC-3</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="mp-3"></a><strong>Harta din Vremea</strong> <sub>· MP-3</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Decodăm texturile ASTC 8×8 înainte să ajungă la placă. Harta se deschide din nou. Pe GTX 780 Ti urmărim separat harta mică și harta mare.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#3-vremea">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-core-061">061</a> · <a href="#user-content-core-093">093</a></sub></td>
+<td width="50%" valign="top"><a name="mp-4"></a><strong>Pornirea controlerelor USB</strong> <sub>· MP-4</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am păstrat listele controlerelor sub limita de 4 GB. Au pornit controlerele USB 2 și USB 1.1. Aceeași corecție a ajutat USB 2 pe P8Z77-V.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#4-controlerele-usb-2-și-usb-11">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-2">PC-2</a> · <a href="#user-content-mp-5">MP-5</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="mp-5"></a><strong>USB 1.1 și Bluetooth</strong> <sub>· MP-5</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>După MP-4 am ținut și paginile intermediare de transfer sub 4 GB. Bluetooth a funcționat. Transferurile mari rămân netestate, iar pe P5Q problema USB 1.1 rămâne deschisă.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#5-transferurile-usb-11-și-bluetooth">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-4">MP-4</a> · <a href="#user-content-core-067">067</a></sub></td>
+<td width="50%" valign="top"><a name="mp-6"></a><strong>Pagini web și Sandbox</strong> <sub>· MP-6</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Adaptarea profilurilor a permis încărcarea paginilor în Safari, Chrome și Firefox. Regulile pe care componenta din Tahoe nu le recunoaște rămân neaplicate, ceea ce reduce protecția.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#6-profilurile-sandbox">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-1">PC-1</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="mp-7"></a><strong>Bibliotecile sistemului și discurile</strong> <sub>· MP-7</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am refăcut cache-ul Cryptex pentru procesoare fără AVX. Noul adaptor transmite identitatea reală a apelantului. Am montat discuri NTFS și exFAT. Proba pe ASUS rămâne deschisă.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#7-cryptex-refăcut">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-installer-011">011</a></sub></td>
+<td width="50%" valign="top"><a name="mp-8"></a><strong>Mesaje, FaceTime și Apple Watch</strong> <sub>· MP-8</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>După corecțiile HAO, Mesaje și FaceTime au rămas conectate. Am confirmat apelurile cu sunet, AirDrop și deblocarea cu ceasul. KGP a identificat cauza problemei de deblocare.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#8-runtime-ul-hao-mesaje-facetime-xcode-apple-watch">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-5">PC-5</a> · <a href="#user-content-pc-6">PC-6</a> · <a href="#user-content-core-103">103</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="mp-9"></a><strong>XCTest și Swift Testing după repornire</strong> <sub>· MP-9</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>După proba izolată am rulat swift test pe sistemul instalat. Ambele teste au trecut împreună, cu codul 0. Proba acoperă lansarea prin posix_spawn. Verificarea separată a gazdei de compilare rămâne la 20/21.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#9-swift-test">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/mac-pro-5-1-w5100/BUILD.ro.md">Proba separată</a></sub></td>
+<td width="50%" valign="top"><a name="mp-w1"></a><strong>Imaginea la pornire</strong> <sub>· MP-W1</sub><br/><strong>🟡 Soluție temporară</strong><br/><br/>Un serviciu local repornește serviciul de afișare Apple dacă acesta s-a oprit. Cauza este necunoscută. Soluția rămâne pe acest Mac, în afara instalatorului și a celor nouă reparații.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#mp-w1--soluție-de-ocolire-pentru-imaginea-la-pornire">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/mac-pro-5-1-w5100/README.ro.md">Limite</a></sub></td>
+</tr>
+</table>
+
+**Limite** · Find My s-a oprit de două ori la 71 de secunde distanță. Cauza rămâne necunoscută. Urmărim separat [observația de pe MacBook Pro](golden-gate/build-e/s26-source/HISTORY.ro.md#mbp-053) și [cazul P5Q](#user-content-core-060). RadeonSensor este dezactivat. Calculatorul nu are cameră sau microfon. [Pașii instalării](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) și [upgrade-ul](#user-content-installer-016) au probe distincte.
+
+</details>
+
+<details>
+<summary>ASUS P5Q · Evoluție, 102 fișe publice și probleme deschise</summary>
+
+<a name="history-p5q"></a>
+
+**ASUS P5Q · Q9300 Penryn · GeForce GTX 780 Ti · 27.2.1 (26B131)**
+
+**Conexiune și cameră.** Am conectat calculatorul la [Wi-Fi](#user-content-core-037). Am obținut imagine de la camera USB, iar indicatorul verde s-a stins după ce am închis FaceTime și Photo Booth. [Fișa 086](#user-content-core-086)
+
+**Vremea și discurile externe.** Proprietarul a confirmat revenirea [hărții mari](#user-content-core-093) și, ulterior, actualizarea [hărții mici](#user-content-core-061). Am citit și scris pe [discul NTFS](#user-content-core-089). Au funcționat și discurile FAT și exFAT testate.
 
 **Ultima pornire confirmată.** Calculatorul a pornit după ce am revenit la versiunea R8 și la configurația anterioară a porturilor USB. Pentru că am schimbat două lucruri deodată, cauza rămâne neclară. Am reinstalat R9 și mai avem de verificat ce se întâmplă după pornire.
 
 **Pentru programatori.** MacPorts funcționează în configurația minimă. Am folosit Xcode și uneltele de compilare cu pași suplimentari pe Core 2.
 
-[Rezultate](golden-gate/core2/r11-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/core2/r11-source/BUILD.ro.md) · [Teste și limite](golden-gate/core2/r11-source/EVIDENCE.json) · [Testele anterioare și camera](golden-gate/core2/r10-source/STATUS.ro.md) · [Istoricul Core 2](golden-gate/core2/CHRONOLOGY.ro.md)
+**Legătura cu instalatorul** · Am păstrat Tahoe pe același disc. Această instalare a folosit o [partiție separată](#user-content-installer-013). Procesorul Penryn are nevoie de [propria variantă HAO](#user-content-installer-010). Rezultatul de pe Mac Pro fără AVX se verifică separat pe P5Q.
+
+[Rezultate](golden-gate/core2/r11-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/core2/r11-source/BUILD.ro.md) · [Teste și limite](golden-gate/core2/r11-source/EVIDENCE.json) · [Testele anterioare și camera](golden-gate/core2/r10-source/STATUS.ro.md) · [Istoricul Core 2](golden-gate/core2/CHRONOLOGY.ro.md) · [Fișe suplimentare](golden-gate/core2/r11-source/R434-ISSUE-CARDS.json) · [ASUS P5Q](#user-content-core)
 
 **Evoluția dezvoltării**
 
@@ -440,7 +509,7 @@ Am încheiat investigația S26 cu 69 de patch-uri active pe sistemul de pe discu
 
 Deschide un grup pentru a vedea ce s-a întâmplat și ce am testat. Numerele identifică problemele în registrul proiectului. Rezultatele vechi se referă la etapa indicată.
 
-Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inclusiv acolo unde lipsesc fișe dintr-o serie.
+Cele 102 fișe au numerele din documentația publică. Seria sare de la 068 la 071. Numerele reparațiilor candidate din R9 formează o serie separată.
 
 <details>
 <summary><strong>001–023 · 23 înregistrări</strong></summary>
@@ -449,7 +518,7 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="core-001"></a><strong>Pornirea pe un procesor Core 2</strong> <sub>· 001</sub><br/><strong>🟢 Închis</strong><br/><br/>Profilul CPU Penryn acceptă capabilitățile reale, fără a declara AVX, SSE4.2 sau POPCNT inexistente; P1 trecut pe Q9300.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-001"></a><strong>Pornirea pe un procesor Core 2</strong> <sub>· 001</sub><br/><strong>🟢 Închis</strong><br/><br/>Profilul CPU Penryn acceptă capabilitățile reale, fără a declara AVX, SSE4.2 sau POPCNT inexistente; P1 trecut pe Q9300.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a> · <a href="#user-content-core-102">102</a></sub></td>
 <td width="50%" valign="top"><a name="core-002"></a><strong>Instrucțiuni mai noi decât procesorul</strong> <sub>· 002</sub><br/><strong>🟢 Închis</strong><br/><br/>Gardă ISA și rutare către implementarea compatibilă; calificare P2/P3 pe hardware.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R4-closure-r2/09-Registru/GG-C2-PATCH-REGISTRY.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
@@ -521,12 +590,12 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 <td width="50%" valign="top"><a name="core-029"></a><strong>Fișierele necesare din Tahoe</strong> <sub>· 029</sub><br/><strong>⚪ Închis / etapă istorică</strong><br/><br/>Asamblarea E0 folosește donorul și KDK documentate; dependențele externe se obțin autorizat.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-030"></a><strong>Alegerea între Golden și Tahoe la pornire</strong> <sub>· 030</sub><br/><strong>⚪ Închis / etapă istorică</strong><br/><br/>Topologia pe același disc și pornirea prin același OpenCore sunt confirmate; EFI rămâne la proprietar.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-030"></a><strong>Alegerea între Golden și Tahoe la pornire</strong> <sub>· 030</sub><br/><strong>⚪ Închis / etapă istorică</strong><br/><br/>Topologia pe același disc și pornirea prin același OpenCore sunt confirmate; EFI rămâne la proprietar.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a> · <a href="#user-content-core-104">104</a> · <a href="#user-content-installer-013">013</a></sub></td>
 <td width="50%" valign="top"><a name="core-031"></a><strong>Decomprimarea fișierelor pe Core 2</strong> <sub>· 031</sub><br/><strong>⚪ Laborator · fără simptom</strong><br/><br/>Încărcarea sub kernelul Golden rămâne de calificat; nicio intervenție preventivă.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-032"></a><strong>Recunoașterea configurației de pornire</strong> <sub>· 032</sub><br/><strong>🟢 Închis</strong><br/><br/>Verificările folosesc același format de citire; mecanism de audit, nu modificare EFI.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="core-033"></a><strong>Pornirea cu dispozitive USB 2 conectate</strong> <sub>· 033</sub><br/><strong>🟢 Închis</strong><br/><br/>Corecția de alocare DMA prin OpenCore a fost aplicată de proprietar; USB 2 confirmat pe P5Q.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-033"></a><strong>Pornirea cu dispozitive USB 2 conectate</strong> <sub>· 033</sub><br/><strong>🟢 Închis</strong><br/><br/>Corecția de alocare DMA prin OpenCore a fost aplicată de proprietar; USB 2 confirmat pe P5Q.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a> · <a href="#user-content-core-067">067</a> · <a href="#user-content-pc-2">PC-2</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-034"></a><strong>Deschiderea aplicațiilor dintr-un cont obișnuit</strong> <sub>· 034</sub><br/><strong>🟢 Închis</strong><br/><br/>Permisiunile directoarelor au fost corectate; erorile de acces nu au reapărut în proba de boot.<br/><br/><sub><a href="golden-gate/core2/CHRONOLOGY.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
@@ -537,23 +606,23 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 <td width="50%" valign="top"><a name="core-037"></a><strong>Conectarea la Wi-Fi</strong> <sub>· 037</sub><br/><strong>🟢 Închis</strong><br/><br/>Conexiune recuperată cu SimpleBCM (laobamac); implementarea restricționată nu se redistribuie.<br/><br/><sub><a href="golden-gate/core2/CHRONOLOGY.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-038"></a><strong>Accesul la discuri Windows și stickuri USB</strong> <sub>· 038</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>În testele recente am putut citi și scrie pe volumul NTFS. Au funcționat și discurile FAT și exFAT. Mai multe detalii la 089.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
-<td width="50%" valign="top"><a name="core-039"></a><strong>Rularea paginilor cu JavaScript</strong> <sub>· 039</sub><br/><strong>🟡 Confirmare delimitată R2</strong><br/><br/>Adaptarea Penryn respectă capabilitățile CPU. Reinstalată în R2: zero rapoarte softwareupdated în fereastra măsurată; execuția completă a nivelurilor JIT rămâne de calificat (084).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-038"></a><strong>Accesul la discuri Windows și stickuri USB</strong> <sub>· 038</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>În testele recente am putut citi și scrie pe volumul NTFS. Au funcționat și discurile FAT și exFAT. Mai multe detalii la 089.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-089">089</a> · <a href="#user-content-core-098">098</a></sub></td>
+<td width="50%" valign="top"><a name="core-039"></a><strong>Rularea paginilor cu JavaScript</strong> <sub>· 039</sub><br/><strong>🟡 Confirmare delimitată R2</strong><br/><br/>Adaptarea Penryn respectă capabilitățile CPU. Reinstalată în R2: zero rapoarte softwareupdated în fereastra măsurată; execuția completă a nivelurilor JIT rămâne de calificat (084).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-084">084</a> · <a href="#user-content-core-101">101</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-040"></a><strong>Găsire și serviciile din fundal</strong> <sub>· 040</sub><br/><strong>🔴 Deschis</strong><br/><br/>CoreWiFi și CoreSpotlight au rezultate favorabile delimitate în R2. hybridsearchd și searchpartyd încă au căderi; Find My rămâne în cercetare la 060.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-041"></a><strong>Setările Safari</strong> <sub>· 041</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, Safari se închidea la deschiderea configurărilor. Detaliile testului sunt la 080.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
+<td width="50%" valign="top"><a name="core-040"></a><strong>Găsire și serviciile din fundal</strong> <sub>· 040</sub><br/><strong>🔴 Deschis</strong><br/><br/>CoreWiFi și CoreSpotlight au rezultate favorabile delimitate în R2. hybridsearchd și searchpartyd încă au căderi; Find My rămâne în cercetare la 060.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-060">060</a> · <a href="#user-content-core-082">082</a> · <a href="#user-content-core-083">083</a></sub></td>
+<td width="50%" valign="top"><a name="core-041"></a><strong>Setările Safari</strong> <sub>· 041</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, Safari se închidea la deschiderea configurărilor. Detaliile testului sunt la 080.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-080">080</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-042"></a><strong>Deschiderea aplicației Terminal</strong> <sub>· 042</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, Terminal se putea bloca la deschidere. Vezi și testul grafic de la 085.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
-<td width="50%" valign="top"><a name="core-043"></a><strong>Instalarea uneltelor de dezvoltare</strong> <sub>· 043</sub><br/><strong>🟡 Recuperare delimitată R10</strong><br/><br/>MacPorts minim și uneltele native sunt din nou instalate; Xcode 27.2 pornește. Integrarea completă Xcode rămâne în lucru (090).<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-042"></a><strong>Deschiderea aplicației Terminal</strong> <sub>· 042</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, Terminal se putea bloca la deschidere. Vezi și testul grafic de la 085.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-085">085</a></sub></td>
+<td width="50%" valign="top"><a name="core-043"></a><strong>Instalarea uneltelor de dezvoltare</strong> <sub>· 043</sub><br/><strong>🟡 Recuperare delimitată R10</strong><br/><br/>MacPorts minim și uneltele native sunt din nou instalate; Xcode 27.2 pornește. Integrarea completă Xcode rămâne în lucru (090).<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-090">090</a> · <a href="#user-content-core-095">095</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-044"></a><strong>Aplicații scrise pentru procesoare Apple</strong> <sub>· 044</sub><br/><strong>🟢 Închis</strong><br/><br/>Stratul de lansare este recuperat în domeniul acceptat; cazurile root neautorizate rămân separate.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="core-045"></a><strong>Pornirea compilatorului pe Intel</strong> <sub>· 045</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, cele șapte teste separate de compilare au trecut. Fluxul ulterior cu Xcode este la 090.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
+<td width="50%" valign="top"><a name="core-045"></a><strong>Pornirea compilatorului pe Intel</strong> <sub>· 045</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, cele șapte teste separate de compilare au trecut. Fluxul ulterior cu Xcode este la 090.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-090">090</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-046"></a><strong>Mesaje despre fișiere lipsă la pornirea programelor</strong> <sub>· 046</sub><br/><strong>🟡 Reparație reinstalată</strong><br/><br/>PATCH-013 a fost reinstalat în R2. Citirea post-instalare pentru acest simptom rămâne deschisă (076).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-046"></a><strong>Mesaje despre fișiere lipsă la pornirea programelor</strong> <sub>· 046</sub><br/><strong>🟡 Reparație reinstalată</strong><br/><br/>PATCH-013 a fost reinstalat în R2. Citirea post-instalare pentru acest simptom rămâne deschisă (076).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-076">076</a></sub></td>
 <td width="50%" valign="top"><a name="core-047"></a><strong>Deschiderea OpenCore Configurator</strong> <sub>· 047</sub><br/><strong>🟢 Închis</strong><br/><br/>Navigarea a fost confirmată după corecția JSC și reutilizarea shaderelor; workaround-ul inițial JIT retras.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 </table>
@@ -569,48 +638,48 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="core-048"></a><strong>Detectarea camerei USB</strong> <sub>· 048</sub><br/><strong>🟡 Imagine confirmată</strong><br/><br/>R2 a recuperat imaginea USB și Continuity Camera. În R10, indicatorul verde se stinge corect în FaceTime și Photo Booth (086). Acceptanța integrală a construcției rămâne deschisă.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-049"></a><strong>Aplicațiile care se deschid la autentificare</strong> <sub>· 049</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, fereastra se închidea la alegerea aplicațiilor care pornesc automat. Vezi și 091.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
+<td width="50%" valign="top"><a name="core-048"></a><strong>Detectarea camerei USB</strong> <sub>· 048</sub><br/><strong>🟡 Imagine confirmată</strong><br/><br/>R2 a recuperat imaginea USB și Continuity Camera. În R10, indicatorul verde se stinge corect în FaceTime și Photo Booth (086). Acceptanța integrală a construcției rămâne deschisă.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-077">077</a> · <a href="#user-content-core-086">086</a></sub></td>
+<td width="50%" valign="top"><a name="core-049"></a><strong>Aplicațiile care se deschid la autentificare</strong> <sub>· 049</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, fereastra se închidea la alegerea aplicațiilor care pornesc automat. Vezi și 091.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-091">091</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-050"></a><strong>Stabilitatea compilatorului grafic</strong> <sub>· 050</sub><br/><strong>🔴 Deschis</strong><br/><br/>Actualizarea serializerului PSP nu a remediat căderile existente. Sunt pregătite intervenții de compatibilitate și se păstrează investigația cauzei (085, 088).<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-050"></a><strong>Stabilitatea compilatorului grafic</strong> <sub>· 050</sub><br/><strong>🔴 Deschis</strong><br/><br/>Actualizarea serializerului PSP nu a remediat căderile existente. Sunt pregătite intervenții de compatibilitate și se păstrează investigația cauzei (085, 088).<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-085">085</a> · <a href="#user-content-core-088">088</a> · <a href="#user-content-core-092">092</a></sub></td>
 <td width="50%" valign="top"><a name="core-051"></a><strong>Întârzierea la clic în bara de meniu</strong> <sub>· 051</sub><br/><strong>⚪ Suspendat / decizie</strong><br/><br/>Atribuită AppleMonitorCenter; proprietarul a decis fără patch.<br/><br/><sub><a href="golden-gate/core2/CHRONOLOGY.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-052"></a><strong>Contul de instalare MacPorts</strong> <sub>· 052</sub><br/><strong>🟢 Confirmat în R10</strong><br/><br/>Setul minim MacPorts 2.12.7 a fost recuperat, inclusiv contul de serviciu și 69 de porturi în setul copiat. Probele Python, pip, git și zstd sunt consemnate în predare.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-053"></a><strong>Deschiderea Xcode</strong> <sub>· 053</sub><br/><strong>🟢 Lansare confirmată R10</strong><br/><br/>După corecția lansatorului R2, Xcode 27.2 a pornit pe P5Q. Calificarea completă a aplicației rămâne separată (090).<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-053"></a><strong>Deschiderea Xcode</strong> <sub>· 053</sub><br/><strong>🟢 Lansare confirmată R10</strong><br/><br/>După corecția lansatorului R2, Xcode 27.2 a pornit pe P5Q. Calificarea completă a aplicației rămâne separată (090).<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-090">090</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-054"></a><strong>Încărcarea paginilor în Safari</strong> <sub>· 054</sub><br/><strong>🟡 De confirmat</strong><br/><br/>Precompilarea reală și reutilizarea pipeline-urilor au recuperat navigarea; verificare reziduală GPU și titluri.<br/><br/><sub><a href="golden-gate/core2/archive/source-review/R6-R122/README.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 <td width="50%" valign="top"><a name="core-055"></a><strong>Două pictograme Xcode în Dock</strong> <sub>· 055</sub><br/><strong>🟡 În așteptare</strong><br/><br/>Mutarea reversibilă din construcția anterioară este istorică. În noul C2X, corectarea iconițelor și mutarea Xcode-Real așteaptă execuția și confirmarea vizuală.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-056"></a><strong>Primirea prin AirDrop</strong> <sub>· 056</sub><br/><strong>⚪ Absorbit / înlocuit</strong><br/><br/>Absorbit în investigația AirDrop 068; nu este o afirmație că transferurile RX/TX sunt validate.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-056"></a><strong>Primirea prin AirDrop</strong> <sub>· 056</sub><br/><strong>⚪ Absorbit / înlocuit</strong><br/><br/>Absorbit în investigația AirDrop 068; nu este o afirmație că transferurile RX/TX sunt validate.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a> · <a href="#user-content-core-068">068</a></sub></td>
 <td width="50%" valign="top"><a name="core-057"></a><strong>Modele 3D în Previzualizare</strong> <sub>· 057</sub><br/><strong>⚪ Suspendat / decizie</strong><br/><br/>Limită Placement Heap acceptată; nu se dezvoltă emulare exclusiv pentru Preview.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-058"></a><strong>Desenarea hărții în Vremea</strong> <sub>· 058</sub><br/><strong>⚪ Absorbit / înlocuit</strong><br/><br/>Înlocuit de problema 061; nu se contabilizează drept remediere separată.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="core-059"></a><strong>Pornirea conexiunii Bluetooth</strong> <sub>· 059</sub><br/><strong>🔴 Deschis</strong><br/><br/>Citirea R2 anterioară instalării a găsit AWDL activ, dar limitări ale modulului Bluetooth terț. Diagnosticul și transferurile AirDrop rămân separate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-058"></a><strong>Desenarea hărții în Vremea</strong> <sub>· 058</sub><br/><strong>⚪ Absorbit / înlocuit</strong><br/><br/>Înlocuit de problema 061; nu se contabilizează drept remediere separată.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a> · <a href="#user-content-core-061">061</a> · <a href="#user-content-core-093">093</a></sub></td>
+<td width="50%" valign="top"><a name="core-059"></a><strong>Pornirea conexiunii Bluetooth</strong> <sub>· 059</sub><br/><strong>🔴 Deschis</strong><br/><br/>Citirea R2 anterioară instalării a găsit AWDL activ, dar limitări ale modulului Bluetooth terț. Diagnosticul și transferurile AirDrop rămân separate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-081">081</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-060"></a><strong>Stabilitatea aplicației Găsire</strong> <sub>· 060</sub><br/><strong>🔴 Deschis</strong><br/><br/>Serviciul de localizare are nevoie de o nouă verificare pe R9. Nu avem încă un rezultat după pornire.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/STATUS.ro.md">Istoric</a></sub></td>
-<td width="50%" valign="top"><a name="core-061"></a><strong>Harta precipitațiilor din Vremea</strong> <sub>· 061</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Pe placa NVIDIA GTX 780 Ti, harta mică din Vremea a început să se actualizeze după sincronizarea datelor grafice.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/CpuGuard-z.m">Detalii</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
+<td width="50%" valign="top"><a name="core-060"></a><strong>Stabilitatea aplicației Găsire</strong> <sub>· 060</sub><br/><strong>🔴 Deschis</strong><br/><br/>Serviciul de localizare are nevoie de o nouă verificare pe R9. Nu avem încă un rezultat după pornire.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-104">104</a></sub></td>
+<td width="50%" valign="top"><a name="core-061"></a><strong>Harta precipitațiilor din Vremea</strong> <sub>· 061</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Pe placa NVIDIA GTX 780 Ti, harta mică din Vremea a început să se actualizeze după sincronizarea datelor grafice.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/CpuGuard-z.m">Detalii</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-088">088</a> · <a href="#user-content-core-093">093</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-062"></a><strong>Reporniri ale plăcii video în timpul analizei fotografiilor</strong> <sub>· 062</sub><br/><strong>🟡 În observare</strong><br/><br/>Cauza istorică rămâne documentată. Pe C2N-B + R2 nu s-au observat resetări GPU de la instalare; calificarea pe termen lung rămâne deschisă.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-063"></a><strong>Consumul de resurse la pregătirea graficii</strong> <sub>· 063</sub><br/><strong>🔴 Deschis</strong><br/><br/>Căderile și consumul de resurse sunt probleme distincte. Se califică soluțiile pentru compilator, apoi se măsoară din nou încărcarea și timpul de compilare.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-063"></a><strong>Consumul de resurse la pregătirea graficii</strong> <sub>· 063</sub><br/><strong>🔴 Deschis</strong><br/><br/>Căderile și consumul de resurse sunt probleme distincte. Se califică soluțiile pentru compilator, apoi se măsoară din nou încărcarea și timpul de compilare.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-096">096</a> · <a href="#user-content-core-100">100</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-064"></a><strong>Descoperirea dispozitivelor după repornirea Wi-Fi</strong> <sub>· 064</sub><br/><strong>⚪ Remediere istorică</strong><br/><br/>Garda AWDL a funcționat în construcția anterioară. Pe C2N-B, citirea înainte de R2 a găsit AWDL activ și un peer; garda nu a fost reinstalată. Transferurile nu sunt implicit calificate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-065"></a><strong>Identificarea Bluetooth în contul Apple</strong> <sub>· 065</sub><br/><strong>🟢 Închis</strong><br/><br/>Asocierea identității a fost raportată recuperată; dublura descoperirii rămâne la 068.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-064"></a><strong>Descoperirea dispozitivelor după repornirea Wi-Fi</strong> <sub>· 064</sub><br/><strong>⚪ Remediere istorică</strong><br/><br/>Garda AWDL a funcționat în construcția anterioară. Pe C2N-B, citirea înainte de R2 a găsit AWDL activ și un peer; garda nu a fost reinstalată. Transferurile nu sunt implicit calificate.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-068">068</a></sub></td>
+<td width="50%" valign="top"><a name="core-065"></a><strong>Identificarea Bluetooth în contul Apple</strong> <sub>· 065</sub><br/><strong>🟢 Închis</strong><br/><br/>Asocierea identității a fost raportată recuperată; dublura descoperirii rămâne la 068.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a> · <a href="#user-content-core-068">068</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-066"></a><strong>Detectarea dispozitivelor Apple prin Bluetooth</strong> <sub>· 066</sub><br/><strong>⚪ Suspendat / decizie</strong><br/><br/>Limitarea modulului Bluetooth terț este documentată; decizia hardware aparține proprietarului. Nu se generalizează la toate transferurile.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
-<td width="50%" valign="top"><a name="core-067"></a><strong>Dispozitive USB 1.1</strong> <sub>· 067</sub><br/><strong>🔴 Deschis</strong><br/><br/>Funcționarea dispozitivelor USB 1.1 pe această configurație rămâne nerezolvată.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="core-066"></a><strong>Detectarea dispozitivelor Apple prin Bluetooth</strong> <sub>· 066</sub><br/><strong>⚪ Suspendat / decizie</strong><br/><br/>Limitarea modulului Bluetooth terț este documentată; decizia hardware aparține proprietarului. Nu se generalizează la toate transferurile.<br/><br/><sub><a href="golden-gate/core2/r6h-source/STATUS.ro.md">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a> · <a href="#user-content-core-081">081</a></sub></td>
+<td width="50%" valign="top"><a name="core-067"></a><strong>Dispozitive USB 1.1</strong> <sub>· 067</sub><br/><strong>🔴 Deschis</strong><br/><br/>Funcționarea dispozitivelor USB 1.1 pe această configurație rămâne nerezolvată.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-4">MP-4</a> · <a href="#user-content-mp-5">MP-5</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-068"></a><strong>Dispozitive afișate de două ori în AirDrop</strong> <sub>· 068</sub><br/><strong>🔴 Deschis</strong><br/><br/>Mai avem de verificat dacă același calculator apare de două ori în AirDrop și dacă poate primi fișiere.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/STATUS.ro.md">Istoric</a></sub></td>
-<td width="50%" valign="top"><a name="core-071"></a><strong>Pornirea după actualizări de sistem</strong> <sub>· 071</sub><br/><strong>⚪ Suspendat / decizie</strong><br/><br/>DYN a demonstrat pornirea, dar a fost retras; E0 rămâne activ conform deciziei proprietarului.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a></sub></td>
+<td width="50%" valign="top"><a name="core-068"></a><strong>Dispozitive afișate de două ori în AirDrop</strong> <sub>· 068</sub><br/><strong>🔴 Deschis</strong><br/><br/>Mai avem de verificat dacă același calculator apare de două ori în AirDrop și dacă poate primi fișiere.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-081">081</a> · <a href="#user-content-core-104">104</a> · <a href="#user-content-mbp">MacBook Pro</a></sub></td>
+<td width="50%" valign="top"><a name="core-071"></a><strong>Pornirea după actualizări de sistem</strong> <sub>· 071</sub><br/><strong>⚪ Suspendat / decizie</strong><br/><br/>DYN a demonstrat pornirea, dar a fost retras; E0 rămâne activ conform deciziei proprietarului.<br/><br/><sub><a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Dosar tehnic</a> · <a href="golden-gate/core2/r6h-source/R255-PUBLIC-STATE.json">Registru public</a> · <a href="#user-content-core-104">104</a></sub></td>
 </tr>
 </table>
 
@@ -618,7 +687,7 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 </details>
 
 
-<details open>
+<details>
 <summary><strong>072–086 · 15 fișe</strong></summary>
 
 <table>
@@ -632,23 +701,23 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-076"></a><strong>Fișiere semnalate ca lipsă</strong> <sub>· 076</sub><br/><strong>🟡 Instalat · verificare restantă</strong><br/><br/>Reparația căii de căutare a fost reinstalată. Rezultatul specific trebuie verificat după pornire; nu se confundă cu blocarea Terminalului (085).<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-077"></a><strong>Camera USB și camera iPhone-ului</strong> <sub>· 077</sub><br/><strong>🟡 Imagine confirmată · candidat</strong><br/><br/>Imaginea USB și iPhone a fost recuperată în R2. Problema indicatorului verde a fost rezolvată în proba R10 (086); PATCH-046 rămâne candidat instalat în registrul anterior.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-077"></a><strong>Camera USB și camera iPhone-ului</strong> <sub>· 077</sub><br/><strong>🟡 Imagine confirmată · candidat</strong><br/><br/>Imaginea USB și iPhone a fost recuperată în R2. Problema indicatorului verde a fost rezolvată în proba R10 (086); PATCH-046 rămâne candidat instalat în registrul anterior.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-086">086</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-078"></a><strong>Activitatea sistemului după autentificare</strong> <sub>· 078</sub><br/><strong>🔴 Deschis</strong><br/><br/>Încărcarea mare după login a scăzut, dar indexarea, căderile serviciilor și consumul de memorie trebuie separate prin măsurători comparabile.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-079"></a><strong>Deschiderea aplicației Vremea</strong> <sub>· 079</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Vremea se deschide și harta mică se actualizează. Fundalul animat necesită o verificare separată.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/KeplerHAO-za.m">Detalii</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
+<td width="50%" valign="top"><a name="core-078"></a><strong>Activitatea sistemului după autentificare</strong> <sub>· 078</sub><br/><strong>🔴 Deschis</strong><br/><br/>Încărcarea mare după login a scăzut, dar indexarea, căderile serviciilor și consumul de memorie trebuie separate prin măsurători comparabile.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-097">097</a></sub></td>
+<td width="50%" valign="top"><a name="core-079"></a><strong>Deschiderea aplicației Vremea</strong> <sub>· 079</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Vremea se deschide și harta mică se actualizează. Fundalul animat necesită o verificare separată.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/KeplerHAO-za.m">Detalii</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-061">061</a> · <a href="#user-content-core-088">088</a> · <a href="#user-content-core-093">093</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-080"></a><strong>Deschiderea configurărilor Safari</strong> <sub>· 080</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10 am urmărit cum citește Safari datele grafice când deschidem configurările. Pentru rezultatul actual avem nevoie de o probă publică separată.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
-<td width="50%" valign="top"><a name="core-081"></a><strong>Dispozitive vizibile în AirDrop</strong> <sub>· 081</sub><br/><strong>🔴 Deschis</strong><br/><br/>Calculatorul a detectat servicii din apropiere, dar nu am observat anunțurile Bluetooth Apple așteptate. Primirea fișierelor rămâne de verificat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/STATUS.ro.md">Istoric</a></sub></td>
+<td width="50%" valign="top"><a name="core-081"></a><strong>Dispozitive vizibile în AirDrop</strong> <sub>· 081</sub><br/><strong>🔴 Deschis</strong><br/><br/>Calculatorul a detectat servicii din apropiere, dar nu am observat anunțurile Bluetooth Apple așteptate. Primirea fișierelor rămâne de verificat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-068">068</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-082"></a><strong>Repornirea repetată a serviciului de rețea</strong> <sub>· 082</sub><br/><strong>🟡 Observație favorabilă R2</strong><br/><br/>Compatibilitatea CoreWiFi a fost reinstalată. Niciun raport symptomsd în intervalul observat după R2; calificarea mai largă rămâne deschisă.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-083"></a><strong>Indexarea fișierelor pentru căutare</strong> <sub>· 083</sub><br/><strong>🟡 Observație favorabilă R2</strong><br/><br/>Compatibilitatea CoreSpotlight a fost reinstalată. Zero rapoarte corespotlightd după instalare în intervalul observat.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
+<td width="50%" valign="top"><a name="core-083"></a><strong>Indexarea fișierelor pentru căutare</strong> <sub>· 083</sub><br/><strong>🟡 Observație favorabilă R2</strong><br/><br/>Compatibilitatea CoreSpotlight a fost reinstalată. Zero rapoarte corespotlightd după instalare în intervalul observat.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-097">097</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-084"></a><strong>Paginile web pe procesorul Core 2</strong> <sub>· 084</sub><br/><strong>🟡 Observație favorabilă R2</strong><br/><br/>Reparația pentru JIT fără AVX a fost reinstalată. Zero rapoarte softwareupdated în intervalul observat; aceasta nu certifică toate nivelurile JIT.<br/><br/><sub><a href="golden-gate/core2/r9-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r9-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r9-source/R318-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-085"></a><strong>Terminal și pregătirea efectelor grafice</strong> <sub>· 085</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, pregătirea graficii eșua uneori. Trebuie verificate separat pornirea Terminalului și afișarea corectă a ferestrei.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
+<td width="50%" valign="top"><a name="core-085"></a><strong>Terminal și pregătirea efectelor grafice</strong> <sub>· 085</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, pregătirea graficii eșua uneori. Trebuie verificate separat pornirea Terminalului și afișarea corectă a ferestrei.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-092">092</a> · <a href="#user-content-core-100">100</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-086"></a><strong>Indicatorul verde după închiderea Photo Booth</strong> <sub>· 086</sub><br/><strong>🟢 Închis în domeniul probei</strong><br/><br/>A fost corectată durata de viață a bibliotecilor încărcate. Proprietarul a confirmat stingerea normală a indicatorului după FaceTime și Photo Booth, fără mascarea indicatorului de confidențialitate.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
@@ -659,33 +728,45 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 </details>
 
 
-<details>
-<summary><strong>087–104 · 11 fișe · Cele mai recente rezultate</strong></summary>
+<details open>
+<summary><strong>087–104 · 18 fișe · Cele mai recente rezultate</strong></summary>
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="core-087"></a><strong>Instalarea uneltelor Apple</strong> <sub>· 087</sub><br/><strong>🟢 Remediat</strong><br/><br/>Uneltele de dezvoltare au declanșat accidental instalarea CLT. Folderul și chitanțele au fost eliminate controlat. Uneltele autorizate C2X instalate ulterior sunt distincte.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a></sub></td>
-<td width="50%" valign="top"><a name="core-088"></a><strong>Efectele grafice din Vremea</strong> <sub>· 088</sub><br/><strong>🟡 În verificare</strong><br/><br/>Am confirmat că harta mică se actualizează. Rămâne de verificat dacă toate efectele grafice din Vremea se afișează corect.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/KeplerHAO-za.m">Detalii</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
+<td width="50%" valign="top"><a name="core-087"></a><strong>Instalarea uneltelor Apple</strong> <sub>· 087</sub><br/><strong>🟢 Remediat</strong><br/><br/>Uneltele de dezvoltare au declanșat accidental instalarea CLT. Folderul și chitanțele au fost eliminate controlat. Uneltele autorizate C2X instalate ulterior sunt distincte.<br/><br/><sub><a href="golden-gate/core2/r10-source/STATUS.ro.md">Rezultat și explicație</a> · <a href="golden-gate/core2/r10-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/R348-PUBLIC-STATE.json">Registru</a> · <a href="#user-content-core-095">095</a></sub></td>
+<td width="50%" valign="top"><a name="core-088"></a><strong>Efectele grafice din Vremea</strong> <sub>· 088</sub><br/><strong>🟡 În verificare</strong><br/><br/>Am confirmat că harta mică se actualizează. Rămâne de verificat dacă toate efectele grafice din Vremea se afișează corect.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/KeplerHAO-za.m">Detalii</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-061">061</a> · <a href="#user-content-core-093">093</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-089"></a><strong>Citirea și scrierea pe discuri externe</strong> <sub>· 089</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am citit și scris pe volumul Windows testat. Discurile FAT și exFAT au funcționat. Instalarea de la zero a componentei NTFS și revenirea independentă sunt încă de verificat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/ntfs/CONSTRUIRE.txt">Detalii</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
-<td width="50%" valign="top"><a name="core-090"></a><strong>Xcode și MacPorts pe Core 2</strong> <sub>· 090</sub><br/><strong>🟡 În verificare</strong><br/><br/>Folosim o instalare minimă de MacPorts. Xcode și uneltele au funcționat cu pași suplimentari. Pornirea directă, ca pe MacBook Pro, rămâne de verificat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
+<td width="50%" valign="top"><a name="core-089"></a><strong>Citirea și scrierea pe discuri externe</strong> <sub>· 089</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am citit și scris pe volumul Windows testat. Discurile FAT și exFAT au funcționat. Instalarea de la zero a componentei NTFS și revenirea independentă sunt încă de verificat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/ntfs/CONSTRUIRE.txt">Detalii</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-098">098</a> · <a href="#user-content-mp-7">MP-7</a></sub></td>
+<td width="50%" valign="top"><a name="core-090"></a><strong>Xcode și MacPorts pe Core 2</strong> <sub>· 090</sub><br/><strong>🟡 În verificare</strong><br/><br/>Folosim o instalare minimă de MacPorts. Xcode și uneltele au funcționat cu pași suplimentari. Pornirea directă, ca pe MacBook Pro, rămâne de verificat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a> · <a href="#user-content-core-095">095</a> · <a href="#user-content-mbp-01">MacBook Pro</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="core-091"></a><strong>Setările pentru deschiderea aplicațiilor la login</strong> <sub>· 091</sub><br/><strong>⚪ Rezultat anterior</strong><br/><br/>În R10, o modificare pentru deschiderea acestei ferestre aștepta verificarea pe calculator. Rezultatul actual are nevoie de o probă publică separată.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r10-source/STATUS.ro.md">Istoric</a></sub></td>
-<td width="50%" valign="top"><a name="core-093"></a><strong>Harta mare din Vremea</strong> <sub>· 093</sub><br/><strong>🔵 Documentat în sursă</strong><br/><br/>Codul tratează cereri grafice pe care placa le refuză când deschidem harta mare. Testul hărții mici este separat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/KeplerHAO-za.m">Detalii</a></sub></td>
+<td width="50%" valign="top"><a name="core-092"></a><strong>Opriri în CoreAnimation</strong> <sub>· 092</sub><br/><strong>🟡 În verificare</strong><br/><br/>Am observat opriri cu protecția anterioară a compilatorului Metal. Revizia r3 este pregătită. Efectul ei pe acest calculator rămâne de verificat.<br/><br/><sub><a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-core-050">050</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-096"></a><strong>Repetarea unor calcule grafice nereușite</strong> <sub>· 096</sub><br/><strong>🔵 Documentat în sursă</strong><br/><br/>Codul exclude anumite operații grafice din lista celor pregătite în avans. Efectul asupra fiecărei aplicații trebuie măsurat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/Encoder-y.m">Detalii</a></sub></td>
-<td width="50%" valign="top"><a name="core-097"></a><strong>Căutarea fișierelor cu Spotlight</strong> <sub>· 097</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>În testul R8, serviciul de indexare a rămas activ. În intervalul urmărit nu am înregistrat nicio excepție de tipul investigat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a></sub></td>
+<td width="50%" valign="top"><a name="core-093"></a><strong>Harta mare din Vremea</strong> <sub>· 093</sub><br/><strong>🟢 Observat în R4b</strong><br/><br/>Proprietarul a confirmat că harta mare a revenit. Actualizarea hărții mici și efectele meteo au probe separate.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/KeplerHAO-za.m">Detalii</a> · <a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="#user-content-core-061">061</a> · <a href="#user-content-core-088">088</a> · <a href="#user-content-mp-3">MP-3</a></sub></td>
+<td width="50%" valign="top"><a name="core-094"></a><strong>Mesaje ilizibile din cache</strong> <sub>· 094</sub><br/><strong>🟡 În verificare</strong><br/><br/>Mesajele din cache-ul de biblioteci erau ilizibile. Am înregistrat corecția R3, iar rezultatul rămâne de confirmat.<br/><br/><sub><a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/STATUS.ro.md">Stadiu</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-098"></a><strong>Repornirea cu un disc Windows conectat</strong> <sub>· 098</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Calculatorul a repornit normal în proba cu versiunea r5 a serviciului pentru discuri NTFS.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/ntfs/gg-ntfsd.c">Detalii</a></sub></td>
-<td width="50%" valign="top"><a name="core-100"></a><strong>Cât durează prima deschidere a unei aplicații</strong> <sub>· 100</sub><br/><strong>🟡 Măsurare</strong><br/><br/>Avem un instrument pentru a măsura întârzierea. Nu avem încă o reducere confirmată.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/gg_arh.m">Detalii</a></sub></td>
+<td width="50%" valign="top"><a name="core-095"></a><strong>Compilarea cu uneltele Apple pentru Intel</strong> <sub>· 095</sub><br/><strong>🟢 Compilare limitată la lmdb</strong><br/><br/>Uneltele native pentru Intel au compilat lmdb. Actualizarea integrală rămâne de verificat separat.<br/><br/><sub><a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-core-087">087</a> · <a href="#user-content-core-090">090</a></sub></td>
+<td width="50%" valign="top"><a name="core-096"></a><strong>Repetarea unor calcule grafice nereușite</strong> <sub>· 096</sub><br/><strong>🟢 Izolare observată în R6</strong><br/><br/>În R6 sistemul a izolat capturile grafice care eșuau repetat. Efectul asupra timpului de lansare rămâne de măsurat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/Encoder-y.m">Detalii</a> · <a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="#user-content-core-100">100</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="core-104"></a><strong>Recuperarea pornirii calculatorului</strong> <sub>· 104</sub><br/><strong>🟢 Pornire confirmată pe R8</strong><br/><br/>Pornirea a revenit după restaurarea R8 și a vechii configurații USB. Cauza exactă rămâne necunoscută. R9 așteaptă verificarea după pornire.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a></sub></td>
-<td width="50%"></td>
+<td width="50%" valign="top"><a name="core-097"></a><strong>Căutarea fișierelor cu Spotlight</strong> <sub>· 097</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>În testul R8, serviciul de indexare a rămas activ. În intervalul urmărit nu am înregistrat nicio excepție de tipul investigat.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-core-083">083</a></sub></td>
+<td width="50%" valign="top"><a name="core-098"></a><strong>Repornirea cu un disc Windows conectat</strong> <sub>· 098</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Calculatorul a repornit normal în proba cu versiunea r5 a serviciului pentru discuri NTFS.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/ntfs/gg-ntfsd.c">Detalii</a> · <a href="#user-content-core-089">089</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-099"></a><strong>Montări suprapuse</strong> <sub>· 099</sub><br/><strong>🟡 În verificare</strong><br/><br/>În R6 am observat montări suprapuse. Cauza lor rămâne necunoscută.<br/><br/><sub><a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-core-089">089</a></sub></td>
+<td width="50%" valign="top"><a name="core-100"></a><strong>Cât durează prima deschidere a unei aplicații</strong> <sub>· 100</sub><br/><strong>🟡 În verificare</strong><br/><br/>La prima pornire a unei aplicații, pregătirea shaderelor poate întârzia afișarea. Am documentat instrumentul de măsurare. Îmbunătățirea vitezei rămâne neconfirmată.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/sources/src/gg_arh.m">Detalii</a> · <a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="#user-content-core-096">096</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-101"></a><strong>Oprire în JavaScriptCore</strong> <sub>· 101</sub><br/><strong>🟡 În verificare</strong><br/><br/>A fost raportată o eroare de verificare internă în versiunea nativă JavaScriptCore. Cauza rămâne necunoscută.<br/><br/><sub><a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-core-039">039</a> · <a href="#user-content-core-084">084</a></sub></td>
+<td width="50%" valign="top"><a name="core-102"></a><strong>Instrucțiunile AVX și FMA</strong> <sub>· 102</sub><br/><strong>⚪ Limită hardware</strong><br/><br/>Procesorul Q9300 nu oferă aceste instrucțiuni. Am închis investigația ca limită a procesorului.<br/><br/><sub><a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-core-001">001</a> · <a href="#user-content-installer-010">010</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="core-103"></a><strong>Deblocarea cu Apple Watch</strong> <sub>· 103</sub><br/><strong>🟡 În verificare</strong><br/><br/>Reparația propusă așteaptă verificarea după pornirea cu R9. Deblocarea a funcționat pe P8Z77-V și pe Mac Pro. Pe P5Q rămâne de confirmat.<br/><br/><sub><a href="golden-gate/core2/r11-source/R434-ISSUE-CARDS.json">Registrul R434</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-core-104">104</a> · <a href="#user-content-pc-6">PC-6</a> · <a href="#user-content-mp-8">MP-8</a></sub></td>
+<td width="50%" valign="top"><a name="core-104"></a><strong>Recuperarea pornirii calculatorului</strong> <sub>· 104</sub><br/><strong>🟢 Pornire confirmată pe R8</strong><br/><br/>Pornirea a revenit după restaurarea R8 și a vechii configurații USB. Cauza exactă rămâne necunoscută. R9 așteaptă verificarea după pornire.<br/><br/><sub><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-core-103">103</a></sub></td>
 </tr>
 </table>
 
@@ -704,29 +785,69 @@ Aici apar doar fișele cu materiale publice. Am păstrat numerele originale, inc
 </tr>
 </table>
 
-Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-081) și [efectele grafice din Vremea](#user-content-core-088).
+Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-081), [efectele din Vremea](#user-content-core-088) și [deblocarea cu Apple Watch](#user-content-core-103). Reparațiile propuse în R9 așteaptă verificarea pe această configurație.
 
 </details>
 
 <details>
-<summary>Ghiduri și primele capturi de ecran</summary>
+<summary>ASUS P8Z77-V · Prima instalare de pe USB · 6 reparații</summary>
+
+<a name="history-p8z77"></a>
+
+**26 decembrie · 27.3 (26C62)** · Am pornit instalatorul de pe stick, am ales un SSD extern separat de 256 GB și am ajuns la desktop prin OpenCore și Asistentul de configurare. Am restabilit USB 2 și am verificat reconectarea la Wi-Fi.
+
+**27–28 decembrie** · Am stabilizat imaginea pe RX 580, am verificat aplicațiile și am deblocat calculatorul cu Apple Watch după trezire. Pe un alt Mac Intel am recompilat două executabile și patru biblioteci. Toate șase corespund fișierelor instalate.
+
+[Rezumat](#user-content-pc-asus) · [Fișa USB 021](#user-content-installer-021) · [Hardware și rezultate](golden-gate/ivy-bridge-rx580/README.ro.md) · [Registru](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Compilare și limite](golden-gate/ivy-bridge-rx580/BUILD.ro.md) · [Galerie](golden-gate/ivy-bridge-rx580/GALLERY.ro.md)
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="pc-1"></a><strong>Extensiile de kernel și OpenCore</strong> <sub>· PC-1</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am adaptat profilurile Sandbox și am verificat încărcarea paginilor în Safari. Regulile necunoscute rămân neaplicate. Lansarea separată a unui program exclusiv ARM rămâne netestată.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-1">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-6">MP-6</a></sub></td>
+<td width="50%" valign="top"><a name="pc-2"></a><strong>USB 2 pe cele două controlere</strong> <sub>· PC-2</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am ținut listele de transfer sub 4 GB. Ambele controlere USB 2 au funcționat. Pe Mac Pro, pentru USB 1.1 a fost nevoie și de o a doua reparație.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-2">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-4">MP-4</a> · <a href="#user-content-mp-5">MP-5</a> · <a href="#user-content-core-033">033</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="pc-3"></a><strong>Metal și Vremea pe RX 580</strong> <sub>· PC-3</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>După corecțiile grafice și refacerea cache-ului, imaginea a rămas stabilă la 144 Hz. Au revenit pictogramele și harta vântului din Vremea.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-3">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-mp-2">MP-2</a> · <a href="#user-content-mp-3">MP-3</a></sub></td>
+<td width="50%" valign="top"><a name="pc-4"></a><strong>Cryptex și montarea discurilor</strong> <sub>· PC-4</sub><br/><strong>🔴 Adaptor retras</strong><br/><br/>Refacerea cache-ului împreună cu PC-3 a oprit căderile grafice. Adaptorul instalat folosește o identitate fixă. Nu îl folosiți. Varianta de pe Mac Pro așteaptă proba pe acest PC.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-4">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-7">MP-7</a> · <a href="#user-content-installer-011">011</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="pc-5"></a><strong>Mesaje, FaceTime și Xcode</strong> <sub>· PC-5</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>HAO identifică funcțiile sistemului după rol. Mesaje și FaceTime au rămas conectate. Au funcționat Xcode, instrumentele Swift și MacPorts. Nu am testat apelurile video.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-5">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-8">MP-8</a> · <a href="#user-content-mp-9">MP-9</a></sub></td>
+<td width="50%" valign="top"><a name="pc-6"></a><strong>Deblocarea după trezire</strong> <sub>· PC-6</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am adaptat cererea de deblocare cu Apple Watch după diagnosticul lui KGP. Am verificat împreună repausul, trezirea și deblocarea. Rezultatul pe P5Q rămâne deschis.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-6">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-8">MP-8</a> · <a href="#user-content-core-103">103</a></sub></td>
+</tr>
+</table>
+
+**Ce putem reproduce** · [Cele șase fișiere recompilate](golden-gate/ivy-bridge-rx580/VERIFICATION.json) confirmă rezultatul compilării. Adaptorul PC-4 rămâne retras. Instalarea fără intervenții, recuperarea și [upgrade-ul](#user-content-installer-016) rămân de verificat pe acest calculator.
+
+</details>
+
+<details>
+<summary>Ghiduri, surse și imagini pentru cele patru calculatoare</summary>
+
+<a name="guides"></a>
 
 Începe cu [ghidul de compilare](golden-gate/BUILD-GUIDE.ro.md), apoi alege calculatorul. Fiecare ghid arată ce poți construi din sursele publice și ce mai lipsește pentru a repeta instalarea completă. Proiectul nu distribuie o imagine macOS gata de instalat.
 
 <table>
 <tr>
-<td width="50%" valign="top"><strong>MacBook Pro · S26</strong><br/><a href="golden-gate/build-e/s26-source/README.ro.md">Rezultatul investigației</a><br/><a href="golden-gate/build-e/s26-source/BUILD.ro.md">Compilare, verificare și revenire</a><br/><a href="golden-gate/build-e/s26-source/PATCHES.ro.md">Sursele celor 69 de patch-uri</a> · <a href="golden-gate/build-e/s26-source/EVIDENCE.json">Dovezi</a><br/><br/><a href="golden-gate/build-e/s26-source/HISTORY.ro.md">Istoricul complet și limitele testului</a></td>
-<td width="50%" valign="top"><strong>Core 2 · R11</strong><br/><a href="golden-gate/core2/r11-source/BUILD.ro.md">Compilare, verificare și revenire</a><br/><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/INTAKE.json">Surse</a><br/><br/><a href="golden-gate/core2/CHRONOLOGY.ro.md">Etapele anterioare</a> · <a href="golden-gate/core2/r10-source/BUNDLES.json">Sursele etapei R10</a></td>
+<td width="50%" valign="top"><strong>MacBook Pro · S26</strong><br/><a href="golden-gate/build-e/s26-source/README.ro.md">Rezultatul investigației</a><br/><a href="golden-gate/build-e/s26-source/BUILD.ro.md">Compilare, verificare și revenire</a><br/><a href="golden-gate/build-e/s26-source/PATCHES.ro.md">Sursele celor 69 de patch-uri</a> · <a href="golden-gate/build-e/s26-source/EVIDENCE.json">Dovezi</a><br/><br/><a href="golden-gate/build-e/s26-source/HISTORY.ro.md">Istoricul complet și limitele testului</a> · <a href="golden-gate/GALLERY.ro.md">Galerie</a></td>
+<td width="50%" valign="top"><strong>Mac Pro 5,1 · 27.3</strong><br/><a href="golden-gate/mac-pro-5-1-w5100/README.ro.md">Hardware și rezultate</a><br/><a href="golden-gate/mac-pro-5-1-w5100/BUILD.ro.md">Compilare și verificare</a><br/><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md">Reparații</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json">Registru</a><br/><br/><a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Instalare asistată</a> · <a href="golden-gate/images/macpro51/README.ro.md">Galerie</a><br/><a href="golden-gate/mac-pro-5-1-w5100/EFI/README.md">Exemplu EFI</a> · <a href="golden-gate/mac-pro-5-1-w5100/RIGHTS.md">Drepturi</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Instalare, actualizări și reparare</strong><br/><a href="golden-gate/installer/e3-source/BUILD.ro.md">Ghid de compilare E3</a><br/><a href="golden-gate/installer/e3-source/STATUS.ro.md">Testul virtual E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/hardware-profiles/index/README.ro.md">Catalog hardware</a><br/><br/><a href="golden-gate/installer/e2-source/STATUS.ro.md">Testul virtual E2</a> · <a href="golden-gate/installer/r4.1-source/BUILD.ro.md">Surse R4.1</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.ro.md">Testul anterior</a><br/><a href="golden-gate/installer/README.ro.md">Cum funcționează instalatorul</a></td>
-<td width="50%" valign="top"><strong>Ce mai lipsește</strong><br/><a href="golden-gate/source-closure/ACTIVE-BASELINES.ro.md">Versiunile testate</a><br/><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Surse și verificări restante</a><br/><br/><a href="golden-gate/governance/ARCHITECTURE.ro.md">Strategia proiectului</a></td>
+<td width="50%" valign="top"><strong>ASUS P5Q · R11</strong><br/><a href="golden-gate/core2/r11-source/BUILD.ro.md">Compilare, verificare și revenire</a><br/><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/INTAKE.json">Surse</a><br/><br/><a href="golden-gate/core2/CHRONOLOGY.ro.md">Etapele anterioare</a> · <a href="golden-gate/core2/r10-source/BUNDLES.json">Sursele etapei R10</a> · <a href="golden-gate/core2/evidence/README.ro.md">Prima captură</a></td>
+<td width="50%" valign="top"><strong>ASUS P8Z77-V · 27.3</strong><br/><a href="golden-gate/ivy-bridge-rx580/README.ro.md">Hardware și rezultate</a><br/><a href="golden-gate/ivy-bridge-rx580/BUILD.ro.md">Compilare și verificare</a><br/><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md">Reparații</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json">Registru</a><br/><br/><a href="golden-gate/ivy-bridge-rx580/VERIFICATION.json">Recompilare</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md">Galerie</a><br/><a href="golden-gate/ivy-bridge-rx580/EFI/README.md">Exemplu EFI</a> · <a href="golden-gate/ivy-bridge-rx580/RIGHTS.md">Drepturi</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Instalare, actualizare, upgrade și reparare</strong><br/><a href="golden-gate/installer/CHRONOLOGY.ro.md">Cronologie</a> · <a href="#user-content-history-usb">Fișe 001–024</a><br/><a href="golden-gate/ivy-bridge-rx580/README.ro.md">ASUS P8Z77-V</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Mac Pro 5,1</a><br/><br/><a href="golden-gate/installer/e3-source/BUILD.ro.md">Ghid de compilare E3</a><br/><a href="golden-gate/installer/e3-source/STATUS.ro.md">Testul virtual E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/hardware-profiles/index/README.ro.md">Catalog hardware</a><br/><br/><a href="golden-gate/installer/e2-source/STATUS.ro.md">Testul virtual E2</a> · <a href="golden-gate/installer/r4.1-source/BUILD.ro.md">Surse R4.1</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.ro.md">Testul anterior</a><br/><a href="golden-gate/installer/README.ro.md">Cum funcționează instalatorul</a></td>
+<td width="50%" valign="top"><strong>Ce mai lipsește</strong><br/><a href="golden-gate/source-closure/ACTIVE-BASELINES.ro.md">Versiunile testate</a><br/><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Surse și verificări restante</a><br/><br/><a href="golden-gate/governance/ARCHITECTURE.ro.md">Strategia proiectului</a><br/><a href="golden-gate/TECHNICAL-INDEX.ro.md">Index tehnic</a> · <a href="golden-gate/hardware-profiles/CATALOG.json">Profiluri</a></td>
 </tr>
 </table>
 
-**Galerie și istoric**
+<a name="galleries"></a>
 
-[Galeria completă](golden-gate/GALLERY.ro.md) · [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md)
+**Galerii și istoric**
+
+[MacBook Pro · 11 capturi din noiembrie](golden-gate/GALLERY.ro.md) · [Mac Pro · 5 capturi](golden-gate/images/macpro51/README.ro.md) · [ASUS P5Q · primul desktop](golden-gate/core2/evidence/README.ro.md) · [ASUS P8Z77-V · 6 fotografii și 5 capturi](golden-gate/ivy-bridge-rx580/GALLERY.ro.md)
+
+[Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Înapoi la fișe](#user-content-history)
 
 **Surse și instrumente**
 
@@ -792,5 +913,5 @@ Găsești versiunile și drepturile în [inventarul tehnic](golden-gate/ivy-brid
 ---
 <div align="center">
 <strong>Golden Gate — construit pe HAO, pentru a evolua.</strong><br/>
-<sub>Cercetare independentă experimentală. Fără afiliere Apple. Nu distribuim software Apple proprietar, imagini macOS, configurații EFI sau implementarea SimpleBCM.</sub>
+<sub>Cercetare independentă experimentală. Fără afiliere Apple. Nu distribuim software Apple proprietar, imagini macOS, configurații EFI personale sau implementarea SimpleBCM.</sub>
 </div>
