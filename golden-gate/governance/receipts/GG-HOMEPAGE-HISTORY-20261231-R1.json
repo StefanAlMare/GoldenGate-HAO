@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "publication_id": "GG-HOMEPAGE-HISTORY-20261231-R1",
+  "date": "2026-12-31",
+  "timezone": "Europe/Bucharest",
+  "repository": "StefanAlMare/GoldenGate-HAO",
+  "branch": "golden-gate/mbp91-stage-1",
+  "publisher": "CHIEF_ARCHITECT",
+  "designated_sender": "CHIEF_ARCHITECT",
+  "policy": "GG-PUB-1.0",
+  "architecture": "GG-ARCH-COMUN-3.0-R2",
+  "status": "CLOSED_BY_CHIEF_ARCHITECT",
+  "scope": {
+    "en": "Reconcile the homepage, installation history, numbered records and guides for the USB installer and all four project computers.",
+    "ro": "Actualizarea primei pagini, a istoricului instalărilor, a fișelor numerotate și a ghidurilor pentru instalatorul USB și cele patru calculatoare ale proiectului."
+  },
+  "owner_approval": {
+    "date": "2026-12-31",
+    "scope": "Explicit approval of the exact English and Romanian editorial revisions before publication.",
+    "visual_paths": [
+      "README.md",
+      "README.ro.md"
+    ]
+  },
+  "base_commit": "1441c954062b374b89133180b90b428bb5763c6a",
+  "base_tree": "04620352b54bcf94fc7f2cb4aee511d3a280fb61",
+  "candidate_commit": "ad8c07b58907fa15fed14fe71b4701276c1006f9",
+  "candidate_tree": "cfec3064098408e22fdb3b919520bc0720491ed1",
+  "files": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "previous_blob": "d50f40c045f704e74e9de936f71968bad1634693",
+      "blob": "d2b8c83c3b8e69ace181c315f1f19d71a5497ccb",
+      "bytes": 136412,
+      "sha256": "1930588350d1e00d269d2de3f289323b43ae0dc65d6dd3a5d0cd5d8700bdd79b"
+    },
+    {
+      "path": "README.ro.md",
+      "mode": "100644",
+      "previous_blob": "05691699a9d4796059070fe0864bb9f93d9a1c8d",
+      "blob": "9e20b7d0cb745c7124adaf5ac3c4aa341f692338",
+      "bytes": 142871,
+      "sha256": "0577bd4f13504cc2dbaca9f924b428050ed7d19a6ea29b3fce605764ae3329f5"
+    }
+  ],
+  "inputs": [
+    "golden-gate/installer/README.md",
+    "golden-gate/installer/CHRONOLOGY.md",
+    "golden-gate/installer/e3-source/STATUS.md",
+    "golden-gate/hardware-profiles/CATALOG.json",
+    "golden-gate/hardware-profiles/index/README.md",
+    "golden-gate/build-e/s26-source/REGISTRY.json",
+    "golden-gate/build-e/s26-source/HISTORY.md",
+    "golden-gate/build-e/s26-source/EVIDENCE.json",
+    "golden-gate/core2/CHRONOLOGY.md",
+    "golden-gate/core2/r11-source/STATUS.md",
+    "golden-gate/core2/r11-source/EVIDENCE.json",
+    "golden-gate/core2/r11-source/R434-ISSUE-CARDS.json",
+    "golden-gate/mac-pro-5-1-w5100/INSTALL.md",
+    "golden-gate/mac-pro-5-1-w5100/REPAIRS.md",
+    "golden-gate/mac-pro-5-1-w5100/EVIDENCE.json",
+    "golden-gate/ivy-bridge-rx580/REPAIRS.md",
+    "golden-gate/ivy-bridge-rx580/EVIDENCE.json",
+    "golden-gate/ivy-bridge-rx580/VERIFICATION.json"
+  ],
+  "scope_of_evidence": {
+    "installer": {
+      "records": "001–024",
+      "assisted_usb_installs": [
+        "ASUS P8Z77-V on external SSD",
+        "MacPro5,1 on internal SSD"
+      ],
+      "scope": "The first two physical installations required manual steps. Same-version reinstallation and recovery after interruption apply to the reported VM scenarios. No physical upgrade qualification."
+    },
+    "mbp91": {
+      "interventions": 69,
+      "distinct_identifiers": 68,
+      "scope": "S23 to S26. Internal SATA after moving the development system from USB. Keep positions 08 and 68 separate. The 42 and 41 checks overlap."
+    },
+    "mp51": {
+      "repairs": "MP-1 to MP-9",
+      "scope": "Nine repairs confirmed in the reported scope. Post-restart XCTest and Swift Testing on the installed Mac. MP-W1 is separate. Find My remains under observation."
+    },
+    "p5q": {
+      "public_issue_cards": 102,
+      "added": [
+        92,
+        94,
+        95,
+        99,
+        101,
+        102,
+        103
+      ],
+      "reconciled": [
+        93,
+        96,
+        100
+      ],
+      "gaps_preserved": [
+        69,
+        70
+      ],
+      "scope": "R8 with previous USB map is the last confirmed boot. R9 reinstalled and awaiting checks. Issue and patch numbers are separate."
+    },
+    "p8z77v": {
+      "repairs": "PC-1 to PC-6",
+      "scope": "Six matching offline rebuilds. The installed PC-4 adapter is withdrawn. The newer adapter on the Mac Pro still needs testing on this ASUS."
+    }
+  },
+  "verification": {
+    "fast_forward": true,
+    "force": false,
+    "canonical_gate": "PASS before and after the editorial change",
+    "visual_readback": "2/2 exact Git blobs and full text",
+    "references_per_language": {
+      "local_references": 793,
+      "distinct_local_paths": 111,
+      "in_page": 202,
+      "cross_file_fragments": 94,
+      "unique_named_anchors": 230,
+      "prior_named_anchors_retained": 126,
+      "unchanged_images": 15
+    },
+    "parity": "Matching local link destinations by language, card identifiers and order. Both original hero files and all image tags preserved.",
+    "rendered": "Checked the GitHub repository homepage and Romanian README at 1280 px. Both loaded all 15 images. Sampled jumps from the summaries into collapsed records, including USB 021, MBP 68, P5Q 067, Mac Pro and PC-2. Checked guide and gallery navigation.",
+    "scope": "Editorial verification only. No build, physical test, VM test, deployment or change to any technical baseline."
+  },
+  "follow_up": {
+    "en": "For every new computer, installer or upgrade result, trace earlier tests and shared repairs across affected computers. Reconcile navigation, current status, warnings, chronology, numbered records, open questions, guides, galleries and evidence in both languages. Preserve earlier identifiers and distinguish an installation, a component update, an OS upgrade and recovery. Confirm only the hardware and operation actually tested.",
+    "ro": "Pentru fiecare calculator și fiecare rezultat nou de instalare, actualizare sau upgrade, urmărim probele anterioare și reparațiile comune pe toate calculatoarele afectate. Actualizăm în ambele limbi meniul, starea, avertismentele, cronologia, fișele, problemele deschise, ghidurile, galeriile și dovezile. Păstrăm identificatorii vechi. Separăm instalarea, actualizarea componentelor, upgrade-ul de sistem și recuperarea. Confirmăm doar configurația și operația testate."
+  },
+  "retention": {
+    "active": "English and Romanian homepages and links to the existing public records.",
+    "archive": "Earlier versions remain in Git history at the base commit.",
+    "hold": "Original evidence and recovery materials unchanged.",
+    "delete_candidates": []
+  }
+}

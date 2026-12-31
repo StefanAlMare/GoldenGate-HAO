@@ -3,7 +3,7 @@
   "policy": "GG-PUB-1.0",
   "scope": "publication coordination only; physical status resides in existing registers",
   "policy_status": "ACTIVE",
-  "observed_default_head_at_preparation": "139e5d7e8ac3f8feba20cde9ae249be09a189036",
+  "observed_default_head_at_preparation": "ad8c07b58907fa15fed14fe71b4701276c1006f9",
   "source_of_technical_truth": [
     "../source-closure/ACTIVE-BASELINES.json",
     "../source-closure/SOURCE-CLOSURE.json",
@@ -969,6 +969,38 @@
       },
       "parent_checkpoint": "GG-CURRENT-GOLDEN-MACPRO51-20261230-R1",
       "source_closure": "PARTIAL"
+    },
+    {
+      "id": "GG-HOMEPAGE-HISTORY-20261231-R1",
+      "base_commit": "1441c954062b374b89133180b90b428bb5763c6a",
+      "base_tree": "04620352b54bcf94fc7f2cb4aee511d3a280fb61",
+      "publisher": "CHIEF_ARCHITECT",
+      "designated_sender": "CHIEF_ARCHITECT",
+      "status": "CLOSED_BY_CHIEF_ARCHITECT",
+      "candidate_commit": "ad8c07b58907fa15fed14fe71b4701276c1006f9",
+      "candidate_tree": "cfec3064098408e22fdb3b919520bc0720491ed1",
+      "references": [
+        "golden-gate/governance/receipts/GG-HOMEPAGE-HISTORY-20261231-R1.json",
+        "README.md",
+        "README.ro.md"
+      ],
+      "independent_audit": {
+        "reviewer": "CHIEF_ARCHITECT",
+        "status": "PASS_EDITORIAL_SCOPE_ONLY",
+        "verified_commit": "ad8c07b58907fa15fed14fe71b4701276c1006f9"
+      },
+      "visual_publication": {
+        "commit": "ad8c07b58907fa15fed14fe71b4701276c1006f9",
+        "tree": "cfec3064098408e22fdb3b919520bc0720491ed1",
+        "status": "OWNER_APPROVED_EN_RO_PUBLISHED_VERIFIED",
+        "readback": "2/2"
+      },
+      "incremental_retention": {
+        "active": "English and Romanian homepages and links to the existing public records.",
+        "archive": "Earlier versions remain in Git history at the base commit.",
+        "hold": "Original evidence and recovery materials unchanged.",
+        "delete_candidates": []
+      }
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
