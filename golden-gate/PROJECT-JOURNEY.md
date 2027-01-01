@@ -38,6 +38,12 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 <!-- GG:LATEST:START -->
 ## Latest achievement
 
+**31 December 2026 – 1 January 2027 · [ASUS P8Z77-V · First physical upgrade with the Golden Gate USB installer](ivy-bridge-rx580/UPGRADE.md)**
+
+The upgrade from 27.3 to 27.3.1 preserved user data on the external SSD. After a separate display repair, the owner confirmed an Xcode build, the camera, Weather and MacPorts. The result covers this PC only.
+
+### Previous milestone · Mac Pro 5,1
+
 **29–30 December 2026 · Golden Gate 27.3 (26C62)**
 
 [Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.md) · [Installation](mac-pro-5-1-w5100/INSTALL.md) · [Repairs](mac-pro-5-1-w5100/REPAIRS.md) · [Build and limits](mac-pro-5-1-w5100/BUILD.md) · [Evidence](mac-pro-5-1-w5100/EVIDENCE.json)

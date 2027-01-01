@@ -68,11 +68,13 @@ Al doilea calculator instalat fizic de pe USB, după ASUS P8Z77-V, și primul Ma
 
 ### [ASUS P8Z77-V / Core i7-3770K / RX 580 8 GB](../ivy-bridge-rx580/README.ro.md)
 
-**StefanAlMare / Golden Gate** · `PHYSICAL_USE_CONFIRMED_EXPERIMENTAL` · 26C62
+**StefanAlMare / Golden Gate** · `PHYSICAL_USE_CONFIRMED_EXPERIMENTAL` · 26C62 → 26C91
 
-Ivy Bridge fără AVX2, 16 GB DDR3, Polaris, DisplayPort la 144 Hz, Broadcom BCM4360. Instalare de pe USB pe SSD extern de 256 GB. Grafică Metal, USB 2, reconectare automată la Wi-Fi, deblocare cu Apple Watch după trezire. Fără activare automată.
+Ivy Bridge fără AVX2, 16 GB DDR3, Polaris, DisplayPort la 144 Hz, Broadcom BCM4360. La instalarea inițială a versiunii 27.3 pe SSD-ul extern de 256 GB am verificat grafica Metal, USB 2, reconectarea automată la Wi-Fi și deblocarea cu Apple Watch după trezire.
 
-[Configurație](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Șase reparații](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
+[Upgrade-ul de pe USB la 27.3.1](../ivy-bridge-rx580/UPGRADE.ro.md) a păstrat datele utilizatorului. După o reparație separată, proprietarul a confirmat imaginea, o compilare în Xcode, camera, Vremea și MacPorts. Noul adaptor de montare este instalat. Montarea automată la pornirea la rece rămâne neprobată. Activarea automată rămâne oprită.
+
+[Configurație](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Șase reparații pe 27.3](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
 
 ### [ASUS P5Q / Q9300 / GTX 780 Ti](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.ro.md)
 

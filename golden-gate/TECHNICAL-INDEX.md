@@ -1,5 +1,9 @@
 # Golden Gate — technical documentation
 
+**31 December 2026 – 1 January 2027 · [ASUS P8Z77-V · First physical upgrade with the Golden Gate USB installer](ivy-bridge-rx580/UPGRADE.md)**
+
+The upgrade from 27.3 to 27.3.1 preserved user data on the external SSD. After a separate display repair, the owner confirmed an Xcode build, the camera, Weather and MacPorts. The result covers this PC only.
+
 **29–30 December 2026 · Golden Gate 27.3 (26C62)**
 
 [Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.md) · [Installation](mac-pro-5-1-w5100/INSTALL.md) · [Repairs](mac-pro-5-1-w5100/REPAIRS.md) · [Build and limits](mac-pro-5-1-w5100/BUILD.md) · [Evidence](mac-pro-5-1-w5100/EVIDENCE.json)
@@ -8,7 +12,7 @@ Second physical USB installation after the ASUS P8Z77-V and the first on a genui
 
 **26–28 December 2026 · [First physical USB install on the ASUS P8Z77-V](ivy-bridge-rx580/README.md)**
 
-Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The installer used is private. Unattended installation, recovery and upgrades remain unqualified.
+Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. The six repairs and rebuild checks below cover 27.3 only.
 
 [Six repairs](ivy-bridge-rx580/REPAIRS.md) · [Build and checks](ivy-bridge-rx580/BUILD.md) · [Evidence](ivy-bridge-rx580/EVIDENCE.json)
 

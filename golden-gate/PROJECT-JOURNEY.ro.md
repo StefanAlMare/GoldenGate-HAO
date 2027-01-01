@@ -38,6 +38,12 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 <!-- GG:LATEST:START -->
 ## Ultima realizare
 
+**31 decembrie 2026 – 1 ianuarie 2027 · [ASUS P8Z77-V · Primul upgrade pe un calculator fizic cu instalatorul USB Golden Gate](ivy-bridge-rx580/UPGRADE.ro.md)**
+
+Upgrade-ul de la 27.3 la 27.3.1 a păstrat datele utilizatorului pe SSD-ul extern. După o reparație separată pentru afișare, proprietarul a confirmat o compilare în Xcode, camera, Vremea și MacPorts. Rezultatul privește doar acest calculator.
+
+### Etapa anterioară · Mac Pro 5,1
+
 **29–30 decembrie 2026 · Golden Gate 27.3 (26C62)**
 
 [Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.ro.md) · [Instalare](mac-pro-5-1-w5100/INSTALL.ro.md) · [Reparații](mac-pro-5-1-w5100/REPAIRS.ro.md) · [Compilare și limite](mac-pro-5-1-w5100/BUILD.ro.md) · [Dovezi](mac-pro-5-1-w5100/EVIDENCE.json)

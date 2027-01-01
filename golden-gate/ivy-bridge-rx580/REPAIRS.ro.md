@@ -1,8 +1,8 @@
-# Reparațiile active pe acest calculator
+# ASUS P8Z77-V · Șase reparații pe Golden Gate 27.3
 
 [English](REPAIRS.md) · [Calculatorul și starea](README.ro.md) · [Construire](BUILD.ro.md)
 
-Șase reparații ale noastre și componentele luate așa cum vin. Încercările retrase, probele și cache-urile nu apar aici.
+Aceste șase reparații și verificările lor se referă la 27.3 (26C62). [Raportul de upgrade](UPGRADE.ro.md) prezintă ce a confirmat proprietarul pe 27.3.1.
 
 <a name="pc-1"></a>
 
@@ -71,7 +71,7 @@ Cache-ul de biblioteci al sistemului se construiește din nou pe Mac, cu patru m
 
 Patch-ul 03 conține modificările. Reconstruirea întregului Cryptex necesită și alte componente.
 
-**Retras. Nu instalați acest adaptor.** Adaptorul de montare instalat aici scrie o valoare constantă în câmpul de identitate al unor mesaje către modulele de sistem de fișiere. Există o versiune mai nouă, care nu a rulat pe acest calculator.
+**Retras. Nu instalați acest adaptor.** Adaptorul din sursele pentru 27.3 folosea o identitate fixă a apelantului pentru unele cereri. [Înlocuitorul este instalat pe 27.3.1](UPGRADE.ro.md). Montarea automată a discurilor la pornirea la rece mai trebuie verificată.
 
 <a name="pc-5"></a>
 

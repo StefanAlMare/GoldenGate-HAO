@@ -68,11 +68,13 @@ Second physical USB installation after the ASUS P8Z77-V and the first on a genui
 
 ### [ASUS P8Z77-V / Core i7-3770K / RX 580 8 GB](../ivy-bridge-rx580/README.md)
 
-**StefanAlMare / Golden Gate** · `PHYSICAL_USE_CONFIRMED_EXPERIMENTAL` · 26C62
+**StefanAlMare / Golden Gate** · `PHYSICAL_USE_CONFIRMED_EXPERIMENTAL` · 26C62 → 26C91
 
-Ivy Bridge without AVX2, 16 GB DDR3, Polaris, DisplayPort at 144 Hz, Broadcom BCM4360. USB installation on an external 256 GB SSD. Metal graphics, USB 2, automatic Wi-Fi reconnection, Apple Watch unlock after wake. No automatic activation.
+Ivy Bridge without AVX2, 16 GB DDR3, Polaris, DisplayPort at 144 Hz, Broadcom BCM4360. The original 27.3 installation on a 256 GB external SSD covered Metal graphics, USB 2, automatic Wi-Fi reconnection and Apple Watch unlock after wake.
 
-[Hardware](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Six repairs](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
+The [USB upgrade to 27.3.1](../ivy-bridge-rx580/UPGRADE.md) preserved user data. After a separate repair the owner confirmed the display, an Xcode build, the camera, Weather and MacPorts. The replacement mounting adapter is installed. Automatic mounting at a cold start remains untested. Automatic activation stays off.
+
+[Hardware](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Six repairs on 27.3](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
 
 ### [ASUS P5Q / Q9300 / GTX 780 Ti](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.md)
 

@@ -84,7 +84,7 @@ Sursa: `sources/01-kernel-foundation-sandbox.patch`. Kextul de aici este versiun
 
 Cache-ul bibliotecilor de sistem se construiește din nou pe Mac, cu patru modificări găsite după forma codului: încărcătorul bibliotecii Metal, adaptorul dintre `fskitd` din Golden Gate și kextul `lifs` din Tahoe, o metodă Spotlight care lipsește din jumătatea Intel și verificarea AVX din JavaScriptCore. Ultima contează aici: procesoarele nu au AVX.
 
-Adaptorul de montare este mai nou decât cel de pe PC-ul Ivy Bridge. El transmite identitatea reală a celui care cere, nu o valoare constantă.
+Adaptorul de montare de pe Mac Pro transmite identitatea reală a apelantului. Era mai nou decât adaptorul instalat inițial pe ASUS P8Z77-V cu 27.3. La [upgrade-ul la 27.3.1](../ivy-bridge-rx580/UPGRADE.ro.md), adaptorul de pe ASUS a fost înlocuit.
 
 **Dovada.** Discurile NTFS și exFAT se montează; browserele și Vremea merg.
 

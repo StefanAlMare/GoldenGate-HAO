@@ -1,18 +1,20 @@
 # Universal Intel installer — project direction
 
-## 29–30 December 2026 · One USB drive for installation and upgrades
+## 1 January 2027 · Our first USB upgrade on a physical computer
 
-Golden Gate has begun developing a single installer and upgrader for compatible Intel Macs and Hackintosh systems. One USB drive will serve both purposes. The tool will detect the actual hardware and dynamically select the repairs each computer needs. One engine will handle installation, Golden Gate updates, macOS upgrades, repair and recovery.
+On 31 December the [ASUS P8Z77-V](../ivy-bridge-rx580/UPGRADE.md) completed the upgrade from 27.3 to 27.3.1 with user data preserved. The system started with a black screen. A separate repair restored the display on 1 January. This test required manual intervention. Full rollback after a completed upgrade still needs testing.
 
-The [hardware catalog](../hardware-profiles/index/README.md) will grow as we document more computers, repairs, compatibility information and test results. We include working configurations reported by the community and record what each report establishes. Compatibility with those configurations is not guaranteed.
+**Earlier virtual tests.** We upgraded from 27.3 to 27.3.1 in a virtual machine using test data. In separate trials we reinstalled the same version and recovered after an interruption.
 
-**Demonstrated in a VM.** In the [scenarios tested](../../README.md#installer), we reinstalled the same version and recovered after an interruption.
+> **Do not use the installer on a physical drive.** The version tested is private. **Do not use UPGRADE in 917 or 918. It can erase user data.**
 
-**Next test.** We’re close to our first upgrade test from 27.3 to 27.3.1 while preserving user data. We expect to run it in late December 2026 or the first few days of January 2027. We’ll release a public alpha when it’s ready.
+### One application for installation and upgrades
 
-This estimate covers the test, including recovery checks. Development remains private. No alpha release date has been announced. Neither a physical upgrade nor 27.3.1 on real hardware has been qualified.
+We plan to let users prepare the kit and write it to a USB drive in one application. Starting from the drive would offer a choice between a new installation and an upgrade. Golden Gate would select repairs based on the computer’s actual components. The [hardware catalog](../hardware-profiles/index/README.md) includes community reports and will grow as we test more configurations. A report alone gives no compatibility guarantee.
 
-> **Do not use UPGRADE in 917 or 918. It can erase user data.**
+Later plans include repair tools, a way to send feedback and the option to start from a partition or an APFS volume without an external USB drive.
+
+**Next tests.** We plan to try the upgrade on two Intel Macs, the MacBook Pro (MacBookPro9,1) and Mac Pro (MacPro5,1), and on the ASUS P5Q Hackintosh with a Core 2 processor without AVX. A public alpha will follow once we have reviewed those results and resolved the issues blocking distribution. There is no release date yet.
 
 ### Four physical systems guiding development
 
@@ -20,7 +22,7 @@ This estimate covers the test, including recovery checks. Development remains pr
 - [ASUS P5Q · Core 2](../core2/r11-source/STATUS.md) — On 27.2.1 (26B131), the last confirmed boot used R8 and the previous USB map. R9 was reinstalled. Boot verification is still pending.
 - **26–28 December 2026 · [First physical USB install on the ASUS P8Z77-V](../ivy-bridge-rx580/README.md)**
 
-  Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The installer used is private. Unattended installation, recovery and upgrades remain unqualified.
+  Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The [subsequent upgrade](../ivy-bridge-rx580/UPGRADE.md) required a separate display repair.
 
   [Six repairs](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
 
@@ -59,7 +61,7 @@ The objective is a **single hardware-driven installer, update and repair lifecyc
 | Coexist with Tahoe | Create separate Golden Gate System/Data group inside an authorized existing container; preserve the Tahoe group and shared auxiliaries | Not physically qualified |
 | Verify and recover | Validate before first normal boot; retain recoverable System/Data/Preboot and independently usable recovery | R4 references and VM recovery after interruption cover specific scenarios. Full recovery remains unqualified. |
 | Update HAO | Discover actual versions, reconcile recipes and derived dependencies; regenerate only affected artifacts | Scoped R3 runtime update; complete recovery still open |
-| Manual macOS upgrade | Preserve data, apply HAO before first normal boot of the candidate system and qualify two real builds and rollback | The next test covers 27.3 → 27.3.1, data preservation and recovery. Rollback remains unqualified. |
+| Manual macOS upgrade | Preserve data, apply HAO before first normal boot of the candidate system and qualify two real builds and rollback | [27.3 → 27.3.1 on one ASUS](../ivy-bridge-rx580/UPGRADE.md) preserved data and needed a separate display repair. Full rollback remains untested. |
 | Native macOS OTA | Qualify the Software Update transition and recovery separately | Unvalidated |
 
 Generation provenance remains open for `stub-identities`, `trusted-cdhashes` and `install.json` across Install, Update and Repair. Record the producer, versions, exact inputs, regeneration and output checks. Installed-file hashes establish the readback evidence. [Source closure register](../source-closure/SOURCE-CLOSURE.json).

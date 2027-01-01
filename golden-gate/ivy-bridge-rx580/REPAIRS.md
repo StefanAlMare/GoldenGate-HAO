@@ -1,8 +1,8 @@
-# Repairs active on this computer
+# ASUS P8Z77-V · Six repairs on Golden Gate 27.3
 
 [Română](REPAIRS.ro.md) · [Computer and status](README.md) · [Build](BUILD.md)
 
-Six repairs of ours, and the components taken as they come. Withdrawn attempts, tests and caches are not listed.
+These six repairs and their checks cover 27.3 (26C62). See the [upgrade report](UPGRADE.md) for what the owner confirmed on 27.3.1.
 
 <a name="pc-1"></a>
 
@@ -71,7 +71,7 @@ The system's shared library cache is built again on the Mac, with four edits fou
 
 Patch 03 provides the edits. Rebuilding the entire Cryptex requires additional inputs.
 
-**Withdrawn. Do not deploy this adapter.** The mounting adapter installed here writes a constant in the caller identity field of some messages to file system modules. A newer version exists and has not run on this computer.
+**Withdrawn. Do not deploy this adapter.** The adapter in the 27.3 sources used a fixed caller identity in some requests. Its [replacement is installed on 27.3.1](UPGRADE.md). Automatic disk mounting after a cold start still needs testing.
 
 <a name="pc-5"></a>
 

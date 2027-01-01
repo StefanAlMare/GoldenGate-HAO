@@ -1,5 +1,9 @@
 # Golden Gate — documentație tehnică
 
+**31 decembrie 2026 – 1 ianuarie 2027 · [ASUS P8Z77-V · Primul upgrade pe un calculator fizic cu instalatorul USB Golden Gate](ivy-bridge-rx580/UPGRADE.ro.md)**
+
+Upgrade-ul de la 27.3 la 27.3.1 a păstrat datele utilizatorului pe SSD-ul extern. După o reparație separată pentru afișare, proprietarul a confirmat o compilare în Xcode, camera, Vremea și MacPorts. Rezultatul privește doar acest calculator.
+
 **29–30 decembrie 2026 · Golden Gate 27.3 (26C62)**
 
 [Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.ro.md) · [Instalare](mac-pro-5-1-w5100/INSTALL.ro.md) · [Reparații](mac-pro-5-1-w5100/REPAIRS.ro.md) · [Compilare și limite](mac-pro-5-1-w5100/BUILD.ro.md) · [Dovezi](mac-pro-5-1-w5100/EVIDENCE.json)
@@ -8,7 +12,7 @@ Al doilea calculator instalat fizic de pe USB, după ASUS P8Z77-V, și primul Ma
 
 **26–28 decembrie 2026 · [Prima instalare fizică de pe USB pe ASUS P8Z77-V](ivy-bridge-rx580/README.ro.md)**
 
-Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. Instalatorul folosit este privat. Instalarea fără intervenții, recuperarea și upgrade-ul rămân necalificate.
+Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Cele șase reparații și verificările prin recompilare de mai jos privesc doar 27.3.
 
 [Șase reparații](ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](ivy-bridge-rx580/EVIDENCE.json)
 

@@ -1,18 +1,20 @@
 # Installer universal Intel — direcția proiectului
 
-## 29–30 decembrie 2026 · Un singur stick USB pentru instalare și upgrade
+## 1 ianuarie 2027 · Primul nostru upgrade de pe USB pe un calculator fizic
 
-Golden Gate a început să dezvolte un singur instrument de instalare și upgrade pentru Mac-uri Intel și sisteme Hackintosh compatibile. Vom folosi același stick USB pentru ambele operații. Instrumentul va detecta configurația hardware reală și va selecta dinamic reparațiile necesare fiecărui calculator. Un motor comun va gestiona instalarea, actualizările Golden Gate, upgrade-urile macOS, repararea și recuperarea.
+Pe 31 decembrie, upgrade-ul de la 27.3 la 27.3.1 pe [ASUS P8Z77-V](../ivy-bridge-rx580/UPGRADE.ro.md) s-a încheiat cu datele utilizatorului păstrate. Sistemul a pornit cu ecranul negru. O reparație separată a readus imaginea pe 1 ianuarie. Proba a necesitat intervenții manuale. Rămâne de verificat revenirea completă după încheierea upgrade-ului.
 
-Vom extinde [catalogul hardware](../hardware-profiles/index/README.ro.md) pe măsură ce documentăm calculatoare, reparații, compatibilități și rezultate. Includem configurații pe care comunitatea le raportează ca funcționale și precizăm ce demonstrează fiecare raport. Nu garantăm compatibilitatea acestor configurații.
+**Probe virtuale anterioare.** Am trecut de la 27.3 la 27.3.1 într-o mașină virtuală cu date de test. În probe separate, am reinstalat aceeași versiune și am recuperat sistemul după o întrerupere.
 
-**Demonstrat în mașina virtuală.** În [scenariile testate](../../README.ro.md#installer), am reinstalat aceeași versiune și am recuperat sistemul după o întrerupere.
+> **Nu folosiți instalatorul pe un disc fizic.** Versiunea testată este privată. **Nu folosiți UPGRADE din 917 sau 918. Poate șterge datele utilizatorului.**
 
-**Următoarea probă.** Suntem aproape de prima probă de upgrade de la 27.3 la 27.3.1 cu păstrarea datelor. Estimăm că o vom face la sfârșitul lui decembrie 2026 sau în primele zile din ianuarie 2027. Vom publica o versiune alfa când va fi pregătită.
+### O singură aplicație pentru instalare și upgrade
 
-Estimarea privește doar proba, care va include verificarea recuperării. Dezvoltarea continuă în privat. Versiunea alfa nu are o dată de lansare anunțată. Upgrade-ul fizic și versiunea 27.3.1 pe hardware real rămân necalificate.
+Plănuim o aplicație în care utilizatorul să pregătească kitul și să îl scrie pe un stick USB. La pornirea de pe stick, va putea alege între o instalare nouă și un upgrade. Golden Gate va selecta reparațiile în funcție de componentele reale ale calculatorului. [Catalogul hardware](../hardware-profiles/index/README.ro.md) include rapoarte din comunitate și va crește pe măsură ce testăm alte configurații. Un raport nu garantează compatibilitatea.
 
-> **Nu folosiți UPGRADE din 917 sau 918. Poate șterge datele utilizatorului.**
+Ulterior, vrem să adăugăm unelte de reparare, o opțiune pentru trimiterea de feedback și posibilitatea de a porni de pe o partiție sau un volum APFS, fără stick extern.
+
+**Următoarele probe.** Avem în vedere două Mac-uri Intel, MacBook Pro (MacBookPro9,1) și Mac Pro (MacPro5,1), precum și un Hackintosh ASUS P5Q cu procesor Core 2 fără AVX. Vom publica o versiune alfa după ce analizăm rezultatele acestor probe de upgrade și rezolvăm problemele care împiedică distribuirea. Nu avem încă o dată de lansare.
 
 ### Cele patru calculatoare pe care se bazează dezvoltarea comună
 
@@ -20,7 +22,7 @@ Estimarea privește doar proba, care va include verificarea recuperării. Dezvol
 - [ASUS P5Q · Core 2](../core2/r11-source/STATUS.ro.md) — Pe 27.2.1 (26B131), ultima pornire confirmată a folosit R8 și harta USB anterioară. Am reinstalat R9. Verificarea pornirii rămâne în așteptare.
 - **26–28 decembrie 2026 · [Prima instalare fizică de pe USB pe ASUS P8Z77-V](../ivy-bridge-rx580/README.ro.md)**
 
-  Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. Instalatorul folosit este privat. Instalarea fără intervenții, recuperarea și upgrade-ul rămân necalificate.
+  Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. [Upgrade-ul ulterior](../ivy-bridge-rx580/UPGRADE.ro.md) a necesitat o reparație separată pentru afișare.
 
   [Șase reparații](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
 
@@ -59,7 +61,7 @@ Obiectivul este **un singur ciclu de instalare, actualizare și reparare bazat p
 | Coexistență Tahoe | Grup System/Data Golden Gate separat în containerul autorizat existent; protejează Tahoe și auxiliarele comune | Necalificată fizic |
 | Verificare și recuperare | Validare înaintea primei porniri normale; păstrează System/Data/Preboot recuperabile și recuperare independentă | Referințele R4 și recuperarea după întrerupere în VM acoperă scenarii precise. Recuperarea integrală rămâne necalificată. |
 | Actualizare HAO | Descoperă versiunile reale, reconciliază rețetele și dependențele; regenerează doar artefactele afectate | Actualizare runtime R3 delimitată; recuperare completă deschisă |
-| Upgrade macOS manual | Păstrează datele, aplică HAO înaintea primei porniri normale; validează două build-uri reale și revenirea | Următoarea probă vizează trecerea de la 27.3 la 27.3.1, păstrarea datelor și recuperarea. Revenirea rămâne necalificată. |
+| Upgrade macOS manual | Păstrează datele, aplică HAO înaintea primei porniri normale; validează două build-uri reale și revenirea | [27.3 → 27.3.1 pe un ASUS](../ivy-bridge-rx580/UPGRADE.ro.md) a păstrat datele și a necesitat o reparație separată pentru afișare. Revenirea completă rămâne neprobată. |
 | OTA nativ macOS | Software Update nativ, cu calificarea separată a tranziției și a recuperării | Nevalidat |
 
 Proveniența pentru `stub-identities`, `trusted-cdhashes` și `install.json` rămâne deschisă în Install, Update și Repair. Trebuie documentate producătorul, versiunile, intrările exacte, regenerarea și verificarea rezultatului. Dovezile despre hash-urile instalate nu închid proveniența de generare. [Registrul surselor](../source-closure/SOURCE-CLOSURE.json).

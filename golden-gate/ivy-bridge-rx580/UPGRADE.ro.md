@@ -1,0 +1,24 @@
+# ASUS P8Z77-V · Golden Gate 27.3 → 27.3.1
+
+[English](UPGRADE.md) · [Calculatorul și instalarea inițială](README.ro.md) · [Galerie](GALLERY.ro.md) · [Instalator](../installer/README.ro.md) · [Cronologie](../installer/CHRONOLOGY.ro.md)
+
+**31 decembrie 2026 – 1 ianuarie 2027.** Pentru prima dată, instalatorul USB Golden Gate a făcut upgrade pe un calculator fizic și a păstrat datele utilizatorului. Proba a necesitat intervenții manuale pe un singur ASUS P8Z77-V cu procesor Core i7-3770K, placă video Radeon RX 580 și SSD USB extern de 256 GB.
+
+## Ce s-a întâmplat
+
+- **31 decembrie.** Patru încercări s-au oprit. De fiecare dată, sistemul anterior a rămas pe disc sau a fost restaurat. La următoarea încercare, upgrade-ul de la 27.3 (26C62) la 27.3.1 (26C91) s-a încheiat. Calculatorul a pornit, dar ecranul a rămas negru.
+- **1 ianuarie.** O eroare dintr-o componentă Golden Gate provoca oprirea compilatorului Metal în timp ce macOS pregătea desktopul. Am conectat SSD-ul la un Mac Pro pentru a aplica reparația. Cu SSD-ul înapoi în ASUS, sistemul a pornit cu imagine. Reparația a lăsat neschimbat EFI-ul proprietarului.
+
+## Ce a confirmat proprietarul pe 27.3.1
+
+Imaginea a revenit, Xcode a terminat o compilare, iar camera, Vremea și MacPorts au funcționat. Modelul camerei este necunoscut. Un apel video prin FaceTime necesită o probă separată.
+
+Noul adaptor pentru montarea discurilor este instalat. Mai avem de verificat dacă discurile se montează automat la pornirea la rece.
+
+## Limitele probei
+
+[Cele șase reparații anterioare](REPAIRS.ro.md) și [verificările prin recompilare](VERIFICATION.json) se referă la 27.3. Pe 27.3.1 mai trebuie verificate separat Wi-Fi, Bluetooth, sunetul, Messages, FaceTime, deblocarea cu Apple Watch și somnul.
+
+Rămâne de testat revenirea completă după încheierea upgrade-ului, inclusiv recuperarea datelor utilizatorului. Upgrade-ul fără intervenții și actualizarea nativă din macOS necesită probe separate.
+
+Instalatorul și noua reparație rămân private. [Planurile pentru versiunea alfa publică](../installer/README.ro.md).
