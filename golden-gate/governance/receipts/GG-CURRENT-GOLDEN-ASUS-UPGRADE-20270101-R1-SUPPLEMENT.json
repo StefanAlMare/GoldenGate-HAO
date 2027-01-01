@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "publication_id": "GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1",
+  "inputs": [
+    {
+      "source": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-REVIEW.json",
+      "commit": "48717e15703f35305409e67b9e37676e4fa8a617",
+      "sha256": "2b7c911a6772ff183af56d5eb7e52c7f840b5e6993c1f390115f51c27e3b3ccb"
+    },
+    {
+      "source": "Observations from four owner-provided screenshots reviewed by the Chief Architect. The technical publisher used the supplied summary."
+    }
+  ],
+  "designated_sender": "CHIEF_ARCHITECT",
+  "publisher": "CURRENT_GOLDEN",
+  "work_used": true,
+  "work_scope": "Bilingual documentation of reported observations and two checksum updates only.",
+  "work_budget_stop_checkpoint": "One fast-forward for the supplement and its receipt.",
+  "base_commit": "48717e15703f35305409e67b9e37676e4fa8a617",
+  "candidate_commit": "a9217c3634f4b0d57154551621bfe088801ef120",
+  "candidate_tree": "327ebd36013dae74c5a63bbf795c6cc31ab2ed07",
+  "result_default_head": null,
+  "changed_paths": [
+    "golden-gate/ivy-bridge-rx580/SHA256SUMS",
+    "golden-gate/ivy-bridge-rx580/UPGRADE.md",
+    "golden-gate/ivy-bridge-rx580/UPGRADE.ro.md"
+  ],
+  "source_build_evidence": [
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/a9217c3634f4b0d57154551621bfe088801ef120/golden-gate/ivy-bridge-rx580/UPGRADE.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/a9217c3634f4b0d57154551621bfe088801ef120/golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/a9217c3634f4b0d57154551621bfe088801ef120/golden-gate/ivy-bridge-rx580/SHA256SUMS"
+  ],
+  "artifacts": [
+    {
+      "path": "golden-gate/ivy-bridge-rx580/SHA256SUMS",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "feb5d09e8d826d115b4db7f39c0c9ea4ce687662",
+      "git_blob": "7ba3107a7fdf8c039f35962a0df8c87849e1c31f",
+      "bytes": 1704,
+      "sha256": "8e3f5a1324d307f1bfdaa182360c51694d3adce56dd23e5b5ba366829d1655cc",
+      "delta": 0
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/UPGRADE.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "ef1390c46dc2a86dfb754675b4399e1ee7035df8",
+      "git_blob": "f37dc9ea13e17f6033fc13a26acf776a556ead15",
+      "bytes": 2614,
+      "sha256": "5c4f26946e5f900706ee222b77475bc742864ccf8801491a9f879638bf73c511",
+      "delta": 688
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "61e2b170449a205f411fc629d8cc3d3898f5ad9a",
+      "git_blob": "d34c9cfc73d6badfcab384a0bb6514b80290f7c7",
+      "bytes": 2886,
+      "sha256": "f8eec6e9331bcf1d0b34638347524e3c080712026b0fda79f24885038311ad59",
+      "delta": 751
+    }
+  ],
+  "bilingual_parity": "The English and Romanian reports describe the same observations and limits. Existing language and gallery links are unchanged.",
+  "visual_grant_reference": null,
+  "visual_gate_result": "The trusted gate passed for the technical commit. No visual or protected governance changes.",
+  "rendered_review": "Reserved for the Chief Architect.",
+  "hero_blobs": {
+    "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+    "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+  },
+  "verification_scope": [
+    "Matched the three files at the technical commit to the reviewed content and Git identities. The two updated report hashes match the manifest. No build, hardware or virtual test repeated."
+  ],
+  "withheld_or_missing": [
+    "No screenshots or personal data in this supplement. Receiving files on the ASUS, Wi-Fi and Bluetooth require separate checks. Earlier limitations remain in force."
+  ],
+  "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PENDING",
+    "verified_commit": null,
+    "scope": [],
+    "findings": [],
+    "approval_reference": null
+  },
+  "next_action": "Chief Architect to verify this supplement and include its receipt in the existing publication record during the cumulative review.",
+  "stage": "Technical supplement to the reviewed ASUS report",
+  "date": "2027-01-01",
+  "timezone": "Europe/Bucharest",
+  "repository": "StefanAlMare/GoldenGate-HAO",
+  "branch": "golden-gate/mbp91-stage-1",
+  "policy": "GG-PUB-1.0",
+  "base_tree": "b3c4795aeb5a2440cd261a71161f54d33239d04d",
+  "result": {
+    "en": "The ASUS system report shows 27.3.1, Metal 2 and 1920 × 1080 at 144 Hz. Xcode shows a successful 17.5-second build in the same history as a December run. Photo Booth shows a camera image alongside Weather. AirDrop shows one outgoing transfer.",
+    "ro": "Raportul ASUS indică 27.3.1, Metal 2 și 1920 × 1080 la 144 Hz. Xcode arată o compilare reușită în 17,5 secunde în același istoric cu o rulare din decembrie. Photo Booth afișează imaginea camerei alături de Vremea. AirDrop indică o expediere."
+  },
+  "incremental_retention": {
+    "change": "No retention changes",
+    "originals": "HOLD",
+    "delete_candidates": []
+  }
+}
