@@ -4,7 +4,7 @@
 
 **macOS 27 on Intel computers** · An independent project built on [HAO by lythka](https://github.com/lythka/hao) · **[Română](README.ro.md)**
 
-[USB installer](#installer) · [MacBook Pro 15″](#mbp) · [Mac Pro 5,1](#mp51) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [History](#user-content-history) · [Contributors](#contributors) · [Usage rights](#usage)
+[USB Installer & Upgrader](#installer) · [MacBook Pro 15″](#mbp) · [Mac Pro 5,1](#mp51) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [History](#user-content-history) · [Contributors](#contributors) · [Usage rights](#usage)
 
 </div>
 
@@ -12,19 +12,33 @@
 
 <a name="installer"></a>
 
-## 01 · USB installer
+## 01 · USB Installer & Upgrader · Tested on real hardware
 
-🟢 **From USB to the desktop.** On 26 December 2026 the [ASUS P8Z77-V](#pc-asus) became the first computer to reach the desktop using our USB installer. We installed macOS Golden Gate 27.3 (26C62) on a 256 GB external SSD with some manual intervention.
+<a href="golden-gate/ivy-bridge-rx580/UPGRADE.md"><img src="golden-gate/images/project/upgrade-2731-en.svg" width="1000" alt="Successful upgrade · Golden Gate 27.3 → 27.3.1 · ASUS P8Z77-V · Data preserved" /></a>
 
-🟢 **Our second computer installed from USB.** On 29 December 2026 we installed Golden Gate 27.3 on the internal SSD of a [Mac Pro 5,1](#mp51) with two Xeon processors without AVX. Following the [ASUS P8Z77-V](#pc-asus), this is the first genuine Mac we installed using our USB drive. Both installations required manual steps.
+🟢 **Our first USB upgrade.** On 31 December we chose **Upgrade** on the same 256 GB external SSD where we had installed Golden Gate five days earlier. Our USB installer took the [ASUS P8Z77-V](#pc-asus) from **27.3 (26C62) to 27.3.1 (26C91)** and kept the existing APFS Data volume with the user’s files.
 
-🟡 **Install and upgrade from the same USB drive.** We’re building one tool that selects fixes based on the computer’s hardware. The catalog also includes configurations reported by the community, with no guarantee of compatibility. In a virtual machine, we tested reinstalling the same version and recovering after an interruption.
+<a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-16"><img src="golden-gate/images/p8z77-v/16-Desktop-26C91.png" width="1000" alt="ASUS P8Z77-V · Golden Gate 27.3.1 (26C91) · RX 580 · 144 Hz" /></a>
 
-🟡 **Upgrading from USB.** We’re preparing our first upgrade test on physical hardware, from 27.3 to 27.3.1 while preserving user data. We expect to run it in late December 2026 or the first few days of January 2027. We’ll release a public alpha when it’s ready.
+<sub>After the upgrade · ASUS P8Z77-V · 26C91 · RX 580 · Metal 2 · 144 Hz · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-11">Before, on 27.3</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-17">Xcode build in 17.5 s</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-19">AirDrop</a></sub>
+
+<table>
+<tr>
+<td width="34%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-12"><img src="golden-gate/images/p8z77-v/12-Upgrade.jpg" width="100%" alt="Choosing Upgrade" /></a><br/><sub>Choosing Upgrade</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-13"><img src="golden-gate/images/p8z77-v/13-Data.jpg" width="100%" alt="Keeping the Data volume" /></a><br/><sub>Keeping the Data volume</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-14"><img src="golden-gate/images/p8z77-v/14-Finished.jpg" width="100%" alt="33 of 33 · Complete" /></a><br/><sub>33 of 33 · Complete</sub></td>
+</tr>
+</table>
+
+🟢 **From a black screen to a successful Xcode build.** On first boot, macOS was running, but the Metal compiler kept crashing before the desktop appeared. We fixed the cause in a shared component of our HAO integration. On 1 January 2027 we applied the repair separately with the SSD connected to a Mac Pro. Back on the ASUS, the desktop appeared and Xcode completed a build. The camera, Weather and MacPorts worked too.
+
+🟢 **Two installations and one upgrade, all with manual steps.** We installed 27.3 on the ASUS on 26 December. On 29 December we installed the same version on the internal SSD of a [Mac Pro 5,1](#mp51) with two Xeon processors without AVX. It was the first genuine Mac we installed from our USB drive.
+
+🟡 **Before the first public alpha** we plan to upgrade the [MacBook Pro 9,1](#mbp), the [Mac Pro 5,1](#mp51) and the [ASUS P5Q](#core), a Core 2 Hackintosh without AVX. If those tests succeed and the safety checks are complete, we’ll release the alpha. [How the app will work](#user-content-installer-028)
 
 > **Do not use the installer on a physical drive.** The version we tested is private. **UPGRADE in versions 917 and 918 can erase user data.** We still need to verify unattended installation, startup disk selection and full recovery on physical hardware.
 
-[ASUS P8Z77-V installation](golden-gate/ivy-bridge-rx580/GALLERY.md#asus-01) · [Mac Pro installation](golden-gate/mac-pro-5-1-w5100/INSTALL.md) · [Test results](golden-gate/installer/README.md) · [Timeline](golden-gate/installer/CHRONOLOGY.md) · [Records 001–024](#user-content-history-usb)
+[Upgrade report](golden-gate/ivy-bridge-rx580/UPGRADE.md) · [4 photos and 4 screenshots](golden-gate/ivy-bridge-rx580/GALLERY.md#asus-12) · [ASUS P8Z77-V installation](golden-gate/ivy-bridge-rx580/GALLERY.md#asus-01) · [Mac Pro installation](golden-gate/mac-pro-5-1-w5100/INSTALL.md) · [Test results](golden-gate/installer/README.md) · [Timeline](golden-gate/installer/CHRONOLOGY.md) · [Records 001–028](#user-content-history-usb)
 
 <a name="development"></a>
 
@@ -49,7 +63,7 @@
 
 🟢 **Reference Mac.** All 41 final S26 checks passed. We confirmed Metal graphics, Wi-Fi, Xcode, AirDrop transfers in both directions and FaceTime video calls.
 
-<a name="mbp-next"></a>During testing we disabled AMFI and Authenticated Root and reduced SIP protection. A USB installation and an upgrade on this Mac still need separate tests.
+<a name="mbp-next"></a>During testing we disabled AMFI and Authenticated Root and reduced SIP protection. A USB installation and an upgrade on this Mac still need separate tests. [Upgrade plan](#user-content-installer-027)
 
 [11 screenshots from November](golden-gate/GALLERY.md) · [S26 evidence](golden-gate/build-e/s26-source/EVIDENCE.json) · [Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.md) · [S26 results](golden-gate/build-e/s26-source/README.md) · [History](golden-gate/build-e/s26-source/HISTORY.md) · [Patches](golden-gate/build-e/s26-source/PATCHES.md) · [Build guide](golden-gate/build-e/s26-source/BUILD.md) · [Records 01–69](#user-content-history-mbp)
 
@@ -70,7 +84,7 @@
 
 🟢 **Confirmed in daily use.** The owner reports that this Mac runs as well as it does on Tahoe. We confirmed flicker-free Metal graphics, Weather, USB, Wi-Fi, Bluetooth, Messages, FaceTime audio, AirDrop and Apple Watch unlock.
 
-After restarting the Mac, we ran `swift test` on the installed system. Both tests passed, one with XCTest and one with Swift Testing. Find My still stops occasionally. The camera, microphone and upgrade have not been tested.
+After restarting the Mac, we ran `swift test` on the installed system. Both tests passed, one with XCTest and one with Swift Testing. Find My still stops occasionally. The camera, microphone and upgrade have not been tested. [Upgrade plan](#user-content-installer-027)
 
 [5 screenshots](golden-gate/images/macpro51/README.md) · [Hardware and results](golden-gate/mac-pro-5-1-w5100/README.md) · [USB installation](golden-gate/mac-pro-5-1-w5100/INSTALL.md) · [9 repairs](golden-gate/mac-pro-5-1-w5100/REPAIRS.md) · [Evidence](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Register](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Build guide](golden-gate/mac-pro-5-1-w5100/BUILD.md) · [Hardware profile](golden-gate/hardware-profiles/apple/MacPro5,1-2xE5645-W5100.json) · [Records MP-1–MP-9 and MP-W1](#user-content-history-mp51)
 
@@ -92,13 +106,15 @@ After restarting the Mac, we ran `swift test` on the installed system. Both test
 
 🟡 **Partially working.** We confirmed desktop access, Wi-Fi, the USB camera and read/write access to an NTFS drive. R8 was the last confirmed boot.
 
-<a name="core-next"></a>We reinstalled R9. We still need to check startup with this version, receiving files over AirDrop and USB 1.1 accessories.
+<a name="core-next"></a>We reinstalled R9. We still need to check startup with this version, receiving files over AirDrop and USB 1.1 accessories. [Upgrade plan](#user-content-installer-027)
 
 [R11 evidence](golden-gate/core2/r11-source/EVIDENCE.json) · [Hardware](golden-gate/core2/PROFILE.json) · [Disk layout](golden-gate/core2/INSTALLATION-LAYOUT.md) · [Tests and limits](golden-gate/core2/r11-source/STATUS.md) · [History](golden-gate/core2/CHRONOLOGY.md) · [Build guide](golden-gate/core2/r11-source/BUILD.md) · [102 public records](#user-content-history-p5q)
 
 <a name="pc-asus"></a>
 
 <h4><a href="golden-gate/ivy-bridge-rx580/README.md"><img src="golden-gate/images/project/system-p8z77-v.svg" width="1000" alt="ASUS P8Z77-V · Ivy Bridge" /></a></h4>
+
+<sub>Installation and desktop on 27.3 · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-12">Photos of the upgrade to 27.3.1</a></sub>
 
 <table>
 <tr>
@@ -109,13 +125,13 @@ After restarting the Mac, we ran `swift test` on the installed system. Both test
 </table>
 
 **Intel Z77** · Core i7-3770K · 16 GB DDR3 · Radeon RX 580 8 GB · 256 GB external USB SSD<br/>
-**macOS 27.3 (26C62)** · HAO 63b057bd · OCLP 3.0.0 · [OCLP specifies PSP 2.0.12](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/bc1650174849c0ff09a462b8bf1e997524d27d13/opencore_legacy_patcher/constants.py)
+**macOS 27.3.1 (26C91)** · HAO · OCLP 3.0.0 · [OCLP specifies PSP 2.0.12](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/bc1650174849c0ff09a462b8bf1e997524d27d13/opencore_legacy_patcher/constants.py)
 
-🟢 **Working desktop after six repairs.** Metal acceleration gives a stable picture at 144 Hz. USB 2, Wi-Fi, Bluetooth, Safari, Chrome and Xcode work. Messages and FaceTime stay signed in. Apple Watch unlocks the PC after it wakes from sleep.
+🟢 **27.3.1 on the SSD in use since 26 December.** After the upgrade and display repair, the owner confirmed a working desktop, an Xcode build, the camera, Weather and MacPorts. FaceTime video calls still need testing. [AirDrop confirmed an outgoing transfer](golden-gate/ivy-bridge-rx580/GALLERY.md#asus-19). Receiving on the ASUS still needs testing.
 
-This PC has no camera. Video calls and upgrades remain untested. **The mount adapter installed on this PC has been withdrawn. Do not use it.** Its replacement works on the Mac Pro and still needs testing on this ASUS.
+**On 27.3** we checked Metal at 144 Hz, USB 2, Wi-Fi, Bluetooth, Safari, Chrome, sign-in to Messages and FaceTime, and Apple Watch unlock after wake. **Do not use the withdrawn PC-4 mount adapter.** We installed the Mac Pro replacement on 27.3.1. Mounting at cold boot still needs testing.
 
-[6 photos and 5 screenshots](golden-gate/ivy-bridge-rx580/GALLERY.md) · [Hardware and results](golden-gate/ivy-bridge-rx580/README.md) · [Repairs](golden-gate/ivy-bridge-rx580/REPAIRS.md) · [Evidence](golden-gate/ivy-bridge-rx580/EVIDENCE.json) · [Build guide](golden-gate/ivy-bridge-rx580/BUILD.md) · [Register](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Hardware profile](golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Records PC-1–PC-6](#user-content-history-p8z77)
+[Upgrade and repair](golden-gate/ivy-bridge-rx580/UPGRADE.md) · [10 photos and 9 screenshots](golden-gate/ivy-bridge-rx580/GALLERY.md) · [Hardware and results](golden-gate/ivy-bridge-rx580/README.md) · [Repairs](golden-gate/ivy-bridge-rx580/REPAIRS.md) · [27.3 evidence](golden-gate/ivy-bridge-rx580/EVIDENCE.json) · [27.3 build guide](golden-gate/ivy-bridge-rx580/BUILD.md) · [Register](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Hardware profile](golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Records PC-1–PC-6](#user-content-history-p8z77)
 
 ---
 
@@ -136,24 +152,26 @@ We track USB installation, updates to Golden Gate components and macOS upgrades 
 
 [Installer and upgrades](#user-content-history-usb) · [MacBook Pro](#user-content-history-mbp) · [Mac Pro 5,1](#user-content-history-mp51) · [ASUS P5Q](#user-content-history-p5q) · [ASUS P8Z77-V](#user-content-history-p8z77) · [Guides and galleries](#user-content-guides)
 
-**30 December 2026 · Four computers, two assisted USB installations.**
+**1 January 2027 · Four computers, two USB installations and one assisted upgrade.**
 
 **27.2.1 (26B131)** · We moved the development system from USB to the internal SATA drive on the [MacBook Pro](#mbp). We installed Golden Gate alongside Tahoe on the [ASUS P5Q](#core) using a different method. R8 remains the last confirmed boot.
 
 **27.3 (26C62)** · We used our USB installer to reach the desktop on the [ASUS P8Z77-V](#pc-asus) with an external SSD, then on the [Mac Pro 5,1](#mp51) with its internal SSD. Both installations required manual steps.
 
-[Pending on MacBook Pro](#user-content-mbp-next) · [Pending on the P5Q](#user-content-core-next) · [System upgrade](#user-content-installer-016)
+**27.3.1 (26C91)** · We went from the [virtual machine test](#user-content-installer-023) to the [ASUS P8Z77-V upgrade](#user-content-installer-025). The data stayed on the same volume. The [1 January repair](#user-content-installer-026) restored the desktop.
+
+[Pending on MacBook Pro](#user-content-mbp-next) · [Pending on the P5Q](#user-content-core-next) · [System upgrade](#user-content-installer-016) · [ASUS result](golden-gate/ivy-bridge-rx580/UPGRADE.md) · [Next computers](#user-content-installer-027)
 
 <details>
-<summary>USB installer and upgrades · From early tests to two physical installations · 001–024</summary>
+<summary>USB installation and upgrades · Two installations and the first physical upgrade · 001–028</summary>
 
 <a name="history-usb"></a>
 
-**Installing from USB.** We first succeeded on a Hackintosh with AVX, then on a genuine Mac without AVX. Records 001–020 cover the early stages and what we learned later. [Records 021–024](#user-content-installer-021) cover the tests of 26–30 December.
+**Installing from USB.** We first succeeded on a Hackintosh with AVX, then on a genuine Mac without AVX. Records 001–020 cover the early stages and what we learned later. [Records 021–024](#user-content-installer-021) cover the tests of 26–30 December. [Records 025–028](#user-content-installer-025) connect the upgrade, the display repair and the next tests.
 
 **Do not use the private installer on a physical drive.** Unattended installation, startup disk selection and full recovery on physical hardware still need verification. [Data loss warning](#installer).
 
-[Current status](golden-gate/installer/README.md) · [Installer timeline](golden-gate/installer/CHRONOLOGY.md) · [What we tested in E3](golden-gate/installer/e3-source/STATUS.md) · [Build and verification](golden-gate/installer/e3-source/BUILD.md) · [Hardware catalog](golden-gate/hardware-profiles/index/README.md)
+[27.3 → 27.3.1 report](golden-gate/ivy-bridge-rx580/UPGRADE.md) · [Current status](golden-gate/installer/README.md) · [Installer timeline](golden-gate/installer/CHRONOLOGY.md) · [What we tested in E3](golden-gate/installer/e3-source/STATUS.md) · [Build and verification](golden-gate/installer/e3-source/BUILD.md) · [Hardware catalog](golden-gate/hardware-profiles/index/README.md)
 
 **From the first tests to a virtual USB installation**
 
@@ -177,7 +195,7 @@ We track USB installation, updates to Golden Gate components and macOS upgrades 
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="installer-007"></a><strong>Protecting other drives</strong> <sub>· 007 · E3</sub><br/><strong>🟡 Under review</strong><br/><br/>An earlier tool unmounted volumes outside the test. The two simulations that failed in E2 now pass in E3. We still need to verify protection on physical drives.<br/><br/><sub><a href="golden-gate/installer/e2-source/tests/ownership_test.go">Safety test</a> · <a href="golden-gate/installer/e3-source/STATUS.md">E3 results</a></sub></td>
-<td width="50%" valign="top"><a name="installer-008"></a><strong>Checking the plan</strong> <sub>· 008 · E3</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>In E3 the installer requires an accepted plan before writing. We’re checking whether the confirmation message covers every change it can make.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">E3 source</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Evidence</a> · <a href="#user-content-installer-019">019</a></sub></td>
+<td width="50%" valign="top"><a name="installer-008"></a><strong>Checking the plan</strong> <sub>· 008 · E3</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>In E3 the installer requires an accepted plan before writing. We’re checking whether the confirmation message covers every change it can make.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">E3 source</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Evidence</a> · <a href="#user-content-installer-019">019</a> · <a href="#user-content-installer-025">025</a></sub></td>
 </tr>
 </table>
 
@@ -185,12 +203,12 @@ We track USB installation, updates to Golden Gate components and macOS upgrades 
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-009"></a><strong>15-inch MacBook Pro</strong> <sub>· 009</sub><br/><strong>🟡 Under review</strong><br/><br/>The simulated plan includes both Intel and NVIDIA graphics. We still need to verify what Recovery detects on the Mac and how the installer selects components for both GPUs.<br/><br/><sub><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.md">Hardware profile</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a> · <a href="#user-content-history-mbp">SATA result</a></sub></td>
-<td width="50%" valign="top"><a name="installer-010"></a><strong>Core 2 Hackintosh</strong> <sub>· 010</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>In simulation the installer identified the ASUS P5Q and rejected the plan. The processor lacks instructions required by the standard HAO runtime. The Core 2 version needs its own installer test.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.md">Source tests</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a> · <a href="#user-content-history-p5q">P5Q result</a></sub></td>
+<td width="50%" valign="top"><a name="installer-009"></a><strong>15-inch MacBook Pro</strong> <sub>· 009</sub><br/><strong>🟡 Under review</strong><br/><br/>The simulated plan includes both Intel and NVIDIA graphics. We still need to verify what Recovery detects on the Mac and how the installer selects components for both GPUs.<br/><br/><sub><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.md">Hardware profile</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a> · <a href="#user-content-history-mbp">SATA result</a> · <a href="#user-content-installer-027">027</a></sub></td>
+<td width="50%" valign="top"><a name="installer-010"></a><strong>Core 2 Hackintosh</strong> <sub>· 010</sub><br/><strong>🔵 Source or separate test</strong><br/><br/>In simulation the installer identified the ASUS P5Q and rejected the plan. The processor lacks instructions required by the standard HAO runtime. The Core 2 version needs its own installer test.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.md">Source tests</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Evidence</a> · <a href="#user-content-history-p5q">P5Q result</a> · <a href="#user-content-installer-027">027</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-011"></a><strong>Startup files</strong> <sub>· 011 · E3</sub><br/><strong>🟡 Results on two systems</strong><br/><br/>In E3, building the shared library cache on the target and adapting two graphics fixes were still pending. We later rebuilt the cache on both 27.3 systems. They use different mount adapters.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.md">What remains to verify</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Evidence</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-mp-7">MP-7</a></sub></td>
-<td width="50%" valign="top"><a name="installer-012"></a><strong>Physical USB</strong> <sub>· 012</sub><br/><strong>🟢 Two assisted installations</strong><br/><br/>The ASUS P8Z77-V booted from its external SSD and the Mac Pro 5,1 from its internal SSD. We used the USB drive to install both systems.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/README.md">ASUS P8Z77-V</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.md">Mac Pro 5,1</a> · <a href="#user-content-installer-021">021</a> · <a href="#user-content-installer-024">024</a></sub></td>
+<td width="50%" valign="top"><a name="installer-011"></a><strong>Startup files</strong> <sub>· 011 · E3</sub><br/><strong>🟡 Results on two systems</strong><br/><br/>In E3, building the shared library cache on the target and adapting two graphics fixes were still pending. We later rebuilt the cache on both 27.3 systems. We used different mount adapters. The ASUS now has the newer adapter on 27.3.1.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.md">What remains to verify</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Evidence</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-mp-7">MP-7</a></sub></td>
+<td width="50%" valign="top"><a name="installer-012"></a><strong>Physical USB</strong> <sub>· 012</sub><br/><strong>🟢 Two assisted installations</strong><br/><br/>The ASUS P8Z77-V booted from its external SSD and the Mac Pro 5,1 from its internal SSD. We used the USB drive to install both systems.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/README.md">ASUS P8Z77-V</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.md">Mac Pro 5,1</a> · <a href="#user-content-installer-021">021</a> · <a href="#user-content-installer-024">024</a> · <a href="#user-content-installer-025">025</a></sub></td>
 </tr>
 </table>
 
@@ -198,12 +216,12 @@ We track USB installation, updates to Golden Gate components and macOS upgrades 
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-013"></a><strong>Dedicated partition</strong> <sub>· 013</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>On Core 2 we installed Golden Gate alongside Tahoe using a different method. We’ll test whether the USB installer can use just the selected partition with its own APFS container.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.md">Core 2 test</a> · <a href="golden-gate/installer/README.md">Installer design</a> · <a href="#user-content-history-p5q">ASUS P5Q</a></sub></td>
-<td width="50%" valign="top"><a name="installer-014"></a><strong>Shared APFS container</strong> <sub>· 014</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>We’ll test installation into a new volume group alongside an existing system. We’ll check that the original system still boots and its data stays intact.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer design</a> · <a href="golden-gate/governance/ARCHITECTURE.md">Architecture</a></sub></td>
+<td width="50%" valign="top"><a name="installer-013"></a><strong>Dedicated partition</strong> <sub>· 013</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>On Core 2 we installed Golden Gate alongside Tahoe using a different method. We’ll test whether the USB installer can use just the selected partition with its own APFS container.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.md">Core 2 test</a> · <a href="golden-gate/installer/README.md">Installer design</a> · <a href="#user-content-history-p5q">ASUS P5Q</a> · <a href="#user-content-installer-028">028</a></sub></td>
+<td width="50%" valign="top"><a name="installer-014"></a><strong>Shared APFS container</strong> <sub>· 014</sub><br/><strong>⚪ Historical or deferred</strong><br/><br/>We’ll test installation into a new volume group alongside an existing system. We’ll check that the original system still boots and its data stays intact.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer design</a> · <a href="golden-gate/governance/ARCHITECTURE.md">Architecture</a> · <a href="#user-content-installer-028">028</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="installer-015"></a><strong>Updating Golden Gate</strong> <sub>· 015</sub><br/><strong>🟡 Under review</strong><br/><br/>A Golden Gate component update keeps the macOS version unchanged. Checking apps, accounts, files and settings after an update and rollback is separate from the reinstall test.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer design</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a> · <a href="#user-content-installer-023">023</a></sub></td>
-<td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrading macOS</strong> <sub>· 016</sub><br/><strong>🟡 Physical test in preparation</strong><br/><br/>The 27.3 to 27.3.1 upgrade on physical hardware needs data preservation and recovery checks. The built-in macOS Software Update feature needs its own test.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer design</a> · <a href="golden-gate/governance/ROADMAP.md">Test plan</a> · <a href="#user-content-installer">Warning</a></sub></td>
+<td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrading macOS</strong> <sub>· 016</sub><br/><strong>🟢 First test on the ASUS</strong><br/><br/>The USB upgrade to 27.3.1 preserved the Data volume. Restoring the display took a separate repair. Full recovery after a completed upgrade and Apple’s built-in Software Update still need testing.<br/><br/><sub><a href="golden-gate/installer/README.md">Installer</a> · <a href="golden-gate/governance/ROADMAP.md">Plan</a> · <a href="#user-content-installer">Warning</a> · <a href="#user-content-installer-025">025</a> · <a href="#user-content-installer-026">026</a></sub></td>
 </tr>
 </table>
 
@@ -224,12 +242,25 @@ We track USB installation, updates to Golden Gate components and macOS upgrades 
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-021"></a><strong>26–28 December · First desktop after USB installation</strong> <sub>· 021</sub><br/><strong>🟢 ASUS P8Z77-V · 27.3</strong><br/><br/>We installed on a 256 GB external SSD. After setup we repaired USB 2, graphics and Apple services. We checked Apple Watch unlock after waking the PC.<br/><br/><sub><a href="#user-content-history-p8z77">Six repairs</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-01">Photos</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a></sub></td>
-<td width="50%" valign="top"><a name="installer-022"></a><strong>29 December · One installer</strong> <sub>· 022</sub><br/><strong>🟡 In development</strong><br/><br/>We are developing one USB installer for genuine Macs and Hackintoshes, with and without AVX. Actual hardware determines the repairs. Community reports enter the catalog with the limits of the available evidence.<br/><br/><sub><a href="golden-gate/installer/README.md">Approach</a> · <a href="#user-content-installer-009">009</a> · <a href="#user-content-installer-010">010</a> · <a href="#user-content-installer-020">020</a></sub></td>
+<td width="50%" valign="top"><a name="installer-021"></a><strong>26–28 December · First desktop after USB installation</strong> <sub>· 021</sub><br/><strong>🟢 ASUS P8Z77-V · 27.3</strong><br/><br/>We installed on a 256 GB external SSD. After setup we repaired USB 2, graphics and Apple services. We checked Apple Watch unlock after waking the PC.<br/><br/><sub><a href="#user-content-history-p8z77">Six repairs</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-01">Photos</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a> · <a href="#user-content-installer-025">025</a></sub></td>
+<td width="50%" valign="top"><a name="installer-022"></a><strong>29 December · One installer</strong> <sub>· 022</sub><br/><strong>🟡 In development</strong><br/><br/>We are developing one USB installer for genuine Macs and Hackintoshes, with and without AVX. Actual hardware determines the repairs. The catalog includes hardware reported by HAO contributors. Each report covers only the configuration tested.<br/><br/><sub><a href="golden-gate/installer/README.md">Approach</a> · <a href="#user-content-installer-009">009</a> · <a href="#user-content-installer-010">010</a> · <a href="#user-content-installer-020">020</a> · <a href="#user-content-installer-028">028</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-023"></a><strong>29 December · Reinstallation and recovery</strong> <sub>· 023</sub><br/><strong>🟢 Tested VM scenarios</strong><br/><br/>We reinstalled the same version and checked recovery after interruption in a virtual machine. Full recovery on a physical computer and a macOS upgrade have separate requirements.<br/><br/><sub><a href="golden-gate/installer/CHRONOLOGY.md">Timeline</a> · <a href="#user-content-installer-006">006</a> · <a href="#user-content-installer-015">015</a> · <a href="#user-content-installer-016">016</a></sub></td>
-<td width="50%" valign="top"><a name="installer-024"></a><strong>29–30 December · First genuine Mac</strong> <sub>· 024</sub><br/><strong>🟢 Mac Pro 5,1 · 27.3</strong><br/><br/>We used Terminal in Recovery and the owner’s EFI to install from USB onto the 121 GB internal Apple SSD. After restart, XCTest and Swift Testing passed on the installed system.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/INSTALL.md">Installation steps</a> · <a href="#user-content-history-mp51">Nine repairs</a> · <a href="#user-content-mp-9">MP-9</a></sub></td>
+<td width="50%" valign="top"><a name="installer-023"></a><strong>29–31 December · Virtual machine tests</strong> <sub>· 023</sub><br/><strong>🟢 Reinstall, recovery and upgrade</strong><br/><br/>We reinstalled the same version and checked recovery after interruption. We then upgraded from 27.3 to 27.3.1 with test data. Full recovery on real hardware remains untested.<br/><br/><sub><a href="golden-gate/installer/CHRONOLOGY.md">Timeline</a> · <a href="#user-content-installer-006">006</a> · <a href="#user-content-installer-015">015</a> · <a href="#user-content-installer-016">016</a> · <a href="#user-content-installer-025">025</a></sub></td>
+<td width="50%" valign="top"><a name="installer-024"></a><strong>29–30 December · First genuine Mac</strong> <sub>· 024</sub><br/><strong>🟢 Mac Pro 5,1 · 27.3</strong><br/><br/>We used Terminal in Recovery and the owner’s EFI to install from USB onto the 121 GB internal Apple SSD. After restart, XCTest and Swift Testing passed on the installed system.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/INSTALL.md">Installation steps</a> · <a href="#user-content-history-mp51">Nine repairs</a> · <a href="#user-content-mp-9">MP-9</a> · <a href="#user-content-installer-027">027</a></sub></td>
+</tr>
+</table>
+
+**31 December 2026 – 1 January 2027 · Our first macOS upgrade on real hardware and what comes next**
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-025"></a><strong>31 December · The same SSD</strong> <sub>· 025</sub><br/><strong>🟢 27.3 → 27.3.1 · Data preserved</strong><br/><br/>After four interrupted attempts, we completed the upgrade on the existing APFS volume group. Each time an attempt stopped, the previous system stayed in place or was restored. The screen stayed black on the first 27.3.1 boot.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/UPGRADE.md">Report</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-12">Photos</a> · <a href="#user-content-installer-021">021</a> · <a href="#user-content-installer-026">026</a></sub></td>
+<td width="50%" valign="top"><a name="installer-026"></a><strong>1 January · Display restored</strong> <sub>· 026</sub><br/><strong>🟢 ASUS desktop · 26C91</strong><br/><br/>We corrected how a shared part of our HAO integration called system services. The error could affect other Metal GPUs. We confirmed the repair on the RX 580. The Mac Pro display issue had different symptoms.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/UPGRADE.md">Result</a> · <a href="#user-content-mbp-45">MacBook Pro precedent · 45</a> · <a href="#user-content-mp-w1">MP-W1</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-16">Desktop 26C91</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-027"></a><strong>Next three systems</strong> <sub>· 027</sub><br/><strong>🟡 Planned upgrades</strong><br/><br/>Two genuine Macs and a Hackintosh are next. The MacBook Pro has two GPUs. The Mac Pro and the ASUS P5Q have processors without AVX. Confirming the R9 boot on the P5Q remains a separate task.<br/><br/><sub><a href="#user-content-history-mbp">MacBook Pro</a> · <a href="#user-content-history-mp51">Mac Pro</a> · <a href="#user-content-history-p5q">P5Q</a> · <a href="#user-content-installer-022">022</a></sub></td>
+<td width="50%" valign="top"><a name="installer-028"></a><strong>One app</strong> <sub>· 028</sub><br/><strong>🟡 Plans for the alpha and beyond</strong><br/><br/>Choose the version and options, create a USB drive, then boot from it to install or upgrade. We plan to add repairs and feedback to the same app. Later we want to let you boot the installer from a partition or an APFS volume without an external USB drive.<br/><br/><sub><a href="golden-gate/installer/README.md">Design</a> · <a href="#user-content-installer-003">003</a> · <a href="#user-content-installer-013">013</a> · <a href="#user-content-installer-014">014</a></sub></td>
 </tr>
 </table>
 
@@ -250,7 +281,7 @@ We track USB installation, updates to Golden Gate components and macOS upgrades 
 
 **The 69 interventions** · 55 in HAO, 11 in Cryptex and 3 on the Data volume. There are 68 distinct identifiers. [08](#user-content-mbp-08) and [68](#user-content-mbp-68) protect different components that open Metal archives.
 
-**Connection to the installer** · Moving the system to SATA and testing both GPUs informed the [plan for this Mac](#user-content-installer-009). A clean installation, component update, macOS upgrade and physical recovery each need separate tests.
+**Connection to the installer** · Moving the system to SATA and testing both GPUs informed the [plan for this Mac](#user-content-installer-009). A clean installation, component update, macOS upgrade and physical recovery each need separate tests. [Next stage](#user-content-installer-027)
 
 [Full history](golden-gate/build-e/s26-source/HISTORY.md) · [Build and verify](golden-gate/build-e/s26-source/BUILD.md) · [Sources and evidence](golden-gate/build-e/s26-source/PATCHES.md) · [S26 register](golden-gate/build-e/s26-source/REGISTRY.json) · [MacBook Pro](#user-content-mbp) · [Find My · earlier observation](golden-gate/build-e/s26-source/HISTORY.md#mbp-053)
 
@@ -355,7 +386,7 @@ We track USB installation, updates to Golden Gate components and macOS upgrades 
 <td width="50%" valign="top"><a name="mbp-44"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p44">Metal compiler errors</a></strong> <sub>· 44</sub><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Returns a compilation error so the calling app can keep running.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-45"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p45">System services for the graphics adapter</a></strong> <sub>· 45</sub><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Uses the threads and data initialized by the process that loaded the graphics adapter.</td>
+<td width="50%" valign="top"><a name="mbp-45"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p45">System services for the graphics adapter</a></strong> <sub>· 45</sub><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Uses the threads and data initialized by the process that loaded the graphics adapter.<br/><br/><sub><a href="#user-content-installer-026">Related failure on ASUS · 026</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-46"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.md#p46">Metal adapter messages</a></strong> <sub>· 46</sub><br/><sub>Cryptex · Metal adapter in the dyld cache</sub><br/><br/>Sends diagnostics to the log and keeps Terminal output clear.</td>
 </tr>
 <tr>
@@ -444,16 +475,16 @@ We track USB installation, updates to Golden Gate components and macOS upgrades 
 <td width="50%" valign="top"><a name="mp-6"></a><strong>Web pages and Sandbox</strong> <sub>· MP-6</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>Adapting the profiles let Safari, Chrome and Firefox load pages. Rules the Tahoe component does not recognize remain unenforced, reducing protection.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.md#6-sandbox-profiles">Details and sources</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Evidence</a> · <a href="#user-content-pc-1">PC-1</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mp-7"></a><strong>System libraries and drives</strong> <sub>· MP-7</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>We rebuilt the Cryptex cache for processors without AVX. The newer adapter passes the caller’s actual identity. NTFS and exFAT drives mounted. Testing this adapter on the ASUS is still pending.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.md#7-rebuilt-cryptex">Details and sources</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Evidence</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-installer-011">011</a></sub></td>
+<td width="50%" valign="top"><a name="mp-7"></a><strong>System libraries and drives</strong> <sub>· MP-7</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>We rebuilt the Cryptex cache for processors without AVX. The newer adapter passes the caller’s actual identity. NTFS and exFAT drives mounted. This adapter is now installed on the ASUS. Mounting at cold boot still needs testing.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.md#7-rebuilt-cryptex">Details and sources</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Evidence</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-installer-011">011</a></sub></td>
 <td width="50%" valign="top"><a name="mp-8"></a><strong>Messages, FaceTime and Apple Watch</strong> <sub>· MP-8</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>After the HAO fixes, Messages and FaceTime stayed signed in. We confirmed calls with sound, AirDrop and Watch unlock. KGP identified the cause of the unlock issue.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.md#8-hao-runtime-messages-facetime-xcode-apple-watch">Details and sources</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Evidence</a> · <a href="#user-content-pc-5">PC-5</a> · <a href="#user-content-pc-6">PC-6</a> · <a href="#user-content-core-103">103</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mp-9"></a><strong>XCTest and Swift Testing after restart</strong> <sub>· MP-9</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>After the isolated run we ran swift test on the installed system. Both tests passed together with exit code 0. The test covers launch via posix_spawn. The separate build host check remains at 20/21.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.md#9-swift-test">Details and sources</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Evidence</a> · <a href="golden-gate/mac-pro-5-1-w5100/BUILD.md">Host check</a></sub></td>
-<td width="50%" valign="top"><a name="mp-w1"></a><strong>Picture at startup</strong> <sub>· MP-W1</sub><br/><strong>🟡 Workaround</strong><br/><br/>A local service restarts Apple’s display service if it stops. The cause is unknown. This workaround stays on this Mac, outside the installer and the nine repairs.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.md#mp-w1--workaround-for-the-picture-at-start">Details and sources</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Evidence</a> · <a href="golden-gate/mac-pro-5-1-w5100/README.md">Limits</a></sub></td>
+<td width="50%" valign="top"><a name="mp-w1"></a><strong>Picture at startup</strong> <sub>· MP-W1</sub><br/><strong>🟡 Workaround</strong><br/><br/>A local service restarts Apple’s display service if it stops. The cause is unknown. This workaround stays on this Mac, outside the installer and the nine repairs.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.md#mp-w1--workaround-for-the-picture-at-start">Details and sources</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Evidence</a> · <a href="golden-gate/mac-pro-5-1-w5100/README.md">Limits</a> · <a href="#user-content-installer-026">Separate ASUS case · 026</a></sub></td>
 </tr>
 </table>
 
-**Limits** · Find My stopped twice, 71 seconds apart. The cause remains unknown. We also track the [MacBook Pro observation](golden-gate/build-e/s26-source/HISTORY.md#mbp-053) and [P5Q case](#user-content-core-060). RadeonSensor is disabled. This Mac has no camera or microphone. The [installation procedure](golden-gate/mac-pro-5-1-w5100/INSTALL.md) and [upgrade](#user-content-installer-016) require separate tests.
+**Limits** · Find My stopped twice, 71 seconds apart. The cause remains unknown. We also track the [MacBook Pro observation](golden-gate/build-e/s26-source/HISTORY.md#mbp-053) and [P5Q case](#user-content-core-060). RadeonSensor is disabled. This Mac has no camera or microphone. The [installation procedure](golden-gate/mac-pro-5-1-w5100/INSTALL.md) is documented. [Upgrading this Mac](#user-content-installer-027) still needs testing.
 
 </details>
 
@@ -474,7 +505,7 @@ We track USB installation, updates to Golden Gate components and macOS upgrades 
 
 **Connection to the installer** · We kept Tahoe on the same drive and used a [separate partition](#user-content-installer-013). The Penryn processor needs [its own HAO runtime](#user-content-installer-010). The Mac Pro test without AVX does not establish support for this P5Q.
 
-[Results](golden-gate/core2/r11-source/STATUS.md) · [Build and recovery](golden-gate/core2/r11-source/BUILD.md) · [Tests and limits](golden-gate/core2/r11-source/EVIDENCE.json) · [Earlier tests and camera](golden-gate/core2/r10-source/STATUS.md) · [Core 2 timeline](golden-gate/core2/CHRONOLOGY.md) · [Additional records](golden-gate/core2/r11-source/R434-ISSUE-CARDS.json) · [ASUS P5Q](#user-content-core)
+[Results](golden-gate/core2/r11-source/STATUS.md) · [Build and recovery](golden-gate/core2/r11-source/BUILD.md) · [Tests and limits](golden-gate/core2/r11-source/EVIDENCE.json) · [Earlier tests and camera](golden-gate/core2/r10-source/STATUS.md) · [Core 2 timeline](golden-gate/core2/CHRONOLOGY.md) · [Additional records](golden-gate/core2/r11-source/R434-ISSUE-CARDS.json) · [ASUS P5Q](#user-content-core) · [Upgrade plan](#user-content-installer-027)
 
 **Development timeline**
 
@@ -790,7 +821,7 @@ We are also tracking [Find My](#user-content-core-060), [Bluetooth](#user-conten
 </details>
 
 <details>
-<summary>ASUS P8Z77-V · First USB installation · 6 repairs</summary>
+<summary>ASUS P8Z77-V · USB installation, 6 repairs on 27.3 and upgrade to 27.3.1</summary>
 
 <a name="history-p8z77"></a>
 
@@ -798,7 +829,9 @@ We are also tracking [Find My](#user-content-core-060), [Bluetooth](#user-conten
 
 **27–28 December** · We stabilized the RX 580 display, checked apps and unlocked the computer with Apple Watch after wake. On another Intel Mac we rebuilt two executables and four libraries. All six matched the installed files.
 
-[Overview](#user-content-pc-asus) · [USB record 021](#user-content-installer-021) · [Hardware and results](golden-gate/ivy-bridge-rx580/README.md) · [Register](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Build and limits](golden-gate/ivy-bridge-rx580/BUILD.md) · [Gallery](golden-gate/ivy-bridge-rx580/GALLERY.md)
+**31 December – 1 January · 27.3.1 (26C91)** · The [USB upgrade](#user-content-installer-025) preserved the Data volume. We temporarily attached the SSD to the Mac Pro for the [display repair](#user-content-installer-026). We verified the desktop back on the ASUS with the same RX 580. The [Xcode history](golden-gate/ivy-bridge-rx580/GALLERY.md#asus-17) shows a run from 27 December and the successful build on 1 January.
+
+[Overview](#user-content-pc-asus) · [USB record 021](#user-content-installer-021) · [Hardware and results](golden-gate/ivy-bridge-rx580/README.md) · [Register](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Build and limits](golden-gate/ivy-bridge-rx580/BUILD.md) · [Gallery](golden-gate/ivy-bridge-rx580/GALLERY.md) · [27.3.1 report](golden-gate/ivy-bridge-rx580/UPGRADE.md)
 
 <table>
 <tr>
@@ -807,7 +840,7 @@ We are also tracking [Find My](#user-content-core-060), [Bluetooth](#user-conten
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="pc-3"></a><strong>Metal and Weather on the RX 580</strong> <sub>· PC-3</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>After the graphics fixes and cache rebuild the display stayed stable at 144 Hz. Icons and the Weather wind map returned.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.md#pc-3">Details and sources</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-mp-2">MP-2</a> · <a href="#user-content-mp-3">MP-3</a></sub></td>
-<td width="50%" valign="top"><a name="pc-4"></a><strong>Cryptex and drive mounting</strong> <sub>· PC-4</sub><br/><strong>🔴 Adapter withdrawn</strong><br/><br/>Rebuilding the cache together with PC-3 stopped graphics crashes. The installed adapter uses a fixed identity. Do not use it. The Mac Pro replacement still needs testing on this PC.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.md#pc-4">Details and sources</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a> · <a href="#user-content-mp-7">MP-7</a> · <a href="#user-content-installer-011">011</a></sub></td>
+<td width="50%" valign="top"><a name="pc-4"></a><strong>Cryptex and drive mounting</strong> <sub>· PC-4</sub><br/><strong>🔴 Adapter withdrawn</strong><br/><br/>On 27.3, rebuilding the cache together with PC-3 stopped graphics crashes. The old adapter used a fixed identity. Do not use it. We installed its replacement on 27.3.1. Mounting at cold boot still needs testing.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.md#pc-4">Details and sources</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a> · <a href="#user-content-mp-7">MP-7</a> · <a href="#user-content-installer-011">011</a> · <a href="golden-gate/ivy-bridge-rx580/UPGRADE.md">27.3.1</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="pc-5"></a><strong>Messages, FaceTime and Xcode</strong> <sub>· PC-5</sub><br/><strong>🟢 Confirmed in testing</strong><br/><br/>HAO identifies system functions by role. Messages and FaceTime stayed signed in. Xcode, Swift tools and MacPorts worked. We did not test video calls.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.md#pc-5">Details and sources</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a> · <a href="#user-content-mp-8">MP-8</a> · <a href="#user-content-mp-9">MP-9</a></sub></td>
@@ -815,7 +848,7 @@ We are also tracking [Find My](#user-content-core-060), [Bluetooth](#user-conten
 </tr>
 </table>
 
-**What we can reproduce** · [The six rebuilt files](golden-gate/ivy-bridge-rx580/VERIFICATION.json) confirm the build result. The PC-4 adapter remains withdrawn. Unattended installation, recovery and the [upgrade](#user-content-installer-016) still need testing on this computer.
+**What we can reproduce** · [The six rebuilt files](golden-gate/ivy-bridge-rx580/VERIFICATION.json) match the 27.3 installation. The PC-4 adapter remains withdrawn. For [27.3.1](golden-gate/ivy-bridge-rx580/UPGRADE.md) we’re publishing the results. Unattended installation and upgrade, as well as full recovery after an upgrade, still need testing.
 
 </details>
 
@@ -833,10 +866,10 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>ASUS P5Q · R11</strong><br/><a href="golden-gate/core2/r11-source/BUILD.md">Build, verification and recovery</a><br/><a href="golden-gate/core2/r11-source/STATUS.md">Results</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/core2/r11-source/INTAKE.json">Source files</a><br/><br/><a href="golden-gate/core2/CHRONOLOGY.md">Earlier stages</a> · <a href="golden-gate/core2/r10-source/BUNDLES.json">R10 source files</a> · <a href="golden-gate/core2/evidence/README.md">First screenshot</a></td>
-<td width="50%" valign="top"><strong>ASUS P8Z77-V · 27.3</strong><br/><a href="golden-gate/ivy-bridge-rx580/README.md">Hardware and results</a><br/><a href="golden-gate/ivy-bridge-rx580/BUILD.md">Build and verification</a><br/><a href="golden-gate/ivy-bridge-rx580/REPAIRS.md">Repairs</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a> · <a href="golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json">Register</a><br/><br/><a href="golden-gate/ivy-bridge-rx580/VERIFICATION.json">Rebuild</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md">Gallery</a><br/><a href="golden-gate/ivy-bridge-rx580/EFI/README.md">EFI example</a> · <a href="golden-gate/ivy-bridge-rx580/RIGHTS.md">Rights</a></td>
+<td width="50%" valign="top"><strong>ASUS P8Z77-V · 27.3 → 27.3.1</strong><br/><a href="golden-gate/ivy-bridge-rx580/UPGRADE.md">Upgrade and display repair</a><br/><a href="golden-gate/ivy-bridge-rx580/README.md">Hardware and results</a><br/><a href="golden-gate/ivy-bridge-rx580/BUILD.md">Build and verification</a><br/><a href="golden-gate/ivy-bridge-rx580/REPAIRS.md">Repairs</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Evidence</a> · <a href="golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json">Register</a><br/><br/><a href="golden-gate/ivy-bridge-rx580/VERIFICATION.json">Rebuild</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md">Gallery</a><br/><a href="golden-gate/ivy-bridge-rx580/EFI/README.md">EFI example</a> · <a href="golden-gate/ivy-bridge-rx580/RIGHTS.md">Rights</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Install, update, upgrade and repair</strong><br/><a href="golden-gate/installer/CHRONOLOGY.md">Timeline</a> · <a href="#user-content-history-usb">Records 001–024</a><br/><a href="golden-gate/ivy-bridge-rx580/README.md">ASUS P8Z77-V</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.md">Mac Pro 5,1</a><br/><br/><a href="golden-gate/installer/e3-source/BUILD.md">E3 build guide</a><br/><a href="golden-gate/installer/e3-source/STATUS.md">E3 virtual test</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/hardware-profiles/index/README.md">Hardware catalog</a><br/><br/><a href="golden-gate/installer/e2-source/STATUS.md">E2 virtual test</a> · <a href="golden-gate/installer/r4.1-source/BUILD.md">R4.1 sources</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.md">Earlier virtual test</a><br/><a href="golden-gate/installer/README.md">How the installer works</a></td>
+<td width="50%" valign="top"><strong>Install, update, upgrade and repair</strong><br/><a href="golden-gate/ivy-bridge-rx580/UPGRADE.md">USB · 27.3 → 27.3.1</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.md#asus-12">Photos</a><br/><a href="golden-gate/installer/CHRONOLOGY.md">Timeline</a> · <a href="#user-content-history-usb">Records 001–028</a><br/><a href="golden-gate/ivy-bridge-rx580/README.md">ASUS P8Z77-V</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.md">Mac Pro 5,1</a><br/><br/><a href="golden-gate/installer/e3-source/BUILD.md">E3 build guide</a><br/><a href="golden-gate/installer/e3-source/STATUS.md">E3 virtual test</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Evidence</a> · <a href="golden-gate/hardware-profiles/index/README.md">Hardware catalog</a><br/><br/><a href="golden-gate/installer/e2-source/STATUS.md">E2 virtual test</a> · <a href="golden-gate/installer/r4.1-source/BUILD.md">R4.1 sources</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.md">Earlier virtual test</a><br/><a href="golden-gate/installer/README.md">How the installer works</a></td>
 <td width="50%" valign="top"><strong>What is still missing</strong><br/><a href="golden-gate/source-closure/ACTIVE-BASELINES.md">Tested versions</a><br/><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Missing sources and pending checks</a><br/><br/><a href="golden-gate/governance/ARCHITECTURE.md">Project strategy</a><br/><a href="golden-gate/TECHNICAL-INDEX.md">Technical index</a> · <a href="golden-gate/hardware-profiles/CATALOG.json">Profiles</a></td>
 </tr>
 </table>
@@ -845,7 +878,7 @@ Start with the [build guide](golden-gate/BUILD-GUIDE.md), then choose the comput
 
 **Galleries and history**
 
-[MacBook Pro · 11 screenshots from November](golden-gate/GALLERY.md) · [Mac Pro · 5 screenshots](golden-gate/images/macpro51/README.md) · [ASUS P5Q · first desktop](golden-gate/core2/evidence/README.md) · [ASUS P8Z77-V · 6 photos and 5 screenshots](golden-gate/ivy-bridge-rx580/GALLERY.md)
+[MacBook Pro · 11 screenshots from November](golden-gate/GALLERY.md) · [Mac Pro · 5 screenshots](golden-gate/images/macpro51/README.md) · [ASUS P5Q · first desktop](golden-gate/core2/evidence/README.md) · [ASUS P8Z77-V · 10 photos and 9 screenshots](golden-gate/ivy-bridge-rx580/GALLERY.md) · [Jump to upgrade](golden-gate/ivy-bridge-rx580/GALLERY.md#asus-12) · [Desktop 27.3.1](golden-gate/ivy-bridge-rx580/GALLERY.md#asus-16)
 
 [Project history](golden-gate/PROJECT-JOURNEY.md) · [Installer timeline](golden-gate/installer/CHRONOLOGY.md) · [Back to records](#user-content-history)
 

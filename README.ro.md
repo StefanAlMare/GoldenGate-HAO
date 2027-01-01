@@ -4,7 +4,7 @@
 
 **macOS 27 pe calculatoare Intel** · Proiect independent bazat pe [HAO, creat de lythka](https://github.com/lythka/hao) · **[English](README.md)**
 
-[Instalator USB](#installer) · [MacBook Pro 15″](#mbp) · [Mac Pro 5,1](#mp51) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Istoric](#user-content-history) · [Contribuitori](#contributors) · [Drepturi de utilizare](#usage)
+[USB Installer & Upgrader](#installer) · [MacBook Pro 15″](#mbp) · [Mac Pro 5,1](#mp51) · [ASUS P5Q](#core) · [ASUS P8Z77-V](#pc-asus) · [Istoric](#user-content-history) · [Contribuitori](#contributors) · [Drepturi de utilizare](#usage)
 
 </div>
 
@@ -12,19 +12,33 @@
 
 <a name="installer"></a>
 
-## 01 · Instalator USB
+## 01 · USB Installer & Upgrader · Testate pe hardware real
 
-🟢 **De pe stick la desktop.** Pe 26 decembrie 2026, [ASUS P8Z77-V](#pc-asus) a devenit primul calculator pe care am instalat macOS Golden Gate 27.3 (26C62) cu instalatorul nostru USB. Am ales un SSD extern de 256 GB și am ajuns la desktop cu intervenții manuale.
+<a href="golden-gate/ivy-bridge-rx580/UPGRADE.ro.md"><img src="golden-gate/images/project/upgrade-2731-ro.svg" width="1000" alt="Upgrade reușit · Golden Gate 27.3 → 27.3.1 · ASUS P8Z77-V · Date păstrate" /></a>
 
-🟢 **Al doilea calculator instalat de pe USB.** Pe 29 decembrie 2026 am instalat Golden Gate 27.3 pe SSD-ul intern al unui [Mac Pro 5,1](#mp51) cu două procesoare Xeon fără AVX. După [ASUS P8Z77-V](#pc-asus), acesta este primul Mac original instalat cu stickul nostru. Ambele instalări au necesitat intervenții manuale.
+🟢 **Primul nostru upgrade de pe USB.** Pe 31 decembrie am ales **Upgrade** pe același SSD extern de 256 GB pe care instalasem Golden Gate cu cinci zile înainte. Pe [ASUS P8Z77-V](#pc-asus), instalatorul nostru a trecut sistemul de la **27.3 (26C62) la 27.3.1 (26C91)** și a păstrat volumul APFS Data cu datele utilizatorului.
 
-🟡 **Instalare și upgrade de pe același stick.** Construim un singur instrument care alege reparațiile după componentele calculatorului. Includem în catalog și configurații raportate de comunitate, fără a garanta compatibilitatea. Într-o mașină virtuală am testat reinstalarea peste aceeași versiune și revenirea după întrerupere.
+<a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-16"><img src="golden-gate/images/p8z77-v/16-Desktop-26C91.png" width="1000" alt="ASUS P8Z77-V · Golden Gate 27.3.1 (26C91) · RX 580 · 144 Hz" /></a>
 
-🟡 **Upgrade de pe USB.** Pregătim prima probă de upgrade de la 27.3 la 27.3.1 pe un calculator real, cu păstrarea datelor. Estimăm că o vom face la sfârșitul lui decembrie 2026 sau în primele zile din ianuarie 2027. Vom publica o versiune alfa când va fi pregătită.
+<sub>După upgrade · ASUS P8Z77-V · 26C91 · RX 580 · Metal 2 · 144 Hz · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-11">Înainte, pe 27.3</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-17">Xcode în 17,5 s</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-19">AirDrop</a></sub>
+
+<table>
+<tr>
+<td width="34%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-12"><img src="golden-gate/images/p8z77-v/12-Upgrade.jpg" width="100%" alt="Alegerea upgrade-ului" /></a><br/><sub>Alegerea upgrade-ului</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-13"><img src="golden-gate/images/p8z77-v/13-Data.jpg" width="100%" alt="Volumul Data păstrat" /></a><br/><sub>Volumul Data păstrat</sub></td>
+<td width="33%" align="center" valign="top"><a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-14"><img src="golden-gate/images/p8z77-v/14-Finished.jpg" width="100%" alt="33 din 33 · Finalizat" /></a><br/><sub>33 din 33 · Finalizat</sub></td>
+</tr>
+</table>
+
+🟢 **De la ecran negru la un proiect compilat în Xcode.** La prima pornire, macOS rula, dar compilatorul Metal se oprea înainte să apară desktopul. Am corectat cauza în componenta comună prin care integrăm HAO. Pe 1 ianuarie 2027 am aplicat reparația separat, cu SSD-ul conectat la un Mac Pro. Înapoi pe ASUS, am avut imagine și am compilat în Xcode. Au funcționat și camera, Vremea și MacPorts.
+
+🟢 **Două instalări și un upgrade, cu intervenții manuale.** Pe 26 decembrie am instalat 27.3 pe ASUS. Pe 29 decembrie am instalat aceeași versiune pe SSD-ul intern al unui [Mac Pro 5,1](#mp51) cu două procesoare Xeon fără AVX. Este primul Mac original instalat cu stickul nostru.
+
+🟡 **Înainte de prima versiune alfa publică** vrem să facem upgrade pe [MacBook Pro 9,1](#mbp), [Mac Pro 5,1](#mp51) și [ASUS P5Q](#core), un Hackintosh cu procesor Core 2 fără AVX. Dacă probele reușesc și verificările de siguranță sunt încheiate, vom publica versiunea alfa. [Cum va funcționa aplicația](#user-content-installer-028)
 
 > **Nu folosiți instalatorul pe un disc real.** Versiunea testată este privată. **Opțiunea UPGRADE din versiunile 917 și 918 poate șterge datele utilizatorului.** Instalarea fără intervenții, alegerea discului de pornire și recuperarea completă pe hardware real rămân de verificat.
 
-[Instalarea pe ASUS P8Z77-V](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-01) · [Instalarea pe Mac Pro](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) · [Ce am testat](golden-gate/installer/README.ro.md) · [Cronologie](golden-gate/installer/CHRONOLOGY.ro.md) · [Fișele 001–024](#user-content-history-usb)
+[Raportul upgrade-ului](golden-gate/ivy-bridge-rx580/UPGRADE.ro.md) · [4 fotografii și 4 capturi](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-12) · [Instalarea pe ASUS P8Z77-V](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-01) · [Instalarea pe Mac Pro](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) · [Ce am testat](golden-gate/installer/README.ro.md) · [Cronologie](golden-gate/installer/CHRONOLOGY.ro.md) · [Fișele 001–028](#user-content-history-usb)
 
 <a name="development"></a>
 
@@ -49,7 +63,7 @@
 
 🟢 **Mac de referință.** Toate cele 41 de verificări finale din S26 au trecut. Am confirmat grafica Metal, Wi-Fi, Xcode, transferurile AirDrop în ambele sensuri și apelurile video FaceTime.
 
-<a name="mbp-next"></a>În teste, AMFI și Authenticated Root au fost dezactivate, iar protecția SIP a fost redusă. Instalarea de pe USB și upgrade-ul pe acest Mac rămân de verificat.
+<a name="mbp-next"></a>În teste, AMFI și Authenticated Root au fost dezactivate, iar protecția SIP a fost redusă. Instalarea de pe USB și upgrade-ul pe acest Mac rămân de verificat. [Planul de upgrade](#user-content-installer-027)
 
 [11 capturi din noiembrie](golden-gate/GALLERY.ro.md) · [Dovezile S26](golden-gate/build-e/s26-source/EVIDENCE.json) · [Hardware](golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md) · [Rezultate S26](golden-gate/build-e/s26-source/README.ro.md) · [Istoric](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Intervenții](golden-gate/build-e/s26-source/PATCHES.ro.md) · [Compilare](golden-gate/build-e/s26-source/BUILD.ro.md) · [Fișele 01–69](#user-content-history-mbp)
 
@@ -70,7 +84,7 @@
 
 🟢 **Confirmat în utilizarea zilnică.** Proprietarul apreciază că acest Mac funcționează la fel de bine ca în Tahoe. Am confirmat grafica Metal fără pâlpâire, Vremea, USB, Wi-Fi, Bluetooth, Mesaje, FaceTime audio, AirDrop și deblocarea cu Apple Watch.
 
-După repornire, am rulat `swift test` pe sistemul instalat. Ambele teste au trecut, unul cu XCTest și unul cu Swift Testing. Find My se mai oprește. Camera, microfonul și upgrade-ul nu au fost testate.
+După repornire, am rulat `swift test` pe sistemul instalat. Ambele teste au trecut, unul cu XCTest și unul cu Swift Testing. Find My se mai oprește. Camera, microfonul și upgrade-ul nu au fost testate. [Planul de upgrade](#user-content-installer-027)
 
 [5 capturi de ecran](golden-gate/images/macpro51/README.ro.md) · [Hardware și rezultate](golden-gate/mac-pro-5-1-w5100/README.ro.md) · [Instalare de pe USB](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) · [9 reparații](golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md) · [Dovezi](golden-gate/mac-pro-5-1-w5100/EVIDENCE.json) · [Registru](golden-gate/mac-pro-5-1-w5100/REGISTRY-DELTA.json) · [Ghid de compilare](golden-gate/mac-pro-5-1-w5100/BUILD.ro.md) · [Profil fizic](golden-gate/hardware-profiles/apple/MacPro5,1-2xE5645-W5100.json) · [Fișele MP-1–MP-9 și MP-W1](#user-content-history-mp51)
 
@@ -92,13 +106,15 @@ După repornire, am rulat `swift test` pe sistemul instalat. Ambele teste au tre
 
 🟡 **Funcțional parțial.** Am confirmat desktopul, conexiunea Wi-Fi, camera USB și citirea și scrierea pe un disc NTFS. Ultima pornire confirmată a fost cu R8.
 
-<a name="core-next"></a>Am reinstalat R9. Mai avem de verificat pornirea cu această versiune, primirea prin AirDrop și accesoriile USB 1.1.
+<a name="core-next"></a>Am reinstalat R9. Mai avem de verificat pornirea cu această versiune, primirea prin AirDrop și accesoriile USB 1.1. [Planul de upgrade](#user-content-installer-027)
 
 [Dovezile R11](golden-gate/core2/r11-source/EVIDENCE.json) · [Hardware](golden-gate/core2/PROFILE.json) · [Partiția Golden Gate](golden-gate/core2/INSTALLATION-LAYOUT.ro.md) · [Teste și limite](golden-gate/core2/r11-source/STATUS.ro.md) · [Istoric](golden-gate/core2/CHRONOLOGY.ro.md) · [Compilare](golden-gate/core2/r11-source/BUILD.ro.md) · [102 fișe publice](#user-content-history-p5q)
 
 <a name="pc-asus"></a>
 
 <h4><a href="golden-gate/ivy-bridge-rx580/README.ro.md"><img src="golden-gate/images/project/system-p8z77-v.svg" width="1000" alt="ASUS P8Z77-V · Ivy Bridge" /></a></h4>
+
+<sub>Instalarea și desktopul pe 27.3 · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-12">Fotografiile upgrade-ului la 27.3.1</a></sub>
 
 <table>
 <tr>
@@ -109,13 +125,13 @@ După repornire, am rulat `swift test` pe sistemul instalat. Ambele teste au tre
 </table>
 
 **Intel Z77** · Core i7-3770K · 16 GB DDR3 · Radeon RX 580 8 GB · SSD USB extern de 256 GB<br/>
-**macOS 27.3 (26C62)** · HAO 63b057bd · OCLP 3.0.0 · [PSP 2.0.12 cerut de OCLP](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/bc1650174849c0ff09a462b8bf1e997524d27d13/opencore_legacy_patcher/constants.py)
+**macOS 27.3.1 (26C91)** · HAO · OCLP 3.0.0 · [PSP 2.0.12 cerut de OCLP](https://github.com/dortania/OpenCore-Legacy-Patcher/blob/bc1650174849c0ff09a462b8bf1e997524d27d13/opencore_legacy_patcher/constants.py)
 
-🟢 **Desktop funcțional după șase reparații.** Am obținut o imagine stabilă la 144 Hz cu accelerare Metal. Funcționează USB 2, Wi-Fi, Bluetooth, Safari, Chrome și Xcode. Messages și FaceTime rămân conectate. După trezire, Apple Watch deblochează calculatorul.
+🟢 **27.3.1 pe SSD-ul folosit din 26 decembrie.** După upgrade și reparația pentru afișare, proprietarul a confirmat desktopul, compilarea în Xcode, camera, Vremea și MacPorts. Apelurile video prin FaceTime rămân de verificat. [AirDrop a confirmat expedierea](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-19). Primirea pe ASUS rămâne de verificat.
 
-Calculatorul nu are cameră. Apelurile video și upgrade-ul rămân netestate. **Adaptorul de montare instalat pe acest PC a fost retras. Nu îl folosiți.** Înlocuitorul funcționează pe Mac Pro. Mai avem de verificat dacă funcționează și pe acest ASUS.
+**Pe 27.3** am verificat Metal la 144 Hz, USB 2, Wi-Fi, Bluetooth, Safari, Chrome, conectarea la Mesaje și FaceTime și deblocarea cu Apple Watch după trezire. **Nu folosiți adaptorul de montare retras din PC-4.** Pe 27.3.1 am instalat înlocuitorul de pe Mac Pro. Montarea la pornirea la rece rămâne de verificat.
 
-[6 fotografii și 5 capturi](golden-gate/ivy-bridge-rx580/GALLERY.ro.md) · [Hardware și rezultate](golden-gate/ivy-bridge-rx580/README.ro.md) · [Reparații](golden-gate/ivy-bridge-rx580/REPAIRS.ro.md) · [Dovezi](golden-gate/ivy-bridge-rx580/EVIDENCE.json) · [Compilare](golden-gate/ivy-bridge-rx580/BUILD.ro.md) · [Registru](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Profil fizic](golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Fișele PC-1–PC-6](#user-content-history-p8z77)
+[Upgrade și reparație](golden-gate/ivy-bridge-rx580/UPGRADE.ro.md) · [10 fotografii și 9 capturi](golden-gate/ivy-bridge-rx580/GALLERY.ro.md) · [Hardware și rezultate](golden-gate/ivy-bridge-rx580/README.ro.md) · [Reparații](golden-gate/ivy-bridge-rx580/REPAIRS.ro.md) · [Dovezi 27.3](golden-gate/ivy-bridge-rx580/EVIDENCE.json) · [Compilare 27.3](golden-gate/ivy-bridge-rx580/BUILD.ro.md) · [Registru](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Profil fizic](golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Fișele PC-1–PC-6](#user-content-history-p8z77)
 
 ---
 
@@ -136,24 +152,26 @@ Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate ș
 
 [Instalator și upgrade](#user-content-history-usb) · [MacBook Pro](#user-content-history-mbp) · [Mac Pro 5,1](#user-content-history-mp51) · [ASUS P5Q](#user-content-history-p5q) · [ASUS P8Z77-V](#user-content-history-p8z77) · [Ghiduri și galerii](#user-content-guides)
 
-**30 decembrie 2026 · Patru calculatoare, două instalări asistate de pe USB.**
+**1 ianuarie 2027 · Patru calculatoare, două instalări de pe USB și un upgrade asistat.**
 
 **27.2.1 (26B131)** · Am mutat sistemul de dezvoltare de pe USB pe discul SATA intern al [MacBook Pro](#mbp). Pe [ASUS P5Q](#core) am instalat Golden Gate alături de Tahoe prin altă metodă. Ultima pornire confirmată rămâne cea cu R8.
 
 **27.3 (26C62)** · Cu instalatorul USB am ajuns la desktop pe SSD-ul extern al [ASUS P8Z77-V](#pc-asus) și apoi pe SSD-ul intern al [Mac Pro 5,1](#mp51). Ambele instalări au necesitat pași manuali.
 
-[De verificat pe MacBook Pro](#user-content-mbp-next) · [De verificat pe P5Q](#user-content-core-next) · [Upgrade de sistem](#user-content-installer-016)
+**27.3.1 (26C91)** · Am trecut de la [proba în mașina virtuală](#user-content-installer-023) la [upgrade-ul pe ASUS P8Z77-V](#user-content-installer-025). Datele au rămas pe același volum. [Reparația din 1 ianuarie](#user-content-installer-026) a readus desktopul.
+
+[De verificat pe MacBook Pro](#user-content-mbp-next) · [De verificat pe P5Q](#user-content-core-next) · [Upgrade de sistem](#user-content-installer-016) · [Rezultatul pe ASUS](golden-gate/ivy-bridge-rx580/UPGRADE.ro.md) · [Următoarele calculatoare](#user-content-installer-027)
 
 <details>
-<summary>Instalator USB și upgrade · De la primele teste la două instalări fizice · 001–024</summary>
+<summary>Instalare și upgrade de pe USB · Două instalări și primul upgrade fizic · 001–028</summary>
 
 <a name="history-usb"></a>
 
-**Instalare de pe stick.** Prima reușită a fost pe un Hackintosh cu AVX, apoi pe un Mac original fără AVX. Fișele 001–020 descriu primele etape și ce am aflat ulterior. [Fișele 021–024](#user-content-installer-021) urmăresc probele din 26–30 decembrie.
+**Instalare de pe stick.** Prima reușită a fost pe un Hackintosh cu AVX, apoi pe un Mac original fără AVX. Fișele 001–020 descriu primele etape și ce am aflat ulterior. [Fișele 021–024](#user-content-installer-021) urmăresc probele din 26–30 decembrie. [Fișele 025–028](#user-content-installer-025) leagă upgrade-ul de reparația grafică și de probele următoare.
 
 **Nu folosiți instalatorul privat pe un disc real.** Instalarea fără intervenții, alegerea discului de pornire și recuperarea completă pe hardware real rămân de verificat. [Avertisment privind datele](#installer).
 
-[Stadiul actual](golden-gate/installer/README.ro.md) · [Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Ce am testat în E3](golden-gate/installer/e3-source/STATUS.ro.md) · [Compilare și verificare](golden-gate/installer/e3-source/BUILD.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/index/README.ro.md)
+[Raportul 27.3 → 27.3.1](golden-gate/ivy-bridge-rx580/UPGRADE.ro.md) · [Stadiul actual](golden-gate/installer/README.ro.md) · [Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Ce am testat în E3](golden-gate/installer/e3-source/STATUS.ro.md) · [Compilare și verificare](golden-gate/installer/e3-source/BUILD.ro.md) · [Catalog hardware](golden-gate/hardware-profiles/index/README.ro.md)
 
 **De la primele teste la instalarea de pe USB virtual**
 
@@ -177,7 +195,7 @@ Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate ș
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="installer-007"></a><strong>Protejarea celorlalte discuri</strong> <sub>· 007 · E3</sub><br/><strong>🟡 În verificare</strong><br/><br/>O unealtă a demontat în trecut volume din afara testului. Cele două simulări care au eșuat în E2 trec acum în E3. Protecția discurilor reale rămâne de verificat.<br/><br/><sub><a href="golden-gate/installer/e2-source/tests/ownership_test.go">Testul de siguranță</a> · <a href="golden-gate/installer/e3-source/STATUS.ro.md">Rezultate E3</a></sub></td>
-<td width="50%" valign="top"><a name="installer-008"></a><strong>Verificarea planului</strong> <sub>· 008 · E3</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În E3, instalatorul cere un plan acceptat înainte de scriere. Verificăm dacă toate schimbările pe care le poate face apar în mesajul de confirmare.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">Surse E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-installer-019">019</a></sub></td>
+<td width="50%" valign="top"><a name="installer-008"></a><strong>Verificarea planului</strong> <sub>· 008 · E3</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În E3, instalatorul cere un plan acceptat înainte de scriere. Verificăm dacă toate schimbările pe care le poate face apar în mesajul de confirmare.<br/><br/><sub><a href="golden-gate/installer/e3-source/sources/e2-to-e3.patch">Surse E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-installer-019">019</a> · <a href="#user-content-installer-025">025</a></sub></td>
 </tr>
 </table>
 
@@ -185,12 +203,12 @@ Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate ș
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-009"></a><strong>MacBook Pro de 15″</strong> <sub>· 009</sub><br/><strong>🟡 În verificare</strong><br/><br/>În simulare, planul include grafica Intel și NVIDIA. Mai avem de verificat ce detectează Recovery pe Mac-ul real și cum alege instalatorul componentele pentru ambele plăci.<br/><br/><sub><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md">Profil hardware</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-history-mbp">Rezultatul pe SATA</a></sub></td>
-<td width="50%" valign="top"><a name="installer-010"></a><strong>Hackintosh cu Core 2</strong> <sub>· 010</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În simulare, instalatorul a recunoscut placa de bază ASUS P5Q și a respins planul. Procesorul nu acceptă toate instrucțiunile cerute de versiunea standard HAO. Varianta Core 2 cere o probă separată.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.ro.md">Teste pe surse</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-history-p5q">Rezultatul pe P5Q</a></sub></td>
+<td width="50%" valign="top"><a name="installer-009"></a><strong>MacBook Pro de 15″</strong> <sub>· 009</sub><br/><strong>🟡 În verificare</strong><br/><br/>În simulare, planul include grafica Intel și NVIDIA. Mai avem de verificat ce detectează Recovery pe Mac-ul real și cum alege instalatorul componentele pentru ambele plăci.<br/><br/><sub><a href="golden-gate/hardware-profiles/apple/MacBookPro9,1.ro.md">Profil hardware</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-history-mbp">Rezultatul pe SATA</a> · <a href="#user-content-installer-027">027</a></sub></td>
+<td width="50%" valign="top"><a name="installer-010"></a><strong>Hackintosh cu Core 2</strong> <sub>· 010</sub><br/><strong>🔵 Cod sau test separat</strong><br/><br/>În simulare, instalatorul a recunoscut placa de bază ASUS P5Q și a respins planul. Procesorul nu acceptă toate instrucțiunile cerute de versiunea standard HAO. Varianta Core 2 cere o probă separată.<br/><br/><sub><a href="golden-gate/installer/r4.1-source/STATUS.ro.md">Teste pe surse</a> · <a href="golden-gate/installer/e2-source/EVIDENCE.json">Dovezi</a> · <a href="#user-content-history-p5q">Rezultatul pe P5Q</a> · <a href="#user-content-installer-027">027</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-011"></a><strong>Fișierele de pornire</strong> <sub>· 011 · E3</sub><br/><strong>🟡 Rezultate pe două sisteme</strong><br/><br/>În E3 lipseau generarea cache-ului de biblioteci pe destinație și două adaptări grafice. Ulterior am refăcut cache-ul pe ambele calculatoare cu 27.3. Rețetele diferă la montarea discurilor.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Ce rămâne de verificat</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Dovezi</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-mp-7">MP-7</a></sub></td>
-<td width="50%" valign="top"><a name="installer-012"></a><strong>USB fizic</strong> <sub>· 012</sub><br/><strong>🟢 Două instalări asistate</strong><br/><br/>ASUS P8Z77-V a pornit de pe SSD-ul extern, iar Mac Pro 5,1 de pe SSD-ul intern. Am folosit stickul pentru instalare în ambele cazuri.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/README.ro.md">ASUS P8Z77-V</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Mac Pro 5,1</a> · <a href="#user-content-installer-021">021</a> · <a href="#user-content-installer-024">024</a></sub></td>
+<td width="50%" valign="top"><a name="installer-011"></a><strong>Fișierele de pornire</strong> <sub>· 011 · E3</sub><br/><strong>🟡 Rezultate pe două sisteme</strong><br/><br/>În E3 lipseau generarea cache-ului de biblioteci pe destinație și două adaptări grafice. Ulterior am refăcut cache-ul pe ambele calculatoare cu 27.3. Adaptoarele de montare erau diferite. Pe ASUS, 27.3.1 include adaptorul mai nou.<br/><br/><sub><a href="golden-gate/installer/e3-source/STATUS.ro.md">Ce rămâne de verificat</a> · <a href="golden-gate/installer/e3-source/REGISTRY-DELTA.json">Dovezi</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-mp-7">MP-7</a></sub></td>
+<td width="50%" valign="top"><a name="installer-012"></a><strong>USB fizic</strong> <sub>· 012</sub><br/><strong>🟢 Două instalări asistate</strong><br/><br/>ASUS P8Z77-V a pornit de pe SSD-ul extern, iar Mac Pro 5,1 de pe SSD-ul intern. Am folosit stickul pentru instalare în ambele cazuri.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/README.ro.md">ASUS P8Z77-V</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Mac Pro 5,1</a> · <a href="#user-content-installer-021">021</a> · <a href="#user-content-installer-024">024</a> · <a href="#user-content-installer-025">025</a></sub></td>
 </tr>
 </table>
 
@@ -198,12 +216,12 @@ Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate ș
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-013"></a><strong>Partiție dedicată</strong> <sub>· 013</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Pe Core 2 am instalat deja Golden Gate lângă Tahoe prin altă metodă. Vom testa dacă instalatorul USB poate folosi doar partiția aleasă, cu propriul container APFS.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Proba Core 2</a> · <a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="#user-content-history-p5q">ASUS P5Q</a></sub></td>
-<td width="50%" valign="top"><a name="installer-014"></a><strong>Container APFS comun</strong> <sub>· 014</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Vom testa instalarea într-un grup nou de volume, lângă sistemul existent. Vom verifica dacă acesta pornește în continuare și dacă datele lui rămân intacte.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ARCHITECTURE.ro.md">Arhitectură</a></sub></td>
+<td width="50%" valign="top"><a name="installer-013"></a><strong>Partiție dedicată</strong> <sub>· 013</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Pe Core 2 am instalat deja Golden Gate lângă Tahoe prin altă metodă. Vom testa dacă instalatorul USB poate folosi doar partiția aleasă, cu propriul container APFS.<br/><br/><sub><a href="golden-gate/core2/INSTALLATION-LAYOUT.ro.md">Proba Core 2</a> · <a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="#user-content-history-p5q">ASUS P5Q</a> · <a href="#user-content-installer-028">028</a></sub></td>
+<td width="50%" valign="top"><a name="installer-014"></a><strong>Container APFS comun</strong> <sub>· 014</sub><br/><strong>⚪ Istoric sau amânat</strong><br/><br/>Vom testa instalarea într-un grup nou de volume, lângă sistemul existent. Vom verifica dacă acesta pornește în continuare și dacă datele lui rămân intacte.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ARCHITECTURE.ro.md">Arhitectură</a> · <a href="#user-content-installer-028">028</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="installer-015"></a><strong>Actualizare Golden Gate</strong> <sub>· 015</sub><br/><strong>🟡 În verificare</strong><br/><br/>La actualizarea componentelor Golden Gate păstrăm versiunea macOS. Verificarea aplicațiilor, conturilor, fișierelor și configurărilor după actualizare și revenire este separată de proba de reinstalare.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a> · <a href="#user-content-installer-023">023</a></sub></td>
-<td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrade la o versiune nouă de macOS</strong> <sub>· 016</sub><br/><strong>🟡 Probă fizică în pregătire</strong><br/><br/>Pentru trecerea de la 27.3 la 27.3.1 pe hardware real trebuie verificate păstrarea datelor și recuperarea. Actualizarea software integrată în macOS are nevoie de o probă separată.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalatorul</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan de testare</a> · <a href="#user-content-installer">Avertisment</a></sub></td>
+<td width="50%" valign="top"><a name="installer-016"></a><strong>Upgrade macOS</strong> <sub>· 016</sub><br/><strong>🟢 Prima probă pe ASUS</strong><br/><br/>Prin USB am trecut la 27.3.1 cu volumul Data păstrat. A fost nevoie de o reparație separată pentru afișare. Revenirea completă după upgrade și Actualizare software din macOS mai trebuie testate.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Instalator</a> · <a href="golden-gate/governance/ROADMAP.ro.md">Plan</a> · <a href="#user-content-installer">Avertisment</a> · <a href="#user-content-installer-025">025</a> · <a href="#user-content-installer-026">026</a></sub></td>
 </tr>
 </table>
 
@@ -224,12 +242,25 @@ Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate ș
 
 <table>
 <tr>
-<td width="50%" valign="top"><a name="installer-021"></a><strong>26–28 decembrie · Primul desktop după instalarea de pe USB</strong> <sub>· 021</sub><br/><strong>🟢 ASUS P8Z77-V · 27.3</strong><br/><br/>Am instalat pe un SSD extern de 256 GB. După configurare am reparat USB 2, grafica și serviciile Apple. Am verificat deblocarea cu Apple Watch după trezire.<br/><br/><sub><a href="#user-content-history-p8z77">Cele șase reparații</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-01">Fotografii</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a></sub></td>
-<td width="50%" valign="top"><a name="installer-022"></a><strong>29 decembrie · Un singur instalator</strong> <sub>· 022</sub><br/><strong>🟡 În dezvoltare</strong><br/><br/>Pregătim același stick pentru Mac-uri originale și Hackintosh-uri, cu și fără AVX. Componentele reale determină reparațiile. Configurațiile raportate de comunitate intră în catalog cu limitele probelor disponibile.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Metodă</a> · <a href="#user-content-installer-009">009</a> · <a href="#user-content-installer-010">010</a> · <a href="#user-content-installer-020">020</a></sub></td>
+<td width="50%" valign="top"><a name="installer-021"></a><strong>26–28 decembrie · Primul desktop după instalarea de pe USB</strong> <sub>· 021</sub><br/><strong>🟢 ASUS P8Z77-V · 27.3</strong><br/><br/>Am instalat pe un SSD extern de 256 GB. După configurare am reparat USB 2, grafica și serviciile Apple. Am verificat deblocarea cu Apple Watch după trezire.<br/><br/><sub><a href="#user-content-history-p8z77">Cele șase reparații</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-01">Fotografii</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-installer-025">025</a></sub></td>
+<td width="50%" valign="top"><a name="installer-022"></a><strong>29 decembrie · Un singur instalator</strong> <sub>· 022</sub><br/><strong>🟡 În dezvoltare</strong><br/><br/>Pregătim același stick pentru Mac-uri originale și Hackintosh-uri, cu și fără AVX. Componentele reale determină reparațiile. În catalog intră și configurațiile raportate de contribuitorii HAO. Fiecare rezultat privește doar hardware-ul testat.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Metodă</a> · <a href="#user-content-installer-009">009</a> · <a href="#user-content-installer-010">010</a> · <a href="#user-content-installer-020">020</a> · <a href="#user-content-installer-028">028</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="installer-023"></a><strong>29 decembrie · Reinstalare și revenire</strong> <sub>· 023</sub><br/><strong>🟢 Scenarii testate în VM</strong><br/><br/>Am reinstalat aceeași versiune și am verificat revenirea după întrerupere în mașina virtuală. Recuperarea completă pe un calculator real și upgrade-ul de sistem au criterii proprii.<br/><br/><sub><a href="golden-gate/installer/CHRONOLOGY.ro.md">Cronologie</a> · <a href="#user-content-installer-006">006</a> · <a href="#user-content-installer-015">015</a> · <a href="#user-content-installer-016">016</a></sub></td>
-<td width="50%" valign="top"><a name="installer-024"></a><strong>29–30 decembrie · Primul Mac original</strong> <sub>· 024</sub><br/><strong>🟢 Mac Pro 5,1 · 27.3</strong><br/><br/>Am instalat de pe USB pe SSD-ul Apple intern de 121 GB, cu Terminal în Recovery și EFI-ul proprietarului. După repornire, XCTest și Swift Testing au trecut pe sistemul instalat.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Pașii instalării</a> · <a href="#user-content-history-mp51">Cele nouă reparații</a> · <a href="#user-content-mp-9">MP-9</a></sub></td>
+<td width="50%" valign="top"><a name="installer-023"></a><strong>29–31 decembrie · Probe în mașina virtuală</strong> <sub>· 023</sub><br/><strong>🟢 Reinstalare, revenire și upgrade</strong><br/><br/>Am reinstalat aceeași versiune și am verificat revenirea după întrerupere. Apoi am făcut upgrade de la 27.3 la 27.3.1 cu date de test. Recuperarea integrală pe hardware real rămâne de verificat.<br/><br/><sub><a href="golden-gate/installer/CHRONOLOGY.ro.md">Cronologie</a> · <a href="#user-content-installer-006">006</a> · <a href="#user-content-installer-015">015</a> · <a href="#user-content-installer-016">016</a> · <a href="#user-content-installer-025">025</a></sub></td>
+<td width="50%" valign="top"><a name="installer-024"></a><strong>29–30 decembrie · Primul Mac original</strong> <sub>· 024</sub><br/><strong>🟢 Mac Pro 5,1 · 27.3</strong><br/><br/>Am instalat de pe USB pe SSD-ul Apple intern de 121 GB, cu Terminal în Recovery și EFI-ul proprietarului. După repornire, XCTest și Swift Testing au trecut pe sistemul instalat.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Pașii instalării</a> · <a href="#user-content-history-mp51">Cele nouă reparații</a> · <a href="#user-content-mp-9">MP-9</a> · <a href="#user-content-installer-027">027</a></sub></td>
+</tr>
+</table>
+
+**31 decembrie 2026 – 1 ianuarie 2027 · Primul upgrade fizic și ce urmează**
+
+<table>
+<tr>
+<td width="50%" valign="top"><a name="installer-025"></a><strong>31 decembrie · Aceeași unitate SSD</strong> <sub>· 025</sub><br/><strong>🟢 27.3 → 27.3.1 · Date păstrate</strong><br/><br/>După patru încercări întrerupte, am terminat upgrade-ul pe grupul de volume APFS existent. La fiecare oprire, sistemul anterior a rămas intact sau a fost restaurat. La prima pornire în 27.3.1, ecranul a rămas negru.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/UPGRADE.ro.md">Raport</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-12">Fotografii</a> · <a href="#user-content-installer-021">021</a> · <a href="#user-content-installer-026">026</a></sub></td>
+<td width="50%" valign="top"><a name="installer-026"></a><strong>1 ianuarie · Imaginea a revenit</strong> <sub>· 026</sub><br/><strong>🟢 Desktop pe ASUS · 26C91</strong><br/><br/>Am corectat modul în care o componentă comună a integrării HAO apela serviciile sistemului. Eroarea putea afecta și alte plăci Metal. Am confirmat reparația pe RX 580. Pe Mac Pro lipsa imaginii a avut alte simptome.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/UPGRADE.ro.md">Rezultat</a> · <a href="#user-content-mbp-45">Precedent MacBook Pro · 45</a> · <a href="#user-content-mp-w1">MP-W1</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-16">Desktop 26C91</a></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a name="installer-027"></a><strong>Următoarele trei sisteme</strong> <sub>· 027</sub><br/><strong>🟡 Upgrade-uri planificate</strong><br/><br/>Urmează două Mac-uri originale și un Hackintosh. MacBook Pro are două plăci grafice. Mac Pro și ASUS P5Q au procesoare fără AVX. Pe P5Q, confirmarea pornirii cu R9 rămâne separată.<br/><br/><sub><a href="#user-content-history-mbp">MacBook Pro</a> · <a href="#user-content-history-mp51">Mac Pro</a> · <a href="#user-content-history-p5q">P5Q</a> · <a href="#user-content-installer-022">022</a></sub></td>
+<td width="50%" valign="top"><a name="installer-028"></a><strong>O singură aplicație</strong> <sub>· 028</sub><br/><strong>🟡 Plan pentru versiunea alfa și etapele următoare</strong><br/><br/>Alegi versiunea și opțiunile, creezi stickul și pornești de pe el pentru instalare sau upgrade. Plănuim să adăugăm reparații și feedback în aceeași aplicație. Mai târziu vrem să poți pregăti o partiție sau un volum APFS de pornire, fără stick extern.<br/><br/><sub><a href="golden-gate/installer/README.ro.md">Proiect</a> · <a href="#user-content-installer-003">003</a> · <a href="#user-content-installer-013">013</a> · <a href="#user-content-installer-014">014</a></sub></td>
 </tr>
 </table>
 
@@ -250,7 +281,7 @@ Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate ș
 
 **Cele 69 de intervenții** · 55 în HAO, 11 în Cryptex și 3 pe volumul Data. Sunt 68 de identificatori distincți. [08](#user-content-mbp-08) și [68](#user-content-mbp-68) protejează componente diferite care deschid arhive Metal.
 
-**Legătura cu instalatorul** · Mutarea sistemului pe SATA și testarea ambelor plăci grafice ne ajută să pregătim [planul pentru acest Mac](#user-content-installer-009). Instalarea de la zero, actualizarea, upgrade-ul și recuperarea fizică au nevoie de probe separate.
+**Legătura cu instalatorul** · Mutarea sistemului pe SATA și testarea ambelor plăci grafice ne ajută să pregătim [planul pentru acest Mac](#user-content-installer-009). Instalarea de la zero, actualizarea, upgrade-ul și recuperarea fizică au nevoie de probe separate. [Următoarea etapă](#user-content-installer-027)
 
 [Istoric complet](golden-gate/build-e/s26-source/HISTORY.ro.md) · [Compilare și verificare](golden-gate/build-e/s26-source/BUILD.ro.md) · [Surse și dovezi](golden-gate/build-e/s26-source/PATCHES.ro.md) · [Registrul S26](golden-gate/build-e/s26-source/REGISTRY.json) · [MacBook Pro](#user-content-mbp) · [Găsire · observația anterioară](golden-gate/build-e/s26-source/HISTORY.ro.md#mbp-053)
 
@@ -355,7 +386,7 @@ Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate ș
 <td width="50%" valign="top"><a name="mbp-44"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p44">Compilatorul Metal</a></strong> <sub>· 44</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Permite aplicației să primească o eroare de compilare și să continue să ruleze.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mbp-45"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p45">Serviciile de sistem ale adaptorului</a></strong> <sub>· 45</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Folosește firele și datele inițializate de procesul care a încărcat adaptorul grafic.</td>
+<td width="50%" valign="top"><a name="mbp-45"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p45">Serviciile de sistem ale adaptorului</a></strong> <sub>· 45</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Folosește firele și datele inițializate de procesul care a încărcat adaptorul grafic.<br/><br/><sub><a href="#user-content-installer-026">Aceeași clasă de eroare pe ASUS · 026</a></sub></td>
 <td width="50%" valign="top"><a name="mbp-46"></a><strong><a href="golden-gate/build-e/s26-source/PATCHES.ro.md#p46">Mesajele adaptorului Metal</a></strong> <sub>· 46</sub><br/><sub>Cryptex · adaptor Metal în cache-ul dyld</sub><br/><br/>Trimite diagnosticul în jurnal și lasă liberă ieșirea programelor din Terminal.</td>
 </tr>
 <tr>
@@ -444,16 +475,16 @@ Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate ș
 <td width="50%" valign="top"><a name="mp-6"></a><strong>Pagini web și Sandbox</strong> <sub>· MP-6</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Adaptarea profilurilor a permis încărcarea paginilor în Safari, Chrome și Firefox. Regulile pe care componenta din Tahoe nu le recunoaște rămân neaplicate, ceea ce reduce protecția.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#6-profilurile-sandbox">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-1">PC-1</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a name="mp-7"></a><strong>Bibliotecile sistemului și discurile</strong> <sub>· MP-7</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am refăcut cache-ul Cryptex pentru procesoare fără AVX. Noul adaptor transmite identitatea reală a apelantului. Am montat discuri NTFS și exFAT. Proba pe ASUS rămâne deschisă.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#7-cryptex-refăcut">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-installer-011">011</a></sub></td>
+<td width="50%" valign="top"><a name="mp-7"></a><strong>Bibliotecile sistemului și discurile</strong> <sub>· MP-7</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>Am refăcut cache-ul Cryptex pentru procesoare fără AVX. Noul adaptor transmite identitatea reală a apelantului. Am montat discuri NTFS și exFAT. Pe ASUS adaptorul este acum instalat. Montarea la rece rămâne de verificat.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#7-cryptex-refăcut">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-installer-011">011</a></sub></td>
 <td width="50%" valign="top"><a name="mp-8"></a><strong>Mesaje, FaceTime și Apple Watch</strong> <sub>· MP-8</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>După corecțiile HAO, Mesaje și FaceTime au rămas conectate. Am confirmat apelurile cu sunet, AirDrop și deblocarea cu ceasul. KGP a identificat cauza problemei de deblocare.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#8-runtime-ul-hao-mesaje-facetime-xcode-apple-watch">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-5">PC-5</a> · <a href="#user-content-pc-6">PC-6</a> · <a href="#user-content-core-103">103</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="mp-9"></a><strong>XCTest și Swift Testing după repornire</strong> <sub>· MP-9</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>După proba izolată am rulat swift test pe sistemul instalat. Ambele teste au trecut împreună, cu codul 0. Proba acoperă lansarea prin posix_spawn. Verificarea separată a gazdei de compilare rămâne la 20/21.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#9-swift-test">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/mac-pro-5-1-w5100/BUILD.ro.md">Proba separată</a></sub></td>
-<td width="50%" valign="top"><a name="mp-w1"></a><strong>Imaginea la pornire</strong> <sub>· MP-W1</sub><br/><strong>🟡 Soluție temporară</strong><br/><br/>Un serviciu local repornește serviciul de afișare Apple dacă acesta s-a oprit. Cauza este necunoscută. Soluția rămâne pe acest Mac, în afara instalatorului și a celor nouă reparații.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#mp-w1--soluție-de-ocolire-pentru-imaginea-la-pornire">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/mac-pro-5-1-w5100/README.ro.md">Limite</a></sub></td>
+<td width="50%" valign="top"><a name="mp-w1"></a><strong>Imaginea la pornire</strong> <sub>· MP-W1</sub><br/><strong>🟡 Soluție temporară</strong><br/><br/>Un serviciu local repornește serviciul de afișare Apple dacă acesta s-a oprit. Cauza este necunoscută. Soluția rămâne pe acest Mac, în afara instalatorului și a celor nouă reparații.<br/><br/><sub><a href="golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md#mp-w1--soluție-de-ocolire-pentru-imaginea-la-pornire">Explicație și surse</a> · <a href="golden-gate/mac-pro-5-1-w5100/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/mac-pro-5-1-w5100/README.ro.md">Limite</a> · <a href="#user-content-installer-026">Caz distinct pe ASUS · 026</a></sub></td>
 </tr>
 </table>
 
-**Limite** · Find My s-a oprit de două ori la 71 de secunde distanță. Cauza rămâne necunoscută. Urmărim separat [observația de pe MacBook Pro](golden-gate/build-e/s26-source/HISTORY.ro.md#mbp-053) și [cazul P5Q](#user-content-core-060). RadeonSensor este dezactivat. Calculatorul nu are cameră sau microfon. [Pașii instalării](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) și [upgrade-ul](#user-content-installer-016) au probe distincte.
+**Limite** · Find My s-a oprit de două ori la 71 de secunde distanță. Cauza rămâne necunoscută. Urmărim separat [observația de pe MacBook Pro](golden-gate/build-e/s26-source/HISTORY.ro.md#mbp-053) și [cazul P5Q](#user-content-core-060). RadeonSensor este dezactivat. Calculatorul nu are cameră sau microfon. [Pașii instalării](golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md) au fost documentați. [Upgrade-ul acestui Mac](#user-content-installer-027) rămâne de testat.
 
 </details>
 
@@ -474,7 +505,7 @@ Urmărim separat instalarea de pe USB, actualizarea componentelor Golden Gate ș
 
 **Legătura cu instalatorul** · Am păstrat Tahoe pe același disc. Această instalare a folosit o [partiție separată](#user-content-installer-013). Procesorul Penryn are nevoie de [propria variantă HAO](#user-content-installer-010). Rezultatul de pe Mac Pro fără AVX se verifică separat pe P5Q.
 
-[Rezultate](golden-gate/core2/r11-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/core2/r11-source/BUILD.ro.md) · [Teste și limite](golden-gate/core2/r11-source/EVIDENCE.json) · [Testele anterioare și camera](golden-gate/core2/r10-source/STATUS.ro.md) · [Istoricul Core 2](golden-gate/core2/CHRONOLOGY.ro.md) · [Fișe suplimentare](golden-gate/core2/r11-source/R434-ISSUE-CARDS.json) · [ASUS P5Q](#user-content-core)
+[Rezultate](golden-gate/core2/r11-source/STATUS.ro.md) · [Compilare și revenire](golden-gate/core2/r11-source/BUILD.ro.md) · [Teste și limite](golden-gate/core2/r11-source/EVIDENCE.json) · [Testele anterioare și camera](golden-gate/core2/r10-source/STATUS.ro.md) · [Istoricul Core 2](golden-gate/core2/CHRONOLOGY.ro.md) · [Fișe suplimentare](golden-gate/core2/r11-source/R434-ISSUE-CARDS.json) · [ASUS P5Q](#user-content-core) · [Plan de upgrade](#user-content-installer-027)
 
 **Evoluția dezvoltării**
 
@@ -790,7 +821,7 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 </details>
 
 <details>
-<summary>ASUS P8Z77-V · Prima instalare de pe USB · 6 reparații</summary>
+<summary>ASUS P8Z77-V · Instalare de pe USB, 6 reparații pe 27.3 și upgrade la 27.3.1</summary>
 
 <a name="history-p8z77"></a>
 
@@ -798,7 +829,9 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 
 **27–28 decembrie** · Am stabilizat imaginea pe RX 580, am verificat aplicațiile și am deblocat calculatorul cu Apple Watch după trezire. Pe un alt Mac Intel am recompilat două executabile și patru biblioteci. Toate șase corespund fișierelor instalate.
 
-[Rezumat](#user-content-pc-asus) · [Fișa USB 021](#user-content-installer-021) · [Hardware și rezultate](golden-gate/ivy-bridge-rx580/README.ro.md) · [Registru](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Compilare și limite](golden-gate/ivy-bridge-rx580/BUILD.ro.md) · [Galerie](golden-gate/ivy-bridge-rx580/GALLERY.ro.md)
+**31 decembrie – 1 ianuarie · 27.3.1 (26C91)** · [Upgrade-ul de pe USB](#user-content-installer-025) a păstrat volumul Data. Am conectat temporar SSD-ul la Mac Pro pentru [reparația afișării](#user-content-installer-026). Am verificat desktopul pe ASUS, cu aceeași RX 580. În [istoricul Xcode](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-17) se văd o rulare din 27 decembrie și compilarea reușită din 1 ianuarie.
+
+[Rezumat](#user-content-pc-asus) · [Fișa USB 021](#user-content-installer-021) · [Hardware și rezultate](golden-gate/ivy-bridge-rx580/README.ro.md) · [Registru](golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json) · [Compilare și limite](golden-gate/ivy-bridge-rx580/BUILD.ro.md) · [Galerie](golden-gate/ivy-bridge-rx580/GALLERY.ro.md) · [Raportul 27.3.1](golden-gate/ivy-bridge-rx580/UPGRADE.ro.md)
 
 <table>
 <tr>
@@ -807,7 +840,7 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="pc-3"></a><strong>Metal și Vremea pe RX 580</strong> <sub>· PC-3</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>După corecțiile grafice și refacerea cache-ului, imaginea a rămas stabilă la 144 Hz. Au revenit pictogramele și harta vântului din Vremea.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-3">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-pc-4">PC-4</a> · <a href="#user-content-mp-2">MP-2</a> · <a href="#user-content-mp-3">MP-3</a></sub></td>
-<td width="50%" valign="top"><a name="pc-4"></a><strong>Cryptex și montarea discurilor</strong> <sub>· PC-4</sub><br/><strong>🔴 Adaptor retras</strong><br/><br/>Refacerea cache-ului împreună cu PC-3 a oprit căderile grafice. Adaptorul instalat folosește o identitate fixă. Nu îl folosiți. Varianta de pe Mac Pro așteaptă proba pe acest PC.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-4">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-7">MP-7</a> · <a href="#user-content-installer-011">011</a></sub></td>
+<td width="50%" valign="top"><a name="pc-4"></a><strong>Cryptex și montarea discurilor</strong> <sub>· PC-4</sub><br/><strong>🔴 Adaptor retras</strong><br/><br/>Pe 27.3, refacerea cache-ului împreună cu PC-3 a oprit căderile grafice. Adaptorul vechi folosea o identitate fixă. Nu îl folosiți. Pe 27.3.1 am instalat înlocuitorul. Montarea la rece mai trebuie verificată.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-4">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-7">MP-7</a> · <a href="#user-content-installer-011">011</a> · <a href="golden-gate/ivy-bridge-rx580/UPGRADE.ro.md">27.3.1</a></sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a name="pc-5"></a><strong>Mesaje, FaceTime și Xcode</strong> <sub>· PC-5</sub><br/><strong>🟢 Confirmat în test</strong><br/><br/>HAO identifică funcțiile sistemului după rol. Mesaje și FaceTime au rămas conectate. Au funcționat Xcode, instrumentele Swift și MacPorts. Nu am testat apelurile video.<br/><br/><sub><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md#pc-5">Explicație și surse</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="#user-content-mp-8">MP-8</a> · <a href="#user-content-mp-9">MP-9</a></sub></td>
@@ -815,7 +848,7 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 </tr>
 </table>
 
-**Ce putem reproduce** · [Cele șase fișiere recompilate](golden-gate/ivy-bridge-rx580/VERIFICATION.json) confirmă rezultatul compilării. Adaptorul PC-4 rămâne retras. Instalarea fără intervenții, recuperarea și [upgrade-ul](#user-content-installer-016) rămân de verificat pe acest calculator.
+**Ce putem reproduce** · [Cele șase fișiere recompilate](golden-gate/ivy-bridge-rx580/VERIFICATION.json) corespund instalării 27.3. Adaptorul PC-4 rămâne retras. Pentru [27.3.1](golden-gate/ivy-bridge-rx580/UPGRADE.ro.md) publicăm rezultatele. Instalarea și upgrade-ul fără intervenții, precum și revenirea completă după upgrade, rămân de verificat.
 
 </details>
 
@@ -833,10 +866,10 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>ASUS P5Q · R11</strong><br/><a href="golden-gate/core2/r11-source/BUILD.ro.md">Compilare, verificare și revenire</a><br/><a href="golden-gate/core2/r11-source/STATUS.ro.md">Rezultate</a> · <a href="golden-gate/core2/r11-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/core2/r11-source/INTAKE.json">Surse</a><br/><br/><a href="golden-gate/core2/CHRONOLOGY.ro.md">Etapele anterioare</a> · <a href="golden-gate/core2/r10-source/BUNDLES.json">Sursele etapei R10</a> · <a href="golden-gate/core2/evidence/README.ro.md">Prima captură</a></td>
-<td width="50%" valign="top"><strong>ASUS P8Z77-V · 27.3</strong><br/><a href="golden-gate/ivy-bridge-rx580/README.ro.md">Hardware și rezultate</a><br/><a href="golden-gate/ivy-bridge-rx580/BUILD.ro.md">Compilare și verificare</a><br/><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md">Reparații</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json">Registru</a><br/><br/><a href="golden-gate/ivy-bridge-rx580/VERIFICATION.json">Recompilare</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md">Galerie</a><br/><a href="golden-gate/ivy-bridge-rx580/EFI/README.md">Exemplu EFI</a> · <a href="golden-gate/ivy-bridge-rx580/RIGHTS.md">Drepturi</a></td>
+<td width="50%" valign="top"><strong>ASUS P8Z77-V · 27.3 → 27.3.1</strong><br/><a href="golden-gate/ivy-bridge-rx580/UPGRADE.ro.md">Upgrade și reparația pentru afișare</a><br/><a href="golden-gate/ivy-bridge-rx580/README.ro.md">Hardware și rezultate</a><br/><a href="golden-gate/ivy-bridge-rx580/BUILD.ro.md">Compilare și verificare</a><br/><a href="golden-gate/ivy-bridge-rx580/REPAIRS.ro.md">Reparații</a> · <a href="golden-gate/ivy-bridge-rx580/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json">Registru</a><br/><br/><a href="golden-gate/ivy-bridge-rx580/VERIFICATION.json">Recompilare</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md">Galerie</a><br/><a href="golden-gate/ivy-bridge-rx580/EFI/README.md">Exemplu EFI</a> · <a href="golden-gate/ivy-bridge-rx580/RIGHTS.md">Drepturi</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><strong>Instalare, actualizare, upgrade și reparare</strong><br/><a href="golden-gate/installer/CHRONOLOGY.ro.md">Cronologie</a> · <a href="#user-content-history-usb">Fișe 001–024</a><br/><a href="golden-gate/ivy-bridge-rx580/README.ro.md">ASUS P8Z77-V</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Mac Pro 5,1</a><br/><br/><a href="golden-gate/installer/e3-source/BUILD.ro.md">Ghid de compilare E3</a><br/><a href="golden-gate/installer/e3-source/STATUS.ro.md">Testul virtual E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/hardware-profiles/index/README.ro.md">Catalog hardware</a><br/><br/><a href="golden-gate/installer/e2-source/STATUS.ro.md">Testul virtual E2</a> · <a href="golden-gate/installer/r4.1-source/BUILD.ro.md">Surse R4.1</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.ro.md">Testul anterior</a><br/><a href="golden-gate/installer/README.ro.md">Cum funcționează instalatorul</a></td>
+<td width="50%" valign="top"><strong>Instalare, actualizare, upgrade și reparare</strong><br/><a href="golden-gate/ivy-bridge-rx580/UPGRADE.ro.md">USB · 27.3 → 27.3.1</a> · <a href="golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-12">Fotografii</a><br/><a href="golden-gate/installer/CHRONOLOGY.ro.md">Cronologie</a> · <a href="#user-content-history-usb">Fișe 001–028</a><br/><a href="golden-gate/ivy-bridge-rx580/README.ro.md">ASUS P8Z77-V</a> · <a href="golden-gate/mac-pro-5-1-w5100/INSTALL.ro.md">Mac Pro 5,1</a><br/><br/><a href="golden-gate/installer/e3-source/BUILD.ro.md">Ghid de compilare E3</a><br/><a href="golden-gate/installer/e3-source/STATUS.ro.md">Testul virtual E3</a> · <a href="golden-gate/installer/e3-source/EVIDENCE.json">Dovezi</a> · <a href="golden-gate/hardware-profiles/index/README.ro.md">Catalog hardware</a><br/><br/><a href="golden-gate/installer/e2-source/STATUS.ro.md">Testul virtual E2</a> · <a href="golden-gate/installer/r4.1-source/BUILD.ro.md">Surse R4.1</a> · <a href="golden-gate/installer/r4.1-d-vm/STATUS.ro.md">Testul anterior</a><br/><a href="golden-gate/installer/README.ro.md">Cum funcționează instalatorul</a></td>
 <td width="50%" valign="top"><strong>Ce mai lipsește</strong><br/><a href="golden-gate/source-closure/ACTIVE-BASELINES.ro.md">Versiunile testate</a><br/><a href="golden-gate/source-closure/SOURCE-CLOSURE.json">Surse și verificări restante</a><br/><br/><a href="golden-gate/governance/ARCHITECTURE.ro.md">Strategia proiectului</a><br/><a href="golden-gate/TECHNICAL-INDEX.ro.md">Index tehnic</a> · <a href="golden-gate/hardware-profiles/CATALOG.json">Profiluri</a></td>
 </tr>
 </table>
@@ -845,7 +878,7 @@ Mai urmărim [Găsire](#user-content-core-060), [Bluetooth](#user-content-core-0
 
 **Galerii și istoric**
 
-[MacBook Pro · 11 capturi din noiembrie](golden-gate/GALLERY.ro.md) · [Mac Pro · 5 capturi](golden-gate/images/macpro51/README.ro.md) · [ASUS P5Q · primul desktop](golden-gate/core2/evidence/README.ro.md) · [ASUS P8Z77-V · 6 fotografii și 5 capturi](golden-gate/ivy-bridge-rx580/GALLERY.ro.md)
+[MacBook Pro · 11 capturi din noiembrie](golden-gate/GALLERY.ro.md) · [Mac Pro · 5 capturi](golden-gate/images/macpro51/README.ro.md) · [ASUS P5Q · primul desktop](golden-gate/core2/evidence/README.ro.md) · [ASUS P8Z77-V · 10 fotografii și 9 capturi](golden-gate/ivy-bridge-rx580/GALLERY.ro.md) · [Direct la upgrade](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-12) · [Desktop 27.3.1](golden-gate/ivy-bridge-rx580/GALLERY.ro.md#asus-16)
 
 [Evoluția proiectului](golden-gate/PROJECT-JOURNEY.ro.md) · [Cronologia instalatorului](golden-gate/installer/CHRONOLOGY.ro.md) · [Înapoi la fișe](#user-content-history)
 
