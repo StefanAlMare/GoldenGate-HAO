@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "publication_id": "GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1",
+  "stage": "Independent review of the technical publication",
+  "date": "2027-01-01",
+  "timezone": "Europe/Bucharest",
+  "repository": "StefanAlMare/GoldenGate-HAO",
+  "branch": "golden-gate/mbp91-stage-1",
+  "publisher": "CHIEF_ARCHITECT",
+  "designated_sender": "CHIEF_ARCHITECT",
+  "work_used": true,
+  "work_scope": "Independent documentation and evidence review. No system or device changes.",
+  "policy": "GG-PUB-1.0",
+  "contract": [
+    "GG-ARCH-2.3",
+    "GG-ARCH-COMUN-3.0-R2",
+    "GG-PUB-1.0"
+  ],
+  "technical_publication": {
+    "base_commit": "8c43a39a714a28ca83acb246a8be32490312be96",
+    "candidate_commit": "96661b06391b7d5f76eb78ac0b87ebdac2868210",
+    "candidate_tree": "73c95254fa34dbf0c2b525be354ee91c22625d22",
+    "accounting_commit": "2e4dd2f97e8286abe55d50231b62faabc9c15e27",
+    "accounting_tree": "c0b5b92e9e7a3d9fbad9e7a2005528b65c76daa7",
+    "technical_paths": 27,
+    "accounting_paths": 2
+  },
+  "inputs": [
+    {
+      "source": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1.json",
+      "commit": "2e4dd2f97e8286abe55d50231b62faabc9c15e27",
+      "sha256": "a933504d96b43b8a94fc806cc3aa787e91471edcd53645f2d317afc845d22f52"
+    },
+    {
+      "source": "Owner-supplied test record and selected photographic evidence, inspected at source.",
+      "scope": "Report of an assisted upgrade and a separate display repair on one computer. Raw evidence remains private."
+    }
+  ],
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PASS_PUBLICATION_SCOPE_ONLY",
+    "verified_commit": "96661b06391b7d5f76eb78ac0b87ebdac2868210",
+    "scope": [
+      "Verified the commit chain, all 27 technical paths, recorded Git objects, byte counts and SHA-256 digests. Both accounting paths match the expected scope. The previous publication ledger entries are intact.",
+      "Reviewed both reports and related changes in nine document pairs. Checked the newly linked destinations. No changes to the protected artwork, application code or historical evidence.",
+      "The ASUS P8Z77-V completed an assisted 26C62 to 26C91 upgrade with its APFS Data volume retained. The screen stayed black at first boot. The owner confirmed a working display after a separate repair, an Xcode build, the camera, Weather and MacPorts.",
+      "Separate the installed replacement mount adapter from its pending cold-start check. Earlier checks of the six repairs apply to 26C62."
+    ],
+    "findings": [
+      "The installer and display repair remain private. The public sources do not reproduce the upgraded system.",
+      "Native Software Update, unattended operation and full recovery after an upgrade remain outside the reported result. No qualification is transferred to other computers."
+    ],
+    "source_closure": "PARTIAL",
+    "hardware_tests_repeated": false
+  },
+  "references": [
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/96661b06391b7d5f76eb78ac0b87ebdac2868210/golden-gate/ivy-bridge-rx580/UPGRADE.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/96661b06391b7d5f76eb78ac0b87ebdac2868210/golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/96661b06391b7d5f76eb78ac0b87ebdac2868210/golden-gate/installer/README.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/96661b06391b7d5f76eb78ac0b87ebdac2868210/golden-gate/installer/README.ro.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/96661b06391b7d5f76eb78ac0b87ebdac2868210/golden-gate/installer/CHRONOLOGY.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/96661b06391b7d5f76eb78ac0b87ebdac2868210/golden-gate/installer/CHRONOLOGY.ro.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/96661b06391b7d5f76eb78ac0b87ebdac2868210/golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json"
+  ],
+  "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+  "visual_publication": {
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "PENDING",
+    "scope": "Pair the upgrade photographs with a working desktop on the upgraded ASUS before publishing the bilingual homepage and gallery."
+  },
+  "incremental_retention": {
+    "active": "Bilingual upgrade report and related documentation at the technical commit. Verify against the recorded file identities.",
+    "archive": "The previous documentation remains in Git history at the base commit.",
+    "hold": "No retention changes. Original records and recovery materials remain on hold.",
+    "delete_candidates": []
+  }
+}

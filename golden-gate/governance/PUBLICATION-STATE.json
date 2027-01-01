@@ -1019,19 +1019,26 @@
         "golden-gate/installer/README.ro.md",
         "golden-gate/installer/CHRONOLOGY.md",
         "golden-gate/installer/CHRONOLOGY.ro.md",
-        "golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json"
+        "golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
+        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-REVIEW.json"
       ],
       "independent_audit": {
         "reviewer": "CHIEF_ARCHITECT",
-        "status": "PENDING",
-        "verified_commit": null,
-        "scope": [],
-        "findings": [],
-        "approval_reference": null
+        "status": "PASS_PUBLICATION_SCOPE_ONLY",
+        "verified_commit": "96661b06391b7d5f76eb78ac0b87ebdac2868210",
+        "scope": [
+          "Bilingual report, documentary scope, links and artifact identities. No new deployment or hardware qualification."
+        ],
+        "findings": [
+          "The installer and display repair remain private. The public sources do not reproduce the upgraded system.",
+          "Native Software Update, unattended operation and full recovery after an upgrade remain outside the reported result. No qualification is transferred to other computers."
+        ],
+        "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-REVIEW.json"
       },
       "visual_publication": {
         "publisher": "CHIEF_ARCHITECT",
-        "status": "PENDING"
+        "status": "PENDING",
+        "scope": "Pair the upgrade photographs with a working desktop on the upgraded ASUS before publishing the bilingual homepage and gallery."
       },
       "incremental_retention": {
         "active": "Bilingual upgrade report and related documentation at the technical commit. Verify against the recorded file identities.",
