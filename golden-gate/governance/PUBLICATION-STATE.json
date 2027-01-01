@@ -1001,6 +1001,45 @@
         "hold": "Original evidence and recovery materials unchanged.",
         "delete_candidates": []
       }
+    },
+    {
+      "id": "GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1",
+      "base_commit": "8c43a39a714a28ca83acb246a8be32490312be96",
+      "base_tree": "111a1dea56c3731fcd09270153a3f15c00aa0f06",
+      "publisher": "CURRENT_GOLDEN",
+      "designated_sender": "CHIEF_ARCHITECT",
+      "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+      "candidate_commit": "96661b06391b7d5f76eb78ac0b87ebdac2868210",
+      "candidate_tree": "73c95254fa34dbf0c2b525be354ee91c22625d22",
+      "references": [
+        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1.json",
+        "golden-gate/ivy-bridge-rx580/UPGRADE.md",
+        "golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
+        "golden-gate/installer/README.md",
+        "golden-gate/installer/README.ro.md",
+        "golden-gate/installer/CHRONOLOGY.md",
+        "golden-gate/installer/CHRONOLOGY.ro.md",
+        "golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json"
+      ],
+      "independent_audit": {
+        "reviewer": "CHIEF_ARCHITECT",
+        "status": "PENDING",
+        "verified_commit": null,
+        "scope": [],
+        "findings": [],
+        "approval_reference": null
+      },
+      "visual_publication": {
+        "publisher": "CHIEF_ARCHITECT",
+        "status": "PENDING"
+      },
+      "incremental_retention": {
+        "active": "Bilingual upgrade report and related documentation at the technical commit. Verify against the recorded file identities.",
+        "archive": "The previous documentation remains in Git history at the base commit.",
+        "hold": "No retention changes. Original records and recovery materials remain on hold.",
+        "delete_candidates": []
+      },
+      "source_closure": "PARTIAL"
     }
   ],
   "note": "Use one state and append/update entries by ID. Store sanitized receipts by link; no private paths or raw logs.",
