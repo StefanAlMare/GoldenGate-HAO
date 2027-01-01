@@ -1008,7 +1008,7 @@
       "base_tree": "111a1dea56c3731fcd09270153a3f15c00aa0f06",
       "publisher": "CURRENT_GOLDEN",
       "designated_sender": "CHIEF_ARCHITECT",
-      "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+      "status": "CLOSED_BY_CHIEF_ARCHITECT",
       "candidate_commit": "96661b06391b7d5f76eb78ac0b87ebdac2868210",
       "candidate_tree": "73c95254fa34dbf0c2b525be354ee91c22625d22",
       "references": [
@@ -1020,7 +1020,9 @@
         "golden-gate/installer/CHRONOLOGY.md",
         "golden-gate/installer/CHRONOLOGY.ro.md",
         "golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
-        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-REVIEW.json"
+        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-REVIEW.json",
+        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-SUPPLEMENT.json",
+        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-AUDIT.json"
       ],
       "independent_audit": {
         "reviewer": "CHIEF_ARCHITECT",
@@ -1033,15 +1035,21 @@
           "The installer and display repair remain private. The public sources do not reproduce the upgraded system.",
           "Native Software Update, unattended operation and full recovery after an upgrade remain outside the reported result. No qualification is transferred to other computers."
         ],
-        "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-REVIEW.json"
+        "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-REVIEW.json",
+        "verified_supplement_commit": "a9217c3634f4b0d57154551621bfe088801ef120",
+        "verified_visual_commit": "ff2f17efc66662baa86e863d17680c5e9c2d1100",
+        "visual_receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-AUDIT.json"
       },
       "visual_publication": {
         "publisher": "CHIEF_ARCHITECT",
-        "status": "PENDING",
-        "scope": "Pair the upgrade photographs with a working desktop on the upgraded ASUS before publishing the bilingual homepage and gallery."
+        "status": "OWNER_APPROVED_EN_RO_PUBLISHED_VERIFIED",
+        "commit": "ff2f17efc66662baa86e863d17680c5e9c2d1100",
+        "tree": "8297f3a27ada7a933ca72df850bf985623329a4a",
+        "readback": "14/14",
+        "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-AUDIT.json"
       },
       "incremental_retention": {
-        "active": "Bilingual upgrade report and related documentation at the technical commit. Verify against the recorded file identities.",
+        "active": "Technical reports, bilingual homepages, galleries and approved public images. The receipts identify each revision.",
         "archive": "The previous documentation remains in Git history at the base commit.",
         "hold": "No retention changes. Original records and recovery materials remain on hold.",
         "delete_candidates": []
