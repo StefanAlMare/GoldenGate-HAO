@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "publication_id": "GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101",
+  "stage": "Independent review of the ASUS 27.3.1 technical results and bilingual homepage publication",
+  "date": "2027-01-01",
+  "timezone": "Europe/Bucharest",
+  "repository": "StefanAlMare/GoldenGate-HAO",
+  "branch": "golden-gate/mbp91-stage-1",
+  "publisher": "CHIEF_ARCHITECT",
+  "designated_sender": "CHIEF_ARCHITECT",
+  "work_used": true,
+  "work_scope": "Review of the public repair exports, targeted builds on an Intel Mac, technical receipt and bilingual documentation. No installation or hardware changes.",
+  "policy": "GG-PUB-1.0",
+  "contract": [
+    "GG-ARCH-2.3",
+    "GG-ARCH-COMUN-3.0-R2",
+    "GG-PUB-1.0"
+  ],
+  "technical_publication": {
+    "base_commit": "28fecc6c61f335ef361c359247eade0ab1ded1e8",
+    "candidate_commit": "5ab4bbe5e886cbfb0c150d9237929986fa8f44d3",
+    "candidate_tree": "3afad8abe5390a3697e0d4ad51e38bab1e237805",
+    "accounting_commit": "79cfb15b1f6fce77a73d4848892abdbfbb0505c5",
+    "accounting_tree": "d4faf5a901feed26a8bef5c9903521ed79da7783",
+    "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101.json",
+    "receipt_sha256": "2c659ed454ff3060f86ea2adffe150b98d23bb6aff8684d4a1a7a48578504383",
+    "technical_paths_checked": 40,
+    "added": 4,
+    "modified": 36,
+    "deleted": 0,
+    "patches_matched_to_export": 3,
+    "independent_builds": "2/2 source trees and 6/6 library SHA-256 values match",
+    "evidence": "golden-gate/ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+    "gate": "PASS: 42 changed paths; 0 authorized visual paths; immutable heroes intact"
+  },
+  "inputs": [
+    {
+      "source": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101.json",
+      "commit": "79cfb15b1f6fce77a73d4848892abdbfbb0505c5",
+      "sha256": "2c659ed454ff3060f86ea2adffe150b98d23bb6aff8684d4a1a7a48578504383"
+    }
+  ],
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PASS_PUBLICATION_SCOPE_ONLY",
+    "verified_commit": "5ab4bbe5e886cbfb0c150d9237929986fa8f44d3",
+    "verified_visual_commit": "6a1524352b543037cf7b3cfbabc21f42e6d066ac",
+    "scope": [
+      "Reviewed the technical changes and accounting commit against the published receipt and the three ASUS repair patches. Verified the two reconstructed source trees and compared six library builds with their recorded hashes.",
+      "Reviewed both homepages against the approved text and checked the links to the technical results. No new deployment or device tests."
+    ],
+    "findings": [
+      "Work is closed for this ASUS on 27.3.1 (26C91). The ten repairs span two releases. The OpenCore theme resource is counted separately.",
+      "PC-8 reduces protection across the system. The complete upgrade rollback, cold-start mounting and AirDrop reception remain unverified.",
+      "The library checks do not reproduce the entire operating system or installer. The installer and upgrader remain private."
+    ],
+    "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101-AUDIT.json"
+  },
+  "references": [
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/79cfb15b1f6fce77a73d4848892abdbfbb0505c5/golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101.json",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6a1524352b543037cf7b3cfbabc21f42e6d066ac/README.md#pc-asus",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/6a1524352b543037cf7b3cfbabc21f42e6d066ac/README.ro.md#pc-asus"
+  ],
+  "status": "CLOSED_BY_CHIEF_ARCHITECT",
+  "visual_publication": {
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "OWNER_APPROVED_EN_RO_PUBLISHED_VERIFIED",
+    "commit": "6a1524352b543037cf7b3cfbabc21f42e6d066ac",
+    "tree": "49c904bcf3a013f4219b54276f503bd33a1c0b1b",
+    "readback": "2/2",
+    "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101-AUDIT.json"
+  },
+  "incremental_retention": {
+    "active": "Source patches, guides, checks and records identified by the technical commit and manifest.",
+    "archive": "The 27.3 series and its verification remain in place. Earlier documentation and receipts remain in Git.",
+    "hold": "No retention changes. Original records and recovery materials remain on hold.",
+    "delete_candidates": []
+  },
+  "base_commit": "79cfb15b1f6fce77a73d4848892abdbfbb0505c5",
+  "base_tree": "d4faf5a901feed26a8bef5c9903521ed79da7783",
+  "candidate_commit": "6a1524352b543037cf7b3cfbabc21f42e6d066ac",
+  "candidate_tree": "49c904bcf3a013f4219b54276f503bd33a1c0b1b",
+  "result_default_head": "6a1524352b543037cf7b3cfbabc21f42e6d066ac",
+  "approval": "The owner approved both language versions on 1 January 2027, including the final ASUS status, limitations, PC-7 through PC-10, USB records 029 and 030 and cross-references. The artwork, warnings and earlier anchors are preserved.",
+  "changed_paths": [
+    "README.md",
+    "README.ro.md"
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "git_blob": "22d39dac65515784d7e2e37c63b9c732825c3beb",
+      "sha256": "f62a73825d872a3d33b94496a257c969c298215602a777fd52a116e5e6117374",
+      "bytes": 149558,
+      "mode": "100644",
+      "before_git_blob": "a4482518525f5e4a2a1a1c87c189ed215e238f32"
+    },
+    {
+      "path": "README.ro.md",
+      "git_blob": "7f9363cbb43fb6800c7f8f624652fde82e478bf5",
+      "sha256": "5ba7ee9e7ad815bd234b0934ab44c188e81a6c01ae0df1de04fafe76075d1b06",
+      "bytes": 156628,
+      "mode": "100644",
+      "before_git_blob": "31b1fb24d97dd82c1d242a46e136f82eaf821da6"
+    }
+  ],
+  "hero_blobs": {
+    "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+    "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+  },
+  "visual_gate_result": "PASS before and after the homepage update. The grant covers only README.md and README.ro.md.",
+  "bilingual_parity": {
+    "README.md": {
+      "original_anchors": 234,
+      "anchors": 241,
+      "links": 903,
+      "added_references": 23,
+      "local_fragments": 264
+    },
+    "README.ro.md": {
+      "original_anchors": 234,
+      "anchors": 241,
+      "links": 903,
+      "added_references": 23,
+      "local_fragments": 264
+    }
+  },
+  "verification_scope": "Read both homepages back from GitHub and verified their bytes and blob identities. Checked local destinations, new technical anchors and the continuity of all earlier homepage anchors.",
+  "rendered_review": [
+    "Both GitHub pages rendered the upgrade desktop, the installation photographs, the ASUS banner, the three ASUS thumbnails and the 4K result. Image resources loaded in both languages and article width stayed within the page.",
+    "The links from the Romanian and English summaries opened the new PC-7 to PC-10 rows. Both columns fit and the PC-8 warning was visible. The Romanian cross-link from the ASUS history opened USB records 029 and 030."
+  ],
+  "source_closure": "PARTIAL"
+}

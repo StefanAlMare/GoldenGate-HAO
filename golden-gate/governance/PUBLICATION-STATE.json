@@ -1062,7 +1062,7 @@
       "base_tree": "bed3f5eb5a609195237969d8ce6f7741abb0ec8d",
       "publisher": "CURRENT_GOLDEN",
       "designated_sender": "CHIEF_ARCHITECT",
-      "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+      "status": "CLOSED_BY_CHIEF_ARCHITECT",
       "candidate_commit": "5ab4bbe5e886cbfb0c150d9237929986fa8f44d3",
       "candidate_tree": "3afad8abe5390a3697e0d4ad51e38bab1e237805",
       "references": [
@@ -1083,19 +1083,32 @@
         "golden-gate/ivy-bridge-rx580/EFI/README.md",
         "golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
         "golden-gate/installer/CHRONOLOGY.md",
-        "golden-gate/installer/CHRONOLOGY.ro.md"
+        "golden-gate/installer/CHRONOLOGY.ro.md",
+        "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101-AUDIT.json"
       ],
       "independent_audit": {
         "reviewer": "CHIEF_ARCHITECT",
-        "status": "PENDING",
-        "verified_commit": null,
-        "scope": [],
-        "findings": [],
-        "approval_reference": null
+        "status": "PASS_PUBLICATION_SCOPE_ONLY",
+        "verified_commit": "5ab4bbe5e886cbfb0c150d9237929986fa8f44d3",
+        "verified_visual_commit": "6a1524352b543037cf7b3cfbabc21f42e6d066ac",
+        "scope": [
+          "Reviewed the technical changes and accounting commit against the published receipt and the three ASUS repair patches. Verified the two reconstructed source trees and compared six library builds with their recorded hashes.",
+          "Reviewed both homepages against the approved text and checked the links to the technical results. No new deployment or device tests."
+        ],
+        "findings": [
+          "Work is closed for this ASUS on 27.3.1 (26C91). The ten repairs span two releases. The OpenCore theme resource is counted separately.",
+          "PC-8 reduces protection across the system. The complete upgrade rollback, cold-start mounting and AirDrop reception remain unverified.",
+          "The library checks do not reproduce the entire operating system or installer. The installer and upgrader remain private."
+        ],
+        "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101-AUDIT.json"
       },
       "visual_publication": {
         "publisher": "CHIEF_ARCHITECT",
-        "status": "PENDING"
+        "status": "OWNER_APPROVED_EN_RO_PUBLISHED_VERIFIED",
+        "commit": "6a1524352b543037cf7b3cfbabc21f42e6d066ac",
+        "tree": "49c904bcf3a013f4219b54276f503bd33a1c0b1b",
+        "readback": "2/2",
+        "receipt": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101-AUDIT.json"
       },
       "incremental_retention": {
         "active": "Source patches, guides, checks and records identified by the technical commit and manifest.",
