@@ -11,7 +11,14 @@
 
 ## What the owner confirmed on 27.3.1
 
-The display worked, Xcode completed a build, and the camera, Weather and MacPorts worked. The camera model is unknown. A FaceTime video call still needs a separate test.
+The owner’s screenshots from 1 January 2027 show the ASUS running 27.3.1 (26C91) after the display repair.
+
+- **Hardware and display.** The system reports a Core i7-3770K, 16 GB of DDR3 memory, a Radeon RX 580 with 8 GB, Metal 2 and a display running at 1920 × 1080 at 144 Hz. OpenCore presents this PC to macOS as an iMac Pro.
+- **Xcode.** The same build history shows a run on 27 December 2026 and a successful build on 1 January 2027 at 16:06. The latter took 17.5 seconds and Xcode reported no issues.
+- **Camera and Weather.** Photo Booth shows a camera image alongside the Weather app. The camera model is unknown. A FaceTime video call still needs a separate test.
+- **AirDrop.** The ASUS displayed “Trimis” (“Sent”) for one outgoing transfer. Receiving files on this PC still needs testing.
+
+The owner also confirmed that MacPorts worked.
 
 The replacement disk mounting adapter is installed. We still need to check whether disks mount automatically after a cold start.
 

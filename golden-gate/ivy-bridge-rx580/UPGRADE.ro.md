@@ -11,7 +11,14 @@
 
 ## Ce a confirmat proprietarul pe 27.3.1
 
-Imaginea a revenit, Xcode a terminat o compilare, iar camera, Vremea și MacPorts au funcționat. Modelul camerei este necunoscut. Un apel video prin FaceTime necesită o probă separată.
+Capturile proprietarului din 1 ianuarie 2027 arată sistemul ASUS cu 27.3.1 (26C91) după ce a revenit imaginea.
+
+- **Componente și afișare.** Sistemul raportează un procesor Core i7-3770K, 16 GB de memorie DDR3, o placă Radeon RX 580 cu 8 GB, Metal 2 și o rezoluție de 1920 × 1080 la 144 Hz. OpenCore prezintă acest PC în macOS drept iMac Pro.
+- **Xcode.** În același istoric apar o rulare din 27 decembrie 2026 și o compilare reușită pe 1 ianuarie 2027 la 16:06. Aceasta a durat 17,5 secunde, iar Xcode nu a semnalat probleme.
+- **Cameră și Vremea.** Photo Booth afișează imaginea camerei alături de aplicația Vremea. Modelul camerei este necunoscut. Un apel video prin FaceTime necesită o probă separată.
+- **AirDrop.** Pe ASUS a apărut mesajul „Trimis” pentru un singur transfer de pe acest calculator. Primirea fișierelor pe ASUS mai trebuie testată.
+
+Proprietarul a confirmat și funcționarea MacPorts.
 
 Noul adaptor pentru montarea discurilor este instalat. Mai avem de verificat dacă discurile se montează automat la pornirea la rece.
 
