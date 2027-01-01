@@ -1,0 +1,609 @@
+{
+  "schema": 1,
+  "publication_id": "GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101",
+  "inputs": [
+    {
+      "source": "Approved public repair materials and owner observations routed by the Chief Architect. The source intake covered 30 public paths, including seven unchanged files reused from Git. The three new repair patches retain their exact source bytes."
+    },
+    {
+      "source": "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-AUDIT.json",
+      "commit": "28fecc6c61f335ef361c359247eade0ab1ded1e8",
+      "sha256": "4f5ff7922a0cee4fe0a27c375e39255fa1882052dc8f6c72f2817a653d375bab"
+    },
+    {
+      "source": "golden-gate/ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+      "commit": "5ab4bbe5e886cbfb0c150d9237929986fa8f44d3",
+      "sha256": "1cdcb06a78385b362b8257f02e2223eb1a85e188c13b91c7268ff24f1a49125d",
+      "scope": "Linux source tests and an independent Intel Mac rebuild. No physical deployment in the rebuild."
+    }
+  ],
+  "designated_sender": "CHIEF_ARCHITECT",
+  "publisher": "CURRENT_GOLDEN",
+  "work_used": true,
+  "work_scope": "Public source review, targeted Intel Mac compilation by the Chief Architect, technical integration, bilingual documentation, inventory and publication checks. No target device operations.",
+  "work_budget_stop_checkpoint": "Technical publication and accounting on the default branch. Editorial work and independent audit remain with the Chief Architect.",
+  "base_commit": "28fecc6c61f335ef361c359247eade0ab1ded1e8",
+  "candidate_commit": "5ab4bbe5e886cbfb0c150d9237929986fa8f44d3",
+  "candidate_tree": "3afad8abe5390a3697e0d4ad51e38bab1e237805",
+  "result_default_head": "5ab4bbe5e886cbfb0c150d9237929986fa8f44d3",
+  "changed_paths": [
+    "golden-gate/BUILD-GUIDE.md",
+    "golden-gate/BUILD-GUIDE.ro.md",
+    "golden-gate/PROJECT-JOURNEY.md",
+    "golden-gate/PROJECT-JOURNEY.ro.md",
+    "golden-gate/TECHNICAL-INDEX.md",
+    "golden-gate/TECHNICAL-INDEX.ro.md",
+    "golden-gate/governance/ISSUES.json",
+    "golden-gate/hardware-profiles/CATALOG.json",
+    "golden-gate/hardware-profiles/README.md",
+    "golden-gate/hardware-profiles/README.ro.md",
+    "golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
+    "golden-gate/hardware-profiles/index/index.json",
+    "golden-gate/installer/CHRONOLOGY.md",
+    "golden-gate/installer/CHRONOLOGY.ro.md",
+    "golden-gate/installer/README.md",
+    "golden-gate/installer/README.ro.md",
+    "golden-gate/ivy-bridge-rx580/BUILD.md",
+    "golden-gate/ivy-bridge-rx580/BUILD.ro.md",
+    "golden-gate/ivy-bridge-rx580/EFI/README.md",
+    "golden-gate/ivy-bridge-rx580/EFI/config-example.plist",
+    "golden-gate/ivy-bridge-rx580/EVIDENCE.json",
+    "golden-gate/ivy-bridge-rx580/README.md",
+    "golden-gate/ivy-bridge-rx580/README.ro.md",
+    "golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json",
+    "golden-gate/ivy-bridge-rx580/REPAIRS.md",
+    "golden-gate/ivy-bridge-rx580/REPAIRS.ro.md",
+    "golden-gate/ivy-bridge-rx580/RIGHTS.md",
+    "golden-gate/ivy-bridge-rx580/SHA256SUMS",
+    "golden-gate/ivy-bridge-rx580/UPGRADE.md",
+    "golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
+    "golden-gate/ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+    "golden-gate/ivy-bridge-rx580/sources/27.3.1/02-metal-framebuffer.patch",
+    "golden-gate/ivy-bridge-rx580/sources/27.3.1/03-cryptex-cachefix-shims.patch",
+    "golden-gate/ivy-bridge-rx580/sources/27.3.1/04-hao-runtime.patch",
+    "golden-gate/mac-pro-5-1-w5100/REPAIRS.md",
+    "golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md",
+    "golden-gate/mac-pro-5-1-w5100/SHA256SUMS",
+    "golden-gate/patch-registry/PATCHES.json",
+    "golden-gate/source-closure/ACTIVE-BASELINES.json",
+    "golden-gate/source-closure/SOURCE-CLOSURE.json"
+  ],
+  "source_build_evidence": [
+    "golden-gate/ivy-bridge-rx580/README.md",
+    "golden-gate/ivy-bridge-rx580/README.ro.md",
+    "golden-gate/ivy-bridge-rx580/REPAIRS.md",
+    "golden-gate/ivy-bridge-rx580/REPAIRS.ro.md",
+    "golden-gate/ivy-bridge-rx580/UPGRADE.md",
+    "golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
+    "golden-gate/ivy-bridge-rx580/BUILD.md",
+    "golden-gate/ivy-bridge-rx580/BUILD.ro.md",
+    "golden-gate/ivy-bridge-rx580/EVIDENCE.json",
+    "golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json",
+    "golden-gate/ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+    "golden-gate/ivy-bridge-rx580/SHA256SUMS",
+    "golden-gate/ivy-bridge-rx580/RIGHTS.md",
+    "golden-gate/ivy-bridge-rx580/EFI/README.md",
+    "golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
+    "golden-gate/installer/CHRONOLOGY.md",
+    "golden-gate/installer/CHRONOLOGY.ro.md"
+  ],
+  "artifacts": [
+    {
+      "path": "golden-gate/BUILD-GUIDE.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "f7ac631dfa73562d5114cff1041a4ae13616c799",
+      "git_blob": "c2c81f9e12ff33678a622dd94aefa833dd795432",
+      "bytes": 6475,
+      "sha256": "bf1566dbf4a6d13e0ee1816a3f895603c9205e9da415e485515cd8ccfe3cf8bf",
+      "delta": 579
+    },
+    {
+      "path": "golden-gate/BUILD-GUIDE.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "39023489628a2645c3b449ff666c257e6d2bfdb7",
+      "git_blob": "6f310bf19c24222fdf4986c90af81e20816de8f4",
+      "bytes": 7100,
+      "sha256": "69ca30211748d69d056a74a26f6aa69decf69791aaa9b5cb765e33ada2f6812a",
+      "delta": 659
+    },
+    {
+      "path": "golden-gate/PROJECT-JOURNEY.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "cab47764d740236f75c6c2cedcfb42fe4efd495e",
+      "git_blob": "a3469a67d534769201c663afb787bc98c34fa670",
+      "bytes": 17282,
+      "sha256": "4ae25c0df35835eeb16a9fc134d1de4a0e1873bb2f5708c9a01bf37423d4602b",
+      "delta": 398
+    },
+    {
+      "path": "golden-gate/PROJECT-JOURNEY.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "088b0f28e74778562ab7f127babafb05c0c27513",
+      "git_blob": "4d2f16ac44b4f7ef94b62db7cc89f742163e3333",
+      "bytes": 18303,
+      "sha256": "0873e23a7f21069f708520fef0aa9b27ea3fb03ac83ff748588ca3216140469f",
+      "delta": 410
+    },
+    {
+      "path": "golden-gate/TECHNICAL-INDEX.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "934421d5f6f3f638806e5c9335feec4a2cf6f9d1",
+      "git_blob": "fe235486ca1346dd3fb9a3291e5c24c136ff9223",
+      "bytes": 10878,
+      "sha256": "f8b26b035673625e6498e41b47c7d482ccc68b0a28901c8fdd549e91c78934cd",
+      "delta": 496
+    },
+    {
+      "path": "golden-gate/TECHNICAL-INDEX.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "9dee23b22a5b83c31a4acfa087a0a6a18aff9c64",
+      "git_blob": "d5dcbfb86485ca2d0f6adebfc6bc81d70160508d",
+      "bytes": 11562,
+      "sha256": "062fd04686fd4fbdf10aa1d90d1e21e826990a601ba37e99351b4137d8ab7ec5",
+      "delta": 514
+    },
+    {
+      "path": "golden-gate/governance/ISSUES.json",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "2308881cbd5097e5ae6b2bd4c0ae92257c889f85",
+      "git_blob": "70f91a9f698b71fbe13f27996d67979a4b30ff59",
+      "bytes": 107574,
+      "sha256": "b3fde4e33d46f833860ad57fe6a7dab565b7885a0b13b62d2a00064e7c5c38ce",
+      "delta": 2517
+    },
+    {
+      "path": "golden-gate/hardware-profiles/CATALOG.json",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "67c03a7652c3d9d1883514195314a9f2a672e9e0",
+      "git_blob": "90e61c20b3767b2795dad4dbdd6b0366f5978f74",
+      "bytes": 54410,
+      "sha256": "be3892bebd74f50905973484f0b34cb3555c3a06060a78c6cf0b0b00b3853e07",
+      "delta": 809
+    },
+    {
+      "path": "golden-gate/hardware-profiles/README.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "1202f90230263901a8ca4dbf93dc65bb6c83cb69",
+      "git_blob": "5afb12c91106488b2fb6ef0db9a8f99a94915784",
+      "bytes": 15553,
+      "sha256": "b4c3f826863edd1012dde322cc98d733f0692bfa4768c94a7d898510f6274a54",
+      "delta": 254
+    },
+    {
+      "path": "golden-gate/hardware-profiles/README.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "d0754c56f45be1aa5cd7bcda075ec7716a8d713d",
+      "git_blob": "557b58ab40140349158252be9c08cf675127b986",
+      "bytes": 15934,
+      "sha256": "80040f15042415bab312bfd43008a96a37813df04f116d881b8be0cf04db4ba2",
+      "delta": 276
+    },
+    {
+      "path": "golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "2233fd82532b04cbeeb540e0c4dc3646f700f6a9",
+      "git_blob": "1aec4fcda560641318da69e89524bf6285602ec8",
+      "bytes": 4746,
+      "sha256": "a9b55c2cf6663a3ffd477cf0ffe94c603c09690fb26bb0938186b728a9e8c010",
+      "delta": 805
+    },
+    {
+      "path": "golden-gate/hardware-profiles/index/index.json",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "2370dbb7921c5a3bff871370e2497eef7dc4955d",
+      "git_blob": "b8e6c3cbafadc37045e16cb09e17d9580ea7978b",
+      "bytes": 4644,
+      "sha256": "d3ae66b3524b0ce8216b6593f279f257a15cf9939e014a7c0fd207454ae2e8a3",
+      "delta": 0
+    },
+    {
+      "path": "golden-gate/installer/CHRONOLOGY.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "1912d38da588c8a7ded05cfef6922878912f5ca2",
+      "git_blob": "c771fa092f30fcc123d2c5ccc92d80adeac2bc72",
+      "bytes": 4518,
+      "sha256": "c2b1740d54b12e54d66e4542a57f7b9e975c3933f0dc5cc22c8921cf72004e26",
+      "delta": 720
+    },
+    {
+      "path": "golden-gate/installer/CHRONOLOGY.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "93ae852928dba61adb20fda863dd47457fb3c255",
+      "git_blob": "b1f6b8b9dc524263ae889975997d8f6603803468",
+      "bytes": 5057,
+      "sha256": "abcc6038ec32c5c3fd5ccb298451ef2ced4bc986369c67acfc405253b94abd31",
+      "delta": 833
+    },
+    {
+      "path": "golden-gate/installer/README.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "cb039cdab6dedc6c2c813fb50fd29fd2b4d6a385",
+      "git_blob": "9e05c36e6e8c513b65453aa461958e9a897970ad",
+      "bytes": 12031,
+      "sha256": "b1f2e9930f8166e1a2dfb4b9b75f0664ecd5f36f4b27a302f4264e47006e42ba",
+      "delta": 274
+    },
+    {
+      "path": "golden-gate/installer/README.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "9a6f7015a05d38849ceeca532806cfafe14c0a65",
+      "git_blob": "ab3f43f838fa541680167de610eb333f2aa6ead2",
+      "bytes": 13054,
+      "sha256": "2b722fb5982e78422f1bb5b03e4cae5a4a3dd755d3c38f128704f09468b8f90b",
+      "delta": 341
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/BUILD.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "46da7b278f5d08e46ec3340f7319ce8273692966",
+      "git_blob": "3186560a813ec000fe89427ce3eee6ad3472ad79",
+      "bytes": 11875,
+      "sha256": "32c55f01e64a6093e97e11bce954b7e71c9a024e2eb3a865e5ca4ddbc0f7b28f",
+      "delta": 5071
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/BUILD.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "f8bae5a4d2038907afeb003f92e7cb4bbedfdd2c",
+      "git_blob": "38894af63962876c105526813ad35281c055a2a7",
+      "bytes": 12374,
+      "sha256": "638fba008b0959c7373105e0e49960c6eb8772901e3bc7ab4d602bac6e30a7eb",
+      "delta": 5267
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/EFI/README.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "c607b37076c41ba76b83886f259d4afc1d0bb37a",
+      "git_blob": "7a1961e63666aa0f2a0433152da2947ddc607183",
+      "bytes": 5566,
+      "sha256": "42924f8b969fbaa6f4de0506d5dfda871ed4d07d0a47a2ecdb5a13b0476ab3d1",
+      "delta": 1772
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/EFI/config-example.plist",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "a3804343de7310006afe029a8c71e73234bc5179",
+      "git_blob": "d99cbd8f05a5ca441fa001fd5e2b462c1f9e3b28",
+      "bytes": 36743,
+      "sha256": "f9d560ad54cd3562b2ecce753f39d8b4837723dfccf99cf3fd70d7e9cb404dbf",
+      "delta": 27
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/EVIDENCE.json",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "1ae9d8af3c9332156d8704afde378f6d529ac2ca",
+      "git_blob": "4499db10dfc77021cd67b1c06f1c65ec0b28045b",
+      "bytes": 13016,
+      "sha256": "7acd5ba4c95cc5c19dfac14e166ab559bdb27ff21cdffcbba893a6577c40f756",
+      "delta": 5579
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/README.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "049ead97a755659097b2f31952a8212dde31f62b",
+      "git_blob": "a739fb8c5d2f50a22ab280d11a71acb35b5803a6",
+      "bytes": 10848,
+      "sha256": "c91602e420d328440d29cf61edeacf7592d9c87e4cb024a1a10b45cd4656985e",
+      "delta": 3161
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/README.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "c39d672b5e5a589d9162f028796b0ece3259f1c0",
+      "git_blob": "77430a77b9361677d93733b491ea67055690a847",
+      "bytes": 11957,
+      "sha256": "5d54925cd44ae30e018d0a77325166888caf274381f4c3d0476cd7d81090efe6",
+      "delta": 3554
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "23dfab439b074c98703e472073cb38de40f31af4",
+      "git_blob": "18d315b54631d0b14e310564f6ab59dd7377de15",
+      "bytes": 11712,
+      "sha256": "4eae774779e423fae22d3880a0fa05388b07ae608085498eb50b061c5b50bf1a",
+      "delta": 5694
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/REPAIRS.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "4832f65cb26145949bd94a735fb4571ade4c66d7",
+      "git_blob": "dccc87d644688139fbcd87ba2dc9c84b04ed41de",
+      "bytes": 11885,
+      "sha256": "a473e0b3beaa8bfec3f6edeae73c9cfff3860fe117cb54d5f789519184c59cc7",
+      "delta": 5746
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/REPAIRS.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "3d9af80689e3d2e1c60f085ab64c1ee47232492d",
+      "git_blob": "6816a778cb74be0a2c197ac7bcd83b0df4bec39b",
+      "bytes": 12933,
+      "sha256": "2caf1a9ee725fd83676b2058d0bd249bdbd5febe367b66dc0baf12b63c872a1e",
+      "delta": 6269
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/RIGHTS.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "b8009b8eda4f64eb80489b2ac7ef484e655479ec",
+      "git_blob": "e31a0ad60a97fe74560c9d076dbc0ac41c451c4d",
+      "bytes": 3244,
+      "sha256": "eab67c49405fb2c5ded8cd6a5037b59d36f449ed254fef17f7f6dc54c8b24d40",
+      "delta": 337
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/SHA256SUMS",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "7ba3107a7fdf8c039f35962a0df8c87849e1c31f",
+      "git_blob": "2bf4155a3c8a77d3b28f5e5ed996c1576c6e83cf",
+      "bytes": 2118,
+      "sha256": "9cfa389888d5441690f1a0960007293ec10050b85ebcdfcc876bc40c470da786",
+      "delta": 414
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/UPGRADE.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "f37dc9ea13e17f6033fc13a26acf776a556ead15",
+      "git_blob": "a52717c18845cf1bf079de7f91ba8ef4950a1d62",
+      "bytes": 3329,
+      "sha256": "cbf949fd4341e613309c8583dca02f59abb00531622b1302859a8f53d909b39c",
+      "delta": 715
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "d34c9cfc73d6badfcab384a0bb6514b80290f7c7",
+      "git_blob": "57cc6ec29bd8e5bf5d6b07ec8b353e83351e84a8",
+      "bytes": 3728,
+      "sha256": "013a11a64f1a6814d4b9e00e1495192f389106d32ef572c3b5d3fcc2865f2974",
+      "delta": 842
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+      "change": "A",
+      "mode": "100644",
+      "before_git_blob": null,
+      "git_blob": "3af2b8032dc9b4b8fcc6084e7b1ef53b6e2bb484",
+      "bytes": 5703,
+      "sha256": "1cdcb06a78385b362b8257f02e2223eb1a85e188c13b91c7268ff24f1a49125d",
+      "delta": 5703
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/sources/27.3.1/02-metal-framebuffer.patch",
+      "change": "A",
+      "mode": "100644",
+      "before_git_blob": null,
+      "git_blob": "dbe26d4f99b9b075cd1e7d1626c28f0747962b50",
+      "bytes": 471681,
+      "sha256": "11c7e3b9af32da5f0d9a3ec5f735b79a8d61a7667cbe2702b47969c26cf746c7",
+      "delta": 471681
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/sources/27.3.1/03-cryptex-cachefix-shims.patch",
+      "change": "A",
+      "mode": "100644",
+      "before_git_blob": null,
+      "git_blob": "f4fd6cf0b039b4448a6d10fdeffe1d5b41f0c634",
+      "bytes": 607681,
+      "sha256": "0ab1ba5551aa83fa96afd3075a105f447fa4fdbf8335fb829e2bc654d31275d8",
+      "delta": 607681
+    },
+    {
+      "path": "golden-gate/ivy-bridge-rx580/sources/27.3.1/04-hao-runtime.patch",
+      "change": "A",
+      "mode": "100644",
+      "before_git_blob": null,
+      "git_blob": "de4da7c3a5307d64b69d6a6fd68ccb108964681a",
+      "bytes": 1999766,
+      "sha256": "f7fdcd6e2d99f1d3d6416f86681a6ad001ac861598feb53c9b61b13f8ed5ac33",
+      "delta": 1999766
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/REPAIRS.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "97453fd661216307705f39245fff6625165acda5",
+      "git_blob": "c0d79025d8c3a2a0222cf65dd395d374b93589bf",
+      "bytes": 9238,
+      "sha256": "e117d72650d94aa6869101c96468e53f2da622f76e66c3776cdcf70d8f9da250",
+      "delta": 118
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/REPAIRS.ro.md",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "f9a32a7faccd54c0c0a3117fb42f3c57f571eaaf",
+      "git_blob": "215564a1e87a90887e199354f8501f07592902d3",
+      "bytes": 10095,
+      "sha256": "d3c1f750b8b8138eb3e436112b8e40ab971d6b6a11e514fd1870752c7805354a",
+      "delta": 147
+    },
+    {
+      "path": "golden-gate/mac-pro-5-1-w5100/SHA256SUMS",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "f7d8b618696fb0be856c8cb1bdc4ae98fcf116bb",
+      "git_blob": "94f20323107c63db00d67c0e8d0cc1c8afe62bb4",
+      "bytes": 5057,
+      "sha256": "03d24193cf1f7469c4e325e8672dd75cb5c8ff85467c799ab5500efc66e1f31c",
+      "delta": 0
+    },
+    {
+      "path": "golden-gate/patch-registry/PATCHES.json",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "22624c4c4888f2b0c2348be217e7176ab24b59be",
+      "git_blob": "1a2ac17f444133945528251db7f5f5c17125c58a",
+      "bytes": 47873,
+      "sha256": "6c8d2881ef6d2735cad940368afb8ce3e59789dd5f4e932d0caa65b106719686",
+      "delta": 3586
+    },
+    {
+      "path": "golden-gate/source-closure/ACTIVE-BASELINES.json",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "a63bd1193dedb5d966804bf5d9c3015db1764ed7",
+      "git_blob": "bfff2597190faa14b36d59354eea3b84fad7aca7",
+      "bytes": 99311,
+      "sha256": "a22388db9665044edd394cdba659234a1514d9870dc60f39ab72804115e5517e",
+      "delta": 2991
+    },
+    {
+      "path": "golden-gate/source-closure/SOURCE-CLOSURE.json",
+      "change": "M",
+      "mode": "100644",
+      "before_git_blob": "fe1ad0d96ea1e672248367fc51a9527063229b9b",
+      "git_blob": "ec70ac26ab96848eb5b3993cbe320604df1ef7e6",
+      "bytes": 138916,
+      "sha256": "588402c287e8f0bf5f106a35b1e29866e89335fe5eb3bd2d60a23fbd6ae42100",
+      "delta": 2901
+    }
+  ],
+  "bilingual_parity": "Eleven paired guides and documents, plus bilingual EFI and rights information. Checked language links, local anchors, core claims, build command parity and catalog alignment.",
+  "visual_grant_reference": null,
+  "visual_gate_result": "The trusted gate passed before and after the technical update. No change to homepages, graphics, galleries or protected governance.",
+  "rendered_review": "Homepage and media review reserved for the Chief Architect.",
+  "hero_blobs": {
+    "golden-gate/images/project/hero-en.svg": "5c601d379a516811e66b0d448e48e8e3567eae23",
+    "golden-gate/images/project/hero-ro.svg": "b1bcc80e23e80f7b64a6d906500f69b639623046"
+  },
+  "verification_scope": [
+    "Exact Git tree and parent confirmed. GitHub comparison returned 40 paths. All 40 files read back with matching Git blob identities and bytes.",
+    "Compared internal Markdown destinations across 619 pages. Checked 1184 links to or from the edited files, including 128 added references. No new unresolved destinations.",
+    "All 24 ASUS and 52 Mac Pro manifest entries match. Six offline hardware index tests passed. The ASUS profile matches the catalog entry and inventory digest.",
+    "Four shared registers retain the dated PC-1–PC-6 observations on 27.3. PC-7–PC-10 are recorded on 27.3.1. Other systems retain their own results and limits.",
+    "The EFI example retains placeholder identifiers. Its six project entries match the reference plist. The two project extensions use MinKernel 27.0.0. No EFI was deployed.",
+    "Six library hashes on 27.3.1 were checked separately from the earlier 27.3 rebuild of two kernel executables and four libraries. The owner checks on the physical ASUS, Linux tests and the Intel Mac rebuild have separate scopes."
+  ],
+  "withheld_or_missing": [
+    "Private Installer & Upgrader application and migration code, raw reports, live EFI, Apple payloads and private records remain excluded. The HAO utilities serve the public runtime repairs.",
+    "No complete runtime, OS, full Cryptex, unattended USB upgrade, full rollback or recovery qualification. No automatic activation, additional machine qualification or public release.",
+    "PC-8 disables system-wide task control port hardening. Startup speed was not measured. The Universal Control incident remains open. The Find My cause remains unconfirmed on this PC.",
+    "Cold-start mounting, AirDrop reception, FaceTime calls and other items in the platform register remain untested."
+  ],
+  "status": "TECHNICAL_PUBLISHED_VISUAL_PENDING",
+  "independent_audit": {
+    "reviewer": "CHIEF_ARCHITECT",
+    "status": "PENDING",
+    "verified_commit": null,
+    "scope": [],
+    "findings": [],
+    "approval_reference": null
+  },
+  "next_action": "The Chief Architect independently audits this technical publication and manages the pending bilingual homepage update. Preserve all recovery holds.",
+  "id": "GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101",
+  "base_tree": "bed3f5eb5a609195237969d8ce6f7741abb0ec8d",
+  "references": [
+    "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-2731-R3-20270101.json",
+    "golden-gate/ivy-bridge-rx580/README.md",
+    "golden-gate/ivy-bridge-rx580/README.ro.md",
+    "golden-gate/ivy-bridge-rx580/REPAIRS.md",
+    "golden-gate/ivy-bridge-rx580/REPAIRS.ro.md",
+    "golden-gate/ivy-bridge-rx580/UPGRADE.md",
+    "golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
+    "golden-gate/ivy-bridge-rx580/BUILD.md",
+    "golden-gate/ivy-bridge-rx580/BUILD.ro.md",
+    "golden-gate/ivy-bridge-rx580/EVIDENCE.json",
+    "golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json",
+    "golden-gate/ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+    "golden-gate/ivy-bridge-rx580/SHA256SUMS",
+    "golden-gate/ivy-bridge-rx580/RIGHTS.md",
+    "golden-gate/ivy-bridge-rx580/EFI/README.md",
+    "golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
+    "golden-gate/installer/CHRONOLOGY.md",
+    "golden-gate/installer/CHRONOLOGY.ro.md"
+  ],
+  "visual_publication": {
+    "publisher": "CHIEF_ARCHITECT",
+    "status": "PENDING"
+  },
+  "incremental_retention": {
+    "active": "Source patches, guides, checks and records identified by the technical commit and manifest.",
+    "archive": "The 27.3 series and its verification remain in place. Earlier documentation and receipts remain in Git.",
+    "hold": "No retention changes. Original records and recovery materials remain on hold.",
+    "delete_candidates": []
+  },
+  "source_closure": "PARTIAL",
+  "date": "2027-01-01",
+  "timezone": "Europe/Bucharest",
+  "repository": "StefanAlMare/GoldenGate-HAO",
+  "branch": "golden-gate/mbp91-stage-1",
+  "contract": [
+    "GG-ARCH-2.3",
+    "GG-ARCH-COMUN-3.0-R2",
+    "GG-PUB-1.0"
+  ],
+  "policy": "GG-PUB-1.0",
+  "scope": {
+    "en": "ASUS P8Z77-V on 27.3.1 (26C91). Final owner observations, four further repairs, source patches, a non-bootable EFI example, six verified library builds and synchronized bilingual guides and registers.",
+    "ro": "ASUS P8Z77-V pe 27.3.1 (26C91). Verificarea finală a proprietarului, patru reparații suplimentare, patch-uri cu surse, un exemplu EFI nebootabil, șase biblioteci recompilate și verificate, ghiduri bilingve și registre sincronizate."
+  },
+  "counts": {
+    "added": 4,
+    "modified": 36,
+    "deleted": 0,
+    "logical_bytes_delta": 3148907,
+    "readback": 40
+  },
+  "fast_forward": true,
+  "forced": false,
+  "historical_references": [
+    "golden-gate/ivy-bridge-rx580/VERIFICATION.json",
+    "golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-AUDIT.json"
+  ],
+  "links": [
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/README.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/README.ro.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/REPAIRS.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/REPAIRS.ro.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/UPGRADE.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/BUILD.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/BUILD.ro.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/EVIDENCE.json",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/SHA256SUMS",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/RIGHTS.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/EFI/README.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/installer/CHRONOLOGY.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/installer/CHRONOLOGY.ro.md",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/ivy-bridge-rx580/VERIFICATION.json",
+    "https://github.com/StefanAlMare/GoldenGate-HAO/blob/5ab4bbe5e886cbfb0c150d9237929986fa8f44d3/golden-gate/governance/receipts/GG-CURRENT-GOLDEN-ASUS-UPGRADE-20270101-R1-AUDIT.json"
+  ],
+  "result": {
+    "en": "On 1 January 2027 at 19:07, after restart, the owner confirmed simultaneous YouTube 4K playback in Safari and Firefox, Messages, Apple Watch unlock and an Xcode project build. Work is closed for this ASUS on 27.3.1. On a separate Intel Mac, both source trees and all six library SHA-256 values matched.",
+    "ro": "Pe 1 ianuarie 2027 la 19:07, după repornire, proprietarul a confirmat redarea simultană YouTube 4K în Safari și Firefox, aplicația Mesaje, deblocarea cu Apple Watch și compilarea unui proiect în Xcode. Lucrul la acest ASUS s-a încheiat pentru 27.3.1. Pe un alt Mac Intel au fost reproduși ambii arbori de surse și cele șase valori SHA-256 ale bibliotecilor."
+  }
+}
