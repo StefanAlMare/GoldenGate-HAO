@@ -15,17 +15,21 @@ The owner’s screenshots from 1 January 2027 show the ASUS running 27.3.1 (26C9
 
 - **Hardware and display.** The system reports a Core i7-3770K, 16 GB of DDR3 memory, a Radeon RX 580 with 8 GB, Metal 2 and a display running at 1920 × 1080 at 144 Hz. OpenCore presents this PC to macOS as an iMac Pro.
 - **Xcode.** The same build history shows a run on 27 December 2026 and a successful build on 1 January 2027 at 16:06. The latter took 17.5 seconds and Xcode reported no issues.
-- **Camera and Weather.** Photo Booth shows a camera image alongside the Weather app. The camera model is unknown. A FaceTime video call still needs a separate test.
+- **Camera and Weather.** Photo Booth shows a picture from the Logitech C930e on USB 2, alongside Weather. A FaceTime video call still needs a separate test.
 - **AirDrop.** The ASUS displayed “Trimis” (“Sent”) for one outgoing transfer. Receiving files on this PC still needs testing.
 
-The owner also confirmed that MacPorts worked.
+The owner also confirmed MacPorts at 16:16 and OpenCore’s graphical menu at 18:17.
+
+After [the display repair](REPAIRS.md#pc-7) we addressed [Firefox](REPAIRS.md#pc-8), [translation caches](REPAIRS.md#pc-9) and [Xcode’s view service](REPAIRS.md#pc-10). The Firefox change reduces system-wide protection. The PC rebuilt 967 caches without a failure. Startup speed was not measured.
+
+**19:07, after restart.** The owner played 4K YouTube videos simultaneously in Safari and Firefox, used Messages, unlocked the PC with an Apple Watch and rebuilt a project in Xcode. [Work on this ASUS is closed for 27.3.1](README.md#result-2731).
 
 The replacement disk mounting adapter is installed. We still need to check whether disks mount automatically after a cold start.
 
 ## Limits of this test
 
-The [six earlier repairs](REPAIRS.md) and their [rebuild checks](VERIFICATION.json) apply to 27.3. Wi-Fi, Bluetooth, audio, Messages, FaceTime, Apple Watch unlock and sleep still need separate checks on 27.3.1.
+The [27.3 rebuild](VERIFICATION.json) covered two kernel executables and four libraries. A [separate rebuild for 27.3.1](VERIFICATION-27.3.1.json) matched the SHA-256 values of six libraries. Neither check covers a complete system. Wi-Fi, Bluetooth, audio, FaceTime, sleep and wake still lack separate tests on 27.3.1.
 
 We have yet to test a full rollback after a completed upgrade, including recovery of user data. Unattended upgrades and native macOS Software Update also need separate tests.
 
-The installer and the new repair remain private. [Plans for a public alpha](../installer/README.md).
+The installer remains private. [Repair sources and build guide](BUILD.md#27-3-1) · [Public alpha plans](../installer/README.md).

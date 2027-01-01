@@ -2,9 +2,48 @@
 
 [Română](README.ro.md) · [Repairs](REPAIRS.md) · [Build](BUILD.md) · [EFI](EFI/README.md) · [Rights](RIGHTS.md) · [Evidence](EVIDENCE.json) · [Register](REGISTRY-DELTA.json)
 
-**1 January 2027 · [First physical upgrade with the Golden Gate USB installer](UPGRADE.md)**
+**1 January 2027 · Work on this PC is finished for macOS Golden Gate 27.3.1 (26C91).** It reopens at the next macOS upgrade.
 
-The upgrade from 27.3 to 27.3.1 preserved user data. The screen stayed black at first. After a separate repair, the owner confirmed the display, an Xcode build, the camera, Weather and MacPorts.
+Our [first assisted USB upgrade on a physical computer](UPGRADE.md) preserved the user’s data on the external SSD. After four repairs and a restart, the owner played YouTube in 4K in Safari and Firefox at the same time, used Messages, unlocked the PC with an Apple Watch and compiled an Xcode project. The final check was at 19:07.
+
+[Gallery](GALLERY.md) · [Test record](EVIDENCE.json) · [27.3.1 build guide](BUILD.md#27-3-1) · [Six library hashes matched](VERIFICATION-27.3.1.json)
+
+<a name="result-2731"></a>
+
+## Golden Gate 27.3.1 · final state
+
+The owner checked these functions on the PC on 1 January 2027.
+
+| Area | Time |
+|---|---|
+| Display, Metal graphics, Weather | 16:07 |
+| Logitech C930e on USB 2 in Photo Booth | 16:07 |
+| MacPorts | 16:16 |
+| OpenCore's graphical menu | 18:17 |
+| Firefox | 18:17, again at 19:07 |
+| Safari and Firefox together, YouTube in 4K | 19:07 |
+| Messages | 19:07 |
+| Apple Watch unlock | 19:07 |
+| Xcode 27.2, a project compiled again | 19:07 |
+
+The [upgrade report](UPGRADE.md) documents one AirDrop transfer sent from this PC. Receiving files here remains untested.
+
+**Four repairs on 27.3.1**
+
+- [x] [**PC-7 · Display restored**](REPAIRS.md#pc-7) — A Cryptex repair stopped the Metal compiler crashes.
+- [x] [**PC-8 · Firefox loads pages**](REPAIRS.md#pc-8) — The change disables task control port hardening across the system.
+- [x] [**PC-9 · Sandboxed programs read the translation caches**](REPAIRS.md#pc-9) — 967 caches rebuilt without a failure. The effect on speed was not measured.
+- [x] [**PC-10 · Xcode**](REPAIRS.md#pc-10) — `ExternalViewService` passed the point where it had stopped.
+
+[PC-1 through PC-6 on 27.3.1](REPAIRS.md#carried-forward) shows which components changed. On a separate Intel Mac, we rebuilt the [two source trees](BUILD.md#27-3-1) and matched all six recorded library hashes. This check covers those files only.
+
+**Limits**
+
+- **Startup speed was not measured,** before or after PC-9.
+- **Find My.** The `findmylocateagent` process had stopped on 1 January. The 15 MB limit observed on the [Mac Pro 5,1](../mac-pro-5-1-w5100/README.md) is a likely explanation. We could not confirm the cause on this ASUS.
+- **Universal Control · ISS-437.** At 16:51, WindowServer stopped once after a trackpad gesture from another Mac. The session restarted without a reboot. The issue remains open.
+- Sleep and wake, FaceTime sign-in and Chrome were not checked again on 27.3.1. Wi-Fi, Bluetooth and audio have no separate results on this version.
+- The list under [Checks still needed](#checks-still-needed) applies to 27.3.1 too.
 
 ## 26–28 December 2026 · First USB installation on 27.3
 
@@ -12,11 +51,11 @@ Intel Core i7-3770K · Ivy Bridge without AVX2 · 16 GB DDR3 · Radeon RX 580 8 
 
 On 26 December we booted our USB installer, installed macOS 27.3 (26C62) on a separate 256 GB external SSD, selected macOS in OpenCore and completed Setup Assistant. This was the first physical computer to reach the desktop with this project’s USB installer. It took manual work. The [original photos and report](https://www.insanelymac.com/forum/topic/363611-from-usb-to-the-desktop-%E2%80%94-my-first-old-school-installation-of-macos-golden-gate-273-on-an-intel-pc/?comment=2858322&do=findComment) show the installation. The results below follow two days of repairs and checks.
 
-[HAO by lythka](https://github.com/lythka/hao) runs the arm64 parts of macOS. This folder contains the 27.3 repair sources. The installer remains private. **Do not use this experiment for upgrades.** System protections were reduced. The mounting adapter used on 27.3 was withdrawn.
+[HAO by lythka](https://github.com/lythka/hao) runs the arm64 parts of macOS. This folder contains the repair sources for 27.3 and 27.3.1. The installer remains private. **Do not use this experiment for upgrades.** System protections were reduced. The mounting adapter used on 27.3 was withdrawn.
 
 ## Six repairs on 27.3
 
-Each check marks a repair applied on 27.3. The [27.3.1 results](UPGRADE.md) cover a separate set of tests.
+Each check below records a repair applied on 27.3. The [27.3.1 results](#result-2731) come from separate tests.
 
 - [x] [**PC-1 · Safari loads pages**](REPAIRS.md#pc-1) — IntelCommpage 0.2.1, HaoExec 0.4.0 and five OpenCore entries.
 - [x] [**PC-2 · USB 2 works again**](REPAIRS.md#pc-2) — Both EHCI controllers on a system without VT-d.
@@ -48,7 +87,7 @@ The owner confirmed the board model. The SMBIOS identifies the emulated Mac. The
 | USB | EHCI 8086:1e26 and 8086:1e2d (USB 2), xHCI 8086:1e31 (USB 3) |
 | Disks | Golden Gate on an external 256 GB USB SSD · Samsung NVMe (144d:a808) · SATA AHCI 8086:1e02 |
 | Other systems | macOS Tahoe and Windows on their own disks |
-| Camera | Working on 27.3.1 · model unknown |
+| Camera | Logitech C930e on USB 2 · working on 27.3.1 |
 | Boot | OpenCore, SMBIOS iMacPro1,1 |
 
 ## What worked on 27.3
@@ -77,17 +116,23 @@ The machine report covers Xcode 27.2, `swiftc`, SwiftPM and MacPorts (27 Decembe
 - Full rollback after a completed upgrade, including user data.
 - The same installation and full repair set on another computer.
 
-## Open
+## Resolved on this PC
 
 - **Mounting adapter.** The [withdrawn 27.3 adapter](REGISTRY-DELTA.json) used a fixed caller identity for some requests. Its replacement is [installed on 27.3.1](UPGRADE.md).
-- **Shared folder permissions (ISS-308).** Tests on other media found missing sticky bits. The installer source has since been corrected. The permissions on this ASUS have yet to be measured or repaired.
+- **Shared folder permissions · ISS-308.** The sticky bit was present on all four folders checked after the upgrade on 1 January 2027 (`/private/var/tmp`, `/Users/Shared`, `/Library/Caches` and `/Library/Fonts`).
+- **OpenCore menu.** The owner restored the [graphical menu](EFI/README.md) at 18:17. This change is separate from the ten repairs.
+
+## Open observations from 27.3
+
 - One refused sandbox profile and one `amsengagementd` crash on 27 December have not been examined.
-- At 4× multisampling, 330 of 360 Metal test cases match exactly. The others differ by at most 1 step in 255.
+- At 4× multisampling, 330 of 360 Metal test cases match exactly. The others differ by at most 1 step in 255. Measured on 27.3 and not repeated on 27.3.1.
 - A rare panic (`pmap_recycle_page`) appeared in a virtual machine and once on a MacBook Pro 9,1. It has not appeared here. The cause is unknown.
 
-## Security limits recorded on 27.3
+## Security limits
 
 System Integrity Protection is reduced (`csr-active-config` 0x803), AMFI is relaxed (`amfi=0x80`), Secure Boot is off, and the System volume is not sealed. HAO and OpenCore Legacy Patcher install files on that volume. One group of Sandbox rules new in macOS 27 is not enforced ([Repairs](REPAIRS.md#pc-1)). Do not keep your only copy of anything on such a system.
+
+On 27.3.1, `ipc_control_port_options=0` also turns off task control port hardening across the system ([PC-8](REPAIRS.md#pc-8)). It weakens process isolation even on a system where SIP is already reduced.
 
 ## Installation, repairs and upgrade
 
@@ -103,7 +148,10 @@ System Integrity Protection is reduced (`csr-active-config` 0x803), AMFI is rela
 | 28 December, 21:36 | Kernel extensions that carry no value tied to one kernel |
 | 28 December, 22:23 | Sleep, wake and Apple Watch unlock after wake confirmed |
 | 31 December 2026 | [Upgrade to 27.3.1](UPGRADE.md) completed with data preserved. The screen stayed black. |
-| 1 January 2027 | The display worked again after a separate repair. |
+| 1 January 2027, 15:50 | Repaired Cryptex put on the disk. Display confirmed at 16:07 |
+| 1 January 2027, 18:17 | Firefox and OpenCore's graphical menu confirmed |
+| 1 January 2027, 18:50 | HAO update for PC-9 and PC-10 installed |
+| 1 January 2027, 19:07 | Final owner check after restart. Work on this PC is closed for 27.3.1 |
 
 ## Thanks
 

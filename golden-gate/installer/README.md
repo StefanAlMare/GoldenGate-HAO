@@ -1,8 +1,10 @@
-# Universal Intel installer — project direction
+# Golden Gate Installer & Upgrader for Intel computers
 
 ## 1 January 2027 · Our first USB upgrade on a physical computer
 
-On 31 December the [ASUS P8Z77-V](../ivy-bridge-rx580/UPGRADE.md) completed the upgrade from 27.3 to 27.3.1 with user data preserved. The system started with a black screen. A separate repair restored the display on 1 January. This test required manual intervention. Full rollback after a completed upgrade still needs testing.
+On 31 December the [ASUS P8Z77-V](../ivy-bridge-rx580/UPGRADE.md) completed an assisted upgrade from 27.3 (26C62) to 27.3.1 (26C91) with the user’s data intact. The screen stayed black. On 1 January [four separate repairs](../ivy-bridge-rx580/REPAIRS.md#pc-7) addressed the display, Firefox, translation caches and an Xcode service. The Firefox change reduces system-wide protection.
+
+At 19:07 after restart, the owner played YouTube in 4K simultaneously in Safari and Firefox, used Messages, unlocked the PC with an Apple Watch and compiled an Xcode project. Work on this ASUS is closed for 27.3.1. Full rollback remains untested.
 
 **Earlier virtual tests.** We upgraded from 27.3 to 27.3.1 in a virtual machine using test data. In separate trials we reinstalled the same version and recovered after an interruption.
 
@@ -22,9 +24,9 @@ Later plans include repair tools, a way to send feedback and the option to start
 - [ASUS P5Q · Core 2](../core2/r11-source/STATUS.md) — On 27.2.1 (26B131), the last confirmed boot used R8 and the previous USB map. R9 was reinstalled. Boot verification is still pending.
 - **26–28 December 2026 · [First physical USB install on the ASUS P8Z77-V](../ivy-bridge-rx580/README.md)**
 
-  Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. Six repairs were then applied on this PC. The [subsequent upgrade](../ivy-bridge-rx580/UPGRADE.md) required a separate display repair.
+  Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. PC-1–PC-6 date from that installation. PC-7–PC-10 followed the [upgrade to 27.3.1](../ivy-bridge-rx580/UPGRADE.md).
 
-  [Six repairs](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
+  [Repairs](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
 
 - **29–30 December 2026 · [Mac Pro 5,1 with FirePro W5100](../mac-pro-5-1-w5100/README.md)**
 
@@ -61,7 +63,7 @@ The objective is a **single hardware-driven installer, update and repair lifecyc
 | Coexist with Tahoe | Create separate Golden Gate System/Data group inside an authorized existing container; preserve the Tahoe group and shared auxiliaries | Not physically qualified |
 | Verify and recover | Validate before first normal boot; retain recoverable System/Data/Preboot and independently usable recovery | R4 references and VM recovery after interruption cover specific scenarios. Full recovery remains unqualified. |
 | Update HAO | Discover actual versions, reconcile recipes and derived dependencies; regenerate only affected artifacts | Scoped R3 runtime update; complete recovery still open |
-| Manual macOS upgrade | Preserve data, apply HAO before first normal boot of the candidate system and qualify two real builds and rollback | [27.3 → 27.3.1 on one ASUS](../ivy-bridge-rx580/UPGRADE.md) preserved data and needed a separate display repair. Full rollback remains untested. |
+| Manual macOS upgrade | Preserve data, apply HAO before first normal boot and test rollback across two builds | [27.3 → 27.3.1 on one ASUS](../ivy-bridge-rx580/UPGRADE.md) preserved data with manual intervention. Four repairs followed. Full rollback remains untested. |
 | Native macOS OTA | Qualify the Software Update transition and recovery separately | Unvalidated |
 
 Generation provenance remains open for `stub-identities`, `trusted-cdhashes` and `install.json` across Install, Update and Repair. Record the producer, versions, exact inputs, regeneration and output checks. Installed-file hashes establish the readback evidence. [Source closure register](../source-closure/SOURCE-CLOSURE.json).

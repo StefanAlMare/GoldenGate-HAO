@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "id": "GG-PC-ASUS-REGISTRY-PUBLIC-R1",
-  "as_of": "2026-12-28",
+  "id": "GG-PC-ASUS-REGISTRY-PUBLIC-R2",
+  "as_of": "2027-01-01",
   "label": "PC-ASUS",
   "counts": "Active repairs only. Apple, OCLP and third-party components are not counted.",
   "active": [
@@ -30,7 +30,15 @@
         5
       ],
       "extension_revision": "r49",
-      "label_note": "R48 is the registry label retained for the repair."
+      "label_note": "R48 is the registry label retained for the repair.",
+      "on_27_3_1": {
+        "state": "Same extensions and entries. MinKernel 27.0.0 required on both extensions.",
+        "files": [
+          "sources/01-kernel-foundation-haoexec.patch",
+          "EFI/kernel-patches.plist"
+        ]
+      },
+      "first_checked_build": "26C62"
     },
     {
       "id": "PC-2",
@@ -50,7 +58,14 @@
       "proof_ro": "REPAIRS.ro.md#pc-2",
       "efi_entries": [
         6
-      ]
+      ],
+      "on_27_3_1": {
+        "state": "Same entry. Devices listed on both EHCI controllers.",
+        "files": [
+          "EFI/kernel-patches.plist"
+        ]
+      },
+      "first_checked_build": "26C62"
     },
     {
       "id": "PC-3",
@@ -67,7 +82,14 @@
       "result": "Visible flicker gone, Dock and Weather wind map restored. See separate 1× and 4× results.",
       "evidence": "EVIDENCE.json",
       "proof": "REPAIRS.md#pc-3",
-      "proof_ro": "REPAIRS.ro.md#pc-3"
+      "proof_ro": "REPAIRS.ro.md#pc-3",
+      "on_27_3_1": {
+        "state": "Newer library.",
+        "files": [
+          "sources/27.3.1/02-metal-framebuffer.patch"
+        ]
+      },
+      "first_checked_build": "26C62"
     },
     {
       "id": "PC-4",
@@ -85,7 +107,14 @@
       "result": "Graphics crashes stopped together with PC-3. Mounting adapter withdrawn.",
       "evidence": "EVIDENCE.json",
       "proof": "REPAIRS.md#pc-4",
-      "proof_ro": "REPAIRS.ro.md#pc-4"
+      "proof_ro": "REPAIRS.ro.md#pc-4",
+      "on_27_3_1": {
+        "state": "Cryptex rebuilt for 27.3.1 with more edits. Withdrawn mounting adapter replaced.",
+        "files": [
+          "sources/27.3.1/03-cryptex-cachefix-shims.patch"
+        ]
+      },
+      "first_checked_build": "26C62"
     },
     {
       "id": "PC-5",
@@ -102,7 +131,14 @@
       "result": "Messages and FaceTime sign-in persist. Xcode 27.2, swiftc, SwiftPM and MacPorts reported working.",
       "evidence": "EVIDENCE.json",
       "proof": "REPAIRS.md#pc-5",
-      "proof_ro": "REPAIRS.ro.md#pc-5"
+      "proof_ro": "REPAIRS.ro.md#pc-5",
+      "on_27_3_1": {
+        "state": "Newer runtime. Messages confirmed, FaceTime sign-in not checked again.",
+        "files": [
+          "sources/27.3.1/04-hao-runtime.patch"
+        ]
+      },
+      "first_checked_build": "26C62"
     },
     {
       "id": "PC-6",
@@ -120,21 +156,91 @@
       "result": "Watch unlock confirmed again after wake on 28 December.",
       "evidence": "EVIDENCE.json",
       "proof": "REPAIRS.md#pc-6",
-      "proof_ro": "REPAIRS.ro.md#pc-6"
+      "proof_ro": "REPAIRS.ro.md#pc-6",
+      "on_27_3_1": {
+        "state": "In the same runtime. Watch unlock confirmed at 19:07.",
+        "files": [
+          "sources/27.3.1/04-hao-runtime.patch"
+        ]
+      },
+      "first_checked_build": "26C62"
+    },
+    {
+      "id": "PC-7",
+      "active": true,
+      "title": "Pieces of the shared cache ask the kernel itself whether a library can be read",
+      "where": "Cryptex",
+      "source": "sources/27.3.1/02-metal-framebuffer.patch",
+      "confirmed": "2027-01-01",
+      "applies_to": "Tested on this ASUS with the 27.3.1 Cryptex and RX 580. Other configurations require separate checks.",
+      "files": [
+        "sources/27.3.1/02-metal-framebuffer.patch",
+        "sources/27.3.1/03-cryptex-cachefix-shims.patch"
+      ],
+      "result": "Display works after the upgrade.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-7",
+      "proof_ro": "REPAIRS.ro.md#pc-7",
+      "security": "unchanged",
+      "first_checked_build": "26C91"
+    },
+    {
+      "id": "PC-8",
+      "active": true,
+      "title": "Boot argument ipc_control_port_options=0",
+      "where": "EFI",
+      "source": "EFI/README.md",
+      "confirmed": "2027-01-01",
+      "applies_to": "Observed with reduced SIP on this ASUS. No deployment recommendation.",
+      "files": [
+        "EFI/README.md",
+        "EFI/config-example.plist"
+      ],
+      "result": "Firefox loads pages.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-8",
+      "proof_ro": "REPAIRS.ro.md#pc-8",
+      "security": "Disables task control port hardening across the system. This weakens process isolation.",
+      "first_checked_build": "26C91"
+    },
+    {
+      "id": "PC-9",
+      "active": true,
+      "title": "Translation caches where sandboxed programs can read them",
+      "where": "HAO",
+      "source": "sources/27.3.1/04-hao-runtime.patch",
+      "confirmed": "2027-01-01",
+      "applies_to": "Golden Gate with HAO",
+      "files": [
+        "sources/27.3.1/04-hao-runtime.patch"
+      ],
+      "result": "967 caches rebuilt, no failures or denied cache reads reported in the first 15 minutes. Startup speed unmeasured.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-9",
+      "proof_ro": "REPAIRS.ro.md#pc-9",
+      "security": "unchanged",
+      "first_checked_build": "26C91"
+    },
+    {
+      "id": "PC-10",
+      "active": true,
+      "title": "Main bundle set before the program's libraries load",
+      "where": "HAO",
+      "source": "sources/27.3.1/04-hao-runtime.patch",
+      "confirmed": "2027-01-01",
+      "applies_to": "Golden Gate with HAO installed in /usr/libexec",
+      "files": [
+        "sources/27.3.1/04-hao-runtime.patch"
+      ],
+      "result": "Xcode ExternalViewService passed its earlier failure point after restart. The owner rebuilt a project at 19:07.",
+      "evidence": "EVIDENCE.json",
+      "proof": "REPAIRS.md#pc-10",
+      "proof_ro": "REPAIRS.ro.md#pc-10",
+      "security": "unchanged",
+      "first_checked_build": "26C91"
     }
   ],
   "open": [
-    {
-      "ref": "ISS-308",
-      "title": "Sticky bit missing on several shared folders",
-      "severity": "security",
-      "state": "Observed in tests on other media. Relevant to this installer but unmeasured on the ASUS. Installer source fix reported. No on-device correction recorded."
-    },
-    {
-      "ref": "PC-NEW-LIFS-RETRAS",
-      "title": "Older mounting adapter installed",
-      "state": "Withdrawn because a constant was used for caller identity. Still installed here. Replacement not qualified on this PC."
-    },
     {
       "ref": "VM-PMAP-RECYCLE",
       "title": "Rare panic pmap_recycle_page, never seen here",
@@ -148,19 +254,66 @@
     {
       "ref": "PC-ASUS-4X",
       "title": "Metal at 4× MSAA",
-      "state": "30 of 360 cases within one step of 255 instead of exact."
+      "state": "On 27.3, 330 of 360 cases matched exactly. The remainder differed by at most 1/255. No repeat on 27.3.1."
+    },
+    {
+      "ref": "ISS-437",
+      "title": "WindowServer stopped once on a gesture from Universal Control",
+      "state": "One occurrence at 16:51 on 1 January 2027. The session restarted. No system reboot. Open."
+    },
+    {
+      "ref": "ISS-392",
+      "title": "Find My agent stopped on this PC",
+      "state": "Stopped on 1 January 2027. The 15 MB limit observed on Mac Pro 5,1 is a likely explanation here. Cause unconfirmed on the ASUS."
+    },
+    {
+      "ref": "ISS-390-SPEED",
+      "title": "Startup speed",
+      "state": "Not measured."
     }
   ],
   "profile": "../hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
   "deployable": false,
   "automatic_activation": false,
-  "scope": "Six active interventions on one machine. One intervention can contain multiple files or patches. This count excludes inherited OpenCore settings, third-party kexts and the installer.",
+  "scope": "Ten active interventions on one machine, six from 27.3 and four from 27.3.1. One intervention can contain multiple files or patches. This count excludes inherited OpenCore settings, third-party kexts, the further cache edits of the 27.3.1 kit and the installer.",
   "untested": [
-    "camera and FaceTime video",
+    "FaceTime sign-in and video on 27.3.1",
+    "sleep and wake on 27.3.1",
+    "Chrome on 27.3.1",
+    "separate results for Wi-Fi, Bluetooth and sound on 27.3.1",
     "automatic mounting at a cold start",
     "an arm64-only program through HaoExec",
-    "another macOS version, upgrade",
+    "receiving by AirDrop",
+    "full rollback after the upgrade",
     "Same complete installation and repair set on another computer"
   ],
-  "do_not_upgrade": true
+  "do_not_upgrade": true,
+  "state": {
+    "en": "The owner confirmed the final checks after restart at 19:07 on 1 January 2027. Work on 27.3.1 (26C91) is closed until the next macOS upgrade.",
+    "ro": "Proprietarul a confirmat rezultatele după repornire pe 1 ianuarie 2027 la 19:07. Lucrul la 27.3.1 (26C91) s-a încheiat până la următorul upgrade de macOS."
+  },
+  "closed": [
+    {
+      "ref": "ISS-308",
+      "title": "Sticky bit missing on several shared folders",
+      "state": "Closed on this PC. All four folders measured after the upgrade have the sticky bit, 2027-01-01."
+    },
+    {
+      "ref": "PC-NEW-LIFS-RETRAS",
+      "title": "Older mounting adapter installed",
+      "state": "Replaced with the 27.3.1 upgrade by liblifs_compat aef605b4. Automatic mounting at a cold start still untested."
+    },
+    {
+      "ref": "ISS-438",
+      "title": "OpenCore's graphical menu missing after an OpenCore update",
+      "state": "CapsLock.icns added to the theme by the owner. Confirmed 2027-01-01 18:17. Not counted as a repair."
+    }
+  ],
+  "not_measured": [
+    "Startup speed before or after PC-9"
+  ],
+  "rebuilds": {
+    "26C62": "VERIFICATION.json",
+    "26C91": "VERIFICATION-27.3.1.json"
+  }
 }

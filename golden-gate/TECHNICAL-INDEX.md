@@ -2,7 +2,9 @@
 
 **31 December 2026 – 1 January 2027 · [ASUS P8Z77-V · First physical upgrade with the Golden Gate USB installer](ivy-bridge-rx580/UPGRADE.md)**
 
-The upgrade from 27.3 to 27.3.1 preserved user data on the external SSD. After a separate display repair, the owner confirmed an Xcode build, the camera, Weather and MacPorts. The result covers this PC only.
+The assisted upgrade from 27.3 (26C62) to 27.3.1 (26C91) preserved user data. Four repairs followed. The owner confirmed the final result after restart at 19:07. A separate Intel Mac reproduced the two source trees and all six library hashes.
+
+[PC-7 · Display](ivy-bridge-rx580/REPAIRS.md#pc-7) · [PC-8 · Firefox and security cost](ivy-bridge-rx580/REPAIRS.md#pc-8) · [PC-9 · Caches](ivy-bridge-rx580/REPAIRS.md#pc-9) · [PC-10 · Xcode](ivy-bridge-rx580/REPAIRS.md#pc-10) · [Build guide](ivy-bridge-rx580/BUILD.md#27-3-1) · [Verification](ivy-bridge-rx580/VERIFICATION-27.3.1.json) · [Open issues](ivy-bridge-rx580/REGISTRY-DELTA.json)
 
 **29–30 December 2026 · Golden Gate 27.3 (26C62)**
 
@@ -14,7 +16,7 @@ Second physical USB installation after the ASUS P8Z77-V and the first on a genui
 
 Golden Gate 27.3 (26C62) reached the desktop on an external SSD with OpenCore and manual intervention. The six repairs and rebuild checks below cover 27.3 only.
 
-[Six repairs](ivy-bridge-rx580/REPAIRS.md) · [Build and checks](ivy-bridge-rx580/BUILD.md) · [Evidence](ivy-bridge-rx580/EVIDENCE.json)
+[PC-1–PC-6](ivy-bridge-rx580/REPAIRS.md#pc-1) · [Build guide](ivy-bridge-rx580/BUILD.md) · [27.3 verification](ivy-bridge-rx580/VERIFICATION.json) · [Evidence](ivy-bridge-rx580/EVIDENCE.json)
 
 [Installer E2 · Virtual USB to desktop](installer/e2-source/STATUS.md) · [Build, test and recover](installer/e2-source/BUILD.md) · [Timeline](installer/CHRONOLOGY.md) · [Evidence](installer/e2-source/EVIDENCE.json)
 

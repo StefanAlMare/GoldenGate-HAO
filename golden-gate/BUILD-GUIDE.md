@@ -1,5 +1,9 @@
 # Golden Gate — build the sources, step by step
 
+**1 January 2027 · [ASUS P8Z77-V](ivy-bridge-rx580/README.md) · Golden Gate 27.3.1 (26C91)**
+
+Start with [section 5](ivy-bridge-rx580/BUILD.md#27-3-1) in a fresh directory. Keep patch 01. Use the 27.3.1 versions of 02–04 in place of the older ones. A separate Intel Mac reproduced both source trees and all [six library hashes](ivy-bridge-rx580/VERIFICATION-27.3.1.json). The [27.3 comparison](ivy-bridge-rx580/VERIFICATION.json) covered two kernel executables and four libraries. Neither result verifies a full system or rollback. The Installer & Upgrader remains private.
+
 **29–30 December 2026 · Golden Gate 27.3 (26C62)**
 
 [Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.md) · [Installation](mac-pro-5-1-w5100/INSTALL.md) · [Repairs](mac-pro-5-1-w5100/REPAIRS.md) · [Build and limits](mac-pro-5-1-w5100/BUILD.md) · [Evidence](mac-pro-5-1-w5100/EVIDENCE.json)

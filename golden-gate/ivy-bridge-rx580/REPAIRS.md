@@ -1,8 +1,8 @@
-# ASUS P8Z77-V · Six repairs on Golden Gate 27.3
+# ASUS P8Z77-V · Repairs on Golden Gate 27.3 and 27.3.1
 
 [Română](REPAIRS.ro.md) · [Computer and status](README.md) · [Build](BUILD.md)
 
-These six repairs and their checks cover 27.3 (26C62). See the [upgrade report](UPGRADE.md) for what the owner confirmed on 27.3.1.
+[PC-1–PC-6](#pc-1) were first checked on 27.3 (26C62). [PC-7–PC-10](#pc-7) followed the upgrade to 27.3.1 (26C91). See [which parts carried forward](#carried-forward).
 
 <a name="pc-1"></a>
 
@@ -96,6 +96,85 @@ Patch 03 provides the edits. Rebuilding the entire Cryptex requires additional i
 **Repair.** The request goes to the kernel unchanged. Only after exactly that refusal is it sent once more in the old form. The kernel still decides. No request is approved on its behalf.
 
 **Result.** Watch unlock worked again after wake on 28 December. Credit to [KGP, HAO-X299](https://github.com/kgp-macPro/HAO-X299). See `src/gg_aks57.h` in patch 04.
+
+# Four repairs on Golden Gate 27.3.1
+
+These four repairs followed the [upgrade to 27.3.1 (26C91)](UPGRADE.md). The [1 January 2027 results](EVIDENCE.json) cover one ASUS. The [source guide](BUILD.md#27-3-1) covers PC-7, PC-9 and PC-10. PC-8 is an EFI setting.
+
+<a name="pc-7"></a>
+
+## 7. Display after the upgrade
+
+[`sources/27.3.1/02-metal-framebuffer.patch`](sources/27.3.1/02-metal-framebuffer.patch) · [`sources/27.3.1/03-cryptex-cachefix-shims.patch`](sources/27.3.1/03-cryptex-cachefix-shims.patch) · [Evidence](EVIDENCE.json)
+
+**Problem.** 27.3.1 started with a black screen. `MTLCompilerService` stopped at every request, then WindowServer stopped. macOS's watchdog then restarted the PC.
+
+**Cause.** Our own mistake, in a piece added to the shared cache for this kit. Before using our Metal library the piece called `access()` from the cache's copy of `libsystem_kernel`. A process loads that library from its own file, so the copy in the cache is never set up. The compiler's sandbox refused the file, and the error path jumped through an empty table.
+
+**Repair.** The piece makes the `access` system call directly. If the kernel refuses, Apple's function runs unchanged. The same change went into all five pieces that asked in this way, and a test now rejects any piece that calls a function of `libsystem_kernel`, `libsystem_platform` or `libsystem_pthread`, except `___error`.
+
+**Scope.** This failure affected the 27.3.1 Cryptex used here. The sandbox still enforces the same access decision. Other computers require their own checks.
+
+**Proof.** In a virtual machine the same request failed 4 of 4 times with the old image and passed 4 of 4 with the new one. The owner confirmed the display on this PC at 16:07. The repair wrote only to the Cryptex. macOS, HAO and the EFI stayed as they were.
+
+<a name="pc-8"></a>
+
+## 8. Firefox
+
+[EFI settings](EFI/README.md) · [Evidence](EVIDENCE.json)
+
+**Problem.** Firefox 162.0.2 opened but loaded no page, not even its settings. With an empty profile it failed 6 of 6 times.
+
+**Cause.** The kernel stopped Firefox's child processes with `EXC_GUARD ILLEGAL_MOVE` when they sent their own control port to the parent. OpenCore Legacy Patcher adds `ipc_control_port_options=0` wherever it lowers SIP. This PC's own EFI lowered SIP without the argument. We read the mechanism in Apple's xnu-12377 source, not in the 27 kernel. Firefox worked here on 27 December with the same boot arguments, and we do not know why.
+
+**Repair.** `ipc_control_port_options=0` in `boot-args`.
+
+**Security cost.** This disables task control port hardening for the entire system. The risk applies beyond Firefox, even with SIP already reduced.
+
+**Proof.** The owner confirmed Firefox at 18:17 and again at 19:07.
+
+<a name="pc-9"></a>
+
+## 9. Translation caches for sandboxed programs
+
+[`sources/27.3.1/04-hao-runtime.patch`](sources/27.3.1/04-hao-runtime.patch), `src/aot_policy.c`, `src/jit.c` · [Evidence](EVIDENCE.json)
+
+**Problem.** HAO kept the caches made on the computer in `/private/var/db/hao`. Programs in the App Sandbox cannot read that folder, so they translated their code again at every start.
+
+**Repair.** HAO looks for the caches, and writes them, in `/Library/Apple/usr/lib/hao/aot` on the Data volume, under the same ownership rules. Without that folder it uses the old place.
+
+**Limit.** A program whose sandbox allows only Apple's `system.sb` stays as before. **The effect on startup speed was not measured.**
+
+**Proof.** After the restart the report showed 967 new caches (3.8 GB), no failure and no refused read in the log of the first 15 minutes.
+
+<a name="pc-10"></a>
+
+## 10. Xcode's ExternalViewService
+
+[`sources/27.3.1/04-hao-runtime.patch`](sources/27.3.1/04-hao-runtime.patch), `src/process_identity.c`, `src/cf_identity.h` · [Evidence](EVIDENCE.json)
+
+**Problem.** Xcode's `ExternalViewService` stopped with "unable to obtain XPC info dictionary". Builds worked.
+
+**Cause.** AppKit asks for the main bundle while HAO is still loading the program's libraries. HAO wrote the program's path into CoreFoundation only after that, so the answer stayed `/usr/libexec`, where HAO is installed. A copy of HAO in another folder hides the fault.
+
+**Repair.** HAO's identity library writes the path when it is loaded, before any library of the program.
+
+**Proof.** Reproduced and repaired on a Mac Pro with HAO behaving as if installed. On this PC, after the restart, the service passed that point and no new crash was recorded. The owner compiled a project.
+
+<a name="carried-forward"></a>
+
+# PC-1 to PC-6 on 27.3.1
+
+| Repair | On 27.3.1 |
+|---|---|
+| PC-1 | The same two kernel extensions and five OpenCore entries. `MinKernel` must be 27.0.0 for both extensions: without it the USB installer, which runs on Tahoe's kernel, stopped with a panic |
+| PC-2 | The same OpenCore entry. Devices on both USB 2 controllers were listed on 1 January |
+| PC-3 | Newer library from the same source line, `sources/27.3.1/02` |
+| PC-4 | Cryptex rebuilt for 27.3.1, with more edits, `sources/27.3.1/03`. The withdrawn mounting adapter has been replaced |
+| PC-5 | Newer runtime, `sources/27.3.1/04`. Messages confirmed. FaceTime sign-in not checked again |
+| PC-6 | In the same runtime. Watch unlock confirmed at 19:07 |
+
+**Further cache edits that came with the 27.3.1 Cryptex.** They are in `sources/27.3.1/03` and are not counted as repairs of this PC, because nobody compared it with and without them: USB cameras (the C930e works), arm64-only programs in LaunchServices, memory for MPSGraph on cards with their own memory, AMD OpenCL and OpenGL compiler, graphics drivers kept in the Cryptex, video groups in FaceTime calls, battery figures for laptops.
 
 ## Third-party components
 

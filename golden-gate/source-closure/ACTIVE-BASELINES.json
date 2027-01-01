@@ -2429,19 +2429,19 @@
       }
     },
     "PC-ASUS": {
-      "as_of": "2026-12-28",
+      "as_of": "2027-01-01",
       "platform": "ASUS P8Z77-V / Core i7-3770K / RX 580",
-      "build": "26C62",
-      "status": "OWNER_CONFIRMED_PHYSICAL_USB_DESKTOP_AFTER_REPAIRS",
+      "build": "26C91",
+      "status": "OWNER_CONFIRMED_AFTER_ASSISTED_UPGRADE_AND_REPAIRS",
       "reference": "golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json",
       "evidence": "golden-gate/ivy-bridge-rx580/EVIDENCE.json",
-      "rebuild": "golden-gate/ivy-bridge-rx580/VERIFICATION.json",
-      "active_repairs": 6,
+      "rebuild": "golden-gate/ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+      "active_repairs": 10,
       "automatic_activation": false,
       "deployable": false,
-      "scope": "One owner-operated PC, fresh installation to an external SSD with manual work. Private installer excluded. No release or upgrade approval.",
+      "scope": "One ASUS P8Z77-V on 27.3.1. The owner closed work on this build after the final check at 19:07. No general upgrade, release or recovery approval.",
       "complete": false,
-      "source": "Two reconstructed Git trees. SHA-256 matches for six executable files. Mounting adapter withdrawn.",
+      "source": "Two exact Git trees. Six matching SHA-256 values for the recorded 27.3.1 libraries on a separate Intel Mac. Full runtime, generated tables, complete Cryptex, installer, OS and recovery are outside this result.",
       "build_guide": "golden-gate/ivy-bridge-rx580/BUILD.md",
       "manifest": "golden-gate/ivy-bridge-rx580/SHA256SUMS",
       "upgrade_observation": {
@@ -2450,14 +2450,62 @@
         "to_build": "26C91",
         "report": "golden-gate/ivy-bridge-rx580/UPGRADE.md",
         "report_ro": "golden-gate/ivy-bridge-rx580/UPGRADE.ro.md",
-        "scope_en": "Assisted USB upgrade on one PC with user data preserved. The display worked after a separate repair. The six repairs and checks above cover 27.3 only.",
-        "scope_ro": "Upgrade asistat de pe USB pe un singur PC cu datele utilizatorului păstrate. Imaginea a revenit după o reparație separată. Cele șase reparații și verificările de mai sus privesc doar 27.3.",
+        "scope_en": "Assisted USB upgrade on one PC with user data preserved. PC-1–PC-6 date from 27.3. PC-7–PC-10 followed on 27.3.1. PC-8 disables task control port hardening system-wide.",
+        "scope_ro": "Upgrade asistat de pe USB pe un singur PC cu datele utilizatorului păstrate. PC-1–PC-6 datează de la 27.3. PC-7–PC-10 au urmat pe 27.3.1. PC-8 dezactivează protecția porturilor de control ale proceselor în întregul sistem.",
         "baseline_promoted": false,
         "deployable": false,
         "automatic_activation": false,
         "complete": false,
         "limits_en": "The installer and display repair remain private. Public sources cannot reproduce this upgrade.",
-        "limits_ro": "Instalatorul și reparația pentru afișare rămân private. Sursele publice nu permit reproducerea acestui upgrade."
+        "limits_ro": "Instalatorul și reparația pentru afișare rămân private. Sursele publice nu permit reproducerea acestui upgrade.",
+        "confirmed_en": "Display, Logitech C930e on USB 2, Weather, MacPorts, graphical OpenCore menu and one outgoing AirDrop transfer. After restart at the 19:07 check, simultaneous YouTube 4K in Safari and Firefox, Messages, Apple Watch unlock and an Xcode project build.",
+        "confirmed_ro": "Imaginea, Logitech C930e pe USB 2, Vremea, MacPorts, meniul grafic OpenCore și un transfer AirDrop la trimitere. La verificarea de la 19:07 după repornire, YouTube 4K simultan în Safari și Firefox, Mesaje, deblocarea cu Apple Watch și compilarea unui proiect în Xcode.",
+        "pending_en": "Cold-start mounting with the replacement adapter, AirDrop reception, FaceTime video and full rollback need separate tests. Other limits are recorded in the platform register.",
+        "pending_ro": "Montarea la rece cu noul adaptor, primirea prin AirDrop, un apel video prin FaceTime și revenirea completă cer probe separate. Registrul platformei descrie celelalte limite."
+      },
+      "first_checked_by_build": {
+        "26C62": [
+          "PC-1",
+          "PC-2",
+          "PC-3",
+          "PC-4",
+          "PC-5",
+          "PC-6"
+        ],
+        "26C91": [
+          "PC-7",
+          "PC-8",
+          "PC-9",
+          "PC-10"
+        ]
+      },
+      "build_guide_ro": "golden-gate/ivy-bridge-rx580/BUILD.ro.md",
+      "reconstructed_trees": {
+        "hao": "3d73d740e0d3409ec57669d5522e30a50fb68c10",
+        "hao_runtime": "22947e09166321c81a2c016414f92e4f2f626ec1"
+      },
+      "patches": [
+        "golden-gate/ivy-bridge-rx580/sources/01-kernel-foundation-haoexec.patch",
+        "golden-gate/ivy-bridge-rx580/sources/27.3.1/02-metal-framebuffer.patch",
+        "golden-gate/ivy-bridge-rx580/sources/27.3.1/03-cryptex-cachefix-shims.patch",
+        "golden-gate/ivy-bridge-rx580/sources/27.3.1/04-hao-runtime.patch"
+      ],
+      "prior_27_3": {
+        "as_of": "2026-12-28",
+        "platform": "ASUS P8Z77-V / Core i7-3770K / RX 580",
+        "build": "26C62",
+        "status": "OWNER_CONFIRMED_PHYSICAL_USB_DESKTOP_AFTER_REPAIRS",
+        "reference": "golden-gate/ivy-bridge-rx580/REGISTRY-DELTA.json",
+        "evidence": "golden-gate/ivy-bridge-rx580/EVIDENCE.json",
+        "rebuild": "golden-gate/ivy-bridge-rx580/VERIFICATION.json",
+        "active_repairs": 6,
+        "automatic_activation": false,
+        "deployable": false,
+        "scope": "One owner-operated PC, fresh installation to an external SSD with manual work. Private installer excluded. No release or upgrade approval.",
+        "complete": false,
+        "source": "Two reconstructed Git trees. SHA-256 matches for six executable files. Mounting adapter withdrawn.",
+        "build_guide": "golden-gate/ivy-bridge-rx580/BUILD.md",
+        "manifest": "golden-gate/ivy-bridge-rx580/SHA256SUMS"
       }
     },
     "MACPRO51": {

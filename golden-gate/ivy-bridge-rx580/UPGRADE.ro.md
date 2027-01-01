@@ -15,17 +15,21 @@ Capturile proprietarului din 1 ianuarie 2027 arată sistemul ASUS cu 27.3.1 (26C
 
 - **Componente și afișare.** Sistemul raportează un procesor Core i7-3770K, 16 GB de memorie DDR3, o placă Radeon RX 580 cu 8 GB, Metal 2 și o rezoluție de 1920 × 1080 la 144 Hz. OpenCore prezintă acest PC în macOS drept iMac Pro.
 - **Xcode.** În același istoric apar o rulare din 27 decembrie 2026 și o compilare reușită pe 1 ianuarie 2027 la 16:06. Aceasta a durat 17,5 secunde, iar Xcode nu a semnalat probleme.
-- **Cameră și Vremea.** Photo Booth afișează imaginea camerei alături de aplicația Vremea. Modelul camerei este necunoscut. Un apel video prin FaceTime necesită o probă separată.
+- **Cameră și Vremea.** Photo Booth afișează imaginea camerei Logitech C930e pe USB 2, alături de aplicația Vremea. Un apel video prin FaceTime necesită o probă separată.
 - **AirDrop.** Pe ASUS a apărut mesajul „Trimis” pentru un singur transfer de pe acest calculator. Primirea fișierelor pe ASUS mai trebuie testată.
 
-Proprietarul a confirmat și funcționarea MacPorts.
+Proprietarul a confirmat și funcționarea MacPorts la 16:16 și meniul grafic OpenCore la 18:17.
+
+După [reparația pentru afișare](REPAIRS.ro.md#pc-7) au urmat intervențiile pentru [Firefox](REPAIRS.ro.md#pc-8), [cache-urile de traducere](REPAIRS.ro.md#pc-9) și [serviciul de ferestre din Xcode](REPAIRS.ro.md#pc-10). Modificarea pentru Firefox reduce protecția întregului sistem. PC-ul a refăcut 967 de cache-uri fără erori. Viteza de pornire nu a fost măsurată.
+
+**19:07, după repornire.** Proprietarul a redat simultan clipuri YouTube în 4K în Safari și Firefox, a folosit Mesaje, a deblocat PC-ul cu Apple Watch și a recompilat un proiect în Xcode. [Lucrul la acest ASUS s-a încheiat pentru 27.3.1](README.ro.md#result-2731).
 
 Noul adaptor pentru montarea discurilor este instalat. Mai avem de verificat dacă discurile se montează automat la pornirea la rece.
 
 ## Limitele probei
 
-[Cele șase reparații anterioare](REPAIRS.ro.md) și [verificările prin recompilare](VERIFICATION.json) se referă la 27.3. Pe 27.3.1 mai trebuie verificate separat Wi-Fi, Bluetooth, sunetul, Messages, FaceTime, deblocarea cu Apple Watch și somnul.
+[Recompilarea pentru 27.3](VERIFICATION.json) a acoperit două executabile de nucleu și patru biblioteci. [Recompilarea separată pentru 27.3.1](VERIFICATION-27.3.1.json) a reprodus valorile SHA-256 pentru șase biblioteci. Niciuna nu verifică sistemul complet. Wi-Fi, Bluetooth, sunetul, FaceTime, somnul și trezirea necesită probe separate pe 27.3.1.
 
 Rămâne de testat revenirea completă după încheierea upgrade-ului, inclusiv recuperarea datelor utilizatorului. Upgrade-ul fără intervenții și actualizarea nativă din macOS necesită probe separate.
 
-Instalatorul și noua reparație rămân private. [Planurile pentru versiunea alfa publică](../installer/README.ro.md).
+Instalatorul rămâne privat. [Sursele reparațiilor și ghidul de compilare](BUILD.ro.md#27-3-1) · [Planuri pentru versiunea alfa publică](../installer/README.ro.md).

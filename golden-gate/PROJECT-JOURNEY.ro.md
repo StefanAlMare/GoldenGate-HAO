@@ -40,7 +40,9 @@ Mulțumiri și proiectelor [Dortania / OpenCore Legacy Patcher](https://github.c
 
 **31 decembrie 2026 – 1 ianuarie 2027 · [ASUS P8Z77-V · Primul upgrade pe un calculator fizic cu instalatorul USB Golden Gate](ivy-bridge-rx580/UPGRADE.ro.md)**
 
-Upgrade-ul de la 27.3 la 27.3.1 a păstrat datele utilizatorului pe SSD-ul extern. După o reparație separată pentru afișare, proprietarul a confirmat o compilare în Xcode, camera, Vremea și MacPorts. Rezultatul privește doar acest calculator.
+Upgrade-ul asistat de la 27.3 la 27.3.1 a păstrat datele utilizatorului pe SSD-ul extern. Inițial, ASUS a pornit cu ecranul negru. Au urmat [patru reparații](ivy-bridge-rx580/REPAIRS.ro.md#pc-7). Proprietarul a confirmat imaginea, camera, Vremea și MacPorts.
+
+La 19:07, după repornire, proprietarul a redat simultan clipuri YouTube în 4K în Safari și Firefox, a folosit Mesaje, a deblocat PC-ul cu Apple Watch și a compilat un proiect în Xcode. Lucrul la acest ASUS s-a încheiat pentru 27.3.1. Revenirea completă rămâne neprobată. O [recompilare separată](ivy-bridge-rx580/VERIFICATION-27.3.1.json) a reprodus șase biblioteci pe un Mac Intel.
 
 ### Etapa anterioară · Mac Pro 5,1
 

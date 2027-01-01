@@ -40,7 +40,9 @@ Thanks also to [Dortania / OpenCore Legacy Patcher](https://github.com/dortania/
 
 **31 December 2026 – 1 January 2027 · [ASUS P8Z77-V · First physical upgrade with the Golden Gate USB installer](ivy-bridge-rx580/UPGRADE.md)**
 
-The upgrade from 27.3 to 27.3.1 preserved user data on the external SSD. After a separate display repair, the owner confirmed an Xcode build, the camera, Weather and MacPorts. The result covers this PC only.
+The assisted upgrade from 27.3 to 27.3.1 preserved user data on the external SSD. The ASUS initially started with a black screen. [Four repairs](ivy-bridge-rx580/REPAIRS.md#pc-7) followed. The owner confirmed the display, camera, Weather and MacPorts.
+
+At 19:07 after restart, the owner played YouTube in 4K simultaneously in Safari and Firefox, used Messages, unlocked the PC with an Apple Watch and compiled an Xcode project. Work on this ASUS is closed for 27.3.1. Full rollback remains untested. A [separate rebuild](ivy-bridge-rx580/VERIFICATION-27.3.1.json) reproduced six libraries on an Intel Mac.
 
 ### Previous milestone · Mac Pro 5,1
 

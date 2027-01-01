@@ -1046,28 +1046,95 @@
       "deployable": false
     },
     "pc_asus": {
-      "as_of": "2026-12-28",
+      "as_of": "2027-01-01",
       "platform": "ASUS P8Z77-V / Core i7-3770K / RX 580",
-      "build": "26C62",
-      "status": "OWNER_CONFIRMED_PHYSICAL_USB_DESKTOP_AFTER_REPAIRS",
+      "build": "26C91",
+      "status": "OWNER_CONFIRMED_AFTER_ASSISTED_UPGRADE_AND_REPAIRS",
       "reference": "../ivy-bridge-rx580/REGISTRY-DELTA.json",
       "evidence": "../ivy-bridge-rx580/EVIDENCE.json",
-      "rebuild": "../ivy-bridge-rx580/VERIFICATION.json",
-      "active_repairs": 6,
+      "rebuild": "../ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+      "active_repairs": 10,
       "automatic_activation": false,
       "deployable": false,
-      "scope": "One owner-operated PC, fresh installation to an external SSD with manual work. Private installer excluded. No release or upgrade approval.",
+      "scope": "One ASUS P8Z77-V on 27.3.1. The owner closed work on this build after the final check at 19:07. No general upgrade, release or recovery approval.",
       "upgrade_observation": {
         "as_of": "2027-01-01",
         "from_build": "26C62",
         "to_build": "26C91",
         "report": "../ivy-bridge-rx580/UPGRADE.md",
         "report_ro": "../ivy-bridge-rx580/UPGRADE.ro.md",
-        "scope_en": "Assisted USB upgrade on one PC with user data preserved. The display worked after a separate repair. The six repairs and checks above cover 27.3 only.",
-        "scope_ro": "Upgrade asistat de pe USB pe un singur PC cu datele utilizatorului păstrate. Imaginea a revenit după o reparație separată. Cele șase reparații și verificările de mai sus privesc doar 27.3.",
+        "scope_en": "Assisted USB upgrade on one PC with user data preserved. PC-1–PC-6 date from 27.3. PC-7–PC-10 followed on 27.3.1. PC-8 disables task control port hardening system-wide.",
+        "scope_ro": "Upgrade asistat de pe USB pe un singur PC cu datele utilizatorului păstrate. PC-1–PC-6 datează de la 27.3. PC-7–PC-10 au urmat pe 27.3.1. PC-8 dezactivează protecția porturilor de control ale proceselor în întregul sistem.",
         "baseline_promoted": false,
         "deployable": false,
-        "automatic_activation": false
+        "automatic_activation": false,
+        "confirmed_en": "Display, Logitech C930e on USB 2, Weather, MacPorts, graphical OpenCore menu and one outgoing AirDrop transfer. After restart at the 19:07 check, simultaneous YouTube 4K in Safari and Firefox, Messages, Apple Watch unlock and an Xcode project build.",
+        "confirmed_ro": "Imaginea, Logitech C930e pe USB 2, Vremea, MacPorts, meniul grafic OpenCore și un transfer AirDrop la trimitere. La verificarea de la 19:07 după repornire, YouTube 4K simultan în Safari și Firefox, Mesaje, deblocarea cu Apple Watch și compilarea unui proiect în Xcode.",
+        "pending_en": "Cold-start mounting with the replacement adapter, AirDrop reception, FaceTime video and full rollback need separate tests. Other limits are recorded in the platform register.",
+        "pending_ro": "Montarea la rece cu noul adaptor, primirea prin AirDrop, un apel video prin FaceTime și revenirea completă cer probe separate. Registrul platformei descrie celelalte limite."
+      },
+      "first_checked_by_build": {
+        "26C62": [
+          "PC-1",
+          "PC-2",
+          "PC-3",
+          "PC-4",
+          "PC-5",
+          "PC-6"
+        ],
+        "26C91": [
+          "PC-7",
+          "PC-8",
+          "PC-9",
+          "PC-10"
+        ]
+      },
+      "additional_repairs": [
+        {
+          "id": "PC-7",
+          "source": "../ivy-bridge-rx580/sources/27.3.1/02-metal-framebuffer.patch",
+          "proof": "../ivy-bridge-rx580/REPAIRS.md#pc-7",
+          "proof_ro": "../ivy-bridge-rx580/REPAIRS.ro.md#pc-7",
+          "result": "Display works after the upgrade.",
+          "security": "unchanged"
+        },
+        {
+          "id": "PC-8",
+          "source": "../ivy-bridge-rx580/EFI/README.md",
+          "proof": "../ivy-bridge-rx580/REPAIRS.md#pc-8",
+          "proof_ro": "../ivy-bridge-rx580/REPAIRS.ro.md#pc-8",
+          "result": "Firefox loads pages.",
+          "security": "Disables task control port hardening across the system. This weakens process isolation."
+        },
+        {
+          "id": "PC-9",
+          "source": "../ivy-bridge-rx580/sources/27.3.1/04-hao-runtime.patch",
+          "proof": "../ivy-bridge-rx580/REPAIRS.md#pc-9",
+          "proof_ro": "../ivy-bridge-rx580/REPAIRS.ro.md#pc-9",
+          "result": "967 caches rebuilt, no failures or denied cache reads reported in the first 15 minutes. Startup speed unmeasured.",
+          "security": "unchanged"
+        },
+        {
+          "id": "PC-10",
+          "source": "../ivy-bridge-rx580/sources/27.3.1/04-hao-runtime.patch",
+          "proof": "../ivy-bridge-rx580/REPAIRS.md#pc-10",
+          "proof_ro": "../ivy-bridge-rx580/REPAIRS.ro.md#pc-10",
+          "result": "Xcode ExternalViewService passed its earlier failure point after restart. The owner rebuilt a project at 19:07.",
+          "security": "unchanged"
+        }
+      ],
+      "prior_27_3": {
+        "as_of": "2026-12-28",
+        "platform": "ASUS P8Z77-V / Core i7-3770K / RX 580",
+        "build": "26C62",
+        "status": "OWNER_CONFIRMED_PHYSICAL_USB_DESKTOP_AFTER_REPAIRS",
+        "reference": "../ivy-bridge-rx580/REGISTRY-DELTA.json",
+        "evidence": "../ivy-bridge-rx580/EVIDENCE.json",
+        "rebuild": "../ivy-bridge-rx580/VERIFICATION.json",
+        "active_repairs": 6,
+        "automatic_activation": false,
+        "deployable": false,
+        "scope": "One owner-operated PC, fresh installation to an external SSD with manual work. Private installer excluded. No release or upgrade approval."
       }
     },
     "macpro51": {

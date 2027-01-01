@@ -17,9 +17,24 @@
 | SMBIOS | iMacPro1,1, `UpdateSMBIOSMode` Custom, `CustomSMBIOSGuid` on |
 | Booter patch | Skip Board ID check |
 | `revpatch` | `sbvmm,f16c` |
-| boot-args | `-v keepsyms=1 debug=0x100 amfi=0x80 -lilubetaall shdaid=1 auxKCAtBoot=false` |
+| boot-args | `-v keepsyms=1 debug=0x100 amfi=0x80 -lilubetaall shdaid=1 auxKCAtBoot=false ipc_control_port_options=0` |
 | `csr-active-config` | `03080000` |
 | SecureBootModel, DmgLoading | Disabled, Any |
+| `MinKernel` of IntelCommpage and HaoExec | `27.0.0` |
+
+### Changed on 27.3.1 / Schimbat pe 27.3.1
+
+**EN**
+
+- [PC-8](../REPAIRS.md#pc-8) restored Firefox on this PC. `ipc_control_port_options=0` disables task control port hardening for the entire system. The risk extends beyond Firefox, even with SIP already reduced.
+- `MinKernel` 27.0.0 keeps our two extensions away from an older kernel, such as the installer's Tahoe kernel, where IntelCommpage stops with a panic.
+- **OpenCore's graphical menu.** OpenCore built from 31 December 2026 on (commit `4196499f`) needs `CapsLock.icns` in the theme named by `PickerVariant`. Without it OpenCore shows the text menu. The owner took the file from [OcBinaryData](https://github.com/acidanthera/OcBinaryData), `Resources/Image/Acidanthera/GoldenGate`. It is not included here, because that repository names no licence.
+
+**RO**
+
+- [PC-8](../REPAIRS.ro.md#pc-8) a restabilit funcționarea Firefox pe acest PC. `ipc_control_port_options=0` dezactivează protecția porturilor de control ale proceselor în întregul sistem. Riscul se extinde dincolo de Firefox, chiar dacă protecția SIP este deja redusă.
+- `MinKernel` 27.0.0 ține cele două extensii ale noastre departe de un nucleu mai vechi, cum este cel din Tahoe cu care pornește instalatorul, unde IntelCommpage se oprește cu o panică.
+- **Meniul grafic OpenCore.** OpenCore construit din 31 decembrie 2026 încoace (commit `4196499f`) cere `CapsLock.icns` în tema numită de `PickerVariant`. Fără el, OpenCore arată meniul text. Proprietarul a luat fișierul din [OcBinaryData](https://github.com/acidanthera/OcBinaryData), `Resources/Image/Acidanthera/GoldenGate`. Nu este inclus aici, fiindcă acel depozit nu numește o licență.
 
 ## Kexts
 

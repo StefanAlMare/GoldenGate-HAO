@@ -1,8 +1,10 @@
-# Installer universal Intel — direcția proiectului
+# Golden Gate Installer & Upgrader pentru calculatoare Intel
 
 ## 1 ianuarie 2027 · Primul nostru upgrade de pe USB pe un calculator fizic
 
-Pe 31 decembrie, upgrade-ul de la 27.3 la 27.3.1 pe [ASUS P8Z77-V](../ivy-bridge-rx580/UPGRADE.ro.md) s-a încheiat cu datele utilizatorului păstrate. Sistemul a pornit cu ecranul negru. O reparație separată a readus imaginea pe 1 ianuarie. Proba a necesitat intervenții manuale. Rămâne de verificat revenirea completă după încheierea upgrade-ului.
+Pe 31 decembrie, [ASUS P8Z77-V](../ivy-bridge-rx580/UPGRADE.ro.md) a trecut de la 27.3 (26C62) la 27.3.1 (26C91) printr-un upgrade asistat care a păstrat datele utilizatorului. Ecranul a rămas negru. Pe 1 ianuarie au urmat [patru reparații separate](../ivy-bridge-rx580/REPAIRS.ro.md#pc-7) pentru afișare, Firefox, cache-urile de traducere și un serviciu Xcode. Modificarea pentru Firefox reduce protecția întregului sistem.
+
+La 19:07, după repornire, proprietarul a redat simultan clipuri YouTube în 4K în Safari și Firefox, a folosit Mesaje, a deblocat PC-ul cu Apple Watch și a compilat un proiect în Xcode. Lucrul la acest ASUS s-a încheiat pentru 27.3.1. Revenirea completă rămâne neprobată.
 
 **Probe virtuale anterioare.** Am trecut de la 27.3 la 27.3.1 într-o mașină virtuală cu date de test. În probe separate, am reinstalat aceeași versiune și am recuperat sistemul după o întrerupere.
 
@@ -22,9 +24,9 @@ Ulterior, vrem să adăugăm unelte de reparare, o opțiune pentru trimiterea de
 - [ASUS P5Q · Core 2](../core2/r11-source/STATUS.ro.md) — Pe 27.2.1 (26B131), ultima pornire confirmată a folosit R8 și harta USB anterioară. Am reinstalat R9. Verificarea pornirii rămâne în așteptare.
 - **26–28 decembrie 2026 · [Prima instalare fizică de pe USB pe ASUS P8Z77-V](../ivy-bridge-rx580/README.ro.md)**
 
-  Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Au urmat șase reparații pe acest PC. [Upgrade-ul ulterior](../ivy-bridge-rx580/UPGRADE.ro.md) a necesitat o reparație separată pentru afișare.
+  Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. PC-1–PC-6 datează de la acea instalare. PC-7–PC-10 au urmat după [upgrade-ul la 27.3.1](../ivy-bridge-rx580/UPGRADE.ro.md).
 
-  [Șase reparații](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
+  [Reparații](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
 
 - **29–30 decembrie 2026 · [Mac Pro 5,1 cu FirePro W5100](../mac-pro-5-1-w5100/README.ro.md)**
 
@@ -61,7 +63,7 @@ Obiectivul este **un singur ciclu de instalare, actualizare și reparare bazat p
 | Coexistență Tahoe | Grup System/Data Golden Gate separat în containerul autorizat existent; protejează Tahoe și auxiliarele comune | Necalificată fizic |
 | Verificare și recuperare | Validare înaintea primei porniri normale; păstrează System/Data/Preboot recuperabile și recuperare independentă | Referințele R4 și recuperarea după întrerupere în VM acoperă scenarii precise. Recuperarea integrală rămâne necalificată. |
 | Actualizare HAO | Descoperă versiunile reale, reconciliază rețetele și dependențele; regenerează doar artefactele afectate | Actualizare runtime R3 delimitată; recuperare completă deschisă |
-| Upgrade macOS manual | Păstrează datele, aplică HAO înaintea primei porniri normale; validează două build-uri reale și revenirea | [27.3 → 27.3.1 pe un ASUS](../ivy-bridge-rx580/UPGRADE.ro.md) a păstrat datele și a necesitat o reparație separată pentru afișare. Revenirea completă rămâne neprobată. |
+| Upgrade macOS manual | Păstrarea datelor, aplicarea HAO înainte de prima pornire normală și verificarea revenirii între două build-uri | [27.3 → 27.3.1 pe un ASUS](../ivy-bridge-rx580/UPGRADE.ro.md) a păstrat datele cu intervenții manuale. Au urmat patru reparații. Revenirea completă rămâne neprobată. |
 | OTA nativ macOS | Software Update nativ, cu calificarea separată a tranziției și a recuperării | Nevalidat |
 
 Proveniența pentru `stub-identities`, `trusted-cdhashes` și `install.json` rămâne deschisă în Install, Update și Repair. Trebuie documentate producătorul, versiunile, intrările exacte, regenerarea și verificarea rezultatului. Dovezile despre hash-urile instalate nu închid proveniența de generare. [Registrul surselor](../source-closure/SOURCE-CLOSURE.json).

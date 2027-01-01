@@ -2,7 +2,9 @@
 
 **31 decembrie 2026 – 1 ianuarie 2027 · [ASUS P8Z77-V · Primul upgrade pe un calculator fizic cu instalatorul USB Golden Gate](ivy-bridge-rx580/UPGRADE.ro.md)**
 
-Upgrade-ul de la 27.3 la 27.3.1 a păstrat datele utilizatorului pe SSD-ul extern. După o reparație separată pentru afișare, proprietarul a confirmat o compilare în Xcode, camera, Vremea și MacPorts. Rezultatul privește doar acest calculator.
+Upgrade-ul asistat de la 27.3 (26C62) la 27.3.1 (26C91) a păstrat datele utilizatorului. Au urmat patru reparații. Proprietarul a confirmat rezultatul final după repornire la 19:07. Pe un alt Mac Intel am reprodus cei doi arbori de surse și amprentele tuturor celor șase biblioteci.
+
+[PC-7 · Afișare](ivy-bridge-rx580/REPAIRS.ro.md#pc-7) · [PC-8 · Firefox și riscul de securitate](ivy-bridge-rx580/REPAIRS.ro.md#pc-8) · [PC-9 · Cache-uri](ivy-bridge-rx580/REPAIRS.ro.md#pc-9) · [PC-10 · Xcode](ivy-bridge-rx580/REPAIRS.ro.md#pc-10) · [Compilare](ivy-bridge-rx580/BUILD.ro.md#27-3-1) · [Verificare](ivy-bridge-rx580/VERIFICATION-27.3.1.json) · [Probleme deschise](ivy-bridge-rx580/REGISTRY-DELTA.json)
 
 **29–30 decembrie 2026 · Golden Gate 27.3 (26C62)**
 
@@ -14,7 +16,7 @@ Al doilea calculator instalat fizic de pe USB, după ASUS P8Z77-V, și primul Ma
 
 Golden Gate 27.3 (26C62) a ajuns la desktop pe un SSD extern, cu OpenCore și intervenții manuale. Cele șase reparații și verificările prin recompilare de mai jos privesc doar 27.3.
 
-[Șase reparații](ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](ivy-bridge-rx580/EVIDENCE.json)
+[PC-1–PC-6](ivy-bridge-rx580/REPAIRS.ro.md#pc-1) · [Compilare](ivy-bridge-rx580/BUILD.ro.md) · [Verificarea pe 27.3](ivy-bridge-rx580/VERIFICATION.json) · [Dovezi](ivy-bridge-rx580/EVIDENCE.json)
 
 [Installer E2 · De la USB virtual la desktop](installer/e2-source/STATUS.ro.md) · [Compilare, testare și revenire](installer/e2-source/BUILD.ro.md) · [Cronologie](installer/CHRONOLOGY.ro.md) · [Dovezi](installer/e2-source/EVIDENCE.json)
 

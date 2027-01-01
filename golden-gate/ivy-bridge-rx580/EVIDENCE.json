@@ -155,7 +155,7 @@
     "Same complete installation and repair set on another computer"
   ],
   "timezone": "Europe/Bucharest",
-  "scope": "One owner-operated PC. Physical results come from owner observations and machine reports. The separate Mac audit reproduces source trees and components only.",
+  "scope": "The top-level observations, limits and rebuild apply to this PC on 27.3 (26C62). See final_27_3_1 for the later upgrade, checks and separate rebuild on 27.3.1 (26C91).",
   "hardware_profile": "../hardware-profiles/hackintosh/ASUS-Z77-i7-3770K-RX580.json",
   "physical_install": {
     "date": "2026-12-26",
@@ -189,5 +189,139 @@
     "visual_result": "Owner saw the corrected Weather wind map on 27 December. The persistent library was installed at 00:48. Graphics were confirmed after restart at 01:14."
   },
   "open_limits": "REGISTRY-DELTA.json",
-  "mac_source_check": "VERIFICATION.json"
+  "mac_source_check": "VERIFICATION.json",
+  "final_27_3_1": {
+    "as_of": "2027-01-01",
+    "state": "The owner confirmed the final checks at 19:07 after restart. Work on this PC is closed for 27.3.1 until the next macOS upgrade.",
+    "system": {
+      "macos": "27.3.1",
+      "build": "26C91",
+      "donor": "macOS Tahoe 26.7.5 (25G342)",
+      "oclp": "bc1650174849c0ff09a462b8bf1e997524d27d13"
+    },
+    "reconstruction": {
+      "hao": {
+        "base": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+        "patches": [
+          "sources/01-kernel-foundation-haoexec.patch",
+          "sources/27.3.1/02-metal-framebuffer.patch",
+          "sources/27.3.1/03-cryptex-cachefix-shims.patch"
+        ],
+        "result_tree": "3d73d740e0d3409ec57669d5522e30a50fb68c10"
+      },
+      "hao_runtime": {
+        "base": "d25585f7d4ad1215953fc0ee2fe9876c339e5944",
+        "patches": [
+          "sources/27.3.1/04-hao-runtime.patch"
+        ],
+        "result_tree": "22947e09166321c81a2c016414f92e4f2f626ec1"
+      }
+    },
+    "patch_sha256": {
+      "sources/27.3.1/02-metal-framebuffer.patch": "11c7e3b9af32da5f0d9a3ec5f735b79a8d61a7667cbe2702b47969c26cf746c7",
+      "sources/27.3.1/03-cryptex-cachefix-shims.patch": "0ab1ba5551aa83fa96afd3075a105f447fa4fdbf8335fb829e2bc654d31275d8",
+      "sources/27.3.1/04-hao-runtime.patch": "f7fdcd6e2d99f1d3d6416f86681a6ad001ac861598feb53c9b61b13f8ed5ac33"
+    },
+    "installed_sha256": {
+      "libhao.dylib": "991c1067bdb53696d6956ed8193952aea97d1f4afd1ebc2d1915b2f3f245503c",
+      "libhao_identity.dylib": "6e383ba6f75ba1e46a702c82f43025a993cc5e0406f01cbc14131fcd8feb609e",
+      "libmetal-framebuffer.dylib": "9cb8dac4fb75f8238ea3c1a90530bd81d6545aa52275be17430bd47d79d4dc98",
+      "liblifs_compat.dylib": "aef605b44688edb742ab06227830e489509b48cd40ae60820325a9a6634391b6",
+      "libstream_groups.dylib": "baa7ef2dd63f659a4e3c839a5043e0525d755201677220a33649088d6966e456",
+      "libbattery_pack.dylib": "e59671ff48faf9c725a8f7293f31cc13821568f35f5f9bdda0c1761d1f4ab2c0"
+    },
+    "confirmed": [
+      {
+        "what": "One outgoing AirDrop transfer marked as sent. Reception on the ASUS remains untested.",
+        "when": "2027-01-01",
+        "by": "owner screenshot",
+        "reference": "GALLERY.md"
+      },
+      {
+        "what": "Display, Xcode build at 16:06, Logitech C930e USB 2 camera in Photo Booth, Weather",
+        "when": "2027-01-01 16:07",
+        "by": "owner, on the real computer"
+      },
+      {
+        "what": "MacPorts",
+        "when": "2027-01-01 16:16",
+        "by": "owner, on the real computer"
+      },
+      {
+        "what": "Sticky bit present on /private/var/tmp, /Users/Shared, /Library/Caches and /Library/Fonts",
+        "when": "2027-01-01 16:49",
+        "by": "report from the computer"
+      },
+      {
+        "what": "Camera identified as Logitech C930e, on a USB 2 controller. Devices listed on both EHCI controllers",
+        "when": "2027-01-01 16:49",
+        "by": "report from the computer"
+      },
+      {
+        "what": "Firefox and OpenCore's graphical menu",
+        "when": "2027-01-01 18:17",
+        "by": "owner, on the real computer"
+      },
+      {
+        "what": "After restart, Safari and Firefox played YouTube in 4K simultaneously. The owner confirmed Messages and Apple Watch unlock and rebuilt an Xcode project.",
+        "when": "2027-01-01 19:07",
+        "by": "owner, on the real computer"
+      },
+      {
+        "what": "After the restart: installed libraries match, 967 caches (3.8 GB), 0 failed, no refused cache read in the log of the first 15 minutes, no new crash after the update",
+        "when": "2027-01-01 19:08",
+        "by": "report from the computer"
+      }
+    ],
+    "observed_faults": [
+      {
+        "what": "Black screen: MTLCompilerService stopped at each request, WindowServer after it, three restarts by the watchdog on 1 January",
+        "when": "2026-12-31 18:48 to 2027-01-01 15:56",
+        "state": "repaired, PC-7"
+      },
+      {
+        "what": "Firefox child processes and GPU helper stopped, EXC_GUARD ILLEGAL_MOVE, 31 reports",
+        "when": "2027-01-01 16:26-16:53",
+        "state": "repaired, PC-8"
+      },
+      {
+        "what": "Xcode ExternalViewService stopped",
+        "when": "2027-01-01 16:05",
+        "state": "repaired, PC-10"
+      },
+      {
+        "what": "WindowServer stopped once on a gesture from Universal Control, assertion consistent_focus_change in SkyLight",
+        "when": "2027-01-01 16:51",
+        "state": "not repaired, not seen again"
+      },
+      {
+        "what": "findmylocateagent found stopped with signal 9",
+        "when": "2027-01-01 16:49",
+        "state": "known memory limit on our Mac Pro 5,1, the same cause is likely here but was not proven"
+      }
+    ],
+    "not_measured": [
+      "Startup speed before or after PC-9"
+    ],
+    "not_tested": [
+      "FaceTime sign-in and video on 27.3.1",
+      "sleep and wake on 27.3.1",
+      "Chrome on 27.3.1",
+      "separate results for Wi-Fi, Bluetooth and sound on 27.3.1",
+      "automatic mounting at a cold start",
+      "an arm64-only program through HaoExec",
+      "receiving by AirDrop",
+      "full rollback after the upgrade",
+      "Same complete installation and repair set on another computer"
+    ],
+    "source_check": "VERIFICATION-27.3.1.json",
+    "mac_rebuild": {
+      "date": "2027-01-01",
+      "reference": "VERIFICATION-27.3.1.json",
+      "trees_matched": 2,
+      "libraries_matched": 6,
+      "libraries_compared": 6,
+      "scope": "Separate Intel Mac. No deployment or full system build."
+    }
+  }
 }

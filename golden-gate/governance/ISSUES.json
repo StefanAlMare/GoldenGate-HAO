@@ -2420,29 +2420,34 @@
       "notice": "Platform dispositions only. GG-ISS and shared GG-ISSUE have separate namespaces. Closure includes accepted limits."
     },
     "pc_asus": {
-      "as_of": "2026-12-28",
+      "as_of": "2027-01-01",
       "platform": "ASUS P8Z77-V / Core i7-3770K / RX 580",
-      "build": "26C62",
-      "status": "OWNER_CONFIRMED_PHYSICAL_USB_DESKTOP_AFTER_REPAIRS",
+      "build": "26C91",
+      "status": "OWNER_CONFIRMED_AFTER_ASSISTED_UPGRADE_AND_REPAIRS",
       "reference": "../ivy-bridge-rx580/REGISTRY-DELTA.json",
       "evidence": "../ivy-bridge-rx580/EVIDENCE.json",
-      "rebuild": "../ivy-bridge-rx580/VERIFICATION.json",
-      "active_repairs": 6,
+      "rebuild": "../ivy-bridge-rx580/VERIFICATION-27.3.1.json",
+      "active_repairs": 10,
       "automatic_activation": false,
       "deployable": false,
-      "scope": "One owner-operated PC, fresh installation to an external SSD with manual work. Private installer excluded. No release or upgrade approval.",
+      "scope": "One ASUS P8Z77-V on 27.3.1. The owner closed work on this build after the final check at 19:07. No general upgrade, release or recovery approval.",
       "open_items": [
-        "ISS-308",
-        "PC-NEW-LIFS-RETRAS",
         "VM-PMAP-RECYCLE",
         "PC-ASUS-OBS-27",
-        "PC-ASUS-4X"
+        "PC-ASUS-4X",
+        "ISS-437",
+        "ISS-392",
+        "ISS-390-SPEED"
       ],
       "untested": [
-        "camera and FaceTime video",
+        "FaceTime sign-in and video on 27.3.1",
+        "sleep and wake on 27.3.1",
+        "Chrome on 27.3.1",
+        "separate results for Wi-Fi, Bluetooth and sound on 27.3.1",
         "automatic mounting at a cold start",
         "an arm64-only program through HaoExec",
-        "another macOS version, upgrade",
+        "receiving by AirDrop",
+        "full rollback after the upgrade",
         "Same complete installation and repair set on another computer"
       ],
       "upgrade_observation": {
@@ -2451,15 +2456,70 @@
         "to_build": "26C91",
         "report": "../ivy-bridge-rx580/UPGRADE.md",
         "report_ro": "../ivy-bridge-rx580/UPGRADE.ro.md",
-        "scope_en": "Assisted USB upgrade on one PC with user data preserved. The display worked after a separate repair. The six repairs and checks above cover 27.3 only.",
-        "scope_ro": "Upgrade asistat de pe USB pe un singur PC cu datele utilizatorului păstrate. Imaginea a revenit după o reparație separată. Cele șase reparații și verificările de mai sus privesc doar 27.3.",
+        "scope_en": "Assisted USB upgrade on one PC with user data preserved. PC-1–PC-6 date from 27.3. PC-7–PC-10 followed on 27.3.1. PC-8 disables task control port hardening system-wide.",
+        "scope_ro": "Upgrade asistat de pe USB pe un singur PC cu datele utilizatorului păstrate. PC-1–PC-6 datează de la 27.3. PC-7–PC-10 au urmat pe 27.3.1. PC-8 dezactivează protecția porturilor de control ale proceselor în întregul sistem.",
         "baseline_promoted": false,
         "deployable": false,
         "automatic_activation": false,
-        "confirmed_en": "Display, an Xcode build, camera, Weather and MacPorts. The replacement mounting adapter is installed.",
-        "confirmed_ro": "Imaginea, o compilare în Xcode, camera, Vremea și MacPorts. Noul adaptor de montare este instalat.",
-        "pending_en": "Check automatic disk mounting at a cold start, FaceTime video and full rollback after a completed upgrade.",
-        "pending_ro": "De verificat montarea automată a discurilor la pornirea la rece, un apel video prin FaceTime și revenirea completă după încheierea upgrade-ului."
+        "confirmed_en": "Display, Logitech C930e on USB 2, Weather, MacPorts, graphical OpenCore menu and one outgoing AirDrop transfer. After restart at the 19:07 check, simultaneous YouTube 4K in Safari and Firefox, Messages, Apple Watch unlock and an Xcode project build.",
+        "confirmed_ro": "Imaginea, Logitech C930e pe USB 2, Vremea, MacPorts, meniul grafic OpenCore și un transfer AirDrop la trimitere. La verificarea de la 19:07 după repornire, YouTube 4K simultan în Safari și Firefox, Mesaje, deblocarea cu Apple Watch și compilarea unui proiect în Xcode.",
+        "pending_en": "Cold-start mounting with the replacement adapter, AirDrop reception, FaceTime video and full rollback need separate tests. Other limits are recorded in the platform register.",
+        "pending_ro": "Montarea la rece cu noul adaptor, primirea prin AirDrop, un apel video prin FaceTime și revenirea completă cer probe separate. Registrul platformei descrie celelalte limite."
+      },
+      "first_checked_by_build": {
+        "26C62": [
+          "PC-1",
+          "PC-2",
+          "PC-3",
+          "PC-4",
+          "PC-5",
+          "PC-6"
+        ],
+        "26C91": [
+          "PC-7",
+          "PC-8",
+          "PC-9",
+          "PC-10"
+        ]
+      },
+      "closed_here": [
+        "ISS-308",
+        "PC-NEW-LIFS-RETRAS",
+        "ISS-438"
+      ],
+      "not_measured": [
+        "Startup speed before or after PC-9"
+      ],
+      "notes": {
+        "ISS-392": "Find My agent stopped. The memory limit observed on the Mac Pro is only a likely explanation here.",
+        "ISS-437": "One WindowServer stop with Universal Control at 16:51. The session restarted. This remains open."
+      },
+      "prior_27_3": {
+        "as_of": "2026-12-28",
+        "platform": "ASUS P8Z77-V / Core i7-3770K / RX 580",
+        "build": "26C62",
+        "status": "OWNER_CONFIRMED_PHYSICAL_USB_DESKTOP_AFTER_REPAIRS",
+        "reference": "../ivy-bridge-rx580/REGISTRY-DELTA.json",
+        "evidence": "../ivy-bridge-rx580/EVIDENCE.json",
+        "rebuild": "../ivy-bridge-rx580/VERIFICATION.json",
+        "active_repairs": 6,
+        "automatic_activation": false,
+        "deployable": false,
+        "scope": "One owner-operated PC, fresh installation to an external SSD with manual work. Private installer excluded. No release or upgrade approval.",
+        "open_items": [
+          "ISS-308",
+          "PC-NEW-LIFS-RETRAS",
+          "VM-PMAP-RECYCLE",
+          "PC-ASUS-OBS-27",
+          "PC-ASUS-4X"
+        ],
+        "untested": [
+          "camera and FaceTime video",
+          "automatic mounting at a cold start",
+          "an arm64-only program through HaoExec",
+          "another macOS version, upgrade",
+          "Same complete installation and repair set on another computer"
+        ]
       }
     },
     "macpro51": {

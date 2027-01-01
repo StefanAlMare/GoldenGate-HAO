@@ -1,8 +1,8 @@
-# ASUS P8Z77-V · Șase reparații pe Golden Gate 27.3
+# ASUS P8Z77-V · Reparații pe Golden Gate 27.3 și 27.3.1
 
 [English](REPAIRS.md) · [Calculatorul și starea](README.ro.md) · [Construire](BUILD.ro.md)
 
-Aceste șase reparații și verificările lor se referă la 27.3 (26C62). [Raportul de upgrade](UPGRADE.ro.md) prezintă ce a confirmat proprietarul pe 27.3.1.
+[PC-1–PC-6](#pc-1) au fost verificate inițial pe 27.3 (26C62). [PC-7–PC-10](#pc-7) au urmat după upgrade-ul la 27.3.1 (26C91). Vedeți [ce componente s-au păstrat](#carried-forward).
 
 <a name="pc-1"></a>
 
@@ -96,6 +96,85 @@ Patch-ul 03 conține modificările. Reconstruirea întregului Cryptex necesită 
 **Reparația.** Cererea merge la nucleu neschimbată. Numai după exact acest refuz se mai trimite o dată, în forma veche. Nucleul decide în continuare. Nu se aprobă nimic în locul lui.
 
 **Rezultat.** Deblocarea cu ceasul a funcționat și după trezire pe 28 decembrie. Cauza a fost găsită de [KGP, HAO-X299](https://github.com/kgp-macPro/HAO-X299). Vezi `src/gg_aks57.h` în patch-ul 04.
+
+# Patru reparații pe Golden Gate 27.3.1
+
+Aceste patru reparații au urmat după [upgrade-ul la 27.3.1 (26C91)](UPGRADE.ro.md). [Rezultatele din 1 ianuarie 2027](EVIDENCE.json) privesc un singur ASUS. [Ghidul surselor](BUILD.ro.md#27-3-1) acoperă PC-7, PC-9 și PC-10. PC-8 este o setare EFI.
+
+<a name="pc-7"></a>
+
+## 7. Imaginea după upgrade
+
+[`sources/27.3.1/02-metal-framebuffer.patch`](sources/27.3.1/02-metal-framebuffer.patch) · [`sources/27.3.1/03-cryptex-cachefix-shims.patch`](sources/27.3.1/03-cryptex-cachefix-shims.patch) · [Dovezi](EVIDENCE.json)
+
+**Problema.** 27.3.1 pornea cu ecranul negru. `MTLCompilerService` cădea la fiecare cerere, apoi se oprea WindowServer. Mecanismul de supraveghere din macOS repornea apoi calculatorul.
+
+**Cauza.** O greșeală a noastră, într-o piesă adăugată în cache-ul comun pentru acest kit. Înainte să folosească biblioteca noastră Metal, piesa chema `access()` din copia `libsystem_kernel` aflată în cache. Un proces încarcă biblioteca aceasta din fișierul ei, deci copia din cache nu este inițializată niciodată. Sandbox-ul compilatorului refuza fișierul, iar drumul de eroare trecea printr-o tabelă goală.
+
+**Reparația.** Piesa face direct apelul de sistem `access`. Dacă nucleul refuză, rulează funcția Apple neschimbată. Aceeași schimbare s-a făcut în toate cele cinci piese care întrebau așa. Un test respinge acum orice piesă care cheamă o funcție din `libsystem_kernel`, `libsystem_platform` sau `libsystem_pthread`, în afară de `___error`.
+
+**Domeniu.** Defectul a afectat versiunea de Cryptex folosită aici pe 27.3.1. Sandbox-ul păstrează aceeași decizie de acces. Alte calculatoare cer verificări proprii.
+
+**Dovada.** Într-o mașină virtuală, aceeași cerere a eșuat de 4 ori din 4 cu imaginea veche și a trecut de 4 ori din 4 cu cea nouă. Proprietarul a confirmat imaginea pe acest PC la 16:07. Reparația a scris numai în Cryptex. macOS, HAO și EFI au rămas neschimbate.
+
+<a name="pc-8"></a>
+
+## 8. Firefox
+
+[Setări EFI](EFI/README.md) · [Dovezi](EVIDENCE.json)
+
+**Problema.** Firefox 162.0.2 se deschidea, dar nu încărca nicio pagină, nici măcar setările. Cu un profil gol a eșuat de 6 ori din 6.
+
+**Cauza.** Nucleul oprea procesele-copil ale Firefox cu `EXC_GUARD ILLEGAL_MOVE`, când își trimiteau portul de control către părinte. OpenCore Legacy Patcher adaugă `ipc_control_port_options=0` oriunde coboară SIP. EFI-ul acestui PC cobora SIP fără argument. Mecanismul l-am citit în sursa Apple xnu-12377, nu în nucleul 27. Pe 27 decembrie Firefox mergea aici cu aceleași argumente de pornire și nu știm de ce.
+
+**Reparația.** `ipc_control_port_options=0` în `boot-args`.
+
+**Cost de securitate.** Modificarea dezactivează protecția porturilor de control ale proceselor în întregul sistem. Riscul se extinde dincolo de Firefox, chiar dacă protecția SIP este deja redusă.
+
+**Dovada.** Proprietarul a confirmat Firefox la 18:17 și din nou la 19:07.
+
+<a name="pc-9"></a>
+
+## 9. Cache-urile de traducere pentru programele din sandbox
+
+[`sources/27.3.1/04-hao-runtime.patch`](sources/27.3.1/04-hao-runtime.patch), `src/aot_policy.c`, `src/jit.c` · [Dovezi](EVIDENCE.json)
+
+**Problema.** HAO ținea cache-urile făcute pe calculator în `/private/var/db/hao`. Programele din App Sandbox nu pot citi folderul, deci își traduceau codul din nou la fiecare pornire.
+
+**Reparația.** HAO caută și scrie cache-urile în `/Library/Apple/usr/lib/hao/aot`, pe volumul Data, cu aceleași reguli de proprietate. Dacă folderul lipsește, folosește locul vechi.
+
+**Limita.** Un program al cărui sandbox permite numai `system.sb` de la Apple rămâne ca înainte. **Efectul asupra vitezei de pornire nu a fost măsurat.**
+
+**Dovada.** După repornire, raportul arăta 967 de cache-uri noi (3,8 GB), niciun eșec și nicio citire refuzată în jurnalul primelor 15 minute.
+
+<a name="pc-10"></a>
+
+## 10. ExternalViewService din Xcode
+
+[`sources/27.3.1/04-hao-runtime.patch`](sources/27.3.1/04-hao-runtime.patch), `src/process_identity.c`, `src/cf_identity.h` · [Dovezi](EVIDENCE.json)
+
+**Problema.** `ExternalViewService` din Xcode se oprea cu „unable to obtain XPC info dictionary”. Compilările mergeau.
+
+**Cauza.** AppKit cere folderul principal al programului cât timp HAO încă îi încarcă bibliotecile. HAO scria calea programului în CoreFoundation abia după aceea, deci răspunsul rămânea `/usr/libexec`, unde este instalat HAO. O copie a HAO din alt folder ascunde defectul.
+
+**Reparația.** Biblioteca de identitate a HAO scrie calea când este încărcată, înaintea oricărei biblioteci a programului.
+
+**Dovada.** Defectul a fost reprodus și reparat pe un Mac Pro, cu HAO pus să se poarte ca la locul instalat. Pe acest PC, după repornire, serviciul a trecut de acel punct și nu s-a înregistrat nicio cădere nouă. Proprietarul a compilat un proiect.
+
+<a name="carried-forward"></a>
+
+# PC-1 – PC-6 pe 27.3.1
+
+| Reparația | Pe 27.3.1 |
+|---|---|
+| PC-1 | Aceleași două extensii de nucleu și cinci intrări OpenCore. `MinKernel` trebuie să fie 27.0.0 la ambele extensii: fără el, instalatorul USB, care rulează cu nucleul din Tahoe, s-a oprit cu o panică |
+| PC-2 | Aceeași intrare OpenCore. Pe 1 ianuarie apăreau dispozitive pe ambele controlere USB 2 |
+| PC-3 | Bibliotecă mai nouă, din aceeași linie de surse, `sources/27.3.1/02` |
+| PC-4 | Cryptex refăcut pentru 27.3.1, cu mai multe modificări, `sources/27.3.1/03`. Adaptorul de montare retras a fost înlocuit |
+| PC-5 | Runtime mai nou, `sources/27.3.1/04`. Messages confirmat. Conectarea la FaceTime nu a fost verificată din nou |
+| PC-6 | În același runtime. Deblocarea cu ceasul, confirmată la 19:07 |
+
+**Alte modificări din cache, venite cu Cryptex-ul pentru 27.3.1.** Sunt în `sources/27.3.1/03` și nu le numărăm ca reparații ale acestui PC, fiindcă nimeni nu l-a comparat cu și fără ele: camere USB (C930e funcționează), programe numai arm64 în LaunchServices, memoria pentru MPSGraph la plăcile cu memorie proprie, compilatorul AMD pentru OpenCL și OpenGL, drivere grafice păstrate în Cryptex, grupurile video din apelurile FaceTime, datele bateriei la laptopuri.
 
 ## Componente externe
 

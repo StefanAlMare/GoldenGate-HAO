@@ -84,7 +84,7 @@ Source: `sources/01-kernel-foundation-sandbox.patch`. The kext here is version 0
 
 The system's shared library cache is built again on the Mac, with four edits found by code shape: the loader of the Metal library, the adapter between Golden Gate's `fskitd` and Tahoe's `lifs` kext, a Spotlight method missing from the Intel half, and JavaScriptCore's AVX check. The last one matters here: these processors have no AVX.
 
-The Mac Pro mounting adapter passes on the caller’s actual identity. It was newer than the adapter originally installed on the ASUS P8Z77-V with 27.3. The ASUS received a replacement in the [upgrade to 27.3.1](../ivy-bridge-rx580/UPGRADE.md).
+The Mac Pro adapter passes on the caller’s actual identity. The ASUS P8Z77-V originally used a different adapter on 27.3. Its [replacement on 27.3.1](../ivy-bridge-rx580/UPGRADE.md) matched the [rebuilt library](../ivy-bridge-rx580/VERIFICATION-27.3.1.json). Cold-start mounting still needs a test on the ASUS. The Mac Pro results on this page cover 27.3 only.
 
 **Proof.** NTFS and exFAT disks mount; browsers and Weather work.
 

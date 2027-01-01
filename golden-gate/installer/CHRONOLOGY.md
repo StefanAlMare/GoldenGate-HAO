@@ -23,4 +23,7 @@
 
 | January 2027 | Evidence and scope |
 |---|---|
-| 1 | [Display restored on the ASUS](../ivy-bridge-rx580/UPGRADE.md) after a separate repair. The owner confirmed an Xcode build, the camera, Weather and MacPorts. Full rollback after the upgrade remains untested. |
+| 1 · 16:07–16:16 | [PC-7 restored the ASUS display](../ivy-bridge-rx580/REPAIRS.md#pc-7). The owner confirmed an Xcode build, the Logitech C930e, Weather and MacPorts. |
+| 1 · 18:17–18:50 | Firefox and the OpenCore menu worked. [PC-8](../ivy-bridge-rx580/REPAIRS.md#pc-8) reduces system-wide protection. [PC-9](../ivy-bridge-rx580/REPAIRS.md#pc-9) and [PC-10](../ivy-bridge-rx580/REPAIRS.md#pc-10) addressed the translation caches and Xcode. |
+| 1 · [Owner check](../ivy-bridge-rx580/UPGRADE.md) | At 19:07 after restart, the owner played YouTube in 4K simultaneously in Safari and Firefox, used Messages, unlocked the PC with an Apple Watch and compiled an Xcode project. Work on this ASUS is closed for 27.3.1. Full rollback remains untested. |
+| 1 · Separate rebuild | On another Intel Mac, [six library hashes matched](../ivy-bridge-rx580/VERIFICATION-27.3.1.json). The comparison excludes the installer and the full OS. |

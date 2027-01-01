@@ -72,9 +72,9 @@ Second physical USB installation after the ASUS P8Z77-V and the first on a genui
 
 Ivy Bridge without AVX2, 16 GB DDR3, Polaris, DisplayPort at 144 Hz, Broadcom BCM4360. The original 27.3 installation on a 256 GB external SSD covered Metal graphics, USB 2, automatic Wi-Fi reconnection and Apple Watch unlock after wake.
 
-The [USB upgrade to 27.3.1](../ivy-bridge-rx580/UPGRADE.md) preserved user data. After a separate repair the owner confirmed the display, an Xcode build, the camera, Weather and MacPorts. The replacement mounting adapter is installed. Automatic mounting at a cold start remains untested. Automatic activation stays off.
+The assisted [USB upgrade to 27.3.1](../ivy-bridge-rx580/UPGRADE.md) preserved user data. The owner confirmed the display, Logitech C930e on USB 2, Weather, MacPorts and OpenCore’s graphical menu. At 19:07 on 1 January 2027, after restart, Safari and Firefox played YouTube in 4K simultaneously. The owner also confirmed Messages, Apple Watch unlock and an Xcode project build. Work on this PC is closed for 27.3.1. Cold-start mounting with the new adapter remains untested. Automatic activation stays off.
 
-[Hardware](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Six repairs on 27.3](../ivy-bridge-rx580/REPAIRS.md) · [Build and checks](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
+[Hardware](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [PC-1–PC-6 on 27.3](../ivy-bridge-rx580/REPAIRS.md#pc-1) · [PC-7–PC-10 on 27.3.1](../ivy-bridge-rx580/REPAIRS.md#pc-7) · [Build guide](../ivy-bridge-rx580/BUILD.md) · [Evidence](../ivy-bridge-rx580/EVIDENCE.json)
 
 ### [ASUS P5Q / Q9300 / GTX 780 Ti](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.md)
 

@@ -72,9 +72,9 @@ Al doilea calculator instalat fizic de pe USB, după ASUS P8Z77-V, și primul Ma
 
 Ivy Bridge fără AVX2, 16 GB DDR3, Polaris, DisplayPort la 144 Hz, Broadcom BCM4360. La instalarea inițială a versiunii 27.3 pe SSD-ul extern de 256 GB am verificat grafica Metal, USB 2, reconectarea automată la Wi-Fi și deblocarea cu Apple Watch după trezire.
 
-[Upgrade-ul de pe USB la 27.3.1](../ivy-bridge-rx580/UPGRADE.ro.md) a păstrat datele utilizatorului. După o reparație separată, proprietarul a confirmat imaginea, o compilare în Xcode, camera, Vremea și MacPorts. Noul adaptor de montare este instalat. Montarea automată la pornirea la rece rămâne neprobată. Activarea automată rămâne oprită.
+[Upgrade-ul asistat de pe USB la 27.3.1](../ivy-bridge-rx580/UPGRADE.ro.md) a păstrat datele utilizatorului. Proprietarul a confirmat imaginea, camera Logitech C930e pe USB 2, Vremea, MacPorts și meniul grafic OpenCore. Pe 1 ianuarie 2027 la 19:07, după repornire, Safari și Firefox redau simultan clipuri YouTube în 4K. Proprietarul a confirmat și aplicația Mesaje, deblocarea cu Apple Watch și compilarea unui proiect în Xcode. Lucrul la acest PC s-a încheiat pentru 27.3.1. Montarea la rece cu noul adaptor rămâne neprobată. Activarea automată rămâne oprită.
 
-[Configurație](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [Șase reparații pe 27.3](../ivy-bridge-rx580/REPAIRS.ro.md) · [Compilare și verificare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
+[Configurație](hackintosh/ASUS-Z77-i7-3770K-RX580.json) · [PC-1–PC-6 pe 27.3](../ivy-bridge-rx580/REPAIRS.ro.md#pc-1) · [PC-7–PC-10 pe 27.3.1](../ivy-bridge-rx580/REPAIRS.ro.md#pc-7) · [Compilare](../ivy-bridge-rx580/BUILD.ro.md) · [Dovezi](../ivy-bridge-rx580/EVIDENCE.json)
 
 ### [ASUS P5Q / Q9300 / GTX 780 Ti](hackintosh/ASUS-P5Q-Q9300-GTX780Ti.ro.md)
 

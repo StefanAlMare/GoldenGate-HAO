@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "id": "GG-PC-ASUS-SOURCE-27.3.1-R1",
+  "date": "2027-01-01",
+  "host": "Linux x86_64, Go 1.27.5, Python 3.13",
+  "scope": "Linux results below cover fresh source trees and the listed tests. The independent Intel Mac rebuild is recorded separately in mac_rebuild.",
+  "reconstruction": {
+    "hao": {
+      "base": "63b057bdd84307c0dba9582d0945977cafe4d1f2",
+      "patches": [
+        "sources/01-kernel-foundation-haoexec.patch",
+        "sources/27.3.1/02-metal-framebuffer.patch",
+        "sources/27.3.1/03-cryptex-cachefix-shims.patch"
+      ],
+      "result_tree": "3d73d740e0d3409ec57669d5522e30a50fb68c10"
+    },
+    "hao_runtime": {
+      "base": "d25585f7d4ad1215953fc0ee2fe9876c339e5944",
+      "patches": [
+        "sources/27.3.1/04-hao-runtime.patch"
+      ],
+      "result_tree": "22947e09166321c81a2c016414f92e4f2f626ec1"
+    }
+  },
+  "tests": {
+    "foundation general": {
+      "run": 3,
+      "skipped": 1,
+      "failed": 0
+    },
+    "kc-binder facts": {
+      "run": 7,
+      "skipped": 3,
+      "failed": 0
+    },
+    "kc-binder": {
+      "run": 24,
+      "skipped": 5,
+      "failed": 0
+    },
+    "metal kepler": {
+      "run": 14,
+      "skipped": 1,
+      "failed": 0
+    },
+    "metal legacy graphics": {
+      "run": 6,
+      "skipped": 1,
+      "failed": 0
+    },
+    "metal older driver": {
+      "run": 3,
+      "skipped": 0,
+      "failed": 0
+    },
+    "stream-groups loader": {
+      "run": 1,
+      "skipped": 0,
+      "failed": 0
+    },
+    "cachefix go, top level": {
+      "passed": 29,
+      "skipped": 14,
+      "failed": 0
+    },
+    "core/haotables and core/haotab": "pass",
+    "cachefix go vet": "pass",
+    "cachefix build darwin/amd64": "pass"
+  },
+  "need_xcode_not_run": [
+    "loader tests of arm-apps, battery-pack, cryptex-bundle, cvms-amd, graph-heap, lifs-compat and metal-framebuffer",
+    "lifs-compat glue, layout and identity cases",
+    "metal-framebuffer lower, native and no_env_paths",
+    "the runtime's own tests"
+  ],
+  "components_built_on_mac_from_this_export": true,
+  "compare_with_installed_sha256": {
+    "libhao.dylib": "991c1067bdb53696d6956ed8193952aea97d1f4afd1ebc2d1915b2f3f245503c",
+    "libhao_identity.dylib": "6e383ba6f75ba1e46a702c82f43025a993cc5e0406f01cbc14131fcd8feb609e",
+    "libmetal-framebuffer.dylib": "9cb8dac4fb75f8238ea3c1a90530bd81d6545aa52275be17430bd47d79d4dc98",
+    "liblifs_compat.dylib": "aef605b44688edb742ab06227830e489509b48cd40ae60820325a9a6634391b6",
+    "libstream_groups.dylib": "baa7ef2dd63f659a4e3c839a5043e0525d755201677220a33649088d6966e456",
+    "libbattery_pack.dylib": "e59671ff48faf9c725a8f7293f31cc13821568f35f5f9bdda0c1761d1f4ab2c0"
+  },
+  "same_as_the_computer": {
+    "libmetal-framebuffer, liblifs_compat, libstream_groups, libbattery_pack": "source folders identical to the private release the installed files were built from",
+    "libhao": "installed file built from the commit before this one. This one differs only in the identity library (PC-10)",
+    "libhao_identity": "same source",
+    "cache edits": "source folders identical to the private commit of the repaired Cryptex",
+    "names_made_neutral": [
+      "a volume name in a Makefile comment",
+      "a user name in tests/aot/policy.c",
+      "a person's name in a comment of src/xpc_session_list.h"
+    ],
+    "left_out": "lifs-compat/probe and its test: a mount probe with an NTFS image, not needed for the repair. The README of lifs-compat may still mention it"
+  },
+  "mac_rebuild": {
+    "date": "2027-01-01",
+    "host": "Intel x86_64 macOS 26.7.5 (25G450), Xcode 26.6 (17F113), SDK 26.5, Apple clang 21.0.0 (clang-2100.1.1.101), Python 3.14.11",
+    "source_trees": {
+      "hao": "3d73d740e0d3409ec57669d5522e30a50fb68c10",
+      "hao_runtime": "22947e09166321c81a2c016414f92e4f2f626ec1"
+    },
+    "scope": "Independent targeted builds from public patch set. No deployment, no device tests. Two make targets for runtime, the system function of metal-framebuffer and three shim build scripts.",
+    "guide": "BUILD.md#27-3-1",
+    "guide_ro": "BUILD.ro.md#27-3-1",
+    "checks": {
+      "libhao.dylib": {
+        "installed": "991c1067bdb53696d6956ed8193952aea97d1f4afd1ebc2d1915b2f3f245503c",
+        "rebuilt": "991c1067bdb53696d6956ed8193952aea97d1f4afd1ebc2d1915b2f3f245503c",
+        "match": true
+      },
+      "libhao_identity.dylib": {
+        "installed": "6e383ba6f75ba1e46a702c82f43025a993cc5e0406f01cbc14131fcd8feb609e",
+        "rebuilt": "6e383ba6f75ba1e46a702c82f43025a993cc5e0406f01cbc14131fcd8feb609e",
+        "match": true
+      },
+      "libmetal-framebuffer.dylib": {
+        "installed": "9cb8dac4fb75f8238ea3c1a90530bd81d6545aa52275be17430bd47d79d4dc98",
+        "rebuilt": "9cb8dac4fb75f8238ea3c1a90530bd81d6545aa52275be17430bd47d79d4dc98",
+        "match": true
+      },
+      "liblifs_compat.dylib": {
+        "installed": "aef605b44688edb742ab06227830e489509b48cd40ae60820325a9a6634391b6",
+        "rebuilt": "aef605b44688edb742ab06227830e489509b48cd40ae60820325a9a6634391b6",
+        "match": true
+      },
+      "libstream_groups.dylib": {
+        "installed": "baa7ef2dd63f659a4e3c839a5043e0525d755201677220a33649088d6966e456",
+        "rebuilt": "baa7ef2dd63f659a4e3c839a5043e0525d755201677220a33649088d6966e456",
+        "match": true
+      },
+      "libbattery_pack.dylib": {
+        "installed": "e59671ff48faf9c725a8f7293f31cc13821568f35f5f9bdda0c1761d1f4ab2c0",
+        "rebuilt": "e59671ff48faf9c725a8f7293f31cc13821568f35f5f9bdda0c1761d1f4ab2c0",
+        "match": true
+      }
+    },
+    "matched": 6,
+    "compared": 6,
+    "limits": "Six library files only. No full runtime, shader suite, Cryptex image, OS build, installation or rollback test."
+  }
+}

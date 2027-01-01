@@ -2,6 +2,8 @@
 
 [English](BUILD.md) · [Reparații](REPAIRS.ro.md) · [EFI](EFI/README.md) · [Drepturi](RIGHTS.md)
 
+**Secțiunile 1–4 privesc 27.3. Pentru 27.3.1, mergeți la [secțiunea 5](#27-3-1).**
+
 **De aici rezultă sursele și componentele, nu un sistem care pornește.** Pentru un sistem mai sunt necesare Golden Gate 27.3 și Tahoe 26.7.5 de la Apple, un Kernel Debug Kit, OpenCore Legacy Patcher și installerul, care nu este publicat. Pentru drumul general, porniți de la [HAO](https://github.com/lythka/hao).
 
 | Patch | Pornește de la | Conține |
@@ -133,3 +135,92 @@ python3.14 -I metal/shims/metal-framebuffer/metal-framebuffer build "$LAB/metal-
 - Din `sources/01` lipsește rețeta mai veche, legată de 27.3. README-ul din `kc-binder` încă o pomenește.
 - Rezultatul fizic privește acest ASUS cu 26C62. Recompilarea pe un alt Mac nu a inclus instalarea.
 - Recuperarea completă rămâne neprobată. Păstrați o cale independentă de pornire și o copie completă. Restaurarea EFI nu readuce runtime-ul sau Cryptex-ul anterior.
+
+<a name="27-3-1"></a>
+
+## 5. Sursele pentru 27.3.1
+
+Utilitarele HAO din aceste patch-uri pregătesc fișierele runtime-ului și verifică tabelele de traducere în raport cu memoria cache partajată. Aplicația privată Installer & Upgrader, fluxul de lucru USB și codul de migrare a datelor sunt excluse.
+
+Patch-ul 01 rămâne același. Cele trei din `sources/27.3.1` pornesc de la aceleași commituri publice și **înlocuiesc** 02, 03 și 04. Nu aplicați ambele seturi.
+
+| Patch | Conține |
+|---|---|
+| `27.3.1/02-metal-framebuffer.patch` | Biblioteca Metal și cele două piese care o încarcă, cu reparația PC-7 |
+| `27.3.1/03-cryptex-cachefix-shims.patch` | Toate modificările din cache-ul comun, bibliotecile lor mici, noul adaptor de montare și codul care calculează tabelele HAO |
+| `27.3.1/04-hao-runtime.patch` | Runtime-ul, cu PC-9 și PC-10 |
+
+Din rădăcina depozitului, într-un shell nou:
+
+```sh
+set -eu
+HERE="$PWD/golden-gate/ivy-bridge-rx580"
+(cd "$HERE" && shasum -a 256 -c SHA256SUMS)
+LAB=$(mktemp -d "${TMPDIR:-/tmp}/gg-ivy.XXXXXXXX")
+git clone --no-checkout https://github.com/lythka/hao.git "$LAB/hao"
+cd "$LAB/hao"
+git checkout -q --detach 63b057bdd84307c0dba9582d0945977cafe4d1f2
+git apply --index "$HERE/sources/01-kernel-foundation-haoexec.patch"
+git apply --index "$HERE/sources/27.3.1/02-metal-framebuffer.patch"
+git apply --index "$HERE/sources/27.3.1/03-cryptex-cachefix-shims.patch"
+test "$(git write-tree)" = 3d73d740e0d3409ec57669d5522e30a50fb68c10
+git clone --no-checkout https://github.com/lythka/hao-runtime.git "$LAB/hao-runtime"
+cd "$LAB/hao-runtime"
+git checkout -q --detach d25585f7d4ad1215953fc0ee2fe9876c339e5944
+git apply --index "$HERE/sources/27.3.1/04-hao-runtime.patch"
+test "$(git write-tree)" = 22947e09166321c81a2c016414f92e4f2f626ec1
+```
+
+Aceste probe nu cer un Mac:
+
+```sh
+cd "$LAB/hao"
+python3 -B intel/kernel/foundation/tests/test_general.py
+python3 -B intel/kernel/kc-binder/tests/test_facts.py
+python3 -B intel/kernel/kc-binder/tests/test_kcbind.py
+python3 -B metal/shims/metal-framebuffer/tests/test_kepler.py
+python3 -B metal/shims/metal-framebuffer/tests/test_legacy_graphics.py
+python3 -B metal/shims/metal-framebuffer/tests/test_olderdriver.py
+python3 -B intel/shims/stream-groups/tests/test_loader.py
+go vet ./producers/cryptex/seal/cachefix
+go test -count=1 ./producers/cryptex/seal/cachefix
+(cd core && go test -count=1 ./haotables ./haotab)
+```
+
+Aceste probe au trecut pe Linux pe 1 ianuarie 2027. [Rezultatele](VERIFICATION-27.3.1.json) includ cazurile omise și probele care mai cer Xcode.
+
+### Șase biblioteci recompilate pe un Mac Intel
+
+Pe 1 ianuarie 2027 am reprodus ambii arbori și am obținut toate cele șase valori SHA-256 înregistrate pe ASUS. Am folosit un alt Mac, cu macOS 26.7.5 (25G450), Xcode 26.6 (17F113), SDK 26.5 și Python 3.14.11. Păstrați același `LAB` din secțiunea 5.
+
+```sh
+cd "$LAB/hao-runtime"
+make -j4 build/libhao.dylib build/libhao_identity.dylib
+cd "$LAB/hao"
+for n in lifs-compat:lifs_compat stream-groups:stream_groups battery-pack:battery_pack; do
+  sh "intel/shims/${n%%:*}/build" "$LAB/lib${n##*:}.dylib"
+done
+python3.14 -I -c "import runpy,sys,pathlib; runpy.run_path('metal/shims/metal-framebuffer/metal-framebuffer')['system'](pathlib.Path(sys.argv[1]))" "$LAB/fb"
+cd "$LAB"
+shasum -a 256 hao-runtime/build/libhao.dylib hao-runtime/build/libhao_identity.dylib \
+  fb/libmetal-framebuffer.dylib liblifs_compat.dylib libstream_groups.dylib libbattery_pack.dylib
+```
+
+Funcția `system` compilează biblioteca de sistem Metal fără shaderele de test. Comparați valorile celor șase fișiere cu tabelul de mai jos. [Fișa de verificare](VERIFICATION-27.3.1.json) conține ambele serii de amprente.
+
+| Fișier | SHA-256 pe PC |
+|---|---|
+| `libhao.dylib` | `991c1067bdb53696d6956ed8193952aea97d1f4afd1ebc2d1915b2f3f245503c` |
+| `libhao_identity.dylib` | `6e383ba6f75ba1e46a702c82f43025a993cc5e0406f01cbc14131fcd8feb609e` |
+| `libmetal-framebuffer.dylib` | `9cb8dac4fb75f8238ea3c1a90530bd81d6545aa52275be17430bd47d79d4dc98` |
+| `liblifs_compat.dylib` | `aef605b44688edb742ab06227830e489509b48cd40ae60820325a9a6634391b6` |
+| `libstream_groups.dylib` | `baa7ef2dd63f659a4e3c839a5043e0525d755201677220a33649088d6966e456` |
+| `libbattery_pack.dylib` | `e59671ff48faf9c725a8f7293f31cc13821568f35f5f9bdda0c1761d1f4ab2c0` |
+
+**Limitele verificării.** Am comparat doar cele șase biblioteci. Restul runtime-ului de pe PC, inclusiv `/usr/libexec/hao`, provine dintr-un commit anterior. Recompilarea nu a verificat runtime-ul complet, Cryptex, GPU, sistemul de operare, instalarea de pe USB sau revenirea.
+
+### Limite pe 27.3.1
+
+- O parte din tabelele runtime-ului nu mai țin de un singur macOS. Instalatorul privat le calculează din cache-ul pe care îl instalează, cu `core/haotables` din patch-ul 03, și le pune în Cryptex ca `hao-tables`. Fără acest fișier, HAO raportează `stale-tables` și lucrează fără ele.
+- Celelalte tabele, `src/*_gen.inc`, au fost generate din 27.3 și numesc bibliotecile după UUID. Generatoarele lor nu sunt publice.
+- Construirea întregului Cryptex, instalatorul și unealta care a înlocuit Cryptex-ul pe PC nu sunt aici.

@@ -23,4 +23,7 @@
 
 | Ianuarie 2027 | Dovezi și limite |
 |---|---|
-| 1 | [Imaginea a revenit pe ASUS](../ivy-bridge-rx580/UPGRADE.ro.md) după o reparație separată. Proprietarul a confirmat o compilare în Xcode, camera, Vremea și MacPorts. Revenirea completă după upgrade rămâne neprobată. |
+| 1 · 16:07–16:16 | [PC-7 a readus imaginea pe ASUS](../ivy-bridge-rx580/REPAIRS.ro.md#pc-7). Proprietarul a confirmat o compilare în Xcode, camera Logitech C930e, Vremea și MacPorts. |
+| 1 · 18:17–18:50 | Firefox și meniul OpenCore funcționau. [PC-8](../ivy-bridge-rx580/REPAIRS.ro.md#pc-8) reduce protecția întregului sistem. [PC-9](../ivy-bridge-rx580/REPAIRS.ro.md#pc-9) și [PC-10](../ivy-bridge-rx580/REPAIRS.ro.md#pc-10) au vizat cache-urile de traducere și Xcode. |
+| 1 · [Verificarea proprietarului](../ivy-bridge-rx580/UPGRADE.ro.md) | La 19:07, după repornire, proprietarul a redat simultan clipuri YouTube în 4K în Safari și Firefox, a folosit Mesaje, a deblocat PC-ul cu Apple Watch și a compilat un proiect în Xcode. Lucrul la acest ASUS s-a încheiat pentru 27.3.1. Revenirea completă rămâne neprobată. |
+| 1 · Recompilare separată | Pe un alt Mac Intel am obținut [aceleași amprente pentru șase biblioteci](../ivy-bridge-rx580/VERIFICATION-27.3.1.json). Comparația exclude instalatorul și sistemul de operare complet. |

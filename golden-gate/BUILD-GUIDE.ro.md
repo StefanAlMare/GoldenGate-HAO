@@ -1,5 +1,9 @@
 # Golden Gate — cum construiești sursele, pas cu pas
 
+**1 ianuarie 2027 · [ASUS P8Z77-V](ivy-bridge-rx580/README.ro.md) · Golden Gate 27.3.1 (26C91)**
+
+Începeți cu [secțiunea 5](ivy-bridge-rx580/BUILD.ro.md#27-3-1) într-un director nou. Păstrați patch-ul 01. Folosiți versiunile 27.3.1 ale patch-urilor 02–04 în locul celor vechi. Pe un alt Mac Intel am reprodus ambii arbori de surse și [amprentele celor șase biblioteci](ivy-bridge-rx580/VERIFICATION-27.3.1.json). [Comparația pe 27.3](ivy-bridge-rx580/VERIFICATION.json) a acoperit două executabile de nucleu și patru biblioteci. Niciun rezultat nu verifică sistemul complet sau revenirea. Aplicația Installer & Upgrader rămâne privată.
+
 **29–30 decembrie 2026 · Golden Gate 27.3 (26C62)**
 
 [Mac Pro 5,1 · FirePro W5100](mac-pro-5-1-w5100/README.ro.md) · [Instalare](mac-pro-5-1-w5100/INSTALL.ro.md) · [Reparații](mac-pro-5-1-w5100/REPAIRS.ro.md) · [Compilare și limite](mac-pro-5-1-w5100/BUILD.ro.md) · [Dovezi](mac-pro-5-1-w5100/EVIDENCE.json)
